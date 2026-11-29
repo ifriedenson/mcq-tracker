@@ -1,6 +1,6 @@
 "use strict";
 const { ItemView, Notice, Platform, TFile, setIcon } = require("obsidian");
-const { FILTER_FIELDS, MODES, VIEW_TYPE } = require("./constants");
+const { FILTER_FIELDS, MODES, VIEW_TYPE, errorTypesForQuestion } = require("./constants");
 const { loadQuestionData, makeKeyboardClickable, renderMarkdownInto, renderMatchPicker } = require("./view-helpers");
 const { errorDetail, fmtClock, fmtDate, str } = require("./util");
 const { MODE_PRED, filterOptionCounts, folderLabel, fvals, hasFilters, isDue, pickQuestion } = require("./filters");
@@ -43,6 +43,9 @@ class PracticeView extends ItemView {
     this.generalHistory = [];
     this.timerEl = null;
     this.quickSession = null;
+    // A planned session holds every matched question once; when the last one is
+    // answered the view shows a completion summary instead of picking forever.
+    this.plan = null;
     this.study = null;
     this.matchOrder = [];
     this.hintShown = false;
@@ -218,9 +221,55 @@ class PracticeView extends ItemView {
     }
   }
 
+  /** Start the current filters as a finite session: each matched question once. */
+  async startPlannedSession() {
+    const p = this.plugin;
+    const pool = p.filtered(p.getQuestions());
+    if (!pool.length) {
+      new Notice("No questions match these filters.");
+      return;
+    }
+    const queue = buildQuickQueue(pool, p.settings.mode, fmtDate(new Date()), pool.length);
+    await this.startPlannedPaths((queue.length ? queue : pool).map((q) => q.file.path));
+  }
+
+  async startPlannedPaths(paths) {
+    const questions = this.plugin.getQuestions();
+    const ordered = paths.map((path) => questions.find((q) => q.file.path === path)).filter(Boolean);
+    if (!ordered.length) {
+      new Notice("No questions match these filters.");
+      return;
+    }
+    this.quickSession = null;
+    this.plan = { paths: ordered.map((q) => q.file.path), index: 0, results: [] };
+    this.visited = [];
+    this.tally = { n: 0, correct: 0 };
+    await this.loadQuestion(ordered[0], true);
+    this.render();
+  }
+
   async next() {
     if (this.quickSession) return this.nextQuick();
     await this.flushNotes();
+    if (this.plan) {
+      const at = this.plan.index;
+      if (at + 1 >= this.plan.paths.length) {
+        this.state = "summary";
+        this.render();
+        return;
+      }
+      this.plan.index = at + 1;
+      const q = this.plugin.getQuestions().find((x) => x.file.path === this.plan.paths[this.plan.index]);
+      if (!q) {
+        // The note was deleted or stopped being a question while practising.
+        this.plan.paths.splice(this.plan.index, 1);
+        this.plan.index = at;
+        return this.next();
+      }
+      await this.loadQuestion(q, true);
+      this.render();
+      return;
+    }
     const st = this.plugin.settings;
     const pool = this.plugin.filtered(this.plugin.getQuestions());
     const pick = pickQuestion(pool, st.mode, fmtDate(new Date()), this.recent, undefined, this.plugin.getQuestions());
@@ -574,6 +623,7 @@ class PracticeView extends ItemView {
       return;
     }
     this.plugin.clearSession();
+    this.plan = null;
     this.state = "idle";
     this.render();
   }
@@ -611,6 +661,12 @@ class PracticeView extends ItemView {
     this.answeredPaths.add(q.file.path);
     this.tally.n++;
     if (correct) this.tally.correct++;
+    if (this.plan) {
+      const path = q.file.path;
+      const seen = this.plan.results.find((item) => item.path === path);
+      if (seen) Object.assign(seen, { correct, chosen, key: q.key });
+      else this.plan.results.push({ path, correct, chosen, key: q.key });
+    }
     this.notesText = q.sections.notes;
     this.notesDirty = false;
     this.mobileResultTab = "review";
@@ -661,6 +717,7 @@ class PracticeView extends ItemView {
     else if (this.state === "study") this.renderStudy(root);
     else if (this.state === "study-summary") this.renderStudySummary(root);
     else if (this.state === "quick-setup") this.renderQuickSetup(root);
+    else if (this.state === "summary") this.renderSessionSummary(root);
     else this.renderIdle(root);
     // two-pane screens scroll inside their panes, not the whole view
     el.toggleClass("qt-no-scroll", root.hasClass("qt-wide"));
@@ -867,7 +924,7 @@ class PracticeView extends ItemView {
 
     const start = root.createEl("button", { text: "Start", cls: "mod-cta qt-primary" });
     start.disabled = inMode === 0;
-    start.addEventListener("click", () => this.next());
+    start.addEventListener("click", () => this.startPlannedSession());
 
     const tools = root.createDiv({ cls: "qt-row qt-small-row qt-home-actions" });
     tools.createEl("button", { text: "Today" }).addEventListener("click", () => p.activateToday());
@@ -1448,7 +1505,10 @@ class PracticeView extends ItemView {
         cls: "qt-question-pill",
         attr: { "aria-label": "Question menu", "aria-expanded": String(this.navOpen === true) },
       });
-      pill.createSpan({ text: `Question ${this.questionNumber()} of ${this.questionTotal()}` });
+      // A practice session has no fixed length ("Next question" keeps adding
+      // one), so "1 of 1" read as a finished session. Name the position, and
+      // only give a total when the session really has one.
+      pill.createSpan({ text: this.plan || this.quickSession ? `Question ${this.questionNumber()} of ${this.questionTotal()}` : `Question ${this.questionNumber()}` });
       const up = pill.createSpan({ cls: "qt-question-pill-ic" });
       setIcon(up, "chevron-up");
       pill.addEventListener("click", () => {
@@ -1765,12 +1825,14 @@ class PracticeView extends ItemView {
   /** The question's position in this session, as the number badge shows it. */
   questionNumber() {
     if (this.quickSession) return this.quickSession.index + 1;
+    if (this.plan) return Math.min(this.plan.paths.length, this.plan.index + 1);
     return Math.max(1, this.visited.length || this.tally.n + 1);
   }
 
   /** How many questions this session holds so far, as the footer pill reads it. */
   questionTotal() {
     if (this.quickSession) return this.quickSession.paths.length;
+    if (this.plan) return this.plan.paths.length;
     return Math.max(this.visited.length, this.questionNumber());
   }
 
@@ -1826,7 +1888,7 @@ class PracticeView extends ItemView {
       item("file-text", "Open note", () => this.app.workspace.getLeaf("tab").openFile(q.file));
     }
     item("person-standing", "Unscheduled break", () => this.runTool("break"));
-    item("x", "Exit the exam", () => this.endPracticeSession());
+    item("x", this.quickSession ? "End Quick Practice" : "End session", () => this.endPracticeSession());
   }
 
   endPracticeSession() {
@@ -1835,6 +1897,7 @@ class PracticeView extends ItemView {
       return;
     }
     this.plugin.clearSession();
+    this.plan = null;
     this.state = "idle";
     this.render();
   }
@@ -2011,11 +2074,14 @@ class PracticeView extends ItemView {
       cls: "qt-split-handle",
       attr: { role: "separator", "aria-orientation": "vertical", "aria-label": "Resize the passage", tabindex: "0" },
     });
+    // The ratio is one custom property: the stylesheet turns it into the grid
+    // columns, so a narrow pane's stacked rules can drop it. Writing an inline
+    // grid-template-columns instead left a dragged seam two columns wide inside
+    // the stacked 38% row, with the panes squeezed into the top of the pane.
     const apply = (ratio) => {
       this.splitRatio = Math.min(0.8, Math.max(0.2, ratio));
-      if (split.style) {
-        split.style.gridTemplateColumns = `minmax(0, ${(this.splitRatio * 100).toFixed(2)}%) minmax(0, 1fr)`;
-        if (typeof split.style.setProperty === "function") split.style.setProperty("--qt-split", `${(this.splitRatio * 100).toFixed(2)}%`);
+      if (split.style && typeof split.style.setProperty === "function") {
+        split.style.setProperty("--qt-split", `${(this.splitRatio * 100).toFixed(2)}%`);
       }
       handle.setAttr("aria-valuenow", String(Math.round(this.splitRatio * 100)));
     };
@@ -2932,6 +2998,66 @@ class PracticeView extends ItemView {
     });
   }
 
+  /** The end of a planned session: what was attempted, what was missed. */
+  renderSessionSummary(root) {
+    const p = this.plugin;
+    const results = (this.plan && this.plan.results) || [];
+    const attempted = results.length;
+    const correct = results.filter((item) => item.correct).length;
+    const missed = results.filter((item) => !item.correct);
+    const pct = attempted ? Math.round((correct / attempted) * 100) : 0;
+
+    const card = root.createDiv({ cls: "qt-summary" });
+    card.createEl("h2", { cls: "qt-summary-title", text: "Session complete" });
+    card.createDiv({
+      cls: "qt-summary-line",
+      text: `${attempted} attempted · ${correct} correct · ${attempted - correct} incorrect · ${pct}% accuracy`,
+    });
+    const stats = card.createDiv({ cls: "qt-summary-stats" });
+    const stat = (label, value) => {
+      const box = stats.createDiv({ cls: "qt-summary-stat" });
+      box.createDiv({ cls: "qt-summary-value", text: String(value) });
+      box.createDiv({ cls: "qt-summary-label", text: label });
+    };
+    stat("Attempted", attempted);
+    stat("Correct", correct);
+    stat("Accuracy", `${pct}%`);
+
+    if (missed.length) {
+      card.createEl("h3", { cls: "qt-summary-sub", text: "Missed this session" });
+      const list = card.createDiv({ cls: "qt-summary-missed" });
+      for (const item of missed) {
+        const row = list.createDiv({ cls: "qt-summary-missed-row" });
+        row.createSpan({ cls: "qt-summary-missed-name", text: item.path.split("/").pop().replace(/\.md$/i, "") });
+        row.createSpan({
+          cls: "qt-summary-missed-ans",
+          text: item.chosen ? `you chose ${item.chosen} · answer ${item.key}` : `answer ${item.key}`,
+        });
+        const open = row.createEl("button", { text: "Open note", cls: "qt-link" });
+        open.addEventListener("click", () => {
+          const file = p.app.vault.getAbstractFileByPath(item.path);
+          if (file) p.app.workspace.getLeaf("tab").openFile(file);
+        });
+      }
+    } else if (attempted) {
+      card.createDiv({ cls: "qt-summary-line", text: "Every question in this session was correct." });
+    }
+
+    const actions = card.createDiv({ cls: "qt-row qt-small-row qt-summary-actions" });
+    if (missed.length) {
+      const again = actions.createEl("button", { text: "Practice missed", cls: "mod-cta" });
+      again.addEventListener("click", () => this.startPlannedPaths(missed.map((item) => item.path)));
+    }
+    const done = actions.createEl("button", { text: "Back to filters" });
+    done.addEventListener("click", () => {
+      this.plan = null;
+      this.visited = [];
+      this.tally = { n: 0, correct: 0 };
+      this.state = "idle";
+      this.render();
+    });
+  }
+
   renderResult(root) {
     const p = this.plugin;
     const r = this.result;
@@ -2951,7 +3077,11 @@ class PracticeView extends ItemView {
       root.addClass("qt-exam");
       const split = root.createDiv({ cls: "qt-split" });
       const lp = split.createDiv({ cls: "qt-pane qt-pane-left" });
-      this.md(r.sections.stimulus, lp.createDiv({ cls: "qt-stimulus" }), path);
+      const stimEl = lp.createDiv({ cls: "qt-stimulus" });
+      this.md(r.sections.stimulus, stimEl, path);
+      // An image source is reviewed as closely as it was answered; without this
+      // the result page showed the scan at pane width with no zoom or expand.
+      this.decorateFigures(stimEl);
       root = split.createDiv({ cls: "qt-pane qt-pane-right" });
     }
 
@@ -3127,7 +3257,11 @@ class PracticeView extends ItemView {
       root.createDiv({ cls: "qt-label", text: "Why did you miss it?" });
       const chips = root.createDiv({ cls: "qt-chips" });
       const cb = [];
-      for (const t of p.settings.errorTypes) {
+      const missTypes = errorTypesForQuestion(r.fm, p.settings.errorTypes);
+      // A note tagged before the list narrowed keeps its tag so it can be
+      // seen and cleared, instead of vanishing from the row.
+      if (r.errorType && !missTypes.includes(r.errorType)) missTypes.push(r.errorType);
+      for (const t of missTypes) {
         const c = chips.createEl("button", { text: t, cls: "qt-chip" });
         if (r.errorType === t) c.addClass("is-selected");
         c.addEventListener("click", async () => {
@@ -3234,7 +3368,8 @@ class PracticeView extends ItemView {
       const done = root.createEl("button", { text: "Done (back to filters)", cls: "qt-done" });
       done.addEventListener("click", async () => {
         await this.flushNotes();
-        this.state = "idle";
+        // Inside a planned session, leaving early still reports what was done.
+        this.state = this.plan ? "summary" : "idle";
         this.render();
       });
     }
@@ -3304,7 +3439,11 @@ class PracticeView extends ItemView {
       }
       show(this.mobileResultTab === "passage" ? "passage" : "review");
     }
-    if (left) this.md(r.sections.stimulus, left.createDiv({ cls: "qt-stimulus" }), path);
+    if (left) {
+      const stimEl = left.createDiv({ cls: "qt-stimulus" });
+      this.md(r.sections.stimulus, stimEl, path);
+      this.decorateFigures(stimEl);
+    }
 
     let lastTop = 0;
     body.addEventListener("scroll", (ev) => {

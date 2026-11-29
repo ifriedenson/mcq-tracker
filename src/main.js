@@ -355,6 +355,9 @@ QuestionTrackerPlugin.__test = {
     return require("./graph-summation");
   },
   DEFAULT_SETTINGS,
+  get errorTypesForQuestion() {
+    return require("./constants").errorTypesForQuestion;
+  },
   finalizeNote,
   API_SYSTEM,
   parseNote,

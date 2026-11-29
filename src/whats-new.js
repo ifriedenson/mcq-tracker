@@ -14,6 +14,17 @@ const WHATS_NEW_STORAGE_KEY = "mcqTrackerWhatsNew";
 
 const RELEASES = [
   {
+    version: "1.307.39",
+    date: "November 29, 2026",
+    title: "Stimulus panes and smarter miss tags",
+    bullets: [
+      "Long passages keep full height beside the question on a laptop.",
+      "The practice header and answer bar wrap inside a narrow pane.",
+      "Miss reasons follow the subject, hiding math-only tags elsewhere.",
+      "A finished filter set ends on a summary with a missed-only retry.",
+    ],
+  },
+  {
     version: "1.307.38",
     date: "November 29, 2026",
     title: "Faster startup, clearer notes",

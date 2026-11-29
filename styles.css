@@ -2574,11 +2574,13 @@ body.theme-dark .qt-task-pill.is-overdue {
   gap: 4px;
 }
 
+/* The seam writes --qt-split, so a dragged ratio survives a re-render and is
+   dropped by the stacked rules below, which set their own columns. */
 .qt-split {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, var(--qt-split, 50%)) minmax(0, 1fr);
 }
 
 .qt-split.is-single {
@@ -2592,6 +2594,12 @@ body.theme-dark .qt-task-pill.is-overdue {
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+/* A scrolling pane must not squeeze its blocks: a tall review (stem, choices,
+   explanation) was being compressed to one clipped line with hidden answers. */
+.qt-pane > * {
+  flex-shrink: 0;
 }
 
 .qt-pane-left {
@@ -2786,6 +2794,11 @@ body.theme-dark .qt-task-pill.is-overdue {
   .qt-pane-left {
     border-right: none;
     border-bottom: 3px solid var(--background-modifier-border-hover);
+  }
+
+  /* Stacked, there is no seam to drag; the handle only sat on the divider. */
+  .qt-split-handle {
+    display: none;
   }
 }
 
@@ -7947,33 +7960,14 @@ button.qt-due-row:hover {
 .qt-quizport-missed-item { color: var(--text-muted); margin: 2px 0; }
 
 /* ---- laptop layouts: 701-1100 px of usable pane width ---- */
-/* The shared 960/1040 px column still leaves split panes, stat grids and
+/* The shared 960/1040 px column still leaves stat grids, reference tabs and
    toolbar rows cramped on a 1280x800 laptop with the sidebar open. These
    rules only touch that middle band; the phone rules below 700 px and the
-   full-width Today overrides are unchanged. */
+   full-width Today overrides are unchanged. The exam split keeps its two
+   columns here: a 42% passage row gave a long source note (or a scanned
+   image) a ~285 px window with a second scrollbar inside it, which is where
+   the passage got cut mid-line. */
 @container (min-width: 701px) and (max-width: 1100px) {
-  .qt-split {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 42%) minmax(0, 1fr);
-  }
-
-  .qt-split.is-single {
-    grid-template-rows: minmax(0, 1fr);
-  }
-
-  .qt-pane {
-    padding: 14px 18px 22px;
-  }
-
-  .qt-pane-left {
-    border-right: none;
-    border-bottom: 3px solid var(--background-modifier-border-hover);
-  }
-
-  .qt-split.is-single .qt-pane-right {
-    max-width: none;
-  }
-
   .qt-ins-row {
     grid-template-columns: minmax(0, 1fr) 84px auto;
   }
@@ -15803,6 +15797,9 @@ body:not(.theme-dark) .qt-chat-library-actions .qt-chat-library-delete {
 
 .qt-exam .qt-ctl {
   position: relative;
+  /* The shared .qt-ctl rule offsets a sticky footer by -28px; inside the exam
+     layout that pushed the answer bar under the status bar. */
+  bottom: 0;
   flex: none;
   gap: 6px;
   margin-top: 0;
@@ -16008,12 +16005,75 @@ body:not(.theme-dark) .qt-chat-library-actions .qt-chat-library-delete {
   min-height: 30px;
   border-radius: var(--qt-radius-pill);
   font-size: var(--qt-type-sm);
+  white-space: nowrap;
 }
 
 .qt-exam-foot .qt-submit {
   min-height: 34px;
   padding: 0 20px;
   border-radius: var(--qt-radius-pill);
+}
+
+/* The exam chrome is sized by the practice pane, not by the window: a 1280 px
+   window with the sidebar open leaves the pane about 900 px, and at that width
+   the header grid clipped the section title to "Secti…" while the footer's
+   question pill was drawn underneath the confidence row. These rules sit after
+   the base chrome rules so the pane width, not the viewport, decides when the
+   header and the answer bar wrap. */
+@container (max-width: 1100px) {
+  .qt-exam-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--qt-space-2);
+  }
+
+  .qt-exam-id {
+    flex: 1 1 auto;
+  }
+
+  .qt-exam-tools {
+    margin-left: auto;
+  }
+
+  .qt-exam-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+  }
+
+  .qt-exam-foot .qt-foot-right {
+    margin-left: auto;
+  }
+
+  /* Wrapping must not squeeze the position pill: it loses its total first. */
+  .qt-exam-foot .qt-foot-center {
+    flex: none;
+  }
+
+  .qt-question-pill {
+    white-space: nowrap;
+  }
+
+  /* The result banner carries five actions; in a split pane beside a long
+     passage they ran 7 px past the banner's padding instead of wrapping. */
+  .qt-res-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}
+
+/* Below this the header's labelled tools no longer fit beside the section
+   title: icon-only keeps one header row, so the stacked passage above the
+   question keeps its height instead of losing it to a wrapped toolbar. */
+@container (max-width: 760px) {
+  .qt-exam-tool {
+    min-width: 0;
+  }
+
+  .qt-exam-tool-label {
+    display: none;
+  }
 }
 
 /* the header's More menu */
@@ -17234,7 +17294,9 @@ body.is-mobile .qt-review-sidebar-review, body.is-mobile .qt-review-sidebar-grad
   position: relative;
 }
 
-.qt-review {
+/* Only the Check Your Work page owns the scrolling, centred body. The result
+   screen's review block shares the .qt-review class but lives inside a pane. */
+.qt-wrap.qt-exam > .qt-review {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -18706,4 +18768,84 @@ body {
     width: 100%;
     min-height: 44px;
   }
+}
+
+/* ================= planned session summary ================= */
+
+.qt-summary {
+  max-width: 640px;
+  margin: 24px auto;
+  padding: 20px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--qt-radius-md);
+  background: var(--background-primary);
+}
+
+.qt-summary-title {
+  margin: 0 0 6px;
+}
+
+.qt-summary-line {
+  color: var(--text-muted);
+}
+
+.qt-summary-stats {
+  display: flex;
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.qt-summary-stat {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: var(--qt-radius-sm);
+  background: var(--background-secondary);
+}
+
+.qt-summary-value {
+  font-size: var(--qt-type-lg);
+  font-weight: var(--font-semibold);
+}
+
+.qt-summary-label {
+  color: var(--text-muted);
+  font-size: var(--qt-type-sm);
+}
+
+.qt-summary-sub {
+  margin: 14px 0 6px;
+}
+
+.qt-summary-missed {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.qt-summary-missed-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.qt-summary-missed-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: var(--font-medium, 500);
+}
+
+.qt-summary-missed-ans {
+  color: var(--text-muted);
+  font-size: var(--qt-type-sm);
+  white-space: nowrap;
+}
+
+.qt-summary-actions {
+  margin-top: 16px;
 }

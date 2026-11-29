@@ -1,3 +1,11 @@
+## 1.307.39 - 2026-11-29
+
+- **Stimulus practice keeps two full-height panes on a laptop.** The 701–1100 px band no longer stacks the exam split into a 42% passage row; only panes at or below 700 px stack, the seam travels as `--qt-split`, and the header, footer and result actions wrap by pane width with icon-only tools at 760 px.
+- **Miss reasons follow the question subject.** The default list narrows to the five universal reasons unless the question metadata looks quantitative; customized lists stay untouched and a saved tag is preserved on its row. Result figures gain the same zoom tools as the question page.
+- **A filter set finishes on a summary.** Starting from the home filters runs each matched question once, then reports attempts and correctness with a missed-only retry.
+
+Tests: **3,227 pass, 0 fail**; `npm run check` clean; `main.js` rebuilt at 4,380,920 bytes from 391 modules.
+
 ## 1.307.38 - 2026-11-29
 
 - **Update notes now list only new features and fixes.** The 1.307.37 popup carried "checked on each test run" — process, not a change — and older entries ended with "nothing else changed" fillers. `src/whats-new.js` rewrites every entry to one to five bullets naming a feature or a fix, and `tests/whats-new.test.js` rejects test/check/verify/measure/evidence/proof/suite/coverage/lint/screenshot/benchmark vocabulary, percentages and "because" in every bundled release; the floor drops from three bullets to one so a lone fix is not padded. `AGENTS.md` and `docs/ui-conventions.md` record the rule.

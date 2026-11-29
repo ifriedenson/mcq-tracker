@@ -284,6 +284,18 @@ test("practice tools: timer, zoom, contrast, line reader and expanded passage re
   assert.ok(byClass(dom, "qt-split")[0].classes.has("qt-passage-expanded"));
 });
 
+test("practice tools: the passage seam stores its ratio without pinning inline columns", async () => {
+  const { dom, view } = await setup({ passage: true });
+  const handle = byClass(dom, "qt-split-handle")[0];
+  assert.ok(handle, "the seam between the passage and the question is drawn");
+  const split = byClass(dom, "qt-split")[0];
+  assert.equal(split.style && split.style.gridTemplateColumns, undefined, "the seam does not write inline columns over the stacked rules");
+  const keydown = handle.handlers.find((item) => item.ev === "keydown");
+  keydown.fn({ key: "ArrowRight", shiftKey: true, preventDefault() {} });
+  assert.equal(view.splitRatio, 0.58, "the arrow key widens the passage");
+  assert.equal(split.style && split.style.gridTemplateColumns, undefined, "resizing still leaves the columns to the stylesheet");
+});
+
 test("practice tools: the question menu lists visited questions and jumps back", async () => {
   const { app, dom, view } = await setup();
   view.runTool("navigator");

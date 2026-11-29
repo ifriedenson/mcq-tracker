@@ -2,7 +2,7 @@
 const { ItemView, Notice, setIcon } = require("obsidian");
 const { errorDetail, fmtClock, fmtDate, str } = require("./util");
 const { fmtPct, packTestSession, sliceQuestionRange, unpackTestSession } = require("./stats");
-const { MODES } = require("./constants");
+const { MODES, errorTypesForQuestion } = require("./constants");
 const { pickQuestion } = require("./filters");
 const { examMatchesCourse } = require("./calendar-model");
 const { loadQuestionData, renderMarkdownInto, renderMatchPicker } = require("./view-helpers");
@@ -1133,7 +1133,9 @@ class TestView extends ItemView {
       d.createDiv({ cls: "qt-label", text: "Why did you miss it?" });
       const chips = d.createDiv({ cls: "qt-chips" });
       const cb = [];
-      for (const t of p.settings.errorTypes) {
+      const missTypes = errorTypesForQuestion(it.fm, p.settings.errorTypes);
+      if (it.errorType && !missTypes.includes(it.errorType)) missTypes.push(it.errorType);
+      for (const t of missTypes) {
         const c = chips.createEl("button", { text: t, cls: "qt-chip" });
         if (it.errorType === t) c.addClass("is-selected");
         c.addEventListener("click", async () => {

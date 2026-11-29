@@ -308,6 +308,48 @@ const STAT_FIELDS = [
   ["folder", "Folder"],
 ];
 
+// Miss reasons: the first five fit any subject; the rest only fit work with
+// numbers and formulas. A history miss used to offer "unit error" and
+// "wrong formula" because the view showed the whole settings list verbatim.
+const BASE_ERROR_TYPES = ["careless", "content gap", "misread", "ran out of time", "guessed"];
+// Generic domain roots, not course names: they match "AP Calculus AB" and
+// "ap-chemistry" alike, while "AP World History" matches nothing.
+const QUANT_SUBJECT_HINT = /math|calcul|algebr|geometr|trigonometr|statist|physic|chem|econ|engineer|biolog|account/i;
+
+function strOf(value) {
+  return value === undefined || value === null ? "" : String(value);
+}
+
+/** True when the question's subject metadata looks quantitative. */
+function isQuantSubject(fm) {
+  const hay = [fm && fm.subject, fm && fm.course, fm && fm.test, fm && fm.skill, fm && fm.domain]
+    .map(strOf)
+    .join(" ");
+  if (!hay.trim()) return true;
+  return QUANT_SUBJECT_HINT.test(hay);
+}
+
+function sameStringList(a, b) {
+  return (
+    Array.isArray(a) &&
+    Array.isArray(b) &&
+    a.length === b.length &&
+    a.every((item, i) => item === b[i])
+  );
+}
+
+/**
+ * Miss reasons for one question. A customized settings list is returned
+ * untouched; the default list is narrowed to the five universal reasons
+ * unless the question's subject looks quantitative.
+ */
+function errorTypesForQuestion(fm, configured) {
+  if (Array.isArray(configured) && configured.length && !sameStringList(configured, DEFAULT_SETTINGS.errorTypes))
+    return configured;
+  if (isQuantSubject(fm)) return DEFAULT_SETTINGS.errorTypes;
+  return [...BASE_ERROR_TYPES];
+}
+
 module.exports = {
   VIEW_TYPE,
   VIEW_TYPE_TODAY,
@@ -338,4 +380,8 @@ module.exports = {
   TRACKING_DEFAULTS,
   FOLDER_AUTO_MAX,
   STAT_FIELDS,
+  BASE_ERROR_TYPES,
+  QUANT_SUBJECT_HINT,
+  isQuantSubject,
+  errorTypesForQuestion,
 };

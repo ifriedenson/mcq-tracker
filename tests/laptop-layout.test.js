@@ -23,8 +23,6 @@ function blockAt(marker) {
 test("laptop layout: the 701-1100 px container query covers the cramped views", () => {
   const laptop = blockAt("@container (min-width: 701px) and (max-width: 1100px)");
   for (const selector of [
-    ".qt-split",
-    ".qt-pane",
     ".qt-ins-row",
     ".qt-ref-tabs",
     ".qt-ref-canvas",
@@ -32,7 +30,31 @@ test("laptop layout: the 701-1100 px container query covers the cramped views", 
   ]) {
     assert.ok(laptop.includes(selector), `${selector} is not in the laptop container query`);
   }
-  assert.match(laptop, /grid-template-rows: minmax\(0, 42%\)/, "the exam panes stack at laptop widths");
+  assert.doesNotMatch(
+    laptop,
+    /\.qt-split \{[^}]*grid-template-rows/,
+    "the exam panes keep two full-height columns at laptop widths: a 42% passage row cut a long source off mid-line",
+  );
+});
+
+test("laptop layout: a long passage keeps its pane full height and the exam chrome wraps", () => {
+  const stack = blockAt("@container (max-width: 700px)");
+  assert.match(stack, /\.qt-split \{[^}]*grid-template-rows: minmax\(0, 38%\)/, "only the narrowest panes stack the passage above the question");
+  assert.match(stack, /\.qt-split-handle \{\s*display: none/, "the drag handle is hidden where the panes stack");
+  const chrome = blockAt("@container (max-width: 1100px)");
+  assert.match(chrome, /\.qt-exam-bar \{[^}]*flex-wrap: wrap/, "the exam header wraps by pane width");
+  assert.match(chrome, /\.qt-exam-foot \{[^}]*flex-wrap: wrap/, "the answer bar wraps by pane width");
+  assert.match(chrome, /\.qt-exam-foot \.qt-foot-right \{[^}]*margin-left: auto/, "the answer actions stay right-aligned once they wrap");
+});
+
+test("laptop layout: the passage seam is a custom property the stacked rules can drop", () => {
+  assert.match(
+    css,
+    /\.qt-split \{[^}]*grid-template-columns: minmax\(0, var\(--qt-split, 50%\)\)/,
+    "a dragged seam feeds the columns through --qt-split",
+  );
+  const stack = blockAt("@container (max-width: 700px)");
+  assert.match(stack, /\.qt-split \{[^}]*grid-template-columns: minmax\(0, 1fr\)/, "the stacked split sets its own columns");
 });
 
 test("laptop layout: dashboard stats use deliberate laptop columns", () => {

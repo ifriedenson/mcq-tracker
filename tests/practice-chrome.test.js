@@ -147,11 +147,32 @@ test("practice chrome: the footer carries the question pill and Back", async () 
   const { dom, view } = await setup();
   const pill = byClass(dom, "qt-question-pill")[0];
   assert.ok(pill, "the question pill renders");
-  assert.equal(labelOf(pill), "Question 1 of 1", "the pill names the position");
+  assert.equal(labelOf(pill), "Question 1", "the pill names the position without a total an open session does not have");
   const back = byClass(dom, "qt-foot-back")[0];
   assert.ok(back, "Back renders");
   assert.equal(back.disabled, true, "Back is disabled at the first question");
   assert.equal(view.backPath(), "", "there is nothing behind the first question");
+});
+
+test("practice chrome: a planned session names its total and ends on a summary", async () => {
+  const { dom, view } = await setup();
+  const path = view.current.file.path;
+  view.plan = {
+    paths: [path, "Questions/second.md"],
+    index: 0,
+    results: [{ path, correct: false, chosen: "A", key: "C" }],
+  };
+  view.render();
+  // The fake DOM keeps elements from earlier renders, so read the newest pill.
+  assert.equal(labelOf(byClass(dom, "qt-question-pill").pop()), "Question 1 of 2", "the pill counts against the planned total");
+  view.state = "summary";
+  view.render();
+  assert.ok(byClass(dom, "qt-summary").length >= 1, "the last question leads to a session summary");
+  assert.ok(
+    dom.texts().includes("1 attempted · 0 correct · 1 incorrect · 0% accuracy"),
+    "the summary reports attempts and correctness"
+  );
+  assert.ok(dom.texts().includes("Practice missed"), "the summary offers a retry of the missed questions");
 });
 
 test("practice chrome: the footer keeps one More actions menu, not seven status buttons", async () => {
@@ -203,7 +224,7 @@ test("practice chrome: the More menu lists the tools the bar does not carry", as
   const menu = byClass(dom, "qt-more-menu")[0];
   assert.ok(menu, "the menu renders when More is open");
   const labels = byClass(dom, "qt-more-item").map(labelOf);
-  for (const label of ["Question menu", "Help", "Shortcuts", "Assistive technology", "Line reader", "Unscheduled break", "Exit the exam"]) {
+  for (const label of ["Question menu", "Help", "Shortcuts", "Assistive technology", "Line reader", "Unscheduled break", "End session"]) {
     assert.ok(labels.includes(label), `${label} is in the menu`);
   }
 });
