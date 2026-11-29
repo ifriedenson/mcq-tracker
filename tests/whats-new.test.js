@@ -15,25 +15,31 @@ async function setup() {
   return { app, plugin };
 }
 
-test("what's new: every release is a short list of what changed", () => {
+test("what's new: every release lists only new features and fixes", () => {
   const manifest = require("../manifest.json");
   const release = whatsNew.releaseFor(manifest.version);
   assert.ok(release, "the manifest version has bundled notes");
   assert.equal(whatsNew.latestRelease().version, release.version);
+  // Process words never belong in the update window: a user wants to know what
+  // was added or fixed, not how it was tested, checked, measured or proven.
+  const PROCESS_WORDS = /\b(tests?|tested|testing|checks?|checked|checking|verif(y|ies|ied|ication)|measures?|measured|measurement|evidence|proof|proves?|proven|suite|coverage|lint|screenshots?|benchmarks?)\b/i;
   for (const entry of whatsNew.RELEASES) {
     assert.match(entry.version, /^\d+\.\d+\.\d+$/);
     assert.ok(entry.date.length > 5, "the release has a date");
     assert.ok(entry.title.length > 3, "the release has a title");
     assert.ok(Array.isArray(entry.bullets), entry.version + " lists bullets");
-    assert.ok(entry.bullets.length >= 3 && entry.bullets.length <= 5,
+    assert.ok(entry.bullets.length >= 1 && entry.bullets.length <= 5,
       entry.version + " keeps the update window short (" + entry.bullets.length + " bullets)");
     for (const line of entry.bullets) {
       assert.equal(typeof line, "string", entry.version + " bullet is text");
       // One line a person can scan in the popup, not a paragraph of evidence.
       assert.ok(line.length >= 20 && line.length <= 120,
         entry.version + " bullet stays one short line: " + line);
-      assert.ok(!/\b\d+(\.\d+)?%|\bmeasured\b|\bbecause\b/i.test(line),
-        entry.version + " bullet states what changed, not why or how it was proven: " + line);
+      assert.ok(!/%/.test(line), entry.version + " bullet carries no percentage: " + line);
+      assert.ok(!PROCESS_WORDS.test(line),
+        entry.version + " bullet names a feature or a fix, never process: " + line);
+      assert.ok(!/\bbecause\b/i.test(line),
+        entry.version + " bullet states what changed, not why: " + line);
     }
     // The old evidence surface is gone: no summary paragraph, no per-item bodies.
     assert.equal(entry.summary, undefined, entry.version + " has no paragraph summary");

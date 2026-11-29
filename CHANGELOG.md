@@ -1,3 +1,9 @@
+## 1.307.38 - 2026-11-29
+
+- **Update notes now list only new features and fixes.** The 1.307.37 popup carried "checked on each test run" — process, not a change — and older entries ended with "nothing else changed" fillers. `src/whats-new.js` rewrites every entry to one to five bullets naming a feature or a fix, and `tests/whats-new.test.js` rejects test/check/verify/measure/evidence/proof/suite/coverage/lint/screenshot/benchmark vocabulary, percentages and "because" in every bundled release; the floor drops from three bullets to one so a lone fix is not padded. `AGENTS.md` and `docs/ui-conventions.md` record the rule.
+
+Tests: **3,219 pass, 0 fail**; `npm run check` clean; `main.js` rebuilt at 4,376,078 bytes from 391 modules.
+
 ## 1.307.37 - 2026-11-29
 
 - **The update window now shows short bullet points.** What's New lists three to five plain sentences about what changed instead of four numbered cards with a paragraph each. No measurements, no evidence, no reasons; the release note keeps those. `src/whats-new.js` carries `bullets`, `src/whats-new-modal.js` renders one list, and `tests/whats-new.test.js` enforces the shape for every bundled release.

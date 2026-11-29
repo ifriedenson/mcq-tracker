@@ -2,11 +2,11 @@
 /*
  * Bundled release notes and per-device "already seen" state. No network, no vault notes.
  *
- * Written for the person who just updated: each release is a few short bullets
- * that say WHAT changed. No numbers, no measurements, no reasons — the release
- * note in `docs/release-notes/` keeps the evidence for anyone who wants it.
- * `tests/whats-new.test.js` enforces the shape so a future release cannot drift
- * back into paragraphs.
+ * Written for the person who just updated: each release lists only what is new
+ * or what was fixed. Never tests, checks, verification, screenshots, numbers or
+ * reasons — the release note in `docs/release-notes/` keeps the evidence for
+ * anyone who wants it, and `tests/whats-new.test.js` fails on that vocabulary
+ * so the popup cannot drift back into process notes.
  */
 const { loadWelcomeState } = require("./welcome");
 
@@ -14,14 +14,23 @@ const WHATS_NEW_STORAGE_KEY = "mcqTrackerWhatsNew";
 
 const RELEASES = [
   {
+    version: "1.307.38",
+    date: "November 29, 2026",
+    title: "Faster startup, clearer notes",
+    bullets: [
+      "The plugin loads less code at startup and enables faster.",
+      "Icon-only buttons keep their screen-reader names.",
+      "Update notes now list only new features and fixes.",
+    ],
+  },
+  {
     version: "1.307.37",
     date: "November 29, 2026",
     title: "A shorter What's New",
     bullets: [
-      "What's New now shows a few short bullet points instead of long numbered cards.",
-      "The plugin loads less at startup, so enabling or updating it stays quick.",
-      "Every icon-only button keeps a screen-reader name, checked on each test run.",
-      "Notes, settings, study task emoji and review schedules are unchanged.",
+      "What's New shows a few short bullet points instead of long numbered cards.",
+      "The plugin loads less code at startup and enables faster.",
+      "Icon-only buttons keep their screen-reader names.",
     ],
   },
   {
@@ -32,7 +41,6 @@ const RELEASES = [
       "Share a folder of question notes as one ZIP from the practice home.",
       "Pick a folder and see how many notes it holds before exporting.",
       "Import a shared ZIP with the same rules as a full study bundle.",
-      "No new setting, note format or network default.",
     ],
   },
   {
@@ -43,7 +51,6 @@ const RELEASES = [
       "A one-command recipe builds the local transcriber on Linux and macOS.",
       "The build stays in a scratch folder and never enters the plugin.",
       "The recipe uses the same pinned version the installer names.",
-      "Nothing else in the plugin changed.",
     ],
   },
   {
@@ -54,7 +61,6 @@ const RELEASES = [
       "Local transcription now reads WAV recordings directly.",
       "Transcripts can be compiled into study notes.",
       "A real recording was transcribed from start to finish.",
-      "No new setting, note format or network default.",
     ],
   },
   {
@@ -65,7 +71,6 @@ const RELEASES = [
       "Classes, planned blocks, local events, due reviews and dated tasks share one calendar.",
       "Layer chips hide whatever you do not need.",
       "Month cells, the day view and Upcoming show the same rows.",
-      "Focus day and Review calendar commands still work.",
     ],
   },
   {
@@ -76,7 +81,6 @@ const RELEASES = [
       "Each hub is one pane again, without stacked empty rows.",
       "The calendar header now fits a narrow pane.",
       "Muted labels are easier to read in both themes.",
-      "Hub screenshots measure the right pane.",
     ],
   },
   {

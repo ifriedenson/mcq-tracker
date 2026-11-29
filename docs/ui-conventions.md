@@ -61,9 +61,10 @@ machine-checkable, the manual pass is in
 ## Copy
 
 - The update window (`src/whats-new.js`) is written for the person who just
-  updated: three to five short bullets that say what changed. No measurements,
-  no evidence, no reasons — those stay in `docs/release-notes/`.
-  `tests/whats-new.test.js` enforces the shape.
+  updated: one to five short bullets naming a new feature or a fix. Never
+  tests, checks, verification, screenshots, measurements, numbers, evidence or
+  reasons — those stay in `docs/release-notes/`.
+  `tests/whats-new.test.js` rejects that vocabulary in every entry.
 - Empty states say what to do next, in one sentence, without an emoji.
 - An action's name matches its command-palette name, so a screenshot and the
   palette read the same.
