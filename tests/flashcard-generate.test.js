@@ -7,6 +7,18 @@ const { makeApp, makeDom } = require("./helpers/fake");
 const { T, Plugin: QT } = load();
 const extract = T.cardsExtract;
 
+/*
+ * Retention is bucketed into the eight weeks ending today, so a fixed October
+ * date falls out of the window on the UTC+14 CI leg, where today is already
+ * tomorrow (Nov 30 pushed Oct 8 out and the review count changed). Derive the
+ * history from the local day, the same fix the task-recurrence tests took.
+ */
+function daysAgo(n) {
+  const d = new Date();
+  d.setDate(d.getDate() - n);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
 const NOTE = [
   "---",
   "flashcards: true",
@@ -138,14 +150,18 @@ test("cards view: repeat-review retention is scoped and has an empty state", asy
         card_id: "reviewed",
         item_type: "card",
         deck: "Biology",
-        history: ["2026-10-01|incorrect|10|A|1|", "2026-10-08|correct|10|A|1|", "2026-10-15|incorrect|10|A|1|"],
+        history: [
+          `${daysAgo(35)}|incorrect|10|A|1|`,
+          `${daysAgo(28)}|correct|10|A|1|`,
+          `${daysAgo(21)}|incorrect|10|A|1|`,
+        ],
       },
       text: "## Front\nReviewed card\n\n## Back\nAnswer.",
     },
     {
       path: "Cards/Biology/fresh.md",
       noFm: true,
-      fm: { card_id: "fresh", item_type: "card", deck: "Biology", history: ["2026-10-09|incorrect|10|A|1|"] },
+      fm: { card_id: "fresh", item_type: "card", deck: "Biology", history: [`${daysAgo(27)}|incorrect|10|A|1|`] },
       text: "## Front\nFresh card\n\n## Back\nAnswer.",
     },
   ];
