@@ -79,8 +79,8 @@ test("the task row keeps its actions in one aligned column with a real hit targe
   const source = fs.readFileSync(path.join(__dirname, "..", "src", "task-list-view.js"), "utf8");
   assert.match(source, /const actions = row\.createDiv\(\{ cls: "qt-task-list-actions" \}\)/);
   assert.match(source, /const checkWrap = row\.createEl\("label", \{ cls: "qt-task-check-wrap" \}\)/);
-  assert.equal((source.match(/actions\.createEl\("button"/g) || []).length, 2, "star and repeat sit in the actions column");
-  assert.match(source, /actions\s*\.\s*createEl\("button", \{ text: "×"/);
+  assert.equal((source.match(/actions\.createEl\("button"/g) || []).length, 3, "star, repeat and delete sit in the actions column");
+  assert.match(source, /taskIcon\(remove, "x", "qt-task-ic"\)/);
   assert.match(css, /\.qt-task-list-actions \{[\s\S]*display: flex/);
   assert.match(css, /\.qt-task-list-actions button \{[\s\S]*min-height: 32px[\s\S]*min-width: 32px/);
   assert.match(css, /\.qt-task-check-wrap \{[\s\S]*height: 32px[\s\S]*width: 32px/);
@@ -167,4 +167,60 @@ test("the chat library drawer stays readable and reachable", () => {
 test("the What's New dialog scrolls instead of clipping its last card", () => {
   assert.match(css, /\.qt-whats-new-modal \{[^}]*max-height: 86vh/);
   assert.match(css, /\.qt-whats-new-modal \.modal-content \{[^}]*overflow-y: auto/);
+});
+
+test("feel-better polish rules stay in the token layer", () => {
+  // Balanced headings and orphan-free body text are wrapping-only changes.
+  assert.match(css, /text-wrap: balance/);
+  assert.match(css, /text-wrap: pretty/);
+  // Crisp macOS text at the plugin root.
+  assert.match(css, /-webkit-font-smoothing: antialiased/);
+  // Tactile press feedback: exactly 0.96, motion-safe, exact properties only.
+  assert.match(css, /button\.qt-task-list-star[\s\S]*:active[\s\S]*transform: scale\(0\.96\)/);
+  assert.match(css, /prefers-reduced-motion: no-preference[\s\S]*transform: scale\(0\.96\)/);
+  assert.doesNotMatch(css, /:active[^}]*scale\(0\.9[^6]/);
+  // Dynamic counters use tabular numerals so values do not shift layout.
+  assert.match(css, /\.qt-study-progress \{[^}]*font-variant-numeric: tabular-nums/);
+});
+
+test("motion stays token-driven and cross-links stay honest", () => {
+  // No hardcoded animation loops: the import shimmer rides the same duration
+  // and iteration tokens the reduced-motion collapse zeroes out.
+  assert.doesNotMatch(css, /animation:[^;]*1\.2s[^;]*infinite/);
+  assert.match(css, /qt-import-shimmer var\(--qt-duration-pulse\)/);
+  assert.doesNotMatch(css, /transition: width 0\.4s/);
+  // Calendar jump rows are real buttons with a link affordance, and the
+  // empty-schedule glyph is a Lucide icon, not an emoji.
+  assert.match(css, /button\.uni-merged-row\.is-link[\s\S]*cursor: pointer/);
+  assert.match(css, /\.uni-empty-schedule-icon svg/);
+});
+
+test("icon chrome and due rows keep the list look", () => {
+  // Browser glyph buttons are icon-only with centered icons; due rows are
+  // buttons that keep the list-row look instead of the control look.
+  assert.match(css, /\.qt-web-browser-button\.is-icon[\s\S]*display: inline-flex/);
+  assert.match(css, /button\.qt-due-row[\s\S]*background: none/);
+  assert.match(css, /button\.qt-due-row:hover[\s\S]*background: var\(--background-modifier-hover\)/);
+});
+
+test("colour literals stay limited to the mix endpoints", () => {
+  // A new feature that writes #3b82f6 into styles.css quietly opts out of the
+  // token layer and of every theme the user runs. The only raw literals allowed
+  // are the two absolute endpoints a color-mix() needs, and each must be used.
+  const ALLOWED = {
+    "#000": "dark endpoint for a color-mix() on an accent fill",
+    "#fff": "light endpoint for --qt-on-accent and the dark link mix",
+  };
+  const found = new Set((css.match(/#[0-9a-fA-F]{3,8}\b/g) || []).map((hex) => hex.toLowerCase()));
+  const unexpected = [...found].filter((hex) => !Object.prototype.hasOwnProperty.call(ALLOWED, hex));
+  assert.deepEqual(unexpected, [], `raw colours outside the token layer: ${unexpected.join(", ")}`);
+  for (const hex of Object.keys(ALLOWED)) {
+    assert.ok(found.has(hex), `${hex} is listed as allowed but no longer used`);
+  }
+});
+
+test("the shared icon span replaces text glyphs", () => {
+  // One unscoped sizing rule for every Lucide ×/+/− replacement span.
+  assert.match(css, /\.qt-ic \{[\s\S]*display: inline-flex/);
+  assert.match(css, /\.qt-ic svg \{[\s\S]*height: 14px/);
 });

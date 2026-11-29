@@ -1083,6 +1083,40 @@ test("view: the week timetable draws its grid without an .ics source, and only a
   );
 });
 
+test("view: merged task and review rows jump to the task list and due queue", async () => {
+  const today = new Date();
+  const key = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+  const app = makeApp([
+    { path: "schedule.ics", text: TODAY_EVENT(), noFm: true },
+    { path: "Questions/due.md", fm: { attempts: 3, next_review: "2020-01-01", answer: "B" } },
+  ]);
+  const plugin = new QT(app);
+  await plugin.onload();
+  await plugin.addCalendarFileSource("schedule.ics");
+  await plugin.addStudyTask({ title: "Water plants", due: key });
+  plugin.reviewCalendarSnapshot = () => ({ days: [{ date: key, notes: ["Questions/due.md"], cards: [], total: 2, minutes: 10 }] });
+  plugin.settings.calendar.enabled = true;
+  const calls = [];
+  plugin.activateTaskList = async () => calls.push("tasks");
+  plugin.openDueQueue = () => calls.push("queue");
+  const dom = makeDom();
+  const view = new T.CalendarView({ app }, plugin);
+  view.app = app;
+  view.contentEl = dom.root;
+  view.render();
+  const labelOf = (o) => (o.meta.attrs || o.meta.attr || {})["aria-label"] || "";
+  const taskJump = dom.all.find((o) => o.meta.tag === "button" && /open the task list$/.test(labelOf(o)));
+  assert.ok(taskJump, "a dated task row links to the task list");
+  for (const handler of taskJump.handlers.filter((h) => h.ev === "click")) await handler.fn({});
+  assert.deepEqual(calls, ["tasks"]);
+  const reviewJump = dom.all.find((o) => o.meta.tag === "button" && /open the due queue$/.test(labelOf(o)));
+  assert.ok(reviewJump, "a review-due row links to the due queue");
+  for (const handler of reviewJump.handlers.filter((h) => h.ev === "click")) await handler.fn({});
+  assert.deepEqual(calls, ["tasks", "queue"]);
+  const eventRow = dom.all.find((o) => o.meta.tag === "button" && /Linear Algebra/.test(labelOf(o)));
+  assert.equal(eventRow, undefined, "class rows stay static: no dead link affordance");
+});
+
 test("the calendar registers the week timetable command on the one merged view", async () => {
   const { plugin } = await pluginWith(TODAY_EVENT());
   const command = plugin.commands.find((entry) => entry.id === "open-calendar-week");

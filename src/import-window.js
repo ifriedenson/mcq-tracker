@@ -1,7 +1,6 @@
 "use strict";
 const { ItemView } = require("obsidian");
 const { VIEW_TYPE_IMPORT_WINDOW } = require("./constants");
-const { PdfImportModal } = require("./import-modal");
 
 /**
  * A full popout window for one import session.
@@ -55,6 +54,8 @@ class ImportWindowView extends ItemView {
     const opts = this.plugin.pendingImportOptions || {};
     this.plugin.pendingImportOptions = null;
     const panelEl = this.createPanel();
+    // Lazy: the popout is created only when the import window is opened.
+    const { PdfImportModal } = require("./import-modal");
     const modal = new PdfImportModal(this.app, this.plugin, opts);
     modal.windowMode = true;
     modal.contentEl = panelEl;

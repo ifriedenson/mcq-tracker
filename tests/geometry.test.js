@@ -174,3 +174,25 @@ test("reference view: transformation controls create a translated point", async 
   assert.equal(result.object.type, "transform");
   assert.deepEqual(T.geometry.pointOf(view.geometryModel, result.object.id), { x: 3, y: 2 });
 });
+
+test("reference view: geometry remove buttons use icons, not glyph text", async () => {
+  const app = makeApp([]);
+  const plugin = new QT(app);
+  await plugin.onload();
+  plugin.settings.reference.enabled = true;
+  const view = new T.ReferenceView({ app }, plugin);
+  view.app = app;
+  const dom = makeDom();
+  view.contentEl = dom.root;
+  view.tab = "geometry";
+  view.render();
+  const first = view.addGeometryPoint(0, 0);
+  assert.equal(first.ok, true);
+  view.render();
+  const remove = dom.all.find(
+    (el) => el.meta && el.meta.tag === "button" && String((el.meta.attr || el.meta.attrs || {})["aria-label"] || "").startsWith("Remove point")
+  );
+  assert.ok(remove, "each geometry object carries a labelled remove button");
+  assert.equal(remove.meta.text, "", "the remove button carries no glyph text");
+  assert.ok(remove.children.some((kid) => kid.meta.icon === "x"), "the remove button draws the x icon");
+});

@@ -1,5 +1,5 @@
 "use strict";
-const { Component, MarkdownRenderer } = require("obsidian");
+const { Component, MarkdownRenderer, setIcon } = require("obsidian");
 const { findAnswerKey, inferMode, parseSections } = require("./notes");
 const { normalizeAnswerKey } = require("./answer-types");
 const { str } = require("./util");
@@ -147,6 +147,41 @@ function renderMatchPicker(options) {
   return { list, selects };
 }
 
+/* ------------------------------------------------ task chrome icons */
+
+/*
+ * Lucide icons for task chrome instead of ★/☆/🔁 text glyphs (Kole Jain:
+ * swap glyph icons for a real icon set). The mirror-note Tasks syntax
+ * (📅 ⏰ 🔁 ⏫) is file content for Tasks compatibility and stays untouched.
+ */
+function taskIcon(parent, name, cls) {
+  const span = parent.createSpan({ cls: cls || "qt-task-ic" });
+  setIcon(span, name);
+  return span;
+}
+
+/* Star toggle button: outline star at rest, filled star when active. */
+function paintStarButton(button, active) {
+  button.empty();
+  taskIcon(button, "star", "qt-task-ic");
+  button.toggleClass("is-active", !!active);
+}
+
+/* Pill with a leading icon and a text label. */
+function iconPill(parent, cls, icon, label) {
+  const pill = parent.createSpan({ cls });
+  taskIcon(pill, icon, "qt-task-ic");
+  pill.createSpan({ text: label });
+  return pill;
+}
+
+/* Repaint a shared icon span (toggles, collapsible rows). */
+function paintIcon(span, name) {
+  span.empty();
+  setIcon(span, name);
+  return span;
+}
+
 module.exports = {
   DEFAULT_EXAM_READY_PASSES,
   isExamReady,
@@ -155,4 +190,8 @@ module.exports = {
   loadQuestionData,
   makeKeyboardClickable,
   renderMatchPicker,
+  taskIcon,
+  paintStarButton,
+  iconPill,
+  paintIcon,
 };

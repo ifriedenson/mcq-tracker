@@ -6,7 +6,7 @@
  * the form, keeps the state, and paints the returned raster plus projected
  * points. It never uses WebGL, a mesh library or a network request.
  */
-const { Notice } = require("obsidian");
+const { Notice, setIcon } = require("obsidian");
 const graph3d = require("./graph-3d");
 const graph3dExport = require("./graph-3d-export");
 const audioTrace = require("./audio-trace");
@@ -296,8 +296,9 @@ function renderThreeD(root) {
     const entry = this.threeDCurves[index];
     const row = curveForm.createDiv({ cls: "qt-row qt-ref-geometry-object" });
     row.createSpan({ cls: "qt-ref-geometry-object-text", text: `${entry.text} · t ${entry.tMin} to ${entry.tMax} · ${entry.color}` });
-    row.createEl("button", { text: "×", cls: "qt-ref-graph-remove", attr: { type: "button", "aria-label": `Remove 3D curve ${index + 1}` } })
-      .addEventListener("click", () => this.removeThreeDCurve(index));
+    const removeCurve = row.createEl("button", { text: "", cls: "qt-ref-graph-remove", attr: { type: "button", "aria-label": `Remove 3D curve ${index + 1}` } });
+    setIcon(removeCurve.createSpan({ cls: "qt-ic" }), "x");
+    removeCurve.addEventListener("click", () => this.removeThreeDCurve(index));
   }
 
   const outputForm = root.createDiv({ cls: "qt-ref-geometry-form" });

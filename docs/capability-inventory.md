@@ -623,7 +623,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `canvas-present` | Canvas: present the active board | `presentActiveCanvas` | `tests/canvas-presentations.test.js` |
 | `canvas-query-report` | Canvas: report the active board's query groups | `reportCanvasQueryGroups` | `tests/canvas-query-groups.test.js` |
 | `canvas-query-apply` | Canvas: fit the active board's query groups around their matches | `applyCanvasQueryGroups` | `tests/canvas-query-groups.test.js` |
-| `open-task-list` | Open the task list | `activateTaskList` | `tests/plugin.test.js`, `tests/task-list.test.js` |
+| `open-task-list` | Open the task list | `activateTaskList` | `tests/calendar.test.js`, `tests/plugin.test.js`, `tests/task-list.test.js` |
 | `mirror-study-tasks` | Tasks: mirror study tasks to a note | `mirrorStudyTasksCommand` | `tests/study-tasks-plus.test.js` |
 | `apply-mirror-edits` | Tasks: apply the mirror note's reschedules and cancellations | `applyMirrorNoteEditsCommand` | `tests/task-mirror-edits.test.js` |
 | `open-focus-day` | Open Focus day | `activateFocusDay` | `tests/focus-day.test.js`, `tests/hub-views.test.js` |
@@ -694,7 +694,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `sync-cards-anki` | Flashcards: sync with Anki (AnkiConnect) | `openAnkiConnectPush` | `tests/command-effects.test.js` |
 | `test-couchdb` | Flashcards: test CouchDB connection | `testCouchDbConnection` | `tests/secret-keys.test.js` |
 | `sync-cards-couchdb` | Flashcards: sync review state with CouchDB | `syncCardsCouchDb` | `tests/couchdb-sync.test.js` |
-| `open-due-queue` | Open today's due queue | `openDueQueue` | `tests/command-effects.test.js` |
+| `open-due-queue` | Open today's due queue | `openDueQueue` | `tests/calendar.test.js`, `tests/command-effects.test.js` |
 | `review-notes` | Review notes (whole-note queue) | `openNoteReview` | `tests/note-review.test.js`, `tests/quiz-block.test.js`, `tests/review-sidebar.test.js` |
 | `spaced-everything-review` | Spaced Everything: review due notes | `moduleOff` | `tests/frq-review.test.js`, `tests/spaced-everything.test.js`, `tests/views.test.js` |
 | `spaced-everything-log` | Spaced Everything: log review outcome for this note | `moduleOff` | `tests/frq-review.test.js`, `tests/spaced-everything.test.js`, `tests/views.test.js` |

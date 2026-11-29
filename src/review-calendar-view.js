@@ -267,6 +267,5 @@ class ReviewCalendarView extends ItemView {
 }
 
 module.exports = {
-  REVIEW_CALENDAR_MONTHS: MONTHS,
   ReviewCalendarView,
 };

@@ -230,6 +230,27 @@ function runSuite() {
   return { tests: Number(pass[1]), fail: Number(fail[1]) };
 }
 
+/** True when the checkout has uncommitted work, which is the normal reason a stamp is stale. */
+function workingTreeDirty() {
+  try {
+    const result = spawnSync("git", ["status", "--porcelain"], { cwd: root, encoding: "utf8" });
+    return !!(result.stdout && result.stdout.trim());
+  } catch (error) {
+    return false;
+  }
+}
+
+/**
+ * What to do about a stale block. A stamp that is red every working day is a
+ * stamp people learn to ignore, so the message separates the ordinary case
+ * (uncommitted work) from a checkout that really has drifted.
+ */
+function stampAdvice(dirty) {
+  return dirty
+    ? "The working tree has uncommitted changes, so this is expected until the release is cut: run `npm run plan:status` with the version bump and commit plan.md."
+    : "Run `npm run plan:status` after the version bump and commit plan.md with it.";
+}
+
 function optionValue(argv, name) {
   const index = argv.indexOf(name);
   return index === -1 ? null : argv[index + 1] ?? "";
@@ -308,7 +329,7 @@ function main() {
   if (!result.ok) {
     console.error("plan.md status is out of date:");
     for (const problem of result.problems) console.error(`  - ${problem}`);
-    console.error("Run `npm run plan:status` after the version bump and commit plan.md with it.");
+    console.error(stampAdvice(workingTreeDirty()));
     return 1;
   }
   console.log(
@@ -326,6 +347,8 @@ module.exports = {
   formatNumber,
   readPlan,
   renderStatus,
+  stampAdvice,
+  workingTreeDirty,
 };
 
 if (require.main === module) process.exit(main());

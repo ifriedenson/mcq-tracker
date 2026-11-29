@@ -283,3 +283,18 @@ test("practice chrome: an answered question fills its review number", async () =
   view.goToReview();
   assert.equal(byClass(dom, "qt-review-num")[0].classes.has("is-answered"), true, "an answered question fills in");
 });
+
+test("practice chrome: the zoom panel uses icons, not glyph text", async () => {
+  const { dom, view } = await setup();
+  view.zoom = 100;
+  const panel = dom.root.createDiv({ cls: "qt-tool-panel" });
+  view.renderZoomPanel(panel);
+  const labelled = (name) =>
+    dom.all.find((el) => el.meta && el.meta.tag === "button" && (el.meta.attr || el.meta.attrs || {})["aria-label"] === name);
+  for (const [name, icon] of [["Zoom out", "minus"], ["Zoom in", "plus"]]) {
+    const control = labelled(name);
+    assert.ok(control, `a labelled button exists for ${name}`);
+    assert.equal(control.meta.text, "", `${name} carries no glyph text`);
+    assert.ok(control.children.some((kid) => kid.meta.icon === icon), `${name} draws the ${icon} icon`);
+  }
+});

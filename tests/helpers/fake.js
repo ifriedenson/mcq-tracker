@@ -144,7 +144,11 @@ function makeDom() {
       else own.classes.delete(name);
     };
     const child = (tag, opts) => {
-      const element = make(Object.assign({ tag }, opts || {}), own);
+      // Like the DOM, creation attributes stay visible to getAttribute-style
+      // reads after later setAttribute calls add their own entries.
+      const meta = Object.assign({ tag }, opts || {});
+      if (meta.attr && typeof meta.attr === "object") meta.attrs = Object.assign({}, meta.attr, meta.attrs);
+      const element = make(meta, own);
       own.children.push(element.__own);
       return element;
     };

@@ -25,21 +25,23 @@ const VENDOR = path.join(ROOT, "vendor");
 const ENTRY = "main";
 
 /*
- * Current load: 359 of 375 modules eager, 5,521,482 source bytes. The 1.307.20 PDF-text
- * pass added about 2.6 KB of pure logic to the already-eager src/pdf.js and no module or
- * dependency; the 1.307.21 import fixes add a few hundred bytes to src/importer.js and
- * src/api-client.js. The budget stays at 5,600,000, roughly 1.4% above the measured load:
- * enough for ordinary feature work, still far below the 525 KB pdf-lib or the PDF editor
- * stack.
+ * Current load: 359 of 391 modules eager, 5,372,123 source bytes. The 1.307.37 pass moved
+ * the PDF import modal behind the two calls that open it, taking one module and about
+ * 128 KB out of the startup path, so the module count has headroom again instead of sitting
+ * exactly on the ceiling. The byte budget stays at 5,600,000, roughly 4% above the measured
+ * load: enough for ordinary feature work, still far below the 525 KB pdf-lib or the PDF
+ * editor stack.
  */
 const BUDGET = { modules: 360, bytes: 5_600_000 };
 
 /*
  * The modules that must not be evaluated with the entry point. The PDF editor
  * and its history, modal, ink reader and the vendored engines are loaded only
- * when a PDF is opened or edited.
+ * when a PDF is opened or edited; the import modal is loaded only when an
+ * import is opened.
  */
 const MUST_STAY_LAZY = [
+  "import-modal",
   "pdf-editor",
   "pdf-editor-history",
   "pdf-editor-modal",

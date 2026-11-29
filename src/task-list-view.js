@@ -4,6 +4,7 @@ const { VIEW_TYPE_TASK_LIST } = require("./constants");
 const { localDate } = require("./util");
 const { formatTaskTime, previewTaskEntry } = require("./task-dates");
 const { agendaSections, compareStudyTasks, isHighPriority, normalizeStudyTasks, taskSummary } = require("./study-workspace");
+const { taskIcon, paintStarButton, iconPill } = require("./view-helpers");
 
 /*
  * The sidebar task list: the same local `studyTasks` rows the Study Workspace
@@ -141,7 +142,6 @@ class TaskListView extends ItemView {
     // The add row can make the next task high priority; normal stays the default.
     let addHigh = false;
     const priority = addRow.createEl("button", {
-      text: "☆ High",
       cls: "qt-task-list-add-priority",
       attr: {
         "aria-label": "Make the next task high priority",
@@ -149,10 +149,17 @@ class TaskListView extends ItemView {
         title: "Mark the next task high priority",
       },
     });
+    const paintAddPriority = (active) => {
+      priority.empty();
+      taskIcon(priority, "star", "qt-task-ic");
+      priority.createSpan({ text: " High" });
+      priority.toggleClass("is-active", active);
+      priority.setAttribute("aria-pressed", active ? "true" : "false");
+    };
+    paintAddPriority(false);
     priority.addEventListener("click", () => {
       addHigh = !addHigh;
-      priority.setText(addHigh ? "★ High" : "☆ High");
-      priority.setAttribute("aria-pressed", addHigh ? "true" : "false");
+      paintAddPriority(addHigh);
       if (typeof updatePreview === "function") updatePreview();
     });
     const add = async () => {
@@ -278,9 +285,9 @@ class TaskListView extends ItemView {
     });
     if (overdue) due.addClass("is-overdue");
     else if (dueToday) due.addClass("is-today");
-    if (isHighPriority(task)) meta.createSpan({ cls: "qt-task-pill qt-task-high", text: "★ High" });
+    if (isHighPriority(task)) iconPill(meta, "qt-task-pill qt-task-high", "star", "High");
     const repeatName = task.repeat === "weekday" ? "weekdays" : task.repeat;
-    if (repeatName) meta.createSpan({ cls: "qt-task-pill qt-task-repeat", text: `🔁 ${repeatName}` });
+    if (repeatName) iconPill(meta, "qt-task-pill qt-task-repeat", "repeat", repeatName);
     if (task.source === "exam") meta.createSpan({ cls: "qt-task-pill qt-task-source", text: "exam plan" });
 
     const tags = this.tagsOf(task);
@@ -293,7 +300,9 @@ class TaskListView extends ItemView {
         this.render();
       });
     }
-    const edit = meta.createEl("button", { cls: "qt-task-tag-edit", text: tags.length ? "+" : "+ tag" });
+    const edit = meta.createEl("button", { cls: "qt-task-tag-edit", text: "" });
+    taskIcon(edit, "plus", "qt-task-ic");
+    if (!tags.length) edit.createSpan({ text: " tag" });
     edit.setAttr("aria-label", `Edit tags for ${task.title}`);
     edit.setAttr("title", "Edit tags");
     edit.addEventListener("click", () => {
@@ -328,13 +337,13 @@ class TaskListView extends ItemView {
 
     const actions = row.createDiv({ cls: "qt-task-list-actions" });
     const star = actions.createEl("button", {
-      text: isHighPriority(task) ? "★" : "☆",
       cls: "qt-task-list-star",
       attr: {
         "aria-label": isHighPriority(task) ? `Remove high priority from ${task.title}` : `Mark ${task.title} high priority`,
         title: isHighPriority(task) ? "High priority" : "Mark high priority",
       },
     });
+    paintStarButton(star, isHighPriority(task));
     star.addEventListener("click", async () => {
       const high = isHighPriority(task);
       await this.plugin.updateStudyTaskWithUndo(
@@ -344,24 +353,29 @@ class TaskListView extends ItemView {
         high ? `Normal priority for \u201c${task.title}\u201d.` : `High priority for \u201c${task.title}\u201d.`
       );
     });
-    const repeatLabel = task.repeat === "daily" ? "🔁 daily" : task.repeat === "weekday" ? "🔁 weekdays" : task.repeat === "weekly" ? "🔁 weekly" : "🔁 off";
+    const repeatName2 = task.repeat === "daily" ? "daily" : task.repeat === "weekday" ? "weekdays" : task.repeat === "weekly" ? "weekly" : "off";
     const repeat = actions.createEl("button", {
-      text: repeatLabel,
       cls: "qt-task-list-repeat",
       attr: { "aria-label": `Repeat for ${task.title}: ${task.repeat || "off"}`, title: "Cycle repeat: off, daily, weekdays, weekly" },
     });
+    taskIcon(repeat, "repeat", "qt-task-ic");
+    repeat.createSpan({ text: ` ${repeatName2}` });
     repeat.addEventListener("click", async () => {
       const next = !task.repeat ? "daily" : task.repeat === "daily" ? "weekday" : task.repeat === "weekday" ? "weekly" : "";
       const name = next === "weekday" ? "weekdays" : next || "off";
       await this.plugin.updateStudyTaskWithUndo(task.id, { repeat: next }, () => this.render(), `Repeat for \u201c${task.title}\u201d set to ${name}.`);
     });
-    actions
-      .createEl("button", { text: "×", cls: "qt-task-list-remove", attr: { "aria-label": `Delete ${task.title}`, title: "Delete task" } })
-      .addEventListener("click", async () => {
-        // One click and no dialog; the notice's Undo is the way back, and the
-        // Study Workspace queue goes through the same helper.
-        await this.plugin.deleteStudyTaskWithUndo(task.id, () => this.render());
-      });
+    const remove = actions.createEl("button", {
+      cls: "qt-task-list-remove",
+      text: "",
+      attr: { "aria-label": `Delete ${task.title}`, title: "Delete task" },
+    });
+    taskIcon(remove, "x", "qt-task-ic");
+    remove.addEventListener("click", async () => {
+      // One click and no dialog; the notice's Undo is the way back, and the
+      // Study Workspace queue goes through the same helper.
+      await this.plugin.deleteStudyTaskWithUndo(task.id, () => this.render());
+    });
   }
 
   renderAgenda(root, tasks, today) {

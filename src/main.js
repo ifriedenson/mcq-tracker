@@ -209,7 +209,6 @@ const studySkin = require("./study-skin");
 const { StudyStatusModal } = require("./study-status-modal");
 const { renderSettingsTabs } = require("./settings-ui");
 const { FindQuestionModal, FolderFilterSuggest, QuestionFolderModal } = require("./modals");
-const { PdfImportModal } = require("./import-modal");
 const { ImportCompleteModal } = require("./import-complete-modal");
 const { AiImportHelpModal, importAiState } = require("./ai-import-modal");
 const aiConnection = require("./ai-connection");
@@ -898,9 +897,14 @@ QuestionTrackerPlugin.__test = {
   FolderFilterSuggest,
   QuestionFolderModal,
   FindQuestionModal,
-  PdfImportModal,
+  // Lazy: the import modal is only needed when an import is opened.
+  get PdfImportModal() {
+    return require("./import-modal").PdfImportModal;
+  },
   ImportCompleteModal,
-  moveNoticeToMain: require("./import-modal").moveNoticeToMain,
+  get moveNoticeToMain() {
+    return require("./import-modal").moveNoticeToMain;
+  },
   AiImportHelpModal,
   importAiState,
   aiConnection,

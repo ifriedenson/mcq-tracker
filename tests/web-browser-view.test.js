@@ -121,7 +121,8 @@ test("a bookmark renders in the bar and survives rebuilding the view from saved 
   const { plugin, dom, view } = await mount();
   typeAddress(dom, "example.com");
   click(byLabel(dom, "Bookmark this page"));
-  assert.equal(byLabel(dom, "Bookmark this page").meta.text, "★", "the star fills in");
+  assert.equal(byLabel(dom, "Bookmark this page").meta.text, "", "the button carries no glyph text");
+  assert.ok(byLabel(dom, "Bookmark this page").children.some((kid) => kid.meta.icon === "star"), "the star fills in");
   const chips = byClass(dom, "qt-web-browser-bookmark");
   assert.equal(chips.length, 1);
   assert.equal(chips[0].meta.text, "example.com");
@@ -183,4 +184,35 @@ test("the command opens the view in a leaf, navigates it and reuses the same vie
   const again = await plugin.openWebBrowser("second.example");
   assert.equal(again, opened, "an open browser is reused");
   assert.equal(again.state.tabs[0].url, "https://second.example/");
+});
+
+test("navigation, zoom and tab chrome uses Lucide icons, not glyph text", async () => {
+  const { dom } = await mount();
+  const expectations = {
+    Back: "arrow-left",
+    Forward: "arrow-right",
+    "Reload this page": "rotate-cw",
+    Home: "home",
+    "New tab": "plus",
+    "Private tab": "eye-off",
+    "Zoom out": "minus",
+    "Zoom in": "plus",
+    "Open in browser": "external-link",
+  };
+  for (const [label, icon] of Object.entries(expectations)) {
+    const el = byLabel(dom, label);
+    assert.ok(el, `${label} is drawn`);
+    assert.equal(el.meta.text, "", `${label} carries no glyph text`);
+    assert.ok(
+      el.children.some((kid) => kid.meta.icon === icon),
+      `${label} draws the ${icon} icon`
+    );
+  }
+  const close = dom.all.find((el) => {
+    const attrs = el.meta.attrs || el.meta.attr || {};
+    return typeof attrs["aria-label"] === "string" && attrs["aria-label"].startsWith("Close ") && isCurrent(dom, el);
+  });
+  assert.ok(close, "a tab close button is drawn");
+  assert.equal(close.meta.text, "", "the close button carries no × glyph");
+  assert.ok(close.children.some((kid) => kid.meta.icon === "x"), "the close button draws the x icon");
 });

@@ -64,7 +64,8 @@ test("task list: the add row can make the next task high priority, normal stays 
 
   await click(toggle);
   assert.equal(attrOf(toggle, "aria-pressed"), "true", "pressed state is announced");
-  assert.equal(toggle.meta.text, "★ High");
+  assert.ok(dom.all.some((o) => o.meta.icon === "star"), "star icon instead of a glyph");
+  assert.ok(dom.texts().includes(" High"), "toggle label reads High");
   await submit(dom, "Review Biochem");
 
   const high = plugin.settings.studyTasks.tasks.find((task) => task.title === "Review Biochem");

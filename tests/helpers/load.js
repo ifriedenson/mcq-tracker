@@ -311,7 +311,10 @@ const obsidian = {
   Platform: { isDesktopApp: true, isMobile: false },
   TFile,
   TFolder,
-  setIcon() {},
+  setIcon(el, name) {
+    const own = el && el.__own ? el.__own : null;
+    if (own && own.meta) own.meta.icon = name;
+  },
   requestUrl: (...a) => (obsidian.requestImpl ? obsidian.requestImpl(...a) : Promise.resolve({})), // tests can set obsidian.requestImpl
   loadPdfJs: async () => ({}),
   stringifyYaml,

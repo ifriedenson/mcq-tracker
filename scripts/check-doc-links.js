@@ -61,7 +61,15 @@ function main() {
 
   for (const file of markdownFiles(ROOT).sort()) {
     const lines = fs.readFileSync(file, "utf8").split(/\r?\n/);
+    let fenced = false;
     lines.forEach((line, index) => {
+      // Fenced blocks carry templates, not live links (e.g. a "note title"
+      // placeholder in an authoring guide): never flag their targets.
+      if (/^(`{3,}|~{3,})/.test(line.trim())) {
+        fenced = !fenced;
+        return;
+      }
+      if (fenced) return;
       for (const match of line.matchAll(LINK)) {
         const target = match[1];
         if (EXTERNAL.test(target)) continue;

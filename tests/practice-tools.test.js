@@ -255,7 +255,13 @@ test("practice tools: timer, zoom, contrast, line reader and expanded passage re
   view.runTool("zoom");
   fresh();
   assert.equal(view.zoom, 100);
-  await clickText(dom, "+");
+  const zoomIn = dom.all.find(
+    (item) => item.meta && (item.meta.attr || item.meta.attrs || {})["aria-label"] === "Zoom in" && item.handlers.some((h) => h.ev === "click")
+  );
+  assert.ok(zoomIn, "the zoom panel offers a labelled zoom-in control");
+  assert.equal(zoomIn.meta.text, "", "zoom-in carries no glyph text");
+  assert.ok(zoomIn.children.some((kid) => kid.meta.icon === "plus"), "zoom-in draws the plus icon");
+  await clickEl(zoomIn);
   fresh();
   assert.equal(view.zoom, 110);
   assert.equal(byClass(dom, "qt-split")[0].style.zoom, "110%");

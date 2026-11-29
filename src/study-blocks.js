@@ -13,6 +13,7 @@ const { buildGraph } = require("./reference-graph");
 const { assignmentTasks } = require("./assignments");
 const mindmap = require("./mindmap");
 const { str } = require("./util");
+const { paintIcon } = require("./view-helpers");
 
 const DESMOS_COLORS = ["#2f6feb", "#d6336c", "#2b8a3e", "#e8590c", "#6741d9", "#0c8599", "#b8860b", "#495057"];
 const DESMOS_DEFAULTS = { xMin: -10, xMax: 10, yMin: -10, yMax: 10, width: 640, height: 360, grid: true };
@@ -380,15 +381,22 @@ function renderMindmapNode(parent, node, depth) {
   const item = parent.createEl("li", { cls: `qt-mindmap-node is-depth-${Math.min(depth, 6)}` });
   const head = item.createDiv({ cls: "qt-mindmap-head" });
   if (node.children && node.children.length) {
+    const list = item.createEl("ul", { cls: "qt-mindmap-children" });
     const toggle = head.createEl("button", {
       cls: "qt-mindmap-toggle",
-      text: "−",
+      text: "",
       attr: { type: "button", "aria-label": "Collapse branch" },
     });
-    const list = item.createEl("ul", { cls: "qt-mindmap-children" });
+    const toggleIc = toggle.createSpan({ cls: "qt-ic" });
+    const paintToggle = () => {
+      const collapsed = list.hasClass("is-collapsed");
+      paintIcon(toggleIc, collapsed ? "plus" : "minus");
+      toggle.setAttr("aria-label", collapsed ? "Expand branch" : "Collapse branch");
+    };
+    paintToggle();
     toggle.addEventListener("click", () => {
       list.toggleClass("is-collapsed", !list.hasClass("is-collapsed"));
-      toggle.setText(list.hasClass("is-collapsed") ? "+" : "−");
+      paintToggle();
     });
     renderMindmapNodes(list, node.children, depth + 1);
   }

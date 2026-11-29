@@ -137,3 +137,22 @@ test("the dock exposes the configured grade layout to CSS", () => {
   assert.ok(bar);
   assert.equal(bar.meta.attrs["data-grade-layout"], "stacked");
 });
+
+test("the review bar close button uses the x icon, not a glyph", async () => {
+  const { makeDom } = require("./helpers/fake");
+  const dom = makeDom();
+  const plugin = {
+    settings: { scheduler: "ladder", intervals: [1, 3, 7, 21], fsrsRetention: 0.9, noteReviewDock: { enabled: true, gradeLayout: "stacked" } },
+    noteReviewDockEnabled: () => true,
+  };
+  const dock = new D.NoteReviewDock(plugin);
+  dock.render(
+    { containerEl: dom.root },
+    { path: "Notes/A.md", title: "A", set: "Set", isNew: false, dueDate: "2026-11-01", note: { fm: { attempts: 0, history: [] } } },
+    {}
+  );
+  const close = dom.all.find((element) => element.meta && element.meta.cls === "qt-note-review-dock-close");
+  assert.ok(close, "the bar carries a close button");
+  assert.equal(close.meta.text, "", "the close button carries no glyph text");
+  assert.ok(close.children.some((kid) => kid.meta.icon === "x"), "the close button draws the x icon");
+});

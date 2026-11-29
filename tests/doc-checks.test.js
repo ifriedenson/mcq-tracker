@@ -16,6 +16,7 @@ const { slug, LINK, EXTERNAL, HEADING } = require("../scripts/check-doc-links");
 const { CITED_PATH, REMOVED } = require("../scripts/check-doc-paths");
 const { cellsOf, DELIMITER_CELL } = require("../scripts/check-markdown-tables");
 const { newestOf, parseAgentsLine, parseChangelogLine } = require("../scripts/check-release-log");
+const { stampAdvice } = require("../scripts/plan-status");
 const { ROOT, markdownFiles } = require("../scripts/lib/doc-files");
 
 test("sectionsOf reads headings, bold leads and letter parts", () => {
@@ -196,6 +197,18 @@ test("every check script states its failure mode up top", () => {
     assert.ok(/fail|instead|silent|wrong|stale|rot|proactive|1\.\d+/i.test(head),
       file + " states no failure mode in its header; say what breaks without it");
   }
+});
+
+test("a stale stamp says whether it is the ordinary uncommitted case", () => {
+  // The check is red most working days, because the bundle moves before the
+  // release does. A message that reads the same on a dirty tree and on a
+  // drifted checkout is a message people learn to skip.
+  const dirty = stampAdvice(true);
+  const clean = stampAdvice(false);
+  assert.notEqual(dirty, clean);
+  assert.match(dirty, /uncommitted changes/);
+  assert.match(dirty, /npm run plan:status/);
+  assert.match(clean, /after the version bump/);
 });
 
 test("newestOf compares numerically, not lexically", () => {

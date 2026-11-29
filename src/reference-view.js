@@ -1,5 +1,5 @@
 "use strict";
-const { ItemView, Notice } = require("obsidian");
+const { ItemView, Notice, setIcon } = require("obsidian");
 const { VIEW_TYPE_REFERENCE } = require("./constants");
 const {
   REFERENCE_SUBJECTS,
@@ -729,8 +729,9 @@ class ReferenceView extends ItemView {
     for (const object of this.geometryModel.objects) {
       const row = list.createDiv({ cls: "qt-ref-geometry-object" });
       row.createSpan({ cls: "qt-ref-geometry-object-text", text: geometry.describe(this.geometryModel, object) });
-      row.createEl("button", { text: "×", cls: "qt-ref-graph-remove", attr: { type: "button", "aria-label": `Remove ${object.type} ${object.label || object.id}` } })
-        .addEventListener("click", () => this.removeGeometryObject(object.id));
+      const removeObject = row.createEl("button", { text: "", cls: "qt-ref-graph-remove", attr: { type: "button", "aria-label": `Remove ${object.type} ${object.label || object.id}` } });
+      setIcon(removeObject.createSpan({ cls: "qt-ic" }), "x");
+      removeObject.addEventListener("click", () => this.removeGeometryObject(object.id));
     }
     this.geometryStatusEl = root.createDiv({ cls: "qt-ref-geometry-status", attr: { "aria-live": "polite", "aria-label": "Geometry status" } });
     this.geometryStatusEl.setText(geometry.summary(this.geometryModel));
@@ -803,10 +804,12 @@ class ReferenceView extends ItemView {
     interestField.createSpan({ text: "points of interest" });
 
     const viewActions = controls.createDiv({ cls: "qt-row qt-ref-graph-view" });
-    viewActions.createEl("button", { text: "\u2212", attr: { type: "button", "aria-label": "Zoom out" } })
-      .addEventListener("click", () => this.zoomGraph(1.25));
-    viewActions.createEl("button", { text: "+", attr: { type: "button", "aria-label": "Zoom in" } })
-      .addEventListener("click", () => this.zoomGraph(0.8));
+    const graphOut = viewActions.createEl("button", { text: "", attr: { type: "button", "aria-label": "Zoom out" } });
+    setIcon(graphOut.createSpan({ cls: "qt-ic" }), "minus");
+    graphOut.addEventListener("click", () => this.zoomGraph(1.25));
+    const graphIn = viewActions.createEl("button", { text: "", attr: { type: "button", "aria-label": "Zoom in" } });
+    setIcon(graphIn.createSpan({ cls: "qt-ic" }), "plus");
+    graphIn.addEventListener("click", () => this.zoomGraph(0.8));
     viewActions.createEl("button", { text: "Reset view", attr: { type: "button", "aria-label": "Reset view to fit the expressions" } })
       .addEventListener("click", () => this.resetGraphView());
     viewActions.createEl("button", {
@@ -952,21 +955,27 @@ class ReferenceView extends ItemView {
           this.removeGraphRow(index);
         }
       });
-      rowEl.createEl("button", {
+      const removeRow = rowEl.createEl("button", {
         cls: "qt-ref-graph-remove",
-        text: "×",
+        text: "",
         attr: { "aria-label": `Remove expression ${index + 1}` },
-      }).addEventListener("click", () => this.removeGraphRow(index));
-      rowEl.createEl("button", {
+      });
+      setIcon(removeRow.createSpan({ cls: "qt-ic" }), "x");
+      removeRow.addEventListener("click", () => this.removeGraphRow(index));
+      const copyRow = rowEl.createEl("button", {
         cls: "qt-ref-graph-remove",
-        text: "\u29c9",
+        text: "",
         attr: { type: "button", "aria-label": `Copy expression ${index + 1}` },
-      }).addEventListener("click", () => this.copyGraphExpression(index));
-      rowEl.createEl("button", {
+      });
+      setIcon(copyRow.createSpan({ cls: "qt-ic" }), "copy");
+      copyRow.addEventListener("click", () => this.copyGraphExpression(index));
+      const duplicateRow = rowEl.createEl("button", {
         cls: "qt-ref-graph-remove qt-ref-graph-duplicate",
-        text: "\u29c9\u002b",
+        text: "",
         attr: { type: "button", "aria-label": `Duplicate expression ${index + 1}` },
-      }).addEventListener("click", () => this.duplicateGraphRow(index));
+      });
+      setIcon(duplicateRow.createSpan({ cls: "qt-ic" }), "copy-plus");
+      duplicateRow.addEventListener("click", () => this.duplicateGraphRow(index));
       this.graphRowErrorEls[index] = rowEl.createDiv({ cls: "qt-ref-graph-row-error", attr: { "aria-live": "polite" } });
       this.graphFitEls[index] = rowEl.createDiv({ cls: "qt-ref-graph-fit", attr: { "aria-live": "polite" } });
       let parsed = null;
@@ -1040,11 +1049,13 @@ class ReferenceView extends ItemView {
         this.drawGraph();
       });
       if (column.expression) field.createSpan({ cls: "qt-ref-graph-column-computed", text: "computed" });
-      field.createEl("button", {
+      const removeColumn = field.createEl("button", {
         cls: "qt-ref-graph-remove",
-        text: "×",
+        text: "",
         attr: { type: "button", "aria-label": `Remove table column ${column.name}` },
-      }).addEventListener("click", () => this.removeGraphColumn(index));
+      });
+      setIcon(removeColumn.createSpan({ cls: "qt-ic" }), "x");
+      removeColumn.addEventListener("click", () => this.removeGraphColumn(index));
     });
     const columnActions = dataSection.createDiv({ cls: "qt-row qt-ref-graph-column-actions" });
     columnActions.createEl("button", { text: "Add column", cls: "qt-ref-graph-add", attr: { type: "button", "aria-label": "Add table column" } })
@@ -1088,11 +1099,13 @@ class ReferenceView extends ItemView {
           this.drawGraph();
         });
       }
-      dataRow.createEl("button", {
+      const removePoint = dataRow.createEl("button", {
         cls: "qt-ref-graph-remove",
-        text: "×",
+        text: "",
         attr: { "aria-label": `Remove data point ${index + 1}` },
-      }).addEventListener("click", () => this.removeGraphData(index));
+      });
+      setIcon(removePoint.createSpan({ cls: "qt-ic" }), "x");
+      removePoint.addEventListener("click", () => this.removeGraphData(index));
     });
     if (tableState.errors.length) {
       dataSection.createDiv({

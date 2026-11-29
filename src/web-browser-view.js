@@ -1,5 +1,5 @@
 "use strict";
-const { ItemView, Notice } = require("obsidian");
+const { ItemView, Notice, setIcon } = require("obsidian");
 const { VIEW_TYPE_WEB_BROWSER } = require("./constants");
 const webBrowser = require("./web-browser");
 
@@ -158,12 +158,19 @@ class WebBrowserView extends ItemView {
       el.addEventListener("click", handler);
       return el;
     };
-    const back = button(nav, "Back", "←", () => this.back());
+    // Glyph-only chrome reads as a vibe-coded tell; Lucide icons instead.
+    const iconButton = (parent, label, icon, handler) => {
+      const el = parent.createEl("button", { cls: "qt-web-browser-button is-icon", text: "", attr: { "aria-label": label, title: label } });
+      setIcon(el.createSpan({ cls: "qt-web-browser-ic" }), icon);
+      el.addEventListener("click", handler);
+      return el;
+    };
+    const back = iconButton(nav, "Back", "arrow-left", () => this.back());
     back.disabled = !layout.canBack;
-    const forward = button(nav, "Forward", "→", () => this.forward());
+    const forward = iconButton(nav, "Forward", "arrow-right", () => this.forward());
     forward.disabled = !layout.canForward;
-    button(nav, "Reload this page", "⟳", () => this.render());
-    button(nav, "Home", "⌂", () => this.home());
+    iconButton(nav, "Reload this page", "rotate-cw", () => this.render());
+    iconButton(nav, "Home", "home", () => this.home());
 
     const form = toolbar.createDiv({ cls: "qt-web-browser-address-row" });
     const address = form.createEl("input", {
@@ -179,17 +186,19 @@ class WebBrowserView extends ItemView {
       submit();
     });
     button(form, "Go", "Go", submit);
-    const star = button(form, "Bookmark this page", layout.bookmarked ? "★" : "☆", () => this.bookmark());
+    const star = button(form, "Bookmark this page", "", () => this.bookmark());
+    star.toggleClass("is-active", !!layout.bookmarked);
+    setIcon(star.createSpan({ cls: "qt-web-browser-ic" }), "star");
     star.disabled = !layout.canBookmark;
-    button(form, "New tab", "+", () => this.newTab(""));
-    button(form, "Private tab", "🕶", () => this.newTab("", true));
+    iconButton(form, "New tab", "plus", () => this.newTab(""));
+    const privateTab = iconButton(form, "Private tab", "eye-off", () => this.newTab("", true));
 
     const tools = toolbar.createDiv({ cls: "qt-web-browser-tools" });
     const zoomLabel = tools.createSpan({ cls: "qt-web-browser-zoom", text: `${layout.zoom}%` });
     zoomLabel.setAttr("aria-live", "polite");
-    button(tools, "Zoom out", "−", () => this.zoom(-webBrowser.ZOOM_STEP));
-    button(tools, "Zoom in", "+", () => this.zoom(webBrowser.ZOOM_STEP));
-    button(tools, "Open in browser", "↗", () => this.openExternal());
+    iconButton(tools, "Zoom out", "minus", () => this.zoom(-webBrowser.ZOOM_STEP));
+    iconButton(tools, "Zoom in", "plus", () => this.zoom(webBrowser.ZOOM_STEP));
+    iconButton(tools, "Open in browser", "external-link", () => this.openExternal());
     button(tools, "History", "History", () => {
       this.showHistory = !this.showHistory;
       this.render();
@@ -206,9 +215,10 @@ class WebBrowserView extends ItemView {
       select.addEventListener("click", () => this.activate(tab.id));
       const close = item.createEl("button", {
         cls: "qt-web-browser-tab-close",
-        text: "×",
+        text: "",
         attr: { "aria-label": `Close ${tab.label}`, title: "Close tab" },
       });
+      setIcon(close.createSpan({ cls: "qt-web-browser-ic" }), "x");
       close.addEventListener("click", () => this.closeTab(tab.id));
     }
 

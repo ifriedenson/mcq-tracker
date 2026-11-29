@@ -133,7 +133,11 @@ test("study agent chat: adding a mention enables the switch, removing the last o
   assert.equal(panel.mentionTargets().length, 1);
   assert.equal(panel.mentionChip.classes.has("is-selected"), true);
 
-  await dom.click("×");
+  const addedRemove = dom.all.find(
+    (el) => el.meta && el.meta.tag === "button" && (el.meta.attr || el.meta.attrs || {})["aria-label"] === "Remove mention Biology/Cells.md"
+  );
+  assert.ok(addedRemove, "the mention chip carries a labelled remove button");
+  for (const handler of addedRemove.handlers.filter((h) => h.ev === "click")) await handler.fn({});
   assert.equal(panel.input.value, "");
   assert.equal(panel.includeMentions, false);
   assert.equal(panel.mentionChip.classes.has("is-selected"), false);
@@ -308,4 +312,31 @@ test("study agent chat: /compact on a small chat reports plainly and leaves hist
   assert.deepEqual(panel.apiHistory().map((message) => message.content), ["Small question", "Small answer"]);
   assert.equal(panel.input.value, "/compact", "the no-op keeps the composer text");
   assert.ok(dom.texts().some((text) => /only 2 messages/.test(text)));
+});
+
+test("study agent chat: chip remove buttons use the x icon, not a glyph", async () => {
+  const app = makeApp([{ path: "Biology/Cells.md", text: "Mitochondria make ATP." }]);
+  const { panel, dom } = await apiPanel(app);
+  panel.input = { value: "Explain @[[Biology/Cells.md]]" };
+  panel.includeMentions = true;
+  panel.mentionChipsEl = dom.root.createDiv({ cls: "qt-chat-mentions" });
+  panel.syncMentionChips();
+  const remove = dom.all.find(
+    (el) => el.meta && el.meta.tag === "button" && (el.meta.attr || el.meta.attrs || {})["aria-label"] === "Remove mention Biology/Cells.md"
+  );
+  assert.ok(remove, "the mention chip carries a remove button");
+  assert.equal(remove.meta.text, "", "the remove button carries no glyph text");
+  assert.ok(remove.children.some((kid) => kid.meta.icon === "x"), "the remove button draws the x icon");
+  for (const handler of remove.handlers.filter((h) => h.ev === "click")) await handler.fn({});
+  assert.equal(panel.input.value, "Explain", "removing the chip clears its token");
+
+  panel.pdfs = [{ path: "Docs/paper.pdf" }];
+  panel.pdfChipsEl = dom.root.createDiv({ cls: "qt-chat-pdfs" });
+  panel.renderPdfChips();
+  const pdfRemove = dom.all.find(
+    (el) => el.meta && el.meta.tag === "button" && (el.meta.attr || el.meta.attrs || {})["aria-label"] === "Remove PDF Docs/paper.pdf"
+  );
+  assert.ok(pdfRemove, "the PDF chip carries a remove button");
+  assert.equal(pdfRemove.meta.text, "", "the PDF remove button carries no glyph text");
+  assert.ok(pdfRemove.children.some((kid) => kid.meta.icon === "x"), "the PDF remove button draws the x icon");
 });

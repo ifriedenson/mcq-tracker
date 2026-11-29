@@ -201,7 +201,6 @@ const chatSkills = require("./chat-skills");
 const chatPricing = require("./chat-pricing");
 const chatMemory = require("./chat-memory");
 const { ChatMemoryModal } = require("./chat-memory-modal");
-const { PdfImportModal } = require("./import-modal");
 const { FlaggedAnswersModal } = require("./flagged-answers-modal");
 const { checkDocumentText } = require("./import-preflight");
 const { readPdfPages, renderPdfPagesAsPng } = require("./pdf");
@@ -3387,7 +3386,8 @@ class QuestionTrackerPlugin extends Plugin {
               } catch (e) {
                 /* the failed leaf may already be gone */
               }
-              new PdfImportModal(this.app, this, opts).open();
+              // Lazy: the import modal is paid for when an import opens, not at startup.
+              new (require("./import-modal").PdfImportModal)(this.app, this, opts).open();
             });
           } else done();
           return;
@@ -3400,7 +3400,8 @@ class QuestionTrackerPlugin extends Plugin {
       }
     }
     this.pendingImportOptions = null;
-    new PdfImportModal(this.app, this, opts).open();
+    // Lazy: the import modal is paid for when an import opens, not at startup.
+    new (require("./import-modal").PdfImportModal)(this.app, this, opts).open();
   }
 
   /** Explain the AI-only import step after the chosen file passes its local check. */

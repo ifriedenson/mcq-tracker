@@ -130,3 +130,26 @@ test("reference view: curves, LOD, audio state and vector persistence work", asy
   const merged = T.referenceData.mergeReferenceSettings({ vectorField: { p: "x", density: 9 } });
   assert.equal(merged.vectorField.density, 9);
 });
+
+test("reference view: the 3D curve remove button uses the x icon, not a glyph", async () => {
+  const app = makeApp([]);
+  const plugin = new QT(app);
+  await plugin.onload();
+  plugin.settings.reference.enabled = true;
+  const view = new T.ReferenceView({ app }, plugin);
+  view.app = app;
+  view.threeDRenderWidth = 80;
+  view.threeDRenderHeight = 50;
+  const dom = makeDom();
+  view.contentEl = dom.root;
+  view.tab = "threeD";
+  const curve = view.applyThreeDCurve("(cos(t), sin(t), t / 3)", 0, Math.PI * 2, "#ABCDEF");
+  assert.equal(curve.ok, true);
+  view.render();
+  const remove = dom.all.find(
+    (el) => el.meta && el.meta.tag === "button" && (el.meta.attr || el.meta.attrs || {})["aria-label"] === "Remove 3D curve 1"
+  );
+  assert.ok(remove, "the 3D curve carries a labelled remove button");
+  assert.equal(remove.meta.text, "", "the remove button carries no glyph text");
+  assert.ok(remove.children.some((kid) => kid.meta.icon === "x"), "the remove button draws the x icon");
+});

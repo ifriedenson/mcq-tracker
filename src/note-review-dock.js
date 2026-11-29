@@ -6,7 +6,7 @@
  * existing whole-note queue, writes through recordNoteReview (applyAttempt),
  * and restores a small snapshot for Undo.
  */
-const { MarkdownView } = require("obsidian");
+const { MarkdownView, setIcon } = require("obsidian");
 const { str } = require("./util");
 const { applyAttempt } = require("./notes");
 const { noteReviewAttempt } = require("./note-review");
@@ -260,7 +260,8 @@ class NoteReviewDock {
     const head = bar.createDiv({ cls: "qt-note-review-dock-head" });
     head.createSpan({ cls: "qt-note-review-dock-title", text: "Whole-note review" });
     head.createSpan({ cls: "qt-note-review-dock-meta", text: `${item.title} · ${item.set} · ${item.isNew ? "new" : `due ${item.dueDate}`}` });
-    const close = head.createEl("button", { cls: "qt-note-review-dock-close", text: "×" });
+    const close = head.createEl("button", { cls: "qt-note-review-dock-close", text: "" });
+    setIcon(close.createSpan({ cls: "qt-ic" }), "x");
     close.setAttr("aria-label", "Hide the review bar");
     close.addEventListener("click", () => {
       this.done = true;

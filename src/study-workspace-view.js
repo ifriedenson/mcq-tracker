@@ -7,7 +7,7 @@
 const { ItemView, Notice } = require("obsidian");
 const { VIEW_TYPE_STUDY_WORKSPACE } = require("./constants");
 const { localDate, str } = require("./util");
-const { makeKeyboardClickable } = require("./view-helpers");
+const { makeKeyboardClickable, taskIcon } = require("./view-helpers");
 const timeBlocks = require("./time-blocks");
 const citations = require("./citations");
 const pdfAnnotationIndex = require("./pdf-annotation-index");
@@ -1208,13 +1208,17 @@ class StudyWorkspaceView extends ItemView {
     for (const task of tasks) {
       const row = list.createDiv({ cls: "qt-study-row" });
       const main = row.createDiv({ cls: "qt-study-row-main" });
-      main.createDiv({ cls: "qt-study-row-title", text: `${isHighPriority(task) ? "★ " : ""}${task.title}` });
-      main.createDiv({
-        cls: "qt-study-row-meta",
-        text: `${task.course ? `${task.course} · ` : ""}${task.due || "No due date"}${task.source === "exam" ? " · exam plan" : task.source === "repeat" ? " · repeats" : ""}${
-          task.repeat ? ` · 🔁 ${task.repeat === "weekday" ? "weekdays" : task.repeat}` : ""
-        }`,
+      const titleEl = main.createDiv({ cls: "qt-study-row-title" });
+      if (isHighPriority(task)) taskIcon(titleEl, "star", "qt-task-ic is-active");
+      titleEl.createSpan({ text: task.title });
+      const metaEl = main.createDiv({ cls: "qt-study-row-meta" });
+      metaEl.createSpan({
+        text: `${task.course ? `${task.course} · ` : ""}${task.due || "No due date"}${task.source === "exam" ? " · exam plan" : task.source === "repeat" ? " · repeats" : ""}${task.repeat ? " · " : ""}`,
       });
+      if (task.repeat) {
+        taskIcon(metaEl, "repeat", "qt-task-ic");
+        metaEl.createSpan({ text: ` ${task.repeat === "weekday" ? "weekdays" : task.repeat}` });
+      }
       const buttons = row.createDiv({ cls: "qt-study-row-actions" });
       buttons.createEl("button", { text: task.done ? "Reopen" : "Done" }).addEventListener("click", async () => {
         await this.plugin.updateStudyTask(task.id, { done: !task.done });

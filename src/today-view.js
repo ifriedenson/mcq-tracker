@@ -507,24 +507,59 @@ class TodayView extends ItemView {
     const pending = pendingGradeCounts(p.pendingCardGrades ? p.pendingCardGrades() : []);
     const counts = queue.shown || queue.counts;
     const cardCount = counts.cards + counts.vocab;
-    if (!counts.questions || !cardCount) return;
+    if (!counts.questions && !cardCount) return;
     const panel = root.createDiv({ cls: "qt-today-panel qt-today-panel-wide" });
     panel.createEl("h3", { cls: "qt-today-section", text: "Due across modules" });
+    const parts = [];
+    if (counts.questions) parts.push(`${counts.questions} question${counts.questions === 1 ? "" : "s"}`);
+    if (cardCount) parts.push(`${cardCount} flashcard${cardCount === 1 ? "" : "s"}`);
     panel.createDiv({
       cls: "qt-today-count",
-      text: `${counts.questions} question${counts.questions === 1 ? "" : "s"} · ${cardCount} flashcard${cardCount === 1 ? "" : "s"} due or new${queue.deferred ? ` · ${queue.deferred} held by the daily cap` : ""}`,
+      text: `${parts.join(" · ")} due or new${queue.deferred ? ` · ${queue.deferred} held by the daily cap` : ""}`,
     });
     const list = panel.createDiv({ cls: "qt-due-list" });
     for (const item of queue.items) {
-      const row = list.createDiv({ cls: `qt-due-row qt-due-${item.type}` });
+      // One click to the note itself; the buttons below start the sessions.
+      const row = list.createEl("button", {
+        cls: `qt-due-row qt-due-${item.type}`,
+        attr: { "aria-label": `Open ${item.title}` },
+      });
       const main = row.createDiv({ cls: "qt-due-main" });
       main.createDiv({ cls: "qt-due-title", text: item.title });
       main.createDiv({ cls: "qt-due-meta", text: item.meta });
       row.createSpan({ cls: `qt-due-badge${item.isNew ? " is-new" : ""}`, text: item.isNew ? "New" : "Due" });
       if (pending.get(item.path)) row.createSpan({ cls: "qt-due-badge is-pending", text: "Pending" });
+      row.addEventListener("click", () => this.openResource(item));
     }
     const actions = panel.createDiv({ cls: "qt-row" });
-    actions.createEl("button", { text: "Start mixed review", cls: "mod-cta qt-primary" }).addEventListener("click", () => p.openMixedReview());
+    const both = counts.questions > 0 && cardCount > 0;
+    if (both) actions.createEl("button", { text: "Start mixed review", cls: "mod-cta qt-primary" }).addEventListener("click", () => p.openMixedReview());
+    if (counts.questions) {
+      actions
+        .createEl("button", { text: `Practice ${counts.questions} question${counts.questions === 1 ? "" : "s"}`, cls: both ? "mod-cta" : "mod-cta qt-primary" })
+        .addEventListener("click", async () => {
+          const full = p.getDueQueue({ limit: 100 });
+          const pool = ((full && full.all) || []).filter((item) => item.type === "question").map((item) => item.source);
+          if (!pool.length) {
+            p.openDueQueue();
+            return;
+          }
+          await p.startQuickPractice({ minutes: 5, pool, mode: "smart", label: "today" });
+        });
+    }
+    if (cardCount) {
+      actions
+        .createEl("button", { text: `Review ${cardCount} card${cardCount === 1 ? "" : "s"}`, cls: both ? "" : "mod-cta qt-primary" })
+        .addEventListener("click", async () => {
+          const full = p.getDueQueue({ limit: 100 });
+          const pool = ((full && full.all) || []).filter((item) => item.type !== "question").map((item) => item.source);
+          if (!pool.length) {
+            p.openDueQueue();
+            return;
+          }
+          await p.reviewCards(pool);
+        });
+    }
     actions.createEl("button", { text: "Open due queue" }).addEventListener("click", () => p.openDueQueue());
   }
 

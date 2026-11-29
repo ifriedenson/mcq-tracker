@@ -1,3 +1,13 @@
+## 1.307.37 - 2026-11-29
+
+- **The update window now shows short bullet points.** What's New lists three to five plain sentences about what changed instead of four numbered cards with a paragraph each. No measurements, no evidence, no reasons; the release note keeps those. `src/whats-new.js` carries `bullets`, `src/whats-new-modal.js` renders one list, and `tests/whats-new.test.js` enforces the shape for every bundled release.
+- **The plugin loads one less module at startup.** The PDF import modal is required where it is opened rather than at module scope in `src/main.js`, `src/plugin.js` and `src/import-window.js`: 360 → 359 eager modules and about 128 KB less parsed at enable time, and `scripts/check-startup-budget.js` now refuses to let it back in.
+- **Icon-only buttons keep an accessible name, checked automatically.** No button was actually nameless, but nothing would have noticed if one were; `tests/icon-buttons-named.test.js` scans every button that receives an icon.
+- **A dead export cannot linger again.** `scripts/check-unused-exports.js` runs in `npm run check`; it found and removed `REVIEW_CALENDAR_MONTHS`, an alias nothing referenced.
+- **The Tasks emoji line, the colour tokens and the stale stamp are pinned.** `tests/task-mirror-syntax.test.js` holds the `📅 ⏰ 🔁 ⏫` mirror syntax, `tests/ui-tokens.test.js` rejects a new raw hex colour, and a stale `plan.md` stamp now says whether the tree is simply uncommitted. `docs/ui-conventions.md` and `docs/ui-obsidian-checklist.md` collect the UI rules and the manual visual pass, and `clippings/` is ignored as local reference material.
+
+Tests: **3,219 pass, 0 fail**; `npm run check` clean; `main.js` rebuilt at 4,376,169 bytes from 391 modules; inventory 475 groups, 3,350 exports, 256 commands.
+
 ## 1.307.36 - 2026-11-25
 
 - **One folder of question notes can be shared as a ZIP.** **Share a folder (ZIP)** sits on the practice home beside Import and Paste; **Settings → MCQ Tracker → Practice** gains a *Share question folders* row with **Export a folder…** and **Import a ZIP…**, and the palette gains **Export a question folder as a shareable ZIP**. The picker lists *All questions* first, then every folder that directly holds a question note, each with its note count, behind a fuzzy search; a single choice exports without a dialog.

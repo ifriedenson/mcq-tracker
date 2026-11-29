@@ -6,7 +6,7 @@
  * through the existing approval window. Full-vault context is opt-in. No
  * Obsidian Copilot code is used.
  */
-const { ItemView, Notice } = require("obsidian");
+const { ItemView, Notice, setIcon } = require("obsidian");
 const { errorDetail, str } = require("./util");
 const { ChatPanel } = require("./chat-panel");
 const { readActiveNoteContext } = require("./note-context");
@@ -640,16 +640,18 @@ class AgentView extends ItemView {
       open.addEventListener("click", () => this.switchTab(tab.id));
       const close = wrap.createEl("button", {
         cls: "qt-chat-tab-close",
-        text: "×",
+        text: "",
         attr: { "aria-label": `Close ${label}` },
       });
+      setIcon(close.createSpan({ cls: "qt-ic" }), "x");
       close.addEventListener("click", () => this.closeTab(tab.id));
     }
     const add = this.tabBar.createEl("button", {
       cls: "qt-chat-tab-new",
-      text: "+",
+      text: "",
       attr: { "aria-label": "Open another conversation tab", title: "New conversation tab" },
     });
+    setIcon(add.createSpan({ cls: "qt-ic" }), "plus");
     add.disabled = this.chatTabs.length >= MAX_TABS;
     add.addEventListener("click", () => this.newTab());
   }

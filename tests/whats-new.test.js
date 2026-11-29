@@ -15,7 +15,7 @@ async function setup() {
   return { app, plugin };
 }
 
-test("what's new: every bundled release is complete and covers this version", () => {
+test("what's new: every release is a short list of what changed", () => {
   const manifest = require("../manifest.json");
   const release = whatsNew.releaseFor(manifest.version);
   assert.ok(release, "the manifest version has bundled notes");
@@ -24,12 +24,20 @@ test("what's new: every bundled release is complete and covers this version", ()
     assert.match(entry.version, /^\d+\.\d+\.\d+$/);
     assert.ok(entry.date.length > 5, "the release has a date");
     assert.ok(entry.title.length > 3, "the release has a title");
-    assert.ok(entry.summary.length > 40, "the release has a summary");
-    assert.ok(entry.highlights.length >= 4, "the release lists its changes");
-    for (const item of entry.highlights) {
-      assert.ok(item.title.length > 3);
-      assert.ok(item.body.length > 30);
+    assert.ok(Array.isArray(entry.bullets), entry.version + " lists bullets");
+    assert.ok(entry.bullets.length >= 3 && entry.bullets.length <= 5,
+      entry.version + " keeps the update window short (" + entry.bullets.length + " bullets)");
+    for (const line of entry.bullets) {
+      assert.equal(typeof line, "string", entry.version + " bullet is text");
+      // One line a person can scan in the popup, not a paragraph of evidence.
+      assert.ok(line.length >= 20 && line.length <= 120,
+        entry.version + " bullet stays one short line: " + line);
+      assert.ok(!/\b\d+(\.\d+)?%|\bmeasured\b|\bbecause\b/i.test(line),
+        entry.version + " bullet states what changed, not why or how it was proven: " + line);
     }
+    // The old evidence surface is gone: no summary paragraph, no per-item bodies.
+    assert.equal(entry.summary, undefined, entry.version + " has no paragraph summary");
+    assert.equal(entry.highlights, undefined, entry.version + " has no numbered highlights");
   }
 });
 
@@ -101,7 +109,12 @@ test("what's new: the command opens the bundled note and the modal marks it seen
   assert.ok(dom.find(`Updated to ${release.version}`).length);
   assert.ok(dom.find(release.title).length);
   assert.ok(dom.find("Open practice").length);
-  for (const item of release.highlights) assert.ok(dom.find(item.title).length, item.title);
+  for (const line of release.bullets) assert.ok(dom.find(line).length, line);
+  // The popup is a plain list, not numbered cards with a paragraph each.
+  const list = dom.all.find((element) => element.classes && element.classes.has("qt-whats-new-bullets"));
+  assert.ok(list, "the bullets render as a list");
+  assert.equal(list.children.length, release.bullets.length, "one list item per bullet");
+  assert.equal(dom.all.filter((element) => element.classes && element.classes.has("qt-whats-new-number")).length, 0);
   assert.match(dom.texts().join(" "), /Show what's new/);
 
   await dom.click("Got it");

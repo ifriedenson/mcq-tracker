@@ -1,5 +1,5 @@
 "use strict";
-const { Notice } = require("obsidian");
+const { Notice, setIcon } = require("obsidian");
 const { apiTurns, friendlyApiError } = require("./api-client");
 const { errorDetail, str } = require("./util");
 const { friendlyError, modelFromString, partsToTurns } = require("./opencode-client");
@@ -770,7 +770,8 @@ class ChatPanel {
     for (const target of targets) {
       const chip = this.mentionChipsEl.createEl("span", { cls: "qt-chat-mention" });
       chip.createEl("span", { text: `${target.kind === "folder" ? "Folder" : "Note"}: ${target.path}` });
-      const remove = chip.createEl("button", { text: "×", attr: { "aria-label": `Remove mention ${target.path}` } });
+      const remove = chip.createEl("button", { text: "", attr: { "aria-label": `Remove mention ${target.path}` } });
+      setIcon(remove.createSpan({ cls: "qt-ic" }), "x");
       remove.addEventListener("click", () => {
         this.input.value = chatMentions.removeMentionToken(this.input.value, target);
         if (!this.mentionTargets().length) this.includeMentions = false;
@@ -1213,9 +1214,10 @@ class ChatPanel {
       const chip = this.pdfChipsEl.createEl("span", { cls: "qt-chat-pdf" });
       chip.createEl("span", { text: `PDF: ${chatPdf.describeAttachment(attachment)}` });
       const remove = chip.createEl("button", {
-        text: "×",
+        text: "",
         attr: { "aria-label": `Remove PDF ${attachment.path}` },
       });
+      setIcon(remove.createSpan({ cls: "qt-ic" }), "x");
       remove.addEventListener("click", () => this.removePdf(attachment));
     }
   }

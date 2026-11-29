@@ -262,3 +262,30 @@ test("starring and repeating a task each leave an Undo that puts the field back"
   await repeatNotice.noticeEl.children.find((el) => el.cls === "qt-notice-undo").handlers.find((h) => h.ev === "click").fn({});
   assert.equal(plugin.settings.studyTasks.tasks.find((row) => row.id === task.id).repeat, "");
 });
+
+test("the tag editor button uses the plus icon, not a glyph", async () => {
+  const { plugin, dom, view } = await setup();
+  const task = await plugin.addStudyTask({ title: "Review cells" });
+  view.render();
+  const edit = byLabel(dom, "Edit tags for Review cells");
+  assert.ok(edit, "the row offers tag editing");
+  assert.equal(edit.meta.text, "", "the button carries no + glyph text");
+  assert.ok(
+    edit.children.some((kid) => kid.meta.icon === "plus"),
+    "the button draws the plus icon"
+  );
+});
+
+test("the row delete button uses the x icon, not a glyph", async () => {
+  const { plugin, dom, view } = await setup();
+  const task = await plugin.addStudyTask({ title: "Review cells" });
+  view.render();
+  const remove = byLabel(dom, "Delete Review cells");
+  assert.ok(remove, "the row offers delete");
+  assert.equal(remove.meta.text, "", "the delete button carries no glyph text");
+  assert.ok(
+    remove.children.some((kid) => kid.meta.icon === "x"),
+    "the delete button draws the x icon"
+  );
+  assert.ok(plugin.settings.studyTasks.tasks.some((row) => row.id === task.id));
+});

@@ -818,7 +818,7 @@ class PracticeView extends ItemView {
           const c = chips.createEl("button", { cls: "qt-fchip" });
           c.createSpan({ text: shown(o) });
           c.createSpan({ cls: "qt-fcount", text: String(n) });
-          if (asSearch) c.createSpan({ cls: "qt-fx", text: "×" });
+          if (asSearch) setIcon(c.createSpan({ cls: "qt-fx qt-ic" }), "x");
           if (key === "folder") c.setAttr("title", o);
           if (chosen.includes(o)) c.addClass("is-selected");
           if (!n && chosen.includes(o)) {
@@ -2404,11 +2404,13 @@ class PracticeView extends ItemView {
 
   renderZoomPanel(panel) {
     const row = panel.createDiv({ cls: "qt-row qt-small-row" });
-    const out = row.createEl("button", { text: "−", attr: { "aria-label": "Zoom out" } });
+    const out = row.createEl("button", { text: "", attr: { "aria-label": "Zoom out" } });
+    setIcon(out.createSpan({ cls: "qt-ic" }), "minus");
     out.disabled = this.zoom <= practiceTools.ZOOM_MIN;
     out.addEventListener("click", () => this.runTool("zoom-out"));
     row.createSpan({ cls: "qt-zoom-label", text: practiceTools.zoomLabel(this.zoom) });
-    const inn = row.createEl("button", { text: "+", attr: { "aria-label": "Zoom in" } });
+    const inn = row.createEl("button", { text: "", attr: { "aria-label": "Zoom in" } });
+    setIcon(inn.createSpan({ cls: "qt-ic" }), "plus");
     inn.disabled = this.zoom >= practiceTools.ZOOM_MAX;
     inn.addEventListener("click", () => this.runTool("zoom-in"));
     const reset = panel.createEl("button", { text: "Reset to 100%" });

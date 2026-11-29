@@ -201,6 +201,51 @@ test("today: shows one due list when questions and cards are both due", async ()
   assert.ok(dom.texts().includes("Open due queue"));
 });
 
+test("today: questions-only due offers one-click practice without the modal", async () => {
+  const { plugin, dom, view } = await setup();
+  plugin.settings.cards.enabled = true;
+  view.render();
+  assert.ok(dom.texts().includes("Due across modules"));
+  const practice = dom.all.find((o) => o.meta.tag === "button" && o.meta.text === "Practice 2 questions");
+  assert.ok(practice, "a direct practice button names the due count");
+  assert.ok(practice.classes.has("qt-primary"), "the only action is primary");
+  assert.equal(dom.all.filter((o) => o.meta.tag === "button" && o.meta.text === "Start mixed review").length, 0);
+  for (const handler of practice.handlers.filter((h) => h.ev === "click")) await handler.fn({});
+  assert.equal(plugin.calls.length, 1, "one click starts practice");
+  assert.equal(plugin.calls[0].mode, "smart");
+  assert.equal(plugin.calls[0].pool.length, 2);
+});
+
+test("today: cards-only due offers one-click review without the modal", async () => {
+  const app = makeApp([
+    { path: "Questions/later.md", fm: { attempts: 2, next_review: "2099-01-01", answer: "A" } },
+    {
+      path: "Cards/Biology/cell.md",
+      noFm: true,
+      fm: { card_id: "cell", item_type: "card", deck: "Biology", attempts: 1, next_review: "2020-01-02" },
+      text: "## Front\nWhat is a cell?\n\n## Back\nThe basic unit of life.",
+    },
+  ]);
+  app.files[1].fm = { card_id: "cell", item_type: "card", deck: "Biology", attempts: 1, next_review: "2020-01-02" };
+  const plugin = new QT(app);
+  await plugin.onload();
+  plugin.settings.cards.enabled = true;
+  plugin.calls = [];
+  plugin.reviewCards = async (pool) => plugin.calls.push(pool);
+  const dom = makeDom();
+  const view = new T.TodayView({ app }, plugin);
+  view.app = app;
+  view.contentEl = dom.root;
+  view.render();
+  assert.ok(dom.texts().includes("Due across modules"));
+  const review = dom.all.find((o) => o.meta.tag === "button" && o.meta.text === "Review 1 card");
+  assert.ok(review, "a direct review button names the due count");
+  for (const handler of review.handlers.filter((h) => h.ev === "click")) await handler.fn({});
+  assert.equal(plugin.calls.length, 1, "one click starts the review");
+  assert.equal(plugin.calls[0].length, 1);
+  assert.ok(dom.texts().includes("Open due queue"), "the full queue stays one click away");
+});
+
 test("today: pending typed answers are visible and can be retried", async () => {
   const app = makeApp([
     ...NOTES,
@@ -429,4 +474,29 @@ test("today: the starter checklist ticks off finished steps and counts reviewed 
   assert.ok(!texts.some((t) => /✓ 2\. Generate questions/.test(t)));
   assert.ok(texts.includes("2 of 5 reviewed"));
   assert.ok(!texts.some((t) => /✓ 3\. Review 5 flashcards/.test(t)));
+});
+
+test("today: each due row opens its note in one click", async () => {
+  const app = makeApp([
+    { path: "Questions/due.md", fm: { attempts: 3, next_review: "2020-01-01", answer: "B" } },
+    { path: "Questions/new.md", fm: { answer: "C" } },
+    { path: "Questions/later.md", fm: { attempts: 2, next_review: "2099-01-01", answer: "A" } },
+  ]);
+  const plugin = new QT(app);
+  await plugin.onload();
+  plugin.settings.cards.enabled = true;
+  const dom = makeDom();
+  const view = new T.TodayView({ app }, plugin);
+  view.app = app;
+  view.contentEl = dom.root;
+  view.render();
+  const rows = dom.all.filter((o) => o.meta.tag === "button" && o.classes && o.classes.has("qt-due-row"));
+  assert.ok(rows.length >= 2, `due rows are buttons, found ${rows.length}`);
+  for (const row of rows) {
+    const attrs = row.meta.attrs || row.meta.attr || {};
+    assert.ok(attrs["aria-label"] && attrs["aria-label"].startsWith("Open "), "each row names the note it opens");
+  }
+  const first = rows[0];
+  for (const handler of first.handlers.filter((h) => h.ev === "click")) await handler.fn({});
+  assert.ok(app.opened.includes("Questions/due.md"), `the row opens its note: ${app.opened.join(", ")}`);
 });

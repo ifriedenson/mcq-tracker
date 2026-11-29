@@ -9,6 +9,10 @@ GROWTH-PLAN-LOCAL-DO-NOT-PUSH.md
 
 # Local reference material and upstream checkouts are never shipped.
 artifacts/
+
+# Reading digest: third-party article copies kept for local reference. The
+# shipped rule sheet derived from them is tracked at docs/ui-conventions.md.
+clippings/
 .upstream-grill/
 .upstream-pdf-to-md/
 server.pid

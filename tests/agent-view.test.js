@@ -179,9 +179,14 @@ test("study agent: the chat tab strip leads the pane and local search stays coll
 
   const add = dom.all.find((element) => element.classes && element.classes.has("qt-chat-tab-new"));
   assert.ok(add, "the new-tab control is rendered");
-  assert.equal(add.meta.text, "+", "the new-tab control is the compact Copilot plus");
+  assert.equal(add.meta.text, "", "the new-tab control carries no glyph text");
+  assert.ok(add.children.some((kid) => kid.meta.icon === "plus"), "the new-tab control draws the plus icon");
   assert.equal(add.meta.attr["aria-label"], "Open another conversation tab");
   assert.equal(add.meta.attr.title, "New conversation tab");
+  const tabClose = dom.all.find((element) => element.classes && element.classes.has("qt-chat-tab-close"));
+  assert.ok(tabClose, "each tab carries a close control");
+  assert.equal(tabClose.meta.text, "", "the tab close carries no glyph text");
+  assert.ok(tabClose.children.some((kid) => kid.meta.icon === "x"), "the tab close draws the x icon");
 });
 
 test("study agent: insert action writes an assistant reply into the active note", async () => {

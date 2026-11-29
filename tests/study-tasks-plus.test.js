@@ -205,7 +205,8 @@ test("task list: the star toggles priority and the cycler walks repeats", async 
   assert.ok(cycle, "repeat cycler");
   for (const handler of cycle.handlers.filter((h) => h.ev === "click")) await handler.fn({});
   assert.equal(plugin.settings.studyTasks.tasks.find((row) => row.id === task.id).repeat, "daily");
-  assert.ok(dom.texts().some((text) => text.includes("★ High")), "badge");
+  assert.ok(dom.all.some((o) => o.meta.icon === "star"), "star badge icon");
+  assert.ok(dom.texts().some((text) => text === "High"), "badge");
 });
 
 test("workspace tasks tab: priority and repeat show as badges", async () => {
@@ -217,7 +218,9 @@ test("workspace tasks tab: priority and repeat show as badges", async () => {
   view.tab = "tasks";
   view.render();
   const texts = dom.texts();
-  assert.ok(texts.some((text) => text.includes("★ Starred")), "priority star");
-  assert.ok(texts.some((text) => text.includes("🔁 daily")), "repeat badge");
+  assert.ok(dom.all.some((o) => o.meta.icon === "star"), "priority star icon");
+  assert.ok(texts.some((text) => text === "Starred"), "priority title");
+  assert.ok(dom.all.some((o) => o.meta.icon === "repeat"), "repeat icon");
+  assert.ok(texts.some((text) => text.trim() === "daily"), "repeat badge");
   assert.ok(texts.includes("Mirror to note"), "mirror action");
 });

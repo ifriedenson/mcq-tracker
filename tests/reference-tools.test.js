@@ -1125,8 +1125,20 @@ test("reference view: the viewport controls are focusable labelled buttons on a 
   assert.equal((canvas.meta.attr || canvas.meta.attrs || {}).tabindex, "0");
   assert.match((canvas.meta.attr || canvas.meta.attrs || {})["aria-label"], /arrow keys pan/i);
   await dom.click("Reset view");
-  await dom.click("+");
-  await dom.click("\u2212");
+  for (const name of ["Zoom in", "Zoom out"]) {
+    const control = labelled(name);
+    assert.equal(control.meta.text, "", `${name} carries no glyph text`);
+    assert.ok(control.children.some((kid) => kid.meta.icon === (name === "Zoom in" ? "plus" : "minus")), `${name} draws its icon`);
+    for (const handler of control.handlers.filter((h) => h.ev === "click")) await handler.fn({});
+  }
+  for (const name of ["Remove expression 1", "Copy expression 1", "Duplicate expression 1"]) {
+    const control = labelled(name);
+    assert.ok(control, `a labelled button exists for ${name}`);
+    assert.equal(control.meta.text, "", `${name} carries no glyph text`);
+  }
+  assert.ok(labelled("Remove expression 1").children.some((kid) => kid.meta.icon === "x"));
+  assert.ok(labelled("Copy expression 1").children.some((kid) => kid.meta.icon === "copy"));
+  assert.ok(labelled("Duplicate expression 1").children.some((kid) => kid.meta.icon === "copy-plus"));
 });
 
 

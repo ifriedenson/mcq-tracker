@@ -259,5 +259,6 @@ test("recurrence: the task list cycles off, daily, weekdays, weekly", async () =
   const pill = await plugin.addStudyTask({ title: "Pill", due: "2027-04-02", repeat: "weekday" });
   assert.ok(pill.repeat === "weekday");
   view.render();
-  assert.ok(dom.texts().includes("🔁 weekdays"), "the row names the rule");
+  assert.ok(dom.texts().includes("weekdays"), "the row names the rule");
+  assert.ok(dom.all.some((o) => o.meta.icon === "repeat"), "repeat icon instead of a glyph");
 });

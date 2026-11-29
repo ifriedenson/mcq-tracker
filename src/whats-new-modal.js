@@ -32,16 +32,10 @@ class WhatsNewModal extends QtModal {
     });
     card.createEl("h2", { text: release.title });
     card.createDiv({ cls: "qt-whats-new-meta", text: `Version ${release.version} · ${release.date}` });
-    card.createEl("p", { cls: "qt-whats-new-lead", text: release.summary });
 
-    const list = card.createDiv({ cls: "qt-whats-new-list" });
-    for (let index = 0; index < release.highlights.length; index++) {
-      const item = release.highlights[index];
-      const row = list.createDiv({ cls: "qt-whats-new-item" });
-      row.createSpan({ cls: "qt-whats-new-number", text: String(index + 1).padStart(2, "0") });
-      const copy = row.createDiv({ cls: "qt-whats-new-copy" });
-      copy.createEl("h3", { text: item.title });
-      copy.createEl("p", { text: item.body });
+    const list = card.createEl("ul", { cls: "qt-whats-new-bullets" });
+    for (const line of release.bullets) {
+      list.createEl("li", { text: line });
     }
 
     const actions = card.createDiv({ cls: "qt-whats-new-actions" });

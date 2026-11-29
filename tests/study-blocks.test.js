@@ -75,8 +75,15 @@ test("renderMindmapBlock draws collapsible branches", async () => {
   assert.ok(dom.texts().includes("Root"));
   assert.ok(dom.texts().includes("Beta"));
   assert.ok(dom.all.some((node) => node.meta && node.meta.tag === "ul"));
-  await dom.click("−");
+  const toggle = dom.all.find((node) => node.meta && node.meta.tag === "button" && (node.meta.attr || node.meta.attrs || {})["aria-label"] === "Collapse branch");
+  assert.ok(toggle, "the branch carries a collapse toggle");
+  assert.equal(toggle.meta.text, "", "the toggle carries no glyph text");
+  assert.ok(toggle.children.some((kid) => kid.meta.icon === "minus"), "the expanded branch shows the minus icon");
+  for (const handler of toggle.handlers.filter((h) => h.ev === "click")) await handler.fn({});
   assert.ok(dom.all.some((node) => node.classes && node.classes.has("is-collapsed")));
+  // attrs-first: creation attrs were snapshotted from attr, later setAttr writes land on attrs.
+  assert.equal((toggle.meta.attrs || toggle.meta.attr)["aria-label"], "Expand branch");
+  assert.ok(toggle.children.some((kid) => kid.meta.icon === "plus"), "the collapsed branch shows the plus icon");
 });
 
 test("renderMindmapBlock reads a Source note and reports a missing one", async () => {

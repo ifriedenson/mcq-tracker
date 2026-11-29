@@ -427,7 +427,10 @@ function renderDaySection(plugin, container, key, options) {
   return section;
 }
 
-/** The non-class rows for one day: local events, review due, dated tasks. */
+/** The non-class rows for one day: local events, review due, dated tasks.
+ * Task rows jump to the task list and review rows to the due queue (the page
+ * links where you would go next); other layers have no single target and
+ * stay static text, never a dead link. */
 function renderMergedRows(container, rows, options) {
   const list = Array.isArray(rows) ? rows : [];
   if (!list.length) return null;
@@ -436,7 +439,14 @@ function renderMergedRows(container, rows, options) {
   card.createDiv({ cls: "uni-merged-title", text: opts.title || "Also today" });
   const body = card.createDiv({ cls: "uni-merged-list" });
   for (const row of list) {
-    const line = body.createDiv({ cls: `uni-merged-row is-${row.layer}` });
+    const jump = row.layer === "tasks" ? opts.onOpenTasks : row.layer === "review" ? opts.onOpenReview : null;
+    const line = jump
+      ? body.createEl("button", {
+          cls: `uni-merged-row is-${row.layer} is-link`,
+          attr: { "aria-label": `${row.title}: open ${row.layer === "tasks" ? "the task list" : "the due queue"}` },
+        })
+      : body.createDiv({ cls: `uni-merged-row is-${row.layer}` });
+    if (jump) line.addEventListener("click", jump);
     const dot = line.createDiv({ cls: "uni-merged-dot" });
     if (row.color) dot.style.backgroundColor = row.color;
     line.createSpan({ cls: "uni-merged-row-title", text: row.title });
@@ -470,7 +480,7 @@ function renderLayerChips(plugin, container, layers) {
 
 function renderEmptyState(container, title, description, buttonText, onClick) {
   const empty = container.createDiv({ cls: "uni-empty-schedule" });
-  empty.createDiv({ cls: "uni-empty-schedule-icon", text: "📅" });
+  setIcon(empty.createDiv({ cls: "uni-empty-schedule-icon" }), "calendar");
   empty.createDiv({ cls: "uni-empty-schedule-title", text: title });
   empty.createDiv({ cls: "uni-empty-schedule-desc", text: description });
   if (buttonText && onClick) {
@@ -599,14 +609,22 @@ class CalendarView extends ItemView {
     if (this.mode === "month") {
       this.renderMonthCard(el, events, merged);
       renderDaySection(this.plugin, el, this.selectedKey, { title: true, events, now: range, liveNodes: this.liveNodes, plans: layers.planned });
-      renderMergedRows(el, merged.extras(this.selectedKey), { title: "Also today" });
+      renderMergedRows(el, merged.extras(this.selectedKey), {
+        title: "Also today",
+        onOpenTasks: () => this.plugin.activateTaskList(),
+        onOpenReview: () => this.plugin.openDueQueue(),
+      });
       // Exams are always "from today", even while browsing another month.
       this.renderExamPanel(el, this.plugin.calendarEvents());
     } else if (this.mode === "day") {
       const card = el.createDiv({ cls: "uni-month-card" });
       this.renderMonthHeader(card, dayHeading(this.selectedKey), "day");
       renderDaySection(this.plugin, el, this.selectedKey, { title: false, events, now: range, liveNodes: this.liveNodes, plans: layers.planned });
-      renderMergedRows(el, merged.extras(this.selectedKey), { title: "Also today" });
+      renderMergedRows(el, merged.extras(this.selectedKey), {
+        title: "Also today",
+        onOpenTasks: () => this.plugin.activateTaskList(),
+        onOpenReview: () => this.plugin.openDueQueue(),
+      });
       this.renderExamPanel(el, this.plugin.calendarEvents());
     } else if (this.mode === "week") {
       this.renderWeekCard(el, events, merged);
@@ -1037,7 +1055,11 @@ class CalendarView extends ItemView {
       if (!eventsOnDay(source, key).length && !extras.length) continue;
       shown++;
       renderDaySection(this.plugin, container, key, { title: true, events: source, now, liveNodes: this.liveNodes, plans: merged ? merged.layers.planned : true });
-      renderMergedRows(container, extras, { title: "Also today" });
+      renderMergedRows(container, extras, {
+        title: "Also today",
+        onOpenTasks: () => this.plugin.activateTaskList(),
+        onOpenReview: () => this.plugin.openDueQueue(),
+      });
     }
     if (!shown) renderEmptyState(container, "Nothing scheduled", "No classes, events or review work in the next two weeks.", "", null);
   }
