@@ -450,6 +450,14 @@ test("mobile result: safe-area action bar and narrow-width overflow contract", a
   }
 });
 
+test("mobile stimulus: a big passage, table or figure cannot push a 390px pane sideways", async () => {
+  assert.match(stylesheet, /\.qt-stimulus,[\s\S]*?overflow-wrap: anywhere/, "long passage text wraps on the passage tab and the incorrect page");
+  assert.match(stylesheet, /\.qt-stimulus table,[\s\S]*?overflow-x: auto/, "a passage table scrolls inside the tab instead of clipping");
+  assert.match(stylesheet, /\.qt-stimulus pre,[\s\S]*?white-space: pre-wrap/, "a pre block wraps instead of bursting the pane");
+  assert.equal(cssDecl(".qt-mobile .qt-m-bar .qt-timer-wrap", "flex"), "none", "the timer never compresses");
+  assert.equal(cssDecl(".qt-mobile .qt-exam-tools", "flex"), "none", "the tools never compress");
+});
+
 test("desktop and tablet review keep the shared split with no mobile classes", async () => {
   for (const options of [{ mobile: false, phone: false }, { mobile: true, phone: false }]) {
     const { dom } = await setupResult(options);

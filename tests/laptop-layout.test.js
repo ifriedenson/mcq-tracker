@@ -47,6 +47,14 @@ test("laptop layout: a long passage keeps its pane full height and the exam chro
   assert.match(chrome, /\.qt-exam-foot \.qt-foot-right \{[^}]*margin-left: auto/, "the answer actions stay right-aligned once they wrap");
 });
 
+test("narrow panes: long stimulus content wraps or scrolls instead of bursting the pane", () => {
+  const stack = blockAt("@container (max-width: 700px)");
+  assert.match(stack, /\.qt-pane \{[^}]*min-width: 0/, "stacked panes can shrink to the pane width");
+  assert.match(css, /\.qt-choice,\s*\.qt-choice-text \{[^}]*min-width: 0/, "choice text can shrink beside its letter");
+  assert.match(css, /\.qt-stimulus table,[\s\S]*?overflow-x: auto/, "stimulus tables scroll instead of bursting the pane");
+  assert.match(css, /\.qt-stimulus pre,[\s\S]*?white-space: pre-wrap/, "pre blocks wrap instead of bursting the pane");
+});
+
 test("laptop layout: the passage seam is a custom property the stacked rules can drop", () => {
   assert.match(
     css,

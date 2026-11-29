@@ -2788,6 +2788,7 @@ body.theme-dark .qt-task-pill.is-overdue {
   }
 
   .qt-pane {
+    min-width: 0;
     padding: 12px 14px 20px;
   }
 
@@ -2875,6 +2876,7 @@ body.is-mobile.mcq-practice-mode .workspace-leaf-content[data-type="question-tra
 }
 
 .qt-mobile .qt-m-bar .qt-timer-wrap {
+  flex: none;
   gap: 2px;
 }
 
@@ -2890,6 +2892,7 @@ body.is-mobile.mcq-practice-mode .workspace-leaf-content[data-type="question-tra
 }
 
 .qt-mobile .qt-exam-tools {
+  flex: none;
   gap: 0;
 }
 
@@ -3151,13 +3154,6 @@ body.is-mobile.mcq-practice-mode .workspace-leaf-content[data-type="question-tra
 .qt-mobile .qt-m-review-scroll .qt-ai {
   min-width: 0;
   max-width: 100%;
-}
-
-.qt-mobile .qt-m-review-scroll .qt-stem,
-.qt-mobile .qt-m-review-scroll .qt-choice-text,
-.qt-mobile .qt-m-review-scroll .qt-hint,
-.qt-mobile .qt-m-review-scroll .qt-source-name {
-  overflow-wrap: anywhere;
 }
 
 .qt-mobile .qt-m-review-scroll .qt-tag {
@@ -3799,6 +3795,46 @@ body.is-mobile.mcq-practice-mode .workspace-leaf-content[data-type="question-tra
 .qt-study-stimulus img,
 .qt-study-card img {
   margin: 8px auto;
+}
+
+/* ---- long stimulus content at narrow widths ----
+   A stimulus can be a big chunk of text, a table or a figure. Long strings,
+   wide tables and pre blocks must wrap or scroll inside the pane instead of
+   pushing a 390 px pane sideways. Images are capped above; tables scroll and
+   pre wraps so neither bursts the pane. */
+
+.qt-stimulus,
+.qt-stem,
+.qt-explanation,
+.qt-hint,
+.qt-source-name,
+.qt-choice-text {
+  overflow-wrap: anywhere;
+}
+
+.qt-choice,
+.qt-choice-text {
+  min-width: 0;
+}
+
+.qt-stimulus table,
+.qt-stem table,
+.qt-choice-text table,
+.qt-explanation table,
+.qt-ai table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.qt-stimulus pre,
+.qt-stem pre,
+.qt-choice-text pre,
+.qt-explanation pre {
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 /* ---- filter counts and folder search ---- */

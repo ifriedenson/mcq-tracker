@@ -14,6 +14,16 @@ const WHATS_NEW_STORAGE_KEY = "mcqTrackerWhatsNew";
 
 const RELEASES = [
   {
+    version: "1.307.40",
+    date: "November 29, 2026",
+    title: "Narrow panes keep stimulus inside",
+    bullets: [
+      "Long passages and tables fit a narrow phone pane with no sideways overflow.",
+      "Stimulus figures, tables and code blocks wrap or scroll inside the pane.",
+      "The phone timer and tools keep their size instead of squeezing together.",
+    ],
+  },
+  {
     version: "1.307.39",
     date: "November 29, 2026",
     title: "Stimulus panes and smarter miss tags",

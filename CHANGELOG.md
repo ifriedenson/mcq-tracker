@@ -1,3 +1,9 @@
+## 1.307.40 - 2026-11-29
+
+- **A big stimulus stays inside a narrow phone pane.** Long passage text, wide tables and pre blocks wrapped or scrolled past the 390 px pane on the passage tab and the incorrect page. One global style block wraps long strings, shrinks choices beside their letter, scrolls tables inside the pane and wraps pre blocks, while the phone timer and tools keep their size; the per-container duplicates from the first version of the fix are folded into that single block.
+
+Tests: **3,229 pass, 0 fail**; `npm run check` clean; `main.js` rebuilt at 4,381,248 bytes from 391 modules.
+
 ## 1.307.39 - 2026-11-29
 
 - **Stimulus practice keeps two full-height panes on a laptop.** The 701–1100 px band no longer stacks the exam split into a 42% passage row; only panes at or below 700 px stack, the seam travels as `--qt-split`, and the header, footer and result actions wrap by pane width with icon-only tools at 760 px.
