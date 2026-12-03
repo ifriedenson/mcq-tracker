@@ -1409,18 +1409,7 @@ class PracticeView extends ItemView {
       }
       show(this.mobileTab === "passage" ? "passage" : "question");
     }
-    if (mobile) {
-      // One slim bar instead of three: it slides away while reading down and returns on the way up.
-      let lastTop = 0;
-      const hideBar = (ev) => {
-        const scroller = ev && ev.target;
-        const top = scroller && typeof scroller.scrollTop === "number" ? scroller.scrollTop : 0;
-        bar.toggleClass("is-hidden", top > 24 && top > lastTop);
-        lastTop = top;
-      };
-      body.addEventListener("scroll", hideBar);
-      if (left) left.addEventListener("scroll", hideBar);
-    }
+    // The slim bar stays put: a tall stimulus must not scroll the timer and tools away.
 
     // ---- secondary actions: desktop keeps its footer row, phones put them behind the More sheet
     const doSkip = () => this.next();
@@ -3445,13 +3434,7 @@ class PracticeView extends ItemView {
       this.decorateFigures(stimEl);
     }
 
-    let lastTop = 0;
-    body.addEventListener("scroll", (ev) => {
-      const scroller = ev && ev.target;
-      const top = scroller && typeof scroller.scrollTop === "number" ? scroller.scrollTop : 0;
-      bar.toggleClass("is-hidden", top > 24 && top > lastTop);
-      lastTop = top;
-    });
+    // The review bar stays put while a tall passage scrolls.
 
     // ---- review actions live in the bottom bar and the More sheet
     const doDone = async () => {

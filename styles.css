@@ -2926,8 +2926,17 @@ body.is-mobile.mcq-practice-mode .workspace-leaf-content[data-type="question-tra
 
 .qt-mobile .qt-split {
   flex: 1;
+  min-width: 0;
+  max-width: 100%;
   min-height: 0;
   display: block;
+  overflow-x: hidden;
+}
+
+.qt-mobile .qt-m-scroll > *,
+.qt-mobile .qt-choice-row {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .qt-mobile .qt-pane {
@@ -2950,9 +2959,13 @@ body.is-mobile.mcq-practice-mode .workspace-leaf-content[data-type="question-tra
 }
 
 .qt-mobile .qt-pane-left {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   padding: 12px 16px calc(20px + env(safe-area-inset-bottom));
+  box-sizing: border-box;
 }
 
 .qt-mobile .qt-pane-left .qt-stimulus {
@@ -2964,7 +2977,10 @@ body.is-mobile.mcq-practice-mode .workspace-leaf-content[data-type="question-tra
 
 .qt-mobile .qt-m-scroll {
   flex: 1;
+  min-width: 0;
+  max-width: 100%;
   min-height: 0;
+  overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
@@ -3827,12 +3843,32 @@ body.is-mobile.mcq-practice-mode .workspace-leaf-content[data-type="question-tra
   overflow-x: auto;
 }
 
+.qt-stimulus td,
+.qt-stimulus th,
+.qt-stem td,
+.qt-stem th,
+.qt-choice-text td,
+.qt-choice-text th,
+.qt-explanation td,
+.qt-explanation th {
+  overflow-wrap: anywhere;
+}
+
 .qt-stimulus pre,
 .qt-stem pre,
 .qt-choice-text pre,
 .qt-explanation pre {
   max-width: 100%;
   overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.qt-stimulus pre code,
+.qt-stem pre code,
+.qt-choice-text pre code,
+.qt-explanation pre code {
+  max-width: 100%;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -15713,6 +15749,8 @@ body:not(.theme-dark) .qt-chat-library-actions .qt-chat-library-delete {
   display: flex;
   align-items: center;
   gap: 12px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .qt-exam .qt-choice-row .qt-choice {
@@ -16160,6 +16198,7 @@ body:not(.theme-dark) .qt-chat-library-actions .qt-chat-library-delete {
 
 .qt-figure {
   margin: 12px 0;
+  max-width: 100%;
   border: 1px solid var(--background-modifier-border);
   border-radius: var(--qt-radius-sm);
   background: var(--background-primary);
@@ -16207,6 +16246,7 @@ body:not(.theme-dark) .qt-chat-library-actions .qt-chat-library-delete {
 .qt-figure img {
   display: block;
   max-width: 100%;
+  height: auto;
   margin: 10px auto;
 }
 

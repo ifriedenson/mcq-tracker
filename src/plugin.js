@@ -11374,9 +11374,9 @@ ${body}
     return { exported: true, path: target };
   }
 
-  async exportCalendarIcs() {
+  async exportCalendarIcs(now) {
     if (this.moduleOff("calendar")) return;
-    const events = this.calendarEvents().filter((event) => !event.termReadingWeek && !event.foreign);
+    const events = this.calendarEvents(now).filter((event) => !event.termReadingWeek && !event.foreign);
     if (!events.length) {
       new Notice("There are no visible classes or exams to export.");
       return;

@@ -183,7 +183,7 @@ test("plugin: term settings survive restart, reading classes are omitted from .i
 
   assert.equal(plugin.calendarEvents(new Date(2026, 9, 1))[0].summary, "Linear Algebra");
   assert.equal(plugin.calendarEvents(new Date(2026, 9, 1))[1].termReadingWeek, true);
-  await plugin.exportCalendarIcs();
+  await plugin.exportCalendarIcs(new Date(2026, 9, 1));
   const written = app.created.find((f) => f.path === "schedule-export.ics");
   assert.match(written.text, /SUMMARY:Linear Algebra/);
   assert.doesNotMatch(written.text, /SUMMARY:Physics/);

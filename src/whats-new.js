@@ -14,6 +14,16 @@ const WHATS_NEW_STORAGE_KEY = "mcqTrackerWhatsNew";
 
 const RELEASES = [
   {
+    version: "1.307.41",
+    date: "December 3, 2026",
+    title: "Tall stimuli keep the timer in reach",
+    bullets: [
+      "Long passages, wide tables and code blocks stay inside a narrow practice pane.",
+      "A tall stimulus no longer scrolls the phone timer and answer tools away.",
+      "Figures scale to the pane, and a wide table scrolls instead of pushing it sideways.",
+    ],
+  },
+  {
     version: "1.307.40",
     date: "November 29, 2026",
     title: "Narrow panes keep stimulus inside",
