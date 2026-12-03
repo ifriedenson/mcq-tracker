@@ -90,8 +90,8 @@ for (const [name, text] of Object.entries(FIXTURES)) {
 
 test("stylesheet: big-chunk stimulus cannot push a narrow pane sideways", () => {
   rex(/\.qt-stimulus,[\s\S]*?overflow-wrap: anywhere/, "long passage text wraps");
-  rex(/\.qt-stimulus td,[\s\S]*?overflow-wrap: anywhere/, "long strings inside table cells wrap");
-  rex(/\.qt-stimulus table,[\s\S]*?overflow-x: auto/, "a wide table scrolls inside the pane");
+  rex(/\.qt-stimulus td,[\s\S]*?overflow-wrap: break-word/, "long strings inside table cells wrap");
+  rex(/\.qt-table-wrap \{[^}]*overflow-x: auto/, "a wide table scrolls inside the pane");
   rex(/\.qt-stimulus pre,[\s\S]*?white-space: pre-wrap/, "a pre block wraps");
   rex(/\.qt-stimulus pre code,[\s\S]*?white-space: pre-wrap/, "code inside pre wraps");
   rex(/\.qt-stimulus img,[\s\S]*?max-width: 100%/, "stimulus images are capped");

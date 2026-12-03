@@ -43,6 +43,26 @@ function markdownOwner(app, component) {
   return view instanceof Component ? view : null;
 }
 
+/**
+ * Puts each rendered table in its own scroll container. A table cannot scroll
+ * itself without losing its table layout, so a wide stimulus table used to
+ * squeeze its cells to a few letters per line; the wrapper scrolls instead.
+ * Fake page elements have no querySelectorAll, so headless tests skip this and
+ * the browser harness serializes the same wrapper.
+ */
+function wrapRenderedTables(el) {
+  if (!el || typeof el.querySelectorAll !== "function") return;
+  const tables = Array.from(el.querySelectorAll("table"));
+  for (const table of tables) {
+    const parent = table.parentElement;
+    if (!parent || (parent.classList && parent.classList.contains("qt-table-wrap"))) continue;
+    const wrap = el.ownerDocument.createElement("div");
+    wrap.className = "qt-table-wrap";
+    parent.insertBefore(wrap, table);
+    wrap.appendChild(table);
+  }
+}
+
 function renderMarkdownInto(app, markdown, el, sourcePath, component) {
   const source = prepareMathMarkdown(normalizeFigureMarkers(markdown));
   const owner = markdownOwner(app, component);
@@ -50,7 +70,15 @@ function renderMarkdownInto(app, markdown, el, sourcePath, component) {
     const p = MarkdownRenderer.render
       ? MarkdownRenderer.render(app, source, el, sourcePath, owner)
       : MarkdownRenderer.renderMarkdown(source, el, sourcePath, owner);
-    Promise.resolve(p).catch(() => el.setText(markdown));
+    Promise.resolve(p)
+      .then(() => {
+        try {
+          wrapRenderedTables(el);
+        } catch (e) {
+          /* a table that cannot be wrapped still renders in place */
+        }
+      })
+      .catch(() => el.setText(markdown));
   } catch (e) {
     el.setText(markdown);
   }

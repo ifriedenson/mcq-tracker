@@ -14,6 +14,16 @@ const WHATS_NEW_STORAGE_KEY = "mcqTrackerWhatsNew";
 
 const RELEASES = [
   {
+    version: "1.307.42",
+    date: "December 3, 2026",
+    title: "Big stimuli stay readable and in place",
+    bullets: [
+      "A wide table scrolls sideways instead of squeezing words into single letters.",
+      "A long passage in a practice exam no longer scrolls the timer and finish button away.",
+      "A capped picture keeps its border inside the pane at every width.",
+    ],
+  },
+  {
     version: "1.307.41",
     date: "December 3, 2026",
     title: "Tall stimuli keep the timer in reach",

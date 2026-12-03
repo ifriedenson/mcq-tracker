@@ -1,3 +1,9 @@
+## 1.307.42 - 2026-12-03
+
+- **Stimulus MCQs were rendered and measured, and three layout defects are fixed.** A wide table kept `display: block` plus `overflow-wrap: anywhere`, so an eight-column table squeezed its columns to about 43 px and broke words into single letters; tables now keep their layout, `renderMarkdownInto` wraps each one in a scrolling `.qt-table-wrap`, and cells use `break-word`. A capped image was 2 px wider than its pane because its border sat outside `max-width` (`box-sizing: border-box` on the picture and figure rules). A timed test at a narrow width had no height cap, so a long passage scrolled the timer and Finish button off screen; below 700 px the split fills the screen and each pane scrolls. `tools/stimulus-render/` and `tests/stimulus-layout.test.js` measure the four fixtures (long passage, eight-column table, 1200x320 image, long choices) through the practice question, passage tab, armed answer bar, review page and timed test at 390 px and 1280 px.
+
+Tests: **3,234 pass, 0 fail**; `npm run check` clean; `main.js` rebuilt at 4,381,939 bytes from 391 modules.
+
 ## 1.307.41 - 2026-12-03
 
 - **A tall stimulus keeps the phone timer and tools in reach.** The slim practice bar no longer slides away when a long passage scrolls, so the timer, the tools and the answer bar stay on screen; the mobile split, pane and scroll container carry `min-width: 0` with `overflow-x: hidden`, table cells and `pre code` wrap long strings, and figures cap at the pane width with a scaled image keeping its aspect ratio. `exportCalendarIcs(now)` passes its date to `calendarEvents(now)`, and the term-calendar test pins October with a fixed date instead of exporting an empty current window.

@@ -2777,6 +2777,18 @@ body.theme-dark .qt-task-pill.is-overdue {
 
 /* narrow views (phone, sidebar): stack the passage above the question */
 
+/* A narrow timed test keeps its own bar: the split fills the screen and each
+   pane scrolls, instead of the whole page scrolling the timer and tools off. */
+@media (max-width: 700px) {
+  .qt-wrap.qt-exam {
+    height: 100dvh;
+    max-height: 100%;
+    max-width: none;
+    margin: 0;
+    box-sizing: border-box;
+  }
+}
+
 @container (max-width: 700px) {
   .qt-split {
     grid-template-columns: minmax(0, 1fr);
@@ -3798,6 +3810,7 @@ body.is-mobile.mcq-practice-mode .workspace-leaf-content[data-type="question-tra
   max-width: 100%;
   height: auto;
   display: block;
+  box-sizing: border-box;
   margin: 8px auto;
   border: 1px solid var(--background-modifier-border);
   border-radius: var(--qt-radius-xs);
@@ -3833,12 +3846,10 @@ body.is-mobile.mcq-practice-mode .workspace-leaf-content[data-type="question-tra
   min-width: 0;
 }
 
-.qt-stimulus table,
-.qt-stem table,
-.qt-choice-text table,
-.qt-explanation table,
-.qt-ai table {
-  display: block;
+/* A table keeps its own layout so its head and body stay aligned; when its
+   columns cannot fit, the wrapper scrolls sideways instead of squeezing words
+   into single letters. */
+.qt-table-wrap {
   max-width: 100%;
   overflow-x: auto;
 }
@@ -3851,7 +3862,7 @@ body.is-mobile.mcq-practice-mode .workspace-leaf-content[data-type="question-tra
 .qt-choice-text th,
 .qt-explanation td,
 .qt-explanation th {
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .qt-stimulus pre,
@@ -16199,6 +16210,7 @@ body:not(.theme-dark) .qt-chat-library-actions .qt-chat-library-delete {
 .qt-figure {
   margin: 12px 0;
   max-width: 100%;
+  box-sizing: border-box;
   border: 1px solid var(--background-modifier-border);
   border-radius: var(--qt-radius-sm);
   background: var(--background-primary);

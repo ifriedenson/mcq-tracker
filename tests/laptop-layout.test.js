@@ -51,7 +51,7 @@ test("narrow panes: long stimulus content wraps or scrolls instead of bursting t
   const stack = blockAt("@container (max-width: 700px)");
   assert.match(stack, /\.qt-pane \{[^}]*min-width: 0/, "stacked panes can shrink to the pane width");
   assert.match(css, /\.qt-choice,\s*\.qt-choice-text \{[^}]*min-width: 0/, "choice text can shrink beside its letter");
-  assert.match(css, /\.qt-stimulus table,[\s\S]*?overflow-x: auto/, "stimulus tables scroll instead of bursting the pane");
+  assert.match(css, /\.qt-table-wrap \{[^}]*overflow-x: auto/, "a wrapped stimulus table scrolls instead of bursting the pane");
   assert.match(css, /\.qt-stimulus pre,[\s\S]*?white-space: pre-wrap/, "pre blocks wrap instead of bursting the pane");
 });
 
