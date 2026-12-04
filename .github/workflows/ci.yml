@@ -34,7 +34,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm test
+      - name: Run the tests
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee "$RUNNER_TEMP/tests.log"
+
+      # The job log needs admin rights; the step summary is public, so a failing
+      # leg says which case failed and in which time zone instead of "exit code 1".
+      - name: Show the failing test output
+        if: failure()
+        run: |
+          {
+            echo "### Failing test output (${{ matrix.tz }})"
+            echo '```'
+            tail -n 200 "$RUNNER_TEMP/tests.log" 2>/dev/null || echo "npm test wrote no log"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
       # Fails when main.js is stale, when plan.md's status block no longer
       # matches the version, row counts, source file count or bundle size, or
       # when the release records disagree (manifest/package/versions/notes/tag).
