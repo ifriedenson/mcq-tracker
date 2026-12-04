@@ -119,7 +119,21 @@ jobs:
 
       - name: Run the tests
         if: steps.existing.outputs.published != 'true'
-        run: npm test
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee "$RUNNER_TEMP/tests.log"
+
+      # The job log needs admin rights to fetch, but the step summary is public:
+      # a failing release has to say which case failed where a maintainer can see it.
+      - name: Show the failing test output
+        if: failure()
+        run: |
+          {
+            echo "### Failing test output"
+            echo '```'
+            tail -n 150 "$RUNNER_TEMP/tests.log" 2>/dev/null || echo "npm test wrote no log"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       # npm run check proves the committed main.js at this commit is a build of
       # src/, keeps the plan status honest and ties manifest.json, package.json,
