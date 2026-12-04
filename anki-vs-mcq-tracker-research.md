@@ -195,14 +195,14 @@ Common threads in the two that grew: public, specific, dated, repeated posts; a 
 **This week**
 
 1. **Post the launch on r/ObsidianMD.** Listed for 17 days, never announced. Flair `showcase`, personal account, and **sit in the comments for the first four hours** — that is where Spaceforge's positioning happened. Copy in `grow.md` §4.1.
-2. **Post the forum release thread.** `forum.obsidian.md` → Share & showcase → Plugins, tag `plugin-release`. Permanent and indexed, so it goes first. §4.3.
-3. **Post in Discord `#updates`.** Needs the developer role. Two sentences and a link. §4.4.
-4. **Ask the existing users for a review.** The listing sits at 0 reviews while LearnKit shows two 5-star write-ups, and reviews are visible inside Obsidian. §4.6.
+2. **Post the forum release thread.** `forum.obsidian.md` → Share & showcase → Plugins, tag `plugin-release`. Permanent and indexed, so it goes first. `grow.md` §4.3.
+3. **Post in Discord `#updates`.** Needs the developer role. Two sentences and a link. `grow.md` §4.4.
+4. **Ask the existing users for a review.** The listing sits at 0 reviews while LearnKit shows two 5-star write-ups, and reviews are visible inside Obsidian. `grow.md` §4.6.
 
 **Next two weeks**
 
-5. **Run the update-post loop every 3–4 weeks.** The most proven tactic in the data. Version in the title, three changes, one user credited. §4.2.
-6. **Pitch the two newsletters** — This Week in Obsidian and Obsidian Stats. One short plain-text email each. §4.7.
+5. **Run the update-post loop every 3–4 weeks.** The most proven tactic in the data. Version in the title, three changes, one user credited. `grow.md` §4.2.
+6. **Pitch the two newsletters** — This Week in Obsidian and Obsidian Stats. One short plain-text email each. `grow.md` §4.7.
 7. **Reposition from "flashcards" to "exam practice"** in the manifest description, README title, landing page H1 and every post title. LearnKit won by renaming into a bigger category; this category is uncrowded.
 
 **Next month**
@@ -236,11 +236,11 @@ Done in the repo: README review ask, category rename, metrics baseline row, demo
 Yours to send, in this order — each needs an account this repo cannot log into:
 
 - [ ] Forum Share & showcase thread, `plugin-release` tag (`grow.md` §4.3)
-- [ ] Discord `#updates` message, after getting the developer role (§4.4)
-- [ ] r/ObsidianMD launch post (§4.1), replies for four hours
-- [ ] Two newsletter emails (§4.7)
-- [ ] One creator outreach per channel type, demo vault offered (§4.8)
-- [ ] Next release: version-in-title update post (§4.2)
+- [ ] Discord `#updates` message, after getting the developer role (`grow.md` §4.4)
+- [ ] r/ObsidianMD launch post (`grow.md` §4.1), replies for four hours
+- [ ] Two newsletter emails (`grow.md` §4.7)
+- [ ] One creator outreach per channel type, demo vault offered (`grow.md` §4.8)
+- [ ] Next release: version-in-title update post (`grow.md` §4.2)
 
 Order matters: the forum thread and Discord message are permanent and indexed, so they should exist *before* Reddit drives people to search.
 

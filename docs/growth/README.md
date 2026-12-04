@@ -9,13 +9,13 @@ The playbook is [`docs/grow.md`](../grow.md). This file is the checklist you act
 | README review ask | **Done** | repo |
 | Category rename ("exam practice") | **Done** | repo |
 | Metrics baseline row | **Done** | repo |
-| Demo vault for outreach | **Exists** — `samples/sample-vault` | repo |
+| Demo vault for outreach | **Done** — `samples/sample-vault`, with a README | repo |
 | r/ObsidianMD launch post | **Ready to send** | you |
 | Forum `plugin-release` thread | **Ready to send** | you |
 | Discord `#updates` message | **Ready to send** | you |
 | Two newsletter pitches | **Ready to send** | you |
 | Creator outreach | **Ready to send** | you |
-| Update post for the next release | **Blocked** on a release existing | you |
+| Update post for 1.307.44 | **Ready to send** | you |
 
 Nothing in the "yours to send" rows can be done from this repository — they need your Reddit, Obsidian forum, Discord and email accounts. The text for each is final in `grow.md` §4; this sheet only tells you where it goes and what to do in the first hour.
 
@@ -58,9 +58,9 @@ Order matters. The forum thread and Discord message are permanent and indexed, s
 - **Attach or link the demo vault.** `samples/sample-vault` already exists with a README and openable question notes. Zip it, or send the repo link plus the sample vault path. This is the whole offer — nobody wants to author test questions on camera.
 - Send individually. Reference a specific video so it is obviously not a template.
 
-### 7. Next release — `grow.md` §4.2
+### 7. Update post for 1.307.44 — `grow.md` §4.2
 
-- Ship something a user asked for (the Tally form is the input), then post the update with the version in the title.
+- 1.307.44 shipped on 2026-12-04, so there is a version to name. Post the update with the version in the title.
 - This is the highest-leverage repeatable step in the whole doc: Spaceforge's run rate roughly doubled after its v1.1.0 post (§1).
 - Cadence: every 3–4 weeks, not every patch.
 

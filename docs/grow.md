@@ -315,9 +315,9 @@ Three things to actually watch:
 - [ ] Email This Week in Obsidian and Obsidian Stats (§4.7)
 - [ ] One creator outreach per channel type, with the demo vault offered (§4.8)
 
-**Waiting on a release.**
+**Ready now: the release exists.** 1.307.44 shipped on 2026-12-04, so this step is no longer blocked on a release. It is simply unsent.
 
-- [ ] Ship the next release with a version-in-title update post (§4.2) — the template is ready; there is nothing truthful to announce until a release exists.
+- [ ] Post the version-in-title update for `1.307.44` (§4.2) — the template is ready, and the changes since the last announcement are the folder-share ZIP (1.307.36) and the stimulus and exam rendering fixes at phone and laptop widths (1.307.37–1.307.44).
 
 **Deliberately not done.** §4.6 also floated a one-time in-plugin notice after a user's Nth review session. That is a product change with its own tests, not a growth step, so it is not part of this pass.
 
