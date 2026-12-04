@@ -54,6 +54,23 @@ export function chromePath() {
   return null;
 }
 
+/** Rejects when `promise` has not settled within `ms`, so a stalled browser fails instead of hanging. */
+function withDeadline(promise, ms, label, onTimeout) {
+  let timer;
+  const deadline = new Promise((_, reject) => {
+    timer = setTimeout(() => {
+      if (onTimeout) onTimeout();
+      reject(new Error(`${label} did not finish within ${ms}ms`));
+    }, ms);
+  });
+  return Promise.race([promise, deadline]).finally(() => clearTimeout(timer));
+}
+
+/** Opening or answering a stalled DevTools socket is the one wait that can hang forever. */
+const CONNECT_TIMEOUT_MS = 20000;
+const COMMAND_TIMEOUT_MS = 30000;
+const RUN_TIMEOUT_MS = 180000;
+
 export function chromeLibs() {
   return process.env.QT_CHROME_LIBS || "";
 }
@@ -100,6 +117,7 @@ export async function withBrowser(fn) {
   });
 
   const ws = new WebSocket(wsUrl);
+  const stop = () => { try { child.kill("SIGKILL"); } catch { /* already gone */ } };
   let next = 1;
   const pending = new Map();
   const listeners = [];
@@ -113,17 +131,23 @@ export async function withBrowser(fn) {
       for (const listener of listeners) listener(msg);
     }
   });
-  await new Promise((resolve, reject) => {
+  await withDeadline(new Promise((resolve, reject) => {
     ws.addEventListener("open", resolve);
     ws.addEventListener("error", reject);
-  });
-  const send = (method, params = {}, sessionId) => new Promise((resolve, reject) => {
+  }), CONNECT_TIMEOUT_MS, "the DevTools websocket", stop);
+  const send = (method, params = {}, sessionId) => {
     const id = next++;
-    pending.set(id, { resolve, reject });
-    ws.send(JSON.stringify({ id, method, params, sessionId }));
-  });
+    const answer = new Promise((resolve, reject) => {
+      pending.set(id, { resolve, reject });
+      ws.send(JSON.stringify({ id, method, params, sessionId }));
+    });
+    return withDeadline(answer, COMMAND_TIMEOUT_MS, `the ${method} command`, () => {
+      pending.delete(id);
+      stop();
+    });
+  };
   try {
-    return await fn({ send, on: (listener) => listeners.push(listener) });
+    return await withDeadline(fn({ send, on: (listener) => listeners.push(listener) }), RUN_TIMEOUT_MS, "the browser run", stop);
   } finally {
     ws.close();
     child.kill("SIGKILL");

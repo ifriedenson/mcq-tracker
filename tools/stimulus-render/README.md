@@ -50,7 +50,10 @@ problems; without the library folder the browser does not start.
 fails on: a page that scrolls sideways, a stimulus/pane/scroller that overflows
 its box, a practice bar or armed answer bar off screen, a narrow page that
 scrolls its bar away, an image wider than its pane or stretched out of
-proportion, and a choice whose text runs under its letter. It skips when no
-browser is found.
+proportion, a table wider than its box that cannot scroll, and a choice whose
+text runs under its letter. It runs only when `QT_CHROME` or `CHROME` names a
+browser, so `npm test` never drives whatever Chrome a machine happens to have;
+every wait has a deadline (20 s to connect, 30 s per command, 3 minutes for the
+run) and the test itself gives up after four.
 
 Screenshots of the same fixtures are in `artifacts/stimulus-render/`.

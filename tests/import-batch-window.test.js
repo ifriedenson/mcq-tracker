@@ -856,7 +856,9 @@ test("batch import: a long answer check shows how long it has been waiting", asy
   modal.statusEl = { setText: (value) => (text = String(value)) };
   const stop = modal.waitClock(() => "Checking answer 1 of 1: note...");
   assert.match(text, /Checking answer 1 of 1: note\.\.\. \(0:00\)/, "the wait starts at zero");
-  await sleep(1100);
+  // The clock ticks on a one-second interval, so a loaded machine can paint
+  // that tick a little late; wait for the line itself instead of the wall clock.
+  await waitFor(() => /\(0:01\)/.test(text), "the wait clock to count up");
   assert.match(text, /\(0:01\)/, "the line counts up, so a stall is visible in minutes");
   stop();
   const kept = text;

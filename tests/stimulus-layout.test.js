@@ -13,8 +13,9 @@
  * practice bar and the armed answer bar stay on screen, a wide image is capped
  * to the pane, and no answer choice's text runs under its letter label.
  *
- * Without a Chromium binary these cases skip; tools/stimulus-render/README.md
- * says how to point QT_CHROME (and QT_FONTS) at one.
+ * The cases run only when QT_CHROME (or CHROME) points at a browser, and they
+ * give up after four minutes, so a machine that merely has a Chrome installed
+ * cannot turn `npm test` into a stalled browser session.
  */
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -34,7 +35,11 @@ for (const kind of KINDS) {
   CASES.push(Object.assign({ kind, state: "test", surface: "exam", label: "exam desktop" }, DESKTOP));
 }
 
-test("stimulus practice and timed tests stay inside the pane and keep their bar", async (t) => {
+test("stimulus practice and timed tests stay inside the pane and keep their bar", { timeout: 240000 }, async (t) => {
+  if (!process.env.QT_CHROME && !process.env.CHROME) {
+    t.skip("set QT_CHROME to a chrome/chrome-headless-shell binary to run the layout harness");
+    return;
+  }
   const browser = await import(path.join("..", "tools", "stimulus-render", "browser.mjs"));
   if (!browser.chromePath()) {
     t.skip("no Chromium found; set QT_CHROME to a chrome/chrome-headless-shell binary");
