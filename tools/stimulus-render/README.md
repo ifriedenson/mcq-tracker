@@ -56,4 +56,23 @@ browser, so `npm test` never drives whatever Chrome a machine happens to have;
 every wait has a deadline (20 s to connect, 30 s per command, 3 minutes for the
 run) and the test itself gives up after four.
 
-Screenshots of the same fixtures are in `artifacts/stimulus-render/`.
+## As a timed test
+
+`exam-audit.mjs` builds a four-question timed test in `TestView` — a
+1,046-word passage, a ten-column twelve-row table, a 1600x1200 image and a
+plain question — at 1280, 700 and 390 px, and measures the timer, Finish test,
+question nav, Previous/Next, both panes, the table wrapper and the image:
+
+```sh
+QT_CHROME=/tmp/chromium QT_CHROME_LIBS=/tmp/lib QT_FONTS=/tmp/fonts/fonts.conf \
+  node tools/stimulus-render/exam-audit.mjs shots
+# audit a downloaded release instead of the workspace build:
+QT_MAIN=/tmp/rel43/main.js QT_CSS=/tmp/rel43/styles.css \
+  node tools/stimulus-render/exam-audit.mjs
+```
+
+It writes `artifacts/stimulus-render/exam-audit/metrics.json` and one
+screenshot per case, and exits non-zero on any problem.
+`tests/stimulus-exam-layout.test.js` runs the same cases without screenshots.
+
+Screenshots of the practice fixtures are in `artifacts/stimulus-render/`.

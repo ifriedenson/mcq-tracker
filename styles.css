@@ -2609,6 +2609,9 @@ body.theme-dark .qt-task-pill.is-overdue {
 .qt-split.is-single .qt-pane-right {
   width: 100%;
   max-width: 780px;
+  /* 100% plus the pane's 28px horizontal padding overflowed a narrow screenshot
+     by exactly 28px; the border box keeps the padding inside the column. */
+  box-sizing: border-box;
   margin: 0 auto;
 }
 

@@ -21,7 +21,10 @@ const root = path.join(here, "..", "..");
 const require = createRequire(import.meta.url);
 const { load, obsidian } = require(path.join(root, "tests", "helpers", "load.js"));
 const { makeApp, makeDom } = require(path.join(root, "tests", "helpers", "fake.js"));
-const { T, Plugin: QT } = load();
+// Point QT_MAIN at a released main.js (and QT_CSS at its styles.css) to drive the
+// exact bytes users downloaded instead of the workspace build.
+const BUNDLE = process.env.QT_MAIN ? path.resolve(process.env.QT_MAIN) : null;
+const { T, Plugin: QT } = load(BUNDLE || undefined);
 
 /* ---- a small Markdown subset: paragraphs, headings, quotes, lists, tables, code, images ---- */
 
@@ -148,7 +151,7 @@ export const FIXTURES = {
 
 const STYLE_KEYS = ["width", "height", "minWidth", "maxWidth", "display", "flex", "transform", "padding", "margin"];
 
-function serialize(node) {
+export function serialize(node) {
   const tag = node.meta && node.meta.tag && node.meta.tag !== "root" ? node.meta.tag : null;
   const attrs = Object.assign({}, (node.meta && node.meta.attrs) || {});
   const classes = [...(node.classes || [])].join(" ");
@@ -176,9 +179,9 @@ function serializeChildren(node) {
 
 /* ---- render a fixture through PracticeView ---- */
 
-const CSS = fs.readFileSync(path.join(root, "styles.css"), "utf8");
+const CSS = fs.readFileSync(process.env.QT_CSS ? path.resolve(process.env.QT_CSS) : path.join(root, "styles.css"), "utf8");
 
-const VARIABLES = `
+export const VARIABLES = `
 :root {
   --font-text: -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-interface: -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -217,7 +220,16 @@ const VARIABLES = `
 html, body { margin: 0; padding: 0; height: 100%; background: var(--background-primary); color: var(--text-normal);
   font-family: var(--font-text); font-size: 16px; }
 body { overflow: hidden; }
+/* Obsidian's own layout: the leaf content and the view content are full height.
+   The exam wrap asks for height: 100%, so without this a page taller than the
+   screen says "the page scrolls" when the app would scroll a pane instead. */
+.workspace-leaf-content,
+.view-content { height: 100%; min-height: 0; }
+.view-content { width: 100%; display: flex; flex-direction: column; overflow-y: auto; overflow-x: hidden; }
 `;
+
+export { T, QT, obsidian, makeApp, makeDom };
+export { BUNDLE, CSS };
 
 export async function buildPage(kind, { mobile = true, state = "question", surface = "practice" } = {}) {
   const text = FIXTURES[kind];

@@ -14,6 +14,14 @@ const WHATS_NEW_STORAGE_KEY = "mcqTrackerWhatsNew";
 
 const RELEASES = [
   {
+    version: "1.307.44",
+    date: "December 4, 2026",
+    title: "A question without a passage fits the screen",
+    bullets: [
+      "A question without a passage no longer hangs past the right edge of a narrow screen.",
+    ],
+  },
+  {
     version: "1.307.43",
     date: "December 3, 2026",
     title: "Big stimuli stay readable and in place",
