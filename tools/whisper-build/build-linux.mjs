@@ -135,8 +135,16 @@ function main() {
   console.log(`whisper.cpp ${options.tag} → ${dir}`);
   console.log("Nothing here is added to git, the plugin folder or main.js.");
 
-  if (process.platform !== "linux") {
-    console.log(`Note: this recipe is written for Linux; you are on ${process.platform} (macOS can "brew install whisper-cpp").`);
+  if (process.platform === "darwin") {
+    console.log(
+      "Note: you are on macOS, where this script runs unchanged (it counts CPUs itself, so no nproc).\n" +
+        'Prerequisites are under "macOS" in docs/whisper-build-linux.md, a downloaded build under\n' +
+        '"macOS: a downloaded build and quarantine", and "brew install whisper-cpp" is the alternative.'
+    );
+  } else if (process.platform !== "linux") {
+    console.log(
+      `Note: this recipe is written for Linux and macOS; you are on ${process.platform}, so the flags and paths may differ.`
+    );
   }
 
   fs.mkdirSync(dir, { recursive: true });

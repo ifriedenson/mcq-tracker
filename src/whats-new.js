@@ -14,6 +14,17 @@ const WHATS_NEW_STORAGE_KEY = "mcqTrackerWhatsNew";
 
 const RELEASES = [
   {
+    version: "1.307.45",
+    date: "December 4, 2026",
+    title: "The transcriber recipe now covers Macs",
+    bullets: [
+      "The build recipe now covers macOS as well as Linux.",
+      "A Mac section lists the Xcode command-line tools and how to get CMake.",
+      "A downloaded build's Gatekeeper warning is explained, with the command to clear it.",
+      "Homebrew's whisper-cpp is offered as the simpler alternative to a source build.",
+    ],
+  },
+  {
     version: "1.307.44",
     date: "December 4, 2026",
     title: "A question without a passage fits the screen",

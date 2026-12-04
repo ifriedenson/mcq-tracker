@@ -105,9 +105,10 @@ was not hashed first.
    read exactly what may be fetched, and no URL is assembled from user input.
 
 **macOS note.** A downloaded binary carries the quarantine attribute and
-Gatekeeper will warn about it. The plan documents that, and offers a "point at
-your own `whisper-cli`" field so a Homebrew install works without the plugin
-touching system security settings (`xattr` is never run).
+Gatekeeper will warn about it. [whisper-build-linux.md](whisper-build-linux.md#macos-a-downloaded-build-and-quarantine)
+documents that, and offers a "point at your own `whisper-cli`" field so a
+Homebrew install works without the plugin touching system security settings
+(`xattr` is never run).
 
 ## Capture and note surfaces
 
@@ -228,8 +229,8 @@ Still not verified here, and left on the owner sheet: a real microphone
 (`MediaRecorder` in Obsidian), a live Obsidian window, the managed Windows
 asset, multilingual audio, and a 45-minute lecture's wall time and memory.
 
-On Linux the program is always the owner's own build; the one-command recipe
-for it is [whisper-build-linux.md](whisper-build-linux.md).
+On Linux and macOS the program is always the owner's own build; the
+one-command recipe for both is [whisper-build-linux.md](whisper-build-linux.md).
 
 Each slice is independently shippable and leaves the plugin working when the
 module is off.
