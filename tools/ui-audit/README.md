@@ -27,6 +27,64 @@ DISPLAY=:102 obsidian \
 `DISPLAY`, `LD_LIBRARY_PATH` and `FONTCONFIG_PATH` must match the Obsidian
 build when it is unpacked outside a system package.
 
+## Rebuilding the rig without root
+
+This is how the rig was rebuilt from nothing for the 1.307.45 pass, in a
+container with no X server, no GTK stack and no root. Xvfb and Obsidian are
+unpacked into a private tree and started inside a user namespace, where only
+`mount --bind` is available: overlayfs is refused with `wrong fs type … on
+overlay`.
+
+1. Unpack the Obsidian 1.15.x AppImage with `--appimage-extract`; the binary is
+   `squashfs-root/obsidian`.
+2. Unpack X and GTK. `fetch-deps.mjs` downloads
+   `dists/noble/{main,universe}/binary-amd64/Packages.xz` from
+   `archive.ubuntu.com`, resolves the seeds — `xvfb`, `xserver-common`,
+   `x11-xkb-utils`, `xkb-data`, `fonts-dejavu-core`, `fontconfig`,
+   `libgtk-3-0t64`, `libnss3`, `libgbm1`, `libasound2t64` and the X, ATK, Cairo
+   and Pango libraries Obsidian loads — and unpacks every deb with `dpkg -x`
+   into `root/`. Packages whose files must stay the host's own (`libc6`,
+   `libgcc-s1`, `libstdc++6`, `zlib1g`, `libselinux1`, `dpkg`, `base-files`,
+   …) are skipped. `dpkg -x` only writes files; nothing is installed or
+   registered with the system.
+3. Xvfb looks for `xkbcomp` at its compiled-in `/usr/bin/xkbcomp`, and neither
+   `-xkbdir` nor `XKB_BINDIR` moves that lookup. Copy `/usr/bin` to `fakebin/`,
+   add `root/usr/bin/xkbcomp`, then bind that directory over `/usr/bin` inside
+   the namespace before starting `root/usr/bin/Xvfb`:
+
+   ```sh
+   unshare -rm bash -c '
+     mount --bind /tmp/rig/fakebin /usr/bin || exit 1
+     /tmp/rig/root/usr/bin/Xvfb :102 -screen 0 1920x1200x24 \
+       -xkbdir /tmp/rig/root/usr/share/X11/xkb -nolisten tcp &'
+   ```
+
+4. Point `FONTCONFIG_FILE` at a config naming the unpacked font directory
+   (`root/usr/share/fonts`) and a writable `cachedir`; the unpacked tree has no
+   usable font cache and the build fails without one.
+5. Start Obsidian with `LD_LIBRARY_PATH` naming
+   `root/usr/lib/x86_64-linux-gnu`, `DISPLAY=:102`, and `HOME`,
+   `XDG_CONFIG_HOME`, `XDG_CACHE_HOME` and `--user-data-dir` inside the rig so
+   nothing touches the real profile.
+6. Provision the vault: the plugin files in
+   `.obsidian/plugins/mcq-tracker/` (`main.js`, `manifest.json`,
+   `styles.css`) and `["mcq-tracker"]` in
+   `.obsidian/community-plugins.json`, plus `obsidian.json` in the user-data
+   directory holding `{"vaults":{"rigvault":{"path":…,"open":true}}}` —
+   without it Obsidian opens `app://obsidian.md/starter.html` instead of the
+   vault.
+7. A fresh profile still starts in Restricted mode, so the plugin-list file is
+   not enough: run `app.plugins.setEnable(true)` before
+   `enablePlugin("mcq-tracker")`, otherwise `app.plugins.plugins` stays empty
+   and no `mcq-tracker:` command id resolves.
+8. Run each theme separately. `run.mjs` takes the theme as a filter and a
+   `light` run skips every dark job, so dark evidence needs its own
+   `node tools/ui-audit/run.mjs <jobs> dark`.
+
+The rig lives under `/tmp` and is not part of the repository or of any
+checkpoint, so it does not survive a session restart and has to be rebuilt
+from step 1.
+
 ## Run
 
 From the repository root:
