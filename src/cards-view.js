@@ -93,6 +93,10 @@ class CardView extends ItemView {
     this.previewValues = null;
     this.previewBuilds = 0;
     this.previewCram = false;
+    /* The control a repaint should hand the keyboard back to, and whether the
+       view has been closed while an async read was still running. */
+    this.focusKey = "";
+    this.closed = false;
     this.speechFactory = null; // tests and hosts can inject a recognition boundary
     this.speechRecognition = null;
     this.speechListening = false;
@@ -117,6 +121,7 @@ class CardView extends ItemView {
 
   async onOpen() {
     this.contentEl.addClass("qt-root");
+    this.closed = false;
     this.render();
     // Keyboard review: space flips, 1-4 rate. Typing in a field is left alone.
     if (typeof activeDocument.addEventListener === "function") {
@@ -168,7 +173,8 @@ class CardView extends ItemView {
   onKey(ev) {
     if (this.state !== "review" || this.busy || !this.current) return;
     const t = ev && ev.target;
-    if (t && /^(input|textarea|select)$/i.test(t.tagName || "")) return;
+    // A focused control keeps its own keys: Space on a button is a press, not a flip.
+    if (t && (/^(input|textarea|select|button|a|summary|details)$/i.test(t.tagName || "") || t.isContentEditable === true)) return;
     if (ev.key === " " || ev.key === "Enter") {
       if (!this.mother && this.answerModeFor(this.current) !== "flip") return;
       ev.preventDefault();
@@ -388,7 +394,19 @@ class CardView extends ItemView {
     return resolveAnswerMode(card.answerMode, !!(Platform && Platform.isMobile));
   }
 
-  render() {
+  render(focusKey) {
+    this.focusKey = focusKey || "";
+    this.paint();
+    this.focusKey = "";
+  }
+
+  claimFocus(key, el) {
+    if (!this.focusKey || this.focusKey !== key) return;
+    this.focusKey = "";
+    if (el && typeof el.focus === "function") el.focus();
+  }
+
+  paint() {
     const p = this.plugin;
     const el = this.contentEl;
     el.empty();
@@ -1090,7 +1108,7 @@ class CardView extends ItemView {
     if (!this.current) return;
     this.revealed = true;
     this.revealEffect = this.nextRevealEffect();
-    this.render();
+    this.render("focus:answer");
   }
 
   /** Grade a typed or dictated answer locally, then ask AI only when the local result is unsure. */
@@ -1398,7 +1416,11 @@ class CardView extends ItemView {
 
     const effect = this.revealEffect;
     this.revealEffect = "";
-    const answer = root.createDiv({ cls: `qt-cards-box qt-cards-answer${effect ? ` ${effect}` : ""}` });
+    const answer = root.createDiv({
+      cls: `qt-cards-box qt-cards-answer${effect ? ` ${effect}` : ""}`,
+      attr: { role: "status", "aria-live": "polite", "aria-label": "The card answer", tabindex: "-1" },
+    });
+    this.claimFocus("focus:answer", answer);
     answer.createDiv({ cls: "qt-cards-answer-label", text: card.body.kind === "vocab" ? "Definition" : "Answer" });
     if (card.body.backExpectation) {
       answer.createDiv({ cls: "qt-cards-expectation", text: `Expected: ${card.body.backExpectation}` });
@@ -1488,6 +1510,7 @@ class CardView extends ItemView {
   }
 
   onClose() {
+    this.closed = true;
     this.stopDictation();
     this.contentEl.empty();
   }

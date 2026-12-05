@@ -84,16 +84,30 @@ class QtHubView extends ItemView {
       const button = bar.createEl("button", {
         cls: "qt-hub-tab" + (active ? " is-active" : ""),
         text: tab.label,
-        attr: { role: "tab", "aria-selected": active ? "true" : "false", title: `${tab.label} inside ${this.spec.title}` },
+        attr: {
+          role: "tab",
+          id: this.tabElementId(tab.id),
+          "aria-controls": this.paneElementId(tab.id),
+          "aria-selected": active ? "true" : "false",
+          tabindex: active ? "0" : "-1",
+          title: `${tab.label} inside ${this.spec.title}`,
+        },
       });
       button.setAttr("type", "button");
       button.addEventListener("click", () => this.showHubTab(tab.id));
       button.addEventListener("keydown", (event) => {
-        if (!event || (event.key !== "ArrowRight" && event.key !== "ArrowLeft")) return;
+        if (!event || !["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
         if (typeof event.preventDefault === "function") event.preventDefault();
         const ids = tabs.map((entry) => entry.id);
         const at = ids.indexOf(tab.id);
-        const next = event.key === "ArrowRight" ? ids[(at + 1) % ids.length] : ids[(at - 1 + ids.length) % ids.length];
+        const next =
+          event.key === "Home"
+            ? ids[0]
+            : event.key === "End"
+              ? ids[ids.length - 1]
+              : event.key === "ArrowRight"
+                ? ids[(at + 1) % ids.length]
+                : ids[(at - 1 + ids.length) % ids.length];
         this.showHubTab(next);
         const target = this.tabButtons[next];
         if (target && typeof target.focus === "function") target.focus();
@@ -105,10 +119,26 @@ class QtHubView extends ItemView {
     for (const tab of tabs) {
       const pane = body.createDiv({ cls: "qt-hub-pane" + (tab.id === this.activeTab ? " is-active" : "") });
       pane.setAttr("role", "tabpanel");
-      pane.setAttr("aria-label", tab.label);
+      pane.setAttr("id", this.paneElementId(tab.id));
+      pane.setAttr("aria-labelledby", this.tabElementId(tab.id));
       const entry = { tab, el: pane, view: null, error: null };
       this.panes[tab.id] = entry;
       this.mountPane(entry);
+    }
+  }
+
+  tabElementId(id) {
+    return `qt-hub-tab-${this.spec.type}-${id}`;
+  }
+
+  paneElementId(id) {
+    return `qt-hub-pane-${this.spec.type}-${id}`;
+  }
+
+  /** Only the selected tab is in the tab order, the rest are one arrow away. */
+  paintTabStops() {
+    for (const [id, button] of Object.entries(this.tabButtons || {})) {
+      if (button && typeof button.setAttr === "function") button.setAttr("tabindex", id === this.activeTab ? "0" : "-1");
     }
   }
 
@@ -174,8 +204,13 @@ class QtHubView extends ItemView {
       }
     }
     const entry = this.panes[wanted];
+    if (!entry) return null;
+    const firstMount = !entry.view;
     const view = this.mountPane(entry);
-    if (view && typeof view.render === "function") view.render();
+    // A mounted child keeps its own state, including anything typed into it;
+    // only the first mount is painted here.
+    if (firstMount && view && typeof view.render === "function") view.render();
+    this.paintTabStops();
     return view;
   }
 

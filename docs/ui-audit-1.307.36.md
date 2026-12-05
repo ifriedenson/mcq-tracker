@@ -26,8 +26,10 @@ Study tools, Recent files and the Pomodoro view are fixed end to end (and each
 fix is pinned in a test); the Study workspace (typing P0 and the whole focus
 tail), the Review sidebar's Pomodoro strip, the Practice and Timed test P0 rows,
 Practice's confidence gate, question-menu modal model, cross-out toggle and
-phone tablists, Today's and the Review calendar's repaint focus, and the Study
-agent's streaming transcript and labelled log are fixed and tested as well.
+phone tablists, Today's and the Review calendar's repaint focus, the Study
+agent's streaming transcript and labelled log, the hubs' mount-once tabs and
+roving tab strip, and Flashcards' reveal announcement, keydown yield and
+closed-pane triage guard are fixed and tested as well.
 Every other row is marked **Blocked** with the reason that applies. No row is
 left as a bare open item. Rows whose fix is code-level are pinned by tests that
 fail on the parent tree; claims that need a rendered window (contrast, target
@@ -79,6 +81,10 @@ queue at the end of this document.
 | Review calendar: choosing a day keeps focus on the same cell and keeps the scroll offset; the fingerprint helpers now live in `view-helpers` and are shared by Study workspace, Today and Review calendar | `src/review-calendar-view.js`, `src/view-helpers.js`, `src/study-workspace-view.js`, `tests/review-calendar.test.js` |
 | Study agent: a stream delta rewrites only the live bubble, finished turns keep their nodes, and the transcript follows the reply only when the reader was already at the bottom | `src/chat-panel.js`, `tests/chat-panel-copilot.test.js` |
 | Study agent: the transcript is a labelled `role="log"` live region | `src/chat-panel.js`, `tests/chat-panel-copilot.test.js` |
+| Hubs: switching tabs paints only a first mount, so a mounted child keeps its state and typed text; tabs gained ids, `aria-controls`, `aria-labelledby` panels, a roving tab stop and Home/End | `src/hub-view.js`, `tests/hub-views.test.js` |
+| Flashcards: reveal repaints through `render(focusKey)` and moves focus to the answer, which is a labelled `role="status"` live region with `tabindex="-1"` | `src/cards-view.js`, `tests/card-reveal.test.js` |
+| Flashcards: the review keydown yields to any focused control, so Space on a button no longer flips and rates the card | `src/cards-view.js`, `tests/card-reveal.test.js` |
+| Flashcards: `onClose()` marks the pane closed, so a slow triage read that finishes afterwards no longer repaints it | `src/cards-view.js`, `tests/cards.test.js` |
 
 The backlog below carries a state on every row.
 
@@ -128,7 +134,7 @@ change: each finding now carries its state, so no row is a bare open item.
 ## Today — `src/today-view.js`, `src/hub-view.js`
 
 - **P1** `today-view.js:51` (+ `:281-285`, `:312-315`, `:323-326`, `:596`) — every state change re-renders through `el.empty()`, dropping focus — **Fixed**: the pane now records the focused control on `focusin` (tag plus `aria-label`/`name`/text) and repaints through `render(focusKey)`/`paint()`, which hands focus back to the rebuilt control and restores the scroll offset. That covers the mastery select, day chips, attendance buttons, resources and async grading without naming each site; a caller that knows its control can also pass an explicit `focusKey` through `claimFocus()`. Pinned by `tests/today.test.js` (“today: a repaint hands focus and the scroll offset back”).
-- **P1** `hub-view.js:178` — `showHubTab()` renders an already-mounted child, discarding typed text — **Blocked** `interaction-model`: hubs must mount once and toggle visibility, which changes how all three hubs create their tabs.
+- **P1** `hub-view.js:178` — `showHubTab()` renders an already-mounted child, discarding typed text — **Fixed**: a tab switch now only paints a child the first time it is mounted (`onOpen` plus that first render); revisiting a tab toggles `is-active`/`aria-selected`/the tab stop and leaves the mounted view — and anything typed into it — untouched. Pinned by `tests/hub-views.test.js` (“hubs: revisiting a tab does not repaint the mounted child”), which fails on the old unconditional `view.render()`.
 - **P2** `today-view.js:308-310` — visible label is a `span`, select repeats it — **Blocked** `pane-pass`.
 - **P2** `today-view.js:658` — "Discard" ends a running focus session with no confirm/undo — **Blocked** `product-decision`: an undo has to restore the session's start time and logged minutes, and the owner has to say whether an ended session can count again.
 - **P2** `styles.css:4968`, `:4974` — `.qt-today-title` / `.qt-today-meta` have no `overflow-wrap` *(needs measurement)* — **Blocked** `live-render`.
@@ -137,7 +143,7 @@ change: each finding now carries its state, so no row is a bare open item.
 - **P2** `today-view.js:180`, `:181`, `:226` — three tick branches call `render()` — **Blocked** `interaction-model`: focus and scroll now survive those repaints, but the 60 s branches still redraw the whole pane; patching the date, live count and next-class text in place is the remaining work.
 - **P2** `today-view.js:589-596` — async "Grade pending" outcome only via `Notice` — **Blocked** `pane-pass`.
 - **P2** `today-view.js:667` — focus-session course field: placeholder-only label, no `autocomplete="off"` — **Blocked** `pane-pass`.
-- **P2** `hub-view.js:80-107` — tablist lacks roving tabindex, `id`/`aria-controls`, `aria-labelledby` panels and Home/End — **Blocked** `pane-pass`: the Study tools tablist conversion ports here once the hub stops re-rendering (the P1 above).
+- **P2** `hub-view.js:80-107` — tablist lacks roving tabindex, `id`/`aria-controls`, `aria-labelledby` panels and Home/End — **Fixed**: each hub tab has an id and `aria-controls`, each panel an id and `aria-labelledby`, only the selected tab is in the tab order (`paintTabStops()` moves it on every switch), and Arrow/Home/End move the selection and the keyboard. Pinned by “hubs: only the selected tab is in the tab order and Home/End reach the ends”.
 
 ## Practice — `src/practice-view.js`
 
@@ -215,13 +221,13 @@ Every finding in this section is **Fixed** this pass, pinned in
 
 ## Flashcards — `src/cards-view.js`
 
-- **P1** `:1088-1093` — reveal re-renders, destroying the focused button; answer not announced — **Blocked** `interaction-model`.
-- **P1** `:168-196` — document keydown ignores only inputs, so Space on a focused button flips and rates — **Blocked** `interaction-model`: the shortcut layer has to yield to any focused control, which changes every global handler in the view.
+- **P1** `:1088-1093` — reveal re-renders, destroying the focused button; answer not announced — **Fixed**: the pane paints through `render(focusKey)`/`paint()` and `claimFocus()`, the answer block is `role="status"` + `aria-live="polite"` with `tabindex="-1"`, and `reveal()` repaints with `“focus:answer”` so the answer itself takes the keyboard and is announced. Pinned by `tests/card-reveal.test.js` (“cards: revealing focuses and announces the answer”).
+- **P1** `:168-196` — document keydown ignores only inputs, so Space on a focused button flips and rates — **Fixed**: the document handler now yields to `input`, `textarea`, `select`, `button`, `a`, `summary`, `details` and any `contentEditable` target, so Space on a focused control is that control's press and the page-wide flip still works from the body. Pinned by “cards: Space on a focused button is a press, not a flip”.
 - **P1** `styles.css:78` — `--qt-text-faint` resolves at `:root` — **Fixed** earlier in this audit: the token is remapped inside `.qt-root`.
 - **P1** `:566-578`, `styles.css:18530` — bulk checkbox 18×18, text not a label, ticking re-renders — **Blocked** `live-render` for the target; the re-render belongs to the interaction-model rows.
 - **P1** `:531-541`, `:713-724` — deck/course/quality chips are class-only selection — **Blocked** `pane-pass`.
 - **P1** `:686-690` — `aria-label` "Edit X" with visible text "Fix" (2.5.3) — **Blocked** `pane-pass`.
-- **P1** `:616-633` — `ensureTriage` awaits vault reads then re-renders; `closed` is never set — **Blocked** `interaction-model`.
+- **P1** `:616-633` — `ensureTriage` awaits vault reads then re-renders; `closed` is never set — **Fixed**: the view marks itself closed in `onClose()` and clears it in `onOpen()`, and the triage read already refuses to repaint once closed, so a read that finishes after the pane is gone paints nothing. Pinned by `tests/cards.test.js` (“cards: a triage read that finishes after the view closed does not repaint”), which fails on the old never-set flag.
 - **P2** `:1316-1321` — "Your answer" label not associated; textarea has two names — **Blocked** `pane-pass`.
 - **P2** `:1331-1337` — dictate `aria-label` never updates when the text becomes "Stop dictation" — **Blocked** `pane-pass`.
 - **P2** `:471-475`, `styles.css:5241` — "Cram session"/"Cram" hints not linked; truncated titles have no `title` — **Blocked** `pane-pass`.

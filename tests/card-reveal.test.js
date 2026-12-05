@@ -172,3 +172,28 @@ test("cards: a corrupt saved reveal setting falls back to instant and a valid on
   await restarted.onload();
   assert.equal(restarted.settings.cards.revealAnimation, "flip", "the opt-in setting persists across a restart");
 });
+
+test("cards: revealing focuses and announces the answer", async () => {
+  const { plugin } = await setup();
+  const { dom, view } = await openReview(plugin, plugin.app);
+  await dom.click(/^Show answer$/);
+  const answer = answerEl(dom);
+  assert.ok(answer, "the answer is drawn");
+  assert.equal(answer.meta.attrs.role, "status");
+  assert.equal(answer.meta.attrs["aria-live"], "polite");
+  assert.equal(answer.meta.attrs.tabindex, "-1");
+  assert.equal(answer.focused, true, "the answer takes the keyboard");
+  assert.ok(view.revealed);
+});
+
+test("cards: Space on a focused button is a press, not a flip", async () => {
+  const { plugin } = await setup();
+  const { view } = await openReview(plugin, plugin.app);
+  assert.equal(view.revealed, false);
+  let prevented = 0;
+  view.onKey({ key: " ", target: { tagName: "BUTTON" }, preventDefault: () => { prevented += 1; } });
+  assert.equal(view.revealed, false, "the button keeps its own Space");
+  assert.equal(prevented, 0);
+  view.onKey({ key: " ", target: { tagName: "BODY" }, preventDefault: () => {} });
+  assert.equal(view.revealed, true, "the page-wide shortcut still flips the card");
+});

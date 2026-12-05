@@ -727,3 +727,23 @@ test("cards view: image occlusion reveals its label and forces a flip review", a
   assert.equal(view.revealed, true);
   assert.equal(view.current.body.mask.label, "Nucleus");
 });
+
+test("cards: a triage read that finishes after the view closed does not repaint", async () => {
+  const { app, plugin } = await setup();
+  const dom = makeDom();
+  const view = new T.CardView({ app }, plugin);
+  view.app = app;
+  view.contentEl = dom.root;
+  view.render();
+  let release = null;
+  app.vault.cachedRead = () => new Promise((resolve) => { release = resolve; });
+  let paints = 0;
+  const paint = view.render.bind(view);
+  view.render = () => { paints += 1; paint(); };
+  const card = { file: { path: "Courses/Bio/cell.md", basename: "cell" }, fm: { deck: "Biology" } };
+  const pending = view.ensureTriage([card]);
+  view.onClose();
+  release(`## Front\n${"x".repeat(300)}\n\n## Back\nshort`);
+  await pending;
+  assert.equal(paints, 0, "nothing repaints after the pane is closed");
+});

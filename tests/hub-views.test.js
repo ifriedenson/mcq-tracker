@@ -202,3 +202,46 @@ test("hubs: tabs are keyboard-operable Apple-style tab controls", async () => {
   assert.equal(view.activeTab, ids[0], "ArrowLeft moves back");
   await view.onClose();
 });
+
+test("hubs: revisiting a tab does not repaint the mounted child", async () => {
+  const plugin = await setup();
+  const spec = hubs.hubSpec("today");
+  const view = new T.QtHubView({ app: plugin.app }, plugin, spec);
+  view.contentEl = makeDom().root;
+  await view.onOpen();
+  const ids = view.tabs.map((tab) => tab.id);
+  assert.ok(ids.length > 1, "needs two tabs to switch between");
+  const first = view.childView(ids[0]);
+  let paints = 0;
+  first.render = () => { paints += 1; };
+  view.showHubTab(ids[1]);
+  view.showHubTab(ids[0]);
+  assert.equal(paints, 0, "a mounted child is not repainted just for becoming visible");
+  await view.onClose();
+});
+
+test("hubs: only the selected tab is in the tab order and Home/End reach the ends", async () => {
+  const plugin = await setup();
+  const spec = hubs.hubSpec("today");
+  const view = new T.QtHubView({ app: plugin.app }, plugin, spec);
+  view.contentEl = makeDom().root;
+  await view.onOpen();
+  const ids = view.tabs.map((tab) => tab.id);
+  const firstButton = view.tabButtons[ids[0]];
+  assert.equal(firstButton.getAttr("id"), `qt-hub-tab-${spec.type}-${ids[0]}`);
+  assert.equal(firstButton.getAttr("aria-controls"), `qt-hub-pane-${spec.type}-${ids[0]}`);
+  assert.equal(firstButton.getAttr("tabindex"), "0", "the selected tab is in the tab order");
+  assert.equal(view.tabButtons[ids[1]].getAttr("tabindex"), "-1", "the others are not");
+  assert.equal(view.panes[ids[0]].el.getAttr("id"), `qt-hub-pane-${spec.type}-${ids[0]}`);
+  assert.equal(view.panes[ids[0]].el.getAttr("aria-labelledby"), `qt-hub-tab-${spec.type}-${ids[0]}`);
+  const fire = (button, key) => {
+    for (const handler of button.__own.handlers.filter((entry) => entry.ev === "keydown")) handler.fn({ key, preventDefault() {} });
+  };
+  fire(firstButton, "End");
+  assert.equal(view.activeTab, ids[ids.length - 1], "End reaches the last tab");
+  assert.equal(view.tabButtons[ids[ids.length - 1]].getAttr("tabindex"), "0", "the tab stop follows the selection");
+  assert.equal(firstButton.getAttr("tabindex"), "-1");
+  fire(view.tabButtons[ids[ids.length - 1]], "Home");
+  assert.equal(view.activeTab, ids[0], "Home returns to the first tab");
+  await view.onClose();
+});
