@@ -164,6 +164,16 @@ test("the chat library drawer stays readable and reachable", () => {
   assert.match(css, /\.qt-chat-library-search \.qt-chip \{[^}]*height: 32px/);
 });
 
+test("the flashcard tick and the agent opt-in keep a real pointer target", () => {
+  const source = fs.readFileSync(path.join(__dirname, "..", "src", "cards-view.js"), "utf8");
+  // The label is created immediately before the box, so the bind is the parent.
+  assert.match(source, /createEl\("label", \{ cls: "qt-cards-select-wrap" \}\);[\s\S]{0,120}?createEl\("input", \{/);
+  assert.match(css, /\.qt-cards-select-wrap \{[^}]*height: 32px[^}]*width: 32px/);
+  assert.match(css, /@media \(hover: none\), \(pointer: coarse\), \(max-width: 760px\) \{[\s\S]*\.qt-cards-select-wrap[^}]*width: var\(--qt-touch-target\)[^}]*height: var\(--qt-touch-target\)/);
+  assert.match(css, /\.qt-agent-search-toggle \{[^}]*min-height: 32px/);
+  assert.match(css, /@media \(hover: none\), \(pointer: coarse\), \(max-width: 760px\) \{[\s\S]*\.qt-agent-search-toggle \{[^}]*min-height: var\(--qt-touch-target\)/);
+});
+
 test("the What's New dialog scrolls instead of clipping its last card", () => {
   assert.match(css, /\.qt-whats-new-modal \{[^}]*max-height: 86vh/);
   assert.match(css, /\.qt-whats-new-modal \.modal-content \{[^}]*overflow-y: auto/);

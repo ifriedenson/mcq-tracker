@@ -2330,6 +2330,8 @@ body.theme-dark .qt-task-pill.is-overdue {
   align-items: flex-start;
   gap: 6px;
   margin: 2px 0;
+  min-height: 32px;
+  cursor: pointer;
   color: var(--text-muted);
   font-size: var(--qt-type-sm);
   line-height: 1.35;
@@ -18062,9 +18064,15 @@ body.is-mobile .qt-review-sidebar-review, body.is-mobile .qt-review-sidebar-grad
   /* The 18px native checkbox cannot be stretched directly without looking
      wrong, so its label becomes the full touch target. */
   .qt-root .qt-task-check-wrap,
-  .qt-ui .qt-task-check-wrap {
+  .qt-ui .qt-task-check-wrap,
+  .qt-root .qt-cards-select-wrap,
+  .qt-ui .qt-cards-select-wrap {
     width: var(--qt-touch-target);
     height: var(--qt-touch-target);
+  }
+  .qt-root .qt-agent-search-toggle,
+  .qt-ui .qt-agent-search-toggle {
+    min-height: var(--qt-touch-target);
   }
   /* The suggestion dots read as 6px pagination marks, so their touch target
      is padding around the mark rather than a larger visible button. */
@@ -18780,8 +18788,24 @@ body {
 .qt-cards-select {
   width: 18px;
   height: 18px;
-  margin: 0 4px 0 0;
+  margin: 0;
   flex: 0 0 auto;
+}
+/* The 18px box stays native; the wrapping label is the pointer target, the
+   same way the task list's checkbox works. */
+.qt-cards-select-wrap {
+  align-items: center;
+  border-radius: var(--qt-radius-xs);
+  cursor: pointer;
+  display: flex;
+  flex: 0 0 auto;
+  height: 32px;
+  justify-content: center;
+  margin: -6px 0 -6px -6px;
+  width: 32px;
+}
+.qt-cards-select-wrap:hover {
+  background: var(--background-modifier-hover);
 }
 .qt-cards-triage-row {
   grid-template-columns: 1fr auto;

@@ -168,7 +168,16 @@ function metricsExpression(viewType) {
   const targetType = ${JSON.stringify(viewType || "")};
   const root = (() => {
     if (targetType) {
-      const host = document.querySelector('.workspace-leaf-content[data-type="' + targetType + '"]');
+      // One type can hold more than one leaf: the sidebar instance a command
+      // opened, and the main-area copy a job moves with placement: "main".
+      // Measure the active one, then the largest, never the first in DOM
+      // order, which can be a leaf the audit layout hides at 0px.
+      const hosts = [...document.querySelectorAll('.workspace-leaf-content[data-type="' + targetType + '"]')];
+      const area = (el) => { const rect = el.getBoundingClientRect(); return rect.width * rect.height; };
+      const host = hosts.find((el) => {
+        const leaf = el.closest(".workspace-leaf");
+        return !!(leaf && leaf.classList.contains("mod-active"));
+      }) || hosts.sort((a, b) => area(b) - area(a))[0];
       const content = host && host.querySelector(".view-content");
       if (content) return content;
     }
@@ -475,6 +484,9 @@ for (const job of jobs) {
     }
     if (job.viewType && metrics.dataType !== job.viewType) {
       unverified.push({ job: job.name, state: state.name || "main", reason: `measured a ${metrics.dataType || "foreign"} surface, not ${job.viewType}` });
+    }
+    if (!metrics.rootBox.w || !metrics.rootBox.h) {
+      unverified.push({ job: job.name, state: state.name || "main", reason: `measured an empty surface (${metrics.rootBox.w}x${metrics.rootBox.h})` });
     }
     const checks = job.checks ? await evaluate(job.checks) : null;
     const shot = await send("Page.captureScreenshot", { format: "png", fromSurface: true, captureBeyondViewport: false });

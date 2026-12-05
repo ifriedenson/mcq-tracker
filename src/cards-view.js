@@ -566,7 +566,8 @@ class CardView extends ItemView {
       .slice(0, this.windowSize);
     for (const card of preview) {
       const row = list.createDiv({ cls: "qt-cards-row" });
-      const tick = row.createEl("input", {
+      const tickWrap = row.createEl("label", { cls: "qt-cards-select-wrap" });
+      const tick = tickWrap.createEl("input", {
         type: "checkbox",
         cls: "qt-cards-select",
         attr: { "aria-label": `Select ${str(card.fm.card_title || card.file.basename)}`, title: "Select for a bulk action" },

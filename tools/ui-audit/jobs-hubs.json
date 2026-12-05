@@ -18,18 +18,20 @@
     "script": "(async () => { const p = app.plugins.getPlugin('mcq-tracker'); p.settings.ribbonLayout = 'grouped'; await p.activateToday(); await new Promise((r) => setTimeout(r, 1000)); return true; })()"
   },
   {
-    "name": "plan-hub",
-    "command": "mcq-tracker:open-plan-hub",
-    "viewType": "question-tracker-hub-plan",
+    "name": "plan-calendar",
+    "command": "mcq-tracker:open-calendar",
+    "viewType": "question-tracker-calendar",
+    "placement": "main",
     "width": 1280,
     "height": 900,
     "theme": "light",
     "wait": 1200
   },
   {
-    "name": "plan-hub-dark",
-    "command": "mcq-tracker:open-plan-hub",
-    "viewType": "question-tracker-hub-plan",
+    "name": "plan-calendar-dark",
+    "command": "mcq-tracker:open-calendar",
+    "viewType": "question-tracker-calendar",
+    "placement": "main",
     "width": 1280,
     "height": 900,
     "theme": "dark",
@@ -45,9 +47,10 @@
     "wait": 1200
   },
   {
-    "name": "plan-hub-narrow",
-    "command": "mcq-tracker:open-plan-hub",
-    "viewType": "question-tracker-hub-plan",
+    "name": "plan-calendar-narrow",
+    "command": "mcq-tracker:open-calendar",
+    "viewType": "question-tracker-calendar",
+    "placement": "main",
     "width": 390,
     "height": 844,
     "theme": "light",

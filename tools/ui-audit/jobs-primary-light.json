@@ -2,7 +2,7 @@
   { "name": "today", "command": "mcq-tracker:open-today" },
   { "name": "practice", "command": "mcq-tracker:open-practice-view" },
   { "name": "cards", "command": "mcq-tracker:open-cards" },
-  { "name": "calendar", "command": "mcq-tracker:open-calendar" },
+  { "name": "calendar", "command": "mcq-tracker:open-calendar", "viewType": "question-tracker-calendar", "placement": "main" },
   { "name": "time-blocks", "command": "mcq-tracker:open-time-blocks" },
   { "name": "time-blocks-day", "command": "mcq-tracker:open-time-blocks-day" },
   { "name": "time-blocks-week", "command": "mcq-tracker:open-time-blocks-week" },
