@@ -18,7 +18,7 @@ is a live Lighthouse or screenshot result.
 tokens; `tests/helpers/a11y-audit.js` already guarantees a name on every
 created input, textarea, select and button (0 gaps across 390 files).
 
-**Totals:** 7 P0, 53 P1, 58 P2 across 22 views.
+**Totals:** 7 P0, 61 P1, 69 P2 across 22 views and the two embedded surfaces behind Insights and the import dialog.
 
 ---
 
@@ -265,8 +265,21 @@ Still open:
 - **P2** `:1044` — "Show all N" re-renders, no `aria-expanded`.
 - **P2** `:1018-1030` — error-log groups have no heading/list structure.
 
-**Coverage gap:** Insights delegates charts, retention and calibration to
-`src/analytics-embed.js`, which was not in any group. Needs its own pass.
+## Study dashboard embed — `src/analytics-embed.js`
+
+Renders Insights' charts, retention, calibration and the Progress heatmap.
+
+- **P1** `:105-107` — heatmap is 84 bare divs with `aria-label` but no role, tab stop or text alternative; per-day values exist only in `title`.
+- **P1** `:155-156` — retention columns carry their week only in `title`; the visible label is the percentage alone.
+- **P1** `:187` — every weak-spot button is named just "Practice" (unlike `:327-328`).
+- **P1** `:101` — the only horizontal scroller has no `tabindex`/role/label, so it cannot be scrolled by keyboard *(needs measurement at 26 weeks)*.
+- **P2** `:294-295` — mastery trend "↑ 12" means nothing without `title`.
+- **P2** `:316-318`, `:320-330` — mastery segments are colour + `title`; the legend already carries the text.
+- **P2** `:110-112` — legend swatches and future heat cells should be hidden from AT.
+- **P2** `:106-107`, `:156` — ISO dates in labels/titles instead of Intl.
+- **P2** `:198` — literal `**Don't know**` markdown renders with asterisks.
+- **P2** `:64-66`, `:344` — embed title is a div and every section is `h3`.
+- **P2** `:124-126`, `:180-182` — calibration/breakdown meters lack progressbar semantics (values are adjacent text).
 
 ## Study statistics — `src/study-stats-view.js`
 
@@ -305,8 +318,18 @@ Still open:
 - **P1** `:57-66` — `createSession()` assigns `contentEl`/`modalEl` by hand and calls `onOpen()` directly, bypassing `QtModal.open()`, so `describeDialog()` never names the panel: no `role`, no `aria-modal`, no label; in window mode the document has no `h1`/`h2`.
 - **P2** `:89-90` — reopening empties and re-appends the panel, dropping focus.
 
-**Coverage gap:** the file picker, Cancel placement, progress estimate and
-progress live region live in `src/import-modal.js`, which no group owned.
+## Import dialog — `src/import-modal.js`
+
+- **P1** `:1580` + `:456-462` — the only status line is a plain hint div and the bar is `aria-hidden` with no progressbar role/values; the estimate is never announced.
+- **P1** `:1594-1606` — stopping a running import is only inside a collapsed "Advanced import controls" disclosure; no visible Cancel.
+- **P1** `:1572-1580` — Start empties and rebuilds the screen, so focus falls to `<body>` when the long operation begins (also `:2595-2602`, `:2677-2679`).
+- **P1** `:2579-2589` — failures render into a `.qt-error` div with no `role="alert"`, after `el.empty()`.
+- **P1** `styles.css:3434-3435`, `:3449-3455` — both import bars run an infinite shimmer and no reduced-motion rule covers them.
+- **P2** `:2623-2629` — review "Add N of M" count updates silently.
+- **P2** `:2645-2646` — truncated titles/labels use `"..."`.
+- **P2** `:1583-1586` — "Add more files..." and an explanation only in `title`.
+- **P2** `:255-270` — `ImportProgressNotice` draws a second unlabelled bar.
+- **P2** `:1088-1093` — the overnight option's meaning is only in `title`.
 
 ---
 
