@@ -165,7 +165,7 @@ test("focus day: the pomodoro view edits durations inline and marks break fills"
   await view.onOpen();
   view.adjusting = true;
   view.render();
-  assert.ok(dom.all.some((o) => o.meta.tag === "input" && o.meta.attr && o.meta.attr["aria-label"] === "Short break minutes"));
+  assert.ok(dom.all.some((o) => o.meta.tag === "input" && o.meta.attr && o.meta.attr["aria-label"] === "Short break (min)"));
   plugin.settings.pomodoro.state = { ...plugin.settings.pomodoro.state, phase: "long", remainingSec: 100, running: false, startedAt: 0 };
   view.adjusting = false;
   view.render();

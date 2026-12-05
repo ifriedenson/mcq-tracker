@@ -436,7 +436,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `studyStatus` | 18 | `tests/study-status.test.js` |
 | `studyToolSettings` | 4 | `tests/calendar.test.js`, `tests/modules.test.js`, `tests/reading-library.test.js`, `tests/settings-consolidation.test.js`, `tests/settings-navigation.test.js`, `tests/study-tool-settings.test.js`, `tests/table-editor.test.js` |
 | `studyTools` | 19 | `tests/core-values.test.js`, `tests/study-modules-2.test.js`, `tests/study-tools.test.js` |
-| `studyWorkspace` | 88 | `tests/core-values.test.js`, `tests/quiz-attempts.test.js`, `tests/settings-consolidation.test.js`, `tests/study-tasks-plus.test.js`, `tests/study-workspace-health.test.js`, `tests/study-workspace.test.js`, `tests/subject-projects.test.js`, `tests/task-agenda.test.js`, `tests/task-recurrence.test.js`, `tests/task-times.test.js`, `tests/vocab-stats.test.js` |
+| `studyWorkspace` | 88 | `tests/core-values.test.js`, `tests/quiz-attempts.test.js`, `tests/settings-consolidation.test.js`, `tests/study-tasks-plus.test.js`, `tests/study-workspace-health.test.js`, `tests/study-workspace-tabs.test.js`, `tests/study-workspace.test.js`, `tests/subject-projects.test.js`, `tests/task-agenda.test.js`, `tests/task-recurrence.test.js`, `tests/task-times.test.js`, `tests/vocab-stats.test.js` |
 | `suggestMinutes` | 0 | `tests/stats.test.js` |
 | `support` | 8 | `tests/support.test.js` |
 | `survey` | 4 | `tests/survey.test.js` |

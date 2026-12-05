@@ -168,6 +168,9 @@ class StudyWorkspaceView extends ItemView {
     this.plugin = plugin;
     this.tab = "feynman";
     this.message = "";
+    /* The filter input a keystroke rebuilt gets focus back, so the next
+       character lands in the same field (Focus day / Study tools pattern). */
+    this.focusKey = "";
     this.feynmanId = "";
     this.planId = "";
     this.feynmanScoreSelects = {};
@@ -274,7 +277,14 @@ class StudyWorkspaceView extends ItemView {
     this.render();
   }
 
-  render() {
+  claimFocus(key, el) {
+    if (!this.focusKey || this.focusKey !== key) return;
+    this.focusKey = "";
+    if (el && typeof el.focus === "function") el.focus();
+  }
+
+  render(focusKey) {
+    this.focusKey = focusKey || "";
     const root = this.contentEl;
     root.empty();
     const wrap = root.createDiv({ cls: "qt-wrap qt-study-tools-wrap qt-study-workspace-wrap qt-screen" });
@@ -286,6 +296,7 @@ class StudyWorkspaceView extends ItemView {
     if (!tabs.some((tab) => tab.id === this.tab)) this.tab = tabs[0] ? tabs[0].id : "feynman";
     const header = wrap.createDiv({ cls: "qt-study-header qt-screen-head" });
     const title = header.createDiv({ cls: "qt-study-heading" });
+    title.createEl("h1", { cls: "qt-sr-only", text: "Study Workspace" });
     title.createEl("h2", { text: "Study Workspace" });
     title.createDiv({ cls: "qt-hint", text: "Guided, local study workflows. Each tab has its own settings switch." });
     const picker = header.createDiv({ cls: "qt-workspace-picker" });
@@ -1165,8 +1176,9 @@ class StudyWorkspaceView extends ItemView {
       const vaultFilter = this.renderField(vault, "Vault filter", "text", "Text, tag or note path", this.vaultTaskFilter);
       vaultFilter.addEventListener("input", () => {
         this.vaultTaskFilter = vaultFilter.value;
-        this.render();
+        this.render("focus:vault-filter");
       });
+      this.claimFocus("focus:vault-filter", vaultFilter);
       const vaultTatch = vaultTaskIndex.filterVaultTasks(vaultData.rows, this.vaultTaskFilter);
       if (!vaultTatch.length) vault.createDiv({ cls: "qt-study-row-meta", text: "No vault checkbox matches this filter." });
       const vaultList = vault.createDiv({ cls: "qt-study-list" });
@@ -1283,8 +1295,9 @@ class StudyWorkspaceView extends ItemView {
     filter.value = this.annotationFilter;
     filter.addEventListener("input", () => {
       this.annotationFilter = filter.value.toLowerCase();
-      this.render();
+      this.render("focus:annotation-filter");
     });
+    this.claimFocus("focus:annotation-filter", filter);
     const entries = data.annotations
       .filter((entry) => !this.annotationFilter || `${entry.quote} ${entry.question} ${entry.answer} ${entry.sourcePath}`.toLowerCase().includes(this.annotationFilter))
       .sort((a, b) => b.createdAt - a.createdAt);
@@ -1586,8 +1599,9 @@ class StudyWorkspaceView extends ItemView {
     filter.value = this.vocabFilter;
     filter.addEventListener("input", () => {
       this.vocabFilter = filter.value.toLowerCase();
-      this.render();
+      this.render("focus:vocab-filter");
     });
+    this.claimFocus("focus:vocab-filter", filter);
     const words = data.words
       .filter((word) => !this.vocabFilter || `${word.term} ${word.definition} ${word.example} ${word.language} ${word.media}`.toLowerCase().includes(this.vocabFilter))
       .sort((a, b) => (!a.due ? "" : a.due).localeCompare(!b.due ? "" : b.due) || a.term.localeCompare(b.term));
@@ -1657,8 +1671,9 @@ class StudyWorkspaceView extends ItemView {
     const field = this.renderField(card, "Glossary lookup", "text", "Search a term", this.glossaryFilter);
     field.addEventListener("input", () => {
       this.glossaryFilter = field.value;
-      this.render();
+      this.render("focus:glossary-filter");
     });
+    this.claimFocus("focus:glossary-filter", field);
     const rows = glossary.lookupGlossary(data.entries, this.glossaryFilter).slice(0, 40);
     if (!rows.length) {
       card.createDiv({ cls: "qt-study-row-meta", text: data.entries.length ? "No term matches that lookup." : "No definitions found yet." });
@@ -1724,8 +1739,9 @@ class StudyWorkspaceView extends ItemView {
     const field = this.renderField(card, "WordNet lookup", "search", "Search a word", this.wordNetFilter);
     field.addEventListener("input", () => {
       this.wordNetFilter = field.value;
-      this.render();
+      this.render("focus:wordnet-filter");
     });
+    this.claimFocus("focus:wordnet-filter", field);
     const query = str(this.wordNetFilter).trim();
     if (!query) {
       card.createDiv({ cls: "qt-study-row-meta", text: "Type a word to see every sense, its gloss, synonyms and selected relations." });
@@ -1795,8 +1811,9 @@ class StudyWorkspaceView extends ItemView {
     filter.value = this.subjectFilter;
     filter.addEventListener("input", () => {
       this.subjectFilter = filter.value.toLowerCase();
-      this.render();
+      this.render("focus:subject-filter");
     });
+    this.claimFocus("focus:subject-filter", filter);
     if (!filtered.length) {
       search.createDiv({ cls: "qt-study-empty qt-workspace-filter-empty", text: "No subject matches that search." });
     } else {

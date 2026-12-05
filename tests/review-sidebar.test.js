@@ -223,3 +223,49 @@ test("review sidebar: removing a note hides it from review without deleting its 
   assert.equal(file.fm.attempts, 3);
   assert.equal(await plugin.removeNoteFromReview({ path: "Notes/not-a-note.txt" }), false);
 });
+
+test("review sidebar: the one-second tick patches the Pomodoro strip instead of rebuilding it", async () => {
+  const app = makeApp([]);
+  const plugin = new QT(app);
+  await plugin.onload();
+  plugin.settings.reviewSidebar = settings({ showPomodoro: true });
+  plugin.reviewCalendarSnapshot = () => snapshot([]);
+  plugin.getNoteQueue = () => ({ all: [], counts: { due: 0 } });
+  plugin.reviewCalendarSettings = () => ({ noteMinutes: 2 });
+  plugin.app.vault.getAbstractFileByPath = () => null;
+  const dom = makeDom();
+  const view = new ReviewSidebarView({ app }, plugin);
+  view.contentEl = dom.root;
+  await view.onOpen();
+  const clock = dom.all.filter((o) => o.classes.has("qt-review-sidebar-pomodoro-clock")).pop();
+  assert.ok(clock, "the strip is rendered");
+  assert.equal(clock.meta.text, plugin.pomodoroSnapshot().display);
+  const nodes = dom.all.length;
+  app.workspace.getLeavesOfType = () => [{ view }];
+  plugin.refreshPomodoro();
+  assert.equal(dom.all.length, nodes, "the tick adds no nodes");
+  assert.equal(dom.all.filter((o) => o.classes.has("qt-review-sidebar-pomodoro-clock")).pop(), clock, "the clock node is the same element");
+  assert.equal(clock.meta.text, plugin.pomodoroSnapshot().display, "the clock is patched from the snapshot");
+});
+
+test("review sidebar: switching tabs keeps focus on the pressed tab", async () => {
+  const app = makeApp([]);
+  const plugin = new QT(app);
+  await plugin.onload();
+  plugin.settings.reviewSidebar = settings({ showPomodoro: false });
+  plugin.reviewCalendarSnapshot = () => snapshot([]);
+  plugin.getNoteQueue = () => ({ all: [], counts: { due: 0 } });
+  plugin.reviewCalendarSettings = () => ({ noteMinutes: 2 });
+  plugin.app.vault.getAbstractFileByPath = () => null;
+  const dom = makeDom();
+  const view = new ReviewSidebarView({ app }, plugin);
+  view.contentEl = dom.root;
+  await view.onOpen();
+  const tabs = () => dom.all.filter((o) => o.classes.has("qt-review-sidebar-tab"));
+  const calendarTab = tabs()[1];
+  assert.ok(calendarTab, "both tabs are rendered");
+  for (const handler of calendarTab.handlers.filter((x) => x.ev === "click")) handler.fn({});
+  const pressed = tabs().pop();
+  assert.equal(pressed.focused, true, "the rebuilt Calendar tab keeps focus");
+  assert.equal(pressed.meta.attrs["aria-pressed"], "true");
+});

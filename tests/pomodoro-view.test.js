@@ -78,3 +78,52 @@ test("the progress bar is full when the phase has no time left", async () => {
   assert.equal(bar.meta.attrs["aria-valuenow"], "1500");
   assert.equal(fill.style.width, "100%");
 });
+
+test("a one-second tick patches the timer in place instead of rebuilding the pane", async () => {
+  const { dom, plugin, view } = await setup();
+  plugin.app.workspace.getLeavesOfType = () => [{ view }];
+  // Open Adjust: a rebuild would throw away whatever is typed in the form.
+  for (const handler of dom.all.filter((o) => o.meta.text === "Adjust").pop().handlers.filter((x) => x.ev === "click")) handler.fn({});
+  const field = dom.field("Focus (min)");
+  assert.ok(field, "the Adjust form is open");
+  field.value = "42";
+  const nodes = dom.all.length;
+  plugin.refreshPomodoro();
+  assert.equal(dom.all.length, nodes, "the tick adds no nodes");
+  assert.equal(dom.field("Focus (min)"), field, "the Adjust input is the same element");
+  assert.equal(field.value, "42", "typed minutes survive the tick");
+  assert.equal(
+    dom.all.filter((o) => o.classes.has("qt-pomodoro-clock")).pop().meta.text,
+    plugin.pomodoroSnapshot().display,
+    "the clock is patched from the snapshot"
+  );
+});
+
+test("the Pomodoro actions keep focus across their repaint", async () => {
+  const { dom } = await setup();
+  for (const handler of dom.all.filter((o) => o.meta.text === "Reset").pop().handlers.filter((x) => x.ev === "click")) handler.fn({});
+  assert.equal(dom.all.filter((o) => o.meta.text === "Reset").pop().focused, true, "Reset keeps focus");
+  for (const handler of dom.all.filter((o) => o.meta.text === "Skip phase").pop().handlers.filter((x) => x.ev === "click")) handler.fn({});
+  assert.equal(dom.all.filter((o) => o.meta.text === "Skip phase").pop().focused, true, "Skip keeps focus");
+  for (const handler of dom.all.filter((o) => o.meta.text === "Adjust").pop().handlers.filter((x) => x.ev === "click")) handler.fn({});
+  assert.ok(!dom.field("Focus (min)").focused, "opening Adjust does not steal focus into the form");
+  assert.equal(dom.all.filter((o) => o.meta.text === "Close").pop().focused, true, "the toggled button keeps focus");
+});
+
+test("a phase change is announced once in a live region", async () => {
+  const { dom, plugin, view } = await setup();
+  plugin.app.workspace.getLeavesOfType = () => [{ view }];
+  plugin.settings.pomodoro.state = {
+    ...plugin.settings.pomodoro.state,
+    phase: "work",
+    remainingSec: 1,
+    running: true,
+    startedAt: Date.now() - 2000,
+  };
+  view.render();
+  plugin.tickPomodoro();
+  assert.equal(plugin.pomodoroSnapshot().phase, "short", "the tick moved to the break");
+  assert.ok(dom.texts().includes("Short break started."), "the new phase is announced in the live region");
+  const announced = dom.all.filter((o) => o.meta.attrs && o.meta.attrs.role === "status" && o.meta.text === "Short break started.");
+  assert.equal(announced.length, 1, "one live region carries the announcement");
+});

@@ -20,9 +20,9 @@ async function mount(tab, notes = []) {
 
   let renderStart = 0;
   const render = view.render.bind(view);
-  view.render = () => {
+  view.render = (focusKey) => {
     renderStart = dom.all.length;
-    return render();
+    return render(focusKey);
   };
 
   view.tab = tab;
@@ -300,4 +300,25 @@ test("Quiz index: the scan lists quizzes, a row opens its note and an empty scop
   await click("Scan vault");
   assert.equal(view.quizIndexData.stats.quizzes, 0);
   assert.ok(texts().includes("No inline quizzes were found in that scope."), "an empty scope says so");
+});
+
+test("study workspace: a filter keeps focus and the typed text across its repaint", async () => {
+  const { dom, plugin, view } = await mount("vocabulary");
+  plugin.settings.vocabulary = {
+    ...plugin.settings.vocabulary,
+    words: [T.studyWorkspace.createVocabWord({ term: "cell", definition: "the unit of life" }, 1)],
+  };
+  view.render();
+  const first = dom.field("Search vocabulary");
+  assert.ok(first, "the dictionary filter is rendered");
+  dom.type(first, "cell");
+  const rebuilt = dom.field("Search vocabulary");
+  assert.equal(rebuilt.focused, true, "the filter keeps focus after the repaint");
+  assert.equal(rebuilt.value, "cell", "the typed text is kept");
+  assert.equal(view.vocabFilter, "cell");
+  dom.type(rebuilt, "cells");
+  const latest = dom.field("Search vocabulary");
+  assert.equal(latest.value, "cells", "the second character lands in the same field");
+  assert.equal(latest.focused, true);
+  assert.equal(view.vocabFilter, "cells");
 });

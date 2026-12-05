@@ -22,9 +22,11 @@ created input, textarea, select and button (0 gaps across 390 files).
 **Totals:** 7 P0, 61 P1, 69 P2 across 22 views and the two embedded surfaces behind Insights and the import dialog.
 
 **Status:** every finding below now carries a state. Focus day, the task list,
-Study tools and Recent files are fixed end to end (and each fix is pinned in a
-test); every other row is marked **Blocked** with the reason that applies. No
-row is left as a bare open item.
+Study tools, Recent files and the Pomodoro view are fixed end to end (and each
+fix is pinned in a test); the Study workspace typing P0 and the Review
+sidebar's Pomodoro strip are fixed and tested as well. Every other row is
+marked **Blocked** with the reason that applies. No row is left as a bare open
+item.
 
 ---
 
@@ -56,6 +58,9 @@ row is left as a bare open item.
 | Task list: a repaint restores `scrollTop`; the count reads as a sentence (visually hidden); row tag chips and filter chips carry `aria-pressed`; an empty add says why; Escape no longer saves through the blur; due pills use `Intl`; the live preview only rewrites on a real change; the add row has `name`/`autocomplete` | `src/task-list-view.js`, `tests/task-list.test.js` |
 | Study tools: message and bulk-issue lines are live regions; labels are tied to their fields with `for`/`id`; the tabs are a real tablist (arrow/Home/End, `aria-selected`, `aria-controls`, panel); every repaint keeps focus; number fields carry `inputmode`/`min`/`max`/`step`/`name`; goal and lecture dates use `Intl`; goal buttons name their goal; one visually hidden `h1` and stat figures use tabular numerals | `src/study-tools-view.js`, `styles.css`, `tests/study-tools.test.js` |
 | Recent files: the pin filter is a pressed toggle that keeps focus; the search box has `name`/`autocomplete`; relative times use `Intl.RelativeTimeFormat`; rows separate file from folder and are named “Open <file> in <folder>” | `src/recent-files-view.js`, `src/recent-files.js`, `tests/recent-files.test.js` |
+| Study workspace: all six search/filter fields call `render("focus:…")` and `claimFocus`, so the rebuilt field keeps focus and the text being typed; the pane gained its one visually hidden `h1` | `src/study-workspace-view.js`, `tests/study-workspace-tabs.test.js` |
+| Pomodoro: the 1 s tick patches phase, clock, progress, fill, status, live region and primary label in place instead of re-rendering; every action keeps focus; phase changes are announced once in a `role="status"` line; the clock is a `timer`; Adjust labels are associated and its Save refuses out-of-range minutes instead of clamping | `src/pomodoro-view.js`, `tests/pomodoro-view.test.js` |
+| Review sidebar: `refreshTimer()` patches the Pomodoro strip's label, clock and start button and draws nothing on tabs without the strip; tabs, calendar days, calendar navigation, the row expander and the toolbar controls keep focus; the extra-time inputs carry `name`/`inputmode`/`autocomplete` | `src/review-sidebar.js`, `tests/review-sidebar.test.js` |
 
 The backlog below carries a state on every row.
 
@@ -133,10 +138,10 @@ change: each finding now carries its state, so no row is a bare open item.
 
 ## Study workspace — `src/study-workspace-view.js`
 
-- **P0** `:279` (+ `:1280`, `:1583`, `:1792`, `:1654`, `:1721`, `:1166`) — typing in a search/filter calls `render()`, so the second character goes nowhere — **Blocked** `interaction-model`: the view has ~60 render sites across 21 sections; each section needs a paint-in-place path and a mounted test before the P0 can be called fixed.
+- **P0** `:279` (+ `:1280`, `:1583`, `:1792`, `:1654`, `:1721`, `:1166`) — typing in a search/filter calls `render()`, so focus and the caret were destroyed and the second character went nowhere — **Fixed**: every one of the six filters (vault checklist, annotation index, dictionary, subjects, glossary lookup, WordNet lookup) now calls `render("focus:…")` and `claimFocus(key, input)` puts the keyboard back on the rebuilt field, whose value comes from the same instance state, so typing continues. Pinned by `tests/study-workspace-tabs.test.js` (“study workspace: a filter keeps focus and the typed text across its repaint”), which fails when the claim path is removed. The list is still rebuilt per keystroke; only the focus path was the P0.
 - **P1** `:341`, `:351`, `:361`, `:293` — visible labels never associated with their controls — **Blocked** `pane-pass`.
 - **P1** `:297-303` — 21 `aria-pressed` buttons plus a duplicate `<select>` for one exclusive choice — **Blocked** `interaction-model`.
-- **P1** `:279` + ~60 render sites — focus destroyed on reveal, grade, add, delete, select — **Blocked** `interaction-model` (same conversion as the P0).
+- **P1** `:279` + ~60 render sites — focus destroyed on reveal, grade, add, delete, select — **Blocked** `interaction-model`: the six filter fields now keep focus (the P0 above, tested); the remaining ~50 sites (reveal, grade, add, delete, section select) still call a plain `render()` and need their own `render(key)`/`claimFocus` pairs and mounted assertions.
 - **P1** `:2121`, `:2141-2151` — day-timeline canvas is pointer-only; `aria-label` sits on a roleless div — **Blocked** `interaction-model`: a canvas needs a parallel DOM list of blocks before it can be operated by keyboard.
 - **P1** `:2402-2445` — moving a block/task between days is drag-only; Edit has no date field (2.5.7) — **Blocked** `product-decision`: an Edit date field changes how moved blocks are represented and undone.
 - **P1** `:2408-2440` — "right-click to cancel" / 550 ms long-press has no keyboard path — **Blocked** `interaction-model`.
@@ -205,15 +210,15 @@ Every finding in this section is **Fixed** this pass, pinned in
 
 ## Review sidebar — `src/review-sidebar.js`
 
-- **P0** `:66-70` + `src/plugin.js:10081-10088`, `:1430` — the 1 s Pomodoro rebuild still applies to this view — **Blocked** `interaction-model`: the strip needs the Focus day `refreshTimer` split, and this view has no timer refs to patch yet.
+- **P0** `:66-70` + `src/plugin.js:10081-10088`, `:1430` — the 1 s Pomodoro rebuild still applies to this view — **Fixed**: the strip keeps refs to its label, clock and start button, and `refreshTimer()` patches only those three strings. On any tab without the strip the method returns without drawing, so the tick now rebuilds nothing in this pane. Pinned by `tests/review-sidebar.test.js` (“review sidebar: the one-second tick patches the Pomodoro strip instead of rebuilding it”), which fails on the old `render()`-per-tick path.
 - **P1** `:275` + `src/view-helpers.js:109-125` — row is `role="button"` and contains real buttons — **Blocked** `interaction-model`.
 - **P1** `:97-104` — List/Calendar as `aria-pressed` buttons, no tablist — **Blocked** `pane-pass`.
 - **P1** `:145`, `:155`, `:166` — three labels not associated; controls named differently — **Blocked** `pane-pass`.
 - **P1** `:270-274` — "Remove from review" is immediate, no undo — **Blocked** `pane-pass`: the shared `deleteWithUndo` path is ready, but removing a row from review also touches the queue's own state, so it needs its own restored-state test.
-- **P1** `:103`, `:120`, `:190`, `:253` — tab/day/expand/grade/postpone rebuild the pane; focus lost — **Blocked** `interaction-model`.
+- **P1** `:103`, `:120`, `:190`, `:253` — tab/day/expand/grade/postpone rebuild the pane; focus lost — **Fixed** for the List/Calendar tabs, calendar day cells, calendar Prev/Next/Today, the row expander and the sort/filter/extra-time/mode controls, which pass a `focusKey` and claim it on the rebuilt control (`render(focusKey)` + `claimFocus`); pinned by “switching tabs keeps focus on the pressed tab”. **Blocked** `product-decision` for grade and Postpone: they remove the row they were pressed on, so returning focus to “the row” has no target and someone has to choose between the next row, the section heading or the list start.
 - **P2** `:126-133` — stat explanations only in `title` — **Blocked** `pane-pass`.
 - **P2** `styles.css:16886` — other-month cells use the faint ink alias — **Fixed** earlier in this audit: the alias follows the readable mix.
-- **P2** `:167`, `:175`, `styles.css:16845` — number inputs lack `inputmode`/`name`; 28 px tall — **Blocked** `live-render` for the height; the attributes are `pane-pass`.
+- **P2** `:167`, `:175`, `styles.css:16845` — number inputs lack `inputmode`/`name`; 28 px tall — **Fixed** for the attributes (`name`, `inputmode`, `autocomplete` on both extra-time fields); **Blocked** `live-render` for the 28 px height, which needs a rendered theme to judge against the 44 px target.
 
 ## Review calendar — `src/review-calendar-view.js`
 
@@ -290,14 +295,14 @@ Every finding in this section is **Fixed** this pass, pinned in
 
 ## Pomodoro — `src/pomodoro-view.js`
 
-- **P0** `src/plugin.js:1430`, `:10124-10131` + `pomodoro-view.js:32-36` — the 1 s tick re-renders, so Adjust minute inputs reset every second — **Blocked** `interaction-model`: this pane needs the Focus day `refreshTimer` split (patch the clock, keep the form), and its inputs need a claim-focus path.
-- **P1** `:60-77` — every action button re-renders; focus lost — **Blocked** `interaction-model`.
-- **P1** `:41-58` — phase end announced only by the chime — **Blocked** `pane-pass` (a `role="status"` line).
-- **P1** `:95-100` — labels not associated; input named differently — **Blocked** `pane-pass`.
+- **P0** `src/plugin.js:1430`, `:10124-10131` + `pomodoro-view.js:32-36` — the 1 s tick re-renders, so Adjust minute inputs reset every second — **Fixed**: the view keeps refs to its phase, clock, progress bar, fill, status line, live region and primary button, and `refreshTimer()` (the path `refreshPomodoro()` already prefers) patches them in place. The Adjust form is never rebuilt by a tick, so the value being typed survives. Pinned by `tests/pomodoro-view.test.js` (“a one-second tick patches the timer in place instead of rebuilding the pane”), which fails on the old render-every-tick behaviour.
+- **P1** `:60-77` — every action button re-renders; focus lost — **Fixed**: `render(focusKey)` + `claimFocus()` put focus on the rebuilt Pause/Resume/Start, Reset, Skip phase and Adjust/Close buttons, and Save/Cancel of the form. The primary action is now a single `togglePomodoro()` button whose label is patched by the tick, so a phase ending mid-click cannot leave a stale handler. Pinned by “the Pomodoro actions keep focus across their repaint”.
+- **P1** `:41-58` — phase end announced only by the chime — **Fixed**: a visually hidden `role="status"` line says “<phase> started.” the first time the phase changes, and stays silent on every other tick. Pinned by “a phase change is announced once in a live region”.
+- **P1** `:95-100` — labels not associated; input named differently — **Fixed**: each Adjust label carries `for` to the input's generated id, the `aria-label` now repeats the visible label (“Short break (min)”), and the inputs carry `name`, `inputmode`, `autocomplete` and `min`/`max`/`step`.
 - **P2** `:69-70` — Reset/Skip discard the session without confirm — **Blocked** `product-decision`.
 - **P2** `styles.css:9305-9308` — progress fills animate `width`; reduced motion is handled — **Blocked** `live-render` (a transform-based fill needs a rendered check).
-- **P2** `:95-115` — Save silently clamps 0/500 to 1/180 without saying so — **Blocked** `pane-pass`.
-- **P2** `:46` — clock is a plain div; add `role="timer"` — **Blocked** `pane-pass`.
+- **P2** `:95-115` — Save silently clamps 0/500 to 1/180 without saying so — **Fixed**: Save refuses a blank, fractional or out-of-range minute, puts “<field> must be a whole number of minutes from 1 to 180.” in a `role="status"` line, and leaves the form open on the offending field instead of silently saving a clamped value.
+- **P2** `:46` — clock is a plain div; add `role="timer"` — **Fixed**: the clock carries `role="timer"` and `aria-live="off"` so it is not read every second.
 
 ## Timed test — `src/exam-view.js`
 
