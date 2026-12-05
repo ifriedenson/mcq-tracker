@@ -1124,3 +1124,30 @@ test("the calendar registers the week timetable command on the one merged view",
   assert.equal(command.name, "Calendar: open the week timetable");
   assert.equal(typeof plugin.openMergedCalendar, "function", "the command routes through the merged calendar");
 });
+
+test("view: switching the mode keeps focus on the mode button", async () => {
+  const { app, plugin } = await pluginWith(TODAY_EVENT());
+  await plugin.addCalendarFileSource("schedule.ics");
+  plugin.settings.calendar.enabled = true;
+  const dom = makeDom();
+  const view = new T.CalendarView({ app }, plugin);
+  view.app = app;
+  view.contentEl = dom.root;
+  view.render();
+  const findWeek = (root) => {
+    for (const child of root.children || []) {
+      if (child.classes && child.classes.has("uni-filter-btn") && child.textContent === "Week") return child;
+      const hit = findWeek(child);
+      if (hit) return hit;
+    }
+    return null;
+  };
+  const week = findWeek(view.contentEl);
+  assert.ok(week, "the Week mode button is drawn");
+  const focusin = dom.root.handlers.find((entry) => entry.ev === "focusin");
+  assert.ok(focusin, "the view watches for focus changes");
+  focusin.fn({ target: week });
+  for (const handler of week.handlers.filter((entry) => entry.ev === "click")) await handler.fn({});
+  assert.equal(view.mode, "week");
+  assert.equal(findWeek(view.contentEl).focused, true, "the rebuilt mode button keeps the keyboard");
+});

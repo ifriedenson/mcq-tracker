@@ -135,6 +135,19 @@ class TodayView extends ItemView {
     }
 
     const grid = root.createDiv({ cls: "qt-today-grid" });
+    this.gridEl = grid;
+    this.paintGrid(grid, now);
+  }
+
+  /** The panels under the header. A day rollover redraws these, never the frame. */
+  paintGrid(grid, now) {
+    const p = this.plugin;
+    const today = fmtDate(now);
+    const questions = p.getQuestions();
+    const visible = questions.filter((q) => isStudyable(q.fm, today));
+    const hidden = questions.length - visible.length;
+    const due = visible.filter((q) => isDue(q.fm, today));
+    const fresh = visible.filter((q) => !Number(q.fm.attempts));
     if (!visible.length && !hidden) {
       this.renderStarterChecklist(grid, p);
     } else if (!visible.length) {
@@ -217,8 +230,15 @@ class TodayView extends ItemView {
     const at = now instanceof Date && !isNaN(now.getTime()) ? now : new Date();
     const p = this.plugin;
     const today = fmtDate(at);
-    if (this.liveDay && this.liveDay !== today) return this.render();
+    if (this.liveDay && this.liveDay !== today) return this.refreshDay(at);
     if (p.mcqEnabled && !p.mcqEnabled()) return this.render();
+    this.refreshCounts(today);
+    this.refreshNext(at);
+  }
+
+  /** The header date and the due/new counts, patched from the instance state. */
+  refreshCounts(today) {
+    const p = this.plugin;
     const questions = p.getQuestions();
     const visible = questions.filter((q) => isStudyable(q.fm, today));
     const hidden = questions.length - visible.length;
@@ -228,7 +248,23 @@ class TodayView extends ItemView {
     if (this.countEl) {
       this.countEl.setText(`${due.length} due · ${fresh.length} new · ${visible.length} question${visible.length === 1 ? "" : "s"}${hiddenText}`);
     }
-    this.refreshNext(at);
+  }
+
+  /** Midnight: the header and the panel grid roll over, the frame nodes stay. */
+  refreshDay(at) {
+    const today = fmtDate(at);
+    this.liveDay = today;
+    if (this.dateEl) {
+      this.dateEl.setText(at.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" }));
+    }
+    this.refreshCounts(today);
+    this.nextClassKickerEl = null;
+    this.nextClassWhenEl = null;
+    this.nextExamMetaEl = null;
+    this.nextPanel = null;
+    if (!this.gridEl) return this.render();
+    this.gridEl.empty();
+    this.paintGrid(this.gridEl, at);
   }
 
   /** The merged exam list, so a manual exam is visible before it reaches a calendar feed. */
@@ -263,7 +299,9 @@ class TodayView extends ItemView {
     const settings = p.calendarSettings();
     const classStatus = nextClassStatus(events.filter((ev) => !isExamEvent(ev)), now);
     const exam = this.nextExam(now);
-    if (!!classStatus.event !== !!this.nextClassWhenEl || !!exam !== !!this.nextExamMetaEl) return this.render();
+    if (!!classStatus.event !== !!this.nextClassWhenEl || !!exam !== !!this.nextExamMetaEl) {
+      return this.repaintNext(now, classStatus, exam);
+    }
     if (classStatus.event && this.nextClassKickerEl && this.nextClassWhenEl) {
       const event = classStatus.event;
       const details = event.details || parseClassDetails(event.summary, event.description, event.location);
@@ -276,6 +314,25 @@ class TodayView extends ItemView {
     if (exam && this.nextExamMetaEl) {
       this.nextExamMetaEl.setText(`${formatDateValue(settings.dateFormat, exam.dateKey)} · ${examCountdown(exam, now)}`);
     }
+  }
+
+  /**
+   * A class or exam appeared/vanished between ticks: redraw the Next up panel
+   * where it stands instead of repainting the whole pane around it.
+   */
+  repaintNext(now, classStatus, exam) {
+    this.nextClassKickerEl = null;
+    this.nextClassWhenEl = null;
+    this.nextExamMetaEl = null;
+    if (!classStatus.event && !exam) {
+      if (this.nextPanel && typeof this.nextPanel.remove === "function") this.nextPanel.remove();
+      this.nextPanel = null;
+      return;
+    }
+    if (!this.gridEl) return this.render();
+    if (!this.nextPanel) this.nextPanel = this.gridEl.createDiv({ cls: "qt-today-panel" });
+    this.nextPanel.empty();
+    this.drawNextCards(this.nextPanel, now, classStatus, exam);
   }
 
   /** A quiet local nudge. OS delivery is opt-in and never uses the network. */
@@ -776,6 +833,14 @@ class TodayView extends ItemView {
     if (!classStatus.event && !exam) return;
 
     const panel = root.createDiv({ cls: "qt-today-panel" });
+    this.nextPanel = panel;
+    this.drawNextCards(panel, now, classStatus, exam);
+  }
+
+  /** The Next up cards, drawn into a panel that may be rebuilt on its own. */
+  drawNextCards(panel, now, classStatus, exam) {
+    const p = this.plugin;
+    const settings = p.calendarSettings();
     panel.createEl("h3", { cls: "qt-today-section", text: "Next up" });
     if (classStatus.event) {
       const event = classStatus.event;

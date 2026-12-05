@@ -9,6 +9,7 @@ const { QtModal } = require("./a11y");
  * class names follow that plugin so the calendar looks the same; see NOTICES.md.
  */
 const { ItemView, Modal, Notice, Setting, setIcon } = require("obsidian");
+const { focusFingerprint, focusMatches } = require("./view-helpers");
 const { VIEW_TYPE_CALENDAR } = require("./constants");
 const { addDays, errorDetail, str } = require("./util");
 const { dateKey } = require("./calendar-ics");
@@ -512,6 +513,10 @@ class CalendarView extends ItemView {
     this.plugin = plugin;
     this.cursor = new Date();
     this.mode = "month"; // month | day | upcoming
+    /* The control a repaint should hand the keyboard back to. */
+    this.focusKey = "";
+    this.focusPrint = "";
+    this.focusWired = false;
     this.selectedKey = dateKey(new Date());
     this.liveNodes = [];
     this.liveSignature = "";
@@ -545,7 +550,43 @@ class CalendarView extends ItemView {
 
   async onClose() {}
 
-  render() {
+  render(focusKey) {
+    this.focusKey = focusKey || "";
+    this.wireFocusTracking();
+    const print = this.focusPrint;
+    this.focusPrint = "";
+    this.paint();
+    if (!this.focusKey) this.restoreFocus(print);
+    this.focusKey = "";
+  }
+
+  claimFocus(key, el) {
+    if (!this.focusKey || this.focusKey !== key) return;
+    this.focusKey = "";
+    if (el && typeof el.focus === "function") el.focus();
+  }
+
+  /**
+   * The control that had focus, remembered as a fingerprint so a repaint can
+   * hand the keyboard back to it. Day cells already restore focus by key;
+   * this covers the mode buttons, layer chips, navigation and settings.
+   */
+  wireFocusTracking() {
+    if (this.focusWired || !this.contentEl || typeof this.contentEl.addEventListener !== "function") return;
+    this.focusWired = true;
+    this.contentEl.addEventListener("focusin", (event) => {
+      const print = focusFingerprint(event && event.target);
+      if (print) this.focusPrint = print;
+    });
+  }
+
+  restoreFocus(print) {
+    if (!print) return;
+    const hit = focusMatches(this.contentEl, print, [])[0];
+    if (hit && typeof hit.focus === "function") hit.focus();
+  }
+
+  paint() {
     const el = this.contentEl;
     const top = el.scrollTop || 0;
     this.liveNodes = [];

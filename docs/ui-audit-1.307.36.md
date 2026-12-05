@@ -28,8 +28,9 @@ tail), the Review sidebar's Pomodoro strip, the Practice and Timed test P0 rows,
 Practice's confidence gate, question-menu modal model, cross-out toggle and
 phone tablists, Today's and the Review calendar's repaint focus, the Study
 agent's streaming transcript and labelled log, the hubs' mount-once tabs and
-roving tab strip, and Flashcards' reveal announcement, keydown yield and
-closed-pane triage guard are fixed and tested as well.
+roving tab strip, Flashcards' reveal announcement, keydown yield and
+closed-pane triage guard, Today's tick patches and Calendar's repaint focus are
+fixed and tested as well.
 Every other row is marked **Blocked** with the reason that applies. No row is
 left as a bare open item. Rows whose fix is code-level are pinned by tests that
 fail on the parent tree; claims that need a rendered window (contrast, target
@@ -85,6 +86,8 @@ queue at the end of this document.
 | Flashcards: reveal repaints through `render(focusKey)` and moves focus to the answer, which is a labelled `role="status"` live region with `tabindex="-1"` | `src/cards-view.js`, `tests/card-reveal.test.js` |
 | Flashcards: the review keydown yields to any focused control, so Space on a button no longer flips and rates the card | `src/cards-view.js`, `tests/card-reveal.test.js` |
 | Flashcards: `onClose()` marks the pane closed, so a slow triage read that finishes afterwards no longer repaints it | `src/cards-view.js`, `tests/cards.test.js` |
+| Today: the tick patches the date and counts, a day rollover redraws only the panel grid, and a class/exam appearing redraws only the “Next up” panel — the frame's nodes survive | `src/today-view.js`, `tests/today.test.js` |
+| Calendar: repaints through `render(focusKey)` with the shared focus fingerprint, so mode buttons, layer chips, navigation, break, sync and settings keep focus and `scrollTop` | `src/calendar-view.js`, `tests/calendar.test.js` |
 
 The backlog below carries a state on every row.
 
@@ -140,7 +143,7 @@ change: each finding now carries its state, so no row is a bare open item.
 - **P2** `styles.css:4968`, `:4974` — `.qt-today-title` / `.qt-today-meta` have no `overflow-wrap` *(needs measurement)* — **Blocked** `live-render`.
 - **P2** `today-view.js:76-77` — date precedes the `h2` in DOM order — **Blocked** `pane-pass`.
 - **P2** `today-view.js:78` — 60 s count rewrite has no live region — **Blocked** `pane-pass`: the announcement has to be per minute, not per second.
-- **P2** `today-view.js:180`, `:181`, `:226` — three tick branches call `render()` — **Blocked** `interaction-model`: focus and scroll now survive those repaints, but the 60 s branches still redraw the whole pane; patching the date, live count and next-class text in place is the remaining work.
+- **P2** `today-view.js:180`, `:181`, `:226` — three tick branches call `render()` — **Fixed** for the time-driven branches: a day rollover now patches the header date and the due/new counts and redraws only the panel grid (`refreshDay()`), and a class or exam appearing or vanishing between ticks redraws only the “Next up” panel in place (`repaintNext()`), so the hero, header and every other panel keep their nodes. The module-off branch still rebuilds, because that is a settings toggle that changes the pane's whole shape rather than a time change. Pinned by `tests/today.test.js` (“today: a day rollover patches the date and the grid without rebuilding the frame” and “today: a class appearing on the tick redraws only the Next up card”).
 - **P2** `today-view.js:589-596` — async "Grade pending" outcome only via `Notice` — **Blocked** `pane-pass`.
 - **P2** `today-view.js:667` — focus-session course field: placeholder-only label, no `autocomplete="off"` — **Blocked** `pane-pass`.
 - **P2** `hub-view.js:80-107` — tablist lacks roving tabindex, `id`/`aria-controls`, `aria-labelledby` panels and Home/End — **Fixed**: each hub tab has an id and `aria-controls`, each panel an id and `aria-labelledby`, only the selected tab is in the tab order (`paintTabStops()` moves it on every switch), and Arrow/Home/End move the selection and the keyboard. Pinned by “hubs: only the selected tab is in the tab order and Home/End reach the ends”.
@@ -294,7 +297,7 @@ Every finding in this section is **Fixed** this pass, pinned in
 ## Calendar — `src/calendar-view.js`
 
 - **P1** `:652-665` — `role="grid"` with `gridcell`s, no `row` and no `columnheader` — **Blocked** `interaction-model`.
-- **P1** `:621-637`, `:917` — only day cells restore focus; mode buttons, layer chips, Prev/Next/Today/break/sync/settings all drop it — **Blocked** `interaction-model`.
+- **P1** `:621-637`, `:917` — only day cells restore focus; mode buttons, layer chips, Prev/Next/Today/break/sync/settings all drop it — **Fixed**: the view paints through `render(focusKey)`/`paint()` with the shared focusin fingerprint, so every repaint — the mode buttons, layer chips, Prev/Next/Today, the break control, sync, settings and the day cells — hands the keyboard back to the rebuilt control, and `scrollTop` is still restored. Pinned by `tests/calendar.test.js` (“view: switching the mode keeps focus on the mode button”).
 - **P1** `:194-195` — event card is `role="button"` containing real buttons — **Blocked** `interaction-model`.
 - **P1** `styles.css:643-646` — other-month cell `opacity: .45` on a focusable cell — **Blocked** `live-render`.
 - **P2** `:663-664` — every gridcell `tabindex="0"` (35–42 stops/month) — **Blocked** `interaction-model`.

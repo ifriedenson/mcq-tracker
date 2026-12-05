@@ -526,3 +526,40 @@ test("today: a repaint hands focus and the scroll offset back", async () => {
   assert.equal(rebuilt.focused, true, "the rebuilt button keeps the keyboard");
   assert.equal(view.contentEl.children[0].scrollTop, 180, "the reader stays where they were");
 });
+
+test("today: a day rollover patches the date and the grid without rebuilding the frame", async () => {
+  const { dom, view } = await setup();
+  view.render();
+  const hero = liveByClass(view.contentEl, "qt-today-start");
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  view.refreshLive(tomorrow);
+  const after = liveByClass(view.contentEl, "qt-today-start");
+  assert.equal(after.__own, hero.__own, "the frame's nodes survive midnight");
+  assert.equal(
+    view.dateEl.meta.text,
+    tomorrow.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" }),
+    "the date is patched in place"
+  );
+  assert.equal(view.liveDay, dayKey(tomorrow));
+  assert.ok(dom.texts().length, "the grid is still drawn");
+});
+
+test("today: a class appearing on the tick redraws only the Next up card", async () => {
+  const { plugin, dom, view } = await setup();
+  plugin.settings.calendar.enabled = true;
+  plugin.calendarEvents = () => [];
+  view.render();
+  const hero = liveByClass(view.contentEl, "qt-today-start");
+  const now = new Date();
+  const start = new Date(now.getTime() + 60 * 60 * 1000);
+  const end = new Date(start.getTime() + 60 * 60 * 1000);
+  plugin.calendarEvents = () => [
+    { uid: "class", summary: "Linear Algebra", description: "Room 204", allDay: false, dtstart: start, dtend: end, dateKey: dayKey(start) },
+  ];
+  view.refreshLive(now);
+  assert.equal(liveByClass(view.contentEl, "qt-today-start").__own, hero.__own, "the frame is not repainted");
+  assert.ok(dom.texts().includes("Next class"), "the Next up card appears");
+  assert.ok(dom.texts().includes("Linear Algebra"));
+  assert.ok(view.nextClassWhenEl, "the new card is tracked for the next tick");
+});
