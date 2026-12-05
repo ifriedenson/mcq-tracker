@@ -205,3 +205,41 @@ test("focus day: adding a quick task with Enter keeps the cursor in the box", as
   assert.ok(view.tasks.some((task) => task.text === "Review flashcards"), "Enter adds the task");
   assert.equal(boxes().pop().focused, true, "the fresh box is focused for the next task");
 });
+
+test("focus day: a pomodoro tick patches the clock without rebuilding the pane", async () => {
+  const { plugin } = await setup();
+  const { dom, view } = viewOf(plugin);
+  await view.onOpen();
+  const boxes = () =>
+    dom.all.filter((o) => {
+      const attrs = o.meta.attrs || o.meta.attr;
+      return attrs && attrs["aria-label"] === "New quick task";
+    });
+  const input = boxes().pop();
+  input.value = "Half-typed task";
+  plugin.settings.pomodoro.state = {
+    ...plugin.settings.pomodoro.state,
+    remainingSec: 1499,
+    running: false,
+    startedAt: 0,
+  };
+  view.refreshTimer();
+  assert.equal(boxes().pop(), input, "the same input node survives the tick");
+  assert.equal(input.value, "Half-typed task", "the typed text is not lost");
+  assert.ok(dom.texts().includes("24:59"), "the clock is patched in place");
+});
+
+test("focus day: the tick refreshes through refreshTimer, not a full render", async () => {
+  const { plugin } = await setup();
+  const { view } = viewOf(plugin);
+  await view.onOpen();
+  let renders = 0;
+  const realRender = view.render.bind(view);
+  view.render = () => {
+    renders += 1;
+    realRender();
+  };
+  plugin.app.workspace.getLeavesOfType = () => [{ view }];
+  plugin.refreshPomodoro();
+  assert.equal(renders, 0, "a tick does not empty a pane that can patch itself");
+});

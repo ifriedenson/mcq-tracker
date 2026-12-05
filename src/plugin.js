@@ -10083,7 +10083,13 @@ ${body}
     this.refreshPomodoroStatus();
     for (const type of [VIEW_TYPE_POMODORO, VIEW_TYPE_FOCUS_DAY, VIEW_TYPE_REVIEW_SIDEBAR]) {
       for (const leaf of this.app.workspace.getLeavesOfType(type)) {
-        if (leaf.view && leaf.view.render) leaf.view.render();
+        const view = leaf.view;
+        if (!view) continue;
+        // The tick runs every second. A view that can patch its own timer
+        // nodes does so; a full render here would destroy whatever the user
+        // is typing or has focused in that pane.
+        if (typeof view.refreshTimer === "function") view.refreshTimer();
+        else if (typeof view.render === "function") view.render();
       }
     }
   }
