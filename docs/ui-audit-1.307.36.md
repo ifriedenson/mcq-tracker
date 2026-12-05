@@ -4,12 +4,13 @@ Source-level audit of every registered view against the Vercel Web Interface
 Guidelines (`https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/main/command.md`)
 and the WCAG 2.2 AA rules from the `accessibility` skill.
 
-**Method.** Two passes. One screen (`src/focus-day-view.js`) was audited in
-full by the main agent; the remaining 21 were split across nine read-only audit
-agents, one group each, every finding pinned to a source line. Claims that
-depend on rendered pixels or measured contrast are marked *(needs
-measurement)* — there is no Obsidian runtime in this workspace, so nothing here
-is a live Lighthouse or screenshot result.
+**Method.** Two passes. Focus day (`src/focus-day-view.js`) was audited in
+full by the main agent and then measured inside a real Obsidian 1.15.1 window on
+this machine — see [Live pass — Obsidian 1.15.1](#live-pass--obsidian-1151-on-this-vm-dec-5-2026).
+The remaining 21 screens were split across nine read-only audit agents, one group
+each, every finding pinned to a source line; for those, claims that depend on
+rendered pixels or measured contrast are marked *(needs measurement)* because no
+Obsidian window was used.
 
 **Already global, so not reported as missing:** `.qt-root` remaps
 `--text-muted` to `--qt-read-text-muted`; every `button`/`input` inside
@@ -34,6 +35,11 @@ created input, textarea, select and button (0 gaps across 390 files).
 | Focus day completed rows no longer drop below AA via 60% opacity | `styles.css` |
 | Focus day placeholder `"Add a task..."` → `"Add a task…"`; inputs gained `name` + `autocomplete="off"` | `src/focus-day-view.js` |
 | `--qt-text-faint` now follows the readable muted mix inside `.qt-root` (cross-cutting; clears the faint-ink contrast class on Cards, Review calendar/sidebar and others) | `styles.css` |
+| Focus day narrow pane: cards bleed to a 9px margin so a 320px sidebar keeps 33x32 day cells (were 22-25px wide) | `styles.css` |
+| Focus day today square: `--qt-accent-ink` per theme, 5.25:1 light / 5.28:1 dark (were 3.43:1 / 4.26:1) | `styles.css` |
+| Focus day due chip wraps instead of pushing the 320px pane 12px sideways | `styles.css` |
+| Focus day month grid: fixed 44px rows and a 476px cap, so wide panes no longer draw 118px-tall cells | `styles.css` |
+| Focus day harness job and live Obsidian screenshots recorded, in light and dark at 1280 and 320 | `tools/ui-audit/jobs-focus-day.json`, `docs/ui-audit/live/` |
 | Regression test: a tick patches the clock and the typed task survives | `tests/focus-day.test.js` |
 | Two date-dependent fixtures moved relative to today (retention's 8-week window, the exported month) so the suite stops failing as the calendar advances | `tests/flashcard-generate.test.js`, `tests/term-calendar.test.js`, `src/plugin.js` |
 
@@ -44,7 +50,10 @@ Backlog below is not fixed.
 ## Focus day — `src/focus-day-view.js`
 
 Fixed: P0 timer rebuild, grid semantics, 2.5.3 names, label association,
-checkbox hit target, completed-row contrast, ellipsis, form attributes.
+checkbox hit target, completed-row contrast, ellipsis, form attributes. The live
+Obsidian pass added the narrow-pane card margin (33x32 day cells), the
+per-theme `--qt-accent-ink` fill for today, the wrapping due chip and the fixed
+month-grid rows; measurements are in the live-pass section.
 
 Still open:
 - **P1** `:274-276` — Delete is immediate, no undo (every other destructive control in the plugin uses `deleteWithUndo`).
@@ -333,35 +342,134 @@ Renders Insights' charts, retention, calibration and the Progress heatmap.
 
 ---
 
-## Rendered pass — Chromium at a 300 px pane (Dec 5, 2026)
+## Live pass — Obsidian 1.15.1 on this VM (Dec 5, 2026)
 
-Obsidian cannot run in the coding sandbox: no root (`no new privileges`), no
-apt package lists, no X11/GTK/Electron libraries and no Obsidian binary. So the
-changed screen was rendered in Chromium with the plugin's **real `styles.css`**,
-the shipped Focus day markup and a stand-in for Obsidian's default light
-theme. This is not an Obsidian run, and the palette is not every theme, but it
-is real layout and paint.
+This screen was driven inside a real Obsidian window on the audit machine, not a
+mock page. Obsidian 1.15.1 (Electron 43.8.9) ran on an Xvfb display with the
+shipped bundle and `styles.css`, a scratch vault, and `--remote-debugging-port`;
+`tools/ui-audit/run.mjs` drove the registered Focus day view through
+`tools/ui-audit/jobs-focus-day.json` and measured the rendered DOM. This
+supersedes the Chromium-only note from the earlier pass.
 
-Caught and fixed — all three invisible to the source pass:
+### Rebuilding the rig without root
 
-1. **The month grid overflowed the pane.** Seven 44 px cells (the `.qt-wrap
-   button` floor) against a ~212 px track made `.qt-focus-day` scroll 365 px
-   wide at a 300 px pane. The grid is now `repeat(7, minmax(0, 1fr))`, cells
-   measure 29×32, and the pane reports `scrollWidth == clientWidth`.
-2. **The narrow rules were keyed to the viewport,** so they never fired in a
-   300 px sidebar inside a 1280 px window: the month label wrapped to two
-   lines and the task text column fell to ~100 px ("Drill verb s"). They now
-   live in `@container (max-width: 360px)`: month on its own line, add row
-   stacked, task rows wrapping with Delete right-aligned.
-3. **Completed rows:** normal ink plus strike-through measures 12.75:1 where
-   the old 0.6 opacity measured 3.79:1 on the same palette (below AA).
+The container has no X server, no GTK stack and an unprivileged user. Nothing
+below installs system packages or registers anything with dpkg.
 
-Verified in the render: clicking a task's text toggles its checkbox; clicking
-"Focus (min)" focuses the number field; the placeholder ends with an ellipsis;
-the grid role is `group` with a month label; today carries `aria-current="date"`
-and a full-date name; Delete is 44 px high; long task text wraps with no
-horizontal overflow. Pinned in `tests/ui-tokens.test.js`. Screenshot:
-`artifacts/ui-quality/focus-day-check/focus-day-300.png` (gitignored).
+```sh
+# 1. Packages: resolve Depends from the mirror indexes, unpack into a prefix.
+curl -fsSL -o cache/main.Packages.xz     http://archive.ubuntu.com/ubuntu/dists/noble/main/binary-amd64/Packages.xz
+curl -fsSL -o cache/universe.Packages.xz http://archive.ubuntu.com/ubuntu/dists/noble/universe/binary-amd64/Packages.xz
+# … resolve the seeds (xvfb, xserver-common, x11-xkb-utils, xkb-data,
+#   fonts-dejavu-core, fontconfig, libgtk-3-0t64, libnss3, libgbm1,
+#   libasound2t64, the X/ATK/Cairo/Pango libraries) against those indexes,
+#   skipping the host's own libc/libstdc++/zlib package, then:
+dpkg-deb -x debs/*.deb root/
+
+# 2. Obsidian: the AppImage unpacks without FUSE.
+./Obsidian-1.15.1.AppImage --appimage-extract
+
+# 3. Xvfb looks for xkbcomp at its compiled-in /usr/bin/xkbcomp, and it invokes
+#    it through a shell, so /usr/bin must be a real directory copy (hardlinks are
+#    refused on the overlay's lower layer: "Operation not permitted") with
+#    root/usr/bin/xkbcomp added, bind-mounted inside a user namespace:
+unshare -rm bash -c '
+  mount --bind /tmp/rig/fakebin /usr/bin &&
+  LD_LIBRARY_PATH=/tmp/rig/root/usr/lib/x86_64-linux-gnu \
+  FONTCONFIG_FILE=/tmp/rig/fonts.conf \
+  /tmp/rig/root/usr/bin/Xvfb :121 -screen 0 1920x1200x24 \
+    -xkbdir /tmp/rig/root/usr/share/X11/xkb -nolisten tcp'
+
+# 4. Obsidian against the scratch vault.
+DISPLAY=:121 LD_LIBRARY_PATH=/tmp/rig/root/usr/lib/x86_64-linux-gnu:/tmp/rig/squashfs-root \
+FONTCONFIG_FILE=/tmp/rig/fonts.conf HOME=/tmp/rig/home \
+  /tmp/rig/squashfs-root/obsidian --no-sandbox --disable-gpu \
+  --disable-dev-shm-usage --force-device-scale-factor=1 \
+  --remote-debugging-port=9333 --user-data-dir=/tmp/rig/profile /tmp/rig/vault
+```
+
+Two rig details cost real time. `xkbcomp` is spawned through a shell, so a bind
+that hides `/bin/sh` fails with `Keyboard initialization failed` — the bind needs
+a full copy of `/usr/bin`, not just the compiler. And a fresh profile starts in
+Restricted mode, so the plugin needs `app.plugins.setEnable(true)` before
+`app.plugins.enablePlugin("mcq-tracker")`. The CDP port here is **9333** because
+another process on the machine already served 9222; `run.mjs` and `cdp.mjs` both
+honour `CDP_PORT`.
+
+Note that `mcq-tracker:open-focus-day` opens the merged calendar in day mode
+(1.307.14). The job therefore opens the registered `question-tracker-focus-day`
+view directly, which is the screen this audit covers.
+
+### What the live run measured
+
+Twelve states per theme: empty, first task, a 90-character task, a task with a
+parsed due date, a completed task, and the Pomodoro Adjust form. Tasks were
+seeded by typing into the real input and pressing Enter; completion was a real
+Space press on the checkbox.
+
+| Configuration | Pane | Day cells | Controls under 32 px | Contrast failures | Today | Done text | Hint |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Wide 1280, light | 1180 / 1180 | 66x44 | 0 | 0 | 5.25:1 | 15.91:1 | 9.31:1 |
+| Wide 1280, dark | 1180 / 1180 | 66x44 | 0 | 0 | 5.28:1 | 12.19:1 | 10.55:1 |
+| Sidebar 320, light | 284 / 284 | 33x32 | 0 | 0 | 5.25:1 | 15.91:1 | 9.31:1 |
+| Sidebar 320, dark | 284 / 284 | 33x32 | 0 | 0 | 5.28:1 | 12.19:1 | 10.55:1 |
+
+Also verified in the window: a real Space on a task checkbox leaves
+`view.tasks[0].done === true`; the month grid is `role="group"` named
+"December 2026"; today carries `aria-current="date"` and the name
+"Saturday, December 5, 2026, today"; the weekday strip is `aria-hidden`; the
+placeholder is "Add a task…"; tabbing into the add field draws the 2 px accent
+outline with a 2 px offset plus the ring; long task text wraps instead of
+clipping; the 320 px pane keeps the month on one line with Prev/Next below it;
+and no state scrolls the pane sideways.
+
+### Defects the live render exposed, and their fixes
+
+Every one of these was invisible to the source pass and to the earlier Chromium
+harness, and each is now pinned in `tests/ui-tokens.test.js`.
+
+1. **Today's square was below AA** — white on the raw accent measured 3.43:1
+   light and 4.26:1 dark. The fill is now `--qt-accent-ink`, resolved per theme
+   (light uses the 78% accent-fill token, dark mixes 88%), giving 5.25:1 and
+   5.28:1. The mix cannot live in `:root`: there the light accent is a `calc()`
+   hsl that `color-mix` fails to resolve, which left the token invalid and the
+   square unpainted.
+2. **Day cells were 22–25 px wide in a 320 px sidebar.** The screen's padding is
+   viewport-sized, so inside a 1280 px window it kept 57 px of the 300 px pane.
+   A container query cannot style its own container, so the cards now bleed out
+   to a 9 px margin and use 8 px padding; cells measure 33x32.
+3. **A due chip pushed the pane 12 px sideways.** The chip is `nowrap` by
+   design and a "tomorrow at 3pm" chip is wider than the row; it now wraps.
+4. **Day cells were 118 px tall at wide width.** The squares plus `aspect-ratio`
+   inflated the grid rows; the grid now fixes rows at 44 px and caps itself to
+   476 px so the month stays a compact calendar.
+5. **The narrow header rules did not fire in the real pane.** Confirmed live on
+   the current stylesheet: month on its own line, nav wrapped, add row stacked.
+
+Screenshots from the Obsidian window, `Add a task…` plus three seeded tasks with
+one completed:
+
+- [Wide, light](ui-audit/live/focus-day-wide-light.png)
+- [Wide, dark](ui-audit/live/focus-day-wide-dark.png)
+- [320 px sidebar, light](ui-audit/live/focus-day-sidebar-light.png)
+- [320 px sidebar, dark](ui-audit/live/focus-day-sidebar-dark.png)
+
+Repeat it with:
+
+```sh
+node tools/ui-audit/run.mjs tools/ui-audit/jobs-focus-day.json light
+node tools/ui-audit/run.mjs tools/ui-audit/jobs-focus-day.json dark
+```
+
+### Still unverified
+
+This pass used Obsidian's default light and dark themes only; other themes,
+snippets and user accent colours were not run, so their contrast is unmeasured.
+The phone layout was measured as a 320 px sidebar inside a desktop window, not
+in the mobile app. Focus visibility was checked through the harness's sixteen Tab
+stops and the focused input's computed ring, not with a screen reader or a
+sighted keyboard-only walkthrough. The Pomodoro phase change across a real
+boundary and the hover/pressed visuals were not screenshotted.
 
 ## Cross-cutting findings
 

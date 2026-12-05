@@ -1,0 +1,174 @@
+[
+  {
+    "name": "focus-day-wide",
+    "width": 1280,
+    "height": 900,
+    "theme": "light",
+    "viewType": "question-tracker-focus-day",
+    "expectClass": ".qt-focus-day",
+    "script": "(async () => { const stale = document.getElementById('qt-focus-sidebar'); if (stale) stale.remove(); for (const l of [...app.workspace.getLeavesOfType('question-tracker-focus-day')]) { try { l.detach(); } catch (e) {} } const leaf = app.workspace.getLeaf('tab'); await leaf.setViewState({ type: 'question-tracker-focus-day', active: true }); await new Promise((r) => setTimeout(r, 900)); return true; })()",
+    "states": [
+      {
+        "name": "empty",
+        "script": "(() => { const leaf = app.workspace.getLeavesOfType('question-tracker-focus-day')[0]; if (leaf && leaf.view) { leaf.view.tasks = []; leaf.view.render(); } return true; })()"
+      },
+      {
+        "name": "task",
+        "focus": ".qt-focus-add input",
+        "type": "Read chapter 2",
+        "press": "Enter"
+      },
+      {
+        "name": "long",
+        "focus": ".qt-focus-add input",
+        "type": "Summarise the whole third unit including every worked example and the examiner notes",
+        "press": "Enter"
+      },
+      {
+        "name": "due",
+        "focus": ".qt-focus-add input",
+        "type": "Drill verbs tomorrow at 3pm",
+        "press": "Enter"
+      },
+      {
+        "name": "done",
+        "focus": ".qt-focus-task input[type=checkbox]",
+        "press": "Space"
+      },
+      {
+        "name": "adjust",
+        "script": "(() => { const btn = [...document.querySelectorAll('.qt-focus-day button')].find((b) => b.textContent.trim() === 'Adjust'); if (btn) btn.click(); return !!btn; })()"
+      }
+    ],
+    "checks": "(() => { const host = [...document.querySelectorAll('.workspace-leaf-content[data-type=\"question-tracker-focus-day\"]')].map((h) => ({ h, a: h.getBoundingClientRect().width * h.getBoundingClientRect().height })).sort((x, y) => y.a - x.a)[0].h; const root = host && host.querySelector('.qt-focus-day'); if (!root) return { error: 'no focus day root' }; const r = (el) => (el ? el.getBoundingClientRect() : null); const box = (el) => ({ w: Math.round(r(el).width), h: Math.round(r(el).height), name: (el.getAttribute('aria-label') || el.textContent || '').replace(/\\s+/g, ' ').trim().slice(0, 44) }); const cells = [...root.querySelectorAll('.qt-focus-date:not(.is-empty)')]; const widths = cells.map((el) => Math.round(r(el).width)); const grid = root.querySelector('.qt-focus-grid'); const month = root.querySelector('.qt-focus-month'); const leaf = app.workspace.getLeavesOfType('question-tracker-focus-day').find((l) => host.contains(l.view.containerEl)) || app.workspace.getLeavesOfType('question-tracker-focus-day')[0]; const parse = (v) => { const str = String(v); if (str.startsWith('color(srgb')) { const body = str.slice(str.indexOf('(') + 1, str.lastIndexOf(')')).trim().replace(/^srgb\\s+/, ''); const parts = body.split('/'); const ch = parts[0].trim().split(/\\s+/).map(Number); return [ch[0] * 255, ch[1] * 255, ch[2] * 255, parts[1] === undefined ? 1 : Number(parts[1])]; } const m = str.match(/rgba?\\(([^)]+)\\)/); if (!m) return null; const q = m[1].split(/[,/ ]+/).filter(Boolean).map(Number); return [q[0], q[1], q[2], q[3] === undefined ? 1 : q[3]]; }; const lum = (c) => { const f = (x) => { const v = x / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); }; const bgOf = (el) => { let n = el; let c = [255, 255, 255, 1]; while (n) { const b = parse(getComputedStyle(n).backgroundColor); if (b && b[3] > 0) { c = [b[0] * b[3] + c[0] * (1 - b[3]), b[1] * b[3] + c[1] * (1 - b[3]), b[2] * b[3] + c[2] * (1 - b[3]), 1]; if (b[3] >= 0.999) break; } n = n.parentElement; } return c; }; const ratio = (el) => { if (!el) return null; const fg = parse(getComputedStyle(el).color); const bg = bgOf(el); if (!fg) return null; const m = [fg[0] * fg[3] + bg[0] * (1 - fg[3]), fg[1] * fg[3] + bg[1] * (1 - fg[3]), fg[2] * fg[3] + bg[2] * (1 - fg[3])]; const a = lum(m); const b = lum(bg); return Math.round(((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)) * 100) / 100; }; const active = document.activeElement; const astyle = active ? getComputedStyle(active) : null; return { theme: document.body.classList.contains('theme-dark') ? 'dark' : 'light', pane: [root.clientWidth, root.scrollWidth], grid: grid ? [grid.clientWidth, grid.scrollWidth] : null, month: month ? { w: Math.round(r(month).width), h: Math.round(r(month).height), text: month.textContent } : null, cells: widths.length ? { min: Math.min(...widths), max: Math.max(...widths), h: Math.round(r(cells[0]).height) } : null, buttons: [...root.querySelectorAll('button')].map(box), labels: [...root.querySelectorAll('.qt-focus-task-label')].map(box), checkboxes: [...root.querySelectorAll('.qt-focus-task input[type=checkbox]')].map(box), inputs: [...root.querySelectorAll('.qt-focus-adjust input')].map((el) => ({ ...box(el), name: el.getAttribute('aria-label'), type: el.type, autocomplete: el.getAttribute('autocomplete') })), taskText: [...root.querySelectorAll('.qt-focus-task-text')].map((el) => ({ text: el.textContent.slice(0, 30), w: Math.round(r(el).width), h: Math.round(r(el).height), clipped: el.scrollWidth > el.clientWidth + 1 })), rows: [...root.querySelectorAll('.qt-focus-task')].map((el) => ({ client: el.clientWidth, scroll: el.scrollWidth })), tasks: leaf && leaf.view && leaf.view.tasks ? leaf.view.tasks.map((t) => ({ text: t.text.slice(0, 30), done: t.done })) : null, roles: { role: grid && grid.getAttribute('role'), label: grid && grid.getAttribute('aria-label'), current: !!root.querySelector('[aria-current=\"date\"]'), weekdaysHidden: [...root.querySelectorAll('.qt-focus-dow')].every((el) => el.getAttribute('aria-hidden') === 'true'), todayName: (root.querySelector('.qt-focus-date.is-today') || { getAttribute: () => '' }).getAttribute('aria-label') }, placeholder: (root.querySelector('.qt-focus-add input') || {}).placeholder || null, contrast: { done: ratio(root.querySelector('.qt-focus-task.is-done .qt-focus-task-text')), normal: ratio(root.querySelector('.qt-focus-task:not(.is-done) .qt-focus-task-text')), due: ratio(root.querySelector('.qt-focus-due')), hint: ratio(root.querySelector('.qt-focus-tasks .qt-hint')), today: ratio(root.querySelector('.qt-focus-date.is-today')), month: ratio(month) }, focus: astyle ? { tag: active.tagName.toLowerCase(), outline: astyle.outlineStyle + ' ' + astyle.outlineWidth + ' ' + astyle.outlineColor, offset: astyle.outlineOffset, shadow: astyle.boxShadow.slice(0, 50) } : null, docOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth }; })()"
+  },
+  {
+    "name": "focus-day-sidebar",
+    "width": 1280,
+    "height": 900,
+    "theme": "light",
+    "viewType": "question-tracker-focus-day",
+    "expectClass": ".qt-focus-day",
+    "script": "(async () => { const old = document.getElementById('qt-focus-sidebar'); if (old) old.remove(); for (const l of [...app.workspace.getLeavesOfType('question-tracker-focus-day')]) { try { l.detach(); } catch (e) {} } const style = document.createElement('style'); style.id = 'qt-focus-sidebar'; style.textContent = 'body.qt-audit .workspace-split.mod-right-split{display:flex!important;flex:0 0 320px!important;width:320px!important;min-width:320px!important} body.qt-audit .workspace-split.mod-root{flex:1 1 auto!important;min-width:0!important}'; document.head.appendChild(style); const leaf = app.workspace.getRightLeaf(false) || app.workspace.getRightLeaf(true); await leaf.setViewState({ type: 'question-tracker-focus-day', active: true }); app.workspace.setActiveLeaf(leaf, { focus: true }); await new Promise((r) => setTimeout(r, 1000)); return true; })()",
+    "states": [
+      {
+        "name": "empty",
+        "script": "(() => { const leaf = app.workspace.getLeavesOfType('question-tracker-focus-day').find((l) => l.containerEl.closest('.mod-right-split')); if (leaf && leaf.view) { leaf.view.tasks = []; leaf.view.render(); } return true; })()"
+      },
+      {
+        "name": "task",
+        "focus": ".qt-focus-add input",
+        "type": "Read chapter 2",
+        "press": "Enter"
+      },
+      {
+        "name": "long",
+        "focus": ".qt-focus-add input",
+        "type": "Summarise the whole third unit including every worked example and the examiner notes",
+        "press": "Enter"
+      },
+      {
+        "name": "due",
+        "focus": ".qt-focus-add input",
+        "type": "Drill verbs tomorrow at 3pm",
+        "press": "Enter"
+      },
+      {
+        "name": "done",
+        "focus": ".qt-focus-task input[type=checkbox]",
+        "press": "Space"
+      },
+      {
+        "name": "adjust",
+        "script": "(() => { const host = [...document.querySelectorAll('.workspace-leaf-content[data-type=\"question-tracker-focus-day\"]')].map((h) => ({ h, a: h.getBoundingClientRect().width * h.getBoundingClientRect().height })).sort((x, y) => y.a - x.a)[0].h; const btn = [...host.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Adjust'); if (btn) btn.click(); return !!btn; })()"
+      }
+    ],
+    "checks": "(() => { const host = [...document.querySelectorAll('.workspace-leaf-content[data-type=\"question-tracker-focus-day\"]')].map((h) => ({ h, a: h.getBoundingClientRect().width * h.getBoundingClientRect().height })).sort((x, y) => y.a - x.a)[0].h; const root = host && host.querySelector('.qt-focus-day'); if (!root) return { error: 'no focus day root' }; const r = (el) => (el ? el.getBoundingClientRect() : null); const box = (el) => ({ w: Math.round(r(el).width), h: Math.round(r(el).height), name: (el.getAttribute('aria-label') || el.textContent || '').replace(/\\s+/g, ' ').trim().slice(0, 44) }); const cells = [...root.querySelectorAll('.qt-focus-date:not(.is-empty)')]; const widths = cells.map((el) => Math.round(r(el).width)); const grid = root.querySelector('.qt-focus-grid'); const month = root.querySelector('.qt-focus-month'); const leaf = app.workspace.getLeavesOfType('question-tracker-focus-day').find((l) => host.contains(l.view.containerEl)) || app.workspace.getLeavesOfType('question-tracker-focus-day')[0]; const parse = (v) => { const str = String(v); if (str.startsWith('color(srgb')) { const body = str.slice(str.indexOf('(') + 1, str.lastIndexOf(')')).trim().replace(/^srgb\\s+/, ''); const parts = body.split('/'); const ch = parts[0].trim().split(/\\s+/).map(Number); return [ch[0] * 255, ch[1] * 255, ch[2] * 255, parts[1] === undefined ? 1 : Number(parts[1])]; } const m = str.match(/rgba?\\(([^)]+)\\)/); if (!m) return null; const q = m[1].split(/[,/ ]+/).filter(Boolean).map(Number); return [q[0], q[1], q[2], q[3] === undefined ? 1 : q[3]]; }; const lum = (c) => { const f = (x) => { const v = x / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); }; const bgOf = (el) => { let n = el; let c = [255, 255, 255, 1]; while (n) { const b = parse(getComputedStyle(n).backgroundColor); if (b && b[3] > 0) { c = [b[0] * b[3] + c[0] * (1 - b[3]), b[1] * b[3] + c[1] * (1 - b[3]), b[2] * b[3] + c[2] * (1 - b[3]), 1]; if (b[3] >= 0.999) break; } n = n.parentElement; } return c; }; const ratio = (el) => { if (!el) return null; const fg = parse(getComputedStyle(el).color); const bg = bgOf(el); if (!fg) return null; const m = [fg[0] * fg[3] + bg[0] * (1 - fg[3]), fg[1] * fg[3] + bg[1] * (1 - fg[3]), fg[2] * fg[3] + bg[2] * (1 - fg[3])]; const a = lum(m); const b = lum(bg); return Math.round(((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)) * 100) / 100; }; const active = document.activeElement; const astyle = active ? getComputedStyle(active) : null; return { theme: document.body.classList.contains('theme-dark') ? 'dark' : 'light', hostW: Math.round(r(host).width), sidebar: !!host.closest('.mod-right-split'), pane: [root.clientWidth, root.scrollWidth], grid: grid ? [grid.clientWidth, grid.scrollWidth] : null, month: month ? { w: Math.round(r(month).width), h: Math.round(r(month).height), text: month.textContent } : null, cells: widths.length ? { min: Math.min(...widths), max: Math.max(...widths), h: Math.round(r(cells[0]).height) } : null, buttons: [...root.querySelectorAll('button')].map(box), labels: [...root.querySelectorAll('.qt-focus-task-label')].map(box), checkboxes: [...root.querySelectorAll('.qt-focus-task input[type=checkbox]')].map(box), inputs: [...root.querySelectorAll('.qt-focus-adjust input')].map((el) => ({ ...box(el), name: el.getAttribute('aria-label'), type: el.type, autocomplete: el.getAttribute('autocomplete') })), taskText: [...root.querySelectorAll('.qt-focus-task-text')].map((el) => ({ text: el.textContent.slice(0, 30), w: Math.round(r(el).width), h: Math.round(r(el).height), clipped: el.scrollWidth > el.clientWidth + 1 })), rows: [...root.querySelectorAll('.qt-focus-task')].map((el) => ({ client: el.clientWidth, scroll: el.scrollWidth })), tasks: leaf && leaf.view && leaf.view.tasks ? leaf.view.tasks.map((t) => ({ text: t.text.slice(0, 30), done: t.done })) : null, roles: { role: grid && grid.getAttribute('role'), label: grid && grid.getAttribute('aria-label'), current: !!root.querySelector('[aria-current=\"date\"]'), weekdaysHidden: [...root.querySelectorAll('.qt-focus-dow')].every((el) => el.getAttribute('aria-hidden') === 'true'), todayName: (root.querySelector('.qt-focus-date.is-today') || { getAttribute: () => '' }).getAttribute('aria-label') }, placeholder: (root.querySelector('.qt-focus-add input') || {}).placeholder || null, contrast: { done: ratio(root.querySelector('.qt-focus-task.is-done .qt-focus-task-text')), normal: ratio(root.querySelector('.qt-focus-task:not(.is-done) .qt-focus-task-text')), due: ratio(root.querySelector('.qt-focus-due')), hint: ratio(root.querySelector('.qt-focus-tasks .qt-hint')), today: ratio(root.querySelector('.qt-focus-date.is-today')), month: ratio(month) }, focus: astyle ? { tag: active.tagName.toLowerCase(), outline: astyle.outlineStyle + ' ' + astyle.outlineWidth + ' ' + astyle.outlineColor, offset: astyle.outlineOffset, shadow: astyle.boxShadow.slice(0, 50) } : null, docOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth }; })()"
+  },
+  {
+    "name": "focus-day-wide",
+    "width": 1280,
+    "height": 900,
+    "theme": "dark",
+    "viewType": "question-tracker-focus-day",
+    "expectClass": ".qt-focus-day",
+    "script": "(async () => { const stale = document.getElementById('qt-focus-sidebar'); if (stale) stale.remove(); for (const l of [...app.workspace.getLeavesOfType('question-tracker-focus-day')]) { try { l.detach(); } catch (e) {} } const leaf = app.workspace.getLeaf('tab'); await leaf.setViewState({ type: 'question-tracker-focus-day', active: true }); await new Promise((r) => setTimeout(r, 900)); return true; })()",
+    "states": [
+      {
+        "name": "empty",
+        "script": "(() => { const leaf = app.workspace.getLeavesOfType('question-tracker-focus-day')[0]; if (leaf && leaf.view) { leaf.view.tasks = []; leaf.view.render(); } return true; })()"
+      },
+      {
+        "name": "task",
+        "focus": ".qt-focus-add input",
+        "type": "Read chapter 2",
+        "press": "Enter"
+      },
+      {
+        "name": "long",
+        "focus": ".qt-focus-add input",
+        "type": "Summarise the whole third unit including every worked example and the examiner notes",
+        "press": "Enter"
+      },
+      {
+        "name": "due",
+        "focus": ".qt-focus-add input",
+        "type": "Drill verbs tomorrow at 3pm",
+        "press": "Enter"
+      },
+      {
+        "name": "done",
+        "focus": ".qt-focus-task input[type=checkbox]",
+        "press": "Space"
+      },
+      {
+        "name": "adjust",
+        "script": "(() => { const btn = [...document.querySelectorAll('.qt-focus-day button')].find((b) => b.textContent.trim() === 'Adjust'); if (btn) btn.click(); return !!btn; })()"
+      }
+    ],
+    "checks": "(() => { const host = [...document.querySelectorAll('.workspace-leaf-content[data-type=\"question-tracker-focus-day\"]')].map((h) => ({ h, a: h.getBoundingClientRect().width * h.getBoundingClientRect().height })).sort((x, y) => y.a - x.a)[0].h; const root = host && host.querySelector('.qt-focus-day'); if (!root) return { error: 'no focus day root' }; const r = (el) => (el ? el.getBoundingClientRect() : null); const box = (el) => ({ w: Math.round(r(el).width), h: Math.round(r(el).height), name: (el.getAttribute('aria-label') || el.textContent || '').replace(/\\s+/g, ' ').trim().slice(0, 44) }); const cells = [...root.querySelectorAll('.qt-focus-date:not(.is-empty)')]; const widths = cells.map((el) => Math.round(r(el).width)); const grid = root.querySelector('.qt-focus-grid'); const month = root.querySelector('.qt-focus-month'); const leaf = app.workspace.getLeavesOfType('question-tracker-focus-day').find((l) => host.contains(l.view.containerEl)) || app.workspace.getLeavesOfType('question-tracker-focus-day')[0]; const parse = (v) => { const str = String(v); if (str.startsWith('color(srgb')) { const body = str.slice(str.indexOf('(') + 1, str.lastIndexOf(')')).trim().replace(/^srgb\\s+/, ''); const parts = body.split('/'); const ch = parts[0].trim().split(/\\s+/).map(Number); return [ch[0] * 255, ch[1] * 255, ch[2] * 255, parts[1] === undefined ? 1 : Number(parts[1])]; } const m = str.match(/rgba?\\(([^)]+)\\)/); if (!m) return null; const q = m[1].split(/[,/ ]+/).filter(Boolean).map(Number); return [q[0], q[1], q[2], q[3] === undefined ? 1 : q[3]]; }; const lum = (c) => { const f = (x) => { const v = x / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); }; const bgOf = (el) => { let n = el; let c = [255, 255, 255, 1]; while (n) { const b = parse(getComputedStyle(n).backgroundColor); if (b && b[3] > 0) { c = [b[0] * b[3] + c[0] * (1 - b[3]), b[1] * b[3] + c[1] * (1 - b[3]), b[2] * b[3] + c[2] * (1 - b[3]), 1]; if (b[3] >= 0.999) break; } n = n.parentElement; } return c; }; const ratio = (el) => { if (!el) return null; const fg = parse(getComputedStyle(el).color); const bg = bgOf(el); if (!fg) return null; const m = [fg[0] * fg[3] + bg[0] * (1 - fg[3]), fg[1] * fg[3] + bg[1] * (1 - fg[3]), fg[2] * fg[3] + bg[2] * (1 - fg[3])]; const a = lum(m); const b = lum(bg); return Math.round(((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)) * 100) / 100; }; const active = document.activeElement; const astyle = active ? getComputedStyle(active) : null; return { theme: document.body.classList.contains('theme-dark') ? 'dark' : 'light', pane: [root.clientWidth, root.scrollWidth], grid: grid ? [grid.clientWidth, grid.scrollWidth] : null, month: month ? { w: Math.round(r(month).width), h: Math.round(r(month).height), text: month.textContent } : null, cells: widths.length ? { min: Math.min(...widths), max: Math.max(...widths), h: Math.round(r(cells[0]).height) } : null, buttons: [...root.querySelectorAll('button')].map(box), labels: [...root.querySelectorAll('.qt-focus-task-label')].map(box), checkboxes: [...root.querySelectorAll('.qt-focus-task input[type=checkbox]')].map(box), inputs: [...root.querySelectorAll('.qt-focus-adjust input')].map((el) => ({ ...box(el), name: el.getAttribute('aria-label'), type: el.type, autocomplete: el.getAttribute('autocomplete') })), taskText: [...root.querySelectorAll('.qt-focus-task-text')].map((el) => ({ text: el.textContent.slice(0, 30), w: Math.round(r(el).width), h: Math.round(r(el).height), clipped: el.scrollWidth > el.clientWidth + 1 })), rows: [...root.querySelectorAll('.qt-focus-task')].map((el) => ({ client: el.clientWidth, scroll: el.scrollWidth })), tasks: leaf && leaf.view && leaf.view.tasks ? leaf.view.tasks.map((t) => ({ text: t.text.slice(0, 30), done: t.done })) : null, roles: { role: grid && grid.getAttribute('role'), label: grid && grid.getAttribute('aria-label'), current: !!root.querySelector('[aria-current=\"date\"]'), weekdaysHidden: [...root.querySelectorAll('.qt-focus-dow')].every((el) => el.getAttribute('aria-hidden') === 'true'), todayName: (root.querySelector('.qt-focus-date.is-today') || { getAttribute: () => '' }).getAttribute('aria-label') }, placeholder: (root.querySelector('.qt-focus-add input') || {}).placeholder || null, contrast: { done: ratio(root.querySelector('.qt-focus-task.is-done .qt-focus-task-text')), normal: ratio(root.querySelector('.qt-focus-task:not(.is-done) .qt-focus-task-text')), due: ratio(root.querySelector('.qt-focus-due')), hint: ratio(root.querySelector('.qt-focus-tasks .qt-hint')), today: ratio(root.querySelector('.qt-focus-date.is-today')), month: ratio(month) }, focus: astyle ? { tag: active.tagName.toLowerCase(), outline: astyle.outlineStyle + ' ' + astyle.outlineWidth + ' ' + astyle.outlineColor, offset: astyle.outlineOffset, shadow: astyle.boxShadow.slice(0, 50) } : null, docOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth }; })()"
+  },
+  {
+    "name": "focus-day-sidebar",
+    "width": 1280,
+    "height": 900,
+    "theme": "dark",
+    "viewType": "question-tracker-focus-day",
+    "expectClass": ".qt-focus-day",
+    "script": "(async () => { const old = document.getElementById('qt-focus-sidebar'); if (old) old.remove(); for (const l of [...app.workspace.getLeavesOfType('question-tracker-focus-day')]) { try { l.detach(); } catch (e) {} } const style = document.createElement('style'); style.id = 'qt-focus-sidebar'; style.textContent = 'body.qt-audit .workspace-split.mod-right-split{display:flex!important;flex:0 0 320px!important;width:320px!important;min-width:320px!important} body.qt-audit .workspace-split.mod-root{flex:1 1 auto!important;min-width:0!important}'; document.head.appendChild(style); const leaf = app.workspace.getRightLeaf(false) || app.workspace.getRightLeaf(true); await leaf.setViewState({ type: 'question-tracker-focus-day', active: true }); app.workspace.setActiveLeaf(leaf, { focus: true }); await new Promise((r) => setTimeout(r, 1000)); return true; })()",
+    "states": [
+      {
+        "name": "empty",
+        "script": "(() => { const leaf = app.workspace.getLeavesOfType('question-tracker-focus-day').find((l) => l.containerEl.closest('.mod-right-split')); if (leaf && leaf.view) { leaf.view.tasks = []; leaf.view.render(); } return true; })()"
+      },
+      {
+        "name": "task",
+        "focus": ".qt-focus-add input",
+        "type": "Read chapter 2",
+        "press": "Enter"
+      },
+      {
+        "name": "long",
+        "focus": ".qt-focus-add input",
+        "type": "Summarise the whole third unit including every worked example and the examiner notes",
+        "press": "Enter"
+      },
+      {
+        "name": "due",
+        "focus": ".qt-focus-add input",
+        "type": "Drill verbs tomorrow at 3pm",
+        "press": "Enter"
+      },
+      {
+        "name": "done",
+        "focus": ".qt-focus-task input[type=checkbox]",
+        "press": "Space"
+      },
+      {
+        "name": "adjust",
+        "script": "(() => { const host = [...document.querySelectorAll('.workspace-leaf-content[data-type=\"question-tracker-focus-day\"]')].map((h) => ({ h, a: h.getBoundingClientRect().width * h.getBoundingClientRect().height })).sort((x, y) => y.a - x.a)[0].h; const btn = [...host.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Adjust'); if (btn) btn.click(); return !!btn; })()"
+      }
+    ],
+    "checks": "(() => { const host = [...document.querySelectorAll('.workspace-leaf-content[data-type=\"question-tracker-focus-day\"]')].map((h) => ({ h, a: h.getBoundingClientRect().width * h.getBoundingClientRect().height })).sort((x, y) => y.a - x.a)[0].h; const root = host && host.querySelector('.qt-focus-day'); if (!root) return { error: 'no focus day root' }; const r = (el) => (el ? el.getBoundingClientRect() : null); const box = (el) => ({ w: Math.round(r(el).width), h: Math.round(r(el).height), name: (el.getAttribute('aria-label') || el.textContent || '').replace(/\\s+/g, ' ').trim().slice(0, 44) }); const cells = [...root.querySelectorAll('.qt-focus-date:not(.is-empty)')]; const widths = cells.map((el) => Math.round(r(el).width)); const grid = root.querySelector('.qt-focus-grid'); const month = root.querySelector('.qt-focus-month'); const leaf = app.workspace.getLeavesOfType('question-tracker-focus-day').find((l) => host.contains(l.view.containerEl)) || app.workspace.getLeavesOfType('question-tracker-focus-day')[0]; const parse = (v) => { const str = String(v); if (str.startsWith('color(srgb')) { const body = str.slice(str.indexOf('(') + 1, str.lastIndexOf(')')).trim().replace(/^srgb\\s+/, ''); const parts = body.split('/'); const ch = parts[0].trim().split(/\\s+/).map(Number); return [ch[0] * 255, ch[1] * 255, ch[2] * 255, parts[1] === undefined ? 1 : Number(parts[1])]; } const m = str.match(/rgba?\\(([^)]+)\\)/); if (!m) return null; const q = m[1].split(/[,/ ]+/).filter(Boolean).map(Number); return [q[0], q[1], q[2], q[3] === undefined ? 1 : q[3]]; }; const lum = (c) => { const f = (x) => { const v = x / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); }; const bgOf = (el) => { let n = el; let c = [255, 255, 255, 1]; while (n) { const b = parse(getComputedStyle(n).backgroundColor); if (b && b[3] > 0) { c = [b[0] * b[3] + c[0] * (1 - b[3]), b[1] * b[3] + c[1] * (1 - b[3]), b[2] * b[3] + c[2] * (1 - b[3]), 1]; if (b[3] >= 0.999) break; } n = n.parentElement; } return c; }; const ratio = (el) => { if (!el) return null; const fg = parse(getComputedStyle(el).color); const bg = bgOf(el); if (!fg) return null; const m = [fg[0] * fg[3] + bg[0] * (1 - fg[3]), fg[1] * fg[3] + bg[1] * (1 - fg[3]), fg[2] * fg[3] + bg[2] * (1 - fg[3])]; const a = lum(m); const b = lum(bg); return Math.round(((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)) * 100) / 100; }; const active = document.activeElement; const astyle = active ? getComputedStyle(active) : null; return { theme: document.body.classList.contains('theme-dark') ? 'dark' : 'light', hostW: Math.round(r(host).width), sidebar: !!host.closest('.mod-right-split'), pane: [root.clientWidth, root.scrollWidth], grid: grid ? [grid.clientWidth, grid.scrollWidth] : null, month: month ? { w: Math.round(r(month).width), h: Math.round(r(month).height), text: month.textContent } : null, cells: widths.length ? { min: Math.min(...widths), max: Math.max(...widths), h: Math.round(r(cells[0]).height) } : null, buttons: [...root.querySelectorAll('button')].map(box), labels: [...root.querySelectorAll('.qt-focus-task-label')].map(box), checkboxes: [...root.querySelectorAll('.qt-focus-task input[type=checkbox]')].map(box), inputs: [...root.querySelectorAll('.qt-focus-adjust input')].map((el) => ({ ...box(el), name: el.getAttribute('aria-label'), type: el.type, autocomplete: el.getAttribute('autocomplete') })), taskText: [...root.querySelectorAll('.qt-focus-task-text')].map((el) => ({ text: el.textContent.slice(0, 30), w: Math.round(r(el).width), h: Math.round(r(el).height), clipped: el.scrollWidth > el.clientWidth + 1 })), rows: [...root.querySelectorAll('.qt-focus-task')].map((el) => ({ client: el.clientWidth, scroll: el.scrollWidth })), tasks: leaf && leaf.view && leaf.view.tasks ? leaf.view.tasks.map((t) => ({ text: t.text.slice(0, 30), done: t.done })) : null, roles: { role: grid && grid.getAttribute('role'), label: grid && grid.getAttribute('aria-label'), current: !!root.querySelector('[aria-current=\"date\"]'), weekdaysHidden: [...root.querySelectorAll('.qt-focus-dow')].every((el) => el.getAttribute('aria-hidden') === 'true'), todayName: (root.querySelector('.qt-focus-date.is-today') || { getAttribute: () => '' }).getAttribute('aria-label') }, placeholder: (root.querySelector('.qt-focus-add input') || {}).placeholder || null, contrast: { done: ratio(root.querySelector('.qt-focus-task.is-done .qt-focus-task-text')), normal: ratio(root.querySelector('.qt-focus-task:not(.is-done) .qt-focus-task-text')), due: ratio(root.querySelector('.qt-focus-due')), hint: ratio(root.querySelector('.qt-focus-tasks .qt-hint')), today: ratio(root.querySelector('.qt-focus-date.is-today')), month: ratio(month) }, focus: astyle ? { tag: active.tagName.toLowerCase(), outline: astyle.outlineStyle + ' ' + astyle.outlineWidth + ' ' + astyle.outlineColor, offset: astyle.outlineOffset, shadow: astyle.boxShadow.slice(0, 50) } : null, docOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth }; })()"
+  }
+]

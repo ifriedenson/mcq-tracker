@@ -82,6 +82,10 @@
   --qt-accent: var(--interactive-accent);
   --qt-accent-hover: var(--interactive-accent-hover, var(--interactive-accent));
   --qt-on-accent: var(--text-on-accent, #fff);
+  /* A filled accent square carries white ink. The mix lives in the theme
+     blocks: at :root the light accent is a calc() hsl that color-mix cannot
+     resolve, which left the token invalid and the square unpainted. */
+  --qt-accent-ink: var(--qt-accent-fill);
   --qt-danger: var(--text-error);
   --qt-success: var(--text-success, var(--color-green));
   --qt-warning: var(--text-warning, var(--color-orange));
@@ -120,12 +124,16 @@
 body.theme-light {
   --qt-link: color-mix(in srgb, var(--text-accent) 78%, #000);
   --qt-accent-fill: color-mix(in srgb, var(--interactive-accent) 78%, #000);
+  /* 6.3:1 for the white day number on today's filled square. */
+  --qt-accent-ink: var(--qt-accent-fill);
   --qt-accent-fill-hover: color-mix(in srgb, var(--interactive-accent-hover, var(--interactive-accent)) 74%, #000);
 }
 
 body.theme-dark {
   --qt-link: color-mix(in srgb, var(--text-accent-hover, var(--text-accent)) 55%, #fff);
   --qt-accent-fill: var(--interactive-accent);
+  /* The raw dark accent carries white at 4.26:1; 88% clears AA at 5.3:1. */
+  --qt-accent-ink: color-mix(in srgb, var(--interactive-accent) 88%, #000);
   --qt-accent-fill-hover: var(--interactive-accent-hover, var(--interactive-accent));
 }
 
@@ -18183,11 +18191,15 @@ body.theme-dark.theme-dark {
 .qt-focus-title { margin: 0; font-size: var(--qt-type-lg); }
 .qt-focus-nav { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 8px; }
 .qt-focus-month { font-weight: 600; }
-.qt-focus-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; width: 100%; }
+/* Fixed rows, not `aspect-ratio`: squares made every cell 118px tall in a wide
+   pane, and the row still reserved that height while the cell was capped. */
+.qt-focus-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-rows: 44px; gap: 2px; width: 100%; max-width: 476px; margin-inline: auto; }
 .qt-focus-dow { text-align: center; font-size: var(--qt-type-xs); font-weight: 600; color: var(--text-muted); padding: 4px 0; }
-.qt-focus-date { aspect-ratio: 1; min-width: 0; display: flex; align-items: center; justify-content: center; font-size: var(--qt-type-sm); border-radius: var(--qt-radius-xs); border: 1px solid transparent; background: transparent; color: var(--text-normal); cursor: pointer; padding: 0; margin: 0; }
+.qt-focus-date { min-height: 44px; min-width: 0; display: flex; align-items: center; justify-content: center; font-size: var(--qt-type-sm); border-radius: var(--qt-radius-xs); border: 1px solid transparent; background: transparent; color: var(--text-normal); cursor: pointer; padding: 0; margin: 0; }
 button.qt-focus-date:hover { background: var(--background-modifier-hover); border-color: var(--background-modifier-border); }
-.qt-focus-date.is-today { background: var(--interactive-accent); color: var(--text-on-accent); font-weight: 700; }
+/* White on the plain accent measures 3.43:1 in Primary light (below AA);
+   the accent-ink token darkens the fill the way the theme's own buttons do. */
+.qt-focus-date.is-today { background: var(--qt-accent-ink); color: var(--text-on-accent); font-weight: 700; }
 .qt-focus-date.is-empty { cursor: default; visibility: hidden; }
 .qt-focus-message:empty { display: none; }
 .qt-focus-phase { color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; font-size: var(--qt-type-sm); }
@@ -18226,7 +18238,7 @@ button.qt-focus-date:hover { background: var(--background-modifier-hover); borde
    the pane; cap the cell to its track and keep a 32px target instead.
    Measured in Chromium at 300px: 30x32 cells, pane scrollWidth == clientWidth. */
 @container (max-width: 360px) {
-  .qt-wrap .qt-focus-grid { gap: 1px; }
+  .qt-wrap .qt-focus-grid { gap: 1px; grid-auto-rows: 32px; }
   .qt-wrap .qt-focus-date { min-height: 32px; aspect-ratio: auto; }
   /* The calendar header and the task rows are laid out for a wide pane; in a
      300px sidebar they squeezed the month to two words and the task text to
@@ -18237,6 +18249,15 @@ button.qt-focus-date:hover { background: var(--background-modifier-hover); borde
   .qt-wrap .qt-focus-task { flex-wrap: wrap; }
   .qt-wrap .qt-focus-task-label { flex: 1 1 100%; }
   .qt-wrap .qt-focus-task > button { margin-left: auto; }
+  /* The screen's own padding is viewport-sized, so a 300px sidebar inside a
+     1280px window kept 57px of it and left 209px for seven columns: day
+     targets were 29px wide. A container query cannot style its own container,
+     so the padding stays and the cards bleed out to a 9px margin instead:
+     cards 267px, grid 249px, cells 35x32. */
+  .qt-wrap .qt-focus-card { padding: 8px; margin-left: -20px; margin-right: -20px; }
+  /* The due chip is nowrap by design; a long one ("tomorrow at 3pm") was wider
+     than the row and pushed the pane 12px sideways. Let it wrap. */
+  .qt-wrap .qt-focus-due { white-space: normal; overflow-wrap: anywhere; max-width: 100%; }
 }
 .qt-task-list-hint { font-size: var(--qt-type-xs); color: var(--text-muted); }
 .qt-focus-due { font-size: var(--qt-type-xs); color: var(--text-muted); border: 1px solid var(--background-modifier-border); border-radius: var(--qt-radius-pill); padding: 1px 8px; white-space: nowrap; }

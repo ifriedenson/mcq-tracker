@@ -131,6 +131,12 @@ neighbouring Obsidian surface:
 
 Jobs can also be an `.mjs` module exporting the array, which keeps those
 scripts readable: `node tools/ui-audit/run.mjs tools/ui-audit/jobs-task-list.mjs light`.
+
+`CDP_PORT` overrides 9222 for both `run.mjs` and `cdp.mjs` when another process
+already serves that port. `jobs-focus-day.json` opens the registered
+`question-tracker-focus-day` view directly (the `open-focus-day` command now
+opens the merged calendar), drives typing, Enter and Space, and measures the
+screen at 1280 and in a forced 320 px right sidebar in both themes.
 Screenshots and measurements are written to
 `artifacts/ui-quality/runs/<job>/<job>-<width>-<theme>.{png,json}`.
 

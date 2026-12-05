@@ -240,8 +240,22 @@ test("the focus day calendar fits a 300px pane instead of forcing a scroller", (
   // (measured in Chromium: pane scrollWidth 365 against clientWidth 300).
   assert.match(css, /\.qt-focus-grid \{[^}]*grid-template-columns: repeat\(7, minmax\(0, 1fr\)\)/);
   assert.match(css, /\.qt-focus-date \{[^}]*min-width: 0/);
-  assert.match(css, /@container \(max-width: 360px\) \{\s*\.qt-wrap \.qt-focus-grid \{ gap: 1px; \}/);
+  assert.match(css, /@container \(max-width: 360px\) \{\s*\.qt-wrap \.qt-focus-grid \{ gap: 1px; grid-auto-rows: 32px; \}/);
   assert.match(css, /\.qt-wrap \.qt-focus-date \{ min-height: 32px; aspect-ratio: auto; \}/);
   assert.match(css, /\.qt-wrap \.qt-focus-month \{ order: -1; flex: 1 1 100%; text-align: center; \}/);
   assert.match(css, /\.qt-wrap \.qt-focus-task-label \{ flex: 1 1 100%; \}/);
+  // Squares made every cell 118px tall in a wide pane; the row is fixed instead.
+  assert.match(css, /\.qt-focus-grid \{[^}]*grid-auto-rows: 44px[^}]*max-width: 476px/);
+  assert.match(css, /\.qt-focus-date \{[^}]*min-height: 44px/);
+  assert.doesNotMatch(css, /^\.qt-focus-date \{[^}]*aspect-ratio/m);
+  // White on the raw accent is 3.43:1 light and 4.26:1 dark; the fill is a
+  // token resolved per theme, never the raw accent.
+  assert.match(css, /\.qt-focus-date\.is-today \{[^}]*background: var\(--qt-accent-ink\)/);
+  assert.match(css, /body\.theme-light \{[\s\S]*--qt-accent-ink: var\(--qt-accent-fill\)/);
+  assert.match(css, /body\.theme-dark \{[\s\S]*--qt-accent-ink: color-mix\(in srgb, var\(--interactive-accent\) 88%, #000\)/);
+  // A 300px sidebar kept 57px of viewport padding and 29px day targets; a
+  // container cannot style itself, so the cards bleed out to a 9px margin.
+  assert.match(css, /\.qt-wrap \.qt-focus-card \{ padding: 8px; margin-left: -20px; margin-right: -20px; \}/);
+  assert.doesNotMatch(css, /\.qt-wrap\.qt-screen\.qt-focus-day \{ padding-left/);
+  assert.match(css, /\.qt-wrap \.qt-focus-due \{ white-space: normal; overflow-wrap: anywhere; max-width: 100%; \}/);
 });
