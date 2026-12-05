@@ -12,6 +12,8 @@
  */
 const { localDate, str } = require("./util");
 
+// Fallbacks only: the grid asks Intl for the app's own locale first, and these
+// English names are used when the runtime has no usable locale data.
 const FOCUS_DAY_MONTHS = [
   "January",
   "February",
@@ -66,8 +68,36 @@ function shiftFocusMonth(year, month, delta) {
   return { year: nextYear, month: nextMonth };
 }
 
-function focusMonthLabel(year, month) {
-  return `${FOCUS_DAY_MONTHS[month] || ""} ${year}`;
+/**
+ * "November 2026" in the app's language. `locale` is for an explicit language
+ * (and for tests); production passes none, so Intl uses the runtime locale.
+ */
+function focusMonthLabel(year, month, locale) {
+  const index = Number(month);
+  const date = new Date(Number(year), index, 1);
+  if (!isNaN(date.getTime())) {
+    try {
+      const label = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(date);
+      if (label) return label;
+    } catch (error) {
+      /* fall through to the English names */
+    }
+  }
+  return `${FOCUS_DAY_MONTHS[index] || ""} ${year}`.trim();
+}
+
+/** Monday-first short weekday names for the header strip above the month grid. */
+function focusWeekdayLabels(locale) {
+  try {
+    const format = new Intl.DateTimeFormat(locale, { weekday: "short" });
+    const labels = [];
+    // 2024-01-01 was a Monday, so the week runs Monday-first like the grid.
+    for (let i = 0; i < 7; i++) labels.push(format.format(new Date(2024, 0, 1 + i)));
+    if (labels.every((label) => str(label).trim())) return labels;
+  } catch (error) {
+    /* fall through to the English names */
+  }
+  return FOCUS_DAY_WEEKDAYS.slice();
 }
 
 /*
@@ -149,6 +179,7 @@ module.exports = {
   focusMonthGrid,
   focusMonthLabel,
   focusTodayKey,
+  focusWeekdayLabels,
   normalizeFocusTasks,
   shiftFocusMonth,
   toggleFocusTask,

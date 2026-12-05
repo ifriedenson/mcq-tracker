@@ -10,13 +10,13 @@ const { VIEW_TYPE_FOCUS_DAY } = require("./constants");
 const { dueChipLabel, extractTaskWhen } = require("./task-dates");
 const { phaseLabel } = require("./pomodoro");
 const {
-  FOCUS_DAY_WEEKDAYS,
   addFocusTask,
   deleteFocusTask,
   focusDailyNotePath,
   focusMonthGrid,
   focusMonthLabel,
   focusTodayKey,
+  focusWeekdayLabels,
   normalizeFocusTasks,
   shiftFocusMonth,
   toggleFocusTask,
@@ -44,6 +44,7 @@ class FocusDayView extends ItemView {
     this.tasks = [];
     this.taskSeq = 0;
     this.adjusting = false;
+    this.focusKey = "";
   }
 
   getViewType() {
@@ -65,37 +66,57 @@ class FocusDayView extends ItemView {
 
   async onClose() {}
 
-  render() {
+  /**
+   * `focusKey` names the control a click rebuilt, so that control gets the
+   * focus back after the pane is emptied and drawn again. A render with no key
+   * (a plugin refresh, the timer) moves nothing.
+   */
+  render(focusKey) {
+    this.focusKey = focusKey || "";
     const el = this.contentEl;
     el.empty();
     const root = el.createDiv({ cls: "qt-wrap qt-focus-day qt-screen" });
+    // The pane's own heading is for assistive technology: the leaf title is a
+    // div, and the three cards below keep their h2 headings.
+    root.createEl("h1", { cls: "qt-sr-only", text: "Focus day" });
     this.renderCalendar(root);
     this.renderTimer(root);
     this.renderTasks(root);
+  }
+
+  /** Give focus to the rebuilt control whose key the click asked for. */
+  claimFocus(key, el) {
+    if (!this.focusKey || this.focusKey !== key) return;
+    this.focusKey = "";
+    if (el && typeof el.focus === "function") el.focus();
   }
 
   renderCalendar(root) {
     const card = root.createDiv({ cls: "qt-focus-card qt-focus-calendar" });
     card.createEl("h2", { text: "Calendar", cls: "qt-focus-title" });
     const nav = card.createDiv({ cls: "qt-focus-nav" });
-    nav.createEl("button", { text: "Prev", attr: { "aria-label": "Prev, previous month" } }).addEventListener("click", () => {
-      const next = shiftFocusMonth(this.year, this.month, -1);
-      this.year = next.year;
-      this.month = next.month;
-      this.render();
+    const prev = nav.createEl("button", { text: "Prev", attr: { "aria-label": "Prev, previous month" } });
+    prev.addEventListener("click", () => {
+      const earlier = shiftFocusMonth(this.year, this.month, -1);
+      this.year = earlier.year;
+      this.month = earlier.month;
+      this.render("focus:month-prev");
     });
     nav.createDiv({ cls: "qt-focus-month", text: focusMonthLabel(this.year, this.month) });
-    nav.createEl("button", { text: "Next", attr: { "aria-label": "Next month" } }).addEventListener("click", () => {
-      const next = shiftFocusMonth(this.year, this.month, 1);
-      this.year = next.year;
-      this.month = next.month;
-      this.render();
+    const next = nav.createEl("button", { text: "Next", attr: { "aria-label": "Next month" } });
+    next.addEventListener("click", () => {
+      const later = shiftFocusMonth(this.year, this.month, 1);
+      this.year = later.year;
+      this.month = later.month;
+      this.render("focus:month-next");
     });
+    this.claimFocus("focus:month-prev", prev);
+    this.claimFocus("focus:month-next", next);
     // A month of day buttons is a labelled group, not an ARIA grid: a grid
     // needs rows and gridcells, and the weekday strip only repeats what each
     // button's full-date name already says.
     const grid = card.createDiv({ cls: "qt-focus-grid", attr: { role: "group", "aria-label": focusMonthLabel(this.year, this.month) } });
-    for (const name of FOCUS_DAY_WEEKDAYS) grid.createDiv({ cls: "qt-focus-dow", text: name, attr: { "aria-hidden": "true" } });
+    for (const name of focusWeekdayLabels()) grid.createDiv({ cls: "qt-focus-dow", text: name, attr: { "aria-hidden": "true" } });
     const today = focusTodayKey();
     for (const cell of focusMonthGrid(this.year, this.month, today)) {
       if (cell.blank) {
@@ -181,23 +202,30 @@ class FocusDayView extends ItemView {
     primary.addEventListener("click", async () => {
       if (data.running) await this.plugin.pausePomodoro();
       else await this.plugin.startPomodoro();
-      this.render();
+      this.render("focus:primary");
     });
     this.timerRefs = { phaseEl, clockEl, progress, fill, statusEl };
     this.timerRunning = data.running;
     this.lastPhase = data.phase;
-    actions.createEl("button", { text: "Reset" }).addEventListener("click", async () => {
+    const reset = actions.createEl("button", { text: "Reset" });
+    reset.addEventListener("click", async () => {
       await this.plugin.resetPomodoro();
-      this.render();
+      this.render("focus:reset");
     });
-    actions.createEl("button", { text: "Skip phase" }).addEventListener("click", async () => {
+    const skip = actions.createEl("button", { text: "Skip phase" });
+    skip.addEventListener("click", async () => {
       await this.plugin.skipPomodoro();
-      this.render();
+      this.render("focus:skip");
     });
-    actions.createEl("button", { text: this.adjusting ? "Close" : "Adjust" }).addEventListener("click", () => {
+    const adjust = actions.createEl("button", { text: this.adjusting ? "Close" : "Adjust" });
+    adjust.addEventListener("click", () => {
       this.adjusting = !this.adjusting;
-      this.render();
+      this.render("focus:adjust");
     });
+    this.claimFocus("focus:primary", primary);
+    this.claimFocus("focus:reset", reset);
+    this.claimFocus("focus:skip", skip);
+    this.claimFocus("focus:adjust", adjust);
     if (this.adjusting) this.renderAdjust(card, data.settings);
     else {
       card.createDiv({
@@ -271,18 +299,18 @@ class FocusDayView extends ItemView {
       for (const field of fields) durations[field.key] = Number(inputs[field.key].value);
       await this.plugin.setPomodoroDurations(durations);
       this.adjusting = false;
-      this.render();
+      this.render("focus:adjust");
     });
     buttons.createEl("button", { text: "Cancel" }).addEventListener("click", () => {
       this.adjusting = false;
-      this.render();
+      this.render("focus:adjust");
     });
   }
 
   renderTasks(root) {
     const card = root.createDiv({ cls: "qt-focus-card qt-focus-tasks" });
     card.createEl("h2", { text: "Quick tasks", cls: "qt-focus-title" });
-    card.createDiv({ cls: "qt-hint", text: "A session scratchpad — tasks vanish when the view closes and never touch a note. Name a day ('tomorrow', 'Tuesday') or a time ('at 3pm', 'in 2 hours') to schedule one." });
+    card.createDiv({ cls: "qt-hint", text: "A session scratchpad — tasks vanish when the view closes and never touch a note. Name a day (“tomorrow”, “Tuesday”) or a time (“at 3pm”, “in 2 hours”) to schedule one." });
     const form = card.createDiv({ cls: "qt-focus-add" });
     const input = form.createEl("input", {
       type: "text",
@@ -296,14 +324,10 @@ class FocusDayView extends ItemView {
       const when = extractTaskWhen(text);
       this.tasks = addFocusTask(this.tasks, when.title || text, `focus-${Date.now()}-${this.taskSeq}`, when.due, when.time);
       // Keep the cursor in the box so the next task needs no mouse, like Deadline.
-      this.focusTasksAfterRender = true;
-      this.render();
+      this.render("focus:add");
     };
     form.createEl("button", { text: "Add", cls: "mod-cta" }).addEventListener("click", add);
-    if (this.focusTasksAfterRender) {
-      this.focusTasksAfterRender = false;
-      if (typeof input.focus === "function") input.focus();
-    }
+    this.claimFocus("focus:add", input);
     input.addEventListener("keydown", (event) => {
       if (!event || event.key !== "Enter") return;
       if (typeof event.preventDefault === "function") event.preventDefault();
@@ -323,8 +347,9 @@ class FocusDayView extends ItemView {
       box.checked = task.done;
       box.addEventListener("change", () => {
         this.tasks = toggleFocusTask(this.tasks, task.id);
-        this.render();
+        this.render(`focus:task:${task.id}`);
       });
+      this.claimFocus(`focus:task:${task.id}`, box);
       taskLabel.createDiv({ cls: "qt-focus-task-text", text: task.text });
       const chip = dueChipLabel(task.due, "", task.time);
       if (chip) row.createDiv({ cls: "qt-focus-due", text: chip });
@@ -342,7 +367,7 @@ class FocusDayView extends ItemView {
           remove: () => {
             this.tasks = deleteFocusTask(this.tasks, task.id);
           },
-          onChange: () => this.render(),
+          onChange: () => this.render("focus:add"),
         }),
       );
     }

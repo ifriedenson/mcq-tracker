@@ -5,7 +5,7 @@ plugin's registered commands, not from prose. Each row names the exports a group
 and the test files that cite that group; `tests/capability-inventory.test.js` re-derives
 the table and fails if a group, export count, command or citing test drifts.
 
-**Modules:** 476 groups, 3350 exports. **Commands:** 256. **Gaps:** 3 groups and 0 commands with no citing test (listed at the end).
+**Modules:** 476 groups, 3351 exports. **Commands:** 256. **Gaps:** 3 groups and 0 commands with no citing test (listed at the end).
 
 ## Modules
 
@@ -241,7 +241,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `fmtDateTime` | 0 | `tests/uncited-groups.test.js` |
 | `fmtPct` | 0 | `tests/stats.test.js` |
 | `focus` | 15 | `tests/focus-day.test.js`, `tests/focus.test.js`, `tests/tag-timer.test.js`, `tests/task-dates.test.js`, `tests/task-times.test.js` |
-| `focusDay` | 15 | `tests/focus-day.test.js`, `tests/task-dates.test.js`, `tests/task-times.test.js` |
+| `focusDay` | 16 | `tests/focus-day.test.js`, `tests/task-dates.test.js`, `tests/task-times.test.js` |
 | `folderChain` | 0 | `tests/filters.test.js` |
 | `folderLabel` | 0 | `tests/filters.test.js` |
 | `folderShare` | 8 | `tests/folder-share.test.js` |

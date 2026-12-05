@@ -26,16 +26,22 @@ function viewOf(plugin) {
   return { dom, view };
 }
 
-/** Text in the pane as it stands now; `dom.texts()` also keeps redrawn copies. */
-function liveTexts(root) {
+/** The pane's elements as they stand now; `dom.all` also keeps redrawn copies. */
+function liveNodes(root) {
   const out = [];
   const walk = (own) => {
     if (!own) return;
-    if (own.meta && typeof own.meta.text === "string") out.push(own.meta.text);
+    out.push(own);
     for (const child of own.children || []) walk(child);
   };
   walk(root.__own || root);
   return out;
+}
+
+function liveTexts(root) {
+  return liveNodes(root)
+    .map((own) => own.meta && own.meta.text)
+    .filter((text) => typeof text === "string");
 }
 
 test("focus day: November 2026 starts on a Monday-first grid with six blanks", () => {
@@ -48,7 +54,16 @@ test("focus day: November 2026 starts on a Monday-first grid with six blanks", (
   assert.equal(cells[35].key, "2026-11-30");
   assert.equal(cells.find((cell) => cell.key === "2026-11-15").today, true);
   assert.equal(cells.find((cell) => cell.key === "2026-11-16").today, false);
-  assert.equal(T.focusDay.focusMonthLabel(2026, 10), "November 2026");
+  assert.match(T.focusDay.focusMonthLabel(2026, 10), /2026/);
+});
+
+test("focus day: month and weekday names come from the locale, Monday first", () => {
+  assert.equal(T.focusDay.focusMonthLabel(2026, 10, "fr-FR"), "novembre 2026");
+  const english = T.focusDay.focusWeekdayLabels("en-US");
+  assert.deepEqual(english, ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]);
+  const french = T.focusDay.focusWeekdayLabels("fr-FR");
+  assert.equal(french.length, 7);
+  assert.match(french[0], /^lun/i);
 });
 
 test("focus day: month shifts cross year boundaries", () => {
@@ -216,6 +231,45 @@ test("focus day: adding a quick task with Enter keeps the cursor in the box", as
   keydown.fn({ key: "Enter", preventDefault() {} });
   assert.ok(view.tasks.some((task) => task.text === "Review flashcards"), "Enter adds the task");
   assert.equal(boxes().pop().focused, true, "the fresh box is focused for the next task");
+});
+
+test("focus day: one h1 names the pane and the task hint uses typographic quotes", async () => {
+  const { plugin } = await setup();
+  const { dom, view } = viewOf(plugin);
+  await view.onOpen();
+  const headings = liveNodes(dom.root).filter((own) => own.meta && /^h[1-6]$/.test(String(own.meta.tag)));
+  assert.deepEqual(headings.map((own) => own.meta.tag), ["h1", "h2", "h2", "h2"], "one h1 above the three card h2s");
+  assert.equal(headings[0].meta.text, "Focus day");
+  assert.ok(headings[0].classes.has("qt-sr-only"), "the pane heading is visually hidden");
+  const hint = liveTexts(dom.root).find((text) => text.includes("session scratchpad"));
+  assert.ok(hint, "the hint is rendered");
+  assert.ok(hint.includes("“tomorrow”") && hint.includes("“Tuesday”") && hint.includes("“at 3pm”"), hint);
+  assert.ok(!hint.includes("'"), "no straight quotes in the hint");
+});
+
+test("focus day: a user action keeps focus on the control it rebuilt", async () => {
+  const { plugin } = await setup();
+  const { dom, view } = viewOf(plugin);
+  await view.onOpen();
+
+  await dom.field("Next month").handlers.find((h) => h.ev === "click").fn({});
+  assert.equal(dom.field("Next month").focused, true, "Next keeps focus after the month changes");
+  await dom.field("Prev, previous month").handlers.find((h) => h.ev === "click").fn({});
+  assert.equal(dom.field("Prev, previous month").focused, true, "Prev keeps focus");
+
+  const byText = (text) => dom.last((own) => own.meta.tag === "button" && own.meta.text === text);
+  byText("Adjust").handlers.find((h) => h.ev === "click").fn({});
+  assert.equal(byText("Close").focused, true, "Adjust keeps focus on the rebuilt button");
+  await byText("Save").handlers.find((h) => h.ev === "click").fn({});
+  assert.equal(byText("Adjust").focused, true, "Save lands on Adjust");
+
+  view.tasks = T.focusDay.addFocusTask([], "Draw a diagram", "a");
+  view.render();
+  await dom.field("Draw a diagram").handlers.find((h) => h.ev === "change").fn({});
+  assert.equal(dom.field("Draw a diagram").focused, true, "toggling a task keeps focus on its checkbox");
+
+  await dom.field("Delete Draw a diagram").handlers.find((h) => h.ev === "click").fn({});
+  assert.equal(dom.field("New quick task").focused, true, "Delete lands in the add box");
 });
 
 test("focus day: deleting a quick task offers the shared Undo", async () => {

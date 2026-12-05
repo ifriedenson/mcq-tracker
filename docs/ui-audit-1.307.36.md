@@ -33,6 +33,10 @@ created input, textarea, select and button (0 gaps across 390 files).
 | Focus day Adjust inputs are inside their labels (clicking `Focus (min)` now focuses the field) | `src/focus-day-view.js`, `styles.css` |
 | Focus day task rows: checkbox and text share one hit target; long task text wraps | `src/focus-day-view.js`, `styles.css` |
 | Focus day task **Delete** goes through the shared `deleteWithUndo`: the row goes at once and the eight-second notice's Undo restores the scratch list, snapshotting the view's own tasks instead of settings | `src/focus-day-view.js`, `tests/focus-day.test.js` |
+| Focus day month label and weekday strip come from `Intl.DateTimeFormat`, so a non-English Obsidian shows its own names; the English lists are only the no-`Intl` fallback | `src/focus-day.js`, `src/focus-day-view.js`, `tests/focus-day.test.js` |
+| Focus day has one pane-level `h1` (`Focus day`, visually hidden) above the three card `h2`s | `src/focus-day-view.js`, `tests/focus-day.test.js` |
+| Focus day hint copy uses typographic quotes (“tomorrow”, “Tuesday”, “at 3pm”, “in 2 hours”) | `src/focus-day-view.js`, `tests/focus-day.test.js` |
+| Focus day keeps keyboard focus through its own re-renders: month Prev/Next, Start/Pause, Reset, Skip phase, Adjust and Save/Cancel, a task checkbox, task add and Delete land on the rebuilt control | `src/focus-day-view.js`, `tests/focus-day.test.js` |
 | Focus day completed rows no longer drop below AA via 60% opacity | `styles.css` |
 | Focus day placeholder `"Add a task..."` → `"Add a task…"`; inputs gained `name` + `autocomplete="off"` | `src/focus-day-view.js` |
 | `--qt-text-faint` now follows the readable muted mix inside `.qt-root` (cross-cutting; clears the faint-ink contrast class on Cards, Review calendar/sidebar and others) | `styles.css` |
@@ -57,11 +61,10 @@ task **Delete** undo. The live Obsidian pass added the narrow-pane card margin
 due chip and the fixed month-grid rows; measurements are in the live-pass
 section.
 
-Still open:
-- **P2** `src/focus-day.js:30`, `:69` — month and weekday names are hardcoded English; use `Intl.DateTimeFormat`.
-- **P2** `:68`, `:134`, `:229` — three `h2`s, no `h1`.
-- **P2** `:230` — straight quotes in the hint copy.
-- **P2** `:70-81`, `:265-277` — user-triggered actions still re-render and drop focus (tick no longer does).
+Nothing from this pass is still open. The last four P2s — hardcoded English
+month and weekday names, no `h1`, straight quotes in the hint, and focus lost
+on a user-triggered re-render — are fixed as the table above records, and each
+is pinned in `tests/focus-day.test.js`.
 
 ## Today — `src/today-view.js`, `src/hub-view.js`
 
