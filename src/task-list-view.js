@@ -52,16 +52,38 @@ class TaskListView extends ItemView {
       .sort((a, b) => (a.done === b.done ? 0 : a.done ? 1 : -1) || compareStudyTasks(a, b));
   }
 
+  /** A due date in the reader's language; the ISO key stays the fallback. */
+  dueDateLabel(key) {
+    const [year, month, day] = String(key || "").split("-").map(Number);
+    if (!year || !month || !day) return String(key || "");
+    try {
+      return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(new Date(year, month - 1, day));
+    } catch (error) {
+      return String(key);
+    }
+  }
+
   dueLabel(due, today, time) {
     const clock = formatTaskTime(time);
     const suffix = clock ? ` · ${clock}` : "";
-    if (due < today) return `Overdue · ${due}${suffix}`;
+    const label = this.dueDateLabel(due);
+    if (due < today) return `Overdue · ${label}${suffix}`;
     if (due === today) return `Due today${suffix}`;
-    return `Due ${due}${suffix}`;
+    return `Due ${label}${suffix}`;
   }
 
+  /**
+   * A repaint keeps the reader's place: completing a task deep in a long list
+   * used to jump back to the top, because the pane is emptied first.
+   */
   render() {
     const el = this.contentEl;
+    const scrolled = Number(el.scrollTop) || 0;
+    this.paint(el);
+    if (scrolled) el.scrollTop = scrolled;
+  }
+
+  paint(el) {
     el.empty();
     const root = el.createDiv({ cls: "qt-wrap qt-task-list" });
 
@@ -80,11 +102,9 @@ class TaskListView extends ItemView {
     const head = root.createDiv({ cls: "qt-task-list-head" });
     const titlebar = head.createDiv({ cls: "qt-task-list-titlebar" });
     titlebar.createEl("h2", { text: "Tasks" });
-    titlebar.createSpan({
-      cls: "qt-task-list-badge",
-      text: `${summary.open}/${summary.total}`,
-      attr: { "aria-label": `${summary.open} open of ${summary.total} tasks` },
-    });
+    titlebar.createSpan({ cls: "qt-task-list-badge", text: `${summary.open}/${summary.total}`, attr: { "aria-hidden": "true" } });
+    // The badge shows "3/7"; assistive technology gets the sentence instead.
+    titlebar.createSpan({ cls: "qt-sr-only", text: `${summary.open} open of ${summary.total} tasks` });
     const agenda = this.plugin.settings.studyTasks.agenda === true;
     const layout = titlebar.createDiv({ cls: "qt-task-list-layout", attr: { role: "group", "aria-label": "Task list layout" } });
     for (const [id, label] of [["list", "List"], ["agenda", "Agenda"]]) {
@@ -126,18 +146,18 @@ class TaskListView extends ItemView {
     const title = top.createEl("input", {
       type: "text",
       cls: "qt-input qt-task-list-new",
-      attr: { placeholder: "What needs doing?", "aria-label": "New task" },
+      attr: { placeholder: "What needs doing?", "aria-label": "New task", name: "qt-task-title", autocomplete: "off" },
     });
     const addRow = form.createDiv({ cls: "qt-task-list-add-row" });
     const due = addRow.createEl("input", {
       type: "date",
       cls: "qt-input qt-task-list-date",
-      attr: { "aria-label": "Due date", title: "Due date" },
+      attr: { "aria-label": "Due date", title: "Due date", name: "qt-task-due" },
     });
     const tags = addRow.createEl("input", {
       type: "text",
       cls: "qt-input qt-task-list-new-tags",
-      attr: { placeholder: "#tags", "aria-label": "Tags", title: "Tags, separated by commas" },
+      attr: { placeholder: "#tags", "aria-label": "Tags", title: "Tags, separated by commas", name: "qt-task-tags", autocomplete: "off" },
     });
     // The add row can make the next task high priority; normal stays the default.
     let addHigh = false;
@@ -163,6 +183,12 @@ class TaskListView extends ItemView {
       if (typeof updatePreview === "function") updatePreview();
     });
     const add = async () => {
+      if (!String(title.value || "").trim()) {
+        // Explain the no-op instead of returning silently.
+        preview.setText("Give the task a name first.");
+        if (typeof title.focus === "function") title.focus();
+        return;
+      }
       const task = await this.plugin.addStudyTask({
         title: title.value,
         due: due.value,
@@ -183,20 +209,26 @@ class TaskListView extends ItemView {
       });
     }
     const preview = form.createDiv({ cls: "qt-task-list-preview", attr: { "aria-live": "polite" } });
+    let previewText = "";
     const updatePreview = () => {
       const draft = previewTaskEntry(title.value, new Date(), { due: due.value });
       const name = (draft.title || title.value).trim();
       if (!name) {
-        preview.setText("");
+        if (previewText) preview.setText("");
+        previewText = "";
         return;
       }
       const bits = [`Adds “${name}”`];
-      if (draft.due) bits.push(`due ${draft.due}`);
+      if (draft.due) bits.push(`due ${this.dueDateLabel(draft.due)}`);
       if (draft.time) bits.push(formatTaskTime(draft.time));
       if (draft.repeat) bits.push(`repeats ${draft.repeat === "weekday" ? "weekdays" : draft.repeat}`);
       if (tags.value.trim()) bits.push(`tags ${tags.value.trim()}`);
       if (addHigh) bits.push("high priority");
-      preview.setText(bits.join(" · "));
+      const next = bits.join(" · ");
+      // The live region only rewrites when the sentence changed, not per key.
+      if (next === previewText) return;
+      previewText = next;
+      preview.setText(next);
     };
     for (const field of [title, due, tags]) field.addEventListener("input", updatePreview);
     updatePreview();
@@ -221,7 +253,11 @@ class TaskListView extends ItemView {
     if (tagNames.length) {
       const filters = root.createDiv({ cls: "qt-task-list-filters" });
       for (const tag of tagNames) {
-        const chip = filters.createEl("button", { cls: "qt-task-chip qt-task-filter", text: `#${tag}` });
+        const chip = filters.createEl("button", {
+        cls: "qt-task-chip qt-task-filter",
+        text: `#${tag}`,
+        attr: { "aria-label": tag === this.tagFilter ? "Show all tasks" : `Show tasks tagged #${tag}` },
+      });
         if (tag === this.tagFilter) chip.addClass("is-active");
         chip.setAttr("aria-pressed", tag === this.tagFilter ? "true" : "false");
         chip.setAttr("title", tag === this.tagFilter ? "Show all tasks" : `Show tasks tagged #${tag}`);
@@ -292,7 +328,11 @@ class TaskListView extends ItemView {
 
     const tags = this.tagsOf(task);
     for (const tag of tags) {
-      const chip = meta.createEl("button", { cls: "qt-task-chip qt-task-row-chip", text: `#${tag}` });
+      const chip = meta.createEl("button", {
+        cls: "qt-task-chip qt-task-row-chip",
+        text: `#${tag}`,
+        attr: { "aria-label": `Show tasks tagged #${tag}`, "aria-pressed": tag === this.tagFilter ? "true" : "false" },
+      });
       if (tag === this.tagFilter) chip.addClass("is-active");
       chip.setAttr("title", `Show tasks tagged #${tag}`);
       chip.addEventListener("click", () => {
@@ -322,17 +362,23 @@ class TaskListView extends ItemView {
         if (this.tagEditor === task.id) this.tagEditor = "";
         this.render();
       };
+      // Escape must not save through the blur it causes when the pane repaints.
+      let cancelled = false;
       input.addEventListener("keydown", async (event) => {
         if (!event) return;
         if (event.key === "Enter") {
           if (typeof event.preventDefault === "function") event.preventDefault();
           await save();
         } else if (event.key === "Escape") {
+          cancelled = true;
           this.tagEditor = "";
           this.render();
         }
       });
-      input.addEventListener("blur", () => save());
+      input.addEventListener("blur", () => {
+        if (cancelled) return;
+        save();
+      });
     }
 
     const actions = row.createDiv({ cls: "qt-task-list-actions" });

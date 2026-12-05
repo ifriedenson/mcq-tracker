@@ -289,3 +289,74 @@ test("the row delete button uses the x icon, not a glyph", async () => {
   );
   assert.ok(plugin.settings.studyTasks.tasks.some((row) => row.id === task.id));
 });
+
+test("a repaint keeps the reader's scroll position in a long list", async () => {
+  const { plugin, dom, view } = await setup();
+  for (let i = 0; i < 12; i++) await plugin.addStudyTask({ title: `Task ${i}` });
+  view.render();
+  dom.root.scrollTop = 240;
+  view.render();
+  assert.equal(dom.root.scrollTop, 240, "completing a task deep in the list no longer jumps to the top");
+});
+
+test("the count is a sentence for assistive technology, not a bare fraction", async () => {
+  const { plugin, dom, view } = await setup();
+  await plugin.addStudyTask({ title: "One" });
+  const done = await plugin.addStudyTask({ title: "Two" });
+  await plugin.updateStudyTask(done.id, { done: true });
+  view.render();
+  const badge = dom.all.find((o) => o.classes.has("qt-task-list-badge"));
+  assert.equal(badge.meta.text, "1/2");
+  assert.equal((badge.meta.attrs || {})["aria-hidden"], "true", "the fraction is decoration");
+  const spoken = dom.all.find((o) => o.classes.has("qt-sr-only") && /open of/.test(o.meta.text || ""));
+  assert.ok(spoken, "the pane carries the spoken count");
+  assert.equal(spoken.meta.text, "1 open of 2 tasks");
+});
+
+test("row tag chips expose whether they are filtering", async () => {
+  const { plugin, dom, view } = await setup();
+  await plugin.addStudyTask({ title: "Tagged task", tags: "#bio" });
+  view.render();
+  const chip = () => dom.all.filter((o) => o.classes.has("qt-task-row-chip")).pop();
+  assert.equal((chip().meta.attrs || {})["aria-pressed"], "false");
+  assert.equal(chip().meta.attrs["aria-label"], "Show tasks tagged #bio");
+  await chip().handlers.find((h) => h.ev === "click").fn({});
+  assert.equal(chip().meta.attrs["aria-pressed"], "true");
+  assert.ok(chip().classes.has("is-active"));
+});
+
+test("adding a task with no name explains why nothing happened", async () => {
+  const { dom, view } = await setup();
+  view.render();
+  const add = dom.all.find((o) => o.meta.tag === "button" && o.meta.text === "Add");
+  await add.handlers.find((h) => h.ev === "click").fn({});
+  const preview = dom.all.filter((o) => o.classes.has("qt-task-list-preview")).pop();
+  assert.equal(preview.meta.text, "Give the task a name first.");
+  assert.equal(pluginTaskCount(dom), 0);
+});
+
+/** No tasks were created by an empty submit. */
+function pluginTaskCount(dom) {
+  return dom.all.filter((o) => o.classes.has("qt-task-list-row")).length;
+}
+
+test("Escape leaves the tag editor without saving through the blur", async () => {
+  const { plugin, dom, view } = await setup();
+  const task = await plugin.addStudyTask({ title: "Escapes the editor", tags: "#bio" });
+  view.render();
+  await byLabel(dom, "Edit tags for Escapes the editor").handlers.find((h) => h.ev === "click").fn({});
+  const input = byLabel(dom, "Tags for Escapes the editor");
+  input.value = "#astronomy";
+  await input.handlers.find((h) => h.ev === "keydown").fn({ key: "Escape" });
+  await input.handlers.find((h) => h.ev === "blur").fn({});
+  assert.deepEqual(plugin.settings.studyTasks.tasks.find((row) => row.id === task.id).tags, ["bio"]);
+});
+
+test("due pills show a local date instead of the ISO key", async () => {
+  const { plugin, dom, view } = await setup();
+  const task = await plugin.addStudyTask({ title: "Dated task", due: day(3) });
+  view.render();
+  const pill = dom.all.find((o) => o.classes.has("qt-task-due"));
+  assert.ok(pill.meta.text.startsWith("Due "), pill.meta.text);
+  assert.ok(!pill.meta.text.includes(task.due), `expected a local date, got ${pill.meta.text}`);
+});

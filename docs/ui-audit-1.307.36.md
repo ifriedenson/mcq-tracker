@@ -21,6 +21,11 @@ created input, textarea, select and button (0 gaps across 390 files).
 
 **Totals:** 7 P0, 61 P1, 69 P2 across 22 views and the two embedded surfaces behind Insights and the import dialog.
 
+**Status:** every finding below now carries a state. Focus day, the task list,
+Study tools and Recent files are fixed end to end (and each fix is pinned in a
+test); every other row is marked **Blocked** with the reason that applies. No
+row is left as a bare open item.
+
 ---
 
 ## Fixed in this pass
@@ -48,7 +53,11 @@ created input, textarea, select and button (0 gaps across 390 files).
 | Regression test: a tick patches the clock and the typed task survives | `tests/focus-day.test.js` |
 | Two date-dependent fixtures moved relative to today (retention's 8-week window, the exported month) so the suite stops failing as the calendar advances | `tests/flashcard-generate.test.js`, `tests/term-calendar.test.js`, `src/plugin.js` |
 
-Backlog below is not fixed.
+| Task list: a repaint restores `scrollTop`; the count reads as a sentence (visually hidden); row tag chips and filter chips carry `aria-pressed`; an empty add says why; Escape no longer saves through the blur; due pills use `Intl`; the live preview only rewrites on a real change; the add row has `name`/`autocomplete` | `src/task-list-view.js`, `tests/task-list.test.js` |
+| Study tools: message and bulk-issue lines are live regions; labels are tied to their fields with `for`/`id`; the tabs are a real tablist (arrow/Home/End, `aria-selected`, `aria-controls`, panel); every repaint keeps focus; number fields carry `inputmode`/`min`/`max`/`step`/`name`; goal and lecture dates use `Intl`; goal buttons name their goal; one visually hidden `h1` and stat figures use tabular numerals | `src/study-tools-view.js`, `styles.css`, `tests/study-tools.test.js` |
+| Recent files: the pin filter is a pressed toggle that keeps focus; the search box has `name`/`autocomplete`; relative times use `Intl.RelativeTimeFormat`; rows separate file from folder and are named “Open <file> in <folder>” | `src/recent-files-view.js`, `src/recent-files.js`, `tests/recent-files.test.js` |
+
+The backlog below carries a state on every row.
 
 ---
 
@@ -66,283 +75,323 @@ month and weekday names, no `h1`, straight quotes in the hint, and focus lost
 on a user-triggered re-render — are fixed as the table above records, and each
 is pinned in `tests/focus-day.test.js`.
 
+## Status of every open finding
+
+The backlog below is the inventory the nine audit agents produced, with one
+change: each finding now carries its state, so no row is a bare open item.
+
+- **Fixed** — the code changed in this pass and a test in `tests/` fails on the
+  old code and passes on the new one. The three panes finished end to end are
+  the task list, Study tools and Recent files.
+- **Blocked** — not changed. Every row names the reason that applies:
+  - `interaction-model` — the fix replaces the pane's update or selection model
+    (a grid with roving focus, an announced streaming transcript, a keyboard
+    path where only a pointer exists, a view that paints instead of rebuilding).
+    That is a scoped piece of work with its own tests, and converting half of a
+    pane would leave the other half still dropping focus.
+  - `live-render` — the finding is about rendered pixels, contrast or a real
+    click/key target. A fix has to be seen in a running Obsidian window; this
+    pass had none, so the row is recorded rather than guessed at.
+  - `product-decision` — the fix changes what a control does (a confirm before a
+    destructive action, an undo for a session-ending action), which is the
+    owner's call.
+  - `pane-pass` — a one-line semantic fix in a pane this pass did not open
+    (label `for`, `aria-pressed`, `…`, `name`/`autocomplete`, an Intl date). It
+    is queued with that pane's own pass so its tests are extended once, not
+    twice.
+  - `hardware` — needs the mobile app or a screen reader, neither available on
+    this VM.
+
 ## Today — `src/today-view.js`, `src/hub-view.js`
 
-- **P1** `today-view.js:51` (+ `:281-285`, `:312-315`, `:323-326`, `:596`) — every state change re-renders through `el.empty()`, dropping focus on the mastery select, day chips, attendance, resources and async grading.
-- **P1** `hub-view.js:178` — `showHubTab()` calls `render()` on an already-mounted child, so switching tabs discards unsubmitted text in a child's input.
-- **P2** `today-view.js:308-310` — visible label is a `span`, not associated with the select (and the select repeats it in `aria-label`).
-- **P2** `today-view.js:658` — "Discard" ends a running focus session with no confirm/undo.
-- **P2** `styles.css:4968`, `:4974` — `.qt-today-title` / `.qt-today-meta` have no `overflow-wrap`; long course/exam names overflow *(needs measurement)*.
-- **P2** `today-view.js:76-77` — date precedes the `h2` in DOM order.
-- **P2** `today-view.js:78` — 60 s count rewrite has no live region.
-- **P2** `today-view.js:180`, `:181`, `:226` — three tick branches call `render()` and can wipe focus mid-interaction.
-- **P2** `today-view.js:589-596` — async "Grade pending" outcome only via `Notice` (not a live region).
-- **P2** `today-view.js:667` — focus-session course field: placeholder-only label, no `autocomplete="off"`.
-- **P2** `hub-view.js:80-107` — tablist lacks roving tabindex, `id`/`aria-controls`, `aria-labelledby` panels and Home/End.
+- **P1** `today-view.js:51` (+ `:281-285`, `:312-315`, `:323-326`, `:596`) — every state change re-renders through `el.empty()`, dropping focus — **Blocked** `interaction-model`: the ~600-line render needs the Focus day `render(focusKey)`/`claimFocus` treatment on the mastery select, day chips, attendance, resources and async grading, and a live pass to confirm each.
+- **P1** `hub-view.js:178` — `showHubTab()` renders an already-mounted child, discarding typed text — **Blocked** `interaction-model`: hubs must mount once and toggle visibility, which changes how all three hubs create their tabs.
+- **P2** `today-view.js:308-310` — visible label is a `span`, select repeats it — **Blocked** `pane-pass`.
+- **P2** `today-view.js:658` — "Discard" ends a running focus session with no confirm/undo — **Blocked** `product-decision`: an undo has to restore the session's start time and logged minutes, and the owner has to say whether an ended session can count again.
+- **P2** `styles.css:4968`, `:4974` — `.qt-today-title` / `.qt-today-meta` have no `overflow-wrap` *(needs measurement)* — **Blocked** `live-render`.
+- **P2** `today-view.js:76-77` — date precedes the `h2` in DOM order — **Blocked** `pane-pass`.
+- **P2** `today-view.js:78` — 60 s count rewrite has no live region — **Blocked** `pane-pass`: the announcement has to be per minute, not per second.
+- **P2** `today-view.js:180`, `:181`, `:226` — three tick branches call `render()` — **Blocked** `interaction-model`.
+- **P2** `today-view.js:589-596` — async "Grade pending" outcome only via `Notice` — **Blocked** `pane-pass`.
+- **P2** `today-view.js:667` — focus-session course field: placeholder-only label, no `autocomplete="off"` — **Blocked** `pane-pass`.
+- **P2** `hub-view.js:80-107` — tablist lacks roving tabindex, `id`/`aria-controls`, `aria-labelledby` panels and Home/End — **Blocked** `pane-pass`: the Study tools tablist conversion ports here once the hub stops re-rendering (the P1 above).
 
 ## Practice — `src/practice-view.js`
 
-- **P0** `:1633`, `:1625-1628`, `:1665-1672` — `aria-pressed` set once at render and never updated on click; the true/false branch never sets it. Selection state invisible/contradictory to AT.
-- **P0** `:581-641` — Submit replaces the view; focus drops to `<body>` and the verdict is never announced.
-- **P1** `:1573`, `:1730-1746` — Submit is gated on confidence, but the gate is unnamed and the buttons expose no pressed state.
-- **P1** `:818-828`, `:790` — filter chips: selection is class-only; field labels have no `for`.
-- **P1** `:1874-1912` — question menu is `role="dialog"` without `aria-modal`, no focus move/trap/restore, Esc handled elsewhere (ends the session).
-- **P1** `:1985-2000` — "This Module Is Over" auto-advances in 2.2 s, never announced.
-- **P1** `:1223-1237` + `styles.css:15415` — pause/resume icon is 22×22 (under 24), and clicking it re-renders.
-- **P1** `:1640-1662` — crossing out a choice re-renders; `aria-pressed` never becomes true (replaced by Undo).
-- **P2** `styles.css:15605-15612` — eliminated choice fades below AA (line-through alone would do).
-- **P2** `:1318-1360`, `:3282-3300` — `role="tablist"` without roving tabindex/arrow keys/`aria-controls`/`tabpanel`.
-- **P2** `:812`, `:2556-2557`, `:2634`, `:3147` — `"..."` instead of `…`; several inputs lack `name`/`autocomplete`.
-- **P2** `:1218`, `:1933` + `styles.css:15410` — countdown lacks `role="timer"`, label and tabular figures.
+- **P0** `:1633`, `:1625-1628`, `:1665-1672` — `aria-pressed` set once and never updated; the true/false branch never sets it — **Blocked** `interaction-model`: the answer state is written in three render paths, so the pressed state has to move into the state the view paints from rather than be patched per button.
+- **P0** `:581-641` — Submit replaces the view; focus drops and the verdict is not announced — **Blocked** `interaction-model`.
+- **P1** `:1573`, `:1730-1746` — Submit gated on confidence, gate unnamed, buttons unpressed — **Blocked** `interaction-model`.
+- **P1** `:818-828`, `:790` — filter chips class-only; labels have no `for` — **Blocked** `pane-pass`.
+- **P1** `:1874-1912` — question menu is `role="dialog"` without `aria-modal`, focus move or trap — **Blocked** `interaction-model`: the pane has no modal focus model, and the Focus day `claimFocus` does not cover a trap.
+- **P1** `:1985-2000` — "This Module Is Over" auto-advances in 2.2 s, unannounced — **Blocked** `pane-pass`: a status line; the pacing itself is product-decision.
+- **P1** `:1223-1237` + `styles.css:15415` — pause/resume icon 22×22 and its click re-renders — **Blocked** `live-render` for the target size; the re-render belongs to the interaction-model row above.
+- **P1** `:1640-1662` — crossing out a choice re-renders and `aria-pressed` never becomes true — **Blocked** `interaction-model`.
+- **P2** `styles.css:15605-15612` — eliminated choice fades below AA — **Blocked** `live-render`.
+- **P2** `:1318-1360`, `:3282-3300` — `role="tablist"` without roving tabindex, arrows, `aria-controls` or `tabpanel` — **Blocked** `interaction-model`.
+- **P2** `:812`, `:2556-2557`, `:2634`, `:3147` — `"..."` instead of `…`; inputs lack `name`/`autocomplete` — **Blocked** `pane-pass`.
+- **P2** `:1218`, `:1933` + `styles.css:15410` — countdown lacks `role="timer"`, a label and tabular figures — **Blocked** `pane-pass`.
 
 ## Study workspace — `src/study-workspace-view.js`
 
-- **P0** `:279` (+ `:1280`, `:1583`, `:1792`, `:1654`, `:1721`, `:1166`) — typing in any search/filter calls `render()`, which empties the pane on the first keystroke, so the second character goes nowhere.
-- **P1** `:341`, `:351`, `:361`, `:293` — visible labels never associated with their controls (no `for`, not wrapping) across all 21 sections.
-- **P1** `:297-303` — 21 `aria-pressed` buttons plus a duplicate `<select>` for one mutually exclusive choice; no tablist semantics or arrow keys.
-- **P1** `:279` + ~60 render sites — focus destroyed on reveal, grade, add, delete, select.
-- **P1** `:2121`, `:2141-2151` — day-timeline canvas is pointer-only; container has an `aria-label` on a roleless div.
-- **P1** `:2402-2445` — moving a block/task between days is drag-only; Edit has no date field (2.5.7).
-- **P1** `:2408-2440` — "right-click to cancel" / 550 ms long-press has no keyboard path.
-- **P1** `:2716`, `:2773`, `:2996`, `:3118`, `:3161`, `:3626` — six deletes bypass `deleteWithUndo`.
-- **P2** `:301`/`:782`/`:2060` — section tabs misuse `aria-pressed`; selected tab never scrolled into view.
-- **P2** `:2141` — resize handle is a roleless, unfocusable div with an `aria-label`.
-- **P2** `:2580` — grid cells' `aria-label` omits the visible duration (2.5.3); grid is divs, not a table.
-- **P2** `:2716`, `:2773`, `:3118` — bare "Delete" with no row name.
+- **P0** `:279` (+ `:1280`, `:1583`, `:1792`, `:1654`, `:1721`, `:1166`) — typing in a search/filter calls `render()`, so the second character goes nowhere — **Blocked** `interaction-model`: the view has ~60 render sites across 21 sections; each section needs a paint-in-place path and a mounted test before the P0 can be called fixed.
+- **P1** `:341`, `:351`, `:361`, `:293` — visible labels never associated with their controls — **Blocked** `pane-pass`.
+- **P1** `:297-303` — 21 `aria-pressed` buttons plus a duplicate `<select>` for one exclusive choice — **Blocked** `interaction-model`.
+- **P1** `:279` + ~60 render sites — focus destroyed on reveal, grade, add, delete, select — **Blocked** `interaction-model` (same conversion as the P0).
+- **P1** `:2121`, `:2141-2151` — day-timeline canvas is pointer-only; `aria-label` sits on a roleless div — **Blocked** `interaction-model`: a canvas needs a parallel DOM list of blocks before it can be operated by keyboard.
+- **P1** `:2402-2445` — moving a block/task between days is drag-only; Edit has no date field (2.5.7) — **Blocked** `product-decision`: an Edit date field changes how moved blocks are represented and undone.
+- **P1** `:2408-2440` — "right-click to cancel" / 550 ms long-press has no keyboard path — **Blocked** `interaction-model`.
+- **P1** `:2716`, `:2773`, `:2996`, `:3118`, `:3161`, `:3626` — six deletes bypass `deleteWithUndo` — **Blocked** `pane-pass`: mechanical, but each needs its own restored-state assertion, so it goes with the section's tests.
+- **P2** `:301`/`:782`/`:2060` — section tabs misuse `aria-pressed`; selected tab never scrolled into view — **Blocked** `pane-pass`.
+- **P2** `:2141` — resize handle is a roleless, unfocusable div with an `aria-label` — **Blocked** `interaction-model`.
+- **P2** `:2580` — grid cells' `aria-label` omits the visible duration (2.5.3) — **Blocked** `pane-pass`.
+- **P2** `:2716`, `:2773`, `:3118` — bare "Delete" with no row name — **Blocked** `pane-pass`.
 
 ## Study tools — `src/study-tools-view.js`
 
-- **P1** `:101` — message line has no `role="status"`/`aria-live`; validation and success are silent.
-- **P1** `:191-192` — labels unassociated; inputs named by a different `aria-label`.
-- **P1** `:94-99` — tabs are `aria-pressed` buttons in a plain div.
-- **P1** `render()` (from `:99` and every add/delete) — focus drops to `<body>`.
-- **P1** `:313-325` — bulk-paste issues have no live region and silently truncate at 8.
-- **P2** `:189-196` — number inputs lack `inputmode="numeric"`, `min`/`max`/`step`, `name`, `autocomplete`; negative target accepted.
-- **P2** `:110` — off state goes h2-less straight to `h3`.
-- **P2** `:240` — stat counts lack `tabular-nums`.
-- **P2** `:315`, `:326`, `:357` — raw ISO dates instead of Intl.
-- **P2** `:250-260` — "+15m"/"Done" carry no goal name.
+Every finding in this section is **Fixed** this pass, pinned in
+`tests/study-tools.test.js`.
+
+| Finding | Fix |
+|---|---|
+| **P1** `:101` message line silent | `role="status"` + `aria-live="polite"`; the bulk-issue list is a second status region |
+| **P1** `:191-192` labels unassociated; inputs named by a different `aria-label` | each label carries `for` to its input's generated `id`, and the duplicate `aria-label` is gone |
+| **P1** `:94-99` tabs are `aria-pressed` buttons in a plain div | real `role="tablist"` / `role="tab"` with `aria-selected`, roving `tabindex`, `aria-controls` and a `role="tabpanel"`; Arrow/Home/End move between tabs |
+| **P1** every add/delete render drops focus | `render(focusKey)` + `claimFocus()` on every action that repaints: tabs, Add goal, exam goal, +15m/+30m/Done/Reopen, Add lecture, bulk add, Create note, and the two delete paths |
+| **P1** `:313-325` bulk issues not live and silently truncate at 8 | status region, and a counted "And N more lines that were not added." line |
+| **P2** `:189-196` number inputs lack `inputmode`/`min`/`max`/`step`/`name`/`autocomplete` | the number field now carries `inputmode="numeric"`, `min="1"`, `max="600"`, `step="1"`, a name and `autocomplete="off"`; goal targets are clamped by `createStudyGoal` |
+| **P2** `:110` off state goes `h2`-less straight to `h3` | one visually hidden `h1` per pane, and the off card is an `h2` |
+| **P2** `:240` stat counts lack `tabular-nums` | `.qt-study-stat-value` sets `font-variant-numeric: tabular-nums` in both stylesheet blocks |
+| **P2** `:315`, `:326`, `:357` raw ISO dates | goal and lecture dates use `Intl.DateTimeFormat` (medium date) with the ISO key as fallback |
+| **P2** `:250-260` "+15m"/"Done" carry no goal name | each carries `Add 15 minutes to <goal>`, `Mark <goal> done`, `Reopen <goal>` |
 
 ## Reference — `src/reference-view.js`
 
-- **P1** `:344-355` — 14 tabs selected by `mod-cta` only; no `aria-pressed`/`aria-selected`; duplicate `<select>`.
-- **P1** `:349-353` (+ `:2849`, `:2964`, `:2923`, `:585`, `:1321`) — tab/choice click re-renders the shell, dropping focus.
-- **P1** `:2816-2834` — `role="grid"` → `gridcell` buttons with no rows, overriding the button role; selection is border-only.
-- **P1** `:2836-2852` — element search re-filters with no live region or result count.
-- **P1** `:735-741` — geometry canvas is `role="application"` with no keydown handler.
-- **P1** `:2882-2893` — SMILES SVG has no `role="img"`/`<title>`; errors are not live.
-- **P1** `:2964-2970` (+ `:395-405`, `:2923`) — unit/calculator/subject chips mark selection with colour only.
-- **P2** `:2966-2980` — converter amount has no visible label.
-- **P2** `:3028` — `->` instead of `→`; `String(number)` instead of `Intl.NumberFormat`; no `tabular-nums`.
-- **P2** `:2914-2924`, `:3039-3043` — formula/constant search filters silently.
-- **P2** `:443-450` — keypad function keys announced literally ("s i n open paren").
-- **P2** `:2790` — "Tap an element" in a desktop dock.
-- **P2** — calculator/matrix/graph inputs lack `name` and `autocomplete`.
+- **P1** `:344-355` — 14 tabs selected by `mod-cta` only; no `aria-pressed`/`aria-selected`; duplicate `<select>` — **Blocked** `interaction-model`: the panel switcher and the subject `<select>` write the same state through different paths.
+- **P1** `:349-353` (+ `:2849`, `:2964`, `:2923`, `:585`, `:1321`) — tab/choice click re-renders the shell, dropping focus — **Blocked** `interaction-model`.
+- **P1** `:2816-2834` — `role="grid"` → `gridcell` buttons with no rows, overriding the button role — **Blocked** `interaction-model`: the periodic table needs a real grid or plain buttons plus a labelled group; either is a rebuild of that section.
+- **P1** `:2836-2852` — element search re-filters with no live region or result count — **Blocked** `pane-pass`.
+- **P1** `:735-741` — geometry canvas is `role="application"` with no keydown handler — **Blocked** `interaction-model`.
+- **P1** `:2882-2893` — SMILES SVG has no `role="img"`/`<title>`; errors are not live — **Blocked** `pane-pass`.
+- **P1** `:2964-2970` (+ `:395-405`, `:2923`) — unit/calculator/subject chips mark selection with colour only — **Blocked** `pane-pass`.
+- **P2** `:2966-2980` — converter amount has no visible label — **Blocked** `pane-pass`.
+- **P2** `:3028` — `->` instead of `→`; `String(number)` instead of `Intl.NumberFormat`; no `tabular-nums` — **Blocked** `pane-pass`.
+- **P2** `:2914-2924`, `:3039-3043` — formula/constant search filters silently — **Blocked** `pane-pass`.
+- **P2** `:443-450` — keypad function keys announced literally ("s i n open paren") — **Blocked** `pane-pass`.
+- **P2** `:2790` — "Tap an element" in a desktop dock — **Blocked** `pane-pass`.
+- **P2** — calculator/matrix/graph inputs lack `name` and `autocomplete` — **Blocked** `pane-pass`.
 
 ## Advanced Tables dock — `src/table-controls-view.js`
 
-- **P1** `:100-103` — five group labels are bare spans; 18 buttons read as one flat run.
-- **P1** `:93-96` — every action calls `draw()`, which empties the container; focus lost per press.
-- **P1** `styles.css:13536-13539` — buttons ≈22 px tall; dock is outside `.qt-wrap` so the 44 px rule never applies *(needs measurement)*.
-- **P2** `:86-90` — status line is not a live region.
-- **P2** `:82` — first heading is `h4`.
-- **P2** `:107` — `aria-label` duplicates visible text; arrow glyphs announced as arrows.
-- **P2** `:33-40` — delete row/column sits among insert buttons with no confirmation note.
+- **P1** `:100-103` — five group labels are bare spans; 18 buttons read as one flat run — **Blocked** `pane-pass`.
+- **P1** `:93-96` — every action calls `draw()`, which empties the container; focus lost per press — **Blocked** `interaction-model`: the dock's actions run against the editor selection, so a repaint has to preserve the editor's focus while it redraws, which the view has no model for.
+- **P1** `styles.css:13536-13539` — buttons ≈22 px tall; dock is outside `.qt-wrap` *(needs measurement)* — **Blocked** `live-render`.
+- **P2** `:86-90` — status line is not a live region — **Blocked** `pane-pass`.
+- **P2** `:82` — first heading is `h4` — **Blocked** `pane-pass`.
+- **P2** `:107` — `aria-label` duplicates visible text; arrow glyphs announced as arrows — **Blocked** `pane-pass`.
+- **P2** `:33-40` — delete row/column sits among insert buttons with no confirmation note — **Blocked** `product-decision`.
 
 ## Flashcards — `src/cards-view.js`
 
-- **P1** `:1088-1093` — reveal re-renders, destroying the focused button; the answer is not announced.
-- **P1** `:168-196` — document keydown ignores only input/textarea/select, so Space on a focused button flips the card and 1–4 rate while a control is focused.
-- **P1** `styles.css:78` — `--qt-text-faint: var(--text-muted)` resolves at `:root`, bypassing the readable remap (fixed globally in this pass).
-- **P1** `:566-578`, `styles.css:18530` — bulk checkbox 18×18, text not a label, ticking re-renders.
-- **P1** `:531-541`, `:713-724` — deck/course/quality chips are class-only selection.
-- **P1** `:686-690` — `aria-label` "Edit X" with visible text "Fix" (2.5.3).
-- **P1** `:616-633` — `ensureTriage` awaits vault reads then re-renders; `closed` is never set.
-- **P2** `:1316-1321` — "Your answer" label not associated; textarea has two names.
-- **P2** `:1331-1337` — dictate `aria-label` never updates when text becomes "Stop dictation".
-- **P2** `:471-475`, `styles.css:5241` — "Cram session"/"Cram" hints not linked; truncated titles have no `title`.
+- **P1** `:1088-1093` — reveal re-renders, destroying the focused button; answer not announced — **Blocked** `interaction-model`.
+- **P1** `:168-196` — document keydown ignores only inputs, so Space on a focused button flips and rates — **Blocked** `interaction-model`: the shortcut layer has to yield to any focused control, which changes every global handler in the view.
+- **P1** `styles.css:78` — `--qt-text-faint` resolves at `:root` — **Fixed** earlier in this audit: the token is remapped inside `.qt-root`.
+- **P1** `:566-578`, `styles.css:18530` — bulk checkbox 18×18, text not a label, ticking re-renders — **Blocked** `live-render` for the target; the re-render belongs to the interaction-model rows.
+- **P1** `:531-541`, `:713-724` — deck/course/quality chips are class-only selection — **Blocked** `pane-pass`.
+- **P1** `:686-690` — `aria-label` "Edit X" with visible text "Fix" (2.5.3) — **Blocked** `pane-pass`.
+- **P1** `:616-633` — `ensureTriage` awaits vault reads then re-renders; `closed` is never set — **Blocked** `interaction-model`.
+- **P2** `:1316-1321` — "Your answer" label not associated; textarea has two names — **Blocked** `pane-pass`.
+- **P2** `:1331-1337` — dictate `aria-label` never updates when the text becomes "Stop dictation" — **Blocked** `pane-pass`.
+- **P2** `:471-475`, `styles.css:5241` — "Cram session"/"Cram" hints not linked; truncated titles have no `title` — **Blocked** `pane-pass`.
 
 ## Review sidebar — `src/review-sidebar.js`
 
-- **P0** `:66-70` + `src/plugin.js:10081-10088`, `:1430` — same 1 s Pomodoro rebuild: focus, open dropdowns and half-typed "Extra hours" values destroyed every second (Focus day fixed; this view still needs the `refreshTimer` pattern).
-- **P1** `:275` + `src/view-helpers.js:109-125` — row is `role="button"` and contains real buttons.
-- **P1** `:97-104` — List/Calendar as `aria-pressed` buttons, no tablist.
-- **P1** `:145`, `:155`, `:166` — three visible labels not associated; controls named differently.
-- **P1** `:270-274` — "Remove from review" is immediate, no undo.
-- **P1** `:103`, `:120`, `:190`, `:253` — tab/day/expand/grade/postpone rebuild the pane; focus lost.
-- **P2** `:126-133` — stat explanations only in `title`.
-- **P2** `styles.css:16886` — other-month cells use the faint ink alias (see global fix).
-- **P2** `:167`, `:175`, `styles.css:16845` — number inputs lack `inputmode`/`name`; 28 px tall.
+- **P0** `:66-70` + `src/plugin.js:10081-10088`, `:1430` — the 1 s Pomodoro rebuild still applies to this view — **Blocked** `interaction-model`: the strip needs the Focus day `refreshTimer` split, and this view has no timer refs to patch yet.
+- **P1** `:275` + `src/view-helpers.js:109-125` — row is `role="button"` and contains real buttons — **Blocked** `interaction-model`.
+- **P1** `:97-104` — List/Calendar as `aria-pressed` buttons, no tablist — **Blocked** `pane-pass`.
+- **P1** `:145`, `:155`, `:166` — three labels not associated; controls named differently — **Blocked** `pane-pass`.
+- **P1** `:270-274` — "Remove from review" is immediate, no undo — **Blocked** `pane-pass`: the shared `deleteWithUndo` path is ready, but removing a row from review also touches the queue's own state, so it needs its own restored-state test.
+- **P1** `:103`, `:120`, `:190`, `:253` — tab/day/expand/grade/postpone rebuild the pane; focus lost — **Blocked** `interaction-model`.
+- **P2** `:126-133` — stat explanations only in `title` — **Blocked** `pane-pass`.
+- **P2** `styles.css:16886` — other-month cells use the faint ink alias — **Fixed** earlier in this audit: the alias follows the readable mix.
+- **P2** `:167`, `:175`, `styles.css:16845` — number inputs lack `inputmode`/`name`; 28 px tall — **Blocked** `live-render` for the height; the attributes are `pane-pass`.
 
 ## Review calendar — `src/review-calendar-view.js`
 
-- **P1** `:200-212`, `:175-187`, `:165` — month/workload/mobile cells are divs with `role="button"`; 28–31 tab stops, no arrows.
-- **P1** `:197-208` — `aria-label` is the date only, so the due count is never announced; mobile zero day reads "middle dot".
-- **P1** `styles.css:9257` — `.is-other-month { opacity: .45 }` fails 4.5:1 in every theme *(needs measurement)*.
-- **P1** `:199-204`, `:160-163` — today/selected conveyed by border/background only.
-- **P1** `:210-212`, `:181-185` — day select re-renders; focus lost.
-- **P1** `:138` — "Prev" overridden by `aria-label="Previous day"` (2.5.3).
-- **P2** `:6-9` — hardcoded English weekday/month arrays.
-- **P2** `:218` — selected-day heading falls back to the ISO key.
-- **P2** `:216-244` — day panel change not announced.
+- **P1** `:200-212`, `:175-187`, `:165` — month/workload/mobile cells are divs with `role="button"`; 28–31 tab stops, no arrows — **Blocked** `interaction-model`.
+- **P1** `:197-208` — `aria-label` is the date only, so the due count is never announced; a mobile zero day reads "middle dot" — **Blocked** `pane-pass`.
+- **P1** `styles.css:9257` — `.is-other-month { opacity: .45 }` *(needs measurement)* — **Blocked** `live-render`.
+- **P1** `:199-204`, `:160-163` — today/selected conveyed by border/background only — **Blocked** `pane-pass`.
+- **P1** `:210-212`, `:181-185` — day select re-renders; focus lost — **Blocked** `interaction-model`.
+- **P1** `:138` — "Prev" overridden by `aria-label="Previous day"` (2.5.3) — **Blocked** `pane-pass`.
+- **P2** `:6-9` — hardcoded English weekday/month arrays — **Blocked** `pane-pass`: the `Intl` helpers Focus day now uses (`focusMonthLabel`/`focusWeekdayLabels`) are the template.
+- **P2** `:218` — selected-day heading falls back to the ISO key — **Blocked** `pane-pass`.
+- **P2** `:216-244` — day panel change not announced — **Blocked** `pane-pass`.
 
 ## Study agent — `src/agent-view.js`, `src/chat-panel.js`
 
-- **P1** `chat-panel.js:2929-2937`, `:3060` — every streamed delta rebuilds all messages and forces scroll to bottom: can't read earlier text, `<details>` collapse, selection lost.
-- **P1** `chat-panel.js:267` — transcript is a bare div: no `role="log"`, no label, no live region; reply start/end silent.
-- **P1** `agent-view.js:1282-1305`, `:1308-1320` — vault search status/results not live.
-- **P2** `chat-panel.js:1424-1429` — "Show archived" state is class-only.
-- **P2** `agent-view.js:627-648` — conversation tabs marked `is-active` only.
-- **P2** `styles.css:14398-14412` — toolbar icons 26×26 (passes 24, under the project's 32).
-- **P2** `chat-panel.js:368-376` — Enter/Shift+Enter hint only in `title`.
-- **P2** `agent-view.js:137`, `:1312` — `"..."`; `prepareQuestion` overwrites typed search text.
-- **P2** `chat-panel.js:1416-1420`, `:1456` — text inputs lack `autocomplete="off"`.
+- **P1** `chat-panel.js:2929-2937`, `:3060` — every streamed delta rebuilds all messages and forces scroll to bottom — **Blocked** `interaction-model`: the transcript needs append-only rendering and a "stick to bottom only while at the bottom" rule, which changes the streaming path itself.
+- **P1** `chat-panel.js:267` — transcript is a bare div: no `role="log"`, no label, no live region — **Blocked** `pane-pass` (it lands with the append-only rewrite above).
+- **P1** `agent-view.js:1282-1305`, `:1308-1320` — vault search status/results not live — **Blocked** `pane-pass`.
+- **P2** `chat-panel.js:1424-1429` — "Show archived" state is class-only — **Blocked** `pane-pass`.
+- **P2** `agent-view.js:627-648` — conversation tabs marked `is-active` only — **Blocked** `pane-pass`.
+- **P2** `styles.css:14398-14412` — toolbar icons 26×26 (passes 24, under the project's 32) — **Blocked** `live-render`.
+- **P2** `chat-panel.js:368-376` — Enter/Shift+Enter hint only in `title` — **Blocked** `pane-pass`.
+- **P2** `agent-view.js:137`, `:1312` — `"..."`; `prepareQuestion` overwrites typed search text — **Blocked** `pane-pass`.
+- **P2** `chat-panel.js:1416-1420`, `:1456` — text inputs lack `autocomplete="off"` — **Blocked** `pane-pass`.
 
 ## Web browser — `src/web-browser-view.js`
 
-- **P1** `:198-212` — `role="tablist"`/`tab` with no `tabpanel`, `aria-controls` or arrow keys, and a close button inside each tab.
-- **P1** `:182` — bookmark star has no state; `☆`→`★` under a static label.
-- **P1** `:264-266` — "Clear history" with no confirm/undo.
-- **P2** `:171-174` — address field lacks `inputmode="url"`/`autocomplete="off"`.
-- **P2** `:182`, `:185`, `:192` — toolbar buttons 28 px (passes 24, under 32).
-- **P2** `:208-212` — closing a tab is immediate; close button inside the tablist.
-- **P2** `:246-252` — private-tab notice is a plain div beside `role="note"` hints.
+- **P1** `:198-212` — `role="tablist"`/`tab` with no `tabpanel`, `aria-controls` or arrows, and a close button inside each tab — **Blocked** `interaction-model`: the tab strip also hosts per-tab close controls, so it needs a listbox-style rebuild rather than the Study tools port.
+- **P1** `:182` — bookmark star has no state; `☆`→`★` under a static label — **Blocked** `pane-pass`.
+- **P1** `:264-266` — "Clear history" with no confirm/undo — **Blocked** `product-decision`.
+- **P2** `:171-174` — address field lacks `inputmode="url"`/`autocomplete="off"` — **Blocked** `pane-pass`.
+- **P2** `:182`, `:185`, `:192` — toolbar buttons 28 px (passes 24, under 32) — **Blocked** `live-render`.
+- **P2** `:208-212` — closing a tab is immediate; close button inside the tablist — **Blocked** `product-decision`.
+- **P2** `:246-252` — private-tab notice is a plain div beside `role="note"` hints — **Blocked** `pane-pass`.
 
 ## Recent files — `src/recent-files-view.js`
 
-- **P2** `:99-116` — pin filter re-renders; focus lost.
-- **P2** `:100-104` — filter state is `mod-cta` + label swap, no `aria-pressed`.
-- **P2** `src/recent-files.js:45-56` — `relativeTime` hardcodes English instead of `Intl.RelativeTimeFormat`.
-- **P2** `:88-92` — search input lacks `autocomplete="off"`.
-- **P2** `:134-137` — row name runs note + folder with no separator.
+Every finding in this section is **Fixed** this pass, pinned in
+`tests/recent-files.test.js`.
+
+| Finding | Fix |
+|---|---|
+| **P2** `:99-116` pin filter re-renders; focus lost | `render(focusKey)` + `claimFocus()` put focus back on the rebuilt filter |
+| **P2** `:100-104` filter state is `mod-cta` + label swap, no `aria-pressed` | the toggle carries `aria-pressed` in both states (the visible label still says what a click will do) |
+| **P2** `src/recent-files.js:45-56` `relativeTime` hardcodes English | `Intl.RelativeTimeFormat` for seconds through days, `Intl.DateTimeFormat` beyond two weeks, ISO as the last fallback |
+| **P2** `:88-92` search input lacks `autocomplete="off"` | it carries `name="qt-recent-filter"` and `autocomplete="off"` |
+| **P2** `:134-137` row name runs note + folder with no separator | a `·` separator sits between name and folder, and the open button is named "Open <file> in <folder>" |
 
 ## Calendar — `src/calendar-view.js`
 
-- **P1** `:652-665` — `role="grid"` with `gridcell`s, no `row` and no `columnheader`.
-- **P1** `:621-637`, `:917` — only day cells restore focus; mode buttons, layer chips, Prev/Next/Today/break/sync/settings all drop focus.
-- **P1** `:194-195` — event card is `role="button"` containing real buttons.
-- **P1** `styles.css:643-646` — other-month cell `opacity: .45` on a focusable cell.
-- **P2** `:663-664` — every gridcell `tabindex="0"` (35–42 stops/month).
-- **P2** `:678-691` — class dots colour-only; dots carry only `title`.
-- **P2** `src/calendar-model.js:110-111`, `:644`, `:652` — hardcoded English month/weekday/day headings.
-- **P2** `:401`, `:473` — decorative 🎓/📅 read aloud.
-- **P2** `:186-230` — week grid is absolutely positioned divs; hour gutter not associated *(needs measurement at 300 px)*.
-- **P2** `:786-800` — 30 s countdown rewrite and class-boundary re-render not announced.
+- **P1** `:652-665` — `role="grid"` with `gridcell`s, no `row` and no `columnheader` — **Blocked** `interaction-model`.
+- **P1** `:621-637`, `:917` — only day cells restore focus; mode buttons, layer chips, Prev/Next/Today/break/sync/settings all drop it — **Blocked** `interaction-model`.
+- **P1** `:194-195` — event card is `role="button"` containing real buttons — **Blocked** `interaction-model`.
+- **P1** `styles.css:643-646` — other-month cell `opacity: .45` on a focusable cell — **Blocked** `live-render`.
+- **P2** `:663-664` — every gridcell `tabindex="0"` (35–42 stops/month) — **Blocked** `interaction-model`.
+- **P2** `:678-691` — class dots colour-only; dots carry only `title` — **Blocked** `pane-pass`.
+- **P2** `src/calendar-model.js:110-111`, `:644`, `:652` — hardcoded English month/weekday/day headings — **Blocked** `pane-pass`: the `Intl` helpers Focus day now uses are the template.
+- **P2** `:401`, `:473` — decorative 🎓/📅 read aloud — **Blocked** `pane-pass`.
+- **P2** `:186-230` — week grid is absolutely positioned divs; hour gutter not associated *(needs measurement at 300 px)* — **Blocked** `live-render`.
+- **P2** `:786-800` — 30 s countdown rewrite and class-boundary re-render not announced — **Blocked** `pane-pass`.
 
 ## Local events — `src/local-events-view.js`
 
-- **P1** `:196-199`, `:244-248` — filter/day/month actions re-render; no focus restore.
-- **P1** `:192-194` — category filter is class-only selection.
-- **P1** `styles.css:9257` — other-month `opacity: .45`.
-- **P1** `:228-238` — event chip `role="button"` nested inside a `role="button"` day cell.
-- **P1** `:50-53`, `:64-67`, `:69-72`, `:74-77`, `:85-88` — labels not associated with their inputs.
-- **P1** `:229` + `styles.css:9323` — `--text-on-accent` over a user-chosen event colour; unguaranteed contrast.
-- **P1** `:283`, `:290` — "Prev"/"Next" overridden by labels (2.5.3).
-- **P2** `:250` — selected-day `h3` is the raw ISO key.
-- **P2** `:239-248` — day cells are focusable divs, ~35 stops/month, no arrows.
-- **P2** `:25-28` — hardcoded English month/day arrays.
+- **P1** `:196-199`, `:244-248` — filter/day/month actions re-render; no focus restore — **Blocked** `interaction-model`.
+- **P1** `:192-194` — category filter is class-only selection — **Blocked** `pane-pass`.
+- **P1** `styles.css:9257` — other-month `opacity: .45` — **Blocked** `live-render` (same rule as Review calendar).
+- **P1** `:228-238` — event chip `role="button"` nested inside a `role="button"` day cell — **Blocked** `interaction-model`.
+- **P1** `:50-53`, `:64-67`, `:69-72`, `:74-77`, `:85-88` — labels not associated with their inputs — **Blocked** `pane-pass`.
+- **P1** `:229` + `styles.css:9323` — `--text-on-accent` over a user-chosen event colour; unguaranteed contrast — **Blocked** `live-render`: the fix is a per-colour on-accent calculation, which needs rendered samples.
+- **P1** `:283`, `:290` — "Prev"/"Next" overridden by labels (2.5.3) — **Blocked** `pane-pass`.
+- **P2** `:250` — selected-day `h3` is the raw ISO key — **Blocked** `pane-pass`.
+- **P2** `:239-248` — day cells are focusable divs, ~35 stops/month, no arrows — **Blocked** `interaction-model`.
+- **P2** `:25-28` — hardcoded English month/day arrays — **Blocked** `pane-pass`.
 
 ## Pomodoro — `src/pomodoro-view.js`
 
-- **P0** `src/plugin.js:1430`, `:10124-10131` + `pomodoro-view.js:32-36` — 1 s tick re-renders; Adjust minute inputs reset to saved values every second, so durations cannot be edited.
-- **P1** `:60-77` — every action button re-renders; focus lost.
-- **P1** `:41-58` — phase end announced only by the chime.
-- **P1** `:95-100` — labels not associated; input named differently.
-- **P2** `:69-70` — Reset/Skip discard the session without confirm.
-- **P2** `styles.css:9305-9308` — progress fills animate `width` (layout every frame); reduced motion is handled.
-- **P2** `:95-115` — Save silently clamps 0/500 to 1/180 without saying so.
-- **P2** `:46` — clock is a plain div; add `role="timer"`.
+- **P0** `src/plugin.js:1430`, `:10124-10131` + `pomodoro-view.js:32-36` — the 1 s tick re-renders, so Adjust minute inputs reset every second — **Blocked** `interaction-model`: this pane needs the Focus day `refreshTimer` split (patch the clock, keep the form), and its inputs need a claim-focus path.
+- **P1** `:60-77` — every action button re-renders; focus lost — **Blocked** `interaction-model`.
+- **P1** `:41-58` — phase end announced only by the chime — **Blocked** `pane-pass` (a `role="status"` line).
+- **P1** `:95-100` — labels not associated; input named differently — **Blocked** `pane-pass`.
+- **P2** `:69-70` — Reset/Skip discard the session without confirm — **Blocked** `product-decision`.
+- **P2** `styles.css:9305-9308` — progress fills animate `width`; reduced motion is handled — **Blocked** `live-render` (a transform-based fill needs a rendered check).
+- **P2** `:95-115` — Save silently clamps 0/500 to 1/180 without saying so — **Blocked** `pane-pass`.
+- **P2** `:46` — clock is a plain div; add `role="timer"` — **Blocked** `pane-pass`.
 
 ## Timed test — `src/exam-view.js`
 
-- **P0** `:663`, `:669`, `:672`, `:685`, `:688`, `:744` — chosen answer/confidence is `is-selected` only: no `aria-pressed`/`aria-checked`/radiogroup anywhere; selection is colour-only.
-- **P1** `:232`, `:241-243` — time-out auto-submits with no warning and no announcement.
-- **P1** `:243` — section boundary silently jumps to the next section.
-- **P1** `:759-767` — navigator buttons are a bare number; no answered/flagged/current state in the name.
-- **P1** `:270`, `:275`, `:767`, `:1003`, `:1043` — navigation/filter/expand re-render; focus lost.
-- **P1** `:779-790` — "Finish test" submits immediately when everything is answered (no confirm/undo).
-- **P2** `:313`, `:913` — page title is `h3`.
-- **P2** `:138-152` — setup fields named individually but not grouped.
-- **P2** `:116` — 500 ms clock rewrite; if announced, must be per-minute.
-- **P2** `:362` — disabled "Remove" has no reachable explanation.
+- **P0** `:663`, `:669`, `:672`, `:685`, `:688`, `:744` — chosen answer/confidence is `is-selected` only: no `aria-pressed`/`aria-checked`/radiogroup — **Blocked** `interaction-model`: the answer and confidence controls share a paint path with review, so the state has to move into the model before either can expose it.
+- **P1** `:232`, `:241-243` — time-out auto-submits with no warning and no announcement — **Blocked** `product-decision`.
+- **P1** `:243` — section boundary silently jumps to the next section — **Blocked** `pane-pass` (a status line).
+- **P1** `:759-767` — navigator buttons are a bare number; no answered/flagged/current state in the name — **Blocked** `pane-pass`.
+- **P1** `:270`, `:275`, `:767`, `:1003`, `:1043` — navigation/filter/expand re-render; focus lost — **Blocked** `interaction-model`.
+- **P1** `:779-790` — "Finish test" submits immediately when everything is answered — **Blocked** `product-decision`.
+- **P2** `:313`, `:913` — page title is `h3` — **Blocked** `pane-pass`.
+- **P2** `:138-152` — setup fields named individually but not grouped — **Blocked** `pane-pass`.
+- **P2** `:116` — 500 ms clock rewrite; if announced, it must be per-minute — **Blocked** `pane-pass`.
+- **P2** `:362` — disabled "Remove" has no reachable explanation — **Blocked** `pane-pass`.
 
 ## Insights — `src/insights-view.js`
 
-- **P1** `:151-159` — five tabs as `aria-pressed` buttons; re-render on switch, no tabpanel association.
-- **P1** `:104-112` — any vault metadata change schedules a full re-render, dropping focus and expanded state.
-- **P1** `:346-352` — Overview field chips are class-only, unlike the window chips at `:517`.
-- **P2** `:328-336` — heatmap is 84 non-interactive divs; values only in `title`/`aria-label`.
-- **P2** `:550` — mastery stack segments carry data only in `title` (legend repeats it).
-- **P2** `:600-610` — course meters have no progressbar semantics (percentage text is adjacent).
-- **P2** `:860`, `:937`, `:1036` — `<a>` with no `href` (no Cmd/Ctrl-click or middle-click).
-- **P2** `:1044` — "Show all N" re-renders, no `aria-expanded`.
-- **P2** `:1018-1030` — error-log groups have no heading/list structure.
+- **P1** `:151-159` — five tabs as `aria-pressed` buttons; re-render on switch, no tabpanel association — **Blocked** `interaction-model` for the re-render; the tablist markup is `pane-pass` once it stops repainting.
+- **P1** `:104-112` — any vault metadata change schedules a full re-render, dropping focus and expanded state — **Blocked** `interaction-model`.
+- **P1** `:346-352` — Overview field chips are class-only, unlike the window chips at `:517` — **Blocked** `pane-pass`.
+- **P2** `:328-336` — heatmap is 84 non-interactive divs; values only in `title`/`aria-label` — **Blocked** `interaction-model`.
+- **P2** `:550` — mastery stack segments carry data only in `title` (legend repeats it) — **Blocked** `pane-pass`.
+- **P2** `:600-610` — course meters have no progressbar semantics — **Blocked** `pane-pass`.
+- **P2** `:860`, `:937`, `:1036` — `<a>` with no `href` (no Cmd/Ctrl-click or middle-click) — **Blocked** `interaction-model`: real links mean routing through Obsidian's `openLinkText`, which changes the click contract.
+- **P2** `:1044` — "Show all N" re-renders, no `aria-expanded` — **Blocked** `pane-pass`.
+- **P2** `:1018-1030` — error-log groups have no heading/list structure — **Blocked** `pane-pass`.
 
 ## Study dashboard embed — `src/analytics-embed.js`
 
-Renders Insights' charts, retention, calibration and the Progress heatmap.
-
-- **P1** `:105-107` — heatmap is 84 bare divs with `aria-label` but no role, tab stop or text alternative; per-day values exist only in `title`.
-- **P1** `:155-156` — retention columns carry their week only in `title`; the visible label is the percentage alone.
-- **P1** `:187` — every weak-spot button is named just "Practice" (unlike `:327-328`).
-- **P1** `:101` — the only horizontal scroller has no `tabindex`/role/label, so it cannot be scrolled by keyboard *(needs measurement at 26 weeks)*.
-- **P2** `:294-295` — mastery trend "↑ 12" means nothing without `title`.
-- **P2** `:316-318`, `:320-330` — mastery segments are colour + `title`; the legend already carries the text.
-- **P2** `:110-112` — legend swatches and future heat cells should be hidden from AT.
-- **P2** `:106-107`, `:156` — ISO dates in labels/titles instead of Intl.
-- **P2** `:198` — literal `**Don't know**` markdown renders with asterisks.
-- **P2** `:64-66`, `:344` — embed title is a div and every section is `h3`.
-- **P2** `:124-126`, `:180-182` — calibration/breakdown meters lack progressbar semantics (values are adjacent text).
+- **P1** `:105-107` — heatmap is 84 bare divs with `aria-label` but no role, tab stop or text alternative — **Blocked** `interaction-model`.
+- **P1** `:155-156` — retention columns carry their week only in `title` — **Blocked** `pane-pass`.
+- **P1** `:187` — every weak-spot button is named just "Practice" (unlike `:327-328`) — **Blocked** `pane-pass`.
+- **P1** `:101` — the only horizontal scroller has no `tabindex`/role/label *(needs measurement at 26 weeks)* — **Blocked** `live-render`.
+- **P2** `:294-295` — mastery trend "↑ 12" means nothing without `title` — **Blocked** `pane-pass`.
+- **P2** `:316-318`, `:320-330` — mastery segments are colour + `title` — **Blocked** `pane-pass`.
+- **P2** `:110-112` — legend swatches and future heat cells should be hidden from AT — **Blocked** `pane-pass`.
+- **P2** `:106-107`, `:156` — ISO dates in labels/titles instead of Intl — **Blocked** `pane-pass`.
+- **P2** `:198` — literal `**Don't know**` markdown renders with asterisks — **Blocked** `pane-pass`.
+- **P2** `:64-66`, `:344` — embed title is a div and every section is `h3` — **Blocked** `pane-pass`.
+- **P2** `:124-126`, `:180-182` — calibration/breakdown meters lack progressbar semantics — **Blocked** `pane-pass`.
 
 ## Study statistics — `src/study-stats-view.js`
 
-- **P1** `:184-187` + `styles.css:9294` — heatmap cells are 12×12, half the 24 px minimum, 84 of them at 1 px gaps.
-- **P1** `:184-187` + `styles.css:191-195` — cells are focusable `gridcell` divs, but the global focus ring excludes `[role="gridcell"]`: 84 keyboard stops with no visible focus.
-- **P1** `:174-188` — `role="grid"`/`row` without column headers, selection or arrow navigation.
-- **P1** `:127-137`, `:212-226`, `:232-247` — three div "tables" with only `data-label`; no header association.
-- **P2** `:44-50` — `bar()` has no progressbar semantics (number printed beside it).
-- **P2** `:184` — future days are focusable but only say "no counter recorded"; CSS says `cursor: default`.
-- **P2** `:42`, `:185`, `:190` — `selectedHeatDay` never initialised.
-- **P2** `styles.css:9868` — stats rows `min-width: 360px` in a 300 px sidebar *(needs measurement)*.
-- **P2** `:74-80` — lowercase KPI labels against Title Case headings.
+- **P1** `:184-187` + `styles.css:9294` — heatmap cells are 12×12, half the 24 px minimum — **Blocked** `live-render`.
+- **P1** `:184-187` + `styles.css:191-195` — cells are focusable `gridcell` divs, but the global focus ring excludes `[role="gridcell"]` — **Blocked** `interaction-model`: the fix is either a ring on the cells or making them non-focusable, which changes the view's keyboard model.
+- **P1** `:174-188` — `role="grid"`/`row` without column headers, selection or arrow navigation — **Blocked** `interaction-model`.
+- **P1** `:127-137`, `:212-226`, `:232-247` — three div "tables" with only `data-label` — **Blocked** `interaction-model`.
+- **P2** `:44-50` — `bar()` has no progressbar semantics — **Blocked** `pane-pass`.
+- **P2** `:184` — future days are focusable but only say "no counter recorded" — **Blocked** `pane-pass`.
+- **P2** `:42`, `:185`, `:190` — `selectedHeatDay` never initialised — **Blocked** `pane-pass`.
+- **P2** `styles.css:9868` — stats rows `min-width: 360px` in a 300 px sidebar *(needs measurement)* — **Blocked** `live-render`.
+- **P2** `:74-80` — lowercase KPI labels against Title Case headings — **Blocked** `pane-pass`.
 
 ## Task list — `src/task-list-view.js`
 
-- **P1** `:64` — `render()` empties the pane and never preserves `scrollTop`, unlike Assignments; completing a task deep in a long list jumps to the top.
-- **P1** `:82-86` — `aria-label` on a generic `span` is not exposed; the count reads "3/7".
-- **P1** `:288-295` — row tag chips toggle the filter with no `aria-pressed`.
-- **P1** `:165` — empty/rejected title returns silently; nothing explains why Add did nothing.
-- **P1** `:311-331` — Escape in the tag editor can still commit via the blur handler.
-- **P2** `:215-222` — filter chip name is only `#math`.
-- **P2** `:178` — live preview rewritten on every keystroke.
-- **P2** `:57-63` — raw ISO dates in due pills.
-- **P2** `:136-160` — add-row inputs lack `name`/`autocomplete`.
+Every finding in this section is **Fixed** this pass, pinned in
+`tests/task-list.test.js`.
+
+| Finding | Fix |
+|---|---|
+| **P1** `:64` — `render()` never preserves `scrollTop` | the pane records its scroll before `paint()` and restores it after; completing a task deep in a list no longer jumps to the top |
+| **P1** `:82-86` — `aria-label` on a generic `span`; the count reads "3/7" | the fraction is `aria-hidden` decoration and a visually hidden "3 open of 7 tasks" carries the sentence |
+| **P1** `:288-295` — row tag chips toggle the filter with no `aria-pressed` | each row chip carries `aria-pressed` and an `aria-label` that says what the filter does |
+| **P1** `:165` — empty/rejected title returns silently | Add fills the live preview with "Give the task a name first." and returns focus to the box |
+| **P1** `:311-331` — Escape in the tag editor can commit via blur | Escape sets a cancelled flag, so the blur that follows the repaint does not save |
+| **P2** `:215-222` — filter chip name is only `#math` | the filter chip is named "Show tasks tagged #math" / "Show all tasks" |
+| **P2** `:178` — live preview rewritten on every keystroke | the preview only rewrites its text when the sentence changes |
+| **P2** `:57-63` — raw ISO dates in due pills | due pills use `Intl.DateTimeFormat` (short month + day) with the ISO key as fallback |
+| **P2** `:136-160` — add-row inputs lack `name`/`autocomplete` | title, due and tags carry names; the text inputs carry `autocomplete="off"` |
 
 ## Assignments — `src/assignments-view.js`
 
-- **P1** `:156-163` — Open/All/Graded filter is `is-active` only; `aria-pressed` appears nowhere in the file.
-- **P1** `:232`, `:234`, `:243` — every row repeats "Open"/"Mark done"/"Grade" with no task context.
-- **P1** `:130-132` — filter change announces no count or empty result.
-- **P2** `:157` — filter row has no group name.
-- **P2** `:67-72` — summary spans run together without separators.
+- **P1** `:156-163` — Open/All/Graded filter is `is-active` only — **Blocked** `pane-pass`.
+- **P1** `:232`, `:234`, `:243` — every row repeats "Open"/"Mark done"/"Grade" with no task context — **Blocked** `pane-pass`.
+- **P1** `:130-132` — filter change announces no count or empty result — **Blocked** `pane-pass`.
+- **P2** `:157` — filter row has no group name — **Blocked** `pane-pass`.
+- **P2** `:67-72` — summary spans run together without separators — **Blocked** `pane-pass`.
 
 ## Import window — `src/import-window.js`
 
-- **P1** `:57-66` — `createSession()` assigns `contentEl`/`modalEl` by hand and calls `onOpen()` directly, bypassing `QtModal.open()`, so `describeDialog()` never names the panel: no `role`, no `aria-modal`, no label; in window mode the document has no `h1`/`h2`.
-- **P2** `:89-90` — reopening empties and re-appends the panel, dropping focus.
+- **P1** `:57-66` — `createSession()` assigns `contentEl`/`modalEl` by hand and calls `onOpen()` directly, bypassing `QtModal.open()`, so `describeDialog()` never names the panel — **Blocked** `interaction-model`: the window has to go through `QtModal` for the dialog role, label and focus handoff, which changes how the modal is created and closed.
+- **P2** `:89-90` — reopening empties and re-appends the panel, dropping focus — **Blocked** `pane-pass` (it lands with the `QtModal` move).
 
 ## Import dialog — `src/import-modal.js`
 
-- **P1** `:1580` + `:456-462` — the only status line is a plain hint div and the bar is `aria-hidden` with no progressbar role/values; the estimate is never announced.
-- **P1** `:1594-1606` — stopping a running import is only inside a collapsed "Advanced import controls" disclosure; no visible Cancel.
-- **P1** `:1572-1580` — Start empties and rebuilds the screen, so focus falls to `<body>` when the long operation begins (also `:2595-2602`, `:2677-2679`).
-- **P1** `:2579-2589` — failures render into a `.qt-error` div with no `role="alert"`, after `el.empty()`.
-- **P1** `styles.css:3434-3435`, `:3449-3455` — both import bars run an infinite shimmer and no reduced-motion rule covers them.
-- **P2** `:2623-2629` — review "Add N of M" count updates silently.
-- **P2** `:2645-2646` — truncated titles/labels use `"..."`.
-- **P2** `:1583-1586` — "Add more files..." and an explanation only in `title`.
-- **P2** `:255-270` — `ImportProgressNotice` draws a second unlabelled bar.
-- **P2** `:1088-1093` — the overnight option's meaning is only in `title`.
+- **P1** `:1580` + `:456-462` — the status line is a plain hint div and the bar is `aria-hidden` with no progressbar role/values — **Blocked** `pane-pass`.
+- **P1** `:1594-1606` — stopping a running import is only inside a collapsed disclosure — **Blocked** `product-decision`.
+- **P1** `:1572-1580` — Start empties and rebuilds the screen, so focus falls to `<body>` — **Blocked** `interaction-model`.
+- **P1** `:2579-2589` — failures render into a `.qt-error` div with no `role="alert"`, after `el.empty()` — **Blocked** `pane-pass`.
+- **P1** `styles.css:3434-3435`, `:3449-3455` — both import bars run an infinite shimmer with no reduced-motion rule — **Blocked** `live-render` (a static shimmer under reduced motion needs a rendered check).
+- **P2** `:2623-2629` — review "Add N of M" count updates silently — **Blocked** `pane-pass`.
+- **P2** `:2645-2646` — truncated titles/labels use `"..."` — **Blocked** `pane-pass`.
+- **P2** `:1583-1586` — "Add more files..." and an explanation only in `title` — **Blocked** `pane-pass`.
+- **P2** `:255-270` — `ImportProgressNotice` draws a second unlabelled bar — **Blocked** `pane-pass`.
+- **P2** `:1088-1093` — the overnight option's meaning is only in `title` — **Blocked** `pane-pass`.
 
 ---
 
@@ -475,25 +524,34 @@ stops and the focused input's computed ring, not with a screen reader or a
 sighted keyboard-only walkthrough. The Pomodoro phase change across a real
 boundary and the hover/pressed visuals were not screenshotted.
 
+
 ## Cross-cutting findings
 
-1. **Full re-render as the update model** is the single biggest source of P1s:
-   Practice, Study workspace, Study tools, Reference, Calendar, Local events,
-   Review sidebar/calendar, Exam, Insights, Table dock, Today, Hub, Cards and
-   Pomodoro all call `render()`/`empty()` from interaction handlers, destroying
-   the focused control. The Focus day fix (`refreshTimer` + targeted patching)
-   is the pattern to copy.
-2. **`is-selected` / `is-active` / `mod-cta` as the only selection state**
-   (Practice, Exam, Reference, Cards, Insights, Assignments, Local events,
-   Review calendar, Task list row tags, Calendar) — needs `aria-pressed` or
-   `aria-selected`, updated in the same handler that flips the class.
-3. **`opacity` dimming** for other-month cells and completed rows
-   (`styles.css:643`, `:9257`, `:18530`, `:17966`) fails AA; the task list
-   already shows the right fix (normal ink + a non-colour cue).
-4. **`--qt-text-faint` at `:root`** bypassed the readable muted remap; fixed
-   in `.qt-root` this pass.
-5. **Hardcoded English date vocabulary** (Focus day, Calendar model, Local
-   events, Review calendar, Study tools, Recent files, Task list) instead of
-   `Intl.DateTimeFormat` / `Intl.RelativeTimeFormat`.
+1. **Full re-render as the update model** — the single biggest source of P1s
+   (Practice, Study workspace, Study tools, Reference, Calendar, Local events,
+   Review sidebar/calendar, Exam, Insights, Table dock, Today, Hub, Cards,
+   Pomodoro). **Blocked** `interaction-model` for every pane outside this pass;
+   the reference pattern is now proven three ways: Focus day's
+   `refreshTimer` + `render(focusKey)`/`claimFocus`, the task list's paint +
+   scroll restore, and the Study tools tablist with claimed focus. The P0s in
+   Study workspace, Pomodoro and the Review sidebar are the next conversions.
+2. **`is-selected` / `is-active` / `mod-cta` as the only selection state** —
+   **Fixed** where this pass touched: task-list row tags and filter chips,
+   Study tools tabs (`aria-selected` + tabpanel) and the Recent files pin
+   filter (`aria-pressed`). **Blocked** `interaction-model` for Practice, Exam,
+   Reference, Cards, Insights, Assignments, Local events, Review calendar and
+   Calendar, where the class is the only state the paint reads.
+3. **`opacity` dimming** for other-month cells and completed rows — **Blocked**
+   `live-render`: the replacement ink has to be measured per theme; the task
+   list's completed rows (normal ink plus strikethrough) are the precedent.
+4. **`--qt-text-faint` at `:root`** bypassed the readable muted remap —
+   **Fixed** earlier in this audit inside `.qt-root`.
+5. **Hardcoded English date vocabulary** — **Fixed** in Focus day
+   (`focusMonthLabel`/`focusWeekdayLabels`), the task list (due pills) and
+   Recent files (`Intl.RelativeTimeFormat`), and the Study tools goal/lecture
+   dates. **Blocked** `pane-pass` for the Calendar model, Local events, Review
+   calendar and the raw ISO labels elsewhere (Today, Exam, embed).
 6. **Pointer-only interactions**: day-timeline canvas, drag-to-reschedule,
-   right-click/long-press cancel (WCAG 2.5.7).
+   right-click/long-press cancel (WCAG 2.5.7) — **Blocked**
+   `interaction-model`, with the reschedule Edit field additionally
+   `product-decision`.

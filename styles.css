@@ -8590,6 +8590,8 @@ button.qt-due-row:hover {
 .qt-study-stat-value {
   font-size: var(--qt-type-3xl);
   font-weight: 700;
+  /* Counts line up from card to card, like every other figure in the plugin. */
+  font-variant-numeric: tabular-nums;
 }
 .qt-study-stat-label {
   color: var(--text-muted);
@@ -9380,7 +9382,7 @@ button.qt-due-row:hover {
 
 .qt-review-calendar-stats, .qt-study-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 12px 0; }
 .qt-study-stat { padding: 10px; border: 1px solid var(--background-modifier-border); border-radius: var(--qt-radius-sm); background: var(--background-secondary); }
-.qt-study-stat-value { font-size: var(--qt-type-2xl); font-weight: 700; }
+.qt-study-stat-value { font-size: var(--qt-type-2xl); font-weight: 700; font-variant-numeric: tabular-nums; }
 .qt-study-stat-label { color: var(--text-muted); font-size: var(--qt-type-sm); }
 .qt-study-card { margin: 12px 0; padding: 12px; border: 1px solid var(--background-modifier-border); border-radius: var(--qt-radius-sm); background: var(--background-primary); }
 .qt-study-card h3 { margin: 0 0 8px; }

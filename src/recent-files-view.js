@@ -77,8 +77,16 @@ class RecentFilesView extends ItemView {
     return map;
   }
 
-  render() {
+  /** Give focus to the rebuilt control whose key the click asked for. */
+  claimFocus(key, el) {
+    if (!this.focusKey || this.focusKey !== key) return;
+    this.focusKey = "";
+    if (el && typeof el.focus === "function") el.focus();
+  }
+
+  render(focusKey) {
     if (!this.contentEl) return;
+    this.focusKey = focusKey || "";
     this.contentEl.empty();
     this.contentEl.addClass("qt-recent");
     const head = this.contentEl.createDiv({ cls: "qt-recent-head" });
@@ -88,7 +96,13 @@ class RecentFilesView extends ItemView {
     const controls = this.contentEl.createDiv({ cls: "qt-recent-controls" });
     const search = controls.createEl("input", {
       cls: "qt-recent-search",
-      attr: { type: "search", placeholder: "Filter recent files", "aria-label": "Filter recent files" },
+      attr: {
+        type: "search",
+        placeholder: "Filter recent files",
+        "aria-label": "Filter recent files",
+        name: "qt-recent-filter",
+        autocomplete: "off",
+      },
     });
     search.value = this.query;
     search.addEventListener("input", () => {
@@ -98,11 +112,13 @@ class RecentFilesView extends ItemView {
     const pinFilter = controls.createEl("button", {
       cls: `qt-recent-filter${this.pinnedOnly ? " mod-cta" : ""}`,
       text: this.pinnedOnly ? "Pinned only" : "Show pinned",
+      attr: { "aria-pressed": this.pinnedOnly ? "true" : "false", title: "Only show pinned files" },
     });
     pinFilter.addEventListener("click", () => {
       this.pinnedOnly = !this.pinnedOnly;
-      this.render();
+      this.render("focus:pin-filter");
     });
+    this.claimFocus("focus:pin-filter", pinFilter);
 
     const rows = recentFiles.recentRows(this.paths(), this.info(), {
       pinned: this.settings().pinned,
@@ -130,8 +146,9 @@ class RecentFilesView extends ItemView {
     }
     for (const row of visible) {
       const item = list.createDiv({ cls: `qt-recent-row${row.pinned ? " is-pinned" : ""}` });
-      const open = item.createEl("button", { cls: "qt-recent-open" });
+      const open = item.createEl("button", { cls: "qt-recent-open", attr: { "aria-label": `Open ${row.name}${row.folder ? ` in ${row.folder}` : ""}` } });
       open.createSpan({ cls: "qt-recent-name", text: row.name });
+      open.createSpan({ cls: "qt-recent-sep", text: "·", attr: { "aria-hidden": "true" } });
       open.createSpan({ cls: "qt-recent-path", text: row.folder || "Vault root" });
       const meta = item.createDiv({ cls: "qt-recent-meta" });
       if (row.relative) meta.createSpan({ cls: "qt-recent-age", text: row.relative });

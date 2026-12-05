@@ -41,22 +41,31 @@ function folderOf(path) {
   return cut < 0 ? "" : clean.slice(0, cut);
 }
 
-/** A short, stable age label; `then` and `now` are milliseconds. */
+/**
+ * A short age label in the reader's language; `then` and `now` are milliseconds.
+ * Intl.RelativeTimeFormat covers the buckets up to two weeks, past that an
+ * absolute date reads better than "37 days ago".
+ */
 function relativeTime(then, now) {
   const past = Number(then);
   const current = Number(now);
   if (!Number.isFinite(past) || past <= 0 || !Number.isFinite(current)) return "";
-  const seconds = Math.max(0, Math.round((current - past) / 1000));
-  if (seconds < 60) return "just now";
-  const minutes = Math.round(seconds / 60);
-  if (minutes < 60) return `${minutes} min ago`;
-  const hours = Math.round(minutes / 60);
-  if (hours < 24) return `${hours} hr ago`;
-  const days = Math.round(hours / 24);
-  if (days < 14) return `${days} day${days === 1 ? "" : "s"} ago`;
   const date = new Date(past);
   if (!Number.isFinite(date.getTime())) return "";
-  return date.toISOString().slice(0, 10);
+  const seconds = Math.max(0, Math.round((current - past) / 1000));
+  try {
+    const relative = new Intl.RelativeTimeFormat(undefined, { numeric: "auto" });
+    if (seconds < 60) return relative.format(0, "second");
+    const minutes = Math.round(seconds / 60);
+    if (minutes < 60) return relative.format(-minutes, "minute");
+    const hours = Math.round(minutes / 60);
+    if (hours < 24) return relative.format(-hours, "hour");
+    const days = Math.round(hours / 24);
+    if (days < 14) return relative.format(-days, "day");
+    return new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(date);
+  } catch (error) {
+    return date.toISOString().slice(0, 10);
+  }
 }
 
 /**

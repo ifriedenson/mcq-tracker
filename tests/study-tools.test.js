@@ -124,3 +124,85 @@ test("Today: the study-tools card appears only when a goal or lecture is availab
   view.render();
   assert.ok(!after.texts().some((text) => /Finish chapter 2/.test(text)));
 });
+
+function toolsView(plugin) {
+  const dom = makeDom();
+  const view = new T.StudyToolsView({ app: plugin.app }, plugin);
+  view.app = plugin.app;
+  view.contentEl = dom.root;
+  return { dom, view };
+}
+
+test("study tools: one pane heading, a real tablist and labels tied to their fields", async () => {
+  const plugin = await setup();
+  const { dom, view } = toolsView(plugin);
+  view.tab = "goals";
+  view.render();
+  const heading = dom.all.find((o) => o.meta.tag === "h1");
+  assert.equal(heading.meta.text, "Study Tools");
+  assert.ok(heading.classes.has("qt-sr-only"), "the pane heading is visually hidden");
+
+  const nav = dom.all.find((o) => o.classes.has("qt-study-tabs"));
+  assert.equal(nav.meta.attrs.role, "tablist");
+  const tabs = dom.all.filter((o) => o.meta.attrs && o.meta.attrs.role === "tab");
+  assert.equal(tabs.length, 4);
+  const selected = tabs.filter((o) => o.meta.attrs["aria-selected"] === "true");
+  assert.equal(selected.length, 1);
+  assert.equal(selected[0].meta.text, "Goals");
+  assert.equal(selected[0].meta.attrs.tabindex, "0");
+  assert.equal(tabs.filter((o) => o.meta.attrs.tabindex === "-1").length, 3);
+  const panel = dom.all.find((o) => o.meta.attrs && o.meta.attrs.role === "tabpanel");
+  assert.equal(panel.meta.attrs["aria-labelledby"], "qt-study-tab-goals");
+
+  const label = dom.all.find((o) => o.meta.tag === "label" && o.meta.text === "Goal");
+  const field = dom.all.find((o) => o.meta.tag === "input" && o.meta.attrs && o.meta.attrs.id === label.meta.attrs.for);
+  assert.ok(field, "the Goal label points at its input");
+  assert.equal(field.meta.attrs.autocomplete, "off");
+  const target = dom.all.find((o) => o.meta.attrs && o.meta.attrs.name === "qt-study-target-minutes");
+  assert.equal(target.meta.attrs.inputmode, "numeric");
+  assert.equal(target.meta.attrs.min, "1");
+  assert.equal(target.meta.attrs.max, "600");
+});
+
+test("study tools: the rebuilt tab keeps focus and arrow keys move between tabs", async () => {
+  const plugin = await setup();
+  const { dom, view } = toolsView(plugin);
+  view.render();
+  await dom.all.find((o) => o.meta.attrs && o.meta.attrs.id === "qt-study-tab-goals").handlers.find((h) => h.ev === "click").fn({});
+  const goals = dom.all.filter((o) => o.meta.attrs && o.meta.attrs.id === "qt-study-tab-goals").pop();
+  assert.equal(goals.meta.attrs["aria-selected"], "true");
+  assert.equal(goals.focused, true, "the rebuilt Goals tab keeps focus");
+  goals.handlers.find((h) => h.ev === "keydown").fn({ key: "ArrowRight", preventDefault() {} });
+  assert.equal(view.tab, "lectures");
+});
+
+test("study tools: goal actions name their goal, keep focus and date their due day locally", async () => {
+  const plugin = await setup();
+  await plugin.addStudyGoal({ title: "Unit 3 review", targetMinutes: 60, due: "2026-12-20" });
+  const { dom, view } = toolsView(plugin);
+  view.tab = "goals";
+  view.render();
+  const plus = dom.all.filter((o) => o.meta.text === "+15m").pop();
+  assert.equal(plus.meta.attrs["aria-label"], "Add 15 minutes to Unit 3 review");
+  await plus.handlers.find((h) => h.ev === "click").fn({});
+  assert.equal(dom.all.filter((o) => o.meta.text === "+15m").pop().focused, true, "the rebuilt control keeps focus");
+  const due = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", year: "numeric" }).format(new Date(2026, 11, 20));
+  assert.ok(dom.texts().some((text) => text.includes(`due ${due}`)), dom.texts().join(" | "));
+  assert.ok(!dom.texts().some((text) => text.includes("due 2026-12-20")), "no raw ISO date in the row");
+});
+
+test("study tools: a message and bulk issues are live regions, and hidden lines are counted", async () => {
+  const plugin = await setup();
+  const { dom, view } = toolsView(plugin);
+  view.tab = "lectures";
+  view.issues = Array.from({ length: 10 }, (_, i) => `Line ${i + 1} has no date.`);
+  view.message = "Added 0 lectures.";
+  view.render();
+  const message = dom.all.find((o) => o.classes.has("qt-study-message"));
+  assert.equal(message.meta.attrs.role, "status");
+  assert.equal(message.meta.attrs["aria-live"], "polite");
+  const issues = dom.all.find((o) => o.classes.has("qt-study-issues"));
+  assert.equal(issues.meta.attrs.role, "status");
+  assert.equal(issues.children.length, 9, "eight issues plus the remainder line");
+  assert.ok(dom.texts().includes("And 2 more lines that were not added."));
+});

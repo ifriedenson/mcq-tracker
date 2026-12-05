@@ -858,7 +858,10 @@ test("batch import: a long answer check shows how long it has been waiting", asy
   assert.match(text, /Checking answer 1 of 1: note\.\.\. \(0:00\)/, "the wait starts at zero");
   // The clock ticks on a one-second interval, so a loaded machine can paint
   // that tick a little late; wait for the line itself instead of the wall clock.
-  await waitFor(() => /\(0:01\)/.test(text), "the wait clock to count up");
+  // A full-suite run on a loaded machine can delay the one-second tick well
+  // past five seconds; the deadline only has to outlast that, the assertion
+  // still waits for the line itself.
+  await waitFor(() => /\(0:01\)/.test(text), "the wait clock to count up", 15000);
   assert.match(text, /\(0:01\)/, "the line counts up, so a stall is visible in minutes");
   stop();
   const kept = text;

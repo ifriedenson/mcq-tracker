@@ -23,10 +23,11 @@ test("recent rows put pins first, keep Obsidian order and format age", () => {
     "B.md": { mtime: NOW - 3600000 },
     "C.md": { mtime: NOW - 86400000 },
   }, { pinned: ["B.md"], limit: 10, now: NOW });
+  const rtf = new Intl.RelativeTimeFormat(undefined, { numeric: "auto" });
   assert.deepEqual(rows.map((row) => row.path), ["B.md", "C.md", "A.md"]);
   assert.equal(rows[0].pinned, true);
-  assert.equal(rows[1].relative, "1 day ago");
-  assert.equal(rows[2].relative, "2 min ago");
+  assert.equal(rows[1].relative, rtf.format(-1, "day"));
+  assert.equal(rows[2].relative, rtf.format(-2, "minute"));
 });
 
 test("pin toggling is stable and filtering searches paths and names", () => {
@@ -37,12 +38,43 @@ test("pin toggling is stable and filtering searches paths and names", () => {
   assert.deepEqual(recent.filterRecentRows(rows, "proof", false).map((row) => row.path), ["Math/Proofs.md"]);
 });
 
-test("relativeTime handles each useful bucket", () => {
-  assert.equal(recent.relativeTime(NOW - 1000, NOW), "just now");
-  assert.equal(recent.relativeTime(NOW - 6 * 60000, NOW), "6 min ago");
-  assert.equal(recent.relativeTime(NOW - 3 * 3600000, NOW), "3 hr ago");
-  assert.equal(recent.relativeTime(NOW - 4 * 86400000, NOW), "4 days ago");
+test("relativeTime formats each useful bucket in the reader's language", () => {
+  const rtf = new Intl.RelativeTimeFormat(undefined, { numeric: "auto" });
+  assert.equal(recent.relativeTime(NOW - 1000, NOW), rtf.format(0, "second"));
+  assert.equal(recent.relativeTime(NOW - 6 * 60000, NOW), rtf.format(-6, "minute"));
+  assert.equal(recent.relativeTime(NOW - 3 * 3600000, NOW), rtf.format(-3, "hour"));
+  assert.equal(recent.relativeTime(NOW - 4 * 86400000, NOW), rtf.format(-4, "day"));
+  assert.equal(recent.relativeTime(NOW - 30 * 86400000, NOW), new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(new Date(NOW - 30 * 86400000)));
   assert.equal(recent.relativeTime(0, NOW), "");
+});
+
+test("RecentFilesView: the pinned filter is a pressed toggle that keeps focus, and rows name their file", async () => {
+  const app = makeApp([{ path: "Biology/Cells.md" }]);
+  app.files[0].stat = { mtime: NOW - 120000, size: 10 };
+  app.workspace.getLastOpenFiles = () => ["Biology/Cells.md"];
+  const plugin = {
+    settings: { recentFiles: { enabled: true, limit: 10, pinned: [] } },
+    async updateRecentFiles(patch) {
+      this.settings.recentFiles = { ...this.settings.recentFiles, ...patch };
+    },
+  };
+  const view = new RecentFilesView({ app }, plugin);
+  const dom = makeDom();
+  view.contentEl = dom.root;
+  await view.onOpen();
+  const filter = dom.all.filter((o) => o.classes.has("qt-recent-filter")).pop();
+  assert.equal((filter.meta.attrs || {})["aria-pressed"], "false");
+  await filter.handlers.find((h) => h.ev === "click").fn({});
+  const pressed = dom.all.filter((o) => o.classes.has("qt-recent-filter")).pop();
+  assert.equal(pressed.meta.attrs["aria-pressed"], "true");
+  assert.equal(pressed.focused, true, "the rebuilt filter keeps focus");
+  const open = dom.all.filter((o) => o.classes.has("qt-recent-open")).pop();
+  assert.equal(open.meta.attrs["aria-label"], "Open Cells.md in Biology");
+  const sep = dom.all.filter((o) => o.classes.has("qt-recent-sep")).pop();
+  assert.equal(sep.meta.text, "·");
+  const search = dom.all.find((o) => o.classes.has("qt-recent-search"));
+  assert.equal(search.meta.attrs.autocomplete, "off");
+  assert.equal(search.meta.attrs.name, "qt-recent-filter");
 });
 
 test("RecentFilesView renders Obsidian recents, opens a note and persists a pin", async () => {
