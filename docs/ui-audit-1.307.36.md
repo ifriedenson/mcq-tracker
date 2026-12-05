@@ -333,6 +333,36 @@ Renders Insights' charts, retention, calibration and the Progress heatmap.
 
 ---
 
+## Rendered pass — Chromium at a 300 px pane (Dec 5, 2026)
+
+Obsidian cannot run in the coding sandbox: no root (`no new privileges`), no
+apt package lists, no X11/GTK/Electron libraries and no Obsidian binary. So the
+changed screen was rendered in Chromium with the plugin's **real `styles.css`**,
+the shipped Focus day markup and a stand-in for Obsidian's default light
+theme. This is not an Obsidian run, and the palette is not every theme, but it
+is real layout and paint.
+
+Caught and fixed — all three invisible to the source pass:
+
+1. **The month grid overflowed the pane.** Seven 44 px cells (the `.qt-wrap
+   button` floor) against a ~212 px track made `.qt-focus-day` scroll 365 px
+   wide at a 300 px pane. The grid is now `repeat(7, minmax(0, 1fr))`, cells
+   measure 29×32, and the pane reports `scrollWidth == clientWidth`.
+2. **The narrow rules were keyed to the viewport,** so they never fired in a
+   300 px sidebar inside a 1280 px window: the month label wrapped to two
+   lines and the task text column fell to ~100 px ("Drill verb s"). They now
+   live in `@container (max-width: 360px)`: month on its own line, add row
+   stacked, task rows wrapping with Delete right-aligned.
+3. **Completed rows:** normal ink plus strike-through measures 12.75:1 where
+   the old 0.6 opacity measured 3.79:1 on the same palette (below AA).
+
+Verified in the render: clicking a task's text toggles its checkbox; clicking
+"Focus (min)" focuses the number field; the placeholder ends with an ellipsis;
+the grid role is `group` with a month label; today carries `aria-current="date"`
+and a full-date name; Delete is 44 px high; long task text wraps with no
+horizontal overflow. Pinned in `tests/ui-tokens.test.js`. Screenshot:
+`artifacts/ui-quality/focus-day-check/focus-day-300.png` (gitignored).
+
 ## Cross-cutting findings
 
 1. **Full re-render as the update model** is the single biggest source of P1s:

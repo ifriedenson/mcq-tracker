@@ -234,3 +234,14 @@ test("the shared icon span replaces text glyphs", () => {
   assert.match(css, /\.qt-ic \{[\s\S]*display: inline-flex/);
   assert.match(css, /\.qt-ic svg \{[\s\S]*height: 14px/);
 });
+
+test("the focus day calendar fits a 300px pane instead of forcing a scroller", () => {
+  // Seven 44px cells overflowed the ~212px track at the 300px sidebar floor
+  // (measured in Chromium: pane scrollWidth 365 against clientWidth 300).
+  assert.match(css, /\.qt-focus-grid \{[^}]*grid-template-columns: repeat\(7, minmax\(0, 1fr\)\)/);
+  assert.match(css, /\.qt-focus-date \{[^}]*min-width: 0/);
+  assert.match(css, /@container \(max-width: 360px\) \{\s*\.qt-wrap \.qt-focus-grid \{ gap: 1px; \}/);
+  assert.match(css, /\.qt-wrap \.qt-focus-date \{ min-height: 32px; aspect-ratio: auto; \}/);
+  assert.match(css, /\.qt-wrap \.qt-focus-month \{ order: -1; flex: 1 1 100%; text-align: center; \}/);
+  assert.match(css, /\.qt-wrap \.qt-focus-task-label \{ flex: 1 1 100%; \}/);
+});

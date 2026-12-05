@@ -18178,14 +18178,14 @@ body.theme-dark.theme-dark {
 }
 
 /* Focus day: mini calendar + timer + session tasks in one pane. Theme-aware like the rest. */
-.qt-focus-day { display: flex; flex-direction: column; gap: 12px; }
+.qt-focus-day { display: flex; flex-direction: column; gap: 12px; container-type: inline-size; }
 .qt-focus-card { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; padding: 16px; border: 1px solid var(--background-modifier-border); border-radius: var(--qt-radius-sm); background: var(--background-secondary); }
 .qt-focus-title { margin: 0; font-size: var(--qt-type-lg); }
 .qt-focus-nav { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 8px; }
 .qt-focus-month { font-weight: 600; }
-.qt-focus-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; width: 100%; }
+.qt-focus-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; width: 100%; }
 .qt-focus-dow { text-align: center; font-size: var(--qt-type-xs); font-weight: 600; color: var(--text-muted); padding: 4px 0; }
-.qt-focus-date { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: var(--qt-type-sm); border-radius: var(--qt-radius-xs); border: 1px solid transparent; background: transparent; color: var(--text-normal); cursor: pointer; padding: 0; margin: 0; }
+.qt-focus-date { aspect-ratio: 1; min-width: 0; display: flex; align-items: center; justify-content: center; font-size: var(--qt-type-sm); border-radius: var(--qt-radius-xs); border: 1px solid transparent; background: transparent; color: var(--text-normal); cursor: pointer; padding: 0; margin: 0; }
 button.qt-focus-date:hover { background: var(--background-modifier-hover); border-color: var(--background-modifier-border); }
 .qt-focus-date.is-today { background: var(--interactive-accent); color: var(--text-on-accent); font-weight: 700; }
 .qt-focus-date.is-empty { cursor: default; visibility: hidden; }
@@ -18220,6 +18220,23 @@ button.qt-focus-date:hover { background: var(--background-modifier-hover); borde
   .qt-focus-date { font-size: var(--qt-type-xs); }
   .qt-focus-add { flex-direction: column; }
   .qt-focus-actions { width: 100%; }
+}
+/* A 300px sidebar leaves about 212px for seven columns. The 44px button floor
+   (`.qt-wrap button`) made every cell 44 wide, which pushed the grid 65px past
+   the pane; cap the cell to its track and keep a 32px target instead.
+   Measured in Chromium at 300px: 30x32 cells, pane scrollWidth == clientWidth. */
+@container (max-width: 360px) {
+  .qt-wrap .qt-focus-grid { gap: 1px; }
+  .qt-wrap .qt-focus-date { min-height: 32px; aspect-ratio: auto; }
+  /* The calendar header and the task rows are laid out for a wide pane; in a
+     300px sidebar they squeezed the month to two words and the task text to
+     about 100px ("Drill verb s"). Stack them instead. */
+  .qt-wrap .qt-focus-nav { flex-wrap: wrap; }
+  .qt-wrap .qt-focus-month { order: -1; flex: 1 1 100%; text-align: center; }
+  .qt-wrap .qt-focus-add { flex-direction: column; align-items: stretch; }
+  .qt-wrap .qt-focus-task { flex-wrap: wrap; }
+  .qt-wrap .qt-focus-task-label { flex: 1 1 100%; }
+  .qt-wrap .qt-focus-task > button { margin-left: auto; }
 }
 .qt-task-list-hint { font-size: var(--qt-type-xs); color: var(--text-muted); }
 .qt-focus-due { font-size: var(--qt-type-xs); color: var(--text-muted); border: 1px solid var(--background-modifier-border); border-radius: var(--qt-radius-pill); padding: 1px 8px; white-space: nowrap; }
