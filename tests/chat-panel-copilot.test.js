@@ -415,3 +415,57 @@ test("study agent off state: names the setting and draws a working settings butt
   await dom.click("Open settings");
   assert.deepEqual(opened, ["mcq-ai"], "the off state opens the AI settings page directly");
 });
+
+function liveMsg(root) {
+  for (const child of root.children || []) {
+    if (child.classes && child.classes.has("qt-msg")) return child;
+    const hit = liveMsg(child);
+    if (hit) return hit;
+  }
+  return null;
+}
+
+test("study agent: a stream delta rewrites only the live reply", async () => {
+  const { panel, dom } = await apiPanel();
+  panel.view.md = (text, el) => el.setText(text);
+  panel.turns.push({ role: "user", texts: ["Hello"], tools: [] });
+  panel.turns.push({ role: "assistant", texts: ["Hi"], tools: [] });
+  panel.busy = true;
+  panel.draw();
+  panel.streamText = "Hi";
+  panel.draw();
+  const finished = liveMsg(panel.transcript);
+  assert.ok(finished, "the finished turns are drawn");
+  finished.__own.__qtSurvives = true;
+  panel.streamText = "Hi there";
+  panel.draw();
+  assert.equal(liveMsg(panel.transcript).__own.__qtSurvives, true, "the finished turns survive the first delta");
+  assert.ok(dom.texts().includes("Hi there"));
+  panel.streamText = "Hi there, ready to study?";
+  panel.draw();
+  assert.equal(liveMsg(panel.transcript).__own.__qtSurvives, true, "the finished turns survive every later delta");
+  assert.ok(dom.texts().includes("Hi there, ready to study?"));
+});
+
+test("study agent: a delta does not drag the transcript back to the bottom", async () => {
+  const { panel } = await apiPanel();
+  panel.turns.push({ role: "user", texts: ["Hello"], tools: [] });
+  panel.turns.push({ role: "assistant", texts: ["Hi"], tools: [] });
+  panel.busy = true;
+  panel.draw();
+  const box = panel.transcript;
+  box.scrollHeight = 1200;
+  box.clientHeight = 400;
+  box.scrollTop = 100;
+  panel.streamText = "Hi there";
+  panel.draw();
+  assert.equal(box.scrollTop, 100, "a reader scrolled up stays where they were");
+});
+
+test("study agent: the transcript is a labelled live log", async () => {
+  const { panel } = await apiPanel();
+  assert.equal(panel.transcript.getAttribute("role"), "log");
+  assert.equal(panel.transcript.getAttribute("aria-label"), "Study agent conversation");
+  assert.equal(panel.transcript.getAttribute("aria-live"), "polite");
+  assert.equal(panel.transcript.getAttribute("aria-relevant"), "additions text");
+});

@@ -210,6 +210,32 @@ function paintIcon(span, name) {
   return span;
 }
 
+/**
+ * A stable description of the control that had focus: its tag plus the name a
+ * reader would hear (aria-label, name, or its visible text). A repaint uses it
+ * to hand the keyboard back to the same control.
+ */
+function focusFingerprint(el) {
+  if (!el || typeof el.getAttribute !== "function") return "";
+  const tag = String(el.tagName || "").toLowerCase();
+  if (!tag || tag === "body" || tag === "html") return "";
+  const name = el.getAttribute("aria-label") || el.getAttribute("name") || "";
+  const text = String(el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 80);
+  const label = name || text;
+  return label ? `${tag}|${label}` : "";
+}
+
+/** Every element in `node` whose fingerprint matches, in document order. */
+function focusMatches(node, print, out) {
+  const kids = (node && node.children) || [];
+  for (let i = 0; i < kids.length; i += 1) {
+    const child = kids[i];
+    if (focusFingerprint(child) === print) out.push(child);
+    focusMatches(child, print, out);
+  }
+  return out;
+}
+
 module.exports = {
   DEFAULT_EXAM_READY_PASSES,
   isExamReady,
@@ -222,4 +248,6 @@ module.exports = {
   paintStarButton,
   iconPill,
   paintIcon,
+  focusFingerprint,
+  focusMatches,
 };

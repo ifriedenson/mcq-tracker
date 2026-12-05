@@ -500,3 +500,29 @@ test("today: each due row opens its note in one click", async () => {
   for (const handler of first.handlers.filter((h) => h.ev === "click")) await handler.fn({});
   assert.ok(app.opened.includes("Questions/due.md"), `the row opens its note: ${app.opened.join(", ")}`);
 });
+
+function liveByClass(root, cls) {
+  for (const child of root.children || []) {
+    if (child.classes && child.classes.has(cls)) return child;
+    const hit = liveByClass(child, cls);
+    if (hit) return hit;
+  }
+  return null;
+}
+
+test("today: a repaint hands focus and the scroll offset back", async () => {
+  const { dom, view } = await setup();
+  view.render();
+  const focusin = dom.root.handlers.find((entry) => entry.ev === "focusin");
+  assert.ok(focusin, "the pane watches for focus changes");
+  const start = liveByClass(view.contentEl, "qt-today-start");
+  assert.ok(start, "the Start button is drawn");
+  focusin.fn({ target: start });
+  const wrap = view.contentEl.children[0];
+  wrap.scrollTop = 180;
+  view.render();
+  const rebuilt = liveByClass(view.contentEl, "qt-today-start");
+  assert.notEqual(rebuilt, start, "the repaint drew a new button");
+  assert.equal(rebuilt.focused, true, "the rebuilt button keeps the keyboard");
+  assert.equal(view.contentEl.children[0].scrollTop, 180, "the reader stays where they were");
+});

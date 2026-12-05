@@ -73,6 +73,8 @@ class PracticeView extends ItemView {
     this.lineReader = false;
     this.timerHidden = false;
     this.contrast = false;
+    /* The control a click rebuilt gets the keyboard back (Focus day pattern). */
+    this.focusKey = "";
     this.expandPassage = false;
     this.timerWarned = false;
     this.toolSelection = null;
@@ -695,7 +697,14 @@ class PracticeView extends ItemView {
 
   /* ---- rendering */
 
-  render() {
+  claimFocus(key, el) {
+    if (!this.focusKey || this.focusKey !== key) return;
+    this.focusKey = "";
+    if (el && typeof el.focus === "function") el.focus();
+  }
+
+  render(focusKey) {
+    this.focusKey = focusKey || "";
     const el = this.contentEl;
     // Keep the body class aligned with the state machine even when a render is
     // triggered by a refresh, a filter change or an error path.
@@ -722,6 +731,7 @@ class PracticeView extends ItemView {
     else this.renderIdle(root);
     // two-pane screens scroll inside their panes, not the whole view
     el.toggleClass("qt-no-scroll", root.hasClass("qt-wide"));
+    this.focusKey = "";
     this.tick();
   }
 
@@ -1393,21 +1403,49 @@ class PracticeView extends ItemView {
     body.addEventListener("mouseup", () => this.rememberSelection("question"));
     body.addEventListener("keyup", () => this.rememberSelection("question"));
     if (tabs && left) {
+      tabs.setAttr("aria-label", "Passage and question");
+      const bindPanel = (panel, which) => {
+        panel.setAttr("role", "tabpanel");
+        panel.setAttr("id", `qt-m-panel-${which}`);
+        panel.setAttr("aria-labelledby", `qt-m-tab-${which}`);
+      };
+      bindPanel(left, "passage");
+      bindPanel(right, "question");
       const tabButtons = [];
       const show = (which) => {
         this.mobileTab = which;
         left.toggleClass("is-hidden", which !== "passage");
         right.toggleClass("is-hidden", which !== "question");
         for (const [btn, id] of tabButtons) {
-          btn.toggleClass("is-active", id === which);
-          btn.setAttr("aria-selected", String(id === which));
+          const on = id === which;
+          btn.toggleClass("is-active", on);
+          btn.setAttr("aria-selected", String(on));
+          btn.setAttr("tabindex", on ? "0" : "-1");
         }
       };
       for (const [id, label] of [["passage", "Passage"], ["question", "Question"]]) {
-        const btn = tabs.createEl("button", { cls: "qt-m-tab", text: label, attr: { role: "tab" } });
+        const btn = tabs.createEl("button", {
+          cls: "qt-m-tab",
+          text: label,
+          attr: { role: "tab", id: `qt-m-tab-${id}`, "aria-controls": `qt-m-panel-${id}` },
+        });
         btn.addEventListener("click", () => show(id));
         tabButtons.push([btn, id]);
       }
+      tabs.addEventListener("keydown", (event) => {
+        const ids = tabButtons.map(([, id]) => id);
+        const at = ids.indexOf(this.mobileTab === "passage" ? "passage" : "question");
+        let next = -1;
+        if (event.key === "ArrowRight") next = (at + 1) % ids.length;
+        else if (event.key === "ArrowLeft") next = (at - 1 + ids.length) % ids.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = ids.length - 1;
+        if (next < 0) return;
+        if (event.preventDefault) event.preventDefault();
+        const [btn, id] = tabButtons[next];
+        show(id);
+        if (typeof btn.focus === "function") btn.focus();
+      });
       show(this.mobileTab === "passage" ? "passage" : "question");
     }
     // The slim bar stays put: a tall stimulus must not scroll the timer and tools away.
@@ -1493,8 +1531,13 @@ class PracticeView extends ItemView {
       fr = foot.createDiv({ cls: "qt-foot-right" });
       const pill = fc.createEl("button", {
         cls: "qt-question-pill",
-        attr: { "aria-label": "Question menu", "aria-expanded": String(this.navOpen === true) },
+        attr: {
+          "aria-label": "Question menu",
+          "aria-expanded": String(this.navOpen === true),
+          "aria-haspopup": "dialog",
+        },
       });
+      this.claimFocus("focus:nav-pill", pill);
       // A practice session has no fixed length ("Next question" keeps adding
       // one), so "1 of 1" read as a finished session. Name the position, and
       // only give a total when the session really has one.
@@ -1618,10 +1661,14 @@ class PracticeView extends ItemView {
       const picks = parsePicks(this.sel);
       return picks.length === q.pairs.length && picks.every((pick) => pick >= 0);
     };
+    let gate = null;
     const refresh = () => {
       const armed = ready();
       if (submit) submit.disabled = !(armed && this.conf);
       if (answerBar) answerBar.toggleClass("is-armed", armed);
+      // A disabled Submit used to give no reason. Name the gate while it is
+      // the only thing standing between the answer and Submit.
+      if (gate) gate.setText(armed && !this.conf ? "Choose how sure you are to enable Submit." : "");
     };
 
     // answer input
@@ -1655,13 +1702,15 @@ class PracticeView extends ItemView {
           // on any screen. The outside control does the same without the mode.
           if (this.eliminatorMode) {
             practiceTools.toggleEliminated(eliminated, L);
-            if (picked.has(L)) {
+            const off = practiceTools.isEliminated(eliminated, L);
+            if (off && (picked.has(L) || this.sel === L)) {
               picked.delete(L);
-              this.sel = formatChoiceSet([...picked]);
-            } else if (this.sel === L) {
-              this.sel = "";
+              this.sel = multi ? formatChoiceSet([...picked]) : "";
             }
-            this.render();
+            row.toggleClass("is-eliminated", off);
+            b.toggleClass("is-eliminated", off);
+            b.setAttr("aria-pressed", String(multi ? picked.has(L) : this.sel === L));
+            refresh();
             return;
           }
           if (practiceTools.isEliminated(eliminated, L)) {
@@ -1688,30 +1737,36 @@ class PracticeView extends ItemView {
         b.setAttr("aria-pressed", String(multi ? picked.has(L) : this.sel === L));
         btns.push(b);
         if (mobile) continue;
-        if (crossed) {
-          const undo = row.createEl("button", {
-            cls: "qt-choice-undo",
-            text: "Undo",
-            attr: { "aria-label": `Bring back choice ${L}` },
-          });
-          undo.addEventListener("click", () => {
-            practiceTools.toggleEliminated(eliminated, L);
-            this.render();
-          });
-        } else {
-          const mark = row.createEl("button", {
-            cls: "qt-choice-mark",
-            attr: { "aria-label": `Cross out choice ${L}`, title: "Cross out this choice", "aria-pressed": "false" },
-          });
-          mark.createSpan({ cls: "qt-choice-mark-letter", text: L });
-          const arrow = mark.createSpan({ cls: "qt-choice-mark-arrow" });
-          setIcon(arrow, "arrow-right");
-          mark.addEventListener("click", () => {
-            practiceTools.toggleEliminated(eliminated, L);
-            if (this.sel === L) this.sel = "";
-            this.render();
-          });
-        }
+        // One control that stays put: pressed means crossed out, and pressing
+        // it again brings the choice back. Replacing it with an Undo pill
+        // rebuilt the question and lost the reader's place.
+        const mark = row.createEl("button", {
+          cls: `qt-choice-mark${crossed ? " is-on" : ""}`,
+          attr: {
+            "aria-label": crossed ? `Bring back choice ${L}` : `Cross out choice ${L}`,
+            title: crossed ? "Bring this choice back" : "Cross out this choice",
+            "aria-pressed": String(crossed),
+          },
+        });
+        mark.createSpan({ cls: "qt-choice-mark-letter", text: L });
+        const arrow = mark.createSpan({ cls: "qt-choice-mark-arrow" });
+        setIcon(arrow, "arrow-right");
+        mark.addEventListener("click", () => {
+          practiceTools.toggleEliminated(eliminated, L);
+          const off = practiceTools.isEliminated(eliminated, L);
+          if (off && (this.sel === L || picked.has(L))) {
+            picked.delete(L);
+            this.sel = multi ? formatChoiceSet([...picked]) : "";
+          }
+          row.toggleClass("is-eliminated", off);
+          b.toggleClass("is-eliminated", off);
+          b.setAttr("aria-pressed", String(multi ? picked.has(L) : this.sel === L));
+          mark.toggleClass("is-on", off);
+          mark.setAttr("aria-pressed", String(off));
+          mark.setAttr("aria-label", off ? `Bring back choice ${L}` : `Cross out choice ${L}`);
+          mark.setAttr("title", off ? "Bring back this choice" : "Cross out this choice");
+          refresh();
+        });
       }
       if (multi) ans.createDiv({ cls: "qt-hint", text: "Select all that apply." });
     } else if (mode === "tf") {
@@ -1785,21 +1840,32 @@ class PracticeView extends ItemView {
     if (!mobile) root.appendChild(ctl); // the exam footer spans both panes
     // confidence: desktop keeps it under the choices; the phone bar reveals it with an answer
     const confHost = mobile ? answerBar : fr.createDiv({ cls: "qt-foot-conf" });
+    confHost.setAttr("role", "group");
+    confHost.setAttr("aria-label", mobile ? "How sure?" : "How sure are you?");
     confHost.createSpan({ cls: "qt-foot-label", text: mobile ? "How sure?" : "How sure are you?" });
     const crow = confHost.createDiv({ cls: "qt-conf-row" });
     const cbtns = [];
     p.settings.confidenceLabels.slice(0, 3).forEach((label, i) => {
-      const b = crow.createEl("button", { text: label, cls: "qt-conf" });
+      const b = crow.createEl("button", { text: label, cls: "qt-conf", attr: { "aria-pressed": String(this.conf === i + 1) } });
       if (this.conf === i + 1) b.addClass("is-selected");
       b.addEventListener("click", () => {
         this.conf = i + 1;
-        cbtns.forEach((x) => x.toggleClass("is-selected", x === b));
+        cbtns.forEach((x, index) => {
+          const on = this.conf === index + 1;
+          x.toggleClass("is-selected", on);
+          x.setAttr("aria-pressed", String(on));
+        });
         refresh();
       });
       cbtns.push(b);
     });
 
-    submit = submitHost.createEl("button", { text: "Submit", cls: "mod-cta qt-submit" });
+    gate = submitHost.createSpan({ cls: "qt-hint qt-submit-gate", attr: { id: "qt-submit-gate" } });
+    submit = submitHost.createEl("button", {
+      text: "Submit",
+      cls: "mod-cta qt-submit",
+      attr: { "aria-describedby": "qt-submit-gate" },
+    });
     refresh();
     const submitFromKeyboard = () => {
       if (!submit || submit.disabled) return false;
@@ -1929,14 +1995,22 @@ class PracticeView extends ItemView {
   /** The question menu that drops out of the footer pill. */
   renderQuestionNav(root) {
     if (!this.navOpen) return;
-    const box = root.createDiv({ cls: "qt-question-nav", attr: { role: "dialog", "aria-label": "Question menu" } });
+    const box = root.createDiv({
+      cls: "qt-question-nav",
+      attr: { role: "dialog", "aria-modal": "true", "aria-labelledby": "qt-question-nav-title" },
+    });
+    box.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      this.navOpen = false;
+      this.render("focus:nav-pill");
+    });
     const head = box.createDiv({ cls: "qt-question-nav-head" });
-    head.createSpan({ cls: "qt-question-nav-title", text: `${this.sectionName()} Questions` });
+    head.createSpan({ cls: "qt-question-nav-title", text: `${this.sectionName()} Questions`, attr: { id: "qt-question-nav-title" } });
     const close = head.createEl("button", { cls: "qt-question-nav-close", attr: { "aria-label": "Close the question menu" } });
     setIcon(close, "x");
     close.addEventListener("click", () => {
       this.navOpen = false;
-      this.render();
+      this.render("focus:nav-pill");
     });
     const legend = box.createDiv({ cls: "qt-question-nav-legend" });
     const key = (kind, label) => {
@@ -1948,6 +2022,9 @@ class PracticeView extends ItemView {
     key("unanswered", "Unanswered");
     key("flagged", "For Review");
     const grid = box.createDiv({ cls: "qt-question-nav-grid" });
+    // The panel behaves as a dialog: it takes focus onto the question the
+    // reader is on, not the top of the pane behind it.
+    let focusedCurrent = false;
     for (const item of this.navigatorItems()) {
       const cell = grid.createEl("button", {
         cls: `qt-question-nav-num${item.answered ? " is-answered" : ""}${item.current ? " is-current" : ""}`,
@@ -1963,9 +2040,26 @@ class PracticeView extends ItemView {
         setIcon(flag, "flag");
       }
       cell.addEventListener("click", () => this.goToQuestion(item.path));
+      if (item.current && !focusedCurrent) {
+        focusedCurrent = true;
+        if (typeof cell.focus === "function") cell.focus();
+      }
     }
     const go = box.createEl("button", { cls: "qt-question-nav-go", text: "Go to Review Page" });
     go.addEventListener("click", () => this.goToReview());
+    // Tab stays inside the open panel: everything behind it is inert.
+    const focusables = [close].concat(grid.children.slice(), [go]);
+    let at = 0;
+    focusables.forEach((el, i) => {
+      if (el && typeof el.addEventListener === "function") el.addEventListener("focus", () => { at = i; });
+    });
+    box.addEventListener("keydown", (event) => {
+      if (event.key !== "Tab" || !focusables.length) return;
+      event.preventDefault();
+      at = (at + (event.shiftKey ? -1 : 1) + focusables.length) % focusables.length;
+      const target = focusables[at];
+      if (target && typeof target.focus === "function") target.focus();
+    });
   }
 
   goToReview() {
@@ -3434,21 +3528,49 @@ class PracticeView extends ItemView {
     const right = split.createDiv({ cls: "qt-pane qt-pane-right qt-m-question" });
     const body = right.createDiv({ cls: "qt-m-scroll qt-m-review-scroll" });
     if (tabs && left) {
+      tabs.setAttr("aria-label", "Review and passage");
+      const bindPanel = (panel, which) => {
+        panel.setAttr("role", "tabpanel");
+        panel.setAttr("id", `qt-m-result-panel-${which}`);
+        panel.setAttr("aria-labelledby", `qt-m-result-tab-${which}`);
+      };
+      bindPanel(left, "passage");
+      bindPanel(right, "review");
       const tabButtons = [];
       const show = (which) => {
         this.mobileResultTab = which;
         left.toggleClass("is-hidden", which !== "passage");
         right.toggleClass("is-hidden", which !== "review");
         for (const [btn, id] of tabButtons) {
-          btn.toggleClass("is-active", id === which);
-          btn.setAttr("aria-selected", String(id === which));
+          const on = id === which;
+          btn.toggleClass("is-active", on);
+          btn.setAttr("aria-selected", String(on));
+          btn.setAttr("tabindex", on ? "0" : "-1");
         }
       };
       for (const [id, label] of [["review", "Review"], ["passage", "Passage"]]) {
-        const btn = tabs.createEl("button", { cls: "qt-m-tab", text: label, attr: { role: "tab" } });
+        const btn = tabs.createEl("button", {
+          cls: "qt-m-tab",
+          text: label,
+          attr: { role: "tab", id: `qt-m-result-tab-${id}`, "aria-controls": `qt-m-result-panel-${id}` },
+        });
         btn.addEventListener("click", () => show(id));
         tabButtons.push([btn, id]);
       }
+      tabs.addEventListener("keydown", (event) => {
+        const ids = tabButtons.map(([, id]) => id);
+        const at = ids.indexOf(this.mobileResultTab === "passage" ? "passage" : "review");
+        let next = -1;
+        if (event.key === "ArrowRight") next = (at + 1) % ids.length;
+        else if (event.key === "ArrowLeft") next = (at - 1 + ids.length) % ids.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = ids.length - 1;
+        if (next < 0) return;
+        if (event.preventDefault) event.preventDefault();
+        const [btn, id] = tabButtons[next];
+        show(id);
+        if (typeof btn.focus === "function") btn.focus();
+      });
       show(this.mobileResultTab === "passage" ? "passage" : "review");
     }
     if (left) {

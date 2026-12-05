@@ -264,7 +264,10 @@ class ChatPanel {
 
     // Copilot puts the transcript first. The view leaf already owns the title,
     // so the chat pane does not draw a second branded header above it.
-    this.transcript = root.createDiv({ cls: "qt-chat qt-agent-thread" });
+    this.transcript = root.createDiv({
+      cls: "qt-chat qt-agent-thread",
+      attr: { role: "log", "aria-label": "Study agent conversation", "aria-live": "polite", "aria-relevant": "additions text" },
+    });
     this.status = root.createDiv({ cls: "qt-hint qt-agent-status" });
     this.thinkFirstNote = root.createDiv({ cls: "qt-hint qt-think-first qt-hidden", text: "" });
     this.mentionPicker = root.createDiv({ cls: "qt-chat-mention-picker qt-hidden" });
@@ -2925,10 +2928,23 @@ class ChatPanel {
 
   draw() {
     if (!this.transcript) return;
-    const sig = JSON.stringify([this.turns, this.pending, this.error, this.busy, this.streamText, this.bookmarks, this.proposalCard, this.ai.mode]);
+    const box = this.transcript;
+    // Everything a repaint has to redraw; the stream text is separate because a
+    // delta only grows the live bubble.
+    const rest = JSON.stringify([this.turns, this.pending, this.error, this.busy, this.bookmarks, this.proposalCard, this.ai.mode]);
+    const sig = JSON.stringify([rest, this.streamText]);
     if (sig === this.sig) return;
     this.sig = sig;
-    const box = this.transcript;
+    if (rest === this.sigRest && this.streamEl && this.streamText) {
+      this.paintStream();
+      if (this.atBottom) box.scrollTop = box.scrollHeight;
+      return;
+    }
+    this.sigRest = rest;
+    const atBottom = !box.scrollHeight || box.scrollTop + (box.clientHeight || 0) >= box.scrollHeight - 8;
+    const scroll = box.scrollTop;
+    this.atBottom = atBottom;
+    this.streamEl = null;
     box.empty();
     this.turnEls = [];
     const empty = !this.turns.length && !this.pending && !this.streamText && !this.error;
@@ -3007,9 +3023,8 @@ class ChatPanel {
     if (this.streamText) {
       const { message } = turnRow("assistant");
       message.addClass("is-streaming");
-      const liveText = message.createDiv({ cls: "qt-msg-text markdown-rendered" });
-      this.view.md(this.streamText, liveText, this.opts.sourcePath || "");
-      liveText.createSpan({ cls: "qt-agent-caret", attr: { "aria-hidden": "true" } });
+      this.streamEl = message.createDiv({ cls: "qt-msg-text markdown-rendered" });
+      this.paintStream();
     } else if (this.busy) {
       const { message } = turnRow("assistant");
       message.addClass("is-typing");
@@ -3059,7 +3074,17 @@ class ChatPanel {
       this.suggestionDots = null;
       this.stopSuggestionRotation();
     }
-    box.scrollTop = box.scrollHeight;
+    // Only follow the reply when the reader was already at the bottom.
+    box.scrollTop = atBottom ? box.scrollHeight : scroll;
+  }
+
+  /** Repaint just the live reply, leaving the finished turns in place. */
+  paintStream() {
+    const el = this.streamEl;
+    if (!el) return;
+    el.empty();
+    this.view.md(this.streamText, el, this.opts.sourcePath || "");
+    el.createSpan({ cls: "qt-agent-caret", attr: { "aria-hidden": "true" } });
   }
 
 }

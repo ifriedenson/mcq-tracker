@@ -7,7 +7,7 @@
 const { ItemView, Notice } = require("obsidian");
 const { VIEW_TYPE_STUDY_WORKSPACE } = require("./constants");
 const { localDate, str } = require("./util");
-const { makeKeyboardClickable, taskIcon } = require("./view-helpers");
+const { makeKeyboardClickable, taskIcon, focusFingerprint, focusMatches } = require("./view-helpers");
 const timeBlocks = require("./time-blocks");
 const citations = require("./citations");
 const pdfAnnotationIndex = require("./pdf-annotation-index");
@@ -161,31 +161,6 @@ const EMPTY_STATES = {
     steps: ["Annotate a PDF so its sidecar exists in the vault.", "Scan the sidecars without creating or editing files.", "Open the PDF or sidecar from every row."],
   },
 };
-
-/**
- * A stable description of the control that had focus: its tag plus the name a
- * reader would hear (aria-label, name, or its visible text). A repaint uses it
- * to hand the keyboard back to the same control.
- */
-function focusFingerprint(el) {
-  if (!el || typeof el.getAttribute !== "function") return "";
-  const tag = String(el.tagName || "").toLowerCase();
-  if (!tag || tag === "body" || tag === "html") return "";
-  const name = el.getAttribute("aria-label") || el.getAttribute("name") || "";
-  const text = String(el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 80);
-  const label = name || text;
-  return label ? `${tag}|${label}` : "";
-}
-
-function focusMatches(node, print, out) {
-  const kids = (node && node.children) || [];
-  for (let i = 0; i < kids.length; i += 1) {
-    const child = kids[i];
-    if (focusFingerprint(child) === print) out.push(child);
-    focusMatches(child, print, out);
-  }
-  return out;
-}
 
 class StudyWorkspaceView extends ItemView {
   constructor(leaf, plugin) {

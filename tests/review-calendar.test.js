@@ -85,3 +85,60 @@ test("adding a folder deduplicates sets and keeps the existing one", () => {
   assert.equal(second.added, false);
   assert.equal(second.sets.length, 1);
 });
+
+const { makeDom } = require("./helpers/fake");
+const { ReviewCalendarView } = require("../src/review-calendar-view");
+
+function liveCell(root, label) {
+  for (const child of root.children || []) {
+    if (child.getAttribute && child.getAttribute("aria-label") === label) return child;
+    const hit = liveCell(child, label);
+    if (hit) return hit;
+  }
+  return null;
+}
+
+async function mountedCalendar() {
+  const app = makeApp([]);
+  const plugin = new QT(app);
+  await plugin.onload();
+  plugin.reviewCalendarSnapshot = () =>
+    C.buildReviewForecast({
+      notes: [note("Notes/A.md", { tags: ["review"], attempts: 1, next_review: "2026-12-05" })],
+      cards: [],
+      today: "2026-12-05",
+      days: 400,
+      settings: { noteMinutes: 2, cardMinutes: 2, showCards: true },
+      sets: [{ name: "Review", folders: ["Notes"], tags: ["review"], priority: "normal" }],
+    });
+  const dom = makeDom();
+  const view = new ReviewCalendarView({ app }, plugin);
+  view.contentEl = dom.root;
+  await view.onOpen();
+  return { dom, view };
+}
+
+test("review calendar: choosing a day keeps focus on that day's cell", async () => {
+  const { dom, view } = await mountedCalendar();
+  const grid = view.contentEl.children[0];
+  const cell = (() => {
+    const stack = [grid];
+    while (stack.length) {
+      const node = stack.pop();
+      for (const child of node.children || []) {
+        if (child.classes && child.classes.has("qt-review-calendar-cell")) return child;
+        stack.push(child);
+      }
+    }
+    return null;
+  })();
+  assert.ok(cell, "the month grid is drawn");
+  const label = cell.getAttribute("aria-label");
+  const focusin = dom.root.handlers.find((entry) => entry.ev === "focusin");
+  assert.ok(focusin, "the view watches for focus changes");
+  focusin.fn({ target: cell });
+  view.render();
+  const rebuilt = liveCell(view.contentEl, label);
+  assert.notEqual(rebuilt, cell, "the repaint drew a new cell");
+  assert.equal(rebuilt.focused, true, "the same day keeps the keyboard");
+});

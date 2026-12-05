@@ -138,9 +138,11 @@ test("practice chrome: the outside control crosses a choice out and Undo brings 
   await clickEl(byClass(dom, "qt-choice-mark")[1]); // B
   assert.equal(pt.isEliminated(view.toolLetters(path), "B"), true, "the control crosses the choice out");
   assert.equal(view.sel, "", "crossing out does not pick the option");
-  assert.ok(byClass(dom, "qt-choice-undo").length >= 1, "the Undo pill replaces the control");
-  await clickEl(byClass(dom, "qt-choice-undo")[0]);
-  assert.equal(pt.isEliminated(view.toolLetters(path), "B"), false, "Undo brings the choice back");
+  const mark = byClass(dom, "qt-choice-mark")[1];
+  assert.equal(mark.meta.attrs["aria-pressed"], "true", "the control stays put and reports the crossed state");
+  assert.equal(mark.meta.attrs["aria-label"], "Bring back choice B");
+  await clickEl(mark);
+  assert.equal(pt.isEliminated(view.toolLetters(path), "B"), false, "pressing it again brings the choice back");
 });
 
 test("practice chrome: the footer carries the question pill and Back", async () => {

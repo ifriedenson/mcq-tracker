@@ -471,3 +471,33 @@ test("desktop and tablet review keep the shared split with no mobile classes", a
     assert.equal(byClass(dom, "qt-review").length, 1, "the review content remains");
   }
 });
+
+test("mobile practice: the passage and question tabs are a real tablist", async () => {
+  const { dom } = await setup(true);
+  const tabs = byClass(dom, "qt-m-tabs").pop();
+  assert.ok(tabs, "the phone tab strip is drawn");
+  assert.equal(tabs.meta.attrs.role, "tablist");
+  assert.equal(tabs.meta.attrs["aria-label"], "Passage and question");
+  const btns = () => byClass(dom, "qt-m-tab");
+  assert.equal(btns().length, 2);
+  assert.equal(btns()[0].meta.attrs.role, "tab");
+  assert.equal(btns()[0].meta.attrs.id, "qt-m-tab-passage");
+  assert.equal(btns()[0].meta.attrs["aria-controls"], "qt-m-panel-passage");
+  assert.equal(btns()[0].meta.attrs["aria-selected"], "false");
+  assert.equal(btns()[1].meta.attrs["aria-selected"], "true");
+  assert.equal(btns()[0].meta.attrs.tabindex, "-1");
+  assert.equal(btns()[1].meta.attrs.tabindex, "0");
+  const panels = byClass(dom, "qt-tabpanel");
+  assert.equal(panels.length, 0, "panels use the tabpanel role");
+  const passage = dom.all.filter((el) => el.meta && el.meta.attrs && el.meta.attrs.id === "qt-m-panel-passage").pop();
+  const question = dom.all.filter((el) => el.meta && el.meta.attrs && el.meta.attrs.id === "qt-m-panel-question").pop();
+  assert.equal(passage.meta.attrs.role, "tabpanel");
+  assert.equal(passage.meta.attrs["aria-labelledby"], "qt-m-tab-passage");
+  assert.equal(question.meta.attrs.role, "tabpanel");
+  const keys = tabs.handlers.find((entry) => entry.ev === "keydown");
+  assert.ok(keys, "the tab strip handles arrow keys");
+  keys.fn({ key: "ArrowLeft", preventDefault() {} });
+  assert.equal(btns()[0].meta.attrs["aria-selected"], "true", "ArrowLeft moves to the passage");
+  assert.equal(btns()[0].focused, true, "focus follows the arrow");
+  assert.equal(btns()[1].meta.attrs.tabindex, "-1");
+});

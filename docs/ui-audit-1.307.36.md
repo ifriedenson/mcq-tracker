@@ -24,9 +24,15 @@ created input, textarea, select and button (0 gaps across 390 files).
 **Status:** every finding below now carries a state. Focus day, the task list,
 Study tools, Recent files and the Pomodoro view are fixed end to end (and each
 fix is pinned in a test); the Study workspace (typing P0 and the whole focus
-tail), the Review sidebar's Pomodoro strip and the Practice and Timed test P0
-rows are fixed and tested as well. Every other row is marked **Blocked** with
-the reason that applies. No row is left as a bare open item.
+tail), the Review sidebar's Pomodoro strip, the Practice and Timed test P0 rows,
+Practice's confidence gate, question-menu modal model, cross-out toggle and
+phone tablists, Today's and the Review calendar's repaint focus, and the Study
+agent's streaming transcript and labelled log are fixed and tested as well.
+Every other row is marked **Blocked** with the reason that applies. No row is
+left as a bare open item. Rows whose fix is code-level are pinned by tests that
+fail on the parent tree; claims that need a rendered window (contrast, target
+size, reduced motion, real keyboard traversal, grid layout) stay in the live
+queue at the end of this document.
 
 ---
 
@@ -65,6 +71,14 @@ the reason that applies. No row is left as a bare open item.
 | Practice: Submit focuses the verdict (`tabindex="-1"`) and the result banner is `role="status"` + `aria-live="polite"`, on desktop and phone | `src/practice-view.js`, `tests/practice-interaction.test.js` |
 | Timed test: chosen answers, true/false and confidence chips expose `aria-pressed` that follows every click and survives navigation | `src/exam-view.js`, `tests/exam-block.test.js` |
 | Study workspace: every repaint restores the focused control (focusin fingerprint) and the pane's `scrollTop`, covering all 183 bare `render()` sites without per-site keys | `src/study-workspace-view.js`, `tests/study-workspace-tabs.test.js` |
+| Practice: Submit's confidence gate is named through `aria-describedby` and clears when a chip is chosen; the confidence host is a group and its chips carry `aria-pressed` | `src/practice-view.js`, `tests/practice-interaction.test.js` |
+| Practice: the cross-out control is one in-place toggle (pressed state, label flips, no repaint) instead of a mark plus an Undo pill | `src/practice-view.js`, `tests/practice-interaction.test.js`, `tests/practice-chrome.test.js` |
+| Practice: the question menu is a modal dialog — `aria-modal`, named by its title, focus on the current question, Tab contained, Escape returns focus to the pill | `src/practice-view.js`, `tests/practice-interaction.test.js` |
+| Practice: both phone strips are real tablists with ids, `aria-controls`, `aria-selected`, roving tabindex, named panels and Arrow/Home/End | `src/practice-view.js`, `tests/mobile-practice.test.js` |
+| Today: repaints via `render(focusKey)`/`paint()` with a focusin fingerprint, so every re-render keeps focus and `scrollTop`; `claimFocus` is available for explicit keys | `src/today-view.js`, `tests/today.test.js` |
+| Review calendar: choosing a day keeps focus on the same cell and keeps the scroll offset; the fingerprint helpers now live in `view-helpers` and are shared by Study workspace, Today and Review calendar | `src/review-calendar-view.js`, `src/view-helpers.js`, `src/study-workspace-view.js`, `tests/review-calendar.test.js` |
+| Study agent: a stream delta rewrites only the live bubble, finished turns keep their nodes, and the transcript follows the reply only when the reader was already at the bottom | `src/chat-panel.js`, `tests/chat-panel-copilot.test.js` |
+| Study agent: the transcript is a labelled `role="log"` live region | `src/chat-panel.js`, `tests/chat-panel-copilot.test.js` |
 
 The backlog below carries a state on every row.
 
@@ -113,14 +127,14 @@ change: each finding now carries its state, so no row is a bare open item.
 
 ## Today — `src/today-view.js`, `src/hub-view.js`
 
-- **P1** `today-view.js:51` (+ `:281-285`, `:312-315`, `:323-326`, `:596`) — every state change re-renders through `el.empty()`, dropping focus — **Blocked** `interaction-model`: the ~600-line render needs the Focus day `render(focusKey)`/`claimFocus` treatment on the mastery select, day chips, attendance, resources and async grading, and a live pass to confirm each.
+- **P1** `today-view.js:51` (+ `:281-285`, `:312-315`, `:323-326`, `:596`) — every state change re-renders through `el.empty()`, dropping focus — **Fixed**: the pane now records the focused control on `focusin` (tag plus `aria-label`/`name`/text) and repaints through `render(focusKey)`/`paint()`, which hands focus back to the rebuilt control and restores the scroll offset. That covers the mastery select, day chips, attendance buttons, resources and async grading without naming each site; a caller that knows its control can also pass an explicit `focusKey` through `claimFocus()`. Pinned by `tests/today.test.js` (“today: a repaint hands focus and the scroll offset back”).
 - **P1** `hub-view.js:178` — `showHubTab()` renders an already-mounted child, discarding typed text — **Blocked** `interaction-model`: hubs must mount once and toggle visibility, which changes how all three hubs create their tabs.
 - **P2** `today-view.js:308-310` — visible label is a `span`, select repeats it — **Blocked** `pane-pass`.
 - **P2** `today-view.js:658` — "Discard" ends a running focus session with no confirm/undo — **Blocked** `product-decision`: an undo has to restore the session's start time and logged minutes, and the owner has to say whether an ended session can count again.
 - **P2** `styles.css:4968`, `:4974` — `.qt-today-title` / `.qt-today-meta` have no `overflow-wrap` *(needs measurement)* — **Blocked** `live-render`.
 - **P2** `today-view.js:76-77` — date precedes the `h2` in DOM order — **Blocked** `pane-pass`.
 - **P2** `today-view.js:78` — 60 s count rewrite has no live region — **Blocked** `pane-pass`: the announcement has to be per minute, not per second.
-- **P2** `today-view.js:180`, `:181`, `:226` — three tick branches call `render()` — **Blocked** `interaction-model`.
+- **P2** `today-view.js:180`, `:181`, `:226` — three tick branches call `render()` — **Blocked** `interaction-model`: focus and scroll now survive those repaints, but the 60 s branches still redraw the whole pane; patching the date, live count and next-class text in place is the remaining work.
 - **P2** `today-view.js:589-596` — async "Grade pending" outcome only via `Notice` — **Blocked** `pane-pass`.
 - **P2** `today-view.js:667` — focus-session course field: placeholder-only label, no `autocomplete="off"` — **Blocked** `pane-pass`.
 - **P2** `hub-view.js:80-107` — tablist lacks roving tabindex, `id`/`aria-controls`, `aria-labelledby` panels and Home/End — **Blocked** `pane-pass`: the Study tools tablist conversion ports here once the hub stops re-rendering (the P1 above).
@@ -129,14 +143,14 @@ change: each finding now carries its state, so no row is a bare open item.
 
 - **P0** `:1633`, `:1625-1628`, `:1665-1672` — `aria-pressed` set once and never updated; the true/false branch never sets it — **Fixed**: the click path now repaints class *and* `aria-pressed` for every choice from `this.sel`/`picked`, so a second answer releases the first in single and multi modes. Pinned by `tests/practice-interaction.test.js` (“practice: the pressed state follows the answer instead of the first choice”), which fails on the old build-time-only attribute.
 - **P0** `:581-641` — Submit replaces the view; focus drops and the verdict is not announced — **Fixed**: `submit()` sets `verdictFocus` before the repaint; the result banner is `role="status"` with `aria-live="polite"`, and its title is `tabindex="-1"` and receives focus, on both the desktop split and the phone result bar. Pinned by “practice: Submit hands focus to the verdict and marks it as a status”, which fails on the old build (no tabindex, no role, focus stays on the gone button).
-- **P1** `:1573`, `:1730-1746` — Submit gated on confidence, gate unnamed, buttons unpressed — **Blocked** `interaction-model`.
+- **P1** `:1573`, `:1730-1746` — Submit gated on confidence, gate unnamed, buttons unpressed — **Fixed**: the gate is a `span` with an id and Submit carries `aria-describedby`, so the reason Submit is disabled is announced with the button; while the gate is closed it reads “Choose how sure you are to enable Submit.” and clears once a chip is chosen. The confidence host is a labelled `group` and each chip reports `aria-pressed` on build and on every click. Pinned by `tests/practice-interaction.test.js` (“practice: the confidence gate is named and the chips report their press”), which fails on the old unnamed gate and attribute-less chips.
 - **P1** `:818-828`, `:790` — filter chips class-only; labels have no `for` — **Blocked** `pane-pass`.
-- **P1** `:1874-1912` — question menu is `role="dialog"` without `aria-modal`, focus move or trap — **Blocked** `interaction-model`: the pane has no modal focus model, and the Focus day `claimFocus` does not cover a trap.
+- **P1** `:1874-1912` — question menu is `role="dialog"` without `aria-modal`, focus move or trap — **Fixed**: the panel is `aria-modal="true"` and named by its own title, focus moves to the cell for the question the reader is on, Tab/Shift+Tab cycle inside the panel (close button, cells, “Go to Review Page”), and Escape closes it and returns focus to the pill. Pinned by “practice: the question menu is a modal dialog that takes and returns focus” and “practice: Tab stays inside the open question menu”.
 - **P1** `:1985-2000` — "This Module Is Over" auto-advances in 2.2 s, unannounced — **Blocked** `pane-pass`: a status line; the pacing itself is product-decision.
 - **P1** `:1223-1237` + `styles.css:15415` — pause/resume icon 22×22 and its click re-renders — **Blocked** `live-render` for the target size; the re-render belongs to the interaction-model row above.
-- **P1** `:1640-1662` — crossing out a choice re-renders and `aria-pressed` never becomes true — **Blocked** `interaction-model`.
+- **P1** `:1640-1662` — crossing out a choice re-renders and `aria-pressed` never becomes true — **Fixed**: the cross-out control is one in-place toggle — `aria-pressed`, a label that flips between “Cross out choice L” and “Bring back choice L”, and `is-eliminated` on the row and choice — so pressing it changes nothing but that row and no longer redraws the question (the old Undo pill is gone). Pinned by “practice: crossing a choice out toggles the same control without a rebuild”, which fails on the old re-render and its `aria-pressed`-less marks.
 - **P2** `styles.css:15605-15612` — eliminated choice fades below AA — **Blocked** `live-render`.
-- **P2** `:1318-1360`, `:3282-3300` — `role="tablist"` without roving tabindex, arrows, `aria-controls` or `tabpanel` — **Blocked** `interaction-model`.
+- **P2** `:1318-1360`, `:3282-3300` — `role="tablist"` without roving tabindex, arrows, `aria-controls` or `tabpanel` — **Fixed** on both phone strips (question and result): the tabs carry ids, `aria-controls` and `aria-selected` with one tab in the tab order, the panels are `role="tabpanel"` named by their tab, and Arrow/Home/End move and select. Pinned by `tests/mobile-practice.test.js` (“mobile practice: the passage and question tabs are a real tablist”).
 - **P2** `:812`, `:2556-2557`, `:2634`, `:3147` — `"..."` instead of `…`; inputs lack `name`/`autocomplete` — **Blocked** `pane-pass`.
 - **P2** `:1218`, `:1933` + `styles.css:15410` — countdown lacks `role="timer"`, a label and tabular figures — **Blocked** `pane-pass`.
 
@@ -226,11 +240,11 @@ Every finding in this section is **Fixed** this pass, pinned in
 
 ## Review calendar — `src/review-calendar-view.js`
 
-- **P1** `:200-212`, `:175-187`, `:165` — month/workload/mobile cells are divs with `role="button"`; 28–31 tab stops, no arrows — **Blocked** `interaction-model`.
+- **P1** `:200-212`, `:175-187`, `:165` — month/workload/mobile cells are divs with `role="button"`; 28–31 tab stops, no arrows — **Blocked** `interaction-model`: focus now survives a day change, but collapsing 28–31 tab stops into one roving grid and turning the cells into real buttons changes the grid markup the CSS positions, so it needs a rendered check at phone and desktop widths before the tab-stop claim can be made.
 - **P1** `:197-208` — `aria-label` is the date only, so the due count is never announced; a mobile zero day reads "middle dot" — **Blocked** `pane-pass`.
 - **P1** `styles.css:9257` — `.is-other-month { opacity: .45 }` *(needs measurement)* — **Blocked** `live-render`.
 - **P1** `:199-204`, `:160-163` — today/selected conveyed by border/background only — **Blocked** `pane-pass`.
-- **P1** `:210-212`, `:181-185` — day select re-renders; focus lost — **Blocked** `interaction-model`.
+- **P1** `:210-212`, `:181-185` — day select re-renders; focus lost — **Fixed**: the view paints through `render(focusKey)`/`paint()` with the same focusin fingerprint Today uses, so choosing an agenda, workload or month cell and pressing Prev/Next/Today redraws the grid and puts the keyboard back on the same cell, keeping the scroll offset. Pinned by `tests/review-calendar.test.js` (“review calendar: choosing a day keeps focus on that day's cell”).
 - **P1** `:138` — "Prev" overridden by `aria-label="Previous day"` (2.5.3) — **Blocked** `pane-pass`.
 - **P2** `:6-9` — hardcoded English weekday/month arrays — **Blocked** `pane-pass`: the `Intl` helpers Focus day now uses (`focusMonthLabel`/`focusWeekdayLabels`) are the template.
 - **P2** `:218` — selected-day heading falls back to the ISO key — **Blocked** `pane-pass`.
@@ -238,8 +252,8 @@ Every finding in this section is **Fixed** this pass, pinned in
 
 ## Study agent — `src/agent-view.js`, `src/chat-panel.js`
 
-- **P1** `chat-panel.js:2929-2937`, `:3060` — every streamed delta rebuilds all messages and forces scroll to bottom — **Blocked** `interaction-model`: the transcript needs append-only rendering and a "stick to bottom only while at the bottom" rule, which changes the streaming path itself.
-- **P1** `chat-panel.js:267` — transcript is a bare div: no `role="log"`, no label, no live region — **Blocked** `pane-pass` (it lands with the append-only rewrite above).
+- **P1** `chat-panel.js:2929-2937`, `:3060` — every streamed delta rebuilds all messages and forces scroll to bottom — **Fixed**: a draw compares the finished state (turns, pending, error, busy, bookmarks, proposal card, mode) apart from the stream text, so a delta repaints only the live bubble (`paintStream()`) and leaves every finished turn in place; a full draw records whether the reader was at the bottom and only follows the reply when they were, otherwise it restores `scrollTop`. Pinned by `tests/chat-panel-copilot.test.js` (“study agent: a stream delta rewrites only the live reply” and “study agent: a delta does not drag the transcript back to the bottom”).
+- **P1** `chat-panel.js:267` — transcript is a bare div: no `role="log"`, no label, no live region — **Fixed**: the transcript is `role="log"` with the label “Study agent conversation”, `aria-live="polite"` and `aria-relevant="additions text"`, so a new turn or reply is announced once instead of the whole thread being re-read. Pinned by “study agent: the transcript is a labelled live log”.
 - **P1** `agent-view.js:1282-1305`, `:1308-1320` — vault search status/results not live — **Blocked** `pane-pass`.
 - **P2** `chat-panel.js:1424-1429` — "Show archived" state is class-only — **Blocked** `pane-pass`.
 - **P2** `agent-view.js:627-648` — conversation tabs marked `is-active` only — **Blocked** `pane-pass`.

@@ -12,6 +12,7 @@ const { adaptiveDailyCount, normalizeQuickAdaptive } = require("./adaptive-sessi
 const { elapsedFocusMs, focusRemainingMs, formatFocusClock } = require("./focus");
 const { buildDailyTasks, formatEstimate, workload } = require("./assignments");
 const { renderMastery } = require("./analytics-embed");
+const { focusFingerprint, focusMatches } = require("./view-helpers");
 const { MASTERY_WINDOWS, bandQuestions, buildMastery, buildMasteryTrend, masteryScopes, masteryTrendText, masteryWindowDays, scopeQuestions } = require("./progress");
 const { formatStudyMinutes, goalPercent, goalSummary, nextLecture, normalizeStudyToolsSettings } = require("./study-tools");
 
@@ -24,6 +25,31 @@ class TodayView extends ItemView {
   constructor(leaf, plugin) {
     super(leaf);
     this.plugin = plugin;
+    /* The control a repaint should hand the keyboard back to. */
+    this.focusKey = "";
+    this.focusPrint = "";
+    this.focusWired = false;
+  }
+
+  claimFocus(key, el) {
+    if (!this.focusKey || this.focusKey !== key) return;
+    this.focusKey = "";
+    if (el && typeof el.focus === "function") el.focus();
+  }
+
+  wireFocusTracking() {
+    if (this.focusWired || !this.contentEl || typeof this.contentEl.addEventListener !== "function") return;
+    this.focusWired = true;
+    this.contentEl.addEventListener("focusin", (event) => {
+      const print = focusFingerprint(event && event.target);
+      if (print) this.focusPrint = print;
+    });
+  }
+
+  restoreFocus(print) {
+    if (!print) return;
+    const hit = focusMatches(this.contentEl, print, [])[0];
+    if (hit && typeof hit.focus === "function") hit.focus();
   }
 
   getViewType() {
@@ -45,7 +71,21 @@ class TodayView extends ItemView {
     this.registerInterval(activeWindow.setInterval(() => this.tickFocus(), 1000));
   }
 
-  render() {
+  render(focusKey) {
+    this.focusKey = focusKey || "";
+    this.wireFocusTracking();
+    const el = this.contentEl;
+    const scroll = el.children && el.children[0] ? Number(el.children[0].scrollTop) || 0 : 0;
+    const print = this.focusPrint;
+    this.focusPrint = "";
+    this.paint();
+    const wrapEl = el.children && el.children[0];
+    if (scroll && wrapEl) wrapEl.scrollTop = scroll;
+    if (!this.focusKey) this.restoreFocus(print);
+    this.focusKey = "";
+  }
+
+  paint() {
     const p = this.plugin;
     const el = this.contentEl;
     el.empty();

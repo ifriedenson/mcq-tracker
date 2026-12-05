@@ -4,7 +4,7 @@ const { ItemView, Notice, Platform } = require("obsidian");
 const { VIEW_TYPE_REVIEW_CALENDAR } = require("./constants");
 const { addDays, calendarCells, workloadLabel } = require("./review-calendar");
 const { localDate, str } = require("./util");
-const { makeKeyboardClickable } = require("./view-helpers");
+const { makeKeyboardClickable, focusFingerprint, focusMatches } = require("./view-helpers");
 
 const WEEK_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -29,6 +29,31 @@ class ReviewCalendarView extends ItemView {
     this.plugin = plugin;
     this.cursor = new Date();
     this.selected = "";
+    /* The control a repaint should hand the keyboard back to. */
+    this.focusKey = "";
+    this.focusPrint = "";
+    this.focusWired = false;
+  }
+
+  claimFocus(key, el) {
+    if (!this.focusKey || this.focusKey !== key) return;
+    this.focusKey = "";
+    if (el && typeof el.focus === "function") el.focus();
+  }
+
+  wireFocusTracking() {
+    if (this.focusWired || !this.contentEl || typeof this.contentEl.addEventListener !== "function") return;
+    this.focusWired = true;
+    this.contentEl.addEventListener("focusin", (event) => {
+      const print = focusFingerprint(event && event.target);
+      if (print) this.focusPrint = print;
+    });
+  }
+
+  restoreFocus(print) {
+    if (!print) return;
+    const hit = focusMatches(this.contentEl, print, [])[0];
+    if (hit && typeof hit.focus === "function") hit.focus();
   }
 
   getViewType() {
@@ -70,7 +95,21 @@ class ReviewCalendarView extends ItemView {
     this.selectDay(addDays(this.selected, delta));
   }
 
-  render() {
+  render(focusKey) {
+    this.focusKey = focusKey || "";
+    this.wireFocusTracking();
+    const el = this.contentEl;
+    const scroll = el.children && el.children[0] ? Number(el.children[0].scrollTop) || 0 : 0;
+    const print = this.focusPrint;
+    this.focusPrint = "";
+    this.paint();
+    const wrapEl = el.children && el.children[0];
+    if (scroll && wrapEl) wrapEl.scrollTop = scroll;
+    if (!this.focusKey) this.restoreFocus(print);
+    this.focusKey = "";
+  }
+
+  paint() {
     const el = this.contentEl;
     el.empty();
     const root = el.createDiv({ cls: "qt-wrap qt-review-calendar qt-screen" });
