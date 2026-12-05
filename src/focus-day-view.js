@@ -328,10 +328,23 @@ class FocusDayView extends ItemView {
       taskLabel.createDiv({ cls: "qt-focus-task-text", text: task.text });
       const chip = dueChipLabel(task.due, "", task.time);
       if (chip) row.createDiv({ cls: "qt-focus-due", text: chip });
-      row.createEl("button", { text: "Delete", attr: { "aria-label": `Delete ${task.text}` } }).addEventListener("click", () => {
-        this.tasks = deleteFocusTask(this.tasks, task.id);
-        this.render();
-      });
+      // A stray click must not cost the task: the row goes at once and the
+      // shared notice's Undo puts it back, like every other delete in the
+      // plugin. This list is a session scratchpad, so the snapshot is the
+      // view's own list rather than settings.
+      row.createEl("button", { text: "Delete", attr: { "aria-label": `Delete ${task.text}` } }).addEventListener("click", () =>
+        this.plugin.deleteWithUndo({
+          label: task.text,
+          capture: () => this.tasks,
+          restore: (snapshot) => {
+            this.tasks = normalizeFocusTasks(snapshot);
+          },
+          remove: () => {
+            this.tasks = deleteFocusTask(this.tasks, task.id);
+          },
+          onChange: () => this.render(),
+        }),
+      );
     }
   }
 }

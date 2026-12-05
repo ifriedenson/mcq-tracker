@@ -32,6 +32,7 @@ created input, textarea, select and button (0 gaps across 390 files).
 | Focus day `Prev`/`Next` accessible names now contain the visible word (2.5.3) | `src/focus-day-view.js` |
 | Focus day Adjust inputs are inside their labels (clicking `Focus (min)` now focuses the field) | `src/focus-day-view.js`, `styles.css` |
 | Focus day task rows: checkbox and text share one hit target; long task text wraps | `src/focus-day-view.js`, `styles.css` |
+| Focus day task **Delete** goes through the shared `deleteWithUndo`: the row goes at once and the eight-second notice's Undo restores the scratch list, snapshotting the view's own tasks instead of settings | `src/focus-day-view.js`, `tests/focus-day.test.js` |
 | Focus day completed rows no longer drop below AA via 60% opacity | `styles.css` |
 | Focus day placeholder `"Add a task..."` → `"Add a task…"`; inputs gained `name` + `autocomplete="off"` | `src/focus-day-view.js` |
 | `--qt-text-faint` now follows the readable muted mix inside `.qt-root` (cross-cutting; clears the faint-ink contrast class on Cards, Review calendar/sidebar and others) | `styles.css` |
@@ -50,13 +51,13 @@ Backlog below is not fixed.
 ## Focus day — `src/focus-day-view.js`
 
 Fixed: P0 timer rebuild, grid semantics, 2.5.3 names, label association,
-checkbox hit target, completed-row contrast, ellipsis, form attributes. The live
-Obsidian pass added the narrow-pane card margin (33x32 day cells), the
-per-theme `--qt-accent-ink` fill for today, the wrapping due chip and the fixed
-month-grid rows; measurements are in the live-pass section.
+checkbox hit target, completed-row contrast, ellipsis, form attributes, and the
+task **Delete** undo. The live Obsidian pass added the narrow-pane card margin
+(33x32 day cells), the per-theme `--qt-accent-ink` fill for today, the wrapping
+due chip and the fixed month-grid rows; measurements are in the live-pass
+section.
 
 Still open:
-- **P1** `:274-276` — Delete is immediate, no undo (every other destructive control in the plugin uses `deleteWithUndo`).
 - **P2** `src/focus-day.js:30`, `:69` — month and weekday names are hardcoded English; use `Intl.DateTimeFormat`.
 - **P2** `:68`, `:134`, `:229` — three `h2`s, no `h1`.
 - **P2** `:230` — straight quotes in the hint copy.

@@ -7,7 +7,7 @@
  */
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { load } = require("./helpers/load");
+const { load, obsidian } = require("./helpers/load");
 const { makeApp, makeDom } = require("./helpers/fake");
 
 const { T, Plugin: QT } = load();
@@ -24,6 +24,18 @@ function viewOf(plugin) {
   const view = new T.FocusDayView({ app: plugin.app }, plugin);
   view.contentEl = dom.root;
   return { dom, view };
+}
+
+/** Text in the pane as it stands now; `dom.texts()` also keeps redrawn copies. */
+function liveTexts(root) {
+  const out = [];
+  const walk = (own) => {
+    if (!own) return;
+    if (own.meta && typeof own.meta.text === "string") out.push(own.meta.text);
+    for (const child of own.children || []) walk(child);
+  };
+  walk(root.__own || root);
+  return out;
 }
 
 test("focus day: November 2026 starts on a Monday-first grid with six blanks", () => {
@@ -204,6 +216,34 @@ test("focus day: adding a quick task with Enter keeps the cursor in the box", as
   keydown.fn({ key: "Enter", preventDefault() {} });
   assert.ok(view.tasks.some((task) => task.text === "Review flashcards"), "Enter adds the task");
   assert.equal(boxes().pop().focused, true, "the fresh box is focused for the next task");
+});
+
+test("focus day: deleting a quick task offers the shared Undo", async () => {
+  const { plugin } = await setup();
+  const { dom, view } = viewOf(plugin);
+  await view.onOpen();
+  view.tasks = T.focusDay.addFocusTask([], "Read chapter 2", "a");
+  view.tasks = T.focusDay.addFocusTask(view.tasks, "Drill verbs", "b");
+  view.render();
+  const remove = dom.all.find((o) => {
+    const attrs = o.meta.attrs || o.meta.attr;
+    return attrs && attrs["aria-label"] === "Delete Read chapter 2";
+  });
+  assert.ok(remove, "the row has a delete control");
+  await remove.handlers.find((h) => h.ev === "click").fn({});
+  assert.deepEqual(view.tasks.map((task) => task.id), ["b"], "the row is gone");
+  assert.ok(!liveTexts(dom.root).includes("Read chapter 2"), "the pane repainted without it");
+
+  const label = "Deleted \u201cRead chapter 2\u201d.";
+  assert.ok(obsidian.notices.includes(label), obsidian.notices.join(" | "));
+  const notice = obsidian.noticeObjects.filter((entry) => entry.message === label).pop();
+  const undo = notice.noticeEl.children.find((el) => el.cls === "qt-notice-undo");
+  assert.ok(undo, "the notice carries an Undo control");
+  assert.equal(undo.text, "Undo");
+  await undo.handlers.find((h) => h.ev === "click").fn({});
+  assert.deepEqual(view.tasks.map((task) => task.text), ["Read chapter 2", "Drill verbs"], "Undo puts the task back where it was");
+  assert.ok(liveTexts(dom.root).includes("Read chapter 2"), "the pane repainted with it");
+  assert.equal(undo.disabled, true, "the same control cannot restore twice");
 });
 
 test("focus day: a pomodoro tick patches the clock without rebuilding the pane", async () => {
