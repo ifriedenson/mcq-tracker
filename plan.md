@@ -13,9 +13,9 @@ surfaces, so unfinished ideas are not disguised as checked work.
 §3.9.6 is the gate table, §3.10 is the licence allow-list, and
 [docs/plan-decisions.md](docs/plan-decisions.md) is the owner decision sheet.
 
-**Verified at this commit:** `node --test` → 3,258 tests pass, 0 fail;
+**Verified at this commit:** `node --test` → 3,263 tests pass, 0 fail;
 `npm run check` clean (no dynamic code across 390 source files, vendor guard,
-bundle up to date); `main.js` generated from 391 modules at 4,394,233 bytes.
+bundle up to date); `main.js` generated from 391 modules at 4,396,201 bytes.
 Re-run both before quoting these numbers.
 
 **How to read this file.**

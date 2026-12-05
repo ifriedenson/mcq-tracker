@@ -322,3 +322,44 @@ test("study workspace: a filter keeps focus and the typed text across its repain
   assert.equal(latest.focused, true);
   assert.equal(view.vocabFilter, "cells");
 });
+
+function liveField(root, label) {
+  for (const child of root.children || []) {
+    if (typeof child.getAttribute === "function" && child.getAttribute("aria-label") === label) return child;
+    const hit = liveField(child, label);
+    if (hit) return hit;
+  }
+  return null;
+}
+
+test("study workspace: any repaint hands focus back to the same control", async () => {
+  const { dom, plugin, view, click } = await mount("vocabulary");
+  const focusin = dom.root.handlers.find((entry) => entry.ev === "focusin");
+  assert.ok(focusin, "the pane watches for focus changes");
+  const term = liveField(view.contentEl, "Term");
+  assert.ok(term, "the add form is drawn");
+  focusin.fn({ target: term });
+  dom.field("Term").value = "osmosis";
+  dom.field("Definition").value = "Movement of water across a membrane";
+  await click("Add word");
+  assert.equal(plugin.settings.vocabulary.words.length, 1, "the word was saved");
+  const rebuilt = liveField(view.contentEl, "Term");
+  assert.notEqual(rebuilt, term, "the repaint drew a new field");
+  assert.equal(rebuilt.focused, true, "the rebuilt form keeps the keyboard");
+});
+
+test("study workspace: a repaint keeps the pane's scroll offset", async () => {
+  const { dom, plugin, view, click } = await mount("vocabulary");
+  plugin.settings.vocabulary = {
+    ...plugin.settings.vocabulary,
+    words: Array.from({ length: 12 }, (_value, index) =>
+      T.studyWorkspace.createVocabWord({ term: `word ${index}`, definition: `definition ${index}` }, index + 1)
+    ),
+  };
+  view.render();
+  const wrap = view.contentEl.children[0];
+  assert.ok(wrap, "the pane has its scroll container");
+  wrap.scrollTop = 240;
+  await click("Add word");
+  assert.equal(view.contentEl.children[0].scrollTop, 240, "the reader stays where they were");
+});

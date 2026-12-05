@@ -149,7 +149,7 @@ function makeDom() {
       const meta = Object.assign({ tag }, opts || {});
       if (meta.attr && typeof meta.attr === "object") meta.attrs = Object.assign({}, meta.attr, meta.attrs);
       const element = make(meta, own);
-      own.children.push(element.__own);
+      own.children.push(element);
       return element;
     };
     return new Proxy(function () {}, {
@@ -186,6 +186,8 @@ function makeDom() {
             return on;
           };
         }
+        if (k === "tagName") return String(own.meta.tag || "").toUpperCase();
+        if (k === "textContent") return String(own.meta.text === undefined ? "" : own.meta.text);
         if (k === "isConnected") return true;
         if (k === "scrollTop") return Number(own.scrollTop) || 0;
         if (k === "scrollHeight") return Number(own.scrollHeight) || 0;
@@ -249,7 +251,7 @@ function makeDom() {
         }
         if (k === "appendChild") return (element) => {
           if (element && element.__own) {
-            own.children.push(element.__own);
+            own.children.push(element);
             element.__own.parent = own;
           }
           return element;

@@ -153,3 +153,58 @@ test("exam block: the code block is registered and the default mode is study", a
   assert.ok(plugin.codeBlocks.exam);
   assert.equal(plugin.settings.examBlockMode, "study");
 });
+
+async function mountedTest(items) {
+  const app = makeApp([]);
+  const plugin = new QT(app);
+  await plugin.onload();
+  const dom = makeDom();
+  const view = new T.TestView({ app }, plugin);
+  view.contentEl = dom.root;
+  view.phase = "test";
+  view.sections = [{ name: "Section A", start: 0, end: items.length, count: items.length }];
+  view.sectionIdx = 0;
+  view.idx = 0;
+  view.items = items;
+  view.render();
+  return { app, plugin, dom, view };
+}
+
+function mcqItem() {
+  return {
+    file: { path: "Questions/q.md", basename: "q" },
+    fm: {},
+    mode: "mcq",
+    sections: {
+      question: "Which one?",
+      stimulus: "",
+      choices: [
+        { letter: "A", text: "one" },
+        { letter: "B", text: "two" },
+      ],
+    },
+    sel: "",
+    conf: 0,
+    flagged: false,
+    seconds: 0,
+  };
+}
+
+test("timed test: the chosen answer and confidence expose a live pressed state", async () => {
+  const item = mcqItem();
+  const { dom } = await mountedTest([item]);
+  const choices = () => dom.all.filter((el) => el.meta && el.classes.has("qt-choice") && el.meta.tag === "button");
+  assert.equal(choices()[0].meta.attrs["aria-pressed"], "false");
+  for (const handler of choices()[0].handlers.filter((entry) => entry.ev === "click")) await handler.fn({});
+  assert.equal(choices()[0].meta.attrs["aria-pressed"], "true", "the answer is pressed");
+  assert.equal(choices()[1].meta.attrs["aria-pressed"], "false");
+  for (const handler of choices()[1].handlers.filter((entry) => entry.ev === "click")) await handler.fn({});
+  assert.equal(choices()[0].meta.attrs["aria-pressed"], "false", "the first answer released");
+  assert.equal(choices()[1].meta.attrs["aria-pressed"], "true");
+
+  const chips = () => dom.all.filter((el) => el.meta && el.classes.has("qt-chip") && el.meta.tag === "button");
+  assert.ok(chips().length, "the confidence chips are drawn");
+  for (const handler of chips()[1].handlers.filter((entry) => entry.ev === "click")) await handler.fn({});
+  assert.equal(chips()[1].meta.attrs["aria-pressed"], "true", "the confidence chip is pressed");
+  assert.equal(chips()[0].meta.attrs["aria-pressed"], "false");
+});

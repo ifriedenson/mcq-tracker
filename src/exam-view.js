@@ -656,21 +656,30 @@ class TestView extends ItemView {
       const multi = it.mode === "multi";
       const picked = new Set(parseChoiceSet(it.sel));
       const btns = [];
+      const paintChoices = () => {
+        for (const { btn, letter } of btns) {
+          const on = multi ? picked.has(letter) : it.sel === letter;
+          btn.toggleClass("is-selected", on);
+          btn.setAttr("aria-pressed", String(on));
+        }
+      };
       for (const L of choiceOrder(it)) {
         const b = ans.createEl("button", { cls: "qt-choice" });
         b.createSpan({ cls: "qt-letter", text: L });
         if (byLetter[L]) renderMarkdownInto(this.app, byLetter[L], b.createDiv({ cls: "qt-choice-text" }), path, this);
+        b.setAttr("aria-pressed", String(multi ? picked.has(L) : it.sel === L));
         if (multi ? picked.has(L) : it.sel === L) b.addClass("is-selected");
         b.addEventListener("click", () => {
           if (multi) {
             if (picked.has(L)) picked.delete(L);
             else picked.add(L);
             it.sel = formatChoiceSet([...picked]);
-            btns.forEach(({ btn, letter }) => btn.toggleClass("is-selected", picked.has(letter)));
           } else {
             it.sel = it.sel === L ? "" : L; // tap again to clear
-            btns.forEach(({ btn, letter }) => btn.toggleClass("is-selected", letter === it.sel));
           }
+          // The pressed state follows the paint. Setting it once at build time
+          // left every later choice reporting the first one as pressed.
+          paintChoices();
           this.paintNav();
           this.persist();
         });
@@ -679,17 +688,25 @@ class TestView extends ItemView {
       if (multi) ans.createDiv({ cls: "qt-hint", text: "Select all that apply." });
     } else if (it.mode === "tf") {
       const btns = [];
+      const paintTf = () => {
+        for (const { btn, value } of btns) {
+          const on = it.sel === value;
+          btn.toggleClass("is-selected", on);
+          btn.setAttr("aria-pressed", String(on));
+        }
+      };
       for (const option of trueFalseLabels(it.sections.choices)) {
         const b = ans.createEl("button", { cls: "qt-choice qt-choice-tf" });
         b.createSpan({ cls: "qt-choice-text", text: option.label });
+        b.setAttr("aria-pressed", String(it.sel === option.value));
         if (it.sel === option.value) b.addClass("is-selected");
         b.addEventListener("click", () => {
           it.sel = option.value;
-          btns.forEach((x) => x.toggleClass("is-selected", x === b));
+          paintTf();
           this.paintNav();
           this.persist();
         });
-        btns.push(b);
+        btns.push({ btn: b, value: option.value });
       }
     } else if (it.mode === "match") {
       const pairs = it.pairs || [];
@@ -738,13 +755,21 @@ class TestView extends ItemView {
     const confChips = confRow.createDiv({ cls: "qt-chips" });
     const confBtns = [];
     const confLabels = (p.settings.confidenceLabels || ["Guessing", "Probably Right", "Confident"]).slice(0, 3);
+    const paintConf = () => {
+      for (const { btn, value } of confBtns) {
+        const on = Number(it.conf) === value;
+        btn.toggleClass("is-selected", on);
+        btn.setAttr("aria-pressed", String(on));
+      }
+    };
     confLabels.forEach((label, index) => {
       const value = index + 1;
       const btn = confChips.createEl("button", { text: label, cls: "qt-chip" });
+      btn.setAttr("aria-pressed", String(Number(it.conf) === value));
       if (Number(it.conf) === value) btn.addClass("is-selected");
       btn.addEventListener("click", () => {
         it.conf = Number(it.conf) === value ? 0 : value;
-        confBtns.forEach(({ btn: b, value: v }) => b.toggleClass("is-selected", Number(it.conf) === v));
+        paintConf();
         this.persist();
       });
       confBtns.push({ btn, value });

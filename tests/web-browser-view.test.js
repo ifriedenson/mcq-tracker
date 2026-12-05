@@ -8,7 +8,9 @@ const { WebBrowserView } = require("../src/web-browser-view");
 
 function latestRender(dom) {
   const children = dom.root.__own.children;
-  return children[children.length - 1] || null;
+  const last = children[children.length - 1] || null;
+  // Children are element handles; the recorded nodes are their own records.
+  return last && last.__own ? last.__own : last;
 }
 
 /* The fake DOM records every render, so lookups are scoped to the newest one. */

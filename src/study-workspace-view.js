@@ -162,6 +162,31 @@ const EMPTY_STATES = {
   },
 };
 
+/**
+ * A stable description of the control that had focus: its tag plus the name a
+ * reader would hear (aria-label, name, or its visible text). A repaint uses it
+ * to hand the keyboard back to the same control.
+ */
+function focusFingerprint(el) {
+  if (!el || typeof el.getAttribute !== "function") return "";
+  const tag = String(el.tagName || "").toLowerCase();
+  if (!tag || tag === "body" || tag === "html") return "";
+  const name = el.getAttribute("aria-label") || el.getAttribute("name") || "";
+  const text = String(el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 80);
+  const label = name || text;
+  return label ? `${tag}|${label}` : "";
+}
+
+function focusMatches(node, print, out) {
+  const kids = (node && node.children) || [];
+  for (let i = 0; i < kids.length; i += 1) {
+    const child = kids[i];
+    if (focusFingerprint(child) === print) out.push(child);
+    focusMatches(child, print, out);
+  }
+  return out;
+}
+
 class StudyWorkspaceView extends ItemView {
   constructor(leaf, plugin) {
     super(leaf);
@@ -171,6 +196,10 @@ class StudyWorkspaceView extends ItemView {
     /* The filter input a keystroke rebuilt gets focus back, so the next
        character lands in the same field (Focus day / Study tools pattern). */
     this.focusKey = "";
+    /* Fingerprint of the control that last had focus, captured on focusin so
+       any repaint can find its replacement. */
+    this.focusPrint = "";
+    this.focusWired = false;
     this.feynmanId = "";
     this.planId = "";
     this.feynmanScoreSelects = {};
@@ -277,14 +306,48 @@ class StudyWorkspaceView extends ItemView {
     this.render();
   }
 
+  /** The control a repaint should hand the keyboard back to (Focus day pattern). */
   claimFocus(key, el) {
     if (!this.focusKey || this.focusKey !== key) return;
     this.focusKey = "";
     if (el && typeof el.focus === "function") el.focus();
   }
 
+  wireFocusTracking() {
+    if (this.focusWired || !this.contentEl || typeof this.contentEl.addEventListener !== "function") return;
+    this.focusWired = true;
+    this.contentEl.addEventListener("focusin", (event) => {
+      const print = focusFingerprint(event && event.target);
+      if (print) this.focusPrint = print;
+    });
+  }
+
+  restoreFocus(print) {
+    if (!print) return;
+    const hit = focusMatches(this.contentEl, print, [])[0];
+    if (hit && typeof hit.focus === "function") hit.focus();
+  }
+
   render(focusKey) {
     this.focusKey = focusKey || "";
+    this.wireFocusTracking();
+    const root = this.contentEl;
+    const scroll = root.children && root.children[0] ? Number(root.children[0].scrollTop) || 0 : 0;
+    const print = this.focusPrint;
+    this.focusPrint = "";
+    this.paint();
+    if (scroll) {
+      const wrapEl = root.children && root.children[0];
+      if (wrapEl) wrapEl.scrollTop = scroll;
+    }
+    /* A handler that passed a key has already claimed its target; every other
+       repaint hands focus back to the control with the same name/text, so a
+       reveal, grade, add, delete or section select no longer drops the reader
+       at the top of the pane. */
+    if (!this.focusKey) this.restoreFocus(print);
+  }
+
+  paint() {
     const root = this.contentEl;
     root.empty();
     const wrap = root.createDiv({ cls: "qt-wrap qt-study-tools-wrap qt-study-workspace-wrap qt-screen" });

@@ -23,10 +23,10 @@ created input, textarea, select and button (0 gaps across 390 files).
 
 **Status:** every finding below now carries a state. Focus day, the task list,
 Study tools, Recent files and the Pomodoro view are fixed end to end (and each
-fix is pinned in a test); the Study workspace typing P0 and the Review
-sidebar's Pomodoro strip are fixed and tested as well. Every other row is
-marked **Blocked** with the reason that applies. No row is left as a bare open
-item.
+fix is pinned in a test); the Study workspace (typing P0 and the whole focus
+tail), the Review sidebar's Pomodoro strip and the Practice and Timed test P0
+rows are fixed and tested as well. Every other row is marked **Blocked** with
+the reason that applies. No row is left as a bare open item.
 
 ---
 
@@ -61,6 +61,10 @@ item.
 | Study workspace: all six search/filter fields call `render("focus:…")` and `claimFocus`, so the rebuilt field keeps focus and the text being typed; the pane gained its one visually hidden `h1` | `src/study-workspace-view.js`, `tests/study-workspace-tabs.test.js` |
 | Pomodoro: the 1 s tick patches phase, clock, progress, fill, status, live region and primary label in place instead of re-rendering; every action keeps focus; phase changes are announced once in a `role="status"` line; the clock is a `timer`; Adjust labels are associated and its Save refuses out-of-range minutes instead of clamping | `src/pomodoro-view.js`, `tests/pomodoro-view.test.js` |
 | Review sidebar: `refreshTimer()` patches the Pomodoro strip's label, clock and start button and draws nothing on tabs without the strip; tabs, calendar days, calendar navigation, the row expander and the toolbar controls keep focus; the extra-time inputs carry `name`/`inputmode`/`autocomplete` | `src/review-sidebar.js`, `tests/review-sidebar.test.js` |
+| Practice: answer choices repaint `aria-pressed` with the selected class, so a second choice releases the first | `src/practice-view.js`, `tests/practice-interaction.test.js` |
+| Practice: Submit focuses the verdict (`tabindex="-1"`) and the result banner is `role="status"` + `aria-live="polite"`, on desktop and phone | `src/practice-view.js`, `tests/practice-interaction.test.js` |
+| Timed test: chosen answers, true/false and confidence chips expose `aria-pressed` that follows every click and survives navigation | `src/exam-view.js`, `tests/exam-block.test.js` |
+| Study workspace: every repaint restores the focused control (focusin fingerprint) and the pane's `scrollTop`, covering all 183 bare `render()` sites without per-site keys | `src/study-workspace-view.js`, `tests/study-workspace-tabs.test.js` |
 
 The backlog below carries a state on every row.
 
@@ -123,8 +127,8 @@ change: each finding now carries its state, so no row is a bare open item.
 
 ## Practice — `src/practice-view.js`
 
-- **P0** `:1633`, `:1625-1628`, `:1665-1672` — `aria-pressed` set once and never updated; the true/false branch never sets it — **Blocked** `interaction-model`: the answer state is written in three render paths, so the pressed state has to move into the state the view paints from rather than be patched per button.
-- **P0** `:581-641` — Submit replaces the view; focus drops and the verdict is not announced — **Blocked** `interaction-model`.
+- **P0** `:1633`, `:1625-1628`, `:1665-1672` — `aria-pressed` set once and never updated; the true/false branch never sets it — **Fixed**: the click path now repaints class *and* `aria-pressed` for every choice from `this.sel`/`picked`, so a second answer releases the first in single and multi modes. Pinned by `tests/practice-interaction.test.js` (“practice: the pressed state follows the answer instead of the first choice”), which fails on the old build-time-only attribute.
+- **P0** `:581-641` — Submit replaces the view; focus drops and the verdict is not announced — **Fixed**: `submit()` sets `verdictFocus` before the repaint; the result banner is `role="status"` with `aria-live="polite"`, and its title is `tabindex="-1"` and receives focus, on both the desktop split and the phone result bar. Pinned by “practice: Submit hands focus to the verdict and marks it as a status”, which fails on the old build (no tabindex, no role, focus stays on the gone button).
 - **P1** `:1573`, `:1730-1746` — Submit gated on confidence, gate unnamed, buttons unpressed — **Blocked** `interaction-model`.
 - **P1** `:818-828`, `:790` — filter chips class-only; labels have no `for` — **Blocked** `pane-pass`.
 - **P1** `:1874-1912` — question menu is `role="dialog"` without `aria-modal`, focus move or trap — **Blocked** `interaction-model`: the pane has no modal focus model, and the Focus day `claimFocus` does not cover a trap.
@@ -141,7 +145,7 @@ change: each finding now carries its state, so no row is a bare open item.
 - **P0** `:279` (+ `:1280`, `:1583`, `:1792`, `:1654`, `:1721`, `:1166`) — typing in a search/filter calls `render()`, so focus and the caret were destroyed and the second character went nowhere — **Fixed**: every one of the six filters (vault checklist, annotation index, dictionary, subjects, glossary lookup, WordNet lookup) now calls `render("focus:…")` and `claimFocus(key, input)` puts the keyboard back on the rebuilt field, whose value comes from the same instance state, so typing continues. Pinned by `tests/study-workspace-tabs.test.js` (“study workspace: a filter keeps focus and the typed text across its repaint”), which fails when the claim path is removed. The list is still rebuilt per keystroke; only the focus path was the P0.
 - **P1** `:341`, `:351`, `:361`, `:293` — visible labels never associated with their controls — **Blocked** `pane-pass`.
 - **P1** `:297-303` — 21 `aria-pressed` buttons plus a duplicate `<select>` for one exclusive choice — **Blocked** `interaction-model`.
-- **P1** `:279` + ~60 render sites — focus destroyed on reveal, grade, add, delete, select — **Blocked** `interaction-model`: the six filter fields now keep focus (the P0 above, tested); the remaining ~50 sites (reveal, grade, add, delete, section select) still call a plain `render()` and need their own `render(key)`/`claimFocus` pairs and mounted assertions.
+- **P1** `:279` + ~60 render sites — focus destroyed on reveal, grade, add, delete, select — **Fixed**: instead of keying each of the 183 bare `render()` calls by hand, the pane now records the focused control on `focusin` as a tag+name/text fingerprint and, after every repaint that did not claim an explicit key, hands focus back to the control with the same fingerprint; the wrap's `scrollTop` is saved before `empty()` and restored after. So reveal, grade, add, delete, section select and the rest keep the reader in place. Pinned by two tests in `tests/study-workspace-tabs.test.js` — “any repaint hands focus back to the same control” and “a repaint keeps the pane's scroll offset” — both of which fail against the parent tree. The fingerprint is name/text based, so two identical controls (two rows both called “Delete”) resolve to the first match; no such pair exists in the sections that repaint today.
 - **P1** `:2121`, `:2141-2151` — day-timeline canvas is pointer-only; `aria-label` sits on a roleless div — **Blocked** `interaction-model`: a canvas needs a parallel DOM list of blocks before it can be operated by keyboard.
 - **P1** `:2402-2445` — moving a block/task between days is drag-only; Edit has no date field (2.5.7) — **Blocked** `product-decision`: an Edit date field changes how moved blocks are represented and undone.
 - **P1** `:2408-2440` — "right-click to cancel" / 550 ms long-press has no keyboard path — **Blocked** `interaction-model`.
@@ -306,7 +310,7 @@ Every finding in this section is **Fixed** this pass, pinned in
 
 ## Timed test — `src/exam-view.js`
 
-- **P0** `:663`, `:669`, `:672`, `:685`, `:688`, `:744` — chosen answer/confidence is `is-selected` only: no `aria-pressed`/`aria-checked`/radiogroup — **Blocked** `interaction-model`: the answer and confidence controls share a paint path with review, so the state has to move into the model before either can expose it.
+- **P0** `:663`, `:669`, `:672`, `:685`, `:688`, `:744` — chosen answer/confidence is `is-selected` only: no `aria-pressed`/`aria-checked`/radiogroup — **Fixed** for the pressed state: `paintChoices()`/`paintTf()`/`paintConf()` now set `aria-pressed` with the class on every click, and the initial paint reads it from `it.sel`/`it.conf`, so navigating away and back reports the saved answer. Pinned by `tests/exam-block.test.js` (“timed test: the chosen answer and confidence expose a live pressed state”), which fails on the old attribute-less buttons. The radio-group role is still not used; the buttons are toggles, so `aria-pressed` is the accurate semantics.
 - **P1** `:232`, `:241-243` — time-out auto-submits with no warning and no announcement — **Blocked** `product-decision`.
 - **P1** `:243` — section boundary silently jumps to the next section — **Blocked** `pane-pass` (a status line).
 - **P1** `:759-767` — navigator buttons are a bare number; no answered/flagged/current state in the name — **Blocked** `pane-pass`.

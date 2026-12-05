@@ -689,6 +689,7 @@ class PracticeView extends ItemView {
       aiHistory: [],
     };
     this.state = "result";
+    this.verdictFocus = true;
     this.render();
   }
 
@@ -1671,11 +1672,16 @@ class PracticeView extends ItemView {
             if (picked.has(L)) picked.delete(L);
             else picked.add(L);
             this.sel = formatChoiceSet([...picked]);
-            btns.forEach((x, i) => x.toggleClass("is-selected", picked.has("ABCDEFGH"[i])));
           } else {
             this.sel = L;
-            btns.forEach((x) => x.toggleClass("is-selected", x === b));
           }
+          // The pressed state is painted with the class every time, not set
+          // once at build time: a second choice has to release the first.
+          btns.forEach((x, i) => {
+            const on = multi ? picked.has("ABCDEFGH"[i]) : x === b;
+            x.toggleClass("is-selected", on);
+            x.setAttr("aria-pressed", String(on));
+          });
           refresh();
         });
         if ((multi ? picked.has(L) : this.sel === L) && !practiceTools.isEliminated(eliminated, L)) b.addClass("is-selected");
@@ -3075,8 +3081,18 @@ class PracticeView extends ItemView {
     }
 
     const banner = root.createDiv({ cls: `qt-banner qt-resbar ${r.correct ? "is-correct" : "is-wrong"}` });
+    banner.setAttr("role", "status");
+    banner.setAttr("aria-live", "polite");
     const bl = banner.createDiv({ cls: "qt-res-left" });
-    bl.createDiv({ cls: "qt-banner-title", text: r.correct ? "Correct" : "Incorrect" });
+    const verdict = bl.createDiv({ cls: "qt-banner-title", text: r.correct ? "Correct" : "Incorrect" });
+    verdict.setAttr("tabindex", "-1");
+    // Submit replaces the whole screen. Moving focus to the verdict both says
+    // where the reader now is and announces the result, instead of leaving
+    // focus on a button that no longer exists.
+    if (this.verdictFocus) {
+      this.verdictFocus = false;
+      if (typeof verdict.focus === "function") verdict.focus();
+    }
     const bits = [];
     if (r.mode === "match" && r.answerCheck) bits.push(`You matched ${r.answerCheck.right} of ${r.answerCheck.total}`);
     else if (!r.correct && r.chosen) bits.push(`You chose ${r.chosen}${r.key ? `, answer ${r.key}` : ""}`);
@@ -3380,7 +3396,14 @@ class PracticeView extends ItemView {
 
     // ---- review header: result, context, flag and More
     const bar = root.createDiv({ cls: "qt-bar qt-exam-bar qt-m-bar qt-m-review-bar" });
-    bar.createDiv({ cls: `qt-m-review-status ${statusClass}`, text: status });
+    const verdict = bar.createDiv({ cls: `qt-m-review-status ${statusClass}`, text: status });
+    verdict.setAttr("role", "status");
+    verdict.setAttr("aria-live", "polite");
+    verdict.setAttr("tabindex", "-1");
+    if (this.verdictFocus) {
+      this.verdictFocus = false;
+      if (typeof verdict.focus === "function") verdict.focus();
+    }
     const meta = [r.fm.course, r.fm.unit ? `Unit ${r.fm.unit}` : "", r.fm.skill || r.fm.section, r.fm.difficulty, fmtClock(r.seconds)]
       .filter(Boolean)
       .join(" · ");
