@@ -129,6 +129,14 @@ test("extract: empty and malformed notes explain what is missing", () => {
   });
 });
 
+// Retention only counts the last 8 weeks, so the fixture must move with the
+// calendar instead of hardcoding last month's dates.
+const daysAgo = (days) => {
+  const date = new Date();
+  date.setDate(date.getDate() - days);
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+};
+
 test("cards view: repeat-review retention is scoped and has an empty state", async () => {
   const notes = [
     {
@@ -138,7 +146,7 @@ test("cards view: repeat-review retention is scoped and has an empty state", asy
         card_id: "reviewed",
         item_type: "card",
         deck: "Biology",
-        history: ["2026-10-01|incorrect|10|A|1|", "2026-10-08|correct|10|A|1|", "2026-10-15|incorrect|10|A|1|"],
+        history: [`${daysAgo(21)}|incorrect|10|A|1|`, `${daysAgo(14)}|correct|10|A|1|`, `${daysAgo(7)}|incorrect|10|A|1|`],
       },
       text: "## Front\nReviewed card\n\n## Back\nAnswer.",
     },

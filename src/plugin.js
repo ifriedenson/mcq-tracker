@@ -10082,7 +10082,13 @@ ${body}
     this.refreshPomodoroStatus();
     for (const type of [VIEW_TYPE_POMODORO, VIEW_TYPE_FOCUS_DAY, VIEW_TYPE_REVIEW_SIDEBAR]) {
       for (const leaf of this.app.workspace.getLeavesOfType(type)) {
-        if (leaf.view && leaf.view.render) leaf.view.render();
+        const view = leaf.view;
+        if (!view) continue;
+        // The tick runs every second. A view that can patch its own timer
+        // nodes does so; a full render here would destroy whatever the user
+        // is typing or has focused in that pane.
+        if (typeof view.refreshTimer === "function") view.refreshTimer();
+        else if (typeof view.render === "function") view.render();
       }
     }
   }
@@ -11373,15 +11379,16 @@ ${body}
     return { exported: true, path: target };
   }
 
-  async exportCalendarIcs() {
+  async exportCalendarIcs(now) {
     if (this.moduleOff("calendar")) return;
-    const events = this.calendarEvents().filter((event) => !event.termReadingWeek && !event.foreign);
+    const at = now instanceof Date && !isNaN(now.getTime()) ? now : new Date();
+    const events = this.calendarEvents(at).filter((event) => !event.termReadingWeek && !event.foreign);
     if (!events.length) {
       new Notice("There are no visible classes or exams to export.");
       return;
     }
     const target = "schedule-export.ics";
-    const text = exportIcs(events, { calendarName: "MCQ Tracker calendar", now: new Date() });
+    const text = exportIcs(events, { calendarName: "MCQ Tracker calendar", now: at });
     const existing = this.app.vault.getAbstractFileByPath(target);
     if (existing instanceof TFile) await this.app.vault.modify(existing, text);
     else await this.app.vault.create(target, text);

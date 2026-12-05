@@ -183,7 +183,9 @@ test("plugin: term settings survive restart, reading classes are omitted from .i
 
   assert.equal(plugin.calendarEvents(new Date(2026, 9, 1))[0].summary, "Linear Algebra");
   assert.equal(plugin.calendarEvents(new Date(2026, 9, 1))[1].termReadingWeek, true);
-  await plugin.exportCalendarIcs();
+  // The export covers the visible month, so pin the month the fixture lives in
+  // instead of the month the suite happens to run in.
+  await plugin.exportCalendarIcs(new Date(2026, 9, 15));
   const written = app.created.find((f) => f.path === "schedule-export.ics");
   assert.match(written.text, /SUMMARY:Linear Algebra/);
   assert.doesNotMatch(written.text, /SUMMARY:Physics/);

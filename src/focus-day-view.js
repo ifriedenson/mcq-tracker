@@ -23,6 +23,17 @@ const {
   validFocusDateKey,
 } = require("./focus-day");
 
+/** A full, localised date for a day button's accessible name. */
+function fullDateLabel(key) {
+  const [year, month, day] = String(key || "").split("-").map(Number);
+  if (!year || !month || !day) return String(key || "");
+  try {
+    return new Intl.DateTimeFormat(undefined, { dateStyle: "full" }).format(new Date(year, month - 1, day));
+  } catch (error) {
+    return String(key);
+  }
+}
+
 class FocusDayView extends ItemView {
   constructor(leaf, plugin) {
     super(leaf);
@@ -67,21 +78,24 @@ class FocusDayView extends ItemView {
     const card = root.createDiv({ cls: "qt-focus-card qt-focus-calendar" });
     card.createEl("h2", { text: "Calendar", cls: "qt-focus-title" });
     const nav = card.createDiv({ cls: "qt-focus-nav" });
-    nav.createEl("button", { text: "‹ Prev", attr: { "aria-label": "Previous month" } }).addEventListener("click", () => {
+    nav.createEl("button", { text: "Prev", attr: { "aria-label": "Prev, previous month" } }).addEventListener("click", () => {
       const next = shiftFocusMonth(this.year, this.month, -1);
       this.year = next.year;
       this.month = next.month;
       this.render();
     });
     nav.createDiv({ cls: "qt-focus-month", text: focusMonthLabel(this.year, this.month) });
-    nav.createEl("button", { text: "Next ›", attr: { "aria-label": "Next month" } }).addEventListener("click", () => {
+    nav.createEl("button", { text: "Next", attr: { "aria-label": "Next month" } }).addEventListener("click", () => {
       const next = shiftFocusMonth(this.year, this.month, 1);
       this.year = next.year;
       this.month = next.month;
       this.render();
     });
-    const grid = card.createDiv({ cls: "qt-focus-grid", attr: { role: "grid", "aria-label": focusMonthLabel(this.year, this.month) } });
-    for (const name of FOCUS_DAY_WEEKDAYS) grid.createDiv({ cls: "qt-focus-dow", text: name });
+    // A month of day buttons is a labelled group, not an ARIA grid: a grid
+    // needs rows and gridcells, and the weekday strip only repeats what each
+    // button's full-date name already says.
+    const grid = card.createDiv({ cls: "qt-focus-grid", attr: { role: "group", "aria-label": focusMonthLabel(this.year, this.month) } });
+    for (const name of FOCUS_DAY_WEEKDAYS) grid.createDiv({ cls: "qt-focus-dow", text: name, attr: { "aria-hidden": "true" } });
     const today = focusTodayKey();
     for (const cell of focusMonthGrid(this.year, this.month, today)) {
       if (cell.blank) {
@@ -91,7 +105,7 @@ class FocusDayView extends ItemView {
       const day = grid.createEl("button", {
         cls: `qt-focus-date${cell.today ? " is-today" : ""}`,
         text: cell.label,
-        attr: { "aria-label": cell.today ? `${cell.key}, today` : cell.key },
+        attr: { "aria-label": cell.today ? `${fullDateLabel(cell.key)}, today` : fullDateLabel(cell.key) },
       });
       if (cell.today) day.setAttr("aria-current", "date");
       day.addEventListener("click", () => this.openDay(cell.key));
@@ -138,8 +152,8 @@ class FocusDayView extends ItemView {
       return;
     }
     const data = this.plugin.pomodoroSnapshot();
-    card.createDiv({ cls: "qt-focus-phase", text: phaseLabel(data.phase) });
-    card.createDiv({ cls: "qt-focus-clock", text: data.display });
+    const phaseEl = card.createDiv({ cls: "qt-focus-phase", text: phaseLabel(data.phase) });
+    const clockEl = card.createDiv({ cls: "qt-focus-clock", text: data.display });
     const progress = card.createDiv({
       cls: "qt-meter-track qt-focus-progress",
       attr: {
@@ -155,22 +169,23 @@ class FocusDayView extends ItemView {
     const percent = data.phaseSeconds ? Math.round((elapsed / data.phaseSeconds) * 1000) / 10 : 0;
     const fill = progress.createDiv({ cls: `qt-meter-fill qt-focus-progress-fill${data.running ? " is-running" : ""}${data.phase === "work" ? "" : " is-break"}` });
     fill.style.width = `${percent}%`;
-    card.createDiv({
+    const statusEl = card.createDiv({
       cls: "qt-hint",
       text: `${data.completed} completed · ${data.workSessions} work session${data.workSessions === 1 ? "" : "s"} · ${data.running ? "running" : "paused"}`,
     });
     const actions = card.createDiv({ cls: "qt-row qt-focus-actions" });
-    if (data.running) {
-      actions.createEl("button", { text: "Pause", cls: "mod-cta" }).addEventListener("click", async () => {
-        await this.plugin.pausePomodoro();
-        this.render();
-      });
-    } else {
-      actions.createEl("button", { text: data.remaining < data.phaseSeconds ? "Resume" : "Start", cls: "mod-cta" }).addEventListener("click", async () => {
-        await this.plugin.startPomodoro();
-        this.render();
-      });
-    }
+    const primary = actions.createEl("button", {
+      text: data.running ? "Pause" : data.remaining < data.phaseSeconds ? "Resume" : "Start",
+      cls: "mod-cta",
+    });
+    primary.addEventListener("click", async () => {
+      if (data.running) await this.plugin.pausePomodoro();
+      else await this.plugin.startPomodoro();
+      this.render();
+    });
+    this.timerRefs = { phaseEl, clockEl, progress, fill, statusEl };
+    this.timerRunning = data.running;
+    this.lastPhase = data.phase;
     actions.createEl("button", { text: "Reset" }).addEventListener("click", async () => {
       await this.plugin.resetPomodoro();
       this.render();
@@ -192,6 +207,44 @@ class FocusDayView extends ItemView {
     }
   }
 
+  /**
+   * The Pomodoro tick runs every second. Patching these nodes keeps the clock
+   * accurate without emptying the pane, which would destroy the quick-task
+   * input, an open Adjust form and keyboard focus on every tick. A running
+   * state change still re-renders, because the primary button's handler is
+   * bound to start or pause at render time.
+   */
+  refreshTimer() {
+    const refs = this.timerRefs;
+    if (!refs || !this.plugin.pomodoroEnabled()) {
+      this.render();
+      return;
+    }
+    const data = this.plugin.pomodoroSnapshot();
+    if (data.running !== this.timerRunning) {
+      this.render();
+      return;
+    }
+    refs.phaseEl.setText(phaseLabel(data.phase));
+    refs.clockEl.setText(data.display);
+    const elapsed = Math.min(data.phaseSeconds, Math.max(0, data.phaseSeconds - data.remaining));
+    const percent = data.phaseSeconds ? Math.round((elapsed / data.phaseSeconds) * 1000) / 10 : 0;
+    refs.fill.style.width = `${percent}%`;
+    if (typeof refs.fill.toggleClass === "function") refs.fill.toggleClass("is-break", data.phase !== "work");
+    else if (refs.fill.classList) refs.fill.classList.toggle("is-break", data.phase !== "work");
+    const set = (name, value) => {
+      if (typeof refs.progress.setAttr === "function") refs.progress.setAttr(name, value);
+      else if (typeof refs.progress.setAttribute === "function") refs.progress.setAttribute(name, value);
+    };
+    set("aria-valuenow", String(elapsed));
+    set("aria-valuetext", `${data.display} remaining`);
+    refs.statusEl.setText(
+      `${data.completed} completed · ${data.workSessions} work session${data.workSessions === 1 ? "" : "s"} · ${data.running ? "running" : "paused"}`,
+    );
+    if (this.lastPhase && data.phase !== this.lastPhase) this.say(`${phaseLabel(data.phase)} started.`);
+    this.lastPhase = data.phase;
+  }
+
   renderAdjust(card, settings) {
     const form = card.createDiv({ cls: "qt-focus-adjust" });
     const fields = [
@@ -202,11 +255,13 @@ class FocusDayView extends ItemView {
     const inputs = {};
     for (const field of fields) {
       const row = form.createDiv({ cls: "qt-focus-adjust-row" });
-      row.createEl("label", { text: `${field.label} (min)` });
-      inputs[field.key] = row.createEl("input", {
+      // The label wraps the control, so clicking "Focus (min)" focuses the field.
+      const fieldLabel = row.createEl("label", { cls: "qt-focus-adjust-field" });
+      fieldLabel.createSpan({ text: `${field.label} (min)` });
+      inputs[field.key] = fieldLabel.createEl("input", {
         type: "number",
         cls: "qt-input",
-        attr: { "aria-label": `${field.label} minutes`, min: "1", max: "180" },
+        attr: { "aria-label": `${field.label} minutes`, min: "1", max: "180", name: field.key, autocomplete: "off" },
       });
       inputs[field.key].value = String(field.value);
     }
@@ -232,7 +287,7 @@ class FocusDayView extends ItemView {
     const input = form.createEl("input", {
       type: "text",
       cls: "qt-input",
-      attr: { placeholder: "Add a task...", "aria-label": "New quick task" },
+      attr: { placeholder: "Add a task…", "aria-label": "New quick task", name: "qt-focus-task", autocomplete: "off" },
     });
     const add = () => {
       const text = input.value;
@@ -262,13 +317,15 @@ class FocusDayView extends ItemView {
     const list = card.createDiv({ cls: "qt-focus-list" });
     for (const task of this.tasks) {
       const row = list.createDiv({ cls: `qt-focus-task${task.done ? " is-done" : ""}` });
-      const box = row.createEl("input", { type: "checkbox", attr: { "aria-label": task.text } });
+      // The checkbox and its text share one label, so the text is a hit target.
+      const taskLabel = row.createEl("label", { cls: "qt-focus-task-label" });
+      const box = taskLabel.createEl("input", { type: "checkbox", attr: { "aria-label": task.text } });
       box.checked = task.done;
       box.addEventListener("change", () => {
         this.tasks = toggleFocusTask(this.tasks, task.id);
         this.render();
       });
-      row.createDiv({ cls: "qt-focus-task-text", text: task.text });
+      taskLabel.createDiv({ cls: "qt-focus-task-text", text: task.text });
       const chip = dueChipLabel(task.due, "", task.time);
       if (chip) row.createDiv({ cls: "qt-focus-due", text: chip });
       row.createEl("button", { text: "Delete", attr: { "aria-label": `Delete ${task.text}` } }).addEventListener("click", () => {

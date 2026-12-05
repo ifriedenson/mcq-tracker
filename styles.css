@@ -17953,6 +17953,7 @@ button.qt-focus-date:hover { background: var(--background-modifier-hover); borde
 .qt-focus-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .qt-focus-adjust { display: flex; flex-direction: column; gap: 8px; width: 100%; }
 .qt-focus-adjust-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.qt-focus-adjust-field { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: 1 1 auto; }
 .qt-focus-adjust-row input { width: 88px; }
 .qt-pomodoro-adjust { display: flex; flex-direction: column; gap: 8px; width: 100%; }
 .qt-pomodoro-adjust-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -17963,9 +17964,11 @@ button.qt-focus-date:hover { background: var(--background-modifier-hover); borde
 .qt-focus-list { display: flex; flex-direction: column; gap: 6px; width: 100%; }
 .qt-focus-task { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: var(--qt-radius-xs); background: var(--background-primary); border: 1px solid transparent; }
 .qt-focus-task:hover { border-color: var(--background-modifier-border); }
-.qt-focus-task.is-done { opacity: 0.6; }
-.qt-focus-task.is-done .qt-focus-task-text { text-decoration: line-through; color: var(--text-muted); }
-.qt-focus-task-text { flex: 1; font-size: var(--qt-type-sm); }
+/* Completed rows keep readable ink and use the strike-through as the cue: a
+   60% opacity put the text under AA, the same defect the task list removed. */
+.qt-focus-task.is-done .qt-focus-task-text { text-decoration: line-through; }
+.qt-focus-task-label { display: flex; align-items: center; gap: 8px; flex: 1 1 auto; min-width: 0; cursor: pointer; }
+.qt-focus-task-text { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: var(--qt-type-sm); }
 .qt-focus-empty { color: var(--text-muted); font-style: italic; }
 @media (max-width: 480px) {
   .qt-focus-grid { gap: 1px; }
@@ -17987,6 +17990,9 @@ body {
 
 .qt-root {
   --text-muted: var(--qt-read-text-muted);
+  /* `--qt-text-faint` is defined on :root as the raw muted ink, so it kept the
+     unreadable value inside the plugin's own roots. Resolve it here too. */
+  --qt-text-faint: var(--qt-read-text-muted);
 }
 
 .qt-hub {
