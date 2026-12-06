@@ -117,9 +117,17 @@ class ReviewSidebarView extends ItemView {
       this.render();
     });
 
-    const tabs = root.createDiv({ cls: "qt-review-sidebar-tabs" });
+    const tabs = root.createDiv({ cls: "qt-review-sidebar-tabs", attr: { role: "tablist", "aria-label": "Review sidebar view" } });
     for (const [id, label, icon] of [["list", "List", "list"], ["calendar", "Calendar", "calendar-days"]]) {
-      const button = tabs.createEl("button", { cls: "qt-review-sidebar-tab", attr: { "aria-pressed": this.tab === id ? "true" : "false" } });
+      const button = tabs.createEl("button", {
+        cls: "qt-review-sidebar-tab",
+        attr: {
+          role: "tab",
+          id: `qt-review-sidebar-tab-${id}`,
+          "aria-selected": this.tab === id ? "true" : "false",
+          "aria-controls": "qt-review-sidebar-panel",
+        },
+      });
       setIcon(button, icon);
       button.createSpan({ text: label });
       if (this.tab === id) button.addClass("is-active");
@@ -130,24 +138,29 @@ class ReviewSidebarView extends ItemView {
       this.claimFocus(`tab:${id}`, button);
     }
 
+    const panel = root.createDiv({
+      cls: "qt-review-sidebar-panel",
+      attr: { id: "qt-review-sidebar-panel", role: "tabpanel", "aria-labelledby": `qt-review-sidebar-tab-${this.tab}` },
+    });
+
     if (this.tab === "calendar") {
-      this.renderCalendar(root);
+      this.renderCalendar(panel);
       return;
     }
 
     const data = this.model();
-    this.renderStats(root, data);
-    this.renderToolbar(root);
+    this.renderStats(panel, data);
+    this.renderToolbar(panel);
     if (this.selectedDay) {
-      const selected = root.createDiv({ cls: "qt-review-sidebar-selected" });
+      const selected = panel.createDiv({ cls: "qt-review-sidebar-selected" });
       selected.createSpan({ text: formatDayLabel(this.selectedDay, { weekday: "short", month: "short", day: "numeric" }) });
       selected.createEl("button", { cls: "qt-link", text: "Clear" }).addEventListener("click", () => {
         this.selectedDay = "";
         this.render();
       });
     }
-    this.renderList(root, data);
-    if (config.showPomodoro) this.renderPomodoro(root);
+    this.renderList(panel, data);
+    if (config.showPomodoro) this.renderPomodoro(panel);
   }
 
   renderStats(root, data) {
@@ -155,8 +168,13 @@ class ReviewSidebarView extends ItemView {
     const stat = (value, label, hint) => {
       const card = stats.createDiv({ cls: "qt-review-sidebar-stat" });
       card.createDiv({ cls: "qt-review-sidebar-stat-value", text: String(value) });
-      card.createDiv({ cls: "qt-review-sidebar-stat-label", text: label });
-      if (hint) card.setAttr("title", hint);
+      const name = card.createDiv({ cls: "qt-review-sidebar-stat-label", text: label });
+      if (hint) {
+        const id = `qt-review-sidebar-stat-hint-${label.replace(/[^a-z0-9]+/gi, "-")}`;
+        card.setAttr("title", hint);
+        card.createDiv({ cls: "qt-sr-only", attr: { id }, text: hint });
+        name.setAttr("aria-describedby", id);
+      }
     };
     stat(data.counts.overdue, "overdue", "Notes whose next review date is before today");
     stat(data.counts.due, "due today", "New notes and notes due today");
@@ -168,8 +186,8 @@ class ReviewSidebarView extends ItemView {
     const config = this.settings();
     const bar = root.createDiv({ cls: "qt-review-sidebar-toolbar" });
     const sortWrap = bar.createDiv({ cls: "qt-review-sidebar-select" });
-    sortWrap.createEl("label", { text: "Sort" });
-    const sort = sortWrap.createEl("select", { cls: "dropdown", attr: { "aria-label": "Sort review notes" } });
+    sortWrap.createEl("label", { text: "Sort", attr: { for: "qt-review-sidebar-sort" } });
+    const sort = sortWrap.createEl("select", { cls: "dropdown", attr: { id: "qt-review-sidebar-sort", name: "review-sort" } });
     for (const [value, label] of Object.entries(SORT_LABELS)) sort.createEl("option", { value, text: label });
     sort.value = config.sort;
     sort.addEventListener("change", async () => {
@@ -179,8 +197,8 @@ class ReviewSidebarView extends ItemView {
     });
     this.claimFocus("focus:sort", sort);
     const filterWrap = bar.createDiv({ cls: "qt-review-sidebar-select" });
-    filterWrap.createEl("label", { text: "Show" });
-    const filter = filterWrap.createEl("select", { cls: "dropdown", attr: { "aria-label": "Filter review notes" } });
+    filterWrap.createEl("label", { text: "Show", attr: { for: "qt-review-sidebar-filter" } });
+    const filter = filterWrap.createEl("select", { cls: "dropdown", attr: { id: "qt-review-sidebar-filter", name: "review-filter" } });
     for (const [value, label] of Object.entries(FILTER_LABELS)) filter.createEl("option", { value, text: label });
     filter.value = config.filter;
     filter.addEventListener("change", async () => {
@@ -191,8 +209,8 @@ class ReviewSidebarView extends ItemView {
     this.claimFocus("focus:filter", filter);
 
     const time = bar.createDiv({ cls: "qt-review-sidebar-time" });
-    time.createEl("label", { text: "Extra time" });
-    const hours = time.createEl("input", { cls: "qt-input", attr: { type: "number", min: "0", max: "24", "aria-label": "Extra hours" } });
+    time.createEl("label", { text: "Extra time", attr: { for: "qt-review-sidebar-extra-hours" } });
+    const hours = time.createEl("input", { cls: "qt-input", attr: { id: "qt-review-sidebar-extra-hours", type: "number", min: "0", max: "24" } });
     hours.setAttr("name", "qt-review-extra-hours");
     hours.setAttr("autocomplete", "off");
     hours.setAttr("inputmode", "numeric");
@@ -417,9 +435,28 @@ class ReviewSidebarView extends ItemView {
   async remove(path) {
     const file = this.plugin.app.vault.getAbstractFileByPath(path);
     if (!file) return;
-    await this.plugin.removeNoteFromReview(file);
+    const readExcluded = () => {
+      try {
+        const fm = this.plugin.app.metadataCache.getFileCache(file)?.frontmatter || {};
+        return fm.note_review_excluded === true;
+      } catch (error) {
+        return false;
+      }
+    };
     this.expandedPath = "";
-    this.render();
+    if (typeof this.plugin.deleteWithUndo !== "function") {
+      await this.plugin.removeNoteFromReview(file);
+      this.render();
+      return;
+    }
+    await this.plugin.deleteWithUndo({
+      label: file.basename,
+      text: `Removed “${file.basename}” from review. Its schedule and history are kept.`,
+      capture: () => ({ excluded: readExcluded() }),
+      remove: () => this.plugin.removeNoteFromReview(file, { silent: true }),
+      restore: (before) => this.plugin.setNoteReviewExcluded(file, before.excluded === true),
+      onChange: () => this.render(),
+    });
   }
 
   renderPomodoro(root) {

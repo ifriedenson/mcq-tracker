@@ -92,6 +92,7 @@ queue at the end of this document.
 | Flashcards: the review keydown yields to any focused control, so Space on a button no longer flips and rates the card | `src/cards-view.js`, `tests/card-reveal.test.js` |
 | Flashcards: `onClose()` marks the pane closed, so a slow triage read that finishes afterwards no longer repaints it | `src/cards-view.js`, `tests/cards.test.js` |
 | Flashcards: the deck/course/quality chips report `aria-pressed`, the triage Fix button leads with its visible word, the typed answer has one visible label, the dictate button is named by its current text, the Cram buttons describe their hints, and row titles carry their full text | `src/cards-view.js`, `tests/cards-a11y.test.js` |
+| Review sidebar: List/Calendar is a tablist with a labelled panel, Sort/Show/Extra time labels name their controls, the stat explanations are read out, and Remove from review carries an Undo that restores the note | `src/review-sidebar.js`, `src/plugin.js`, `tests/review-sidebar-a11y.test.js` |
 | Today: the tick patches the date and counts, a day rollover redraws only the panel grid, and a class/exam appearing redraws only the “Next up” panel — the frame's nodes survive | `src/today-view.js`, `tests/today.test.js` |
 | Calendar: repaints through `render(focusKey)` with the shared focus fingerprint, so mode buttons, layer chips, navigation, break, sync and settings keep focus and `scrollTop` | `src/calendar-view.js`, `tests/calendar.test.js` |
 | Local events: repaints through `render(focusKey)` with the shared focus fingerprint, so the category filter, month day cells, month navigation, Today and the phone Prev/Next day steps keep focus and `scrollTop` | `src/local-events-view.js`, `tests/local-events.test.js` |
@@ -307,13 +308,22 @@ can grow without repainting the row.
 
 ## Review sidebar — `src/review-sidebar.js`
 
+The section has no described-but-open rows. **Fixed** across this audit: the
+one-second Pomodoro tick, the tab/day/pane focus keys, the List/Calendar
+tablist, the three field labels, the stat descriptions, and Remove from review
+with its undo. **Blocked**, each on one decision: the row that is a
+`role="button"` containing real buttons (which element owns the click), grade
+and Postpone (where focus goes after the row they were pressed on disappears),
+and the 28 px extra-time inputs (`live-render`: they need a rendered theme to
+judge against the 44 px target).
+
 - **P0** `:66-70` + `src/plugin.js:10081-10088`, `:1430` — the 1 s Pomodoro rebuild still applies to this view — **Fixed**: the strip keeps refs to its label, clock and start button, and `refreshTimer()` patches only those three strings. On any tab without the strip the method returns without drawing, so the tick now rebuilds nothing in this pane. Pinned by `tests/review-sidebar.test.js` (“review sidebar: the one-second tick patches the Pomodoro strip instead of rebuilding it”), which fails on the old `render()`-per-tick path.
 - **P1** `:275` + `src/view-helpers.js:109-125` — row is `role="button"` and contains real buttons — **Blocked** `interaction-model`.
-- **P1** `:97-104` — List/Calendar as `aria-pressed` buttons, no tablist — **Blocked** `pane-pass`.
-- **P1** `:145`, `:155`, `:166` — three labels not associated; controls named differently — **Blocked** `pane-pass`.
-- **P1** `:270-274` — "Remove from review" is immediate, no undo — **Blocked** `pane-pass`: the shared `deleteWithUndo` path is ready, but removing a row from review also touches the queue's own state, so it needs its own restored-state test.
+- **P1** `:97-104` — List/Calendar as `aria-pressed` buttons, no tablist — **Fixed**: the strip is a `role="tablist"` named “Review sidebar view”, each button is a `role="tab"` with `aria-selected` and `aria-controls`, and the list or calendar it switches sits in one `role="tabpanel"` labelled by the chosen tab. The paint path is unchanged — the tabs still pass a `focusKey` and claim it on the rebuilt tab. Pinned by “review sidebar: the List/Calendar switch is a tablist with a labelled panel”; the focus guard was updated from `aria-pressed` to `aria-selected` rather than dropped.
+- **P1** `:145`, `:155`, `:166` — three labels not associated; controls named differently — **Fixed**: Sort, Show and Extra time each carry `for`, their control carries the matching `id` (plus a `name` on the two selects), and the controls drop the overriding `aria-label`, so each has one name and it is the visible word. Pinned by “review sidebar: the Sort, Show and Extra time labels name their controls”.
+- **P1** `:270-274` — "Remove from review" is immediate, no undo — **Fixed**: the row goes through the shared `deleteWithUndo` with a capture/restore of `note_review_excluded`, so the notice says what happened, carries Undo for eight seconds and puts the note back in review; `removeNoteFromReview` gains a silent option so the removal is reported once. Pinned by “review sidebar: removing a note from review offers Undo and restores it”, which fails on the old immediate path.
 - **P1** `:103`, `:120`, `:190`, `:253` — tab/day/expand/grade/postpone rebuild the pane; focus lost — **Fixed** for the List/Calendar tabs, calendar day cells, calendar Prev/Next/Today, the row expander and the sort/filter/extra-time/mode controls, which pass a `focusKey` and claim it on the rebuilt control (`render(focusKey)` + `claimFocus`); pinned by “switching tabs keeps focus on the pressed tab”. **Blocked** `product-decision` for grade and Postpone: they remove the row they were pressed on, so returning focus to “the row” has no target and someone has to choose between the next row, the section heading or the list start.
-- **P2** `:126-133` — stat explanations only in `title` — **Blocked** `pane-pass`.
+- **P2** `:126-133` — stat explanations only in `title` — **Fixed**: the two stats that have an explanation now render it in a `.qt-sr-only` line and their label carries `aria-describedby`, so it is read out and not only hovered; the tooltip is kept. Pinned by “review sidebar: the stat explanations are readable, not only in a tooltip”.
 - **P2** `styles.css:16886` — other-month cells use the faint ink alias — **Fixed** earlier in this audit: the alias follows the readable mix.
 - **P2** `:167`, `:175`, `styles.css:16845` — number inputs lack `inputmode`/`name`; 28 px tall — **Fixed** for the attributes (`name`, `inputmode`, `autocomplete` on both extra-time fields); **Blocked** `live-render` for the 28 px height, which needs a rendered theme to judge against the 44 px target.
 

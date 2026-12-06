@@ -267,5 +267,6 @@ test("review sidebar: switching tabs keeps focus on the pressed tab", async () =
   for (const handler of calendarTab.handlers.filter((x) => x.ev === "click")) handler.fn({});
   const pressed = tabs().pop();
   assert.equal(pressed.focused, true, "the rebuilt Calendar tab keeps focus");
-  assert.equal(pressed.meta.attrs["aria-pressed"], "true");
+  assert.equal(pressed.meta.attrs["aria-selected"], "true", "the tablist marks the chosen tab");
+  assert.equal(pressed.meta.attrs.role, "tab");
 });

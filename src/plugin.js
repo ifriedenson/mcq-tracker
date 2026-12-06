@@ -9833,13 +9833,19 @@ ${body}
     this.refreshViews();
   }
 
-  async removeNoteFromReview(file) {
+  async setNoteReviewExcluded(file, excluded) {
     if (!file || !/\.md$/i.test(file.path || "")) return false;
     await this.app.fileManager.processFrontMatter(file, (fm) => {
-      fm.note_review_excluded = true;
+      fm.note_review_excluded = excluded === true;
     });
     this.refreshViews();
-    new Notice(`${file.basename} is hidden from review. Its schedule and history are kept.`);
+    return true;
+  }
+
+  async removeNoteFromReview(file, options) {
+    const changed = await this.setNoteReviewExcluded(file, true);
+    if (!changed) return false;
+    if (!(options && options.silent)) new Notice(`${file.basename} is hidden from review. Its schedule and history are kept.`);
     return true;
   }
 
