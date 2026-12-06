@@ -469,12 +469,12 @@ class PdfImportModal extends QtModal {
     this.plugin.refreshEmptyViews(); // the first-run screen goes away once the new notes are indexed
   }
 
-  status(msg) {
+  status(msg, fraction) {
     this.lastStatus = msg;
     if (this.statusEl) this.statusEl.setText(msg);
     if (this.barFill && this.barFill.style) {
       const total = (this.batchJobs && this.batchJobs.length) || (this.files && this.files.length) || 1;
-      const frac = this.batchMode ? this.batchIndex / Math.max(1, total) : 0.15;
+      const frac = typeof fraction === "number" ? fraction : this.batchMode ? this.batchIndex / Math.max(1, total) : 0.15;
       const pct = Math.round(Math.max(0.06, Math.min(0.98, frac)) * 100);
       this.barFill.style.width = pct + "%";
       this.barFill.setAttribute && this.barFill.setAttribute("data-pct", pct + "%");
@@ -491,6 +491,18 @@ class PdfImportModal extends QtModal {
    * minutes instead of looking like a frozen sentence. The returned function
    * stops the clock; the caller keeps the last line on screen.
    */
+  /** The bar's last reading: full, and saying so, just before the screen changes. */
+  finishProgress(msg) {
+    if (this.barFill && this.barFill.style) {
+      this.barFill.style.width = "100%";
+      if (this.barFill.setAttribute) this.barFill.setAttribute("data-pct", "100%");
+    }
+    if (this.barWrap && this.barWrap.setAttribute) {
+      this.barWrap.setAttribute("aria-valuenow", "100");
+      this.barWrap.setAttribute("aria-valuetext", msg);
+    }
+  }
+
   waitClock(makeText) {
     const started = Date.now();
     const paint = () => {
@@ -2460,7 +2472,10 @@ class PdfImportModal extends QtModal {
     for (let i = 0; i < chunks.length && !this.stop && !this.closed; i++) {
       const ch = chunks[i];
       const eta = estimateRemainingText(readStartedAt, i, chunks.length);
-      this.status(`Asking the AI to read pages ${ch[0].n}-${ch[ch.length - 1].n} (batch ${i + 1} of ${chunks.length}). ${mergeNotes(blocks).length} questions found so far.${eta ? " " + eta : ""}`);
+      this.status(
+        `Asking the AI to read pages ${ch[0].n}-${ch[ch.length - 1].n} (batch ${i + 1} of ${chunks.length}). ${mergeNotes(blocks).length} questions found so far.${eta ? " " + eta : ""}`,
+        0.15 + 0.7 * (i / Math.max(1, chunks.length))
+      );
       try {
         const chunk = await this.awaitCancellable(
           this.requestWithTimeout(
@@ -2768,13 +2783,14 @@ class PdfImportModal extends QtModal {
         if (!fl.hasAnswer) result.noAnswer++;
         result.made++;
         const eta = estimateRemainingText(createStartedAt, i + 1, chosen.length);
-        this.status(`Created ${result.made} of ${chosen.length}...${eta ? " " + eta : ""}`);
+        this.status(`Created ${result.made} of ${chosen.length}...${eta ? " " + eta : ""}`, 0.85 + 0.13 * ((i + 1) / Math.max(1, chosen.length)));
         if (this.unattended && result.made % 10 === 0) await sleep(0);
       }
       await this.pruneImages(folder, result);
       result.issues = await this.auditNotes(folder, result.paths);
       if (this.closed) return;
       if (result.made === 0) await this.cleanupArtifacts();
+      if (result.made > 0) this.finishProgress("Import complete.");
       this.showAgentDone(result, folder);
       this.commitArtifacts();
     } catch (e) {

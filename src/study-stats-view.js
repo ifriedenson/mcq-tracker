@@ -206,6 +206,13 @@ class StudyStatsView extends ItemView {
     const grid = card.createDiv({ cls: "qt-study-stats-heatmap" });
     grid.setAttr("role", "grid");
     grid.setAttr("aria-label", "Daily review heatmap");
+    // A grid wider than its card scrolls sideways; a keyboard user needs the
+    // grid itself to be a stop and to hear that the strip scrolls.
+    const hintId = "qt-heatmap-scroll-hint-" + (this.heatmapHintSeq = (this.heatmapHintSeq || 0) + 1);
+    const scrollHint = card.createDiv({ cls: "qt-study-stats-heatmap-head", text: "Scroll sideways to see earlier weeks." });
+    scrollHint.setAttr("id", hintId);
+    grid.setAttr("tabindex", "0");
+    grid.setAttr("aria-describedby", hintId);
     // Weekday headers and a week name per row: without them the grid announced
     // 84 unlabelled cells and no column structure. The head is visually hidden
     // so the 12 px chart keeps its exact layout.

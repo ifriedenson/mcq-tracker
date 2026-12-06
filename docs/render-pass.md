@@ -343,9 +343,9 @@ weight and easing were not judged by eye.
 | W2 workspace timeline | canvas is `role="group"`, `tabIndex` **0**, `focus()` accepted; block bars are `role="button"`, `tabIndex` **0**, named “<title>, <start> to <end>. Arrow keys move it…”; a key event moved Cell biology revision **09:00 → 09:15** with the announcement “now 09:15 to 10:45” | attributes, `focus()` + `activeElement`, synthetic ArrowDown, stored block time | **fixed** (1.309.0), pinned in `tests/timeline-keyboard.test.js` |
 | W3 long-press cancel | task status button is focusable and named “Status of Read the membrane notes: open. Click to advance; right-click or Shift+F10 to cancel.”; a ContextMenu key press changed the task **open → cancelled** | focus, `aria-label`, synthetic ContextMenu key, stored task status | **fixed** (1.309.0), pinned in `tests/timeline-keyboard.test.js` |
 | W4 resize grip | grip is `role="separator"`, `tabIndex` **0**, named “Resize Cell biology revision”, `focus()` accepted and grows to 14 px with the focus ring; ArrowDown moved the block end **10:45 → 11:00** | attributes, `focus()` + `activeElement`, synthetic ArrowDown | **fixed** (1.309.0), pinned in `tests/timeline-keyboard.test.js` |
-| S1 statistics density | cells **12 × 12 px**, 84 day cells; in a **300 px** sidebar the rows are **150 px** and the view does **not** overflow (300/300); the heatmap strip holds **177 px of content in 150 px**, a 27 px sideways scroll | rects and `scrollWidth` vs `clientWidth` at a forced 300 px split | **pass on density and rows**; the strip scrolls 27 px |
+| S1 statistics density | cells were **12 × 12 px** on desktop and **24 × 24 px** after 1.309.1; 84 day cells; in a **300 px** sidebar the rows are **150 px** and the view does **not** overflow (300/300); at phone width the grid holds **321 px of content in a 98–304 px box**, a sideways scroll | rects and `scrollWidth` vs `clientWidth`; phone cell 24 × 24 measured in the 390 px window | **failed the 24 px target, fixed** (1.309.1), pinned in `tests/heatmap-target.test.js`; the strip scrolls by design |
 | S2 grid and summaries | heatmap is `role="grid"` with **13 `role="row"`**, **7 `role="columnheader"`** (a hidden header row) and **84 `role="gridcell"`**; the summaries are `role="table"` with column and row headers (“Again rate by maturity” 4×4, “True retention” 3×5, “Per-deck breakdown” 5×2) | attributes in the rendered DOM | **fixed** (1.309.0), pinned in `tests/study-stats-semantics.test.js` |
-| E1 26-week strip | 26 weeks = **187 day cells**; at 534 px the content is 534 px (no scroll); at 238 px the content is 387 px with `overflow-x: auto`, the element **takes focus in Chromium** and `scrollLeft` moves to 80; the note never scrolls sideways | rects at both widths; `focus()` and `scrollLeft` | **pass** (arrow keys not driven) |
+| E1 26-week strip | 26 weeks = **187 day cells**; at 534 px the content is 534 px (no scroll); at 238 px the content is 387 px with `overflow-x: auto`, the element **takes focus in Chromium** and `scrollLeft` moves to 80; at 390 px phone width the box is **304 px for 387 px of content**, `role="group"`, `tabindex` 0, named “Study heatmap, last 26 weeks: 0 active days, 0 logged minutes.”, **0** day cells tabbable; the note never scrolls sideways | rects at all widths; `focus()` + `activeElement`, `scrollLeft`, attributes | **pass** desktop and phone (arrow keys not driven) |
 | E2 heatmap days | one `role="group"` focus stop labelled “Study heatmap, last 26 weeks: 0 active days, 0 logged minutes.”; **182** day cells are `role="img"`, **0** are tabbable, future days hidden | attributes, `focus()` + `activeElement` | **fixed** (1.309.0), pinned in `tests/dashboard-embed-semantics.test.js` |
 | Import window | — | no blocked row in this window | **nothing to do** |
 | I1 shimmer, reduced motion | bar **726 × 10 px**, `role="progressbar"`, `aria-valuenow` **15**, value text “Asking the AI to read pages 1-2 (batch 1 of 1). 0 questions found so far.”; `.qt-import-bar-fill` computes **animation-duration 0s** (name still `qt-import-shimmer`), and value and text were unchanged **700 ms later** | a real 2-page PDF driven through the real import with the request left pending; computed styles and two screenshots under `prefers-reduced-motion: reduce` | **pass**: static under reduced motion |
@@ -356,18 +356,83 @@ weight and easing were not judged by eye.
 Same plugin, same vault, `app.emulateMobile(true)` and a **390 × 844** viewport,
 with `mobilePracticeView` on. The plugin's own mobile path engaged: the practice
 root carries `qt-mobile`, Obsidian reports `is-phone is-mobile`, and the session
-is the phone layout rather than a narrow desktop one.
+is the phone layout rather than a narrow desktop one. Each screen was opened in
+the active leaf and measured by `getBoundingClientRect`, `scrollWidth` vs
+`clientWidth`, `focus()` + `activeElement` and one screenshot. “Small” means a
+visible interactive element under 24 px in either dimension; “overflow” is
+document `scrollWidth − innerWidth`. Obsidian's mobile navbar is **52 px** tall
+with its top at **y = 760** of 844.
 
-- **Pause target: 44 × 44 px on the phone bar** — the 22 px desktop miss does not
-  exist on mobile, which is why it only failed on desktop.
-- No horizontal page overflow at 390 px (0 px).
-- One emulation-only difference: after `emulateMobile()` reloads the app, the
-  plugin indexed **0 of 12** questions until it was disabled and re-enabled, so
-  the first mobile frame read “0 match”. Re-enabling rebuilt the index to 12.
-  That is a reload-ordering artifact of the emulation, not a shipped path, and it
-  is recorded here rather than fixed.
-- The statistics, workspace and embed rows were measured on desktop only; the
-  phone versions of S1, S2, W2–W4 and E1–E2 remain unverified.
+| Screen | Desktop | Phone 390 × 844 | Result |
+|---|---|---|---|
+| Practice (question on screen) | pause target 24 × 44 after 1.308.13; no page overflow | 0 px overflow; **1** interactive control in the scoped view; **0** targets under 24 px; no clipped text; no plugin bottom bar (the navbar is absent here) | **pass** |
+| Study workspace (Time blocks) | canvas `group` focus stop, blocks and grip keyboard-driven; 22 tab stops | 0 px overflow; **29** interactive, all ≥ 24 px; last card bottom **586** vs navbar top **760** (no occlusion); the time-block nav strip scrolls **627 px in 286 px**, which is its own sideways scroll | **pass** |
+| Study statistics | heatmap 24 × 24 after 1.309.1; grid focus stop with hint | 0 px overflow; **10** cards, content height **3,598 px**; 0 targets under 24; 0 clipped; heatmap **321 px of content in a 98–304 px box**, `tabindex` 0, description read, `scrollLeft` moved, focus accepted | **pass** |
+| Study statistics at 360 / 320 px | — | rows measure max **258 px** / **218 px**, **0** clipped rows, **0** page overflow at both | **pass** — the 360 px floor is reset by the 460 px container query, so rows stack |
+| Insights | sections are a tablist with a labelled panel; meters are progressbars | 0 px overflow; **5** interactive, 0 under 24 | **pass** |
+| Dashboard embed (reading view) | one named group focus stop; 182 days `role="img"`; 0 tabbable | 0 **page** overflow; strip is **304 px for 387 px** of content and scrolls sideways; group `tabindex` 0 with its label; 0 day cells tabbable | **pass** |
+| Settings (MCQ Tracker page) | — | 0 px overflow; **12** interactive, 0 under 24; section chips wrap onto **three rows**; pane scrolls | **pass** |
+| Import | running screen bar 726 px, H3 focused | setup is a full-height sheet with full-width fields; running screen is a **366 px** modal with a **334 px** bar, **0** overflow, **0** targets under 24, focus on the H3 “Importing”, collapsed disclosure visible | **pass** |
+
+Phone-only rows:
+
+- **Touch targets:** every visible interactive element on all seven screens is at
+  least 24 px in both dimensions — **0 exceptions**. The exam-clock pause is
+  **44 × 44** on the phone bar, so the 22 px desktop miss never existed here.
+- **Horizontal overflow:** **0 px** on every screen; the stats heatmap and the
+  embed strip scroll inside their own boxes, not the page.
+- **Bottom bar:** the navbar is 52 px; no plugin content is occluded at rest (the
+  last workspace card ends 174 px above it) and the running import sheet sits
+  above it.
+- **Long titles:** no clipped text found on any of the seven screens; the
+  workspace's section strip scrolls sideways by design.
+- **Reachability:** nothing unreachable at 390 px; the import sheet scrolls inside
+  its own body and every control measured inside the viewport.
+
+What this emulation cannot settle, stated plainly:
+
+- the **native file picker** is an Electron dialog and never opens under mobile
+  emulation, so the import was driven with a file object exactly as on desktop;
+- **touch was measured by layout**, not by real touch events, so gesture-only
+  interactions (long-press, drag) were not re-driven on the phone;
+- **no screen reader** session was run; names and roles are read from the DOM;
+- Obsidian's mobile shell hides some plugin palette commands, so views were opened
+  through `setViewState` rather than the command palette;
+- a reload-order artifact of `emulateMobile()` still applies: the plugin indexes
+  **0 of 12** questions until it is disabled and re-enabled, so the first mobile
+  frame reads “0 match”. Re-enabling restores 12.
+
+### The three remaining live-render items
+
+1. **12 px heatmap cells.** The cell is a real target — a focusable
+   `role="gridcell"` whose click opens that day's detail — so 12 px was half the
+   24 px minimum. `min-width`/`min-height` are now 24 px (visual radius and level
+   opacities unchanged); measured **24 × 24** live in the phone window. Future
+   days stay `aria-disabled` and are still never focus stops. Pinned in
+   `tests/heatmap-target.test.js`.
+2. **The 26-week stats scroller.** The `role="grid"` is now the focus stop
+   (`tabindex="0"`) with a hidden description, “Scroll sideways to see earlier
+   weeks.”, read on focus. Measured: 321 px of content in a 98–304 px box,
+   `scrollLeft` moved and focus was accepted. The embed already had this and was
+   re-verified unchanged. Pinned in `tests/heatmap-target.test.js`.
+3. **The 360 px stats floor.** Nothing clips at 360 or 320 px: the rows measure
+   258 px and 218 px with 0 clipped rows and 0 page overflow, because the
+   existing `@container qt-screen (max-width: 460px)` resets `min-width` to 0.
+   That reset is now pinned so a future edit cannot drop it.
+
+### The completed import
+
+The stalled-request run exposed a second defect: the single-file bar sat at
+**15 %** for the whole import and `status()` clamped at **98 %**, so no import
+could ever read 100. Progress fractions now advance through the AI and
+note-writing loops, and `finishProgress("Import complete.")` sets 100 just before
+the success screen replaces the running one. With a deterministic stub provider
+in the harness (no key, no network), `tests/import-completed-path.test.js`
+proves: a real fraction below 100 while work remains, “Found 1 question” with
+exactly one provider call, **100 / “Import complete.”** on completion, no error
+screen, one note written under `Questions/…—Q01.md` with `question_id` and
+`answer: B`, and the success heading “Created 1 note”. The only unproven link is
+a real provider's reply.
 
 ### What changed as a result
 
@@ -390,6 +455,21 @@ is the phone layout rather than a narrow desktop one.
 - **D3 and D4 settled:** stop stays inside the collapsed disclosure, and the
   module-over screen waits for Continue with no timer. Pinned in
   `tests/import-stop-disclosure.test.js` and `tests/practice-module-over.test.js`.
-- The import could not be run to completion (no AI provider key on this VM), so
-  the rows were measured against a deliberately stalled request; a finished
-  multi-file import is still unmeasured.
+- **Heatmap cells fixed:** the 12 px interactive day cell now has a 24 px
+  minimum and was measured 24 × 24 in the phone window; the stats grid is a
+  focus stop with a scroll description that is read on focus. Pinned in
+  `tests/heatmap-target.test.js`.
+- **360 px floor verified and pinned:** the stats rows stack at 360 and 320 px
+  (258 px and 218 px, no clipping, no page overflow) because the 460 px container
+  query resets their `min-width`.
+- **Completed import fixed and proven:** the bar reached only 15 % and the status
+  clamped at 98 %, so the run could never read 100; both now advance to
+  **100 / “Import complete.”** before the success screen. Proven end to end with
+  a deterministic stub provider in `tests/import-completed-path.test.js` (bar,
+  review count, note with `question_id` and `answer: B`, success heading); a real
+  provider's reply is the one link still unproven.
+- **The phone pass closed the remaining rows:** seven screens measured at
+  390 × 844 with the plugin's mobile path on — 0 horizontal overflow, 0 targets
+  under 24 px, no clipped text, nothing occluded by the 52 px navbar. The stats,
+  workspace, embed, settings and import screens were measured on the phone rather
+  than inferred from desktop.

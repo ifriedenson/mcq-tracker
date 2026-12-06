@@ -1,3 +1,13 @@
+## 1.309.1 - 2026-12-06
+
+- **A finished import reaches 100.** The single-file bar used to stop near the
+  start and could never show completion; it now advances through the AI read and
+  the writes and says “Import complete.” before the success screen.
+- **Heatmap days are 24 px targets.** Each day in Study statistics is a real
+  button-sized target, so a thumb lands on the day it aimed at.
+- **The 26-week statistics strip works from the keyboard.** The grid takes focus
+  and names the sideways scroll; the dashboard embed already worked this way.
+
 ## 1.309.0 - 2026-12-06
 
 - **“This Module Is Over” waits for Continue.** The 2.2 s auto-advance is gone;

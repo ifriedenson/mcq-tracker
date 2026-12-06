@@ -37,7 +37,11 @@ action redraw, the Calendar month grid's ARIA rows and single tab stop, the
 Review calendar's and Local events' roving day strips and the study heatmap's
 focus ring are fixed and tested as well.
 Every other row is marked **Blocked** with the reason that applies. No row is
-left as a bare open item. Rows whose fix is code-level are pinned by tests that
+left as a bare open item. In 1.309.1 the last three `live-render` rows (the 12 px
+heatmap cells, the 26-week scroller and the 360 px stats floor) were measured and
+closed, the phone pass ran in real mobile emulation at 390 × 844 across seven
+screens, and the completed-import gap was closed for everything except a real
+provider's reply. Rows whose fix is code-level are pinned by tests that
 fail on the parent tree; claims that need a rendered window (contrast, target
 size, reduced motion, real keyboard traversal, grid layout) stay in the live
 queue at the end of this document.
@@ -486,12 +490,12 @@ Settled this pass: six rows are code-level and converted (`tests/insights-a11y.t
 
 ## Study dashboard embed — `src/analytics-embed.js`
 
-Settled this pass: nine rows converted, none needed pinning (every convertible row needed a change), and one stays **Blocked** with the same blocker as before. The pane was not rendered in an Obsidian window: the markup is asserted through the mounted fake DOM, and the day formatting is asserted in the machine's default locale (the ISO key remains the fallback), not in a `de-DE` window.
+Settled this pass, and closed outright: nine rows converted in 1.308.5 and the last **Blocked** row (the 26-week scroller) was measured at 390 px in 1.309.1, so nothing here stays Blocked. The markup is asserted through the mounted fake DOM; the strip's box, focus and scroll were measured in the real window.
 
 - **P1** `:105-107` — heatmap is 84 bare divs with `aria-label` but no role, tab stop or text alternative — **Fixed** without adding 84 tab stops: the heatmap is one `role="group"` focus stop named with its own summary (“Study heatmap, last 26 weeks: 0 active days, 0 logged minutes.”), every day is a `role="img"` whose name is its date and minutes, future days stay hidden, and **0** day cells are tabbable. Live at 1280: group `focus()` accepted, 182 cells `role="img"`. Pinned by `tests/dashboard-embed-semantics.test.js`.
 - **P1** `:155-156` — retention columns carry their week only in `title` — **Fixed**: each column is a `role="img"` whose `aria-label` is the same sentence as its tooltip (“Oct 27: 60% of 5 review attempts”), so the chart is readable without hovering; the date is written with `Intl.DateTimeFormat` and the ISO key is only the fallback. Pinned by “the retention columns name their week instead of relying on a tooltip”.
 - **P1** `:187` — every weak-spot button is named just "Practice" (unlike `:327-328`) — **Fixed**: each button reads “Practice skill: cells”, leading with its visible word and naming the row and field it starts. Pinned by “every practice button in the embed names the row it starts”.
-- **P1** `:101` — the only horizontal scroller has no `tabindex`/role/label *(needs measurement at 26 weeks)* — **Blocked** `live-render`: whether the 26-week strip overflows and needs a keyboard-reachable scroller can only be settled by measuring the rendered note at a named width.
+- **P1** `:101` — the only horizontal scroller has no `tabindex`/role/label — **Fixed and measured** (re-verified in 1.309.1): the strip is a `role="group"` focus stop with `tabindex="0"` and its own summary label. At 390 px phone width it holds **387 px of content in a 304 px box**, scrolls sideways, takes focus, and **0** day cells are tabbable; the note itself never scrolls sideways. Pinned by `tests/dashboard-embed-semantics.test.js`.
 - **P2** `:294-295` — mastery trend "↑ 12" means nothing without `title` — **Fixed**: the arrow span is a `role="img"` with the trend sentence as its name (“Up 1 mastered vs the previous window.”), and the heading keeps the tooltip. Pinned by “the mastery trend and bar read as sentences…”.
 - **P2** `:316-318`, `:320-330` — mastery segments are colour + `title` — **Fixed**: the bar is one `role="img"` labelled with its counted bands, the segments are `aria-hidden` decoration with tooltips kept, and the legend swatches are `aria-hidden` because the legend rows carry the text. Pinned by the same case.
 - **P2** `:110-112` — legend swatches and future heat cells should be hidden from AT — **Fixed**: the five legend swatches are `aria-hidden`, and a day after today is `aria-hidden` with no reading, so the heatmap no longer announces zeros for days that have not happened. Pinned by “the heatmap reads days as dates…”.
@@ -502,16 +506,16 @@ Settled this pass: nine rows converted, none needed pinning (every convertible r
 
 ## Study statistics — `src/study-stats-view.js`
 
-Settled this pass: three rows converted, the two already-Fixed rows (the shared focus ring and the progressbar meters) kept as they were without being reopened, and two stay **Blocked** with the same blockers. Nothing was rendered in an Obsidian window; the heatmap's keyboard behaviour and wording are asserted through the mounted fake DOM, not seen.
+Settled this pass, and closed outright: three rows converted, the two already-Fixed rows (the shared focus ring and the progressbar meters) kept as they were, and the last two **Blocked** rows — the 12 px cells and the 360 px floor — were measured and fixed in 1.309.1. Nothing here stays Blocked. The heatmap's 24 × 24 cell, its focus stop and the 360/320 px rows were measured in the real window.
 
-- **P1** `:184-187` + `styles.css:9294` — heatmap cells are 12×12, half the 24 px minimum — **Blocked** `live-render`: the cell size is a measured pixel fact, and the same file's `min-width` row needs the same 300 px measurement.
+- **P1** `:184-187` + `styles.css:9294` — heatmap cells are 12×12, half the 24 px minimum — **Fixed** (1.309.1). The cell is a real target: a focusable `role="gridcell"` whose click opens that day's detail, so 12 px was too small. `min-width`/`min-height` are now **24 px** (radius, level opacities and hover ring unchanged), measured **24 × 24** live in the 390 px window; future days stay `aria-disabled` and are still never focus stops. Pinned by `tests/heatmap-target.test.js`.
 - **P1** `:184-187` + `styles.css:191-195` — cells are focusable `gridcell` divs, but the global focus ring excludes `[role="gridcell"]` — **Fixed** by the ring, not by removing the cells from the keyboard: `[role="gridcell"]` joins the shared `:focus-visible` selector, so a heatmap cell draws the same token ring as every other control (no new colour, no change to the keyboard model). Pinned by “month grids expose real rows without moving a cell, and their cells take the shared ring”. The rendered ring was not viewed.
 - **P1** `:174-188` — `role="grid"`/`row` without column headers, selection or arrow navigation — **Fixed** for structure in 1.309.0: the heatmap renders **13 `role="row"`** (one per time bucket), a hidden **7 `role="columnheader"`** weekday row inside the grid, and **84 `role="gridcell"`** days each named with its date and minutes; the existing roving cell focus is unchanged. Live at 1280: 13 / 7 / 84 counted in the rendered DOM. Pinned by `tests/study-stats-semantics.test.js`.
 - **P1** `:127-137`, `:212-226`, `:232-247` — three div "tables" with only `data-label` — **Fixed**: each summary block is a `role="table"` with a header row of `role="columnheader"`s and a `role="rowheader"` for each bucket; live at 1280 the three tables report “Again rate by maturity” 4×4, “True retention by maturity” 3×5 and “Per-deck breakdown” 5×2 with their headers. Pinned by `tests/study-stats-semantics.test.js`.
 - **P2** `:44-50` — `bar()` has no progressbar semantics — **Fixed**: every meter is a `progressbar` with `aria-valuemin`/`max`/`now` and a name from its row (“Chance of recall now”, “<bucket> retention”, “<distribution>: <bucket>”). Pinned by “study statistics: every meter is a progressbar with its own values”.
 - **P2** `:184` — future days are focusable but only say "no counter recorded" — **Fixed**: a day after today is drawn with `aria-disabled="true"` and no control role, no `tabindex` and no handlers, and it reads “Oct 30: future day, nothing recorded yet” instead of reporting a zero; the selected-day panel now names its day in words and says “No reviews recorded on …” for a day with no counter, instead of the bare ISO key and “no counter recorded”. Pinned by “a future heatmap day is not a control and says what it is” and “the selected heatmap day is stated in words…”.
 - **P2** `:42`, `:185`, `:190` — `selectedHeatDay` never initialised — **Fixed**: the constructor starts it at `""`, so the first paint reads a real value instead of `undefined` and the empty-detail branch is reached only when no day is chosen. Pinned by the selected-day case above, which asserts a fresh view has no day open.
-- **P2** `styles.css:9868` — stats rows `min-width: 360px` in a 300 px sidebar *(needs measurement)* — **Blocked** `live-render`.
+- **P2** `styles.css:9868` — stats rows `min-width: 360px` in a 300 px sidebar — **Fixed / verified** (1.309.1): nothing clips at 360 or 320 px. The rows measure **258 px** and **218 px** with **0** clipped rows and **0** page overflow, because the existing `@container qt-screen (max-width: 460px)` resets `min-width` to 0 so the rows stack. The reset is pinned by `tests/heatmap-target.test.js` so it cannot be dropped.
 - **P2** `:74-80` — lowercase KPI labels against Title Case headings — **Fixed**: the summary row reads Reviews, Card reviews, Study days, Memory now and Leeches, matching the card headings beside them. Pinned by “the KPI row reads in Title Case like the headings beside it”.
 
 ## Task list — `src/task-list-view.js`
@@ -700,19 +704,45 @@ same Obsidian 1.15.1 window at 1280 × 900, after loading the rebuilt bundle.
 | I2 focus after Start | `BODY` before; H3 “Importing” after `claimRunningFocus()` | fixed |
 
 The import was driven with a real 2-page PDF and the local Ollama preset, with
-the model request left pending so the running screen stayed up: the run reached
-the progress bar and the disclosure but did not complete, because no AI provider
-key exists on this VM. A finished multi-file import remains unmeasured.
+the model request left pending so the running screen stayed up. That run exposed
+the last real defect: the single-file bar sat at **15 %** and `status()` clamped
+at **98 %**, so no import could ever read 100. Progress now advances through the
+AI and note-writing loops and `finishProgress("Import complete.")` sets 100 just
+before the success screen. With a deterministic stub provider (no key, no
+network), `tests/import-completed-path.test.js` proves the completed path: a real
+fraction below 100 while work remains, “Found 1 question” with exactly one
+provider call, **100 / “Import complete.”**, no error screen, one note written
+with `question_id` and `answer: B`, and “Created 1 note”. Only a real provider's
+reply remains unexercised.
 
 ### Still unverified
 
 This pass used Obsidian's default light and dark themes only; other themes,
 snippets and user accent colours were not run, so their contrast is unmeasured.
-The phone layout was measured as a 320 px sidebar inside a desktop window, not
-in the mobile app. Focus visibility was checked through the harness's sixteen Tab
-stops and the focused input's computed ring, not with a screen reader or a
+The phone pass is now a real mobile emulation (`app.emulateMobile(true)`,
+390 × 844, `mobilePracticeView` on, plugin re-enabled after the shell switch):
+seven screens measured, 0 horizontal overflow, 0 targets under 24 px, no clipped
+text, no plugin content under the 52 px navbar. It still cannot settle the native
+file-picker dialog (the import was driven with a file object), real touch or
+long-press gestures, or a screen-reader session; views were opened through
+`setViewState` because the mobile shell hides some palette commands. Focus
+visibility was checked through focus/`activeElement` and the computed ring, not a
 sighted keyboard-only walkthrough. The Pomodoro phase change across a real
 boundary and the hover/pressed visuals were not screenshotted.
+
+### 1.309.1 re-check (Dec 6, 2026)
+
+The three remaining live-render items are measured and closed: the 12 px heatmap
+cell is now a **24 × 24** target (`min-width`/`min-height`, pinned by
+`tests/heatmap-target.test.js`), the 26-week stats grid is a **focus stop with a
+scroll description** (“Scroll sideways to see earlier weeks.”, 321 px of content
+in a 98–304 px box, focus and `scrollLeft` both accepted), and the **360 px floor**
+is reset by the 460 px container query — rows measure 258 px at 360 and 218 px at
+320 with no clipping. The completed-import gap is closed for everything but a real
+provider's reply: the bar used to stall at 15 % and never reach 100, and now
+advances to **100 / “Import complete.”** before the success screen, proven with a
+deterministic stub in `tests/import-completed-path.test.js` (review count, one
+provider call, a note with `question_id` and `answer: B`, success heading).
 
 
 ## The remaining rows: the exact blocker
@@ -741,9 +771,9 @@ The sitting-down version of this list is [docs/render-pass.md](render-pass.md):
 the six windows in the order you would open them, and for each row the number
 that decides it.
 
-- **300 px sidebar:** Calendar week grid (`:186-230`), Table dock button height (`styles.css:13536-13539`), Review/Insights stats rows (`styles.css:9868`), analytics scroller (`:101`).
+- **300 px sidebar:** Calendar week grid (`:186-230`), Table dock button height (`styles.css:13536-13539`). The Review/Insights stats rows (`styles.css:9868`) and the analytics scroller (`:101`) closed in 1.309.1 (rows stack at 360/320 px; the strip focus stop was measured at 390 px).
 - **390 px phone:** Practice pause/resume target (`:1223-1237`), Cards bulk checkbox (`:566-578`), Calendar/Review/Local-events other-month `opacity: .45`, eliminated-choice fade (`styles.css:15605-15612`), agent toolbar icons (`styles.css:14398-14412`), browser toolbar 28 px (`:185`).
-- **Contrast samples:** Local events `--text-on-accent` over a user-chosen event colour (`:229`), Pomodoro transform fill (`styles.css:9305-9308`), study heatmap 12 px cells (`styles.css:9294`).
+- **Contrast samples:** Local events `--text-on-accent` over a user-chosen event colour (`:229`), Pomodoro transform fill (`styles.css:9305-9308`). The study heatmap 12 px cells (`styles.css:9294`) closed in 1.309.1 as a **24 × 24** target.
 - Each needs the measured rectangle or ratio at that width before it can be called fixed.
 
 ### Code-only queue (no outside blocker; the exact edit is named)
@@ -764,8 +794,8 @@ re-read against their source at 1.308.12 and now say what is actually left:
 - **Agent:** live status/results for vault search (`agent-view.js:1282-1320`), `aria-pressed` on “Show archived” (`chat-panel.js:1424-1429`), selected conversation tab state (`agent-view.js:627-648`), the Enter hint moved out of `title` (`chat-panel.js:368-376`), `…` and search-text preservation (`agent-view.js:137`, `:1312`), `autocomplete="off"` (`chat-panel.js:1416-1420`, `:1456`).
 - **Web browser:** `inputmode="url"`/`autocomplete="off"` on the address field (`:171-174`), the private-tab note tied to its `role="note"` hints (`:246-252`).
 - **Insights:** `aria-pressed` on the Overview field chips (`:346-352`), `role="img"` with a text alternative and a hidden legend on the 84-cell heatmap (`:328-336`), the legend/mastery `title` repeats (`:316-318`, `:320-330`), `progressbar` on the course meters (`:600-610`), `aria-expanded` on “Show all” (`:1044`), heading/list structure in the error log (`:1018-1030`).
-- **Analytics embed:** settled — every row in this bullet is Fixed except the 26-week scroller (`:101`), which stays Blocked `live-render` (see its section). The heatmap's role and text alternative (`:105-107`) closed in 1.309.0.
-- **Study statistics:** settled — the headers, the three tables, the future-cell path, `selectedHeatDay` and the KPI casing are Fixed (1.308.x–1.309.0). Blocked: the 12 px heatmap cells (`:184-187`) and the 360 px stats row floor (`styles.css:9868`), both `live-render`.
+- **Analytics embed:** settled — every row in this bullet is Fixed, including the 26-week scroller (`:101`), which was measured at 390 px in 1.309.1 (named focus stop, 304 px box for 387 px of content, 0 tabbable days). The heatmap's role and text alternative (`:105-107`) closed in 1.309.0.
+- **Study statistics:** settled — the headers, the three tables, the future-cell path, `selectedHeatDay` and the KPI casing are Fixed (1.308.x–1.309.0), and the last two live-render rows closed in 1.309.1: the heatmap cells are **24 × 24** targets and the **360 px floor** resets under 460 px (rows stack at 360/320 with no clipping). Pinned by `tests/heatmap-target.test.js`.
 - **Assignments:** task context in the repeated row actions (`:232-243`), a count/empty announcement on filter change (`:130-132`), separators in the summary (`:67-72`).
 - **Timed test:** navigator names carrying answered/flagged state (`:759-767`), a status line at the section boundary (`:243`), `h2` page titles (`:313`, `:913`), the setup fields grouped (`:138-152`), a per-minute clock announcement (`:116`), the disabled Remove explanation (`:362`).
 - **Import window/dialog:** settled — the panel is a named, focusable region and reopening returns focus (1.308.10), and both bars are named progress readings, failures are announced, and the review count, long titles, queue button and overnight option read on screen (1.308.11). The window is deliberately **not** routed through `QtModal.open()`: the panel outlives its popout and closing a window must not cancel a running import, so the panel carries the name and focus itself (see the Import window section). All three former Blocked rows were settled in 1.309.0: the disclosure stays (owner chose (a), pinned by `tests/import-stop-disclosure.test.js`), Start focuses the running heading (pinned in `tests/import-dialog-a11y.test.js`), and the shimmer measures static under reduced motion. Nothing in this section is open.

@@ -9458,7 +9458,18 @@ button.qt-due-row:hover {
 .qt-study-stats-heatmap { display: flex; gap: 3px; overflow-x: auto; padding: 6px 0; }
 .qt-study-stats-heatmap-week { display: flex; flex-direction: column; gap: 3px; }
 .qt-study-stats-heatmap-head { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
-.qt-study-stats-heatmap-cell { width: 12px; height: 12px; border-radius: var(--qt-radius-xs); background: var(--background-modifier-border); cursor: pointer; }
+.qt-study-stats-heatmap-cell {
+  /* 24 px is the WCAG 2.5.8 minimum: the 12 px cell is a real click target
+     that opens the day, so its hit area may not be smaller than the pause
+     control's. The strip still scrolls sideways. */
+  width: 12px;
+  height: 12px;
+  min-width: 24px;
+  min-height: 24px;
+  border-radius: var(--qt-radius-xs);
+  background: var(--background-modifier-border);
+  cursor: pointer;
+}
 .qt-study-stats-heatmap-cell.is-level-1 { background: var(--qt-accent-fill); opacity: 0.3; }
 .qt-study-stats-heatmap-cell.is-level-2 { background: var(--qt-accent-fill); opacity: 0.5; }
 .qt-study-stats-heatmap-cell.is-level-3 { background: var(--qt-accent-fill); opacity: 0.75; }

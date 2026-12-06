@@ -14,6 +14,16 @@ const WHATS_NEW_STORAGE_KEY = "mcqTrackerWhatsNew";
 
 const RELEASES = [
   {
+    version: "1.309.1",
+    date: "December 6, 2026",
+    title: "Import finishes, heatmap days fit a thumb",
+    bullets: [
+      "The import bar now runs to the end and says Import complete before the success screen.",
+      "Study statistics heatmap days are 24 px targets, so a phone tap lands on the day you meant.",
+      "The 26-week statistics heatmap takes keyboard focus and says how to scroll it sideways.",
+    ],
+  },
+  {
     version: "1.309.0",
     date: "December 6, 2026",
     title: "A Continue press, a keyboard timeline, readable grids",
