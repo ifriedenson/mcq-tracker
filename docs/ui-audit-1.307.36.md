@@ -108,6 +108,8 @@ queue at the end of this document.
 | Web browser: the bookmark star reports `aria-pressed` and its name flips to “Remove this bookmark” once saved | `src/web-browser-view.js`, `tests/web-browser-view.test.js` |
 | Review calendar: every day cell (month, week strip and phone agenda) names its due count, and a zero day reads 0 instead of “·” | `src/review-calendar-view.js`, `tests/review-calendar.test.js` |
 | Study statistics: every meter is a `progressbar` with its own values and name | `src/study-stats-view.js`, `tests/study-stats.test.js` |
+| Advanced Tables dock: an `h3` title, a `role="status"` line, one named `group` per control row, plain labels as the buttons' names and spelled-out names for the arrow/symbol buttons | `src/table-controls-view.js`, `tests/table-commands.test.js` |
+| Calendar: the colour-only class dots are `aria-hidden`, with the cell's own label carrying the class and extra counts | `src/calendar-view.js`, `tests/calendar.test.js` |
 
 The backlog below carries a state on every row.
 
@@ -234,12 +236,12 @@ Every finding in this section is **Fixed** this pass, pinned in
 
 ## Advanced Tables dock — `src/table-controls-view.js`
 
-- **P1** `:100-103` — five group labels are bare spans; 18 buttons read as one flat run — **Blocked** `pane-pass`.
+- **P1** `:100-103` — five group labels are bare spans; 18 buttons read as one flat run — **Fixed**: each control row is a `role="group"` named by its caption (the visible caption is `aria-hidden` so it is not read twice), and the plain labels are the buttons' own names. Pinned by “the dock names its groups, announces its status and uses one heading level”.
 - **P1** `:93-96` — every action calls `draw()`, which empties the container; focus lost per press — **Fixed**: `draw(focusKey)`/`paint()` redraw the panel with the shared focusin fingerprint and restore the host's `scrollTop`, so the action that was pressed keeps the keyboard. The editor is a separate element and keeps its own focus while the dock redraws, so the old blocker (“no model for the editor's focus”) did not apply once the panel watched its own focus. Pinned by `tests/table-commands.test.js` (“the docked panel keeps focus on the pressed action after it redraws”), which fails on the parent tree.
 - **P1** `styles.css:13536-13539` — buttons ≈22 px tall; dock is outside `.qt-wrap` *(needs measurement)* — **Blocked** `live-render`.
-- **P2** `:86-90` — status line is not a live region — **Blocked** `pane-pass`.
-- **P2** `:82` — first heading is `h4` — **Blocked** `pane-pass`.
-- **P2** `:107` — `aria-label` duplicates visible text; arrow glyphs announced as arrows — **Blocked** `pane-pass`.
+- **P2** `:86-90` — status line is not a live region — **Fixed**: the line is `role="status"` with `aria-live="polite"`, so the table it reports is announced after a redraw. Pinned by the same dock test.
+- **P2** `:82` — first heading is `h4` — **Fixed**: the dock's title is an `h3` under the leaf's own heading, with no `h4` left. Pinned by the same dock test.
+- **P2** `:107` — `aria-label` duplicates visible text; arrow glyphs announced as arrows — **Fixed**: plain labels are their own name (no duplicate `aria-label`), and the seven glyph labels carry spelled-out names (“Move row down”, “Sort ascending”, “Sum formulas”) instead of being read as arrows. Pinned by the same dock test.
 - **P2** `:33-40` — delete row/column sits among insert buttons with no confirmation note — **Blocked** `product-decision`.
 
 ## Flashcards — `src/cards-view.js`
@@ -321,7 +323,7 @@ Every finding in this section is **Fixed** this pass, pinned in
 - **P1** `:194-195` — event card is `role="button"` containing real buttons — **Blocked** `interaction-model`.
 - **P1** `styles.css:643-646` — other-month cell `opacity: .45` on a focusable cell — **Blocked** `live-render`.
 - **P2** `:663-664` — every gridcell `tabindex="0"` (35–42 stops/month) — **Fixed**: only the selected day is in the tab order (`0`), every other cell is `-1`, and the existing Arrow keys move the selection and put focus on the new cell through `_focusKey`/`focusDay`. `focusClaimed` now lets that explicit key win over the remembered fingerprint, so the cell arrowed to is not replaced by the old one. Pinned by the same test (exactly one `0`, on the selected day; every other cell `-1`).
-- **P2** `:678-691` — class dots colour-only; dots carry only `title` — **Blocked** `pane-pass`.
+- **P2** `:678-691` — class dots colour-only; dots carry only `title` — **Fixed**: the dot container is `aria-hidden`, so the colour is decoration and the cell's own label (“<date>, 2 classes, 3 more”) carries the information; the pointer tooltip stays. Pinned by “view: class dots are decoration and the cell itself names the count”.
 - **P2** `src/calendar-model.js:110-111`, `:644`, `:652` — hardcoded English month/weekday/day headings — **Blocked** `pane-pass`: the `Intl` helpers Focus day now uses are the template.
 - **P2** `:401`, `:473` — decorative 🎓/📅 read aloud — **Blocked** `pane-pass`.
 - **P2** `:186-230` — week grid is absolutely positioned divs; hour gutter not associated *(needs measurement at 300 px)* — **Blocked** `live-render`.
@@ -424,7 +426,7 @@ Every finding in this section is **Fixed** this pass, pinned in
 - **P1** `:156-163` — Open/All/Graded filter is `is-active` only — **Fixed**: the chips sit in a `role="group"` named “Filter assignments” and each carries `aria-pressed` for the current filter. Pinned by “assignments: the filter chips are pressed toggles in a named group”.
 - **P1** `:232`, `:234`, `:243` — every row repeats "Open"/"Mark done"/"Grade" with no task context — **Blocked** `pane-pass`.
 - **P1** `:130-132` — filter change announces no count or empty result — **Blocked** `pane-pass`.
-- **P2** `:157` — filter row has no group name — **Blocked** `pane-pass`.
+- **P2** `:157` — filter row has no group name — **Fixed**: the row is a `role="group"` named “Filter assignments”. Pinned by “assignments: the filter chips are pressed toggles in a named group”.
 - **P2** `:67-72` — summary spans run together without separators — **Blocked** `pane-pass`.
 
 ## Import window — `src/import-window.js`
@@ -576,6 +578,71 @@ stops and the focused input's computed ring, not with a screen reader or a
 sighted keyboard-only walkthrough. The Pomodoro phase change across a real
 boundary and the hover/pressed visuals were not screenshotted.
 
+
+## The remaining rows: the exact blocker
+
+Every row below is still **Blocked**. Each names either the owner decision, the
+live measurement, or (for the code-only queue) the exact edit that is left — so
+nothing here is a vague “needs work”.
+
+### Owner decisions (no code change can settle these)
+
+- **Review sidebar `:275`, Calendar `:194-195`, Local events `:228-238`** — a row/frame that is itself `role="button"` contains real buttons. The owner must choose which control owns the row's action: (a) the row keeps the click and the inner buttons move out of it, (b) the row becomes a plain container and a visible “Open” button carries the action, or (c) the row keeps the click and the inner buttons are removed. Each changes the click contract.
+- **Practice `:297-303`** — 21 `aria-pressed` buttons plus a duplicate `<select>` drive one exclusive choice. Owner must say whether the `<select>` stays (then the chips become a listbox with one tab stop) or goes (then the chips become a radio group).
+- **Practice `:2121`** (day-timeline canvas) and **`:2402-2445`** (drag-only moves) — owner must choose between a parallel DOM list of blocks behind the canvas and keeping the canvas pointer-only with a documented alternative; and whether an Edit date field is added for moves (it changes how a move is represented and undone).
+- **Practice `:2408-2440`** — right-click / 550 ms long-press cancel has no keyboard path. Owner must choose the keyboard equivalent (context-menu key, Delete, or a per-block menu button).
+- **Reference `:344-355`** — the section `<select>` and the tab strip write the same state. Owner must say which one goes (or that the select becomes the only switcher).
+- **Reference `:2816-2834`** — periodic table `gridcell` buttons override the button role. Owner must choose a real grid (rows/headers) or plain buttons in a labelled group.
+- **Web browser `:198-212`** — listbox restructure: owner must choose whether the close control moves outside each option and whether closing keeps an undo; then a rendered check at 1280 and 390 confirms the strip still fits.
+- **Web browser `:264-266`**, **Timed test `:232`/`:779-790`**, **Pomodoro `:69-70`**, **Today `:658`**, **Table dock `:33-40`** — destructive or session-ending actions need a confirm/undo, which sets what “undo” restores (history, a submitted test, a focus session, played minutes). Owner decision.
+- **Review sidebar `:103`** — grade/Postpone remove the row they were pressed on; owner must choose the focus destination (next row, section heading, list start).
+- **Practice `:1985-2000`**, **Timed test `:243`** — the auto-advance pacing is the owner's; the announcement half is in the code-only queue.
+- **Insights `:860`, `:937`, `:1036`** — `<a>` without `href` needs Obsidian `openLinkText`, which changes the click contract. Owner decision.
+- **Import window `:1594-1606`** — stopping a running import lives in a collapsed disclosure; owner must say whether Stop is promoted to the bar.
+
+### Live checks (need a rendered Obsidian window at a named size)
+
+- **300 px sidebar:** Calendar week grid (`:186-230`), Table dock button height (`styles.css:13536-13539`), Review/Insights stats rows (`styles.css:9868`), analytics scroller (`:101`).
+- **390 px phone:** Practice pause/resume target (`:1223-1237`), Cards bulk checkbox (`:566-578`), Calendar/Review/Local-events other-month `opacity: .45`, eliminated-choice fade (`styles.css:15605-15612`), agent toolbar icons (`styles.css:14398-14412`), browser toolbar 28 px (`:185`).
+- **Contrast samples:** Local events `--text-on-accent` over a user-chosen event colour (`:229`), import shimmer under reduced motion (`styles.css:3434-3435`), Pomodoro transform fill (`styles.css:9305-9308`), study heatmap 12 px cells (`styles.css:9294`).
+- Each needs the measured rectangle or ratio at that width before it can be called fixed.
+
+### Code-only queue (no outside blocker; the exact edit is named)
+
+These are mechanical and deliberately left for the pane's own next pass so each
+arrives with its restored-state or announcement test, not as a half-conversion:
+
+- **Today:** visible `<label for>` on the status select (`:308-310`), heading before the date (`:76-77`), a per-minute live region (`:78`), a status line for the async grade (`:589-596`), a real label on the focus-session course (`:667`).
+- **Practice:** named filter chips and `for` on their labels (`:818-828`), a `role="status"` line for module-over and the section change, `role="timer"` on the countdowns (`:1218`, `:1933`), `…` and `name`/`autocomplete` on the inputs (`:812`, `:2556`, `:2634`, `:3147`), `deleteWithUndo` on the six remaining deletes (`:2716`, `:2773`, `:2996`, `:3118`, `:3161`, `:3626`), `aria-pressed` on the section tabs (`:301`, `:782`, `:2060`), the visible duration in the grid-cell labels (`:2580`).
+- **Reference:** a live region and result count on element search (`:2836-2852`), `role="img"`/`<title>` on the SMILES SVG (`:2882-2893`), `aria-pressed` on the unit/calculator/subject chips (`:2964-2970`), a visible label on the converter amount (`:2966-2980`), `→` and `Intl.NumberFormat` (`:3028`), live result counts on the three searches (`:2914-2924`, `:3039-3043`), spelled-out keypad names (`:443-450`), “Tap” → “Select” on desktop (`:2790`), `name`/`autocomplete` on the calculator inputs (`:228`).
+- **Cards:** `aria-pressed` on the deck/course/quality chips (`:531-541`, `:713-724`), the visible word in the “Fix” label (`:686-690`), one name for the answer textarea (`:1316-1321`), a dictation label that follows the text (`:1331-1337`), linked hints and `title` on truncated titles (`:471-475`).
+- **Review sidebar:** `aria-pressed` on List/Calendar (`:97-104`), `for`/`aria-labelledby` on the three fields (`:145-166`), `deleteWithUndo` on “Remove from review” with its own restored-state test (`:270-274`), the stat explanations moved out of `title` (`:126-133`).
+- **Review calendar:** `aria-current="date"` for today and selected (`:199-204`), the visible word in “Prev” (`:138`), `Intl` weekday/month names (`:6-9`), a real heading for the selected day (`:218`), a live region for the day panel (`:216-244`).
+- **Calendar:** `Intl` month/weekday/day headings (`src/calendar-model.js:110-111`, `:644`, `:652`), the 🎓/📅 glyphs `aria-hidden` (`:401`, `:473`), a live region for the 30 s countdown (`:786-800`).
+- **Local events:** `for`/`aria-labelledby` on the event form (`:50-53`, `:64-88`), the visible word in Prev/Next (`:283`, `:290`), a real heading for the selected day (`:250`), `Intl` month/day names (`:25-28`).
+- **Agent:** live status/results for vault search (`agent-view.js:1282-1320`), `aria-pressed` on “Show archived” (`chat-panel.js:1424-1429`), selected conversation tab state (`agent-view.js:627-648`), the Enter hint moved out of `title` (`chat-panel.js:368-376`), `…` and search-text preservation (`agent-view.js:137`, `:1312`), `autocomplete="off"` (`chat-panel.js:1416-1420`, `:1456`).
+- **Web browser:** `inputmode="url"`/`autocomplete="off"` on the address field (`:171-174`), the private-tab note tied to its `role="note"` hints (`:246-252`).
+- **Insights:** `aria-pressed` on the Overview field chips (`:346-352`), `role="img"` with a text alternative and a hidden legend on the 84-cell heatmap (`:328-336`), the legend/mastery `title` repeats (`:316-318`, `:320-330`), `progressbar` on the course meters (`:600-610`), `aria-expanded` on “Show all” (`:1044`), heading/list structure in the error log (`:1018-1030`).
+- **Analytics embed:** role and text alternative on the 84-cell heatmap (`:105-107`), the week in the retention column labels (`:155-156`), task context in the weak-spot “Practice” names (`:187`), the trend `title` (`:294-295`), the mastery swatches (`:316-330`), hidden legend/future cells (`:110-112`), `Intl` dates (`:106-107`), the literal `**Don't know**` (`:198`), heading structure (`:64-66`), `progressbar` meters (`:124-126`, `:180-182`).
+- **Study statistics:** column headers and arrow navigation on the heatmap (`:174-188`), the three `div` tables (`:127-137`, `:212-247`), future cells out of the keyboard path (`:184`), `selectedHeatDay` initialised (`:42`, `:185`, `:190`), KPI label casing (`:74-80`).
+- **Assignments:** task context in the repeated row actions (`:232-243`), a count/empty announcement on filter change (`:130-132`), separators in the summary (`:67-72`).
+- **Timed test:** navigator names carrying answered/flagged state (`:759-767`), a status line at the section boundary (`:243`), `h2` page titles (`:313`, `:913`), the setup fields grouped (`:138-152`), a per-minute clock announcement (`:116`), the disabled Remove explanation (`:362`).
+- **Import window/dialog:** `createSession` routed through `QtModal.open()` so `describeDialog()` names the panel (`import-window.js:57-66`), the reopen repaint moved to the paint path (`:89-90`), a `progressbar` and live status on the bar (`import-modal.js:1580`, `:456-462`), `role="alert"` on the failure block (`:2579-2589`), the review count and titles (`:2623-2629`, `:2645-2646`, `:1583-1586`), one bar on the progress notice (`:255-270`), the overnight option's meaning (`:1088-1093`).
+
+## Established conversion
+
+The conversion used by every focused pane above is now the project's model, and
+the rows it covers are: Today, Review calendar, the timed test, Insights,
+Reference (frame and section switch), the Web browser (painted chrome and tab
+strip), the Advanced Tables dock, Study workspace (fingerprint only), Calendar,
+Local events and the three day strips. Mount the frame once, then paint into it
+through `render(focusKey)`/`paint()` with the shared `focusin` fingerprint from
+`src/view-helpers.js`, patch in place where the shell must survive, restore the
+`scrollTop` the pane already tracks, and give a rebuilt cell an explicit claim
+key (`claimFocus`, `_focusKey`, `month:`/`week:`/`agenda:`/`tab:<id>`) when the
+pressed control is replaced or its name changes. A pane that replaces only its
+list may paint the list and leave the frame mounted; a pane whose whole shell
+changes still restores the fingerprint after painting.
 
 ## Cross-cutting findings
 
