@@ -191,7 +191,7 @@ test("local events: phone day navigation keeps focus on Prev and Next", async ()
   view.contentEl = dom.root;
   view.selected = "2026-11-01";
   view.render();
-  const next = () => findIn(view.contentEl, (el) => el.getAttribute && el.getAttribute("aria-label") === "Next day").at(-1);
+  const next = () => findIn(view.contentEl, (el) => el.meta.tag === "button" && el.textContent === "Next day").at(-1);
   const button = next();
   assert.ok(button, "the phone agenda draws its day steps");
   watchFocus(dom, button);
@@ -236,4 +236,30 @@ test("local events: the category filter is a pressed toggle in a named group", a
   const rebuilt = tabs().find((tab) => tab.textContent === "Study");
   assert.equal(rebuilt.getAttribute("aria-pressed"), "true", "the pressed category follows the filter");
   assert.equal(tabs().find((tab) => tab.textContent === "All").getAttribute("aria-pressed"), "false");
+});
+
+test("local events: the day steps carry their words and the selected day is named as a date", () => {
+  obsidian.Platform.isMobile = true;
+  obsidian.Platform.isPhone = true;
+  const app = makeApp([]);
+  const view = new T.LocalEventsView({ app }, localPlugin(app));
+  const dom = makeDom();
+  view.contentEl = dom.root;
+  view.selected = "2026-11-01";
+  view.render();
+  const buttons = findIn(view.contentEl, (el) => el.meta.tag === "button" && /day$/.test(String(el.textContent).trim()));
+  obsidian.Platform.isMobile = false;
+  obsidian.Platform.isPhone = false;
+  assert.ok(buttons.some((el) => String(el.textContent).trim() === "Previous day"), "the day steps read as words");
+  assert.ok(buttons.every((el) => !el.getAttribute("aria-label")), "no label overrides the visible words");
+  obsidian.Platform.isMobile = false;
+  obsidian.Platform.isPhone = false;
+  const desktop = makeDom();
+  const desktopView = new T.LocalEventsView({ app }, localPlugin(app));
+  desktopView.contentEl = desktop.root;
+  desktopView.selected = "2026-11-01";
+  desktopView.render();
+  const headings = findIn(desktopView.contentEl, (el) => el.meta.tag === "h3").map((el) => String(el.textContent));
+  assert.ok(headings.some((text) => /Sunday, November 1/.test(text)), `the selected day is a date: ${headings.join(" | ")}`);
+  assert.ok(!headings.includes("2026-11-01"), "the raw key is not used as a heading");
 });

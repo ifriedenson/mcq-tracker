@@ -11,6 +11,12 @@ const MONTHS = ["January", "February", "March", "April", "May", "June", "July", 
 const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const WEEK_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
+/** Weekday labels for a Monday-first or Sunday-first week, in the app's language. */
+function weekLabels(weekStartsOn) {
+  if (weekStartsOn !== "sunday") return WEEK_LABELS;
+  return [WEEK_LABELS[6], ...WEEK_LABELS.slice(0, 6)];
+}
+
 function eventMeta(event) {
   const time = event.startTime ? `${event.startTime}${event.endTime ? `–${event.endTime}` : ""} · ` : "";
   const location = event.location ? ` · ${event.location}` : "";
@@ -310,7 +316,7 @@ class LocalEventsView extends ItemView {
     }
 
     const listCard = root.createDiv({ cls: "qt-study-card" });
-    listCard.createEl("h3", { text: this.selected });
+    listCard.createEl("h3", { text: dayLabel(this.selected) });
     const selectedEvents = (byDay.get(this.selected) || []).slice();
     if (!selectedEvents.length) {
       listCard.createDiv({ cls: "qt-study-empty", text: "No events on this day." });
@@ -343,16 +349,16 @@ class LocalEventsView extends ItemView {
     const selectedEvents = eventsOnDate(events, this.selected);
     const agenda = root.createDiv({ cls: "qt-day-agenda qt-local-events-agenda" });
     const nav = agenda.createDiv({ cls: "qt-day-agenda-nav" });
-    nav.createEl("button", { cls: "qt-day-agenda-step", text: "Prev", attr: { "aria-label": "Previous day" } }).addEventListener("click", () => this.shiftDay(-1));
+    nav.createEl("button", { cls: "qt-day-agenda-step", text: "Previous day" }).addEventListener("click", () => this.shiftDay(-1));
     const title = nav.createDiv({ cls: "qt-day-agenda-title" });
     title.createDiv({ cls: "qt-day-agenda-date", text: dayLabel(this.selected) });
     title.createDiv({
       cls: "qt-day-agenda-sub",
       text: selectedEvents.length ? `${selectedEvents.length} event${selectedEvents.length === 1 ? "" : "s"}` : "No events",
     });
-    nav.createEl("button", { cls: "qt-day-agenda-step", text: "Next", attr: { "aria-label": "Next day" } }).addEventListener("click", () => this.shiftDay(1));
+    nav.createEl("button", { cls: "qt-day-agenda-step", text: "Next day" }).addEventListener("click", () => this.shiftDay(1));
 
-    const labels = settings.weekStartsOn === "sunday" ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] : WEEK_LABELS;
+    const labels = weekLabels(settings.weekStartsOn);
     const week = agenda.createDiv({ cls: "qt-day-agenda-week" });
     for (let index = 0; index < 7; index++) {
       const key = addDaysKey(weekStart, index);
