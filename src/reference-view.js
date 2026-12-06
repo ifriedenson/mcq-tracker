@@ -504,7 +504,7 @@ class ReferenceView extends ItemView {
     const display = root.createDiv({ cls: "qt-calc-display" });
     const input = display.createEl("input", {
       cls: "qt-calc-input",
-      attr: { type: "text", inputmode: "decimal", placeholder: "0", "aria-label": "Calculator expression" },
+      attr: { type: "text", inputmode: "decimal", placeholder: "0", "aria-label": "Calculator expression", name: "calculator-expression", autocomplete: "off", spellcheck: "false" },
     });
     input.value = this.calculatorExpression;
     this.calculatorExpressionEl = input;
@@ -600,7 +600,7 @@ class ReferenceView extends ItemView {
         row.forEach((cell, c) => {
           const input = rowEl.createEl("input", {
             cls: "qt-ref-matrix-cell",
-            attr: { type: "number", step: "any", "aria-label": `${label} row ${r + 1} column ${c + 1}` },
+            attr: { type: "number", step: "any", "aria-label": `${label} row ${r + 1} column ${c + 1}`, name: "matrix-cell", autocomplete: "off" },
           });
           input.value = cell;
           input.addEventListener("input", () => {
@@ -629,7 +629,7 @@ class ReferenceView extends ItemView {
     scalarLabel.createSpan({ text: "scalar" });
     const scalarInput = scalarLabel.createEl("input", {
       cls: "qt-ref-amount",
-      attr: { type: "number", step: "any", "aria-label": "Matrix scalar" },
+      attr: { type: "number", step: "any", "aria-label": "Matrix scalar", name: "matrix-scalar", autocomplete: "off" },
     });
     scalarInput.value = this.matrixScalar;
     scalarInput.addEventListener("input", () => {
@@ -843,7 +843,7 @@ class ReferenceView extends ItemView {
       field.createEl("span", { text: label });
       const input = field.createEl("input", {
         cls: "qt-ref-amount",
-        attr: { type: "number", step: "any", "aria-label": `Graph ${label}` },
+        attr: { type: "number", step: "any", "aria-label": `Graph ${label}`, name: "graph-bound", autocomplete: "off" },
       });
       input.value = formatGraphTick(this.graphViewport[key]);
       this.graphViewInputs[key] = input;
@@ -961,7 +961,7 @@ class ReferenceView extends ItemView {
     paperStepField.createSpan({ text: "grid step" });
     this.graphPaperStepEl = paperStepField.createEl("input", {
       cls: "qt-ref-amount",
-      attr: { type: "number", step: "any", min: "0.001", max: "1000", "aria-label": "Grid step", placeholder: "auto" },
+      attr: { type: "number", step: "any", min: "0.001", max: "1000", "aria-label": "Grid step", placeholder: "auto", name: "graph-grid-step", autocomplete: "off" },
     });
     this.graphPaperStepEl.value = this.graphPaper.step === null ? "" : String(this.graphPaper.step);
     this.graphPaperStepEl.addEventListener("change", () => this.setGraphPaperStep(this.graphPaperStepEl.value));
@@ -1013,7 +1013,7 @@ class ReferenceView extends ItemView {
       });
       const input = rowEl.createEl("input", {
         cls: "qt-ref-graph-input",
-        attr: { type: "text", placeholder: index === 0 ? "y = sin(x)" : index === 1 ? "y^2 = 2x + 1" : "y ~ m x + b", "aria-label": `Graph expression ${index + 1}` },
+        attr: { type: "text", placeholder: index === 0 ? "y = sin(x)" : index === 1 ? "y^2 = 2x + 1" : "y ~ m x + b", "aria-label": `Graph expression ${index + 1}`, name: "graph-expression", autocomplete: "off", spellcheck: "false" },
       });
       input.value = row.text;
       input.style.borderLeft = `3px solid ${color}`;
@@ -1124,7 +1124,7 @@ class ReferenceView extends ItemView {
       const field = columnFields.createDiv({ cls: "qt-ref-graph-column" });
       const nameInput = field.createEl("input", {
         cls: "qt-ref-graph-column-name",
-        attr: { type: "text", "aria-label": `Table column ${index + 1} name`, placeholder: "name" },
+        attr: { type: "text", "aria-label": `Table column ${index + 1} name`, placeholder: "name", name: "graph-column-name", autocomplete: "off" },
       });
       nameInput.value = column.name;
       nameInput.addEventListener("change", () => this.renameGraphColumn(index, nameInput.value));

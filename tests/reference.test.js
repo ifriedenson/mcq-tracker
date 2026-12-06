@@ -300,3 +300,45 @@ test("reference: the formula and constant searches announce their counts", async
   assert.ok(cstatus, "constants have a count line");
   assert.match(cstatus.textContent, /\d+ constants? match/);
 });
+
+test("reference: the graph keypad spells its keys out", async () => {
+  const { view } = await mounted("graph");
+  const keys = find(view.contentEl, (el) => el.classes && el.classes.has("qt-ref-graph-key"));
+  assert.ok(keys.length >= 10, "the keypad is drawn");
+  for (const key of keys) {
+    const label = key.meta.attrs["aria-label"];
+    assert.match(label, /^Insert /, `the key is spelled out: ${label}`);
+    assert.ok(!/[()^]/.test(label), `the label is words, not the token: ${label}`);
+  }
+});
+
+test("reference: the calculator, matrix and graph fields are named and not autofilled", async () => {
+  const calc = await mounted("calculator");
+  const expression = find(calc.view.contentEl, (el) => el.classes && el.classes.has("qt-calc-input"))[0];
+  assert.ok(expression, "the calculator field is drawn");
+  assert.equal(expression.meta.attrs.name, "calculator-expression");
+  assert.equal(expression.meta.attrs.autocomplete, "off");
+
+  const matrix = await mounted("matrix");
+  const cell = find(matrix.view.contentEl, (el) => el.classes && el.classes.has("qt-ref-matrix-cell"))[0];
+  assert.ok(cell, "the matrix cells are drawn");
+  assert.equal(cell.meta.attrs.name, "matrix-cell");
+  assert.equal(cell.meta.attrs.autocomplete, "off");
+
+  const graph = await mounted("graph");
+  const inputs = find(graph.view.contentEl, (el) => el.meta.tag === "input" && el.meta.attrs && el.meta.attrs.name);
+  const names = inputs.map((el) => el.meta.attrs.name);
+  assert.ok(names.includes("graph-expression"), "the expression rows are named");
+  assert.ok(names.includes("graph-bound"), "the bounds are named");
+  for (const input of inputs) {
+    if (input.meta.attrs.type === "checkbox") continue;
+    assert.equal(input.meta.attrs.autocomplete, "off", `${input.meta.attrs.name} does not invite autofill`);
+  }
+});
+
+test("reference: the periodic detail asks you to select, not tap", async () => {
+  const { dom } = await mounted("elements");
+  const texts = dom.all.map((el) => String(el.meta.text || "")).join("\n");
+  assert.match(texts, /Select an element/, "desktop wording is used");
+  assert.ok(!/Tap an element/.test(texts), "no pointer-only verb");
+});

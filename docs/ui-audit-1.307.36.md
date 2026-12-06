@@ -118,6 +118,7 @@ queue at the end of this document.
 | Practice: filter chips report `aria-pressed`, the folder/mode labels are tied to their controls, the module-over screen is a polite status, all seven free-text fields are named and not autofilled, and both timers are labelled `role="timer"` | `src/practice-view.js`, `tests/practice-interaction.test.js` |
 | Study workspace: generated fields have real labels, the section strip is a tablist with `aria-selected` and a named tabpanel, the five bare deletes are named and go through the shared undo, and the time grid names its planned minutes | `src/study-workspace-view.js`, `tests/study-workspace-tabs.test.js` |
 | Reference: element, formula and constant searches announce their counts, the structure preview is an image with a live error, subject/unit chips report `aria-pressed`, and the converter amount has a visible label and a real arrow | `src/reference-view.js`, `tests/reference.test.js` |
+| Reference: the keypad spells its keys out, the periodic detail says “Select”, and the calculator/matrix/graph fields carry names and no autofill | `src/reference-view.js`, `tests/reference.test.js` |
 
 The backlog below carries a state on every row.
 
@@ -248,13 +249,15 @@ Every finding in this section is **Fixed** this pass, pinned in
 
 ## Reference — `src/reference-view.js`
 
-This pass settled five of the section's code rows (element-search count, SMILES
-role and live errors, subject/unit chip press, converter label, formula and
-constant counts). Still **Blocked**: the tab strip plus duplicate `<select>` and
-the periodic-table grid (control-model decisions), the geometry canvas, the
-ASCII arrow plus `Intl.NumberFormat`/tabular figures (`locale-seam`, identical
-output under `en-US`), spelled-out keypad names (already carried, needs its own
-case) and the graph/matrix input names.
+The section now has no described-but-open rows. **Fixed** across the last two
+passes: the element, formula and constant search counts, the SMILES image role
+and live error, subject/unit chip press, the converter label and its real arrow,
+the “Select an element” wording, the spelled-out keypad names and the
+calculator/matrix/graph field names. **Blocked**, each on a decision: the tab
+strip plus duplicate `<select>` and the periodic-table `grid` (which control
+model wins), the geometry canvas (`role="application"` needs a keyboard model),
+and the `Intl.NumberFormat` half of the converter row (`locale-seam`: identical
+output under `en-US`).
 
 - **P1** `:344-355` — 14 tabs selected by `mod-cta` only; no `aria-pressed`/`aria-selected`; duplicate `<select>` — **Blocked** `interaction-model`: the section `<select>` and the tab strip write the same state through two paths, so one has to go or become a real tablist with one roving tab stop; that is a control-model decision, not a repaint. The focus and teardown half of the same lines is fixed below.
 - **P1** `:349-353` (+ `:2849`, `:2964`, `:2923`, `:585`, `:1321`) — tab/choice click re-renders the shell, dropping focus — **Fixed**: the pane mounts its frame once (header, section picker, tab strip, body) and later repaints redraw only the tab strip and the body through `render(focusKey)`/`paint()` with the shared focusin fingerprint, so a section switch keeps the keyboard on the pressed tab and restores `scrollTop` without tearing the pane down. Every other `render()` call in the pane (calculator mode, graph, period table, sheets, AP) goes through the same path. Pinned by `tests/reference.test.js` (“reference: switching a section keeps focus on the tab and keeps the frame”), which fails on the parent tree.
@@ -264,11 +267,11 @@ case) and the graph/matrix input names.
 - **P1** `:2882-2893` — SMILES SVG has no `role="img"`/`<title>`; errors are not live — **Fixed**: the preview is `role="img"` with a name that carries the SMILES string, and the error block is `role="alert"`. Pinned by “reference: the structure preview is an image and its error is an alert”.
 - **P1** `:2964-2970` (+ `:395-405`, `:2923`) — unit/calculator/subject chips mark selection with colour only — **Fixed** for the subject and unit-category chips: each reports `aria-pressed`, so the pressed one is announced. Pinned by “reference: the subject and unit chips report their press”.
 - **P2** `:2966-2980` — converter amount has no visible label — **Fixed**: a `<label for>` names the amount field, which also carries `name`/`autocomplete`. Pinned by “reference: the converter names its amount and reads with an arrow”.
-- **P2** `:3028` — `->` instead of `→`; `String(number)` instead of `Intl.NumberFormat`; no `tabular-nums` — **Blocked** `pane-pass`.
+- **P2** `:3028` — `->` instead of `→`; `String(number)` instead of `Intl.NumberFormat`; no `tabular-nums` — **Fixed** for the arrow: the converter result reads `<value> → <result> <unit>`. The `Intl.NumberFormat` half stays **Blocked** `locale-seam`: `formatReferenceNumber` already trims to six significant digits, and `Intl.NumberFormat` produces the same string under `en-US`, so the change needs one injected locale before a `de-DE` assertion can prove anything. Pinned for the arrow by “reference: the converter names its amount and reads with an arrow”.
 - **P2** `:2914-2924`, `:3039-3043` — formula/constant search filters silently — **Fixed**: both sections keep a `role="status"` line with “N formulas/constants match”, updated on every keystroke. Pinned by “reference: the formula and constant searches announce their counts”.
-- **P2** `:443-450` — keypad function keys announced literally ("s i n open paren") — **Blocked** `pane-pass`.
-- **P2** `:2790` — "Tap an element" in a desktop dock — **Blocked** `pane-pass`.
-- **P2** — calculator/matrix/graph inputs lack `name` and `autocomplete` — **Blocked** `pane-pass`.
+- **P2** `:443-450` — keypad function keys announced literally ("s i n open paren") — **Fixed** (already satisfied in the source): every key carries a spelled-out `aria-label` such as “Insert sine”, “Insert open parenthesis” and “Insert square root”, so nothing is read token by token. No behaviour changed; pinned by “reference: the graph keypad spells its keys out”.
+- **P2** `:2790` — "Tap an element" in a desktop dock — **Fixed**: the detail pane reads “Select an element to see its name, atomic mass and category.” Pinned by “reference: the periodic detail asks you to select, not tap”.
+- **P2** — calculator/matrix/graph inputs lack `name` and `autocomplete` — **Fixed**: the calculator expression, matrix cells and scalar, graph bounds and grid step, graph expression rows and table column names all carry a `name` and `autocomplete="off"` (the text ones also `spellcheck="false"`). Pinned by “reference: the calculator, matrix and graph fields are named and not autofilled”.
 
 ## Advanced Tables dock — `src/table-controls-view.js`
 
@@ -650,7 +653,7 @@ arrives with its restored-state or announcement test, not as a half-conversion:
 
 - **Today:** every row in this bullet is Fixed this pass — see the Today section.
 - **Practice:** named filter chips and `for` on their labels (`:818-828`), a `role="status"` line for module-over and the section change, `role="timer"` on the countdowns (`:1218`, `:1933`), `…` and `name`/`autocomplete` on the inputs (`:812`, `:2556`, `:2634`, `:3147`), `deleteWithUndo` on the six remaining deletes (`:2716`, `:2773`, `:2996`, `:3118`, `:3161`, `:3626`), `aria-pressed` on the section tabs (`:301`, `:782`, `:2060`), the visible duration in the grid-cell labels (`:2580`).
-- **Reference:** a live region and result count on element search (`:2836-2852`), `role="img"`/`<title>` on the SMILES SVG (`:2882-2893`), `aria-pressed` on the unit/calculator/subject chips (`:2964-2970`), a visible label on the converter amount (`:2966-2980`), `→` and `Intl.NumberFormat` (`:3028`), live result counts on the three searches (`:2914-2924`, `:3039-3043`), spelled-out keypad names (`:443-450`), “Tap” → “Select” on desktop (`:2790`), `name`/`autocomplete` on the calculator inputs (`:228`).
+- **Reference:** every item in this bullet is Fixed except the `Intl.NumberFormat`/tabular half of `:3028`, which stays Blocked on the locale seam — see the Reference section.
 - **Cards:** `aria-pressed` on the deck/course/quality chips (`:531-541`, `:713-724`), the visible word in the “Fix” label (`:686-690`), one name for the answer textarea (`:1316-1321`), a dictation label that follows the text (`:1331-1337`), linked hints and `title` on truncated titles (`:471-475`).
 - **Review sidebar:** `aria-pressed` on List/Calendar (`:97-104`), `for`/`aria-labelledby` on the three fields (`:145-166`), `deleteWithUndo` on “Remove from review” with its own restored-state test (`:270-274`), the stat explanations moved out of `title` (`:126-133`).
 - **Review calendar:** `Intl` weekday/month names (Blocked, `locale-seam`), a live region for the day panel (Blocked, `persistent-live-region`).
