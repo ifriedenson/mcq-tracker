@@ -119,14 +119,14 @@ test("review calendar renders a phone day agenda with day navigation", async () 
   assert.ok(texts(dom).includes("Sunday, November 1"));
   assert.ok(texts(dom).includes("Due this day"));
   assert.ok(texts(dom).includes("Unit note"));
-  assert.ok(texts(dom).includes("Prev"));
-  assert.ok(texts(dom).includes("Next"));
+  assert.ok(texts(dom).includes("Previous day"));
+  assert.ok(texts(dom).includes("Next day"));
   assert.ok(texts(dom).includes("Add note"));
   const addNote = dom.all.find((el) => el.meta.tag === "button" && el.meta.text === "Add note");
   assert.equal((addNote.meta.attrs || addNote.meta.attr)["aria-label"], "Add this note");
   assert.ok(hasClass(dom, "qt-day-agenda-actions"));
 
-  await dom.click("Next");
+  await dom.click("Next day");
   assert.equal(view.selected, "2026-11-02");
   assert.ok(texts(dom).includes("Card one"));
 });
@@ -166,10 +166,10 @@ test("local events renders a phone day agenda and follows day navigation", async
   assert.ok(texts(dom).includes("10:00–11:00"));
   assert.ok(texts(dom).includes("Events this day"));
   assert.ok(texts(dom).includes("New event"));
-  assert.ok(texts(dom).includes("Prev"));
-  assert.ok(texts(dom).includes("Next"));
+  assert.ok(texts(dom).includes("Previous day"));
+  assert.ok(texts(dom).includes("Next day"));
 
-  await dom.click("Next");
+  await dom.click("Next day");
   assert.equal(view.selected, "2026-11-02");
   assert.ok(texts(dom).includes("Weekly review"));
 });

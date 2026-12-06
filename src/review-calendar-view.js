@@ -10,6 +10,10 @@ const WEEK_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
+function weekLabels(weekStartsOn) {
+  return weekStartsOn === "sunday" ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] : WEEK_LABELS;
+}
+
 function dayLabel(key) {
   const date = new Date(`${key}T12:00:00`);
   if (isNaN(date.getTime())) return key;
@@ -197,7 +201,7 @@ class ReviewCalendarView extends ItemView {
 
   renderDayNav(root, snapshot) {
     const nav = root.createDiv({ cls: "qt-day-agenda-nav" });
-    nav.createEl("button", { cls: "qt-day-agenda-step", text: "Prev", attr: { "aria-label": "Previous day" } }).addEventListener("click", () => this.shiftDay(-1));
+    nav.createEl("button", { cls: "qt-day-agenda-step", text: "Previous day" }).addEventListener("click", () => this.shiftDay(-1));
     const title = nav.createDiv({ cls: "qt-day-agenda-title" });
     title.createDiv({ cls: "qt-day-agenda-date", text: dayLabel(this.selected) });
     const day = (snapshot.days || []).find((item) => item.date === this.selected);
@@ -205,12 +209,12 @@ class ReviewCalendarView extends ItemView {
       cls: "qt-day-agenda-sub",
       text: day && day.total ? `${day.total} item${day.total === 1 ? "" : "s"} · ${workloadLabel(day.minutes)}` : "No work due",
     });
-    nav.createEl("button", { cls: "qt-day-agenda-step", text: "Next", attr: { "aria-label": "Next day" } }).addEventListener("click", () => this.shiftDay(1));
+    nav.createEl("button", { cls: "qt-day-agenda-step", text: "Next day" }).addEventListener("click", () => this.shiftDay(1));
   }
 
   renderDayWeek(root, snapshot) {
     const settings = this.settings();
-    const labels = settings.weekStartsOn === "sunday" ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] : WEEK_LABELS;
+    const labels = weekLabels(settings.weekStartsOn);
     const start = startOfWeek(this.selected, settings.weekStartsOn);
     const byDay = new Map((snapshot.days || []).map((day) => [day.date, day]));
     const week = root.createDiv({ cls: "qt-day-agenda-week" });
@@ -218,7 +222,10 @@ class ReviewCalendarView extends ItemView {
     const tabKey = this.stripTabKey(keys);
     for (const [index, key] of keys.entries()) {
       const cell = week.createDiv({ cls: "qt-day-agenda-day" });
-      if (key === snapshot.today) cell.addClass("is-today");
+      if (key === snapshot.today) {
+        cell.addClass("is-today");
+        cell.setAttr("aria-current", "date");
+      }
       if (key === this.selected) cell.addClass("is-selected");
       cell.setAttr("data-date", key);
       cell.createDiv({ cls: "qt-day-agenda-day-label", text: labels[index] });
@@ -241,7 +248,10 @@ class ReviewCalendarView extends ItemView {
     const tabKey = this.stripTabKey(keys);
     for (const [index, day] of snapshot.next7.days.entries()) {
       const cell = row.createDiv({ cls: "qt-review-calendar-day" });
-      if (day.date === snapshot.today) cell.addClass("is-today");
+      if (day.date === snapshot.today) {
+        cell.addClass("is-today");
+        cell.setAttr("aria-current", "date");
+      }
       cell.setAttr("data-date", day.date);
       cell.createDiv({ cls: "qt-review-calendar-day-label", text: day.date.slice(5) });
       cell.createDiv({ cls: "qt-review-calendar-day-count", text: String(day.total) });
@@ -261,7 +271,7 @@ class ReviewCalendarView extends ItemView {
     const title = card.createDiv({ cls: "qt-review-calendar-month-title" });
     title.createEl("h3", { text: `${MONTHS[this.cursor.getMonth()]} ${this.cursor.getFullYear()}` });
     const grid = card.createDiv({ cls: "qt-review-calendar-grid" });
-    const labels = settings.weekStartsOn === "sunday" ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] : WEEK_LABELS;
+    const labels = weekLabels(settings.weekStartsOn);
     for (const label of labels) grid.createDiv({ cls: "qt-review-calendar-weekday", text: label });
     const cells = calendarCells(snapshot, this.cursor.getFullYear(), this.cursor.getMonth(), settings.weekStartsOn, new Date());
     const keys = cells.map((cell) => cell.key);
@@ -269,7 +279,10 @@ class ReviewCalendarView extends ItemView {
     for (const [index, cell] of cells.entries()) {
       const day = grid.createDiv({ cls: "qt-review-calendar-cell" });
       if (!cell.inMonth) day.addClass("is-other-month");
-      if (cell.isToday) day.addClass("is-today");
+      if (cell.isToday) {
+        day.addClass("is-today");
+        day.setAttr("aria-current", "date");
+      }
       if (cell.key === this.selected) day.addClass("is-selected");
       day.setAttr("data-date", cell.key);
       day.createDiv({ cls: "qt-review-calendar-cell-day", text: String(cell.day) });
@@ -285,7 +298,7 @@ class ReviewCalendarView extends ItemView {
 
   renderSelected(root, snapshot, title) {
     const card = root.createDiv({ cls: root.hasClass("qt-day-agenda") ? "qt-study-card qt-day-agenda-list" : "qt-study-card" });
-    card.createEl("h3", { text: title || this.selected });
+    card.createEl("h3", { text: title || dayLabel(this.selected) });
     const day = (snapshot.days || []).find((item) => item.date === this.selected);
     if (!day || !day.total) {
       card.addClass("is-empty");

@@ -3,6 +3,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { load } = require("./helpers/load");
 const { makeApp } = require("./helpers/fake");
+const { obsidian } = require("./helpers/load");
 
 const { T, Plugin: QT } = load();
 const C = T.reviewCalendar;
@@ -192,4 +193,53 @@ test("review calendar: a day cell announces how many items are due", async () =>
     assert.match(label, /December 5/, label);
     assert.match(label, /1 due/, `the count is announced: ${label}`);
   }
+});
+
+test("review calendar: the day steps are named by their visible words and the day heading is a date", async () => {
+  obsidian.Platform.isMobile = true;
+  obsidian.Platform.isPhone = true;
+  const { view } = await mountedCalendar();
+  obsidian.Platform.isMobile = false;
+  obsidian.Platform.isPhone = false;
+  const all = [];
+  const walk = (node) => {
+    for (const child of node.children || []) {
+      all.push(child);
+      walk(child);
+    }
+  };
+  walk(view.contentEl);
+  const prev = all.find((el) => el.meta && el.meta.tag === "button" && String(el.textContent).trim() === "Previous day");
+  assert.ok(prev, "the day steps carry their visible words");
+  const label = prev.getAttribute("aria-label");
+  assert.ok(!label || label === "Previous day", `the name is the visible words: ${label}`);
+  const desktop = await mountedCalendar();
+  const desktopAll = [];
+  const walkDesktop = (node) => {
+    for (const child of node.children || []) {
+      desktopAll.push(child);
+      walkDesktop(child);
+    }
+  };
+  walkDesktop(desktop.view.contentEl);
+  const headings = desktopAll.filter((el) => el.meta && el.meta.tag === "h3").map((el) => String(el.textContent));
+  assert.ok(
+    headings.some((text) => /^(Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday), [A-Z][a-z]+ \d{1,2}$/.test(text)),
+    `the selected day is named as a date, not its key: ${headings.join(" | ")}`
+  );
+});
+
+test("review calendar: today's cell is marked as the current date, not just coloured", async () => {
+  const { view } = await mountedCalendar();
+  const all = [];
+  const walk = (node) => {
+    for (const child of node.children || []) {
+      all.push(child);
+      walk(child);
+    }
+  };
+  walk(view.contentEl);
+  const today = all.filter((el) => el.getAttribute && el.getAttribute("aria-current") === "date");
+  assert.ok(today.length, "today is marked as the current date");
+  assert.ok(today.every((el) => /^\d{4}-\d{2}-\d{2}$/.test(el.getAttribute("data-date") || "")), "the marked cell is a real day");
 });
