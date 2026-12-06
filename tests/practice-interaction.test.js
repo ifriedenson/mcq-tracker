@@ -136,3 +136,70 @@ test("practice: Tab stays inside the open question menu", async () => {
   assert.equal(prevented, 1, "the dialog handles Tab itself");
   assert.equal(first.focused, true, "the first cell takes the keyboard");
 });
+
+test("practice: the filter chips report their press and the folder field is a named search box", async () => {
+  const { dom, plugin, view } = await setup();
+  view.state = "idle";
+  plugin.settings.filters = { folder: ["Questions"] };
+  view.render();
+  const chips = dom.all.filter((el) => el.classes && el.classes.has("qt-fchip"));
+  assert.ok(chips.length, "the filter chips are drawn");
+  for (const chip of chips) {
+    assert.ok(chip.meta.attrs && chip.meta.attrs["aria-pressed"] !== undefined, "every chip reports whether it is pressed");
+  }
+  const selected = chips.filter((chip) => chip.classes.has("is-selected"));
+  assert.ok(selected.length, "the saved folder is shown as selected");
+  for (const chip of selected) assert.equal(chip.meta.attrs["aria-pressed"], "true", "a selected chip is pressed");
+  const rest = chips.filter((chip) => !chip.classes.has("is-selected"));
+  for (const chip of rest) assert.equal(chip.meta.attrs["aria-pressed"], "false", "an unselected chip is not pressed");
+
+  plugin.settings.folderFilterStyle = "search";
+  view.render();
+  const search = dom.all.find((el) => el.classes && el.classes.has("qt-fsearch"));
+  assert.ok(search, "the folder search box is drawn");
+  assert.equal(search.meta.attrs.name, "question-folder-filter");
+  assert.equal(search.meta.attrs.autocomplete, "off");
+  assert.match(search.meta.attrs.placeholder, /…$/, "the placeholder uses a real ellipsis");
+  const label = dom.all.find((el) => el.meta.tag === "label" && el.meta.attrs && el.meta.attrs.for === search.meta.attrs.id);
+  assert.ok(label, "the visible folder label points at the search box");
+});
+
+test("practice: the question timer is a labelled timer", async () => {
+  const { dom } = await setup();
+  const timers = dom.all.filter((el) => el.classes && el.classes.has("qt-timer"));
+  assert.ok(timers.length, "the question shows its timer");
+  for (const timer of timers) {
+    assert.equal(timer.meta.attrs.role, "timer");
+    assert.equal(timer.meta.attrs["aria-label"], "Time on this question");
+  }
+
+});
+
+test("practice: the module-over screen announces itself as a status", async () => {
+  const { dom, view } = await setup();
+  const panel = makeDom();
+  view.contentEl = panel.root;
+  view.renderModuleOver(panel.root.createDiv({ cls: "qt-wrap" }));
+  if (view.moduleOverTimer) clearTimeout(view.moduleOverTimer);
+  const body = panel.all.find((el) => el.classes && el.classes.has("qt-module-over-body"));
+  assert.ok(body, "the module-over screen is drawn");
+  assert.equal(body.meta.attrs.role, "status");
+  assert.equal(body.meta.attrs["aria-live"], "polite");
+  assert.ok(dom, "the question was mounted before the screen replaced it");
+});
+
+test("practice: every free-text field carries a name and does not invite autofill", () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const lines = fs.readFileSync(path.join(__dirname, "..", "src", "practice-view.js"), "utf8").split("\n");
+  const missing = [];
+  lines.forEach((line, index) => {
+    if (!/createEl\("(input|textarea)"/.test(line)) return;
+    const block = lines.slice(index, index + 8).join("\n");
+    if (/type:\s*"(checkbox|file)"/.test(block)) return;
+    if (!/name:/.test(block)) missing.push(`${index + 1}: no name`);
+    if (!/autocomplete:\s*"off"/.test(block)) missing.push(`${index + 1}: autofill`);
+    if (/\.\.\./.test(block)) missing.push(`${index + 1}: three dots`);
+  });
+  assert.deepEqual(missing, [], "every field is named, not autofilled and uses a real ellipsis");
+});

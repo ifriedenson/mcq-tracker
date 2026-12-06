@@ -859,7 +859,9 @@ class PracticeView extends ItemView {
         };
         const row = box.createDiv({ cls: "qt-field" });
         const lh = row.createDiv({ cls: "qt-field-head" });
-        lh.createEl("label", { text: chosen.length ? `${label} (${chosen.length})` : label });
+        const labelId = `qt-practice-filter-${idx}-${key}`;
+        // The folder filter has a text field only in search mode; the chips need no label.
+        lh.createEl("label", { text: chosen.length ? `${label} (${chosen.length})` : label, attr: key === "folder" && asSearch ? { for: `${labelId}-field` } : {} });
         if (key === "folder") {
           const sw = lh.createEl("button", { text: asSearch ? "Show buttons" : "Search", cls: "qt-link" });
           sw.addEventListener("click", () => {
@@ -877,7 +879,11 @@ class PracticeView extends ItemView {
           });
         }
         if (asSearch) {
-          const box2 = row.createEl("input", { type: "text", cls: "qt-fsearch", attr: { placeholder: "Search folders...", "aria-label": "Search folders" } });
+          const box2 = row.createEl("input", {
+            type: "text",
+            cls: "qt-fsearch",
+            attr: { id: `${labelId}-field`, placeholder: "Search folders…", "aria-label": "Search folders", name: "question-folder-filter", autocomplete: "off" },
+          });
           new FolderFilterSuggest(this.app, box2, () => counts.filter((c) => !chosen.includes(c.value)), (v) => toggle(v), st.questionFolder);
         }
         const chips = row.createDiv({ cls: "qt-fchips" });
@@ -888,6 +894,7 @@ class PracticeView extends ItemView {
           c.createSpan({ cls: "qt-fcount", text: String(n) });
           if (asSearch) setIcon(c.createSpan({ cls: "qt-fx qt-ic" }), "x");
           if (key === "folder") c.setAttr("title", o);
+          c.setAttr("aria-pressed", chosen.includes(o) ? "true" : "false");
           if (chosen.includes(o)) c.addClass("is-selected");
           if (!n && chosen.includes(o)) {
             c.addClass("is-empty");
@@ -906,8 +913,8 @@ class PracticeView extends ItemView {
 
     // mode
     const mrow = root.createDiv({ cls: "qt-field" });
-    mrow.createEl("label", { text: "Pick questions" });
-    const msel = mrow.createEl("select", { cls: "qt-select", attr: { "aria-label": "Pick questions" } });
+    mrow.createEl("label", { text: "Pick questions", attr: { for: "qt-practice-mode", id: "qt-practice-mode-label" } });
+    const msel = mrow.createEl("select", { cls: "qt-select", attr: { id: "qt-practice-mode", "aria-labelledby": "qt-practice-mode-label" } });
     for (const [v, t] of MODES) msel.createEl("option", { value: v, text: t });
     msel.value = st.mode;
     msel.addEventListener("change", () => {
@@ -1283,7 +1290,7 @@ class PracticeView extends ItemView {
     }
     const clock = bar.createDiv({ cls: "qt-exam-clock" });
     const tw = clock.createDiv({ cls: "qt-timer-wrap" });
-    this.timerEl = tw.createSpan({ cls: "qt-timer" });
+    this.timerEl = tw.createSpan({ cls: "qt-timer", attr: { role: "timer", "aria-label": "Time on this question" } });
     const timerCountdown = this.quickSession && this.quickSession.kind === "time" ? quickRemainingSeconds(this.quickSession) : null;
     if (!practiceTools.timerVisible(this.timerHidden, timerCountdown === null ? Number.POSITIVE_INFINITY : timerCountdown)) {
       this.timerEl.addClass("is-hidden");
@@ -1789,7 +1796,7 @@ class PracticeView extends ItemView {
       const input = ans.createEl("input", {
         type: "text",
         cls: "qt-spr",
-        attr: { placeholder: fill ? "Type the missing word or phrase" : "Your answer", "aria-label": fill ? "Missing word or phrase" : "Your answer" },
+        attr: { placeholder: fill ? "Type the missing word or phrase" : "Your answer", "aria-label": fill ? "Missing word or phrase" : "Your answer", name: "practice-answer", autocomplete: "off" },
       });
       input.value = this.sel;
       input.addEventListener("input", () => {
@@ -2082,7 +2089,7 @@ class PracticeView extends ItemView {
     dir.addEventListener("click", () => this.runTool("help"));
     const clock = bar.createDiv({ cls: "qt-exam-clock" });
     const tw = clock.createDiv({ cls: "qt-timer-wrap" });
-    this.timerEl = tw.createSpan({ cls: "qt-timer" });
+    this.timerEl = tw.createSpan({ cls: "qt-timer", attr: { role: "timer", "aria-label": "Time on this question" } });
 
     const body = root.createDiv({ cls: "qt-review" });
     body.createDiv({ cls: "qt-review-title", text: "Check Your Work" });
@@ -2137,6 +2144,8 @@ class PracticeView extends ItemView {
   renderModuleOver(root) {
     root.addClass("qt-module-over");
     const body = root.createDiv({ cls: "qt-module-over-body" });
+    body.setAttr("role", "status");
+    body.setAttr("aria-live", "polite");
     body.createDiv({ cls: "qt-module-over-title", text: "This Module Is Over" });
     body.createDiv({ cls: "qt-module-over-line", text: "All your work has been saved." });
     body.createDiv({ cls: "qt-module-over-line", text: "You'll move on automatically in just a moment." });
@@ -2514,7 +2523,7 @@ class PracticeView extends ItemView {
     const input = panel.createEl("input", {
       type: "text",
       cls: "qt-calc-input",
-      attr: { placeholder: "2 + 2", "aria-label": "Calculator expression" },
+      attr: { placeholder: "2 + 2", "aria-label": "Calculator expression", name: "calculator-expression", autocomplete: "off", spellcheck: "false" },
     });
     input.value = calc.expression;
     input.addEventListener("input", () => {
@@ -2711,7 +2720,7 @@ class PracticeView extends ItemView {
       const input = bar.createEl("input", {
         type: "text",
         cls: "qt-hl-note",
-        attr: { placeholder: "Note", "aria-label": "Highlight note" },
+        attr: { placeholder: "Note", "aria-label": "Highlight note", name: "highlight-note", autocomplete: "off" },
       });
       input.value = target.note || "";
       input.addEventListener("input", () => {
@@ -2788,7 +2797,7 @@ class PracticeView extends ItemView {
         cls: `qt-hl-quote qt-hl-${highlight.color}${highlight.style === "underline" ? " is-underline" : ""}`,
       });
       quote.createSpan({ text: highlight.quote });
-      const note = row.createEl("input", { type: "text", cls: "qt-hl-note", attr: { placeholder: "Note", "aria-label": "Highlight note" } });
+      const note = row.createEl("input", { type: "text", cls: "qt-hl-note", attr: { placeholder: "Note", "aria-label": "Highlight note", name: "highlight-note", autocomplete: "off" } });
       note.value = highlight.note || "";
       note.addEventListener("input", () => practiceTools.updateHighlight(list, highlight.id, { note: note.value }));
       const actions = row.createDiv({ cls: "qt-hl-actions" });
@@ -3379,7 +3388,7 @@ class PracticeView extends ItemView {
     root.createDiv({ cls: "qt-label", text: "Notes" });
     const ta = root.createEl("textarea", {
       cls: "qt-notes qt-notes-big",
-      attr: { rows: "9", placeholder: "Saved to your individual question's file. Write why you missed it, the rule to remember, anything to review later...", "aria-label": "Notes for this question" },
+      attr: { rows: "9", placeholder: "Saved to your individual question's file. Write why you missed it, the rule to remember, anything to review later…", "aria-label": "Notes for this question", name: "question-notes", autocomplete: "off" },
     });
     ta.value = this.notesText;
     ta.addEventListener("input", () => {

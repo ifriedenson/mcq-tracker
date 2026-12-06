@@ -37,7 +37,7 @@ test("the swept views keep the accessible names the review added", () => {
     ["insights-view.js", [/aria-label": "Show mastery for"/]],
     ["today-view.js", [/aria-labelledby": scopeLabelId/]],
     ["local-events-view.js", [/aria-label": label/, /aria-label": "Category"/, /aria-label": "Colour"/, /aria-label": "Repeat"/, /aria-label": "Description"/]],
-    ["practice-view.js", [/aria-label": "Filter preset"/, /aria-label": "Pick questions"/, /aria-label": "Session length"/, /aria-label": "Session length value"/]],
+    ["practice-view.js", [/aria-label": "Filter preset"/, /aria-labelledby": "qt-practice-mode-label"/, /aria-label": "Session length"/, /aria-label": "Session length value"/]],
     ["ai-connection-form.js", [/aria-label": "AI provider"/, /aria-label": "API key"/, /aria-label": "Model"/, /aria-label": "Model name"/]],
     ["reference-view.js", [/qt-ref-punnett-field[\s\S]{0,200}"aria-label": label/, /aria-label": "AP course"/, /aria-label": "Exam"/, /aria-label": "Target AP score"/]],
     ["study-workspace-view.js", [/aria-label": label/, /aria-label": SCORE_LABELS\[dimension\]/, /label: `Read sentence \$\{index \+ 1\} aloud`/]],

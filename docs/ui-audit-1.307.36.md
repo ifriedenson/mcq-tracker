@@ -115,6 +115,7 @@ queue at the end of this document.
 | Local events: the phone day steps read “Previous day”/“Next day” and the selected day is headed by its readable label | `src/local-events-view.js`, `tests/local-events.test.js` |
 | Web browser: the address field asks for a URL keyboard, disables autofill and is not spell-checked | `src/web-browser-view.js`, `tests/web-browser-view.test.js` |
 | Today: heading before the date in DOM order, the count line is a live region, the mastery filter is named by a real label, a grade run reports inline as well as in a Notice, and the course field is not autofilled | `src/today-view.js`, `styles.css`, `tests/today.test.js` |
+| Practice: filter chips report `aria-pressed`, the folder/mode labels are tied to their controls, the module-over screen is a polite status, all seven free-text fields are named and not autofilled, and both timers are labelled `role="timer"` | `src/practice-view.js`, `tests/practice-interaction.test.js` |
 
 The backlog below carries a state on every row.
 
@@ -183,18 +184,25 @@ decision on whether an ended focus session can count again, and the
 
 ## Practice — `src/practice-view.js`
 
+This pass settled the section's four code-only rows (filter chips and labels,
+the module-over announcement, field names/ellipsis, timer semantics). What is
+still **Blocked** is only the owner/measurement set: Practice's 21 chips with
+the duplicate `<select>`, the pointer-only timeline and long-press cancel, the
+canvas resize handle, the 2.2 s module-over pacing, the 22 px pause target and
+the eliminated-choice fade.
+
 - **P0** `:1633`, `:1625-1628`, `:1665-1672` — `aria-pressed` set once and never updated; the true/false branch never sets it — **Fixed**: the click path now repaints class *and* `aria-pressed` for every choice from `this.sel`/`picked`, so a second answer releases the first in single and multi modes. Pinned by `tests/practice-interaction.test.js` (“practice: the pressed state follows the answer instead of the first choice”), which fails on the old build-time-only attribute.
 - **P0** `:581-641` — Submit replaces the view; focus drops and the verdict is not announced — **Fixed**: `submit()` sets `verdictFocus` before the repaint; the result banner is `role="status"` with `aria-live="polite"`, and its title is `tabindex="-1"` and receives focus, on both the desktop split and the phone result bar. Pinned by “practice: Submit hands focus to the verdict and marks it as a status”, which fails on the old build (no tabindex, no role, focus stays on the gone button).
 - **P1** `:1573`, `:1730-1746` — Submit gated on confidence, gate unnamed, buttons unpressed — **Fixed**: the gate is a `span` with an id and Submit carries `aria-describedby`, so the reason Submit is disabled is announced with the button; while the gate is closed it reads “Choose how sure you are to enable Submit.” and clears once a chip is chosen. The confidence host is a labelled `group` and each chip reports `aria-pressed` on build and on every click. Pinned by `tests/practice-interaction.test.js` (“practice: the confidence gate is named and the chips report their press”), which fails on the old unnamed gate and attribute-less chips.
-- **P1** `:818-828`, `:790` — filter chips class-only; labels have no `for` — **Blocked** `pane-pass`.
+- **P1** `:818-828`, `:790` — filter chips class-only; labels have no `for` — **Fixed**: every filter chip reports `aria-pressed` on build, the folder field's visible label points at the search box with `for`, and the mode label points at its select (the duplicate `aria-label` is gone). Pinned by “practice: the filter chips report their press and the folder field is a named search box”.
 - **P1** `:1874-1912` — question menu is `role="dialog"` without `aria-modal`, focus move or trap — **Fixed**: the panel is `aria-modal="true"` and named by its own title, focus moves to the cell for the question the reader is on, Tab/Shift+Tab cycle inside the panel (close button, cells, “Go to Review Page”), and Escape closes it and returns focus to the pill. Pinned by “practice: the question menu is a modal dialog that takes and returns focus” and “practice: Tab stays inside the open question menu”.
-- **P1** `:1985-2000` — "This Module Is Over" auto-advances in 2.2 s, unannounced — **Blocked** `pane-pass`: a status line; the pacing itself is product-decision.
+- **P1** `:1985-2000` — "This Module Is Over" auto-advances in 2.2 s, unannounced — **Fixed** for the announcement: the screen's body is `role="status"` with `aria-live="polite"`, so the saved-and-moving-on text is spoken. The 2.2 s pacing itself stays **Blocked** `product-decision`: the owner chooses the delay (or a “wait for me” default). Pinned by “practice: the module-over screen announces itself as a status”.
 - **P1** `:1223-1237` + `styles.css:15415` — pause/resume icon 22×22 and its click re-renders — **Blocked** `live-render` for the target size; the re-render belongs to the interaction-model row above.
 - **P1** `:1640-1662` — crossing out a choice re-renders and `aria-pressed` never becomes true — **Fixed**: the cross-out control is one in-place toggle — `aria-pressed`, a label that flips between “Cross out choice L” and “Bring back choice L”, and `is-eliminated` on the row and choice — so pressing it changes nothing but that row and no longer redraws the question (the old Undo pill is gone). Pinned by “practice: crossing a choice out toggles the same control without a rebuild”, which fails on the old re-render and its `aria-pressed`-less marks.
 - **P2** `styles.css:15605-15612` — eliminated choice fades below AA — **Blocked** `live-render`.
 - **P2** `:1318-1360`, `:3282-3300` — `role="tablist"` without roving tabindex, arrows, `aria-controls` or `tabpanel` — **Fixed** on both phone strips (question and result): the tabs carry ids, `aria-controls` and `aria-selected` with one tab in the tab order, the panels are `role="tabpanel"` named by their tab, and Arrow/Home/End move and select. Pinned by `tests/mobile-practice.test.js` (“mobile practice: the passage and question tabs are a real tablist”).
-- **P2** `:812`, `:2556-2557`, `:2634`, `:3147` — `"..."` instead of `…`; inputs lack `name`/`autocomplete` — **Blocked** `pane-pass`.
-- **P2** `:1218`, `:1933` + `styles.css:15410` — countdown lacks `role="timer"`, a label and tabular figures — **Blocked** `pane-pass`.
+- **P2** `:812`, `:2556-2557`, `:2634`, `:3147` — `"..."` instead of `…`; inputs lack `name`/`autocomplete` — **Fixed**: all seven free-text fields in the view (answer, calculator, highlight note in both places, notes, folder search) carry a `name`, `autocomplete="off"` and, where a placeholder trails off, a real `…`. Pinned by “practice: every free-text field carries a name and does not invite autofill” and the folder-search assertions in the chips test.
+- **P2** `:1218`, `:1933` + `styles.css:15410` — countdown lacks `role="timer"`, a label and tabular figures — **Fixed**: both timer spans (desktop header and phone bar) are `role="timer"` with the label “Time on this question”; `.qt-timer` already carried `font-variant-numeric: tabular-nums`, so the digits do not shift. Pinned by “practice: the question timer is a labelled timer”.
 
 ## Study workspace — `src/study-workspace-view.js`
 
