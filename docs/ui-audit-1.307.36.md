@@ -110,6 +110,9 @@ queue at the end of this document.
 | Study statistics: every meter is a `progressbar` with its own values and name | `src/study-stats-view.js`, `tests/study-stats.test.js` |
 | Advanced Tables dock: an `h3` title, a `role="status"` line, one named `group` per control row, plain labels as the buttons' names and spelled-out names for the arrow/symbol buttons | `src/table-controls-view.js`, `tests/table-commands.test.js` |
 | Calendar: the colour-only class dots are `aria-hidden`, with the cell's own label carrying the class and extra counts | `src/calendar-view.js`, `tests/calendar.test.js` |
+| Calendar: the empty state's cap is `aria-hidden` on both the in-page and shared empty blocks | `src/calendar-view.js`, `tests/calendar.test.js` |
+| Review calendar: the week step buttons read “Previous day”/“Next day” visibly, the selected day is headed by its readable label, and today carries `aria-current="date"` in all three grids | `src/review-calendar-view.js`, `tests/review-calendar.test.js` |
+| Local events: the phone day steps read “Previous day”/“Next day” and the selected day is headed by its readable label | `src/local-events-view.js`, `tests/local-events.test.js` |
 
 The backlog below carries a state on every row.
 
@@ -274,12 +277,12 @@ Every finding in this section is **Fixed** this pass, pinned in
 - **P1** `:200-212`, `:175-187`, `:165` — month/workload/mobile cells are divs with `role="button"`; 28–31 tab stops, no arrows — **Fixed** for the keyboard model: each strip (month grid, next-7-days row, phone week) is one tab stop on its selected day, and Arrow keys step a day sideways and a week up/down with focus on the cell moved to (`month:`/`week:`/`agenda:` claim keys, and an explicit key wins over the fingerprint). Pinned by “review calendar: the month grid is one tab stop and the arrows walk it”. **Blocked** `live-render` for replacing the cells with real `<button>`s: `.qt-wrap button`'s 44px minimum and Obsidian's native button chrome would repaint the 54px (68px in `.qt-screen`) cells, so that half needs a rendered check at 1280 and 390 px before it can be claimed.
 - **P1** `:197-208` — `aria-label` is the date only, so the due count is never announced; a mobile zero day reads "middle dot" — **Fixed**: every month, week-strip and phone-agenda cell is named `<weekday, date>, <n> due`, and a phone day with nothing due shows 0 instead of “·”. Pinned by “review calendar: a day cell announces how many items are due”.
 - **P1** `styles.css:9257` — `.is-other-month { opacity: .45 }` *(needs measurement)* — **Blocked** `live-render`.
-- **P1** `:199-204`, `:160-163` — today/selected conveyed by border/background only — **Blocked** `pane-pass`.
+- **P1** `:199-204`, `:160-163` — today/selected conveyed by border/background only — **Fixed** for today: every grid that draws it (month grid, week strip, phone agenda) sets `aria-current="date"`, so the date is marked in the accessibility tree and not only in colour. The selected day is still conveyed by the `aria-pressed`/label state of its cell. Pinned by “review calendar: today's cell is marked as the current date, not just coloured”.
 - **P1** `:210-212`, `:181-185` — day select re-renders; focus lost — **Fixed**: the view paints through `render(focusKey)`/`paint()` with the same focusin fingerprint Today uses, so choosing an agenda, workload or month cell and pressing Prev/Next/Today redraws the grid and puts the keyboard back on the same cell, keeping the scroll offset. Pinned by `tests/review-calendar.test.js` (“review calendar: choosing a day keeps focus on that day's cell”).
-- **P1** `:138` — "Prev" overridden by `aria-label="Previous day"` (2.5.3) — **Blocked** `pane-pass`.
-- **P2** `:6-9` — hardcoded English weekday/month arrays — **Blocked** `pane-pass`: the `Intl` helpers Focus day now uses (`focusMonthLabel`/`focusWeekdayLabels`) are the template.
-- **P2** `:218` — selected-day heading falls back to the ISO key — **Blocked** `pane-pass`.
-- **P2** `:216-244` — day panel change not announced — **Blocked** `pane-pass`.
+- **P1** `:138` — "Prev" overridden by `aria-label="Previous day"` (2.5.3) — **Fixed**: the steps read “Previous day”/“Next day” as their visible text, so no override hides a shorter word. Pinned by “review calendar: the day steps are named by their visible words and the day heading is a date”.
+- **P2** `:6-9` — hardcoded English weekday/month arrays — **Blocked** `locale-seam`: swapping the literals for `Intl` is not observable in an `en-US` test run (the formatted output is the same string), so the change needs a seam first — a single `focusLocale()` read once and injected into the render, which a test can set to `de-DE` and assert on. Without that seam any test would pass on the current literals and prove nothing.
+- **P2** `:218` — selected-day heading falls back to the ISO key — **Fixed**: the heading falls back to the readable day label (“Sunday, December 6”), not the key. Pinned by the same day-steps test.
+- **P2** `:216-244` — day panel change not announced — **Blocked** `persistent-live-region`: the panel is rebuilt inside `render()`, so a `role="status"` added to the new node is itself new and announces nothing; the fix is to mount one status node outside the paint and write the selected day into it from `paint()`/`render(focusKey)` — a small paint-path conversion with its own test, not an attribute edit.
 
 ## Study agent — `src/agent-view.js`, `src/chat-panel.js`
 
@@ -324,10 +327,10 @@ Every finding in this section is **Fixed** this pass, pinned in
 - **P1** `styles.css:643-646` — other-month cell `opacity: .45` on a focusable cell — **Blocked** `live-render`.
 - **P2** `:663-664` — every gridcell `tabindex="0"` (35–42 stops/month) — **Fixed**: only the selected day is in the tab order (`0`), every other cell is `-1`, and the existing Arrow keys move the selection and put focus on the new cell through `_focusKey`/`focusDay`. `focusClaimed` now lets that explicit key win over the remembered fingerprint, so the cell arrowed to is not replaced by the old one. Pinned by the same test (exactly one `0`, on the selected day; every other cell `-1`).
 - **P2** `:678-691` — class dots colour-only; dots carry only `title` — **Fixed**: the dot container is `aria-hidden`, so the colour is decoration and the cell's own label (“<date>, 2 classes, 3 more”) carries the information; the pointer tooltip stays. Pinned by “view: class dots are decoration and the cell itself names the count”.
-- **P2** `src/calendar-model.js:110-111`, `:644`, `:652` — hardcoded English month/weekday/day headings — **Blocked** `pane-pass`: the `Intl` helpers Focus day now uses are the template.
-- **P2** `:401`, `:473` — decorative 🎓/📅 read aloud — **Blocked** `pane-pass`.
+- **P2** `src/calendar-model.js:110-111`, `:644`, `:652` — hardcoded English month/weekday/day headings — **Blocked** `locale-seam`: same reason as the Review calendar arrays — the `Intl` result is identical in `en-US`, so the model needs one injected locale (read from `moment.locale()` once) before a `de-DE` assertion can prove the change.
+- **P2** `:401`, `:473` — decorative 🎓/📅 read aloud — **Fixed**: both empty-state icons (the in-page empty schedule and the shared `renderEmptyState`) are `aria-hidden`. Pinned by “view: the empty state's cap is decoration”.
 - **P2** `:186-230` — week grid is absolutely positioned divs; hour gutter not associated *(needs measurement at 300 px)* — **Blocked** `live-render`.
-- **P2** `:786-800` — 30 s countdown rewrite and class-boundary re-render not announced — **Blocked** `pane-pass`.
+- **P2** `:786-800` — 30 s countdown rewrite and class-boundary re-render not announced — **Blocked** `announce-cadence`: a live region on the 30 s countdown would speak every half minute; the owner must choose the cadence (announce only a class starting/ending, or each whole minute) before the region goes in.
 
 ## Local events — `src/local-events-view.js`
 
@@ -337,10 +340,10 @@ Every finding in this section is **Fixed** this pass, pinned in
 - **P1** `:228-238` — event chip `role="button"` nested inside a `role="button"` day cell — **Blocked** `interaction-model`.
 - **P1** `:50-53`, `:64-67`, `:69-72`, `:74-77`, `:85-88` — labels not associated with their inputs — **Blocked** `pane-pass`.
 - **P1** `:229` + `styles.css:9323` — `--text-on-accent` over a user-chosen event colour; unguaranteed contrast — **Blocked** `live-render`: the fix is a per-colour on-accent calculation, which needs rendered samples.
-- **P1** `:283`, `:290` — "Prev"/"Next" overridden by labels (2.5.3) — **Blocked** `pane-pass`.
-- **P2** `:250` — selected-day `h3` is the raw ISO key — **Blocked** `pane-pass`.
+- **P1** `:283`, `:290` — "Prev"/"Next" overridden by labels (2.5.3) — **Fixed**: the phone day steps read “Previous day”/“Next day” visibly, with no overriding label. Pinned by “local events: the day steps carry their words and the selected day is named as a date”.
+- **P2** `:250` — selected-day `h3` is the raw ISO key — **Fixed**: the day card is headed by the readable day label. Pinned by the same day-steps test.
 - **P2** `:239-248` — day cells are focusable divs, ~35 stops/month, no arrows — **Fixed**: the month grid is one tab stop on the selected day and the Arrow keys step a day or a week with focus on the cell moved to (`claimFocus("day:<key>")`, an explicit key ahead of the fingerprint). Pinned by “local events: the month grid is one tab stop and the arrows walk it”.
-- **P2** `:25-28` — hardcoded English month/day arrays — **Blocked** `pane-pass`.
+- **P2** `:25-28` — hardcoded English month/day arrays — **Blocked** `locale-seam`: same as the Review calendar arrays — identical output under `en-US`, so it needs the injected locale before a `de-DE` test can fail on the literals.
 
 ## Pomodoro — `src/pomodoro-view.js`
 
@@ -617,9 +620,9 @@ arrives with its restored-state or announcement test, not as a half-conversion:
 - **Reference:** a live region and result count on element search (`:2836-2852`), `role="img"`/`<title>` on the SMILES SVG (`:2882-2893`), `aria-pressed` on the unit/calculator/subject chips (`:2964-2970`), a visible label on the converter amount (`:2966-2980`), `→` and `Intl.NumberFormat` (`:3028`), live result counts on the three searches (`:2914-2924`, `:3039-3043`), spelled-out keypad names (`:443-450`), “Tap” → “Select” on desktop (`:2790`), `name`/`autocomplete` on the calculator inputs (`:228`).
 - **Cards:** `aria-pressed` on the deck/course/quality chips (`:531-541`, `:713-724`), the visible word in the “Fix” label (`:686-690`), one name for the answer textarea (`:1316-1321`), a dictation label that follows the text (`:1331-1337`), linked hints and `title` on truncated titles (`:471-475`).
 - **Review sidebar:** `aria-pressed` on List/Calendar (`:97-104`), `for`/`aria-labelledby` on the three fields (`:145-166`), `deleteWithUndo` on “Remove from review” with its own restored-state test (`:270-274`), the stat explanations moved out of `title` (`:126-133`).
-- **Review calendar:** `aria-current="date"` for today and selected (`:199-204`), the visible word in “Prev” (`:138`), `Intl` weekday/month names (`:6-9`), a real heading for the selected day (`:218`), a live region for the day panel (`:216-244`).
-- **Calendar:** `Intl` month/weekday/day headings (`src/calendar-model.js:110-111`, `:644`, `:652`), the 🎓/📅 glyphs `aria-hidden` (`:401`, `:473`), a live region for the 30 s countdown (`:786-800`).
-- **Local events:** `for`/`aria-labelledby` on the event form (`:50-53`, `:64-88`), the visible word in Prev/Next (`:283`, `:290`), a real heading for the selected day (`:250`), `Intl` month/day names (`:25-28`).
+- **Review calendar:** `Intl` weekday/month names (Blocked, `locale-seam`), a live region for the day panel (Blocked, `persistent-live-region`).
+- **Calendar:** `Intl` month/weekday/day headings (Blocked, `locale-seam`), a live region for the 30 s countdown (Blocked, `announce-cadence`).
+- **Local events:** `for`/`aria-labelledby` on the event form (`:50-53`, `:64-88`), `Intl` month/day names (Blocked, `locale-seam`).
 - **Agent:** live status/results for vault search (`agent-view.js:1282-1320`), `aria-pressed` on “Show archived” (`chat-panel.js:1424-1429`), selected conversation tab state (`agent-view.js:627-648`), the Enter hint moved out of `title` (`chat-panel.js:368-376`), `…` and search-text preservation (`agent-view.js:137`, `:1312`), `autocomplete="off"` (`chat-panel.js:1416-1420`, `:1456`).
 - **Web browser:** `inputmode="url"`/`autocomplete="off"` on the address field (`:171-174`), the private-tab note tied to its `role="note"` hints (`:246-252`).
 - **Insights:** `aria-pressed` on the Overview field chips (`:346-352`), `role="img"` with a text alternative and a hidden legend on the 84-cell heatmap (`:328-336`), the legend/mastery `title` repeats (`:316-318`, `:320-330`), `progressbar` on the course meters (`:600-610`), `aria-expanded` on “Show all” (`:1044`), heading/list structure in the error log (`:1018-1030`).
