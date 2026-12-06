@@ -33,11 +33,13 @@ class ReviewCalendarView extends ItemView {
     this.focusKey = "";
     this.focusPrint = "";
     this.focusWired = false;
+    this.focusClaimed = false;
   }
 
   claimFocus(key, el) {
     if (!this.focusKey || this.focusKey !== key) return;
     this.focusKey = "";
+    this.focusClaimed = true;
     if (el && typeof el.focus === "function") el.focus();
   }
 
@@ -84,11 +86,29 @@ class ReviewCalendarView extends ItemView {
     return Platform.isMobile === true && Platform.isPhone !== false;
   }
 
-  selectDay(key) {
+  selectDay(key, focusKey) {
     this.selected = key;
     const date = new Date(`${key}T12:00:00`);
     if (!isNaN(date.getTime())) this.cursor = new Date(date.getFullYear(), date.getMonth(), 1);
-    this.render();
+    this.render(focusKey || "");
+  }
+
+  /** The one cell of a day strip that Tab reaches: the selected day, else the first. */
+  stripTabKey(keys) {
+    return keys.includes(this.selected) ? this.selected : keys[0];
+  }
+
+  /**
+   * Arrow keys walk a day strip: a day at a time sideways, a week at a time up
+   * and down. The cell that ends up selected is also the one Tab stops on.
+   */
+  onStripKey(event, keys, index, prefix) {
+    const delta = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[event && event.key];
+    if (!delta) return;
+    const next = keys[index + delta];
+    if (!next) return;
+    if (event && typeof event.preventDefault === "function") event.preventDefault();
+    this.selectDay(next, `${prefix}:${next}`);
   }
 
   shiftDay(delta) {
@@ -102,10 +122,13 @@ class ReviewCalendarView extends ItemView {
     const scroll = el.children && el.children[0] ? Number(el.children[0].scrollTop) || 0 : 0;
     const print = this.focusPrint;
     this.focusPrint = "";
+    this.focusClaimed = false;
     this.paint();
     const wrapEl = el.children && el.children[0];
     if (scroll && wrapEl) wrapEl.scrollTop = scroll;
-    if (!this.focusKey) this.restoreFocus(print);
+    // An explicit key wins over the fingerprint, so a day the reader arrowed to
+    // is not replaced by the remembered node.
+    if (!this.focusClaimed) this.restoreFocus(print);
     this.focusKey = "";
   }
 
@@ -191,17 +214,22 @@ class ReviewCalendarView extends ItemView {
     const start = startOfWeek(this.selected, settings.weekStartsOn);
     const byDay = new Map((snapshot.days || []).map((day) => [day.date, day]));
     const week = root.createDiv({ cls: "qt-day-agenda-week" });
-    for (let index = 0; index < 7; index++) {
-      const key = addDays(start, index);
+    const keys = Array.from({ length: 7 }, (_cell, index) => addDays(start, index));
+    const tabKey = this.stripTabKey(keys);
+    for (const [index, key] of keys.entries()) {
       const cell = week.createDiv({ cls: "qt-day-agenda-day" });
       if (key === snapshot.today) cell.addClass("is-today");
       if (key === this.selected) cell.addClass("is-selected");
       cell.setAttr("aria-label", dayLabel(key));
+      cell.setAttr("data-date", key);
       cell.createDiv({ cls: "qt-day-agenda-day-label", text: labels[index] });
       cell.createDiv({ cls: "qt-day-agenda-day-number", text: String(Number(key.slice(8))) });
       const total = byDay.has(key) ? byDay.get(key).total : 0;
       cell.createDiv({ cls: "qt-day-agenda-day-count", text: total ? String(total) : "·" });
-      makeKeyboardClickable(cell, () => this.selectDay(key));
+      makeKeyboardClickable(cell, () => this.selectDay(key, `agenda:${key}`));
+      cell.setAttr("tabindex", key === tabKey ? "0" : "-1");
+      cell.addEventListener("keydown", (event) => this.onStripKey(event, keys, index, "agenda"));
+      this.claimFocus(`agenda:${key}`, cell);
     }
   }
 
@@ -209,20 +237,19 @@ class ReviewCalendarView extends ItemView {
     const card = root.createDiv({ cls: "qt-study-card" });
     card.createEl("h3", { text: "Next 7 days" });
     const row = card.createDiv({ cls: "qt-review-calendar-week" });
-    for (const day of snapshot.next7.days) {
+    const keys = snapshot.next7.days.map((day) => day.date);
+    const tabKey = this.stripTabKey(keys);
+    for (const [index, day] of snapshot.next7.days.entries()) {
       const cell = row.createDiv({ cls: "qt-review-calendar-day" });
       if (day.date === snapshot.today) cell.addClass("is-today");
+      cell.setAttr("data-date", day.date);
       cell.createDiv({ cls: "qt-review-calendar-day-label", text: day.date.slice(5) });
       cell.createDiv({ cls: "qt-review-calendar-day-count", text: String(day.total) });
       cell.createDiv({ cls: "qt-review-calendar-day-minutes", text: workloadLabel(day.minutes) });
-      makeKeyboardClickable(
-        cell,
-        () => {
-          this.selected = day.date;
-          this.render();
-        },
-        { label: dayLabel(day.date) }
-      );
+      makeKeyboardClickable(cell, () => this.selectDay(day.date, `week:${day.date}`), { label: dayLabel(day.date) });
+      cell.setAttr("tabindex", day.date === tabKey ? "0" : "-1");
+      cell.addEventListener("keydown", (event) => this.onStripKey(event, keys, index, "week"));
+      this.claimFocus(`week:${day.date}`, cell);
     }
   }
 
@@ -234,21 +261,21 @@ class ReviewCalendarView extends ItemView {
     const grid = card.createDiv({ cls: "qt-review-calendar-grid" });
     const labels = settings.weekStartsOn === "sunday" ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] : WEEK_LABELS;
     for (const label of labels) grid.createDiv({ cls: "qt-review-calendar-weekday", text: label });
-    for (const cell of calendarCells(snapshot, this.cursor.getFullYear(), this.cursor.getMonth(), settings.weekStartsOn, new Date())) {
+    const cells = calendarCells(snapshot, this.cursor.getFullYear(), this.cursor.getMonth(), settings.weekStartsOn, new Date());
+    const keys = cells.map((cell) => cell.key);
+    const tabKey = this.stripTabKey(keys);
+    for (const [index, cell] of cells.entries()) {
       const day = grid.createDiv({ cls: "qt-review-calendar-cell" });
       if (!cell.inMonth) day.addClass("is-other-month");
       if (cell.isToday) day.addClass("is-today");
       if (cell.key === this.selected) day.addClass("is-selected");
+      day.setAttr("data-date", cell.key);
       day.createDiv({ cls: "qt-review-calendar-cell-day", text: String(cell.day) });
       if (cell.total) day.createDiv({ cls: "qt-review-calendar-cell-count", text: `${cell.total}` });
-      makeKeyboardClickable(
-        day,
-        () => {
-          this.selected = cell.key;
-          this.render();
-        },
-        { label: dayLabel(cell.key) }
-      );
+      makeKeyboardClickable(day, () => this.selectDay(cell.key, `month:${cell.key}`), { label: dayLabel(cell.key) });
+      day.setAttr("tabindex", cell.key === tabKey ? "0" : "-1");
+      day.addEventListener("keydown", (event) => this.onStripKey(event, keys, index, "month"));
+      this.claimFocus(`month:${cell.key}`, day);
     }
   }
 

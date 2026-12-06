@@ -32,8 +32,10 @@ roving tab strip, Flashcards' reveal announcement, keydown yield and
 closed-pane triage guard, Today's tick patches, Calendar's repaint focus, Local
 events' filter/month/day repaints, the timed test's navigation, review filters
 and expander, Insights' tab switch and vault-change redraw, Reference's section
-switch, the Web browser's tab select/close/new and the Advanced Tables dock's
-action redraw are fixed and tested as well.
+switch, the Web browser's tab select/close/new, the Advanced Tables dock's
+action redraw, the Calendar month grid's ARIA rows and single tab stop, the
+Review calendar's and Local events' roving day strips and the study heatmap's
+focus ring are fixed and tested as well.
 Every other row is marked **Blocked** with the reason that applies. No row is
 left as a bare open item. Rows whose fix is code-level are pinned by tests that
 fail on the parent tree; claims that need a rendered window (contrast, target
@@ -97,6 +99,10 @@ queue at the end of this document.
 | Reference: the frame (header, section picker, tab strip, body) mounts once and later repaints redraw only the strip and the body through `render(focusKey)` with the fingerprint, so a section switch keeps focus on the pressed tab and `scrollTop` without a teardown | `src/reference-view.js`, `tests/reference.test.js` |
 | Web browser: the chrome paints once and is patched in place, so selecting, closing or opening a tab keeps the toolbar and stage alive and hands the keyboard to the pressed tab, the surviving tab or the new tab (`claimFocus("tab:<id>")`) | `src/web-browser-view.js`, `tests/web-browser-view.test.js` |
 | Advanced Tables dock: `draw(focusKey)`/`paint()` with the fingerprint, so the action that was pressed keeps focus and the host's `scrollTop` across the redraw | `src/table-controls-view.js`, `tests/table-commands.test.js` |
+| Calendar month grid: the weekday names are the grid's `columnheader` row and each week a `role="row"`, both `display: contents` so the 7-column layout does not move; only the selected day is a tab stop and the existing arrows move it (`focusClaimed` keeps an explicit key ahead of the fingerprint) | `src/calendar-view.js`, `styles.css`, `tests/calendar.test.js` |
+| Review calendar: the month grid, the next-7-days strip and the phone week are each one tab stop on their selected day and arrow-navigable; `month:`/`week:`/`agenda:` keys claim the rebuilt cell | `src/review-calendar-view.js`, `tests/review-calendar.test.js` |
+| Local events: the month grid is one tab stop on the selected day and the arrows step a day or a week with focus on the cell moved to | `src/local-events-view.js`, `tests/local-events.test.js` |
+| Study statistics heatmap: focusable `gridcell`s take the shared `:focus-visible` ring instead of being skipped by it | `styles.css`, `tests/ui-tokens.test.js` |
 
 The backlog below carries a state on every row.
 
@@ -258,7 +264,7 @@ Every finding in this section is **Fixed** this pass, pinned in
 
 ## Review calendar — `src/review-calendar-view.js`
 
-- **P1** `:200-212`, `:175-187`, `:165` — month/workload/mobile cells are divs with `role="button"`; 28–31 tab stops, no arrows — **Blocked** `interaction-model`: focus now survives a day change, but collapsing 28–31 tab stops into one roving grid and turning the cells into real buttons changes the grid markup the CSS positions, so it needs a rendered check at phone and desktop widths before the tab-stop claim can be made.
+- **P1** `:200-212`, `:175-187`, `:165` — month/workload/mobile cells are divs with `role="button"`; 28–31 tab stops, no arrows — **Fixed** for the keyboard model: each strip (month grid, next-7-days row, phone week) is one tab stop on its selected day, and Arrow keys step a day sideways and a week up/down with focus on the cell moved to (`month:`/`week:`/`agenda:` claim keys, and an explicit key wins over the fingerprint). Pinned by “review calendar: the month grid is one tab stop and the arrows walk it”. **Blocked** `live-render` for replacing the cells with real `<button>`s: `.qt-wrap button`'s 44px minimum and Obsidian's native button chrome would repaint the 54px (68px in `.qt-screen`) cells, so that half needs a rendered check at 1280 and 390 px before it can be claimed.
 - **P1** `:197-208` — `aria-label` is the date only, so the due count is never announced; a mobile zero day reads "middle dot" — **Blocked** `pane-pass`.
 - **P1** `styles.css:9257` — `.is-other-month { opacity: .45 }` *(needs measurement)* — **Blocked** `live-render`.
 - **P1** `:199-204`, `:160-163` — today/selected conveyed by border/background only — **Blocked** `pane-pass`.
@@ -305,11 +311,11 @@ Every finding in this section is **Fixed** this pass, pinned in
 
 ## Calendar — `src/calendar-view.js`
 
-- **P1** `:652-665` — `role="grid"` with `gridcell`s, no `row` and no `columnheader` — **Blocked** `interaction-model`.
+- **P1** `:652-665` — `role="grid"` with `gridcell`s, no `row` and no `columnheader` — **Fixed**: the weekday names are the grid's first `role="row"` of `role="columnheader"` cells and every week is a `role="row"` wrapper, both `display: contents` so the seven columns and the 6px under the header do not move; the grid keeps its label. Pinned by “view: the month grid is a real grid with a header row and one tab stop” and “month grids expose real rows without moving a cell, and their cells take the shared ring”.
 - **P1** `:621-637`, `:917` — only day cells restore focus; mode buttons, layer chips, Prev/Next/Today/break/sync/settings all drop it — **Fixed**: the view paints through `render(focusKey)`/`paint()` with the shared focusin fingerprint, so every repaint — the mode buttons, layer chips, Prev/Next/Today, the break control, sync, settings and the day cells — hands the keyboard back to the rebuilt control, and `scrollTop` is still restored. Pinned by `tests/calendar.test.js` (“view: switching the mode keeps focus on the mode button”).
 - **P1** `:194-195` — event card is `role="button"` containing real buttons — **Blocked** `interaction-model`.
 - **P1** `styles.css:643-646` — other-month cell `opacity: .45` on a focusable cell — **Blocked** `live-render`.
-- **P2** `:663-664` — every gridcell `tabindex="0"` (35–42 stops/month) — **Blocked** `interaction-model`.
+- **P2** `:663-664` — every gridcell `tabindex="0"` (35–42 stops/month) — **Fixed**: only the selected day is in the tab order (`0`), every other cell is `-1`, and the existing Arrow keys move the selection and put focus on the new cell through `_focusKey`/`focusDay`. `focusClaimed` now lets that explicit key win over the remembered fingerprint, so the cell arrowed to is not replaced by the old one. Pinned by the same test (exactly one `0`, on the selected day; every other cell `-1`).
 - **P2** `:678-691` — class dots colour-only; dots carry only `title` — **Blocked** `pane-pass`.
 - **P2** `src/calendar-model.js:110-111`, `:644`, `:652` — hardcoded English month/weekday/day headings — **Blocked** `pane-pass`: the `Intl` helpers Focus day now uses are the template.
 - **P2** `:401`, `:473` — decorative 🎓/📅 read aloud — **Blocked** `pane-pass`.
@@ -326,7 +332,7 @@ Every finding in this section is **Fixed** this pass, pinned in
 - **P1** `:229` + `styles.css:9323` — `--text-on-accent` over a user-chosen event colour; unguaranteed contrast — **Blocked** `live-render`: the fix is a per-colour on-accent calculation, which needs rendered samples.
 - **P1** `:283`, `:290` — "Prev"/"Next" overridden by labels (2.5.3) — **Blocked** `pane-pass`.
 - **P2** `:250` — selected-day `h3` is the raw ISO key — **Blocked** `pane-pass`.
-- **P2** `:239-248` — day cells are focusable divs, ~35 stops/month, no arrows — **Blocked** `interaction-model`.
+- **P2** `:239-248` — day cells are focusable divs, ~35 stops/month, no arrows — **Fixed**: the month grid is one tab stop on the selected day and the Arrow keys step a day or a week with focus on the cell moved to (`claimFocus("day:<key>")`, an explicit key ahead of the fingerprint). Pinned by “local events: the month grid is one tab stop and the arrows walk it”.
 - **P2** `:25-28` — hardcoded English month/day arrays — **Blocked** `pane-pass`.
 
 ## Pomodoro — `src/pomodoro-view.js`
@@ -382,7 +388,7 @@ Every finding in this section is **Fixed** this pass, pinned in
 ## Study statistics — `src/study-stats-view.js`
 
 - **P1** `:184-187` + `styles.css:9294` — heatmap cells are 12×12, half the 24 px minimum — **Blocked** `live-render`.
-- **P1** `:184-187` + `styles.css:191-195` — cells are focusable `gridcell` divs, but the global focus ring excludes `[role="gridcell"]` — **Blocked** `interaction-model`: the fix is either a ring on the cells or making them non-focusable, which changes the view's keyboard model.
+- **P1** `:184-187` + `styles.css:191-195` — cells are focusable `gridcell` divs, but the global focus ring excludes `[role="gridcell"]` — **Fixed** by the ring, not by removing the cells from the keyboard: `[role="gridcell"]` joins the shared `:focus-visible` selector, so a heatmap cell draws the same token ring as every other control (no new colour, no change to the keyboard model). Pinned by “month grids expose real rows without moving a cell, and their cells take the shared ring”. The rendered ring was not viewed.
 - **P1** `:174-188` — `role="grid"`/`row` without column headers, selection or arrow navigation — **Blocked** `interaction-model`.
 - **P1** `:127-137`, `:212-226`, `:232-247` — three div "tables" with only `data-label` — **Blocked** `interaction-model`.
 - **P2** `:44-50` — `bar()` has no progressbar semantics — **Blocked** `pane-pass`.
@@ -580,8 +586,11 @@ boundary and the hover/pressed visuals were not screenshotted.
    mount-once frame with a patched tab strip (the Web browser, Reference) and
    patch-in-place ticks (Today, Pomodoro, the Review sidebar strip). The
    remaining conversions need a new model, not a repaint: the Web browser's
-   listbox restructure, the Review calendar's roving day grid and the canvas
-   interactions.
+   listbox restructure, real `<button>` grid cells (Calendar, Review calendar and
+   Local events all still draw focusable divs, and the button chrome needs a
+   rendered check) and the canvas interactions. The day grids' keyboard model is
+   settled: one tab stop per strip, arrows moving it, and an explicit claim key
+   ahead of the fingerprint.
 2. **`is-selected` / `is-active` / `mod-cta` as the only selection state** —
    **Fixed** where this pass touched: task-list row tags and filter chips,
    Study tools tabs (`aria-selected` + tabpanel) and the Recent files pin

@@ -522,6 +522,7 @@ class CalendarView extends ItemView {
     this.liveSignature = "";
     this.range = null;
     this._focusKey = "";
+    this.focusClaimed = false;
   }
 
   getViewType() {
@@ -555,14 +556,18 @@ class CalendarView extends ItemView {
     this.wireFocusTracking();
     const print = this.focusPrint;
     this.focusPrint = "";
+    this.focusClaimed = false;
     this.paint();
-    if (!this.focusKey) this.restoreFocus(print);
+    // An explicit key wins over the fingerprint: the cell it names is the one
+    // the reader moved to, and refocusing the remembered node would undo it.
+    if (!this.focusClaimed) this.restoreFocus(print);
     this.focusKey = "";
   }
 
   claimFocus(key, el) {
     if (!this.focusKey || this.focusKey !== key) return;
     this.focusKey = "";
+    this.focusClaimed = true;
     if (el && typeof el.focus === "function") el.focus();
   }
 
@@ -681,6 +686,7 @@ class CalendarView extends ItemView {
       const key = this._focusKey;
       this._focusKey = "";
       this.focusDay(key);
+      this.focusClaimed = true;
     }
     el.scrollTop = top;
   }
@@ -702,17 +708,31 @@ class CalendarView extends ItemView {
     const card = container.createDiv({ cls: "uni-month-card" });
     this.renderMonthHeader(card, monthLabel(this.cursor.getFullYear(), this.cursor.getMonth()), "month");
 
-    const weekdays = card.createDiv({ cls: "uni-weekdays-row" });
-    for (const label of weekdayLabels(settings.firstDayOfWeek)) {
-      weekdays.createDiv({ text: str(label).slice(0, 2) });
-    }
-
     const grid = card.createDiv({ cls: "uni-days-grid" });
     grid.setAttr("role", "grid");
     grid.setAttr("aria-label", monthLabel(this.cursor.getFullYear(), this.cursor.getMonth()));
+    // The weekday names are the grid's column headers, and each week is a row.
+    // Both are `display: contents` in the stylesheet, so the 7-column grid looks
+    // exactly the same while the table structure a grid needs really exists.
+    const weekdays = grid.createDiv({ cls: "uni-weekdays-row" });
+    weekdays.setAttr("role", "row");
+    for (const label of weekdayLabels(settings.firstDayOfWeek)) {
+      const head = weekdays.createDiv({ text: str(label).slice(0, 2) });
+      head.setAttr("role", "columnheader");
+      head.setAttr("aria-label", str(label));
+    }
+
     const cells = compactMonthCells(this.cursor.getFullYear(), this.cursor.getMonth(), settings.firstDayOfWeek);
+    // One cell is in the tab order: the selected day, or the first day drawn when
+    // the month being browsed does not contain it. The arrows move from there.
+    const tabKey = cells.some((cell) => cell.key === this.selectedKey) ? this.selectedKey : (cells.find((cell) => cell.inMonth) || cells[0]).key;
+    let week = null;
     for (const [index, cell] of cells.entries()) {
-      const day = grid.createDiv({ cls: "uni-day-cell" });
+      if (index % 7 === 0) {
+        week = grid.createDiv({ cls: "uni-week" });
+        week.setAttr("role", "row");
+      }
+      const day = week.createDiv({ cls: "uni-day-cell" });
       const term = termWeekInfo(settings, cell.key);
       if (!cell.inMonth) day.addClass("is-other-month");
       if (cell.isToday) day.addClass("is-today");
@@ -720,7 +740,7 @@ class CalendarView extends ItemView {
       if (term && term.readingWeek) day.addClass("is-reading-week");
       day.setAttr("data-date", cell.key);
       day.setAttr("role", "gridcell");
-      day.setAttr("tabindex", "0");
+      day.setAttr("tabindex", cell.key === tabKey ? "0" : "-1");
       day.setAttr("aria-selected", cell.key === this.selectedKey ? "true" : "false");
       day.createSpan({ text: String(cell.day) });
       if (term && term.inTerm && index % 7 === 0) {

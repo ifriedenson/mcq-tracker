@@ -198,7 +198,7 @@ body.theme-dark .qt-task-pill.is-overdue {
 :where(.qt-root, .qt-ui) :is(button, [role="button"], summary) {
   transition: var(--qt-transition-ui);
 }
-:where(.qt-root, .qt-ui) :is(button, [role="button"], summary, a, input, select, textarea):focus-visible {
+:where(.qt-root, .qt-ui) :is(button, [role="button"], [role="gridcell"], summary, a, input, select, textarea):focus-visible {
   outline: var(--qt-focus-outline);
   outline-offset: var(--qt-focus-offset);
 }
@@ -634,22 +634,32 @@ body.theme-dark .qt-task-pill.is-overdue {
   box-shadow: var(--qt-shadow-1);
 }
 
+/* The weekday row and every week live inside the month grid as its ARIA rows.
+   `display: contents` keeps the 7-column layout exactly as it was: the row
+   boxes vanish and their children become the grid's items. The 6px that used
+   to sit under the header comes from the cell padding plus the 3px row gap. */
 :is(.uni-calendar-container, .uni-schedule-embed) .uni-weekdays-row {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  display: contents;
   text-align: center;
   font-size: var(--qt-type-sm);
   font-weight: 600;
   color: color-mix(in srgb, var(--text-muted) 55%, var(--text-normal));
-  margin-bottom: 6px;
   text-transform: uppercase;
   letter-spacing: 0.03em;
+}
+
+:is(.uni-calendar-container, .uni-schedule-embed) .uni-weekdays-row > div {
+  padding-bottom: 3px;
 }
 
 :is(.uni-calendar-container, .uni-schedule-embed) .uni-days-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: 3px;
+}
+
+:is(.uni-calendar-container, .uni-schedule-embed) .uni-week {
+  display: contents;
 }
 
 :is(.uni-calendar-container, .uni-schedule-embed) .uni-day-cell {

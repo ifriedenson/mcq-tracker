@@ -201,3 +201,22 @@ test("local events: phone day navigation keeps focus on Prev and Next", async ()
   assert.equal(rebuilt.focused, true, "the day step keeps the keyboard");
   assert.equal(view.selected, "2026-11-02");
 });
+
+test("local events: the month grid is one tab stop and the arrows walk it", async () => {
+  const { view } = await mountedLocalEvents();
+  const cells = () => findIn(view.contentEl, (el) => el.classes && el.classes.has("qt-local-events-cell"));
+  const stops = () => cells().filter((cell) => cell.getAttribute("tabindex") === "0");
+  assert.equal(stops().length, 1, "the whole grid is one tab stop");
+  assert.equal(stops()[0].getAttribute("data-date"), "2026-11-01", "the tab stop is the selected day");
+
+  const start = stops()[0];
+  const keydown = start.handlers.filter((entry) => entry.ev === "keydown").at(-1);
+  assert.ok(keydown, "the cell handles its own keys");
+  keydown.fn({ key: "ArrowDown", preventDefault() {} });
+  assert.equal(view.selected, "2026-11-08", "the arrow moves a week at a time");
+  assert.equal(stops().length, 1, "the new day is the only tab stop");
+  const focused = cells().find((cell) => cell.focused === true);
+  assert.ok(focused, "the keyboard lands somewhere in the grid");
+  assert.equal(focused.getAttribute("data-date"), "2026-11-08", "the keyboard lands on the day it moved to");
+  assert.equal(focused.getAttribute("tabindex"), "0");
+});

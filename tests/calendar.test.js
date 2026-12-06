@@ -1151,3 +1151,45 @@ test("view: switching the mode keeps focus on the mode button", async () => {
   assert.equal(view.mode, "week");
   assert.equal(findWeek(view.contentEl).focused, true, "the rebuilt mode button keeps the keyboard");
 });
+
+test("view: the month grid is a real grid with a header row and one tab stop", async () => {
+  const { app, plugin } = await pluginWith(TODAY_EVENT());
+  await plugin.addCalendarFileSource("schedule.ics");
+  plugin.settings.calendar.enabled = true;
+  const dom = makeDom();
+  const view = new T.CalendarView({ app }, plugin);
+  view.app = app;
+  view.contentEl = dom.root;
+  view.render();
+
+  const attr = (rec, name) => (rec.meta && rec.meta.attrs ? rec.meta.attrs[name] : undefined);
+  const grid = dom.all.find((rec) => attr(rec, "role") === "grid");
+  assert.ok(grid, "the month grid is drawn as a grid");
+  const rows = dom.all.filter((rec) => attr(rec, "role") === "row");
+  const headers = dom.all.filter((rec) => attr(rec, "role") === "columnheader");
+  const cells = dom.all.filter((rec) => attr(rec, "role") === "gridcell");
+  assert.equal(headers.length, 7, "every weekday is a column header");
+  assert.ok(cells.length % 7 === 0 && cells.length >= 28, "the month draws whole weeks of day cells");
+  assert.equal(rows.length, 1 + cells.length / 7, "a header row plus one row per week");
+
+  const insideGrid = (rec) => {
+    let node = rec.parent;
+    while (node && node !== grid) node = node.parent;
+    return node === grid;
+  };
+  assert.ok(rows.every(insideGrid), "every row sits inside the grid");
+  assert.ok(cells.every(insideGrid), "every gridcell sits inside the grid");
+  assert.ok(
+    cells.every((cell) => {
+      let node = cell.parent;
+      while (node && attr(node, "role") !== "row") node = node.parent;
+      return attr(node, "role") === "row";
+    }),
+    "every gridcell sits inside a row"
+  );
+
+  const stops = cells.filter((cell) => attr(cell, "tabindex") === "0");
+  assert.equal(stops.length, 1, "the whole grid is one tab stop");
+  assert.equal(attr(stops[0], "data-date"), view.selectedKey, "the tab stop is the selected day");
+  assert.equal(cells.filter((cell) => attr(cell, "tabindex") === "-1").length, cells.length - 1, "the other days are reachable by arrow only");
+});

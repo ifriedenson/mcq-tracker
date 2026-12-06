@@ -142,3 +142,35 @@ test("review calendar: choosing a day keeps focus on that day's cell", async () 
   assert.notEqual(rebuilt, cell, "the repaint drew a new cell");
   assert.equal(rebuilt.focused, true, "the same day keeps the keyboard");
 });
+
+test("review calendar: the month grid is one tab stop and the arrows walk it", async () => {
+  const { view } = await mountedCalendar();
+  const find = (node, predicate, out) => {
+    const hits = out || [];
+    for (const child of node.children || []) {
+      if (predicate(child)) hits.push(child);
+      find(child, predicate, hits);
+    }
+    return hits;
+  };
+  const cells = () => find(view.contentEl, (el) => el.classes && el.classes.has("qt-review-calendar-cell"));
+  const stops = () => cells().filter((cell) => cell.getAttribute("tabindex") === "0");
+  assert.ok(cells().length >= 28 && cells().length % 7 === 0, "the month still draws whole weeks");
+  assert.equal(stops().length, 1, "the whole grid is one tab stop");
+  assert.equal(stops()[0].getAttribute("data-date"), view.selected, "the tab stop is the selected day");
+
+  const start = stops()[0];
+  const keydown = start.handlers.filter((entry) => entry.ev === "keydown").at(-1);
+  assert.ok(keydown, "the cell handles its own keys");
+  const before = view.selected;
+  const date = new Date(`${before}T12:00:00`);
+  date.setDate(date.getDate() + 1);
+  const next = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+  keydown.fn({ key: "ArrowRight", preventDefault() {} });
+  assert.equal(view.selected, next, "the arrow moves the selected day");
+  assert.equal(stops().length, 1, "the new day is the only tab stop");
+  assert.equal(stops()[0].getAttribute("data-date"), next);
+  const focused = cells().find((cell) => cell.focused === true);
+  assert.ok(focused, "the keyboard lands somewhere in the grid");
+  assert.equal(focused.getAttribute("data-date"), next, "the keyboard lands on the day it moved to");
+});

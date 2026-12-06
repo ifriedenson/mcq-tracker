@@ -259,3 +259,12 @@ test("the focus day calendar fits a 300px pane instead of forcing a scroller", (
   assert.doesNotMatch(css, /\.qt-wrap\.qt-screen\.qt-focus-day \{ padding-left/);
   assert.match(css, /\.qt-wrap \.qt-focus-due \{ white-space: normal; overflow-wrap: anywhere; max-width: 100%; \}/);
 });
+
+test("month grids expose real rows without moving a cell, and their cells take the shared ring", () => {
+  // The weekday row and every week are ARIA rows inside the month grid; the
+  // grid keeps its 7 columns because both rows are display: contents.
+  assert.match(css, /:is\(\.uni-calendar-container, \.uni-schedule-embed\) \.uni-weekdays-row \{\n  display: contents;/);
+  assert.match(css, /:is\(\.uni-calendar-container, \.uni-schedule-embed\) \.uni-week \{\n  display: contents;\n\}/);
+  // Keyboard-focusable gridcells (the study heatmap) draw the shared focus ring.
+  assert.match(css, /:where\(\.qt-root, \.qt-ui\) :is\(button, \[role="button"\], \[role="gridcell"\], summary, a, input, select, textarea\):focus-visible \{/);
+});

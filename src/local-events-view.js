@@ -128,11 +128,13 @@ class LocalEventsView extends ItemView {
     this.focusKey = "";
     this.focusPrint = "";
     this.focusWired = false;
+    this.focusClaimed = false;
   }
 
   claimFocus(key, el) {
     if (!this.focusKey || this.focusKey !== key) return;
     this.focusKey = "";
+    this.focusClaimed = true;
     if (el && typeof el.focus === "function") el.focus();
   }
 
@@ -175,11 +177,29 @@ class LocalEventsView extends ItemView {
     return Platform.isMobile === true && Platform.isPhone !== false;
   }
 
-  selectDay(key) {
+  selectDay(key, focusKey) {
     this.selected = key;
     const date = new Date(`${key}T12:00:00`);
     if (!isNaN(date.getTime())) this.cursor = new Date(date.getFullYear(), date.getMonth(), 1);
-    this.render();
+    this.render(focusKey || "");
+  }
+
+  /** The one cell of a day strip that Tab reaches: the selected day, else the first. */
+  stripTabKey(keys) {
+    return keys.includes(this.selected) ? this.selected : keys[0];
+  }
+
+  /**
+   * Arrow keys walk a day strip: a day at a time sideways, a week at a time up
+   * and down. The cell that ends up selected is also the one Tab stops on.
+   */
+  onStripKey(event, keys, index, prefix) {
+    const delta = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[event && event.key];
+    if (!delta) return;
+    const next = keys[index + delta];
+    if (!next) return;
+    if (event && typeof event.preventDefault === "function") event.preventDefault();
+    this.selectDay(next, `${prefix}:${next}`);
   }
 
   shiftDay(delta) {
@@ -193,10 +213,13 @@ class LocalEventsView extends ItemView {
     const scroll = el.children && el.children[0] ? Number(el.children[0].scrollTop) || 0 : 0;
     const print = this.focusPrint;
     this.focusPrint = "";
+    this.focusClaimed = false;
     this.paint();
     const wrapEl = el.children && el.children[0];
     if (scroll && wrapEl) wrapEl.scrollTop = scroll;
-    if (!this.focusKey) this.restoreFocus(print);
+    // An explicit key wins over the fingerprint, so a day the reader arrowed to
+    // is not replaced by the remembered node.
+    if (!this.focusClaimed) this.restoreFocus(print);
     this.focusKey = "";
   }
 
@@ -256,11 +279,15 @@ class LocalEventsView extends ItemView {
     const weekStartsOn = settings.weekStartsOn === "sunday" ? "sunday" : "monday";
     const labels = weekStartsOn === "sunday" ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] : ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
     for (const label of labels) grid.createDiv({ cls: "qt-local-events-weekday", text: label });
-    for (const cell of monthCells(this.cursor.getFullYear(), this.cursor.getMonth(), weekStartsOn, new Date())) {
+    const cells = monthCells(this.cursor.getFullYear(), this.cursor.getMonth(), weekStartsOn, new Date());
+    const keys = cells.map((cell) => cell.key);
+    const tabKey = this.stripTabKey(keys);
+    for (const [index, cell] of cells.entries()) {
       const day = grid.createDiv({ cls: "qt-local-events-cell" });
       if (!cell.inMonth) day.addClass("is-other-month");
       if (cell.isToday) day.addClass("is-today");
       if (cell.key === this.selected) day.addClass("is-selected");
+      day.setAttr("data-date", cell.key);
       day.createDiv({ cls: "qt-local-events-day", text: String(cell.day) });
       const dayEvents = byDay.get(cell.key) || [];
       for (const event of dayEvents.slice(0, 3)) {
@@ -275,14 +302,10 @@ class LocalEventsView extends ItemView {
           { label: event.title || "Event" }
         );
       }
-      makeKeyboardClickable(
-        day,
-        () => {
-          this.selected = cell.key;
-          this.render();
-        },
-        { label: dayLabel(cell.key) }
-      );
+      makeKeyboardClickable(day, () => this.selectDay(cell.key, `day:${cell.key}`), { label: dayLabel(cell.key) });
+      day.setAttr("tabindex", cell.key === tabKey ? "0" : "-1");
+      day.addEventListener("keydown", (event) => this.onStripKey(event, keys, index, "day"));
+      this.claimFocus(`day:${cell.key}`, day);
     }
 
     const listCard = root.createDiv({ cls: "qt-study-card" });
