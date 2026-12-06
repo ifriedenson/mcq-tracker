@@ -220,12 +220,12 @@ class ReviewCalendarView extends ItemView {
       const cell = week.createDiv({ cls: "qt-day-agenda-day" });
       if (key === snapshot.today) cell.addClass("is-today");
       if (key === this.selected) cell.addClass("is-selected");
-      cell.setAttr("aria-label", dayLabel(key));
       cell.setAttr("data-date", key);
       cell.createDiv({ cls: "qt-day-agenda-day-label", text: labels[index] });
       cell.createDiv({ cls: "qt-day-agenda-day-number", text: String(Number(key.slice(8))) });
       const total = byDay.has(key) ? byDay.get(key).total : 0;
-      cell.createDiv({ cls: "qt-day-agenda-day-count", text: total ? String(total) : "·" });
+      cell.setAttr("aria-label", `${dayLabel(key)}, ${total} due`);
+      cell.createDiv({ cls: "qt-day-agenda-day-count", text: String(total) });
       makeKeyboardClickable(cell, () => this.selectDay(key, `agenda:${key}`));
       cell.setAttr("tabindex", key === tabKey ? "0" : "-1");
       cell.addEventListener("keydown", (event) => this.onStripKey(event, keys, index, "agenda"));
@@ -246,7 +246,9 @@ class ReviewCalendarView extends ItemView {
       cell.createDiv({ cls: "qt-review-calendar-day-label", text: day.date.slice(5) });
       cell.createDiv({ cls: "qt-review-calendar-day-count", text: String(day.total) });
       cell.createDiv({ cls: "qt-review-calendar-day-minutes", text: workloadLabel(day.minutes) });
-      makeKeyboardClickable(cell, () => this.selectDay(day.date, `week:${day.date}`), { label: dayLabel(day.date) });
+      makeKeyboardClickable(cell, () => this.selectDay(day.date, `week:${day.date}`), {
+        label: `${dayLabel(day.date)}, ${day.total} due`,
+      });
       cell.setAttr("tabindex", day.date === tabKey ? "0" : "-1");
       cell.addEventListener("keydown", (event) => this.onStripKey(event, keys, index, "week"));
       this.claimFocus(`week:${day.date}`, cell);
@@ -272,7 +274,9 @@ class ReviewCalendarView extends ItemView {
       day.setAttr("data-date", cell.key);
       day.createDiv({ cls: "qt-review-calendar-cell-day", text: String(cell.day) });
       if (cell.total) day.createDiv({ cls: "qt-review-calendar-cell-count", text: `${cell.total}` });
-      makeKeyboardClickable(day, () => this.selectDay(cell.key, `month:${cell.key}`), { label: dayLabel(cell.key) });
+      makeKeyboardClickable(day, () => this.selectDay(cell.key, `month:${cell.key}`), {
+        label: `${dayLabel(cell.key)}, ${cell.total} due`,
+      });
       day.setAttr("tabindex", cell.key === tabKey ? "0" : "-1");
       day.addEventListener("keydown", (event) => this.onStripKey(event, keys, index, "month"));
       this.claimFocus(`month:${cell.key}`, day);

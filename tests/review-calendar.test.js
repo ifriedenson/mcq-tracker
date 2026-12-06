@@ -174,3 +174,22 @@ test("review calendar: the month grid is one tab stop and the arrows walk it", a
   assert.ok(focused, "the keyboard lands somewhere in the grid");
   assert.equal(focused.getAttribute("data-date"), next, "the keyboard lands on the day it moved to");
 });
+
+test("review calendar: a day cell announces how many items are due", async () => {
+  const { view } = await mountedCalendar();
+  const find = (node, predicate, out) => {
+    const hits = out || [];
+    for (const child of node.children || []) {
+      if (predicate(child)) hits.push(child);
+      find(child, predicate, hits);
+    }
+    return hits;
+  };
+  const cells = find(view.contentEl, (el) => el.getAttribute && el.getAttribute("data-date") === "2026-12-05");
+  assert.ok(cells.length, "the due day is drawn in the month grid and the week strip");
+  for (const cell of cells) {
+    const label = cell.getAttribute("aria-label");
+    assert.match(label, /December 5/, label);
+    assert.match(label, /1 due/, `the count is announced: ${label}`);
+  }
+});
