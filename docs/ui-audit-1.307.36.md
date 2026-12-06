@@ -721,6 +721,10 @@ nothing here is a vague “needs work”.
 
 ### Live checks (need a rendered Obsidian window at a named size)
 
+The sitting-down version of this list is [docs/render-pass.md](render-pass.md):
+the six windows in the order you would open them, and for each row the number
+that decides it.
+
 - **300 px sidebar:** Calendar week grid (`:186-230`), Table dock button height (`styles.css:13536-13539`), Review/Insights stats rows (`styles.css:9868`), analytics scroller (`:101`).
 - **390 px phone:** Practice pause/resume target (`:1223-1237`), Cards bulk checkbox (`:566-578`), Calendar/Review/Local-events other-month `opacity: .45`, eliminated-choice fade (`styles.css:15605-15612`), agent toolbar icons (`styles.css:14398-14412`), browser toolbar 28 px (`:185`).
 - **Contrast samples:** Local events `--text-on-accent` over a user-chosen event colour (`:229`), import shimmer under reduced motion (`styles.css:3434-3435`), Pomodoro transform fill (`styles.css:9305-9308`), study heatmap 12 px cells (`styles.css:9294`).
