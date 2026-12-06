@@ -17,9 +17,9 @@ function labelled(source, label) {
 test("shared field helpers pass the visible label to the control", () => {
   const workspace = read("src/study-workspace-view.js");
   for (const snippet of [
-    'createEl("input", { cls: "qt-input", attr: { "aria-label": label } })',
-    'createEl("textarea", { cls: "qt-study-bulk", attr: { "aria-label": label } })',
-    'createEl("select", { cls: "dropdown", attr: { "aria-label": label } })',
+    'createEl("input", { cls: "qt-input", attr: { id, "aria-label": label, name: "study-field" } })',
+    'createEl("textarea", { cls: "qt-study-bulk", attr: { id, "aria-label": label, name: "study-field", autocomplete: "off" } })',
+    'createEl("select", { cls: "dropdown", attr: { id, "aria-label": label } })',
   ]) {
     assert.ok(workspace.includes(snippet), `study workspace helper must label its control: ${snippet}`);
   }

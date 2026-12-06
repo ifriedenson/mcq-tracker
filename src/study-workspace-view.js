@@ -162,6 +162,9 @@ const EMPTY_STATES = {
   },
 };
 
+/** Gives each rendered field a unique id for its label. */
+let studyFieldSeq = 0;
+
 class StudyWorkspaceView extends ItemView {
   constructor(leaf, plugin) {
     super(leaf);
@@ -338,20 +341,32 @@ class StudyWorkspaceView extends ItemView {
     title.createEl("h2", { text: "Study Workspace" });
     title.createDiv({ cls: "qt-hint", text: "Guided, local study workflows. Each tab has its own settings switch." });
     const picker = header.createDiv({ cls: "qt-workspace-picker" });
-    picker.createSpan({ cls: "qt-workspace-picker-label", text: "Section" });
-    const sectionPicker = picker.createEl("select", { cls: "dropdown", attr: { "aria-label": "Study Workspace section", "aria-controls": "qt-study-workspace-panel" } });
+    picker.createEl("label", { cls: "qt-workspace-picker-label", text: "Section", attr: { for: "qt-study-section-picker", id: "qt-study-section-picker-label" } });
+    const sectionPicker = picker.createEl("select", { cls: "dropdown", attr: { id: "qt-study-section-picker", "aria-labelledby": "qt-study-section-picker-label", "aria-controls": "qt-study-workspace-panel" } });
     for (const tab of tabs) sectionPicker.createEl("option", { value: tab.id, text: tab.label });
     sectionPicker.value = this.tab;
     sectionPicker.addEventListener("change", () => this.setTab(sectionPicker.value));
-    const nav = wrap.createDiv({ cls: "qt-study-tabs qt-workspace-tabs", attr: { "aria-label": "Study Workspace sections" } });
+    const nav = wrap.createDiv({ cls: "qt-study-tabs qt-workspace-tabs", attr: { role: "tablist", "aria-label": "Study Workspace sections" } });
     for (const tab of tabs) {
-      const button = nav.createEl("button", { cls: "qt-study-tab", text: tab.label });
-      if (tab.id === this.tab) button.addClass("is-active");
-      button.setAttr("aria-pressed", tab.id === this.tab ? "true" : "false");
+      const active = tab.id === this.tab;
+      const button = nav.createEl("button", {
+        cls: "qt-study-tab",
+        text: tab.label,
+        attr: {
+          role: "tab",
+          id: `qt-sw-tab-${tab.id}`,
+          "aria-controls": "qt-study-workspace-panel",
+          "aria-selected": active ? "true" : "false",
+          tabindex: active ? "0" : "-1",
+        },
+      });
+      if (active) button.addClass("is-active");
+      // Keep the current section visible when the strip is wider than the pane.
+      if (active && typeof button.scrollIntoView === "function") button.scrollIntoView({ block: "nearest", inline: "nearest" });
       button.addEventListener("click", () => this.setTab(tab.id));
     }
     if (this.message) wrap.createDiv({ cls: "qt-study-message", attr: { role: "status" }, text: this.message });
-    const body = wrap.createDiv({ cls: "qt-workspace-body", attr: { id: "qt-study-workspace-panel", role: "region", "aria-label": `${TABS.find((tab) => tab.id === this.tab).label} section` } });
+    const body = wrap.createDiv({ cls: "qt-workspace-body", attr: { id: "qt-study-workspace-panel", role: "tabpanel", "aria-labelledby": `qt-sw-tab-${this.tab}` } });
     if (this.tab === "feynman") this.renderFeynman(body);
     else if (this.tab === "recall") this.renderRecall(body);
     else if (this.tab === "planner") this.renderPlanner(body);
@@ -387,8 +402,9 @@ class StudyWorkspaceView extends ItemView {
 
   renderField(form, label, type, placeholder, value) {
     const field = form.createDiv({ cls: "qt-study-field" });
-    field.createEl("label", { text: label });
-    const input = field.createEl("input", { cls: "qt-input", attr: { "aria-label": label } });
+    const id = `qt-sw-field-${++studyFieldSeq}`;
+    field.createEl("label", { text: label, attr: { for: id, id: `${id}-label` } });
+    const input = field.createEl("input", { cls: "qt-input", attr: { id, "aria-label": label, name: "study-field" } });
     input.type = type || "text";
     if (placeholder) input.placeholder = placeholder;
     if (value) input.value = value;
@@ -397,8 +413,9 @@ class StudyWorkspaceView extends ItemView {
 
   renderTextarea(form, label, placeholder, value, rows) {
     const field = form.createDiv({ cls: "qt-study-field qt-study-field-wide" });
-    field.createEl("label", { text: label });
-    const textarea = field.createEl("textarea", { cls: "qt-study-bulk", attr: { "aria-label": label } });
+    const id = `qt-sw-field-${++studyFieldSeq}`;
+    field.createEl("label", { text: label, attr: { for: id, id: `${id}-label` } });
+    const textarea = field.createEl("textarea", { cls: "qt-study-bulk", attr: { id, "aria-label": label, name: "study-field", autocomplete: "off" } });
     textarea.placeholder = placeholder || "";
     textarea.rows = rows || 4;
     if (value) textarea.value = value;
@@ -407,8 +424,9 @@ class StudyWorkspaceView extends ItemView {
 
   renderSelect(form, label, options, value) {
     const field = form.createDiv({ cls: "qt-study-field" });
-    field.createEl("label", { text: label });
-    const select = field.createEl("select", { cls: "dropdown", attr: { "aria-label": label } });
+    const id = `qt-sw-field-${++studyFieldSeq}`;
+    field.createEl("label", { text: label, attr: { for: id, id: `${id}-label` } });
+    const select = field.createEl("select", { cls: "dropdown", attr: { id, "aria-label": label } });
     for (const option of options) {
       const el = select.createEl("option", { text: option.label, value: option.value });
       if (option.value === value) el.selected = true;
@@ -2637,7 +2655,7 @@ class StudyWorkspaceView extends ItemView {
       for (const date of dates) {
         const minutes = row.byDay[date] || 0;
         const cell = line.createEl("button", { cls: "qt-time-blocks-grid-cell" + (minutes ? " has-work" : ""), text: minutes ? timeBlocks.durationLabel(minutes) : "—" });
-        cell.setAttr("aria-label", row.name + " on " + date);
+        cell.setAttr("aria-label", row.name + " on " + date + (minutes ? ", " + timeBlocks.durationLabel(minutes) + " planned" : ", nothing planned"));
         cell.addEventListener("click", () => {
           this.timeBlockDate = date;
           this.timeBlockView = "day";
@@ -2771,9 +2789,8 @@ class StudyWorkspaceView extends ItemView {
       const main = row.createDiv({ cls: "qt-study-row-main" });
       main.createDiv({ cls: "qt-study-row-title", text: routine.title });
       main.createDiv({ cls: "qt-study-row-meta", text: routine.start + "–" + routine.end + " · " + routine.days.map((day) => timeBlocks.WEEKDAY_NAMES[day]).join(", ") });
-      row.createEl("button", { text: "Delete", cls: "qt-danger" }).addEventListener("click", async () => {
-        await this.plugin.removeTimeBlockRoutine(routine.id);
-        this.render();
+      row.createEl("button", { text: "Delete", cls: "qt-danger", attr: { "aria-label": `Delete routine ${routine.title}` } }).addEventListener("click", async () => {
+        await this.plugin.deleteWithUndo({ label: routine.title, remove: () => this.plugin.removeTimeBlockRoutine(routine.id), onChange: () => this.render() });
       });
     }
   }
@@ -2828,9 +2845,8 @@ class StudyWorkspaceView extends ItemView {
         this.saveMessage("Recorded " + state.value + " for " + project.name + " on " + this.timeBlockDate + ".");
         this.render();
       });
-      row.createEl("button", { text: "Delete", cls: "qt-danger" }).addEventListener("click", async () => {
-        await this.plugin.removeTimeBlockProject(project.id);
-        this.render();
+      row.createEl("button", { text: "Delete", cls: "qt-danger", attr: { "aria-label": `Delete project ${project.name}` } }).addEventListener("click", async () => {
+        await this.plugin.deleteWithUndo({ label: project.name, remove: () => this.plugin.removeTimeBlockProject(project.id), onChange: () => this.render() });
       });
     }
   }
@@ -3051,10 +3067,9 @@ class StudyWorkspaceView extends ItemView {
         this.saveMessage(result.ok ? "Saved " + result.path + "." : result.message);
         this.render();
       });
-      buttons.createEl("button", { text: "Delete", cls: "qt-danger" }).addEventListener("click", async () => {
-        await this.plugin.removeCitation(entry.id);
-        this.saveMessage("Citation removed.");
-        this.render();
+      const citationName = entry.title || entry.url || "this citation";
+      buttons.createEl("button", { text: "Delete", cls: "qt-danger", attr: { "aria-label": `Delete citation ${citationName}` } }).addEventListener("click", async () => {
+        await this.plugin.deleteWithUndo({ label: citationName, remove: () => this.plugin.removeCitation(entry.id), onChange: () => this.render() });
       });
     }
   }
@@ -3173,10 +3188,8 @@ class StudyWorkspaceView extends ItemView {
         this.render();
       });
     }
-    actions.createEl("button", { text: "Delete", cls: "qt-danger" }).addEventListener("click", async () => {
-      await this.plugin.removeReadingBook(book.id);
-      this.saveMessage(`Removed ${book.title}.`);
-      this.render();
+    actions.createEl("button", { text: "Delete", cls: "qt-danger", attr: { "aria-label": `Delete book ${book.title}` } }).addEventListener("click", async () => {
+      await this.plugin.deleteWithUndo({ label: book.title, remove: () => this.plugin.removeReadingBook(book.id), onChange: () => this.render() });
     });
 
     const tools = item.createEl("details", { cls: "qt-reading-tools qt-workspace-disclosure" });
@@ -3681,9 +3694,8 @@ class StudyWorkspaceView extends ItemView {
           }
           this.render();
         });
-        row.createEl("button", { text: "Delete", cls: "qt-danger" }).addEventListener("click", async () => {
-          await this.plugin.removeAudioBookmark(chapter.id);
-          this.render();
+        row.createEl("button", { text: "Delete", cls: "qt-danger", attr: { "aria-label": `Delete bookmark ${chapter.title || chapter.label || "this chapter"}` } }).addEventListener("click", async () => {
+          await this.plugin.deleteWithUndo({ label: chapter.title || chapter.label || "the bookmark", remove: () => this.plugin.removeAudioBookmark(chapter.id), onChange: () => this.render() });
         });
       }
     }

@@ -116,6 +116,7 @@ queue at the end of this document.
 | Web browser: the address field asks for a URL keyboard, disables autofill and is not spell-checked | `src/web-browser-view.js`, `tests/web-browser-view.test.js` |
 | Today: heading before the date in DOM order, the count line is a live region, the mastery filter is named by a real label, a grade run reports inline as well as in a Notice, and the course field is not autofilled | `src/today-view.js`, `styles.css`, `tests/today.test.js` |
 | Practice: filter chips report `aria-pressed`, the folder/mode labels are tied to their controls, the module-over screen is a polite status, all seven free-text fields are named and not autofilled, and both timers are labelled `role="timer"` | `src/practice-view.js`, `tests/practice-interaction.test.js` |
+| Study workspace: generated fields have real labels, the section strip is a tablist with `aria-selected` and a named tabpanel, the five bare deletes are named and go through the shared undo, and the time grid names its planned minutes | `src/study-workspace-view.js`, `tests/study-workspace-tabs.test.js` |
 
 The backlog below carries a state on every row.
 
@@ -206,18 +207,25 @@ the eliminated-choice fade.
 
 ## Study workspace — `src/study-workspace-view.js`
 
+This pass settled every code-only row here: the generated field labels, the
+section strip as a tablist, the five unlabelled deletes and the time-grid
+duration. Still **Blocked**: the 21 tabs plus duplicate `<select>` (owner picks
+one control), the pointer-only timeline and long-press cancel, the canvas
+drag/resize handle, and the drag-only date move (owner decides whether Edit
+gains a date field).
+
 - **P0** `:279` (+ `:1280`, `:1583`, `:1792`, `:1654`, `:1721`, `:1166`) — typing in a search/filter calls `render()`, so focus and the caret were destroyed and the second character went nowhere — **Fixed**: every one of the six filters (vault checklist, annotation index, dictionary, subjects, glossary lookup, WordNet lookup) now calls `render("focus:…")` and `claimFocus(key, input)` puts the keyboard back on the rebuilt field, whose value comes from the same instance state, so typing continues. Pinned by `tests/study-workspace-tabs.test.js` (“study workspace: a filter keeps focus and the typed text across its repaint”), which fails when the claim path is removed. The list is still rebuilt per keystroke; only the focus path was the P0.
-- **P1** `:341`, `:351`, `:361`, `:293` — visible labels never associated with their controls — **Blocked** `pane-pass`.
+- **P1** `:341`, `:351`, `:361`, `:293` — visible labels never associated with their controls — **Fixed**: every generated field (`renderField`/`renderTextarea`/`renderSelect`) gets an id and a `<label for>` pointing at it, and the Section picker's visible word is now a real label for the select. Pinned by “study workspace: every generated field is tied to its visible label”.
 - **P1** `:297-303` — 21 `aria-pressed` buttons plus a duplicate `<select>` for one exclusive choice — **Blocked** `interaction-model`.
 - **P1** `:279` + ~60 render sites — focus destroyed on reveal, grade, add, delete, select — **Fixed**: instead of keying each of the 183 bare `render()` calls by hand, the pane now records the focused control on `focusin` as a tag+name/text fingerprint and, after every repaint that did not claim an explicit key, hands focus back to the control with the same fingerprint; the wrap's `scrollTop` is saved before `empty()` and restored after. So reveal, grade, add, delete, section select and the rest keep the reader in place. Pinned by two tests in `tests/study-workspace-tabs.test.js` — “any repaint hands focus back to the same control” and “a repaint keeps the pane's scroll offset” — both of which fail against the parent tree. The fingerprint is name/text based, so two identical controls (two rows both called “Delete”) resolve to the first match; no such pair exists in the sections that repaint today.
 - **P1** `:2121`, `:2141-2151` — day-timeline canvas is pointer-only; `aria-label` sits on a roleless div — **Blocked** `interaction-model`: a canvas needs a parallel DOM list of blocks before it can be operated by keyboard.
 - **P1** `:2402-2445` — moving a block/task between days is drag-only; Edit has no date field (2.5.7) — **Blocked** `product-decision`: an Edit date field changes how moved blocks are represented and undone.
 - **P1** `:2408-2440` — "right-click to cancel" / 550 ms long-press has no keyboard path — **Blocked** `interaction-model`.
-- **P1** `:2716`, `:2773`, `:2996`, `:3118`, `:3161`, `:3626` — six deletes bypass `deleteWithUndo` — **Blocked** `pane-pass`: mechanical, but each needs its own restored-state assertion, so it goes with the section's tests.
-- **P2** `:301`/`:782`/`:2060` — section tabs misuse `aria-pressed`; selected tab never scrolled into view — **Blocked** `pane-pass`.
+- **P1** `:2716`, `:2773`, `:2996`, `:3118`, `:3161`, `:3626` — six deletes bypass `deleteWithUndo` — **Fixed**: the five undecorated deletes (time-block routine, time-block project, citation, reading book, audio bookmark) now go through `deleteWithUndo` with the row's own name, matching the deletes that already did. Pinned by “study workspace: the undecorated deletes now carry names and undo”.
+- **P2** `:301`/`:782`/`:2060` — section tabs misuse `aria-pressed`; selected tab never scrolled into view — **Fixed** for the section strip: it is a `role="tablist"`, every button is a `role="tab"` with `aria-selected` and `aria-controls`, only the selected tab is the tab stop, the body is a `tabpanel` named by that tab, and the selected tab is scrolled into view. The flow filter and time-block view toggles keep `aria-pressed` because they are genuine pressed toggles, not tabs. Pinned by “study workspace: the section strip is a tablist and the current tab is selected”.
 - **P2** `:2141` — resize handle is a roleless, unfocusable div with an `aria-label` — **Blocked** `interaction-model`.
-- **P2** `:2580` — grid cells' `aria-label` omits the visible duration (2.5.3) — **Blocked** `pane-pass`.
-- **P2** `:2716`, `:2773`, `:3118` — bare "Delete" with no row name — **Blocked** `pane-pass`.
+- **P2** `:2580` — grid cells' `aria-label` omits the visible duration (2.5.3) — **Fixed**: the time-grid cell now reads “<project> on <date>, <duration> planned” (or “, nothing planned”), so the visible duration is in its name. Pinned by the scan in “study workspace: the undecorated deletes now carry names and undo”.
+- **P2** `:2716`, `:2773`, `:3118` — bare "Delete" with no row name — **Fixed**: all five bare buttons carry “Delete <routine|project|citation|book|bookmark> <name>”, and no `Delete` button is left without a name. Pinned by the same scan.
 
 ## Study tools — `src/study-tools-view.js`
 

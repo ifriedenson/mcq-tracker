@@ -363,3 +363,56 @@ test("study workspace: a repaint keeps the pane's scroll offset", async () => {
   await click("Add word");
   assert.equal(view.contentEl.children[0].scrollTop, 240, "the reader stays where they were");
 });
+
+test("study workspace: the section strip is a tablist and the current tab is selected", async () => {
+  const { dom, view } = await mount("vocabulary");
+  const tabs = dom.all.filter((el) => el.classes && el.classes.has("qt-study-tab"));
+  assert.ok(tabs.length > 1, "the strip draws its tabs");
+  for (const tab of tabs) {
+    assert.equal(tab.meta.attrs.role, "tab");
+    assert.ok(tab.meta.attrs["aria-selected"] === "true" || tab.meta.attrs["aria-selected"] === "false", "each tab reports selection");
+  }
+  const selected = tabs.filter((tab) => tab.meta.attrs["aria-selected"] === "true");
+  assert.equal(selected.length, 1, "exactly one tab is selected");
+  assert.equal(selected[0].meta.attrs.tabindex, "0", "the selected tab is the tab stop");
+  assert.ok(tabs.filter((tab) => tab !== selected[0]).every((tab) => tab.meta.attrs.tabindex === "-1"), "the others are arrow-reachable only");
+  const panel = dom.all.find((el) => el.meta.attrs && el.meta.attrs.role === "tabpanel");
+  assert.ok(panel, "the body is a tabpanel");
+  assert.equal(panel.meta.attrs["aria-labelledby"], selected[0].meta.attrs.id, "the panel is named by the selected tab");
+});
+
+test("study workspace: every generated field is tied to its visible label", async () => {
+  const { dom } = await mount("vocabulary");
+  const inputs = dom.all.filter((el) => el.classes && (el.classes.has("qt-input") || el.classes.has("qt-study-bulk")));
+  assert.ok(inputs.length, "the add form draws its fields");
+  for (const input of inputs) {
+    const id = input.meta.attrs.id;
+    assert.ok(id, "the field has an id");
+    const label = dom.all.find((el) => el.meta.tag === "label" && el.meta.attrs && el.meta.attrs.for === id);
+    assert.ok(label, `the visible label points at field ${id}`);
+  }
+  const bulk = inputs.find((el) => el.meta.tag === "textarea");
+  if (bulk) {
+    assert.equal(bulk.meta.attrs.name, "study-field");
+    assert.equal(bulk.meta.attrs.autocomplete, "off");
+  }
+});
+
+test("study workspace: the undecorated deletes now carry names and undo", () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const text = fs.readFileSync(path.join(__dirname, "..", "src", "study-workspace-view.js"), "utf8");
+  const bare = [];
+  for (const line of text.split("\n")) {
+    if (!/text: "Delete", cls: "qt-danger" \}\)/.test(line)) continue;
+    bare.push(line.trim());
+  }
+  assert.deepEqual(bare, [], "every Delete button has an aria-label");
+  for (const method of ["removeTimeBlockRoutine", "removeTimeBlockProject", "removeCitation", "removeReadingBook", "removeAudioBookmark"]) {
+    const call = text.indexOf(`this.plugin.${method}(`);
+    assert.ok(call > -1, `${method} is called`);
+    const before = text.slice(Math.max(0, call - 300), call);
+    assert.match(before, /deleteWithUndo\(\{/, `${method} goes through the shared undo`);
+  }
+  assert.match(text, /row\.name \+ " on " \+ date \+ \(minutes \?/, "the time grid names its planned minutes");
+});

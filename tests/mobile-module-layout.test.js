@@ -75,7 +75,7 @@ test("study workspace: every section is available in the phone picker", async ()
   const options = select.children.filter((el) => el.meta.tag === "option");
   assert.ok(options.length >= 10, "the picker lists every enabled section");
   assert.ok(options.some((el) => el.meta.text === "Feynman"));
-  assert.equal((select.meta.attrs || select.meta.attr)["aria-label"], "Study Workspace section");
+  assert.equal((select.meta.attrs || select.meta.attr)["aria-labelledby"], "qt-study-section-picker-label", "the visible Section label names the picker");
 });
 
 test("pomodoro: reset and skip are explicit secondary controls", async () => {
