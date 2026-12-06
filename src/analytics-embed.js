@@ -1,6 +1,6 @@
 "use strict";
 const { fmtPct } = require("./stats");
-const { fmtClock } = require("./util");
+const { fmtClock, shortDay } = require("./util");
 const { BREAKDOWN_FIELDS, FIELD_LABELS } = require("./analytics");
 const { MASTERY_POOL_NOTE, masteryTrendText } = require("./progress");
 const { paintMeter } = require("./meter");
@@ -46,22 +46,6 @@ const LABELS = {
   courses: "Study time by course",
   exam: "Next exam",
 };
-
-/* Days read as people write them, with the ISO key kept only as a fallback. */
-const DAY_FORMAT = (() => {
-  try {
-    return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" });
-  } catch (e) {
-    return null;
-  }
-})();
-
-function shortDay(iso) {
-  const text = String(iso || "").slice(0, 10);
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
-  if (!match || !DAY_FORMAT) return text;
-  return DAY_FORMAT.format(new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
-}
 
 /** Read a `mcq-dashboard` block. Unknown metrics fall back to the overview. */
 function parseDashboardBlock(source) {

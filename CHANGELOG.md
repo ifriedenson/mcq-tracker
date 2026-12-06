@@ -1,3 +1,9 @@
+## 1.308.6 - 2026-12-06
+
+- **Study statistics says which day it is.** A future heatmap day is no longer a
+  button that answers nothing, a chosen day is named in words and says when it
+  has no reviews, and the summary row is Title Case like the headings.
+
 ## 1.308.5 - 2026-12-06
 
 - **A Dashboard embed reads like a document.** Its title is a heading over the

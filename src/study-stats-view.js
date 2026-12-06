@@ -5,7 +5,7 @@ const { VIEW_TYPE_STUDY_STATS } = require("./constants");
 const { MATURITY_ORDER, WEEK_DAYS } = require("./study-stats");
 const { counterDay } = require("./study-counters");
 const { workloadLabel } = require("./review-calendar");
-const { str } = require("./util");
+const { shortDay, str } = require("./util");
 const { makeKeyboardClickable } = require("./view-helpers");
 
 function pct(value) {
@@ -46,6 +46,7 @@ class StudyStatsView extends ItemView {
     super(leaf);
     this.plugin = plugin;
     this.selectedDay = "";
+    this.selectedHeatDay = "";
   }
 
   getViewType() {
@@ -86,11 +87,11 @@ class StudyStatsView extends ItemView {
       card.createDiv({ cls: "qt-study-stat-value", text: String(value) });
       card.createDiv({ cls: "qt-study-stat-label", text: label });
     };
-    stat(data.totals.reviews, "reviews");
-    stat(data.totals.cardReviews, "card reviews");
-    stat(data.totals.studyDays, "study days");
-    stat(data.metrics.memoryNow === null ? "—" : pct(data.metrics.memoryNow), "memory now");
-    stat(data.leeches.length, "leeches");
+    stat(data.totals.reviews, "Reviews");
+    stat(data.totals.cardReviews, "Card reviews");
+    stat(data.totals.studyDays, "Study days");
+    stat(data.metrics.memoryNow === null ? "—" : pct(data.metrics.memoryNow), "Memory now");
+    stat(data.leeches.length, "Leeches");
 
     this.renderButtonMix(root, data);
     this.renderDurability(root, data);
@@ -185,8 +186,16 @@ class StudyStatsView extends ItemView {
       for (const day of week.days) {
         const cell = column.createDiv({ cls: `qt-study-stats-heatmap-cell is-level-${day.level}` });
         cell.setAttr("data-date", day.date);
-        cell.setAttr("aria-label", `${day.date}: ${day.reviews} review${day.reviews === 1 ? "" : "s"}, ${day.minutes} minutes`);
-        if (day.future) cell.addClass("is-future");
+        const when = shortDay(day.date);
+        if (day.future) {
+          /* A day that has not happened cannot be opened, so it is not a stop
+             and it says what it is instead of reporting a zero. */
+          cell.addClass("is-future");
+          cell.setAttr("aria-label", `${when}: future day, nothing recorded yet`);
+          cell.setAttr("aria-disabled", "true");
+          continue;
+        }
+        cell.setAttr("aria-label", `${when}: ${day.reviews} review${day.reviews === 1 ? "" : "s"}, ${day.minutes} minutes`);
         makeKeyboardClickable(cell, () => {
           this.selectedHeatDay = this.selectedHeatDay === day.date ? "" : day.date;
           this.render();
@@ -197,10 +206,10 @@ class StudyStatsView extends ItemView {
     const detail = counterDay(data.counters, this.selectedHeatDay);
     const panel = card.createDiv({ cls: "qt-study-stats-day-detail" });
     if (!detail) {
-      panel.createDiv({ cls: "qt-study-row-meta", text: `${this.selectedHeatDay}: no counter recorded.` });
+      panel.createDiv({ cls: "qt-study-row-meta", text: `No reviews recorded on ${shortDay(this.selectedHeatDay)}.` });
       return;
     }
-    panel.createDiv({ cls: "qt-study-row-title", text: this.selectedHeatDay });
+    panel.createDiv({ cls: "qt-study-row-title", text: shortDay(this.selectedHeatDay) });
     panel.createDiv({
       cls: "qt-study-row-meta",
       text: `${detail.reviews} review${detail.reviews === 1 ? "" : "s"} · ${pct(detail.accuracy)} · ${detail.minutes} min · ${detail.cards} cards · ${detail.questions} questions · ${detail.notes} notes`,

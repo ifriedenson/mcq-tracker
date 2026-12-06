@@ -109,6 +109,8 @@ queue at the end of this document.
 | Study dashboard embed: heatmap and retention days are written with `Intl`, future days are not read as zero, and legend swatches are decoration | `src/analytics-embed.js`, `tests/analytics-embed-a11y.test.js` |
 | Study dashboard embed: each Practice button names its row, the mastery trend and bar read as sentences, and the skips hint has no markdown | `src/analytics-embed.js`, `tests/analytics-embed-a11y.test.js` |
 | Meters: one shared `paintMeter()` in `src/meter.js` gives every bar a progressbar role, its values and a name from its row | `src/meter.js`, `src/analytics-embed.js`, `src/insights-view.js`, `tests/analytics-embed-a11y.test.js`, `tests/ui-view-accessibility.test.js` |
+| Study statistics: the KPI row is Title Case, a future heatmap day is not a control and says it is a future day, and the selected day is named in words | `src/study-stats-view.js`, `src/util.js`, `tests/study-stats-a11y.test.js` |
+| Days: one `shortDay()` in `src/util.js` writes “Oct 27” for the embed and the statistics heatmap, with the ISO key only as the fallback | `src/util.js`, `src/analytics-embed.js`, `src/study-stats-view.js`, `tests/study-stats-a11y.test.js` |
 | Reference: the frame (header, section picker, tab strip, body) mounts once and later repaints redraw only the strip and the body through `render(focusKey)` with the fingerprint, so a section switch keeps focus on the pressed tab and `scrollTop` without a teardown | `src/reference-view.js`, `tests/reference.test.js` |
 | ~~Web browser: the chrome paints once and is patched in place, so selecting, closing or opening a tab keeps the toolbar and stage alive and hands the keyboard to the pressed tab, the surviving tab or the new tab (`claimFocus("tab:<id>")`)~~ | removed with the surface in 1.308.2 |
 | Advanced Tables dock: `draw(focusKey)`/`paint()` with the fingerprint, so the action that was pressed keeps focus and the host's `scrollTop` across the redraw | `src/table-controls-view.js`, `tests/table-commands.test.js` |
@@ -487,15 +489,17 @@ Settled this pass: nine rows converted, none needed pinning (every convertible r
 
 ## Study statistics — `src/study-stats-view.js`
 
-- **P1** `:184-187` + `styles.css:9294` — heatmap cells are 12×12, half the 24 px minimum — **Blocked** `live-render`.
+Settled this pass: three rows converted, the two already-Fixed rows (the shared focus ring and the progressbar meters) kept as they were without being reopened, and four stay **Blocked** with the same blockers. Nothing was rendered in an Obsidian window; the heatmap's keyboard behaviour and wording are asserted through the mounted fake DOM, not seen.
+
+- **P1** `:184-187` + `styles.css:9294` — heatmap cells are 12×12, half the 24 px minimum — **Blocked** `live-render`: the cell size is a measured pixel fact, and the same file's `min-width` row needs the same 300 px measurement.
 - **P1** `:184-187` + `styles.css:191-195` — cells are focusable `gridcell` divs, but the global focus ring excludes `[role="gridcell"]` — **Fixed** by the ring, not by removing the cells from the keyboard: `[role="gridcell"]` joins the shared `:focus-visible` selector, so a heatmap cell draws the same token ring as every other control (no new colour, no change to the keyboard model). Pinned by “month grids expose real rows without moving a cell, and their cells take the shared ring”. The rendered ring was not viewed.
 - **P1** `:174-188` — `role="grid"`/`row` without column headers, selection or arrow navigation — **Blocked** `interaction-model`.
 - **P1** `:127-137`, `:212-226`, `:232-247` — three div "tables" with only `data-label` — **Blocked** `interaction-model`.
 - **P2** `:44-50` — `bar()` has no progressbar semantics — **Fixed**: every meter is a `progressbar` with `aria-valuemin`/`max`/`now` and a name from its row (“Chance of recall now”, “<bucket> retention”, “<distribution>: <bucket>”). Pinned by “study statistics: every meter is a progressbar with its own values”.
-- **P2** `:184` — future days are focusable but only say "no counter recorded" — **Blocked** `pane-pass`.
-- **P2** `:42`, `:185`, `:190` — `selectedHeatDay` never initialised — **Blocked** `pane-pass`.
+- **P2** `:184` — future days are focusable but only say "no counter recorded" — **Fixed**: a day after today is drawn with `aria-disabled="true"` and no control role, no `tabindex` and no handlers, and it reads “Oct 30: future day, nothing recorded yet” instead of reporting a zero; the selected-day panel now names its day in words and says “No reviews recorded on …” for a day with no counter, instead of the bare ISO key and “no counter recorded”. Pinned by “a future heatmap day is not a control and says what it is” and “the selected heatmap day is stated in words…”.
+- **P2** `:42`, `:185`, `:190` — `selectedHeatDay` never initialised — **Fixed**: the constructor starts it at `""`, so the first paint reads a real value instead of `undefined` and the empty-detail branch is reached only when no day is chosen. Pinned by the selected-day case above, which asserts a fresh view has no day open.
 - **P2** `styles.css:9868` — stats rows `min-width: 360px` in a 300 px sidebar *(needs measurement)* — **Blocked** `live-render`.
-- **P2** `:74-80` — lowercase KPI labels against Title Case headings — **Blocked** `pane-pass`.
+- **P2** `:74-80` — lowercase KPI labels against Title Case headings — **Fixed**: the summary row reads Reviews, Card reviews, Study days, Memory now and Leeches, matching the card headings beside them. Pinned by “the KPI row reads in Title Case like the headings beside it”.
 
 ## Task list — `src/task-list-view.js`
 

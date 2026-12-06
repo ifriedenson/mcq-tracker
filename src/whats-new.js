@@ -14,6 +14,16 @@ const WHATS_NEW_STORAGE_KEY = "mcqTrackerWhatsNew";
 
 const RELEASES = [
   {
+    version: "1.308.6",
+    date: "December 6, 2026",
+    title: "Statistics that say the day",
+    bullets: [
+      "A heatmap day that has not happened yet says so, and is no longer a button that answers nothing.",
+      "Choosing a day names it in words, and a day with no reviews says none were recorded.",
+      "The summary row reads Reviews, Card reviews, Study days, Memory now and Leeches, like the headings.",
+    ],
+  },
+  {
     version: "1.308.5",
     date: "December 6, 2026",
     title: "Dashboard notes you can hear",

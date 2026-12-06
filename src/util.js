@@ -85,6 +85,22 @@ async function ensureFolder(app, folder) {
   return cur;
 }
 
+/* A day as people write it ("Oct 27"), with the ISO key only as the fallback. */
+const SHORT_DAY_FORMAT = (() => {
+  try {
+    return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" });
+  } catch (e) {
+    return null;
+  }
+})();
+
+function shortDay(value) {
+  const text = String(value || "").slice(0, 10);
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
+  if (!match || !SHORT_DAY_FORMAT) return text;
+  return SHORT_DAY_FORMAT.format(new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
+}
+
 function localDate(value) {
   const d = value instanceof Date && !Number.isNaN(value.getTime()) ? value : new Date();
   return fmtDate(d);
@@ -132,6 +148,7 @@ module.exports = {
   pad,
   fmtDate,
   fmtDateTime,
+  shortDay,
   fmtDateTimeSec,
   addDays,
   fmtClock,

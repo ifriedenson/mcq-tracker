@@ -5,7 +5,7 @@ plugin's registered commands, not from prose. Each row names the exports a group
 and the test files that cite that group; `tests/capability-inventory.test.js` re-derives
 the table and fails if a group, export count, command or citing test drifts.
 
-**Modules:** 478 groups, 3362 exports. **Commands:** 256. **Gaps:** 3 groups and 0 commands with no citing test (listed at the end).
+**Modules:** 478 groups, 3363 exports. **Commands:** 256. **Gaps:** 3 groups and 0 commands with no citing test (listed at the end).
 
 ## Modules
 
@@ -80,7 +80,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `SpacedEverythingCaptureModal` | 0 | `tests/feature-surfaces.test.js` |
 | `StudyMatchModal` | 0 | `tests/study-modes.test.js` |
 | `StudySlotModal` | 0 | `tests/calendar.test.js` |
-| `StudyStatsView` | 0 | `tests/mobile-reference-stats.test.js`, `tests/study-stats.test.js` |
+| `StudyStatsView` | 0 | `tests/mobile-reference-stats.test.js`, `tests/study-stats-a11y.test.js`, `tests/study-stats.test.js` |
 | `StudyStatusModal` | 0 | `tests/feature-surfaces.test.js` |
 | `StudyToolsView` | 0 | `tests/lecture-links.test.js`, `tests/mobile-module-layout.test.js`, `tests/study-tools.test.js` |
 | `StudyWorkspaceView` | 0 | `tests/citations.test.js`, `tests/fsrs-fit.test.js`, `tests/glossary.test.js`, `tests/mobile-module-layout.test.js`, `tests/reading-library.test.js`, `tests/settings-consolidation.test.js`, `tests/study-modules-2.test.js`, `tests/study-modules-3.test.js`, `tests/study-tasks-plus.test.js`, `tests/study-workspace-health.test.js`, `tests/study-workspace-layout.test.js`, `tests/study-workspace-tabs.test.js`, `tests/study-workspace.test.js`, `tests/task-list.test.js`, `tests/task-tags.test.js`, `tests/time-blocks.test.js`, `tests/undo-everywhere.test.js`, `tests/vault-task-index.test.js`, `tests/wordnet.test.js`, `tests/writing-sessions.test.js` |
@@ -435,7 +435,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `studyNudge` | 7 | `tests/settings-consolidation.test.js`, `tests/study-nudge.test.js` |
 | `studyPlan` | 10 | `tests/core-values.test.js`, `tests/study-plan.test.js` |
 | `studySkin` | 18 | `tests/study-modes.test.js`, `tests/study-skin.test.js` |
-| `studyStats` | 18 | `tests/study-stats.test.js` |
+| `studyStats` | 18 | `tests/study-stats-a11y.test.js`, `tests/study-stats.test.js` |
 | `studyStatus` | 18 | `tests/study-status.test.js` |
 | `studyToolSettings` | 4 | `tests/calendar.test.js`, `tests/modules.test.js`, `tests/reading-library.test.js`, `tests/settings-consolidation.test.js`, `tests/settings-navigation.test.js`, `tests/study-tool-settings.test.js`, `tests/table-editor.test.js`, `tests/web-browser-removed.test.js` |
 | `studyTools` | 19 | `tests/core-values.test.js`, `tests/study-modules-2.test.js`, `tests/study-tools.test.js` |
@@ -466,7 +466,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `unpackQuickSession` | 0 | `tests/uncited-groups.test.js` |
 | `unpackTestSession` | 0 | `tests/parameterized.test.js`, `tests/stats.test.js` |
 | `urlSafety` | 5 | `tests/security-hardening.test.js`, `tests/security-inventory.test.js` |
-| `util` | 23 | `tests/class-dots.test.js`, `tests/error-message-paths.test.js`, `tests/study-tasks-plus.test.js`, `tests/task-agenda.test.js`, `tests/task-recurrence.test.js`, `tests/week-image.test.js` |
+| `util` | 24 | `tests/class-dots.test.js`, `tests/error-message-paths.test.js`, `tests/study-tasks-plus.test.js`, `tests/task-agenda.test.js`, `tests/task-recurrence.test.js`, `tests/week-image.test.js` |
 | `vaultSearch` | 8 | `tests/vault-search.test.js` |
 | `vaultTaskIndex` | 9 | `tests/vault-task-index.test.js` |
 | `vectorField` | 14 | `tests/reference-advanced.test.js` |
