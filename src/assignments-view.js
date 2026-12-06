@@ -13,6 +13,7 @@ class AssignmentsView extends ItemView {
     super(leaf);
     this.plugin = plugin;
     this.filter = "open"; // open | all | graded
+    this.announceText = "";
   }
 
   getViewType() {
@@ -38,6 +39,13 @@ class AssignmentsView extends ItemView {
     const top = el.scrollTop;
     el.empty();
     const root = el.createDiv({ cls: "qt-wrap qt-assignments qt-screen" });
+    // One status node lives across paints (it is moved, not recreated), so a
+    // filter change is announced instead of a fresh node saying nothing.
+    if (!this.announceEl) {
+      this.announceEl = root.createDiv({ cls: "qt-sr-only", attr: { role: "status", "aria-live": "polite" } });
+    } else {
+      root.appendChild(this.announceEl);
+    }
 
     if (!p.assignmentsEnabled()) {
       const card = root.createDiv({ cls: "qt-assignment-empty" });
@@ -58,16 +66,22 @@ class AssignmentsView extends ItemView {
       head.createDiv({ cls: "qt-screen-subtitle", text: "Add a deadline, a score and a course target; the gradebook does the rest." });
     } else {
       const line = head.createDiv({ cls: "qt-assignment-summary qt-screen-subtitle" });
+      const counts = [];
       for (const [value, label, mod] of [
         [summary.open, "open", ""],
         [summary.overdue, "overdue", summary.overdue ? " is-alert" : ""],
         [summary.graded, "graded", ""],
         [stats.courses.length, `course${stats.courses.length === 1 ? "" : "s"}`, ""],
       ]) {
+        counts.push(`${value} ${label}`);
         const item = line.createSpan({ cls: `qt-assignment-summary-item${mod}` });
+        /* The four counts are one sentence to a reader, not four runs of digits. */
+        item.setAttr("aria-hidden", "true");
         item.createSpan({ cls: "qt-assignment-summary-value", text: String(value) });
         item.createSpan({ cls: "qt-assignment-summary-label", text: label });
       }
+      line.setAttr("role", "group");
+      line.setAttr("aria-label", `Gradebook counts: ${counts.join(", ")}.`);
     }
     const actions = root.createDiv({ cls: "qt-row qt-assignment-actions" });
     actions.createEl("button", { text: "Add assignment", cls: "mod-cta qt-primary" }).addEventListener("click", () => this.openNew());
@@ -128,7 +142,7 @@ class AssignmentsView extends ItemView {
 
     root.createEl("h3", { cls: "qt-today-section", text: "Tasks" });
     this.renderFilters(root);
-    this.renderTasks(root, today);
+    this.renderTasks(root, today, (count) => this.announceFilter(count));
     el.scrollTop = top;
   }
 
@@ -207,7 +221,17 @@ class AssignmentsView extends ItemView {
     actions.createEl("button", { text: "Add assignment", cls: "qt-link" }).addEventListener("click", () => this.openNew({ course: course.course }));
   }
 
-  renderTasks(root, today) {
+  announceFilter(count) {
+    const noun = this.filter === "all" ? "assignment" : `${this.filter} assignment`;
+    const text = count
+      ? `Showing ${count} ${noun}${count === 1 ? "" : "s"}.`
+      : `No ${this.filter} assignments.`;
+    if (text === this.announceText) return;
+    this.announceText = text;
+    if (this.announceEl) this.announceEl.setText(text);
+  }
+
+  renderTasks(root, today, announce) {
     const p = this.plugin;
     const all = p.getAssignments();
     const rows = all
@@ -216,6 +240,7 @@ class AssignmentsView extends ItemView {
         if (a.open !== b.open) return a.open ? -1 : 1;
         return (a.due || "9999-99-99").localeCompare(b.due || "9999-99-99") || a.title.localeCompare(b.title);
       });
+    if (typeof announce === "function") announce(rows.length);
     if (!rows.length) {
       const card = root.createDiv({ cls: "qt-assignment-empty" });
       card.createDiv({ cls: "qt-today-meta", text: this.filter === "graded" ? "No graded assignments yet." : "No open tasks. Add an assignment or switch to All." });
@@ -233,9 +258,13 @@ class AssignmentsView extends ItemView {
       });
       row.createSpan({ cls: `qt-assignment-status is-${a.status}`, text: a.statusLabel });
       const buttons = row.createDiv({ cls: "qt-assignment-task-actions" });
-      buttons.createEl("button", { text: "Open", cls: "qt-link" }).addEventListener("click", () => p.openAssignmentNote(a));
+      const openButton = buttons.createEl("button", { text: "Open", cls: "qt-link" });
+      openButton.setAttr("aria-label", `Open assignment: ${a.title}`);
+      openButton.addEventListener("click", () => p.openAssignmentNote(a));
       if (a.open) {
-        buttons.createEl("button", { text: "Mark done" }).addEventListener("click", async () => {
+        const doneButton = buttons.createEl("button", { text: "Mark done" });
+        doneButton.setAttr("aria-label", `Mark done: ${a.title}`);
+        doneButton.addEventListener("click", async () => {
           try {
             await p.setAssignmentStatus(a, "submitted");
             this.render();
@@ -244,7 +273,9 @@ class AssignmentsView extends ItemView {
           }
         });
       }
-      buttons.createEl("button", { text: a.percent === null ? "Grade" : "Edit grade" }).addEventListener("click", () => this.edit(a));
+      const gradeButton = buttons.createEl("button", { text: a.percent === null ? "Grade" : "Edit grade" });
+      gradeButton.setAttr("aria-label", `${a.percent === null ? "Grade" : "Edit grade"}: ${a.title}`);
+      gradeButton.addEventListener("click", () => this.edit(a));
     }
   }
 

@@ -111,6 +111,7 @@ queue at the end of this document.
 | Meters: one shared `paintMeter()` in `src/meter.js` gives every bar a progressbar role, its values and a name from its row | `src/meter.js`, `src/analytics-embed.js`, `src/insights-view.js`, `tests/analytics-embed-a11y.test.js`, `tests/ui-view-accessibility.test.js` |
 | Study statistics: the KPI row is Title Case, a future heatmap day is not a control and says it is a future day, and the selected day is named in words | `src/study-stats-view.js`, `src/util.js`, `tests/study-stats-a11y.test.js` |
 | Days: one `shortDay()` in `src/util.js` writes “Oct 27” for the embed and the statistics heatmap, with the ISO key only as the fallback | `src/util.js`, `src/analytics-embed.js`, `src/study-stats-view.js`, `tests/study-stats-a11y.test.js` |
+| Assignments: every task action names its assignment, the counts read as one sentence, and a filter change announces its count from one status node | `src/assignments-view.js`, `tests/assignments-a11y.test.js`, `tests/ui-view-accessibility.test.js` |
 | Reference: the frame (header, section picker, tab strip, body) mounts once and later repaints redraw only the strip and the body through `render(focusKey)` with the fingerprint, so a section switch keeps focus on the pressed tab and `scrollTop` without a teardown | `src/reference-view.js`, `tests/reference.test.js` |
 | ~~Web browser: the chrome paints once and is patched in place, so selecting, closing or opening a tab keeps the toolbar and stage alive and hands the keyboard to the pressed tab, the surviving tab or the new tab (`claimFocus("tab:<id>")`)~~ | removed with the surface in 1.308.2 |
 | Advanced Tables dock: `draw(focusKey)`/`paint()` with the fingerprint, so the action that was pressed keeps focus and the host's `scrollTop` across the redraw | `src/table-controls-view.js`, `tests/table-commands.test.js` |
@@ -520,11 +521,13 @@ Every finding in this section is **Fixed** this pass, pinned in
 
 ## Assignments — `src/assignments-view.js`
 
+Settled this pass: all three rows still open were code-level and are now Fixed, and the two an earlier pass had fixed (the pressed filter chips and their named group) were left exactly as they were. Nothing in this section stays **Blocked**. No Obsidian window was opened; the names, the one-sentence summary and the filter announcement are asserted through the mounted fake DOM.
+
 - **P1** `:156-163` — Open/All/Graded filter is `is-active` only — **Fixed**: the chips sit in a `role="group"` named “Filter assignments” and each carries `aria-pressed` for the current filter. Pinned by “assignments: the filter chips are pressed toggles in a named group”.
-- **P1** `:232`, `:234`, `:243` — every row repeats "Open"/"Mark done"/"Grade" with no task context — **Blocked** `pane-pass`.
-- **P1** `:130-132` — filter change announces no count or empty result — **Blocked** `pane-pass`.
+- **P1** `:232`, `:234`, `:243` — every row repeats "Open"/"Mark done"/"Grade" with no task context — **Fixed**: each task action now carries an `aria-label` that starts with its visible word and names the note — “Open assignment: Paper”, “Mark done: Paper”, “Grade: Paper” (or “Edit grade: …”). Pinned by “assignments: every task action names the assignment it acts on”.
+- **P1** `:130-132` — filter change announces no count or empty result — **Fixed**: one `role="status"` / `aria-live="polite"` node is moved into each repaint instead of being rebuilt, and it says “Showing 3 open assignments.” or “No graded assignments.” after every Open/All/Graded change. Pinned by “assignments: a filter change is announced with its count, and an empty filter says so”, which also checks the same node survives the repaint.
 - **P2** `:157` — filter row has no group name — **Fixed**: the row is a `role="group"` named “Filter assignments”. Pinned by “assignments: the filter chips are pressed toggles in a named group”.
-- **P2** `:67-72` — summary spans run together without separators — **Blocked** `pane-pass`.
+- **P2** `:67-72` — summary spans run together without separators — **Fixed**: the line is a `role="group"` named “Gradebook counts: 1 open, 0 overdue, 0 graded, 1 course.”, and the four visible count spans are `aria-hidden` so a reader hears one sentence instead of four runs of digits. Pinned by “assignments: the summary counts read as one sentence, not four runs of digits”.
 
 ## Import window — `src/import-window.js`
 

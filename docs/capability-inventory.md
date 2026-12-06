@@ -18,7 +18,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `AiImportHelpModal` | 0 | `tests/ai-beginner-wizard.test.js`, `tests/ai-import-help.test.js`, `tests/import-edge-robustness.test.js`, `tests/import-real-pdf.test.js` |
 | `ApiClient` | 0 | `tests/chat-stream.test.js`, `tests/local-models.test.js`, `tests/model-discovery.test.js`, `tests/ocr.test.js`, `tests/qwen-preset.test.js`, `tests/secret-keys.test.js` |
 | `AssignmentModal` | 0 | `tests/feature-surfaces.test.js` |
-| `AssignmentsView` | 0 | `tests/assignments.test.js`, `tests/mobile-module-layout.test.js` |
+| `AssignmentsView` | 0 | `tests/assignments-a11y.test.js`, `tests/assignments.test.js`, `tests/mobile-module-layout.test.js` |
 | `AutoAnkiModal` | 0 | `tests/auto-anki.test.js` |
 | `CALENDAR_TABS` | 7 | `tests/calendar.test.js` |
 | `CARDS_TABS` | 4 | `tests/modules.test.js` |

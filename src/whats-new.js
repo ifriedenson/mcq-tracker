@@ -14,6 +14,16 @@ const WHATS_NEW_STORAGE_KEY = "mcqTrackerWhatsNew";
 
 const RELEASES = [
   {
+    version: "1.308.7",
+    date: "December 6, 2026",
+    title: "Assignments that name themselves",
+    bullets: [
+      "Every Open, Mark done and Grade button names the assignment it acts on.",
+      "The gradebook counts read as one sentence: 1 open, 0 overdue, 0 graded, 1 course.",
+      "Switching Open, All or Graded says how many assignments are showing, or that none are.",
+    ],
+  },
+  {
     version: "1.308.6",
     date: "December 6, 2026",
     title: "Statistics that say the day",

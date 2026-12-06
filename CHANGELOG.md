@@ -1,3 +1,9 @@
+## 1.308.7 - 2026-12-06
+
+- **Assignments names its actions and counts.** Open, Mark done and Grade say
+  which assignment they act on, the four counts read as one sentence, and a
+  filter change reports how many assignments it is showing.
+
 ## 1.308.6 - 2026-12-06
 
 - **Study statistics says which day it is.** A future heatmap day is no longer a
