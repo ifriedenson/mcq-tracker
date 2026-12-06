@@ -65,7 +65,6 @@ class PracticeView extends ItemView {
     this.highlightsByPath = new Map();
     this.answeredPaths = new Set();
     this.navOpen = false;
-    this.moduleOverTimer = null;
     this.splitRatio = 0.5;
     this.breakStartedAt = 0;
     this.visited = [];
@@ -712,10 +711,6 @@ class PracticeView extends ItemView {
     el.empty();
     this.timerEl = null;
     this.keyboardSubmit = null;
-    if (this.state !== "moduleOver" && this.moduleOverTimer) {
-      clearTimeout(this.moduleOverTimer);
-      this.moduleOverTimer = null;
-    }
     const root = el.createDiv({ cls: "qt-wrap" });
     this.emptyShown = false;
     if (this.plugin.mcqEnabled && !this.plugin.mcqEnabled()) return this.renderModuleOff(root);
@@ -2138,7 +2133,7 @@ class PracticeView extends ItemView {
 
   finishReview() {
     this.state = "moduleOver";
-    this.render();
+    this.render("moduleOver");
   }
 
   renderModuleOver(root) {
@@ -2148,20 +2143,18 @@ class PracticeView extends ItemView {
     body.setAttr("aria-live", "polite");
     body.createDiv({ cls: "qt-module-over-title", text: "This Module Is Over" });
     body.createDiv({ cls: "qt-module-over-line", text: "All your work has been saved." });
-    body.createDiv({ cls: "qt-module-over-line", text: "You'll move on automatically in just a moment." });
+    body.createDiv({ cls: "qt-module-over-line", text: "Continue when you're ready." });
     body.createDiv({ cls: "qt-module-over-warn", text: "Do not close this tab or quit the app." });
-    body.createDiv({ cls: "qt-module-over-dots", attr: { "aria-label": "Moving on" } });
     const go = body.createEl("button", { cls: "qt-module-over-go", text: "Continue" });
     go.addEventListener("click", () => this.leaveModuleOver());
-    this.moduleOverTimer = setTimeout(() => this.leaveModuleOver(), 2200);
-    if (this.moduleOverTimer && typeof this.moduleOverTimer.unref === "function") this.moduleOverTimer.unref();
+    // The screen never moves on by itself: it waits for this press, and the
+    // keyboard starts on the button so a screen reader hears what to do next.
+    this.claimFocus("moduleOver", go);
   }
 
   leaveModuleOver() {
-    if (this.moduleOverTimer) {
-      clearTimeout(this.moduleOverTimer);
-      this.moduleOverTimer = null;
-    }
+    // One press, one advance: a second press (or a stale button) is ignored.
+    if (this.state !== "moduleOver") return;
     this.endPracticeSession();
   }
 

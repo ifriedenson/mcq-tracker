@@ -9457,6 +9457,7 @@ button.qt-due-row:hover {
 .qt-study-stats-day-detail { margin: 6px 0 10px 12px; padding-left: 10px; border-left: 2px solid var(--background-modifier-border); }
 .qt-study-stats-heatmap { display: flex; gap: 3px; overflow-x: auto; padding: 6px 0; }
 .qt-study-stats-heatmap-week { display: flex; flex-direction: column; gap: 3px; }
+.qt-study-stats-heatmap-head { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 .qt-study-stats-heatmap-cell { width: 12px; height: 12px; border-radius: var(--qt-radius-xs); background: var(--background-modifier-border); cursor: pointer; }
 .qt-study-stats-heatmap-cell.is-level-1 { background: var(--qt-accent-fill); opacity: 0.3; }
 .qt-study-stats-heatmap-cell.is-level-2 { background: var(--qt-accent-fill); opacity: 0.5; }
@@ -19005,4 +19006,21 @@ body {
 
 .qt-summary-actions {
   margin-top: 16px;
+}
+
+/* The day rail is usable from the keyboard: the canvas, each block and its
+   resize grip take focus, so each shows where focus is. */
+.qt-time-blocks-canvas:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 2px;
+}
+.qt-time-block-bar:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 2px;
+}
+.qt-time-block-bar-resize:focus-visible {
+  height: 14px;
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: -2px;
+  background: var(--background-modifier-hover);
 }

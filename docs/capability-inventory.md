@@ -58,10 +58,10 @@ the table and fails if a group, export count, command or citing test drifts.
 | `OpenCodeClient` | 0 | `tests/chat-stream.test.js`, `tests/opencode-compat.test.js`, `tests/opencode-lifecycle.test.js` |
 | `OpenCodeManager` | 0 | `tests/opencode-compat.test.js`, `tests/opencode-lifecycle.test.js`, `tests/opencode-permissions.test.js` |
 | `PdfAnnotationModal` | 0 | `tests/feature-surfaces.test.js` |
-| `PdfImportModal` | 0 | `tests/ai-import-help.test.js`, `tests/empty-state.test.js`, `tests/import-batch-window.test.js`, `tests/import-complete-details.test.js`, `tests/import-dialog-a11y.test.js`, `tests/import-edge-robustness.test.js`, `tests/import-existing-folder.test.js`, `tests/import-preflight.test.js`, `tests/import-properties.test.js`, `tests/import-real-pdf.test.js`, `tests/import-source-routing.test.js`, `tests/import-source.test.js`, `tests/views.test.js` |
+| `PdfImportModal` | 0 | `tests/ai-import-help.test.js`, `tests/empty-state.test.js`, `tests/import-batch-window.test.js`, `tests/import-complete-details.test.js`, `tests/import-dialog-a11y.test.js`, `tests/import-edge-robustness.test.js`, `tests/import-existing-folder.test.js`, `tests/import-preflight.test.js`, `tests/import-properties.test.js`, `tests/import-real-pdf.test.js`, `tests/import-source-routing.test.js`, `tests/import-source.test.js`, `tests/import-stop-disclosure.test.js`, `tests/views.test.js` |
 | `PdfInkModal` | 0 | `tests/pdf-backlinks.test.js`, `tests/pdf-ink.test.js` |
 | `PomodoroView` | 0 | `tests/focus-day.test.js`, `tests/mobile-module-layout.test.js`, `tests/pomodoro-view.test.js` |
-| `PracticeView` | 0 | `tests/closed-book.test.js`, `tests/empty-state.test.js`, `tests/exam-ready.test.js`, `tests/hints.test.js`, `tests/import-batch-window.test.js`, `tests/import-real-pdf.test.js`, `tests/matching.test.js`, `tests/math-rendering.test.js`, `tests/miss-reasons.test.js`, `tests/mobile-practice.test.js`, `tests/modules.test.js`, `tests/needs-fixing.test.js`, `tests/practice-chrome.test.js`, `tests/practice-fullscreen.test.js`, `tests/practice-interaction.test.js`, `tests/practice-keys.test.js`, `tests/practice-tools.test.js`, `tests/stimulus-narrow.test.js`, `tests/study-modes.test.js`, `tests/study-skin.test.js`, `tests/study-status.test.js`, `tests/undo-everywhere.test.js`, `tests/views.test.js` |
+| `PracticeView` | 0 | `tests/closed-book.test.js`, `tests/empty-state.test.js`, `tests/exam-ready.test.js`, `tests/hints.test.js`, `tests/import-batch-window.test.js`, `tests/import-real-pdf.test.js`, `tests/matching.test.js`, `tests/math-rendering.test.js`, `tests/miss-reasons.test.js`, `tests/mobile-practice.test.js`, `tests/modules.test.js`, `tests/needs-fixing.test.js`, `tests/practice-chrome.test.js`, `tests/practice-fullscreen.test.js`, `tests/practice-interaction.test.js`, `tests/practice-keys.test.js`, `tests/practice-module-over.test.js`, `tests/practice-tools.test.js`, `tests/stimulus-narrow.test.js`, `tests/study-modes.test.js`, `tests/study-skin.test.js`, `tests/study-status.test.js`, `tests/undo-everywhere.test.js`, `tests/views.test.js` |
 | `QUICK_COUNT_OPTIONS` | 3 | `tests/uncited-groups.test.js` |
 | `QUICK_START_URL` | 0 | `tests/empty-state.test.js` |
 | `QUICK_TIME_OPTIONS` | 3 | `tests/uncited-groups.test.js` |
@@ -80,10 +80,10 @@ the table and fails if a group, export count, command or citing test drifts.
 | `SpacedEverythingCaptureModal` | 0 | `tests/feature-surfaces.test.js` |
 | `StudyMatchModal` | 0 | `tests/study-modes.test.js` |
 | `StudySlotModal` | 0 | `tests/calendar.test.js` |
-| `StudyStatsView` | 0 | `tests/mobile-reference-stats.test.js`, `tests/study-stats-a11y.test.js`, `tests/study-stats.test.js` |
+| `StudyStatsView` | 0 | `tests/mobile-reference-stats.test.js`, `tests/study-stats-a11y.test.js`, `tests/study-stats-semantics.test.js`, `tests/study-stats.test.js` |
 | `StudyStatusModal` | 0 | `tests/feature-surfaces.test.js` |
 | `StudyToolsView` | 0 | `tests/lecture-links.test.js`, `tests/mobile-module-layout.test.js`, `tests/study-tools.test.js` |
-| `StudyWorkspaceView` | 0 | `tests/block-date-edit.test.js`, `tests/citations.test.js`, `tests/fsrs-fit.test.js`, `tests/glossary.test.js`, `tests/mobile-module-layout.test.js`, `tests/reading-library.test.js`, `tests/settings-consolidation.test.js`, `tests/study-modules-2.test.js`, `tests/study-modules-3.test.js`, `tests/study-tasks-plus.test.js`, `tests/study-workspace-health.test.js`, `tests/study-workspace-layout.test.js`, `tests/study-workspace-tabs.test.js`, `tests/study-workspace.test.js`, `tests/task-list.test.js`, `tests/task-tags.test.js`, `tests/time-blocks.test.js`, `tests/undo-everywhere.test.js`, `tests/vault-task-index.test.js`, `tests/wordnet.test.js`, `tests/writing-sessions.test.js` |
+| `StudyWorkspaceView` | 0 | `tests/block-date-edit.test.js`, `tests/citations.test.js`, `tests/fsrs-fit.test.js`, `tests/glossary.test.js`, `tests/mobile-module-layout.test.js`, `tests/reading-library.test.js`, `tests/settings-consolidation.test.js`, `tests/study-modules-2.test.js`, `tests/study-modules-3.test.js`, `tests/study-tasks-plus.test.js`, `tests/study-workspace-health.test.js`, `tests/study-workspace-layout.test.js`, `tests/study-workspace-tabs.test.js`, `tests/study-workspace.test.js`, `tests/task-list.test.js`, `tests/task-tags.test.js`, `tests/time-blocks.test.js`, `tests/timeline-keyboard.test.js`, `tests/undo-everywhere.test.js`, `tests/vault-task-index.test.js`, `tests/wordnet.test.js`, `tests/writing-sessions.test.js` |
 | `TaskListView` | 0 | `tests/study-tasks-plus.test.js`, `tests/task-agenda.test.js`, `tests/task-chips.test.js`, `tests/task-dates.test.js`, `tests/task-list.test.js`, `tests/task-priority-quickadd.test.js`, `tests/task-recurrence.test.js`, `tests/task-times.test.js` |
 | `TestView` | 0 | `tests/error-message-paths.test.js`, `tests/exam-a11y.test.js`, `tests/exam-block.test.js`, `tests/exam-time-warnings.test.js`, `tests/views.test.js` |
 | `TodayView` | 0 | `tests/ap-exam-resources.test.js`, `tests/core-values.test.js`, `tests/daily-quiz-freeze.test.js`, `tests/daily-quiz.test.js`, `tests/focus.test.js`, `tests/frq-review.test.js`, `tests/reading-plan.test.js`, `tests/study-plan.test.js`, `tests/study-tools.test.js`, `tests/today-dom.test.js`, `tests/today.test.js` |
@@ -137,7 +137,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `bandQuestions` | 0 | `tests/progress.test.js` |
 | `buildCalibration` | 0 | `tests/analytics-embed-a11y.test.js`, `tests/analytics-embed.test.js`, `tests/analytics.test.js` |
 | `buildCourses` | 0 | `tests/progress.test.js` |
-| `buildDashboard` | 0 | `tests/analytics-embed-a11y.test.js`, `tests/analytics-embed.test.js`, `tests/analytics.test.js` |
+| `buildDashboard` | 0 | `tests/analytics-embed-a11y.test.js`, `tests/analytics-embed.test.js`, `tests/analytics.test.js`, `tests/dashboard-embed-semantics.test.js` |
 | `buildDueQueue` | 0 | `tests/study-status.test.js` |
 | `buildGeneralContext` | 0 | `tests/ai-context.test.js`, `tests/tutor-presets.test.js` |
 | `buildGradeSnapshot` | 0 | `tests/feature-surfaces.test.js` |
@@ -393,7 +393,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `renderAiConnectionForm` | 0 | `tests/ai-beginner-wizard.test.js`, `tests/platform-branches.test.js` |
 | `renderAssignmentsSettings` | 0 | `tests/feature-surfaces.test.js` |
 | `renderDailySettings` | 0 | `tests/feature-surfaces.test.js` |
-| `renderDashboardEmbed` | 0 | `tests/analytics-embed-a11y.test.js`, `tests/analytics-embed.test.js` |
+| `renderDashboardEmbed` | 0 | `tests/analytics-embed-a11y.test.js`, `tests/analytics-embed.test.js`, `tests/dashboard-embed-semantics.test.js` |
 | `renderMarkdownInto` | 0 | `tests/math-rendering.test.js`, `tests/render-markdown-component.test.js`, `tests/stem-diagrams.test.js` |
 | `renderReferenceSettings` | 0 | `tests/feature-surfaces.test.js` |
 | `renderSettingsTabs` | 0 | `tests/calendar.test.js` |
@@ -435,7 +435,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `studyNudge` | 7 | `tests/settings-consolidation.test.js`, `tests/study-nudge.test.js` |
 | `studyPlan` | 10 | `tests/core-values.test.js`, `tests/study-plan.test.js` |
 | `studySkin` | 18 | `tests/study-modes.test.js`, `tests/study-skin.test.js` |
-| `studyStats` | 18 | `tests/study-stats-a11y.test.js`, `tests/study-stats.test.js` |
+| `studyStats` | 18 | `tests/study-stats-a11y.test.js`, `tests/study-stats-semantics.test.js`, `tests/study-stats.test.js` |
 | `studyStatus` | 18 | `tests/study-status.test.js` |
 | `studyToolSettings` | 4 | `tests/calendar.test.js`, `tests/modules.test.js`, `tests/reading-library.test.js`, `tests/settings-consolidation.test.js`, `tests/settings-navigation.test.js`, `tests/study-tool-settings.test.js`, `tests/table-editor.test.js`, `tests/web-browser-removed.test.js` |
 | `studyTools` | 19 | `tests/core-values.test.js`, `tests/study-modules-2.test.js`, `tests/study-tools.test.js` |
@@ -457,7 +457,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `text2anki` | 7 | `tests/text2anki-openai.test.js` |
 | `textTimer` | 12 | `tests/text-timer.test.js` |
 | `thinkFirst` | 6 | `tests/think-first.test.js` |
-| `timeBlocks` | 103 | `tests/time-blocks-kairos.test.js`, `tests/time-blocks-parity.test.js`, `tests/time-blocks.test.js` |
+| `timeBlocks` | 103 | `tests/time-blocks-kairos.test.js`, `tests/time-blocks-parity.test.js`, `tests/time-blocks.test.js`, `tests/timeline-keyboard.test.js` |
 | `transcript` | 10 | `tests/adaptive-parity.test.js`, `tests/ai-write-guard.test.js`, `tests/transcript.test.js`, `tests/verification-matrix.test.js` |
 | `trendBy` | 0 | `tests/stats.test.js` |
 | `trendDelta` | 0 | `tests/stats.test.js` |

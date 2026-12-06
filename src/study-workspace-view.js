@@ -2195,8 +2195,29 @@ class StudyWorkspaceView extends ItemView {
     const card = root.createDiv({ cls: "qt-study-card qt-time-blocks-canvas-card" });
     const head = card.createDiv({ cls: "qt-workspace-head" });
     head.createEl("h3", { text: "Day timeline" });
-    head.createSpan({ cls: "qt-study-row-meta", text: "Drag empty time to create · drag a block to move · drag its bottom edge to resize · or type a date in Edit" });
-    const canvas = card.createDiv({ cls: "qt-time-blocks-canvas", attr: { "aria-label": "Day timeline; drag to create, move or resize blocks" } });
+    head.createSpan({ cls: "qt-study-row-meta", text: "Drag empty time to create · drag a block to move · drag its bottom edge to resize · or Tab to a block: arrow keys move it, Shift+arrows resize it, Enter opens Edit" });
+    // The rail is pointer-first, but every action it offers is also on the
+    // keyboard: Tab reaches the canvas, then each block; a block moves with the
+    // arrow keys, resizes with Shift+arrows, and opens its editor with Enter.
+    const canvas = card.createDiv({
+      cls: "qt-time-blocks-canvas",
+      attr: {
+        "aria-label": "Day timeline. Tab to a block to move it with the arrow keys, resize it with Shift and the arrow keys, or open its editor with Enter.",
+        role: "group",
+        tabindex: "0",
+      },
+    });
+    // One status node lives across paints (moved, not recreated) so every
+    // keyboard move is announced instead of only changing the pixels.
+    if (!this.timelineStatusEl) {
+      this.timelineStatusEl = card.createDiv({ cls: "qt-sr-only", attr: { role: "status", "aria-live": "polite" } });
+    } else if (typeof card.appendChild === "function") {
+      card.appendChild(this.timelineStatusEl);
+    }
+    if (this.timelineMessage) {
+      this.timelineStatusEl.setText(this.timelineMessage);
+      this.timelineMessage = "";
+    }
     canvas.style.height = Math.round((dayEnd - dayStart) * pxPerMinute) + "px";
     for (let minute = dayStart; minute <= dayEnd; minute += 60) {
       const line = canvas.createDiv({ cls: "qt-time-blocks-canvas-hour" });
@@ -2204,6 +2225,7 @@ class StudyWorkspaceView extends ItemView {
       line.createSpan({ cls: "qt-time-blocks-canvas-hour-label", text: timeBlocks.timeFromMinutes(minute) });
     }
     const blocks = timeBlocks.blocksForDate(data.blocks, this.timeBlockDate).filter((block) => !block.untimed);
+    const painted = [];
     for (const block of blocks) {
       const start = timeBlocks.minutesOf(block.start);
       const end = timeBlocks.minutesOf(block.end);
@@ -2214,9 +2236,71 @@ class StudyWorkspaceView extends ItemView {
       bar.style.top = Math.round((start - dayStart) * pxPerMinute) + "px";
       bar.style.height = Math.max(18, Math.round((end - start) * pxPerMinute)) + "px";
       bar.setAttr("data-block-id", block.id);
+      bar.setAttr("role", "button");
+      bar.setAttr("tabindex", "0");
+      bar.setAttr(
+        "aria-label",
+        `${block.title}, ${block.start} to ${block.end}. Arrow keys move it, Shift plus the arrow keys resizes it, Enter opens its editor.`
+      );
       bar.createDiv({ cls: "qt-time-block-bar-time", text: block.start + "–" + block.end });
       bar.createDiv({ cls: "qt-time-block-bar-title", text: block.title });
-      const resize = bar.createDiv({ cls: "qt-time-block-bar-resize", attr: { "aria-label": "Resize " + block.title } });
+      const resize = bar.createDiv({
+        cls: "qt-time-block-bar-resize",
+        attr: { role: "separator", tabindex: "0", "aria-orientation": "vertical", "aria-label": "Resize " + block.title },
+      });
+      painted.push({ id: block.id, bar });
+      // The pointer gesture and the keyboard both end in updateTimeBlock, which
+      // is the call a drag has always made, so a key move stores what a drag
+      // stores and Undo behaves the same.
+      const commitTimeline = async (range, message) => {
+        if (!range) return;
+        const updated = await this.plugin.updateTimeBlock(block.id, range);
+        if (!updated) {
+          this.timelineMessage = "That change did not fit the day.";
+          this.focusTimelineBlock = block.id;
+          this.render();
+          return;
+        }
+        this.timelineMessage = message;
+        this.focusTimelineBlock = block.id;
+        this.render();
+      };
+      const openEditor = () => {
+        this.timeBlockEditId = block.id;
+        this.timelineMessage = "Editing " + block.title + ".";
+        this.focusTimelineBlock = block.id;
+        this.render();
+      };
+      bar.addEventListener("keydown", async (event) => {
+        if (!event || event.altKey || event.ctrlKey || event.metaKey) return;
+        const key = event.key;
+        if (key === "Enter" || key === " ") {
+          if (typeof event.preventDefault === "function") event.preventDefault();
+          openEditor();
+          return;
+        }
+        if (key === "ContextMenu" || (key === "F10" && event.shiftKey)) {
+          if (typeof event.preventDefault === "function") event.preventDefault();
+          openEditor();
+          return;
+        }
+        if (key !== "ArrowUp" && key !== "ArrowDown") return;
+        if (typeof event.preventDefault === "function") event.preventDefault();
+        const delta = key === "ArrowUp" ? -15 : 15;
+        const source = { start: block.start, end: block.end };
+        const range = event.shiftKey ? timeBlocks.resizeBlockTimes(source, "end", delta) : timeBlocks.shiftBlockTimes(source, delta);
+        if (!range) return;
+        await commitTimeline(range, `${block.title} now ${range.start} to ${range.end}.`);
+      });
+      resize.addEventListener("keydown", async (event) => {
+        if (!event || event.altKey || event.ctrlKey || event.metaKey) return;
+        const key = event.key;
+        if (key !== "ArrowUp" && key !== "ArrowDown") return;
+        if (typeof event.preventDefault === "function") event.preventDefault();
+        const range = timeBlocks.resizeBlockTimes({ start: block.start, end: block.end }, "end", key === "ArrowUp" ? -15 : 15);
+        if (!range) return;
+        await commitTimeline(range, `${block.title} now ends at ${range.end}.`);
+      });
       bar.addEventListener("pointerdown", (event) => {
         if (event.target === resize) return;
         this.beginTimeBlockCanvasDrag(event, canvas, bar, block, "move", pxPerMinute, dayStart);
@@ -2224,6 +2308,11 @@ class StudyWorkspaceView extends ItemView {
       resize.addEventListener("pointerdown", (event) => {
         this.beginTimeBlockCanvasDrag(event, canvas, bar, block, "resize", pxPerMinute, dayStart);
       });
+    }
+    if (this.focusTimelineBlock) {
+      const match = painted.find((entry) => entry.id === this.focusTimelineBlock);
+      if (match && typeof match.bar.focus === "function") match.bar.focus();
+      this.focusTimelineBlock = "";
     }
     canvas.addEventListener("pointerdown", (event) => {
       if (event.target !== canvas) return;
@@ -2493,7 +2582,7 @@ class StudyWorkspaceView extends ItemView {
       const check = row.createEl("button", {
         cls: "qt-time-block-status is-" + task.status,
         text: "[" + timeBlocks.statusChar(task.status) + "]",
-        attr: { "aria-label": "Status of " + task.title + ": " + task.status + ". Click to advance; right-click to cancel." },
+        attr: { "aria-label": "Status of " + task.title + ": " + task.status + ". Click to advance; right-click or Shift+F10 to cancel." },
       });
       let held = false;
       let holdTimer = null;
@@ -2525,6 +2614,17 @@ class StudyWorkspaceView extends ItemView {
       check.addEventListener("contextmenu", async (event) => {
         if (event.preventDefault) event.preventDefault();
         await this.plugin.cancelTimeBlockTask(block.id, task.id);
+        this.render();
+      });
+      // The 550 ms hold and the right-click both cancel the task; the context
+      // menu key and Shift+F10 do the same from the keyboard.
+      check.addEventListener("keydown", async (event) => {
+        if (!event) return;
+        const key = event.key;
+        if (key !== "ContextMenu" && !(key === "F10" && event.shiftKey)) return;
+        if (typeof event.preventDefault === "function") event.preventDefault();
+        await this.plugin.cancelTimeBlockTask(block.id, task.id);
+        this.timelineMessage = "Task cancelled: " + task.title + ".";
         this.render();
       });
       const label = row.createDiv({ cls: "qt-time-block-task-title" + (task.done ? " is-done" : ""), text: task.title });

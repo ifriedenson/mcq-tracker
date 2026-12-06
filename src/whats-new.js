@@ -14,6 +14,18 @@ const WHATS_NEW_STORAGE_KEY = "mcqTrackerWhatsNew";
 
 const RELEASES = [
   {
+    version: "1.309.0",
+    date: "December 6, 2026",
+    title: "A Continue press, a keyboard timeline, readable grids",
+    bullets: [
+      "Module over now waits for your Continue press, and Continue is the control in focus.",
+      "A running import keeps the keyboard on its heading instead of dropping it on the page.",
+      "In the day timeline, Tab reaches every block; arrows move it and Shift with arrows resizes it.",
+      "Enter opens a block's editor, the resize handle has its own keys, and a status line calls out changes.",
+      "Study statistics and the dashboard heatmap now read as tables and named groups to a screen reader.",
+    ],
+  },
+  {
     version: "1.308.13",
     date: "December 6, 2026",
     title: "Time warnings, one last check, a typed move",

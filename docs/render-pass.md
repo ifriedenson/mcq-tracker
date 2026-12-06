@@ -290,7 +290,7 @@ Today the stop controls (Undo everything, Finish this file then stop, Discard
 this file) live inside a collapsed "Advanced import controls" disclosure on the
 running screen.
 
-- **(a) Keep it.** Stop stays behind the disclosure.
+- **(a) Keep it.** Stop stays behind the disclosure. **Answer: (a).**
 - **(b) Promote one Stop.** A single Stop button on the running bar, which opens the same choices.
 - **(c) Promote Stop and keep Undo hidden.** Stop on the bar; Undo stays in the disclosure.
 
@@ -301,7 +301,7 @@ announcement half is already fixed; the timing is open.
 
 - **(a) Keep 2.2 s.**
 - **(b) Eight seconds.**
-- **(c) Wait for a press.** A **Continue** button, and no timer.
+- **(c) Wait for a press.** A **Continue** button, and no timer. **Answer: (c).**
 - **(d) Eight seconds, pausing while the keyboard is in the screen.**
 
 ---
@@ -340,16 +340,16 @@ weight and easing were not judged by eye.
 | P5 Practice long-press cancel | same | as P4 | **not applicable** |
 | P6 Practice timeline resize | same | as P4 | **not applicable** |
 | W1 section tabs | **22 `role="tab"` stops** (20 workspace sections + 2 hub tabs), each selected/pressed state present; **no duplicate `select`** | tab rects and `aria-selected`; every visible select listed | **pass**; the duplicate-picker claim did not reproduce |
-| W2 workspace timeline | canvas **738 × 990 px**, has an `aria-label`, `tabIndex` **−1**, `focus()` refused; the two block bars (682 × 99, 682 × 66) are not focusable either | rects, `tabIndex`, `focus()` + `activeElement` | **fail**: pointer-only, still open |
-| W3 long-press cancel | **550 ms** press opens the menu; no keyboard control exists for a block | the bar has no role, no tabindex and no key handler | **fail**: pointer-only, still open |
-| W4 resize grip | the bars carry a drag grip as a plain child div — no role, no tabindex, not focusable | child scan of both bars | **fail**: pointer-only, still open |
+| W2 workspace timeline | canvas is `role="group"`, `tabIndex` **0**, `focus()` accepted; block bars are `role="button"`, `tabIndex` **0**, named “<title>, <start> to <end>. Arrow keys move it…”; a key event moved Cell biology revision **09:00 → 09:15** with the announcement “now 09:15 to 10:45” | attributes, `focus()` + `activeElement`, synthetic ArrowDown, stored block time | **fixed** (1.309.0), pinned in `tests/timeline-keyboard.test.js` |
+| W3 long-press cancel | task status button is focusable and named “Status of Read the membrane notes: open. Click to advance; right-click or Shift+F10 to cancel.”; a ContextMenu key press changed the task **open → cancelled** | focus, `aria-label`, synthetic ContextMenu key, stored task status | **fixed** (1.309.0), pinned in `tests/timeline-keyboard.test.js` |
+| W4 resize grip | grip is `role="separator"`, `tabIndex` **0**, named “Resize Cell biology revision”, `focus()` accepted and grows to 14 px with the focus ring; ArrowDown moved the block end **10:45 → 11:00** | attributes, `focus()` + `activeElement`, synthetic ArrowDown | **fixed** (1.309.0), pinned in `tests/timeline-keyboard.test.js` |
 | S1 statistics density | cells **12 × 12 px**, 84 day cells; in a **300 px** sidebar the rows are **150 px** and the view does **not** overflow (300/300); the heatmap strip holds **177 px of content in 150 px**, a 27 px sideways scroll | rects and `scrollWidth` vs `clientWidth` at a forced 300 px split | **pass on density and rows**; the strip scrolls 27 px |
-| S2 grid and summaries | heatmap is `role="grid"` named “Daily review heatmap” with **no row or column headers**; 29 `[data-label]` rows, **no `role="table"` and no `<table>`** | attributes in the rendered DOM | **fail**: semantics, still open |
+| S2 grid and summaries | heatmap is `role="grid"` with **13 `role="row"`**, **7 `role="columnheader"`** (a hidden header row) and **84 `role="gridcell"`**; the summaries are `role="table"` with column and row headers (“Again rate by maturity” 4×4, “True retention” 3×5, “Per-deck breakdown” 5×2) | attributes in the rendered DOM | **fixed** (1.309.0), pinned in `tests/study-stats-semantics.test.js` |
 | E1 26-week strip | 26 weeks = **187 day cells**; at 534 px the content is 534 px (no scroll); at 238 px the content is 387 px with `overflow-x: auto`, the element **takes focus in Chromium** and `scrollLeft` moves to 80; the note never scrolls sideways | rects at both widths; `focus()` and `scrollLeft` | **pass** (arrow keys not driven) |
-| E2 heatmap days | 187 divs of **12 × 12 px** with `aria-label` (“Jun 8: 0 study minutes…”), `role` **null**, `tabIndex` **−1**, never reachable by Tab | attributes and `focus()` | **fail**: not reachable, still open |
+| E2 heatmap days | one `role="group"` focus stop labelled “Study heatmap, last 26 weeks: 0 active days, 0 logged minutes.”; **182** day cells are `role="img"`, **0** are tabbable, future days hidden | attributes, `focus()` + `activeElement` | **fixed** (1.309.0), pinned in `tests/dashboard-embed-semantics.test.js` |
 | Import window | — | no blocked row in this window | **nothing to do** |
-| I1 shimmer, reduced motion | **not verified** | a running import needs a PDF through the file picker, which cannot be operated headlessly | unverified — needs the owner or a real picker |
-| I2 focus after Start | **not verified** | same reason; the progress screen never appears without a file | unverified — same |
+| I1 shimmer, reduced motion | bar **726 × 10 px**, `role="progressbar"`, `aria-valuenow` **15**, value text “Asking the AI to read pages 1-2 (batch 1 of 1). 0 questions found so far.”; `.qt-import-bar-fill` computes **animation-duration 0s** (name still `qt-import-shimmer`), and value and text were unchanged **700 ms later** | a real 2-page PDF driven through the real import with the request left pending; computed styles and two screenshots under `prefers-reduced-motion: reduce` | **pass**: static under reduced motion |
+| I2 focus after Start | first measured **BODY**; after the fix `document.activeElement` is the **H3 “Importing”** | focus readout on the running screen, before and after `claimRunningFocus()` | **failed, then fixed** (1.309.0); pinned in `tests/import-dialog-a11y.test.js` |
 
 ### The mobile pass
 
@@ -374,8 +374,22 @@ is the phone layout rather than a narrow desktop one.
 - **P1 fixed:** `.qt-exam-clock .qt-icon-btn` now has `min-width`/`min-height`
   of 24 px (was 22), pinned by `tests/exam-clock-target.test.js`; the rebuilt
   plugin measured **24 × 44** in the same window.
-- Rows W2, W3, W4, S2 and E2 failed and still need a keyboard model: arrow keys
-  to move and resize a block, a keyboard route to a block's menu, real grid and
-  table semantics. They are named as open code jobs in the release notes rather
-  than half-built here.
-- I1 and I2 need a real PDF import and a human at the picker.
+- **W2, W3, W4 fixed:** the timeline canvas is a focusable `group`, each block a
+  focusable `button` moved with the arrow keys and resized with Shift+arrow, the
+  grip a focusable `separator`, and the context-menu key cancels a task. Pinned
+  in `tests/timeline-keyboard.test.js`.
+- **S2 and E2 fixed:** the statistics heatmap has a header row and real
+  `gridcell`s, its summaries are `role="table"`, and the embed's heatmap is one
+  named group whose days are `role="img"` instead of tab stops. Pinned in
+  `tests/study-stats-semantics.test.js` and
+  `tests/dashboard-embed-semantics.test.js`.
+- **I1 passed and I2 fixed:** the import was driven with a real 2-page PDF and the
+  model request left pending; the bar is static under reduced motion (0 s
+  animation), and Start now focuses the running screen's heading instead of the
+  window body.
+- **D3 and D4 settled:** stop stays inside the collapsed disclosure, and the
+  module-over screen waits for Continue with no timer. Pinned in
+  `tests/import-stop-disclosure.test.js` and `tests/practice-module-over.test.js`.
+- The import could not be run to completion (no AI provider key on this VM), so
+  the rows were measured against a deliberately stalled request; a finished
+  multi-file import is still unmeasured.

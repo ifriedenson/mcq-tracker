@@ -49,7 +49,7 @@ test("study statistics: a future heatmap day is not a control and says what it i
   for (const cell of future) {
     assert.equal(cell.meta.attrs["aria-disabled"], "true", "the day is marked unavailable");
     assert.match(cell.meta.attrs["aria-label"], /future day, nothing recorded yet/);
-    assert.equal(cell.meta.attrs.role, undefined, "it is not given a control role");
+    assert.equal(cell.meta.attrs.role, "gridcell", "it is a cell of the chart, not a control");
     assert.equal(cell.meta.attrs.tabindex, undefined, "and it is not a keyboard stop");
     assert.equal(cell.handlers.length, 0, "nothing is wired to it");
   }

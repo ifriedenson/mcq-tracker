@@ -1,3 +1,17 @@
+## 1.309.0 - 2026-12-06
+
+- **“This Module Is Over” waits for Continue.** The 2.2 s auto-advance is gone;
+  the screen stays until you press Continue, which is focused when it appears.
+- **The workspace timeline works from the keyboard.** The canvas is a labelled
+  focus stop, every block is a named button (arrows move 15 minutes, Shift+arrows
+  resize, Enter or Space opens Edit), the resize grip has its own keys, and a
+  status line announces each change.
+- **Import stop controls stay under “Advanced import controls.”** Start now puts
+  the keyboard on the running screen's heading instead of the page body.
+- **Statistics and the dashboard embed read as tables.** The heatmap has row and
+  column headers and real cells; summaries use table semantics; the embed is one
+  labelled focus stop with its days described as images.
+
 ## 1.308.13 - 2026-12-06
 
 - **A timed test warns before it ends.** A live-region warning at five minutes

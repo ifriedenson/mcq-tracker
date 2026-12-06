@@ -34,11 +34,38 @@ function bar(container, value, max, cls, label) {
   return track;
 }
 
-function labeledCell(row, label, text, cls) {
+function labeledCell(row, label, text, cls, role) {
   const cell = row.createDiv({ cls: cls || "" });
   cell.setAttr("data-label", label);
+  // A real table role per cell, so a reader hears the column with the value
+  // instead of a flat run of divs; the first column names its row.
+  cell.setAttr("role", role || "cell");
   if (text !== undefined) cell.setText(String(text));
   return cell;
+}
+
+/** One div table with roles a screen reader can walk: table, row, columnheader. */
+function statsTable(container, label) {
+  const table = container.createDiv({ cls: "qt-study-stats-table" });
+  table.setAttr("role", "table");
+  table.setAttr("aria-label", label);
+  return table;
+}
+
+function statsTableHead(table, labels) {
+  const header = table.createDiv({ cls: "qt-study-stats-row is-head" });
+  header.setAttr("role", "row");
+  for (const label of labels) {
+    const cell = header.createDiv({ text: label });
+    cell.setAttr("role", "columnheader");
+  }
+  return header;
+}
+
+function statsTableRow(table, cls) {
+  const row = table.createDiv({ cls });
+  row.setAttr("role", "row");
+  return row;
 }
 
 class StudyStatsView extends ItemView {
@@ -131,13 +158,12 @@ class StudyStatsView extends ItemView {
     const split = data.buttonMixByMaturity;
     if (split) {
       card.createDiv({ cls: "qt-study-stats-dist-title", text: "Again rate by maturity" });
-      const table = card.createDiv({ cls: "qt-study-stats-table" });
-      const header = table.createDiv({ cls: "qt-study-stats-row is-mix is-head" });
-      for (const label of ["Maturity", "Rated", "Again", "Again rate"]) header.createDiv({ text: label });
+      const table = statsTable(card, "Again rate by maturity");
+      statsTableHead(table, ["Maturity", "Rated", "Again", "Again rate"]);
       for (const maturity of MATURITY_ORDER) {
         const bucket = split.byMaturity[maturity];
-        const line = table.createDiv({ cls: "qt-study-stats-row is-mix" });
-        labeledCell(line, "Maturity", data.retention.byMaturity[maturity].label);
+        const line = statsTableRow(table, "qt-study-stats-row is-mix");
+        labeledCell(line, "Maturity", data.retention.byMaturity[maturity].label, "", "rowheader");
         labeledCell(line, "Rated", bucket.total);
         labeledCell(line, "Again", bucket.again);
         labeledCell(line, "Again rate", pct(bucket.againRate));
@@ -180,9 +206,18 @@ class StudyStatsView extends ItemView {
     const grid = card.createDiv({ cls: "qt-study-stats-heatmap" });
     grid.setAttr("role", "grid");
     grid.setAttr("aria-label", "Daily review heatmap");
+    // Weekday headers and a week name per row: without them the grid announced
+    // 84 unlabelled cells and no column structure. The head is visually hidden
+    // so the 12 px chart keeps its exact layout.
+    const head = grid.createDiv({ cls: "qt-study-stats-heatmap-head" });
+    head.setAttr("role", "row");
+    for (const label of ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]) {
+      head.createDiv({ text: label, attr: { role: "columnheader" } });
+    }
     for (const week of map.weeks) {
       const column = grid.createDiv({ cls: "qt-study-stats-heatmap-week" });
       column.setAttr("role", "row");
+      if (week.days.length) column.setAttr("aria-label", `Week of ${shortDay(week.days[0].date)}`);
       for (const day of week.days) {
         const cell = column.createDiv({ cls: `qt-study-stats-heatmap-cell is-level-${day.level}` });
         cell.setAttr("data-date", day.date);
@@ -193,6 +228,7 @@ class StudyStatsView extends ItemView {
           cell.addClass("is-future");
           cell.setAttr("aria-label", `${when}: future day, nothing recorded yet`);
           cell.setAttr("aria-disabled", "true");
+          cell.setAttr("role", "gridcell");
           continue;
         }
         cell.setAttr("aria-label", `${when}: ${day.reviews} review${day.reviews === 1 ? "" : "s"}, ${day.minutes} minutes`);
@@ -224,12 +260,11 @@ class StudyStatsView extends ItemView {
       card.createDiv({ cls: "qt-study-empty", text: "No cards yet, so there is no deck to compare." });
       return;
     }
-    const table = card.createDiv({ cls: "qt-study-stats-table" });
+    const table = statsTable(card, "Per-deck breakdown");
     const labels = ["Deck", "Cards", "Reviews", "Retention", "Avg interval"];
-    const header = table.createDiv({ cls: "qt-study-stats-row is-head" });
-    for (const label of labels) header.createDiv({ text: label });
+    statsTableHead(table, labels);
     for (const deck of data.decks) {
-      const line = table.createDiv({ cls: "qt-study-stats-row" });
+      const line = statsTableRow(table, "qt-study-stats-row");
       const values = [
         deck.deck,
         String(deck.cards),
@@ -237,27 +272,26 @@ class StudyStatsView extends ItemView {
         pct(deck.retention),
         deck.averageInterval === null ? "—" : `${Math.round(deck.averageInterval)}d`,
       ];
-      values.forEach((value, index) => labeledCell(line, labels[index], value));
+      values.forEach((value, index) => labeledCell(line, labels[index], value, "", index === 0 ? "rowheader" : "cell"));
     }
   }
 
   renderRetention(root, data) {
     const card = root.createDiv({ cls: "qt-study-card" });
     card.createEl("h3", { text: "True retention by maturity" });
-    const table = card.createDiv({ cls: "qt-study-stats-table" });
-    const header = table.createDiv({ cls: "qt-study-stats-row is-head" });
-    for (const label of ["Maturity", "Reviews", "Retention"]) header.createDiv({ text: label });
+    const table = statsTable(card, "True retention by maturity");
+    statsTableHead(table, ["Maturity", "Reviews", "Retention"]);
     for (const id of MATURITY_ORDER) {
       const row = data.retention.byMaturity[id];
-      const line = table.createDiv({ cls: "qt-study-stats-row" });
-      labeledCell(line, "Maturity", row.label);
+      const line = statsTableRow(table, "qt-study-stats-row");
+      labeledCell(line, "Maturity", row.label, "", "rowheader");
       labeledCell(line, "Reviews", row.attempts);
       const value = labeledCell(line, "Retention", undefined, "qt-study-stats-retention");
       value.createSpan({ text: pct(row.retention) });
       bar(value, row.retention === null ? 0 : row.retention * 100, 100, "is-retention", `${row.label} retention`);
     }
-    const total = table.createDiv({ cls: "qt-study-stats-row is-total" });
-    labeledCell(total, "Maturity", "All reviews");
+    const total = statsTableRow(table, "qt-study-stats-row is-total");
+    labeledCell(total, "Maturity", "All reviews", "", "rowheader");
     labeledCell(total, "Reviews", data.retention.all.attempts);
     labeledCell(total, "Retention", pct(data.retention.all.retention), "qt-study-stats-retention");
   }

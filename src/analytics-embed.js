@@ -100,6 +100,11 @@ function renderHeatmap(container, data) {
     text: `Last ${data.heatmap.length} weeks · ${active} active day${active === 1 ? "" : "s"} · ${minutes} logged minute${minutes === 1 ? "" : "s"}`,
   });
   const heat = container.createDiv({ cls: "qt-dash-heat" });
+  // One grouped reading instead of 187 stops: a chart, not a keypad. The
+  // summary is the same sentence the reader can see above it.
+  heat.setAttr("role", "group");
+  heat.setAttr("tabindex", "0");
+  heat.setAttr("aria-label", `Study heatmap, last ${data.heatmap.length} weeks: ${active} active day${active === 1 ? "" : "s"}, ${minutes} logged minute${minutes === 1 ? "" : "s"}.`);
   for (const week of data.heatmap) {
     const column = heat.createDiv({ cls: "qt-dash-week" });
     for (const day of week.days) {
@@ -110,6 +115,7 @@ function renderHeatmap(container, data) {
         /* A day that has not happened yet is decoration, not a reading of zero. */
         cell.setAttr("aria-hidden", "true");
       } else {
+        cell.setAttr("role", "img");
         cell.setAttr("aria-label", `${when}: ${day.minutes} study minutes, ${day.attempts} attempts`);
       }
     }

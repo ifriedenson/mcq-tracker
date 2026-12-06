@@ -201,3 +201,26 @@ test("import dialog: the overnight button explains itself on the screen", async 
   assert.match(hint.meta.text, /log note/);
   assert.equal(dom.find("Start overnight").length, 1, "and its button is still there");
 });
+
+test("import dialog: Start puts the keyboard on the running screen", async () => {
+  const state = await setup();
+  const bytes = await textPdf();
+  let release;
+  state.plugin.aiChat = () => new Promise((resolve) => { release = () => resolve(SHORT_REPLY); });
+
+  const modal = new T.PdfImportModal(state.app, state.plugin, { files: [file("Unit A.pdf", bytes)] });
+  const dom = attach(modal);
+  modal.onOpen();
+  let claimed = 0;
+  const original = modal.claimRunningFocus.bind(modal);
+  modal.claimRunningFocus = () => { claimed++; original(); };
+  const started = modal.start();
+  await waitFor(() => typeof release === "function", "the pending AI request");
+
+  assert.equal(claimed, 1, "Start hands focus to the rebuilt screen exactly once");
+  assert.equal(attrs(modal.headerEl).tabindex, "-1", "the heading is a programmatic focus target");
+  assert.match(modal.headerEl.meta.text, /Importing/, "and it is the screen's own heading");
+
+  release();
+  await started;
+});

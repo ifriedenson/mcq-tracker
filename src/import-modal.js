@@ -345,6 +345,14 @@ class PdfImportModal extends QtModal {
     this.method = this.agentAvailable() ? "agent" : "api";
   }
 
+  /** Puts the keyboard on the running screen's heading after Start rebuilds it. */
+  claimRunningFocus() {
+    const el = this.headerEl;
+    if (!el) return;
+    if (typeof el.setAttr === "function") el.setAttr("tabindex", "-1");
+    if (typeof el.focus === "function") el.focus();
+  }
+
   agentAvailable() {
     return Platform.isDesktopApp && this.plugin.backend() === "opencode";
   }
@@ -1633,6 +1641,9 @@ class PdfImportModal extends QtModal {
     const isMulti = (this.batchJobs && this.batchJobs.length > 1) || (this.files && this.files.length > 1) || this.batchMode;
     if (isMulti) addStop("Finish this file, then stop", "finish", "Only shown when importing several files: finish and save the current file, then stop before the next file.");
     this.stopBtn = addStop("Discard this file", "discard", "Advanced: stop now. Keep files that already finished, but delete the current one.");
+    // The running screen replaces the setup form, so the keyboard follows the
+    // rebuild: the heading takes focus instead of dropping to the window body.
+    this.claimRunningFocus();
     this.stop = false;
     this.sid = "";
     this.beginCancellableRun();

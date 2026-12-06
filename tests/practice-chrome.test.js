@@ -295,7 +295,8 @@ test("practice chrome: Check Your Work lists the session and finishes the module
   view.finishReview();
   assert.equal(view.state, "moduleOver");
   assert.equal(byClass(dom, "qt-module-over-title")[0].meta.text, "This Module Is Over");
-  assert.equal(byClass(dom, "qt-module-over-dots").length, 1, "the hand-off keeps a progress mark");
+  assert.equal(byClass(dom, "qt-module-over-dots").length, 0, "nothing implies it moves on by itself");
+  assert.equal(byClass(dom, "qt-module-over-go")[0].focused, true, "the keyboard starts on Continue");
   view.leaveModuleOver();
   assert.equal(view.state, "idle", "the hand-off returns to the start screen");
 });
