@@ -7,6 +7,7 @@
 const { ItemView, Notice } = require("obsidian");
 const { VIEW_TYPE_TABLE_CONTROLS } = require("./constants");
 const { errorDetail, str } = require("./util");
+const { focusFingerprint, focusMatches } = require("./view-helpers");
 
 /** Button groups, in the upstream order (Align, Move, Edit, Sort, More). */
 const TABLE_CONTROL_GROUPS = [
@@ -61,6 +62,36 @@ class TableControlsView extends ItemView {
   constructor(leaf, plugin) {
     super(leaf);
     this.plugin = plugin;
+    /* The control a repaint should hand the keyboard back to. */
+    this.focusKey = "";
+    this.focusPrint = "";
+    this.focusWired = false;
+  }
+
+  claimFocus(key, el) {
+    if (!this.focusKey || this.focusKey !== key) return;
+    this.focusKey = "";
+    if (el && typeof el.focus === "function") el.focus();
+  }
+
+  /** The panel's own content element, not the leaf's tab header. */
+  host() {
+    return this.containerEl && this.containerEl.children ? this.containerEl.children[1] || this.containerEl : this.containerEl;
+  }
+
+  wireFocusTracking(container) {
+    if (this.focusWired || !container || typeof container.addEventListener !== "function") return;
+    this.focusWired = true;
+    container.addEventListener("focusin", (event) => {
+      const print = focusFingerprint(event && event.target);
+      if (print) this.focusPrint = print;
+    });
+  }
+
+  restoreFocus(container, print) {
+    if (!print) return;
+    const hit = focusMatches(container, print, [])[0];
+    if (hit && typeof hit.focus === "function") hit.focus();
   }
 
   getViewType() {
@@ -79,10 +110,27 @@ class TableControlsView extends ItemView {
     this.draw();
   }
 
-  /** Rebuilds the panel and its status line from the cursor's table. */
-  draw() {
-    const container = this.containerEl && this.containerEl.children ? this.containerEl.children[1] || this.containerEl : this.containerEl;
+  /**
+   * Rebuilds the panel and its status line from the cursor's table. The action
+   * buttons run against the editor selection, so the panel is redrawn after
+   * each press; the control that was pressed keeps the keyboard.
+   */
+  draw(focusKey) {
+    const container = this.host();
     if (!container || typeof container.empty !== "function") return null;
+    this.focusKey = focusKey || "";
+    this.wireFocusTracking(container);
+    const scroll = Number(container.scrollTop) || 0;
+    const print = this.focusPrint;
+    this.focusPrint = "";
+    const root = this.paint(container);
+    if (scroll) container.scrollTop = scroll;
+    if (!this.focusKey) this.restoreFocus(container, print);
+    this.focusKey = "";
+    return root;
+  }
+
+  paint(container) {
     container.empty();
     const root = container.createDiv({ cls: "qt-table-controls" });
     root.createEl("h4", { cls: "qt-table-controls-title", text: "Advanced Tables" });

@@ -31,8 +31,9 @@ agent's streaming transcript and labelled log, the hubs' mount-once tabs and
 roving tab strip, Flashcards' reveal announcement, keydown yield and
 closed-pane triage guard, Today's tick patches, Calendar's repaint focus, Local
 events' filter/month/day repaints, the timed test's navigation, review filters
-and expander, and Insights' tab switch and vault-change redraw are fixed and
-tested as well.
+and expander, Insights' tab switch and vault-change redraw, Reference's section
+switch, the Web browser's tab select/close/new and the Advanced Tables dock's
+action redraw are fixed and tested as well.
 Every other row is marked **Blocked** with the reason that applies. No row is
 left as a bare open item. Rows whose fix is code-level are pinned by tests that
 fail on the parent tree; claims that need a rendered window (contrast, target
@@ -93,6 +94,9 @@ queue at the end of this document.
 | Local events: repaints through `render(focusKey)` with the shared focus fingerprint, so the category filter, month day cells, month navigation, Today and the phone Prev/Next day steps keep focus and `scrollTop` | `src/local-events-view.js`, `tests/local-events.test.js` |
 | Timed test: repaints through `render(focusKey)` with the fingerprint, so the question navigator, Previous/Next, review filter chips and the row expander keep focus; the next module claims `"advance"` and the expanding row claims `detail:<n>` because its label flips | `src/exam-view.js`, `tests/exam-block.test.js` |
 | Insights: repaints through `render(focusKey)` with the fingerprint, so a tab switch and the metadata-change redraw put the keyboard back on the tab | `src/insights-view.js`, `tests/views.test.js` |
+| Reference: the frame (header, section picker, tab strip, body) mounts once and later repaints redraw only the strip and the body through `render(focusKey)` with the fingerprint, so a section switch keeps focus on the pressed tab and `scrollTop` without a teardown | `src/reference-view.js`, `tests/reference.test.js` |
+| Web browser: the chrome paints once and is patched in place, so selecting, closing or opening a tab keeps the toolbar and stage alive and hands the keyboard to the pressed tab, the surviving tab or the new tab (`claimFocus("tab:<id>")`) | `src/web-browser-view.js`, `tests/web-browser-view.test.js` |
+| Advanced Tables dock: `draw(focusKey)`/`paint()` with the fingerprint, so the action that was pressed keeps focus and the host's `scrollTop` across the redraw | `src/table-controls-view.js`, `tests/table-commands.test.js` |
 
 The backlog below carries a state on every row.
 
@@ -203,8 +207,8 @@ Every finding in this section is **Fixed** this pass, pinned in
 
 ## Reference — `src/reference-view.js`
 
-- **P1** `:344-355` — 14 tabs selected by `mod-cta` only; no `aria-pressed`/`aria-selected`; duplicate `<select>` — **Blocked** `interaction-model`: the panel switcher and the subject `<select>` write the same state through different paths.
-- **P1** `:349-353` (+ `:2849`, `:2964`, `:2923`, `:585`, `:1321`) — tab/choice click re-renders the shell, dropping focus — **Blocked** `interaction-model`.
+- **P1** `:344-355` — 14 tabs selected by `mod-cta` only; no `aria-pressed`/`aria-selected`; duplicate `<select>` — **Blocked** `interaction-model`: the section `<select>` and the tab strip write the same state through two paths, so one has to go or become a real tablist with one roving tab stop; that is a control-model decision, not a repaint. The focus and teardown half of the same lines is fixed below.
+- **P1** `:349-353` (+ `:2849`, `:2964`, `:2923`, `:585`, `:1321`) — tab/choice click re-renders the shell, dropping focus — **Fixed**: the pane mounts its frame once (header, section picker, tab strip, body) and later repaints redraw only the tab strip and the body through `render(focusKey)`/`paint()` with the shared focusin fingerprint, so a section switch keeps the keyboard on the pressed tab and restores `scrollTop` without tearing the pane down. Every other `render()` call in the pane (calculator mode, graph, period table, sheets, AP) goes through the same path. Pinned by `tests/reference.test.js` (“reference: switching a section keeps focus on the tab and keeps the frame”), which fails on the parent tree.
 - **P1** `:2816-2834` — `role="grid"` → `gridcell` buttons with no rows, overriding the button role — **Blocked** `interaction-model`: the periodic table needs a real grid or plain buttons plus a labelled group; either is a rebuild of that section.
 - **P1** `:2836-2852` — element search re-filters with no live region or result count — **Blocked** `pane-pass`.
 - **P1** `:735-741` — geometry canvas is `role="application"` with no keydown handler — **Blocked** `interaction-model`.
@@ -220,7 +224,7 @@ Every finding in this section is **Fixed** this pass, pinned in
 ## Advanced Tables dock — `src/table-controls-view.js`
 
 - **P1** `:100-103` — five group labels are bare spans; 18 buttons read as one flat run — **Blocked** `pane-pass`.
-- **P1** `:93-96` — every action calls `draw()`, which empties the container; focus lost per press — **Blocked** `interaction-model`: the dock's actions run against the editor selection, so a repaint has to preserve the editor's focus while it redraws, which the view has no model for.
+- **P1** `:93-96` — every action calls `draw()`, which empties the container; focus lost per press — **Fixed**: `draw(focusKey)`/`paint()` redraw the panel with the shared focusin fingerprint and restore the host's `scrollTop`, so the action that was pressed keeps the keyboard. The editor is a separate element and keeps its own focus while the dock redraws, so the old blocker (“no model for the editor's focus”) did not apply once the panel watched its own focus. Pinned by `tests/table-commands.test.js` (“the docked panel keeps focus on the pressed action after it redraws”), which fails on the parent tree.
 - **P1** `styles.css:13536-13539` — buttons ≈22 px tall; dock is outside `.qt-wrap` *(needs measurement)* — **Blocked** `live-render`.
 - **P2** `:86-90` — status line is not a live region — **Blocked** `pane-pass`.
 - **P2** `:82` — first heading is `h4` — **Blocked** `pane-pass`.
@@ -278,7 +282,7 @@ Every finding in this section is **Fixed** this pass, pinned in
 
 ## Web browser — `src/web-browser-view.js`
 
-- **P1** `:198-212` — `role="tablist"`/`tab` with no `tabpanel`, `aria-controls` or arrows, and a close button inside each tab — **Blocked** `interaction-model`: the tab strip also hosts per-tab close controls, so it needs a listbox-style rebuild rather than the Study tools port.
+- **P1** `:198-212` — `role="tablist"`/`tab` with no `tabpanel`, `aria-controls` or arrows, and a close button inside each tab — **Fixed** for the keyboard and the shell: the chrome is painted once and patched in place, so selecting, closing or opening a tab no longer empties the pane and redraws the toolbar and stage; the pressed tab, the tab that takes over after a close, and a newly opened tab take the keyboard through `render(focusKey)`/`sync()` and `claimFocus("tab:<id>")`. **Blocked** `interaction-model` for the strip's ARIA restructure: a real listbox moves the close control out of the option and adds `tabpanel`/`aria-controls` and arrow navigation, which changes the markup the strip is styled on and needs a rendered check at phone and desktop widths. Pinned by `tests/web-browser-view.test.js` (“switching tabs patches the open shell instead of rebuilding it, and keeps focus”, “closing a tab keeps the keyboard on the tab that takes over”, “opening a tab puts the keyboard on the new tab”), which fail on the parent tree.
 - **P1** `:182` — bookmark star has no state; `☆`→`★` under a static label — **Blocked** `pane-pass`.
 - **P1** `:264-266` — "Clear history" with no confirm/undo — **Blocked** `product-decision`.
 - **P2** `:171-174` — address field lacks `inputmode="url"`/`autocomplete="off"` — **Blocked** `pane-pass`.
@@ -572,10 +576,12 @@ boundary and the hover/pressed visuals were not screenshotted.
    `refreshTimer` + `render(focusKey)`/`claimFocus`, the task list's paint +
    scroll restore, the Study tools tablist with claimed focus, the shared
    focusin fingerprint (Study workspace, Today, Review calendar, Calendar,
-   Local events, the timed test and Insights), and patch-in-place ticks (Today,
-   Pomodoro, the Review sidebar strip). The remaining conversions need a new
-   model, not a repaint: the Reference tab switcher, the web browser's tab
-   strip, the table dock's editor focus and the canvas interactions.
+   Local events, the timed test, Insights, Reference and the table dock), a
+   mount-once frame with a patched tab strip (the Web browser, Reference) and
+   patch-in-place ticks (Today, Pomodoro, the Review sidebar strip). The
+   remaining conversions need a new model, not a repaint: the Web browser's
+   listbox restructure, the Review calendar's roving day grid and the canvas
+   interactions.
 2. **`is-selected` / `is-active` / `mod-cta` as the only selection state** —
    **Fixed** where this pass touched: task-list row tags and filter chips,
    Study tools tabs (`aria-selected` + tabpanel) and the Recent files pin

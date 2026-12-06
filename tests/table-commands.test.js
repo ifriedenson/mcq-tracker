@@ -342,6 +342,38 @@ test("the docked panel draws every group and its buttons act on the table", asyn
   assert.equal(parsed.columns, 1, "the panel's button deleted a column");
 });
 
+test("the docked panel keeps focus on the pressed action after it redraws", async () => {
+  const { plugin, editor: ed } = await tablePlugin(NOTE, { line: 4, ch: 2 });
+  const dom = makeDom();
+  const view = new TableControlsView({ app: plugin.app, containerEl: { children: [null, dom.root] } }, plugin);
+  view.containerEl = { children: [null, dom.root] };
+  view.draw();
+
+  const findIn = (node, predicate) => {
+    const hits = [];
+    for (const child of node.children || []) {
+      if (predicate(child)) hits.push(child);
+      hits.push(...findIn(child, predicate));
+    }
+    return hits;
+  };
+  const action = () =>
+    findIn(view.containerEl.children[1], (el) => el.classes && el.classes.has("qt-table-controls-button") && el.textContent === "Delete column").at(-1);
+  const before = action();
+  assert.ok(before, "the dock draws its actions");
+  const focusin = dom.root.handlers.find((entry) => entry.ev === "focusin");
+  assert.ok(focusin, "the dock watches for focus changes");
+  focusin.fn({ target: before });
+
+  await dom.click("Delete column");
+  await new Promise((resolve) => setImmediate(resolve));
+  await new Promise((resolve) => setImmediate(resolve));
+  const after = action();
+  assert.notEqual(after.__own, before.__own, "the action redrew the panel");
+  assert.equal(after.focused, true, "the pressed action keeps the keyboard");
+  assert.equal(editor.parseTables(ed.getValue())[0].columns, 1);
+});
+
 /* ---- source editor: Tab / Shift+Tab / Enter / Shift+Enter ---- */
 
 function keyEvent(key, shiftKey, kind) {

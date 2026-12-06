@@ -226,7 +226,15 @@ function makeDom() {
           }
           return own.ctx;
         };
-        if (k === "empty") return () => { own.children.length = 0; };
+        // `empty()` removes the children from the tree, so their parent chain no
+        // longer reaches a live root (the real DOM detaches them the same way).
+        if (k === "empty") return () => {
+          for (const child of own.children) {
+            const record = child && child.__own ? child.__own : child;
+            if (record) record.parent = null;
+          }
+          own.children.length = 0;
+        };
         if (k === "addEventListener") return (ev, fn) => own.handlers.push({ ev, fn });
         if (Object.prototype.hasOwnProperty.call(own, k)) return own[k];
         if (k === "setText") return (text) => { own.meta.text = String(text); };

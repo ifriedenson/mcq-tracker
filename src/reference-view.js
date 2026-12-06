@@ -50,6 +50,7 @@ const graph3dPanel = require("./graph-3d-panel");
 const vectorField = require("./vector-field");
 const vectorPanel = require("./vector-panel");
 const { openExternal } = require("./settings-ui");
+const { focusFingerprint, focusMatches } = require("./view-helpers");
 const { AP_PROFILES, DEFAULT_CUTOFFS, calculateApScore, profileById, requiredForTarget } = require("./ap-score");
 const {
   AP_RESOURCE_COURSES,
@@ -273,6 +274,44 @@ class ReferenceView extends ItemView {
     this.punnettA = "Aa";
     this.punnettB = "Aa";
     this.codonListEl = null;
+    /* The frame and tab strip survive a section switch; only the body redraws. */
+    this.frameEl = null;
+    this.frameFor = null;
+    this.tabsEl = null;
+    this.pickerEl = null;
+    this.bodyEl = null;
+    /* The control a repaint should hand the keyboard back to. */
+    this.focusKey = "";
+    this.focusPrint = "";
+    this.focusWired = false;
+  }
+
+  claimFocus(key, el) {
+    if (!this.focusKey || this.focusKey !== key) return;
+    this.focusKey = "";
+    if (el && typeof el.focus === "function") el.focus();
+  }
+
+  wireFocusTracking() {
+    if (this.focusWired || !this.contentEl || typeof this.contentEl.addEventListener !== "function") return;
+    this.focusWired = true;
+    this.contentEl.addEventListener("focusin", (event) => {
+      const print = focusFingerprint(event && event.target);
+      if (print) this.focusPrint = print;
+    });
+  }
+
+  restoreFocus(print) {
+    if (!print) return;
+    const hit = focusMatches(this.contentEl, print, [])[0];
+    if (hit && typeof hit.focus === "function") hit.focus();
+  }
+
+  /** Whether the frame this view mounted is still the pane's only child. */
+  frameIsMounted() {
+    if (!this.frameEl || this.frameFor !== this.contentEl) return false;
+    const kids = this.contentEl && this.contentEl.children;
+    return !kids || kids[0] === this.frameEl;
   }
 
   getViewType() {
@@ -292,11 +331,43 @@ class ReferenceView extends ItemView {
     this.render();
   }
 
-  render() {
+  render(focusKey) {
+    this.focusKey = focusKey || "";
+    this.wireFocusTracking();
     const el = this.contentEl;
-    const top = el.scrollTop;
+    const top = Number(el.scrollTop) || 0;
+    const print = this.focusPrint;
+    this.focusPrint = "";
+    this.paint();
+    if (top) el.scrollTop = top;
+    if (!this.focusKey) this.restoreFocus(print);
+    this.focusKey = "";
+  }
+
+  /**
+   * Mounts the frame (header, section picker, tab strip, body) once, then
+   * redraws only the tab strip and the body. Switching a section no longer
+   * tears the pane down, so the pressed tab keeps the keyboard.
+   */
+  paint() {
+    if (!this.frameIsMounted()) {
+      this.mount();
+      return;
+    }
+    this.paintTabs();
+    this.paintBody();
+  }
+
+  mount() {
+    const el = this.contentEl;
     el.empty();
+    this.frameEl = null;
+    this.tabsEl = null;
+    this.pickerEl = null;
+    this.bodyEl = null;
+    this.frameFor = this.contentEl;
     const root = el.createDiv({ cls: "qt-wrap qt-ref qt-screen" });
+    this.frameEl = root;
     if (!this.plugin.referenceEnabled()) {
       const card = root.createDiv({ cls: "qt-settings-card" });
       card.createEl("h3", { text: "Reference is off" });
@@ -305,6 +376,8 @@ class ReferenceView extends ItemView {
         text: "Turn the Reference module on under Settings, Global, Modules to use the formula sheet and unit converter.",
       });
       card.createEl("button", { text: "Open settings", cls: "mod-cta qt-primary" }).addEventListener("click", () => this.plugin.openSettings());
+      // The off card has no frame to reuse: turning the module on must remount.
+      this.frameEl = null;
       return;
     }
 
@@ -335,24 +408,42 @@ class ReferenceView extends ItemView {
       cls: "qt-ref-picker qt-select",
       attr: { "aria-label": "Reference section" },
     });
+    this.pickerEl = picker;
+    this.tabSections = sections;
     for (const [id, label] of sections) picker.createEl("option", { value: id, text: label });
     picker.value = this.tab;
     picker.addEventListener("change", () => {
       this.tab = picker.value;
       this.render();
     });
-    const tabs = root.createDiv({ cls: "qt-row qt-small-row qt-ref-tabs" });
-    for (const [id, label] of sections) {
-      const button = tabs.createEl("button", { text: label, cls: "qt-ref-tab" });
+    this.tabsEl = root.createDiv({ cls: "qt-row qt-small-row qt-ref-tabs" });
+    this.bodyEl = root.createDiv({ cls: "qt-ref-body" });
+    this.paintTabs();
+    this.paintBody();
+  }
+
+  /** Redraws only the tab strip and its selection. */
+  paintTabs() {
+    if (!this.tabsEl) return;
+    if (this.pickerEl) this.pickerEl.value = this.tab;
+    this.tabsEl.empty();
+    for (const [id, label] of this.tabSections || []) {
+      const button = this.tabsEl.createEl("button", { text: label, cls: "qt-ref-tab" });
       if (this.tab === id) button.addClass("mod-cta");
       button.addEventListener("click", () => {
-        this.tabScrollLeft = tabs.scrollLeft;
+        this.tabScrollLeft = this.tabsEl.scrollLeft;
         this.tab = id;
         this.render();
       });
     }
-    tabs.scrollLeft = this.tabScrollLeft;
+    this.tabsEl.scrollLeft = this.tabScrollLeft;
+  }
 
+  /** Redraws the selected section into the persistent body. */
+  paintBody() {
+    const root = this.bodyEl;
+    if (!root) return;
+    root.empty();
     if (this.tab === "structures") this.renderStructures(root);
     else if (this.tab === "units") this.renderUnits(root);
     else if (this.tab === "calculator") this.renderCalculator(root);
@@ -367,7 +458,6 @@ class ReferenceView extends ItemView {
     else if (this.tab === "ap") this.renderApScore(root);
     else if (this.tab === "resources") this.renderApResources(root);
     else this.renderFormulas(root);
-    el.scrollTop = top;
   }
 
   renderCalculator(root) {

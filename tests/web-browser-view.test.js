@@ -218,3 +218,69 @@ test("navigation, zoom and tab chrome uses Lucide icons, not glyph text", async 
   assert.equal(close.meta.text, "", "the close button carries no × glyph");
   assert.ok(close.children.some((kid) => kid.meta.icon === "x"), "the close button draws the x icon");
 });
+
+/* ------------------------------------------------ repaint focus */
+
+function currentRoot(dom) {
+  const children = dom.root.__own.children;
+  return children[children.length - 1];
+}
+
+function focusIn(dom, target) {
+  const focusin = dom.root.handlers.find((entry) => entry.ev === "focusin");
+  assert.ok(focusin, "the view watches for focus changes");
+  focusin.fn({ target });
+}
+
+async function twoTabs() {
+  const mounted = await mount();
+  const { dom } = mounted;
+  typeAddress(dom, "example.com");
+  click(byLabel(dom, "New tab"));
+  typeAddress(dom, "second.example");
+  return mounted;
+}
+
+test("switching tabs patches the open shell instead of rebuilding it, and keeps focus", async () => {
+  const { dom, view } = await twoTabs();
+  const rootBefore = currentRoot(dom);
+  const toolbarBefore = byClass(dom, "qt-web-browser-toolbar")[0];
+  const stageBefore = byClass(dom, "qt-web-browser-stage")[0];
+  assert.ok(toolbarBefore && stageBefore);
+
+  const first = byClass(dom, "qt-web-browser-tab-label").find((el) => el.meta.text === "example.com");
+  assert.ok(first, "the first tab is drawn");
+  focusIn(dom, first);
+  click(first);
+  assert.equal(view.state.activeId, view.state.tabs[0].id);
+  assert.equal(currentRoot(dom), rootBefore, "the pane was not emptied and redrawn");
+  assert.equal(byClass(dom, "qt-web-browser-toolbar")[0], toolbarBefore, "the toolbar survives the switch");
+  assert.equal(byClass(dom, "qt-web-browser-stage")[0], stageBefore, "the stage survives the switch");
+  const selected = byClass(dom, "qt-web-browser-tab-label").find((el) => el.meta.text === "example.com");
+  assert.notEqual(selected, first, "the strip redrew its buttons");
+  assert.equal(selected.focused, true, "the selected tab keeps the keyboard");
+  assert.equal(byLabel(dom, "Address or search").value, "https://example.com/");
+  assert.equal(attrsOf(frame(dom)).src, "https://example.com/");
+});
+
+test("closing a tab keeps the keyboard on the tab that takes over", async () => {
+  const { dom, view } = await twoTabs();
+  click(byLabel(dom, "Close second.example"));
+  assert.equal(view.state.tabs.length, 1);
+  const survivor = byClass(dom, "qt-web-browser-tab-label")[0];
+  assert.equal(survivor.meta.text, "example.com");
+  assert.equal(survivor.focused, true, "the remaining tab takes the keyboard");
+});
+
+test("opening a tab puts the keyboard on the new tab", async () => {
+  const { dom } = await mount();
+  typeAddress(dom, "example.com");
+  click(byLabel(dom, "New tab"));
+  const tabs = byClass(dom, "qt-web-browser-tab-label");
+  assert.equal(tabs.length, 2);
+  const active = tabs.find((el) => attrsOf(el)["aria-selected"] === "true");
+  assert.ok(active, "the new tab is selected");
+  assert.equal(active.meta.text, "New tab");
+  assert.equal(active.focused, true, "the new tab takes the keyboard");
+  assert.equal(byClass(dom, "qt-web-browser-blank").length, 1, "the new tab shows the blank stage");
+});

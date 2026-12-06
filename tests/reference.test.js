@@ -183,3 +183,47 @@ test("chemistry: AP equations and constants match the 2025 reference sheet", () 
   }
   assert.ok(Math.abs(ref.convertUnit(1, "pressure", "atm", "mmhg") - 760) < 1e-9);
 });
+
+/* ------------------------------------------------ repaint focus */
+
+function findIn(node, predicate) {
+  const hits = [];
+  for (const child of node.children || []) {
+    if (predicate(child)) hits.push(child);
+    hits.push(...findIn(child, predicate));
+  }
+  return hits;
+}
+
+test("reference: switching a section keeps focus on the tab and keeps the frame", async () => {
+  const { app, plugin } = await setup();
+  plugin.settings.reference.enabled = true;
+  const dom = makeDom();
+  const view = new T.ReferenceView({ app }, plugin);
+  view.app = app;
+  view.contentEl = dom.root;
+  view.render();
+
+  const byClass = (cls) => findIn(view.contentEl, (el) => el.classes && el.classes.has(cls)).at(-1);
+  const panel = byClass("qt-ref-body");
+  const strip = byClass("qt-ref-tabs");
+  const head = byClass("qt-screen-head");
+  assert.ok(panel && strip && head, "the frame and its body are drawn");
+
+  const tab = () => findIn(view.contentEl, (el) => el.classes && el.classes.has("qt-ref-tab") && el.textContent === "Unit converter").at(-1);
+  const before = tab();
+  assert.ok(before, "the section tabs are drawn");
+  const focusin = dom.root.handlers.find((entry) => entry.ev === "focusin");
+  assert.ok(focusin, "the view watches for focus changes");
+  focusin.fn({ target: before });
+  for (const handler of before.handlers.filter((entry) => entry.ev === "click")) handler.fn({});
+
+  const after = tab();
+  assert.equal(view.tab, "units");
+  assert.notEqual(after.__own, before.__own, "the tab strip redrew its buttons");
+  assert.equal(after.focused, true, "the pressed tab keeps the keyboard");
+  assert.equal(byClass("qt-ref-body").__own, panel.__own, "the body is patched, not re-created");
+  assert.equal(byClass("qt-ref-tabs").__own, strip.__own, "the tab strip is patched, not re-created");
+  assert.equal(byClass("qt-screen-head").__own, head.__own, "the header is not re-created");
+  assert.ok(findIn(panel, (el) => el.textContent === "Length").length, "the body shows the chosen section");
+});
