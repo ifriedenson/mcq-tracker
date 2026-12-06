@@ -1193,3 +1193,21 @@ test("view: the month grid is a real grid with a header row and one tab stop", a
   assert.equal(attr(stops[0], "data-date"), view.selectedKey, "the tab stop is the selected day");
   assert.equal(cells.filter((cell) => attr(cell, "tabindex") === "-1").length, cells.length - 1, "the other days are reachable by arrow only");
 });
+
+test("view: class dots are decoration and the cell itself names the count", async () => {
+  const { app, plugin } = await pluginWith(TODAY_EVENT());
+  await plugin.addCalendarFileSource("schedule.ics");
+  plugin.settings.calendar.enabled = true;
+  const dom = makeDom();
+  const view = new T.CalendarView({ app }, plugin);
+  view.app = app;
+  view.contentEl = dom.root;
+  view.render();
+
+  const dots = dom.all.filter((rec) => rec.classes && rec.classes.has("uni-event-dots-container"));
+  assert.ok(dots.length, "the day with a class draws its dots");
+  assert.ok(dots.every((rec) => (rec.meta.attrs || {})["aria-hidden"] === "true"), "the colour dots are hidden from a screen reader");
+  const cell = dom.all.find((rec) => (rec.meta.attrs || {})["data-date"] === view.selectedKey);
+  assert.ok(cell, "the selected day has a cell");
+  assert.match(cell.meta.attrs["aria-label"], /1 class/, "the cell names its class count");
+});

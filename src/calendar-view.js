@@ -754,7 +754,9 @@ class CalendarView extends ItemView {
       day.setAttr("aria-label", `${dayHeading(cell.key)}${termText}${dayEvents.length ? `, ${classesCount(dayEvents.length)}` : ""}`);
       const layerCounts = calendarMerge.countsForDay(merged, cell.key);
       if (dayEvents.length || layerCounts.planned || layerCounts.events || layerCounts.review || layerCounts.tasks) {
-        const dots = day.createDiv({ cls: "uni-event-dots-container" });
+        // The dots are colour only; the cell's own label names the counts, so
+        // they are decoration for a screen reader.
+        const dots = day.createDiv({ cls: "uni-event-dots-container", attr: { "aria-hidden": "true" } });
         for (const event of dayEvents.slice(0, 3)) {
           const dot = dots.createDiv({ cls: "uni-event-dot" });
           dot.style.backgroundColor = classColor(settings, detailsOf(event), event.summary);
