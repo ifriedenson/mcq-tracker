@@ -154,9 +154,13 @@ class AssignmentsView extends ItemView {
   }
 
   renderFilters(root) {
-    const row = root.createDiv({ cls: "qt-row qt-small-row qt-assignment-filters qt-segmented" });
+    const row = root.createDiv({
+      cls: "qt-row qt-small-row qt-assignment-filters qt-segmented",
+      attr: { role: "group", "aria-label": "Filter assignments" },
+    });
     for (const [id, label] of [["open", "Open"], ["all", "All"], ["graded", "Graded"]]) {
       const button = row.createEl("button", { text: label, cls: this.filter === id ? "is-active" : "" });
+      button.setAttr("aria-pressed", this.filter === id ? "true" : "false");
       button.addEventListener("click", () => {
         this.filter = id;
         this.render();

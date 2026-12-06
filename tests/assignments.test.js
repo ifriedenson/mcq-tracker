@@ -242,3 +242,29 @@ test("assignments: task estimates parse, round-trip and feed the workload", () =
   ]);
   assert.equal(A.assignmentStats(rows, settings, { today: "2026-10-29" }).workload.todayMinutes, 45);
 });
+
+test("assignments: the filter chips are pressed toggles in a named group", () => {
+  const app = makeApp([]);
+  const plugin = new QT(app);
+  const view = new T.AssignmentsView({ app }, plugin);
+  const dom = makeDom();
+  view.contentEl = dom.root;
+  view.renderFilters(dom.root);
+
+  const group = dom.all.find((rec) => rec.meta.attrs && rec.meta.attrs.role === "group");
+  assert.ok(group, "the chips are one group");
+  assert.equal(group.meta.attrs["aria-label"], "Filter assignments");
+  const chips = (from) => from.all.filter((rec) => ["Open", "All", "Graded"].includes(rec.meta.text));
+  const pressed = (from, label) => chips(from).find((rec) => rec.meta.text === label).meta.attrs["aria-pressed"];
+  assert.equal(pressed(dom, "Open"), "true", "the current filter is the pressed one");
+  assert.equal(pressed(dom, "All"), "false");
+  assert.equal(pressed(dom, "Graded"), "false");
+
+  view.render = () => {};
+  for (const handler of chips(dom).find((rec) => rec.meta.text === "All").handlers.filter((entry) => entry.ev === "click")) handler.fn({});
+  assert.equal(view.filter, "all");
+  const next = makeDom();
+  view.renderFilters(next.root);
+  assert.equal(pressed(next, "All"), "true", "the pressed chip follows the filter");
+  assert.equal(pressed(next, "Open"), "false");
+});
