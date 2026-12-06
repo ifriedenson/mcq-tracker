@@ -374,8 +374,16 @@ class ChatPanel {
         rows: "2",
         placeholder: "Type a question · @ mentions · / commands",
         title: "Enter to send · Shift+Enter for a new line",
+        name: "study-agent-message",
+        autocomplete: "off",
         "aria-label": "Message the Study agent",
+        "aria-describedby": "qt-agent-input-hint",
       },
+    });
+    composer.createDiv({
+      cls: "qt-sr-only",
+      attr: { id: "qt-agent-input-hint" },
+      text: "Enter to send · Shift+Enter for a new line",
     });
     this.input.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
@@ -1420,16 +1428,26 @@ class ChatPanel {
     const searchRow = this.libraryWrap.createDiv({ cls: "qt-row qt-small-row qt-chat-library-search" });
     this.librarySearch = searchRow.createEl("input", {
       type: "text",
-      attr: { "aria-label": "Search conversations", placeholder: "Search conversations" },
+      attr: {
+        "aria-label": "Search conversations",
+        placeholder: "Search conversations",
+        name: "chat-search",
+        autocomplete: "off",
+      },
     });
     this.librarySearch.addEventListener("input", () => {
       this.libraryQuery = str(this.librarySearch.value);
       this.refreshLibrary();
     });
-    this.archivedToggle = searchRow.createEl("button", { cls: "qt-chip", text: "Show archived" });
+    this.archivedToggle = searchRow.createEl("button", {
+      cls: "qt-chip",
+      text: "Show archived",
+      attr: { "aria-pressed": "false" },
+    });
     this.archivedToggle.addEventListener("click", () => {
       this.showArchived = !this.showArchived;
       this.archivedToggle.toggleClass("is-selected", this.showArchived);
+      this.archivedToggle.setAttr("aria-pressed", this.showArchived ? "true" : "false");
       this.archivedToggle.setText(this.showArchived ? "Hide archived" : "Show archived");
       this.refreshLibrary();
     });
@@ -1460,7 +1478,12 @@ class ChatPanel {
     const row = this.libraryWrap.createDiv({ cls: "qt-row qt-small-row" });
     this.libraryTitle = row.createEl("input", {
       type: "text",
-      attr: { "aria-label": "Conversation title", placeholder: "Conversation title" },
+      attr: {
+        "aria-label": "Conversation title",
+        placeholder: "Conversation title",
+        name: "chat-title",
+        autocomplete: "off",
+      },
     });
     const rename = row.createEl("button", { text: "Rename" });
     rename.addEventListener("click", () => this.renameActive());

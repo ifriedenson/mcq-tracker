@@ -94,6 +94,7 @@ queue at the end of this document.
 | Flashcards: the deck/course/quality chips report `aria-pressed`, the triage Fix button leads with its visible word, the typed answer has one visible label, the dictate button is named by its current text, the Cram buttons describe their hints, and row titles carry their full text | `src/cards-view.js`, `tests/cards-a11y.test.js` |
 | Review sidebar: List/Calendar is a tablist with a labelled panel, Sort/Show/Extra time labels name their controls, the stat explanations are read out, and Remove from review carries an Undo that restores the note | `src/review-sidebar.js`, `src/plugin.js`, `tests/review-sidebar-a11y.test.js` |
 | Review calendar: every strip marks the selected day with `aria-pressed`, and the selected day is announced through one status node that is moved into each repaint instead of being rebuilt | `src/review-calendar-view.js`, `tests/review-calendar-a11y.test.js` |
+| Study agent: the vault search announces its state in a labelled busy region without overwriting typed text, conversations are a tablist, the archived chip reports its press, the composer's send hint is described, and the library fields refuse autofill | `src/agent-view.js`, `src/chat-panel.js`, `tests/study-agent-a11y.test.js` |
 | Today: the tick patches the date and counts, a day rollover redraws only the panel grid, and a class/exam appearing redraws only the “Next up” panel — the frame's nodes survive | `src/today-view.js`, `tests/today.test.js` |
 | Calendar: repaints through `render(focusKey)` with the shared focus fingerprint, so mode buttons, layer chips, navigation, break, sync and settings keep focus and `scrollTop` | `src/calendar-view.js`, `tests/calendar.test.js` |
 | Local events: repaints through `render(focusKey)` with the shared focus fingerprint, so the category filter, month day cells, month navigation, Today and the phone Prev/Next day steps keep focus and `scrollTop` | `src/local-events-view.js`, `tests/local-events.test.js` |
@@ -353,15 +354,23 @@ weekday/month arrays (`locale-seam`: identical output under `en-US`).
 
 ## Study agent — `src/agent-view.js`, `src/chat-panel.js`
 
+The section has no described-but-open rows. **Fixed** across this audit: the
+stream paint path and the scroll rule, the labelled `role="log"` transcript,
+the vault-search status and busy region, the archived chip's press, the
+conversation tablist, the composer's described send hint, the vault-search
+placeholder and non-clobbering query, and the `autocomplete`/`name` on the
+library and composer fields. **Blocked**: only the 26×26 toolbar icons, which
+need a rendered 1280 px measurement before they grow to 32 px.
+
 - **P1** `chat-panel.js:2929-2937`, `:3060` — every streamed delta rebuilds all messages and forces scroll to bottom — **Fixed**: a draw compares the finished state (turns, pending, error, busy, bookmarks, proposal card, mode) apart from the stream text, so a delta repaints only the live bubble (`paintStream()`) and leaves every finished turn in place; a full draw records whether the reader was at the bottom and only follows the reply when they were, otherwise it restores `scrollTop`. Pinned by `tests/chat-panel-copilot.test.js` (“study agent: a stream delta rewrites only the live reply” and “study agent: a delta does not drag the transcript back to the bottom”).
 - **P1** `chat-panel.js:267` — transcript is a bare div: no `role="log"`, no label, no live region — **Fixed**: the transcript is `role="log"` with the label “Study agent conversation”, `aria-live="polite"` and `aria-relevant="additions text"`, so a new turn or reply is announced once instead of the whole thread being re-read. Pinned by “study agent: the transcript is a labelled live log”.
-- **P1** `agent-view.js:1282-1305`, `:1308-1320` — vault search status/results not live — **Blocked** `pane-pass`.
-- **P2** `chat-panel.js:1424-1429` — "Show archived" state is class-only — **Blocked** `pane-pass`.
-- **P2** `agent-view.js:627-648` — conversation tabs marked `is-active` only — **Blocked** `pane-pass`.
-- **P2** `styles.css:14398-14412` — toolbar icons 26×26 (passes 24, under the project's 32) — **Blocked** `live-render`.
-- **P2** `chat-panel.js:368-376` — Enter/Shift+Enter hint only in `title` — **Blocked** `pane-pass`.
-- **P2** `agent-view.js:137`, `:1312` — `"..."`; `prepareQuestion` overwrites typed search text — **Blocked** `pane-pass`.
-- **P2** `chat-panel.js:1416-1420`, `:1456` — text inputs lack `autocomplete="off"` — **Blocked** `pane-pass`.
+- **P1** `agent-view.js:1282-1305`, `:1308-1320` — vault search status/results not live — **Fixed**: the results are a labelled `role="region"` that reports `aria-busy` while a search runs, and one `role="status"`/`aria-live="polite"` line says “Searching…”, “N cited results.”, “No matching notes.” or the error, so the outcome is announced without the links being re-read. Pinned by “study agent: the vault search reports its state and keeps the reader's text”.
+- **P2** `chat-panel.js:1424-1429` — "Show archived" state is class-only — **Fixed**: the chip carries `aria-pressed` alongside its `is-selected` class and keeps it in step as the label flips to “Hide archived”. Pinned by “study agent: the archived filter reports its state and the library fields refuse autofill”.
+- **P2** `agent-view.js:627-648` — conversation tabs marked `is-active` only — **Fixed**: the strip is a `role="tablist"` named “Conversation tabs” and each conversation button is a `role="tab"` carrying `aria-selected`, so the open conversation is announced and not only shaded. Pinned by “study agent: conversation tabs are a tablist that marks the open conversation”.
+- **P2** `styles.css:14398-14412` — toolbar icons 26×26 (passes 24, under the project's 32) — **Blocked** `live-render`: growing them to 32 px moves the surrounding rows, so the new height has to be measured at 1280 px in a rendered theme before it is claimed.
+- **P2** `chat-panel.js:368-376` — Enter/Shift+Enter hint only in `title` — **Fixed**: the composer carries `aria-describedby` pointing at a `.qt-sr-only` line with the same “Enter to send · Shift+Enter for a new line” wording; the tooltip stays. Pinned by “study agent: the composer's send hint is described, not only a tooltip”.
+- **P2** `agent-view.js:137`, `:1312` — `"..."`; `prepareQuestion` overwrites typed search text — **Fixed**: the placeholder uses a real ellipsis (“Search your vault…”), and sending a question fills the search field only when the reader has left it empty, so their typed query survives. Pinned by “study agent: the vault search reports its state and keeps the reader's text”.
+- **P2** `chat-panel.js:1416-1420`, `:1456` — text inputs lack `autocomplete="off"` — **Fixed**: the conversation search and title fields carry `autocomplete="off"` and a `name` (as does the composer). Pinned by “study agent: the archived filter reports its state and the library fields refuse autofill”.
 
 ## Web browser — `src/web-browser-view.js`
 

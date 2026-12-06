@@ -134,7 +134,16 @@ class AgentView extends ItemView {
     summary.createSpan({ cls: "qt-agent-search-hint", text: "Local only" });
     const body = details.createDiv({ cls: "qt-agent-search-body" });
     const searchRow = body.createDiv({ cls: "qt-agent-search-row" });
-    this.searchInput = searchRow.createEl("input", { type: "text", attr: { placeholder: "Search your vault...", "aria-label": "Search your vault" } });
+    this.searchInput = searchRow.createEl("input", {
+      type: "text",
+      attr: {
+        placeholder: "Search your vault…",
+        "aria-label": "Search your vault",
+        name: "vault-search",
+        autocomplete: "off",
+        spellcheck: "false",
+      },
+    });
     this.searchInput.addEventListener("keydown", (event) => {
       if (event.key === "Enter") this.search();
     });
@@ -145,7 +154,11 @@ class AgentView extends ItemView {
     this.vaultToggle.addEventListener("change", () => {
       this.includeVaultIndex = this.vaultToggle.checked;
     });
-    this.resultsEl = body.createDiv({ cls: "qt-agent-results" });
+    this.resultsEl = body.createDiv({
+      cls: "qt-agent-results",
+      attr: { role: "region", "aria-label": "Vault search results", "aria-busy": "false" },
+    });
+    this.searchStatusEl = body.createDiv({ cls: "qt-sr-only", attr: { role: "status", "aria-live": "polite" } });
   }
 
   /** The active conversation is stored in settings; open tabs share the same chatSessions store. */
@@ -627,6 +640,8 @@ class AgentView extends ItemView {
   renderTabBar() {
     if (!this.tabBar) return;
     this.tabBar.empty();
+    this.tabBar.setAttr("role", "tablist");
+    this.tabBar.setAttr("aria-label", "Conversation tabs");
     for (const tab of this.chatTabs) {
       const wrap = this.tabBar.createDiv({
         cls: `qt-chat-tab${tab.id === this.activeTabId ? " is-active" : ""}`,
@@ -635,7 +650,11 @@ class AgentView extends ItemView {
       const open = wrap.createEl("button", {
         cls: "qt-chat-tab-open",
         text: `${label}${tab.panel && tab.panel.busy ? " · streaming" : ""}${tab.queue.length ? ` · ${tab.queue.length} queued` : ""}`,
-        attr: { "aria-label": `Switch to ${label}` },
+        attr: {
+          "aria-label": `Switch to ${label}`,
+          role: "tab",
+          "aria-selected": tab.id === this.activeTabId ? "true" : "false",
+        },
       });
       open.addEventListener("click", () => this.switchTab(tab.id));
       const close = wrap.createEl("button", {
@@ -1272,7 +1291,9 @@ class AgentView extends ItemView {
   async prepareQuestion(text) {
     const query = str(text).trim();
     if (!query) return;
-    this.searchInput.value = query;
+    // A question being sent is not a search the reader asked for, so it never
+    // replaces what they typed in the vault-search field.
+    if (!str(this.searchInput.value).trim()) this.searchInput.value = query;
     try {
       this.results = await searchVault(this.app, query, 6);
     } catch (e) {
@@ -1281,17 +1302,28 @@ class AgentView extends ItemView {
     this.paintResults();
   }
 
+  /** Writes the outcome into the persistent status line, once per change. */
+  announceResults(text) {
+    if (!this.searchStatusEl || this.statusText === text) return;
+    this.statusText = text;
+    this.searchStatusEl.setText(text);
+    this.resultsEl.setAttr("aria-busy", "false");
+  }
+
   paintResults(message) {
     if (!this.resultsEl) return;
     this.resultsEl.empty();
     if (message) {
       this.resultsEl.setText(message);
+      this.announceResults(message);
       return;
     }
     if (!this.results.length) {
       this.resultsEl.setText("No matching notes.");
+      this.announceResults("No matching notes.");
       return;
     }
+    this.announceResults(`${this.results.length} cited result${this.results.length === 1 ? "" : "s"}.`);
     this.resultsEl.createDiv({
       cls: "qt-hint",
       text: `${this.results.length} cited result${this.results.length === 1 ? "" : "s"}. These are also shared with the next chat question.`,
@@ -1311,7 +1343,9 @@ class AgentView extends ItemView {
     const query = str(this.searchInput.value).trim();
     if (!query) return;
     if (this.searchDetails) this.searchDetails.open = true;
-    this.resultsEl.setText("Searching...");
+    this.resultsEl.setText("Searching…");
+    this.resultsEl.setAttr("aria-busy", "true");
+    this.announceResults("Searching…");
     try {
       this.results = await searchVault(this.app, query, 8);
     } catch (error) {
