@@ -123,8 +123,8 @@ test("a bookmark renders in the bar and survives rebuilding the view from saved 
   const { plugin, dom, view } = await mount();
   typeAddress(dom, "example.com");
   click(byLabel(dom, "Bookmark this page"));
-  assert.equal(byLabel(dom, "Bookmark this page").meta.text, "", "the button carries no glyph text");
-  assert.ok(byLabel(dom, "Bookmark this page").children.some((kid) => kid.meta.icon === "star"), "the star fills in");
+  assert.equal(byLabel(dom, "Remove this bookmark").meta.text, "", "the button carries no glyph text");
+  assert.ok(byLabel(dom, "Remove this bookmark").children.some((kid) => kid.meta.icon === "star"), "the star fills in");
   const chips = byClass(dom, "qt-web-browser-bookmark");
   assert.equal(chips.length, 1);
   assert.equal(chips[0].meta.text, "example.com");
@@ -142,7 +142,7 @@ test("a bookmark renders in the bar and survives rebuilding the view from saved 
   click(reloaded[0]);
   assert.equal(reopened.state.tabs[0].url, "https://example.com/");
 
-  click(byLabel(dom2, "Bookmark this page"));
+  click(byLabel(dom2, "Remove this bookmark"));
   assert.equal(byClass(dom2, "qt-web-browser-bookmark").length, 0, "clicking the star again removes it");
 });
 
@@ -283,4 +283,18 @@ test("opening a tab puts the keyboard on the new tab", async () => {
   assert.equal(active.meta.text, "New tab");
   assert.equal(active.focused, true, "the new tab takes the keyboard");
   assert.equal(byClass(dom, "qt-web-browser-blank").length, 1, "the new tab shows the blank stage");
+});
+
+test("browser: the bookmark star reports its pressed state and flips its name", async () => {
+  const { dom } = await mount();
+  typeAddress(dom, "example.com");
+  const before = byLabel(dom, "Bookmark this page");
+  assert.ok(before, "the star is named for saving the page");
+  assert.equal(attrsOf(before)["aria-pressed"], "false", "an unbookmarked page is not pressed");
+
+  click(before);
+  const after = byLabel(dom, "Remove this bookmark");
+  assert.ok(after, "the star now names what pressing it does");
+  assert.equal(attrsOf(after)["aria-pressed"], "true", "the saved page reads as pressed");
+  assert.equal(byLabel(dom, "Bookmark this page"), undefined, "the old name is gone");
 });

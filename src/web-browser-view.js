@@ -294,6 +294,8 @@ class WebBrowserView extends ItemView {
     chrome.forward.disabled = !layout.canForward;
     chrome.address.value = layout.address;
     chrome.star.toggleClass("is-active", !!layout.bookmarked);
+    chrome.star.setAttr("aria-pressed", layout.bookmarked ? "true" : "false");
+    chrome.star.setAttr("aria-label", layout.bookmarked ? "Remove this bookmark" : "Bookmark this page");
     chrome.star.disabled = !layout.canBookmark;
     chrome.zoomLabel.setText(`${layout.zoom}%`);
     this.paintTabs(layout);
