@@ -70,3 +70,14 @@ or date, an annotation with no quote, and a quiz scan of an empty folder.
   check on desktop and phone.
 - The §5.22 subject colours and event tags stay behind their owner gate; nothing here
   touches them.
+
+## Moving a block or a task (Dec 6, 2026)
+
+A block or a task changes day in two ways that store the same thing. Drag it in
+Week (or, in the Day rail, drag a block to shift its time), or open **Edit** — on
+the block card, or on the task row — and type the day in its **Date** / **Day**
+field. Both go through `plugin.moveTimeBlockToDate()` and
+`plugin.moveTimeBlockTaskToDate()`, so a dropped move and a typed one write the
+same block and both show the same eight-second **Undo** notice; Undo puts the
+item back on the day it came from, tasks included, and it refuses if the planner
+changed in the meantime. The typed date is the keyboard route: no drag needed.

@@ -38,12 +38,15 @@ class NameModal extends QtModal {
 }
 
 class ConfirmModal extends QtModal {
-  constructor(app, title, body, okText, resolve) {
+  constructor(app, title, body, okText, resolve, cancelText) {
     super(app);
     this.title = title;
     this.body = body;
     this.okText = okText;
     this.resolve = resolve;
+    /* The safe action is named for the task when a caller says so; every
+       existing caller keeps the plain Cancel label. */
+    this.cancelText = cancelText || "Cancel";
     this.done = false;
   }
   onOpen() {
@@ -51,7 +54,7 @@ class ConfirmModal extends QtModal {
     contentEl.createEl("h3", { text: this.title });
     for (const par of this.body.split("\n\n")) contentEl.createEl("p", { text: par });
     const row = contentEl.createDiv({ cls: "qt-row" });
-    const cancel = row.createEl("button", { text: "Cancel", cls: "qt-grow" });
+    const cancel = row.createEl("button", { text: this.cancelText, cls: "qt-grow" });
     const ok = row.createEl("button", { text: this.okText, cls: "mod-cta qt-grow" });
     cancel.addEventListener("click", () => this.finish(false));
     ok.addEventListener("click", () => this.finish(true));

@@ -309,3 +309,73 @@ announcement half is already fixed; the timing is open.
 When these come back, the audit's Blocked rows can be closed: each measurement
 either confirms the current behaviour (and the row becomes a pin with a test) or
 names a fix, and each decision becomes a small, testable change.
+
+---
+
+## What the window showed
+
+Measured in Obsidian **1.15.1** running on Linux in this workspace, headless
+Chromium (ozone) with a 1280 × 900 viewport and a 300 px right sidebar, on a
+seeded scratch vault: twelve biology questions, four cards, twenty-one days of
+counters, three time blocks and three tasks. Every number below is a rendered
+box (`getBoundingClientRect`), a sampled PNG pixel or a computed value taken in
+that window, not a figure read from the source. Screenshots are kept beside this
+run, not in the repository.
+
+Two limits are worth stating before the table. **Tab-key traversal could not be
+driven**: the headless window never takes OS focus, so `Tab` key events did not
+move focus. Reachability was therefore tested with `focus()` and
+`document.activeElement`, plus the DOM focus order, which answers "can this
+control take the keyboard at all" but not the exact number of presses. **Font
+rendering and animation timing** are the seeded DejaVu stack and the headless
+compositor; the two contrast numbers are real sampled pixels, but sub-pixel
+weight and easing were not judged by eye.
+
+| Row | Measured | How | Result |
+|---|---|---|---|
+| P1 pause target | 22 × 44 px, then **24 × 44 px** after the fix in 1.308.13 | button rect; re-measured after reloading the rebuilt plugin | failed 2.5.8, **fixed and passed** |
+| P2 crossed-out choice | **10.05:1** — `#424242` on `#ffffff`, 13 px text | crossed out choice A, sampled the text and row pixels from the PNG | **pass** (needs 4.5:1) |
+| P3 chips and picker | **4 chips**, one per value (`Questions 12`, `Questions/Biology 12`, `Biology 12`, `2 12`), each a 44 px button with `aria-pressed`; the second `select` holds **8 practice modes**, not the chips | chip rects and `aria-pressed`; option list of both selects | **pass**; the duplicate-picker claim did not reproduce |
+| P4 Practice timeline | **no day timeline in this view** in 1.15.1 | DOM sweep for canvas and timeline nodes; only the Study workspace has one | **not applicable** — see W2–W4 |
+| P5 Practice long-press cancel | same | as P4 | **not applicable** |
+| P6 Practice timeline resize | same | as P4 | **not applicable** |
+| W1 section tabs | **22 `role="tab"` stops** (20 workspace sections + 2 hub tabs), each selected/pressed state present; **no duplicate `select`** | tab rects and `aria-selected`; every visible select listed | **pass**; the duplicate-picker claim did not reproduce |
+| W2 workspace timeline | canvas **738 × 990 px**, has an `aria-label`, `tabIndex` **−1**, `focus()` refused; the two block bars (682 × 99, 682 × 66) are not focusable either | rects, `tabIndex`, `focus()` + `activeElement` | **fail**: pointer-only, still open |
+| W3 long-press cancel | **550 ms** press opens the menu; no keyboard control exists for a block | the bar has no role, no tabindex and no key handler | **fail**: pointer-only, still open |
+| W4 resize grip | the bars carry a drag grip as a plain child div — no role, no tabindex, not focusable | child scan of both bars | **fail**: pointer-only, still open |
+| S1 statistics density | cells **12 × 12 px**, 84 day cells; in a **300 px** sidebar the rows are **150 px** and the view does **not** overflow (300/300); the heatmap strip holds **177 px of content in 150 px**, a 27 px sideways scroll | rects and `scrollWidth` vs `clientWidth` at a forced 300 px split | **pass on density and rows**; the strip scrolls 27 px |
+| S2 grid and summaries | heatmap is `role="grid"` named “Daily review heatmap” with **no row or column headers**; 29 `[data-label]` rows, **no `role="table"` and no `<table>`** | attributes in the rendered DOM | **fail**: semantics, still open |
+| E1 26-week strip | 26 weeks = **187 day cells**; at 534 px the content is 534 px (no scroll); at 238 px the content is 387 px with `overflow-x: auto`, the element **takes focus in Chromium** and `scrollLeft` moves to 80; the note never scrolls sideways | rects at both widths; `focus()` and `scrollLeft` | **pass** (arrow keys not driven) |
+| E2 heatmap days | 187 divs of **12 × 12 px** with `aria-label` (“Jun 8: 0 study minutes…”), `role` **null**, `tabIndex` **−1**, never reachable by Tab | attributes and `focus()` | **fail**: not reachable, still open |
+| Import window | — | no blocked row in this window | **nothing to do** |
+| I1 shimmer, reduced motion | **not verified** | a running import needs a PDF through the file picker, which cannot be operated headlessly | unverified — needs the owner or a real picker |
+| I2 focus after Start | **not verified** | same reason; the progress screen never appears without a file | unverified — same |
+
+### The mobile pass
+
+Same plugin, same vault, `app.emulateMobile(true)` and a **390 × 844** viewport,
+with `mobilePracticeView` on. The plugin's own mobile path engaged: the practice
+root carries `qt-mobile`, Obsidian reports `is-phone is-mobile`, and the session
+is the phone layout rather than a narrow desktop one.
+
+- **Pause target: 44 × 44 px on the phone bar** — the 22 px desktop miss does not
+  exist on mobile, which is why it only failed on desktop.
+- No horizontal page overflow at 390 px (0 px).
+- One emulation-only difference: after `emulateMobile()` reloads the app, the
+  plugin indexed **0 of 12** questions until it was disabled and re-enabled, so
+  the first mobile frame read “0 match”. Re-enabling rebuilt the index to 12.
+  That is a reload-ordering artifact of the emulation, not a shipped path, and it
+  is recorded here rather than fixed.
+- The statistics, workspace and embed rows were measured on desktop only; the
+  phone versions of S1, S2, W2–W4 and E1–E2 remain unverified.
+
+### What changed as a result
+
+- **P1 fixed:** `.qt-exam-clock .qt-icon-btn` now has `min-width`/`min-height`
+  of 24 px (was 22), pinned by `tests/exam-clock-target.test.js`; the rebuilt
+  plugin measured **24 × 44** in the same window.
+- Rows W2, W3, W4, S2 and E2 failed and still need a keyboard model: arrow keys
+  to move and resize a block, a keyboard route to a block's menu, real grid and
+  table semantics. They are named as open code jobs in the release notes rather
+  than half-built here.
+- I1 and I2 need a real PDF import and a human at the picker.

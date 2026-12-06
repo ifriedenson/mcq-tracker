@@ -215,6 +215,7 @@ class StudyWorkspaceView extends ItemView {
     this.timeBlockView = "day";
     this.timeBlockDate = localDate();
     this.timeBlockEditId = "";
+    this.timeBlockTaskEditId = "";
     this.timeBlockDailyPreview = null;
     this.citationFilter = "";
     this.voiceMemoRecorder = null;
@@ -2194,7 +2195,7 @@ class StudyWorkspaceView extends ItemView {
     const card = root.createDiv({ cls: "qt-study-card qt-time-blocks-canvas-card" });
     const head = card.createDiv({ cls: "qt-workspace-head" });
     head.createEl("h3", { text: "Day timeline" });
-    head.createSpan({ cls: "qt-study-row-meta", text: "Drag empty time to create · drag a block to move · drag its bottom edge to resize" });
+    head.createSpan({ cls: "qt-study-row-meta", text: "Drag empty time to create · drag a block to move · drag its bottom edge to resize · or type a date in Edit" });
     const canvas = card.createDiv({ cls: "qt-time-blocks-canvas", attr: { "aria-label": "Day timeline; drag to create, move or resize blocks" } });
     canvas.style.height = Math.round((dayEnd - dayStart) * pxPerMinute) + "px";
     for (let minute = dayStart; minute <= dayEnd; minute += 60) {
@@ -2421,10 +2422,16 @@ class StudyWorkspaceView extends ItemView {
         else if (block.type === "practice" && typeof this.plugin.activateQuickPractice === "function") this.plugin.activateQuickPractice();
       });
     }
-    actions.createEl("button", { text: this.timeBlockEditId === block.id ? "Cancel edit" : "Edit" }).addEventListener("click", () => {
-      this.timeBlockEditId = this.timeBlockEditId === block.id ? "" : block.id;
-      this.render();
-    });
+    const blockEditing = this.timeBlockEditId === block.id;
+    actions
+      .createEl("button", {
+        text: blockEditing ? "Cancel edit" : "Edit",
+        attr: { "aria-label": `Edit block ${block.title}`, "aria-expanded": String(blockEditing) },
+      })
+      .addEventListener("click", () => {
+        this.timeBlockEditId = blockEditing ? "" : block.id;
+        this.render();
+      });
     actions
       .createEl("button", { text: "Delete", cls: "qt-danger", attr: { "aria-label": `Delete block ${block.title}` } })
       .addEventListener("click", async () => {
@@ -2440,6 +2447,7 @@ class StudyWorkspaceView extends ItemView {
 
     if (this.timeBlockEditId === block.id) {
       const form = card.createDiv({ cls: "qt-study-form qt-time-block-edit" });
+      const date = this.renderField(form, "Date", "date", "", block.date);
       const title = this.renderField(form, "Block", "text", "", block.title);
       const start = this.renderField(form, "Start", "time", "", block.start);
       const end = this.renderField(form, "End", "time", "", block.end);
@@ -2464,8 +2472,11 @@ class StudyWorkspaceView extends ItemView {
           this.render();
           return;
         }
+        // A typed day is the Week drop's own move, so it stores the same block
+        // and offers the same Undo.
+        const moved = date.value && date.value !== block.date ? await this.plugin.moveTimeBlockToDate(block.id, date.value) : null;
         this.timeBlockEditId = "";
-        this.saveMessage("Block saved.");
+        this.saveMessage(moved ? "Block saved and moved to " + date.value + "." : "Block saved.");
         this.render();
       });
     } else if (block.notes) {
@@ -2520,11 +2531,45 @@ class StudyWorkspaceView extends ItemView {
       if (task.status === "half") label.createSpan({ cls: "qt-study-row-meta", text: " half-done" });
       else if (task.status === "cancelled") label.createSpan({ cls: "qt-study-row-meta", text: " cancelled" });
       if (task.studyTaskId) label.createSpan({ cls: "qt-study-row-meta", text: " linked task" });
+      const taskEditKey = block.id + ":" + task.id;
+      const taskEditing = this.timeBlockTaskEditId === taskEditKey;
+      row
+        .createEl("button", {
+          text: taskEditing ? "Cancel edit" : "Edit",
+          cls: "qt-link",
+          attr: { "aria-label": `Edit task ${task.title}`, "aria-expanded": String(taskEditing) },
+        })
+        .addEventListener("click", () => {
+          this.timeBlockTaskEditId = taskEditing ? "" : taskEditKey;
+          this.render();
+        });
       row
         .createEl("button", { text: "Remove", cls: "qt-link qt-danger", attr: { "aria-label": `Remove task ${task.title}` } })
         .addEventListener("click", async () => {
           await this.plugin.deleteWithUndo({ label: task.title, remove: () => this.plugin.removeTimeBlockTask(block.id, task.id), onChange: () => this.render() });
         });
+      if (taskEditing) {
+        // Typing the day must do exactly what dragging the row to a week column
+        // does; the shared plugin move owns the state and the Undo.
+        const form = tasks.createDiv({ cls: "qt-study-form qt-time-block-task-edit" });
+        const taskTitle = this.renderField(form, "Task", "text", "", task.title);
+        const taskDate = this.renderField(form, "Day", "date", "", block.date);
+        form.createEl("button", { text: "Save task", cls: "mod-cta" }).addEventListener("click", async () => {
+          const nextTitle = str(taskTitle.value).trim();
+          if (!nextTitle) {
+            this.saveMessage("Name the task first.");
+            this.render();
+            return;
+          }
+          if (nextTitle !== task.title) {
+            await this.plugin.updateTimeBlock(block.id, { tasks: block.tasks.map((entry) => (entry.id === task.id ? { ...entry, title: nextTitle } : entry)) });
+          }
+          const moved = taskDate.value && taskDate.value !== block.date ? await this.plugin.moveTimeBlockTaskToDate(block.id, task.id, taskDate.value) : null;
+          this.timeBlockTaskEditId = "";
+          this.saveMessage(moved ? "Task moved to " + taskDate.value + "." : "Task saved.");
+          this.render();
+        });
+      }
     }
     const addTask = card.createDiv({ cls: "qt-row qt-time-block-task-add" });
     const input = addTask.createEl("input", { cls: "qt-input", type: "text", attr: { placeholder: "Add a task inside this block", "aria-label": "New task inside this block" } });
@@ -2580,8 +2625,10 @@ class StudyWorkspaceView extends ItemView {
           payload = null;
         }
         if (!payload) return;
-        if (payload.taskId) await this.plugin.moveTimeBlockTask(payload.blockId, payload.taskId, day.date);
-        else if (payload.blockId) await this.plugin.updateTimeBlock(payload.blockId, { date: day.date });
+        // The shared moves, so a dropped block or task and a typed date store
+        // the same thing and both offer Undo.
+        if (payload.taskId) await this.plugin.moveTimeBlockTaskToDate(payload.blockId, payload.taskId, day.date);
+        else if (payload.blockId) await this.plugin.moveTimeBlockToDate(payload.blockId, day.date);
         this.render();
       });
 

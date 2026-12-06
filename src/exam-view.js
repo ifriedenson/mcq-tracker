@@ -18,6 +18,13 @@ const { buildSections, normalizePassScore, normalizeSections } = require("./exam
 
 const VIEW_TYPE_TEST = "question-tracker-test";
 
+/* The two marks a timed test announces before it submits itself. */
+const WARN_MARKS = [300, 60];
+
+function timeWarningText(mark) {
+  return mark > 60 ? "Five minutes left." : "One minute left.";
+}
+
 /** A matching item is answered only when every row has a pick. */
 function itemAnswered(it) {
   if (!it) return false;
@@ -85,6 +92,10 @@ class TestView extends ItemView {
     this.deadline = 0;
     this.shownAt = 0;
     this.timerEl = null;
+    this.timerStatusEl = null; // the live region the time warnings are read from
+    this.warnedMarks = new Set(); // marks already announced for this test
+    this.paused = false; // a paused test holds its clock, warnings and auto-submit
+    this.finishBtn = null;
     this.navBtns = [];
     this.result = null;
     this.filter = "all";
@@ -245,6 +256,10 @@ class TestView extends ItemView {
     this.expanded = new Set();
     this.filter = "all";
     this.phase = "test";
+    this.paused = false;
+    // Rejoining a test past a mark must not announce that mark late: only a
+    // mark still ahead of the reader is announced, once, from tick().
+    this.warnedMarks = new Set(WARN_MARKS.filter((mark) => this.deadline - Date.now() < mark * 1000));
     if (plan.expired) {
       new Notice("Your test's time ran out while Obsidian was closed. Here are your results.", 6000);
       await this.finish(true);
@@ -252,7 +267,8 @@ class TestView extends ItemView {
   }
 
   tick() {
-    if (this.phase !== "test") return;
+    /* A paused test holds its clock, so no warning and no auto-submit can fire. */
+    if (this.phase !== "test" || this.paused === true) return;
     if (Date.now() >= this.deadline) {
       this.finish(true);
       return;
@@ -265,7 +281,24 @@ class TestView extends ItemView {
       this.timerEl.setText(label);
       this.timerEl.toggleClass("is-over", left <= 300);
     }
+    this.announceTimeLeft();
     if (left <= 0) this.advanceSection(false);
+  }
+
+  /**
+   * Announces the five-minute and one-minute marks once each, through the one
+   * status node that survives a paint. They are measured against the whole
+   * test's deadline, not the section clock, so starting the next section early
+   * cannot repeat them, and a mark the reader rejoined past is never announced.
+   */
+  announceTimeLeft() {
+    const secondsLeft = (this.deadline - Date.now()) / 1000;
+    const due = WARN_MARKS.filter((mark) => secondsLeft <= mark && !this.warnedMarks.has(mark));
+    if (!due.length) return;
+    for (const mark of due) this.warnedMarks.add(mark);
+    if (this.timerStatusEl && typeof this.timerStatusEl.setText === "function") {
+      this.timerStatusEl.setText(timeWarningText(due[due.length - 1]));
+    }
   }
 
   /** Move to the next module at its boundary, or start it early from the Next button. */
@@ -325,6 +358,13 @@ class TestView extends ItemView {
         this.sectionStatusEl.setText(this.pendingSectionAnnounce);
         this.pendingSectionAnnounce = "";
       }
+    }
+    /* Time warnings get their own node, moved across paints for the same
+       reason: a repaint must not swallow the announcement or repeat it. */
+    if (!this.timerStatusEl) {
+      this.timerStatusEl = root.createDiv({ cls: "qt-sr-only qt-timer-status", attr: { role: "status", "aria-live": "polite" } });
+    } else {
+      root.appendChild(this.timerStatusEl);
     }
     if (this.plugin.mcqEnabled && !this.plugin.mcqEnabled()) {
       root.createDiv({ cls: "qt-hint", text: "The MCQ Tracker module is off. Turn it on in Settings, Global." });
@@ -633,6 +673,8 @@ class TestView extends ItemView {
     this.allowedSeconds = Math.max(1, Math.round((this.deadline - this.startedAt) / 1000));
     this.shownAt = Date.now();
     this.phase = "test";
+    this.paused = false;
+    this.warnedMarks = new Set();
     this.render();
     await this.persist();
   }
@@ -694,6 +736,7 @@ class TestView extends ItemView {
     /* The clock is rewritten every 500 ms; announcing it would flood a reader. */
     this.timerEl.setAttr("aria-live", "off");
     const fin = bar.createDiv({ cls: "qt-exam-tools" }).createEl("button", { text: "Finish test" });
+    this.finishBtn = fin;
     fin.addEventListener("click", () => this.tryFinish());
 
     const hasStim = !!it.sections.stimulus;
@@ -888,6 +931,14 @@ class TestView extends ItemView {
         "Finish"
       );
       if (!ok) return;
+    } else {
+      /* Nothing is blank, but a submit cannot be undone: ask once with the real
+         count, and let Keep going put the reader back on the test untouched. */
+      const ok = await this.plugin.askConfirm("Submit?", `All ${this.items.length} are answered.`, "Submit", "Keep going");
+      if (!ok) {
+        if (this.finishBtn && typeof this.finishBtn.focus === "function") this.finishBtn.focus();
+        return;
+      }
     }
     await this.finish(false);
   }

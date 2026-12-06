@@ -36,7 +36,7 @@ const DEFAULT_DROP_TITLE = "New block";
 const TIME_BLOCK_TOUR = [
   { title: "Start in Day", body: "Time blocks opens on Day. A block owns a span of time and the work you put inside it lives as tasks." },
   { title: "Draw a block", body: "Press empty timeline space and drag down, with a mouse or a finger. Times snap to 15 minutes; release to create the block." },
-  { title: "Move and resize", body: "Drag a block to shift it, or drag its bottom edge to make it longer or shorter. In Week, drag a block onto another day to move it there." },
+  { title: "Move and resize", body: "Drag a block to shift it, or drag its bottom edge to make it longer or shorter. In Week, drag a block or a task onto another day to move it there. Without a mouse, open Edit on the block or on the task row and type the day; Undo puts it back the same way a drag does." },
   { title: "Cycle a task", body: "Click a task box to move it through open, half-done and done. Right-click, or long-press on touch, to cancel it instead." },
   { title: "Let routines help", body: "A routine is an offer, not an automatic write. Add the day's missing routines, and regenerate the day when its plan changes." },
   { title: "Park work in the Backlog", body: "Put an intention in the Backlog, then place it on a date. Open study tasks you already have appear there too." },

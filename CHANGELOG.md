@@ -1,3 +1,15 @@
+## 1.308.13 - 2026-12-06
+
+- **A timed test warns before it ends.** A live-region warning at five minutes
+  and again at one, once each, never during a pause; the clock is red while time
+  is low and the test still submits itself at zero.
+- **Finish test asks once.** With nothing blank it now says “Submit? All N are
+  answered.” with **Submit** and **Keep going**, which returns to the test with
+  every answer intact.
+- **A date field moves a block or a task.** Typing a day in Edit writes the same
+  stored block a drag writes, offers the same Undo, and the drag is unchanged.
+- **The pause button is 24 px wide**, up from 22, to meet the 2.5.8 minimum.
+
 ## 1.308.12 - 2026-12-06
 
 - **No screen changes.** The audit notes no longer list practice work that had

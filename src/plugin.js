@@ -1691,8 +1691,8 @@ class QuestionTrackerPlugin extends Plugin {
     }
   }
 
-  askConfirm(title, body, okText) {
-    return new Promise((resolve) => new ConfirmModal(this.app, title, body, okText, resolve).open());
+  askConfirm(title, body, okText, cancelText) {
+    return new Promise((resolve) => new ConfirmModal(this.app, title, body, okText, resolve, cancelText).open());
   }
 
   /**
@@ -15954,6 +15954,47 @@ ${body}
     await this.save();
     this.refreshViews();
     return updated;
+  }
+
+  /**
+   * The one way a block changes day: the Week drop, the Edit form's date field
+   * and its Undo all come through here, so a dragged move and a typed one store
+   * the same thing and offer the same way back.
+   */
+  async moveTimeBlockToDate(id, date) {
+    const existing = this.timeBlocksSettings().blocks.find((block) => block.id === id);
+    const key = timeBlocks.dayValue(date);
+    if (!existing || !key || existing.date === key) return null;
+    return this.deleteWithUndo({
+      label: existing.title,
+      text: `Moved \u201c${existing.title}\u201d to ${key}.`,
+      capture: () => this.timeBlocksSettings().blocks,
+      restore: async (blocks) => {
+        this.settings.timeBlocks = timeBlocks.normalizeTimeBlocks({ ...this.timeBlocksSettings(), blocks });
+        await this.save();
+        this.refreshViews();
+      },
+      remove: () => this.updateTimeBlock(id, { date: key }),
+    });
+  }
+
+  /** The same move for one task inside a block, typed or dropped. */
+  async moveTimeBlockTaskToDate(blockId, taskId, date) {
+    const source = this.timeBlocksSettings().blocks.find((row) => row.id === blockId);
+    const task = source && source.tasks.find((row) => row.id === taskId);
+    const key = timeBlocks.dayValue(date);
+    if (!task || !key || source.date === key) return null;
+    return this.deleteWithUndo({
+      label: task.title,
+      text: `Moved \u201c${task.title}\u201d to ${key}.`,
+      capture: () => this.timeBlocksSettings().blocks,
+      restore: async (blocks) => {
+        this.settings.timeBlocks = timeBlocks.normalizeTimeBlocks({ ...this.timeBlocksSettings(), blocks });
+        await this.save();
+        this.refreshViews();
+      },
+      remove: () => this.moveTimeBlockTask(blockId, taskId, key),
+    });
   }
 
   /** Store or clear one course colour used by the Time blocks planner. */

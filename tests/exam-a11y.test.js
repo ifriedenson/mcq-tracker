@@ -108,12 +108,16 @@ test("timed test: a section that starts on its own is announced through one stat
     { name: "Section A", start: 0, end: 2, count: 2, endAt: now + 60 * 1000 },
     { name: "Section B", start: 2, end: 4, count: 2, endAt: now + 120 * 1000 },
   ]);
-  const status = () => withClass(dom, "qt-sr-only").filter((own) => attrs(own).role === "status");
+  /* The time warnings have their own status node; this pin is about the
+     section announcement, which must still be a single node across paints. */
+  const status = () =>
+    withClass(dom, "qt-sr-only").filter((own) => attrs(own).role === "status" && !(own.classes && own.classes.has("qt-timer-status")));
   assert.equal(status().length, 1, "one status node carries the section change");
+  assert.equal(withClass(dom, "qt-timer-status").length, 1, "the time warnings have a second, separate status node");
   assert.equal(attrs(status()[0])["aria-live"], "polite");
   const node = status()[0];
   v.advanceSection(true);
-  assert.equal(withClass(dom, "qt-sr-only").filter((own) => attrs(own).role === "status").length, 1);
+  assert.equal(status().length, 1);
   assert.equal(status()[0], node, "the repaint moves the node instead of adding another");
   assert.equal(status()[0].meta.text, "Section 2 of 2: Section B.");
 });

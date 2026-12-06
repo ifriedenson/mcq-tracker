@@ -14,6 +14,17 @@ const WHATS_NEW_STORAGE_KEY = "mcqTrackerWhatsNew";
 
 const RELEASES = [
   {
+    version: "1.308.13",
+    date: "December 6, 2026",
+    title: "Time warnings, one last check, a typed move",
+    bullets: [
+      "A timed exam warns you before the end, twice, and the clock turns red as time runs low.",
+      "The finish button asks once, so a completed set of answers is not sent by a stray press.",
+      "A block or a task can be moved by typing a day in Edit, and Undo works the same as after a drag.",
+      "The pause button beside the practice clock is easier to hit.",
+    ],
+  },
+  {
     version: "1.308.12",
     date: "December 6, 2026",
     title: "No screen changes this time",
