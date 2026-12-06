@@ -114,6 +114,7 @@ queue at the end of this document.
 | Review calendar: the week step buttons read “Previous day”/“Next day” visibly, the selected day is headed by its readable label, and today carries `aria-current="date"` in all three grids | `src/review-calendar-view.js`, `tests/review-calendar.test.js` |
 | Local events: the phone day steps read “Previous day”/“Next day” and the selected day is headed by its readable label | `src/local-events-view.js`, `tests/local-events.test.js` |
 | Web browser: the address field asks for a URL keyboard, disables autofill and is not spell-checked | `src/web-browser-view.js`, `tests/web-browser-view.test.js` |
+| Today: heading before the date in DOM order, the count line is a live region, the mastery filter is named by a real label, a grade run reports inline as well as in a Notice, and the course field is not autofilled | `src/today-view.js`, `styles.css`, `tests/today.test.js` |
 
 The backlog below carries a state on every row.
 
@@ -162,16 +163,22 @@ change: each finding now carries its state, so no row is a bare open item.
 
 ## Today — `src/today-view.js`, `src/hub-view.js`
 
+All five code-only rows in this section (status-select label, heading order,
+per-minute region, async grade status, course label) are **Fixed** with named
+tests in `tests/today.test.js`. Still **Blocked**: “Discard” needs an owner
+decision on whether an ended focus session can count again, and the
+`overflow-wrap` row needs the 300 px rendered measurement.
+
 - **P1** `today-view.js:51` (+ `:281-285`, `:312-315`, `:323-326`, `:596`) — every state change re-renders through `el.empty()`, dropping focus — **Fixed**: the pane now records the focused control on `focusin` (tag plus `aria-label`/`name`/text) and repaints through `render(focusKey)`/`paint()`, which hands focus back to the rebuilt control and restores the scroll offset. That covers the mastery select, day chips, attendance buttons, resources and async grading without naming each site; a caller that knows its control can also pass an explicit `focusKey` through `claimFocus()`. Pinned by `tests/today.test.js` (“today: a repaint hands focus and the scroll offset back”).
 - **P1** `hub-view.js:178` — `showHubTab()` renders an already-mounted child, discarding typed text — **Fixed**: a tab switch now only paints a child the first time it is mounted (`onOpen` plus that first render); revisiting a tab toggles `is-active`/`aria-selected`/the tab stop and leaves the mounted view — and anything typed into it — untouched. Pinned by `tests/hub-views.test.js` (“hubs: revisiting a tab does not repaint the mounted child”), which fails on the old unconditional `view.render()`.
-- **P2** `today-view.js:308-310` — visible label is a `span`, select repeats it — **Blocked** `pane-pass`.
+- **P2** `today-view.js:308-310` — visible label is a `span`, select repeats it — **Fixed**: the visible words are a real `<label for>` tied to the select's own generated id, the select is named by that label through `aria-labelledby`, and the duplicate `aria-label` is gone, so the accessible name is the visible text. Pinned by “today: the mastery filter is named by its visible label”.
 - **P2** `today-view.js:658` — "Discard" ends a running focus session with no confirm/undo — **Blocked** `product-decision`: an undo has to restore the session's start time and logged minutes, and the owner has to say whether an ended session can count again.
 - **P2** `styles.css:4968`, `:4974` — `.qt-today-title` / `.qt-today-meta` have no `overflow-wrap` *(needs measurement)* — **Blocked** `live-render`.
-- **P2** `today-view.js:76-77` — date precedes the `h2` in DOM order — **Blocked** `pane-pass`.
-- **P2** `today-view.js:78` — 60 s count rewrite has no live region — **Blocked** `pane-pass`: the announcement has to be per minute, not per second.
+- **P2** `today-view.js:76-77` — date precedes the `h2` in DOM order — **Fixed**: the `h2` is built first and the date after it, with the date kept visually on top by `order: -1` on `.qt-today-date` in both header rules. Pinned by “today: the heading leads its header and the count announces changes”.
+- **P2** `today-view.js:78` — 60 s count rewrite has no live region — **Fixed**: the count line is `role="status"` with `aria-live="polite"`, and the 60 s tick patches that same node (`setText`), so the update is announced once a minute rather than per second. Pinned by “today: the heading leads its header and the count announces changes”.
 - **P2** `today-view.js:180`, `:181`, `:226` — three tick branches call `render()` — **Fixed** for the time-driven branches: a day rollover now patches the header date and the due/new counts and redraws only the panel grid (`refreshDay()`), and a class or exam appearing or vanishing between ticks redraws only the “Next up” panel in place (`repaintNext()`), so the hero, header and every other panel keep their nodes. The module-off branch still rebuilds, because that is a settings toggle that changes the pane's whole shape rather than a time change. Pinned by `tests/today.test.js` (“today: a day rollover patches the date and the grid without rebuilding the frame” and “today: a class appearing on the tick redraws only the Next up card”).
-- **P2** `today-view.js:589-596` — async "Grade pending" outcome only via `Notice` — **Blocked** `pane-pass`.
-- **P2** `today-view.js:667` — focus-session course field: placeholder-only label, no `autocomplete="off"` — **Blocked** `pane-pass`.
+- **P2** `today-view.js:589-596` — async "Grade pending" outcome only via `Notice` — **Fixed**: the pending-grades card keeps a `role="status"` line; `gradePending()` repaints, then writes its outcome into that line (the message also survives the next repaint), and the Notice stays as the visual toast. Pinned by “today: a grade run reports its outcome inline, not only in a notice”.
+- **P2** `today-view.js:667` — focus-session course field: placeholder-only label, no `autocomplete="off"` — **Fixed**: the field already carried `aria-label`; it now also carries `name="focus-course"`, `autocomplete="off"` and `spellcheck="false"`, so a course name is not autofilled or spell-checked. Pinned by “today: the focus course field asks for no autofill and keeps its name”.
 - **P2** `hub-view.js:80-107` — tablist lacks roving tabindex, `id`/`aria-controls`, `aria-labelledby` panels and Home/End — **Fixed**: each hub tab has an id and `aria-controls`, each panel an id and `aria-labelledby`, only the selected tab is in the tab order (`paintTabStops()` moves it on every switch), and Arrow/Home/End move the selection and the keyboard. Pinned by “hubs: only the selected tab is in the tab order and Home/End reach the ends”.
 
 ## Practice — `src/practice-view.js`
@@ -616,7 +623,7 @@ nothing here is a vague “needs work”.
 These are mechanical and deliberately left for the pane's own next pass so each
 arrives with its restored-state or announcement test, not as a half-conversion:
 
-- **Today:** visible `<label for>` on the status select (`:308-310`), heading before the date (`:76-77`), a per-minute live region (`:78`), a status line for the async grade (`:589-596`), a real label on the focus-session course (`:667`).
+- **Today:** every row in this bullet is Fixed this pass — see the Today section.
 - **Practice:** named filter chips and `for` on their labels (`:818-828`), a `role="status"` line for module-over and the section change, `role="timer"` on the countdowns (`:1218`, `:1933`), `…` and `name`/`autocomplete` on the inputs (`:812`, `:2556`, `:2634`, `:3147`), `deleteWithUndo` on the six remaining deletes (`:2716`, `:2773`, `:2996`, `:3118`, `:3161`, `:3626`), `aria-pressed` on the section tabs (`:301`, `:782`, `:2060`), the visible duration in the grid-cell labels (`:2580`).
 - **Reference:** a live region and result count on element search (`:2836-2852`), `role="img"`/`<title>` on the SMILES SVG (`:2882-2893`), `aria-pressed` on the unit/calculator/subject chips (`:2964-2970`), a visible label on the converter amount (`:2966-2980`), `→` and `Intl.NumberFormat` (`:3028`), live result counts on the three searches (`:2914-2924`, `:3039-3043`), spelled-out keypad names (`:443-450`), “Tap” → “Select” on desktop (`:2790`), `name`/`autocomplete` on the calculator inputs (`:228`).
 - **Cards:** `aria-pressed` on the deck/course/quality chips (`:531-541`, `:713-724`), the visible word in the “Fix” label (`:686-690`), one name for the answer textarea (`:1316-1321`), a dictation label that follows the text (`:1331-1337`), linked hints and `title` on truncated titles (`:471-475`).
