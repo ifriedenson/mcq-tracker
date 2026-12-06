@@ -14,7 +14,7 @@ const WHATS_NEW_STORAGE_KEY = "mcqTrackerWhatsNew";
 
 const RELEASES = [
   {
-    version: "1.308.9",
+    version: "1.308.10",
     date: "December 6, 2026",
     title: "The import window knows its name",
     bullets: [

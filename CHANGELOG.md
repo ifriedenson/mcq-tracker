@@ -1,4 +1,4 @@
-## 1.308.9 - 2026-12-06
+## 1.308.10 - 2026-12-06
 
 - **The import window names itself.** Its panel is a named region, and reopening
   the window puts the keyboard back into the import.

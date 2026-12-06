@@ -847,26 +847,28 @@ test("batch import: a slow answer check is waited on and the note is verified", 
   assert.ok(summary.includes("Practice these questions"));
 });
 
-test("batch import: a long answer check shows how long it has been waiting", async () => {
+test("batch import: a long answer check shows how long it has been waiting", async (t) => {
   const state = await setup();
   const modal = new T.PdfImportModal(state.app, state.plugin, { files: [] });
   attach(modal);
   modal.onOpen();
+  // Drive the one-second tick instead of waiting for it: a loaded machine can
+  // paint it late enough that the wall-clock wait gives up first, which is how
+  // this case used to fail about one run in three.
+  t.mock.timers.enable({ apis: ["setInterval", "Date"] });
   let text = "";
-  modal.statusEl = { setText: (value) => (text = String(value)) };
+  modal.status = (value) => (text = String(value));
   const stop = modal.waitClock(() => "Checking answer 1 of 1: note...");
   assert.match(text, /Checking answer 1 of 1: note\.\.\. \(0:00\)/, "the wait starts at zero");
-  // The clock ticks on a one-second interval, so a loaded machine can paint
-  // that tick a little late; wait for the line itself instead of the wall clock.
-  // A full-suite run on a loaded machine can delay the one-second tick well
-  // past five seconds; the deadline only has to outlast that, the assertion
-  // still waits for the line itself.
-  await waitFor(() => /\(0:01\)/.test(text), "the wait clock to count up", 15000);
+  t.mock.timers.tick(1000);
   assert.match(text, /\(0:01\)/, "the line counts up, so a stall is visible in minutes");
+  t.mock.timers.tick(1000);
+  assert.match(text, /\(0:02\)/, "and keeps counting");
   stop();
   const kept = text;
-  await sleep(1100);
+  t.mock.timers.tick(5000);
   assert.equal(text, kept, "stopping the clock leaves the last line on screen");
+  t.mock.timers.reset();
 });
 
 test("batch import: a provider error inside OpenCode is reported at once, not waited out", async () => {
