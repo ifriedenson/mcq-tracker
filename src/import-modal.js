@@ -190,15 +190,25 @@ class ImportProgressNotice {
     if (el) {
       if (typeof el.addClass === "function") el.addClass("qt-import-progress-notice");
       if (typeof el.createDiv === "function") {
-        const track = el.createDiv({ cls: "qt-import-progress-track" });
-        this.fill = track.createDiv({ cls: "qt-import-progress-fill" });
+        const track = el.createDiv({
+          cls: "qt-import-progress-track",
+          attr: { role: "progressbar", "aria-label": "Import progress", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": "0" },
+        });
+        // The fill is the visible part of the same reading, not a second one.
+        this.fill = track.createDiv({ cls: "qt-import-progress-fill", attr: { "aria-hidden": "true" } });
+        this.track = track;
       }
     }
   }
   update(label, detail, fraction) {
     const message = detail ? label + "\n" + detail : label;
     if (this.notice && typeof this.notice.setMessage === "function") this.notice.setMessage(message);
-    if (this.fill && this.fill.style) this.fill.style.width = Math.round(Math.max(0, Math.min(1, Number(fraction) || 0)) * 100) + "%";
+    const pct = Math.round(Math.max(0, Math.min(1, Number(fraction) || 0)) * 100);
+    if (this.fill && this.fill.style) this.fill.style.width = pct + "%";
+    if (this.track && typeof this.track.setAttribute === "function") {
+      this.track.setAttribute("aria-valuenow", String(pct));
+      this.track.setAttribute("aria-valuetext", message.replace(/\n/g, " "));
+    }
   }
   cancel() { dismissNotice(this.notice); this.notice = null; }
   finish(message) {
@@ -460,6 +470,10 @@ class PdfImportModal extends QtModal {
       const pct = Math.round(Math.max(0.06, Math.min(0.98, frac)) * 100);
       this.barFill.style.width = pct + "%";
       this.barFill.setAttribute && this.barFill.setAttribute("data-pct", pct + "%");
+      if (this.barWrap && this.barWrap.setAttribute) {
+        this.barWrap.setAttribute("aria-valuenow", String(pct));
+        this.barWrap.setAttribute("aria-valuetext", msg);
+      }
     }
     if (this.batchMode && this.progress) this.progress.update(this.progressLabel || "Importing...", msg, this.batchIndex / Math.max(1, this.batchJobs.length));
   }
@@ -1085,10 +1099,14 @@ class PdfImportModal extends QtModal {
     const start = row.createEl("button", { text: multiple ? "Import " + this.files.length + " files" : "Start import", cls: "mod-cta qt-grow" });
     start.addEventListener("click", () => { if (this.files.length > 1) this.startBatch(); else this.start(); });
     if (this.files.length) {
+      // The overnight button's meaning is on the screen, not only in a tooltip.
+      el.createEl("p", {
+        cls: "qt-hint qt-import-overnight-hint",
+        text: "Overnight imports skip every review click and dialog: each file writes its notes, every note still gets its blind check, and a log note summarizes the run in the morning.",
+      });
       const night = row.createEl("button", {
         text: multiple ? `Start ${this.files.length} files overnight` : "Start overnight",
         cls: "qt-grow",
-        attr: { title: "Import with no review clicks and no dialogs: every file writes its notes, then every note gets its blind check. A log note summarizes the run in the morning." },
       });
       night.addEventListener("click", () => {
         this.unattended = true;
@@ -1577,18 +1595,29 @@ class PdfImportModal extends QtModal {
     const el = this.contentEl;
     el.empty();
     this.headerEl = el.createEl("h3", { text: this.batchMode ? "Importing " + (this.batchIndex + 1) + " of " + this.batchJobs.length + ": " + this.currentFileName() : "Importing" });
+    // The bar is the import's one progress reading; the line above it says which
+    // step is running, and the bar carries that sentence as its value text.
     this.statusEl = el.createDiv({ cls: "qt-hint", text: "Starting..." });
     this.activityEl = el.createDiv({ cls: "qt-tool" });
     const actions = el.createDiv({ cls: "qt-row qt-small-row" });
     const addMore = actions.createEl("button", {
       text: "Add more files...",
       cls: "qt-modal-btn",
-      attr: { title: "Choose another PDF, PowerPoint or Word file. It joins the queue behind the current file." },
     });
     addMore.addEventListener("click", () => this.chooseMoreFiles(addMore));
-    this.barWrap = el.createDiv({ cls: "qt-import-bar-wrap" });
-    this.barFill = this.barWrap.createDiv({ cls: "qt-import-bar-fill" });
-    this.barWrap.setAttr("aria-hidden", "true");
+    el.createEl("p", { cls: "qt-hint qt-import-addmore-hint", text: "Add more files… joins another PDF, PowerPoint or Word file to the queue behind this one." });
+    this.barWrap = el.createDiv({
+      cls: "qt-import-bar-wrap",
+      attr: {
+        role: "progressbar",
+        "aria-label": "Import progress",
+        "aria-valuemin": "0",
+        "aria-valuemax": "100",
+        "aria-valuenow": "0",
+        "aria-valuetext": "Starting...",
+      },
+    });
+    this.barFill = this.barWrap.createDiv({ cls: "qt-import-bar-fill", attr: { "aria-hidden": "true" } });
     const stopDetails = el.createEl("details", { cls: "qt-import-advanced" });
     stopDetails.createEl("summary", { text: "Advanced import controls (Undo, stop options)" });
     stopDetails.createDiv({ cls: "qt-hint", text: "Only open this if the import is stuck or you picked the wrong files. Most imports finish without touching these." });
@@ -2577,7 +2606,7 @@ class PdfImportModal extends QtModal {
       const failedJob = this.batchJobs[this.batchIndex] || {};
       const failedName = (this.file && this.file.name) || (failedJob.file && failedJob.file.name) || this.vaultDoc || "this file";
       el.createEl("h3", { text: "Couldn't import " + failedName });
-      el.createDiv({ cls: "qt-error", text: text });
+      el.createDiv({ cls: "qt-error", attr: { role: "alert" }, text: text });
       el.createEl("p", { cls: "qt-hint", text: "The other files will continue." });
       if (this.batchStopped) this.finishBatch("stopped");
       else if (this.batchIndex + 1 < this.batchJobs.length) this.scheduleNextBatch();
@@ -2587,7 +2616,7 @@ class PdfImportModal extends QtModal {
     const el = this.contentEl;
     el.empty();
     el.createEl("h3", { text: "Couldn't import" });
-    el.createDiv({ cls: "qt-error", text: text });
+    el.createDiv({ cls: "qt-error", attr: { role: "alert" }, text: text });
     const row = el.createDiv({ cls: "qt-row" });
     row.createEl("button", { text: "Back", cls: "qt-grow" }).addEventListener("click", () => this.showSetup());
     row.createEl("button", { text: "Close", cls: "qt-grow" }).addEventListener("click", () => this.close());
@@ -2618,7 +2647,7 @@ class PdfImportModal extends QtModal {
       cls: "qt-hint",
       text: "Check these against the original file. Answers the AI wrote itself are marked, and will be labelled at the top of the note. Untick anything you don't want.",
     });
-    const selection = el.createEl("p", { cls: "qt-hint qt-import-selection" });
+    const selection = el.createEl("p", { cls: "qt-hint qt-import-selection", attr: { role: "status", "aria-live": "polite" } });
     const tools = el.createDiv({ cls: "qt-row qt-small-row" });
     const list = el.createDiv({ cls: "qt-imp-list" });
     const create = el.createEl("button", { cls: "mod-cta qt-modal-btn" });
@@ -2641,8 +2670,8 @@ class PdfImportModal extends QtModal {
       const body = row.createDiv({ cls: "qt-imp-body" });
       const text = str(q.sec.question).replace(/\s+/g, " ");
       const num = q.fm.number !== undefined && q.fm.number !== null && q.fm.number !== "" ? `${q.fm.number}. ` : "";
-      cb.setAttribute("aria-label", `Include ${num}${text.length > 80 ? text.slice(0, 80) + "..." : text}`);
-      body.createDiv({ cls: "qt-imp-title", text: `${num}${text.length > 130 ? text.slice(0, 130) + "..." : text}` });
+      cb.setAttribute("aria-label", `Include ${num}${text}`);
+      body.createDiv({ cls: "qt-imp-title", attr: { title: `${num}${text}` }, text: `${num}${text.length > 130 ? text.slice(0, 130) + "…" : text}` });
       const f = aiFlags(q.fm, q.sec);
       const tags = [q.sec.choices.length ? `${q.sec.choices.length} choices` : "no answer choices"];
       tags.push(!f.hasAnswer ? "no answer" : f.aiAnswer ? `answer ${str(q.fm.answer)} (written by AI)` : `answer ${str(q.fm.answer)} (from the file)`);

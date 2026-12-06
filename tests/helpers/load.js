@@ -287,9 +287,18 @@ const obsidian = {
             addEventListener(ev, fn) {
               el.handlers.push({ ev, fn });
             },
+            createEl: (childTag, childOpts) => this.createEl(childTag, childOpts),
+            createDiv: (childOpts) => this.createEl("div", childOpts),
+            setAttribute(name, value) {
+              el.attrs = el.attrs || {};
+              el.attrs[name] = String(value);
+            },
           };
           this.children.push(el);
           return el;
+        },
+        createDiv(opts) {
+          return this.createEl("div", opts);
         },
       };
       obsidian.notices.push(this.message);

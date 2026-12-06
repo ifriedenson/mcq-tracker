@@ -31,6 +31,16 @@ test("every view and panel form control carries an accessible name", () => {
   assert.deepEqual(missing, [], "visible view and panel controls are named");
 });
 
+test("the import dialog keeps its progress readings and announcements", () => {
+  const s = source("import-modal.js");
+  assert.equal((s.match(/role: "progressbar"/g) || []).length, 2, "both import bars stay named progress readings");
+  assert.equal((s.match(/"aria-label": "Import progress"/g) || []).length, 2, "each one says what it measures");
+  assert.match(s, /qt-import-selection", attr: \{ role: "status", "aria-live": "polite" \}/, "the review count stays a status line");
+  assert.equal((s.match(/cls: "qt-error", attr: \{ role: "alert" \}/g) || []).length, 2, "both failure screens stay announced");
+  assert.match(s, /qt-import-addmore-hint/, "the queue button keeps its visible sentence");
+  assert.match(s, /qt-import-overnight-hint/, "the overnight option keeps its visible sentence");
+});
+
 test("the swept views keep the accessible names the review added", () => {
   const expected = [
     ["exam-view.js", [/aria-label": `Questions in section \$\{i \+ 1\}`/, /aria-label": `Minutes in section \$\{i \+ 1\}`/, /aria-label": "Pick questions"/, /aria-label": "Saved blueprint"/]],

@@ -1,3 +1,9 @@
+## 1.308.11 - 2026-12-06
+
+- **The import dialog says where it is.** Its bar is a progress reading with
+  values, a failure is announced, and the review count, long titles, queue
+  button and overnight option are readable without a tooltip.
+
 ## 1.308.10 - 2026-12-06
 
 - **The import window names itself.** Its panel is a named region, and reopening
