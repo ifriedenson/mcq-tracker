@@ -791,3 +791,34 @@ test("the remaining table commands change the table through the plugin path", as
     assert.ok(check(table), `${action} produced the documented table`);
   }
 });
+
+test("the dock names its groups, announces its status and uses one heading level", () => {
+  const dom = makeDom();
+  const view = new TableControlsView({}, { activeTableContext: () => null, runTableAction: () => ({ ok: true }) });
+  view.containerEl = { children: [null, dom.root] };
+  view.draw();
+  const attrs = (rec) => rec.meta.attrs || {};
+
+  assert.ok(dom.all.some((rec) => rec.meta.tag === "h3" && rec.meta.text === "Advanced Tables"), "the title is a third-level heading");
+  assert.equal(dom.all.filter((rec) => rec.meta.tag === "h4").length, 0, "no fourth-level heading is used");
+  const status = dom.all.find((rec) => attrs(rec).role === "status");
+  assert.ok(status, "the status line is a live region");
+  assert.equal(attrs(status)["aria-live"], "polite");
+
+  const groups = dom.all.filter((rec) => attrs(rec).role === "group");
+  assert.equal(groups.length, TABLE_CONTROL_GROUPS.length, "each control group is a group");
+  for (const group of TABLE_CONTROL_GROUPS) {
+    assert.ok(groups.some((rec) => attrs(rec)["aria-label"] === group.label), `${group.label} names its group`);
+  }
+  const buttons = dom.all.filter((rec) => rec.meta.tag === "button" && attrs(rec)["data-qt-table-command"]);
+  assert.ok(buttons.length >= 18, "the eighteen actions are drawn");
+  assert.ok(
+    buttons.every((rec) => {
+      const spoken = attrs(rec)["aria-label"];
+      return !spoken || !/[↑↓←→Σ]/.test(spoken);
+    }),
+    "plain text is the name, and a glyph label spells the arrow out instead of reading it"
+  );
+  const down = buttons.find((rec) => rec.meta.text === "Row ↓");
+  assert.equal(attrs(down)["aria-label"], "Move row down");
+});

@@ -9,6 +9,17 @@ const { VIEW_TYPE_TABLE_CONTROLS } = require("./constants");
 const { errorDetail, str } = require("./util");
 const { focusFingerprint, focusMatches } = require("./view-helpers");
 
+/** Spoken names for the labels that carry an arrow or a symbol. */
+const SPOKEN_LABELS = {
+  "Row ↓": "Move row down",
+  "Row ↑": "Move row up",
+  "Column →": "Move column right",
+  "Column ←": "Move column left",
+  "Sort ↑": "Sort ascending",
+  "Sort ↓": "Sort descending",
+  "Σ formulas": "Sum formulas",
+};
+
 /** Button groups, in the upstream order (Align, Move, Edit, Sort, More). */
 const TABLE_CONTROL_GROUPS = [
   {
@@ -133,24 +144,27 @@ class TableControlsView extends ItemView {
   paint(container) {
     container.empty();
     const root = container.createDiv({ cls: "qt-table-controls" });
-    root.createEl("h4", { cls: "qt-table-controls-title", text: "Advanced Tables" });
+    root.createEl("h3", { cls: "qt-table-controls-title", text: "Advanced Tables" });
     const context = this.plugin && typeof this.plugin.activeTableContext === "function" ? this.plugin.activeTableContext() : null;
-    const status = root.createEl("p", { cls: "qt-table-controls-status" });
+    const status = root.createEl("p", { cls: "qt-table-controls-status", attr: { role: "status", "aria-live": "polite" } });
     status.setText(
       context
         ? `In a table: ${context.table.rows.length} rows × ${context.table.columns} columns.`
         : "Put the cursor in a table, then use these buttons."
     );
     for (const group of TABLE_CONTROL_GROUPS) {
-      const row = root.createDiv({ cls: "qt-table-controls-row" });
-      row.createSpan({ cls: "qt-table-controls-label", text: group.label });
+      const row = root.createDiv({ cls: "qt-table-controls-row", attr: { role: "group", "aria-label": group.label } });
+      const label = row.createSpan({ cls: "qt-table-controls-label", text: group.label });
+      // The group already carries the name, so the visible caption is not read twice.
+      label.setAttr("aria-hidden", "true");
       const buttons = row.createDiv({ cls: "qt-table-controls-buttons" });
       for (const entry of group.actions) {
         const id = entry[0];
         const label = entry[1];
         const button = buttons.createEl("button", { cls: "qt-table-controls-button", text: label });
         button.setAttribute("type", "button");
-        button.setAttribute("aria-label", label);
+        // Plain labels are their own name; the glyph buttons spell the arrow out.
+        if (SPOKEN_LABELS[label]) button.setAttribute("aria-label", SPOKEN_LABELS[label]);
         button.setAttribute("data-qt-table-command", id);
         if (typeof button.addEventListener === "function") {
           button.addEventListener("click", () => {
