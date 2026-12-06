@@ -14,6 +14,14 @@ const WHATS_NEW_STORAGE_KEY = "mcqTrackerWhatsNew";
 
 const RELEASES = [
   {
+    version: "1.308.12",
+    date: "December 6, 2026",
+    title: "No screen changes this time",
+    bullets: [
+      "No screen changes this time: the notes no longer list practice work that had already shipped.",
+    ],
+  },
+  {
     version: "1.308.11",
     date: "December 6, 2026",
     title: "The import says where it is",

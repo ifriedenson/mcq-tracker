@@ -213,6 +213,16 @@ the duplicate `<select>`, the pointer-only timeline and long-press cancel, the
 canvas resize handle, the 2.2 s module-over pacing, the 22 px pause target and
 the eliminated-choice fade.
 
+Re-read at 1.308.12 against `src/practice-view.js`, row by row: every **Fixed**
+row above still holds — the two `role="timer"` countdowns at `:1293`/`:2092`,
+the `aria-pressed` filter chips and their `for` labels, the seven named
+free-text fields with `autocomplete="off"`, both phone tab strips as
+`role="tablist"` with `role="tabpanel"` panels, and the status nodes at
+`:2147`/`:3187`. Nothing code-only is left open here; **no row was converted
+this pass and nothing was pinned**, because nothing was open. The
+“Code-only queue” entry that listed these rows as outstanding was the stale
+item, and it is corrected below.
+
 - **P0** `:1633`, `:1625-1628`, `:1665-1672` — `aria-pressed` set once and never updated; the true/false branch never sets it — **Fixed**: the click path now repaints class *and* `aria-pressed` for every choice from `this.sel`/`picked`, so a second answer releases the first in single and multi modes. Pinned by `tests/practice-interaction.test.js` (“practice: the pressed state follows the answer instead of the first choice”), which fails on the old build-time-only attribute.
 - **P0** `:581-641` — Submit replaces the view; focus drops and the verdict is not announced — **Fixed**: `submit()` sets `verdictFocus` before the repaint; the result banner is `role="status"` with `aria-live="polite"`, and its title is `tabindex="-1"` and receives focus, on both the desktop split and the phone result bar. Pinned by “practice: Submit hands focus to the verdict and marks it as a status”, which fails on the old build (no tabindex, no role, focus stays on the gone button).
 - **P1** `:1573`, `:1730-1746` — Submit gated on confidence, gate unnamed, buttons unpressed — **Fixed**: the gate is a `span` with an id and Submit carries `aria-describedby`, so the reason Submit is disabled is announced with the button; while the gate is closed it reads “Choose how sure you are to enable Submit.” and clears once a chip is chosen. The confidence host is a labelled `group` and each chip reports `aria-pressed` on build and on every click. Pinned by `tests/practice-interaction.test.js` (“practice: the confidence gate is named and the chips report their press”), which fails on the old unnamed gate and attribute-less chips.
@@ -718,11 +728,13 @@ nothing here is a vague “needs work”.
 
 ### Code-only queue (no outside blocker; the exact edit is named)
 
-These are mechanical and deliberately left for the pane's own next pass so each
-arrives with its restored-state or announcement test, not as a half-conversion:
+Each section's own heading is authoritative: where a bullet here and its section
+disagree, the section wins. The Practice, Study workspace and Import entries were
+re-read against their source at 1.308.12 and now say what is actually left:
 
 - **Today:** every row in this bullet is Fixed this pass — see the Today section.
-- **Practice:** named filter chips and `for` on their labels (`:818-828`), a `role="status"` line for module-over and the section change, `role="timer"` on the countdowns (`:1218`, `:1933`), `…` and `name`/`autocomplete` on the inputs (`:812`, `:2556`, `:2634`, `:3147`), `deleteWithUndo` on the six remaining deletes (`:2716`, `:2773`, `:2996`, `:3118`, `:3161`, `:3626`), `aria-pressed` on the section tabs (`:301`, `:782`, `:2060`), the visible duration in the grid-cell labels (`:2580`).
+- **Practice:** settled — no code-only row is open. The named filter chips and their `for` labels, the module-over status, `role="timer"` on both countdowns, the named fields with `…`/`autocomplete="off"` and the two tab strips all shipped in 1.308.0 and still hold (see the Practice section). What remains there is Blocked: the 21 chips with the duplicate `<select>`, the pointer-only timeline and long-press cancel, the canvas handle, the 2.2 s pacing, the 22 px pause target and the eliminated-choice fade.
+- **Study workspace:** settled — its six deletes carry names and `deleteWithUndo`, the section strip is a `role="tablist"`, the time-grid cell names its visible duration, and the generated fields are tied to their labels (see its section). Blocked: the 21 tabs with the duplicate `<select>`, the pointer-only timeline and long-press cancel, the canvas handle and the drag-only date move.
 - **Reference:** every item in this bullet is Fixed except the `Intl.NumberFormat`/tabular half of `:3028`, which stays Blocked on the locale seam — see the Reference section.
 - **Cards:** `aria-pressed` on the deck/course/quality chips (`:531-541`, `:713-724`), the visible word in the “Fix” label (`:686-690`), one name for the answer textarea (`:1316-1321`), a dictation label that follows the text (`:1331-1337`), linked hints and `title` on truncated titles (`:471-475`).
 - **Review sidebar:** `aria-pressed` on List/Calendar (`:97-104`), `for`/`aria-labelledby` on the three fields (`:145-166`), `deleteWithUndo` on “Remove from review” with its own restored-state test (`:270-274`), the stat explanations moved out of `title` (`:126-133`).
@@ -736,7 +748,7 @@ arrives with its restored-state or announcement test, not as a half-conversion:
 - **Study statistics:** column headers and arrow navigation on the heatmap (`:174-188`), the three `div` tables (`:127-137`, `:212-247`), future cells out of the keyboard path (`:184`), `selectedHeatDay` initialised (`:42`, `:185`, `:190`), KPI label casing (`:74-80`).
 - **Assignments:** task context in the repeated row actions (`:232-243`), a count/empty announcement on filter change (`:130-132`), separators in the summary (`:67-72`).
 - **Timed test:** navigator names carrying answered/flagged state (`:759-767`), a status line at the section boundary (`:243`), `h2` page titles (`:313`, `:913`), the setup fields grouped (`:138-152`), a per-minute clock announcement (`:116`), the disabled Remove explanation (`:362`).
-- **Import window/dialog:** `createSession` routed through `QtModal.open()` so `describeDialog()` names the panel (`import-window.js:57-66`), the reopen repaint moved to the paint path (`:89-90`), a `progressbar` and live status on the bar (`import-modal.js:1580`, `:456-462`), `role="alert"` on the failure block (`:2579-2589`), the review count and titles (`:2623-2629`, `:2645-2646`, `:1583-1586`), one bar on the progress notice (`:255-270`), the overnight option's meaning (`:1088-1093`).
+- **Import window/dialog:** settled — the panel is a named, focusable region and reopening returns focus (1.308.10), and both bars are named progress readings, failures are announced, and the review count, long titles, queue button and overnight option read on screen (1.308.11). The window is deliberately **not** routed through `QtModal.open()`: the panel outlives its popout and closing a window must not cancel a running import, so the panel carries the name and focus itself (see the Import window section). Blocked: the collapsed stop disclosure (owner), focus after the screen rebuild (interaction model) and the shimmer under reduced motion (rendered check).
 
 ## Established conversion
 

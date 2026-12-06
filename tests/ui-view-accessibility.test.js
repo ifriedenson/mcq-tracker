@@ -31,6 +31,15 @@ test("every view and panel form control carries an accessible name", () => {
   assert.deepEqual(missing, [], "visible view and panel controls are named");
 });
 
+test("the practice pane keeps the names, timers and labels the audit added", () => {
+  const s = source("practice-view.js");
+  assert.equal((s.match(/role: "timer"/g) || []).length, 2, "both countdowns stay timers");
+  assert.match(s, /attr: \{ role: "tablist" \}/, "the phone passage strip stays a tablist");
+  assert.equal((s.match(/setAttr\("role", "tabpanel"\)/g) || []).length, 2, "both strips keep a labelled panel");
+  assert.ok((s.match(/autocomplete: "off"/g) || []).length >= 6, "every free-text field still refuses autofill");
+  assert.match(s, /attr: key === "folder" && asSearch \? \{ for: `\$\{labelId\}-field` \}/, "the folder field stays pointed at by its label");
+});
+
 test("the import dialog keeps its progress readings and announcements", () => {
   const s = source("import-modal.js");
   assert.equal((s.match(/role: "progressbar"/g) || []).length, 2, "both import bars stay named progress readings");

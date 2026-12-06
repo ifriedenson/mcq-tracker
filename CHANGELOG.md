@@ -1,3 +1,8 @@
+## 1.308.12 - 2026-12-06
+
+- **No screen changes.** The audit notes no longer list practice work that had
+  already shipped, and the queue now points at each section as authoritative.
+
 ## 1.308.11 - 2026-12-06
 
 - **The import dialog says where it is.** Its bar is a progress reading with
