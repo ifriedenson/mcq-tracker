@@ -20,9 +20,15 @@ function formatMedian(value, key) {
   return key === "intervals" || key === "stability" ? `${text}d` : text;
 }
 
-function bar(container, value, max, cls) {
-  const track = container.createDiv({ cls: `qt-stat-bar ${cls || ""}`.trim() });
-  const width = max > 0 ? Math.max(0, Math.min(100, (Number(value) / max) * 100)) : 0;
+function bar(container, value, max, cls, label) {
+  const limit = Math.max(0, Number(max) || 0);
+  const at = Math.max(0, Math.min(limit, Number(value) || 0));
+  const track = container.createDiv({
+    cls: `qt-stat-bar ${cls || ""}`.trim(),
+    attr: { role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(limit), "aria-valuenow": String(at) },
+  });
+  if (label) track.setAttr("aria-label", label);
+  const width = limit > 0 ? Math.max(0, Math.min(100, (at / limit) * 100)) : 0;
   const fill = track.createDiv({ cls: "qt-stat-bar-fill" });
   if (fill.style) fill.style.width = `${width}%`;
   return track;
@@ -117,7 +123,7 @@ class StudyStatsView extends ItemView {
     for (const bucket of mix.buckets) {
       const row = card.createDiv({ cls: "qt-study-stats-dist-row" });
       row.createSpan({ cls: "qt-study-stats-dist-label", text: bucket.rating.charAt(0).toUpperCase() + bucket.rating.slice(1) });
-      bar(row, bucket.count, max, `is-${bucket.rating}`);
+      bar(row, bucket.count, max, `is-${bucket.rating}`, `${bucket.rating} reviews`);
       row.createSpan({ cls: "qt-study-stats-dist-count", text: `${bucket.count} · ${pct(bucket.share)}` });
     }
     card.createDiv({ cls: "qt-hint", text: `Again rate ${pct(mix.againRate)} across ${mix.total} rated review${mix.total === 1 ? "" : "s"}.` });
@@ -239,7 +245,7 @@ class StudyStatsView extends ItemView {
       labeledCell(line, "Reviews", row.attempts);
       const value = labeledCell(line, "Retention", undefined, "qt-study-stats-retention");
       value.createSpan({ text: pct(row.retention) });
-      bar(value, row.retention === null ? 0 : row.retention * 100, 100, "is-retention");
+      bar(value, row.retention === null ? 0 : row.retention * 100, 100, "is-retention", `${row.label} retention`);
     }
     const total = table.createDiv({ cls: "qt-study-stats-row is-total" });
     labeledCell(total, "Maturity", "All reviews");
@@ -257,7 +263,7 @@ class StudyStatsView extends ItemView {
     const line = card.createDiv({ cls: "qt-study-stats-memory" });
     line.createDiv({ cls: "qt-study-stats-big", text: pct(data.metrics.memoryNow) });
     line.createDiv({ cls: "qt-study-row-meta", text: `${data.metrics.memoryCards} FSRS card${data.metrics.memoryCards === 1 ? "" : "s"} with a stability estimate.` });
-    bar(card, data.metrics.memoryNow * 100, 100, "is-memory");
+    bar(card, data.metrics.memoryNow * 100, 100, "is-memory", "Chance of recall now");
   }
 
   renderDistributions(root, data) {
@@ -285,7 +291,7 @@ class StudyStatsView extends ItemView {
       for (const bucket of dist.buckets) {
         const row = block.createDiv({ cls: "qt-study-stats-dist-row" });
         row.createSpan({ cls: "qt-study-stats-dist-label", text: bucket.label });
-        bar(row, bucket.count, max, "is-dist");
+        bar(row, bucket.count, max, "is-dist", `${label}: ${bucket.label}`);
         row.createSpan({ cls: "qt-study-stats-dist-count", text: String(bucket.count) });
       }
     }

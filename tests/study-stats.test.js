@@ -2,6 +2,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { load } = require("./helpers/load");
+const { makeDom } = require("./helpers/fake");
 
 const { T } = load();
 const S = T.studyStats;
@@ -198,4 +199,17 @@ test("buildStudyStats exposes answer-time and slow-answer analytics on real rows
   assert.equal(data.timing.slow.share, 0.5);
   assert.equal(data.timing.slow.rows[0].path, "Questions/q.md");
   assert.equal(data.timing.averageSeconds, 22.5);
+});
+
+test("study statistics: every meter is a progressbar with its own values", () => {
+  const view = new T.StudyStatsView({}, {});
+  const dom = makeDom();
+  view.renderMemory(dom.root, { metrics: { memoryNow: 0.5, memoryCards: 4 } });
+  const meters = dom.all.filter((rec) => rec.meta.attrs && rec.meta.attrs.role === "progressbar");
+  assert.equal(meters.length, 1, "the memory meter is a progressbar");
+  const attrs = meters[0].meta.attrs;
+  assert.equal(attrs["aria-valuemin"], "0");
+  assert.equal(attrs["aria-valuemax"], "100");
+  assert.equal(attrs["aria-valuenow"], "50");
+  assert.equal(attrs["aria-label"], "Chance of recall now");
 });
