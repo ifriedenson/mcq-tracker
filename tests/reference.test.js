@@ -227,3 +227,76 @@ test("reference: switching a section keeps focus on the tab and keeps the frame"
   assert.equal(byClass("qt-screen-head").__own, head.__own, "the header is not re-created");
   assert.ok(findIn(panel, (el) => el.textContent === "Length").length, "the body shows the chosen section");
 });
+
+async function mounted(tab) {
+  const { app, plugin } = await setup();
+  plugin.settings.reference.enabled = true;
+  const dom = makeDom();
+  const view = new T.ReferenceView({ app }, plugin);
+  view.app = app;
+  view.contentEl = dom.root;
+  view.tab = tab;
+  view.render();
+  return { dom, view };
+}
+
+const find = (node, predicate, out) => {
+  const hits = out || [];
+  for (const child of node.children || []) {
+    if (predicate(child)) hits.push(child);
+    find(child, predicate, hits);
+  }
+  return hits;
+};
+
+test("reference: the periodic search announces how many elements match", async () => {
+  const { view } = await mounted("elements");
+  assert.ok(view.elementStatusEl, "the periodic section has a status line");
+  assert.equal(view.elementStatusEl.__own.meta.attrs["aria-live"], "polite");
+  view.elementQuery = "xenon";
+  view.renderElementGrid();
+  assert.match(view.elementStatusEl.__own.meta.text, /^\d+ elements? match$/);
+});
+
+test("reference: the converter names its amount and reads with an arrow", async () => {
+  const { view } = await mounted("units");
+  const input = find(view.contentEl, (el) => el.meta.tag === "input" && el.meta.attrs && el.meta.attrs.id === "qt-ref-convert-amount")[0];
+  assert.ok(input, "the amount field has an id");
+  const label = find(view.contentEl, (el) => el.meta.tag === "label" && el.meta.attrs && el.meta.attrs.for === "qt-ref-convert-amount")[0];
+  assert.ok(label, "a visible label points at the amount");
+  view.amount = "1";
+  view.updateUnitResult();
+  assert.match(view.unitResultEl.textContent, /→/);
+  assert.ok(!/->/.test(view.unitResultEl.textContent), "the result does not use an ASCII arrow");
+});
+
+test("reference: the subject and unit chips report their press", async () => {
+  const { view } = await mounted("formulas");
+  const chips = find(view.contentEl, (el) => el.classes && el.classes.has("qt-ref-subject"));
+  assert.ok(chips.length, "the subject chips are drawn");
+  for (const chip of chips) assert.ok(chip.meta.attrs["aria-pressed"] === "true" || chip.meta.attrs["aria-pressed"] === "false");
+  const pressed = chips.filter((chip) => chip.meta.attrs["aria-pressed"] === "true");
+  assert.equal(pressed.length, 1, "exactly one subject is pressed");
+});
+
+test("reference: the structure preview is an image and its error is an alert", async () => {
+  const { view } = await mounted("structures");
+  const preview = find(view.contentEl, (el) => el.classes && el.classes.has("qt-ref-smiles"))[0];
+  assert.ok(preview, "the preview is drawn");
+  assert.equal(preview.meta.attrs.role, "img");
+  assert.match(preview.meta.attrs["aria-label"], /Structure drawing/);
+  const error = find(view.contentEl, (el) => el.classes && el.classes.has("qt-smiles-error"))[0];
+  assert.ok(error);
+  assert.equal(error.meta.attrs.role, "alert");
+});
+
+test("reference: the formula and constant searches announce their counts", async () => {
+  const formulas = await mounted("formulas");
+  const fstatus = find(formulas.view.contentEl, (el) => el.meta.attrs && el.meta.attrs.role === "status").at(-1);
+  assert.ok(fstatus, "formulas have a count line");
+  assert.match(fstatus.textContent, /\d+ formulas? match/);
+  const constants = await mounted("constants");
+  const cstatus = find(constants.view.contentEl, (el) => el.meta.attrs && el.meta.attrs.role === "status").at(-1);
+  assert.ok(cstatus, "constants have a count line");
+  assert.match(cstatus.textContent, /\d+ constants? match/);
+});

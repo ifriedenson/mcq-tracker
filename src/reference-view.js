@@ -2906,6 +2906,7 @@ class ReferenceView extends ItemView {
       attr: { type: "search", placeholder: "Search by name, symbol or atomic number", "aria-label": "Search elements" },
     });
     search.value = this.elementQuery;
+    this.elementStatusEl = root.createDiv({ cls: "qt-hint", attr: { role: "status", "aria-live": "polite" } });
     search.addEventListener("input", () => {
       this.elementQuery = search.value;
       this.renderElementGrid();
@@ -2928,7 +2929,13 @@ class ReferenceView extends ItemView {
     const grid = this.periodicGridEl;
     if (!grid) return;
     grid.empty();
-    for (const element of searchElements(this.elementQuery)) {
+    const matches = searchElements(this.elementQuery);
+    if (this.elementStatusEl) {
+      this.elementStatusEl.setText(
+        matches.length ? `${matches.length} element${matches.length === 1 ? "" : "s"} match` : "No elements match that search."
+      );
+    }
+    for (const element of matches) {
       const cell = grid.createEl("button", {
         cls: `qt-ref-element is-${element.category}${this.selectedElement && this.selectedElement.z === element.z ? " is-selected" : ""}`,
         attr: { "aria-label": `${element.name}, atomic number ${element.z}`, role: "gridcell" },
@@ -2948,7 +2955,7 @@ class ReferenceView extends ItemView {
         this.render();
       });
     }
-    if (!searchElements(this.elementQuery).length) grid.createDiv({ cls: "qt-hint", text: "No elements match that search." });
+    if (!matches.length) grid.createDiv({ cls: "qt-hint", text: "No elements match that search." });
   }
 
   renderElementDetail() {
@@ -2957,7 +2964,7 @@ class ReferenceView extends ItemView {
     detail.empty();
     const element = this.selectedElement;
     if (!element) {
-      detail.createDiv({ cls: "qt-ref-note", text: "Tap an element to see its name, atomic mass and category." });
+      detail.createDiv({ cls: "qt-ref-note", text: "Select an element to see its name, atomic mass and category." });
       return;
     }
     detail.createEl("h3", { text: `${element.symbol} - ${element.name}` });
@@ -2981,8 +2988,8 @@ class ReferenceView extends ItemView {
       attr: { type: "text", placeholder: "SMILES (for example: c1ccccc1, CCO, CC(=O)O)", "aria-label": "SMILES string" },
     });
     input.value = this.smilesInput;
-    const preview = root.createDiv({ cls: "qt-ref-smiles" });
-    const error = root.createDiv({ cls: "qt-smiles-error" });
+    const preview = root.createDiv({ cls: "qt-ref-smiles", attr: { role: "img", "aria-label": "Structure drawing" } });
+    const error = root.createDiv({ cls: "qt-smiles-error", attr: { role: "alert" } });
     const draw = () => {
       this.smilesInput = input.value.trim();
       preview.empty();
@@ -2991,8 +2998,10 @@ class ReferenceView extends ItemView {
       const result = renderSmilesSvg(this.smilesInput);
       if (!result.ok) {
         error.setText(result.error);
+        preview.setAttr("aria-label", "Structure drawing, no structure");
         return;
       }
+      preview.setAttr("aria-label", `Structure drawing for ${this.smilesInput}`);
       preview.innerHTML = safeSvg(result.svg);
     };
     input.addEventListener("input", draw);
@@ -3016,6 +3025,7 @@ class ReferenceView extends ItemView {
       attr: { type: "search", placeholder: "Search formulas (e.g. quadratic)", "aria-label": "Search formulas" },
     });
     search.value = this.query;
+    this.formulaCountEl = root.createDiv({ cls: "qt-hint", attr: { role: "status", "aria-live": "polite" } });
     search.addEventListener("input", () => {
       this.query = search.value;
       this.renderFormulaList();
@@ -3023,7 +3033,7 @@ class ReferenceView extends ItemView {
 
     const subjects = root.createDiv({ cls: "qt-row qt-small-row qt-ref-subjects" });
     for (const subject of REFERENCE_SUBJECTS) {
-      const button = subjects.createEl("button", { text: subject.label, cls: "qt-ref-subject" });
+      const button = subjects.createEl("button", { text: subject.label, cls: "qt-ref-subject", attr: { "aria-pressed": this.subject === subject.id ? "true" : "false" } });
       if (this.subject === subject.id) button.addClass("mod-cta");
       button.addEventListener("click", () => {
         this.subject = subject.id;
@@ -3047,10 +3057,12 @@ class ReferenceView extends ItemView {
     if (!list) return;
     list.empty();
     const formulas = searchFormulas(this.query, this.subject);
-    if (!formulas.length) {
-      list.createDiv({ cls: "qt-hint", text: "No formulas match that search." });
-      return;
+    if (this.formulaCountEl) {
+      this.formulaCountEl.setText(
+        formulas.length ? `${formulas.length} formula${formulas.length === 1 ? "" : "s"} match` : "No formulas match that search."
+      );
     }
+    if (!formulas.length) return;
     for (const formula of formulas) {
       const card = list.createDiv({ cls: "qt-ref-formula" });
       const head = card.createDiv({ cls: "qt-ref-formula-head" });
@@ -3064,7 +3076,7 @@ class ReferenceView extends ItemView {
   renderUnits(root) {
     const categories = root.createDiv({ cls: "qt-row qt-small-row qt-ref-subjects" });
     for (const category of UNIT_CATEGORIES) {
-      const button = categories.createEl("button", { text: category.label, cls: "qt-ref-subject" });
+      const button = categories.createEl("button", { text: category.label, cls: "qt-ref-subject", attr: { "aria-pressed": this.unitCategoryId === category.id ? "true" : "false" } });
       if (this.unitCategoryId === category.id) button.addClass("mod-cta");
       button.addEventListener("click", () => {
         this.unitCategoryId = category.id;
@@ -3078,9 +3090,10 @@ class ReferenceView extends ItemView {
     const category = unitCategory(this.unitCategoryId);
     if (!category) return;
     const card = root.createDiv({ cls: "qt-ref-converter" });
+    card.createEl("label", { text: "Value to convert", attr: { for: "qt-ref-convert-amount", id: "qt-ref-convert-amount-label" } });
     const amount = card.createEl("input", {
       cls: "qt-ref-amount",
-      attr: { type: "number", step: "any", inputmode: "decimal", "aria-label": "Value to convert" },
+      attr: { id: "qt-ref-convert-amount", type: "number", step: "any", inputmode: "decimal", name: "convert-amount", autocomplete: "off", "aria-labelledby": "qt-ref-convert-amount-label" },
     });
     amount.value = this.amount;
     amount.addEventListener("input", () => {
@@ -3128,7 +3141,7 @@ class ReferenceView extends ItemView {
     const category = unitCategory(this.unitCategoryId);
     const toUnit = category ? category.units.find((u) => u.id === this.toUnit) : null;
     const suffix = toUnit ? toUnit.label.replace(/^.*\(([^)]+)\)$/, "$1") : this.toUnit;
-    this.unitResultEl.setText(`${formatReferenceNumber(this.amount)} -> ${formatReferenceNumber(out)} ${suffix}`);
+    this.unitResultEl.setText(`${formatReferenceNumber(this.amount)} → ${formatReferenceNumber(out)} ${suffix}`);
   }
 
   renderConstants(root) {
@@ -3137,6 +3150,7 @@ class ReferenceView extends ItemView {
       attr: { type: "search", placeholder: "Search constants", "aria-label": "Search constants" },
     });
     search.value = this.constantQuery;
+    this.constantCountEl = root.createDiv({ cls: "qt-hint", attr: { role: "status", "aria-live": "polite" } });
     search.addEventListener("input", () => {
       this.constantQuery = search.value;
       this.renderConstantList();
@@ -3150,10 +3164,12 @@ class ReferenceView extends ItemView {
     if (!list) return;
     list.empty();
     const constants = searchConstants(this.constantQuery);
-    if (!constants.length) {
-      list.createDiv({ cls: "qt-hint", text: "No constants match that search." });
-      return;
+    if (this.constantCountEl) {
+      this.constantCountEl.setText(
+        constants.length ? `${constants.length} constant${constants.length === 1 ? "" : "s"} match` : "No constants match that search."
+      );
     }
+    if (!constants.length) return;
     for (const constant of constants) {
       const row = list.createDiv({ cls: "qt-ref-constant" });
       row.createEl("strong", { cls: "qt-ref-symbol", text: constant.symbol });

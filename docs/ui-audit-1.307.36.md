@@ -117,6 +117,7 @@ queue at the end of this document.
 | Today: heading before the date in DOM order, the count line is a live region, the mastery filter is named by a real label, a grade run reports inline as well as in a Notice, and the course field is not autofilled | `src/today-view.js`, `styles.css`, `tests/today.test.js` |
 | Practice: filter chips report `aria-pressed`, the folder/mode labels are tied to their controls, the module-over screen is a polite status, all seven free-text fields are named and not autofilled, and both timers are labelled `role="timer"` | `src/practice-view.js`, `tests/practice-interaction.test.js` |
 | Study workspace: generated fields have real labels, the section strip is a tablist with `aria-selected` and a named tabpanel, the five bare deletes are named and go through the shared undo, and the time grid names its planned minutes | `src/study-workspace-view.js`, `tests/study-workspace-tabs.test.js` |
+| Reference: element, formula and constant searches announce their counts, the structure preview is an image with a live error, subject/unit chips report `aria-pressed`, and the converter amount has a visible label and a real arrow | `src/reference-view.js`, `tests/reference.test.js` |
 
 The backlog below carries a state on every row.
 
@@ -247,16 +248,24 @@ Every finding in this section is **Fixed** this pass, pinned in
 
 ## Reference — `src/reference-view.js`
 
+This pass settled five of the section's code rows (element-search count, SMILES
+role and live errors, subject/unit chip press, converter label, formula and
+constant counts). Still **Blocked**: the tab strip plus duplicate `<select>` and
+the periodic-table grid (control-model decisions), the geometry canvas, the
+ASCII arrow plus `Intl.NumberFormat`/tabular figures (`locale-seam`, identical
+output under `en-US`), spelled-out keypad names (already carried, needs its own
+case) and the graph/matrix input names.
+
 - **P1** `:344-355` — 14 tabs selected by `mod-cta` only; no `aria-pressed`/`aria-selected`; duplicate `<select>` — **Blocked** `interaction-model`: the section `<select>` and the tab strip write the same state through two paths, so one has to go or become a real tablist with one roving tab stop; that is a control-model decision, not a repaint. The focus and teardown half of the same lines is fixed below.
 - **P1** `:349-353` (+ `:2849`, `:2964`, `:2923`, `:585`, `:1321`) — tab/choice click re-renders the shell, dropping focus — **Fixed**: the pane mounts its frame once (header, section picker, tab strip, body) and later repaints redraw only the tab strip and the body through `render(focusKey)`/`paint()` with the shared focusin fingerprint, so a section switch keeps the keyboard on the pressed tab and restores `scrollTop` without tearing the pane down. Every other `render()` call in the pane (calculator mode, graph, period table, sheets, AP) goes through the same path. Pinned by `tests/reference.test.js` (“reference: switching a section keeps focus on the tab and keeps the frame”), which fails on the parent tree.
 - **P1** `:2816-2834` — `role="grid"` → `gridcell` buttons with no rows, overriding the button role — **Blocked** `interaction-model`: the periodic table needs a real grid or plain buttons plus a labelled group; either is a rebuild of that section.
-- **P1** `:2836-2852` — element search re-filters with no live region or result count — **Blocked** `pane-pass`.
+- **P1** `:2836-2852` — element search re-filters with no live region or result count — **Fixed**: the section keeps a `role="status"` line that says “N elements match” (or “No elements match that search.”) on every filter. Pinned by “reference: the periodic search announces how many elements match”.
 - **P1** `:735-741` — geometry canvas is `role="application"` with no keydown handler — **Blocked** `interaction-model`.
-- **P1** `:2882-2893` — SMILES SVG has no `role="img"`/`<title>`; errors are not live — **Blocked** `pane-pass`.
-- **P1** `:2964-2970` (+ `:395-405`, `:2923`) — unit/calculator/subject chips mark selection with colour only — **Blocked** `pane-pass`.
-- **P2** `:2966-2980` — converter amount has no visible label — **Blocked** `pane-pass`.
+- **P1** `:2882-2893` — SMILES SVG has no `role="img"`/`<title>`; errors are not live — **Fixed**: the preview is `role="img"` with a name that carries the SMILES string, and the error block is `role="alert"`. Pinned by “reference: the structure preview is an image and its error is an alert”.
+- **P1** `:2964-2970` (+ `:395-405`, `:2923`) — unit/calculator/subject chips mark selection with colour only — **Fixed** for the subject and unit-category chips: each reports `aria-pressed`, so the pressed one is announced. Pinned by “reference: the subject and unit chips report their press”.
+- **P2** `:2966-2980` — converter amount has no visible label — **Fixed**: a `<label for>` names the amount field, which also carries `name`/`autocomplete`. Pinned by “reference: the converter names its amount and reads with an arrow”.
 - **P2** `:3028` — `->` instead of `→`; `String(number)` instead of `Intl.NumberFormat`; no `tabular-nums` — **Blocked** `pane-pass`.
-- **P2** `:2914-2924`, `:3039-3043` — formula/constant search filters silently — **Blocked** `pane-pass`.
+- **P2** `:2914-2924`, `:3039-3043` — formula/constant search filters silently — **Fixed**: both sections keep a `role="status"` line with “N formulas/constants match”, updated on every keystroke. Pinned by “reference: the formula and constant searches announce their counts”.
 - **P2** `:443-450` — keypad function keys announced literally ("s i n open paren") — **Blocked** `pane-pass`.
 - **P2** `:2790` — "Tap an element" in a desktop dock — **Blocked** `pane-pass`.
 - **P2** — calculator/matrix/graph inputs lack `name` and `autocomplete` — **Blocked** `pane-pass`.
