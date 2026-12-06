@@ -220,3 +220,20 @@ test("local events: the month grid is one tab stop and the arrows walk it", asyn
   assert.equal(focused.getAttribute("data-date"), "2026-11-08", "the keyboard lands on the day it moved to");
   assert.equal(focused.getAttribute("tabindex"), "0");
 });
+
+test("local events: the category filter is a pressed toggle in a named group", async () => {
+  const { view } = await mountedLocalEvents();
+  const tabs = () => findIn(view.contentEl, (el) => el.classes && el.classes.has("qt-local-events-tab"));
+  const group = findIn(view.contentEl, (el) => el.getAttribute && el.getAttribute("role") === "group").at(-1);
+  assert.ok(group, "the categories are one group");
+  assert.equal(group.getAttribute("aria-label"), "Event category");
+  const study = tabs().find((tab) => tab.textContent === "Study");
+  const all = tabs().find((tab) => tab.textContent === "All");
+  assert.equal(study.getAttribute("aria-pressed"), "false");
+  assert.equal(all.getAttribute("aria-pressed"), "true", "All is the current filter");
+
+  await clickElement(study);
+  const rebuilt = tabs().find((tab) => tab.textContent === "Study");
+  assert.equal(rebuilt.getAttribute("aria-pressed"), "true", "the pressed category follows the filter");
+  assert.equal(tabs().find((tab) => tab.textContent === "All").getAttribute("aria-pressed"), "false");
+});

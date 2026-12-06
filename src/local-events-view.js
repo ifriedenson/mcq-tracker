@@ -249,10 +249,11 @@ class LocalEventsView extends ItemView {
       actions.createEl("button", { text: "Next month" }).addEventListener("click", () => this.shiftMonth(1));
     }
 
-    const tabs = root.createDiv({ cls: "qt-local-events-tabs" });
+    const tabs = root.createDiv({ cls: "qt-local-events-tabs", attr: { role: "group", "aria-label": "Event category" } });
     for (const [id, label] of [["all", "All"], ...LOCAL_EVENT_CATEGORIES.map((item) => [item.id, item.label])]) {
       const button = tabs.createEl("button", { cls: "qt-local-events-tab", text: label });
       if (this.filter === id) button.addClass("is-active");
+      button.setAttr("aria-pressed", this.filter === id ? "true" : "false");
       button.addEventListener("click", () => {
         this.filter = id;
         this.render();
