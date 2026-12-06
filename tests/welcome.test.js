@@ -328,7 +328,7 @@ test("welcome: the quick start shows the example, direct install and feedback", 
   assert.ok(dom.find("Welcome to MCQ Tracker").length);
   assert.ok(dom.find("Try the example question").length);
   assert.ok(dom.find("Install OpenCode").length);
-  assert.ok(dom.find("Send feedback").length);
+  assert.equal(dom.find("Send feedback").length, 0, "feedback has one door, in Settings");
   assert.ok(dom.find("Read the quick start guide").length);
   await dom.click("Try the example question");
   assert.equal(opened, 1);

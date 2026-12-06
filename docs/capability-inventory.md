@@ -5,7 +5,7 @@ plugin's registered commands, not from prose. Each row names the exports a group
 and the test files that cite that group; `tests/capability-inventory.test.js` re-derives
 the table and fails if a group, export count, command or citing test drifts.
 
-**Modules:** 476 groups, 3351 exports. **Commands:** 256. **Gaps:** 3 groups and 0 commands with no citing test (listed at the end).
+**Modules:** 475 groups, 3347 exports. **Commands:** 256. **Gaps:** 3 groups and 0 commands with no citing test (listed at the end).
 
 ## Modules
 
@@ -90,7 +90,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `TranscriptPracticeModal` | 0 | `tests/feature-surfaces.test.js` |
 | `WeakSpotModal` | 0 | `tests/feature-surfaces.test.js` |
 | `WelcomeModal` | 0 | `tests/feature-surfaces.test.js`, `tests/platform-branches.test.js`, `tests/welcome.test.js` |
-| `WhatsNewModal` | 0 | `tests/feature-surfaces.test.js`, `tests/whats-new.test.js` |
+| `WhatsNewModal` | 0 | `tests/feature-surfaces.test.js`, `tests/feedback-survey.test.js`, `tests/whats-new.test.js` |
 | `activityLevel` | 0 | `tests/analytics.test.js` |
 | `adaptiveSession` | 5 | `tests/adaptive-session.test.js` |
 | `adaptiveTargetRank` | 0 | `tests/filters.test.js` |
@@ -408,7 +408,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `sessionReport` | 5 | `tests/session-report.test.js` |
 | `setLastErrorType` | 0 | `tests/grading.test.js` |
 | `settingsCategories` | 9 | `tests/settings-navigation.test.js`, `tests/settings-simple-mode.test.js` |
-| `settingsGlobal` | 8 | `tests/settings-consolidation.test.js`, `tests/settings-simple-mode.test.js` |
+| `settingsGlobal` | 8 | `tests/feedback-survey.test.js`, `tests/settings-consolidation.test.js`, `tests/settings-simple-mode.test.js` |
 | `sfcCards` | 11 | `tests/sfc-cards.test.js` |
 | `simpleFlashcards` | 2 | `tests/simple-flashcards.test.js` |
 | `simpleNoteQuiz` | 15 | `tests/simple-note-quiz.test.js` |
@@ -438,8 +438,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `studyTools` | 19 | `tests/core-values.test.js`, `tests/study-modules-2.test.js`, `tests/study-tools.test.js` |
 | `studyWorkspace` | 88 | `tests/core-values.test.js`, `tests/quiz-attempts.test.js`, `tests/settings-consolidation.test.js`, `tests/study-tasks-plus.test.js`, `tests/study-workspace-health.test.js`, `tests/study-workspace-tabs.test.js`, `tests/study-workspace.test.js`, `tests/subject-projects.test.js`, `tests/task-agenda.test.js`, `tests/task-recurrence.test.js`, `tests/task-times.test.js`, `tests/vocab-stats.test.js` |
 | `suggestMinutes` | 0 | `tests/stats.test.js` |
-| `support` | 8 | `tests/support.test.js` |
-| `survey` | 4 | `tests/survey.test.js` |
+| `support` | 8 | `tests/feedback-survey.test.js`, `tests/support.test.js` |
 | `svgSafety` | 1 | `tests/security-hardening.test.js`, `tests/security-inventory.test.js` |
 | `tableControls` | 2 | `tests/table-commands.test.js` |
 | `tableCsvModal` | 1 | `tests/table-commands.test.js` |
@@ -476,8 +475,8 @@ the table and fails if a group, export count, command or citing test drifts.
 | `weekStart` | 0 | `tests/stats.test.js` |
 | `weeklyAccuracy` | 0 | `tests/stats.test.js` |
 | `weightOf` | 0 | `tests/uncited-groups.test.js` |
-| `welcome` | 16 | `tests/welcome.test.js`, `tests/whats-new.test.js` |
-| `whatsNew` | 10 | `tests/feature-surfaces.test.js`, `tests/whats-new.test.js` |
+| `welcome` | 16 | `tests/feedback-survey.test.js`, `tests/welcome.test.js`, `tests/whats-new.test.js` |
+| `whatsNew` | 10 | `tests/feature-surfaces.test.js`, `tests/feedback-survey.test.js`, `tests/whats-new.test.js` |
 | `whisperInstall` | 21 | `tests/whisper.test.js` |
 | `whisperNote` | 12 | `tests/whisper.test.js` |
 | `whisperPicker` | 2 | `tests/whisper.test.js` |

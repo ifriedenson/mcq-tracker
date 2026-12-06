@@ -36,6 +36,8 @@ const REMOVED = new Map([
   ["vendor/pdf-plus-css.js", "removed in 1.307.29; named by the notes that shipped it"],
   ["src/jsxgraph-adapter.js", "removed in 1.209.1; named by the 1.209.0/1.209.1 notes"],
   ["vendor/jsxgraph-core.js", "removed in 1.209.1; named by the 1.209.0/1.209.1 notes"],
+  ["src/survey.js", "removed in 1.308.1 with the local survey form; named by the 1.308.1 notes"],
+  ["tests/survey.test.js", "removed in 1.308.1 with the local survey form; named by the 1.308.1 notes"],
 ]);
 
 function main() {

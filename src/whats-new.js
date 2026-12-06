@@ -14,6 +14,16 @@ const WHATS_NEW_STORAGE_KEY = "mcqTrackerWhatsNew";
 
 const RELEASES = [
   {
+    version: "1.308.1",
+    date: "December 6, 2026",
+    title: "One place to send feedback",
+    bullets: [
+      "The update notice now offers Leave feedback, opening the feedback form in your browser.",
+      "Settings has one Send feedback button, with the same form behind it.",
+      "The local survey form and the guide's feedback button are gone.",
+    ],
+  },
+  {
     version: "1.308.0",
     date: "December 6, 2026",
     title: "Eight screens read better with a screen reader",

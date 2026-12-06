@@ -184,12 +184,7 @@ class WelcomeModal extends QtModal {
   renderSupport(card) {
     const links = supportLinks(this.plugin.settings.support);
     const support = card.createDiv({ cls: "qt-welcome-support" });
-    support.createSpan({ cls: "qt-welcome-support-label", text: "Help and feedback" });
-    if (links.feedback) {
-      support
-        .createEl("button", { text: "Send feedback", cls: "qt-link" })
-        .addEventListener("click", () => openExternal(links.feedback));
-    }
+    support.createSpan({ cls: "qt-welcome-support-label", text: "Help and support" });
     if (links.donation) {
       support
         .createEl("button", { text: "Support the plugin", cls: "qt-link" })

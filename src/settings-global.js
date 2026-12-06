@@ -4,10 +4,9 @@
  * page, and the few options that apply to the whole plugin. Each study tool is
  * enabled and configured only on its own page.
  */
-const { Notice, Setting } = require("obsidian");
+const { Setting } = require("obsidian");
 const { openExternal, renderSettingsTabs } = require("./settings-ui");
 const { normalizeSupport, supportLinks } = require("./support");
-const { SURVEY_ROLES, copySurveySummary } = require("./survey");
 const { STUDY_TOOL_SETTINGS_BY_ID, STUDY_TOOL_SETTINGS_MODULES } = require("./study-tool-settings");
 const { simpleSettingsEnabled } = require("./settings-categories");
 
@@ -211,7 +210,7 @@ function renderGlobalAbout(containerEl, plugin, redisplay) {
 
   const feedback = renderDisclosure(containerEl, {
     title: "Feedback and support",
-    description: "Optional links and a local feedback form. Nothing opens or is submitted automatically.",
+    description: "Optional links and one feedback button. Nothing opens or is submitted automatically.",
     status: "Optional",
   });
   const st = plugin.settings;
@@ -253,52 +252,17 @@ function renderGlobalAbout(containerEl, plugin, redisplay) {
   const links = supportLinks(st.support);
   if (links.feedback || links.donation) {
     const row = new Setting(feedback).setName("Preview links");
-    if (links.feedback) row.addButton((b) => b.setButtonText("Open feedback").onClick(() => openExternal(links.feedback)));
     if (links.donation) row.addButton((b) => b.setButtonText("Open donation page").onClick(() => openExternal(links.donation)));
   }
-  new Setting(feedback).setName("Feedback survey").setHeading();
+  new Setting(feedback).setName("Feedback").setHeading();
   feedback.createEl("p", {
     cls: "setting-item-description",
-    text: "Optional and local-only. Answers stay in this form until you copy them; nothing is sent, saved or counted automatically.",
+    text: "Opens the MCQ Tracker feedback form in your browser. Nothing is sent until you submit it there.",
   });
-  const survey = { rating: 5, role: SURVEY_ROLES[0], likes: "", improve: "", quote: false };
   new Setting(feedback)
-    .setName("How is MCQ Tracker working for you?")
-    .addDropdown((d) => {
-      for (const n of [1, 2, 3, 4, 5]) d.addOption(String(n), `${n} / 5`);
-      d.setValue("5").onChange((v) => (survey.rating = Number(v)));
-    });
-  new Setting(feedback)
-    .setName("What do you use it for?")
-    .addDropdown((d) => {
-      for (const role of SURVEY_ROLES) d.addOption(role, role);
-      d.setValue(SURVEY_ROLES[0]).onChange((v) => (survey.role = v));
-    });
-  new Setting(feedback)
-    .setName("What works well?")
-    .setDesc("Optional. A sentence or two is plenty.")
-    .addTextArea((t) => t.setPlaceholder("Optional").onChange((v) => (survey.likes = v)));
-  new Setting(feedback)
-    .setName("What should improve?")
-    .setDesc("Optional. Specific workflows or missing formats are the most useful.")
-    .addTextArea((t) => t.setPlaceholder("Optional").onChange((v) => (survey.improve = v)));
-  new Setting(feedback)
-    .setName("May I quote this feedback?")
-    .setDesc("Leave off to keep the feedback anonymous.")
-    .addToggle((t) => t.setValue(false).onChange((v) => (survey.quote = v)));
-  new Setting(feedback)
-    .setName("Copy the feedback")
-    .setDesc("Copies a Markdown summary. Paste it into the feedback link above or any message you choose.")
-    .addButton((b) =>
-      b.setButtonText("Copy feedback").onClick(async () => {
-        try {
-          await copySurveySummary(survey);
-          new Notice("Feedback copied. Paste it wherever you like.", 5000);
-        } catch (e) {
-          new Notice(String((e && e.message) || "Could not copy the feedback."), 7000);
-        }
-      })
-    );
+    .setName("Send feedback")
+    .setDesc("Tell us what works and what should change.")
+    .addButton((b) => b.setButtonText("Send feedback").onClick(() => openExternal(links.feedback)));
 
   const version = (plugin.manifest && plugin.manifest.version) || "";
   new Setting(containerEl).setName("Version").setDesc(version ? `MCQ Tracker ${version}` : "MCQ Tracker");

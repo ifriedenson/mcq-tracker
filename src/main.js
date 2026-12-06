@@ -23,7 +23,6 @@ const matching = require("./matching");
 const mochiExport = require("./mochi-export");
 const apkgExport = require("./apkg-export");
 const learnkit = require("./learnkit");
-const survey = require("./survey");
 const parameterized = require("./parameterized");
 const fsrs = require("./fsrs");
 const fsrsFit = require("./fsrs-fit");
@@ -695,7 +694,6 @@ QuestionTrackerPlugin.__test = {
   mochiExport,
   apkgExport,
   learnkit,
-  survey,
   parameterized,
   applyAttempt,
   applySkip,
