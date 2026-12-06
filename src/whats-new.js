@@ -14,6 +14,17 @@ const WHATS_NEW_STORAGE_KEY = "mcqTrackerWhatsNew";
 
 const RELEASES = [
   {
+    version: "1.308.0",
+    date: "December 6, 2026",
+    title: "Eight screens read better with a screen reader",
+    bullets: [
+      "Practice, Study workspace and Reference announce their controls and results.",
+      "Flashcard chips, labels and row titles are named the way they look.",
+      "The Review sidebar and Review calendar say which day and tab is chosen.",
+      "The Study agent and Web browser announce search results and private tabs.",
+    ],
+  },
+  {
     version: "1.307.45",
     date: "December 4, 2026",
     title: "The transcriber recipe now covers Macs",
