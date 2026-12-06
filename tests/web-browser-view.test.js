@@ -298,3 +298,12 @@ test("browser: the bookmark star reports its pressed state and flips its name", 
   assert.equal(attrsOf(after)["aria-pressed"], "true", "the saved page reads as pressed");
   assert.equal(byLabel(dom, "Bookmark this page"), undefined, "the old name is gone");
 });
+
+test("the address bar asks for a URL keyboard and no autofill", async () => {
+  const { dom } = await mount();
+  const input = byClass(dom, "qt-web-browser-address")[0];
+  assert.ok(input, "the address field is drawn");
+  assert.equal(attrsOf(input).inputmode, "url", "a phone shows the URL keyboard");
+  assert.equal(attrsOf(input).autocomplete, "off", "the browser does not offer old page titles");
+  assert.equal(attrsOf(input).spellcheck, "false", "a web address is not spell-checked");
+});

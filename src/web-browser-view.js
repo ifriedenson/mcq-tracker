@@ -247,7 +247,14 @@ class WebBrowserView extends ItemView {
     const address = form.createEl("input", {
       type: "text",
       cls: "qt-input qt-web-browser-address",
-      attr: { "aria-label": "Address or search", placeholder: "Search or type a web address", value: layout.address },
+      attr: {
+        "aria-label": "Address or search",
+        placeholder: "Search or type a web address",
+        value: layout.address,
+        inputmode: "url",
+        autocomplete: "off",
+        spellcheck: "false",
+      },
     });
     address.value = layout.address;
     const submit = () => this.go(address.value);
