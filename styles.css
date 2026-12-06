@@ -13678,6 +13678,26 @@ body:not(.theme-dark) .qt-chat-library-actions .qt-chat-library-delete {
   }
 }
 
+/* Capability map: one plain-language door per row, 44 px targets. */
+.qt-capability-map { display: flex; flex-direction: column; gap: 18px; }
+.qt-capability-header { display: flex; flex-direction: column; gap: 6px; }
+.qt-capability-lead { color: var(--text-muted); }
+.qt-capability-group { display: flex; flex-direction: column; gap: 6px; }
+.qt-capability-group h3 { margin: 0; }
+.qt-capability-plain { color: var(--text-muted); font-size: var(--qt-type-sm); }
+.qt-capability-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.qt-capability-row { display: flex; flex-direction: column; gap: 2px; }
+.qt-capability-item { min-height: 44px; padding: 8px 12px; text-align: start; }
+.qt-capability-ai { font-size: var(--qt-type-sm); color: var(--qt-read-text-muted); }
+.qt-capability-foot { color: var(--text-muted); font-size: var(--qt-type-sm); }
+
+/* First-run onboarding: four words, one question, then stop for the day. */
+.qt-welcome-terms { display: flex; flex-direction: column; gap: 8px; }
+.qt-welcome-term { display: flex; flex-direction: column; gap: 2px; }
+.qt-welcome-term-plain { color: var(--text-muted); }
+.qt-welcome-come-back { margin: 8px 0 0; font-weight: 600; }
+.qt-first-run-start { min-height: 44px; }
+
 /* Advanced Tables: docked controls panel and CSV dialog. */
 .qt-table-controls {
   padding: 8px 4px;

@@ -306,6 +306,18 @@ QuestionTrackerPlugin.__test = {
     return require("./recent-files-view");
   },
   // Lazy: a test-surface entry must not be paid for at plugin startup.
+  get firstRun() {
+    return require("./first-run");
+  },
+  // Lazy: a test-surface entry must not be paid for at plugin startup.
+  get capabilityMap() {
+    return require("./capability-map");
+  },
+  // Lazy: a test-surface entry must not be paid for at plugin startup.
+  get capabilityMapView() {
+    return require("./capability-map-view");
+  },
+  // Lazy: a test-surface entry must not be paid for at plugin startup.
   get uiErrors() {
     return require("./ui-errors");
   },

@@ -128,6 +128,9 @@ class TodayView extends ItemView {
     });
     const manage = header.createDiv({ cls: "qt-row qt-small-row" });
     manage.createEl("button", { text: "Hidden items", cls: "qt-link" }).addEventListener("click", () => p.openStudyStatusManager());
+    manage.createEl("button", { text: "What can this do?", cls: "qt-link qt-today-map" }).addEventListener("click", () => {
+      if (typeof p.openCapabilityMap === "function") p.openCapabilityMap();
+    });
 
     if (visible.length) {
       const pool = due.length ? due : visible;

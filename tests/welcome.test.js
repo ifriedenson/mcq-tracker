@@ -45,7 +45,7 @@ test("welcome: state is local, shows once, remembers completion and dismissal", 
   assert.equal(welcome.loadWelcomeState(app).dismissed, true);
 });
 
-test("welcome: a first enable in an already-ready workspace creates and opens one Start here note", async () => {
+test("welcome: a first enable in an already-ready workspace offers the first-run guide", async () => {
   const original = global.activeWindow.setTimeout;
   const timers = [];
   global.activeWindow.setTimeout = (fn, ms) => {
@@ -64,20 +64,20 @@ test("welcome: a first enable in an already-ready workspace creates and opens on
     await plugin.onload();
 
     assert.equal(readyCalls, 1, "the plugin uses Obsidian's layout-ready hook");
-    assert.equal(obsidian.modals.length, before, "the first run does not pop up");
+    assert.equal(obsidian.modals.length, before, "the first run does not block startup");
     const scheduled = timers.find((timer) => timer.ms === 1200);
-    assert.ok(scheduled, "the first-run note is scheduled");
+    assert.ok(scheduled, "the first-run guide is scheduled");
     await scheduled.fn();
 
-    const note = app.created.find((entry) => entry.path === welcome.WELCOME_NOTE_PATH);
-    assert.ok(note, "one Start here note is written");
-    assert.match(note.text, /# Start here with MCQ Tracker/);
-    assert.match(note.text, /New to Obsidian in five minutes/);
-    assert.match(note.text, /AP student path/);
-    assert.match(note.text, /Make this guide better/);
-    assert.equal(app.opened.at(-1), welcome.WELCOME_NOTE_PATH, "the note opens in the main workspace");
-    assert.equal(obsidian.modals.length, before, "the first run is a note, not a popup");
-    assert.equal(welcome.welcomeShouldShow(app), false, "opening the note marks the first run as seen");
+    const modal = obsidian.modals.at(-1);
+    assert.equal(obsidian.modals.length, before + 1, "the guide opens once the layout is ready");
+    assert.ok(modal instanceof T.WelcomeModal, "it is the welcome guide");
+    assert.equal(modal.firstRun, true, "in its first-run mode");
+    assert.equal((app.created || []).length, 0, "nothing is written until the reader answers the question");
+    assert.equal(welcome.welcomeShouldShow(app), true, "the guide is still open, so the run is not marked yet");
+    modal.contentEl = makeDom().root;
+    modal.close();
+    assert.equal(welcome.welcomeShouldShow(app), false, "closing it marks the first run as seen");
   } finally {
     global.activeWindow.setTimeout = original;
   }

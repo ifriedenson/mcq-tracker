@@ -25,6 +25,7 @@ const VIEW_TYPE_HUB_TODAY = "question-tracker-hub-today";
 const VIEW_TYPE_HUB_PLAN = "question-tracker-hub-plan";
 const VIEW_TYPE_HUB_STUDY = "question-tracker-hub-study";
 const VIEW_TYPE_RECENT_FILES = "question-tracker-recent-files";
+const VIEW_TYPE_CAPABILITY_MAP = "question-tracker-capability-map";
 const VIEW_TYPE_AGENT = "question-tracker-agent";
 const VIEW_TYPE_TABLE_CONTROLS = "question-tracker-table-controls";
 const VIEW_TYPE_IMPORT_WINDOW = "question-tracker-import-window";
@@ -368,6 +369,7 @@ module.exports = {
   VIEW_TYPE_HUB_PLAN,
   VIEW_TYPE_HUB_STUDY,
   VIEW_TYPE_RECENT_FILES,
+  VIEW_TYPE_CAPABILITY_MAP,
   VIEW_TYPE_AGENT,
   VIEW_TYPE_TABLE_CONTROLS,
   VIEW_TYPE_IMPORT_WINDOW,

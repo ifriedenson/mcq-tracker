@@ -4,7 +4,7 @@ const { normalizeExamReadyPasses, renderMarkdownInto } = require("./view-helpers
 const { Menu, Notice, Platform, Plugin, TFile, TFolder, requestUrl, stringifyYaml } = require("obsidian");
 const { OpenCodeManager } = require("./opencode-manager");
 const { releaseCommandPaletteShortcut, releaseCoreShortcuts } = require("./hotkey-cleanup");
-const { DEFAULT_SETTINGS, FILTER_FIELDS, FOLDER_AUTO_MAX, VIEW_TYPE, VIEW_TYPE_TODAY, VIEW_TYPE_CALENDAR, VIEW_TYPE_CARDS, VIEW_TYPE_REFERENCE, VIEW_TYPE_ASSIGNMENTS, VIEW_TYPE_STUDY_TOOLS, VIEW_TYPE_STUDY_WORKSPACE, VIEW_TYPE_REVIEW_CALENDAR, VIEW_TYPE_REVIEW_SIDEBAR, VIEW_TYPE_STUDY_STATS, VIEW_TYPE_LOCAL_EVENTS, VIEW_TYPE_POMODORO, VIEW_TYPE_FOCUS_DAY, VIEW_TYPE_TASK_LIST, VIEW_TYPE_RECENT_FILES, VIEW_TYPE_AGENT, VIEW_TYPE_IMPORT_WINDOW,
+const { DEFAULT_SETTINGS, FILTER_FIELDS, FOLDER_AUTO_MAX, VIEW_TYPE, VIEW_TYPE_TODAY, VIEW_TYPE_CALENDAR, VIEW_TYPE_CARDS, VIEW_TYPE_REFERENCE, VIEW_TYPE_ASSIGNMENTS, VIEW_TYPE_STUDY_TOOLS, VIEW_TYPE_STUDY_WORKSPACE, VIEW_TYPE_REVIEW_CALENDAR, VIEW_TYPE_REVIEW_SIDEBAR, VIEW_TYPE_STUDY_STATS, VIEW_TYPE_LOCAL_EVENTS, VIEW_TYPE_POMODORO, VIEW_TYPE_FOCUS_DAY, VIEW_TYPE_TASK_LIST, VIEW_TYPE_RECENT_FILES, VIEW_TYPE_CAPABILITY_MAP, VIEW_TYPE_AGENT, VIEW_TYPE_IMPORT_WINDOW,
   VIEW_TYPE_HUB_TODAY,
   VIEW_TYPE_HUB_PLAN,
   VIEW_TYPE_HUB_STUDY,
@@ -219,6 +219,7 @@ const aiConnection = require("./ai-connection");
 const { FocusLogModal } = require("./focus-modal");
 const { FOCUS_STORAGE_KEY, addStudySession, elapsedFocusMs, finishFocus, normalizeStudyLog, pauseFocus, resumeFocus, startFocus, studySummary } = require("./focus");
 const { WELCOME_EXAMPLE, WELCOME_NOTE_PATH, WELCOME_PRESETS, markWelcomeSeen, welcomeNoteMarkdown, welcomeShouldShow } = require("./welcome");
+const firstRun = require("./first-run");
 const { applyAttempt, applySkip, fillDefaults, findAnswerKey, parseSections, replaceMyNotes, setAttemptError, setLastErrorType } = require("./notes");
 const { parseChoiceSet } = require("./answer-types");
 const { addVerificationBanner, buildBlindVerificationPrompt, consensusVerdict, normalizePanelModels, normalizeVerificationMode, panelModelFor, parseBlindVerification, parseBlindVerificationNumber, parseBlindVerificationSet, stripVerificationBanner, verificationFields } = require("./answer-verification");
@@ -469,10 +470,14 @@ class QuestionTrackerPlugin extends Plugin {
       this.startDeferredStartup();
       this.loadKnowledgeRecord().catch(() => {});
       const version = this.manifest && this.manifest.version;
-      if (welcomeShouldShow(this.app)) {
+      if (welcomeShouldShow(this.app) && !firstRun.firstRunShouldShow(this.app)) {
+        markWelcomeSeen(this.app, version);
+        firstRun.markFirstRunSeen(this.app);
+        new Notice(firstRun.FIRST_RUN_SKIP_NOTE, 8000);
+      } else if (welcomeShouldShow(this.app)) {
         activeWindow.setTimeout(() => {
           if (!welcomeShouldShow(this.app)) return;
-          return this.openWelcomeNote().catch(() => this.openWelcome());
+          this.openWelcome({ firstRun: true });
         }, 1200);
       } else if (whatsNewShouldShow(this.app, version)) {
         activeWindow.setTimeout(() => {
@@ -521,6 +526,7 @@ class QuestionTrackerPlugin extends Plugin {
     }
     this.registerView(VIEW_TYPE_FOCUS_DAY, (leaf) => new FocusDayView(leaf, this));
     this.registerView(VIEW_TYPE_RECENT_FILES, (leaf) => new RecentFilesView(leaf, this));
+    this.registerView(VIEW_TYPE_CAPABILITY_MAP, (leaf) => new (require("./capability-map-view").CapabilityMapView)(leaf, this));
     const { AgentView: StudyAgentView } = require("./agent-view");
     this.registerView(VIEW_TYPE_AGENT, (leaf) => new StudyAgentView(leaf, this));
     this.registerView(VIEW_TYPE_TABLE_CONTROLS, (leaf) => new TableControlsView(leaf, this));
@@ -757,6 +763,7 @@ class QuestionTrackerPlugin extends Plugin {
     this.addCommand({ id: "time-blocks-import-projects", name: "Time blocks: import project and domain files", callback: () => this.importTimeBlockProjectFiles() });
     this.addCommand({ id: "time-blocks-import-kairos", name: "Time blocks: import Kairos settings", callback: () => this.importKairosSettings() });
     this.addCommand({ id: "open-recent-files", name: "Recent files: open", callback: () => this.openRecentFiles() });
+    this.addCommand({ id: "open-capability-map", name: "Show what this plugin can do", callback: () => this.openCapabilityMap() });
     this.addCommand({ id: "canvas-to-outline", name: "Canvas: export the active canvas to a Markdown outline", callback: () => this.exportCanvasToMarkdown() });
     this.addCommand({ id: "canvas-from-outline", name: "Canvas: build a board from the active note outline", callback: () => this.boardFromActiveNote() });
     this.addCommand({ id: "canvas-walk-parent", name: "Canvas: mind map, go to the parent card", callback: () => this.walkCanvas("parent") });
@@ -2333,8 +2340,21 @@ class QuestionTrackerPlugin extends Plugin {
     }
   }
 
-  openWelcome() {
-    new WelcomeModal(this.app, this).open();
+  openWelcome(options) {
+    const opts = options || {};
+    const firstRunMode = opts.firstRun !== undefined ? opts.firstRun === true : firstRun.firstRunShouldShow(this.app);
+    new WelcomeModal(this.app, this, { firstRun: firstRunMode }).open();
+  }
+
+  /** The plain-language map of what the plugin can do, in its own tab. */
+  async openCapabilityMap() {
+    const workspace = this.app.workspace;
+    let leaf = typeof workspace.getLeavesOfType === "function" ? workspace.getLeavesOfType(VIEW_TYPE_CAPABILITY_MAP)[0] : null;
+    if (!leaf && typeof workspace.getLeaf === "function") leaf = workspace.getLeaf(true);
+    if (!leaf) return null;
+    if (typeof leaf.setViewState === "function") await leaf.setViewState({ type: VIEW_TYPE_CAPABILITY_MAP, active: true });
+    if (typeof workspace.revealLeaf === "function") workspace.revealLeaf(leaf);
+    return leaf.view || null;
   }
 
   /** Read-only comparison of this plugin's shortcuts with Obsidian's core shortcuts. */

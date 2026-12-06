@@ -5,7 +5,7 @@ plugin's registered commands, not from prose. Each row names the exports a group
 and the test files that cite that group; `tests/capability-inventory.test.js` re-derives
 the table and fails if a group, export count, command or citing test drifts.
 
-**Modules:** 475 groups, 3345 exports. **Commands:** 255. **Gaps:** 3 groups and 0 commands with no citing test (listed at the end).
+**Modules:** 478 groups, 3362 exports. **Commands:** 256. **Gaps:** 3 groups and 0 commands with no citing test (listed at the end).
 
 ## Modules
 
@@ -89,7 +89,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `TodayView` | 0 | `tests/ap-exam-resources.test.js`, `tests/core-values.test.js`, `tests/daily-quiz-freeze.test.js`, `tests/daily-quiz.test.js`, `tests/focus.test.js`, `tests/frq-review.test.js`, `tests/reading-plan.test.js`, `tests/study-plan.test.js`, `tests/study-tools.test.js`, `tests/today-dom.test.js`, `tests/today.test.js` |
 | `TranscriptPracticeModal` | 0 | `tests/feature-surfaces.test.js` |
 | `WeakSpotModal` | 0 | `tests/feature-surfaces.test.js` |
-| `WelcomeModal` | 0 | `tests/feature-surfaces.test.js`, `tests/platform-branches.test.js`, `tests/welcome.test.js` |
+| `WelcomeModal` | 0 | `tests/feature-surfaces.test.js`, `tests/first-run.test.js`, `tests/platform-branches.test.js`, `tests/welcome.test.js` |
 | `WhatsNewModal` | 0 | `tests/feature-surfaces.test.js`, `tests/feedback-survey.test.js`, `tests/whats-new.test.js` |
 | `activityLevel` | 0 | `tests/analytics.test.js` |
 | `adaptiveSession` | 5 | `tests/adaptive-session.test.js` |
@@ -164,6 +164,8 @@ the table and fails if a group, export count, command or citing test drifts.
 | `calendarSettings` | 2 | `tests/settings-error-paths.test.js` |
 | `calendarWeek` | 16 | `tests/calendar-week.test.js`, `tests/week-image.test.js` |
 | `candidateAssetNames` | 0 | `tests/feature-surfaces.test.js` |
+| `capabilityMap` | 3 | `tests/capability-map.test.js` |
+| `capabilityMapView` | 1 | `tests/capability-map.test.js` |
 | `cardArchive` | 8 | `tests/card-archive.test.js` |
 | `cardGenerator` | 11 | `tests/card-generator.test.js`, `tests/spaced-quiz.test.js` |
 | `cardGradeQueue` | 9 | `tests/card-grading-ai.test.js` |
@@ -237,6 +239,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `findAnswerKey` | 0 | `tests/question-types.test.js` |
 | `findBinaryIn` | 0 | — |
 | `findDuplicateIds` | 0 | `tests/import.test.js` |
+| `firstRun` | 13 | `tests/first-run.test.js` |
 | `fmtDate` | 0 | `tests/card-cram.test.js`, `tests/cards.test.js`, `tests/practice-sheet.test.js`, `tests/results-export.test.js`, `tests/uncited-groups.test.js` |
 | `fmtDateTime` | 0 | `tests/uncited-groups.test.js` |
 | `fmtPct` | 0 | `tests/stats.test.js` |
@@ -475,7 +478,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `weekStart` | 0 | `tests/stats.test.js` |
 | `weeklyAccuracy` | 0 | `tests/stats.test.js` |
 | `weightOf` | 0 | `tests/uncited-groups.test.js` |
-| `welcome` | 16 | `tests/feedback-survey.test.js`, `tests/welcome.test.js`, `tests/whats-new.test.js` |
+| `welcome` | 16 | `tests/feedback-survey.test.js`, `tests/first-run.test.js`, `tests/welcome.test.js`, `tests/whats-new.test.js` |
 | `whatsNew` | 10 | `tests/feature-surfaces.test.js`, `tests/feedback-survey.test.js`, `tests/whats-new.test.js` |
 | `whisperInstall` | 21 | `tests/whisper.test.js` |
 | `whisperNote` | 12 | `tests/whisper.test.js` |
@@ -491,8 +494,8 @@ the table and fails if a group, export count, command or citing test drifts.
 
 | Command id | Name | Callback | Test |
 | --- | --- | --- | --- |
-| `open-practice-view` | Open practice view | `activateView` | `tests/calendar.test.js`, `tests/cards-extract.test.js`, `tests/daily-quiz.test.js`, `tests/import-batch-window.test.js`, `tests/modules.test.js`, `tests/plugin.test.js`, `tests/quick-practice-uri.test.js`, `tests/today.test.js`, `tests/views.test.js` |
-| `open-welcome` | Open welcome guide | `openWelcome` | `tests/platform-branches.test.js`, `tests/welcome.test.js` |
+| `open-practice-view` | Open practice view | `activateView` | `tests/calendar.test.js`, `tests/capability-map.test.js`, `tests/cards-extract.test.js`, `tests/daily-quiz.test.js`, `tests/import-batch-window.test.js`, `tests/modules.test.js`, `tests/plugin.test.js`, `tests/quick-practice-uri.test.js`, `tests/today.test.js`, `tests/views.test.js` |
+| `open-welcome` | Open welcome guide | `openWelcome` | `tests/capability-map.test.js`, `tests/first-run.test.js`, `tests/platform-branches.test.js`, `tests/welcome.test.js` |
 | `open-welcome-note` | Open Start here note | `openWelcomeNote` | `tests/welcome.test.js` |
 | `open-whats-new` | Show what's new | `openWhatsNew` | `tests/whats-new.test.js` |
 | `hotkey-audit` | Hotkey audit: find conflicts with Obsidian shortcuts | `runHotkeyAudit` | `tests/hotkey-audit.test.js` |
@@ -505,7 +508,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `export-results-csv` | Export practice results to CSV | `exportResultsCsv` | `tests/results-export.test.js` |
 | `export-practice-sheet` | Export an answer-free practice sheet | `exportPracticeSheet` | `tests/practice-sheet.test.js` |
 | `export-review-sheet` | Export an error-log review sheet | `exportReviewSheet` | `tests/practice-sheet.test.js`, `tests/views.test.js` |
-| `import-pdf` | Import questions from a file (PDF, PowerPoint, Word) | `openPdfImport` | `tests/ai-beginner-wizard.test.js`, `tests/ai-import-help.test.js`, `tests/empty-state.test.js`, `tests/followups.test.js`, `tests/import-batch-window.test.js`, `tests/import-preflight.test.js`, `tests/import-real-pdf.test.js`, `tests/modules.test.js`, `tests/overnight-import.test.js`, `tests/plugin.test.js`, `tests/today.test.js` |
+| `import-pdf` | Import questions from a file (PDF, PowerPoint, Word) | `openPdfImport` | `tests/ai-beginner-wizard.test.js`, `tests/ai-import-help.test.js`, `tests/capability-map.test.js`, `tests/empty-state.test.js`, `tests/followups.test.js`, `tests/import-batch-window.test.js`, `tests/import-preflight.test.js`, `tests/import-real-pdf.test.js`, `tests/modules.test.js`, `tests/overnight-import.test.js`, `tests/plugin.test.js`, `tests/today.test.js` |
 | `import-overnight` | Import files overnight… | `openPdfImport` | `tests/ai-beginner-wizard.test.js`, `tests/ai-import-help.test.js`, `tests/empty-state.test.js`, `tests/followups.test.js`, `tests/import-batch-window.test.js`, `tests/import-preflight.test.js`, `tests/import-real-pdf.test.js`, `tests/modules.test.js`, `tests/overnight-import.test.js`, `tests/today.test.js` |
 | `stop-overnight-import` | Stop the overnight import | `stopOvernightImport` | `tests/overnight-import.test.js` |
 | `resume-overnight-import` | Resume the overnight import | `resumeOvernightImport` | `tests/overnight-import.test.js` |
@@ -548,13 +551,13 @@ the table and fails if a group, export count, command or citing test drifts.
 | `practice-folder` | Practice a folder... | `getQuestions` | `tests/ai-context.test.js`, `tests/cards-extract.test.js`, `tests/command-effects.test.js`, `tests/core-values.test.js`, `tests/import-batch-window.test.js`, `tests/import-existing-folder.test.js`, `tests/import-preflight.test.js`, `tests/import-properties.test.js`, `tests/parameterized.test.js`, `tests/plain-cards.test.js`, `tests/plugin.test.js`, `tests/study-modes.test.js`, `tests/study-skin.test.js`, `tests/study-status.test.js`, `tests/today.test.js`, `tests/views.test.js`, `tests/welcome.test.js` |
 | `practice-current-folder` | Practice the folder of this note | `folderHasQuestions` | `tests/plugin.test.js` |
 | `timed-test` | Start a timed test | `activateTest` | `tests/modules.test.js`, `tests/plugin.test.js`, `tests/views.test.js` |
-| `open-today` | Open Today | `activateToday` | `tests/plugin.test.js` |
-| `quick-practice` | Quick Practice | `activateQuickPractice` | `tests/today.test.js`, `tests/uncited-groups.test.js` |
+| `open-today` | Open Today | `activateToday` | `tests/capability-map.test.js`, `tests/plugin.test.js` |
+| `quick-practice` | Quick Practice | `activateQuickPractice` | `tests/capability-map.test.js`, `tests/today.test.js`, `tests/uncited-groups.test.js` |
 | `daily-quiz` | Daily quiz | `startDailyQuiz` | `tests/daily-quiz.test.js` |
 | `dismiss-reminder` | Dismiss today's study reminder | `dismissTodayReminder` | `tests/command-effects.test.js` |
 | `study-skin` | Open study flashcards | `openStudySkin` | `tests/command-effects.test.js` |
 | `retry-pending-attempts` | Retry saving offline practice results | `flushPendingAttempts` | `tests/offline.test.js` |
-| `open-calendar` | Open calendar | `activateCalendar` | `tests/calendar.test.js`, `tests/plugin.test.js` |
+| `open-calendar` | Open calendar | `activateCalendar` | `tests/calendar.test.js`, `tests/capability-map.test.js`, `tests/plugin.test.js` |
 | `open-calendar-week` | Calendar: open the week timetable | `openMergedCalendar` | `tests/calendar.test.js` |
 | `semester-rollover` | Courses: start the next semester | `openSemesterRollover` | `tests/semester-rollover.test.js` |
 | `open-review-calendar` | Open review calendar | `activateReviewCalendar` | `tests/review-calendar.test.js` |
@@ -579,11 +582,11 @@ the table and fails if a group, export count, command or citing test drifts.
 | `calendar-add-schedule` | Calendar: add an .ics schedule | `openCalendarImport` | `tests/command-effects.test.js` |
 | `calendar-note-next-class` | Calendar: create or open the note for the next class | `openNextClassNote` | `tests/command-effects.test.js` |
 | `calendar-export` | Calendar: export the visible schedule to .ics | `exportCalendarIcs` | `tests/calendar.test.js`, `tests/term-calendar.test.js`, `tests/week-image.test.js` |
-| `open-cards` | Open flashcards | `activateCards` | `tests/cards.test.js`, `tests/followups.test.js`, `tests/hotkey-audit.test.js`, `tests/hotkey-cleanup.test.js`, `tests/plugin.test.js`, `tests/today.test.js` |
+| `open-cards` | Open flashcards | `activateCards` | `tests/capability-map.test.js`, `tests/cards.test.js`, `tests/followups.test.js`, `tests/hotkey-audit.test.js`, `tests/hotkey-cleanup.test.js`, `tests/plugin.test.js`, `tests/today.test.js` |
 | `check-import-health` | Check import folder health (missing source files) | `checkImportHealth` | `tests/followups.test.js` |
 | `review-card-quality` | Review flashcard quality | `activateCards` | `tests/cards.test.js`, `tests/followups.test.js`, `tests/today.test.js` |
 | `ankiweb-find-deck` | Flashcards: find a deck on AnkiWeb | `openAnkiWebSearch` | `tests/plugin.test.js` |
-| `open-assignments` | Open assignments and grades | `activateAssignments` | `tests/core-values.test.js`, `tests/plugin.test.js`, `tests/today.test.js` |
+| `open-assignments` | Open assignments and grades | `activateAssignments` | `tests/capability-map.test.js`, `tests/core-values.test.js`, `tests/plugin.test.js`, `tests/today.test.js` |
 | `open-study-tools` | Open Study Tools | `activateStudyTools` | `tests/plugin.test.js` |
 | `new-cornell-note` | Cornell notes: create a note | `activateStudyTools` | `tests/plugin.test.js` |
 | `open-study-workspace` | Open Study Workspace | `activateStudyWorkspace` | `tests/command-effects.test.js`, `tests/plugin.test.js`, `tests/time-blocks-kairos.test.js` |
@@ -607,6 +610,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `time-blocks-import-projects` | Time blocks: import project and domain files | `importTimeBlockProjectFiles` | `tests/time-blocks-parity.test.js` |
 | `time-blocks-import-kairos` | Time blocks: import Kairos settings | `importKairosSettings` | `tests/time-blocks-parity.test.js` |
 | `open-recent-files` | Recent files: open | `openRecentFiles` | `tests/recent-files.test.js` |
+| `open-capability-map` | Show what this plugin can do | `openCapabilityMap` | `tests/capability-map.test.js` |
 | `canvas-to-outline` | Canvas: export the active canvas to a Markdown outline | `exportCanvasToMarkdown` | `tests/canvas-markdown.test.js` |
 | `canvas-from-outline` | Canvas: build a board from the active note outline | `boardFromActiveNote` | `tests/canvas-markdown.test.js` |
 | `canvas-walk-parent` | Canvas: mind map, go to the parent card | `walkCanvas` | `tests/canvas-map.test.js` |
@@ -648,7 +652,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `calendar-class-attended` | Calendar: mark this class note attended | `classNoteEvent` | `tests/command-effects.test.js` |
 | `calendar-class-absent` | Calendar: mark this class note absent | `classNoteEvent` | `tests/command-effects.test.js` |
 | `course-overview` | Courses: open the course overview | `openCourseOverview` | `tests/core-values.test.js`, `tests/study-workspace-tabs.test.js` |
-| `open-reference` | Open Reference | `activateReference` | `tests/plugin.test.js`, `tests/reference.test.js` |
+| `open-reference` | Open Reference | `activateReference` | `tests/capability-map.test.js`, `tests/plugin.test.js`, `tests/reference.test.js` |
 | `open-ap-score` | Open AP score calculator | `openApScore` | `tests/ap-score.test.js` |
 | `open-ap-resources` | Open AP resources | `openApResources` | `tests/command-effects.test.js` |
 | `open-frq-grader` | AP: open free-response practice and grader | `openFrqGrader` | `tests/frq-review.test.js`, `tests/views.test.js` |
@@ -673,7 +677,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `cards-grade-pending` | Flashcards: grade pending typed answers | `flushPendingCardGrades` | `tests/cards.test.js`, `tests/today.test.js` |
 | `import-cards` | Flashcards: import existing decks | `openCardImport` | `tests/plugin.test.js` |
 | `cards-import-document` | Flashcards: extract flashcards from a PDF or Markdown file | `openDocumentCards` | `tests/command-effects.test.js` |
-| `open-study-agent` | Study agent: open the sidebar | `activateAgent` | `tests/agent-view.test.js`, `tests/chat-branches.test.js`, `tests/chat-pdf.test.js`, `tests/chat-plan.test.js`, `tests/pdf-annotator-sidebar.test.js`, `tests/quick-chat-bookmarks.test.js` |
+| `open-study-agent` | Study agent: open the sidebar | `activateAgent` | `tests/agent-view.test.js`, `tests/capability-map.test.js`, `tests/chat-branches.test.js`, `tests/chat-pdf.test.js`, `tests/chat-plan.test.js`, `tests/pdf-annotator-sidebar.test.js`, `tests/quick-chat-bookmarks.test.js` |
 | `ai-quick-ask` | AI: Quick Ask about the selection or note | `openQuickAsk` | `tests/quick-ask.test.js` |
 | `study-agent-quick-chat` | Study agent: Quick Chat | `openQuickChat` | `tests/quick-chat-bookmarks.test.js` |
 | `study-agent-skill` | Study agent: create a skill note | `createSkillNote` | `tests/skills-pricing.test.js` |

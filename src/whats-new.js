@@ -14,6 +14,16 @@ const WHATS_NEW_STORAGE_KEY = "mcqTrackerWhatsNew";
 
 const RELEASES = [
   {
+    version: "1.308.3",
+    date: "December 6, 2026",
+    title: "A first five minutes that assumes nothing",
+    bullets: [
+      "A new first run explains a vault, a folder, a note and a plugin, then asks one real question.",
+      "A vault that already has questions skips the tour and says so.",
+      "What can this do? on Today lists every surface in plain words, with AI rows marked.",
+    ],
+  },
+  {
     version: "1.308.2",
     date: "December 6, 2026",
     title: "The in-app browser is gone",
