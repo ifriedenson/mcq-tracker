@@ -80,7 +80,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `SpacedEverythingCaptureModal` | 0 | `tests/feature-surfaces.test.js` |
 | `StudyMatchModal` | 0 | `tests/study-modes.test.js` |
 | `StudySlotModal` | 0 | `tests/calendar.test.js` |
-| `StudyStatsView` | 0 | `tests/mobile-reference-stats.test.js` |
+| `StudyStatsView` | 0 | `tests/mobile-reference-stats.test.js`, `tests/study-stats.test.js` |
 | `StudyStatusModal` | 0 | `tests/feature-surfaces.test.js` |
 | `StudyToolsView` | 0 | `tests/lecture-links.test.js`, `tests/mobile-module-layout.test.js`, `tests/study-tools.test.js` |
 | `StudyWorkspaceView` | 0 | `tests/citations.test.js`, `tests/fsrs-fit.test.js`, `tests/glossary.test.js`, `tests/mobile-module-layout.test.js`, `tests/reading-library.test.js`, `tests/settings-consolidation.test.js`, `tests/study-modules-2.test.js`, `tests/study-modules-3.test.js`, `tests/study-tasks-plus.test.js`, `tests/study-workspace-health.test.js`, `tests/study-workspace-layout.test.js`, `tests/study-workspace-tabs.test.js`, `tests/study-workspace.test.js`, `tests/task-list.test.js`, `tests/task-tags.test.js`, `tests/time-blocks.test.js`, `tests/undo-everywhere.test.js`, `tests/vault-task-index.test.js`, `tests/wordnet.test.js`, `tests/writing-sessions.test.js` |

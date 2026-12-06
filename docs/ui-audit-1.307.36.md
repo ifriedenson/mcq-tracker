@@ -103,6 +103,11 @@ queue at the end of this document.
 | Review calendar: the month grid, the next-7-days strip and the phone week are each one tab stop on their selected day and arrow-navigable; `month:`/`week:`/`agenda:` keys claim the rebuilt cell | `src/review-calendar-view.js`, `tests/review-calendar.test.js` |
 | Local events: the month grid is one tab stop on the selected day and the arrows step a day or a week with focus on the cell moved to | `src/local-events-view.js`, `tests/local-events.test.js` |
 | Study statistics heatmap: focusable `gridcell`s take the shared `:focus-visible` ring instead of being skipped by it | `styles.css`, `tests/ui-tokens.test.js` |
+| Assignments: the Open/All/Graded filter is a named group of pressed toggles, and the pressed state follows the filter | `src/assignments-view.js`, `tests/assignments.test.js` |
+| Local events: the category filter is a named group of pressed toggles | `src/local-events-view.js`, `tests/local-events.test.js` |
+| Web browser: the bookmark star reports `aria-pressed` and its name flips to “Remove this bookmark” once saved | `src/web-browser-view.js`, `tests/web-browser-view.test.js` |
+| Review calendar: every day cell (month, week strip and phone agenda) names its due count, and a zero day reads 0 instead of “·” | `src/review-calendar-view.js`, `tests/review-calendar.test.js` |
+| Study statistics: every meter is a `progressbar` with its own values and name | `src/study-stats-view.js`, `tests/study-stats.test.js` |
 
 The backlog below carries a state on every row.
 
@@ -265,7 +270,7 @@ Every finding in this section is **Fixed** this pass, pinned in
 ## Review calendar — `src/review-calendar-view.js`
 
 - **P1** `:200-212`, `:175-187`, `:165` — month/workload/mobile cells are divs with `role="button"`; 28–31 tab stops, no arrows — **Fixed** for the keyboard model: each strip (month grid, next-7-days row, phone week) is one tab stop on its selected day, and Arrow keys step a day sideways and a week up/down with focus on the cell moved to (`month:`/`week:`/`agenda:` claim keys, and an explicit key wins over the fingerprint). Pinned by “review calendar: the month grid is one tab stop and the arrows walk it”. **Blocked** `live-render` for replacing the cells with real `<button>`s: `.qt-wrap button`'s 44px minimum and Obsidian's native button chrome would repaint the 54px (68px in `.qt-screen`) cells, so that half needs a rendered check at 1280 and 390 px before it can be claimed.
-- **P1** `:197-208` — `aria-label` is the date only, so the due count is never announced; a mobile zero day reads "middle dot" — **Blocked** `pane-pass`.
+- **P1** `:197-208` — `aria-label` is the date only, so the due count is never announced; a mobile zero day reads "middle dot" — **Fixed**: every month, week-strip and phone-agenda cell is named `<weekday, date>, <n> due`, and a phone day with nothing due shows 0 instead of “·”. Pinned by “review calendar: a day cell announces how many items are due”.
 - **P1** `styles.css:9257` — `.is-other-month { opacity: .45 }` *(needs measurement)* — **Blocked** `live-render`.
 - **P1** `:199-204`, `:160-163` — today/selected conveyed by border/background only — **Blocked** `pane-pass`.
 - **P1** `:210-212`, `:181-185` — day select re-renders; focus lost — **Fixed**: the view paints through `render(focusKey)`/`paint()` with the same focusin fingerprint Today uses, so choosing an agenda, workload or month cell and pressing Prev/Next/Today redraws the grid and puts the keyboard back on the same cell, keeping the scroll offset. Pinned by `tests/review-calendar.test.js` (“review calendar: choosing a day keeps focus on that day's cell”).
@@ -289,7 +294,7 @@ Every finding in this section is **Fixed** this pass, pinned in
 ## Web browser — `src/web-browser-view.js`
 
 - **P1** `:198-212` — `role="tablist"`/`tab` with no `tabpanel`, `aria-controls` or arrows, and a close button inside each tab — **Fixed** for the keyboard and the shell: the chrome is painted once and patched in place, so selecting, closing or opening a tab no longer empties the pane and redraws the toolbar and stage; the pressed tab, the tab that takes over after a close, and a newly opened tab take the keyboard through `render(focusKey)`/`sync()` and `claimFocus("tab:<id>")`. **Blocked** `interaction-model` for the strip's ARIA restructure: a real listbox moves the close control out of the option and adds `tabpanel`/`aria-controls` and arrow navigation, which changes the markup the strip is styled on and needs a rendered check at phone and desktop widths. Pinned by `tests/web-browser-view.test.js` (“switching tabs patches the open shell instead of rebuilding it, and keeps focus”, “closing a tab keeps the keyboard on the tab that takes over”, “opening a tab puts the keyboard on the new tab”), which fail on the parent tree.
-- **P1** `:182` — bookmark star has no state; `☆`→`★` under a static label — **Blocked** `pane-pass`.
+- **P1** `:182` — bookmark star has no state; `☆`→`★` under a static label — **Fixed**: the star carries `aria-pressed` and its `aria-label` flips between “Bookmark this page” and “Remove this bookmark”, so the state and the action are both announced. Pinned by “browser: the bookmark star reports its pressed state and flips its name”; the existing bookmark round-trip test now follows the new name.
 - **P1** `:264-266` — "Clear history" with no confirm/undo — **Blocked** `product-decision`.
 - **P2** `:171-174` — address field lacks `inputmode="url"`/`autocomplete="off"` — **Blocked** `pane-pass`.
 - **P2** `:182`, `:185`, `:192` — toolbar buttons 28 px (passes 24, under 32) — **Blocked** `live-render`.
@@ -325,7 +330,7 @@ Every finding in this section is **Fixed** this pass, pinned in
 ## Local events — `src/local-events-view.js`
 
 - **P1** `:196-199`, `:244-248` — filter/day/month actions re-render; no focus restore — **Fixed**: the pane paints through `render(focusKey)`/`paint()` with the shared focusin fingerprint and restores the wrap's `scrollTop`, so the category filter, a month day cell, Prev/Next month, Today and the phone Prev/Next day steps hand the keyboard back to the rebuilt control. Pinned by `tests/local-events.test.js` (“local events: the category filter keeps focus on the pressed tab”, “local events: choosing a day and changing the month keep focus on the control”, “local events: phone day navigation keeps focus on Prev and Next”), which fail on the parent tree.
-- **P1** `:192-194` — category filter is class-only selection — **Blocked** `pane-pass`.
+- **P1** `:192-194` — category filter is class-only selection — **Fixed**: the categories are one `role="group"` named “Event category” and each button carries `aria-pressed`. Pinned by “local events: the category filter is a pressed toggle in a named group”.
 - **P1** `styles.css:9257` — other-month `opacity: .45` — **Blocked** `live-render` (same rule as Review calendar).
 - **P1** `:228-238` — event chip `role="button"` nested inside a `role="button"` day cell — **Blocked** `interaction-model`.
 - **P1** `:50-53`, `:64-67`, `:69-72`, `:74-77`, `:85-88` — labels not associated with their inputs — **Blocked** `pane-pass`.
@@ -391,7 +396,7 @@ Every finding in this section is **Fixed** this pass, pinned in
 - **P1** `:184-187` + `styles.css:191-195` — cells are focusable `gridcell` divs, but the global focus ring excludes `[role="gridcell"]` — **Fixed** by the ring, not by removing the cells from the keyboard: `[role="gridcell"]` joins the shared `:focus-visible` selector, so a heatmap cell draws the same token ring as every other control (no new colour, no change to the keyboard model). Pinned by “month grids expose real rows without moving a cell, and their cells take the shared ring”. The rendered ring was not viewed.
 - **P1** `:174-188` — `role="grid"`/`row` without column headers, selection or arrow navigation — **Blocked** `interaction-model`.
 - **P1** `:127-137`, `:212-226`, `:232-247` — three div "tables" with only `data-label` — **Blocked** `interaction-model`.
-- **P2** `:44-50` — `bar()` has no progressbar semantics — **Blocked** `pane-pass`.
+- **P2** `:44-50` — `bar()` has no progressbar semantics — **Fixed**: every meter is a `progressbar` with `aria-valuemin`/`max`/`now` and a name from its row (“Chance of recall now”, “<bucket> retention”, “<distribution>: <bucket>”). Pinned by “study statistics: every meter is a progressbar with its own values”.
 - **P2** `:184` — future days are focusable but only say "no counter recorded" — **Blocked** `pane-pass`.
 - **P2** `:42`, `:185`, `:190` — `selectedHeatDay` never initialised — **Blocked** `pane-pass`.
 - **P2** `styles.css:9868` — stats rows `min-width: 360px` in a 300 px sidebar *(needs measurement)* — **Blocked** `live-render`.
@@ -416,7 +421,7 @@ Every finding in this section is **Fixed** this pass, pinned in
 
 ## Assignments — `src/assignments-view.js`
 
-- **P1** `:156-163` — Open/All/Graded filter is `is-active` only — **Blocked** `pane-pass`.
+- **P1** `:156-163` — Open/All/Graded filter is `is-active` only — **Fixed**: the chips sit in a `role="group"` named “Filter assignments” and each carries `aria-pressed` for the current filter. Pinned by “assignments: the filter chips are pressed toggles in a named group”.
 - **P1** `:232`, `:234`, `:243` — every row repeats "Open"/"Mark done"/"Grade" with no task context — **Blocked** `pane-pass`.
 - **P1** `:130-132` — filter change announces no count or empty result — **Blocked** `pane-pass`.
 - **P2** `:157` — filter row has no group name — **Blocked** `pane-pass`.
@@ -593,10 +598,11 @@ boundary and the hover/pressed visuals were not screenshotted.
    ahead of the fingerprint.
 2. **`is-selected` / `is-active` / `mod-cta` as the only selection state** —
    **Fixed** where this pass touched: task-list row tags and filter chips,
-   Study tools tabs (`aria-selected` + tabpanel) and the Recent files pin
-   filter (`aria-pressed`). **Blocked** `interaction-model` for Practice, Exam,
-   Reference, Cards, Insights, Assignments, Local events, Review calendar and
-   Calendar, where the class is the only state the paint reads.
+   Study tools tabs (`aria-selected` + tabpanel), the Recent files pin
+   filter, the Assignments and Local events filters and the browser's bookmark
+   star (`aria-pressed`). **Blocked** `interaction-model` for Practice, Exam,
+   Reference, Cards, Insights, Review calendar and Calendar, where the class is
+   still the only state the paint reads.
 3. **`opacity` dimming** for other-month cells and completed rows — **Blocked**
    `live-render`: the replacement ink has to be measured per theme; the task
    list's completed rows (normal ink plus strikethrough) are the precedent.
