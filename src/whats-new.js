@@ -14,6 +14,17 @@ const WHATS_NEW_STORAGE_KEY = "mcqTrackerWhatsNew";
 
 const RELEASES = [
   {
+    version: "1.308.5",
+    date: "December 6, 2026",
+    title: "Dashboard notes you can hear",
+    bullets: [
+      "A dashboard embed now has a real heading, and each Practice button names the row it starts.",
+      "Heatmap and retention dates are written as dates, and future days are no longer read as empty ones.",
+      "Every bar in the embed says what it is for and how far along it is, including the mastery bar.",
+      "The empty skips hint says Don’t know instead of showing asterisks.",
+    ],
+  },
+  {
     version: "1.308.4",
     date: "December 6, 2026",
     title: "Insights that say what they show",

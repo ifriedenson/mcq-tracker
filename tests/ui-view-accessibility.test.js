@@ -34,7 +34,7 @@ test("every view and panel form control carries an accessible name", () => {
 test("the swept views keep the accessible names the review added", () => {
   const expected = [
     ["exam-view.js", [/aria-label": `Questions in section \$\{i \+ 1\}`/, /aria-label": `Minutes in section \$\{i \+ 1\}`/, /aria-label": "Pick questions"/, /aria-label": "Saved blueprint"/]],
-    ["insights-view.js", [/aria-label": "Show mastery for"/, /"aria-label": "Insights sections"/, /role: "tablist"/, /"role", "tabpanel"/, /role: "progressbar"|"role", "progressbar"/]],
+    ["insights-view.js", [/aria-label": "Show mastery for"/, /"aria-label": "Insights sections"/, /role: "tablist"/, /"role", "tabpanel"/]],
     ["today-view.js", [/aria-labelledby": scopeLabelId/]],
     ["local-events-view.js", [/aria-label": label/, /aria-label": "Category"/, /aria-label": "Colour"/, /aria-label": "Repeat"/, /aria-label": "Description"/]],
     ["practice-view.js", [/aria-label": "Filter preset"/, /aria-labelledby": "qt-practice-mode-label"/, /aria-label": "Session length"/, /aria-label": "Session length value"/]],
@@ -47,6 +47,17 @@ test("the swept views keep the accessible names the review added", () => {
     const text = source(file);
     for (const pattern of patterns) assert.match(text, pattern, `${file} keeps ${pattern}`);
   }
+});
+
+test("every meter is drawn by the shared helper, so each one is a progressbar", () => {
+  const files = fs
+    .readdirSync(path.join(root, "src"))
+    .filter((name) => /\.js$/.test(name) && name !== "meter.js")
+    .filter((name) => /cls: "qt-ins-meter"/.test(source(name)));
+  assert.deepEqual(files, [], "a bar outside src/meter.js would drop its progressbar role and values");
+  const helper = source("meter.js");
+  assert.match(helper, /setAttr\("role", "progressbar"\)/);
+  assert.match(helper, /aria-valuenow/);
 });
 
 test("a strip drawn with qt-tabbar is a tablist with tabs, a panel and a roving tab stop", () => {

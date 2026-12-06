@@ -135,14 +135,14 @@ the table and fails if a group, export count, command or citing test drifts.
 | `audioTrace` | 5 | `tests/reference-advanced.test.js` |
 | `autoAnki` | 7 | `tests/auto-anki.test.js`, `tests/text2anki-openai.test.js` |
 | `bandQuestions` | 0 | `tests/progress.test.js` |
-| `buildCalibration` | 0 | `tests/analytics-embed.test.js`, `tests/analytics.test.js` |
+| `buildCalibration` | 0 | `tests/analytics-embed-a11y.test.js`, `tests/analytics-embed.test.js`, `tests/analytics.test.js` |
 | `buildCourses` | 0 | `tests/progress.test.js` |
-| `buildDashboard` | 0 | `tests/analytics-embed.test.js`, `tests/analytics.test.js` |
+| `buildDashboard` | 0 | `tests/analytics-embed-a11y.test.js`, `tests/analytics-embed.test.js`, `tests/analytics.test.js` |
 | `buildDueQueue` | 0 | `tests/study-status.test.js` |
 | `buildGeneralContext` | 0 | `tests/ai-context.test.js`, `tests/tutor-presets.test.js` |
 | `buildGradeSnapshot` | 0 | `tests/feature-surfaces.test.js` |
 | `buildHeatmap` | 0 | `tests/analytics.test.js` |
-| `buildMastery` | 0 | `tests/analytics-embed.test.js`, `tests/progress.test.js` |
+| `buildMastery` | 0 | `tests/analytics-embed-a11y.test.js`, `tests/analytics-embed.test.js`, `tests/progress.test.js` |
 | `buildMasteryTrend` | 0 | `tests/progress.test.js` |
 | `buildMixedQueue` | 0 | `tests/due-queue.test.js`, `tests/mixed-review.test.js` |
 | `buildMomentum` | 0 | `tests/progress.test.js` |
@@ -393,7 +393,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `renderAiConnectionForm` | 0 | `tests/ai-beginner-wizard.test.js`, `tests/platform-branches.test.js` |
 | `renderAssignmentsSettings` | 0 | `tests/feature-surfaces.test.js` |
 | `renderDailySettings` | 0 | `tests/feature-surfaces.test.js` |
-| `renderDashboardEmbed` | 0 | `tests/analytics-embed.test.js` |
+| `renderDashboardEmbed` | 0 | `tests/analytics-embed-a11y.test.js`, `tests/analytics-embed.test.js` |
 | `renderMarkdownInto` | 0 | `tests/math-rendering.test.js`, `tests/render-markdown-component.test.js`, `tests/stem-diagrams.test.js` |
 | `renderReferenceSettings` | 0 | `tests/feature-surfaces.test.js` |
 | `renderSettingsTabs` | 0 | `tests/calendar.test.js` |

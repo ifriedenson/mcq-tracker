@@ -4016,7 +4016,7 @@ body.is-mobile.mcq-practice-mode .workspace-leaf-content[data-type="question-tra
 .qt-dash-embed-title {
   font-size: var(--qt-type-2xl);
   font-weight: var(--font-semibold);
-  margin-bottom: 8px;
+  margin: 0 0 8px;
 }
 
 .qt-dash-embed-footer {

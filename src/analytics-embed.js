@@ -3,6 +3,7 @@ const { fmtPct } = require("./stats");
 const { fmtClock } = require("./util");
 const { BREAKDOWN_FIELDS, FIELD_LABELS } = require("./analytics");
 const { MASTERY_POOL_NOTE, masteryTrendText } = require("./progress");
+const { paintMeter } = require("./meter");
 
 const DASHBOARD_METRICS = ["overview", "stats", "mastery", "heatmap", "calibration", "retention", "weak", "skips", "grades", "courses", "exam"];
 const ALIASES = {
@@ -45,6 +46,22 @@ const LABELS = {
   courses: "Study time by course",
   exam: "Next exam",
 };
+
+/* Days read as people write them, with the ISO key kept only as a fallback. */
+const DAY_FORMAT = (() => {
+  try {
+    return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" });
+  } catch (e) {
+    return null;
+  }
+})();
+
+function shortDay(iso) {
+  const text = String(iso || "").slice(0, 10);
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
+  if (!match || !DAY_FORMAT) return text;
+  return DAY_FORMAT.format(new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
+}
 
 /** Read a `mcq-dashboard` block. Unknown metrics fall back to the overview. */
 function parseDashboardBlock(source) {
@@ -103,13 +120,19 @@ function renderHeatmap(container, data) {
     const column = heat.createDiv({ cls: "qt-dash-week" });
     for (const day of week.days) {
       const cell = column.createDiv({ cls: `qt-dash-day is-level-${day.level}${day.future ? " is-future" : ""}` });
-      cell.setAttr("title", `${day.date}: ${day.minutes} study min · ${day.attempts} attempt${day.attempts === 1 ? "" : "s"}`);
-      cell.setAttr("aria-label", `${day.date}: ${day.minutes} study minutes, ${day.attempts} attempts`);
+      const when = shortDay(day.date);
+      cell.setAttr("title", `${when}: ${day.minutes} study min · ${day.attempts} attempt${day.attempts === 1 ? "" : "s"}`);
+      if (day.future) {
+        /* A day that has not happened yet is decoration, not a reading of zero. */
+        cell.setAttr("aria-hidden", "true");
+      } else {
+        cell.setAttr("aria-label", `${when}: ${day.minutes} study minutes, ${day.attempts} attempts`);
+      }
     }
   }
   const legend = container.createDiv({ cls: "qt-dash-legend" });
   legend.createSpan({ cls: "qt-hint", text: "Less" });
-  for (let i = 0; i < 5; i++) legend.createSpan({ cls: `qt-dash-day is-level-${i}` });
+  for (let i = 0; i < 5; i++) legend.createSpan({ cls: `qt-dash-day is-level-${i}`, attr: { "aria-hidden": "true" } });
   legend.createSpan({ cls: "qt-hint", text: "More" });
 }
 
@@ -128,10 +151,14 @@ function renderCalibration(container, data) {
       const main = line.createDiv({ cls: "qt-ins-main" });
       main.createDiv({ cls: "qt-ins-name", text: bucket.label });
       main.createDiv({ cls: "qt-hint", text: `${bucket.attempts} attempt${bucket.attempts === 1 ? "" : "s"} at this level` });
-      const meter = line.createDiv({ cls: "qt-ins-meter" });
       const band = bucket.accuracy === null ? "" : bucket.accuracy < 0.6 ? "is-low" : bucket.accuracy < 0.8 ? "is-mid" : "is-high";
-      meter.createDiv({ cls: "qt-meter-track" }).createDiv({ cls: `qt-meter-fill ${band}` }).setCssProps({ "--qt-pct": `${Math.round((bucket.accuracy || 0) * 100)}%` });
-      line.createSpan({ cls: "qt-ins-pct", text: fmtPct(bucket.accuracy) });
+      paintMeter(line, {
+        pct: Math.round((bucket.accuracy || 0) * 100),
+        band,
+        label: `${bucket.label} accuracy`,
+        text: fmtPct(bucket.accuracy),
+        valueText: bucket.accuracy === null ? "no attempts at this level" : fmtPct(bucket.accuracy),
+      });
     }
     container.createDiv({ cls: "qt-hint", text: "Bars show how often you were right when you chose each confidence level." });
   }
@@ -153,7 +180,10 @@ function renderRetention(container, data) {
   const chart = container.createDiv({ cls: "qt-trend" });
   for (const week of retention.weeks) {
     const column = chart.createDiv({ cls: "qt-trend-col" });
-    column.setAttr("title", week.attempts ? `${week.start}: ${fmtPct(week.accuracy)} of ${week.attempts} review attempts` : `${week.start}: no review attempts`);
+    const label = week.attempts ? `${shortDay(week.start)}: ${fmtPct(week.accuracy)} of ${week.attempts} review attempts` : `${shortDay(week.start)}: no review attempts`;
+    column.setAttr("title", label);
+    column.setAttr("role", "img");
+    column.setAttr("aria-label", label);
     const bar = column.createDiv({ cls: "qt-trend-bar" });
     const band = week.accuracy === null ? "" : week.accuracy < 0.6 ? "is-low" : week.accuracy < 0.8 ? "is-mid" : "is-high";
     bar.createDiv({ cls: `qt-meter-fill ${band}` }).setCssProps({ "--qt-pct": `${Math.round((week.accuracy || 0) * 100)}%` });
@@ -179,12 +209,18 @@ function renderBreakdown(container, data, hooks) {
     const main = line.createDiv({ cls: "qt-ins-main" });
     main.createDiv({ cls: "qt-ins-name", text: row.value });
     main.createDiv({ cls: "qt-hint", text: `${row.attempts} attempt${row.attempts === 1 ? "" : "s"} · ${row.notes} note${row.notes === 1 ? "" : "s"}${row.skipped ? ` · ${row.skipped} logged skip${row.skipped === 1 ? "" : "s"}` : ""}` });
-    const meter = line.createDiv({ cls: "qt-ins-meter" });
     const band = row.accuracy < 0.6 ? "is-low" : row.accuracy < 0.8 ? "is-mid" : "is-high";
-    meter.createDiv({ cls: "qt-meter-track" }).createDiv({ cls: `qt-meter-fill ${band}` }).setCssProps({ "--qt-pct": `${Math.round(row.accuracy * 100)}%` });
-    meter.createSpan({ cls: "qt-ins-pct", text: fmtPct(row.accuracy) });
+    paintMeter(line, {
+      pct: Math.round(row.accuracy * 100),
+      band,
+      label: `${row.value} accuracy`,
+      text: fmtPct(row.accuracy),
+      valueText: fmtPct(row.accuracy),
+    });
     if (hooks && hooks.onPractice) {
-      line.createEl("button", { text: "Practice" }).addEventListener("click", () => hooks.onPractice(field, row.value));
+      const go = line.createEl("button", { text: "Practice" });
+      go.setAttr("aria-label", `Practice ${field}: ${row.value}`);
+      go.addEventListener("click", () => hooks.onPractice(field, row.value));
     }
   }
 }
@@ -195,7 +231,7 @@ function renderSkips(container, data) {
   if (!rows.length) {
     container.createDiv({
       cls: "qt-hint",
-      text: "No logged skips yet. Use **Don't know** in practice to record that a question is not in memory yet. It lowers the next review without counting as a wrong answer.",
+      text: "No logged skips yet. Use “Don’t know” in practice to record that a question is not in memory yet. It lowers the next review without counting as a wrong answer.",
     });
     return;
   }
@@ -260,8 +296,12 @@ function renderCourses(container, data) {
     const main = line.createDiv({ cls: "qt-ins-main" });
     main.createDiv({ cls: "qt-ins-name", text: course });
     main.createDiv({ cls: "qt-hint", text: `${minutes} minute${minutes === 1 ? "" : "s"}` });
-    const meter = line.createDiv({ cls: "qt-ins-meter" });
-    meter.createDiv({ cls: "qt-meter-track" }).createDiv({ cls: "qt-meter-fill is-high" }).setCssProps({ "--qt-pct": `${Math.round((minutes / max) * 100)}%` });
+    paintMeter(line, {
+      pct: Math.round((minutes / max) * 100),
+      band: "is-high",
+      label: `${course} study time`,
+      valueText: `${minutes} minute${minutes === 1 ? "" : "s"}`,
+    });
   }
 }
 
@@ -291,8 +331,11 @@ function renderMastery(container, data, hooks, controls) {
   const trend = data.masteryTrend;
   if (trend && trend.hasComparison) {
     const arrow = trend.direction === "up" ? "↑" : trend.direction === "down" ? "↓" : "→";
-    title.createSpan({ cls: `qt-mastery-arrow is-${trend.direction}`, text: `${arrow} ${Math.abs(trend.delta)}` });
-    title.setAttr("title", masteryTrendText(trend));
+    const trendText = masteryTrendText(trend);
+    const delta = title.createSpan({ cls: `qt-mastery-arrow is-${trend.direction}`, text: `${arrow} ${Math.abs(trend.delta)}` });
+    delta.setAttr("role", "img");
+    delta.setAttr("aria-label", trendText);
+    title.setAttr("title", trendText);
   }
   container.createDiv({
     cls: "qt-hint",
@@ -311,16 +354,26 @@ function renderMastery(container, data, hooks, controls) {
   if (controls) controls(container);
   if (!mastery.total) return;
   const stack = container.createDiv({ cls: "qt-progress-stack" });
+  stack.setAttr("role", "img");
+  stack.setAttr(
+    "aria-label",
+    mastery.bands
+      .filter((band) => band.count)
+      .map((band) => `${band.label}: ${band.count} question${band.count === 1 ? "" : "s"} (${fmtPct(band.pct)})`)
+      .join(" · ")
+  );
   for (const band of mastery.bands) {
     if (!band.count) continue;
     const seg = stack.createDiv({ cls: `qt-progress-seg is-${band.id}` });
     seg.setCssProps({ "--qt-pct": `${band.pct * 100}%` });
     seg.setAttr("title", `${band.label}: ${band.count} question${band.count === 1 ? "" : "s"} (${fmtPct(band.pct)})`);
+    /* The legend below is the readable copy of this bar. */
+    seg.setAttr("aria-hidden", "true");
   }
   const legend = container.createDiv({ cls: "qt-progress-legend" });
   for (const band of mastery.bands) {
     const line = legend.createDiv({ cls: "qt-progress-legend-row" });
-    line.createSpan({ cls: `qt-progress-swatch is-${band.id}` });
+    line.createSpan({ cls: `qt-progress-swatch is-${band.id}`, attr: { "aria-hidden": "true" } });
     line.createSpan({ cls: "qt-progress-legend-label", text: band.label });
     line.createSpan({ cls: "qt-progress-legend-count", text: `${band.count} · ${fmtPct(band.pct)}` });
     if (!band.count || !(hooks && hooks.onMasteryPractice)) continue;
@@ -341,7 +394,7 @@ function renderDashboardEmbed(container, data, options, hooks) {
   const metric = DASHBOARD_METRICS.includes(opts.metric) ? opts.metric : "overview";
   const course = String(data.course || opts.course || "").trim();
   const title = String(opts.title || "").trim() || `${LABELS[metric]}${course ? ` · ${course}` : ""}`;
-  container.createDiv({ cls: "qt-dash-embed-title", text: title });
+  container.createEl("h2", { cls: "qt-dash-embed-title", text: title });
 
   const days = data.heatmap.flatMap((week) => week.days);
   const minutes = days.reduce((n, day) => n + day.minutes, 0);

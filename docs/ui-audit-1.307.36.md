@@ -105,6 +105,10 @@ queue at the end of this document.
 | Insights: the field, weak-spot and 4/8/12-week chips are pressed toggles in named groups | `src/insights-view.js`, `tests/insights-a11y.test.js` |
 | Insights: every meter is a named `progressbar`, and the mastery bar is one `role="img"` over an `aria-hidden` segment strip with the legend as its readable copy | `src/insights-view.js`, `tests/insights-a11y.test.js` |
 | Insights: error-log groups are a labelled `group` with an `h4` and a real list, and "Show all" is an `aria-expanded` disclosure that collapses again | `src/insights-view.js`, `styles.css`, `tests/insights-a11y.test.js` |
+| Study dashboard embed: the title is an `h2` over `h3` sections | `src/analytics-embed.js`, `styles.css`, `tests/analytics-embed-a11y.test.js` |
+| Study dashboard embed: heatmap and retention days are written with `Intl`, future days are not read as zero, and legend swatches are decoration | `src/analytics-embed.js`, `tests/analytics-embed-a11y.test.js` |
+| Study dashboard embed: each Practice button names its row, the mastery trend and bar read as sentences, and the skips hint has no markdown | `src/analytics-embed.js`, `tests/analytics-embed-a11y.test.js` |
+| Meters: one shared `paintMeter()` in `src/meter.js` gives every bar a progressbar role, its values and a name from its row | `src/meter.js`, `src/analytics-embed.js`, `src/insights-view.js`, `tests/analytics-embed-a11y.test.js`, `tests/ui-view-accessibility.test.js` |
 | Reference: the frame (header, section picker, tab strip, body) mounts once and later repaints redraw only the strip and the body through `render(focusKey)` with the fingerprint, so a section switch keeps focus on the pressed tab and `scrollTop` without a teardown | `src/reference-view.js`, `tests/reference.test.js` |
 | ~~Web browser: the chrome paints once and is patched in place, so selecting, closing or opening a tab keeps the toolbar and stage alive and hands the keyboard to the pressed tab, the surviving tab or the new tab (`claimFocus("tab:<id>")`)~~ | removed with the surface in 1.308.2 |
 | Advanced Tables dock: `draw(focusKey)`/`paint()` with the fingerprint, so the action that was pressed keeps focus and the host's `scrollTop` across the redraw | `src/table-controls-view.js`, `tests/table-commands.test.js` |
@@ -467,17 +471,19 @@ Settled this pass: six rows are code-level and converted (`tests/insights-a11y.t
 
 ## Study dashboard embed — `src/analytics-embed.js`
 
-- **P1** `:105-107` — heatmap is 84 bare divs with `aria-label` but no role, tab stop or text alternative — **Blocked** `interaction-model`.
-- **P1** `:155-156` — retention columns carry their week only in `title` — **Blocked** `pane-pass`.
-- **P1** `:187` — every weak-spot button is named just "Practice" (unlike `:327-328`) — **Blocked** `pane-pass`.
-- **P1** `:101` — the only horizontal scroller has no `tabindex`/role/label *(needs measurement at 26 weeks)* — **Blocked** `live-render`.
-- **P2** `:294-295` — mastery trend "↑ 12" means nothing without `title` — **Blocked** `pane-pass`.
-- **P2** `:316-318`, `:320-330` — mastery segments are colour + `title` — **Blocked** `pane-pass`.
-- **P2** `:110-112` — legend swatches and future heat cells should be hidden from AT — **Blocked** `pane-pass`.
-- **P2** `:106-107`, `:156` — ISO dates in labels/titles instead of Intl — **Blocked** `pane-pass`.
-- **P2** `:198` — literal `**Don't know**` markdown renders with asterisks — **Blocked** `pane-pass`.
-- **P2** `:64-66`, `:344` — embed title is a div and every section is `h3` — **Blocked** `pane-pass`.
-- **P2** `:124-126`, `:180-182` — calibration/breakdown meters lack progressbar semantics — **Blocked** `pane-pass`.
+Settled this pass: nine rows converted, none needed pinning (every convertible row needed a change), and two stay **Blocked** with the same blocker as before. The pane was not rendered in an Obsidian window: the markup is asserted through the mounted fake DOM, and the day formatting is asserted in the machine's default locale (the ISO key remains the fallback), not in a `de-DE` window.
+
+- **P1** `:105-107` — heatmap is 84 bare divs with `aria-label` but no role, tab stop or text alternative — **Blocked** `interaction-model`: turning the grid into focusable `gridcell`s with arrows and a reading per cell is the same pass the Insights overview heatmap waits on; the decoration around it was cleared instead (see the legend row).
+- **P1** `:155-156` — retention columns carry their week only in `title` — **Fixed**: each column is a `role="img"` whose `aria-label` is the same sentence as its tooltip (“Oct 27: 60% of 5 review attempts”), so the chart is readable without hovering; the date is written with `Intl.DateTimeFormat` and the ISO key is only the fallback. Pinned by “the retention columns name their week instead of relying on a tooltip”.
+- **P1** `:187` — every weak-spot button is named just "Practice" (unlike `:327-328`) — **Fixed**: each button reads “Practice skill: cells”, leading with its visible word and naming the row and field it starts. Pinned by “every practice button in the embed names the row it starts”.
+- **P1** `:101` — the only horizontal scroller has no `tabindex`/role/label *(needs measurement at 26 weeks)* — **Blocked** `live-render`: whether the 26-week strip overflows and needs a keyboard-reachable scroller can only be settled by measuring the rendered note at a named width.
+- **P2** `:294-295` — mastery trend "↑ 12" means nothing without `title` — **Fixed**: the arrow span is a `role="img"` with the trend sentence as its name (“Up 1 mastered vs the previous window.”), and the heading keeps the tooltip. Pinned by “the mastery trend and bar read as sentences…”.
+- **P2** `:316-318`, `:320-330` — mastery segments are colour + `title` — **Fixed**: the bar is one `role="img"` labelled with its counted bands, the segments are `aria-hidden` decoration with tooltips kept, and the legend swatches are `aria-hidden` because the legend rows carry the text. Pinned by the same case.
+- **P2** `:110-112` — legend swatches and future heat cells should be hidden from AT — **Fixed**: the five legend swatches are `aria-hidden`, and a day after today is `aria-hidden` with no reading, so the heatmap no longer announces zeros for days that have not happened. Pinned by “the heatmap reads days as dates…”.
+- **P2** `:106-107`, `:156` — ISO dates in labels/titles instead of Intl — **Fixed**: heatmap readings and tooltips and the retention columns format the day (“Oct 27”), with the ISO key kept only when `Intl` is unavailable. Pinned by the same two cases.
+- **P2** `:198` — literal `**Don't know**` markdown renders with asterisks — **Fixed**: the empty-skips hint reads “Don’t know” with typographic quotes and no asterisks. Pinned by “the mastery trend and bar read as sentences, and the skips hint has no markdown”.
+- **P2** `:64-66`, `:344` — embed title is a div and every section is `h3` — **Fixed**: the embed title is an `h2` and the sections remain `h3` beneath it, so the note gets a real heading pair instead of a stray div over siblings. Pinned by “the dashboard embed titles itself with a heading above the sections”.
+- **P2** `:124-126`, `:180-182` — calibration/breakdown meters lack progressbar semantics — **Fixed**: every bar now comes from one shared helper, `src/meter.js` `paintMeter()`, as a `role="progressbar"` with min/max/now, a name from its row and `aria-valuetext` where the number is minutes or a not-tried state — calibration, breakdown, study time by course and the mastery copy, and Insights' own meters moved onto the same helper. Pinned by “every meter in the embed is a progressbar with its own values” and the src-wide guard “every meter is drawn by the shared helper, so each one is a progressbar”.
 
 ## Study statistics — `src/study-stats-view.js`
 

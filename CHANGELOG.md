@@ -1,3 +1,10 @@
+## 1.308.5 - 2026-12-06
+
+- **A Dashboard embed reads like a document.** Its title is a heading over the
+  sections, its days are written as dates with future days left out of the
+  reading, its Practice buttons name the row they start, its bars are named
+  progressbars, and its mastery trend and bar are sentences over decoration.
+
 ## 1.308.4 - 2026-12-06
 
 - **The Insights pane is read as what it is.** Its five sections are a real
