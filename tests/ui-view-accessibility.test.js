@@ -43,6 +43,7 @@ test("the swept views keep the accessible names the review added", () => {
     ["study-workspace-view.js", [/aria-label": label/, /aria-label": SCORE_LABELS\[dimension\]/, /label: `Read sentence \$\{index \+ 1\} aloud`/]],
     ["study-stats-view.js", [/aria-disabled", "true"/, /future day, nothing recorded yet/, /shortDay\(day\.date\)/, /No reviews recorded on/]],
     ["assignments-view.js", [/Open assignment: \$\{a\.title\}/, /Gradebook counts:/, /Showing \$\{count\}/, /role: "status", "aria-live": "polite"/]],
+    ["exam-view.js", [/Question \$\{i \+ 1\}/, /aria-current", current/, /aria-live", "off"/, /role: "group", "aria-label": "Sections"/, /Section \$\{next \+ 1\} of/]],
     ["view-helpers.js", [/aria-label": `Match item \$\{i \+ 1\}`/]],
   ];
   for (const [file, patterns] of expected) {

@@ -291,6 +291,7 @@ class TestView extends ItemView {
     this.shownAt = now;
     this.deadline = this.sections[this.sections.length - 1].endAt;
     this.allowedSeconds = Math.max(1, Math.round((this.deadline - this.startedAt) / 1000));
+    this.pendingSectionAnnounce = `Section ${next + 1} of ${this.sections.length}: ${this.sections[next].name}.`;
     this.persist();
     this.render("advance");
   }
@@ -314,6 +315,17 @@ class TestView extends ItemView {
     el.empty();
     this.timerEl = null;
     const root = el.createDiv({ cls: "qt-wrap" });
+    // One status node lives across paints (it is moved, not recreated), so a
+    // section that starts on its own is announced instead of passing silently.
+    if (!this.sectionStatusEl) {
+      this.sectionStatusEl = root.createDiv({ cls: "qt-sr-only", attr: { role: "status", "aria-live": "polite" } });
+    } else {
+      root.appendChild(this.sectionStatusEl);
+      if (this.pendingSectionAnnounce) {
+        this.sectionStatusEl.setText(this.pendingSectionAnnounce);
+        this.pendingSectionAnnounce = "";
+      }
+    }
     if (this.plugin.mcqEnabled && !this.plugin.mcqEnabled()) {
       root.createDiv({ cls: "qt-hint", text: "The MCQ Tracker module is off. Turn it on in Settings, Global." });
       return;
@@ -328,7 +340,7 @@ class TestView extends ItemView {
       console.error("MCQ Tracker: the timed test view failed to draw", e);
       root.empty();
       root.removeClass("qt-wide");
-      root.createEl("h3", { text: "Timed test" });
+      root.createEl("h2", { text: "Timed test" });
       root.createDiv({ cls: "qt-hint", text: `Something went wrong drawing this screen: ${e && e.message ? e.message : e}` });
       const reset = root.createEl("button", { text: "Start over", cls: "mod-cta qt-primary" });
       reset.addEventListener("click", async () => {
@@ -349,7 +361,7 @@ class TestView extends ItemView {
     const p = this.plugin;
     const st = p.settings;
     const d = st.testDefaults;
-    root.createEl("h3", { text: "Timed test" });
+    root.createEl("h2", { text: "Timed test" });
     const all = p.filtered(p.getQuestions());
     const pool = sliceQuestionRange(all, d.from, d.to);
     root.createDiv({
@@ -367,8 +379,9 @@ class TestView extends ItemView {
     const draft = this.sectionsDraft;
     root.createDiv({ cls: "qt-label", text: "Sections" });
     root.createDiv({ cls: "qt-hint", text: "Each section has its own timer. Questions are picked once for the whole test, then split in this order." });
-    const sectionRows = root.createDiv({ cls: "qt-sections" });
+    const sectionRows = root.createDiv({ cls: "qt-sections", attr: { role: "group", "aria-label": "Sections" } });
     const totalLine = root.createDiv({ cls: "qt-hint" });
+    const removeHint = root.createDiv({ cls: "qt-hint qt-section-remove-hint" });
     const refreshTotal = () => {
       const n = draft.reduce((sum, s) => sum + Math.max(1, parseInt(s.count, 10) || 1), 0);
       const mins = draft.reduce((sum, s) => sum + Math.max(1, parseInt(s.minutes, 10) || 1), 0);
@@ -395,6 +408,7 @@ class TestView extends ItemView {
         });
         const del = row.createEl("button", { text: "Remove" });
         del.disabled = draft.length === 1;
+        if (del.disabled) del.setAttr("title", "A test needs at least one section");
         del.addEventListener("click", () => {
           if (draft.length === 1) return;
           draft.splice(i, 1);
@@ -402,6 +416,9 @@ class TestView extends ItemView {
         });
       });
       refreshTotal();
+      removeHint.setText(
+        draft.length === 1 ? "A test needs at least one section, so Remove is unavailable until you add another." : ""
+      );
     };
     paintSections();
     const addSection = root.createEl("button", { text: "Add section" });
@@ -411,7 +428,7 @@ class TestView extends ItemView {
     });
 
     root.createDiv({ cls: "qt-label", text: "Question range (optional)" });
-    const rangeRow = root.createDiv({ cls: "qt-row qt-range" });
+    const rangeRow = root.createDiv({ cls: "qt-row qt-range", attr: { role: "group", "aria-label": "Question range" } });
     const fromIn = rangeRow.createEl("input", { type: "number", cls: "qt-spr", attr: { min: "1", placeholder: "From", "aria-label": "First question" } });
     fromIn.value = String(d.from || 1);
     const toIn = rangeRow.createEl("input", { type: "number", cls: "qt-spr", attr: { min: "1", placeholder: "To (last)", "aria-label": "Last question" } });
@@ -419,7 +436,7 @@ class TestView extends ItemView {
     root.createDiv({ cls: "qt-hint", text: "Use a range for Bluebook-style section practice, for example 1 to 20. Leave To empty to use the last question." });
 
     root.createDiv({ cls: "qt-label", text: "Test options" });
-    const optionsRow = root.createDiv({ cls: "qt-row qt-test-options" });
+    const optionsRow = root.createDiv({ cls: "qt-row qt-test-options", attr: { role: "group", "aria-label": "Test options" } });
     const shuffleWrap = optionsRow.createEl("label", { cls: "qt-test-option" });
     const shuffleIn = shuffleWrap.createEl("input", { type: "checkbox", attr: { "aria-label": "Shuffle answer choices" } });
     shuffleIn.checked = this.shuffleDraft === null ? !!d.shuffleChoices : !!this.shuffleDraft;
@@ -438,7 +455,7 @@ class TestView extends ItemView {
     sel.value = st.mode;
 
     root.createDiv({ cls: "qt-label", text: "Written responses (FRQ)" });
-    const frqRow = root.createDiv({ cls: "qt-row qt-range" });
+    const frqRow = root.createDiv({ cls: "qt-row qt-range", attr: { role: "group", "aria-label": "Written responses" } });
     const frqIn = frqRow.createEl("input", { type: "number", cls: "qt-spr", attr: { min: "0", max: "20", placeholder: "0", "aria-label": "Written response count" } });
     frqIn.value = String(this.frqDraft === null ? Math.max(0, Number(d.frq) || 0) : this.frqDraft);
     frqIn.addEventListener("input", () => {
@@ -639,10 +656,22 @@ class TestView extends ItemView {
   }
 
   paintNav() {
-    this.navBtns.forEach(({ btn, i }) => {
-      btn.toggleClass("is-current", i === this.idx);
-      btn.toggleClass("is-answered", itemAnswered(this.items[i]));
-      btn.toggleClass("is-flagged", !!this.items[i].flagged);
+    this.navBtns.forEach(({ btn, i, desc }) => {
+      const current = i === this.idx;
+      const answered = itemAnswered(this.items[i]);
+      const flagged = !!this.items[i].flagged;
+      btn.toggleClass("is-current", current);
+      btn.toggleClass("is-answered", answered);
+      btn.toggleClass("is-flagged", flagged);
+      /* The name stays "Question 3" so a repaint can hand focus back; the
+         answered and flagged state travels beside it as the description and
+         the current question is marked with aria-current. */
+      btn.setAttr("aria-label", `Question ${i + 1}`);
+      btn.setAttr("aria-current", current ? "true" : "false");
+      if (desc) {
+        const state = [answered ? "Answered" : "Not answered", flagged ? "marked for review" : ""].filter(Boolean).join(", ");
+        desc.setText(state);
+      }
     });
   }
 
@@ -660,7 +689,10 @@ class TestView extends ItemView {
       ? `${section.name} · Question ${this.idx - section.start + 1} of ${section.count}${kind}`
       : `Question ${this.idx + 1} of ${this.items.length}${kind}`;
     bar.createDiv({ cls: "qt-meta", text: metaText });
-    this.timerEl = bar.createDiv({ cls: "qt-timer-wrap" }).createSpan({ cls: "qt-timer" });
+    const timerWrap = bar.createDiv({ cls: "qt-timer-wrap" });
+    this.timerEl = timerWrap.createSpan({ cls: "qt-timer" });
+    /* The clock is rewritten every 500 ms; announcing it would flood a reader. */
+    this.timerEl.setAttr("aria-live", "off");
     const fin = bar.createDiv({ cls: "qt-exam-tools" }).createEl("button", { text: "Finish test" });
     fin.addEventListener("click", () => this.tryFinish());
 
@@ -820,9 +852,13 @@ class TestView extends ItemView {
     const navEnd = section ? section.end : this.items.length;
     this.navBtns = [];
     for (let i = navStart; i < navEnd; i++) {
+      const descId = `qt-tnav-desc-${i}`;
+      const desc = nav.createDiv({ cls: "qt-sr-only" });
+      desc.setAttr("id", descId);
       const b = nav.createEl("button", { text: String(i + 1), cls: "qt-tnav-btn" });
+      b.setAttr("aria-describedby", descId);
       b.addEventListener("click", () => this.go(i));
-      this.navBtns.push({ btn: b, i });
+      this.navBtns.push({ btn: b, i, desc });
     }
     this.paintNav();
     const row = right.createDiv({ cls: "qt-row" });
@@ -977,7 +1013,7 @@ class TestView extends ItemView {
   renderReview(root) {
     const p = this.plugin;
     const r = this.result;
-    root.createEl("h3", { text: r.timeUp ? "Time's up" : "Test finished" });
+    root.createEl("h2", { text: r.timeUp ? "Time's up" : "Test finished" });
     const pct = r.total ? r.correct / r.total : 0;
     const passScore = normalizePassScore(r.passScore);
     const passed = passScore ? !r.total || !!r.passed : !r.total || pct >= 0.7;

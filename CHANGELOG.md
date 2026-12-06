@@ -1,3 +1,9 @@
+## 1.308.8 - 2026-12-06
+
+- **The timed test explains itself.** A page heading leads every screen, each
+  question button says which question it is and whether it is answered or
+  marked, a new section announces itself, and Remove says why it is unavailable.
+
 ## 1.308.7 - 2026-12-06
 
 - **Assignments names its actions and counts.** Open, Mark done and Grade say

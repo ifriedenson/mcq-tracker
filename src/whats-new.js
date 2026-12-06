@@ -14,6 +14,17 @@ const WHATS_NEW_STORAGE_KEY = "mcqTrackerWhatsNew";
 
 const RELEASES = [
   {
+    version: "1.308.8",
+    date: "December 6, 2026",
+    title: "A quieter timed test",
+    bullets: [
+      "The exam screen leads with a page heading, and its setup fields sit in named groups.",
+      "Each question button says Question 3, whether it is answered or marked, and which one you are on.",
+      "A new section says it has started, and the running clock stays silent instead of reading twice a second.",
+      "Remove says why it is unavailable while only one section is set up.",
+    ],
+  },
+  {
     version: "1.308.7",
     date: "December 6, 2026",
     title: "Assignments that name themselves",
