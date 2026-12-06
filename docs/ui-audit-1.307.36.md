@@ -91,6 +91,7 @@ queue at the end of this document.
 | Flashcards: reveal repaints through `render(focusKey)` and moves focus to the answer, which is a labelled `role="status"` live region with `tabindex="-1"` | `src/cards-view.js`, `tests/card-reveal.test.js` |
 | Flashcards: the review keydown yields to any focused control, so Space on a button no longer flips and rates the card | `src/cards-view.js`, `tests/card-reveal.test.js` |
 | Flashcards: `onClose()` marks the pane closed, so a slow triage read that finishes afterwards no longer repaints it | `src/cards-view.js`, `tests/cards.test.js` |
+| Flashcards: the deck/course/quality chips report `aria-pressed`, the triage Fix button leads with its visible word, the typed answer has one visible label, the dictate button is named by its current text, the Cram buttons describe their hints, and row titles carry their full text | `src/cards-view.js`, `tests/cards-a11y.test.js` |
 | Today: the tick patches the date and counts, a day rollover redraws only the panel grid, and a class/exam appearing redraws only the “Next up” panel — the frame's nodes survive | `src/today-view.js`, `tests/today.test.js` |
 | Calendar: repaints through `render(focusKey)` with the shared focus fingerprint, so mode buttons, layer chips, navigation, break, sync and settings keep focus and `scrollTop` | `src/calendar-view.js`, `tests/calendar.test.js` |
 | Local events: repaints through `render(focusKey)` with the shared focus fingerprint, so the category filter, month day cells, month navigation, Today and the phone Prev/Next day steps keep focus and `scrollTop` | `src/local-events-view.js`, `tests/local-events.test.js` |
@@ -285,16 +286,24 @@ output under `en-US`).
 
 ## Flashcards — `src/cards-view.js`
 
+The section has no described-but-open rows. **Fixed** across this audit: the
+reveal paint path and its announced answer, the keydown that yields to focused
+controls, the closed-flag guard on a slow triage read, the deck/course/quality
+chips, the triage Fix name, the typed-answer label, the dictate name, the Cram
+hints and the row titles. **Blocked**: only the 18×18 bulk checkbox, whose hit
+area needs a rendered measurement at 1280 px against the 44 px target before it
+can grow without repainting the row.
+
 - **P1** `:1088-1093` — reveal re-renders, destroying the focused button; answer not announced — **Fixed**: the pane paints through `render(focusKey)`/`paint()` and `claimFocus()`, the answer block is `role="status"` + `aria-live="polite"` with `tabindex="-1"`, and `reveal()` repaints with `“focus:answer”` so the answer itself takes the keyboard and is announced. Pinned by `tests/card-reveal.test.js` (“cards: revealing focuses and announces the answer”).
 - **P1** `:168-196` — document keydown ignores only inputs, so Space on a focused button flips and rates — **Fixed**: the document handler now yields to `input`, `textarea`, `select`, `button`, `a`, `summary`, `details` and any `contentEditable` target, so Space on a focused control is that control's press and the page-wide flip still works from the body. Pinned by “cards: Space on a focused button is a press, not a flip”.
 - **P1** `styles.css:78` — `--qt-text-faint` resolves at `:root` — **Fixed** earlier in this audit: the token is remapped inside `.qt-root`.
-- **P1** `:566-578`, `styles.css:18530` — bulk checkbox 18×18, text not a label, ticking re-renders — **Blocked** `live-render` for the target; the re-render belongs to the interaction-model rows.
-- **P1** `:531-541`, `:713-724` — deck/course/quality chips are class-only selection — **Blocked** `pane-pass`.
-- **P1** `:686-690` — `aria-label` "Edit X" with visible text "Fix" (2.5.3) — **Blocked** `pane-pass`.
+- **P1** `:566-578`, `styles.css:18530` — bulk checkbox 18×18, text not a label, ticking re-renders — **Blocked** `live-render` for the target: the box is drawn 18×18 by the stylesheet and the project's target is 44 px, so whether the row can grow the hit area (or needs its label padded instead) is a rendered measurement at 1280 px, not an attribute edit; the re-render belongs to the interaction-model rows.
+- **P1** `:531-541`, `:713-724` — deck/course/quality chips are class-only selection — **Fixed**: every deck, course and quality chip reports `aria-pressed`, including the quality filter, so the active filter is announced and not only shaded. Pinned by “flashcards: the deck, course and quality chips report their press”.
+- **P1** `:686-690` — `aria-label` "Edit X" with visible text "Fix" (2.5.3) — **Fixed**: the triage button is named “Fix <title>”, so its visible word leads and speech input can say what is on screen. Pinned by “flashcards: the triage Fix button leads with the word it shows”.
 - **P1** `:616-633` — `ensureTriage` awaits vault reads then re-renders; `closed` is never set — **Fixed**: the view marks itself closed in `onClose()` and clears it in `onOpen()`, and the triage read already refuses to repaint once closed, so a read that finishes after the pane is gone paints nothing. Pinned by `tests/cards.test.js` (“cards: a triage read that finishes after the view closed does not repaint”), which fails on the old never-set flag.
-- **P2** `:1316-1321` — "Your answer" label not associated; textarea has two names — **Blocked** `pane-pass`.
-- **P2** `:1331-1337` — dictate `aria-label` never updates when the text becomes "Stop dictation" — **Blocked** `pane-pass`.
-- **P2** `:471-475`, `styles.css:5241` — "Cram session"/"Cram" hints not linked; truncated titles have no `title` — **Blocked** `pane-pass`.
+- **P2** `:1316-1321` — "Your answer" label not associated; textarea has two names — **Fixed**: the label carries `for="qt-cards-typed"`, the box carries that `id`, `name` and `autocomplete="off"`, and the duplicate `aria-label` is gone, so the box has one name that is visible. Pinned by “flashcards: the typed answer's label is tied to its box”.
+- **P2** `:1331-1337` — dictate `aria-label` never updates when the text becomes "Stop dictation" — **Fixed**: the stale “Dictate your answer with the microphone” override is gone, so the button is named by its current text as it changes to “Stop dictation”, “Dictate again” and “Try dictation again”; the unavailable state keeps its own accurate name and reason. Pinned by “flashcards: the dictate button is named by its current text”.
+- **P2** `:471-475`, `styles.css:5241` — "Cram session"/"Cram" hints not linked; truncated titles have no `title` — **Fixed**: both Cram buttons carry `aria-describedby` pointing at their hint, and every row title carries `title` with the same text it truncates. Pinned by “flashcards: the Cram buttons describe themselves and every row title carries its text”.
 
 ## Review sidebar — `src/review-sidebar.js`
 

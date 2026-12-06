@@ -14,6 +14,13 @@ function labelled(source, label) {
   return source.includes(`"aria-label": "${label}"`) || source.includes(`setAttribute("aria-label", "${label}")`);
 }
 
+/** A visible <label for> whose text starts with the name, tied to a control with that id. */
+function labelledByFor(source, label) {
+  const pattern = new RegExp(`text: "${label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[^"]*"[^}]*for: "([^"]+)"`);
+  const match = source.match(pattern);
+  return !!(match && source.includes(`id: "${match[1]}"`));
+}
+
 test("shared field helpers pass the visible label to the control", () => {
   const workspace = read("src/study-workspace-view.js");
   for (const snippet of [
@@ -177,6 +184,10 @@ test("primary views and modals name their inputs", () => {
     ["src/pdf-editor-modal.js", "Burn annotations into the copy"],
   ];
   for (const [file, name] of expected) {
-    assert.ok(labelled(read(file), name), `${file} must expose the name "${name}"`);
+    const source = read(file);
+    assert.ok(
+      labelled(source, name) || labelledByFor(source, name),
+      `${file} must expose the name "${name}"`,
+    );
   }
 });

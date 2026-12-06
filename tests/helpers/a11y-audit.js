@@ -105,8 +105,12 @@ const DIALOG_ROLE_RE = /role:\s*["'`](dialog|alertdialog)["'`]/g;
 const RAW_MODAL_RE = /new\s+Modal\s*\(/g;
 const HEADING_RE = /\.createEl\(\s*["'`](h1|h2|h3|h4)["'`]/;
 
-function formIsNamed(text, after) {
-  return /aria-label/.test(text) || /\.(setAttribute|setAttr)\(\s*["'`]aria-label/.test(after.slice(0, 300));
+function formIsNamed(text, after, labelTargets) {
+  if (/aria-label/.test(text)) return true;
+  if (/\.(setAttribute|setAttr)\(\s*["'`]aria-label/.test(after.slice(0, 300))) return true;
+  // A visible <label for> in the same file names the control it points at.
+  const id = text.match(/\bid\s*:\s*["'`]([^"'`]+)["'`]/);
+  return !!(id && labelTargets && labelTargets.has(id[1]));
 }
 
 function buttonIsNamed(text, after) {
@@ -131,13 +135,14 @@ function auditSourceTree(root) {
   for (const file of files) {
     const relative = path.relative(root, file);
     const source = fs.readFileSync(file, "utf8");
+    const labelTargets = new Set([...source.matchAll(/\bfor\s*:\s*["'`]([^"'`]+)["'`]/g)].map((m) => m[1]));
     let match;
     FORM_RE.lastIndex = 0;
     while ((match = FORM_RE.exec(source))) {
       const open = source.indexOf("(", match.index);
       const text = callText(source, open);
       const after = source.slice(open + text.length, open + text.length + 400);
-      if (!formIsNamed(text, after)) {
+      if (!formIsNamed(text, after, labelTargets)) {
         controls.push({ file: relative, line: lineNumber(source, match.index), tag: match[1] });
       }
     }

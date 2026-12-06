@@ -492,14 +492,18 @@ class CardView extends ItemView {
     const motherStart = hero.createEl("button", { text: "Cram", cls: "qt-cards-mother-start" });
     motherStart.disabled = !shown.length;
     motherStart.addEventListener("click", () => this.startReview("all", undefined, false, true));
-    root.createDiv({
+    const cramHint = root.createDiv({
       cls: "qt-hint qt-cards-cram-hint",
+      attr: { id: "qt-cards-cram-hint" },
       text: "Cram session ratings: Again 3m · Hard 5m · Good 10m · Easy 1d.",
     });
-    root.createDiv({
+    const motherHint = root.createDiv({
       cls: "qt-hint qt-cards-mother-hint",
+      attr: { id: "qt-cards-mother-hint" },
       text: "Cram loops every flashcard until you know it, with only Know and Do not know. It never changes due dates.",
     });
+    cramStart.setAttr("aria-describedby", "qt-cards-cram-hint");
+    motherStart.setAttr("aria-describedby", "qt-cards-mother-hint");
 
     const tools = root.createDiv({ cls: "qt-row qt-cards-tools qt-toolbar" });
     const add = tools.createEl("button", { text: "New flashcard", cls: "mod-cta" });
@@ -551,6 +555,7 @@ class CardView extends ItemView {
       cls: "qt-chip",
     });
     if (this.triageOnly) triageChip.addClass("is-selected");
+    triageChip.setAttr("aria-pressed", this.triageOnly ? "true" : "false");
     triageChip.addEventListener("click", () => {
       this.triageOnly = !this.triageOnly;
       this.selected.clear();
@@ -597,7 +602,8 @@ class CardView extends ItemView {
         this.render();
       });
       const main = row.createDiv({ cls: "qt-cards-row-main" });
-      main.createDiv({ cls: "qt-cards-row-title", text: str(card.fm.card_title || card.file.basename) });
+      const rowTitle = str(card.fm.card_title || card.file.basename);
+      main.createDiv({ cls: "qt-cards-row-title", text: rowTitle, attr: { title: rowTitle } });
       const kindLabel = String(card.fm && card.fm.card_type).toLowerCase() === "image-occlusion" ? CARD_TYPE_LABELS["image-occlusion"] : card.kind === "vocab" ? "Vocabulary" : "Flashcard";
       const bits = [card.deck, card.course, kindLabel].filter(Boolean);
       main.createDiv({ cls: "qt-cards-row-meta", text: bits.join(" · ") });
@@ -719,10 +725,10 @@ class CardView extends ItemView {
       const card = shown.find((entry) => entry.file.path === row.path);
       const item = list.createDiv({ cls: "qt-cards-row qt-cards-triage-row" });
       const main = item.createDiv({ cls: "qt-cards-row-main" });
-      main.createDiv({ cls: "qt-cards-row-title", text: row.title });
+      main.createDiv({ cls: "qt-cards-row-title", text: row.title, attr: { title: row.title } });
       main.createDiv({ cls: "qt-cards-row-meta", text: row.reasons.map((reason) => reason.label).join(" · ") });
       if (!card) continue;
-      const fix = item.createEl("button", { text: "Fix", cls: "qt-link", attr: { "aria-label": `Edit ${row.title}` } });
+      const fix = item.createEl("button", { text: "Fix", cls: "qt-link", attr: { "aria-label": `Fix ${row.title}` } });
       fix.addEventListener("click", () => {
         if (typeof this.openCardModal === "function") this.openCardModal(card);
         else this.app.workspace.getLeaf("tab").openFile(card.file);
@@ -835,7 +841,9 @@ class CardView extends ItemView {
     const chips = wrap.createDiv({ cls: "qt-chips" });
     const addChip = (label, value, count) => {
       const b = chips.createEl("button", { text: count === undefined ? label : `${label} ${count}`, cls: "qt-chip" });
-      if ((this.deck || "") === value) b.addClass("is-selected");
+      const on = (this.deck || "") === value;
+      if (on) b.addClass("is-selected");
+      b.setAttr("aria-pressed", on ? "true" : "false");
       b.addEventListener("click", () => {
         this.deck = this.deck === value ? "" : value;
         this.render();
@@ -854,7 +862,9 @@ class CardView extends ItemView {
     const chips = wrap.createDiv({ cls: "qt-chips" });
     const add = (label, value) => {
       const b = chips.createEl("button", { text: label, cls: "qt-chip" });
-      if ((this.course || "") === value) b.addClass("is-selected");
+      const on = (this.course || "") === value;
+      if (on) b.addClass("is-selected");
+      b.setAttr("aria-pressed", on ? "true" : "false");
       b.addEventListener("click", () => {
         this.course = this.course === value ? "" : value;
         this.render();
@@ -1332,10 +1342,10 @@ class CardView extends ItemView {
     const mode = this.mother ? "flip" : this.answerModeFor(card);
     if (!this.revealed && mode !== "flip") {
       const typedWrap = root.createDiv({ cls: "qt-cards-typed-wrap" });
-      typedWrap.createEl("label", { text: "Your answer (type or dictate)" });
+      typedWrap.createEl("label", { text: "Your answer (type or dictate)", attr: { for: "qt-cards-typed" } });
       const typed = typedWrap.createEl("textarea", {
         cls: "qt-cards-typed",
-        attr: { rows: "3", placeholder: "Type your answer, or use the microphone to dictate it…", "aria-label": "Your answer" },
+        attr: { id: "qt-cards-typed", name: "card-answer", autocomplete: "off", rows: "3", placeholder: "Type your answer, or use the microphone to dictate it…" },
       });
       typed.value = this.typedAnswer || "";
       typed.addEventListener("input", () => (this.typedAnswer = typed.value));
@@ -1349,9 +1359,7 @@ class CardView extends ItemView {
       const speechRow = typedWrap.createDiv({ cls: "qt-cards-typed-actions" });
       const dictate = speechRow.createEl("button", { text: "Dictate", cls: "qt-cards-dictate" });
       dictate.disabled = !speech.available;
-      if (speech.available) {
-        dictate.setAttr("aria-label", "Dictate your answer with the microphone");
-      } else {
+      if (!speech.available) {
         dictate.setAttr("aria-label", "Dictation unavailable");
         dictate.setAttr("title", speech.reason);
       }
