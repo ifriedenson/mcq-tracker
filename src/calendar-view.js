@@ -399,7 +399,7 @@ function renderDaySection(plugin, container, key, options) {
   const planner = opts.plans === false || !plugin.timeBlocksEnabled ? null : plugin.calendarPlannerDay(key, events);
   if (!events.length) {
     const empty = section.createDiv({ cls: "uni-empty-schedule" });
-    empty.createDiv({ cls: "uni-empty-schedule-icon", text: "🎓" });
+    empty.createDiv({ cls: "uni-empty-schedule-icon", text: "🎓", attr: { "aria-hidden": "true" } });
     empty.createDiv({
       cls: "uni-empty-schedule-title uni-empty-schedule-text",
       text: opts.emptyTitle || (term && term.readingWeek ? term.readingLabel || "Reading week" : "No classes scheduled for this day."),
@@ -481,7 +481,7 @@ function renderLayerChips(plugin, container, layers) {
 
 function renderEmptyState(container, title, description, buttonText, onClick) {
   const empty = container.createDiv({ cls: "uni-empty-schedule" });
-  setIcon(empty.createDiv({ cls: "uni-empty-schedule-icon" }), "calendar");
+  setIcon(empty.createDiv({ cls: "uni-empty-schedule-icon", attr: { "aria-hidden": "true" } }), "calendar");
   empty.createDiv({ cls: "uni-empty-schedule-title", text: title });
   empty.createDiv({ cls: "uni-empty-schedule-desc", text: description });
   if (buttonText && onClick) {

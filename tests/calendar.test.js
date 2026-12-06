@@ -1211,3 +1211,15 @@ test("view: class dots are decoration and the cell itself names the count", asyn
   assert.ok(cell, "the selected day has a cell");
   assert.match(cell.meta.attrs["aria-label"], /1 class/, "the cell names its class count");
 });
+
+test("view: the empty state's cap is decoration", async () => {
+  const { app, plugin } = await pluginWith(TODAY_EVENT());
+  const dom = makeDom();
+  const view = new T.CalendarView({ app }, plugin);
+  view.app = app;
+  view.contentEl = dom.root;
+  view.render();
+  const icon = dom.all.find((rec) => rec.classes && rec.classes.has("uni-empty-schedule-icon"));
+  assert.ok(icon, "the empty schedule draws its icon");
+  assert.equal((icon.meta.attrs || {})["aria-hidden"], "true", "the cap is not read out");
+});
