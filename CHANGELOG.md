@@ -1,3 +1,11 @@
+## 1.308.4 - 2026-12-06
+
+- **The Insights pane is read as what it is.** Its five sections are a real
+  tablist (selected tab, panel, arrows, one tab stop), its filters report their
+  press, every meter is a named progressbar, the mastery bar is one sentence
+  over a decorative strip, and the error log's groups are headings over lists
+  with a Show all that opens and closes.
+
 ## 1.308.3 - 2026-12-06
 
 - **The first five minutes now assume nothing about Obsidian, and one view answers "what does this do".** A feedback answer said setup was easy but "I didn't know what obsidian was before this", so the welcome guide gains a first-run mode rather than a second tour: `src/first-run.js` holds four plain sentences (a vault is a folder, a folder holds notes, a note is one text file, a plugin is an add-on) and the decision, and `WelcomeModal.renderFirstRun` draws them, asks the reader to answer the built-in example question through the normal `openWelcomeExample` path, and says to stop for the day because Today brings it back tomorrow. Module presets, workflow rows, the practice button and the command links stay hidden until `markFirstRunAnswered` records that question; afterwards the guide opens in its usual form. The tour is offered once per device (`mcqTrackerFirstRun`), dismissible with **Skip for now** or **Show me everything instead**, opens on a 1.2 s deferred timer rather than blocking startup, and a vault whose notes already carry `question_id` skips it with one notice saying so instead. `src/capability-map.js` groups the shipped surfaces as Answer questions, Get questions in, Remember things, Plan your week, Keep track of grades, Look things up and Ask for help — one sentence and one button per row, each button running a real palette command by id, the four AI rows labelled **Needs AI** — and `src/capability-map-view.js` draws it as 44 px targets, opened by **What can this do?** on Today and **Show what this plugin can do** in the palette. `tests/first-run.test.js` and `tests/capability-map.test.js` pin both.

@@ -14,6 +14,17 @@ const WHATS_NEW_STORAGE_KEY = "mcqTrackerWhatsNew";
 
 const RELEASES = [
   {
+    version: "1.308.4",
+    date: "December 6, 2026",
+    title: "Insights that say what they show",
+    bullets: [
+      "The five Insights sections are a real tab strip: arrow keys move between them and each one is announced as open.",
+      "Every bar on Insights now says what it is for and how far along it is, not just a colour.",
+      "The mastery bar is read as one sentence, with the legend underneath as its plain copy.",
+      "Error-log groups have headings and real lists, and Show all opens and closes in place.",
+    ],
+  },
+  {
     version: "1.308.3",
     date: "December 6, 2026",
     title: "A first five minutes that assumes nothing",

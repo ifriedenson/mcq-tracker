@@ -65,6 +65,33 @@ function adaptiveFocusRows(questions, scoped, limit) {
 
 const VIEW_TYPE_INSIGHTS = "question-tracker-insights";
 
+/* The five sections, in the order the tab strip draws them. */
+const INSIGHTS_TABS = [
+  ["overview", "Overview"],
+  ["progress", "Progress"],
+  ["weak", "Weak spots"],
+  ["concepts", "Concepts"],
+  ["errors", "Error log"],
+];
+
+/**
+ * One meter: a track AT reads as a progressbar with its own values, instead of
+ * a colour-only bar with the number as loose text beside it.
+ */
+function paintMeter(host, { pct, band, label, text, valueText }) {
+  const value = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)));
+  const meter = host.createDiv({ cls: "qt-ins-meter" });
+  meter.setAttr("role", "progressbar");
+  meter.setAttr("aria-valuemin", "0");
+  meter.setAttr("aria-valuemax", "100");
+  meter.setAttr("aria-valuenow", String(value));
+  meter.setAttr("aria-label", label);
+  if (valueText) meter.setAttr("aria-valuetext", valueText);
+  meter.createDiv({ cls: "qt-meter-track" }).createDiv({ cls: `qt-meter-fill ${band || ""}` }).setCssProps({ "--qt-pct": `${value}%` });
+  if (text) meter.createSpan({ cls: "qt-ins-pct", text });
+  return meter;
+}
+
 class InsightsView extends ItemView {
   constructor(leaf, plugin) {
     super(leaf);
@@ -81,6 +108,37 @@ class InsightsView extends ItemView {
     this.focusKey = "";
     this.focusPrint = "";
     this.focusWired = false;
+  }
+
+  tabElementId(id) {
+    return `qt-ins-tab-${id}`;
+  }
+
+  paneElementId() {
+    return "qt-ins-panel";
+  }
+
+  /** Switches section and hands the keyboard to the tab that was chosen. */
+  showTab(id) {
+    if (id) this.tab = id;
+    this.render(`tab:${this.tab}`);
+  }
+
+  /** Arrow/Home/End walk the strip, as a tablist does. */
+  onTabKey(event, id) {
+    if (!event || !["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
+    if (typeof event.preventDefault === "function") event.preventDefault();
+    const ids = INSIGHTS_TABS.map(([key]) => key);
+    const at = Math.max(0, ids.indexOf(id));
+    const next =
+      event.key === "Home"
+        ? ids[0]
+        : event.key === "End"
+          ? ids[ids.length - 1]
+          : event.key === "ArrowRight"
+            ? ids[(at + 1) % ids.length]
+            : ids[(at - 1 + ids.length) % ids.length];
+    this.showTab(next);
   }
 
   claimFocus(key, el) {
@@ -185,41 +243,56 @@ class InsightsView extends ItemView {
     const head = root.createDiv({ cls: "qt-screen-head" });
     head.createEl("h2", { text: "Insights" });
     head.createDiv({ cls: "qt-screen-subtitle", text: "Practice, courses, memory and the next step, calculated locally." });
-    const tabs = root.createDiv({ cls: "qt-row qt-small-row qt-tabbar" });
-    for (const [id, label] of [["overview", "Overview"], ["progress", "Progress"], ["weak", "Weak spots"], ["concepts", "Concepts"], ["errors", "Error log"]]) {
-      const b = tabs.createEl("button", { text: label });
-      if (this.tab === id) b.addClass("mod-cta");
-      b.setAttr("aria-pressed", this.tab === id ? "true" : "false");
-      b.addEventListener("click", () => {
-        this.tab = id;
-        this.render();
+    const tabs = root.createDiv({
+      cls: "qt-row qt-small-row qt-tabbar",
+      attr: { role: "tablist", "aria-label": "Insights sections" },
+    });
+    for (const [id, label] of INSIGHTS_TABS) {
+      const active = this.tab === id;
+      const b = tabs.createEl("button", {
+        text: label,
+        attr: {
+          role: "tab",
+          id: this.tabElementId(id),
+          "aria-controls": this.paneElementId(),
+          "aria-selected": active ? "true" : "false",
+          tabindex: active ? "0" : "-1",
+        },
       });
+      if (active) b.addClass("mod-cta");
+      b.addEventListener("click", () => this.showTab(id));
+      b.addEventListener("keydown", (event) => this.onTabKey(event, id));
+      this.claimFocus(`tab:${id}`, b);
     }
+    const panel = root.createDiv({ cls: "qt-ins-panel" });
+    panel.setAttr("role", "tabpanel");
+    panel.setAttr("id", this.paneElementId());
+    panel.setAttr("aria-labelledby", this.tabElementId(this.tab));
     const questions = this.plugin.getQuestions();
     if (this.tab === "progress") {
-      this.renderProgress(root, questions);
+      this.renderProgress(panel, questions);
       return;
     }
     if (this.tab === "overview") {
-      this.renderOverview(root, questions);
+      this.renderOverview(panel, questions);
       return;
     }
     if (this.tab === "weak") {
-      if (questions.length) this.renderWeak(root, questions);
-      else root.createDiv({ cls: "qt-empty", text: "No question notes found yet." });
-      this.renderFrqWeak(root);
+      if (questions.length) this.renderWeak(panel, questions);
+      else panel.createDiv({ cls: "qt-empty", text: "No question notes found yet." });
+      this.renderFrqWeak(panel);
       return;
     }
     if (this.tab === "concepts") {
-      this.renderKnowledgeRecord(root);
-      this.renderConcepts(root, questions);
+      this.renderKnowledgeRecord(panel);
+      this.renderConcepts(panel, questions);
       return;
     }
     if (!questions.length) {
-      root.createDiv({ cls: "qt-empty", text: "No question notes found yet." });
+      panel.createDiv({ cls: "qt-empty", text: "No question notes found yet." });
       return;
     }
-    this.renderErrors(root, questions);
+    this.renderErrors(panel, questions);
   }
 
   /** One local dashboard: grades, course health, FSRS memory, due load, readiness, heatmap and course time. */
@@ -374,10 +447,11 @@ class InsightsView extends ItemView {
     renderCalibration(root, data);
     renderRetention(root, data);
 
-    const chips = root.createDiv({ cls: "qt-chips" });
+    const chips = root.createDiv({ cls: "qt-chips", attr: { role: "group", "aria-label": "Break the overview down by" } });
     for (const [field, label] of [["skill", "Skill"], ["domain", "Domain"], ["difficulty", "Difficulty"]]) {
       const chip = chips.createEl("button", { text: label, cls: "qt-chip" });
       if (this.overviewField === field) chip.addClass("is-selected");
+      chip.setAttr("aria-pressed", this.overviewField === field ? "true" : "false");
       chip.addEventListener("click", () => {
         this.overviewField = field;
         this.render();
@@ -397,8 +471,12 @@ class InsightsView extends ItemView {
         const main = row.createDiv({ cls: "qt-ins-main" });
         main.createDiv({ cls: "qt-ins-name", text: course });
         main.createDiv({ cls: "qt-hint", text: `${minutes} minute${minutes === 1 ? "" : "s"}` });
-        const meter = row.createDiv({ cls: "qt-ins-meter" });
-        meter.createDiv({ cls: "qt-meter-track" }).createDiv({ cls: "qt-meter-fill is-high" }).setCssProps({ "--qt-pct": `${Math.round((minutes / max) * 100)}%` });
+        paintMeter(row, {
+          pct: Math.round((minutes / max) * 100),
+          band: "is-high",
+          label: `${course} study time`,
+          valueText: `${minutes} minute${minutes === 1 ? "" : "s"}`,
+        });
       }
     }
 
@@ -575,11 +653,21 @@ class InsightsView extends ItemView {
       const change = trend && trend.hasComparison && trend.direction !== "same" ? ` is-${trend.direction}` : "";
       root.createDiv({ cls: `qt-progress-delta qt-mastery-trend${change}`, text: masteryTrendText(trend) });
       const stack = root.createDiv({ cls: "qt-progress-stack" });
+      stack.setAttr("role", "img");
+      stack.setAttr(
+        "aria-label",
+        mastery.bands
+          .filter((band) => band.count)
+          .map((band) => `${band.label}: ${band.count} question${band.count === 1 ? "" : "s"} (${fmtPct(band.pct)})`)
+          .join(" · ")
+      );
       for (const band of mastery.bands) {
         if (!band.count) continue;
         const seg = stack.createDiv({ cls: `qt-progress-seg is-${band.id}` });
         seg.setCssProps({ "--qt-pct": `${band.pct * 100}%` });
         seg.setAttr("title", `${band.label}: ${band.count} question${band.count === 1 ? "" : "s"} (${fmtPct(band.pct)})`);
+        /* The legend below is the readable copy of this bar. */
+        seg.setAttr("aria-hidden", "true");
       }
       const legend = root.createDiv({ cls: "qt-progress-legend" });
       for (const band of mastery.bands) {
@@ -608,6 +696,7 @@ class InsightsView extends ItemView {
     for (const weeks of [4, 8, 12]) {
       const chip = range.createEl("button", { text: `${weeks} weeks`, cls: "qt-chip" });
       if (this.progressWeeks === weeks) chip.addClass("is-selected");
+      chip.setAttr("aria-pressed", this.progressWeeks === weeks ? "true" : "false");
       chip.addEventListener("click", () => {
         this.progressWeeks = weeks;
         this.render();
@@ -629,10 +718,14 @@ class InsightsView extends ItemView {
             ? `${row.attempts} attempt${row.attempts === 1 ? "" : "s"} · ${row.minutes} min studied`
             : `${row.notes} note${row.notes === 1 ? "" : "s"} · not tried yet · ${row.minutes} min studied`,
         });
-        const meter = line.createDiv({ cls: "qt-ins-meter" });
         const band = row.accuracy === null ? "" : row.accuracy < 0.6 ? "is-low" : row.accuracy < 0.8 ? "is-mid" : "is-high";
-        meter.createDiv({ cls: "qt-meter-track" }).createDiv({ cls: `qt-meter-fill ${band}` }).setCssProps({ "--qt-pct": `${Math.round((row.accuracy || 0) * 100)}%` });
-        meter.createSpan({ cls: "qt-ins-pct", text: fmtPct(row.accuracy) });
+        paintMeter(line, {
+          pct: Math.round((row.accuracy || 0) * 100),
+          band,
+          label: `${row.course} practice accuracy`,
+          text: fmtPct(row.accuracy),
+          valueText: row.accuracy === null ? "not tried yet" : fmtPct(row.accuracy),
+        });
         if (row.notes && row.course !== "No course") {
           line.createEl("button", { text: "Practice" }).addEventListener("click", () => p.practiceWith({ course: [row.course] }, "smart"));
         }
@@ -651,10 +744,14 @@ class InsightsView extends ItemView {
         const main = line.createDiv({ cls: "qt-ins-main" });
         main.createDiv({ cls: "qt-ins-name", text: row.course });
         main.createDiv({ cls: "qt-hint", text: `${row.attempts} attempt${row.attempts === 1 ? "" : "s"} · ${row.band}` });
-        const meter = line.createDiv({ cls: "qt-ins-meter" });
         const band = row.average < 60 ? "is-low" : row.average < 80 ? "is-mid" : "is-high";
-        meter.createDiv({ cls: "qt-meter-track" }).createDiv({ cls: `qt-meter-fill ${band}` }).setCssProps({ "--qt-pct": `${Math.round(row.average)}%` });
-        line.createSpan({ cls: "qt-ins-pct", text: fmtPct(row.average / 100) });
+        paintMeter(line, {
+          pct: Math.round(row.average),
+          band,
+          label: `${row.course} free-response average`,
+          text: fmtPct(row.average / 100),
+          valueText: fmtPct(row.average / 100),
+        });
       }
     }
 
@@ -717,10 +814,14 @@ class InsightsView extends ItemView {
       if (row.skipped) facts.push(`${row.skipped} skipped`);
       if (row.pace !== null && row.pace !== undefined) facts.push(`${Math.round(row.pace * 100)}% of target time`);
       main.createDiv({ cls: "qt-hint", text: facts.join(" · ") });
-      const meter = line.createDiv({ cls: "qt-ins-meter" });
       const band = row.effective < 0.6 ? "is-low" : row.effective < 0.8 ? "is-mid" : "is-high";
-      meter.createDiv({ cls: "qt-meter-track" }).createDiv({ cls: `qt-meter-fill ${band}` }).setCssProps({ "--qt-pct": `${Math.round(row.effective * 100)}%` });
-      meter.createSpan({ cls: "qt-ins-pct", text: fmtPct(row.effective) });
+      paintMeter(line, {
+        pct: Math.round(row.effective * 100),
+        band,
+        label: `${adaptiveFacetName(row)} credit-weighted accuracy`,
+        text: fmtPct(row.effective),
+        valueText: fmtPct(row.effective),
+      });
       if (!row.pool.length) continue;
       const go = line.createEl("button", { text: "Practice" });
       const scope = row.scopeLabel || row.scope;
@@ -760,10 +861,11 @@ class InsightsView extends ItemView {
       });
     }
 
-    const chips = root.createDiv({ cls: "qt-chips" });
+    const chips = root.createDiv({ cls: "qt-chips", attr: { role: "group", "aria-label": "Break the list down by" } });
     for (const [key, label] of STAT_FIELDS) {
       const c = chips.createEl("button", { text: label, cls: "qt-chip" });
       if (this.field === key) c.addClass("is-selected");
+      c.setAttr("aria-pressed", this.field === key ? "true" : "false");
       c.addEventListener("click", () => {
         this.field = key;
         this.render();
@@ -780,7 +882,8 @@ class InsightsView extends ItemView {
     for (const r of rows) {
       const row = list.createDiv({ cls: "qt-ins-row" });
       const main = row.createDiv({ cls: "qt-ins-main" });
-      main.createDiv({ cls: "qt-ins-name", text: this.field === "folder" ? folderLabel(r.value, st.questionFolder) : r.value });
+      const name = this.field === "folder" ? folderLabel(r.value, st.questionFolder) : r.value;
+      main.createDiv({ cls: "qt-ins-name", text: name });
       const delta = trendDelta(trends.get(r.value));
       const trendText = delta === null ? "" : delta === 0 ? " · steady lately" : ` · ${delta > 0 ? "up" : "down"} ${Math.abs(delta)} points in the last 2 weeks`;
       main.createDiv({
@@ -789,11 +892,14 @@ class InsightsView extends ItemView {
           ? `${r.notes} note${r.notes === 1 ? "" : "s"} · ${r.seen} tried · ${fmtClock(Math.round(r.avgSeconds))} on average${trendText}`
           : `${r.notes} note${r.notes === 1 ? "" : "s"} · not tried yet`,
       });
-      const meter = row.createDiv({ cls: "qt-ins-meter" });
       const band = r.accuracy === null ? "" : r.accuracy < 0.6 ? "is-low" : r.accuracy < 0.8 ? "is-mid" : "is-high";
-      const fill = meter.createDiv({ cls: "qt-meter-track" }).createDiv({ cls: `qt-meter-fill ${band}` });
-      fill.setCssProps({ "--qt-pct": `${Math.round((r.accuracy || 0) * 100)}%` });
-      meter.createSpan({ cls: "qt-ins-pct", text: fmtPct(r.accuracy) });
+      paintMeter(row, {
+        pct: Math.round((r.accuracy || 0) * 100),
+        band,
+        label: `${name} accuracy`,
+        text: fmtPct(r.accuracy),
+        valueText: r.accuracy === null ? "not tried yet" : fmtPct(r.accuracy),
+      });
       const go = row.createEl("button", { text: "Practice" });
       go.addEventListener("click", () => p.practiceWith({ [this.field]: [r.value] }, "smart"));
     }
@@ -895,10 +1001,15 @@ class InsightsView extends ItemView {
           cls: "qt-hint",
           text: `${row.known}/${row.total} concepts known · ${row.tested} tested · ${row.due} due${row.missing ? " · source missing" : ""}`,
         });
-        const meter = line.createDiv({ cls: "qt-ins-meter" });
         const band = row.band === "strong" ? "is-high" : row.band === "developing" ? "is-mid" : row.band === "weak" ? "is-low" : "";
-        meter.createDiv({ cls: "qt-meter-track" }).createDiv({ cls: `qt-meter-fill ${band}` }).setCssProps({ "--qt-pct": `${Math.round(row.coverage * 100)}%` });
-        meter.createSpan({ cls: "qt-ins-pct", text: `${Math.round(row.coverage * 100)}%` });
+        const covered = `${Math.round(row.coverage * 100)}%`;
+        paintMeter(line, {
+          pct: Math.round(row.coverage * 100),
+          band,
+          label: `${row.label} concept coverage`,
+          text: covered,
+          valueText: covered,
+        });
       }
     }
 
@@ -981,10 +1092,14 @@ class InsightsView extends ItemView {
           ? `${row.questions} question${row.questions === 1 ? "" : "s"} · ${fmtPct(row.accuracy)} correct over ${row.attempts} attempt${row.attempts === 1 ? "" : "s"}`
           : `${row.questions} question${row.questions === 1 ? "" : "s"} · not tried yet`,
       });
-      const meter = line.createDiv({ cls: "qt-ins-meter" });
       const band = row.band === "weak" ? "is-low" : row.band === "developing" ? "is-mid" : row.band === "strong" ? "is-high" : "";
-      meter.createDiv({ cls: "qt-meter-track" }).createDiv({ cls: `qt-meter-fill ${band}` }).setCssProps({ "--qt-pct": `${Math.round((row.accuracy || 0) * 100)}%` });
-      meter.createSpan({ cls: "qt-ins-pct", text: row.accuracy === null ? "—" : fmtPct(row.accuracy) });
+      paintMeter(line, {
+        pct: Math.round((row.accuracy || 0) * 100),
+        band,
+        label: `${row.label} practice accuracy`,
+        text: row.accuracy === null ? "—" : fmtPct(row.accuracy),
+        valueText: row.accuracy === null ? "not tried yet" : fmtPct(row.accuracy),
+      });
     }
     root.createDiv({ cls: "qt-hint", text: "Mastery is practice accuracy, not a grade. A note with no attempts stays visible but sits at the end." });
   }
@@ -1053,27 +1168,35 @@ class InsightsView extends ItemView {
     const exportSheet = root.createEl("button", { text: "Export due review sheet", cls: "qt-link" });
     exportSheet.addEventListener("click", () => p.exportReviewSheet());
     for (const g of groups) {
-      const box = root.createDiv({ cls: "qt-ins-group" });
+      const key = g.type || "(none)";
+      const slug = key.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "none";
+      const headId = `qt-ins-group-${slug}`;
+      const listId = `qt-ins-notes-${slug}`;
+      const box = root.createDiv({ cls: "qt-ins-group", attr: { role: "group", "aria-labelledby": headId } });
       const head = box.createDiv({ cls: "qt-fset-head" });
-      head.createSpan({ cls: "qt-ins-name", text: g.type || "No reason picked" });
+      head.createEl("h4", { cls: "qt-ins-name", text: g.type || "No reason picked", attr: { id: headId } });
       head.createSpan({
         cls: "qt-hint",
         text: g.type ? `${g.notes.length} still missed · ${g.total} in all` : `${g.notes.length} still missed`,
       });
-      const key = g.type || "(none)";
-      const shown = this.showAll[key] ? g.notes : g.notes.slice(0, 8);
+      const expanded = Boolean(this.showAll[key]);
+      const shown = expanded ? g.notes : g.notes.slice(0, 8);
+      const list = box.createEl("ul", { cls: "qt-ins-notes", attr: { id: listId } });
       for (const q of shown) {
-        const row = box.createDiv({ cls: "qt-ins-note" });
+        const row = list.createEl("li", { cls: "qt-ins-note" });
         const a = row.createEl("a", { text: officialIdOf(q.fm) || str(q.fm.question_id) || q.file.basename, cls: "qt-link" });
         makeKeyboardClickable(a, () => this.app.workspace.getLeaf("tab").openFile(q.file), { role: "link" });
         const bits = [q.fm.skill, q.fm.difficulty, str(q.fm["date attempted"]).slice(0, 10)].filter(Boolean).join(" · ");
         if (bits) row.createSpan({ cls: "qt-hint", text: bits });
       }
-      if (g.notes.length > shown.length) {
-        const more = box.createEl("button", { text: `Show all ${g.notes.length}`, cls: "qt-link" });
+      if (g.notes.length > shown.length || expanded) {
+        const more = box.createEl("button", { text: expanded ? "Show fewer" : `Show all ${g.notes.length}`, cls: "qt-link" });
+        more.setAttr("aria-expanded", expanded ? "true" : "false");
+        more.setAttr("aria-controls", listId);
+        this.claimFocus(`showall:${key}`, more);
         more.addEventListener("click", () => {
-          this.showAll[key] = true;
-          this.render();
+          this.showAll[key] = !expanded;
+          this.render(`showall:${key}`);
         });
       }
       const go = box.createEl("button", { text: g.type ? `Practice these (${g.notes.length})` : `Practice all missed` });

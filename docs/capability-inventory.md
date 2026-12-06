@@ -710,8 +710,8 @@ the table and fails if a group, export count, command or citing test drifts.
 | `course-note-from-template` | Course notes: create a note from a template | `openCourseNoteBuilder` | `tests/command-effects.test.js` |
 | `mixed-review` | Start mixed review | `openMixedReview` | `tests/mixed-review.test.js`, `tests/notice-sweep.test.js` |
 | `manage-study-status` | Manage hidden study items | `openStudyStatusManager` | `tests/today.test.js` |
-| `weak-spots` | Show weak spots | `activateInsights` | `tests/modules.test.js`, `tests/plugin.test.js`, `tests/views.test.js` |
-| `error-log` | Show error log | `activateInsights` | `tests/modules.test.js`, `tests/plugin.test.js`, `tests/views.test.js` |
+| `weak-spots` | Show weak spots | `activateInsights` | `tests/insights-a11y.test.js`, `tests/modules.test.js`, `tests/plugin.test.js`, `tests/views.test.js` |
+| `error-log` | Show error log | `activateInsights` | `tests/insights-a11y.test.js`, `tests/modules.test.js`, `tests/plugin.test.js`, `tests/views.test.js` |
 | `knowledge-record` | Open the knowledge record | `activateInsights` | `tests/knowledge-commands.test.js`, `tests/knowledge-store.test.js`, `tests/modules.test.js`, `tests/views.test.js` |
 | `rebuild-knowledge-record` | Knowledge record: rebuild from notes | `rebuildKnowledgeRecord` | `tests/knowledge-commands.test.js`, `tests/knowledge-record-scenario.test.js`, `tests/knowledge-view.test.js` |
 | `copy-learner-digest` | Knowledge record: copy learner digest | `copyLearnerDigest` | `tests/knowledge-commands.test.js`, `tests/knowledge-view.test.js` |

@@ -4340,6 +4340,21 @@ body.is-mobile.mcq-practice-mode .workspace-leaf-content[data-type="question-tra
   }
 }
 
+/* The error log's groups are headings over real lists, not bare div stacks. */
+.qt-ins-notes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.qt-ins-group .qt-fset-head .qt-ins-name {
+  margin: 0;
+  font-size: var(--font-ui-medium);
+}
+
 .qt-ins-note {
   display: flex;
   flex-wrap: wrap;

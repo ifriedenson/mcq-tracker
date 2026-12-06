@@ -34,7 +34,7 @@ test("every view and panel form control carries an accessible name", () => {
 test("the swept views keep the accessible names the review added", () => {
   const expected = [
     ["exam-view.js", [/aria-label": `Questions in section \$\{i \+ 1\}`/, /aria-label": `Minutes in section \$\{i \+ 1\}`/, /aria-label": "Pick questions"/, /aria-label": "Saved blueprint"/]],
-    ["insights-view.js", [/aria-label": "Show mastery for"/]],
+    ["insights-view.js", [/aria-label": "Show mastery for"/, /"aria-label": "Insights sections"/, /role: "tablist"/, /"role", "tabpanel"/, /role: "progressbar"|"role", "progressbar"/]],
     ["today-view.js", [/aria-labelledby": scopeLabelId/]],
     ["local-events-view.js", [/aria-label": label/, /aria-label": "Category"/, /aria-label": "Colour"/, /aria-label": "Repeat"/, /aria-label": "Description"/]],
     ["practice-view.js", [/aria-label": "Filter preset"/, /aria-labelledby": "qt-practice-mode-label"/, /aria-label": "Session length"/, /aria-label": "Session length value"/]],
@@ -47,6 +47,29 @@ test("the swept views keep the accessible names the review added", () => {
     const text = source(file);
     for (const pattern of patterns) assert.match(text, pattern, `${file} keeps ${pattern}`);
   }
+});
+
+test("a strip drawn with qt-tabbar is a tablist with tabs, a panel and a roving tab stop", () => {
+  const files = fs
+    .readdirSync(path.join(root, "src"))
+    .filter((name) => /-view\.js$/.test(name))
+    .filter((name) => /qt-tabbar/.test(source(name)));
+  assert.ok(files.length, "the section strips using qt-tabbar are still found");
+  const missing = [];
+  for (const file of files) {
+    const text = source(file);
+    for (const [what, pattern] of [
+      ["a tablist role", /role: "tablist"|"role", "tablist"/],
+      ["tab roles", /role: "tab"/],
+      ["a tabpanel", /role: "tabpanel"|"role", "tabpanel"/],
+      ["a selected tab", /aria-selected/],
+      ["which panel each tab owns", /aria-controls/],
+      ["one tab stop for the strip", /tabindex/],
+    ]) {
+      if (!pattern.test(text)) missing.push(`${file}: ${what}`);
+    }
+  }
+  assert.deepEqual(missing, [], "a strip classed qt-tabbar is a real tablist");
 });
 
 test("the keyboard helper makes a non-button control focusable and activatable", () => {
