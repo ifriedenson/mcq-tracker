@@ -23,7 +23,6 @@ const VIEW_TYPES = [
   "question-tracker-local-events",
   "question-tracker-pomodoro",
   "question-tracker-task-list",
-  "question-tracker-web-browser",
   "question-tracker-recent-files",
   "question-tracker-agent",
   "question-tracker-table-controls",
@@ -40,7 +39,7 @@ const SETTINGS_PAGES = [
   "global", "mcq-ai", "mcq", "practice-settings", "appearance", "data",
   "diagnostics", "backup", "sync", "mobile", "accessibility", "shortcuts",
   "agent", "chat", "quick-ask", "knowledge", "analytics", "dashboard",
-  "web-browser", "tables", "pdf", "ocr", "epub", "audio", "anki", "cards-decks",
+  "tables", "pdf", "ocr", "epub", "audio", "anki", "cards-decks",
 ];
 
 async function connect() {

@@ -37,6 +37,11 @@ const REMOVED = new Map([
   ["src/jsxgraph-adapter.js", "removed in 1.209.1; named by the 1.209.0/1.209.1 notes"],
   ["vendor/jsxgraph-core.js", "removed in 1.209.1; named by the 1.209.0/1.209.1 notes"],
   ["src/survey.js", "removed in 1.308.1 with the local survey form; named by the 1.308.1 notes"],
+  ["src/web-browser.js", "removed in 1.308.2 with the in-app browser; named by the decision that removed it"],
+  ["src/web-browser-view.js", "removed in 1.308.2 with the in-app browser; named by the decision that removed it"],
+  ["tests/web-browser.test.js", "removed in 1.308.2 with the in-app browser; named by the 1.241.0 and 1.308.2 notes"],
+  ["tests/web-browser-view.test.js", "removed in 1.308.2 with the in-app browser; named by the 1.241.0 and 1.308.2 notes"],
+  ["tests/web-browser-a11y.test.js", "removed in 1.308.2 with the in-app browser; named by the 1.241.0 and 1.308.2 notes"],
   ["tests/survey.test.js", "removed in 1.308.1 with the local survey form; named by the 1.308.1 notes"],
 ]);
 

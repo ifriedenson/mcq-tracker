@@ -32,7 +32,7 @@ roving tab strip, Flashcards' reveal announcement, keydown yield and
 closed-pane triage guard, Today's tick patches, Calendar's repaint focus, Local
 events' filter/month/day repaints, the timed test's navigation, review filters
 and expander, Insights' tab switch and vault-change redraw, Reference's section
-switch, the Web browser's tab select/close/new, the Advanced Tables dock's
+switch, the Advanced Tables dock's
 action redraw, the Calendar month grid's ARIA rows and single tab stop, the
 Review calendar's and Local events' roving day strips and the study heatmap's
 focus ring are fixed and tested as well.
@@ -95,14 +95,14 @@ queue at the end of this document.
 | Review sidebar: List/Calendar is a tablist with a labelled panel, Sort/Show/Extra time labels name their controls, the stat explanations are read out, and Remove from review carries an Undo that restores the note | `src/review-sidebar.js`, `src/plugin.js`, `tests/review-sidebar-a11y.test.js` |
 | Review calendar: every strip marks the selected day with `aria-pressed`, and the selected day is announced through one status node that is moved into each repaint instead of being rebuilt | `src/review-calendar-view.js`, `tests/review-calendar-a11y.test.js` |
 | Study agent: the vault search announces its state in a labelled busy region without overwriting typed text, conversations are a tablist, the archived chip reports its press, the composer's send hint is described, and the library fields refuse autofill | `src/agent-view.js`, `src/chat-panel.js`, `tests/study-agent-a11y.test.js` |
-| Web browser: the private-tab notice is a `role="note"` landmark like the stage hints, so it is no longer an unlabelled div | `src/web-browser-view.js`, `tests/web-browser-a11y.test.js` |
+| ~~Web browser: the private-tab notice is a `role="note"` landmark like the stage hints, so it is no longer an unlabelled div~~ | removed with the surface in 1.308.2 |
 | Today: the tick patches the date and counts, a day rollover redraws only the panel grid, and a class/exam appearing redraws only the “Next up” panel — the frame's nodes survive | `src/today-view.js`, `tests/today.test.js` |
 | Calendar: repaints through `render(focusKey)` with the shared focus fingerprint, so mode buttons, layer chips, navigation, break, sync and settings keep focus and `scrollTop` | `src/calendar-view.js`, `tests/calendar.test.js` |
 | Local events: repaints through `render(focusKey)` with the shared focus fingerprint, so the category filter, month day cells, month navigation, Today and the phone Prev/Next day steps keep focus and `scrollTop` | `src/local-events-view.js`, `tests/local-events.test.js` |
 | Timed test: repaints through `render(focusKey)` with the fingerprint, so the question navigator, Previous/Next, review filter chips and the row expander keep focus; the next module claims `"advance"` and the expanding row claims `detail:<n>` because its label flips | `src/exam-view.js`, `tests/exam-block.test.js` |
 | Insights: repaints through `render(focusKey)` with the fingerprint, so a tab switch and the metadata-change redraw put the keyboard back on the tab | `src/insights-view.js`, `tests/views.test.js` |
 | Reference: the frame (header, section picker, tab strip, body) mounts once and later repaints redraw only the strip and the body through `render(focusKey)` with the fingerprint, so a section switch keeps focus on the pressed tab and `scrollTop` without a teardown | `src/reference-view.js`, `tests/reference.test.js` |
-| Web browser: the chrome paints once and is patched in place, so selecting, closing or opening a tab keeps the toolbar and stage alive and hands the keyboard to the pressed tab, the surviving tab or the new tab (`claimFocus("tab:<id>")`) | `src/web-browser-view.js`, `tests/web-browser-view.test.js` |
+| ~~Web browser: the chrome paints once and is patched in place, so selecting, closing or opening a tab keeps the toolbar and stage alive and hands the keyboard to the pressed tab, the surviving tab or the new tab (`claimFocus("tab:<id>")`)~~ | removed with the surface in 1.308.2 |
 | Advanced Tables dock: `draw(focusKey)`/`paint()` with the fingerprint, so the action that was pressed keeps focus and the host's `scrollTop` across the redraw | `src/table-controls-view.js`, `tests/table-commands.test.js` |
 | Calendar month grid: the weekday names are the grid's `columnheader` row and each week a `role="row"`, both `display: contents` so the 7-column layout does not move; only the selected day is a tab stop and the existing arrows move it (`focusClaimed` keeps an explicit key ahead of the fingerprint) | `src/calendar-view.js`, `styles.css`, `tests/calendar.test.js` |
 | Review calendar: the month grid, the next-7-days strip and the phone week are each one tab stop on their selected day and arrow-navigable; `month:`/`week:`/`agenda:` keys claim the rebuilt cell | `src/review-calendar-view.js`, `tests/review-calendar.test.js` |
@@ -110,7 +110,7 @@ queue at the end of this document.
 | Study statistics heatmap: focusable `gridcell`s take the shared `:focus-visible` ring instead of being skipped by it | `styles.css`, `tests/ui-tokens.test.js` |
 | Assignments: the Open/All/Graded filter is a named group of pressed toggles, and the pressed state follows the filter | `src/assignments-view.js`, `tests/assignments.test.js` |
 | Local events: the category filter is a named group of pressed toggles | `src/local-events-view.js`, `tests/local-events.test.js` |
-| Web browser: the bookmark star reports `aria-pressed` and its name flips to “Remove this bookmark” once saved | `src/web-browser-view.js`, `tests/web-browser-view.test.js` |
+| ~~Web browser: the bookmark star reports `aria-pressed` and its name flips to “Remove this bookmark” once saved~~ | removed with the surface in 1.308.2 |
 | Review calendar: every day cell (month, week strip and phone agenda) names its due count, and a zero day reads 0 instead of “·” | `src/review-calendar-view.js`, `tests/review-calendar.test.js` |
 | Study statistics: every meter is a `progressbar` with its own values and name | `src/study-stats-view.js`, `tests/study-stats.test.js` |
 | Advanced Tables dock: an `h3` title, a `role="status"` line, one named `group` per control row, plain labels as the buttons' names and spelled-out names for the arrow/symbol buttons | `src/table-controls-view.js`, `tests/table-commands.test.js` |
@@ -118,7 +118,7 @@ queue at the end of this document.
 | Calendar: the empty state's cap is `aria-hidden` on both the in-page and shared empty blocks | `src/calendar-view.js`, `tests/calendar.test.js` |
 | Review calendar: the week step buttons read “Previous day”/“Next day” visibly, the selected day is headed by its readable label, and today carries `aria-current="date"` in all three grids | `src/review-calendar-view.js`, `tests/review-calendar.test.js` |
 | Local events: the phone day steps read “Previous day”/“Next day” and the selected day is headed by its readable label | `src/local-events-view.js`, `tests/local-events.test.js` |
-| Web browser: the address field asks for a URL keyboard, disables autofill and is not spell-checked | `src/web-browser-view.js`, `tests/web-browser-view.test.js` |
+| ~~Web browser: the address field asks for a URL keyboard, disables autofill and is not spell-checked~~ | removed with the surface in 1.308.2 |
 | Today: heading before the date in DOM order, the count line is a live region, the mastery filter is named by a real label, a grade run reports inline as well as in a Notice, and the course field is not autofilled | `src/today-view.js`, `styles.css`, `tests/today.test.js` |
 | Practice: filter chips report `aria-pressed`, the folder/mode labels are tied to their controls, the module-over screen is a polite status, all seven free-text fields are named and not autofilled, and both timers are labelled `role="timer"` | `src/practice-view.js`, `tests/practice-interaction.test.js` |
 | Study workspace: generated fields have real labels, the section strip is a tablist with `aria-selected` and a named tabpanel, the five bare deletes are named and go through the shared undo, and the time grid names its planned minutes | `src/study-workspace-view.js`, `tests/study-workspace-tabs.test.js` |
@@ -375,22 +375,14 @@ need a rendered 1280 px measurement before they grow to 32 px.
 
 ## Web browser — `src/web-browser-view.js`
 
-The section has no described-but-open rows. **Fixed**: the tab shell painting and
-focus keys, the tablist keyboard model, the bookmark star's pressed state and
-flipping name, the address field's URL keyboard and no autofill, and the
-private-tab notice's note role. **Blocked**, each on one decision or measurement:
-the strip's ARIA restructure (needs a rendered check at phone and desktop
-widths), Clear history (confirm dialog or Undo — one owner call), the 28 px
-toolbar buttons (32 px target, measured at 1280 px), and closing a tab
-(undoable? close control inside or beside the tab — the same owner call).
-
-- **P1** `:198-212` — `role="tablist"`/`tab` with no `tabpanel`, `aria-controls` or arrows, and a close button inside each tab — **Fixed** for the keyboard and the shell: the chrome is painted once and patched in place, so selecting, closing or opening a tab no longer empties the pane and redraws the toolbar and stage; the pressed tab, the tab that takes over after a close, and a newly opened tab take the keyboard through `render(focusKey)`/`sync()` and `claimFocus("tab:<id>")`. **Blocked** `interaction-model` for the strip's ARIA restructure: a real listbox moves the close control out of the option and adds `tabpanel`/`aria-controls` and arrow navigation, which changes the markup the strip is styled on and needs a rendered check at phone and desktop widths. Pinned by `tests/web-browser-view.test.js` (“switching tabs patches the open shell instead of rebuilding it, and keeps focus”, “closing a tab keeps the keyboard on the tab that takes over”, “opening a tab puts the keyboard on the new tab”), which fail on the parent tree.
-- **P1** `:182` — bookmark star has no state; `☆`→`★` under a static label — **Fixed**: the star carries `aria-pressed` and its `aria-label` flips between “Bookmark this page” and “Remove this bookmark”, so the state and the action are both announced. Pinned by “browser: the bookmark star reports its pressed state and flips its name”; the existing bookmark round-trip test now follows the new name.
-- **P1** `:264-266` — "Clear history" with no confirm/undo — **Blocked** `product-decision`: one owner call decides it — whether clearing asks first (a confirm dialog) or runs at once behind the shared eight-second Undo — and the two are different interactions, so neither is assumed here.
-- **P2** `:171-174` — address field lacks `inputmode="url"`/`autocomplete="off"` — **Fixed**: the field carries `inputmode="url"`, `autocomplete="off"` and `spellcheck="false"`, so a phone shows the URL keyboard and the browser stops offering old page titles. Pinned by “the address bar asks for a URL keyboard and no autofill”.
-- **P2** `:182`, `:185`, `:192` — toolbar buttons 28 px (passes 24, under 32) — **Blocked** `live-render`: the buttons are drawn 28×28 by the stylesheet and the project target is 32 px, so the taller row has to be measured at 1280 px in a rendered theme before it can grow.
-- **P2** `:208-212` — closing a tab is immediate; close button inside the tablist — **Blocked** `product-decision`: whether closing becomes undoable, and whether the close control stays inside each tab or moves beside it, is one owner call — moving it changes the same strip markup the restructure below waits on.
-- **P2** `:246-252` — private-tab notice is a plain div beside `role="note"` hints — **Fixed**: the notice now carries `role="note"`, so a screen reader reaches it the same way as the stage hints instead of meeting an unlabelled div. Pinned by “browser: the private-tab notice is a note like the page hints”.
+**Removed in 1.308.2.** The owner decided a study plugin should not host remote
+browsing, so this surface was deleted rather than kept behind a setting: the
+view, its module, the `open-web-browser` command, its settings page, its styles
+and its tests are gone, and every row below this heading is struck with it. The
+reason is also that the view wrote the URLs and search terms it visited into
+`data.json`; a saved `settings.webBrowser` block stays there, is never read and
+costs nothing. Nothing in `src/` names the surface (pinned by
+`tests/web-browser-removed.test.js`).
 
 ## Recent files — `src/recent-files-view.js`
 

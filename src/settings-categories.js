@@ -93,7 +93,6 @@ const CATEGORIES = [
       toolPage("audio-bookmarks"),
       toolPage("vault-search"),
       toolPage("study-map"),
-      toolPage("web-browser"),
       toolPage("quiz-maker"),
       toolPage("sat-math"),
       toolPage("cbt-exam"),

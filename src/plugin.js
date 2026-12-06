@@ -4,7 +4,7 @@ const { normalizeExamReadyPasses, renderMarkdownInto } = require("./view-helpers
 const { Menu, Notice, Platform, Plugin, TFile, TFolder, requestUrl, stringifyYaml } = require("obsidian");
 const { OpenCodeManager } = require("./opencode-manager");
 const { releaseCommandPaletteShortcut, releaseCoreShortcuts } = require("./hotkey-cleanup");
-const { DEFAULT_SETTINGS, FILTER_FIELDS, FOLDER_AUTO_MAX, VIEW_TYPE, VIEW_TYPE_TODAY, VIEW_TYPE_CALENDAR, VIEW_TYPE_CARDS, VIEW_TYPE_REFERENCE, VIEW_TYPE_ASSIGNMENTS, VIEW_TYPE_STUDY_TOOLS, VIEW_TYPE_STUDY_WORKSPACE, VIEW_TYPE_REVIEW_CALENDAR, VIEW_TYPE_REVIEW_SIDEBAR, VIEW_TYPE_STUDY_STATS, VIEW_TYPE_LOCAL_EVENTS, VIEW_TYPE_POMODORO, VIEW_TYPE_FOCUS_DAY, VIEW_TYPE_TASK_LIST, VIEW_TYPE_WEB_BROWSER, VIEW_TYPE_RECENT_FILES, VIEW_TYPE_AGENT, VIEW_TYPE_IMPORT_WINDOW,
+const { DEFAULT_SETTINGS, FILTER_FIELDS, FOLDER_AUTO_MAX, VIEW_TYPE, VIEW_TYPE_TODAY, VIEW_TYPE_CALENDAR, VIEW_TYPE_CARDS, VIEW_TYPE_REFERENCE, VIEW_TYPE_ASSIGNMENTS, VIEW_TYPE_STUDY_TOOLS, VIEW_TYPE_STUDY_WORKSPACE, VIEW_TYPE_REVIEW_CALENDAR, VIEW_TYPE_REVIEW_SIDEBAR, VIEW_TYPE_STUDY_STATS, VIEW_TYPE_LOCAL_EVENTS, VIEW_TYPE_POMODORO, VIEW_TYPE_FOCUS_DAY, VIEW_TYPE_TASK_LIST, VIEW_TYPE_RECENT_FILES, VIEW_TYPE_AGENT, VIEW_TYPE_IMPORT_WINDOW,
   VIEW_TYPE_HUB_TODAY,
   VIEW_TYPE_HUB_PLAN,
   VIEW_TYPE_HUB_STUDY,
@@ -26,7 +26,6 @@ const { StudyWorkspaceView } = require("./study-workspace-view");
 const { TaskListView } = require("./task-list-view");
 const studyWorkspace = require("./study-workspace");
 const timeBlocks = require("./time-blocks");
-const webBrowser = require("./web-browser");
 const canvasMarkdown = require("./canvas-markdown");
 const mindmap = require("./mindmap");
 let _pdfDeepLink = null;
@@ -521,7 +520,6 @@ class QuestionTrackerPlugin extends Plugin {
       this.registerView(spec.type, (leaf) => new (hubViewClass(spec))(leaf, this, spec));
     }
     this.registerView(VIEW_TYPE_FOCUS_DAY, (leaf) => new FocusDayView(leaf, this));
-    this.registerView(VIEW_TYPE_WEB_BROWSER, (leaf) => new (require("./web-browser-view").WebBrowserView)(leaf, this));
     this.registerView(VIEW_TYPE_RECENT_FILES, (leaf) => new RecentFilesView(leaf, this));
     const { AgentView: StudyAgentView } = require("./agent-view");
     this.registerView(VIEW_TYPE_AGENT, (leaf) => new StudyAgentView(leaf, this));
@@ -758,7 +756,6 @@ class QuestionTrackerPlugin extends Plugin {
     this.addCommand({ id: "time-blocks-write-projects", name: "Time blocks: write project and domain files", callback: () => this.writeTimeBlockProjectFiles() });
     this.addCommand({ id: "time-blocks-import-projects", name: "Time blocks: import project and domain files", callback: () => this.importTimeBlockProjectFiles() });
     this.addCommand({ id: "time-blocks-import-kairos", name: "Time blocks: import Kairos settings", callback: () => this.importKairosSettings() });
-    this.addCommand({ id: "open-web-browser", name: "Web browser: open", callback: () => this.openWebBrowser() });
     this.addCommand({ id: "open-recent-files", name: "Recent files: open", callback: () => this.openRecentFiles() });
     this.addCommand({ id: "canvas-to-outline", name: "Canvas: export the active canvas to a Markdown outline", callback: () => this.exportCanvasToMarkdown() });
     this.addCommand({ id: "canvas-from-outline", name: "Canvas: build a board from the active note outline", callback: () => this.boardFromActiveNote() });
@@ -4441,35 +4438,6 @@ class QuestionTrackerPlugin extends Plugin {
       + " around " + fitted.stats.matched + (fitted.stats.matched === 1 ? " card" : " cards") + "; " + fitted.summary;
     new Notice(message);
     return { ok: true, path: file.path, changed: true, applied: fitted.applied, stats: fitted.stats, summary: fitted.summary, message };
-  }
-
-  webBrowserEnabled() {
-    return webBrowser.normalizeBrowserSettings(this.settings.webBrowser).enabled;
-  }
-
-  webBrowserSettings() {
-    return webBrowser.normalizeBrowserSettings(this.settings.webBrowser);
-  }
-
-  /** Save the browser's local bookmarks and history; nothing here is sent anywhere. */
-  async updateWebBrowser(patch) {
-    const next = webBrowser.normalizeBrowserSettings({ ...this.webBrowserSettings(), ...(patch || {}) });
-    this.settings.webBrowser = next;
-    await this.save();
-    return next;
-  }
-
-  /** Open (or reuse) the browser view, optionally at an address or search. */
-  async openWebBrowser(address) {
-    const workspace = this.app.workspace;
-    let leaf = null;
-    if (typeof workspace.getLeavesOfType === "function") leaf = workspace.getLeavesOfType(VIEW_TYPE_WEB_BROWSER)[0] || null;
-    if (!leaf && typeof workspace.getRightLeaf === "function") leaf = workspace.getRightLeaf(false);
-    if (leaf && typeof leaf.setViewState === "function") await leaf.setViewState({ type: VIEW_TYPE_WEB_BROWSER, active: true });
-    if (leaf && typeof workspace.revealLeaf === "function") workspace.revealLeaf(leaf);
-    const view = leaf && leaf.view;
-    if (view && address && typeof view.openAddress === "function") await view.openAddress(address);
-    return view || null;
   }
 
   recentFilesSettings() {

@@ -1,6 +1,6 @@
 # MCQ Tracker → Ultimate Study Tool: Product & Integration Plan
 
-**Status: v1.308.1 (Dec 6, 2026).** One MIT, dependency-free Obsidian plugin
+**Status: v1.308.2 (Dec 6, 2026).** One MIT, dependency-free Obsidian plugin
 (`mcq-tracker`) covering exam practice, cards and vocabulary, courses and
 calendars, study planning, document ingestion, reference/STEM tools and an
 optional BYOK/OpenCode AI layer.
@@ -13,9 +13,9 @@ surfaces, so unfinished ideas are not disguised as checked work.
 §3.9.6 is the gate table, §3.10 is the licence allow-list, and
 [docs/plan-decisions.md](docs/plan-decisions.md) is the owner decision sheet.
 
-**Verified at this commit:** `node --test` → 3,346 tests pass, 0 fail;
-`npm run check` clean (no dynamic code across 389 source files, vendor guard,
-bundle up to date); `main.js` generated from 390 modules at 4,422,042 bytes.
+**Verified at this commit:** `node --test` → 3,329 tests pass, 0 fail;
+`npm run check` clean (no dynamic code across 387 source files, vendor guard,
+bundle up to date); `main.js` generated from 388 modules at 4,400,799 bytes.
 Re-run both before quoting these numbers.
 
 **How to read this file.**
@@ -69,7 +69,7 @@ file is what made it unreadable; it now points instead.
 | **AI (optional)** | Direct API presets (OpenAI-compatible, Anthropic, Qwen/DashScope, Ollama, LM Studio, llama.cpp, Jan), OpenCode chat, streaming with Stop/Regenerate/Retry, tutor roles and slash commands, inline Quick Ask, Quick Chat, message bookmarks with chat links, per-message rewind and fork, saved study commands, per-chat and per-command model overrides with visible fallback, `/compact` local summarisation, `@` note/folder mentions, a context/token/model footer, a searchable conversation library with pins and archive, passage retrieval with citations, write guards with diff-confirm and undo journal, quiz generation from notes, a brief, pasted text or up to three vault PDFs, with blind verification and distractor checks, AP FRQ rubric grader with second pass and history, Feynman feedback, PDF passage Q&A, offline local-model guide | `src/api-client.js`, `src/ai-*.js`, `src/agent-*.js`, `src/chat-*.js`, `src/quick-ask*.js`, `src/quick-chat-modal.js`, `src/study-commands.js`, `src/opencode-*.js`, `src/quiz-generator*.js`, `src/frq*.js`, `src/feynman-ai.js`, `src/reading-companion.js`, `src/local-models.js` |
 | **Documents and ingestion** | PDF annotator (ink, highlights, quotes, notes, tags, searchable index, digest export, deep links), PDF page/form editor on vendored pdf-lib (rotate, reorder, insert, duplicate, delete, merge, extract, split, live forms, links, bookmarks, 20-step undo), continuous reader, EPUB annotations and reader, paper scanner, document import (`.pptx`/`.pptm`/`.ppsx`/`.docx`/`.docm`/`.odt`/`.odp`/HTML/Markdown), BYOK vision OCR with editable page text, lecture-note compiler, transcript import, audio bookmarks | `src/pdf*.js`, `src/epub*.js`, `src/paper-scanner.js`, `src/documents.js`, `src/ocr*.js`, `src/lecture-compiler.js`, `src/transcript*.js`, `vendor/pdf-lib.js` |
 | **Reference and STEM** | Graph with implicit, polar, parametric, 3D, sliders, regression, table, summation and complex modes; calculator, calculus, geometry, matrix/vector fields; constants and formula sheets; unit circle, trig identities, codon table, Punnett square; periodic-table data; local SMILES renderer; math-rendering audit and goldens; polynomial equivalence and numeric grading; computed-answer verification | `src/graph-*.js`, `src/calculator.js`, `src/calculus.js`, `src/geometry*.js`, `src/matrix.js`, `src/vector-*.js`, `src/reference-*.js`, `src/smiles.js`, `src/math-rendering.js`, `src/polynomial.js`, `src/numeric-grading.js` |
-| **Study workspace** | 36 per-tool settings pages plus a Global index, and the workspace tabs (Cornell, lecture log, goals, Feynman, Recall Scheduler, topic planner, Study Flow, Subject Manager, quiz index, course hub, tasks, annotations, Deep Notes, Retention, Vocabulary, Quiz Maker, SFC cards, CBT, SAT math, Read aloud, lecture notes, bookmarks, Feynman AI, PDF annotations, scheduler fitting, study map, vault search, card archive, study nudge, reading library, course templates), writing-session count, vault task index and tag rename, opt-in Web browser | `src/study-tool-settings.js`, `src/settings-global.js`, `src/study-workspace*.js`, `src/vault-task-index.js`, `src/web-browser*.js` |
+| **Study workspace** | 36 per-tool settings pages plus a Global index, and the workspace tabs (Cornell, lecture log, goals, Feynman, Recall Scheduler, topic planner, Study Flow, Subject Manager, quiz index, course hub, tasks, annotations, Deep Notes, Retention, Vocabulary, Quiz Maker, SFC cards, CBT, SAT math, Read aloud, lecture notes, bookmarks, Feynman AI, PDF annotations, scheduler fitting, study map, vault search, card archive, study nudge, reading library, course templates), writing-session count, vault task index and tag rename | `src/study-tool-settings.js`, `src/settings-global.js`, `src/study-workspace*.js`, `src/vault-task-index.js` |
 | **Advanced Tables** | Upstream 0.23.2 parity: draft completion, cell editing and Tab/Enter navigation in reading and source views, row/column insert/delete/move, formatting and alignment, TBLFM formulas (datetime and duration aware), CSV/TSV import, transpose, header toggle, stable body-row sorting, merged cells, controls panel | `src/table-editor.js`, `src/table-formulas.js`, `src/table-controls-view.js`, `src/table-csv-modal.js` |
 | **Canvas** | Six clean-room slices: Canvas ⇄ Markdown, map walking and auto-layout, kanban columns, auto-link, query groups, presentations | `src/canvas-*.js` |
 | **Quality** | 3,068-test suite, capability and security inventories re-derived by tests, dynamic-code lint, vendor guard, one release note per version, licence audit and `NOTICES.md` | `tests/`, `docs/capability-inventory.md`, `docs/security-inventory.md`, `scripts/` |
@@ -111,7 +111,7 @@ Full decision record: [docs/plan-decisions.md](docs/plan-decisions.md).
 | In-plugin code execution (Code Runner) | §11 decision 12 security gate |
 | Full 1/2/3/U keyboard map | Minimal Space/Enter/Esc map ships; the full map is rejected |
 | Second AI runtime, relay or bot; Dataview, Excalidraw or a Zotero database; vault-wide rewrites | Recorded in §5.24 and §5.25; no adoption |
-| Iframes | Reversed only for the one opt-in Web browser view (sandboxed, http/https only, nothing proxied) |
+| Iframes | Never: the 1.241.0 exception for the opt-in Web browser was reversed in 1.308.2 and its view removed (§11) |
 | Misconception diagnosis with a named taxonomy | §11 decision 13 / D4 keeps the existing error log and mistake taxonomy |
 | Bundled exam content | §11 O8. No AP/SAT content is bundled; link-only guidance |
 | Human-scored FRQ accuracy claim | Declined, §11 E6. The grader stays an aid; no accuracy claim without a fixture set and thresholds |
@@ -2040,7 +2040,7 @@ Compared with Adaptive Practice 0.7.2 ([README](https://github.com/anupchavan/ad
 
 **Status:** historical backlog. Every local candidate this section named has shipped (see the table below and the status paragraph after it); what remains is reference-only. It approves no new plugin, dependency, code, data model, setting, command or UI. Nothing here overrides the dependency-free, local-first and off-by-default rules in this plan.
 
-**Backlog status after 1.241.0:** every local candidate this section named is shipped — Time blocks with calendar context (1.210.1), the one-way daily-note reader and **Open daily note** action (1.210.2), the Citations library (1.210.3), PDF page deep links (1.210.4), the read-only vault checklist index (1.210.5), the local task-tag rename (1.210.9), the local glossary lookup (1.210.9, widened in 1.210.10 to the saved vocabulary list and the lecture-note vocabulary tables) the read-only writing-session count (1.210.10), **subject colours** in Time blocks (1.239.0) and **event tags** on time blocks (1.240.0). The Study Flow Planner row is now fully implemented for its local parts. A generic template builder and import-only attachment routing remain unranked candidates; Dataview, Excalidraw, a second AI runtime, a Zotero database and vault-wide rewrites stay rejected. **1.241.0 reverses the iframe rejection for one opt-in view** after the owner asked for a browser: pages load in a sandboxed frame, only http/https addresses open, and nothing is proxied or injected; every other module still avoids iframes. No dependency was added by any of these releases. **1.292.0 reverses the Recent Files row**: its view is a thin local navigator over Obsidian's existing recents, not a second history, and the change is recorded in `docs/installed-plugin-parity.md`.
+**Backlog status after 1.241.0:** every local candidate this section named is shipped — Time blocks with calendar context (1.210.1), the one-way daily-note reader and **Open daily note** action (1.210.2), the Citations library (1.210.3), PDF page deep links (1.210.4), the read-only vault checklist index (1.210.5), the local task-tag rename (1.210.9), the local glossary lookup (1.210.9, widened in 1.210.10 to the saved vocabulary list and the lecture-note vocabulary tables) the read-only writing-session count (1.210.10), **subject colours** in Time blocks (1.239.0) and **event tags** on time blocks (1.240.0). The Study Flow Planner row is now fully implemented for its local parts. A generic template builder and import-only attachment routing remain unranked candidates; Dataview, Excalidraw, a second AI runtime, a Zotero database and vault-wide rewrites stay rejected. **1.241.0 reverses the iframe rejection for one opt-in view** after the owner asked for a browser: pages load in a sandboxed frame, only http/https addresses open, and nothing is proxied or injected; every other module still avoids iframes. **1.308.2 reverses that exception and removes the view**: a study plugin should not host remote browsing, and the view was writing the URLs and search terms it visited into `data.json` (§11). No dependency was added by any of these releases. **1.292.0 reverses the Recent Files row**: its view is a thin local navigator over Obsidian's existing recents, not a second history, and the change is recorded in `docs/installed-plugin-parity.md`.
 
 **Sources:** [Study Flow Planner](https://community.obsidian.md/plugins/study-flow-planner) and [Study Agent](https://community.obsidian.md/plugins/study-agent), plus an owner-supplied academic-plugin round-up (17 plugins) and its reader comments, all supplied Nov 3, 2026. The marketplace pages are script-rendered, so the two named plugins were checked against their public forum/GitHub descriptions where available. Study Agent's exact study loop still needs a live inspection before any port is scoped.
 
@@ -2105,7 +2105,7 @@ These came from the reader comments in the same round-up. Several repeat an earl
 | **Quick Add** | Duplicate of QuickAdd. | Already covered by the QuickAdd row. |
 | **Stille table of contents** | Generate and maintain a table of contents. | Reference only; headings and links already work. The name is recorded as written and is unverified. |
 | **Text Format** | Bulk text formatting commands. | Reference only; editor scope. |
-| **Iframes** | Embed web pages inside notes. | **Reversed for one view in 1.241.0:** the owner asked for a browser, so the opt-in Web browser embeds http/https pages in a sandboxed frame with `referrerpolicy="no-referrer"`; it proxies nothing, injects nothing and reads nothing cross-origin. Every other module still avoids iframes. |
+| **Iframes** | Embed web pages inside notes. | **Reversed for one view in 1.241.0, then reversed again in 1.308.2 and the view removed:** a study plugin should not host remote browsing, and the Web browser view was writing the URLs and search terms it visited into `data.json`. No view embeds a remote page now; links open in the system browser. A saved `settings.webBrowser` block is left in `data.json` and never read. |
 | **Dataview** | Query notes with a query language. | Do not adopt the dependency or a dynamic query language. Existing filters and local indexes are deliberate. |
 | **Dice Roller** | Pick a random note, line or table row. | The useful idea is local random recall; the Recall Scheduler and practice filters already cover it without a dice dependency. |
 | **Highlightr** | A palette for text highlights. | Reference only; cosmetic editor styling. |
@@ -2497,6 +2497,18 @@ The owner accepted the 17 recommended defaults and confirmed the plugin stays fr
 | 16 | Qwen provider preset | **Qwen (DashScope)** is selectable with `https://dashscope-intl.aliyuncs.com/compatible-mode/v1` and `qwen-plus`; model discovery and chat use the OpenAI-compatible endpoints. A live keyed request remains an owner validation step. | Shipped |
 | 17 | Chemistry/biology/circuit rendering | Local `chem`, `biology`/`biosequence` and `circuit` blocks render in question content; original local code, no copied source, no simulator. | Shipped |
 | — | Distribution and exam-content policy | Free with BYOK and optional donations; no bundled exam content; keep the import-rights warning. | Resolved |
+
+### Owner decision applied (Dec 6, 2026, 1.308.2): no in-app browser
+
+The 1.241.0 decision that reversed the iframe rejection for one opt-in view is
+reversed again, and the surface is removed rather than kept behind a setting.
+The reason is the owner's: a study plugin should not host remote browsing, and
+the Web browser view was writing the URLs and search terms it visited into
+`data.json`. `src/web-browser.js`, `src/web-browser-view.js`, the
+`open-web-browser` command, the settings page, its styles and its tests are
+gone; a saved `settings.webBrowser` block stays in `data.json`, is never read
+and destroys nothing, and no view embeds a remote page. Links still open in the
+system browser. Recorded at §C's Iframes row and §5 so it is not re-proposed.
 
 Manual and release gates (real Obsidian visual/math/screenshots, real iOS/Android, AP FRQ calibration, live AnkiConnect/CouchDB, AI-quiz fact review and community-directory errors) are handled separately by the owner. No pass or accuracy claim is made until the owner reports a result.
 

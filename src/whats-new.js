@@ -14,6 +14,16 @@ const WHATS_NEW_STORAGE_KEY = "mcqTrackerWhatsNew";
 
 const RELEASES = [
   {
+    version: "1.308.2",
+    date: "December 6, 2026",
+    title: "The in-app browser is gone",
+    bullets: [
+      "The Web browser view and its command are removed; links open in your browser.",
+      "Its settings page, styles and bookmarks panel are gone with it.",
+      "A browser section left in your settings is ignored and left untouched.",
+    ],
+  },
+  {
     version: "1.308.1",
     date: "December 6, 2026",
     title: "One place to send feedback",

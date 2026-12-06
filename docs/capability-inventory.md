@@ -5,7 +5,7 @@ plugin's registered commands, not from prose. Each row names the exports a group
 and the test files that cite that group; `tests/capability-inventory.test.js` re-derives
 the table and fails if a group, export count, command or citing test drifts.
 
-**Modules:** 475 groups, 3347 exports. **Commands:** 256. **Gaps:** 3 groups and 0 commands with no citing test (listed at the end).
+**Modules:** 475 groups, 3345 exports. **Commands:** 255. **Gaps:** 3 groups and 0 commands with no citing test (listed at the end).
 
 ## Modules
 
@@ -29,7 +29,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `CardView` | 0 | `tests/card-cram.test.js`, `tests/card-learning.test.js`, `tests/card-mother-cram.test.js`, `tests/card-reveal.test.js`, `tests/card-speech.test.js`, `tests/cards-a11y.test.js`, `tests/cards.test.js`, `tests/flashcard-generate.test.js`, `tests/followups.test.js`, `tests/interval-preview.test.js`, `tests/mobile-module-layout.test.js`, `tests/source-recall.test.js`, `tests/study-status.test.js`, `tests/undo-everywhere.test.js` |
 | `ChatPanel` | 1 | `tests/agent-view.test.js`, `tests/chat-branches.test.js`, `tests/chat-panel-copilot.test.js`, `tests/chat-panel-mentions.test.js`, `tests/diagnostics-gauge.test.js`, `tests/memory-export.test.js`, `tests/note-context.test.js`, `tests/quick-ask.test.js`, `tests/security-hardening.test.js`, `tests/skills-pricing.test.js`, `tests/study-agent-a11y.test.js`, `tests/think-first.test.js` |
 | `CourseOverviewModal` | 0 | `tests/core-values.test.js` |
-| `DEFAULT_SETTINGS` | 119 | `tests/grading.test.js`, `tests/miss-reasons.test.js` |
+| `DEFAULT_SETTINGS` | 118 | `tests/grading.test.js`, `tests/miss-reasons.test.js`, `tests/web-browser-removed.test.js` |
 | `DocumentReviewModal` | 0 | `tests/feature-surfaces.test.js`, `tests/import-edge-robustness.test.js` |
 | `DueQueueModal` | 0 | `tests/due-queue.test.js`, `tests/feature-surfaces.test.js` |
 | `EpubReaderModal` | 0 | `tests/epub.test.js` |
@@ -75,7 +75,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `REQUEST_TIMEOUT_MS` | 0 | `tests/api-client.test.js` |
 | `ReferenceView` | 0 | `tests/ap-exam-history.test.js`, `tests/ap-resource-notes.test.js`, `tests/ap-score.test.js`, `tests/calculator.test.js`, `tests/complex.test.js`, `tests/geometry.test.js`, `tests/graph-3d.test.js`, `tests/graph-complex.test.js`, `tests/matrix.test.js`, `tests/mobile-reference-stats.test.js`, `tests/reference-advanced.test.js`, `tests/reference-sheets.test.js`, `tests/reference-tools.test.js`, `tests/reference.test.js` |
 | `ReviewCalendarView` | 0 | `tests/mobile-calendar-agenda.test.js` |
-| `SETTINGS_MODULES` | 48 | `tests/calendar.test.js`, `tests/modules.test.js`, `tests/review-calendar.test.js`, `tests/study-tool-settings.test.js` |
+| `SETTINGS_MODULES` | 47 | `tests/calendar.test.js`, `tests/modules.test.js`, `tests/review-calendar.test.js`, `tests/study-tool-settings.test.js` |
 | `SimpleNoteQuizModal` | 0 | `tests/simple-note-quiz.test.js` |
 | `SpacedEverythingCaptureModal` | 0 | `tests/feature-surfaces.test.js` |
 | `StudyMatchModal` | 0 | `tests/study-modes.test.js` |
@@ -407,7 +407,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `serviceImport` | 22 | `tests/service-import.test.js` |
 | `sessionReport` | 5 | `tests/session-report.test.js` |
 | `setLastErrorType` | 0 | `tests/grading.test.js` |
-| `settingsCategories` | 9 | `tests/settings-navigation.test.js`, `tests/settings-simple-mode.test.js` |
+| `settingsCategories` | 9 | `tests/settings-navigation.test.js`, `tests/settings-simple-mode.test.js`, `tests/web-browser-removed.test.js` |
 | `settingsGlobal` | 8 | `tests/feedback-survey.test.js`, `tests/settings-consolidation.test.js`, `tests/settings-simple-mode.test.js` |
 | `sfcCards` | 11 | `tests/sfc-cards.test.js` |
 | `simpleFlashcards` | 2 | `tests/simple-flashcards.test.js` |
@@ -434,7 +434,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `studySkin` | 18 | `tests/study-modes.test.js`, `tests/study-skin.test.js` |
 | `studyStats` | 18 | `tests/study-stats.test.js` |
 | `studyStatus` | 18 | `tests/study-status.test.js` |
-| `studyToolSettings` | 4 | `tests/calendar.test.js`, `tests/modules.test.js`, `tests/reading-library.test.js`, `tests/settings-consolidation.test.js`, `tests/settings-navigation.test.js`, `tests/study-tool-settings.test.js`, `tests/table-editor.test.js` |
+| `studyToolSettings` | 4 | `tests/calendar.test.js`, `tests/modules.test.js`, `tests/reading-library.test.js`, `tests/settings-consolidation.test.js`, `tests/settings-navigation.test.js`, `tests/study-tool-settings.test.js`, `tests/table-editor.test.js`, `tests/web-browser-removed.test.js` |
 | `studyTools` | 19 | `tests/core-values.test.js`, `tests/study-modules-2.test.js`, `tests/study-tools.test.js` |
 | `studyWorkspace` | 88 | `tests/core-values.test.js`, `tests/quiz-attempts.test.js`, `tests/settings-consolidation.test.js`, `tests/study-tasks-plus.test.js`, `tests/study-workspace-health.test.js`, `tests/study-workspace-tabs.test.js`, `tests/study-workspace.test.js`, `tests/subject-projects.test.js`, `tests/task-agenda.test.js`, `tests/task-recurrence.test.js`, `tests/task-times.test.js`, `tests/vocab-stats.test.js` |
 | `suggestMinutes` | 0 | `tests/stats.test.js` |
@@ -606,7 +606,6 @@ the table and fails if a group, export count, command or citing test drifts.
 | `time-blocks-write-projects` | Time blocks: write project and domain files | `writeTimeBlockProjectFiles` | `tests/time-blocks-parity.test.js` |
 | `time-blocks-import-projects` | Time blocks: import project and domain files | `importTimeBlockProjectFiles` | `tests/time-blocks-parity.test.js` |
 | `time-blocks-import-kairos` | Time blocks: import Kairos settings | `importKairosSettings` | `tests/time-blocks-parity.test.js` |
-| `open-web-browser` | Web browser: open | `openWebBrowser` | `tests/plugin.test.js`, `tests/web-browser-view.test.js`, `tests/web-browser.test.js` |
 | `open-recent-files` | Recent files: open | `openRecentFiles` | `tests/recent-files.test.js` |
 | `canvas-to-outline` | Canvas: export the active canvas to a Markdown outline | `exportCanvasToMarkdown` | `tests/canvas-markdown.test.js` |
 | `canvas-from-outline` | Canvas: build a board from the active note outline | `boardFromActiveNote` | `tests/canvas-markdown.test.js` |

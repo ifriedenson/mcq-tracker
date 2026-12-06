@@ -206,9 +206,7 @@ test("motion stays token-driven and cross-links stay honest", () => {
 });
 
 test("icon chrome and due rows keep the list look", () => {
-  // Browser glyph buttons are icon-only with centered icons; due rows are
-  // buttons that keep the list-row look instead of the control look.
-  assert.match(css, /\.qt-web-browser-button\.is-icon[\s\S]*display: inline-flex/);
+  // Due rows are buttons that keep the list-row look instead of the control look.
   assert.match(css, /button\.qt-due-row[\s\S]*background: none/);
   assert.match(css, /button\.qt-due-row:hover[\s\S]*background: var\(--background-modifier-hover\)/);
 });
