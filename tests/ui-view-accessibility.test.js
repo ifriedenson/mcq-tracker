@@ -35,7 +35,7 @@ test("the swept views keep the accessible names the review added", () => {
   const expected = [
     ["exam-view.js", [/aria-label": `Questions in section \$\{i \+ 1\}`/, /aria-label": `Minutes in section \$\{i \+ 1\}`/, /aria-label": "Pick questions"/, /aria-label": "Saved blueprint"/]],
     ["insights-view.js", [/aria-label": "Show mastery for"/]],
-    ["today-view.js", [/aria-label": "Show mastery for"/]],
+    ["today-view.js", [/aria-labelledby": scopeLabelId/]],
     ["local-events-view.js", [/aria-label": label/, /aria-label": "Category"/, /aria-label": "Colour"/, /aria-label": "Repeat"/, /aria-label": "Description"/]],
     ["practice-view.js", [/aria-label": "Filter preset"/, /aria-label": "Pick questions"/, /aria-label": "Session length"/, /aria-label": "Session length value"/]],
     ["ai-connection-form.js", [/aria-label": "AI provider"/, /aria-label": "API key"/, /aria-label": "Model"/, /aria-label": "Model name"/]],

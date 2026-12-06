@@ -16,6 +16,9 @@ const { focusFingerprint, focusMatches } = require("./view-helpers");
 const { MASTERY_WINDOWS, bandQuestions, buildMastery, buildMasteryTrend, masteryScopes, masteryTrendText, masteryWindowDays, scopeQuestions } = require("./progress");
 const { formatStudyMinutes, goalPercent, goalSummary, nextLecture, normalizeStudyToolsSettings } = require("./study-tools");
 
+/** Gives each mounted pane's field ids a unique suffix. */
+let todayPaneSeq = 0;
+
 /*
  * The phone-sized entry point: what is due, what is next, and one large
  * Start 5 minutes button. It deliberately does not own a review UI; Quick
@@ -25,6 +28,8 @@ class TodayView extends ItemView {
   constructor(leaf, plugin) {
     super(leaf);
     this.plugin = plugin;
+    /* Only used to give this pane's field ids a unique suffix. */
+    this.uid = ++todayPaneSeq;
     /* The control a repaint should hand the keyboard back to. */
     this.focusKey = "";
     this.focusPrint = "";
@@ -113,11 +118,13 @@ class TodayView extends ItemView {
 
     const header = root.createDiv({ cls: "qt-today-header" });
     this.liveDay = today;
-    this.dateEl = header.createDiv({ cls: "qt-today-date", text: now.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" }) });
+    // The heading comes first in the DOM; CSS orders the date above it visually.
     header.createEl("h2", { text: "Today" });
+    this.dateEl = header.createDiv({ cls: "qt-today-date", text: now.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" }) });
     this.countEl = header.createDiv({
       cls: "qt-today-count",
       text: `${due.length} due · ${fresh.length} new · ${visible.length} question${visible.length === 1 ? "" : "s"}${hiddenText}`,
+      attr: { role: "status", "aria-live": "polite" },
     });
     const manage = header.createDiv({ cls: "qt-row qt-small-row" });
     manage.createEl("button", { text: "Hidden items", cls: "qt-link" }).addEventListener("click", () => p.openStudyStatusManager());
@@ -401,8 +408,10 @@ class TodayView extends ItemView {
     const controls = (container) => {
       if (scopes.length) {
         const scopeRow = container.createDiv({ cls: "qt-progress-scope" });
-        scopeRow.createSpan({ cls: "qt-hint", text: "Show mastery for" });
-        const picker = scopeRow.createEl("select", { cls: "qt-select", attr: { "aria-label": "Show mastery for" } });
+        const scopeId = `qt-today-mastery-scope-${this.uid}`;
+        const scopeLabelId = `${scopeId}-label`;
+        scopeRow.createEl("label", { cls: "qt-hint", text: "Show mastery for", attr: { for: scopeId, id: scopeLabelId } });
+        const picker = scopeRow.createEl("select", { cls: "qt-select", attr: { id: scopeId, "aria-labelledby": scopeLabelId } });
         picker.createEl("option", { value: "", text: "All questions" });
         for (const entry of scopes) picker.createEl("option", { value: entry, text: entry });
         picker.value = scope;
@@ -703,6 +712,8 @@ class TodayView extends ItemView {
         }
       }
       if (pendingCards.length > 3) list.createDiv({ cls: "qt-pending-more", text: `+${pendingCards.length - 3} more` });
+      this.gradeStatusEl = card.createDiv({ cls: "qt-today-meta", attr: { role: "status", "aria-live": "polite" } });
+      if (this.gradeMessage) this.gradeStatusEl.setText(this.gradeMessage);
       const actions = box.createDiv({ cls: "qt-row" });
       const grade = actions.createEl("button", { text: "Grade pending", cls: "mod-cta" });
       grade.addEventListener("click", () => this.gradePending(grade));
@@ -716,17 +727,21 @@ class TodayView extends ItemView {
     const p = this.plugin;
     if (!p || typeof p.flushPendingCardGrades !== "function") return;
     if (button) button.disabled = true;
+    let message = "";
     try {
       const r = await p.flushPendingCardGrades();
-      if (r.disabled) new Notice("Turn on AI features and the Cards AI fallback first.", 6000);
-      else if (r.remaining) new Notice(`Graded ${r.graded}; ${r.remaining} answer${r.remaining === 1 ? "" : "s"} still waiting.`, 6000);
-      else if (r.graded) new Notice(`Graded ${r.graded} pending answer${r.graded === 1 ? "" : "s"}.`, 5000);
-      else new Notice("No typed answers are waiting for an AI grade.");
+      if (r.disabled) message = "Turn on AI features and the Cards AI fallback first.";
+      else if (r.remaining) message = `Graded ${r.graded}; ${r.remaining} answer${r.remaining === 1 ? "" : "s"} still waiting.`;
+      else if (r.graded) message = `Graded ${r.graded} pending answer${r.graded === 1 ? "" : "s"}.`;
+      else message = "No typed answers are waiting for an AI grade.";
     } catch (e) {
-      new Notice((e && e.message) || "Could not grade pending answers.");
-    } finally {
-      this.render();
+      message = (e && e.message) || "Could not grade pending answers.";
     }
+    this.gradeMessage = message;
+    this.render();
+    // Written after the repaint so the live region already exists when it changes.
+    if (this.gradeStatusEl && message) this.gradeStatusEl.setText(message);
+    if (message) new Notice(message, 6000);
   }
 
   /** One small task card: due practice plus the nearest assignment deadlines. */
@@ -796,7 +811,16 @@ class TodayView extends ItemView {
         cls: "qt-today-meta",
         text: `${summary.todayMinutes} / ${summary.goalMinutes} min today · ${summary.streak}-day streak`,
       });
-      const course = card.createEl("input", { cls: "qt-focus-course", attr: { placeholder: "Course (optional)", "aria-label": "Course for this focus session" } });
+      const course = card.createEl("input", {
+        cls: "qt-focus-course",
+        attr: {
+          placeholder: "Course (optional)",
+          "aria-label": "Course for this focus session",
+          name: "focus-course",
+          autocomplete: "off",
+          spellcheck: "false",
+        },
+      });
       course.value = p.settings.studyLog.lastCourse || "";
       const options = card.createDiv({ cls: "qt-focus-options" });
       for (const minutes of [15, 25, 45]) {

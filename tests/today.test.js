@@ -563,3 +563,55 @@ test("today: a class appearing on the tick redraws only the Next up card", async
   assert.ok(dom.texts().includes("Linear Algebra"));
   assert.ok(view.nextClassWhenEl, "the new card is tracked for the next tick");
 });
+
+test("today: the heading leads its header and the count announces changes", async () => {
+  const { dom, view } = await setup();
+  view.render();
+  const dateRec = view.dateEl.__own;
+  const children = (dateRec.parent.children || []).map((child) => child.__own || child);
+  const heading = children.findIndex((child) => child.meta.tag === "h2");
+  const date = children.indexOf(dateRec);
+  assert.ok(heading >= 0, "the pane has its h2");
+  assert.ok(heading < date, `the heading comes before the date in the DOM: ${children.map((c) => c.meta.tag).join(",")}`);
+  assert.equal(view.countEl.__own.meta.attrs.role, "status", "the count is a live region");
+  assert.equal(view.countEl.__own.meta.attrs["aria-live"], "polite");
+});
+
+test("today: the mastery filter is named by its visible label", async () => {
+  const { dom, plugin, view } = await setup();
+  plugin.settings.calendar = plugin.settings.calendar || {};
+  plugin.settings.calendar.courses = ["Cell Biology"];
+  plugin.getQuestions = () => [{ file: { path: "Questions/bio.md" }, fm: { attempts: 1, course: "Cell Biology" } }];
+  view.render();
+  const select = dom.all.find((el) => el.classes && el.classes.has("qt-select") && el.meta.attrs && el.meta.attrs.id);
+  assert.ok(select, "the mastery filter is drawn");
+  const label = dom.all.find((el) => el.meta.tag === "label" && el.meta.attrs && el.meta.attrs.for === select.meta.attrs.id);
+  assert.ok(label, "the visible words are a real label tied to the select");
+  assert.equal(label.meta.text, "Show mastery for");
+  assert.equal(select.meta.attrs["aria-labelledby"], label.meta.attrs.id, "the select is named by the visible label");
+  assert.equal(select.meta.attrs["aria-label"], undefined, "the name comes from the label, not a duplicate");
+});
+
+test("today: a grade run reports its outcome inline, not only in a notice", async () => {
+  const { plugin, view } = await setup();
+  plugin.cardsEnabled = () => true;
+  plugin.getCards = () => [{ file: { path: "Cards/a.md" }, fm: {} }];
+  plugin.pendingCardGrades = () => [{ path: "Cards/a.md", front: "Front" }];
+  plugin.flushPendingCardGrades = async () => ({ graded: 2, remaining: 0 });
+  view.render();
+  await view.gradePending();
+  assert.ok(view.gradeStatusEl, "the pane keeps a status line for the grade run");
+  assert.equal(view.gradeStatusEl.__own.meta.text, "Graded 2 pending answers.");
+  assert.equal(view.gradeStatusEl.__own.meta.attrs.role, "status");
+  assert.equal(view.gradeStatusEl.__own.meta.attrs["aria-live"], "polite");
+});
+
+test("today: the focus course field asks for no autofill and keeps its name", async () => {
+  const { dom, view } = await setup();
+  view.render();
+  const input = dom.all.find((el) => el.classes && el.classes.has("qt-focus-course"));
+  assert.ok(input, "the focus card draws its course field");
+  assert.equal(input.meta.attrs.name, "focus-course");
+  assert.equal(input.meta.attrs.autocomplete, "off");
+  assert.equal(input.meta.attrs["aria-label"], "Course for this focus session");
+});

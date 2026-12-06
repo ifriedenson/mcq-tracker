@@ -5009,6 +5009,7 @@ body.is-mobile.mcq-practice-mode .workspace-leaf-content[data-type="question-tra
 
 .qt-today-header .qt-today-date {
   flex-basis: 100%;
+  order: -1;
 }
 
 .qt-today-header .qt-today-count {
@@ -11068,6 +11069,7 @@ body.is-mobile .qt-screen .qt-local-events-tab {
 
 .qt-today .qt-today-header .qt-today-date {
   flex-basis: 100%;
+  order: -1;
 }
 
 .qt-today .qt-today-header h2 {
