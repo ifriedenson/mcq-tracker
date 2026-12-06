@@ -14,6 +14,15 @@ const WHATS_NEW_STORAGE_KEY = "mcqTrackerWhatsNew";
 
 const RELEASES = [
   {
+    version: "1.308.9",
+    date: "December 6, 2026",
+    title: "The import window knows its name",
+    bullets: [
+      "The import panel says “Import questions”, so a reader landing in the window knows where they are.",
+      "Reopening the import window puts the keyboard back into the import instead of the window body.",
+    ],
+  },
+  {
     version: "1.308.8",
     date: "December 6, 2026",
     title: "A quieter timed test",

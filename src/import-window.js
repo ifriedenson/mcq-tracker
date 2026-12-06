@@ -37,6 +37,9 @@ class ImportWindowView extends ItemView {
       // The old popout's renderer owned the button listeners. Rebuild the
       // visible screen now that the panel belongs to this window.
       if (typeof session.modal.rebuildForWindow === "function") session.modal.rebuildForWindow();
+      // Reopening empties and re-appends the panel, so put the keyboard back
+      // in the import instead of leaving it on the window body.
+      this.focusPanel(session);
     } else this.createSession();
   }
 
@@ -65,6 +68,7 @@ class ImportWindowView extends ItemView {
     this.plugin.importSession = session;
     this.attachSession(session);
     modal.onOpen();
+    this.focusPanel(session);
   }
 
   createPanel() {
@@ -76,12 +80,28 @@ class ImportWindowView extends ItemView {
       if (doc && typeof doc.createElement === "function") {
         const panel = doc.createElement("div");
         panel.className = "qt-import-panel";
+        this.namePanel(panel);
         return panel;
       }
     } catch (e) {
       /* fall back to the view document */
     }
-    return this.contentEl.createDiv({ cls: "qt-import-panel" });
+    const panel = this.contentEl.createDiv({ cls: "qt-import-panel" });
+    this.namePanel(panel);
+    return panel;
+  }
+
+  /** The panel is the import's home in its own window, so it says so and can take focus. */
+  namePanel(panel) {
+    if (!panel || typeof panel.setAttribute !== "function") return;
+    panel.setAttribute("role", "region");
+    panel.setAttribute("aria-label", "Import questions");
+    panel.setAttribute("tabindex", "-1");
+  }
+
+  focusPanel(session) {
+    const panel = session && session.panelEl;
+    if (panel && typeof panel.focus === "function") panel.focus();
   }
 
   attachSession(session) {
