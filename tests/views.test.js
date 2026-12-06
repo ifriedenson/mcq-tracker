@@ -994,3 +994,33 @@ test("insights progress: the adaptive focus ranks course-scoped facets and start
   assert.deepEqual(started.paths, ["Questions/chem-unit2.md"]);
   assert.equal(started.label, "Adaptive focus · Unit: 2 · CHEM 101");
 });
+
+function findIn(node, predicate) {
+  const hits = [];
+  for (const child of node.children || []) {
+    if (predicate(child)) hits.push(child);
+    hits.push(...findIn(child, predicate));
+  }
+  return hits;
+}
+
+test("insights: a tab switch and a vault-change repaint keep focus on the tab", async () => {
+  const { app, plugin, dom } = await setup();
+  const v = makeView(T.InsightsView, plugin, app, dom);
+  v.render();
+  const progressTab = () => findIn(v.contentEl, (el) => el.meta && el.meta.tag === "button" && el.textContent === "Progress").at(-1);
+  const before = progressTab();
+  assert.ok(before, "the Insights tabs are drawn");
+  const focusin = dom.root.handlers.find((entry) => entry.ev === "focusin");
+  assert.ok(focusin, "the view watches for focus changes");
+  focusin.fn({ target: before });
+  for (const handler of before.handlers.filter((entry) => entry.ev === "click")) await handler.fn({});
+  const after = progressTab();
+  assert.notEqual(after.__own, before.__own, "the tab switch redrew the tabs");
+  assert.equal(after.focused, true, "the pressed tab keeps the keyboard");
+
+  // A vault metadata change repaints through the same path (later() -> render()).
+  focusin.fn({ target: after });
+  v.render();
+  assert.equal(progressTab().focused, true, "a background repaint keeps the keyboard");
+});

@@ -29,8 +29,10 @@ Practice's confidence gate, question-menu modal model, cross-out toggle and
 phone tablists, Today's and the Review calendar's repaint focus, the Study
 agent's streaming transcript and labelled log, the hubs' mount-once tabs and
 roving tab strip, Flashcards' reveal announcement, keydown yield and
-closed-pane triage guard, Today's tick patches and Calendar's repaint focus are
-fixed and tested as well.
+closed-pane triage guard, Today's tick patches, Calendar's repaint focus, Local
+events' filter/month/day repaints, the timed test's navigation, review filters
+and expander, and Insights' tab switch and vault-change redraw are fixed and
+tested as well.
 Every other row is marked **Blocked** with the reason that applies. No row is
 left as a bare open item. Rows whose fix is code-level are pinned by tests that
 fail on the parent tree; claims that need a rendered window (contrast, target
@@ -88,6 +90,9 @@ queue at the end of this document.
 | Flashcards: `onClose()` marks the pane closed, so a slow triage read that finishes afterwards no longer repaints it | `src/cards-view.js`, `tests/cards.test.js` |
 | Today: the tick patches the date and counts, a day rollover redraws only the panel grid, and a class/exam appearing redraws only the “Next up” panel — the frame's nodes survive | `src/today-view.js`, `tests/today.test.js` |
 | Calendar: repaints through `render(focusKey)` with the shared focus fingerprint, so mode buttons, layer chips, navigation, break, sync and settings keep focus and `scrollTop` | `src/calendar-view.js`, `tests/calendar.test.js` |
+| Local events: repaints through `render(focusKey)` with the shared focus fingerprint, so the category filter, month day cells, month navigation, Today and the phone Prev/Next day steps keep focus and `scrollTop` | `src/local-events-view.js`, `tests/local-events.test.js` |
+| Timed test: repaints through `render(focusKey)` with the fingerprint, so the question navigator, Previous/Next, review filter chips and the row expander keep focus; the next module claims `"advance"` and the expanding row claims `detail:<n>` because its label flips | `src/exam-view.js`, `tests/exam-block.test.js` |
+| Insights: repaints through `render(focusKey)` with the fingerprint, so a tab switch and the metadata-change redraw put the keyboard back on the tab | `src/insights-view.js`, `tests/views.test.js` |
 
 The backlog below carries a state on every row.
 
@@ -309,7 +314,7 @@ Every finding in this section is **Fixed** this pass, pinned in
 
 ## Local events — `src/local-events-view.js`
 
-- **P1** `:196-199`, `:244-248` — filter/day/month actions re-render; no focus restore — **Blocked** `interaction-model`.
+- **P1** `:196-199`, `:244-248` — filter/day/month actions re-render; no focus restore — **Fixed**: the pane paints through `render(focusKey)`/`paint()` with the shared focusin fingerprint and restores the wrap's `scrollTop`, so the category filter, a month day cell, Prev/Next month, Today and the phone Prev/Next day steps hand the keyboard back to the rebuilt control. Pinned by `tests/local-events.test.js` (“local events: the category filter keeps focus on the pressed tab”, “local events: choosing a day and changing the month keep focus on the control”, “local events: phone day navigation keeps focus on Prev and Next”), which fail on the parent tree.
 - **P1** `:192-194` — category filter is class-only selection — **Blocked** `pane-pass`.
 - **P1** `styles.css:9257` — other-month `opacity: .45` — **Blocked** `live-render` (same rule as Review calendar).
 - **P1** `:228-238` — event chip `role="button"` nested inside a `role="button"` day cell — **Blocked** `interaction-model`.
@@ -337,7 +342,7 @@ Every finding in this section is **Fixed** this pass, pinned in
 - **P1** `:232`, `:241-243` — time-out auto-submits with no warning and no announcement — **Blocked** `product-decision`.
 - **P1** `:243` — section boundary silently jumps to the next section — **Blocked** `pane-pass` (a status line).
 - **P1** `:759-767` — navigator buttons are a bare number; no answered/flagged/current state in the name — **Blocked** `pane-pass`.
-- **P1** `:270`, `:275`, `:767`, `:1003`, `:1043` — navigation/filter/expand re-render; focus lost — **Blocked** `interaction-model`.
+- **P1** `:270`, `:275`, `:767`, `:1003`, `:1043` — navigation/filter/expand re-render; focus lost — **Fixed**: the view paints through `render(focusKey)`/`paint()` with the shared focusin fingerprint and restores `scrollTop`, so the question navigator, Previous/Next and the review filter chips keep the keyboard; starting the next module claims focus by key (`"advance"`) and the row expander, whose label flips between Review and Hide, claims `detail:<n>`. Pinned by `tests/exam-block.test.js` (“timed test: moving to another question keeps focus on the pressed navigator”, “timed test: starting the next module keeps the keyboard in the test”, “timed test review: the filter and the row expander keep focus”), which fail on the parent tree.
 - **P1** `:779-790` — "Finish test" submits immediately when everything is answered — **Blocked** `product-decision`.
 - **P2** `:313`, `:913` — page title is `h3` — **Blocked** `pane-pass`.
 - **P2** `:138-152` — setup fields named individually but not grouped — **Blocked** `pane-pass`.
@@ -346,8 +351,8 @@ Every finding in this section is **Fixed** this pass, pinned in
 
 ## Insights — `src/insights-view.js`
 
-- **P1** `:151-159` — five tabs as `aria-pressed` buttons; re-render on switch, no tabpanel association — **Blocked** `interaction-model` for the re-render; the tablist markup is `pane-pass` once it stops repainting.
-- **P1** `:104-112` — any vault metadata change schedules a full re-render, dropping focus and expanded state — **Blocked** `interaction-model`.
+- **P1** `:151-159` — five tabs as `aria-pressed` buttons; re-render on switch, no tabpanel association — **Fixed** for the keyboard: the pane paints through `render(focusKey)`/`paint()` with the shared focusin fingerprint, so a tab switch puts focus back on the pressed tab. **Blocked** `pane-pass` for the tablist markup (`role="tablist"`/`tab`/`tabpanel`, `aria-controls`, arrows), which is a second change to the same buttons. Pinned by `tests/views.test.js` (“insights: a tab switch and a vault-change repaint keep focus on the tab”), which fails on the parent tree.
+- **P1** `:104-112` — any vault metadata change schedules a full re-render, dropping focus and expanded state — **Fixed** for focus: `later()` repaints through the same `render()` path, so the focused control is handed back after the 600 ms redraw, and the `showAll` expansions live on the instance and survive the repaint. Pinned by the same `tests/views.test.js` case, which repaints a second time with the tab focused.
 - **P1** `:346-352` — Overview field chips are class-only, unlike the window chips at `:517` — **Blocked** `pane-pass`.
 - **P2** `:328-336` — heatmap is 84 non-interactive divs; values only in `title`/`aria-label` — **Blocked** `interaction-model`.
 - **P2** `:550` — mastery stack segments carry data only in `title` (legend repeats it) — **Blocked** `pane-pass`.
@@ -562,11 +567,15 @@ boundary and the hover/pressed visuals were not screenshotted.
 1. **Full re-render as the update model** — the single biggest source of P1s
    (Practice, Study workspace, Study tools, Reference, Calendar, Local events,
    Review sidebar/calendar, Exam, Insights, Table dock, Today, Hub, Cards,
-   Pomodoro). **Blocked** `interaction-model` for every pane outside this pass;
-   the reference pattern is now proven three ways: Focus day's
+   Pomodoro). **Blocked** `interaction-model` for the panes outside this pass;
+   the reference pattern is now proven several ways: Focus day's
    `refreshTimer` + `render(focusKey)`/`claimFocus`, the task list's paint +
-   scroll restore, and the Study tools tablist with claimed focus. The P0s in
-   Study workspace, Pomodoro and the Review sidebar are the next conversions.
+   scroll restore, the Study tools tablist with claimed focus, the shared
+   focusin fingerprint (Study workspace, Today, Review calendar, Calendar,
+   Local events, the timed test and Insights), and patch-in-place ticks (Today,
+   Pomodoro, the Review sidebar strip). The remaining conversions need a new
+   model, not a repaint: the Reference tab switcher, the web browser's tab
+   strip, the table dock's editor focus and the canvas interactions.
 2. **`is-selected` / `is-active` / `mod-cta` as the only selection state** —
    **Fixed** where this pass touched: task-list row tags and filter chips,
    Study tools tabs (`aria-selected` + tabpanel) and the Recent files pin

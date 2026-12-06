@@ -208,3 +208,121 @@ test("timed test: the chosen answer and confidence expose a live pressed state",
   assert.equal(chips()[1].meta.attrs["aria-pressed"], "true", "the confidence chip is pressed");
   assert.equal(chips()[0].meta.attrs["aria-pressed"], "false");
 });
+
+/* ------------------------------------------------ repaint focus */
+
+function findIn(node, predicate) {
+  const hits = [];
+  for (const child of node.children || []) {
+    if (predicate(child)) hits.push(child);
+    hits.push(...findIn(child, predicate));
+  }
+  return hits;
+}
+
+function watchFocus(dom, target) {
+  const focusin = dom.root.handlers.find((entry) => entry.ev === "focusin");
+  assert.ok(focusin, "the timed test watches for focus changes");
+  focusin.fn({ target });
+}
+
+async function clickElement(el) {
+  for (const handler of el.handlers.filter((entry) => entry.ev === "click")) await handler.fn({});
+}
+
+async function mountedTimedTest(items) {
+  const app = makeApp([]);
+  const plugin = new QT(app);
+  await plugin.onload();
+  const dom = makeDom();
+  const view = new T.TestView({ app }, plugin);
+  view.contentEl = dom.root;
+  view.phase = "test";
+  view.startedAt = Date.now();
+  view.deadline = Date.now() + 10 * 60 * 1000;
+  view.allowedSeconds = 600;
+  view.sections = [{ name: "Section A", start: 0, end: items.length, count: items.length, endAt: view.deadline }];
+  view.sectionIdx = 0;
+  view.idx = 0;
+  view.items = items;
+  view.render();
+  return { app, plugin, dom, view };
+}
+
+async function mountedReview(items) {
+  const app = makeApp([]);
+  const plugin = new QT(app);
+  await plugin.onload();
+  const dom = makeDom();
+  const view = new T.TestView({ app }, plugin);
+  view.contentEl = dom.root;
+  view.phase = "review";
+  view.items = items.map((it) => ({ ...it, key: "A", sections: { answer: "", ...it.sections } }));
+  view.result = {
+    timeUp: false,
+    total: items.length,
+    correct: 0,
+    passScore: 0,
+    passed: false,
+    frqTotal: 0,
+    answered: items.length,
+    frqAnswered: 0,
+    usedSeconds: 60,
+    allowed: 600,
+    confidence: null,
+    sections: [],
+  };
+  view.render();
+  return { dom, view };
+}
+
+test("timed test: moving to another question keeps focus on the pressed navigator", async () => {
+  const { dom, view } = await mountedTimedTest([mcqItem(), mcqItem()]);
+  const navs = () => findIn(view.contentEl, (el) => el.classes && el.classes.has("qt-tnav-btn"));
+  const second = navs().at(-1);
+  assert.ok(second, "the question navigator is drawn");
+  watchFocus(dom, second);
+  await clickElement(second);
+  const rebuilt = navs().at(-1);
+  assert.notEqual(rebuilt.__own, second.__own, "the redraw replaced the navigator");
+  assert.equal(rebuilt.focused, true, "the navigator keeps the keyboard");
+  assert.equal(view.idx, 1);
+});
+
+test("timed test: starting the next module keeps the keyboard in the test", async () => {
+  const { dom, view } = await mountedTimedTest([mcqItem(), mcqItem(), mcqItem(), mcqItem()]);
+  const now = Date.now();
+  view.sections = [
+    { name: "Section A", start: 0, end: 2, count: 2, endAt: now + 60000 },
+    { name: "Section B", start: 2, end: 4, count: 2, endAt: now + 120000 },
+  ];
+  view.deadline = now + 120000;
+  view.sectionIdx = 0;
+  view.idx = 1;
+  view.render();
+  view.advanceSection(true);
+  assert.equal(view.sectionIdx, 1);
+  const next = findIn(view.contentEl, (el) => el.meta && el.meta.tag === "button" && el.textContent === "Next").at(-1);
+  assert.ok(next, "the new section draws its Next control");
+  assert.equal(next.focused, true, "the new module takes the keyboard instead of dropping it");
+});
+
+test("timed test review: the filter and the row expander keep focus", async () => {
+  const { dom, view } = await mountedReview([mcqItem()]);
+  const chip = () => findIn(view.contentEl, (el) => el.meta && el.meta.tag === "button" && el.textContent === "Blank").at(-1);
+  const first = chip();
+  watchFocus(dom, first);
+  await clickElement(first);
+  const rebuilt = chip();
+  assert.notEqual(rebuilt.__own, first.__own, "the redraw replaced the filter chip");
+  assert.equal(rebuilt.focused, true, "the chosen filter keeps the keyboard");
+
+  const toggle = () =>
+    findIn(view.contentEl, (el) => el.meta && el.meta.tag === "button" && (el.textContent === "Review" || el.textContent === "Hide")).at(-1);
+  const open = toggle();
+  assert.equal(open.textContent, "Review");
+  await clickElement(open);
+  const expanded = toggle();
+  assert.equal(expanded.textContent, "Hide");
+  assert.equal(expanded.focused, true, "the expanded row's toggle keeps the keyboard");
+});

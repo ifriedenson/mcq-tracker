@@ -2,7 +2,7 @@
 const { ItemView, Notice } = require("obsidian");
 const { WEAK_MIN_ATTEMPTS, computeStats, errorLog, fmtPct, overallStats, trendBy, trendDelta, weakestRow, weeklyAccuracy } = require("./stats");
 const { fmtClock, localDate, str } = require("./util");
-const { makeKeyboardClickable } = require("./view-helpers");
+const { makeKeyboardClickable, focusFingerprint, focusMatches } = require("./view-helpers");
 const { STAT_FIELDS } = require("./constants");
 const { folderLabel, officialIdOf } = require("./filters");
 const { buildDashboard } = require("./analytics");
@@ -77,6 +77,31 @@ class InsightsView extends ItemView {
     this.field = "skill";
     this.showAll = {};
     this.timer = null;
+    /* The control a repaint should hand the keyboard back to. */
+    this.focusKey = "";
+    this.focusPrint = "";
+    this.focusWired = false;
+  }
+
+  claimFocus(key, el) {
+    if (!this.focusKey || this.focusKey !== key) return;
+    this.focusKey = "";
+    if (el && typeof el.focus === "function") el.focus();
+  }
+
+  wireFocusTracking() {
+    if (this.focusWired || !this.contentEl || typeof this.contentEl.addEventListener !== "function") return;
+    this.focusWired = true;
+    this.contentEl.addEventListener("focusin", (event) => {
+      const print = focusFingerprint(event && event.target);
+      if (print) this.focusPrint = print;
+    });
+  }
+
+  restoreFocus(print) {
+    if (!print) return;
+    const hit = focusMatches(this.contentEl, print, [])[0];
+    if (hit && typeof hit.focus === "function") hit.focus();
   }
   getViewType() {
     return VIEW_TYPE_INSIGHTS;
@@ -136,9 +161,21 @@ class InsightsView extends ItemView {
     });
   }
 
-  render() {
+  render(focusKey) {
+    this.focusKey = focusKey || "";
+    this.wireFocusTracking();
     const el = this.contentEl;
-    const top = el.scrollTop;
+    const top = Number(el.scrollTop) || 0;
+    const print = this.focusPrint;
+    this.focusPrint = "";
+    this.paint();
+    if (top) el.scrollTop = top;
+    if (!this.focusKey) this.restoreFocus(print);
+    this.focusKey = "";
+  }
+
+  paint() {
+    const el = this.contentEl;
     el.empty();
     const root = el.createDiv({ cls: "qt-wrap qt-ins qt-screen" });
     if (this.plugin.mcqEnabled && !this.plugin.mcqEnabled()) {
@@ -161,25 +198,21 @@ class InsightsView extends ItemView {
     const questions = this.plugin.getQuestions();
     if (this.tab === "progress") {
       this.renderProgress(root, questions);
-      el.scrollTop = top;
       return;
     }
     if (this.tab === "overview") {
       this.renderOverview(root, questions);
-      el.scrollTop = top;
       return;
     }
     if (this.tab === "weak") {
       if (questions.length) this.renderWeak(root, questions);
       else root.createDiv({ cls: "qt-empty", text: "No question notes found yet." });
       this.renderFrqWeak(root);
-      el.scrollTop = top;
       return;
     }
     if (this.tab === "concepts") {
       this.renderKnowledgeRecord(root);
       this.renderConcepts(root, questions);
-      el.scrollTop = top;
       return;
     }
     if (!questions.length) {
@@ -187,7 +220,6 @@ class InsightsView extends ItemView {
       return;
     }
     this.renderErrors(root, questions);
-    el.scrollTop = top;
   }
 
   /** One local dashboard: grades, course health, FSRS memory, due load, readiness, heatmap and course time. */

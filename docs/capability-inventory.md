@@ -47,7 +47,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `InsightsView` | 0 | `tests/knowledge-record-scenario.test.js`, `tests/knowledge-view.test.js`, `tests/study-plan.test.js`, `tests/views.test.js` |
 | `LOCAL_REQUEST_TIMEOUT_MS` | 0 | `tests/api-client.test.js` |
 | `LocalEventModal` | 0 | `tests/feature-surfaces.test.js` |
-| `LocalEventsView` | 0 | `tests/mobile-calendar-agenda.test.js` |
+| `LocalEventsView` | 0 | `tests/local-events.test.js`, `tests/mobile-calendar-agenda.test.js` |
 | `MAX_OPENCODE_MAJOR` | 0 | `tests/feature-surfaces.test.js` |
 | `MCQ_TABS` | 5 | `tests/calendar.test.js`, `tests/daily-quiz.test.js` |
 | `MixedReviewModal` | 0 | `tests/mixed-review.test.js` |

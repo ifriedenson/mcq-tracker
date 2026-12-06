@@ -5,7 +5,7 @@ const { fmtPct, packTestSession, sliceQuestionRange, unpackTestSession } = requi
 const { MODES, errorTypesForQuestion } = require("./constants");
 const { pickQuestion } = require("./filters");
 const { examMatchesCourse } = require("./calendar-model");
-const { loadQuestionData, renderMarkdownInto, renderMatchPicker } = require("./view-helpers");
+const { loadQuestionData, renderMarkdownInto, renderMatchPicker, focusFingerprint, focusMatches } = require("./view-helpers");
 const { extractRationale } = require("./notes");
 const { gradeAnswerDetailed } = require("./numeric-grading");
 const { formatChoiceSet, normalizeTrueFalse, parseChoiceSet, trueFalseLabels } = require("./answer-types");
@@ -101,6 +101,31 @@ class TestView extends ItemView {
     this.shuffleChoices = false;
     this.passScore = 0;
     this.optionSeed = "";
+    /* The control a repaint should hand the keyboard back to. */
+    this.focusKey = "";
+    this.focusPrint = "";
+    this.focusWired = false;
+  }
+
+  claimFocus(key, el) {
+    if (!this.focusKey || this.focusKey !== key) return;
+    this.focusKey = "";
+    if (el && typeof el.focus === "function") el.focus();
+  }
+
+  wireFocusTracking() {
+    if (this.focusWired || !this.contentEl || typeof this.contentEl.addEventListener !== "function") return;
+    this.focusWired = true;
+    this.contentEl.addEventListener("focusin", (event) => {
+      const print = focusFingerprint(event && event.target);
+      if (print) this.focusPrint = print;
+    });
+  }
+
+  restoreFocus(print) {
+    if (!print) return;
+    const hit = focusMatches(this.contentEl, print, [])[0];
+    if (hit && typeof hit.focus === "function") hit.focus();
   }
   getViewType() {
     return VIEW_TYPE_TEST;
@@ -267,10 +292,24 @@ class TestView extends ItemView {
     this.deadline = this.sections[this.sections.length - 1].endAt;
     this.allowedSeconds = Math.max(1, Math.round((this.deadline - this.startedAt) / 1000));
     this.persist();
-    this.render();
+    this.render("advance");
   }
 
-  render() {
+  render(focusKey) {
+    this.focusKey = focusKey || "";
+    this.wireFocusTracking();
+    const el = this.contentEl;
+    const scroll = el.children && el.children[0] ? Number(el.children[0].scrollTop) || 0 : 0;
+    const print = this.focusPrint;
+    this.focusPrint = "";
+    this.paint();
+    const wrapEl = el.children && el.children[0];
+    if (scroll && wrapEl) wrapEl.scrollTop = scroll;
+    if (!this.focusKey) this.restoreFocus(print);
+    this.focusKey = "";
+  }
+
+  paint() {
     const el = this.contentEl;
     el.empty();
     this.timerEl = null;
@@ -799,6 +838,9 @@ class TestView extends ItemView {
       if (moreSections) return this.advanceSection(true);
       this.tryFinish();
     });
+    // Starting the next module redraws the whole test; put the keyboard on the
+    // rebuilt question navigation instead of dropping it to the page body.
+    this.claimFocus("advance", next);
   }
 
   async tryFinish() {
@@ -1065,8 +1107,11 @@ class TestView extends ItemView {
       tg.addEventListener("click", () => {
         if (this.expanded.has(i)) this.expanded.delete(i);
         else this.expanded.add(i);
-        this.render();
+        this.render(`detail:${i}`);
       });
+      // The label flips between Review and Hide, so the focus fingerprint cannot
+      // find this control again; the expanded row claims it by key.
+      this.claimFocus(`detail:${i}`, tg);
       if (this.expanded.has(i)) this.renderDetail(box, it);
     });
   }

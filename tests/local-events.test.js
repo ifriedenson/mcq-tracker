@@ -1,10 +1,17 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { load } = require("./helpers/load");
+const { load, obsidian } = require("./helpers/load");
+const { makeApp, makeDom } = require("./helpers/fake");
 
 const { T } = load();
 const E = T.localEvents;
+const { after } = require("node:test");
+
+after(() => {
+  obsidian.Platform.isMobile = false;
+  obsidian.Platform.isPhone = false;
+});
 
 test("monthly recurrence clamps to short months and returns to the anchor day", () => {
   const event = E.normalizeEvent({ title: "Rent", date: "2026-01-31", repeat: "monthly" }, new Date(2026, 0, 1));
@@ -74,4 +81,123 @@ test("month grid has whole weeks and marks today", () => {
   assert.equal(cells.length % 7, 0);
   assert.equal(cells.find((cell) => cell.key === "2026-11-01").isToday, true);
   assert.equal(cells[0].key, "2026-10-26");
+});
+
+/* ------------------------------------------------ repaint focus */
+
+function localPlugin(app) {
+  return {
+    app,
+    localEventsEnabled: () => true,
+    settings: {
+      localEvents: {
+        weekStartsOn: "monday",
+        events: [
+          {
+            id: "study-group",
+            title: "Study group",
+            date: "2026-11-03",
+            startTime: "10:00",
+            endTime: "11:00",
+            category: "study",
+            color: "#4f9d69",
+            repeat: "none",
+          },
+        ],
+      },
+    },
+    deleteLocalEvent: async () => {},
+    openSettings: () => {},
+  };
+}
+
+function findIn(node, predicate) {
+  const hits = [];
+  for (const child of node.children || []) {
+    if (predicate(child)) hits.push(child);
+    hits.push(...findIn(child, predicate));
+  }
+  return hits;
+}
+
+function focusedBy(view, predicate) {
+  return findIn(view.contentEl, (el) => el.classes && predicate(el)).at(-1);
+}
+
+async function clickElement(el) {
+  for (const handler of el.handlers.filter((entry) => entry.ev === "click")) await handler.fn({});
+}
+
+function watchFocus(dom, target) {
+  const focusin = dom.root.handlers.find((entry) => entry.ev === "focusin");
+  assert.ok(focusin, "the view watches for focus changes");
+  focusin.fn({ target });
+}
+
+async function mountedLocalEvents() {
+  obsidian.Platform.isMobile = false;
+  obsidian.Platform.isPhone = false;
+  const app = makeApp([]);
+  const view = new T.LocalEventsView({ app }, localPlugin(app));
+  const dom = makeDom();
+  view.contentEl = dom.root;
+  view.selected = "2026-11-01";
+  view.cursor = new Date(2026, 10, 1);
+  view.render();
+  return { dom, view };
+}
+
+test("local events: the category filter keeps focus on the pressed tab", async () => {
+  const { dom, view } = await mountedLocalEvents();
+  const tabs = () => findIn(view.contentEl, (el) => el.classes && el.classes.has("qt-local-events-tab") && el.textContent === "Study");
+  const before = tabs().at(-1);
+  assert.ok(before, "the category tabs are drawn");
+  watchFocus(dom, before);
+  await clickElement(before);
+  const after = tabs().at(-1);
+  assert.notEqual(after.__own, before.__own, "the repaint drew a new tab");
+  assert.equal(after.focused, true, "the pressed filter keeps the keyboard");
+  assert.equal(view.filter, "study");
+});
+
+test("local events: choosing a day and changing the month keep focus on the control", async () => {
+  const { dom, view } = await mountedLocalEvents();
+  const cell = () =>
+    findIn(view.contentEl, (el) => el.classes && el.classes.has("qt-local-events-cell") && el.getAttribute("aria-label") === "Tuesday, November 3").at(-1);
+  const day = cell();
+  assert.ok(day, "the day cell is drawn");
+  watchFocus(dom, day);
+  await clickElement(day);
+  const rebuiltDay = cell();
+  assert.notEqual(rebuiltDay.__own, day.__own, "the repaint drew a new day cell");
+  assert.equal(rebuiltDay.focused, true, "the chosen day keeps the keyboard");
+  assert.equal(view.selected, "2026-11-03");
+
+  const nextMonth = () => findIn(view.contentEl, (el) => el.meta.tag === "button" && el.textContent === "Next month").at(-1);
+  const button = nextMonth();
+  watchFocus(dom, button);
+  await clickElement(button);
+  const rebuiltButton = nextMonth();
+  assert.notEqual(rebuiltButton.__own, button.__own, "the repaint drew a new month control");
+  assert.equal(rebuiltButton.focused, true, "the month control keeps the keyboard");
+});
+
+test("local events: phone day navigation keeps focus on Prev and Next", async () => {
+  obsidian.Platform.isMobile = true;
+  obsidian.Platform.isPhone = true;
+  const app = makeApp([]);
+  const view = new T.LocalEventsView({ app }, localPlugin(app));
+  const dom = makeDom();
+  view.contentEl = dom.root;
+  view.selected = "2026-11-01";
+  view.render();
+  const next = () => findIn(view.contentEl, (el) => el.getAttribute && el.getAttribute("aria-label") === "Next day").at(-1);
+  const button = next();
+  assert.ok(button, "the phone agenda draws its day steps");
+  watchFocus(dom, button);
+  await clickElement(button);
+  const rebuilt = next();
+  assert.notEqual(rebuilt.__own, button.__own, "the agenda redrew the step");
+  assert.equal(rebuilt.focused, true, "the day step keeps the keyboard");
+  assert.equal(view.selected, "2026-11-02");
 });
