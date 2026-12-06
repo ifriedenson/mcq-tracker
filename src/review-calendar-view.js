@@ -140,6 +140,13 @@ class ReviewCalendarView extends ItemView {
     const el = this.contentEl;
     el.empty();
     const root = el.createDiv({ cls: "qt-wrap qt-review-calendar qt-screen" });
+    // One status node lives across paints (it is moved, not recreated), so a
+    // selected-day change is announced instead of a fresh node saying nothing.
+    if (!this.announceEl) {
+      this.announceEl = root.createDiv({ cls: "qt-sr-only", attr: { role: "status", "aria-live": "polite" } });
+    } else {
+      root.appendChild(this.announceEl);
+    }
     if (!this.plugin.reviewCalendarEnabled()) {
       this.renderOff(root);
       return;
@@ -227,6 +234,7 @@ class ReviewCalendarView extends ItemView {
         cell.setAttr("aria-current", "date");
       }
       if (key === this.selected) cell.addClass("is-selected");
+      cell.setAttr("aria-pressed", key === this.selected ? "true" : "false");
       cell.setAttr("data-date", key);
       cell.createDiv({ cls: "qt-day-agenda-day-label", text: labels[index] });
       cell.createDiv({ cls: "qt-day-agenda-day-number", text: String(Number(key.slice(8))) });
@@ -252,6 +260,7 @@ class ReviewCalendarView extends ItemView {
         cell.addClass("is-today");
         cell.setAttr("aria-current", "date");
       }
+      cell.setAttr("aria-pressed", day.date === this.selected ? "true" : "false");
       cell.setAttr("data-date", day.date);
       cell.createDiv({ cls: "qt-review-calendar-day-label", text: day.date.slice(5) });
       cell.createDiv({ cls: "qt-review-calendar-day-count", text: String(day.total) });
@@ -284,6 +293,7 @@ class ReviewCalendarView extends ItemView {
         day.setAttr("aria-current", "date");
       }
       if (cell.key === this.selected) day.addClass("is-selected");
+      day.setAttr("aria-pressed", cell.key === this.selected ? "true" : "false");
       day.setAttr("data-date", cell.key);
       day.createDiv({ cls: "qt-review-calendar-cell-day", text: String(cell.day) });
       if (cell.total) day.createDiv({ cls: "qt-review-calendar-cell-count", text: `${cell.total}` });
@@ -303,8 +313,10 @@ class ReviewCalendarView extends ItemView {
     if (!day || !day.total) {
       card.addClass("is-empty");
       card.createDiv({ cls: "qt-study-empty", text: "No notes or cards due on this day." });
+      this.announceDay(dayLabel(this.selected), 0);
       return;
     }
+    this.announceDay(dayLabel(this.selected), day.total);
     const list = card.createDiv({ cls: "qt-study-list" });
     for (const row of [...day.notes, ...day.cards]) {
       const item = list.createDiv({ cls: "qt-study-row qt-day-agenda-row" });
@@ -317,6 +329,15 @@ class ReviewCalendarView extends ItemView {
       const buttons = item.createDiv({ cls: "qt-study-row-actions" });
       buttons.createEl("button", { text: "Open" }).addEventListener("click", () => this.openPath(row.path));
     }
+  }
+
+  /** Writes the selected day into the persistent status node, once per change. */
+  announceDay(label, total) {
+    if (!this.announceEl) return;
+    const text = total ? `${label}: ${total} item${total === 1 ? "" : "s"} due.` : `${label}: nothing due.`;
+    if (this.announceText === text) return;
+    this.announceText = text;
+    this.announceEl.setText(text);
   }
 
   openPath(path) {

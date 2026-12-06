@@ -397,7 +397,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `replaceMyNotes` | 0 | `tests/feature-surfaces.test.js` |
 | `resultsExport` | 12 | `tests/practice-sheet.test.js`, `tests/results-export.test.js` |
 | `resumeQuickSession` | 0 | `tests/uncited-groups.test.js` |
-| `reviewCalendar` | 15 | `tests/review-calendar.test.js` |
+| `reviewCalendar` | 15 | `tests/review-calendar-a11y.test.js`, `tests/review-calendar.test.js` |
 | `reviewSession` | 10 | `tests/review-session.test.js` |
 | `satMath` | 11 | `tests/sat-math.test.js` |
 | `scanQuestionNotes` | 0 | `tests/empty-state.test.js` |
