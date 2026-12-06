@@ -113,6 +113,7 @@ queue at the end of this document.
 | Calendar: the empty state's cap is `aria-hidden` on both the in-page and shared empty blocks | `src/calendar-view.js`, `tests/calendar.test.js` |
 | Review calendar: the week step buttons read “Previous day”/“Next day” visibly, the selected day is headed by its readable label, and today carries `aria-current="date"` in all three grids | `src/review-calendar-view.js`, `tests/review-calendar.test.js` |
 | Local events: the phone day steps read “Previous day”/“Next day” and the selected day is headed by its readable label | `src/local-events-view.js`, `tests/local-events.test.js` |
+| Web browser: the address field asks for a URL keyboard, disables autofill and is not spell-checked | `src/web-browser-view.js`, `tests/web-browser-view.test.js` |
 
 The backlog below carries a state on every row.
 
@@ -301,7 +302,7 @@ Every finding in this section is **Fixed** this pass, pinned in
 - **P1** `:198-212` — `role="tablist"`/`tab` with no `tabpanel`, `aria-controls` or arrows, and a close button inside each tab — **Fixed** for the keyboard and the shell: the chrome is painted once and patched in place, so selecting, closing or opening a tab no longer empties the pane and redraws the toolbar and stage; the pressed tab, the tab that takes over after a close, and a newly opened tab take the keyboard through `render(focusKey)`/`sync()` and `claimFocus("tab:<id>")`. **Blocked** `interaction-model` for the strip's ARIA restructure: a real listbox moves the close control out of the option and adds `tabpanel`/`aria-controls` and arrow navigation, which changes the markup the strip is styled on and needs a rendered check at phone and desktop widths. Pinned by `tests/web-browser-view.test.js` (“switching tabs patches the open shell instead of rebuilding it, and keeps focus”, “closing a tab keeps the keyboard on the tab that takes over”, “opening a tab puts the keyboard on the new tab”), which fail on the parent tree.
 - **P1** `:182` — bookmark star has no state; `☆`→`★` under a static label — **Fixed**: the star carries `aria-pressed` and its `aria-label` flips between “Bookmark this page” and “Remove this bookmark”, so the state and the action are both announced. Pinned by “browser: the bookmark star reports its pressed state and flips its name”; the existing bookmark round-trip test now follows the new name.
 - **P1** `:264-266` — "Clear history" with no confirm/undo — **Blocked** `product-decision`.
-- **P2** `:171-174` — address field lacks `inputmode="url"`/`autocomplete="off"` — **Blocked** `pane-pass`.
+- **P2** `:171-174` — address field lacks `inputmode="url"`/`autocomplete="off"` — **Fixed**: the field carries `inputmode="url"`, `autocomplete="off"` and `spellcheck="false"`, so a phone shows the URL keyboard and the browser stops offering old page titles. Pinned by “the address bar asks for a URL keyboard and no autofill”.
 - **P2** `:182`, `:185`, `:192` — toolbar buttons 28 px (passes 24, under 32) — **Blocked** `live-render`.
 - **P2** `:208-212` — closing a tab is immediate; close button inside the tablist — **Blocked** `product-decision`.
 - **P2** `:246-252` — private-tab notice is a plain div beside `role="note"` hints — **Blocked** `pane-pass`.
