@@ -283,7 +283,7 @@ class WebBrowserView extends ItemView {
     const strip = root.createDiv({ cls: "qt-web-browser-tabs", attr: { role: "tablist", "aria-label": "Browser tabs" } });
     const bookmarks = root.createDiv({ cls: "qt-web-browser-bookmarks", attr: { "aria-label": "Bookmarks" } });
     const stage = root.createDiv({ cls: "qt-web-browser-stage" });
-    const privateEl = root.createDiv({ cls: "qt-web-browser-private-note" });
+    const privateEl = root.createDiv({ cls: "qt-web-browser-private-note", attr: { role: "note" } });
     const hintEl = root.createDiv({ cls: "qt-web-browser-hint" });
     hintEl.setAttr("role", "note");
 

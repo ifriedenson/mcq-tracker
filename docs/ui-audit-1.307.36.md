@@ -95,6 +95,7 @@ queue at the end of this document.
 | Review sidebar: List/Calendar is a tablist with a labelled panel, Sort/Show/Extra time labels name their controls, the stat explanations are read out, and Remove from review carries an Undo that restores the note | `src/review-sidebar.js`, `src/plugin.js`, `tests/review-sidebar-a11y.test.js` |
 | Review calendar: every strip marks the selected day with `aria-pressed`, and the selected day is announced through one status node that is moved into each repaint instead of being rebuilt | `src/review-calendar-view.js`, `tests/review-calendar-a11y.test.js` |
 | Study agent: the vault search announces its state in a labelled busy region without overwriting typed text, conversations are a tablist, the archived chip reports its press, the composer's send hint is described, and the library fields refuse autofill | `src/agent-view.js`, `src/chat-panel.js`, `tests/study-agent-a11y.test.js` |
+| Web browser: the private-tab notice is a `role="note"` landmark like the stage hints, so it is no longer an unlabelled div | `src/web-browser-view.js`, `tests/web-browser-a11y.test.js` |
 | Today: the tick patches the date and counts, a day rollover redraws only the panel grid, and a class/exam appearing redraws only the “Next up” panel — the frame's nodes survive | `src/today-view.js`, `tests/today.test.js` |
 | Calendar: repaints through `render(focusKey)` with the shared focus fingerprint, so mode buttons, layer chips, navigation, break, sync and settings keep focus and `scrollTop` | `src/calendar-view.js`, `tests/calendar.test.js` |
 | Local events: repaints through `render(focusKey)` with the shared focus fingerprint, so the category filter, month day cells, month navigation, Today and the phone Prev/Next day steps keep focus and `scrollTop` | `src/local-events-view.js`, `tests/local-events.test.js` |
@@ -374,13 +375,22 @@ need a rendered 1280 px measurement before they grow to 32 px.
 
 ## Web browser — `src/web-browser-view.js`
 
+The section has no described-but-open rows. **Fixed**: the tab shell painting and
+focus keys, the tablist keyboard model, the bookmark star's pressed state and
+flipping name, the address field's URL keyboard and no autofill, and the
+private-tab notice's note role. **Blocked**, each on one decision or measurement:
+the strip's ARIA restructure (needs a rendered check at phone and desktop
+widths), Clear history (confirm dialog or Undo — one owner call), the 28 px
+toolbar buttons (32 px target, measured at 1280 px), and closing a tab
+(undoable? close control inside or beside the tab — the same owner call).
+
 - **P1** `:198-212` — `role="tablist"`/`tab` with no `tabpanel`, `aria-controls` or arrows, and a close button inside each tab — **Fixed** for the keyboard and the shell: the chrome is painted once and patched in place, so selecting, closing or opening a tab no longer empties the pane and redraws the toolbar and stage; the pressed tab, the tab that takes over after a close, and a newly opened tab take the keyboard through `render(focusKey)`/`sync()` and `claimFocus("tab:<id>")`. **Blocked** `interaction-model` for the strip's ARIA restructure: a real listbox moves the close control out of the option and adds `tabpanel`/`aria-controls` and arrow navigation, which changes the markup the strip is styled on and needs a rendered check at phone and desktop widths. Pinned by `tests/web-browser-view.test.js` (“switching tabs patches the open shell instead of rebuilding it, and keeps focus”, “closing a tab keeps the keyboard on the tab that takes over”, “opening a tab puts the keyboard on the new tab”), which fail on the parent tree.
 - **P1** `:182` — bookmark star has no state; `☆`→`★` under a static label — **Fixed**: the star carries `aria-pressed` and its `aria-label` flips between “Bookmark this page” and “Remove this bookmark”, so the state and the action are both announced. Pinned by “browser: the bookmark star reports its pressed state and flips its name”; the existing bookmark round-trip test now follows the new name.
-- **P1** `:264-266` — "Clear history" with no confirm/undo — **Blocked** `product-decision`.
+- **P1** `:264-266` — "Clear history" with no confirm/undo — **Blocked** `product-decision`: one owner call decides it — whether clearing asks first (a confirm dialog) or runs at once behind the shared eight-second Undo — and the two are different interactions, so neither is assumed here.
 - **P2** `:171-174` — address field lacks `inputmode="url"`/`autocomplete="off"` — **Fixed**: the field carries `inputmode="url"`, `autocomplete="off"` and `spellcheck="false"`, so a phone shows the URL keyboard and the browser stops offering old page titles. Pinned by “the address bar asks for a URL keyboard and no autofill”.
-- **P2** `:182`, `:185`, `:192` — toolbar buttons 28 px (passes 24, under 32) — **Blocked** `live-render`.
-- **P2** `:208-212` — closing a tab is immediate; close button inside the tablist — **Blocked** `product-decision`.
-- **P2** `:246-252` — private-tab notice is a plain div beside `role="note"` hints — **Blocked** `pane-pass`.
+- **P2** `:182`, `:185`, `:192` — toolbar buttons 28 px (passes 24, under 32) — **Blocked** `live-render`: the buttons are drawn 28×28 by the stylesheet and the project target is 32 px, so the taller row has to be measured at 1280 px in a rendered theme before it can grow.
+- **P2** `:208-212` — closing a tab is immediate; close button inside the tablist — **Blocked** `product-decision`: whether closing becomes undoable, and whether the close control stays inside each tab or moves beside it, is one owner call — moving it changes the same strip markup the restructure below waits on.
+- **P2** `:246-252` — private-tab notice is a plain div beside `role="note"` hints — **Fixed**: the notice now carries `role="note"`, so a screen reader reaches it the same way as the stage hints instead of meeting an unlabelled div. Pinned by “browser: the private-tab notice is a note like the page hints”.
 
 ## Recent files — `src/recent-files-view.js`
 
