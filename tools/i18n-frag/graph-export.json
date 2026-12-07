@@ -1,6 +1,7 @@
 {
   "graph-export_0001": {
     "en": "{prefix}-{stamp}.{extension}",
+    "es": "{prefix}-{stamp}.{extension}",
     "ctx": "returned text @52",
     "vars": [
       "prefix",

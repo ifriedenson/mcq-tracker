@@ -2,111 +2,133 @@
   "image-occlusion-modal_0001": {
     "en": "Choose an image in your vault first.",
     "ctx": "new Notice @73",
-    "vars": []
+    "vars": [],
+    "es": "Elige primero una imagen de tu vault."
   },
   "image-occlusion-modal_0002": {
     "en": "Add at least one mask: x, y, width, height, label.",
     "ctx": "new Notice @77",
-    "vars": []
+    "vars": [],
+    "es": "Añade al menos una máscara: x, y, width, height, label."
   },
   "image-occlusion-modal_0003": {
     "en": "Image occlusion",
     "ctx": "prop text: @20",
-    "vars": []
+    "vars": [],
+    "es": "Oclusión de imagen"
   },
   "image-occlusion-modal_0004": {
     "en": "Use an image already in your vault. Each mask becomes its own card, sharing the same diagram and prompt, so every mask has its own review history.",
     "ctx": "prop text: @23",
-    "vars": []
+    "vars": [],
+    "es": "Usa una imagen que ya esté en tu vault. Cada máscara genera su propia tarjeta, con el mismo diagrama y la misma instrucción, así cada máscara tiene su propio historial de repaso."
   },
   "image-occlusion-modal_0005": {
     "en": "Deck",
     "ctx": "prop text: @27",
-    "vars": []
+    "vars": [],
+    "es": "Mazo"
   },
   "image-occlusion-modal_0006": {
     "en": "e.g. Biology",
     "ctx": "prop placeholder: @28",
-    "vars": []
+    "vars": [],
+    "es": "p. ej. Biología"
   },
   "image-occlusion-modal_0007": {
     "en": "Deck",
     "ctx": "prop \"aria-label\": @28",
-    "vars": []
+    "vars": [],
+    "es": "Mazo"
   },
   "image-occlusion-modal_0008": {
     "en": "Course (optional)",
     "ctx": "prop text: @32",
-    "vars": []
+    "vars": [],
+    "es": "Asignatura (opcional)"
   },
   "image-occlusion-modal_0009": {
     "en": "e.g. BIOL 201",
     "ctx": "prop placeholder: @33",
-    "vars": []
+    "vars": [],
+    "es": "p. ej. BIOL 201"
   },
   "image-occlusion-modal_0010": {
     "en": "Course",
     "ctx": "prop \"aria-label\": @33",
-    "vars": []
+    "vars": [],
+    "es": "Asignatura"
   },
   "image-occlusion-modal_0011": {
     "en": "Image path",
     "ctx": "prop text: @37",
-    "vars": []
+    "vars": [],
+    "es": "Ruta de la imagen"
   },
   "image-occlusion-modal_0012": {
     "en": "diagrams/cell.png or ![[cell.png]]",
     "ctx": "prop placeholder: @40",
-    "vars": []
+    "vars": [],
+    "es": "diagrams/cell.png or ![[cell.png]]"
   },
   "image-occlusion-modal_0013": {
     "en": "Image path",
     "ctx": "prop \"aria-label\": @40",
-    "vars": []
+    "vars": [],
+    "es": "Ruta de la imagen"
   },
   "image-occlusion-modal_0014": {
     "en": "Prompt",
     "ctx": "prop text: @44",
-    "vars": []
+    "vars": [],
+    "es": "Instrucción"
   },
   "image-occlusion-modal_0015": {
     "en": "What is hidden in the highlighted area?",
     "ctx": "prop placeholder: @47",
-    "vars": []
+    "vars": [],
+    "es": "¿Qué oculta la zona resaltada?"
   },
   "image-occlusion-modal_0016": {
     "en": "Prompt",
     "ctx": "prop \"aria-label\": @47",
-    "vars": []
+    "vars": [],
+    "es": "Instrucción"
   },
   "image-occlusion-modal_0017": {
     "en": "Masks, one per line",
     "ctx": "prop text: @52",
-    "vars": []
+    "vars": [],
+    "es": "Máscaras, una por línea"
   },
   "image-occlusion-modal_0018": {
     "en": "20, 30, 15, 10, Nucleus\n55, 60, 12, 10, Mitochondrion",
     "ctx": "prop placeholder: @56",
-    "vars": []
+    "vars": [],
+    "es": "20, 30, 15, 10, Núcleo\n55, 60, 12, 10, Mitocondria"
   },
   "image-occlusion-modal_0019": {
     "en": "Masks, one per line",
     "ctx": "prop \"aria-label\": @57",
-    "vars": []
+    "vars": [],
+    "es": "Máscaras, una por línea"
   },
   "image-occlusion-modal_0020": {
     "en": "Each line is x, y, width, height, label. Coordinates are percentages of the image, so they resize with it.",
     "ctx": "prop text: @62",
-    "vars": []
+    "vars": [],
+    "es": "Cada línea es x, y, width, height, label. Las coordenadas son porcentajes de la imagen, así que se ajustan con ella."
   },
   "image-occlusion-modal_0021": {
     "en": "Cancel",
     "ctx": "prop text: @66",
-    "vars": []
+    "vars": [],
+    "es": "Cancelar"
   },
   "image-occlusion-modal_0022": {
     "en": "Create cards",
     "ctx": "prop text: @67",
-    "vars": []
+    "vars": [],
+    "es": "Crear tarjetas"
   }
 }

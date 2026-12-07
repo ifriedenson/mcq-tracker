@@ -2,118 +2,141 @@
   "card-generator-modal_0001": {
     "en": "Generate flashcards from this note",
     "ctx": "prop text: @41",
-    "vars": []
+    "vars": [],
+    "es": "Generar tarjetas desde esta nota"
   },
   "card-generator-modal_0002": {
     "en": "Open a Markdown note first. The generator reads only that note or the text you select.",
     "ctx": "prop text: @43",
-    "vars": []
+    "vars": [],
+    "es": "Abre primero una nota Markdown. El generador solo lee esa nota o el texto que selecciones."
   },
   "card-generator-modal_0003": {
     "en": "Close",
     "ctx": "prop text: @44",
-    "vars": []
+    "vars": [],
+    "es": "Cerrar"
   },
   "card-generator-modal_0004": {
     "en": "Turn on AI features and choose a provider under Settings → MCQ Tracker → AI first. Nothing is sent until you press Generate.",
     "ctx": "prop text: @48",
-    "vars": []
+    "vars": [],
+    "es": "Activa primero las funciones de IA y elige un proveedor en Ajustes → MCQ Tracker → IA. No se envía nada hasta que pulses Generar."
   },
   "card-generator-modal_0005": {
     "en": "Drafting flashcards…",
     "ctx": "prop text: @53",
-    "vars": []
+    "vars": [],
+    "es": "Creando borrador de tarjetas…"
   },
   "card-generator-modal_0006": {
     "en": "Source",
     "ctx": "prop text: @58",
-    "vars": []
+    "vars": [],
+    "es": "Fuente"
   },
   "card-generator-modal_0007": {
     "en": "How many cards?",
     "ctx": "prop text: @73",
-    "vars": []
+    "vars": [],
+    "es": "¿Cuántas tarjetas?"
   },
   "card-generator-modal_0008": {
     "en": "{n} cards",
     "ctx": "prop text: @76",
     "vars": [
       "n"
-    ]
+    ],
+    "es": "{n} tarjetas"
   },
   "card-generator-modal_0009": {
     "en": "Output",
     "ctx": "prop text: @81",
-    "vars": []
+    "vars": [],
+    "es": "Salida"
   },
   "card-generator-modal_0010": {
     "en": "Extra instruction (optional)",
     "ctx": "prop text: @94",
-    "vars": []
+    "vars": [],
+    "es": "Instrucción adicional (opcional)"
   },
   "card-generator-modal_0011": {
     "en": "Focus on definitions and examples; write one-line answers.",
     "ctx": "prop placeholder: @95",
-    "vars": []
+    "vars": [],
+    "es": "Prioriza definiciones y ejemplos; escribe respuestas de una línea."
   },
   "card-generator-modal_0012": {
     "en": "Extra instruction",
     "ctx": "prop \"aria-label\": @95",
-    "vars": []
+    "vars": [],
+    "es": "Instrucción adicional"
   },
   "card-generator-modal_0013": {
     "en": "Card layout",
     "ctx": "prop text: @101",
-    "vars": []
+    "vars": [],
+    "es": "Diseño de las tarjetas"
   },
   "card-generator-modal_0014": {
     "en": "Separator",
     "ctx": "prop text: @113",
-    "vars": []
+    "vars": [],
+    "es": "Separador"
   },
   "card-generator-modal_0015": {
     "en": "Separator",
     "ctx": "prop \"aria-label\": @114",
-    "vars": []
+    "vars": [],
+    "es": "Separador"
   },
   "card-generator-modal_0016": {
     "en": " Hide the inserted block in reading view (wraps it in %%)",
     "ctx": "prop text: @123",
-    "vars": []
+    "vars": [],
+    "es": " Ocultar el bloque insertado en la vista de lectura (lo envuelve en %%)"
   },
   "card-generator-modal_0017": {
     "en": "Deck for the new cards",
     "ctx": "prop text: @128",
-    "vars": []
+    "vars": [],
+    "es": "Mazo para las tarjetas nuevas"
   },
   "card-generator-modal_0018": {
     "en": "General",
     "ctx": "prop placeholder: @129",
-    "vars": []
+    "vars": [],
+    "es": "General"
   },
   "card-generator-modal_0019": {
     "en": "Deck for the new cards",
     "ctx": "prop \"aria-label\": @129",
-    "vars": []
+    "vars": [],
+    "es": "Mazo para las tarjetas nuevas"
   },
   "card-generator-modal_0020": {
     "en": "Cancel",
     "ctx": "prop text: @143",
-    "vars": []
+    "vars": [],
+    "es": "Cancelar"
   },
   "card-generator-modal_0021": {
     "en": "Generate draft",
     "ctx": "prop text: @144",
-    "vars": []
+    "vars": [],
+    "es": "Generar borrador"
   },
   "card-generator-modal_0022": {
     "en": "Reveal answers",
     "ctx": "prop text: @159",
-    "vars": []
+    "vars": [],
+    "es": "Mostrar respuestas"
   },
   "card-generator-modal_0023": {
     "en": "Back",
     "ctx": "prop text: @173",
-    "vars": []
+    "vars": [],
+    "es": "Atrás"
   }
 }

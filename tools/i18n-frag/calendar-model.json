@@ -2,53 +2,63 @@
   "calendar-model_0001": {
     "en": "Lecture",
     "ctx": "prop label: @44",
-    "vars": []
+    "vars": [],
+    "es": "Clase"
   },
   "calendar-model_0002": {
     "en": "Exercises",
     "ctx": "prop label: @45",
-    "vars": []
+    "vars": [],
+    "es": "Ejercicios"
   },
   "calendar-model_0003": {
     "en": "Lab",
     "ctx": "prop label: @46",
-    "vars": []
+    "vars": [],
+    "es": "Laboratorio"
   },
   "calendar-model_0004": {
     "en": "Language",
     "ctx": "prop label: @47",
-    "vars": []
+    "vars": [],
+    "es": "Idioma"
   },
   "calendar-model_0005": {
     "en": "Project",
     "ctx": "prop label: @48",
-    "vars": []
+    "vars": [],
+    "es": "Proyecto"
   },
   "calendar-model_0006": {
     "en": "Seminar",
     "ctx": "prop label: @49",
-    "vars": []
+    "vars": [],
+    "es": "Seminario"
   },
   "calendar-model_0007": {
     "en": "Exam",
     "ctx": "prop label: @50",
-    "vars": []
+    "vars": [],
+    "es": "Examen"
   },
   "calendar-model_0008": {
     "en": "Other",
     "ctx": "prop label: @51",
-    "vars": []
+    "vars": [],
+    "es": "Otro"
   },
   "calendar-model_0009": {
     "en": "{text}\\n",
     "ctx": "prop text : @416",
     "vars": [
       "text"
-    ]
+    ],
+    "es": "{text}\\n"
   },
   "calendar-model_0010": {
     "en": "Other",
     "ctx": "prop label : @458",
-    "vars": []
+    "vars": [],
+    "es": "Otro"
   }
 }

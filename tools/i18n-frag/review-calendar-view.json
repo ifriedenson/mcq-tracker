@@ -2,97 +2,116 @@
   "review-calendar-view_0001": {
     "en": "Review calendar",
     "ctx": "prop text: @158",
-    "vars": []
+    "vars": [],
+    "es": "Calendario de repaso"
   },
   "review-calendar-view_0002": {
     "en": "Due whole notes and cards from their own next_review properties. Separate from classes and exams.",
     "ctx": "prop text: @159",
-    "vars": []
+    "vars": [],
+    "es": "Notas completas pendientes y tarjetas según su propiedad next_review. Separado de las clases y los exámenes."
   },
   "review-calendar-view_0003": {
     "en": "Add this note",
     "ctx": "prop text: @178",
-    "vars": []
+    "vars": [],
+    "es": "Añadir esta nota"
   },
   "review-calendar-view_0004": {
     "en": "Add this folder",
     "ctx": "prop text: @179",
-    "vars": []
+    "vars": [],
+    "es": "Añadir esta carpeta"
   },
   "review-calendar-view_0005": {
     "en": "Previous month",
     "ctx": "prop text: @180",
-    "vars": []
+    "vars": [],
+    "es": "Mes anterior"
   },
   "review-calendar-view_0006": {
     "en": "Today",
     "ctx": "prop text: @181",
-    "vars": []
+    "vars": [],
+    "es": "Hoy"
   },
   "review-calendar-view_0007": {
     "en": "Next month",
     "ctx": "prop text: @182",
-    "vars": []
+    "vars": [],
+    "es": "Mes siguiente"
   },
   "review-calendar-view_0008": {
     "en": "Review calendar is off",
     "ctx": "prop text: @191",
-    "vars": []
+    "vars": [],
+    "es": "El calendario de repaso está desactivado"
   },
   "review-calendar-view_0009": {
     "en": "Turn it on in Settings → Review calendar.",
     "ctx": "prop text: @192",
-    "vars": []
+    "vars": [],
+    "es": "Actívalo en Ajustes → Calendario de repaso."
   },
   "review-calendar-view_0010": {
     "en": "Open settings",
     "ctx": "prop text: @193",
-    "vars": []
+    "vars": [],
+    "es": "Abrir ajustes"
   },
   "review-calendar-view_0011": {
     "en": "Add note",
     "ctx": "prop text: @199",
-    "vars": []
+    "vars": [],
+    "es": "Añadir nota"
   },
   "review-calendar-view_0012": {
     "en": "Add this note",
     "ctx": "prop \"aria-label\": @199",
-    "vars": []
+    "vars": [],
+    "es": "Añadir esta nota"
   },
   "review-calendar-view_0013": {
     "en": "Add folder",
     "ctx": "prop text: @200",
-    "vars": []
+    "vars": [],
+    "es": "Añadir carpeta"
   },
   "review-calendar-view_0014": {
     "en": "Add this folder",
     "ctx": "prop \"aria-label\": @200",
-    "vars": []
+    "vars": [],
+    "es": "Añadir esta carpeta"
   },
   "review-calendar-view_0015": {
     "en": "Today",
     "ctx": "prop text: @201",
-    "vars": []
+    "vars": [],
+    "es": "Hoy"
   },
   "review-calendar-view_0016": {
     "en": "Previous day",
     "ctx": "prop text: @211",
-    "vars": []
+    "vars": [],
+    "es": "Día anterior"
   },
   "review-calendar-view_0017": {
     "en": "Next day",
     "ctx": "prop text: @219",
-    "vars": []
+    "vars": [],
+    "es": "Día siguiente"
   },
   "review-calendar-view_0018": {
     "en": "Next 7 days",
     "ctx": "prop text: @253",
-    "vars": []
+    "vars": [],
+    "es": "Próximos 7 días"
   },
   "review-calendar-view_0019": {
     "en": "No notes or cards due on this day.",
     "ctx": "prop text: @315",
-    "vars": []
+    "vars": [],
+    "es": "No hay notas ni tarjetas pendientes este día."
   },
   "review-calendar-view_0020": {
     "en": "{what} · {when} · {load}",
@@ -107,7 +126,8 @@
   "review-calendar-view_0021": {
     "en": "Open",
     "ctx": "prop text: @330",
-    "vars": []
+    "vars": [],
+    "es": "Abrir"
   },
   "review-calendar-view_0020-note": {
     "en": "Note · {set}",
