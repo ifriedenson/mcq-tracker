@@ -2,2551 +2,3036 @@
   "cmd_open_practice_view": {
     "en": "Open practice view",
     "ctx": "command \"open-practice-view\"",
-    "vars": []
+    "vars": [],
+    "es": "Abrir la vista de práctica"
   },
   "cmd_open_welcome": {
     "en": "Open welcome guide",
     "ctx": "command \"open-welcome\"",
-    "vars": []
+    "vars": [],
+    "es": "Abrir la guía de bienvenida"
   },
   "cmd_open_welcome_note": {
     "en": "Open Start here note",
     "ctx": "command \"open-welcome-note\"",
-    "vars": []
+    "vars": [],
+    "es": "Abrir la nota «Empieza aquí»"
   },
   "cmd_open_whats_new": {
     "en": "Show what's new",
     "ctx": "command \"open-whats-new\"",
-    "vars": []
+    "vars": [],
+    "es": "Mostrar las novedades"
   },
   "cmd_hotkey_audit": {
     "en": "Hotkey audit: find conflicts with Obsidian shortcuts",
     "ctx": "command \"hotkey-audit\"",
-    "vars": []
+    "vars": [],
+    "es": "Auditoría de atajos: buscar conflictos con atajos de Obsidian"
   },
   "cmd_focus_start": {
     "en": "Focus: start a 25-minute session",
     "ctx": "command \"focus-start\"",
-    "vars": []
+    "vars": [],
+    "es": "Concentración: empezar una sesión de 25 minutos"
   },
   "cmd_tag_timer_stop_all": {
     "en": "Tag Timer: stop all running timers",
     "ctx": "command \"tag-timer-stop-all\"",
-    "vars": []
+    "vars": [],
+    "es": "Temporizador de etiquetas: detener todos los temporizadores en marcha"
   },
   "cmd_focus_log": {
     "en": "Focus: log study time",
     "ctx": "command \"focus-log\"",
-    "vars": []
+    "vars": [],
+    "es": "Concentración: registrar tiempo de estudio"
   },
   "cmd_study_plan": {
     "en": "Study plan: start for the next exam",
     "ctx": "command \"study-plan\"",
-    "vars": []
+    "vars": [],
+    "es": "Plan de estudio: empezar para el próximo examen"
   },
   "cmd_open_dashboard": {
     "en": "Open analytics dashboard",
     "ctx": "command \"open-dashboard\"",
-    "vars": []
+    "vars": [],
+    "es": "Abrir el panel de análisis"
   },
   "cmd_open_progress": {
     "en": "Open progress dashboard",
     "ctx": "command \"open-progress\"",
-    "vars": []
+    "vars": [],
+    "es": "Abrir el panel de progreso"
   },
   "cmd_export_results_csv": {
     "en": "Export practice results to CSV",
     "ctx": "command \"export-results-csv\"",
-    "vars": []
+    "vars": [],
+    "es": "Exportar los resultados de práctica a CSV"
   },
   "cmd_export_practice_sheet": {
     "en": "Export an answer-free practice sheet",
     "ctx": "command \"export-practice-sheet\"",
-    "vars": []
+    "vars": [],
+    "es": "Exportar una hoja de práctica sin respuestas"
   },
   "cmd_export_review_sheet": {
     "en": "Export an error-log review sheet",
     "ctx": "command \"export-review-sheet\"",
-    "vars": []
+    "vars": [],
+    "es": "Exportar una hoja de repaso del registro de errores"
   },
   "cmd_import_pdf": {
     "en": "Import questions from a file (PDF, PowerPoint, Word)",
     "ctx": "command \"import-pdf\"",
-    "vars": []
+    "vars": [],
+    "es": "Importar preguntas desde un archivo (PDF, PowerPoint, Word)"
   },
   "cmd_import_overnight": {
     "en": "Import files overnight…",
     "ctx": "command \"import-overnight\"",
-    "vars": []
+    "vars": [],
+    "es": "Importar archivos de noche…"
   },
   "cmd_stop_overnight_import": {
     "en": "Stop the overnight import",
     "ctx": "command \"stop-overnight-import\"",
-    "vars": []
+    "vars": [],
+    "es": "Detener la importación nocturna"
   },
   "cmd_resume_overnight_import": {
     "en": "Resume the overnight import",
     "ctx": "command \"resume-overnight-import\"",
-    "vars": []
+    "vars": [],
+    "es": "Reanudar la importación nocturna"
   },
   "cmd_undo_overnight_import": {
     "en": "Undo the last overnight import",
     "ctx": "command \"undo-overnight-import\"",
-    "vars": []
+    "vars": [],
+    "es": "Deshacer la última importación nocturna"
   },
   "cmd_cleanup_empty_import_folders": {
     "en": "Clean up empty import folders",
     "ctx": "command \"cleanup-empty-import-folders\"",
-    "vars": []
+    "vars": [],
+    "es": "Limpiar las carpetas de importación vacías"
   },
   "cmd_flagged_answers": {
     "en": "Show flagged answers",
     "ctx": "command \"flagged-answers\"",
-    "vars": []
+    "vars": [],
+    "es": "Mostrar respuestas marcadas"
   },
   "cmd_check_opencode": {
     "en": "Check that OpenCode is running",
     "ctx": "command \"check-opencode\"",
-    "vars": []
+    "vars": [],
+    "es": "Comprobar que OpenCode está en marcha"
   },
   "cmd_import_service_export": {
     "en": "Import notes from an export (Airtable, Notion, Evernote, Keep, Bear, Roam)",
     "ctx": "command \"import-service-export\"",
-    "vars": []
+    "vars": [],
+    "es": "Importar notas desde una exportación (Airtable, Notion, Evernote, Keep, Bear, Roam)"
   },
   "cmd_import_service_clipboard": {
     "en": "Import notes from a pasted export",
     "ctx": "command \"import-service-clipboard\"",
-    "vars": []
+    "vars": [],
+    "es": "Importar notas desde una exportación pegada"
   },
   "cmd_quick_add": {
     "en": "Quick add questions from pasted text",
     "ctx": "command \"quick-add\"",
-    "vars": []
+    "vars": [],
+    "es": "Añadido rápido de preguntas desde texto pegado"
   },
   "cmd_import_quiz_clipboard": {
     "en": "Import a generated quiz from the clipboard",
     "ctx": "command \"import-quiz-clipboard\"",
-    "vars": []
+    "vars": [],
+    "es": "Importar un cuestionario generado desde el portapapeles"
   },
   "cmd_export_study_bundle": {
     "en": "Export a study bundle (backup of questions and flashcards)",
     "ctx": "command \"export-study-bundle\"",
-    "vars": []
+    "vars": [],
+    "es": "Exportar un paquete de estudio (copia de preguntas y tarjetas)"
   },
   "cmd_export_question_folder_zip": {
     "en": "Export a question folder as a shareable ZIP",
     "ctx": "command \"export-question-folder-zip\"",
-    "vars": []
+    "vars": [],
+    "es": "Exportar una carpeta de preguntas como ZIP para compartir"
   },
   "cmd_ai_undo_last_write": {
     "en": "AI: undo the last generated notes",
     "ctx": "command \"ai-undo-last-write\"",
-    "vars": []
+    "vars": [],
+    "es": "IA: deshacer las últimas notas generadas"
   },
   "cmd_ai_undo_agent_edits": {
     "en": "AI: undo the last agent edits",
     "ctx": "command \"ai-undo-agent-edits\"",
-    "vars": []
+    "vars": [],
+    "es": "IA: deshacer las últimas ediciones del agente"
   },
   "cmd_ai_review_agent_edits": {
     "en": "AI: review and undo agent edits",
     "ctx": "command \"ai-review-agent-edits\"",
-    "vars": []
+    "vars": [],
+    "es": "IA: revisar y deshacer ediciones del agente"
   },
   "cmd_calendar_export_week": {
     "en": "Calendar: export the current week as a PNG image",
     "ctx": "command \"calendar-export-week\"",
-    "vars": []
+    "vars": [],
+    "es": "Calendario: exportar la semana actual como imagen PNG"
   },
   "cmd_agent_show_change": {
     "en": "Study agent: show the next proposed change in its note",
     "ctx": "command \"agent-show-change\"",
-    "vars": []
+    "vars": [],
+    "es": "Agente de estudio: mostrar el siguiente cambio propuesto en su nota"
   },
   "cmd_course_notes_import": {
     "en": "Import course notes from a lecture or chapter",
     "ctx": "command \"course-notes-import\"",
-    "vars": []
+    "vars": [],
+    "es": "Importar notas de asignatura desde una lección o un capítulo"
   },
   "cmd_paper_scanner": {
     "en": "Paper scanner: photos to PDF",
     "ctx": "command \"paper-scanner\"",
-    "vars": []
+    "vars": [],
+    "es": "Escáner de papel: fotos a PDF"
   },
   "cmd_document_review": {
     "en": "Review a document for import",
     "ctx": "command \"document-review\"",
-    "vars": []
+    "vars": [],
+    "es": "Revisar un documento para importar"
   },
   "cmd_ocr_pdf": {
     "en": "OCR a scanned PDF",
     "ctx": "command \"ocr-pdf\"",
-    "vars": []
+    "vars": [],
+    "es": "OCR a un PDF escaneado"
   },
   "cmd_pdf_annotate": {
     "en": "PDF: add an annotation",
     "ctx": "command \"pdf-annotate\"",
-    "vars": []
+    "vars": [],
+    "es": "PDF: añadir una anotación"
   },
   "cmd_pdf_draw": {
     "en": "PDF: draw with pen or highlighter",
     "ctx": "command \"pdf-draw\"",
-    "vars": []
+    "vars": [],
+    "es": "PDF: dibujar con lápiz o resaltador"
   },
   "cmd_pdf_latex": {
     "en": "PDF: convert pages to a LaTeX note",
     "ctx": "command \"pdf-latex\"",
-    "vars": []
+    "vars": [],
+    "es": "PDF: convertir páginas a una nota LaTeX"
   },
   "cmd_mindmap_add_child": {
     "en": "Mind map: add a child",
     "ctx": "command \"mindmap-add-child\"",
-    "vars": []
+    "vars": [],
+    "es": "Mapa mental: añadir un hijo"
   },
   "cmd_mindmap_rename": {
     "en": "Mind map: rename a node",
     "ctx": "command \"mindmap-rename\"",
-    "vars": []
+    "vars": [],
+    "es": "Mapa mental: cambiar el nombre de un nodo"
   },
   "cmd_mindmap_remove": {
     "en": "Mind map: remove a node",
     "ctx": "command \"mindmap-remove\"",
-    "vars": []
+    "vars": [],
+    "es": "Mapa mental: quitar un nodo"
   },
   "cmd_mindmap_move": {
     "en": "Mind map: move a node",
     "ctx": "command \"mindmap-move\"",
-    "vars": []
+    "vars": [],
+    "es": "Mapa mental: mover un nodo"
   },
   "cmd_mindmap_from_note": {
     "en": "Mind map: make a Markmind map from this note",
     "ctx": "command \"mindmap-from-note\"",
-    "vars": []
+    "vars": [],
+    "es": "Mapa mental: crear un mapa Markmind desde esta nota"
   },
   "cmd_epub_read": {
     "en": "EPUB: open the reader",
     "ctx": "command \"epub-read\"",
-    "vars": []
+    "vars": [],
+    "es": "EPUB: abrir el lector"
   },
   "cmd_epub_annotations": {
     "en": "EPUB: open this book's annotations",
     "ctx": "command \"epub-annotations\"",
-    "vars": []
+    "vars": [],
+    "es": "EPUB: abrir las anotaciones de este libro"
   },
   "cmd_pdf_edit": {
     "en": "PDF: open the editor (pages and forms)",
     "ctx": "command \"pdf-edit\"",
-    "vars": []
+    "vars": [],
+    "es": "PDF: abrir el editor (páginas y formularios)"
   },
   "cmd_pdf_export_notes": {
     "en": "PDF: export annotations to Markdown",
     "ctx": "command \"pdf-export-notes\"",
-    "vars": []
+    "vars": [],
+    "es": "PDF: exportar anotaciones a Markdown"
   },
   "cmd_pdf_open_annotations": {
     "en": "PDF: open annotations",
     "ctx": "command \"pdf-open-annotations\"",
-    "vars": []
+    "vars": [],
+    "es": "PDF: abrir anotaciones"
   },
   "cmd_timed_test": {
     "en": "Start a timed test",
     "ctx": "command \"timed-test\"",
-    "vars": []
+    "vars": [],
+    "es": "Empezar una prueba cronometrada"
   },
   "cmd_open_today": {
     "en": "Open Today",
     "ctx": "command \"open-today\"",
-    "vars": []
+    "vars": [],
+    "es": "Abrir Hoy"
   },
   "cmd_quick_practice": {
     "en": "Quick Practice",
     "ctx": "command \"quick-practice\"",
-    "vars": []
+    "vars": [],
+    "es": "Práctica rápida"
   },
   "cmd_daily_quiz": {
     "en": "Daily quiz",
     "ctx": "command \"daily-quiz\"",
-    "vars": []
+    "vars": [],
+    "es": "Cuestionario diario"
   },
   "cmd_dismiss_reminder": {
     "en": "Dismiss today's study reminder",
     "ctx": "command \"dismiss-reminder\"",
-    "vars": []
+    "vars": [],
+    "es": "Descartar el recordatorio de estudio de hoy"
   },
   "cmd_study_skin": {
     "en": "Open study flashcards",
     "ctx": "command \"study-skin\"",
-    "vars": []
+    "vars": [],
+    "es": "Abrir tarjetas de estudio"
   },
   "cmd_open_calendar": {
     "en": "Open calendar",
     "ctx": "command \"open-calendar\"",
-    "vars": []
+    "vars": [],
+    "es": "Abrir el calendario"
   },
   "cmd_open_calendar_week": {
     "en": "Calendar: open the week timetable",
     "ctx": "command \"open-calendar-week\"",
-    "vars": []
+    "vars": [],
+    "es": "Calendario: abrir el horario semanal"
   },
   "cmd_semester_rollover": {
     "en": "Courses: start the next semester",
     "ctx": "command \"semester-rollover\"",
-    "vars": []
+    "vars": [],
+    "es": "Asignaturas: empezar el próximo semestre"
   },
   "cmd_open_review_calendar": {
     "en": "Open review calendar",
     "ctx": "command \"open-review-calendar\"",
-    "vars": []
+    "vars": [],
+    "es": "Abrir el calendario de repaso"
   },
   "cmd_open_review_sidebar": {
     "en": "Open review sidebar",
     "ctx": "command \"open-review-sidebar\"",
-    "vars": []
+    "vars": [],
+    "es": "Abrir la barra lateral de repaso"
   },
   "cmd_review_next_note": {
     "en": "Next review note",
     "ctx": "command \"review-next-note\"",
-    "vars": []
+    "vars": [],
+    "es": "Siguiente nota de repaso"
   },
   "cmd_review_previous_note": {
     "en": "Previous review note",
     "ctx": "command \"review-previous-note\"",
-    "vars": []
+    "vars": [],
+    "es": "Nota de repaso anterior"
   },
   "cmd_review_current_note": {
     "en": "Review current note",
     "ctx": "command \"review-current-note\"",
-    "vars": []
+    "vars": [],
+    "es": "Repasar la nota actual"
   },
   "cmd_review_add_current_note": {
     "en": "Add current note to review schedule",
     "ctx": "command \"review-add-current-note\"",
-    "vars": []
+    "vars": [],
+    "es": "Añadir la nota actual al programa de repaso"
   },
   "cmd_review_add_current_folder": {
     "en": "Add current note's folder to review schedule",
     "ctx": "command \"review-add-current-folder\"",
-    "vars": []
+    "vars": [],
+    "es": "Añadir la carpeta de la nota actual al programa de repaso"
   },
   "cmd_review_calendar_add_note": {
     "en": "Review calendar: add this note to review",
     "ctx": "command \"review-calendar-add-note\"",
-    "vars": []
+    "vars": [],
+    "es": "Calendario de repaso: añadir esta nota al repaso"
   },
   "cmd_review_calendar_add_folder": {
     "en": "Review calendar: add this folder to review",
     "ctx": "command \"review-calendar-add-folder\"",
-    "vars": []
+    "vars": [],
+    "es": "Calendario de repaso: añadir esta carpeta al repaso"
   },
   "cmd_open_study_stats": {
     "en": "Open study statistics",
     "ctx": "command \"open-study-stats\"",
-    "vars": []
+    "vars": [],
+    "es": "Abrir estadísticas de estudio"
   },
   "cmd_open_local_events": {
     "en": "Open local events",
     "ctx": "command \"open-local-events\"",
-    "vars": []
+    "vars": [],
+    "es": "Abrir eventos locales"
   },
   "cmd_new_local_event": {
     "en": "Local events: create an event",
     "ctx": "command \"new-local-event\"",
-    "vars": []
+    "vars": [],
+    "es": "Eventos locales: crear un evento"
   },
   "cmd_open_next_due_note": {
     "en": "Note review: open the next due note",
     "ctx": "command \"open-next-due-note\"",
-    "vars": []
+    "vars": [],
+    "es": "Repaso de notas: abrir la siguiente nota pendiente"
   },
   "cmd_note_review_dock_toggle": {
     "en": "Note review: show or hide the review bar",
     "ctx": "command \"note-review-dock-toggle\"",
-    "vars": []
+    "vars": [],
+    "es": "Repaso de notas: mostrar u ocultar la barra de repaso"
   },
   "cmd_save_review_session_report": {
     "en": "Note review: save a session report",
     "ctx": "command \"save-review-session-report\"",
-    "vars": []
+    "vars": [],
+    "es": "Repaso de notas: guardar un informe de sesión"
   },
   "cmd_open_pomodoro": {
     "en": "Open Pomodoro timer",
     "ctx": "command \"open-pomodoro\"",
-    "vars": []
+    "vars": [],
+    "es": "Abrir el temporizador Pomodoro"
   },
   "cmd_pomodoro_start_pause": {
     "en": "Pomodoro: start or pause",
     "ctx": "command \"pomodoro-start-pause\"",
-    "vars": []
+    "vars": [],
+    "es": "Pomodoro: empezar o pausar"
   },
   "cmd_pomodoro_reset": {
     "en": "Pomodoro: reset the current cycle",
     "ctx": "command \"pomodoro-reset\"",
-    "vars": []
+    "vars": [],
+    "es": "Pomodoro: restablecer el ciclo actual"
   },
   "cmd_pomodoro_skip": {
     "en": "Pomodoro: skip the current phase",
     "ctx": "command \"pomodoro-skip\"",
-    "vars": []
+    "vars": [],
+    "es": "Pomodoro: omitir la fase actual"
   },
   "cmd_calendar_add_schedule": {
     "en": "Calendar: add an .ics schedule",
     "ctx": "command \"calendar-add-schedule\"",
-    "vars": []
+    "vars": [],
+    "es": "Calendario: añadir un horario .ics"
   },
   "cmd_calendar_export": {
     "en": "Calendar: export the visible schedule to .ics",
     "ctx": "command \"calendar-export\"",
-    "vars": []
+    "vars": [],
+    "es": "Calendario: exportar el horario visible a .ics"
   },
   "cmd_open_cards": {
     "en": "Open flashcards",
     "ctx": "command \"open-cards\"",
-    "vars": []
+    "vars": [],
+    "es": "Abrir tarjetas"
   },
   "cmd_check_import_health": {
     "en": "Check import folder health (missing source files)",
     "ctx": "command \"check-import-health\"",
-    "vars": []
+    "vars": [],
+    "es": "Comprobar la salud de la carpeta de importación (archivos fuente ausentes)"
   },
   "cmd_review_card_quality": {
     "en": "Review flashcard quality",
     "ctx": "command \"review-card-quality\"",
-    "vars": []
+    "vars": [],
+    "es": "Revisar la calidad de las tarjetas"
   },
   "cmd_ankiweb_find_deck": {
     "en": "Flashcards: find a deck on AnkiWeb",
     "ctx": "command \"ankiweb-find-deck\"",
-    "vars": []
+    "vars": [],
+    "es": "Tarjetas: buscar un mazo en AnkiWeb"
   },
   "cmd_open_assignments": {
     "en": "Open assignments and grades",
     "ctx": "command \"open-assignments\"",
-    "vars": []
+    "vars": [],
+    "es": "Abrir tareas y notas"
   },
   "cmd_open_study_tools": {
     "en": "Open Study Tools",
     "ctx": "command \"open-study-tools\"",
-    "vars": []
+    "vars": [],
+    "es": "Abrir herramientas de estudio"
   },
   "cmd_new_cornell_note": {
     "en": "Cornell notes: create a note",
     "ctx": "command \"new-cornell-note\"",
-    "vars": []
+    "vars": [],
+    "es": "Notas Cornell: crear una nota"
   },
   "cmd_open_study_workspace": {
     "en": "Open Study Workspace",
     "ctx": "command \"open-study-workspace\"",
-    "vars": []
+    "vars": [],
+    "es": "Abrir el espacio de estudio"
   },
   "cmd_open_time_blocks": {
     "en": "Time blocks: open the planner",
     "ctx": "command \"open-time-blocks\"",
-    "vars": []
+    "vars": [],
+    "es": "Bloques de tiempo: abrir el planificador"
   },
   "cmd_open_time_blocks_day": {
     "en": "Time blocks: open the day view",
     "ctx": "command \"open-time-blocks-day\"",
-    "vars": []
+    "vars": [],
+    "es": "Bloques de tiempo: abrir la vista de día"
   },
   "cmd_open_time_blocks_week": {
     "en": "Time blocks: open the week view",
     "ctx": "command \"open-time-blocks-week\"",
-    "vars": []
+    "vars": [],
+    "es": "Bloques de tiempo: abrir la vista de semana"
   },
   "cmd_open_time_blocks_grid": {
     "en": "Time blocks: open the grid view",
     "ctx": "command \"open-time-blocks-grid\"",
-    "vars": []
+    "vars": [],
+    "es": "Bloques de tiempo: abrir la vista de cuadrícula"
   },
   "cmd_open_time_blocks_backlog": {
     "en": "Time blocks: open the backlog view",
     "ctx": "command \"open-time-blocks-backlog\"",
-    "vars": []
+    "vars": [],
+    "es": "Bloques de tiempo: abrir la vista de pendientes"
   },
   "cmd_open_time_blocks_routines": {
     "en": "Time blocks: open the routines view",
     "ctx": "command \"open-time-blocks-routines\"",
-    "vars": []
+    "vars": [],
+    "es": "Bloques de tiempo: abrir la vista de rutinas"
   },
   "cmd_open_time_blocks_projects": {
     "en": "Time blocks: open the projects and domains view",
     "ctx": "command \"open-time-blocks-projects\"",
-    "vars": []
+    "vars": [],
+    "es": "Bloques de tiempo: abrir la vista de proyectos y ámbitos"
   },
   "cmd_open_time_blocks_timeline": {
     "en": "Time blocks: open the timeline view",
     "ctx": "command \"open-time-blocks-timeline\"",
-    "vars": []
+    "vars": [],
+    "es": "Bloques de tiempo: abrir la vista de cronología"
   },
   "cmd_time_blocks_carry_leftovers": {
     "en": "Time blocks: carry unfinished tasks to today",
     "ctx": "command \"time-blocks-carry-leftovers\"",
-    "vars": []
+    "vars": [],
+    "es": "Bloques de tiempo: pasar las tareas sin terminar a hoy"
   },
   "cmd_time_blocks_regenerate_routines": {
     "en": "Time blocks: regenerate today's routines",
     "ctx": "command \"time-blocks-regenerate-routines\"",
-    "vars": []
+    "vars": [],
+    "es": "Bloques de tiempo: regenerar las rutinas de hoy"
   },
   "cmd_time_blocks_sync_daily_note": {
     "en": "Time blocks: sync today's Schedule section with the daily note",
     "ctx": "command \"time-blocks-sync-daily-note\"",
-    "vars": []
+    "vars": [],
+    "es": "Bloques de tiempo: sincronizar la sección Horario de hoy con la nota diaria"
   },
   "cmd_time_blocks_import_routines": {
     "en": "Time blocks: import routines from Routines.md",
     "ctx": "command \"time-blocks-import-routines\"",
-    "vars": []
+    "vars": [],
+    "es": "Bloques de tiempo: importar rutinas desde Routines.md"
   },
   "cmd_time_blocks_import_backlog": {
     "en": "Time blocks: import Backlog.md",
     "ctx": "command \"time-blocks-import-backlog\"",
-    "vars": []
+    "vars": [],
+    "es": "Bloques de tiempo: importar Backlog.md"
   },
   "cmd_time_blocks_tour": {
     "en": "Time blocks: open the guided tour",
     "ctx": "command \"time-blocks-tour\"",
-    "vars": []
+    "vars": [],
+    "es": "Bloques de tiempo: abrir la visita guiada"
   },
   "cmd_time_blocks_write_routines": {
     "en": "Time blocks: write routines to Routines.md",
     "ctx": "command \"time-blocks-write-routines\"",
-    "vars": []
+    "vars": [],
+    "es": "Bloques de tiempo: escribir las rutinas en Routines.md"
   },
   "cmd_time_blocks_write_backlog": {
     "en": "Time blocks: write the backlog to Backlog.md",
     "ctx": "command \"time-blocks-write-backlog\"",
-    "vars": []
+    "vars": [],
+    "es": "Bloques de tiempo: escribir los pendientes en Backlog.md"
   },
   "cmd_time_blocks_write_projects": {
     "en": "Time blocks: write project and domain files",
     "ctx": "command \"time-blocks-write-projects\"",
-    "vars": []
+    "vars": [],
+    "es": "Bloques de tiempo: escribir los archivos de proyectos y ámbitos"
   },
   "cmd_time_blocks_import_projects": {
     "en": "Time blocks: import project and domain files",
     "ctx": "command \"time-blocks-import-projects\"",
-    "vars": []
+    "vars": [],
+    "es": "Bloques de tiempo: importar archivos de proyectos y ámbitos"
   },
   "cmd_time_blocks_import_kairos": {
     "en": "Time blocks: import Kairos settings",
     "ctx": "command \"time-blocks-import-kairos\"",
-    "vars": []
+    "vars": [],
+    "es": "Bloques de tiempo: importar ajustes de Kairos"
   },
   "cmd_open_recent_files": {
     "en": "Recent files: open",
     "ctx": "command \"open-recent-files\"",
-    "vars": []
+    "vars": [],
+    "es": "Archivos recientes: abrir"
   },
   "cmd_open_capability_map": {
     "en": "Show what this plugin can do",
     "ctx": "command \"open-capability-map\"",
-    "vars": []
+    "vars": [],
+    "es": "Mostrar lo que puede hacer este plugin"
   },
   "cmd_canvas_to_outline": {
     "en": "Canvas: export the active canvas to a Markdown outline",
     "ctx": "command \"canvas-to-outline\"",
-    "vars": []
+    "vars": [],
+    "es": "Lienzo: exportar el lienzo activo a un esquema Markdown"
   },
   "cmd_canvas_from_outline": {
     "en": "Canvas: build a board from the active note outline",
     "ctx": "command \"canvas-from-outline\"",
-    "vars": []
+    "vars": [],
+    "es": "Lienzo: crear un tablero desde el esquema de la nota activa"
   },
   "cmd_canvas_walk_parent": {
     "en": "Canvas: mind map, go to the parent card",
     "ctx": "command \"canvas-walk-parent\"",
-    "vars": []
+    "vars": [],
+    "es": "Lienzo: mapa mental, ir a la tarjeta madre"
   },
   "cmd_canvas_walk_child": {
     "en": "Canvas: mind map, go to the first child card",
     "ctx": "command \"canvas-walk-child\"",
-    "vars": []
+    "vars": [],
+    "es": "Lienzo: mapa mental, ir a la primera tarjeta hija"
   },
   "cmd_canvas_walk_next_sibling": {
     "en": "Canvas: mind map, go to the next sibling card",
     "ctx": "command \"canvas-walk-next-sibling\"",
-    "vars": []
+    "vars": [],
+    "es": "Lienzo: mapa mental, ir a la siguiente tarjeta hermana"
   },
   "cmd_canvas_walk_prev_sibling": {
     "en": "Canvas: mind map, go to the previous sibling card",
     "ctx": "command \"canvas-walk-prev-sibling\"",
-    "vars": []
+    "vars": [],
+    "es": "Lienzo: mapa mental, ir a la tarjeta hermana anterior"
   },
   "cmd_canvas_layout": {
     "en": "Canvas: arrange the active board as a mind map",
     "ctx": "command \"canvas-layout\"",
-    "vars": []
+    "vars": [],
+    "es": "Lienzo: organizar el tablero activo como mapa mental"
   },
   "cmd_canvas_kanban_report": {
     "en": "Canvas: report the active board's kanban columns",
     "ctx": "command \"canvas-kanban-report\"",
-    "vars": []
+    "vars": [],
+    "es": "Lienzo: informar las columnas kanban del tablero activo"
   },
   "cmd_canvas_kanban_restack": {
     "en": "Canvas: re-stack the active board's kanban columns",
     "ctx": "command \"canvas-kanban-restack\"",
-    "vars": []
+    "vars": [],
+    "es": "Lienzo: reagrupar las columnas kanban del tablero activo"
   },
   "cmd_canvas_auto_link_report": {
     "en": "Canvas: report the active board's proposed links",
     "ctx": "command \"canvas-auto-link-report\"",
-    "vars": []
+    "vars": [],
+    "es": "Lienzo: informar los enlaces propuestos del tablero activo"
   },
   "cmd_canvas_auto_link_apply": {
     "en": "Canvas: link the active board's matching cards",
     "ctx": "command \"canvas-auto-link-apply\"",
-    "vars": []
+    "vars": [],
+    "es": "Lienzo: enlazar las tarjetas coincidentes del tablero activo"
   },
   "cmd_canvas_present_report": {
     "en": "Canvas: report the active board's presentation plan",
     "ctx": "command \"canvas-present-report\"",
-    "vars": []
+    "vars": [],
+    "es": "Lienzo: informar el plan de presentación del tablero activo"
   },
   "cmd_canvas_present": {
     "en": "Canvas: present the active board",
     "ctx": "command \"canvas-present\"",
-    "vars": []
+    "vars": [],
+    "es": "Lienzo: presentar el tablero activo"
   },
   "cmd_canvas_query_report": {
     "en": "Canvas: report the active board's query groups",
     "ctx": "command \"canvas-query-report\"",
-    "vars": []
+    "vars": [],
+    "es": "Lienzo: informar los grupos de consulta del tablero activo"
   },
   "cmd_canvas_query_apply": {
     "en": "Canvas: fit the active board's query groups around their matches",
     "ctx": "command \"canvas-query-apply\"",
-    "vars": []
+    "vars": [],
+    "es": "Lienzo: ajustar los grupos de consulta del tablero activo a sus coincidencias"
   },
   "cmd_open_task_list": {
     "en": "Open the task list",
     "ctx": "command \"open-task-list\"",
-    "vars": []
+    "vars": [],
+    "es": "Abrir la lista de tareas"
   },
   "cmd_mirror_study_tasks": {
     "en": "Tasks: mirror study tasks to a note",
     "ctx": "command \"mirror-study-tasks\"",
-    "vars": []
+    "vars": [],
+    "es": "Tareas: duplicar las tareas de estudio en una nota"
   },
   "cmd_apply_mirror_edits": {
     "en": "Tasks: apply the mirror note's reschedules and cancellations",
     "ctx": "command \"apply-mirror-edits\"",
-    "vars": []
+    "vars": [],
+    "es": "Tareas: aplicar las reprogramaciones y cancelaciones de la nota espejo"
   },
   "cmd_open_focus_day": {
     "en": "Open Focus day",
     "ctx": "command \"open-focus-day\"",
-    "vars": []
+    "vars": [],
+    "es": "Abrir el día de concentración"
   },
   "cmd_open_plan_hub": {
     "en": "Open Plan calendar",
     "ctx": "command \"open-plan-hub\"",
-    "vars": []
+    "vars": [],
+    "es": "Abrir el calendario del plan"
   },
   "cmd_open_reading_library": {
     "en": "Reading library: open the bookshelf",
     "ctx": "command \"open-reading-library\"",
-    "vars": []
+    "vars": [],
+    "es": "Biblioteca de lectura: abrir el estante"
   },
   "cmd_new_feynman_cycle": {
     "en": "Feynman Learning: start a cycle",
     "ctx": "command \"new-feynman-cycle\"",
-    "vars": []
+    "vars": [],
+    "es": "Aprendizaje Feynman: empezar un ciclo"
   },
   "cmd_build_recall_queue": {
     "en": "Recall Scheduler: build a queue",
     "ctx": "command \"build-recall-queue\"",
-    "vars": []
+    "vars": [],
+    "es": "Programador de recuerdo: crear una cola"
   },
   "cmd_new_topic_plan": {
     "en": "Topic planner: create an exam plan",
     "ctx": "command \"new-topic-plan\"",
-    "vars": []
+    "vars": [],
+    "es": "Planificador de temas: crear un plan de examen"
   },
   "cmd_study_flow_capture": {
     "en": "Study Flow: capture a source excerpt",
     "ctx": "command \"study-flow-capture\"",
-    "vars": []
+    "vars": [],
+    "es": "Flujo de estudio: capturar un fragmento fuente"
   },
   "cmd_subject_manager": {
     "en": "Subject Manager: open subjects",
     "ctx": "command \"subject-manager\"",
-    "vars": []
+    "vars": [],
+    "es": "Gestor de asignaturas: abrir asignaturas"
   },
   "cmd_open_quiz_index": {
     "en": "Quiz index: scan quizzes and results",
     "ctx": "command \"open-quiz-index\"",
-    "vars": []
+    "vars": [],
+    "es": "Índice de cuestionarios: analizar cuestionarios y resultados"
   },
   "cmd_read_aloud": {
     "en": "Read aloud: speak the active note",
     "ctx": "command \"read-aloud\"",
-    "vars": []
+    "vars": [],
+    "es": "Leer en voz alta: leer la nota activa"
   },
   "cmd_compile_lecture_notes": {
     "en": "Lecture notes: compile the log into one note",
     "ctx": "command \"compile-lecture-notes\"",
-    "vars": []
+    "vars": [],
+    "es": "Notas de clase: compilar el registro en una nota"
   },
   "cmd_course_health": {
     "en": "Course health: check the course list",
     "ctx": "command \"course-health\"",
-    "vars": []
+    "vars": [],
+    "es": "Salud de asignaturas: comprobar la lista de asignaturas"
   },
   "cmd_audio_bookmarks": {
     "en": "Audio bookmarks: timestamp an attachment",
     "ctx": "command \"audio-bookmarks\"",
-    "vars": []
+    "vars": [],
+    "es": "Marcadores de audio: marcar un adjunto con hora"
   },
   "cmd_audio_setup_transcription": {
     "en": "Audio: set up local transcription…",
     "ctx": "command \"audio-setup-transcription\"",
-    "vars": []
+    "vars": [],
+    "es": "Audio: configurar la transcripción local…"
   },
   "cmd_audio_transcribe_recording": {
     "en": "Audio: transcribe a recording…",
     "ctx": "command \"audio-transcribe-recording\"",
-    "vars": []
+    "vars": [],
+    "es": "Audio: transcribir una grabación…"
   },
   "cmd_audio_remove_transcription": {
     "en": "Audio: remove local transcription files",
     "ctx": "command \"audio-remove-transcription\"",
-    "vars": []
+    "vars": [],
+    "es": "Audio: eliminar archivos locales de transcripción"
   },
   "cmd_feynman_ai_feedback": {
     "en": "Feynman: get AI feedback on an explanation",
     "ctx": "command \"feynman-ai-feedback\"",
-    "vars": []
+    "vars": [],
+    "es": "Feynman: pedir opinión de la IA sobre una explicación"
   },
   "cmd_pdf_annotation_index": {
     "en": "PDF annotations: index the vault sidecars",
     "ctx": "command \"pdf-annotation-index\"",
-    "vars": []
+    "vars": [],
+    "es": "Anotaciones PDF: indexar los sidecars del vault"
   },
   "cmd_new_assignment": {
     "en": "Assignments: add an assignment",
     "ctx": "command \"new-assignment\"",
-    "vars": []
+    "vars": [],
+    "es": "Tareas: añadir una tarea"
   },
   "cmd_new_exam": {
     "en": "Exams: add an exam",
     "ctx": "command \"new-exam\"",
-    "vars": []
+    "vars": [],
+    "es": "Exámenes: añadir un examen"
   },
   "cmd_calendar_class_attended": {
     "en": "Calendar: mark this class note attended",
     "ctx": "command \"calendar-class-attended\"",
-    "vars": []
+    "vars": [],
+    "es": "Calendario: marcar esta nota de clase como asistida"
   },
   "cmd_calendar_class_absent": {
     "en": "Calendar: mark this class note absent",
     "ctx": "command \"calendar-class-absent\"",
-    "vars": []
+    "vars": [],
+    "es": "Calendario: marcar esta nota de clase como ausente"
   },
   "cmd_course_overview": {
     "en": "Courses: open the course overview",
     "ctx": "command \"course-overview\"",
-    "vars": []
+    "vars": [],
+    "es": "Asignaturas: abrir el resumen de la asignatura"
   },
   "cmd_open_reference": {
     "en": "Open Reference",
     "ctx": "command \"open-reference\"",
-    "vars": []
+    "vars": [],
+    "es": "Abrir Referencia"
   },
   "cmd_open_ap_score": {
     "en": "Open AP score calculator",
     "ctx": "command \"open-ap-score\"",
-    "vars": []
+    "vars": [],
+    "es": "Abrir la calculadora de nota AP"
   },
   "cmd_open_ap_resources": {
     "en": "Open AP resources",
     "ctx": "command \"open-ap-resources\"",
-    "vars": []
+    "vars": [],
+    "es": "Abrir recursos AP"
   },
   "cmd_open_frq_grader": {
     "en": "AP: open free-response practice and grader",
     "ctx": "command \"open-frq-grader\"",
-    "vars": []
+    "vars": [],
+    "es": "AP: abrir práctica de respuesta libre y calificador"
   },
   "cmd_new_frq_note": {
     "en": "AP: create a free-response note",
     "ctx": "command \"new-frq-note\"",
-    "vars": []
+    "vars": [],
+    "es": "AP: crear una nota de respuesta libre"
   },
   "cmd_import_frq_pdf": {
     "en": "AP: import free-response questions from a PDF",
     "ctx": "command \"import-frq-pdf\"",
-    "vars": []
+    "vars": [],
+    "es": "AP: importar preguntas de respuesta libre desde un PDF"
   },
   "cmd_new_card": {
     "en": "Create a flashcard or vocabulary card",
     "ctx": "command \"new-card\"",
-    "vars": []
+    "vars": [],
+    "es": "Crear una tarjeta de memoria o de vocabulario"
   },
   "cmd_source_recall": {
     "en": "Create a source-anchored recall from selection",
     "ctx": "command \"source-recall\"",
-    "vars": []
+    "vars": [],
+    "es": "Crear un recuerdo anclado a la fuente desde la selección"
   },
   "cmd_generate_cards": {
     "en": "Generate flashcards from this note or selection",
     "ctx": "command \"generate-cards\"",
-    "vars": []
+    "vars": [],
+    "es": "Generar tarjetas desde esta nota o selección"
   },
   "cmd_text2anki_send": {
     "en": "Text2Anki: send the selection to Anki",
     "ctx": "command \"text2anki-send\"",
-    "vars": []
+    "vars": [],
+    "es": "Text2Anki: enviar la selección a Anki"
   },
   "cmd_new_image_occlusion": {
     "en": "Flashcards: create image occlusion flashcards",
     "ctx": "command \"new-image-occlusion\"",
-    "vars": []
+    "vars": [],
+    "es": "Tarjetas: crear tarjetas de oclusión de imagen"
   },
   "cmd_weak_spot_generate": {
     "en": "AI: generate practice from a weak spot",
     "ctx": "command \"weak-spot-generate\"",
-    "vars": []
+    "vars": [],
+    "es": "IA: generar práctica desde un punto débil"
   },
   "cmd_tag_card_courses": {
     "en": "Flashcards: tag flashcards with their folder's course",
     "ctx": "command \"tag-card-courses\"",
-    "vars": []
+    "vars": [],
+    "es": "Tarjetas: etiquetar tarjetas con la asignatura de su carpeta"
   },
   "cmd_import_cards": {
     "en": "Flashcards: import existing decks",
     "ctx": "command \"import-cards\"",
-    "vars": []
+    "vars": [],
+    "es": "Tarjetas: importar mazos existentes"
   },
   "cmd_cards_import_document": {
     "en": "Flashcards: extract flashcards from a PDF or Markdown file",
     "ctx": "command \"cards-import-document\"",
-    "vars": []
+    "vars": [],
+    "es": "Tarjetas: extraer tarjetas desde un PDF o archivo Markdown"
   },
   "cmd_open_study_agent": {
     "en": "Study agent: open the sidebar",
     "ctx": "command \"open-study-agent\"",
-    "vars": []
+    "vars": [],
+    "es": "Agente de estudio: abrir la barra lateral"
   },
   "cmd_ai_quick_ask": {
     "en": "AI: Quick Ask about the selection or note",
     "ctx": "command \"ai-quick-ask\"",
-    "vars": []
+    "vars": [],
+    "es": "IA: pregunta rápida sobre la selección o la nota"
   },
   "cmd_study_agent_quick_chat": {
     "en": "Study agent: Quick Chat",
     "ctx": "command \"study-agent-quick-chat\"",
-    "vars": []
+    "vars": [],
+    "es": "Agente de estudio: chat rápido"
   },
   "cmd_export_cards": {
     "en": "Flashcards: export to Quizlet, Anki package, Anki text, Mochi, LearnKit, Kahoot, Blooket or Gimkit",
     "ctx": "command \"export-cards\"",
-    "vars": []
+    "vars": [],
+    "es": "Tarjetas: exportar a Quizlet, paquete Anki, texto Anki, Mochi, LearnKit, Kahoot, Blooket o Gimkit"
   },
   "cmd_push_cards_anki": {
     "en": "Flashcards: push to Anki (AnkiConnect)",
     "ctx": "command \"push-cards-anki\"",
-    "vars": []
+    "vars": [],
+    "es": "Tarjetas: enviar a Anki (AnkiConnect)"
   },
   "cmd_push_vault_anki": {
     "en": "Flashcards: push the whole vault to Anki (AnkiConnect)",
     "ctx": "command \"push-vault-anki\"",
-    "vars": []
+    "vars": [],
+    "es": "Tarjetas: enviar todo el vault a Anki (AnkiConnect)"
   },
   "cmd_sync_cards_anki": {
     "en": "Flashcards: sync with Anki (AnkiConnect)",
     "ctx": "command \"sync-cards-anki\"",
-    "vars": []
+    "vars": [],
+    "es": "Tarjetas: sincronizar con Anki (AnkiConnect)"
   },
   "cmd_test_couchdb": {
     "en": "Flashcards: test CouchDB connection",
     "ctx": "command \"test-couchdb\"",
-    "vars": []
+    "vars": [],
+    "es": "Tarjetas: probar la conexión CouchDB"
   },
   "cmd_sync_cards_couchdb": {
     "en": "Flashcards: sync review state with CouchDB",
     "ctx": "command \"sync-cards-couchdb\"",
-    "vars": []
+    "vars": [],
+    "es": "Tarjetas: sincronizar el estado de repaso con CouchDB"
   },
   "cmd_open_due_queue": {
     "en": "Open today's due queue",
     "ctx": "command \"open-due-queue\"",
-    "vars": []
+    "vars": [],
+    "es": "Abrir la cola de pendientes de hoy"
   },
   "cmd_review_notes": {
     "en": "Review notes (whole-note queue)",
     "ctx": "command \"review-notes\"",
-    "vars": []
+    "vars": [],
+    "es": "Repasar notas (cola de notas completas)"
   },
   "cmd_spaced_everything_capture": {
     "en": "Spaced Everything: capture thought",
     "ctx": "command \"spaced-everything-capture\"",
-    "vars": []
+    "vars": [],
+    "es": "Spaced Everything: capturar un pensamiento"
   },
   "cmd_generate_quiz": {
     "en": "Find or generate quiz questions",
     "ctx": "command \"generate-quiz\"",
-    "vars": []
+    "vars": [],
+    "es": "Buscar o generar preguntas de cuestionario"
   },
   "cmd_cards_export_archive": {
     "en": "Flashcards: export a portable archive",
     "ctx": "command \"cards-export-archive\"",
-    "vars": []
+    "vars": [],
+    "es": "Tarjetas: exportar un archivo portable"
   },
   "cmd_cards_import_archive": {
     "en": "Flashcards: import a portable archive",
     "ctx": "command \"cards-import-archive\"",
-    "vars": []
+    "vars": [],
+    "es": "Tarjetas: importar un archivo portable"
   },
   "cmd_study_nudge_show": {
     "en": "Show today's study nudge",
     "ctx": "command \"study-nudge-show\"",
-    "vars": []
+    "vars": [],
+    "es": "Mostrar el aviso de estudio de hoy"
   },
   "cmd_course_note_from_template": {
     "en": "Course notes: create a note from a template",
     "ctx": "command \"course-note-from-template\"",
-    "vars": []
+    "vars": [],
+    "es": "Notas de asignatura: crear una nota desde una plantilla"
   },
   "cmd_mixed_review": {
     "en": "Start mixed review",
     "ctx": "command \"mixed-review\"",
-    "vars": []
+    "vars": [],
+    "es": "Empezar repaso mixto"
   },
   "cmd_manage_study_status": {
     "en": "Manage hidden study items",
     "ctx": "command \"manage-study-status\"",
-    "vars": []
+    "vars": [],
+    "es": "Gestionar elementos de estudio ocultos"
   },
   "cmd_weak_spots": {
     "en": "Show weak spots",
     "ctx": "command \"weak-spots\"",
-    "vars": []
+    "vars": [],
+    "es": "Mostrar puntos débiles"
   },
   "cmd_error_log": {
     "en": "Show error log",
     "ctx": "command \"error-log\"",
-    "vars": []
+    "vars": [],
+    "es": "Mostrar el registro de errores"
   },
   "cmd_knowledge_record": {
     "en": "Open the knowledge record",
     "ctx": "command \"knowledge-record\"",
-    "vars": []
+    "vars": [],
+    "es": "Abrir el registro de conocimiento"
   },
   "cmd_rebuild_knowledge_record": {
     "en": "Knowledge record: rebuild from notes",
     "ctx": "command \"rebuild-knowledge-record\"",
-    "vars": []
+    "vars": [],
+    "es": "Registro de conocimiento: reconstruir desde las notas"
   },
   "cmd_copy_learner_digest": {
     "en": "Knowledge record: copy learner digest",
     "ctx": "command \"copy-learner-digest\"",
-    "vars": []
+    "vars": [],
+    "es": "Registro de conocimiento: copiar el resumen del estudiante"
   },
   "plugin_0001": {
     "en": "Could not read a link from the clipboard. Copy a PDF deep link first.",
     "ctx": "new Notice @690",
-    "vars": []
+    "vars": [],
+    "es": "No se pudo leer un enlace del portapapeles. Copia primero un enlace profundo de PDF."
   },
   "plugin_0002": {
     "en": "There are no question notes yet. Import questions from a file, or paste some with Quick add questions.",
     "ctx": "new Notice @709",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay notas de preguntas. Importa preguntas desde un archivo o pégalas con Añadido rápido."
   },
   "plugin_0003": {
     "en": "No offline practice results are waiting.",
     "ctx": "new Notice @730",
-    "vars": []
+    "vars": [],
+    "es": "No hay resultados de práctica sin conexión en espera."
   },
   "plugin_0004": {
     "en": "Ctrl/Cmd+P now opens only Obsidian's command palette. Open flashcards is still in the palette.",
     "ctx": "new Notice @779",
-    "vars": []
+    "vars": [],
+    "es": "Ctrl/Cmd+P ahora solo abre la paleta de comandos de Obsidian. Abrir tarjetas sigue en la paleta."
   },
   "plugin_0005": {
     "en": "Turn on AI features and the Cards AI fallback first.",
     "ctx": "new Notice @1070",
-    "vars": []
+    "vars": [],
+    "es": "Activa primero las funciones de IA y el repuesto de IA de tarjetas."
   },
   "plugin_0006": {
     "en": "No typed answers are waiting for an AI grade.",
     "ctx": "new Notice @1074",
-    "vars": []
+    "vars": [],
+    "es": "No hay respuestas escritas esperando calificación de la IA."
   },
   "plugin_0007": {
     "en": "There are no question notes to find yet. Import questions from a file, or paste some with Quick add questions.",
     "ctx": "new Notice @1341",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay notas de preguntas que buscar. Importa preguntas desde un archivo o pégalas con Añadido rápido."
   },
   "plugin_0008": {
     "en": "Setting up OpenCode...",
     "ctx": "new Notice @1876",
-    "vars": []
+    "vars": [],
+    "es": "Configurando OpenCode…"
   },
   "plugin_0009": {
     "en": "Could not open the Practice view. Check that MCQ Tracker is turned on under Settings, Global, Modules, then try again.",
     "ctx": "new Notice @1897",
-    "vars": []
+    "vars": [],
+    "es": "No se pudo abrir la vista de práctica. Comprueba que MCQ Tracker está activado en Ajustes, Global, Módulos e inténtalo de nuevo."
   },
   "plugin_0010": {
     "en": "No question notes in that folder yet.",
     "ctx": "new Notice @1908",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay notas de preguntas en esa carpeta."
   },
   "plugin_0011": {
     "en": "That note is not a practice question.",
     "ctx": "new Notice @1919",
-    "vars": []
+    "vars": [],
+    "es": "Esa nota no es una pregunta de práctica."
   },
   "plugin_0012": {
     "en": "No questions are in that group right now.",
     "ctx": "new Notice @1928",
-    "vars": []
+    "vars": [],
+    "es": "Ahora mismo no hay preguntas en ese grupo."
   },
   "plugin_0013": {
     "en": "Could not open the practice view.",
     "ctx": "new Notice @1933",
-    "vars": []
+    "vars": [],
+    "es": "No se pudo abrir la vista de práctica."
   },
   "plugin_0014": {
     "en": "Turn on the knowledge record in Settings, AI, Knowledge record first.",
     "ctx": "new Notice @1959",
-    "vars": []
+    "vars": [],
+    "es": "Activa primero el registro de conocimiento en Ajustes, IA, Registro de conocimiento."
   },
   "plugin_0015": {
     "en": "Build the knowledge record first, then copy its digest.",
     "ctx": "new Notice @2407",
-    "vars": []
+    "vars": [],
+    "es": "Genera primero el registro de conocimiento y luego copia su resumen."
   },
   "plugin_0016": {
     "en": "Learner digest copied.",
     "ctx": "new Notice @2412",
-    "vars": []
+    "vars": [],
+    "es": "Resumen del estudiante copiado."
   },
   "plugin_0017": {
     "en": "Could not reach the clipboard. The digest is in Insights, Concepts.",
     "ctx": "new Notice @2413",
-    "vars": []
+    "vars": [],
+    "es": "No se pudo acceder al portapapeles. El resumen está en Análisis, Conceptos."
   },
   "plugin_0018": {
     "en": "Study cards are off. Turn them on under Settings, MCQ Tracker, Practice.",
     "ctx": "new Notice @2443",
-    "vars": []
+    "vars": [],
+    "es": "Las tarjetas de estudio están desactivadas. Actívalas en Ajustes, MCQ Tracker, Práctica."
   },
   "plugin_0019": {
     "en": "Open Settings, then MCQ Tracker, to continue.",
     "ctx": "new Notice @2484",
-    "vars": []
+    "vars": [],
+    "es": "Abre Ajustes y luego MCQ Tracker para continuar."
   },
   "plugin_0020": {
     "en": "No what's new notes are bundled for this version.",
     "ctx": "new Notice @2526",
-    "vars": []
+    "vars": [],
+    "es": "No hay notas de novedades incluidas en esta versión."
   },
   "plugin_0021": {
     "en": "Overnight import: every file in this queue is already imported.",
     "ctx": "new Notice @2744",
-    "vars": []
+    "vars": [],
+    "es": "Importación nocturna: cada archivo de esta cola ya está importado."
   },
   "plugin_0022": {
     "en": "No overnight import is running.",
     "ctx": "new Notice @2768",
-    "vars": []
+    "vars": [],
+    "es": "No hay ninguna importación nocturna en marcha."
   },
   "plugin_0023": {
     "en": "No paused overnight import to resume.",
     "ctx": "new Notice @2773",
-    "vars": []
+    "vars": [],
+    "es": "No hay ninguna importación nocturna pausada que reanudar."
   },
   "plugin_0024": {
     "en": "The paused run's files can't be re-read after a reload. Import them again by hand.",
     "ctx": "new Notice @2786",
-    "vars": []
+    "vars": [],
+    "es": "Los archivos de la tanda pausada no se pueden releer tras recargar. Impórtalos de nuevo a mano."
   },
   "plugin_0025": {
     "en": "Couldn't resume the overnight import. Use “Resume the overnight import” when ready.",
     "ctx": "new Notice @2829",
-    "vars": []
+    "vars": [],
+    "es": "No se pudo reanudar la importación nocturna. Usa «Reanudar la importación nocturna» cuando quieras."
   },
   "plugin_0026": {
     "en": "Overnight import: the log note couldn't be saved.",
     "ctx": "new Notice @3008",
-    "vars": []
+    "vars": [],
+    "es": "Importación nocturna: no se pudo guardar la nota de registro."
   },
   "plugin_0027": {
     "en": "No finished overnight import to undo.",
     "ctx": "new Notice @3024",
-    "vars": []
+    "vars": [],
+    "es": "No hay ninguna importación nocturna terminada que deshacer."
   },
   "plugin_0028": {
     "en": "An import is running. Clean up its empty folders after it finishes.",
     "ctx": "new Notice @3073",
-    "vars": []
+    "vars": [],
+    "es": "Hay una importación en marcha. Limpia sus carpetas vacías cuando termine."
   },
   "plugin_0029": {
     "en": "An import is running. Clean up its empty folders after it finishes.",
     "ctx": "new Notice @3084",
-    "vars": []
+    "vars": [],
+    "es": "Hay una importación en marcha. Limpia sus carpetas vacías cuando termine."
   },
   "plugin_0030": {
     "en": "The vault can't list its folders right now. Try again.",
     "ctx": "new Notice @3090",
-    "vars": []
+    "vars": [],
+    "es": "El vault no puede listar sus carpetas ahora mismo. Inténtalo de nuevo."
   },
   "plugin_0031": {
     "en": "No empty import folders under {root}. Notes were not touched.",
     "ctx": "new Notice @3136",
     "vars": [
       "root"
-    ]
+    ],
+    "es": "No hay carpetas de importación vacías en {root}. No se tocaron las notas."
   },
   "plugin_0032": {
     "en": "{label}.",
     "ctx": "new Notice @3183",
     "vars": [
       "label"
-    ]
+    ],
+    "es": "{label}."
   },
   "plugin_0033": {
     "en": "Restored the recommended setup. Your notes and review history were not changed.",
     "ctx": "new Notice @3338",
-    "vars": []
+    "vars": [],
+    "es": "Ajuste recomendado restaurado. Tus notas y tu historial de repaso no cambiaron."
   },
   "plugin_0034": {
     "en": "That is not a PDF deep link. Copy one from an annotation or the reader.",
     "ctx": "new Notice @3603",
-    "vars": []
+    "vars": [],
+    "es": "Eso no es un enlace profundo de PDF. Copia uno desde una anotación o el lector."
   },
   "plugin_0035": {
     "en": "Open an EPUB first, then run the reader again.",
     "ctx": "new Notice @3687",
-    "vars": []
+    "vars": [],
+    "es": "Abre primero un EPUB y vuelve a ejecutar el lector."
   },
   "plugin_0036": {
     "en": "Open an EPUB first.",
     "ctx": "new Notice @3694",
-    "vars": []
+    "vars": [],
+    "es": "Abre primero un EPUB."
   },
   "plugin_0037": {
     "en": "No EPUB annotations yet: {sidecar} appears after the first highlight.",
     "ctx": "new Notice @3695",
     "vars": [
       "sidecar"
-    ]
+    ],
+    "es": "Aún no hay anotaciones EPUB: {sidecar} aparece tras el primer resaltado."
   },
   "plugin_0038": {
     "en": "Open a PDF first, then run the editor again.",
     "ctx": "new Notice @3707",
-    "vars": []
+    "vars": [],
+    "es": "Abre primero un PDF y vuelve a ejecutar el editor."
   },
   "plugin_0039": {
     "en": "Open a PDF first, then ask about a passage.",
     "ctx": "new Notice @3856",
-    "vars": []
+    "vars": [],
+    "es": "Abre primero un PDF y pregunta por un texto."
   },
   "plugin_0040": {
     "en": "Turn on AI under Settings > Study agent > AI and the assistant to ask about a passage.",
     "ctx": "new Notice @3862",
-    "vars": []
+    "vars": [],
+    "es": "Activa la IA en Ajustes > Agente de estudio > IA y el asistente para preguntar por un texto."
   },
   "plugin_0041": {
     "en": "That annotation has no quote or note to ask about.",
     "ctx": "new Notice @3866",
-    "vars": []
+    "vars": [],
+    "es": "Esa anotación no tiene cita ni nota sobre la que preguntar."
   },
   "plugin_0042": {
     "en": "The Study agent could not open.",
     "ctx": "new Notice @3869",
-    "vars": []
+    "vars": [],
+    "es": "El agente de estudio no se pudo abrir."
   },
   "plugin_0043": {
     "en": "The Study agent is busy or not ready. Nothing was sent.",
     "ctx": "new Notice @3871",
-    "vars": []
+    "vars": [],
+    "es": "El agente de estudio está ocupado o no está listo. No se envió nada."
   },
   "plugin_0044": {
     "en": "Open a PDF first.",
     "ctx": "new Notice @3924",
-    "vars": []
+    "vars": [],
+    "es": "Abre primero un PDF."
   },
   "plugin_0045": {
     "en": "Open a PDF first, or run Add PDF annotation.",
     "ctx": "new Notice @3939",
-    "vars": []
+    "vars": [],
+    "es": "Abre primero un PDF o ejecuta Añadir anotación PDF."
   },
   "plugin_0046": {
     "en": "No annotations yet. Use Add PDF annotation to create the sidecar.",
     "ctx": "new Notice @3942",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay anotaciones. Usa Añadir anotación PDF para crear el sidecar."
   },
   "plugin_0047": {
     "en": "Open a canvas first.",
     "ctx": "new Notice @4307",
-    "vars": []
+    "vars": [],
+    "es": "Abre primero un lienzo."
   },
   "plugin_0048": {
     "en": "Open a Markdown note first.",
     "ctx": "new Notice @4326",
-    "vars": []
+    "vars": [],
+    "es": "Abre primero una nota Markdown."
   },
   "plugin_0049": {
     "en": "Open a canvas first.",
     "ctx": "new Notice @4354",
-    "vars": []
+    "vars": [],
+    "es": "Abre primero un lienzo."
   },
   "plugin_0050": {
     "en": "Open a canvas first.",
     "ctx": "new Notice @4412",
-    "vars": []
+    "vars": [],
+    "es": "Abre primero un lienzo."
   },
   "plugin_0051": {
     "en": "Open a canvas first.",
     "ctx": "new Notice @4440",
-    "vars": []
+    "vars": [],
+    "es": "Abre primero un lienzo."
   },
   "plugin_0052": {
     "en": "Open a canvas first.",
     "ctx": "new Notice @4453",
-    "vars": []
+    "vars": [],
+    "es": "Abre primero un lienzo."
   },
   "plugin_0053": {
     "en": "Open a canvas first.",
     "ctx": "new Notice @4480",
-    "vars": []
+    "vars": [],
+    "es": "Abre primero un lienzo."
   },
   "plugin_0054": {
     "en": "Open a canvas first.",
     "ctx": "new Notice @4497",
-    "vars": []
+    "vars": [],
+    "es": "Abre primero un lienzo."
   },
   "plugin_0055": {
     "en": "Open a canvas first.",
     "ctx": "new Notice @4521",
-    "vars": []
+    "vars": [],
+    "es": "Abre primero un lienzo."
   },
   "plugin_0056": {
     "en": "Open a canvas first.",
     "ctx": "new Notice @4540",
-    "vars": []
+    "vars": [],
+    "es": "Abre primero un lienzo."
   },
   "plugin_0057": {
     "en": "Open a canvas first.",
     "ctx": "new Notice @4568",
-    "vars": []
+    "vars": [],
+    "es": "Abre primero un lienzo."
   },
   "plugin_0058": {
     "en": "Open a canvas first.",
     "ctx": "new Notice @4587",
-    "vars": []
+    "vars": [],
+    "es": "Abre primero un lienzo."
   },
   "plugin_0059": {
     "en": "Added {name}.",
     "ctx": "new Notice @5197",
     "vars": [
       "name"
-    ]
+    ],
+    "es": "Añadido: {name}."
   },
   "plugin_0060": {
     "en": "Added {name}.",
     "ctx": "new Notice @5256",
     "vars": [
       "name"
-    ]
+    ],
+    "es": "Añadido: {name}."
   },
   "plugin_0061": {
     "en": "All Study Tools are off. Turn on Cornell notes, the lecture log or study goals in Settings, Global, Modules.",
     "ctx": "new Notice @5319",
-    "vars": []
+    "vars": [],
+    "es": "Todas las herramientas de estudio están desactivadas. Activa notas Cornell, registro de lecciones u objetivos de estudio en Ajustes, Global, Módulos."
   },
   "plugin_0062": {
     "en": "All study workflow modules are off. Turn them on in Settings, Global, Modules.",
     "ctx": "new Notice @5333",
-    "vars": []
+    "vars": [],
+    "es": "Todos los módulos de flujo de estudio están desactivados. Actívalos en Ajustes, Global, Módulos."
   },
   "plugin_0063": {
     "en": "Turn on Tasks in Settings, Global, Modules to use the task list.",
     "ctx": "new Notice @5389",
-    "vars": []
+    "vars": [],
+    "es": "Activa Tareas en Ajustes, Global, Módulos para usar la lista de tareas."
   },
   "plugin_0064": {
     "en": "This note has no source link. Imported questions get one automatically.",
     "ctx": "new Notice @5526",
-    "vars": []
+    "vars": [],
+    "es": "Esta nota no tiene enlace fuente. Las preguntas importadas lo reciben automáticamente."
   },
   "plugin_0065": {
     "en": "The source is not in this vault.",
     "ctx": "new Notice @5545",
-    "vars": []
+    "vars": [],
+    "es": "La fuente no está en este vault."
   },
   "plugin_0066": {
     "en": "Turn on the Cards module under Settings, Global, Modules first.",
     "ctx": "new Notice @5552",
-    "vars": []
+    "vars": [],
+    "es": "Activa primero el módulo de tarjetas en Ajustes, Global, Módulos."
   },
   "plugin_0067": {
     "en": "Open a Markdown note and select the source text for the recall.",
     "ctx": "new Notice @5556",
-    "vars": []
+    "vars": [],
+    "es": "Abre una nota Markdown y selecciona el texto fuente para el recuerdo."
   },
   "plugin_0068": {
     "en": "Select the source text in the note first, then run the command again.",
     "ctx": "new Notice @5567",
-    "vars": []
+    "vars": [],
+    "es": "Selecciona primero el texto fuente en la nota y vuelve a ejecutar el comando."
   },
   "plugin_0069": {
     "en": "That assignment note is no longer in the vault.",
     "ctx": "new Notice @5592",
-    "vars": []
+    "vars": [],
+    "es": "Esa nota de tarea ya no está en el vault."
   },
   "plugin_0070": {
     "en": "Turn on the Reference module under Settings, Global, Modules to use AP free-response practice.",
     "ctx": "new Notice @5746",
-    "vars": []
+    "vars": [],
+    "es": "Activa el módulo de referencia en Ajustes, Global, Módulos para practicar respuesta libre AP."
   },
   "plugin_0071": {
     "en": "AP tools are hidden while a timed test is running. Change this under Settings, Reference.",
     "ctx": "new Notice @5750",
-    "vars": []
+    "vars": [],
+    "es": "Las herramientas AP están ocultas mientras hay una prueba cronometrada en marcha. Cámbialo en Ajustes, Referencia."
   },
   "plugin_0072": {
     "en": "Turn on the Reference module under Settings, Global, Modules to create AP free-response notes.",
     "ctx": "new Notice @5763",
-    "vars": []
+    "vars": [],
+    "es": "Activa el módulo de referencia en Ajustes, Global, Módulos para crear notas de respuesta libre AP."
   },
   "plugin_0073": {
     "en": "Turn on the Reference module under Settings, Global, Modules to import AP free-response questions.",
     "ctx": "new Notice @5773",
-    "vars": []
+    "vars": [],
+    "es": "Activa el módulo de referencia en Ajustes, Global, Módulos para importar preguntas de respuesta libre AP."
   },
   "plugin_0074": {
     "en": "AP tools are hidden while a timed test is running. Change this under Settings, Reference.",
     "ctx": "new Notice @5779",
-    "vars": []
+    "vars": [],
+    "es": "Las herramientas AP están ocultas mientras hay una prueba cronometrada en marcha. Cámbialo en Ajustes, Referencia."
   },
   "plugin_0075": {
     "en": "No PDFs were found in this vault. Add the free-response PDF first.",
     "ctx": "new Notice @5789",
-    "vars": []
+    "vars": [],
+    "es": "No se encontraron PDF en este vault. Añade primero el PDF de respuesta libre."
   },
   "plugin_0076": {
     "en": "Turn on the Reference module under Settings, Global, Modules to import AP free-response questions.",
     "ctx": "new Notice @5796",
-    "vars": []
+    "vars": [],
+    "es": "Activa el módulo de referencia en Ajustes, Global, Módulos para importar preguntas de respuesta libre AP."
   },
   "plugin_0077": {
     "en": "Choose a PDF file first.",
     "ctx": "new Notice @5801",
-    "vars": []
+    "vars": [],
+    "es": "Elige primero un archivo PDF."
   },
   "plugin_0078": {
     "en": "The Reference panel is hidden while a timed test is running. Change this under Settings, Reference.",
     "ctx": "new Notice @5991",
-    "vars": []
+    "vars": [],
+    "es": "El panel de referencia está oculto mientras hay una prueba cronometrada en marcha. Cámbialo en Ajustes, Referencia."
   },
   "plugin_0079": {
     "en": "Turn on Flashcards under Settings, Global, Modules to extract flashcards.",
     "ctx": "new Notice @6038",
-    "vars": []
+    "vars": [],
+    "es": "Activa Tarjetas en Ajustes, Global, Módulos para extraer tarjetas."
   },
   "plugin_0080": {
     "en": "Turn on AI under Settings > Study agent > AI and the assistant to use Quick Ask.",
     "ctx": "new Notice @6047",
-    "vars": []
+    "vars": [],
+    "es": "Activa la IA en Ajustes > Agente de estudio > IA y el asistente para usar Pregunta rápida."
   },
   "plugin_0081": {
     "en": "Open {url} in your browser to find shared decks.",
     "ctx": "new Notice @6073",
     "vars": [
       "url"
-    ]
+    ],
+    "es": "Abre {url} en tu navegador para buscar mazos compartidos."
   },
   "plugin_0082": {
     "en": "Could not open AnkiWeb. Open {url} in your browser.",
     "ctx": "new Notice @6075",
     "vars": [
       "url"
-    ]
+    ],
+    "es": "No se pudo abrir AnkiWeb. Abre {url} en tu navegador."
   },
   "plugin_0083": {
     "en": "Turn on AI under Settings > Study agent > AI and the assistant to use Quick Chat.",
     "ctx": "new Notice @6084",
-    "vars": []
+    "vars": [],
+    "es": "Activa la IA en Ajustes > Agente de estudio > IA y el asistente para usar el chat rápido."
   },
   "plugin_0084": {
     "en": "The Study agent could not open. Nothing was sent.",
     "ctx": "new Notice @6106",
-    "vars": []
+    "vars": [],
+    "es": "El agente de estudio no se pudo abrir. No se envió nada."
   },
   "plugin_0085": {
     "en": "The Study agent could not open that chat link.",
     "ctx": "new Notice @6119",
-    "vars": []
+    "vars": [],
+    "es": "El agente de estudio no pudo abrir ese enlace de chat."
   },
   "plugin_0086": {
     "en": "Saved the diagnostics bundle to {path}.",
     "ctx": "new Notice @6200",
     "vars": [
       "path"
-    ]
+    ],
+    "es": "Paquete de diagnóstico guardado en {path}."
   },
   "plugin_0087": {
     "en": "Created {path}. Edit the note, then turn on Include skills in the Study agent.",
     "ctx": "new Notice @6219",
     "vars": [
       "path"
-    ]
+    ],
+    "es": "{path} creada. Edita la nota y activa Incluir habilidades en el agente de estudio."
   },
   "plugin_0088": {
     "en": "The Study agent could not open. No project was created.",
     "ctx": "new Notice @6230",
-    "vars": []
+    "vars": [],
+    "es": "El agente de estudio no se pudo abrir. No se creó ningún proyecto."
   },
   "plugin_0089": {
     "en": "Start a conversation before estimating its cost.",
     "ctx": "new Notice @6255",
-    "vars": []
+    "vars": [],
+    "es": "Empieza una conversación antes de estimar su coste."
   },
   "plugin_0090": {
     "en": "Set local model prices in Settings → AI → Local model pricing to estimate this chat's cost.",
     "ctx": "new Notice @6266",
-    "vars": []
+    "vars": [],
+    "es": "Fija precios locales de modelo en Ajustes → IA → Precios locales de modelo para estimar el coste de este chat."
   },
   "plugin_0091": {
     "en": "This chat has no cost estimate yet.",
     "ctx": "new Notice @6277",
-    "vars": []
+    "vars": [],
+    "es": "Este chat aún no tiene estimación de coste."
   },
   "plugin_0092": {
     "en": "Updated a memory fact on this device.",
     "ctx": "new Notice @6318",
-    "vars": []
+    "vars": [],
+    "es": "Dato de memoria actualizado en este dispositivo."
   },
   "plugin_0093": {
     "en": "Removed a memory fact.",
     "ctx": "new Notice @6324",
-    "vars": []
+    "vars": [],
+    "es": "Dato de memoria eliminado."
   },
   "plugin_0094": {
     "en": "The Study agent could not open. Nothing was exported.",
     "ctx": "new Notice @6328",
-    "vars": []
+    "vars": [],
+    "es": "El agente de estudio no se pudo abrir. No se exportó nada."
   },
   "plugin_0095": {
     "en": "The Study agent could not open. Nothing changed.",
     "ctx": "new Notice @6344",
-    "vars": []
+    "vars": [],
+    "es": "El agente de estudio no se pudo abrir. No cambió nada."
   },
   "plugin_0096": {
     "en": "The Study agent could not open. Nothing changed.",
     "ctx": "new Notice @6357",
-    "vars": []
+    "vars": [],
+    "es": "El agente de estudio no se pudo abrir. No cambió nada."
   },
   "plugin_0097": {
     "en": "Turn on AI under Settings > Study agent > AI and the assistant to plan a task.",
     "ctx": "new Notice @6363",
-    "vars": []
+    "vars": [],
+    "es": "Activa la IA en Ajustes > Agente de estudio > IA y el asistente para planificar una tarea."
   },
   "plugin_0098": {
     "en": "The Study agent could not open. No plan was requested.",
     "ctx": "new Notice @6382",
-    "vars": []
+    "vars": [],
+    "es": "El agente de estudio no se pudo abrir. No se pidió ningún plan."
   },
   "plugin_0099": {
     "en": "Turn on AI under Settings > Study agent > AI and the assistant to attach a PDF to the Study agent.",
     "ctx": "new Notice @6387",
-    "vars": []
+    "vars": [],
+    "es": "Activa la IA en Ajustes > Agente de estudio > IA y el asistente para adjuntar un PDF al agente de estudio."
   },
   "plugin_0100": {
     "en": "The Study agent could not open. No PDF was attached.",
     "ctx": "new Notice @6391",
-    "vars": []
+    "vars": [],
+    "es": "El agente de estudio no se pudo abrir. No se adjuntó ningún PDF."
   },
   "plugin_0101": {
     "en": "Turn on AnkiConnect sync under Settings, Cards, Decks first.",
     "ctx": "new Notice @6416",
-    "vars": []
+    "vars": [],
+    "es": "Activa la sincronización AnkiConnect en Ajustes, Tarjetas, Mazos."
   },
   "plugin_0102": {
     "en": "Open a Markdown note first.",
     "ctx": "new Notice @7061",
-    "vars": []
+    "vars": [],
+    "es": "Abre primero una nota Markdown."
   },
   "plugin_0103": {
     "en": "Turn on MCQ Tracker or Cards before generating practice.",
     "ctx": "new Notice @7074",
-    "vars": []
+    "vars": [],
+    "es": "Activa MCQ Tracker o Tarjetas antes de generar práctica."
   },
   "plugin_0104": {
     "en": "Open a Markdown note first.",
     "ctx": "new Notice @7078",
-    "vars": []
+    "vars": [],
+    "es": "Abre primero una nota Markdown."
   },
   "plugin_0105": {
     "en": "Attach a lecture note or compile the lecture log before generating practice.",
     "ctx": "new Notice @7099",
-    "vars": []
+    "vars": [],
+    "es": "Adjunta una nota de lección o compila el registro de lecciones antes de generar práctica."
   },
   "plugin_0106": {
     "en": "Turn on AI features under Settings, Global, Modules, then choose a provider under MCQ Tracker, AI.",
     "ctx": "new Notice @7108",
-    "vars": []
+    "vars": [],
+    "es": "Activa las funciones de IA en Ajustes, Global, Módulos y elige un proveedor en MCQ Tracker, IA."
   },
   "plugin_0107": {
     "en": "No proposed change to show.",
     "ctx": "new Notice @7293",
-    "vars": []
+    "vars": [],
+    "es": "No hay ningún cambio propuesto que mostrar."
   },
   "plugin_0108": {
     "en": "Could not find {path}.",
     "ctx": "new Notice @7300",
     "vars": [
       "path"
-    ]
+    ],
+    "es": "No se encontró {path}."
   },
   "plugin_0109": {
     "en": "No pending proposal changes to show. Apply or review an agent proposal first.",
     "ctx": "new Notice @7330",
-    "vars": []
+    "vars": [],
+    "es": "No hay cambios propuestos pendientes que mostrar. Aplica o revisa primero una propuesta del agente."
   },
   "plugin_0110": {
     "en": "No applied agent edits to undo.",
     "ctx": "new Notice @7388",
-    "vars": []
+    "vars": [],
+    "es": "No hay ediciones aplicadas del agente que deshacer."
   },
   "plugin_0111": {
     "en": "Checking whether OpenCode is running...",
     "ctx": "new Notice @7892",
-    "vars": []
+    "vars": [],
+    "es": "Comprobando si OpenCode está en marcha…"
   },
   "plugin_0112": {
     "en": "There are no questions or cards to export.",
     "ctx": "new Notice @8235",
-    "vars": []
+    "vars": [],
+    "es": "No hay preguntas ni tarjetas que exportar."
   },
   "plugin_0113": {
     "en": "There are no question notes in that folder to share.",
     "ctx": "new Notice @8276",
-    "vars": []
+    "vars": [],
+    "es": "No hay notas de preguntas en esa carpeta para compartir."
   },
   "plugin_0114": {
     "en": "There are no question notes to share yet.",
     "ctx": "new Notice @8304",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay notas de preguntas para compartir."
   },
   "plugin_0115": {
     "en": "Restored settings from {target}.",
     "ctx": "new Notice @8384",
     "vars": [
       "target"
-    ]
+    ],
+    "es": "Ajustes restaurados desde {target}."
   },
   "plugin_0116": {
     "en": "No settings backups yet. Back up the settings first.",
     "ctx": "new Notice @8390",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay copias de seguridad de ajustes. Haz primero una copia de seguridad."
   },
   "plugin_0117": {
     "en": "No MCQ Tracker ZIP is in the vault. Copy the shared ZIP into the vault, then run the import again.",
     "ctx": "new Notice @8419",
-    "vars": []
+    "vars": [],
+    "es": "No hay ningún ZIP de MCQ Tracker en el vault. Copia el ZIP compartido al vault y vuelve a ejecutar la importación."
   },
   "plugin_0118": {
     "en": "Turn on AI features under Settings, Global, Modules, then choose a provider under MCQ Tracker, AI.",
     "ctx": "new Notice @9415",
-    "vars": []
+    "vars": [],
+    "es": "Activa las funciones de IA en Ajustes, Global, Módulos y elige un proveedor en MCQ Tracker, IA."
   },
   "plugin_0119": {
     "en": "Turn on AI features under Settings, Global, Modules, then choose a provider under MCQ Tracker, AI.",
     "ctx": "new Notice @9586",
-    "vars": []
+    "vars": [],
+    "es": "Activa las funciones de IA en Ajustes, Global, Módulos y elige un proveedor en MCQ Tracker, IA."
   },
   "plugin_0120": {
     "en": "Turn on Flashcards under Settings, Global, Modules to generate flashcards.",
     "ctx": "new Notice @9588",
-    "vars": []
+    "vars": [],
+    "es": "Activa Tarjetas en Ajustes, Global, Módulos para generar tarjetas."
   },
   "plugin_0121": {
     "en": "Turn on AI features under Settings, Global, Modules, then choose a provider under MCQ Tracker, AI.",
     "ctx": "new Notice @9609",
-    "vars": []
+    "vars": [],
+    "es": "Activa las funciones de IA en Ajustes, Global, Módulos y elige un proveedor en MCQ Tracker, IA."
   },
   "plugin_0122": {
     "en": "Turn on Flashcards under Settings, Global, Modules to use Auto Anki.",
     "ctx": "new Notice @9614",
-    "vars": []
+    "vars": [],
+    "es": "Activa Tarjetas en Ajustes, Global, Módulos para usar Auto Anki."
   },
   "plugin_0123": {
     "en": "Turn on whole-note review under Settings → MCQ Tracker → Review first.",
     "ctx": "new Notice @9822",
-    "vars": []
+    "vars": [],
+    "es": "Activa el repaso de notas completas en Ajustes → MCQ Tracker → Repaso."
   },
   "plugin_0124": {
     "en": "Open a Markdown note first.",
     "ctx": "new Notice @9832",
-    "vars": []
+    "vars": [],
+    "es": "Abre primero una nota Markdown."
   },
   "plugin_0125": {
     "en": "Turn on whole-note review under Settings → Note review first.",
     "ctx": "new Notice @9837",
-    "vars": []
+    "vars": [],
+    "es": "Activa el repaso de notas completas en Ajustes → Repaso de notas."
   },
   "plugin_0126": {
     "en": "This note is not due in the whole-note review queue.",
     "ctx": "new Notice @9844",
-    "vars": []
+    "vars": [],
+    "es": "Esta nota no está pendiente en la cola de repaso de notas completas."
   },
   "plugin_0127": {
     "en": "Turn on Spaced Everything under Settings → MCQ Tracker → Review first.",
     "ctx": "new Notice @9866",
-    "vars": []
+    "vars": [],
+    "es": "Activa Spaced Everything en Ajustes → MCQ Tracker → Repaso."
   },
   "plugin_0128": {
     "en": "Turn on Spaced Everything under Settings → MCQ Tracker → Review first.",
     "ctx": "new Notice @9873",
-    "vars": []
+    "vars": [],
+    "es": "Activa Spaced Everything en Ajustes → MCQ Tracker → Repaso."
   },
   "plugin_0129": {
     "en": "Turn on Spaced Everything under Settings → MCQ Tracker → Review first.",
     "ctx": "new Notice @9895",
-    "vars": []
+    "vars": [],
+    "es": "Activa Spaced Everything en Ajustes → MCQ Tracker → Repaso."
   },
   "plugin_0130": {
     "en": "Turn on MCQ Tracker to use Simple Note Quiz.",
     "ctx": "new Notice @9965",
-    "vars": []
+    "vars": [],
+    "es": "Activa MCQ Tracker para usar el cuestionario simple de notas."
   },
   "plugin_0131": {
     "en": "Open a Markdown note first.",
     "ctx": "new Notice @9967",
-    "vars": []
+    "vars": [],
+    "es": "Abre primero una nota Markdown."
   },
   "plugin_0132": {
     "en": "No question/answer pairs found.{detail}",
     "ctx": "new Notice @9977",
     "vars": [
       "detail"
-    ]
+    ],
+    "es": "No se encontraron pares pregunta/respuesta.{detail}"
   },
   "plugin_0133": {
     "en": "Finish a docked review session first, then save its report.",
     "ctx": "new Notice @10048",
-    "vars": []
+    "vars": [],
+    "es": "Termina primero una sesión de repaso acoplada y luego guarda su informe."
   },
   "plugin_0134": {
     "en": "Saved the review session report to {path}.",
     "ctx": "new Notice @10063",
     "vars": [
       "path"
-    ]
+    ],
+    "es": "Informe de sesión de repaso guardado en {path}."
   },
   "plugin_0135": {
     "en": "Open a Markdown note first.",
     "ctx": "new Notice @10118",
-    "vars": []
+    "vars": [],
+    "es": "Abre primero una nota Markdown."
   },
   "plugin_0136": {
     "en": "Question and card notes are already reviewed by their own queues.",
     "ctx": "new Notice @10120",
-    "vars": []
+    "vars": [],
+    "es": "Las notas de preguntas y tarjetas ya se repasan en sus propias colas."
   },
   "plugin_0137": {
     "en": "Open a note inside the folder first.",
     "ctx": "new Notice @10182",
-    "vars": []
+    "vars": [],
+    "es": "Abre primero una nota dentro de la carpeta."
   },
   "plugin_0138": {
     "en": "Open a note inside the folder first.",
     "ctx": "new Notice @10221",
-    "vars": []
+    "vars": [],
+    "es": "Abre primero una nota dentro de la carpeta."
   },
   "plugin_0139": {
     "en": "Turn on Pomodoro in Settings → Pomodoro.",
     "ctx": "new Notice @10435",
-    "vars": []
+    "vars": [],
+    "es": "Activa Pomodoro en Ajustes → Pomodoro."
   },
   "plugin_0140": {
     "en": "Give a calendar date like 2026-11-15.",
     "ctx": "new Notice @10491",
-    "vars": []
+    "vars": [],
+    "es": "Da una fecha de calendario como 2026-11-15."
   },
   "plugin_0141": {
     "en": "That daily-note folder is not usable. Pick another in Settings, Time blocks.",
     "ctx": "new Notice @10496",
-    "vars": []
+    "vars": [],
+    "es": "Esa carpeta de notas diarias no sirve. Elige otra en Ajustes, Bloques de tiempo."
   },
   "plugin_0142": {
     "en": "Turn on Local events in Settings → Local events.",
     "ctx": "new Notice @10542",
-    "vars": []
+    "vars": [],
+    "es": "Activa Eventos locales en Ajustes → Eventos locales."
   },
   "plugin_0143": {
     "en": "No whole notes are due for review.",
     "ctx": "new Notice @10561",
-    "vars": []
+    "vars": [],
+    "es": "No hay notas completas pendientes de repaso."
   },
   "plugin_0144": {
     "en": "Turn on Review schedule in Settings → Review schedule.",
     "ctx": "new Notice @10576",
-    "vars": []
+    "vars": [],
+    "es": "Activa Programa de repaso en Ajustes → Programa de repaso."
   },
   "plugin_0145": {
     "en": "Turn on Review calendar in Settings → Review calendar.",
     "ctx": "new Notice @10590",
-    "vars": []
+    "vars": [],
+    "es": "Activa Calendario de repaso en Ajustes → Calendario de repaso."
   },
   "plugin_0146": {
     "en": "Turn on Study statistics in Settings → Study statistics.",
     "ctx": "new Notice @10599",
-    "vars": []
+    "vars": [],
+    "es": "Activa Estadísticas de estudio en Ajustes → Estadísticas de estudio."
   },
   "plugin_0147": {
     "en": "Turn on Local events in Settings → Local events.",
     "ctx": "new Notice @10604",
-    "vars": []
+    "vars": [],
+    "es": "Activa Eventos locales en Ajustes → Eventos locales."
   },
   "plugin_0148": {
     "en": "Pick the first day of the new semester.",
     "ctx": "new Notice @10787",
-    "vars": []
+    "vars": [],
+    "es": "Elige el primer día del nuevo semestre."
   },
   "plugin_0149": {
     "en": "No class on the calendar yet. Run \"Open calendar\" to add one, or \"Calendar: add an .ics schedule\" to import your timetable.",
     "ctx": "new Notice @10875",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay clases en el calendario. Ejecuta «Abrir calendario» para añadir una u «Calendario: añadir un horario .ics» para importar tu horario."
   },
   "plugin_0150": {
     "en": "This note is not linked to a calendar class.",
     "ctx": "new Notice @11134",
-    "vars": []
+    "vars": [],
+    "es": "Esta nota no está enlazada a una clase del calendario."
   },
   "plugin_0151": {
     "en": "There are no questions in this study plan yet.",
     "ctx": "new Notice @11235",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay preguntas en este plan de estudio."
   },
   "plugin_0152": {
     "en": "Add a matching course exam and question notes to build a study plan.",
     "ctx": "new Notice @11244",
-    "vars": []
+    "vars": [],
+    "es": "Añade un examen de la asignatura coincidente y notas de preguntas para crear un plan de estudio."
   },
   "plugin_0153": {
     "en": "There is no free period long enough for a study session.",
     "ctx": "new Notice @11255",
-    "vars": []
+    "vars": [],
+    "es": "No hay ningún hueco libre bastante largo para una sesión de estudio."
   },
   "plugin_0154": {
     "en": "Could not open the practice view.",
     "ctx": "new Notice @11278",
-    "vars": []
+    "vars": [],
+    "es": "No se pudo abrir la vista de práctica."
   },
   "plugin_0155": {
     "en": "MCQ Tracker is turned off. Turn it on under Settings, Global, Modules.",
     "ctx": "new Notice @11303",
-    "vars": []
+    "vars": [],
+    "es": "MCQ Tracker está desactivado. Actívalo en Ajustes, Global, Módulos."
   },
   "plugin_0156": {
     "en": "Reminder dismissed until tomorrow.",
     "ctx": "new Notice @11384",
-    "vars": []
+    "vars": [],
+    "es": "Recordatorio descartado hasta mañana."
   },
   "plugin_0157": {
     "en": "Daily quiz is off. Turn it on in Settings, MCQ Tracker, Daily quiz.",
     "ctx": "new Notice @11391",
-    "vars": []
+    "vars": [],
+    "es": "El cuestionario diario está desactivado. Actívalo en Ajustes, MCQ Tracker, Cuestionario diario."
   },
   "plugin_0158": {
     "en": "No questions match the daily quiz folders.",
     "ctx": "new Notice @11401",
-    "vars": []
+    "vars": [],
+    "es": "Ninguna pregunta coincide con las carpetas del cuestionario diario."
   },
   "plugin_0159": {
     "en": "Could not open the practice view.",
     "ctx": "new Notice @11404",
-    "vars": []
+    "vars": [],
+    "es": "No se pudo abrir la vista de práctica."
   },
   "plugin_0160": {
     "en": "Turn on MCQ Tracker or Cards before exporting results.",
     "ctx": "new Notice @11420",
-    "vars": []
+    "vars": [],
+    "es": "Activa MCQ Tracker o Tarjetas antes de exportar resultados."
   },
   "plugin_0161": {
     "en": "There are no practice questions or cards to export yet.",
     "ctx": "new Notice @11426",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay preguntas de práctica ni tarjetas que exportar."
   },
   "plugin_0162": {
     "en": "Turn on MCQ Tracker before exporting a practice sheet.",
     "ctx": "new Notice @11452",
-    "vars": []
+    "vars": [],
+    "es": "Activa MCQ Tracker antes de exportar una hoja de práctica."
   },
   "plugin_0163": {
     "en": "No questions match the current filter.",
     "ctx": "new Notice @11455",
-    "vars": []
+    "vars": [],
+    "es": "Ninguna pregunta coincide con el filtro actual."
   },
   "plugin_0164": {
     "en": "Could not read any of the filtered questions. Check the notes still exist and are readable, then export again.",
     "ctx": "new Notice @11467",
-    "vars": []
+    "vars": [],
+    "es": "No se pudo leer ninguna de las preguntas filtradas. Comprueba que las notas siguen existiendo y se pueden leer, y vuelve a exportar."
   },
   "plugin_0165": {
     "en": "Turn on MCQ Tracker before exporting a review sheet.",
     "ctx": "new Notice @11494",
-    "vars": []
+    "vars": [],
+    "es": "Activa MCQ Tracker antes de exportar una hoja de repaso."
   },
   "plugin_0166": {
     "en": "No questions are due for review.",
     "ctx": "new Notice @11497",
-    "vars": []
+    "vars": [],
+    "es": "No hay preguntas pendientes de repaso."
   },
   "plugin_0167": {
     "en": "Could not read any of the due questions. Check the notes still exist and are readable, then export again.",
     "ctx": "new Notice @11508",
-    "vars": []
+    "vars": [],
+    "es": "No se pudo leer ninguna de las preguntas pendientes. Comprueba que las notas siguen existiendo y se pueden leer, y vuelve a exportar."
   },
   "plugin_0168": {
     "en": "Week image export needs the app window.",
     "ctx": "new Notice @11574",
-    "vars": []
+    "vars": [],
+    "es": "Exportar la semana como imagen necesita la ventana de la aplicación."
   },
   "plugin_0169": {
     "en": "Could not render the week image.",
     "ctx": "new Notice @11594",
-    "vars": []
+    "vars": [],
+    "es": "No se pudo generar la imagen de la semana."
   },
   "plugin_0170": {
     "en": "Could not render the week image.",
     "ctx": "new Notice @11605",
-    "vars": []
+    "vars": [],
+    "es": "No se pudo generar la imagen de la semana."
   },
   "plugin_0171": {
     "en": "Could not render the week image.",
     "ctx": "new Notice @11615",
-    "vars": []
+    "vars": [],
+    "es": "No se pudo generar la imagen de la semana."
   },
   "plugin_0172": {
     "en": "This Obsidian version cannot save images from the plugin.",
     "ctx": "new Notice @11632",
-    "vars": []
+    "vars": [],
+    "es": "Esta versión de Obsidian no puede guardar imágenes desde el plugin."
   },
   "plugin_0173": {
     "en": "Exported the week as {target}.",
     "ctx": "new Notice @11638",
     "vars": [
       "target"
-    ]
+    ],
+    "es": "Semana exportada como {target}."
   },
   "plugin_0174": {
     "en": "There are no visible classes or exams to export.",
     "ctx": "new Notice @11644",
-    "vars": []
+    "vars": [],
+    "es": "No hay clases ni exámenes visibles que exportar."
   },
   "plugin_0175": {
     "en": "CouchDB connection works and the database is ready.",
     "ctx": "new Notice @11896",
-    "vars": []
+    "vars": [],
+    "es": "La conexión CouchDB funciona y la base de datos está lista."
   },
   "plugin_0176": {
     "en": "CouchDB: {message}",
     "ctx": "new Notice @11903",
     "vars": [
       "message"
-    ]
+    ],
+    "es": "CouchDB: {message}"
   },
   "plugin_0177": {
     "en": "Turn on CouchDB sync in Settings → Cards → Sync first.",
     "ctx": "new Notice @11913",
-    "vars": []
-  },
-  "plugin_0178": {
-    "en": "CouchDB sync: {pulled} pulled, {pushed} pushed${conflicts ? ",
-    "ctx": "new Notice @11954",
-    "vars": [
-      "pulled",
-      "pushed"
-    ]
+    "vars": [],
+    "es": "Activa la sincronización CouchDB en Ajustes → Tarjetas → Sincronización."
   },
   "plugin_0179": {
     "en": "CouchDB sync failed: {message}",
     "ctx": "new Notice @11959",
     "vars": [
       "message"
-    ]
+    ],
+    "es": "Sincronización CouchDB fallida: {message}"
   },
   "plugin_0180": {
     "en": "The pending AI grade queue was full, so the oldest answer was dropped. Grade or discard pending answers to keep room.",
     "ctx": "new Notice @12017",
-    "vars": []
+    "vars": [],
+    "es": "La cola de calificaciones de IA pendientes estaba llena y se descartó la respuesta más antigua. Califica o descarta respuestas pendientes para hacer hueco."
   },
   "plugin_0181": {
     "en": "Open a PDF first.",
     "ctx": "new Notice @12138",
-    "vars": []
+    "vars": [],
+    "es": "Abre primero un PDF."
   },
   "plugin_0182": {
     "en": "Open a Markdown note first.",
     "ctx": "new Notice @12185",
-    "vars": []
+    "vars": [],
+    "es": "Abre primero una nota Markdown."
   },
   "plugin_0183": {
     "en": "Saved the mind map.",
     "ctx": "new Notice @12191",
-    "vars": []
+    "vars": [],
+    "es": "Mapa mental guardado."
   },
   "plugin_0184": {
     "en": "Open a Markdown note first.",
     "ctx": "new Notice @12212",
-    "vars": []
+    "vars": [],
+    "es": "Abre primero una nota Markdown."
   },
   "plugin_0185": {
     "en": "Turn on MCQ Tracker or Cards to use the due queue.",
     "ctx": "new Notice @12366",
-    "vars": []
+    "vars": [],
+    "es": "Activa MCQ Tracker o Tarjetas para usar la cola de pendientes."
   },
   "plugin_0186": {
     "en": "Mixed review needs both MCQ Tracker and Cards turned on. Use Quick Practice or Cards for a single-module session.",
     "ctx": "new Notice @12375",
-    "vars": []
+    "vars": [],
+    "es": "El repaso mixto necesita MCQ Tracker y Tarjetas activados. Usa Práctica rápida o Tarjetas para una sesión de un solo módulo."
   },
   "plugin_0187": {
     "en": "Nothing is due across both modules yet.",
     "ctx": "new Notice @12386",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay nada pendiente en ambos módulos."
   },
   "plugin_0188": {
     "en": "Open an export file first (an .enex, .json, .csv or .md export).",
     "ctx": "new Notice @12522",
-    "vars": []
+    "vars": [],
+    "es": "Abre primero un archivo de exportación (una exportación .enex, .json, .csv o .md)."
   },
   "plugin_0189": {
     "en": "Could not read the clipboard. Copy the export's text first.",
     "ctx": "new Notice @12536",
-    "vars": []
+    "vars": [],
+    "es": "No se pudo leer el portapapeles. Copia primero el texto de la exportación."
   },
   "plugin_0190": {
     "en": "Finish or discard the current focus session first.",
     "ctx": "new Notice @13310",
-    "vars": []
+    "vars": [],
+    "es": "Termina o descarta primero la sesión de concentración actual."
   },
   "plugin_0191": {
     "en": "That session was too short to log.",
     "ctx": "new Notice @13326",
-    "vars": []
+    "vars": [],
+    "es": "Esa sesión fue demasiado corta para registrarla."
   },
   "plugin_0192": {
     "en": "No question or card notes found.",
     "ctx": "new Notice @13404",
-    "vars": []
+    "vars": [],
+    "es": "No se encontraron notas de preguntas ni de tarjetas."
   },
   "plugin_0193": {
     "en": "Saved offline. This result will be added to the note when the vault is writable.",
     "ctx": "new Notice @13501",
-    "vars": []
+    "vars": [],
+    "es": "Guardado sin conexión. Este resultado se añadirá a la nota cuando el vault admita escritura."
   },
   "plugin_0194": {
     "en": "FSRS couldn't schedule this question, so the simple ladder was used.",
     "ctx": "new Notice @13514",
-    "vars": []
+    "vars": [],
+    "es": "FSRS no pudo programar esta pregunta y se usó la escala simple."
   },
   "plugin_0195": {
     "en": "SM-2 couldn't schedule this item, so the simple ladder was used.",
     "ctx": "new Notice @13516",
-    "vars": []
+    "vars": [],
+    "es": "SM-2 no pudo programar este elemento y se usó la escala simple."
   },
   "plugin_0196": {
     "en": "No recent AI-generated practice notes to undo.",
     "ctx": "new Notice @13732",
-    "vars": []
+    "vars": [],
+    "es": "No hay notas de práctica recientes generadas por IA que deshacer."
   },
   "plugin_0197": {
     "en": "Restored the previous study status.",
     "ctx": "new Notice @13758",
-    "vars": []
+    "vars": [],
+    "es": "Estado de estudio anterior restaurado."
   },
   "plugin_0198": {
     "en": "This note is not a question.",
     "ctx": "new Notice @13808",
-    "vars": []
+    "vars": [],
+    "es": "Esta nota no es una pregunta."
   },
   "plugin_0199": {
     "en": "This question is not marked needs fixing.",
     "ctx": "new Notice @13809",
-    "vars": []
+    "vars": [],
+    "es": "Esta pregunta no está marcada como pendiente de corrección."
   },
   "plugin_0200": {
     "en": "Marked fixed. Review history is unchanged.",
     "ctx": "new Notice @13825",
-    "vars": []
+    "vars": [],
+    "es": "Marcada como corregida. El historial de repaso no cambió."
   },
   "plugin_0201": {
     "en": "Saved {path}.",
     "ctx": "new Notice @13937",
     "vars": [
       "path"
-    ]
+    ],
+    "es": "Guardado: {path}."
   },
   "plugin_0202": {
     "en": "Preparing local transcription...",
     "ctx": "new Notice @14213",
-    "vars": []
+    "vars": [],
+    "es": "Preparando transcripción local…"
   },
   "plugin_0203": {
     "en": "Transcribing {title}...",
     "ctx": "new Notice @14339",
     "vars": [
       "title"
-    ]
+    ],
+    "es": "Transcribiendo {title}…"
   },
   "plugin_0204": {
     "en": "Table formatted.",
     "ctx": "new Notice @14550",
-    "vars": []
+    "vars": [],
+    "es": "Tabla con formato."
   },
   "plugin_0205": {
     "en": "Every table is already formatted.",
     "ctx": "new Notice @14776",
-    "vars": []
+    "vars": [],
+    "es": "Todas las tablas ya tienen formato."
   },
   "plugin_0206": {
     "en": "The pasted rows are already in the table.",
     "ctx": "new Notice @15045",
-    "vars": []
+    "vars": [],
+    "es": "Las filas pegadas ya están en la tabla."
   },
   "plugin_0207": {
     "en": "Table transposed.",
     "ctx": "new Notice @15053",
-    "vars": []
+    "vars": [],
+    "es": "Tabla traspuesta."
   },
   "plugin_0208": {
     "en": "Table copied as CSV.",
     "ctx": "new Notice @15118",
-    "vars": []
+    "vars": [],
+    "es": "Tabla copiada como CSV."
   },
   "plugin_0209": {
     "en": "Source not found: {target}",
     "ctx": "new Notice @15409",
     "vars": [
       "target"
-    ]
+    ],
+    "es": "Fuente no encontrada: {target}"
   },
   "plugin_0210": {
     "en": "Card archive is off. Turn it on in Settings, Global, Modules.",
     "ctx": "new Notice @15575",
-    "vars": []
+    "vars": [],
+    "es": "El archivo de tarjetas está desactivado. Actívalo en Ajustes, Global, Módulos."
   },
   "plugin_0211": {
     "en": "Course templates are off. Turn them on in Settings, Global, Modules.",
     "ctx": "new Notice @15653",
-    "vars": []
+    "vars": [],
+    "es": "Las plantillas de asignatura están desactivadas. Actívalas en Ajustes, Global, Módulos."
   },
   "plugin_0212": {
     "en": "That part changed since the delete, so it was left as it is.",
     "ctx": "new Notice @15915",
-    "vars": []
+    "vars": [],
+    "es": "Esa parte cambió desde la eliminación y se dejó como está."
   },
   "plugin_0213": {
     "en": "That part changed since the delete, so it was left as it is.",
     "ctx": "new Notice @15927",
-    "vars": []
+    "vars": [],
+    "es": "Esa parte cambió desde la eliminación y se dejó como está."
   },
   "plugin_0214": {
     "en": "Restored.",
     "ctx": "new Notice @15937",
-    "vars": []
+    "vars": [],
+    "es": "Restaurado."
   },
   "plugin_0215": {
     "en": "Could not restore that. Nothing was changed; try again.",
     "ctx": "new Notice @15938",
-    "vars": []
+    "vars": [],
+    "es": "No se pudo restaurar eso. No cambió nada; inténtalo de nuevo."
   },
   "plugin_0216": {
     "en": "The mirror note holds no task edits to apply.",
     "ctx": "new Notice @16100",
-    "vars": []
+    "vars": [],
+    "es": "La nota espejo no tiene ediciones de tareas que aplicar."
   },
   "plugin_0217": {
     "en": "Back",
     "ctx": "prop text: @143",
-    "vars": []
+    "vars": [],
+    "es": "Atrás"
   },
   "plugin_0218": {
     "en": "Next",
     "ctx": "prop text: @145",
-    "vars": []
+    "vars": [],
+    "es": "Siguiente"
   },
   "plugin_0219": {
     "en": "Open Day view",
     "ctx": "prop text: @147",
-    "vars": []
+    "vars": [],
+    "es": "Abrir la vista de día"
   },
   "plugin_0220": {
     "en": "Agent review",
     "ctx": "prop label: @7183",
-    "vars": []
+    "vars": [],
+    "es": "Revisión del agente"
   },
   "plugin_0221": {
     "en": "Quiz definition",
     "ctx": "prop text: @8451",
-    "vars": []
-  },
-  "plugin_0222": {
-    "en": "${parsed.id ? ",
-    "ctx": "prop text: @8453",
-    "vars": []
+    "vars": [],
+    "es": "Definición de cuestionario"
   },
   "plugin_0223": {
     "en": "Add an ID to this block so a playable-quiz block can find it.",
     "ctx": "prop text: @8458",
-    "vars": []
+    "vars": [],
+    "es": "Añade un ID a este bloque para que un bloque de cuestionario jugable lo encuentre."
   },
   "plugin_0224": {
     "en": "playable-quiz needs an Id: line naming a quiz-definition block.",
     "ctx": "prop text: @8469",
-    "vars": []
+    "vars": [],
+    "es": "playable-quiz necesita una línea Id: que nombre un bloque quiz-definition."
   },
   "plugin_0225": {
     "en": "Use either Bind: or Copy: on a mirror block, not both.",
     "ctx": "prop text: @8485",
-    "vars": []
+    "vars": [],
+    "es": "Usa Bind: o Copy: en un bloque espejo, no ambas."
   },
   "plugin_0226": {
     "en": "The block with id \"{bindingId}\" is itself a mirror. Point it at a block that contains questions.",
     "ctx": "prop text: @8499",
     "vars": [
       "bindingId"
-    ]
+    ],
+    "es": "El bloque con id «{bindingId}» es a su vez un espejo. Apúntalo a un bloque con preguntas."
   },
   "plugin_0227": {
     "en": "The block with id \"{bindingId}\" has no questions to mirror.",
     "ctx": "prop text: @8504",
     "vars": [
       "bindingId"
-    ]
+    ],
+    "es": "El bloque con id «{bindingId}» no tiene preguntas que duplicar."
   },
   "plugin_0228": {
     "en": "This quiz block has no questions. Start a question with Q: and add choices with A., B., ...",
     "ctx": "prop text: @8510",
-    "vars": []
+    "vars": [],
+    "es": "Este bloque de cuestionario no tiene preguntas. Empieza una pregunta con Q: y añade opciones con A., B., …"
   },
   "plugin_0229": {
     "en": "Shared-option questions are off. Turn on Shared-option quiz questions under Settings → MCQ Review.",
     "ctx": "prop text: @8607",
-    "vars": []
+    "vars": [],
+    "es": "Las preguntas de opciones compartidas están desactivadas. Activa Preguntas de cuestionario de opciones compartidas en Ajustes → Repaso MCQ."
   },
   "plugin_0230": {
     "en": "Reorder questions are off. Turn on Inline reorder questions under Settings → MCQ Review.",
     "ctx": "prop text: @8635",
-    "vars": []
+    "vars": [],
+    "es": "Las preguntas de reordenar están desactivadas. Activa Preguntas de cuestionario de reordenar en línea en Ajustes → Repaso MCQ."
   },
   "plugin_0231": {
     "en": "Check order",
     "ctx": "prop text: @8664",
-    "vars": []
+    "vars": [],
+    "es": "Comprobar orden"
   },
   "plugin_0232": {
     "en": "Use ▲ and ▼ to put the items in order, then check.",
     "ctx": "prop text: @8670",
-    "vars": []
+    "vars": [],
+    "es": "Usa ▲ y ▼ para ordenar los elementos y comprueba."
   },
   "plugin_0233": {
     "en": "Numeric questions are off. Turn on Inline numeric questions under Settings → MCQ Review.",
     "ctx": "prop text: @8673",
-    "vars": []
+    "vars": [],
+    "es": "Las preguntas numéricas están desactivadas. Activa Preguntas numéricas en línea en Ajustes → Repaso MCQ."
   },
   "plugin_0234": {
     "en": "Your answer",
     "ctx": "prop placeholder: @8676",
-    "vars": []
+    "vars": [],
+    "es": "Tu respuesta"
   },
   "plugin_0235": {
     "en": "Check answer",
     "ctx": "prop text: @8684",
-    "vars": []
+    "vars": [],
+    "es": "Comprobar respuesta"
   },
   "plugin_0236": {
     "en": "Check",
     "ctx": "prop text: @8700",
-    "vars": []
+    "vars": [],
+    "es": "Comprobar"
   },
   "plugin_0237": {
     "en": "Your answer",
     "ctx": "prop placeholder: @8706",
-    "vars": []
+    "vars": [],
+    "es": "Tu respuesta"
   },
   "plugin_0238": {
     "en": "Check answer",
     "ctx": "prop text: @8711",
-    "vars": []
+    "vars": [],
+    "es": "Comprobar respuesta"
   },
   "plugin_0239": {
     "en": "Evaluate with AI",
     "ctx": "prop text: @8715",
-    "vars": []
+    "vars": [],
+    "es": "Evaluar con IA"
   },
   "plugin_0240": {
     "en": "Show analysis",
     "ctx": "prop text: @8771",
-    "vars": []
+    "vars": [],
+    "es": "Mostrar análisis"
   },
   "plugin_0241": {
     "en": "Submit answer",
     "ctx": "prop text: @8845",
-    "vars": []
+    "vars": [],
+    "es": "Enviar respuesta"
   },
   "plugin_0242": {
     "en": "Quiz Maker is off. Turn it on in Settings, Global, Modules.",
     "ctx": "prop text: @8854",
-    "vars": []
+    "vars": [],
+    "es": "El creador de cuestionarios está desactivado. Actívalo en Ajustes, Global, Módulos."
   },
   "plugin_0243": {
     "en": "SAT Math is off. Turn it on in Settings, Global, Modules.",
     "ctx": "prop text: @8863",
-    "vars": []
+    "vars": [],
+    "es": "SAT Matemáticas está desactivado. Actívalo en Ajustes, Global, Módulos."
   },
   "plugin_0244": {
     "en": "SFC Cards is off. Turn it on in Settings, Global, Modules.",
     "ctx": "prop text: @8872",
-    "vars": []
+    "vars": [],
+    "es": "Las tarjetas SFC están desactivadas. Actívalas en Ajustes, Global, Módulos."
   },
   "plugin_0245": {
     "en": "CBT Exam is off. Turn it on in Settings, Global, Modules.",
     "ctx": "prop text: @8881",
-    "vars": []
+    "vars": [],
+    "es": "El examen CBT está desactivado. Actívalo en Ajustes, Global, Módulos."
   },
   "plugin_0246": {
     "en": "Study map is off. Turn it on in Settings, Global, Modules.",
     "ctx": "prop text: @8890",
-    "vars": []
+    "vars": [],
+    "es": "El mapa de estudio está desactivado. Actívalo en Ajustes, Global, Módulos."
   },
   "plugin_0247": {
     "en": "Vault search is off. Turn it on in Settings, Global, Modules.",
     "ctx": "prop text: @8899",
-    "vars": []
+    "vars": [],
+    "es": "La búsqueda del vault está desactivada. Actívala en Ajustes, Global, Módulos."
   },
   "plugin_0248": {
     "en": "Simple quiz",
     "ctx": "prop text: @9049",
-    "vars": []
+    "vars": [],
+    "es": "Cuestionario simple"
   },
   "plugin_0249": {
     "en": "No cards found. Add a quizjson block to this note, or set sources to a note or folder.",
     "ctx": "prop text: @9065",
-    "vars": []
+    "vars": [],
+    "es": "No se encontraron tarjetas. Añade un bloque quizjson a esta nota o fija orígenes a una nota o carpeta."
   },
   "plugin_0250": {
     "en": "Start simple quiz",
     "ctx": "prop text: @9076",
-    "vars": []
+    "vars": [],
+    "es": "Empezar cuestionario simple"
   },
   "plugin_0251": {
     "en": "Start again",
     "ctx": "prop text: @9094",
-    "vars": []
+    "vars": [],
+    "es": "Empezar de nuevo"
   },
   "plugin_0252": {
     "en": "Show answer",
     "ctx": "prop text: @9110",
-    "vars": []
+    "vars": [],
+    "es": "Mostrar respuesta"
   },
   "plugin_0253": {
     "en": "Missed",
     "ctx": "prop text: @9123",
-    "vars": []
+    "vars": [],
+    "es": "Fallada"
   },
   "plugin_0254": {
     "en": "Got it",
     "ctx": "prop text: @9126",
-    "vars": []
+    "vars": [],
+    "es": "Acertada"
   },
   "plugin_0255": {
     "en": "Simple quiz today",
     "ctx": "prop text: @9148",
-    "vars": []
+    "vars": [],
+    "es": "Cuestionario simple de hoy"
   },
   "plugin_0256": {
     "en": "Simple quiz charts",
     "ctx": "prop text: @9165",
-    "vars": []
+    "vars": [],
+    "es": "Gráficos del cuestionario simple"
   },
   "plugin_0257": {
     "en": "Last 30 days · cards reviewed and quizzes completed",
     "ctx": "prop text: @9166",
-    "vars": []
+    "vars": [],
+    "es": "Últimos 30 días · tarjetas repasadas y cuestionarios completados"
   },
   "plugin_0258": {
     "en": "Calendar is off. Turn it on in Settings, Global.",
     "ctx": "prop text: @10680",
-    "vars": []
+    "vars": [],
+    "es": "El calendario está desactivado. Actívalo en Ajustes, Global."
   },
   "plugin_0259": {
     "en": "The MCQ Tracker module is off. Turn it on in Settings, Global.",
     "ctx": "prop text: @10694",
-    "vars": []
+    "vars": [],
+    "es": "El módulo MCQ Tracker está desactivado. Actívalo en Ajustes, Global."
   },
   "plugin_0260": {
     "en": "Calculated locally.",
     "ctx": "prop text: @10738",
-    "vars": []
+    "vars": [],
+    "es": "Calculado en local."
   },
   "plugin_0261": {
     "en": "Refresh",
     "ctx": "prop text: @10740",
-    "vars": []
+    "vars": [],
+    "es": "Actualizar"
   },
   "plugin_0262": {
     "en": "Undo",
     "ctx": "prop text: @13551",
-    "vars": []
+    "vars": [],
+    "es": "Deshacer"
   },
   "plugin_0263": {
     "en": "Cancel",
     "ctx": "prop text: @14180",
-    "vars": []
+    "vars": [],
+    "es": "Cancelar"
   },
   "plugin_0264": {
     "en": "Undo",
     "ctx": "prop text: @15731",
-    "vars": []
+    "vars": [],
+    "es": "Deshacer"
   },
   "plugin_0265": {
     "en": "Advanced Tables: controls",
     "ctx": "ribbon @557",
-    "vars": []
+    "vars": [],
+    "es": "Tablas avanzadas: controles"
   },
   "plugin_0266": {
     "en": "Advanced Tables: controls",
     "ctx": "ribbon @14656",
-    "vars": []
+    "vars": [],
+    "es": "Tablas avanzadas: controles"
   },
   "cmd_import_study_bundle": {
     "en": "Import a study bundle (restore questions and flashcards)",
     "ctx": "command \"import-study-bundle\"",
-    "vars": []
+    "vars": [],
+    "es": "Importar un paquete de estudio (restaurar preguntas y tarjetas)"
   },
   "cmd_backup_settings_now": {
     "en": "Back up plugin settings now",
     "ctx": "command \"backup-settings-now\"",
-    "vars": []
+    "vars": [],
+    "es": "Hacer copia de seguridad de los ajustes ahora"
   },
   "cmd_restore_settings_backup": {
     "en": "Restore plugin settings from a backup",
     "ctx": "command \"restore-settings-backup\"",
-    "vars": []
+    "vars": [],
+    "es": "Restaurar los ajustes desde una copia de seguridad"
   },
   "cmd_pdf_open_link": {
     "en": "PDF: open a copied deep link",
     "ctx": "command \"pdf-open-link\"",
-    "vars": []
+    "vars": [],
+    "es": "PDF: abrir un enlace profundo copiado"
   },
   "cmd_practice_folder": {
     "en": "Practice a folder...",
     "ctx": "command \"practice-folder\"",
-    "vars": []
+    "vars": [],
+    "es": "Practicar una carpeta…"
   },
   "cmd_practice_current_folder": {
     "en": "Practice the folder of this note",
     "ctx": "command \"practice-current-folder\"",
-    "vars": []
+    "vars": [],
+    "es": "Practicar la carpeta de esta nota"
   },
   "cmd_retry_pending_attempts": {
     "en": "Retry saving offline practice results",
     "ctx": "command \"retry-pending-attempts\"",
-    "vars": []
+    "vars": [],
+    "es": "Reintentar guardar los resultados de práctica sin conexión"
   },
   "cmd_calendar_note_next_class": {
     "en": "Calendar: create or open the note for the next class",
     "ctx": "command \"calendar-note-next-class\"",
-    "vars": []
+    "vars": [],
+    "es": "Calendario: crear o abrir la nota de la próxima clase"
   },
   "cmd_generate_spaced_quiz": {
     "en": "Spaced quiz: generate from this note",
     "ctx": "command \"generate-spaced-quiz\"",
-    "vars": []
+    "vars": [],
+    "es": "Cuestionario espaciado: generar desde esta nota"
   },
   "cmd_auto_anki_send": {
     "en": "Auto Anki: send this note or selection",
     "ctx": "command \"auto-anki-send\"",
-    "vars": []
+    "vars": [],
+    "es": "Auto Anki: enviar esta nota o selección"
   },
   "cmd_practice_note": {
     "en": "Practice this note only",
     "ctx": "command \"practice-note\"",
-    "vars": []
+    "vars": [],
+    "es": "Practicar solo esta nota"
   },
   "cmd_cards_extract_note": {
     "en": "Flashcards: extract flashcards from this note",
     "ctx": "command \"cards-extract-note\"",
-    "vars": []
+    "vars": [],
+    "es": "Tarjetas: extraer tarjetas desde esta nota"
   },
   "cmd_lecture_practice": {
     "en": "Generate practice from this lecture",
     "ctx": "command \"lecture-practice\"",
-    "vars": []
+    "vars": [],
+    "es": "Generar práctica desde esta lección"
   },
   "cmd_generate_from_note": {
     "en": "AI: generate practice from this note",
     "ctx": "command \"generate-from-note\"",
-    "vars": []
+    "vars": [],
+    "es": "IA: generar práctica desde esta nota"
   },
   "cmd_verify_answer_ai": {
     "en": "AI: verify the answer for this note",
     "ctx": "command \"verify-answer-ai\"",
-    "vars": []
+    "vars": [],
+    "es": "IA: verificar la respuesta de esta nota"
   },
   "cmd_verify_calculation_note": {
     "en": "Verify this answer by calculation",
     "ctx": "command \"verify-calculation-note\"",
-    "vars": []
+    "vars": [],
+    "es": "Verificar esta respuesta por cálculo"
   },
   "cmd_verify_calculation_all": {
     "en": "Verify numeric answers by calculation",
     "ctx": "command \"verify-calculation-all\"",
-    "vars": []
+    "vars": [],
+    "es": "Verificar respuestas numéricas por cálculo"
   },
   "cmd_cards_grade_pending": {
     "en": "Flashcards: grade pending typed answers",
     "ctx": "command \"cards-grade-pending\"",
-    "vars": []
+    "vars": [],
+    "es": "Tarjetas: calificar respuestas escritas pendientes"
   },
   "cmd_study_agent_skill": {
     "en": "Study agent: create a skill note",
     "ctx": "command \"study-agent-skill\"",
-    "vars": []
+    "vars": [],
+    "es": "Agente de estudio: crear una nota de habilidad"
   },
   "cmd_study_agent_project": {
     "en": "Study agent: create a chat project",
     "ctx": "command \"study-agent-project\"",
-    "vars": []
+    "vars": [],
+    "es": "Agente de estudio: crear un proyecto de chat"
   },
   "cmd_study_agent_cost": {
     "en": "Study agent: show this chat's cost estimate",
     "ctx": "command \"study-agent-cost\"",
-    "vars": []
+    "vars": [],
+    "es": "Agente de estudio: mostrar el coste estimado de este chat"
   },
   "cmd_study_agent_memory": {
     "en": "Study agent: manage saved memory",
     "ctx": "command \"study-agent-memory\"",
-    "vars": []
+    "vars": [],
+    "es": "Agente de estudio: gestionar la memoria guardada"
   },
   "cmd_study_agent_export": {
     "en": "Study agent: export a conversation as Markdown",
     "ctx": "command \"study-agent-export\"",
-    "vars": []
+    "vars": [],
+    "es": "Agente de estudio: exportar una conversación como Markdown"
   },
   "cmd_study_agent_rewind": {
     "en": "Study agent: rewind to the last question",
     "ctx": "command \"study-agent-rewind\"",
-    "vars": []
+    "vars": [],
+    "es": "Agente de estudio: volver a la última pregunta"
   },
   "cmd_study_agent_fork": {
     "en": "Study agent: fork from the last question",
     "ctx": "command \"study-agent-fork\"",
-    "vars": []
+    "vars": [],
+    "es": "Agente de estudio: bifurcar desde la última pregunta"
   },
   "cmd_study_agent_plan": {
     "en": "Study agent: plan a multi-step task",
     "ctx": "command \"study-agent-plan\"",
-    "vars": []
+    "vars": [],
+    "es": "Agente de estudio: planificar una tarea de varios pasos"
   },
   "cmd_study_agent_attach_pdf": {
     "en": "Study agent: attach a PDF",
     "ctx": "command \"study-agent-attach-pdf\"",
-    "vars": []
+    "vars": [],
+    "es": "Agente de estudio: adjuntar un PDF"
   },
   "cmd_study_agent_diagnostics": {
     "en": "Study agent: save diagnostics bundle",
     "ctx": "command \"study-agent-diagnostics\"",
-    "vars": []
+    "vars": [],
+    "es": "Agente de estudio: guardar el paquete de diagnóstico"
   },
   "cmd_cards_rescan_plain": {
     "en": "Flashcards: rescan plain Markdown folder",
     "ctx": "command \"cards-rescan-plain\"",
-    "vars": []
+    "vars": [],
+    "es": "Tarjetas: reexaminar la carpeta Markdown simple"
   },
   "cmd_spaced_everything_review": {
     "en": "Spaced Everything: review due notes",
     "ctx": "command \"spaced-everything-review\"",
-    "vars": []
+    "vars": [],
+    "es": "Spaced Everything: repasar notas pendientes"
   },
   "cmd_spaced_everything_log": {
     "en": "Spaced Everything: log review outcome for this note",
     "ctx": "command \"spaced-everything-log\"",
-    "vars": []
+    "vars": [],
+    "es": "Spaced Everything: registrar el resultado del repaso de esta nota"
   },
   "cmd_simple_note_quiz": {
     "en": "Simple note quiz: start on this note",
     "ctx": "command \"simple-note-quiz\"",
-    "vars": []
+    "vars": [],
+    "es": "Cuestionario simple de nota: empezar en esta nota"
   },
   "cmd_find_question": {
     "en": "Find a question by ID",
     "ctx": "command \"find-question\"",
-    "vars": []
+    "vars": [],
+    "es": "Buscar una pregunta por ID"
   },
   "cmd_rename_source_id": {
     "en": "Rename old source_question_id properties to official_question_id",
     "ctx": "command \"rename-source-id\"",
-    "vars": []
+    "vars": [],
+    "es": "Cambiar propiedades source_question_id antiguas a official_question_id"
   },
   "cmd_open_ai_assistant": {
     "en": "Open AI assistant (OpenCode)",
     "ctx": "command \"open-ai-assistant\"",
-    "vars": []
+    "vars": [],
+    "es": "Abrir el asistente de IA (OpenCode)"
   },
   "cmd_next_question": {
     "en": "Next question (from current filters)",
     "ctx": "command \"next-question\"",
-    "vars": []
+    "vars": [],
+    "es": "Siguiente pregunta (según filtros actuales)"
   },
   "cmd_toggle_flag": {
     "en": "Toggle flag on this question",
     "ctx": "command \"toggle-flag\"",
-    "vars": []
+    "vars": [],
+    "es": "Activar o desactivar la marca en esta pregunta"
   },
   "cmd_mark_question_fixed": {
     "en": "Mark this question fixed",
     "ctx": "command \"mark-question-fixed\"",
-    "vars": []
+    "vars": [],
+    "es": "Marcar esta pregunta como corregida"
   },
   "cmd_add_fields_this_note": {
     "en": "Add missing tracking properties to this note",
     "ctx": "command \"add-fields-this-note\"",
-    "vars": []
+    "vars": [],
+    "es": "Añadir propiedades de seguimiento ausentes a esta nota"
   },
   "cmd_add_fields_all": {
     "en": "Add missing tracking properties to all question notes",
     "ctx": "command \"add-fields-all\"",
-    "vars": []
+    "vars": [],
+    "es": "Añadir propiedades de seguimiento ausentes a todas las notas de preguntas"
   },
   "cmd_repair_review_history": {
     "en": "Repair review counters from history",
     "ctx": "command \"repair-review-history\"",
-    "vars": []
+    "vars": [],
+    "es": "Reparar contadores de repaso desde el historial"
   },
   "cmd_tables_format_all": {
     "en": "Tables: format every table in this note",
     "ctx": "command \"tables-format-all\"",
-    "vars": []
+    "vars": [],
+    "es": "Tablas: dar formato a todas las tablas de esta nota"
   },
   "cmd_tables_open_controls": {
     "en": "Tables: open the table controls panel",
     "ctx": "command \"tables-open-controls\"",
-    "vars": []
+    "vars": [],
+    "es": "Tablas: abrir el panel de controles de tabla"
   },
   "plugin_0456.one": {
-    "en": "Saved {sent} practice result that were waiting offline.",
+    "en": "Saved {sent} practice result that was waiting offline.",
     "ctx": "Notice plural @519",
     "vars": [
       "sent"
-    ]
+    ],
+    "es": "Guardado {sent} resultado de práctica que esperaba sin conexión."
   },
   "plugin_0456.other": {
     "en": "Saved {sent} practice results that were waiting offline.",
     "ctx": "Notice plural @519",
     "vars": [
       "sent"
-    ]
+    ],
+    "es": "Guardados {sent} resultados de práctica que esperaban sin conexión."
   },
   "plugin_0457.one": {
     "en": "Graded {graded} typed answer that was waiting for AI.",
@@ -2569,7 +3054,8 @@
     "ctx": "Notice @636",
     "vars": [
       "detail"
-    ]
+    ],
+    "es": "Falló la importación del paquete de estudio: {detail}"
   },
   "plugin_0459.one": {
     "en": "{remaining} result still waiting for the vault to be writable.",
@@ -2608,14 +3094,16 @@
     "ctx": "Notice @830",
     "vars": [
       "path"
-    ]
+    ],
+    "es": "Creado: {path}."
   },
   "plugin_0462": {
     "en": "Could not check that answer by calculation: {detail}. The note was not changed; try again.",
     "ctx": "Notice @955",
     "vars": [
       "detail"
-    ]
+    ],
+    "es": "No se pudo comprobar esa respuesta por cálculo: {detail}. La nota no cambió; inténtalo de nuevo."
   },
   "plugin_0463.one": {
     "en": "Graded {graded}; {remaining} answer still waiting.",
@@ -2656,70 +3144,80 @@
     "ctx": "Notice @988",
     "vars": [
       "detail"
-    ]
+    ],
+    "es": "No se pudo crear la nota de habilidad: {detail}"
   },
   "plugin_0466": {
     "en": "Could not create the project: {detail}",
     "ctx": "Notice @997",
     "vars": [
       "detail"
-    ]
+    ],
+    "es": "No se pudo crear el proyecto: {detail}"
   },
   "plugin_0467": {
     "en": "Could not export the conversation: {detail}",
     "ctx": "Notice @1016",
     "vars": [
       "detail"
-    ]
+    ],
+    "es": "No se pudo exportar la conversación: {detail}"
   },
   "plugin_0468": {
     "en": "Could not rewind the conversation: {detail}",
     "ctx": "Notice @1025",
     "vars": [
       "detail"
-    ]
+    ],
+    "es": "No se pudo rebobinar la conversación: {detail}"
   },
   "plugin_0469": {
     "en": "Could not fork the conversation: {detail}",
     "ctx": "Notice @1034",
     "vars": [
       "detail"
-    ]
+    ],
+    "es": "No se pudo bifurcar la conversación: {detail}"
   },
   "plugin_0470": {
     "en": "Could not start the plan: {detail}",
     "ctx": "Notice @1043",
     "vars": [
       "detail"
-    ]
+    ],
+    "es": "No se pudo empezar el plan: {detail}"
   },
   "plugin_0471": {
     "en": "Could not attach the PDF: {detail}",
     "ctx": "Notice @1052",
     "vars": [
       "detail"
-    ]
+    ],
+    "es": "No se pudo adjuntar el PDF: {detail}"
   },
   "plugin_0472": {
     "en": "Could not save the diagnostics bundle: {detail}",
     "ctx": "Notice @1061",
     "vars": [
       "detail"
-    ]
+    ],
+    "es": "No se pudo guardar el paquete de diagnóstico: {detail}"
   },
   "plugin_0473": {
     "en": "Could not start the note quiz: {detail}. Check the note has a quiz block, then try again.",
     "ctx": "Notice @1113",
     "vars": [
       "detail"
-    ]
+    ],
+    "es": "No se pudo empezar el cuestionario de la nota: {detail}. Comprueba que la nota tiene un bloque de cuestionario e inténtalo de nuevo."
   },
   "plugin_0474": {
     "en": "Could not export the archive: {detail}. Check the destination folder is writable, then try again.",
     "ctx": "Notice @1118",
     "vars": [
       "detail"
-    ]
+    ],
+    "es": "No se pudo exportar el archivo: {detail}. Comprueba que la carpeta destino admite escritura e inténtalo de nuevo."
   },
   "plugin_0475": {
     "en": "Knowledge record: {concepts} concepts from {notes} notes ({known} known, {due} due).",
@@ -2729,7 +3227,8 @@
       "notes",
       "known",
       "due"
-    ]
+    ],
+    "es": "Registro de conocimiento: {concepts} conceptos de {notes} notas ({known} conocidos, {due} pendientes)."
   },
   "plugin_0476.one": {
     "en": "{failed} note could not be read and was skipped. Open it once, then build the record again.",
@@ -2802,14 +3301,16 @@
     "ctx": "Notice @3491",
     "vars": [
       "path"
-    ]
+    ],
+    "es": "No hay {path} en este vault."
   },
   "plugin_0481": {
     "en": "Could not ask the Study agent: {detail}",
     "ctx": "Notice @3746",
     "vars": [
       "detail"
-    ]
+    ],
+    "es": "No se pudo preguntar al agente de estudio: {detail}"
   },
   "plugin_0482": {
     "en": "Wrote {path} from {cards} cards.",
@@ -2817,7 +3318,8 @@
     "vars": [
       "path",
       "cards"
-    ]
+    ],
+    "es": "Escrito {path} desde {cards} tarjetas."
   },
   "plugin_0483": {
     "en": "Wrote {path} with {length} cards.",
@@ -2825,42 +3327,48 @@
     "vars": [
       "path",
       "length"
-    ]
+    ],
+    "es": "Escrito {path} con {length} tarjetas."
   },
   "plugin_0484": {
     "en": "{title} has no sections turned on. Turn them on in Settings, Global, Modules.",
     "ctx": "Notice @4782",
     "vars": [
       "title"
-    ]
+    ],
+    "es": "{title} no tiene secciones activadas. Actívalas en Ajustes, Global, Módulos."
   },
   "plugin_0485": {
     "en": "Created {path}.",
     "ctx": "Notice @5308",
     "vars": [
       "path"
-    ]
+    ],
+    "es": "Creado: {path}."
   },
   "plugin_0486": {
     "en": "Created {path}.",
     "ctx": "Notice @5471",
     "vars": [
       "path"
-    ]
+    ],
+    "es": "Creado: {path}."
   },
   "plugin_0487": {
     "en": "I couldn't read that PDF: {detail}",
     "ctx": "Notice @5700",
     "vars": [
       "detail"
-    ]
+    ],
+    "es": "No se pudo leer ese PDF: {detail}"
   },
   "plugin_0488": {
     "en": "Created {path}.",
     "ctx": "Notice @5864",
     "vars": [
       "path"
-    ]
+    ],
+    "es": "Creado: {path}."
   },
   "plugin_0489.one": {
     "en": "Created {length} image occlusion card.",
@@ -2883,28 +3391,32 @@
     "ctx": "Notice @5991",
     "vars": [
       "detail"
-    ]
+    ],
+    "es": "El chat rápido no pudo enviar: {detail}"
   },
   "plugin_0491": {
     "en": "Could not open that chat link: {detail}",
     "ctx": "Notice @6007",
     "vars": [
       "detail"
-    ]
+    ],
+    "es": "No se pudo abrir ese enlace de chat: {detail}"
   },
   "plugin_0492": {
     "en": "Saved a memory fact on this device: \"{text}\"",
     "ctx": "Notice @6155",
     "vars": [
       "text"
-    ]
+    ],
+    "es": "Dato de memoria guardado en este dispositivo: «{text}»"
   },
   "plugin_0493": {
     "en": "Could not start the plan: {detail}",
     "ctx": "Notice @6230",
     "vars": [
       "detail"
-    ]
+    ],
+    "es": "No se pudo empezar el plan: {detail}"
   },
   "plugin_0494.one": {
     "en": "Undid agent edits in {restored} note.",
@@ -2929,7 +3441,8 @@
       "questions",
       "cards",
       "path"
-    ]
+    ],
+    "es": "Exportadas {questions} preguntas y {cards} tarjetas a {path}."
   },
   "plugin_0496.one": {
     "en": "Shared {length} question note from {where} as {path}.",
@@ -2938,7 +3451,8 @@
       "length",
       "where",
       "path"
-    ]
+    ],
+    "es": "Compartida {length} nota de preguntas desde {where} como {path}."
   },
   "plugin_0496.other": {
     "en": "Shared {length} question notes from {where} as {path}.",
@@ -2947,112 +3461,128 @@
       "length",
       "where",
       "path"
-    ]
+    ],
+    "es": "Compartidas {length} notas de preguntas desde {where} como {path}."
   },
   "plugin_0497": {
     "en": "Folder export failed: {detail}",
     "ctx": "Notice @8189",
     "vars": [
       "detail"
-    ]
+    ],
+    "es": "Falló la exportación de la carpeta: {detail}"
   },
   "plugin_0498": {
     "en": "Settings restore failed: {detail}",
     "ctx": "Notice @8275",
     "vars": [
       "detail"
-    ]
+    ],
+    "es": "Falló la restauración de ajustes: {detail}"
   },
   "plugin_0499": {
     "en": "Study bundle import failed: {detail}",
     "ctx": "Notice @8314",
     "vars": [
       "detail"
-    ]
+    ],
+    "es": "Falló la importación del paquete de estudio: {detail}"
   },
   "plugin_0500": {
     "en": "Could not record this inline answer: {detail}",
     "ctx": "Notice @8575",
     "vars": [
       "detail"
-    ]
+    ],
+    "es": "No se pudo registrar esta respuesta en línea: {detail}"
   },
   "plugin_0501": {
     "en": "Could not export this quiz result: {detail}",
     "ctx": "Notice @8582",
     "vars": [
       "detail"
-    ]
+    ],
+    "es": "No se pudo exportar este resultado de cuestionario: {detail}"
   },
   "plugin_0502": {
     "en": "Could not record this quiz attempt: {detail}",
     "ctx": "Notice @8589",
     "vars": [
       "detail"
-    ]
+    ],
+    "es": "No se pudo registrar este intento de cuestionario: {detail}"
   },
   "plugin_0503": {
     "en": "Could not save the simple-quiz result: {detail}. Your score is still on screen; check that the plugin can write its settings, then try again.",
     "ctx": "Notice @9084",
     "vars": [
       "detail"
-    ]
+    ],
+    "es": "No se pudo guardar el resultado del cuestionario simple: {detail}. Tu puntuación sigue en pantalla; comprueba que el plugin puede escribir sus ajustes e inténtalo de nuevo."
   },
   "plugin_0504": {
     "en": "Could not read this note: {detail}",
     "ctx": "Notice @9856",
     "vars": [
       "detail"
-    ]
+    ],
+    "es": "No se pudo leer esta nota: {detail}"
   },
   "plugin_0505": {
     "en": "{basename} is hidden from review. Its schedule and history are kept.",
     "ctx": "Notice @9964",
     "vars": [
       "basename"
-    ]
+    ],
+    "es": "{basename} está oculta del repaso. Su programa y su historial se conservan."
   },
   "plugin_0506": {
     "en": "{basename} is now in whole-note review.",
     "ctx": "Notice @10009",
     "vars": [
       "basename"
-    ]
+    ],
+    "es": "{basename} ya está en el repaso de notas completas."
   },
   "plugin_0507": {
     "en": "Could not find {sourcePath}.",
     "ctx": "Notice @10769",
     "vars": [
       "sourcePath"
-    ]
+    ],
+    "es": "No se encontró {sourcePath}."
   },
   "plugin_0508": {
     "en": "Created {path}.",
     "ctx": "Notice @10790",
     "vars": [
       "path"
-    ]
+    ],
+    "es": "Creado: {path}."
   },
   "plugin_0509": {
     "en": "Quick Practice link: {error}",
     "ctx": "Notice @11172",
     "vars": [
       "error"
-    ]
+    ],
+    "es": "Enlace de práctica rápida: {error}"
   },
   "plugin_0510": {
     "en": "No questions match course \"{course}\".",
     "ctx": "Notice @11183",
     "vars": [
       "course"
-    ]
+    ],
+    "es": "Ninguna pregunta coincide con la asignatura «{course}»."
   },
   "plugin_0511": {
     "en": "Could not write the CSV files: {detail}",
     "ctx": "Notice @11323",
     "vars": [
       "detail"
-    ]
+    ],
+    "es": "No se pudieron escribir los archivos CSV: {detail}"
   },
   "plugin_0512": {
     "en": "Exported {length} notes and {length2} attempts to {summary} and {attempts}.",
@@ -3062,14 +3592,16 @@
       "length2",
       "summary",
       "attempts"
-    ]
+    ],
+    "es": "Exportadas {length} notas y {length2} intentos a {summary} y {attempts}."
   },
   "plugin_0513": {
     "en": "Could not write the practice sheet: {detail}",
     "ctx": "Notice @11361",
     "vars": [
       "detail"
-    ]
+    ],
+    "es": "No se pudo escribir la hoja de práctica: {detail}"
   },
   "plugin_0514.one": {
     "en": "Exported {count} question to {path}.",
@@ -3094,7 +3626,8 @@
     "ctx": "Notice @11399",
     "vars": [
       "detail"
-    ]
+    ],
+    "es": "No se pudo escribir la hoja de repaso: {detail}"
   },
   "plugin_0516.one": {
     "en": "Exported {count} due question to {path}.",
@@ -3120,30 +3653,24 @@
     "vars": [
       "length",
       "target"
-    ]
-  },
-  "plugin_0518": {
-    "en": "{service} import: {length} note(s) written to {folder}${skipped ? ",
-    "ctx": "Notice @12410",
-    "vars": [
-      "service",
-      "length",
-      "folder"
-    ]
+    ],
+    "es": "Exportados {length} eventos a {target}."
   },
   "plugin_0519": {
     "en": "Could not import that export: {detail}. Check the open file is the export you meant, then try again.",
     "ctx": "Notice @12428",
     "vars": [
       "detail"
-    ]
+    ],
+    "es": "No se pudo importar esa exportación: {detail}. Comprueba que el archivo abierto es la exportación que querías e inténtalo de nuevo."
   },
   "plugin_0520": {
     "en": "Could not import the pasted export: {detail}. Check the text is a complete export, then try again.",
     "ctx": "Notice @12445",
     "vars": [
       "detail"
-    ]
+    ],
+    "es": "No se pudo importar la exportación pegada: {detail}. Comprueba que el texto es una exportación completa e inténtalo de nuevo."
   },
   "plugin_0521.one": {
     "en": "Exported {count} card to {path}.",
@@ -3186,7 +3713,8 @@
     "ctx": "Notice @13617",
     "vars": [
       "detail"
-    ]
+    ],
+    "es": "No se pudo deshacer ese cambio: {detail}. No cambió nada; inténtalo de nuevo."
   },
   "plugin_0524.one": {
     "en": "{label} keeps the newest {max} records; removed {dropped} older record.",
@@ -3195,7 +3723,8 @@
       "label",
       "max",
       "dropped"
-    ]
+    ],
+    "es": "{label} conserva los {max} registros más recientes; {dropped} registro antiguo eliminado."
   },
   "plugin_0524.other": {
     "en": "{label} keeps the newest {max} records; removed {dropped} older records.",
@@ -3204,14 +3733,16 @@
       "label",
       "max",
       "dropped"
-    ]
+    ],
+    "es": "{label} conserva los {max} registros más recientes; {dropped} registros antiguos eliminados."
   },
   "plugin_0525": {
     "en": "Finished \"{title}\". Add a quote while it is fresh.",
     "ctx": "Notice @13864",
     "vars": [
       "title"
-    ]
+    ],
+    "es": "«{title}» terminado. Añade una cita mientras está fresco."
   },
   "plugin_0526.one": {
     "en": "Exported {count} card to {path}.",
@@ -3236,14 +3767,16 @@
     "ctx": "Notice @15486",
     "vars": [
       "banner"
-    ]
+    ],
+    "es": "Aviso de estudio: {banner}"
   },
   "plugin_0528": {
     "en": "Could not read the mirror note: {detail}.",
     "ctx": "Notice @15992",
     "vars": [
       "detail"
-    ]
+    ],
+    "es": "No se pudo leer la nota espejo: {detail}."
   },
   "plugin_0529.one": {
     "en": "Mirrored {open} open task{due} to {path}.",
@@ -3270,7 +3803,8 @@
     "ctx": "Notice @16003",
     "vars": [
       "detail"
-    ]
+    ],
+    "es": "No se pudieron duplicar las tareas: {detail}."
   },
   "plugin_0531.one": {
     "en": "Added missing properties to {count} note.",
@@ -3293,21 +3827,24 @@
     "ctx": "Notice concat @642",
     "vars": [
       "detail"
-    ]
+    ],
+    "es": "Falló la copia de seguridad de ajustes: {detail}"
   },
   "plugin_0533": {
     "en": "Settings restore failed: {detail}",
     "ctx": "Notice concat @645",
     "vars": [
       "detail"
-    ]
+    ],
+    "es": "Falló la restauración de ajustes: {detail}"
   },
   "plugin_0534": {
     "en": "{target} already exists.",
     "ctx": "Notice concat",
     "vars": [
       "target"
-    ]
+    ],
+    "es": "{target} ya existe."
   },
   "plugin_0663": {
     "en": "Correct",
@@ -3382,18 +3919,6 @@
     "es": "No hay tarjetas Markdown en la carpeta configurada.",
     "ctx": "recovered from pre-i18n original (human)",
     "vars": []
-  },
-  "one": {
-    "en": "plugin_0456",
-    "es": "Saved {sent} practice results that were waiting offline.",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": "Guardados {sent} resultados de práctica que esperaban sin conexión."
-  },
-  "other": {
-    "en": "Saved {sent} practice result that was waiting offline.",
-    "es": "Guardado {sent} resultado de práctica que esperaba sin conexión.",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": "Guardados {sent} resultados de práctica que esperaban sin conexión."
   },
   "plugin_0557.one": {
     "en": "Found {count} plain Markdown card.",

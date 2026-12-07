@@ -2,738 +2,882 @@
   "reference-view_0001": {
     "en": "The viewport is locked. Unlock it to change the window.",
     "ctx": ".setText @853",
-    "vars": []
+    "vars": [],
+    "es": "La ventana está bloqueada. Desbloquéala para cambiar la ventana."
   },
   "reference-view_0002": {
     "en": "No curve at this x.",
     "ctx": ".setText @1314",
-    "vars": []
+    "vars": [],
+    "es": "No hay curva en esta x."
   },
   "reference-view_0003": {
     "en": "The viewport is locked. Unlock it to zoom.",
     "ctx": ".setText @1382",
-    "vars": []
+    "vars": [],
+    "es": "La ventana está bloqueada. Desbloquéala para acercar."
   },
   "reference-view_0004": {
     "en": "A table can have at most {MAX_COLUMNS} columns.",
     "ctx": "new Notice @1793",
     "vars": [
       "MAX_COLUMNS"
-    ]
+    ],
+    "es": "Una tabla puede tener como máximo {MAX_COLUMNS} columnas."
   },
   "reference-view_0005": {
     "en": "Keep at least two table columns.",
     "ctx": "new Notice @1807",
-    "vars": []
+    "vars": [],
+    "es": "Conserva al menos dos columnas en la tabla."
   },
   "reference-view_0006": {
     "en": "Enter a vault image path first.",
     "ctx": "new Notice @2081",
-    "vars": []
+    "vars": [],
+    "es": "Escribe primero la ruta de una imagen del vault."
   },
   "reference-view_0007": {
     "en": "Domain coloring",
     "ctx": ".setText @2238",
-    "vars": []
+    "vars": [],
+    "es": "Coloreado por dominio"
   },
   "reference-view_0008": {
     "en": "The viewport is locked. Unlock it to zoom.",
     "ctx": ".setText @2537",
-    "vars": []
+    "vars": [],
+    "es": "La ventana está bloqueada. Desbloquéala para acercar."
   },
   "reference-view_0009": {
     "en": "The viewport is locked. Unlock it to auto-fit.",
     "ctx": ".setText @2548",
-    "vars": []
+    "vars": [],
+    "es": "La ventana está bloqueada. Desbloquéala para el ajuste automático."
   },
   "reference-view_0010": {
     "en": "Enter a number to convert.",
     "ctx": ".setText @3138",
-    "vars": []
+    "vars": [],
+    "es": "Escribe un número para convertir."
   },
   "reference-view_0011": {
     "en": "Practice-exam history is unavailable in this build.",
     "ctx": "new Notice @3185",
-    "vars": []
+    "vars": [],
+    "es": "El historial de exámenes de práctica no está disponible en esta versión."
   },
   "reference-view_0012": {
     "en": "Saved resource notes are unavailable in this build.",
     "ctx": "new Notice @3265",
-    "vars": []
+    "vars": [],
+    "es": "Las notas de recursos guardadas no están disponibles en esta versión."
   },
   "reference-view_0013": {
     "en": "That resource note is no longer in the vault.",
     "ctx": "new Notice @3340",
-    "vars": []
+    "vars": [],
+    "es": "Esa nota de recurso ya no está en el vault."
   },
   "reference-view_0014": {
     "en": "That resource note is no longer in the vault.",
     "ctx": "new Notice @3355",
-    "vars": []
+    "vars": [],
+    "es": "Esa nota de recurso ya no está en el vault."
   },
   "reference-view_0015": {
     "en": "Insert x",
     "ctx": "prop label: @69",
-    "vars": []
+    "vars": [],
+    "es": "Insertar x"
   },
   "reference-view_0016": {
     "en": "Insert y",
     "ctx": "prop label: @70",
-    "vars": []
+    "vars": [],
+    "es": "Insertar y"
   },
   "reference-view_0017": {
     "en": "Insert power",
     "ctx": "prop label: @71",
-    "vars": []
+    "vars": [],
+    "es": "Insertar potencia"
   },
   "reference-view_0018": {
     "en": "Insert square root",
     "ctx": "prop label: @72",
-    "vars": []
+    "vars": [],
+    "es": "Insertar raíz cuadrada"
   },
   "reference-view_0019": {
     "en": "Insert pi",
     "ctx": "prop label: @73",
-    "vars": []
+    "vars": [],
+    "es": "Insertar pi"
   },
   "reference-view_0020": {
     "en": "Insert theta",
     "ctx": "prop label: @74",
-    "vars": []
+    "vars": [],
+    "es": "Insertar theta"
   },
   "reference-view_0021": {
     "en": "Insert sine",
     "ctx": "prop label: @75",
-    "vars": []
+    "vars": [],
+    "es": "Insertar seno"
   },
   "reference-view_0022": {
     "en": "Insert cosine",
     "ctx": "prop label: @76",
-    "vars": []
+    "vars": [],
+    "es": "Insertar coseno"
   },
   "reference-view_0023": {
     "en": "Insert tangent",
     "ctx": "prop label: @77",
-    "vars": []
+    "vars": [],
+    "es": "Insertar tangente"
   },
   "reference-view_0024": {
     "en": "Insert natural logarithm",
     "ctx": "prop label: @78",
-    "vars": []
+    "vars": [],
+    "es": "Insertar logaritmo natural"
   },
   "reference-view_0025": {
     "en": "Insert logarithm",
     "ctx": "prop label: @79",
-    "vars": []
+    "vars": [],
+    "es": "Insertar logaritmo"
   },
   "reference-view_0026": {
     "en": "Insert Euler's number",
     "ctx": "prop label: @80",
-    "vars": []
+    "vars": [],
+    "es": "Insertar el número de Euler"
   },
   "reference-view_0027": {
     "en": "Insert open parenthesis",
     "ctx": "prop label: @81",
-    "vars": []
+    "vars": [],
+    "es": "Insertar paréntesis de apertura"
   },
   "reference-view_0028": {
     "en": "Insert close parenthesis",
     "ctx": "prop label: @82",
-    "vars": []
+    "vars": [],
+    "es": "Insertar paréntesis de cierre"
   },
   "reference-view_0029": {
     "en": "Insert absolute value",
     "ctx": "prop label: @83",
-    "vars": []
+    "vars": [],
+    "es": "Insertar valor absoluto"
   },
   "reference-view_0030": {
     "en": "Insert less than or equal",
     "ctx": "prop label: @84",
-    "vars": []
+    "vars": [],
+    "es": "Insertar menor o igual"
   },
   "reference-view_0031": {
     "en": "Insert greater than or equal",
     "ctx": "prop label: @85",
-    "vars": []
+    "vars": [],
+    "es": "Insertar mayor o igual"
   },
   "reference-view_0032": {
     "en": "sin(x)",
     "ctx": "prop text: @137",
-    "vars": []
+    "vars": [],
+    "es": "sin(x)"
   },
   "reference-view_0033": {
     "en": "Reference is off",
     "ctx": "prop text: @373",
-    "vars": []
+    "vars": [],
+    "es": "Referencia está desactivada"
   },
   "reference-view_0034": {
     "en": "Turn the Reference module on under Settings, Global, Modules to use the formula sheet and unit converter.",
     "ctx": "prop text: @376",
-    "vars": []
+    "vars": [],
+    "es": "Activa el módulo Referencia en Ajustes, Global, Módulos para usar la hoja de fórmulas y el conversor de unidades."
   },
   "reference-view_0035": {
     "en": "Open settings",
     "ctx": "prop text: @378",
-    "vars": []
+    "vars": [],
+    "es": "Abrir los ajustes"
   },
   "reference-view_0036": {
     "en": "Reference",
     "ctx": "prop text: @385",
-    "vars": []
+    "vars": [],
+    "es": "Referencia"
   },
   "reference-view_0037": {
     "en": "Bundled formulas, constants, unit conversions, one-screen reference sheets, a local calculator and an unofficial AP score estimator. Everything is local and works offline.",
     "ctx": "prop text: @388",
-    "vars": []
+    "vars": [],
+    "es": "Fórmulas, constantes, conversiones de unidades, hojas de repaso de una pantalla, una calculadora local y un estimador oficioso de nota AP. Todo es local y funciona sin conexión."
   },
   "reference-view_0038": {
     "en": "Reference section",
     "ctx": "prop \"aria-label\": @409",
-    "vars": []
+    "vars": [],
+    "es": "Sección de referencia"
   },
   "reference-view_0039": {
     "en": "The calculator is turned off under Settings, Reference, Tools.",
     "ctx": "prop text: @466",
-    "vars": []
+    "vars": [],
+    "es": "La calculadora está desactivada en Ajustes, Referencia, Herramientas."
   },
   "reference-view_0040": {
     "en": "The calculator is hidden while a timed test is running, so a no-calculator section stays closed-book. You can change this under Settings, Reference, Tools.",
     "ctx": "prop text: @472",
-    "vars": []
+    "vars": [],
+    "es": "La calculadora se oculta mientras hay una prueba cronometrada en marcha, para que una sección sin calculadora siga siendo a libro cerrado. Puedes cambiarlo en Ajustes, Referencia, Herramientas."
   },
   "reference-view_0041": {
     "en": "A local calculator. Basic mode has the four operations; scientific mode adds powers, parentheses, roots, logarithms, trigonometry, pi and e. Turn on Complex to use i and complex results. Nothing is sent anywhere.",
     "ctx": "prop text: @479",
-    "vars": []
+    "vars": [],
+    "es": "Una calculadora local. El modo básico tiene las cuatro operaciones; el modo científico añade potencias, paréntesis, raíces, logaritmos, trigonometría, pi y e. Activa Compleja para usar i y resultados complejos. No se envía nada a ningún sitio."
   },
   "reference-view_0042": {
     "en": "Complex calculator",
     "ctx": "prop \"aria-label\": @493",
-    "vars": []
+    "vars": [],
+    "es": "Calculadora compleja"
   },
   "reference-view_0043": {
     "en": "complex",
     "ctx": "prop text: @502",
-    "vars": []
+    "vars": [],
+    "es": "compleja"
   },
   "reference-view_0044": {
     "en": "Calculator expression",
     "ctx": "prop \"aria-label\": @507",
-    "vars": []
+    "vars": [],
+    "es": "Expresión de la calculadora"
   },
   "reference-view_0045": {
     "en": "A local matrix calculator. Enter A and B, then add, subtract, multiply, transpose, scale, find a determinant, inverse or reduced row-echelon form, or solve A x = b using the first column of B. Every operation stays on this device.",
     "ctx": "prop text: @589",
-    "vars": []
+    "vars": [],
+    "es": "Una calculadora local de matrices. Escribe A y B, y luego suma, resta, multiplica, traspon, escala, calcula un determinante, la inversa o la forma escalonada reducida, o resuelve A x = b usando la primera columna de B. Cada operación se queda en este dispositivo."
   },
   "reference-view_0046": {
     "en": "Add row",
     "ctx": "prop text: @613",
-    "vars": []
+    "vars": [],
+    "es": "Añadir fila"
   },
   "reference-view_0047": {
     "en": "Add row to {label}",
     "ctx": "prop \"aria-label\": @613",
     "vars": [
       "label"
-    ]
+    ],
+    "es": "Añadir fila a {label}"
   },
   "reference-view_0048": {
     "en": "Remove row",
     "ctx": "prop text: @615",
-    "vars": []
+    "vars": [],
+    "es": "Quitar fila"
   },
   "reference-view_0049": {
     "en": "Remove row from {label}",
     "ctx": "prop \"aria-label\": @615",
     "vars": [
       "label"
-    ]
+    ],
+    "es": "Quitar fila de {label}"
   },
   "reference-view_0050": {
     "en": "Add column",
     "ctx": "prop text: @617",
-    "vars": []
+    "vars": [],
+    "es": "Añadir columna"
   },
   "reference-view_0051": {
     "en": "Add column to {label}",
     "ctx": "prop \"aria-label\": @617",
     "vars": [
       "label"
-    ]
+    ],
+    "es": "Añadir columna a {label}"
   },
   "reference-view_0052": {
     "en": "Remove column",
     "ctx": "prop text: @619",
-    "vars": []
+    "vars": [],
+    "es": "Quitar columna"
   },
   "reference-view_0053": {
     "en": "Remove column from {label}",
     "ctx": "prop \"aria-label\": @619",
     "vars": [
       "label"
-    ]
+    ],
+    "es": "Quitar columna de {label}"
   },
   "reference-view_0054": {
     "en": "scalar",
     "ctx": "prop text: @629",
-    "vars": []
+    "vars": [],
+    "es": "escalar"
   },
   "reference-view_0055": {
     "en": "Matrix scalar",
     "ctx": "prop \"aria-label\": @632",
-    "vars": []
+    "vars": [],
+    "es": "Escalar de la matriz"
   },
   "reference-view_0056": {
     "en": "Result",
     "ctx": "prop text: @660",
-    "vars": []
+    "vars": [],
+    "es": "Resultado"
   },
   "reference-view_0057": {
     "en": "Matrix result",
     "ctx": "prop \"aria-label\": @663",
-    "vars": []
+    "vars": [],
+    "es": "Resultado de la matriz"
   },
   "reference-view_0058": {
     "en": "Blank or non-numeric cells are reported in the result area; the matrices are not changed.",
     "ctx": "prop text: @666",
-    "vars": []
+    "vars": [],
+    "es": "Las celdas vacías o no numéricas se avisan en la zona de resultados; las matrices no cambian."
   },
   "reference-view_0059": {
     "en": "A local Euclidean drawing. Add points by coordinate, then make segments, lines, rays, circles or polygons from those points. Every object is listed with its measurements and can be removed without touching the vault.",
     "ctx": "prop text: @754",
-    "vars": []
+    "vars": [],
+    "es": "Un dibujo euclídeo local. Añade puntos por coordenadas y luego crea segmentos, rectas, semirrectas, circunferencias o polígonos a partir de esos puntos. Cada objeto aparece con sus medidas y se puede quitar sin tocar el vault."
   },
   "reference-view_0060": {
     "en": "Add a point",
     "ctx": "prop text: @757",
-    "vars": []
+    "vars": [],
+    "es": "Añadir un punto"
   },
   "reference-view_0061": {
     "en": "Add point",
     "ctx": "prop text: @768",
-    "vars": []
+    "vars": [],
+    "es": "Añadir punto"
   },
   "reference-view_0062": {
     "en": "Add point",
     "ctx": "prop \"aria-label\": @768",
-    "vars": []
+    "vars": [],
+    "es": "Añadir punto"
   },
   "reference-view_0063": {
     "en": "Add an object",
     "ctx": "prop text: @773",
-    "vars": []
+    "vars": [],
+    "es": "Añadir un objeto"
   },
   "reference-view_0064": {
     "en": "type",
     "ctx": "prop text: @803",
-    "vars": []
+    "vars": [],
+    "es": "tipo"
   },
   "reference-view_0065": {
     "en": "Geometry object type",
     "ctx": "prop \"aria-label\": @804",
-    "vars": []
+    "vars": [],
+    "es": "Tipo de objeto geométrico"
   },
   "reference-view_0066": {
     "en": "polygon point ids",
     "ctx": "prop text: @808",
-    "vars": []
+    "vars": [],
+    "es": "ids de puntos del polígono"
   },
   "reference-view_0067": {
     "en": "Polygon point ids",
     "ctx": "prop \"aria-label\": @809",
-    "vars": []
+    "vars": [],
+    "es": "Ids de puntos del polígono"
   },
   "reference-view_0068": {
     "en": "Add object",
     "ctx": "prop text: @812",
-    "vars": []
+    "vars": [],
+    "es": "Añadir objeto"
   },
   "reference-view_0069": {
     "en": "Add geometry object",
     "ctx": "prop \"aria-label\": @812",
-    "vars": []
+    "vars": [],
+    "es": "Añadir objeto geométrico"
   },
   "reference-view_0070": {
     "en": "Objects",
     "ctx": "prop text: @817",
-    "vars": []
+    "vars": [],
+    "es": "Objetos"
   },
   "reference-view_0071": {
     "en": "Start with a point.",
     "ctx": "prop text: @818",
-    "vars": []
+    "vars": [],
+    "es": "Empieza con un punto."
   },
   "reference-view_0072": {
     "en": "Geometry status",
     "ctx": "prop \"aria-label\": @826",
-    "vars": []
+    "vars": [],
+    "es": "Estado de la geometría"
   },
   "reference-view_0073": {
     "en": "Geometry drawing. Use the coordinate fields and object list to create and remove objects.",
     "ctx": "prop \"aria-label\": @830",
-    "vars": []
+    "vars": [],
+    "es": "Dibujo geométrico. Usa los campos de coordenadas y la lista de objetos para crear y quitar objetos."
   },
   "reference-view_0074": {
     "en": "One expression per row, like a Desmos list. A row can be sin(x), y = sin(x), f(x) = x^2 (reuse f, g or h in later rows) or an implicit relation such as y^2 = 2x + 1 and x^2 + y^2 = 9. Polar rows start with r, like r = 1 + cos(theta) or r = 2 sin(3 theta): theta (or θ) sweeps 0 to 2π, sliders work inside the radius, an optional {theta > 0} or {r > 0} restriction limits the sweep, and the polar grid control overlays rings and spokes on any row. A parametric row is a pair of expressions in a shared parameter, like (cos(t), sin(t)): t (or theta) runs 0 to 2π unless a two-sided bound such as {0 < t < 2pi} sets the range, other {…} conditions filter the sweep, sliders and definitions work in both coordinates, and the word fill after the pair shades a closed curve. A pair without the parameter, like (1, 2) or (a, b) with sliders, is a point marker: add open for a hollow marker or closed for a filled one, and a quoted text such as \"A\" replaces its coordinate label. Square brackets hold a list, like [(1, 2), (3, 4)], and restrictions filter which points show. A row with <, >, <=, >=, ≤ or ≥ shades a region, like y < 2x + 1 or x^2 + y^2 <= 9, with a dashed boundary when the comparison is strict. A trailing brace restricts a row to part of its domain or range, like y = x^2 {0 < x < 3} or {0 < y < 1}, and braces with cases make a piecewise row, like y = {x < 0: -x, x >= 0: x}. A row with ~ fits a model to the data table below, like y ~ m x + b or y ~ a e^(b x); every other name in the row becomes a fitted parameter, shown with R² under the row. Use x, y, pi, e, tau and sin, cos, tan, sec, csc, cot, asin, acos, atan, sinh, cosh, tanh, csch, sech, coth, asinh, acosh, atanh, acsch, asech, acoth, sqrt, abs, ln, log, exp, floor, ceil, sign or round, plus mod, nthroot, gcd, lcm, nCr and nPr, which take two values. Operators are + - * / ^. Roots, y-intercepts, extrema and crossings between rows are marked with small rings, which the points-of-interest control turns off, and hovering the canvas reads out the x and y of the nearest curve.",
     "ctx": "prop text: @838",
-    "vars": []
+    "vars": [],
+    "es": "Una expresión por fila, como una lista de Desmos. Una fila puede ser sin(x), y = sin(x), f(x) = x^2 (reutiliza f, g o h en filas posteriores) o una relación implícita como y^2 = 2x + 1 y x^2 + y^2 = 9. Las filas polares empiezan con r, como r = 1 + cos(theta) o r = 2 sin(3 theta): theta (o θ) barre de 0 a 2π, los deslizadores funcionan dentro del radio, una restricción opcional como {theta > 0} o {r > 0} limita el barrido, y el control de cuadrícula polar superpone anillos y radios en cualquier fila. Una fila paramétrica es un par de expresiones con un parámetro común, como (cos(t), sin(t)): t (o theta) va de 0 a 2π salvo que un límite de dos lados como {0 < t < 2pi} fije el rango, otras condiciones {…} filtran el barrido, los deslizadores y las definiciones funcionan en ambas coordenadas, y la palabra fill tras el par sombrea una curva cerrada. Un par sin parámetro, como (1, 2) o (a, b) con deslizadores, es un marcador de punto: añade open para un marcador hueco o closed para uno relleno, y un texto entrecomillado como \"A\" sustituye su etiqueta de coordenadas. Los corchetes contienen una lista, como [(1, 2), (3, 4)], y las restricciones filtran qué puntos se muestran. Una fila con <, >, <=, >=, ≤ o ≥ sombrea una región, como y < 2x + 1 o x^2 + y^2 <= 9, con borde discontinuo cuando la comparación es estricta. Una llave al final restringe una fila a parte de su dominio o rango, como y = x^2 {0 < x < 3} o {0 < y < 1}, y las llaves con casos crean una fila definida a trozos, como y = {x < 0: -x, x >= 0: x}. Una fila con ~ ajusta un modelo a la tabla de datos de abajo, como y ~ m x + b o y ~ a e^(b x); cada otro nombre de la fila se convierte en un parámetro ajustado, mostrado con R² bajo la fila. Usa x, y, pi, e, tau y sin, cos, tan, sec, csc, cot, asin, acos, atan, sinh, cosh, tanh, csch, sech, coth, asinh, acosh, atanh, acsch, asech, acoth, sqrt, abs, ln, log, exp, floor, ceil, sign o round, además de mod, nthroot, gcd, lcm, nCr y nPr, que toman dos valores. Los operadores son + - * / ^. Las raíces, las intersecciones con el eje y, los extremos y los cruces entre filas se marcan con anillos pequeños, que el control de puntos de interés apaga, y al pasar el cursor sobre el lienzo se leen la x y la y de la curva más cercana."
   },
   "reference-view_0075": {
     "en": "Graph {label}",
     "ctx": "prop \"aria-label\": @846",
     "vars": [
       "label"
-    ]
+    ],
+    "es": "Grafo {label}"
   },
   "reference-view_0076": {
     "en": "Polar grid",
     "ctx": "prop \"aria-label\": @869",
-    "vars": []
+    "vars": [],
+    "es": "Cuadrícula polar"
   },
   "reference-view_0077": {
     "en": "polar grid",
     "ctx": "prop text: @874",
-    "vars": []
+    "vars": [],
+    "es": "cuadrícula polar"
   },
   "reference-view_0078": {
     "en": "Complex graph mode",
     "ctx": "prop \"aria-label\": @878",
-    "vars": []
+    "vars": [],
+    "es": "Modo complejo del grafo"
   },
   "reference-view_0079": {
     "en": "complex",
     "ctx": "prop text: @884",
-    "vars": []
+    "vars": [],
+    "es": "complejo"
   },
   "reference-view_0080": {
     "en": "Points of interest",
     "ctx": "prop \"aria-label\": @888",
-    "vars": []
+    "vars": [],
+    "es": "Puntos de interés"
   },
   "reference-view_0081": {
     "en": "points of interest",
     "ctx": "prop text: @893",
-    "vars": []
+    "vars": [],
+    "es": "puntos de interés"
   },
   "reference-view_0082": {
     "en": "Zoom out",
     "ctx": "prop \"aria-label\": @897",
-    "vars": []
+    "vars": [],
+    "es": "Alejar"
   },
   "reference-view_0083": {
     "en": "Zoom in",
     "ctx": "prop \"aria-label\": @900",
-    "vars": []
+    "vars": [],
+    "es": "Acercar"
   },
   "reference-view_0084": {
     "en": "Reset view",
     "ctx": "prop text: @903",
-    "vars": []
+    "vars": [],
+    "es": "Restablecer la vista"
   },
   "reference-view_0085": {
     "en": "Reset view to fit the expressions",
     "ctx": "prop \"aria-label\": @903",
-    "vars": []
+    "vars": [],
+    "es": "Restablecer la vista para encajar las expresiones"
   },
   "reference-view_0086": {
     "en": "angle",
     "ctx": "prop text: @933",
-    "vars": []
+    "vars": [],
+    "es": "ángulo"
   },
   "reference-view_0087": {
     "en": "Angle mode",
     "ctx": "prop \"aria-label\": @935",
-    "vars": []
+    "vars": [],
+    "es": "Modo de ángulo"
   },
   "reference-view_0088": {
     "en": "Show graph grid",
     "ctx": "prop \"aria-label\": @951",
-    "vars": []
+    "vars": [],
+    "es": "Mostrar la cuadrícula del grafo"
   },
   "reference-view_0089": {
     "en": "grid",
     "ctx": "prop text: @953",
-    "vars": []
+    "vars": [],
+    "es": "cuadrícula"
   },
   "reference-view_0090": {
     "en": "Show graph axes",
     "ctx": "prop \"aria-label\": @956",
-    "vars": []
+    "vars": [],
+    "es": "Mostrar los ejes del grafo"
   },
   "reference-view_0091": {
     "en": "axes",
     "ctx": "prop text: @958",
-    "vars": []
+    "vars": [],
+    "es": "ejes"
   },
   "reference-view_0092": {
     "en": "grid step",
     "ctx": "prop text: @960",
-    "vars": []
+    "vars": [],
+    "es": "paso de cuadrícula"
   },
   "reference-view_0093": {
     "en": "Grid step",
     "ctx": "prop \"aria-label\": @964",
-    "vars": []
+    "vars": [],
+    "es": "Paso de cuadrícula"
   },
   "reference-view_0094": {
     "en": "auto",
     "ctx": "prop placeholder: @964",
-    "vars": []
+    "vars": [],
+    "es": "auto"
   },
   "reference-view_0095": {
     "en": "Keypad",
     "ctx": "prop text: @970",
-    "vars": []
+    "vars": [],
+    "es": "Teclado"
   },
   "reference-view_0096": {
     "en": "Examples",
     "ctx": "prop text: @980",
-    "vars": []
+    "vars": [],
+    "es": "Ejemplos"
   },
   "reference-view_0097": {
     "en": "Undo",
     "ctx": "prop text: @1093",
-    "vars": []
+    "vars": [],
+    "es": "Deshacer"
   },
   "reference-view_0098": {
     "en": "Undo expression change",
     "ctx": "prop \"aria-label\": @1093",
-    "vars": []
+    "vars": [],
+    "es": "Deshacer el cambio de expresión"
   },
   "reference-view_0099": {
     "en": "Redo",
     "ctx": "prop text: @1095",
-    "vars": []
+    "vars": [],
+    "es": "Rehacer"
   },
   "reference-view_0100": {
     "en": "Redo expression change",
     "ctx": "prop \"aria-label\": @1095",
-    "vars": []
+    "vars": [],
+    "es": "Rehacer el cambio de expresión"
   },
   "reference-view_0101": {
     "en": "Add expression",
     "ctx": "prop text: @1098",
-    "vars": []
+    "vars": [],
+    "es": "Añadir expresión"
   },
   "reference-view_0102": {
     "en": "Add folder",
     "ctx": "prop text: @1099",
-    "vars": []
+    "vars": [],
+    "es": "Añadir carpeta"
   },
   "reference-view_0103": {
     "en": "Add folder",
     "ctx": "prop \"aria-label\": @1099",
-    "vars": []
+    "vars": [],
+    "es": "Añadir carpeta"
   },
   "reference-view_0104": {
     "en": "Export PNG",
     "ctx": "prop text: @1103",
-    "vars": []
+    "vars": [],
+    "es": "Exportar PNG"
   },
   "reference-view_0105": {
     "en": "Export graph as PNG",
     "ctx": "prop \"aria-label\": @1103",
-    "vars": []
+    "vars": [],
+    "es": "Exportar el grafo como PNG"
   },
   "reference-view_0106": {
     "en": "Export CSV",
     "ctx": "prop text: @1105",
-    "vars": []
+    "vars": [],
+    "es": "Exportar CSV"
   },
   "reference-view_0107": {
     "en": "Export data table as CSV",
     "ctx": "prop \"aria-label\": @1105",
-    "vars": []
+    "vars": [],
+    "es": "Exportar la tabla de datos como CSV"
   },
   "reference-view_0108": {
     "en": "Copy expressions",
     "ctx": "prop text: @1107",
-    "vars": []
+    "vars": [],
+    "es": "Copiar expresiones"
   },
   "reference-view_0109": {
     "en": "Copy all expressions",
     "ctx": "prop \"aria-label\": @1107",
-    "vars": []
+    "vars": [],
+    "es": "Copiar todas las expresiones"
   },
   "reference-view_0110": {
     "en": "Print graph",
     "ctx": "prop text: @1109",
-    "vars": []
+    "vars": [],
+    "es": "Imprimir el grafo"
   },
   "reference-view_0111": {
     "en": "Print graph",
     "ctx": "prop \"aria-label\": @1109",
-    "vars": []
+    "vars": [],
+    "es": "Imprimir el grafo"
   },
   "reference-view_0112": {
     "en": "Save print sheet",
     "ctx": "prop text: @1111",
-    "vars": []
+    "vars": [],
+    "es": "Guardar la hoja de impresión"
   },
   "reference-view_0113": {
     "en": "Save print sheet",
     "ctx": "prop \"aria-label\": @1111",
-    "vars": []
+    "vars": [],
+    "es": "Guardar la hoja de impresión"
   },
   "reference-view_0114": {
     "en": "Print status",
     "ctx": "prop \"aria-label\": @1115",
-    "vars": []
+    "vars": [],
+    "es": "Estado de impresión"
   },
   "reference-view_0115": {
     "en": "Data table for regression rows",
     "ctx": "prop text: @1120",
-    "vars": []
+    "vars": [],
+    "es": "Tabla de datos para las filas de regresión"
   },
   "reference-view_0116": {
     "en": "name",
     "ctx": "prop placeholder: @1127",
-    "vars": []
+    "vars": [],
+    "es": "nombre"
   },
   "reference-view_0117": {
     "en": "expression (optional)",
     "ctx": "prop placeholder: @1133",
-    "vars": []
+    "vars": [],
+    "es": "expresión (opcional)"
   },
   "reference-view_0118": {
     "en": "computed",
     "ctx": "prop text: @1141",
-    "vars": []
+    "vars": [],
+    "es": "calculada"
   },
   "reference-view_0119": {
     "en": "Add column",
     "ctx": "prop text: @1151",
-    "vars": []
+    "vars": [],
+    "es": "Añadir columna"
   },
   "reference-view_0120": {
     "en": "Add table column",
     "ctx": "prop \"aria-label\": @1151",
-    "vars": []
+    "vars": [],
+    "es": "Añadir columna de tabla"
   },
   "reference-view_0121": {
     "en": "Regression {axis} column",
     "ctx": "prop \"aria-label\": @1157",
     "vars": [
       "axis"
-    ]
+    ],
+    "es": "Columna de regresión {axis}"
   },
   "reference-view_0122": {
     "en": "A column with an expression is computed from the other columns by name.",
     "ctx": "prop text: @1168",
-    "vars": []
+    "vars": [],
+    "es": "Una columna con expresión se calcula a partir de las otras columnas por su nombre."
   },
   "reference-view_0123": {
     "en": "Add data point",
     "ctx": "prop text: @1208",
-    "vars": []
+    "vars": [],
+    "es": "Añadir punto de datos"
   },
   "reference-view_0124": {
     "en": "Statistics",
     "ctx": "prop text: @1218",
-    "vars": []
+    "vars": [],
+    "es": "Estadísticas"
   },
   "reference-view_0125": {
     "en": "Calculate statistics",
     "ctx": "prop text: @1236",
-    "vars": []
+    "vars": [],
+    "es": "Calcular estadísticas"
   },
   "reference-view_0126": {
     "en": "Calculate statistics",
     "ctx": "prop \"aria-label\": @1236",
-    "vars": []
+    "vars": [],
+    "es": "Calcular estadísticas"
   },
   "reference-view_0127": {
     "en": "Calculus",
     "ctx": "prop text: @1243",
-    "vars": []
+    "vars": [],
+    "es": "Cálculo"
   },
   "reference-view_0128": {
     "en": "Graph of the expressions. Drag to pan, scroll to zoom, arrow keys pan and plus or minus zoom.",
     "ctx": "prop \"aria-label\": @1275",
-    "vars": []
+    "vars": [],
+    "es": "Grafo de las expresiones. Arrastra para mover, gira la rueda para acercar, las flechas mueven y más o menos acerca."
   },
   "reference-view_0129": {
     "en": "Accessible summary",
     "ctx": "prop text: @1281",
-    "vars": []
+    "vars": [],
+    "es": "Resumen accesible"
   },
   "reference-view_0130": {
     "en": "Graph row summaries",
     "ctx": "prop \"aria-label\": @1284",
-    "vars": []
+    "vars": [],
+    "es": "Resúmenes de filas del grafo"
   },
   "reference-view_0131": {
     "en": "Show graph data table",
     "ctx": "prop \"aria-label\": @1287",
-    "vars": []
+    "vars": [],
+    "es": "Mostrar la tabla de datos del grafo"
   },
   "reference-view_0132": {
     "en": "data table view",
     "ctx": "prop text: @1289",
-    "vars": []
+    "vars": [],
+    "es": "vista de tabla de datos"
   },
   "reference-view_0133": {
     "en": "dashed",
     "ctx": "prop text: @1514",
-    "vars": []
+    "vars": [],
+    "es": "discontinua"
   },
   "reference-view_0134": {
     "en": "Folder",
     "ctx": "prop placeholder: @1536",
-    "vars": []
+    "vars": [],
+    "es": "Carpeta"
   },
   "reference-view_0135": {
     "en": "Remove folder {name}",
     "ctx": "prop \"aria-label\": @1549",
     "vars": [
       "name"
-    ]
+    ],
+    "es": "Quitar la carpeta {name}"
   },
   "reference-view_0136": {
     "en": "Background image",
     "ctx": "prop text: @1980",
-    "vars": []
+    "vars": [],
+    "es": "Imagen de fondo"
   },
   "reference-view_0137": {
     "en": "Enter a vault image path, then calibrate two image points. Image points run from 0 to 1 across and down.",
     "ctx": "prop text: @1981",
-    "vars": []
+    "vars": [],
+    "es": "Escribe la ruta de una imagen del vault y calibra dos puntos de la imagen. Los puntos de la imagen van de 0 a 1 a lo ancho y hacia abajo."
   },
   "reference-view_0138": {
     "en": "image path",
     "ctx": "prop text: @1987",
-    "vars": []
+    "vars": [],
+    "es": "ruta de imagen"
   },
   "reference-view_0139": {
     "en": "Background image path",
     "ctx": "prop \"aria-label\": @1989",
-    "vars": []
+    "vars": [],
+    "es": "Ruta de la imagen de fondo"
   },
   "reference-view_0140": {
     "en": "Attachments/diagram.png",
     "ctx": "prop placeholder: @1990",
-    "vars": []
+    "vars": [],
+    "es": "Attachments/diagram.png"
   },
   "reference-view_0141": {
     "en": "Insert image",
     "ctx": "prop text: @1994",
-    "vars": []
+    "vars": [],
+    "es": "Insertar imagen"
   },
   "reference-view_0142": {
     "en": "Insert background image",
     "ctx": "prop \"aria-label\": @1995",
-    "vars": []
+    "vars": [],
+    "es": "Insertar imagen de fondo"
   },
   "reference-view_0143": {
     "en": "Remove image",
     "ctx": "prop text: @1996",
-    "vars": []
+    "vars": [],
+    "es": "Quitar imagen"
   },
   "reference-view_0144": {
     "en": "Remove background image",
     "ctx": "prop \"aria-label\": @1997",
-    "vars": []
+    "vars": [],
+    "es": "Quitar la imagen de fondo"
   },
   "reference-view_0145": {
     "en": "{label} {suffix}",
@@ -741,331 +885,396 @@
     "vars": [
       "label",
       "suffix"
-    ]
+    ],
+    "es": "{label} {suffix}"
   },
   "reference-view_0146": {
     "en": "opacity",
     "ctx": "prop text: @2015",
-    "vars": []
+    "vars": [],
+    "es": "opacidad"
   },
   "reference-view_0147": {
     "en": "Background image opacity",
     "ctx": "prop \"aria-label\": @2018",
-    "vars": []
+    "vars": [],
+    "es": "Opacidad de la imagen de fondo"
   },
   "reference-view_0148": {
     "en": "Search by name, symbol or atomic number",
     "ctx": "prop placeholder: @2903",
-    "vars": []
+    "vars": [],
+    "es": "Buscar por nombre, símbolo o número atómico"
   },
   "reference-view_0149": {
     "en": "Search elements",
     "ctx": "prop \"aria-label\": @2904",
-    "vars": []
+    "vars": [],
+    "es": "Buscar elementos"
   },
   "reference-view_0150": {
     "en": "Atomic masses and blanks follow the AP Chemistry Periodic Table of the Elements (2020).",
     "ctx": "prop text: @2911",
-    "vars": []
+    "vars": [],
+    "es": "Las masas atómicas y los huecos siguen la Tabla periódica de los elementos de Química AP (2020)."
   },
   "reference-view_0151": {
     "en": "Periodic table, scroll horizontally",
     "ctx": "prop \"aria-label\": @2917",
-    "vars": []
+    "vars": [],
+    "es": "Tabla periódica, desplaza en horizontal"
   },
   "reference-view_0152": {
     "en": "Periodic table",
     "ctx": "prop \"aria-label\": @2920",
-    "vars": []
+    "vars": [],
+    "es": "Tabla periódica"
   },
   "reference-view_0153": {
     "en": "No elements match that search.",
     "ctx": "prop text: @2954",
-    "vars": []
+    "vars": [],
+    "es": "Ningún elemento coincide con esa búsqueda."
   },
   "reference-view_0154": {
     "en": "Select an element to see its name, atomic mass and category.",
     "ctx": "prop text: @2964",
-    "vars": []
+    "vars": [],
+    "es": "Elige un elemento para ver su nombre, su masa atómica y su categoría."
   },
   "reference-view_0155": {
     "en": "Chemical structures",
     "ctx": "prop text: @2977",
-    "vars": []
+    "vars": [],
+    "es": "Estructuras químicas"
   },
   "reference-view_0156": {
     "en": "Paste a SMILES string to draw it locally. You can also put a smiles code block in any note. No structure data or drawing service is contacted.",
     "ctx": "prop text: @2980",
-    "vars": []
+    "vars": [],
+    "es": "Pega un texto SMILES para dibujarlo en local. También puedes poner un bloque de código smiles en cualquier nota. No se contacta con ningún servicio de datos ni de dibujo de estructuras."
   },
   "reference-view_0157": {
     "en": "SMILES (for example: c1ccccc1, CCO, CC(=O)O)",
     "ctx": "prop placeholder: @2984",
-    "vars": []
+    "vars": [],
+    "es": "SMILES (por ejemplo: c1ccccc1, CCO, CC(=O)O)"
   },
   "reference-view_0158": {
     "en": "SMILES string",
     "ctx": "prop \"aria-label\": @2987",
-    "vars": []
+    "vars": [],
+    "es": "Texto SMILES"
   },
   "reference-view_0159": {
     "en": "Structure drawing",
     "ctx": "prop \"aria-label\": @2990",
-    "vars": []
+    "vars": [],
+    "es": "Dibujo de estructura"
   },
   "reference-view_0160": {
     "en": "Supported: common organic atoms, bracket atoms with charge and hydrogen counts, single/double/triple/aromatic bonds, branches, ring labels and disconnected fragments. Unsupported SMILES shows an error rather than a guessed structure.",
     "ctx": "prop text: @3011",
-    "vars": []
+    "vars": [],
+    "es": "Admitidos: átomos orgánicos comunes, átomos entre corchetes con carga y número de hidrógenos, enlaces simples/dobles/triples/aromáticos, ramas, etiquetas de anillo y fragmentos desconectados. Un SMILES no admitido muestra un error en lugar de una estructura inventada."
   },
   "reference-view_0161": {
     "en": "Search formulas (e.g. quadratic)",
     "ctx": "prop placeholder: @3022",
-    "vars": []
+    "vars": [],
+    "es": "Buscar fórmulas (p. ej., quadratic)"
   },
   "reference-view_0162": {
     "en": "Search formulas",
     "ctx": "prop \"aria-label\": @3023",
-    "vars": []
+    "vars": [],
+    "es": "Buscar fórmulas"
   },
   "reference-view_0163": {
     "en": "Chemistry equations and constants follow the AP Chemistry Equations and Constants (2025).",
     "ctx": "prop text: @3041",
-    "vars": []
+    "vars": [],
+    "es": "Las ecuaciones y constantes de química siguen Ecuaciones y constantes de Química AP (2025)."
   },
   "reference-view_0164": {
     "en": "Value to convert",
     "ctx": "prop text: @3091",
-    "vars": []
+    "vars": [],
+    "es": "Valor para convertir"
   },
   "reference-view_0165": {
     "en": "to",
     "ctx": "prop text: @3104",
-    "vars": []
+    "vars": [],
+    "es": "a"
   },
   "reference-view_0166": {
     "en": "Conversions use exact defined factors where possible. Temperature conversions are exact offsets.",
     "ctx": "prop text: @3117",
-    "vars": []
+    "vars": [],
+    "es": "Las conversiones usan factores definidos exactos cuando es posible. Las conversiones de temperatura son desplazamientos exactos."
   },
   "reference-view_0167": {
     "en": "Search constants",
     "ctx": "prop placeholder: @3147",
-    "vars": []
+    "vars": [],
+    "es": "Buscar constantes"
   },
   "reference-view_0168": {
     "en": "Search constants",
     "ctx": "prop \"aria-label\": @3148",
-    "vars": []
+    "vars": [],
+    "es": "Buscar constantes"
   },
   "reference-view_0169": {
     "en": "No saved practice exams yet. Enter every section and save one to start a trend.",
     "ctx": "prop text: @3219",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay exámenes de práctica guardados. Rellena cada sección y guarda uno para empezar una tendencia."
   },
   "reference-view_0170": {
     "en": "Open",
     "ctx": "prop text: @3255",
-    "vars": []
+    "vars": [],
+    "es": "Abrir"
   },
   "reference-view_0171": {
     "en": "No saved resource notes yet. Save a link to keep its course, unit and checked date.",
     "ctx": "prop text: @3296",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay notas de recursos guardadas. Guarda un enlace para conservar su asignatura, unidad y fecha de revisión."
   },
   "reference-view_0173": {
     "en": "Mark checked",
     "ctx": "prop text: @3318",
-    "vars": []
+    "vars": [],
+    "es": "Marcar revisado"
   },
   "reference-view_0174": {
     "en": "Detach exam",
     "ctx": "prop text: @3321",
-    "vars": []
+    "vars": [],
+    "es": "Desvincular examen"
   },
   "reference-view_0175": {
     "en": "Detach block",
     "ctx": "prop text: @3323",
-    "vars": []
+    "vars": [],
+    "es": "Desvincular bloque"
   },
   "reference-view_0176": {
     "en": "Open",
     "ctx": "prop text: @3326",
-    "vars": []
+    "vars": [],
+    "es": "Abrir"
   },
   "reference-view_0177": {
     "en": "One-screen references bundled with the plugin. Everything here is local and works offline; nothing is fetched.",
     "ctx": "prop text: @3360",
-    "vars": []
+    "vars": [],
+    "es": "Hojas de repaso de una pantalla incluidas en el plugin. Todo aquí es local y funciona sin conexión; no se descarga nada."
   },
   "reference-view_0178": {
     "en": "sin is the y-coordinate, cos is the x-coordinate and tan is sin / cos. At 90 and 270 degrees the tangent is undefined.",
     "ctx": "prop text: @3387",
-    "vars": []
+    "vars": [],
+    "es": "sin es la coordenada y, cos es la coordenada x y tan es sin / cos. En 90 y 270 grados la tangente no está definida."
   },
   "reference-view_0179": {
     "en": "Search a codon or amino acid (for example: AUG, methionine)",
     "ctx": "prop placeholder: @3415",
-    "vars": []
+    "vars": [],
+    "es": "Buscar un codón o aminoácido (por ejemplo: AUG, metionina)"
   },
   "reference-view_0180": {
     "en": "Search codons or amino acids",
     "ctx": "prop \"aria-label\": @3416",
-    "vars": []
+    "vars": [],
+    "es": "Buscar codones o aminoácidos"
   },
   "reference-view_0181": {
     "en": "The standard RNA genetic code. DNA codons use T; the lookup accepts either spelling.",
     "ctx": "prop text: @3423",
-    "vars": []
+    "vars": [],
+    "es": "El código genético estándar del ARN. Los codones de ADN usan T; la búsqueda acepta ambas formas."
   },
   "reference-view_0182": {
     "en": "No codons match that search.",
     "ctx": "prop text: @3432",
-    "vars": []
+    "vars": [],
+    "es": "Ningún codón coincide con esa búsqueda."
   },
   "reference-view_0183": {
     "en": "A one-gene cross. Each parent contributes one allele; the grid shows every equally likely offspring genotype.",
     "ctx": "prop text: @3450",
-    "vars": []
+    "vars": [],
+    "es": "Un cruce de un gen. Cada progenitor aporta un alelo; la cuadrícula muestra cada genotipo posible de la descendencia con igual probabilidad."
   },
   "reference-view_0184": {
     "en": "Official study links for the four supported AP courses. This is a link index, not a copy of AP material: prompts, rubrics, videos and question banks stay on College Board's sites.",
     "ctx": "prop text: @3497",
-    "vars": []
+    "vars": [],
+    "es": "Enlaces oficiales de estudio para las cuatro asignaturas AP admitidas. Esto es un índice de enlaces, no una copia del material AP: instrucciones, rúbricas, vídeos y bancos de preguntas siguen en los sitios de College Board."
   },
   "reference-view_0185": {
     "en": "Course",
     "ctx": "prop text: @3505",
-    "vars": []
+    "vars": [],
+    "es": "Asignatura"
   },
   "reference-view_0186": {
     "en": "AP course",
     "ctx": "prop \"aria-label\": @3506",
-    "vars": []
+    "vars": [],
+    "es": "Asignatura AP"
   },
   "reference-view_0187": {
     "en": "Open course page",
     "ctx": "prop text: @3511",
-    "vars": []
+    "vars": [],
+    "es": "Abrir la página de la asignatura"
   },
   "reference-view_0188": {
     "en": "Unit",
     "ctx": "prop text: @3517",
-    "vars": []
+    "vars": [],
+    "es": "Unidad"
   },
   "reference-view_0189": {
     "en": "e.g. Unit 3",
     "ctx": "prop placeholder: @3518",
-    "vars": []
+    "vars": [],
+    "es": "p. ej., Unidad 3"
   },
   "reference-view_0190": {
     "en": "Unit",
     "ctx": "prop \"aria-label\": @3519",
-    "vars": []
+    "vars": [],
+    "es": "Unidad"
   },
   "reference-view_0191": {
     "en": "Save as note",
     "ctx": "prop text: @3538",
-    "vars": []
+    "vars": [],
+    "es": "Guardar como nota"
   },
   "reference-view_0192": {
     "en": "Saved resource notes",
     "ctx": "prop text: @3550",
-    "vars": []
+    "vars": [],
+    "es": "Notas de recursos guardadas"
   },
   "reference-view_0193": {
     "en": "Saved notes keep a course, optional unit, type, official URL and checked-on date. A link checked more than 180 days ago is marked stale.",
     "ctx": "prop text: @3550",
-    "vars": []
+    "vars": [],
+    "es": "Las notas guardadas conservan asignatura, unidad opcional, tipo, URL oficial y fecha de revisión. Un enlace revisado hace más de 180 días se marca como obsoleto."
   },
   "reference-view_0194": {
     "en": "An unofficial practice estimate, not a College Board score. Section weights and point values come from the official 2027 exam pages; cut scores are editable practice defaults because curves vary by year and form.",
     "ctx": "prop text: @3555",
-    "vars": []
+    "vars": [],
+    "es": "Una estimación de práctica oficiosa, no una nota de College Board. Los pesos de las secciones y los valores de los puntos vienen de las páginas oficiales del examen 2027; las notas de corte son valores de práctica editables porque las curvas varían por año y modelo."
   },
   "reference-view_0195": {
     "en": "Exam",
     "ctx": "prop text: @3563",
-    "vars": []
+    "vars": [],
+    "es": "Examen"
   },
   "reference-view_0196": {
     "en": "Exam",
     "ctx": "prop \"aria-label\": @3564",
-    "vars": []
+    "vars": [],
+    "es": "Examen"
   },
   "reference-view_0197": {
     "en": "Official exam page",
     "ctx": "prop text: @3569",
-    "vars": []
+    "vars": [],
+    "es": "Página oficial del examen"
   },
   "reference-view_0198": {
     "en": "Practice cut scores",
     "ctx": "prop text: @3595",
-    "vars": []
+    "vars": [],
+    "es": "Notas de corte de práctica"
   },
   "reference-view_0199": {
     "en": "Percent of the weighted exam needed for each score. Replace these with a released scoring worksheet if you have one.",
     "ctx": "prop text: @3597",
-    "vars": []
+    "vars": [],
+    "es": "Porcentaje del examen ponderado necesario para cada nota. Sustitúyelos por una hoja de puntuación publicada si tienes una."
   },
   "reference-view_0200": {
     "en": "Minimum percent for a {score}",
     "ctx": "prop \"aria-label\": @3605",
     "vars": [
       "score"
-    ]
+    ],
+    "es": "Porcentaje mínimo para un {score}"
   },
   "reference-view_0201": {
     "en": "What do I need for a",
     "ctx": "prop text: @3610",
-    "vars": []
+    "vars": [],
+    "es": "Qué necesito para un"
   },
   "reference-view_0202": {
     "en": "Target AP score",
     "ctx": "prop \"aria-label\": @3616",
-    "vars": []
+    "vars": [],
+    "es": "Nota AP objetivo"
   },
   "reference-view_0203": {
     "en": "Reset cut scores",
     "ctx": "prop text: @3619",
-    "vars": []
+    "vars": [],
+    "es": "Restablecer las notas de corte"
   },
   "reference-view_0204": {
     "en": "Saved practice exams",
     "ctx": "prop text: @3626",
-    "vars": []
+    "vars": [],
+    "es": "Exámenes de práctica guardados"
   },
   "reference-view_0205": {
     "en": "Saving writes an ordinary note with your section scores and practice cut scores, so the result stays in the vault and can be edited or deleted.",
     "ctx": "prop text: @3630",
-    "vars": []
+    "vars": [],
+    "es": "Guardar escribe una nota normal con tus puntuaciones por sección y tus notas de corte de práctica, así el resultado queda en el vault y se puede editar o eliminar."
   },
   "reference-view_0206": {
     "en": "Incomplete estimate",
     "ctx": "prop text: @3644",
-    "vars": []
+    "vars": [],
+    "es": "Estimación incompleta"
   },
   "reference-view_0207": {
     "en": "Enter every section to get a score. You can still see the section breakdown below.",
     "ctx": "prop text: @3645",
-    "vars": []
+    "vars": [],
+    "es": "Rellena cada sección para obtener una nota. Aun así puedes ver el desglose por sección abajo."
   },
   "reference-view_0208": {
     "en": "Likely band at ±4 composite points: {range}. This is a study estimate, not an official score.",
     "ctx": "prop text: @3652",
     "vars": [
       "range"
-    ]
+    ],
+    "es": "Banda probable a ±4 puntos compuestos: {range}. Esto es una estimación de estudio, no una nota oficial."
   },
   "reference-view_0209": {
     "en": "Save practice exam",
     "ctx": "prop text: @3653",
-    "vars": []
+    "vars": [],
+    "es": "Guardar examen de práctica"
   },
   "reference-view_0210": {
     "en": "Structure drawing, no structure",
     "ctx": "setAttr @2941",
-    "vars": []
+    "vars": [],
+    "es": "Dibujo de estructura, sin estructura"
   },
   "reference-view_example_parabola": {
     "en": "Parabola",

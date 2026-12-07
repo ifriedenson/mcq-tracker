@@ -32,7 +32,7 @@ test("the Spanish catalogue covers the whole English catalogue", () => {
 
 test("no Spanish sentence is an untranslated copy of the English", () => {
   // Brand-plus-value templates that must stay identical in both languages.
-  const sameOk = new Set(["AnkiConnect: {url}"]);
+  const sameOk = new Set(["AnkiConnect: {url}", "Study tasks.md", "New block", "---\ncard_id: c-abc123\nitem_type: card        # card | vocab\ndeck: Spanish verbs\ncourse: SPAN 101\ncard_type: basic       # basic | reversed | cloze\n---\n\n## Front\nhablar\n\n## Back\nto speak"]);
   const copies = Object.keys(en).filter((k) => {
     if (es[k] !== en[k]) return false;
     if (sameOk.has(en[k])) return false;

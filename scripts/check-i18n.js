@@ -43,6 +43,10 @@ const SAME_OK = new Set([
   "Markdown",
   // Brand-plus-value templates that must stay identical.
   "AnkiConnect: {url}",
+  // Code defaults mirrored verbatim (translating them would fork behavior).
+  "Study tasks.md",
+  "New block",
+  "---\ncard_id: c-abc123\nitem_type: card        # card | vocab\ndeck: Spanish verbs\ncourse: SPAN 101\ncard_type: basic       # basic | reversed | cloze\n---\n\n## Front\nhablar\n\n## Back\nto speak",
 ]);
 
 const enKeys = Object.keys(en).sort();

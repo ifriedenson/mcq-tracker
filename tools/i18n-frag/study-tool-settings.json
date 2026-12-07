@@ -2,1604 +2,1692 @@
   "study-tool-settings_0001": {
     "en": "Current data",
     "ctx": ".setName @1133",
-    "vars": []
+    "vars": [],
+    "es": "Datos actuales"
   },
   "study-tool-settings_0002": {
     "en": "Open the tool",
     "ctx": ".setName @1141",
-    "vars": []
+    "vars": [],
+    "es": "Abrir la herramienta"
   },
   "study-tool-settings_0003": {
     "en": "The same view is available from its ribbon entry and command.",
     "ctx": ".setDesc @1142",
-    "vars": []
+    "vars": [],
+    "es": "La misma vista está disponible desde su entrada en la cinta y su comando."
   },
   "study-tool-settings_0004": {
     "en": "Cornell notes",
     "ctx": "prop label: @35",
-    "vars": []
+    "vars": [],
+    "es": "Notas Cornell"
   },
   "study-tool-settings_0005": {
     "en": "Lecture log",
     "ctx": "prop label: @36",
-    "vars": []
+    "vars": [],
+    "es": "Registro de clases"
   },
   "study-tool-settings_0006": {
     "en": "Study goals",
     "ctx": "prop label: @37",
-    "vars": []
+    "vars": [],
+    "es": "Objetivos de estudio"
   },
   "study-tool-settings_0007": {
     "en": "Feynman Learning",
     "ctx": "prop label: @38",
-    "vars": []
+    "vars": [],
+    "es": "Aprendizaje Feynman"
   },
   "study-tool-settings_0008": {
     "en": "Recall Scheduler",
     "ctx": "prop label: @39",
-    "vars": []
+    "vars": [],
+    "es": "Programador de repaso"
   },
   "study-tool-settings_0009": {
     "en": "Topic planner",
     "ctx": "prop label: @40",
-    "vars": []
+    "vars": [],
+    "es": "Planificador de temas"
   },
   "study-tool-settings_0010": {
     "en": "Study Flow",
     "ctx": "prop label: @41",
-    "vars": []
+    "vars": [],
+    "es": "Flujo de estudio"
   },
   "study-tool-settings_0011": {
     "en": "Subject Manager",
     "ctx": "prop label: @42",
-    "vars": []
+    "vars": [],
+    "es": "Gestor de asignaturas"
   },
   "study-tool-settings_0012": {
     "en": "Courses",
     "ctx": "prop label: @43",
-    "vars": []
+    "vars": [],
+    "es": "Asignaturas"
   },
   "study-tool-settings_0013": {
     "en": "Tasks",
     "ctx": "prop label: @44",
-    "vars": []
+    "vars": [],
+    "es": "Tareas"
   },
   "study-tool-settings_0014": {
     "en": "Time blocks",
     "ctx": "prop label: @45",
-    "vars": []
+    "vars": [],
+    "es": "Bloques de tiempo"
   },
   "study-tool-settings_0015": {
     "en": "Annotations",
     "ctx": "prop label: @46",
-    "vars": []
+    "vars": [],
+    "es": "Anotaciones"
   },
   "study-tool-settings_0016": {
     "en": "Deep Notes",
     "ctx": "prop label: @47",
-    "vars": []
+    "vars": [],
+    "es": "Notas profundas"
   },
   "study-tool-settings_0017": {
     "en": "Retention",
     "ctx": "prop label: @48",
-    "vars": []
+    "vars": [],
+    "es": "Retención"
   },
   "study-tool-settings_0018": {
     "en": "Vocabulary",
     "ctx": "prop label: @49",
-    "vars": []
+    "vars": [],
+    "es": "Vocabulario"
   },
   "study-tool-settings_0019": {
     "en": "Advanced Tables",
     "ctx": "prop label: @50",
-    "vars": []
+    "vars": [],
+    "es": "Tablas avanzadas"
   },
   "study-tool-settings_0020": {
     "en": "Reading library",
     "ctx": "prop label: @51",
-    "vars": []
+    "vars": [],
+    "es": "Biblioteca de lectura"
   },
   "study-tool-settings_0021": {
     "en": "Citations",
     "ctx": "prop label: @52",
-    "vars": []
+    "vars": [],
+    "es": "Citas"
   },
   "study-tool-settings_0022": {
     "en": "Quiz index",
     "ctx": "prop label: @53",
-    "vars": []
+    "vars": [],
+    "es": "Índice de cuestionarios"
   },
   "study-tool-settings_0023": {
     "en": "Quiz Maker blocks",
     "ctx": "prop label: @54",
-    "vars": []
+    "vars": [],
+    "es": "Bloques de Quiz Maker"
   },
   "study-tool-settings_0024": {
     "en": "SAT math solver",
     "ctx": "prop label: @55",
-    "vars": []
+    "vars": [],
+    "es": "Solucionador de matemáticas SAT"
   },
   "study-tool-settings_0025": {
     "en": "CBT exam blocks",
     "ctx": "prop label: @56",
-    "vars": []
+    "vars": [],
+    "es": "Bloques de examen CBT"
   },
   "study-tool-settings_0026": {
     "en": "SFC card blocks",
     "ctx": "prop label: @57",
-    "vars": []
+    "vars": [],
+    "es": "Bloques de tarjetas SFC"
   },
   "study-tool-settings_0027": {
     "en": "Course health",
     "ctx": "prop label: @58",
-    "vars": []
+    "vars": [],
+    "es": "Salud de la asignatura"
   },
   "study-tool-settings_0028": {
     "en": "Read aloud",
     "ctx": "prop label: @59",
-    "vars": []
+    "vars": [],
+    "es": "Leer en voz alta"
   },
   "study-tool-settings_0029": {
     "en": "Lecture notes",
     "ctx": "prop label: @60",
-    "vars": []
+    "vars": [],
+    "es": "Apuntes de clase"
   },
   "study-tool-settings_0030": {
     "en": "Audio bookmarks",
     "ctx": "prop label: @61",
-    "vars": []
+    "vars": [],
+    "es": "Marcadores de audio"
   },
   "study-tool-settings_0031": {
     "en": "Feynman AI feedback",
     "ctx": "prop label: @62",
-    "vars": []
+    "vars": [],
+    "es": "Retroalimentación de IA de Feynman"
   },
   "study-tool-settings_0032": {
     "en": "PDF annotations",
     "ctx": "prop label: @63",
-    "vars": []
+    "vars": [],
+    "es": "Anotaciones en PDF"
   },
   "study-tool-settings_0033": {
     "en": "Scheduler fitting",
     "ctx": "prop label: @64",
-    "vars": []
+    "vars": [],
+    "es": "Ajuste del programador"
   },
   "study-tool-settings_0034": {
     "en": "Study map",
     "ctx": "prop label: @65",
-    "vars": []
+    "vars": [],
+    "es": "Mapa de estudio"
   },
   "study-tool-settings_0035": {
     "en": "Vault search",
     "ctx": "prop label: @66",
-    "vars": []
+    "vars": [],
+    "es": "Búsqueda en el vault"
   },
   "study-tool-settings_0036": {
     "en": "Card archive",
     "ctx": "prop label: @67",
-    "vars": []
+    "vars": [],
+    "es": "Archivo de tarjetas"
   },
   "study-tool-settings_0037": {
     "en": "Study nudge",
     "ctx": "prop label: @68",
-    "vars": []
+    "vars": [],
+    "es": "Aviso de estudio"
   },
   "study-tool-settings_0038": {
     "en": "Course templates",
     "ctx": "prop label: @69",
-    "vars": []
+    "vars": [],
+    "es": "Plantillas de asignatura"
   },
   "study-tool-settings_0039": {
     "en": "Open Study Tools",
     "ctx": "prop label: @174",
-    "vars": []
+    "vars": [],
+    "es": "Abrir herramientas de estudio"
   },
   "study-tool-settings_0040": {
     "en": "Open Lecture log",
     "ctx": "prop label: @197",
-    "vars": []
+    "vars": [],
+    "es": "Abrir registro de clases"
   },
   "study-tool-settings_0041": {
     "en": "Open goals",
     "ctx": "prop label: @210",
-    "vars": []
+    "vars": [],
+    "es": "Abrir objetivos"
   },
   "study-tool-settings_0042": {
     "en": "Open Feynman",
     "ctx": "prop label: @220",
-    "vars": []
+    "vars": [],
+    "es": "Abrir Feynman"
   },
   "study-tool-settings_0043": {
     "en": "Headings",
     "ctx": "prop label: @235",
-    "vars": []
+    "vars": [],
+    "es": "Encabezados"
   },
   "study-tool-settings_0044": {
     "en": "Fragments",
     "ctx": "prop label: @236",
-    "vars": []
+    "vars": [],
+    "es": "Fragmentos"
   },
   "study-tool-settings_0045": {
     "en": "Study/Biology",
     "ctx": "prop placeholder: @245",
-    "vars": []
+    "vars": [],
+    "es": "Estudio/Biología"
   },
   "study-tool-settings_0046": {
     "en": "Open Recall",
     "ctx": "prop label: @259",
-    "vars": []
+    "vars": [],
+    "es": "Abrir repaso"
   },
   "study-tool-settings_0047": {
     "en": "Open Topic planner",
     "ctx": "prop label: @269",
-    "vars": []
+    "vars": [],
+    "es": "Abrir planificador de temas"
   },
   "study-tool-settings_0048": {
     "en": "Open Study Flow",
     "ctx": "prop label: @282",
-    "vars": []
+    "vars": [],
+    "es": "Abrir flujo de estudio"
   },
   "study-tool-settings_0049": {
     "en": "Open Subjects",
     "ctx": "prop label: @295",
-    "vars": []
+    "vars": [],
+    "es": "Abrir gestor de asignaturas"
   },
   "study-tool-settings_0050": {
     "en": "Open Courses",
     "ctx": "prop label: @305",
-    "vars": []
+    "vars": [],
+    "es": "Abrir asignaturas"
   },
   "study-tool-settings_0051": {
     "en": "Open Tasks",
     "ctx": "prop label: @318",
-    "vars": []
+    "vars": [],
+    "es": "Abrir tareas"
   },
   "study-tool-settings_0052": {
     "en": "Study tasks.md",
     "ctx": "prop placeholder: @324",
-    "vars": []
+    "vars": [],
+    "es": "Study tasks.md"
   },
   "study-tool-settings_0053": {
     "en": "Monday",
     "ctx": "prop label: @343",
-    "vars": []
+    "vars": [],
+    "es": "Lunes"
   },
   "study-tool-settings_0054": {
     "en": "Sunday",
     "ctx": "prop label: @344",
-    "vars": []
+    "vars": [],
+    "es": "Domingo"
   },
   "study-tool-settings_0055": {
     "en": "## Schedule",
     "ctx": "prop placeholder: @369",
-    "vars": []
+    "vars": [],
+    "es": "## Schedule"
   },
   "study-tool-settings_0056": {
     "en": "Projects",
     "ctx": "prop placeholder: @377",
-    "vars": []
+    "vars": [],
+    "es": "Projects"
   },
   "study-tool-settings_0057": {
     "en": "Domains",
     "ctx": "prop placeholder: @385",
-    "vars": []
+    "vars": [],
+    "es": "Domains"
   },
   "study-tool-settings_0058": {
     "en": "Backlog.md",
     "ctx": "prop placeholder: @393",
-    "vars": []
+    "vars": [],
+    "es": "Backlog.md"
   },
   "study-tool-settings_0059": {
     "en": "Routines.md",
     "ctx": "prop placeholder: @401",
-    "vars": []
+    "vars": [],
+    "es": "Routines.md"
   },
   "study-tool-settings_0060": {
     "en": "New block",
     "ctx": "prop placeholder: @409",
-    "vars": []
+    "vars": [],
+    "es": "New block"
   },
   "study-tool-settings_0061": {
     "en": "Time blocks",
     "ctx": "prop placeholder: @431",
-    "vars": []
+    "vars": [],
+    "es": "Bloques de tiempo"
   },
   "study-tool-settings_0062": {
     "en": "Daily notes",
     "ctx": "prop placeholder: @439",
-    "vars": []
+    "vars": [],
+    "es": "Notas diarias"
   },
   "study-tool-settings_0063": {
     "en": "Open Time blocks",
     "ctx": "prop label: @455",
-    "vars": []
+    "vars": [],
+    "es": "Abrir bloques de tiempo"
   },
   "study-tool-settings_0064": {
     "en": "Open Annotations",
     "ctx": "prop label: @465",
-    "vars": []
+    "vars": [],
+    "es": "Abrir anotaciones"
   },
   "study-tool-settings_0065": {
     "en": "Open Deep Notes",
     "ctx": "prop label: @475",
-    "vars": []
+    "vars": [],
+    "es": "Abrir notas profundas"
   },
   "study-tool-settings_0066": {
     "en": "Open Retention",
     "ctx": "prop label: @484",
-    "vars": []
+    "vars": [],
+    "es": "Abrir retención"
   },
   "study-tool-settings_0067": {
     "en": "WordNet",
     "ctx": "prop placeholder: @506",
-    "vars": []
+    "vars": [],
+    "es": "WordNet"
   },
   "study-tool-settings_0068": {
     "en": "Open Vocabulary",
     "ctx": "prop label: @515",
-    "vars": []
+    "vars": [],
+    "es": "Abrir vocabulario"
   },
   "study-tool-settings_0069": {
     "en": "Citations",
     "ctx": "prop placeholder: @572",
-    "vars": []
+    "vars": [],
+    "es": "Citations"
   },
   "study-tool-settings_0070": {
     "en": "Open Citations",
     "ctx": "prop label: @581",
-    "vars": []
+    "vars": [],
+    "es": "Abrir citas"
   },
   "study-tool-settings_0071": {
     "en": "Open the bookshelf",
     "ctx": "prop label: @603",
-    "vars": []
+    "vars": [],
+    "es": "Abrir la biblioteca"
   },
   "study-tool-settings_0072": {
     "en": "Quizzes",
     "ctx": "prop placeholder: @617",
-    "vars": []
+    "vars": [],
+    "es": "Cuestionarios"
   },
   "study-tool-settings_0073": {
     "en": "Open Quiz index",
     "ctx": "prop label: @642",
-    "vars": []
+    "vars": [],
+    "es": "Abrir índice de cuestionarios"
   },
   "study-tool-settings_0074": {
     "en": "Run the health check",
     "ctx": "prop label: @722",
-    "vars": []
+    "vars": [],
+    "es": "Comprobar salud"
   },
   "study-tool-settings_0075": {
     "en": "en",
     "ctx": "prop placeholder: @820",
-    "vars": []
+    "vars": [],
+    "es": "en"
   },
   "study-tool-settings_0076": {
     "en": "Recordings/Transcripts",
     "ctx": "prop placeholder: @835",
-    "vars": []
+    "vars": [],
+    "es": "Recordings/Transcripts"
   },
   "study-tool-settings_0077": {
     "en": "Open Read aloud",
     "ctx": "prop label: @848",
-    "vars": []
+    "vars": [],
+    "es": "Abrir lectura en voz alta"
   },
   "study-tool-settings_0078": {
     "en": "Lecture notes",
     "ctx": "prop placeholder: @862",
-    "vars": []
+    "vars": [],
+    "es": "Apuntes de clase"
   },
   "study-tool-settings_0079": {
     "en": "Open Lecture notes",
     "ctx": "prop label: @895",
-    "vars": []
+    "vars": [],
+    "es": "Abrir apuntes de clase"
   },
   "study-tool-settings_0080": {
     "en": "Open Bookmarks",
     "ctx": "prop label: @905",
-    "vars": []
+    "vars": [],
+    "es": "Abrir marcadores"
   },
   "study-tool-settings_0081": {
     "en": "Open AI feedback",
     "ctx": "prop label: @915",
-    "vars": []
+    "vars": [],
+    "es": "Abrir retroalimentación de IA"
   },
   "study-tool-settings_0082": {
     "en": "PDFs",
     "ctx": "prop placeholder: @929",
-    "vars": []
+    "vars": [],
+    "es": "PDF"
   },
   "study-tool-settings_0083": {
     "en": "Open PDF annotations",
     "ctx": "prop label: @943",
-    "vars": []
+    "vars": [],
+    "es": "Abrir anotaciones en PDF"
   },
   "study-tool-settings_0084": {
     "en": "Open Scheduler settings",
     "ctx": "prop label: @964",
-    "vars": []
+    "vars": [],
+    "es": "Abrir ajustes del programador"
   },
   "study-tool-settings_0085": {
     "en": "Archive",
     "ctx": "prop placeholder: @1027",
-    "vars": []
+    "vars": [],
+    "es": "Archive"
   },
   "study-tool-settings_0086": {
     "en": "Open Today",
     "ctx": "prop label: @1078",
-    "vars": []
+    "vars": [],
+    "es": "Abrir Hoy"
   },
   "study-tool-settings_0087": {
     "en": "Courses",
     "ctx": "prop placeholder: @1092",
-    "vars": []
+    "vars": [],
+    "es": "Courses"
   },
   "study-tool-settings_0088": {
     "en": "Create a course note",
     "ctx": "prop label: @1098",
-    "vars": []
+    "vars": [],
+    "es": "Crear una nota de asignatura"
   },
   "study-tool-settings_0089": {
     "en": "Cornell notes",
-    "es": "",
+    "es": "Notas Cornell",
     "ctx": "prop title: @165",
     "vars": []
   },
   "study-tool-settings_0090": {
     "en": "A read-only cornell-note block with cues, notes, margins, a summary and a recall mode, plus a note creator in Study Tools. Formatting only: it never writes questions, cards or schedules.",
-    "es": "",
+    "es": "Un bloque de solo lectura tipo nota Cornell con pistas, notas, márgenes, resumen y modo de repaso, además de un creador de notas en Herramientas de estudio. Solo formato: nunca escribe preguntas, tarjetas ni programas de estudio.",
     "ctx": "prop description: @166",
     "vars": []
   },
   "study-tool-settings_0091": {
     "en": "Lecture log",
-    "es": "",
+    "es": "Registro de clases",
     "ctx": "prop title: @178",
     "vars": []
   },
   "study-tool-settings_0092": {
     "en": "A local log of lectures by course, date and topic, with bulk paste and an upcoming-lecture card on Today. The optional after-class prompt asks you to mark attendance. No audio, transcript, account or network request is added.",
-    "es": "",
+    "es": "Registro local de clases por asignatura, fecha y tema, con pegado múltiple y una tarjeta de próxima clase en Hoy. La pregunta opcional tras la clase pide marcar la asistencia. No se añade audio, transcripción, cuenta ni petición de red.",
     "ctx": "prop description: @179",
     "vars": []
   },
   "study-tool-settings_0093": {
     "en": "Prompt after class",
-    "es": "",
+    "es": "Preguntar tras la clase",
     "ctx": "prop name: @187",
     "vars": []
   },
   "study-tool-settings_0094": {
     "en": "After a calendar class has ended, Today shows Mark attended / Mark absent until that class has a lecture or absence row. Off by default; no notification is sent.",
-    "es": "",
+    "es": "Cuando termina una clase del calendario, Hoy muestra Marcar asistida / Marcar ausente hasta que esa clase tenga una fila de clase o de ausencia. Desactivado por defecto; no se envía ninguna notificación.",
     "ctx": "prop desc: @188",
     "vars": []
   },
   "study-tool-settings_0095": {
     "en": "Study goals",
-    "es": "",
+    "es": "Objetivos de estudio",
     "ctx": "prop title: @201",
     "vars": []
   },
   "study-tool-settings_0096": {
     "en": "Small local goals with minute progress, an optional due date and a next-exam shortcut. Goals live in plugin data and appear on Today while they are open.",
-    "es": "",
+    "es": "Pequeños objetivos locales con progreso en minutos, fecha de vencimiento opcional y acceso directo al próximo examen. Los objetivos viven en los datos del plugin y aparecen en Hoy mientras están abiertos.",
     "ctx": "prop description: @202",
     "vars": []
   },
   "study-tool-settings_0097": {
     "en": "Feynman Learning",
-    "es": "",
+    "es": "Aprendizaje Feynman",
     "ctx": "prop title: @214",
     "vars": []
   },
   "study-tool-settings_0098": {
     "en": "A four-step explanation cycle with local self-scoring, a session browser and weak-dimension drills. Scoring is yours; AI feedback is a separate module.",
-    "es": "",
+    "es": "Ciclo de explicación en cuatro pasos con autopuntuación local, explorador de sesiones y series para las dimensiones más débiles. La puntuación es tuya; los comentarios de la IA son un módulo aparte.",
     "ctx": "prop description: @215",
     "vars": []
   },
   "study-tool-settings_0099": {
     "en": "Recall Scheduler",
-    "es": "",
+    "es": "Programador de repaso",
     "ctx": "prop title: @224",
     "vars": []
   },
   "study-tool-settings_0100": {
     "en": "Heading and knowledge-fragment queues with due filtering, grading and interval tracking. It is separate from the card and whole-note schedulers.",
-    "es": "",
+    "es": "Colas de encabezados y fragmentos de conocimiento con filtrado de pendientes, calificación y seguimiento de intervalos. Es independiente de los programadores de tarjetas y de notas completas.",
     "ctx": "prop description: @225",
     "vars": []
   },
   "study-tool-settings_0101": {
     "en": "Queue source",
-    "es": "",
+    "es": "Origen de la cola",
     "ctx": "prop name: @233",
     "vars": []
   },
   "study-tool-settings_0102": {
     "en": "Headings carve a note at # headings; fragments use one recall unit per paragraph.",
-    "es": "",
+    "es": "Los encabezados cortan la nota por los encabezados #; los fragmentos usan una unidad de repaso por párrafo.",
     "ctx": "prop desc: @234",
     "vars": []
   },
   "study-tool-settings_0103": {
     "en": "Folder filter",
-    "es": "",
+    "es": "Filtro de carpeta",
     "ctx": "prop name: @244",
     "vars": []
   },
   "study-tool-settings_0104": {
     "en": "Only scan notes in this folder. Leave empty for the whole vault.",
-    "es": "",
+    "es": "Examina solo las notas de esta carpeta. Déjala vacía para todo el vault.",
     "ctx": "prop desc: @245",
     "vars": []
   },
   "study-tool-settings_0105": {
     "en": "Queue limit",
-    "es": "",
+    "es": "Límite de la cola",
     "ctx": "prop name: @252",
     "vars": []
   },
   "study-tool-settings_0106": {
     "en": "How many recall units one queue may hold (1-100).",
-    "es": "",
+    "es": "Cuántas unidades de repaso puede contener una cola (1-100).",
     "ctx": "prop desc: @253",
     "vars": []
   },
   "study-tool-settings_0107": {
     "en": "Topic planner",
-    "es": "",
+    "es": "Planificador de temas",
     "ctx": "prop title: @263",
     "vars": []
   },
   "study-tool-settings_0108": {
     "en": "Multi-pass exam planning with exam dates, buffer days and a day-level allocation. It plans local topics; it does not create cards or move reviews.",
-    "es": "",
+    "es": "Planificación de exámenes en varias pasadas con fechas de examen, días de margen y reparto por días. Planifica temas locales; no crea tarjetas ni mueve repasos.",
     "ctx": "prop description: @264",
     "vars": []
   },
   "study-tool-settings_0109": {
     "en": "Study Flow",
-    "es": "",
+    "es": "Flujo de estudio",
     "ctx": "prop title: @273",
     "vars": []
   },
   "study-tool-settings_0110": {
     "en": "A source excerpt inbox: capture an excerpt, write your understanding and a card draft, then mark it reviewed. PDF extraction stays in the existing PDF workflow.",
-    "es": "",
+    "es": "Bandeja de entrada de fragmentos fuente: captura un fragmento, escribe lo que entiendes y un borrador de tarjeta, y márcalo como repasado. La extracción de PDF sigue en el flujo de PDF actual.",
     "ctx": "prop description: @274",
     "vars": []
   },
   "study-tool-settings_0111": {
     "en": "Subject Manager",
-    "es": "",
+    "es": "Gestor de asignaturas",
     "ctx": "prop title: @286",
     "vars": []
   },
   "study-tool-settings_0112": {
     "en": "Subjects with local projects, due dates, done/reopen state, attendance from the lecture and absence logs, and search across subjects and projects.",
-    "es": "",
+    "es": "Asignaturas con proyectos locales, fechas de vencimiento, estado hecho/reabierto, asistencia de los registros de clases y ausencias, y búsqueda en asignaturas y proyectos.",
     "ctx": "prop description: @287",
     "vars": []
   },
   "study-tool-settings_0113": {
     "en": "A course dashboard with weighted grade chips, lecture and absence counts, and the same local course registry used by Course health and Assignments.",
-    "es": "",
+    "es": "Panel de asignatura con indicadores de nota ponderada, recuentos de clases y ausencias, y el mismo registro local de asignaturas que usan Salud de la asignatura y Tareas.",
     "ctx": "prop description: @300",
     "vars": []
   },
   "study-tool-settings_0114": {
     "en": "Manual tasks and generated exam study tasks with due dates, completion and local reminders. It reads the same course and planner data as Today.",
-    "es": "",
+    "es": "Tareas manuales y tareas de estudio generadas para el examen, con fechas de vencimiento, finalización y recordatorios locales. Lee los mismos datos de asignaturas y del planificador que Hoy.",
     "ctx": "prop description: @310",
     "vars": []
   },
   "study-tool-settings_0115": {
     "en": "Mirror note",
-    "es": "",
+    "es": "Nota espejo",
     "ctx": "prop name: @323",
     "vars": []
   },
   "study-tool-settings_0116": {
     "en": "One-way copy of the study loop into this note: study tasks, exam-plan tasks and today's due questions, cards and vocabulary as Tasks-compatible lines (with links, for search, backlinks and the graph). Edits in the note are overwritten; leave empty for Study tasks.md.",
-    "es": "",
+    "es": "Copia unidireccional del ciclo de estudio en esta nota: tareas de estudio, tareas del plan de examen y las preguntas, tarjetas y vocabulario pendientes de hoy como líneas compatibles con Tareas (con enlaces, para la búsqueda, las menciones y el grafo). Lo que se edite en la nota se sobrescribe; déjala vacía para Study tasks.md.",
     "ctx": "prop desc: @324",
     "vars": []
   },
   "study-tool-settings_0117": {
     "en": "Time blocks",
-    "es": "",
+    "es": "Bloques de tiempo",
     "ctx": "prop title: @332",
     "vars": []
   },
   "study-tool-settings_0118": {
     "en": "A local day planner: blocks own a span of time, tasks live inside them, and projects or domains are optional lenses. It reuses study tasks and courses, offers routines for the selected day, and keeps a backlog for work that has not been placed yet. No calendar sync or provider is added.",
-    "es": "",
+    "es": "Planificador diario local: los bloques ocupan un tramo de tiempo, las tareas viven dentro de ellos, y los proyectos o dominios son lentes opcionales. Reutiliza tareas de estudio y asignaturas, ofrece rutinas para el día elegido y guarda los pendientes aún sin colocar. No se añade sincronización de calendario ni proveedor.",
     "ctx": "prop description: @333",
     "vars": []
   },
   "study-tool-settings_0119": {
     "en": "Week starts on",
-    "es": "",
+    "es": "La semana empieza en",
     "ctx": "prop name: @341",
     "vars": []
   },
   "study-tool-settings_0120": {
     "en": "Controls the Week and Grid columns.",
-    "es": "",
+    "es": "Controla las columnas de Semana y Cuadrícula.",
     "ctx": "prop desc: @342",
     "vars": []
   },
   "study-tool-settings_0121": {
     "en": "Day starts at",
-    "es": "",
+    "es": "El día empieza a las",
     "ctx": "prop name: @352",
     "vars": []
   },
   "study-tool-settings_0122": {
     "en": "The first hour shown in the Day timeline.",
-    "es": "",
+    "es": "La primera hora visible en la línea de tiempo del Día.",
     "ctx": "prop desc: @353",
     "vars": []
   },
   "study-tool-settings_0123": {
     "en": "Day ends at",
-    "es": "",
+    "es": "El día termina a las",
     "ctx": "prop name: @360",
     "vars": []
   },
   "study-tool-settings_0124": {
     "en": "The last hour shown in the Day timeline.",
-    "es": "",
+    "es": "La última hora visible en la línea de tiempo del Día.",
     "ctx": "prop desc: @361",
     "vars": []
   },
   "study-tool-settings_0125": {
     "en": "Schedule heading",
-    "es": "",
+    "es": "Encabezado del programa",
     "ctx": "prop name: @368",
     "vars": []
   },
   "study-tool-settings_0126": {
     "en": "The heading the planner reads and writes in a daily note. Canonical form is ## Schedule.",
-    "es": "",
+    "es": "El encabezado que el planificador lee y escribe en una nota diaria. La forma canónica es ## Schedule.",
     "ctx": "prop desc: @369",
     "vars": []
   },
   "study-tool-settings_0127": {
     "en": "Projects folder",
-    "es": "",
+    "es": "Carpeta de proyectos",
     "ctx": "prop name: @376",
     "vars": []
   },
   "study-tool-settings_0128": {
     "en": "Where project and domain Markdown files are written and imported from.",
-    "es": "",
+    "es": "Dónde se escriben e importan los archivos Markdown de proyectos y dominios.",
     "ctx": "prop desc: @377",
     "vars": []
   },
   "study-tool-settings_0129": {
     "en": "Domains folder",
-    "es": "",
+    "es": "Carpeta de dominios",
     "ctx": "prop name: @384",
     "vars": []
   },
   "study-tool-settings_0130": {
     "en": "Where domain files are written and imported from.",
-    "es": "",
+    "es": "Dónde se escriben e importan los archivos de dominios.",
     "ctx": "prop desc: @385",
     "vars": []
   },
   "study-tool-settings_0131": {
     "en": "Backlog file",
-    "es": "",
+    "es": "Archivo de pendientes",
     "ctx": "prop name: @392",
     "vars": []
   },
   "study-tool-settings_0132": {
     "en": "The Markdown file the backlog imports from and writes to.",
-    "es": "",
+    "es": "El archivo Markdown del que se importan los pendientes y en el que se escriben.",
     "ctx": "prop desc: @393",
     "vars": []
   },
   "study-tool-settings_0133": {
     "en": "Routines file",
-    "es": "",
+    "es": "Archivo de rutinas",
     "ctx": "prop name: @400",
     "vars": []
   },
   "study-tool-settings_0134": {
     "en": "The Markdown file routines import from and write to.",
-    "es": "",
+    "es": "El archivo Markdown del que se importan las rutinas y en el que se escriben.",
     "ctx": "prop desc: @401",
     "vars": []
   },
   "study-tool-settings_0135": {
     "en": "Name for blocks made by a drag",
-    "es": "",
+    "es": "Nombre de los bloques creados al arrastrar",
     "ctx": "prop name: @408",
     "vars": []
   },
   "study-tool-settings_0136": {
     "en": "The title a new block starts with when you draw it on the Day timeline.",
-    "es": "",
+    "es": "El título con el que empieza un bloque nuevo al dibujarlo en la línea de tiempo del Día.",
     "ctx": "prop desc: @409",
     "vars": []
   },
   "study-tool-settings_0137": {
     "en": "Ask for a project when creating a block",
-    "es": "",
+    "es": "Pedir un proyecto al crear un bloque",
     "ctx": "prop name: @416",
     "vars": []
   },
   "study-tool-settings_0138": {
     "en": "The add form can ask for an association instead of leaving it optional. The block is never blocked on an answer.",
-    "es": "",
+    "es": "El formulario puede pedir una asociación en vez de dejarla como opcional. El bloque nunca se queda bloqueado esperando una respuesta.",
     "ctx": "prop desc: @417",
     "vars": []
   },
   "study-tool-settings_0139": {
     "en": "Add routines to a new daily note",
-    "es": "",
+    "es": "Añadir rutinas a una nota diaria nueva",
     "ctx": "prop name: @423",
     "vars": []
   },
   "study-tool-settings_0140": {
     "en": "Offer matching routines when a daily note is created by the sync command. Nothing is added silently.",
-    "es": "",
+    "es": "Ofrece las rutinas que correspondan cuando el comando de sincronización crea una nota diaria. Nada se añade en silencio.",
     "ctx": "prop desc: @424",
     "vars": []
   },
   "study-tool-settings_0141": {
     "en": "Day-note folder",
-    "es": "",
+    "es": "Carpeta de notas de día",
     "ctx": "prop name: @430",
     "vars": []
   },
   "study-tool-settings_0142": {
     "en": "A day can be written as readable Markdown with a Schedule section. The planner itself stays local.",
-    "es": "",
+    "es": "Un día puede escribirse como Markdown legible con una sección Schedule. El planificador en sí sigue siendo local.",
     "ctx": "prop desc: @431",
     "vars": []
   },
   "study-tool-settings_0143": {
     "en": "Daily-note folder",
-    "es": "",
+    "es": "Carpeta de notas diarias",
     "ctx": "prop name: @438",
     "vars": []
   },
   "study-tool-settings_0144": {
     "en": "Optional vault folder with YYYY-MM-DD.md notes. Time blocks can preview HH:MM lines and add them as blocks after confirmation; the daily note is never written.",
-    "es": "",
+    "es": "Carpeta opcional del vault con notas YYYY-MM-DD.md. Los bloques de tiempo pueden previsualizar líneas HH:MM y añadirlas como bloques tras confirmar; la nota diaria nunca se escribe.",
     "ctx": "prop desc: @439",
     "vars": []
   },
   "study-tool-settings_0145": {
     "en": "Show calendar events",
-    "es": "",
+    "es": "Mostrar eventos del calendario",
     "ctx": "prop name: @446",
     "vars": []
   },
   "study-tool-settings_0146": {
     "en": "Read-only classes and events from the current calendar; a block that shares their time is marked. Calendar entries are never edited or copied.",
-    "es": "",
+    "es": "Clases y eventos de solo lectura del calendario actual; se marca el bloque que comparta su horario. Las entradas del calendario nunca se editan ni se copian.",
     "ctx": "prop desc: @447",
     "vars": []
   },
   "study-tool-settings_0147": {
     "en": "Capture the active Markdown selection, your question and an answer into a local index, then navigate back to the source note. Read-only with respect to the source.",
-    "es": "",
+    "es": "Captura la selección Markdown activa, tu pregunta y una respuesta en un índice local, y vuelve a la nota de origen. Solo lectura respecto al origen.",
     "ctx": "prop description: @460",
     "vars": []
   },
   "study-tool-settings_0148": {
     "en": "Deep Notes",
-    "es": "",
+    "es": "Notas profundas",
     "ctx": "prop title: @469",
     "vars": []
   },
   "study-tool-settings_0149": {
     "en": "Five local Socratic prompts per session: claim, assumptions, evidence, counterexample and synthesis. Answers are saved locally; no model is called.",
-    "es": "",
+    "es": "Cinco preguntas socráticas locales por sesión: afirmación, supuestos, pruebas, contraejemplo y síntesis. Las respuestas se guardan en local; no se llama a ningún modelo.",
     "ctx": "prop description: @470",
     "vars": []
   },
   "study-tool-settings_0150": {
     "en": "A read-only 30-day card due forecast with overdue and new counts and the scheduler self-fitting card. It never changes a card schedule.",
-    "es": "",
+    "es": "Previsión de vencimientos de tarjetas de 30 días de solo lectura, con recuentos de atrasadas y nuevas y la tarjeta de autoajuste del programador. Nunca cambia el programa de una tarjeta.",
     "ctx": "prop description: @480",
     "vars": []
   },
   "study-tool-settings_0151": {
     "en": "A local dictionary with bulk term|definition|example|media import, a due-date ladder and per-word correctness, streak, lapse and accuracy statistics.",
-    "es": "",
+    "es": "Diccionario local con importación masiva de término|definición|ejemplo|multimedia, escalera de fechas de vencimiento y estadísticas de corrección, racha, lapsos y precisión por palabra.",
     "ctx": "prop description: @489",
     "vars": []
   },
   "study-tool-settings_0152": {
     "en": "WordNet offline dictionary",
-    "es": "",
+    "es": "Diccionario WordNet sin conexión",
     "ctx": "prop name: @498",
     "vars": []
   },
   "study-tool-settings_0153": {
     "en": "Enables the full local WordNet lookup in Vocabulary. Import the four data.* files from that tab; nothing is bundled, downloaded or sent anywhere.",
-    "es": "",
+    "es": "Activa la consulta local completa de WordNet en Vocabulario. Importa los cuatro archivos data.* desde esa pestaña; nada se incluye, se descarga ni se envía a ningún sitio.",
     "ctx": "prop desc: @499",
     "vars": []
   },
   "study-tool-settings_0154": {
     "en": "WordNet data folder",
-    "es": "",
+    "es": "Carpeta de datos de WordNet",
     "ctx": "prop name: @505",
     "vars": []
   },
   "study-tool-settings_0155": {
     "en": "Vault folder that holds data.noun, data.verb, data.adj and data.adv.",
-    "es": "",
+    "es": "Carpeta del vault con data.noun, data.verb, data.adj y data.adv.",
     "ctx": "prop desc: @506",
     "vars": []
   },
   "study-tool-settings_0156": {
     "en": "Advanced Tables",
-    "es": "",
+    "es": "Tablas avanzadas",
     "ctx": "prop title: @519",
     "vars": []
   },
   "study-tool-settings_0157": {
     "en": "Edit rendered Markdown table cells in place, move between them with Tab, Shift+Tab, Enter, Shift+Enter or Alt+Arrow, format the selected cell and set its column alignment, evaluate TBLFM formulas, copy the table as CSV, sort body rows by a column, and use the toolbar to insert, delete or move rows and columns. Every table change rewrites the source table with padded columns, escaped pipes and a valid delimiter row. The palette's Tables: commands and the docked controls panel work on the table under the cursor in the editor, format one table or the whole note, add rows at the end, move the cursor out of the table and export CSV with or without the header row. Merged cells stay out of this slice.",
-    "es": "",
+    "es": "Edita en su sitio las celdas de tablas Markdown procesadas, muévete entre ellas con Tab, Mayús+Tab, Intro, Mayús+Intro o Alt+Flecha, da formato a la celda elegida y fija la alineación de su columna, evalúa fórmulas TBLFM, copia la tabla como CSV, ordena las filas del cuerpo por una columna, y usa la barra de herramientas para insertar, eliminar o mover filas y columnas. Cada cambio de la tabla reescribe la tabla de origen con columnas rellenadas, barras escapadas y una fila delimitadora válida. Los comandos Tablas: de la paleta y el panel de controles acoplado trabajan sobre la tabla bajo el cursor en el editor, dan formato a una tabla o a toda la nota, añaden filas al final, sacan el cursor de la tabla y exportan CSV con o sin fila de encabezado. Las celdas combinadas quedan fuera de este módulo.",
     "ctx": "prop description: @520",
     "vars": []
   },
   "study-tool-settings_0158": {
     "en": "Bind Tab to cell navigation",
-    "es": "",
+    "es": "Asignar Tab a moverse entre celdas",
     "ctx": "prop name: @529",
     "vars": []
   },
   "study-tool-settings_0159": {
     "en": "In an editable rendered table, Tab and Shift+Tab move between cells. Turn this off to leave the keys to the browser.",
-    "es": "",
+    "es": "En una tabla procesada editable, Tab y Mayús+Tab se mueven entre celdas. Desactívalo para dejar las teclas al navegador.",
     "ctx": "prop desc: @530",
     "vars": []
   },
   "study-tool-settings_0160": {
     "en": "Bind Enter to row navigation",
-    "es": "",
+    "es": "Asignar Intro a moverse entre filas",
     "ctx": "prop name: @536",
     "vars": []
   },
   "study-tool-settings_0161": {
     "en": "In an editable rendered table, Enter and Shift+Enter move down and up a row. Turn this off to leave the key to the browser.",
-    "es": "",
+    "es": "En una tabla procesada editable, Intro y Mayús+Intro bajan y suben una fila. Desactívalo para dejar la tecla al navegador.",
     "ctx": "prop desc: @537",
     "vars": []
   },
   "study-tool-settings_0162": {
     "en": "Pad cell width using spaces",
-    "es": "",
+    "es": "Rellenar el ancho de celda con espacios",
     "ctx": "prop name: @543",
     "vars": []
   },
   "study-tool-settings_0163": {
     "en": "Pad every cell to the width of the longest value in its column. Off writes minimal cells that Obsidian still renders as a table.",
-    "es": "",
+    "es": "Rellena cada celda hasta el ancho del valor más largo de su columna. Desactivado escribe celdas mínimas que Obsidian sigue mostrando como tabla.",
     "ctx": "prop desc: @544",
     "vars": []
   },
   "study-tool-settings_0164": {
     "en": "Show the table controls button",
-    "es": "",
+    "es": "Mostrar el botón de controles de tabla",
     "ctx": "prop name: @550",
     "vars": []
   },
   "study-tool-settings_0165": {
     "en": "Add a ribbon button that opens the docked table controls panel. The panel is also available from the command palette.",
-    "es": "",
+    "es": "Añade un botón en la cinta que abre el panel acoplado de controles de tabla. El panel también está en la paleta de comandos.",
     "ctx": "prop desc: @551",
     "vars": []
   },
   "study-tool-settings_0166": {
     "en": "Import a BibTeX file from the vault into a local citation library, copy a formatted reference or create a citation note. No Zotero/ZotLit login, network request or automatic note write is added.",
-    "es": "",
+    "es": "Importa un archivo BibTeX del vault a una biblioteca local de citas, copia una referencia con formato o crea una nota de cita. No se añade inicio de sesión de Zotero/ZotLit, petición de red ni escritura automática de notas.",
     "ctx": "prop description: @563",
     "vars": []
   },
   "study-tool-settings_0167": {
     "en": "Citation-note folder",
-    "es": "",
+    "es": "Carpeta de notas de cita",
     "ctx": "prop name: @571",
     "vars": []
   },
   "study-tool-settings_0168": {
     "en": "Where Create note writes a citation note. Existing files are never overwritten.",
-    "es": "",
+    "es": "Dónde Crear nota escribe una nota de cita. Nunca se sobrescriben archivos existentes.",
     "ctx": "prop desc: @572",
     "vars": []
   },
   "study-tool-settings_0169": {
     "en": "Reading library",
-    "es": "",
+    "es": "Biblioteca de lectura",
     "ctx": "prop title: @585",
     "vars": []
   },
   "study-tool-settings_0170": {
     "en": "A local bookshelf with want, reading and finished shelves, page progress, ratings and captured quotes. Adapted from Verso's library and quote idea; it reads no book text, calls no provider and writes no note.",
-    "es": "",
+    "es": "Estantería local con estantes de pendientes, en lectura y terminados, progreso de páginas, valoraciones y citas recogidas. Adaptado de la idea de biblioteca y citas de Verso; no lee texto de libros, no llama a ningún proveedor y no escribe notas.",
     "ctx": "prop description: @586",
     "vars": []
   },
   "study-tool-settings_0171": {
     "en": "Hide finished books on the All shelf",
-    "es": "",
+    "es": "Ocultar los libros terminados en el estante Todos",
     "ctx": "prop name: @594",
     "vars": []
   },
   "study-tool-settings_0172": {
     "en": "Keep the main shelf focused on books you are reading or still plan to read. The Finished shelf still shows them.",
-    "es": "",
+    "es": "Mantén el estante principal centrado en los libros que lees o piensas leer. El estante Terminados los sigue mostrando.",
     "ctx": "prop desc: @595",
     "vars": []
   },
   "study-tool-settings_0173": {
     "en": "Quiz index",
-    "es": "",
+    "es": "Índice de cuestionarios",
     "ctx": "prop title: @607",
     "vars": []
   },
   "study-tool-settings_0174": {
     "en": "A cross-vault index of inline quizzes and saved quizResults, with level/type counts, first-attempt accuracy, a folder topic index and a wrong-answer index.",
-    "es": "",
+    "es": "Índice en todo el vault de cuestionarios en línea y resultados guardados (quizResults), con recuentos por nivel/tipo, precisión al primer intento, índice de temas por carpeta e índice de respuestas erróneas.",
     "ctx": "prop description: @608",
     "vars": []
   },
   "study-tool-settings_0175": {
     "en": "Folder filter",
-    "es": "",
+    "es": "Filtro de carpeta",
     "ctx": "prop name: @616",
     "vars": []
   },
   "study-tool-settings_0176": {
     "en": "Only index quizzes in this folder. Leave empty for the whole vault.",
-    "es": "",
+    "es": "Solo indexa los cuestionarios de esta carpeta. Déjala vacía para todo el vault.",
     "ctx": "prop desc: @617",
     "vars": []
   },
   "study-tool-settings_0177": {
     "en": "Index limit",
-    "es": "",
+    "es": "Límite del índice",
     "ctx": "prop name: @624",
     "vars": []
   },
   "study-tool-settings_0178": {
     "en": "How many quiz notes the index may read (1-200).",
-    "es": "",
+    "es": "Cuántas notas de cuestionario puede leer el índice (1-200).",
     "ctx": "prop desc: @625",
     "vars": []
   },
   "study-tool-settings_0179": {
     "en": "Record inline quiz attempts",
-    "es": "",
+    "es": "Registrar intentos de cuestionarios en línea",
     "ctx": "prop name: @633",
     "vars": []
   },
   "study-tool-settings_0180": {
     "en": "Store a compact per-question attempt when an identified mcq-quiz block is completed. The note itself is never changed.",
-    "es": "",
+    "es": "Guarda un intento compacto por pregunta al completar un bloque mcq-quiz identificado. La nota en sí nunca se modifica.",
     "ctx": "prop desc: @634",
     "vars": []
   },
   "study-tool-settings_0181": {
     "en": "Quiz Maker blocks",
-    "es": "",
+    "es": "Bloques de Quiz Maker",
     "ctx": "prop title: @646",
     "vars": []
   },
   "study-tool-settings_0182": {
     "en": "Play named study packs in local quiz-maker blocks: assertion-and-reason, error-correction, evidence-selection and branching-scenario questions. Answers are not recorded.",
-    "es": "",
+    "es": "Juega paquetes de estudio con nombre en bloques quiz-maker locales: preguntas de afirmación y razón, corrección de errores, selección de pruebas y escenarios con ramificaciones. Las respuestas no se registran.",
     "ctx": "prop description: @647",
     "vars": []
   },
   "study-tool-settings_0183": {
     "en": "SAT math solver",
-    "es": "",
+    "es": "Solucionador de matemáticas SAT",
     "ctx": "prop title: @657",
     "vars": []
   },
   "study-tool-settings_0184": {
     "en": "Solve linear equations, inequalities, quadratics, 2x2 systems, percentages, ratios and two-point line equations with step-by-step local working in sat-math blocks. No scaled score is estimated without an official curve.",
-    "es": "",
+    "es": "Resuelve ecuaciones lineales, desigualdades, cuadráticas, sistemas 2x2, porcentajes, proporciones y ecuaciones de rectas por dos puntos con procedimiento local paso a paso en bloques sat-math. Sin curva oficial no se estima ninguna nota escalada.",
     "ctx": "prop description: @658",
     "vars": []
   },
   "study-tool-settings_0185": {
     "en": "CBT exam blocks",
-    "es": "",
+    "es": "Bloques de examen CBT",
     "ctx": "prop title: @667",
     "vars": []
   },
   "study-tool-settings_0186": {
     "en": "Run a local exam navigator with answer flags, a submit score, per-topic breakdown, per-exam attempt history and a missed-first adaptive review pass in cbt-exam blocks. The note itself is never changed.",
-    "es": "",
+    "es": "Navegador de examen local con marcas de respuesta, puntuación al enviar, desglose por tema, historial de intentos por examen y repaso adaptativo de fallos al primer intento en bloques cbt-exam. La nota en sí nunca se modifica.",
     "ctx": "prop description: @668",
     "vars": []
   },
   "study-tool-settings_0187": {
     "en": "SFC card blocks",
-    "es": "",
+    "es": "Bloques de tarjetas SFC",
     "ctx": "prop title: @678",
     "vars": []
   },
   "study-tool-settings_0188": {
     "en": "Study basic, reversed, cloze, essay, worked-solution, wrong-answer-sprint and source-marked cards in local sfc-cards blocks. Reveals and self-checks are local and are not recorded.",
-    "es": "",
+    "es": "Estudia tarjetas básicas, inversas, de huecos, de redacción, de solución resuelta, de sprint de respuestas erróneas y marcadas por fuente en bloques sfc-cards locales. Las revelaciones y autoevaluaciones son locales y no se registran.",
     "ctx": "prop description: @679",
     "vars": []
   },
   "study-tool-settings_0189": {
     "en": "Course health",
-    "es": "",
+    "es": "Salud de la asignatura",
     "ctx": "prop title: @688",
     "vars": []
   },
   "study-tool-settings_0190": {
     "en": "Offline checks for missing grades, low attendance, overdue course tasks and an exam close by with topic passes left. Canvas sync is not included.",
-    "es": "",
+    "es": "Comprobaciones sin conexión de notas ausentes, asistencia baja, tareas de la asignatura atrasadas y examen cercano con temas por repasar. Sin sincronización con Canvas.",
     "ctx": "prop description: @689",
     "vars": []
   },
   "study-tool-settings_0191": {
     "en": "Attendance threshold (%)",
-    "es": "",
+    "es": "Umbral de asistencia (%)",
     "ctx": "prop name: @697",
     "vars": []
   },
   "study-tool-settings_0192": {
     "en": "A course below this share of attended lectures is flagged.",
-    "es": "",
+    "es": "Una asignatura por debajo de esta proporción de clases asistidas se marca.",
     "ctx": "prop desc: @698",
     "vars": []
   },
   "study-tool-settings_0193": {
     "en": "Exam window (days)",
-    "es": "",
+    "es": "Ventana de examen (días)",
     "ctx": "prop name: @706",
     "vars": []
   },
   "study-tool-settings_0194": {
     "en": "How close an exam must be to count as a risk.",
-    "es": "",
+    "es": "Cuánto debe acercarse un examen para contar como riesgo.",
     "ctx": "prop desc: @707",
     "vars": []
   },
   "study-tool-settings_0195": {
     "en": "Minimum sessions",
-    "es": "",
+    "es": "Sesiones mínimas",
     "ctx": "prop name: @715",
     "vars": []
   },
   "study-tool-settings_0196": {
     "en": "Below this many logged sessions, attendance is reported as too thin to judge.",
-    "es": "",
+    "es": "Por debajo de este número de sesiones registradas, la asistencia se considera insuficiente para valorarla.",
     "ctx": "prop desc: @716",
     "vars": []
   },
   "study-tool-settings_0197": {
     "en": "Read aloud",
-    "es": "",
+    "es": "Leer en voz alta",
     "ctx": "prop title: @726",
     "vars": []
   },
   "study-tool-settings_0198": {
     "en": "Speak the active note with the device speech voice, sentence by sentence. Full note, 90-second briefing and key-points styles are local; cached audio and provider voices are not part of this module.",
-    "es": "",
+    "es": "Lee la nota activa con la voz del dispositivo, frase a frase. Los estilos de nota completa, resumen de 90 segundos y puntos clave son locales; el audio en caché y las voces de proveedor no forman parte de este módulo.",
     "ctx": "prop description: @727",
     "vars": []
   },
   "study-tool-settings_0199": {
     "en": "Reading style",
-    "es": "",
+    "es": "Estilo de lectura",
     "ctx": "prop name: @735",
     "vars": []
   },
   "study-tool-settings_0200": {
     "en": "Briefing and key points speak a shorter extract; full note reads everything.",
-    "es": "",
+    "es": "El resumen y los puntos clave leen un fragmento más corto; la nota completa lo lee todo.",
     "ctx": "prop desc: @736",
     "vars": []
   },
   "study-tool-settings_0201": {
     "en": "Speech rate",
-    "es": "",
+    "es": "Velocidad de voz",
     "ctx": "prop name: @743",
     "vars": []
   },
   "study-tool-settings_0202": {
     "en": "0.5 to 2. The device voice decides how this sounds.",
-    "es": "",
+    "es": "De 0,5 a 2. La voz del dispositivo decide cómo suena.",
     "ctx": "prop desc: @744",
     "vars": []
   },
   "study-tool-settings_0203": {
     "en": "Speech pitch",
-    "es": "",
+    "es": "Tono de voz",
     "ctx": "prop name: @752",
     "vars": []
   },
   "study-tool-settings_0204": {
     "en": "0 to 2.",
-    "es": "",
+    "es": "De 0 a 2.",
     "ctx": "prop desc: @753",
     "vars": []
   },
   "study-tool-settings_0205": {
     "en": "Preferred voice",
-    "es": "",
+    "es": "Voz preferida",
     "ctx": "prop name: @761",
     "vars": []
   },
   "study-tool-settings_0206": {
     "en": "Optional device voice name. Leave empty to use the system default.",
-    "es": "",
+    "es": "Nombre opcional de voz del dispositivo. Déjalo vacío para usar el del sistema.",
     "ctx": "prop desc: @762",
     "vars": []
   },
   "study-tool-settings_0207": {
     "en": "Code blocks",
-    "es": "",
+    "es": "Bloques de código",
     "ctx": "prop name: @768",
     "vars": []
   },
   "study-tool-settings_0208": {
     "en": "Skip fenced code while reading aloud, or read it as text.",
-    "es": "",
+    "es": "Omite el código cercado al leer en voz alta, o léelo como texto.",
     "ctx": "prop desc: @769",
     "vars": []
   },
   "study-tool-settings_0209": {
     "en": "Skip website URLs",
-    "es": "",
+    "es": "Omitir URL de sitios web",
     "ctx": "prop name: @776",
     "vars": []
   },
   "study-tool-settings_0210": {
     "en": "Drop bare http(s) and www addresses from the spoken text and keep link labels. Off by default.",
-    "es": "",
+    "es": "Quita del texto hablado las direcciones http(s) y www sueltas y conserva las etiquetas de enlace. Desactivado por defecto.",
     "ctx": "prop desc: @777",
     "vars": []
   },
   "study-tool-settings_0211": {
     "en": "Spell out acronyms",
-    "es": "",
+    "es": "Deletrear siglas",
     "ctx": "prop name: @783",
     "vars": []
   },
   "study-tool-settings_0212": {
     "en": "Read NASA as N A S A. Off by default.",
-    "es": "",
+    "es": "Lee NASA como N A S A. Desactivado por defecto.",
     "ctx": "prop desc: @784",
     "vars": []
   },
   "study-tool-settings_0213": {
     "en": "Voice memo folder",
-    "es": "",
+    "es": "Carpeta de notas de voz",
     "ctx": "prop name: @790",
     "vars": []
   },
   "study-tool-settings_0214": {
     "en": "Where a recorded memo is saved. Defaults to Recordings.",
-    "es": "",
+    "es": "Dónde se guarda una nota de voz grabada. Por defecto, Recordings.",
     "ctx": "prop desc: @791",
     "vars": []
   },
   "study-tool-settings_0215": {
     "en": "Voice memo daily-note folder",
-    "es": "",
+    "es": "Carpeta de notas diarias para notas de voz",
     "ctx": "prop name: @797",
     "vars": []
   },
   "study-tool-settings_0216": {
     "en": "Optional. When set, stopping a recording also appends one timestamped line to YYYY-MM-DD.md in this folder; the note is created only if it is missing. Leave empty to save audio only.",
-    "es": "",
+    "es": "Opcional. Si se define, al detener una grabación también se añade una línea con hora a YYYY-MM-DD.md en esta carpeta; la nota solo se crea si falta. Déjala vacía para guardar solo el audio.",
     "ctx": "prop desc: @798",
     "vars": []
   },
   "study-tool-settings_0217": {
     "en": "Local transcription (Whisper)",
-    "es": "",
+    "es": "Transcripción local (Whisper)",
     "ctx": "prop name: @804",
     "vars": []
   },
   "study-tool-settings_0218": {
     "en": "Transcribe a recording on this computer with whisper.cpp. Off by default, desktop only, and no audio is uploaded. Run Audio: set up local transcription… to download the program and model.",
-    "es": "",
+    "es": "Transcribe una grabación en este ordenador con whisper.cpp. Desactivado por defecto, solo escritorio, y no se sube ningún audio. Ejecuta Audio: configurar la transcripción local… para descargar el programa y el modelo.",
     "ctx": "prop desc: @805",
     "vars": []
   },
   "study-tool-settings_0219": {
     "en": "Transcription model",
-    "es": "",
+    "es": "Modelo de transcripción",
     "ctx": "prop name: @811",
     "vars": []
   },
   "study-tool-settings_0220": {
     "en": "Base English is the recommended default. An English-only file is swapped for the multilingual file when the language is not English or is auto-detected.",
-    "es": "",
+    "es": "El inglés base es el recomendado por defecto. Un archivo solo en inglés se cambia por el archivo multilingüe cuando el idioma no es inglés o se detecta automáticamente.",
     "ctx": "prop desc: @812",
     "vars": []
   },
   "study-tool-settings_0221": {
     "en": "Transcription language",
-    "es": "",
+    "es": "Idioma de transcripción",
     "ctx": "prop name: @819",
     "vars": []
   },
   "study-tool-settings_0222": {
     "en": "A two-letter code such as en, de or es, or auto to let whisper.cpp detect it.",
-    "es": "",
+    "es": "Un código de dos letras como en, de o es, o auto para que whisper.cpp lo detecte.",
     "ctx": "prop desc: @820",
     "vars": []
   },
   "study-tool-settings_0223": {
     "en": "Timestamped transcripts",
-    "es": "",
+    "es": "Transcripciones con marcas de tiempo",
     "ctx": "prop name: @827",
     "vars": []
   },
   "study-tool-settings_0224": {
     "en": "Write one [mm:ss] marker per spoken segment. Off writes plain paragraphs.",
-    "es": "",
+    "es": "Escribe un marcador [mm:ss] por segmento hablado. Desactivado escribe párrafos sin marcas.",
     "ctx": "prop desc: @828",
     "vars": []
   },
   "study-tool-settings_0225": {
     "en": "Transcript folder",
-    "es": "",
+    "es": "Carpeta de transcripciones",
     "ctx": "prop name: @834",
     "vars": []
   },
   "study-tool-settings_0226": {
     "en": "Where transcript notes are saved. Defaults to Recordings/Transcripts.",
-    "es": "",
+    "es": "Dónde se guardan las notas de transcripción. Por defecto, Recordings/Transcripts.",
     "ctx": "prop desc: @835",
     "vars": []
   },
   "study-tool-settings_0227": {
     "en": "Local transcription program",
-    "es": "",
+    "es": "Programa de transcripción local",
     "ctx": "prop name: @842",
     "vars": []
   },
   "study-tool-settings_0228": {
     "en": "Optional path to your own whisper-cli, for example a Homebrew install. Leave empty to use the managed download.",
-    "es": "",
+    "es": "Ruta opcional a tu propio whisper-cli, por ejemplo una instalación de Homebrew. Déjala vacía para usar la descarga gestionada.",
     "ctx": "prop desc: @843",
     "vars": []
   },
   "study-tool-settings_0229": {
     "en": "Lecture notes",
-    "es": "",
+    "es": "Apuntes de clase",
     "ctx": "prop title: @852",
     "vars": []
   },
   "study-tool-settings_0230": {
     "en": "Compiles the local lecture log into one note with an overview, key concepts, a Term: definition table and one section per lecture. It previews the note and never overwrites an existing file.",
-    "es": "",
+    "es": "Reúne el registro local de clases en una nota con resumen, conceptos clave, tabla Término: definición y una sección por clase. Muestra una vista previa de la nota y nunca sobrescribe un archivo existente.",
     "ctx": "prop description: @853",
     "vars": []
   },
   "study-tool-settings_0231": {
     "en": "Output folder",
-    "es": "",
+    "es": "Carpeta de salida",
     "ctx": "prop name: @861",
     "vars": []
   },
   "study-tool-settings_0232": {
     "en": "Vault folder for compiled lecture notes. Leave empty for the vault root.",
-    "es": "",
+    "es": "Carpeta del vault para los apuntes de clase compilados. Déjala vacía para la raíz del vault.",
     "ctx": "prop desc: @862",
     "vars": []
   },
   "study-tool-settings_0233": {
     "en": "Include an overview",
-    "es": "",
+    "es": "Incluir un resumen",
     "ctx": "prop name: @869",
     "vars": []
   },
   "study-tool-settings_0234": {
     "en": "Add a short overview paragraph at the top of the note.",
-    "es": "",
+    "es": "Añade un párrafo breve de resumen al inicio de la nota.",
     "ctx": "prop desc: @870",
     "vars": []
   },
   "study-tool-settings_0235": {
     "en": "Include key concepts",
-    "es": "",
+    "es": "Incluir conceptos clave",
     "ctx": "prop name: @876",
     "vars": []
   },
   "study-tool-settings_0236": {
     "en": "Add a bullet list of the topics named in the log.",
-    "es": "",
+    "es": "Añade una lista de los temas nombrados en el registro.",
     "ctx": "prop desc: @877",
     "vars": []
   },
   "study-tool-settings_0237": {
     "en": "Include a vocabulary table",
-    "es": "",
+    "es": "Incluir una tabla de vocabulario",
     "ctx": "prop name: @883",
     "vars": []
   },
   "study-tool-settings_0238": {
     "en": "Add a Term: definition table built from the log.",
-    "es": "",
+    "es": "Añade una tabla Término: definición creada a partir del registro.",
     "ctx": "prop desc: @884",
     "vars": []
   },
   "study-tool-settings_0239": {
     "en": "Include per-lecture sections",
-    "es": "",
+    "es": "Incluir secciones por clase",
     "ctx": "prop name: @890",
     "vars": []
   },
   "study-tool-settings_0240": {
     "en": "Add one section per lecture with its topics.",
-    "es": "",
+    "es": "Añade una sección por clase con sus temas.",
     "ctx": "prop desc: @891",
     "vars": []
   },
   "study-tool-settings_0241": {
     "en": "Audio bookmarks",
-    "es": "",
+    "es": "Marcadores de audio",
     "ctx": "prop title: @899",
     "vars": []
   },
   "study-tool-settings_0242": {
     "en": "Timestamp bookmarks and chapters for an audio attachment, with a copyable Obsidian media link. Recording and playback stay out of scope.",
-    "es": "",
+    "es": "Marcas de tiempo y capítulos para un adjunto de audio, con enlace de medios de Obsidian copiable. La grabación y la reproducción quedan fuera del módulo.",
     "ctx": "prop description: @900",
     "vars": []
   },
   "study-tool-settings_0243": {
     "en": "Feynman AI feedback",
-    "es": "",
+    "es": "Retroalimentación de IA de Feynman",
     "ctx": "prop title: @909",
     "vars": []
   },
   "study-tool-settings_0244": {
     "en": "Sends a saved four-step explanation to the AI provider already configured under MCQ Tracker, AI, only after you press the button. It scores clarity, accuracy and simplicity and stores the result beside the manual score.",
-    "es": "",
+    "es": "Envía una explicación guardada de cuatro pasos al proveedor de IA ya configurado en MCQ Tracker, IA, solo tras pulsar el botón. Puntúa claridad, precisión y sencillez y guarda el resultado junto a la puntuación manual.",
     "ctx": "prop description: @910",
     "vars": []
   },
   "study-tool-settings_0245": {
     "en": "PDF annotations",
-    "es": "",
+    "es": "Anotaciones en PDF",
     "ctx": "prop title: @919",
     "vars": []
   },
   "study-tool-settings_0246": {
     "en": "A read-only index of the .annotations.md sidecars already in the vault: PDF, page, type, colour and summary, with Open PDF and Open sidecar actions.",
-    "es": "",
+    "es": "Índice de solo lectura de los sidecars .annotations.md que ya están en el vault: PDF, página, tipo, color y resumen, con acciones Abrir PDF y Abrir sidecar.",
     "ctx": "prop description: @920",
     "vars": []
   },
   "study-tool-settings_0247": {
     "en": "Folder filter",
-    "es": "",
+    "es": "Filtro de carpeta",
     "ctx": "prop name: @928",
     "vars": []
   },
   "study-tool-settings_0248": {
     "en": "Only index sidecars under this folder. Leave empty for the whole vault.",
-    "es": "",
+    "es": "Solo indexa los sidecars bajo esta carpeta. Déjala vacía para todo el vault.",
     "ctx": "prop desc: @929",
     "vars": []
   },
   "study-tool-settings_0249": {
     "en": "File limit",
-    "es": "",
+    "es": "Límite de archivos",
     "ctx": "prop name: @936",
     "vars": []
   },
   "study-tool-settings_0250": {
     "en": "How many sidecars one scan may read (1-500).",
-    "es": "",
+    "es": "Cuántos sidecars puede leer una pasada (1-500).",
     "ctx": "prop desc: @937",
     "vars": []
   },
   "study-tool-settings_0251": {
     "en": "Scheduler fitting",
-    "es": "",
+    "es": "Ajuste del programador",
     "ctx": "prop title: @947",
     "vars": []
   },
   "study-tool-settings_0252": {
     "en": "Fits request_retention per deck from the review counters cards already keep. It suggests a bounded 0.85-0.95 target and only changes that deck's FSRS retention when you press Apply. The 21 FSRS weights stay fixed at the shipped defaults.",
-    "es": "",
+    "es": "Ajusta request_retention por mazo a partir de los contadores de repaso que las tarjetas ya guardan. Sugiere un objetivo acotado de 0,85-0,95 y solo cambia la retención FSRS de ese mazo al pulsar Aplicar. Los 21 pesos FSRS quedan fijos en los valores de serie.",
     "ctx": "prop description: @948",
     "vars": []
   },
   "study-tool-settings_0253": {
     "en": "Minimum review samples",
-    "es": "",
+    "es": "Muestras mínimas de repaso",
     "ctx": "prop name: @956",
     "vars": []
   },
   "study-tool-settings_0254": {
     "en": "How many card reviews must exist before a fit is offered (10-500).",
-    "es": "",
+    "es": "Cuántos repasos de tarjetas debe haber antes de ofrecer un ajuste (10-500).",
     "ctx": "prop desc: @957",
     "vars": []
   },
   "study-tool-settings_0255": {
     "en": "Study map",
-    "es": "",
+    "es": "Mapa de estudio",
     "ctx": "prop title: @968",
     "vars": []
   },
   "study-tool-settings_0256": {
     "en": "A study-map block that turns a note or an inline outline into a read-only tree with key terms and a summary, and links back to the source note. No model or network request is made.",
-    "es": "",
+    "es": "Bloque de mapa de estudio que convierte una nota o un esquema en línea en un árbol de solo lectura con términos clave y resumen, con enlace a la nota de origen. No se usa ningún modelo ni petición de red.",
     "ctx": "prop description: @969",
     "vars": []
   },
   "study-tool-settings_0257": {
     "en": "Key terms",
-    "es": "",
+    "es": "Términos clave",
     "ctx": "prop name: @977",
     "vars": []
   },
   "study-tool-settings_0258": {
     "en": "How many repeated terms the map extracts (3-20).",
-    "es": "",
+    "es": "Cuántos términos repetidos extrae el mapa (3-20).",
     "ctx": "prop desc: @978",
     "vars": []
   },
   "study-tool-settings_0259": {
     "en": "Outline depth",
-    "es": "",
+    "es": "Profundidad del esquema",
     "ctx": "prop name: @986",
     "vars": []
   },
   "study-tool-settings_0260": {
     "en": "How deep the outline tree may go (1-6).",
-    "es": "",
+    "es": "Hasta qué nivel puede bajar el árbol del esquema (1-6).",
     "ctx": "prop desc: @987",
     "vars": []
   },
   "study-tool-settings_0261": {
     "en": "Vault search",
-    "es": "",
+    "es": "Búsqueda en el vault",
     "ctx": "prop title: @997",
     "vars": []
   },
   "study-tool-settings_0262": {
     "en": "A vault-search block that ranks Markdown notes with a local BM25-style index and shows a cited snippet plus an Open note action. No embeddings or remote model are used.",
-    "es": "",
+    "es": "Bloque de búsqueda en el vault que ordena notas Markdown con un índice local estilo BM25 y muestra un fragmento citado más una acción Abrir nota. Sin embeddings ni modelo remoto.",
     "ctx": "prop description: @998",
     "vars": []
   },
   "study-tool-settings_0263": {
     "en": "Results per search",
-    "es": "",
+    "es": "Resultados por búsqueda",
     "ctx": "prop name: @1006",
     "vars": []
   },
   "study-tool-settings_0264": {
     "en": "How many cited results a block shows (1-20).",
-    "es": "",
+    "es": "Cuántos resultados citados muestra un bloque (1-20).",
     "ctx": "prop desc: @1007",
     "vars": []
   },
   "study-tool-settings_0265": {
     "en": "Card archive",
-    "es": "",
+    "es": "Archivo de tarjetas",
     "ctx": "prop title: @1017",
     "vars": []
   },
   "study-tool-settings_0266": {
     "en": "Exports every card note's Markdown, deck and course into one versioned JSON file, and restores it with explicit skip or overwrite modes. Other notes are never deleted.",
-    "es": "",
+    "es": "Exporta el Markdown, el mazo y la asignatura de cada nota de tarjeta a un único archivo JSON versionado, y lo restaura con modos explícitos de omisión o sobrescritura. Nunca se eliminan otras notas.",
     "ctx": "prop description: @1018",
     "vars": []
   },
   "study-tool-settings_0267": {
     "en": "Archive folder",
-    "es": "",
+    "es": "Carpeta del archivo",
     "ctx": "prop name: @1026",
     "vars": []
   },
   "study-tool-settings_0268": {
     "en": "Vault folder for the exported JSON archive.",
-    "es": "",
+    "es": "Carpeta del vault para el archivo JSON exportado.",
     "ctx": "prop desc: @1027",
     "vars": []
   },
   "study-tool-settings_0269": {
     "en": "Study nudge",
-    "es": "",
+    "es": "Aviso de estudio",
     "ctx": "prop title: @1036",
     "vars": []
   },
   "study-tool-settings_0270": {
     "en": "One in-app Notice a day naming due questions, cards and tasks, plus an optional ribbon label. Off by default; no operating-system permission is requested here.",
-    "es": "",
+    "es": "Un aviso en la app al día con preguntas, tarjetas y tareas pendientes, más una etiqueta opcional en la cinta. Desactivado por defecto; aquí no se pide ningún permiso del sistema operativo.",
     "ctx": "prop description: @1037",
     "vars": []
   },
   "study-tool-settings_0271": {
     "en": "Earliest hour",
-    "es": "",
+    "es": "Hora más temprana",
     "ctx": "prop name: @1045",
     "vars": []
   },
   "study-tool-settings_0272": {
     "en": "Do not show the nudge before this hour (0-23).",
-    "es": "",
+    "es": "No mostrar el aviso antes de esta hora (0-23).",
     "ctx": "prop desc: @1046",
     "vars": []
   },
   "study-tool-settings_0273": {
     "en": "Quiet hours start",
-    "es": "",
+    "es": "Inicio de horas de silencio",
     "ctx": "prop name: @1054",
     "vars": []
   },
   "study-tool-settings_0274": {
     "en": "Start of the quiet window (0-23).",
-    "es": "",
+    "es": "Inicio del periodo de silencio (0-23).",
     "ctx": "prop desc: @1055",
     "vars": []
   },
   "study-tool-settings_0275": {
     "en": "Quiet hours end",
-    "es": "",
+    "es": "Fin de horas de silencio",
     "ctx": "prop name: @1063",
     "vars": []
   },
   "study-tool-settings_0276": {
     "en": "End of the quiet window (0-23).",
-    "es": "",
+    "es": "Fin del periodo de silencio (0-23).",
     "ctx": "prop desc: @1064",
     "vars": []
   },
   "study-tool-settings_0277": {
     "en": "Name the counts in the ribbon label",
-    "es": "",
+    "es": "Nombrar los recuentos en la etiqueta de la cinta",
     "ctx": "prop name: @1072",
     "vars": []
   },
   "study-tool-settings_0278": {
     "en": "The Today ribbon label names due questions, cards and tasks while the nudge is on.",
-    "es": "",
+    "es": "La etiqueta de la cinta de Hoy nombra preguntas, tarjetas y tareas pendientes mientras el aviso está activo.",
     "ctx": "prop desc: @1073",
     "vars": []
   },
   "study-tool-settings_0279": {
     "en": "Course templates",
-    "es": "",
+    "es": "Plantillas de asignatura",
     "ctx": "prop title: @1082",
     "vars": []
   },
   "study-tool-settings_0280": {
     "en": "Maps five note types (lecture, unit, review, assignment, syllabus) to editable local templates with {{course}}, {{title}}, {{date}} and {{type}} placeholders.",
-    "es": "",
+    "es": "Asigna cinco tipos de nota (clase, unidad, repaso, tarea, programa) a plantillas locales editables con marcadores {{course}}, {{title}}, {{date}} y {{type}}.",
     "ctx": "prop description: @1083",
     "vars": []
   },
   "study-tool-settings_0281": {
     "en": "Course notes folder",
-    "es": "",
+    "es": "Carpeta de notas de asignatura",
     "ctx": "prop name: @1091",
     "vars": []
   },
   "study-tool-settings_0282": {
     "en": "Vault folder for notes created from a template.",
-    "es": "",
+    "es": "Carpeta del vault para las notas creadas desde una plantilla.",
     "ctx": "prop desc: @1092",
     "vars": []
   }

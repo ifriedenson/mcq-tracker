@@ -2,1016 +2,1219 @@
   "cards-settings_0001": {
     "en": "No default",
     "ctx": "dropdown option @71",
-    "vars": []
+    "vars": [],
+    "es": "Sin defecto"
   },
   "cards-settings_0002": {
     "en": "Use global mode",
     "ctx": "dropdown option @160",
-    "vars": []
+    "vars": [],
+    "es": "Usar modo global"
   },
   "cards-settings_0003": {
     "en": "Flip",
     "ctx": "dropdown option @161",
-    "vars": []
+    "vars": [],
+    "es": "Voltear"
   },
   "cards-settings_0004": {
     "en": "Type",
     "ctx": "dropdown option @162",
-    "vars": []
+    "vars": [],
+    "es": "Escribir"
   },
   "cards-settings_0005": {
     "en": "Speak",
     "ctx": "dropdown option @163",
-    "vars": []
+    "vars": [],
+    "es": "Hablar"
   },
   "cards-settings_0006": {
     "en": "Auto",
     "ctx": "dropdown option @164",
-    "vars": []
+    "vars": [],
+    "es": "Automático"
   },
   "cards-settings_0007": {
     "en": "Use global strictness",
     "ctx": "dropdown option @174",
-    "vars": []
+    "vars": [],
+    "es": "Usar exigencia global"
   },
   "cards-settings_0008": {
     "en": "Strict",
     "ctx": "dropdown option @175",
-    "vars": []
+    "vars": [],
+    "es": "Estricta"
   },
   "cards-settings_0009": {
     "en": "Standard",
     "ctx": "dropdown option @176",
-    "vars": []
+    "vars": [],
+    "es": "Estándar"
   },
   "cards-settings_0010": {
     "en": "Lenient",
     "ctx": "dropdown option @177",
-    "vars": []
+    "vars": [],
+    "es": "Tolerante"
   },
   "cards-settings_0011": {
     "en": "Use global scheduler",
     "ctx": "dropdown option @187",
-    "vars": []
+    "vars": [],
+    "es": "Usar planificador global"
   },
   "cards-settings_0012": {
     "en": "Simple ladder",
     "ctx": "dropdown option @188",
-    "vars": []
+    "vars": [],
+    "es": "Escala simple"
   },
   "cards-settings_0013": {
     "en": "SM-2",
     "ctx": "dropdown option @189",
-    "vars": []
+    "vars": [],
+    "es": "SM-2"
   },
   "cards-settings_0014": {
     "en": "FSRS",
     "ctx": "dropdown option @190",
-    "vars": []
+    "vars": [],
+    "es": "FSRS"
   },
   "cards-settings_0015": {
     "en": "Use global retention",
     "ctx": "dropdown option @221",
-    "vars": []
+    "vars": [],
+    "es": "Usar retención global"
   },
   "cards-settings_0016": {
     "en": "Two-way (merge)",
     "ctx": "dropdown option @461",
-    "vars": []
+    "vars": [],
+    "es": "Bidireccional (fusión)"
   },
   "cards-settings_0017": {
     "en": "Obsidian owns content",
     "ctx": "dropdown option @462",
-    "vars": []
+    "vars": [],
+    "es": "El contenido lo conserva Obsidian"
   },
   "cards-settings_0018": {
     "en": "Report and keep local",
     "ctx": "dropdown option @474",
-    "vars": []
+    "vars": [],
+    "es": "Avisar y conservar local"
   },
   "cards-settings_0019": {
     "en": "Use the local card",
     "ctx": "dropdown option @475",
-    "vars": []
+    "vars": [],
+    "es": "Usar la tarjeta local"
   },
   "cards-settings_0020": {
     "en": "Use Anki's version",
     "ctx": "dropdown option @476",
-    "vars": []
+    "vars": [],
+    "es": "Usar la versión de Anki"
   },
   "cards-settings_0021": {
     "en": "Due and new cards",
     "ctx": "dropdown option @660",
-    "vars": []
+    "vars": [],
+    "es": "Tarjetas pendientes y nuevas"
   },
   "cards-settings_0022": {
     "en": "All cards in the deck",
     "ctx": "dropdown option @661",
-    "vars": []
+    "vars": [],
+    "es": "Todas las tarjetas del mazo"
   },
   "cards-settings_0023": {
     "en": "Instant",
     "ctx": "dropdown option @675",
-    "vars": []
+    "vars": [],
+    "es": "Instantáneo"
   },
   "cards-settings_0024": {
     "en": "Fade in",
     "ctx": "dropdown option @676",
-    "vars": []
+    "vars": [],
+    "es": "Fundido"
   },
   "cards-settings_0025": {
     "en": "Flip",
     "ctx": "dropdown option @677",
-    "vars": []
+    "vars": [],
+    "es": "Voltear"
   },
   "cards-settings_0026": {
     "en": "Flip and self-rate",
     "ctx": "dropdown option @691",
-    "vars": []
+    "vars": [],
+    "es": "Voltear y autocalificar"
   },
   "cards-settings_0027": {
     "en": "Type or dictate the answer",
     "ctx": "dropdown option @692",
-    "vars": []
+    "vars": [],
+    "es": "Escribe o dicta la respuesta"
   },
   "cards-settings_0028": {
     "en": "Speak or type (microphone)",
     "ctx": "dropdown option @693",
-    "vars": []
+    "vars": [],
+    "es": "Habla o escribe (micrófono)"
   },
   "cards-settings_0029": {
     "en": "Auto (type on desktop, flip on mobile)",
     "ctx": "dropdown option @694",
-    "vars": []
+    "vars": [],
+    "es": "Automático (escribir en escritorio, voltear en móvil)"
   },
   "cards-settings_0030": {
     "en": "Strict",
     "ctx": "dropdown option @708",
-    "vars": []
+    "vars": [],
+    "es": "Estricta"
   },
   "cards-settings_0031": {
     "en": "Standard",
     "ctx": "dropdown option @709",
-    "vars": []
+    "vars": [],
+    "es": "Estándar"
   },
   "cards-settings_0032": {
     "en": "Lenient",
     "ctx": "dropdown option @710",
-    "vars": []
+    "vars": [],
+    "es": "Tolerante"
   },
   "cards-settings_0033": {
     "en": "Decks",
     "ctx": ".setName @50",
-    "vars": []
+    "vars": [],
+    "es": "Mazos"
   },
   "cards-settings_0034": {
     "en": "Import existing decks",
     "ctx": ".setName @57",
-    "vars": []
+    "vars": [],
+    "es": "Importar mazos existentes"
   },
   "cards-settings_0035": {
     "en": "Bring in Spaced Repetition notes, an Anki package or text export, Quizlet, or a Kahoot, Blooket or Gimkit CSV. Duplicates are skipped by import key.",
     "ctx": ".setDesc @58",
-    "vars": []
+    "vars": [],
+    "es": "Importa notas de Spaced Repetition, un paquete o exportación de texto de Anki, Quizlet o un CSV de Kahoot, Blooket o Gimkit. Los duplicados se omiten por clave de importación."
   },
   "cards-settings_0036": {
     "en": "Import cards",
     "ctx": ".setButtonText @59",
-    "vars": []
+    "vars": [],
+    "es": "Importar tarjetas"
   },
   "cards-settings_0037": {
     "en": "Export cards",
     "ctx": ".setName @62",
-    "vars": []
+    "vars": [],
+    "es": "Exportar tarjetas"
   },
   "cards-settings_0038": {
     "en": "Write the current deck as Quizlet text, Anki text, an Anki .apkg package, a Mochi .mochi file, a LearnKit note, or a Kahoot, Blooket or Gimkit CSV. Question-set choices and the correct answer stay with the card.",
     "ctx": ".setDesc @63",
-    "vars": []
+    "vars": [],
+    "es": "Escribe el mazo actual como texto Quizlet, texto Anki, paquete .apkg de Anki, archivo .mochi de Mochi, nota LearnKit o CSV de Kahoot, Blooket o Gimkit. Las opciones y la respuesta correcta acompañan a la tarjeta."
   },
   "cards-settings_0039": {
     "en": "Export cards",
     "ctx": ".setButtonText @64",
-    "vars": []
+    "vars": [],
+    "es": "Exportar tarjetas"
   },
   "cards-settings_0040": {
     "en": "Default deck",
     "ctx": ".setName @67",
-    "vars": []
+    "vars": [],
+    "es": "Mazo por defecto"
   },
   "cards-settings_0041": {
     "en": "Used when a new card does not choose a deck, and for cards without their own deck property or folder match.",
     "ctx": ".setDesc @68",
-    "vars": []
+    "vars": [],
+    "es": "Se usa cuando una tarjeta nueva no elige mazo, y para tarjetas sin propiedad de mazo propia ni carpeta coincidente."
   },
   "cards-settings_0042": {
     "en": "New card folder",
     "ctx": ".setName @81",
-    "vars": []
+    "vars": [],
+    "es": "Carpeta de tarjetas nuevas"
   },
   "cards-settings_0043": {
     "en": "Where new cards go unless their deck has a folder. A deck without its own folder uses a subfolder here.",
     "ctx": ".setDesc @82",
-    "vars": []
+    "vars": [],
+    "es": "Dónde van las tarjetas nuevas salvo que su mazo tenga carpeta. Un mazo sin carpeta propia usa una subcarpeta de aquí."
   },
   "cards-settings_0044": {
     "en": "Cards",
     "ctx": ".setPlaceholder @84",
-    "vars": []
+    "vars": [],
+    "es": "Tarjetas"
   },
   "cards-settings_0045": {
     "en": "Plain Markdown cards",
     "ctx": ".setName @90",
-    "vars": []
+    "vars": [],
+    "es": "Tarjetas en Markdown simple"
   },
   "cards-settings_0046": {
     "en": "Use plain Markdown notes as cards",
     "ctx": ".setName @97",
-    "vars": []
+    "vars": [],
+    "es": "Usar notas en Markdown simple como tarjetas"
   },
   "cards-settings_0047": {
     "en": "Off by default. The folder is scanned locally; notes keep their plain Markdown and receive normal tracking properties only when reviewed.",
     "ctx": ".setDesc @98",
-    "vars": []
+    "vars": [],
+    "es": "Desactivado por defecto. La carpeta se lee en local; las notas conservan su Markdown simple y solo reciben propiedades de seguimiento normales al repasarlas."
   },
   "cards-settings_0048": {
     "en": "Plain Markdown folder",
     "ctx": ".setName @107",
-    "vars": []
+    "vars": [],
+    "es": "Carpeta Markdown simple"
   },
   "cards-settings_0049": {
     "en": "The folder whose notes are read as cards. Leave blank to keep this feature idle. Rescan after adding or moving notes.",
     "ctx": ".setDesc @108",
-    "vars": []
+    "vars": [],
+    "es": "La carpeta cuyas notas se leen como tarjetas. Déjala en blanco para mantener esta función inactiva. Reescanea tras añadir o mover notas."
   },
   "cards-settings_0050": {
     "en": "e.g. Flashcards",
     "ctx": ".setPlaceholder @111",
-    "vars": []
+    "vars": [],
+    "es": "p. ej. Tarjetas"
   },
   "cards-settings_0051": {
     "en": "Rescan",
     "ctx": ".setButtonText @120",
-    "vars": []
+    "vars": [],
+    "es": "Reescanear"
   },
   "cards-settings_0052": {
     "en": "Folder",
     "ctx": ".setPlaceholder @140",
-    "vars": []
+    "vars": [],
+    "es": "Carpeta"
   },
   "cards-settings_0053": {
     "en": "Course",
     "ctx": ".setPlaceholder @150",
-    "vars": []
+    "vars": [],
+    "es": "Asignatura"
   },
   "cards-settings_0054": {
     "en": "Days between reviews. Leave blank to use the global intervals.",
     "ctx": ".setDesc @206",
-    "vars": []
+    "vars": [],
+    "es": "Días entre repasos. Déjalo en blanco para usar los intervalos globales."
   },
   "cards-settings_0055": {
     "en": "Desired recall probability for this deck. Leave blank to use the global retention.",
     "ctx": ".setDesc @221",
-    "vars": []
+    "vars": [],
+    "es": "Probabilidad de recuerdo deseada para este mazo. Déjala en blanco para usar la retención global."
   },
   "cards-settings_0056": {
     "en": "Starting ease, first Easy interval in days, Hard multiplier, Easy bonus. Leave blank for 2.5, 4, 1.2, 1.3.",
     "ctx": ".setDesc @238",
-    "vars": []
+    "vars": [],
+    "es": "Facilidad inicial, primer intervalo Fácil en días, multiplicador Difícil, bonus Fácil. En blanco: 2.5, 4, 1.2, 1.3."
   },
   "cards-settings_0057": {
     "en": "Delete",
     "ctx": ".setButtonText @253",
-    "vars": []
+    "vars": [],
+    "es": "Eliminar"
   },
   "cards-settings_0058": {
     "en": "Save deck",
     "ctx": ".setButtonText @270",
-    "vars": []
+    "vars": [],
+    "es": "Guardar mazo"
   },
   "cards-settings_0059": {
     "en": "Add a deck",
     "ctx": ".setName @276",
-    "vars": []
+    "vars": [],
+    "es": "Añadir un mazo"
   },
   "cards-settings_0060": {
     "en": "New deck",
     "ctx": ".setName @277",
-    "vars": []
+    "vars": [],
+    "es": "Nuevo mazo"
   },
   "cards-settings_0061": {
     "en": "The folder is optional. Without one, cards for this deck go under the new card folder.",
     "ctx": ".setDesc @278",
-    "vars": []
+    "vars": [],
+    "es": "La carpeta es opcional. Sin ella, las tarjetas de este mazo van a la carpeta de tarjetas nuevas."
   },
   "cards-settings_0062": {
     "en": "Deck name",
     "ctx": ".setPlaceholder @279",
-    "vars": []
+    "vars": [],
+    "es": "Nombre del mazo"
   },
   "cards-settings_0063": {
     "en": "Folder",
     "ctx": ".setPlaceholder @281",
-    "vars": []
+    "vars": [],
+    "es": "Carpeta"
   },
   "cards-settings_0064": {
     "en": "Course",
     "ctx": ".setPlaceholder @283",
-    "vars": []
+    "vars": [],
+    "es": "Asignatura"
   },
   "cards-settings_0065": {
     "en": "Add",
     "ctx": ".setButtonText @285",
-    "vars": []
+    "vars": [],
+    "es": "Añadir"
   },
   "cards-settings_0066": {
     "en": "Give the deck a name first.",
     "ctx": "new Notice @286",
-    "vars": []
+    "vars": [],
+    "es": "Ponle primero un nombre al mazo."
   },
   "cards-settings_0067": {
     "en": "AnkiConnect",
     "ctx": ".setName @298",
-    "vars": []
+    "vars": [],
+    "es": "AnkiConnect"
   },
   "cards-settings_0068": {
     "en": "Find a deck on AnkiWeb",
     "ctx": ".setName @302",
-    "vars": []
+    "vars": [],
+    "es": "Buscar un mazo en AnkiWeb"
   },
   "cards-settings_0069": {
     "en": "Opens AnkiWeb's shared-deck search in your browser. Download the .apkg there, then import it with Cards: import an Anki deck. Nothing is sent until you open the page.",
     "ctx": ".setDesc @303",
-    "vars": []
+    "vars": [],
+    "es": "Abre la búsqueda de mazos compartidos de AnkiWeb en tu navegador. Descarga allí el .apkg e impórtalo con Tarjetas: importar un mazo de Anki. No se envía nada hasta que abras la página."
   },
   "cards-settings_0070": {
     "en": "Open AnkiWeb",
     "ctx": ".setButtonText @306",
-    "vars": []
+    "vars": [],
+    "es": "Abrir AnkiWeb"
   },
   "cards-settings_0071": {
     "en": "Enable AnkiConnect sync",
     "ctx": ".setName @308",
-    "vars": []
+    "vars": [],
+    "es": "Activar sincronización con AnkiConnect"
   },
   "cards-settings_0072": {
     "en": "Adds Sync and Push to Anki commands and buttons. Your notes stay in the vault either way.",
     "ctx": ".setDesc @308",
-    "vars": []
+    "vars": [],
+    "es": "Añade comandos y botones de sincronizar y subir a Anki. Tus notas se quedan en el vault en cualquier caso."
   },
   "cards-settings_0073": {
     "en": "AnkiConnect address",
     "ctx": ".setName @318",
-    "vars": []
+    "vars": [],
+    "es": "Dirección de AnkiConnect"
   },
   "cards-settings_0074": {
     "en": "The local address AnkiConnect listens on. The default is 127.0.0.1:8765.",
     "ctx": ".setDesc @319",
-    "vars": []
+    "vars": [],
+    "es": "La dirección local en la que escucha AnkiConnect. Por defecto es 127.0.0.1:8765."
   },
   "cards-settings_0075": {
     "en": "Target deck",
     "ctx": ".setName @328",
-    "vars": []
+    "vars": [],
+    "es": "Mazo de destino"
   },
   "cards-settings_0076": {
     "en": "Leave blank to keep each card's own deck. A name here sends every card in this filter to that one deck.",
     "ctx": ".setDesc @328",
-    "vars": []
+    "vars": [],
+    "es": "Déjalo en blanco para conservar el mazo de cada tarjeta. Un nombre aquí envía todas las tarjetas de este filtro a ese mazo."
   },
   "cards-settings_0077": {
     "en": "Each card's deck",
     "ctx": ".setPlaceholder @334",
-    "vars": []
+    "vars": [],
+    "es": "El mazo de cada tarjeta"
   },
   "cards-settings_0078": {
     "en": "Extra Anki tags",
     "ctx": ".setName @338",
-    "vars": []
+    "vars": [],
+    "es": "Etiquetas extra de Anki"
   },
   "cards-settings_0079": {
     "en": "Optional comma-separated tags added to every Anki note, alongside each note's own tags. Leave blank to use only per-note tags.",
     "ctx": ".setDesc @340",
-    "vars": []
+    "vars": [],
+    "es": "Etiquetas opcionales separadas por comas que se añaden a cada nota de Anki, junto a las etiquetas propias de cada nota. En blanco para usar solo las etiquetas de cada nota."
   },
   "cards-settings_0080": {
     "en": "e.g. mcq-tracker",
     "ctx": ".setPlaceholder @345",
-    "vars": []
+    "vars": [],
+    "es": "p. ej. mcq-tracker"
   },
   "cards-settings_0081": {
     "en": "Source backlink in Anki",
     "ctx": ".setName @349",
-    "vars": []
+    "vars": [],
+    "es": "Enlace de vuelta a la fuente en Anki"
   },
   "cards-settings_0082": {
     "en": "Optional. Appends a link to the exact source note, PDF page or heading (or the card note when there is no source) to each pushed Anki card. Off by default.",
     "ctx": ".setDesc @350",
-    "vars": []
+    "vars": [],
+    "es": "Opcional. Añade a cada tarjeta subida a Anki un enlace a la nota fuente exacta, página del PDF o encabezado (o a la nota de la tarjeta si no hay fuente). Desactivado por defecto."
   },
   "cards-settings_0083": {
     "en": "Excluded tags",
     "ctx": ".setName @358",
-    "vars": []
+    "vars": [],
+    "es": "Etiquetas excluidas"
   },
   "cards-settings_0084": {
     "en": "Optional comma-separated tags. Cards carrying any of them are left out of Anki previews and syncs. A leading # is optional; deck and tag settings still apply.",
     "ctx": ".setDesc @359",
-    "vars": []
+    "vars": [],
+    "es": "Etiquetas opcionales separadas por comas. Las tarjetas que lleven alguna quedan fuera de las vistas previas y sincronizaciones con Anki. La # inicial es opcional; los ajustes de mazo y etiquetas siguen valiendo."
   },
   "cards-settings_0085": {
     "en": "e.g. #hold, draft",
     "ctx": ".setPlaceholder @365",
-    "vars": []
+    "vars": [],
+    "es": "p. ej. #hold, draft"
   },
   "cards-settings_0086": {
     "en": "Excluded decks",
     "ctx": ".setName @370",
-    "vars": []
+    "vars": [],
+    "es": "Mazos excluidos"
   },
   "cards-settings_0087": {
     "en": "Optional comma-separated decks. A deck and its subdecks are left out of Anki previews and syncs. For example, Biology also excludes Biology::Exam.",
     "ctx": ".setDesc @372",
-    "vars": []
+    "vars": [],
+    "es": "Mazos opcionales separados por comas. Un mazo y sus submazos quedan fuera de las vistas previas y sincronizaciones con Anki. Por ejemplo, Biology también excluye Biology::Exam."
   },
   "cards-settings_0088": {
     "en": "e.g. Archive, Biology::Drafts",
     "ctx": ".setPlaceholder @377",
-    "vars": []
+    "vars": [],
+    "es": "p. ej. Archive, Biology::Drafts"
   },
   "cards-settings_0089": {
     "en": "Excluded folders",
     "ctx": ".setName @382",
-    "vars": []
+    "vars": [],
+    "es": "Carpetas excluidas"
   },
   "cards-settings_0090": {
     "en": "Optional comma-separated vault folders. Cards inside them and their subfolders are left out of Anki previews and syncs. Paths are case-insensitive. For example, Cards/Archive also excludes Cards/Archive/Old.",
     "ctx": ".setDesc @382",
-    "vars": []
+    "vars": [],
+    "es": "Carpetas opcionales del vault separadas por comas. Las tarjetas dentro de ellas y sus subcarpetas quedan fuera de las vistas previas y sincronizaciones con Anki. Las rutas no distinguen mayúsculas. Por ejemplo, Cards/Archive también excluye Cards/Archive/Old."
   },
   "cards-settings_0091": {
     "en": "e.g. Cards/Archive, Courses/Old",
     "ctx": ".setPlaceholder @389",
-    "vars": []
+    "vars": [],
+    "es": "p. ej. Cards/Archive, Courses/Old"
   },
   "cards-settings_0092": {
     "en": "Omit text with a regex",
     "ctx": ".setName @394",
-    "vars": []
+    "vars": [],
+    "es": "Omitir texto con una expresión regular"
   },
   "cards-settings_0093": {
     "en": "Optional global regular expression removed from the front and back before they are sent to Anki. The same text is removed from the local sync comparison, so it does not create a false conflict. An invalid expression is ignored with a warning.",
     "ctx": ".setDesc @394",
-    "vars": []
+    "vars": [],
+    "es": "Expresión regular global opcional que se quita del anverso y el reverso antes de enviarlos a Anki. El mismo texto se quita de la comparación local, así no crea un conflicto falso. Una expresión no válida se ignora con un aviso."
   },
   "cards-settings_0094": {
     "en": "Excalidraw support",
     "ctx": ".setName @406",
-    "vars": []
+    "vars": [],
+    "es": "Compatibilidad con Excalidraw"
   },
   "cards-settings_0095": {
     "en": "Optional. Point .excalidraw embeds at the .excalidraw.svg files exported by the Excalidraw plugin, then upload them with the note. Turn on Excalidraw's automatic SVG export first. Off by default.",
     "ctx": ".setDesc @406",
-    "vars": []
+    "vars": [],
+    "es": "Opcional. Apunta los embeds .excalidraw a los archivos .excalidraw.svg que exporta el plugin Excalidraw y súbelos con la nota. Activa antes la exportación SVG automática de Excalidraw. Desactivado por defecto."
   },
   "cards-settings_0096": {
     "en": "Excalidraw export folder",
     "ctx": ".setName @418",
-    "vars": []
+    "vars": [],
+    "es": "Carpeta de exportación de Excalidraw"
   },
   "cards-settings_0097": {
     "en": "Folder where the Excalidraw plugin writes its automatic SVG exports. Leave blank when the SVG sits next to the drawing.",
     "ctx": ".setDesc @420",
-    "vars": []
+    "vars": [],
+    "es": "Carpeta donde el plugin Excalidraw escribe sus exportaciones SVG automáticas. En blanco si el SVG está junto al dibujo."
   },
   "cards-settings_0098": {
     "en": "e.g. Drawings",
     "ctx": ".setPlaceholder @423",
-    "vars": []
+    "vars": [],
+    "es": "p. ej. Drawings"
   },
   "cards-settings_0099": {
     "en": "Clear links to deleted Anki notes",
     "ctx": ".setName @430",
-    "vars": []
+    "vars": [],
+    "es": "Borrar enlaces a notas de Anki eliminadas"
   },
   "cards-settings_0100": {
     "en": "Opt-in. When Anki no longer has a linked note, remove its local anki_note_id, cards and scheduling metadata after the previewed sync is applied, so the card can be pushed again. Off by default.",
     "ctx": ".setDesc @430",
-    "vars": []
+    "vars": [],
+    "es": "Opcional. Cuando Anki ya no tenga una nota enlazada, quita su anki_note_id local, las tarjetas y los metadatos de programa tras aplicar la sincronización vista, para poder subir la tarjeta de nuevo. Desactivado por defecto."
   },
   "cards-settings_0101": {
     "en": "Delete Anki notes for deleted local cards",
     "ctx": ".setName @439",
-    "vars": []
+    "vars": [],
+    "es": "Eliminar notas de Anki de tarjetas locales eliminadas"
   },
   "cards-settings_0102": {
     "en": "Opt-in. The next preview shows linked Anki notes whose local note no longer exists, and applies the deletion only when you confirm. Off by default; moving a note out of the card folder can count as a deletion.",
     "ctx": ".setDesc @439",
-    "vars": []
+    "vars": [],
+    "es": "Opcional. La próxima vista previa muestra las notas de Anki enlazadas cuya nota local ya no existe, y solo aplica el borrado si lo confirmas. Desactivado por defecto; mover una nota fuera de la carpeta de tarjetas puede contar como borrado."
   },
   "cards-settings_0103": {
     "en": "Folder-based decks",
     "ctx": ".setName @448",
-    "vars": []
+    "vars": [],
+    "es": "Mazos por carpeta"
   },
   "cards-settings_0104": {
     "en": "When a card has no deck property, use its first subfolder under the card folder as the Anki deck. Off by default; a configured deck folder or frontmatter still wins.",
     "ctx": ".setDesc @449",
-    "vars": []
+    "vars": [],
+    "es": "Cuando una tarjeta no tiene propiedad de mazo, usa su primera subcarpeta bajo la carpeta de tarjetas como mazo de Anki. Desactivado por defecto; la carpeta configurada del mazo o el frontmatter siguen ganando."
   },
   "cards-settings_0105": {
     "en": "Card content authority",
     "ctx": ".setName @458",
-    "vars": []
+    "vars": [],
+    "es": "Autoridad del contenido de la tarjeta"
   },
   "cards-settings_0106": {
     "en": "Two-way merges edits from both sides. Obsidian owns content keeps the card text, deck and tags authored here while Anki keeps its review scheduling; an Anki content edit is overwritten on the next sync. Two-way is the default.",
     "ctx": ".setDesc @458",
-    "vars": []
+    "vars": [],
+    "es": "Bidireccional fusiona ediciones de ambos lados. Que el contenido lo conserve Obsidian mantiene el texto, el mazo y las etiquetas creados aquí mientras Anki conserva su programa de repasos; una edición de contenido en Anki se sobrescribe en la próxima sincronización. Bidireccional es el valor por defecto."
   },
   "cards-settings_0107": {
     "en": "Conflicting edits",
     "ctx": ".setName @473",
-    "vars": []
+    "vars": [],
+    "es": "Ediciones en conflicto"
   },
   "cards-settings_0108": {
     "en": "When a linked card changed in both places, keep the local card and report it, push the local card, or pull Anki's version.",
     "ctx": ".setDesc @474",
-    "vars": []
+    "vars": [],
+    "es": "Cuando una tarjeta enlazada cambió en ambos lados, conserva la tarjeta local e infórmalo, sube la tarjeta local o trae la versión de Anki."
   },
   "cards-settings_0109": {
     "en": "Sync the current filter with Anki",
     "ctx": ".setName @486",
-    "vars": []
+    "vars": [],
+    "es": "Sincronizar el filtro actual con Anki"
   },
   "cards-settings_0110": {
     "en": "Pushes new cards and merges Anki edits into linked cards. Uses the deck and course filter from the Cards view.",
     "ctx": ".setDesc @486",
-    "vars": []
+    "vars": [],
+    "es": "Sube tarjetas nuevas y fusiona ediciones de Anki en las tarjetas enlazadas. Usa el filtro de mazo y asignatura de la vista de Tarjetas."
   },
   "cards-settings_0111": {
     "en": "Sync with Anki",
     "ctx": ".setButtonText @488",
-    "vars": []
+    "vars": [],
+    "es": "Sincronizar con Anki"
   },
   "cards-settings_0112": {
     "en": "Push only",
     "ctx": ".setButtonText @491",
-    "vars": []
+    "vars": [],
+    "es": "Solo subir"
   },
   "cards-settings_0113": {
     "en": "Push whole vault",
     "ctx": ".setButtonText @493",
-    "vars": []
+    "vars": [],
+    "es": "Subir todo el vault"
   },
   "cards-settings_0114": {
     "en": "CouchDB sync",
     "ctx": ".setName @527",
-    "vars": []
+    "vars": [],
+    "es": "Sincronización CouchDB"
   },
   "cards-settings_0115": {
     "en": "Enable CouchDB sync",
     "ctx": ".setName @533",
-    "vars": []
+    "vars": [],
+    "es": "Activar sincronización CouchDB"
   },
   "cards-settings_0116": {
     "en": "This is manual sync from Settings or the command palette; nothing runs in the background.",
     "ctx": ".setDesc @534",
-    "vars": []
+    "vars": [],
+    "es": "Es una sincronización manual desde Ajustes o la paleta de comandos; nada se ejecuta en segundo plano."
   },
   "cards-settings_0117": {
     "en": "Server URL",
     "ctx": ".setName @545",
-    "vars": []
+    "vars": [],
+    "es": "URL del servidor"
   },
   "cards-settings_0118": {
     "en": "HTTPS for a remote CouchDB. Plain HTTP is allowed only for localhost, 127.0.0.1 or ::1.",
     "ctx": ".setDesc @546",
-    "vars": []
+    "vars": [],
+    "es": "HTTPS para un CouchDB remoto. HTTP simple solo vale para localhost, 127.0.0.1 o ::1."
   },
   "cards-settings_0119": {
     "en": "https://couch.example.com",
     "ctx": ".setPlaceholder @548",
-    "vars": []
+    "vars": [],
+    "es": "https://couch.example.com"
   },
   "cards-settings_0120": {
     "en": "Database",
     "ctx": ".setName @559",
-    "vars": []
+    "vars": [],
+    "es": "Base de datos"
   },
   "cards-settings_0121": {
     "en": "Created automatically if it does not exist.",
     "ctx": ".setDesc @560",
-    "vars": []
+    "vars": [],
+    "es": "Se crea automáticamente si no existe."
   },
   "cards-settings_0122": {
     "en": "mcq-tracker",
     "ctx": ".setPlaceholder @560",
-    "vars": []
+    "vars": [],
+    "es": "mcq-tracker"
   },
   "cards-settings_0123": {
     "en": "Username",
     "ctx": ".setName @571",
-    "vars": []
+    "vars": [],
+    "es": "Nombre de usuario"
   },
   "cards-settings_0124": {
     "en": "Leave blank for an unauthenticated local database.",
     "ctx": ".setDesc @571",
-    "vars": []
+    "vars": [],
+    "es": "En blanco para una base de datos local sin autenticación."
   },
   "cards-settings_0125": {
     "en": "Password",
     "ctx": ".setName @583",
-    "vars": []
+    "vars": [],
+    "es": "Contraseña"
   },
   "cards-settings_0126": {
     "en": "Stored in Obsidian Secret Storage, never in data.json. Select or create a secret. Secret Storage may be per device.",
     "ctx": ".setDesc @584",
-    "vars": []
+    "vars": [],
+    "es": "Guardada en Obsidian Secret Storage, nunca en data.json. Elige o crea un secreto. Secret Storage puede ser por dispositivo."
   },
   "cards-settings_0127": {
     "en": "Password",
     "ctx": ".setName @600",
-    "vars": []
+    "vars": [],
+    "es": "Contraseña"
   },
   "cards-settings_0128": {
     "en": "Stored in Obsidian Secret Storage, never in data.json. Leave blank to keep the saved password.",
     "ctx": ".setDesc @600",
-    "vars": []
+    "vars": [],
+    "es": "Guardada en Obsidian Secret Storage, nunca en data.json. En blanco para conservar la contraseña guardada."
   },
   "cards-settings_0129": {
     "en": "Saved in Secret Storage",
     "ctx": ".setPlaceholder @604",
-    "vars": []
+    "vars": [],
+    "es": "Guardada en Secret Storage"
   },
   "cards-settings_0130": {
     "en": "Password",
     "ctx": ".setName @613",
-    "vars": []
+    "vars": [],
+    "es": "Contraseña"
   },
   "cards-settings_0131": {
     "en": "Secret Storage is not available in this Obsidian version. The password is stored as plain text in data.json and syncs with your vault; anyone with access to the vault can read it.",
     "ctx": ".setDesc @614",
-    "vars": []
+    "vars": [],
+    "es": "Secret Storage no está disponible en esta versión de Obsidian. La contraseña se guarda como texto simple en data.json y se sincroniza con tu vault; cualquiera con acceso al vault puede leerla."
   },
   "cards-settings_0132": {
     "en": "Connection and sync",
     "ctx": ".setName @627",
-    "vars": []
+    "vars": [],
+    "es": "Conexión y sincronización"
   },
   "cards-settings_0133": {
     "en": "Test connection",
     "ctx": ".setButtonText @629",
-    "vars": []
+    "vars": [],
+    "es": "Probar conexión"
   },
   "cards-settings_0134": {
     "en": "Sync now",
     "ctx": ".setButtonText @631",
-    "vars": []
+    "vars": [],
+    "es": "Sincronizar ahora"
   },
   "cards-settings_0135": {
     "en": "Review",
     "ctx": ".setName @643",
-    "vars": []
+    "vars": [],
+    "es": "Repaso"
   },
   "cards-settings_0136": {
     "en": "Cards per session",
     "ctx": ".setName @646",
-    "vars": []
+    "vars": [],
+    "es": "Tarjetas por sesión"
   },
   "cards-settings_0137": {
     "en": "The most cards a review session will show.",
     "ctx": ".setDesc @646",
-    "vars": []
+    "vars": [],
+    "es": "El máximo de tarjetas que mostrará una sesión de repaso."
   },
   "cards-settings_0138": {
     "en": "What to review",
     "ctx": ".setName @661",
-    "vars": []
+    "vars": [],
+    "es": "Qué repasar"
   },
   "cards-settings_0139": {
     "en": "Due and new is the default. Review all also includes cards scheduled for later.",
     "ctx": ".setDesc @661",
-    "vars": []
+    "vars": [],
+    "es": "Pendientes y nuevas es el valor por defecto. Repasar todo incluye también tarjetas programadas para más adelante."
   },
   "cards-settings_0140": {
     "en": "Card reveal animation",
     "ctx": ".setName @672",
-    "vars": []
+    "vars": [],
+    "es": "Animación al mostrar la tarjeta"
   },
   "cards-settings_0141": {
     "en": "Instant is the default. Fade and Flip add a short entrance to the answer when you reveal it. Reduced-motion settings always reveal instantly, and typing or rating is unchanged.",
     "ctx": ".setDesc @673",
-    "vars": []
+    "vars": [],
+    "es": "Instantáneo es el valor por defecto. Fundido y Voltear añaden una entrada breve a la respuesta al mostrarla. Los ajustes de movimiento reducido muestran siempre al instante, y escribir o calificar no cambia."
   },
   "cards-settings_0142": {
     "en": "Answer mode",
     "ctx": ".setName @688",
-    "vars": []
+    "vars": [],
+    "es": "Modo de respuesta"
   },
   "cards-settings_0143": {
     "en": "Flip is the classic reveal-and-rate review. Type adds a locally graded answer box; Speak adds the same box with a microphone that turns speech into editable text before grading. Auto types on desktop and flips on mobile. Audio is not recorded or uploaded by this plugin. A card's answer_mode or its deck's setting overrides this default.",
     "ctx": ".setDesc @688",
-    "vars": []
+    "vars": [],
+    "es": "Voltear es el repaso clásico de mostrar y calificar. Escribir añade un recuadro de respuesta con calificación local; Hablar añade el mismo recuadro con un micrófono que convierte la voz en texto editable antes de calificar. Automático escribe en escritorio y voltea en móvil. El plugin no graba ni sube audio. El valor answer_mode de una tarjeta o el ajuste de su mazo prevalece sobre este defecto."
   },
   "cards-settings_0144": {
     "en": "Grading strictness",
     "ctx": ".setName @706",
-    "vars": []
+    "vars": [],
+    "es": "Exigencia de calificación"
   },
   "cards-settings_0145": {
     "en": "Strict requires the stored wording and accents. Standard ignores case, accents, articles, punctuation and small typos. Lenient also accepts partial keyword coverage.",
     "ctx": ".setDesc @708",
-    "vars": []
+    "vars": [],
+    "es": "Estricta exige la redacción y los acentos guardados. Estándar ignora mayúsculas, acentos, artículos, puntuación y erratas pequeñas. Tolerante acepta además cobertura parcial de palabras clave."
   },
   "cards-settings_0146": {
     "en": "AI fallback for typed or dictated answers",
     "ctx": ".setName @721",
-    "vars": []
+    "vars": [],
+    "es": "Alternativa de IA para respuestas escritas o dictadas"
   },
   "cards-settings_0147": {
     "en": "When the local check cannot decide, send only the card front, the stored answer and your answer to your AI provider for a second opinion. Needs AI features and a configured provider. Off by default; offline answers wait in a queue and are graded later. With AI off, checking still reveals the stored answer so you can self-check.",
     "ctx": ".setDesc @721",
-    "vars": []
+    "vars": [],
+    "es": "Cuando la comprobación local no puede decidir, envía solo el anverso, la respuesta guardada y tu respuesta a tu proveedor de IA para una segunda opinión. Necesita funciones de IA y un proveedor configurado. Desactivado por defecto; las respuestas sin conexión esperan en una cola y se califican después. Con la IA apagada, la comprobación muestra igual la respuesta guardada para autoevaluarte."
   },
   "cards-settings_0148": {
     "en": "Turn on AI features under Settings, Global, Modules, then choose a provider under MCQ Tracker, AI.",
     "ctx": "new Notice @733",
-    "vars": []
+    "vars": [],
+    "es": "Activa las funciones de IA en Ajustes, Global, Módulos y elige un proveedor en MCQ Tracker, IA."
   },
   "cards-settings_0149": {
     "en": "Same-day reviews",
     "ctx": ".setName @735",
-    "vars": []
+    "vars": [],
+    "es": "Repasos el mismo día"
   },
   "cards-settings_0150": {
     "en": "When a card is rated Again or Hard, keep it due today so another review session can pick it up. Good and Easy keep their next date. Off by default.",
     "ctx": ".setDesc @736",
-    "vars": []
+    "vars": [],
+    "es": "Cuando una tarjeta se califica como Otra vez o Difícil, sigue pendiente hoy para que otra sesión la recoja. Bien y Fácil conservan su próxima fecha. Desactivado por defecto."
   },
   "cards-settings_0151": {
     "en": "Adaptive card frequency",
     "ctx": ".setName @746",
-    "vars": []
+    "vars": [],
+    "es": "Frecuencia adaptativa de tarjetas"
   },
   "cards-settings_0152": {
     "en": "On the simple ladder, each further correct answer in a row adds 15% to the next interval, up to four steps. FSRS and SM-2 already adapt from their own memory state. Off by default.",
     "ctx": ".setDesc @746",
-    "vars": []
+    "vars": [],
+    "es": "En la escala simple, cada acierto seguido suma un 15 % al próximo intervalo, hasta cuatro pasos. FSRS y SM-2 ya se adaptan desde su propio estado de memoria. Desactivado por defecto."
   },
   "cards-settings_0153": {
     "en": "Due markers in the file explorer",
     "ctx": ".setName @757",
-    "vars": []
+    "vars": [],
+    "es": "Marcadores de pendientes en el explorador de archivos"
   },
   "cards-settings_0154": {
     "en": "Off by default. Adds a small due or new marker to card files in Obsidian's file explorer. This uses Obsidian's internal file-explorer view and silently does nothing if that view is unavailable.",
     "ctx": ".setDesc @757",
-    "vars": []
+    "vars": [],
+    "es": "Desactivado por defecto. Añade un marcador pequeño de pendiente o nueva a los archivos de tarjetas en el explorador de archivos de Obsidian. Usa la vista interna del explorador de Obsidian y no hace nada en silencio si esa vista no está disponible."
   },
   "cards-settings_0155": {
     "en": "Scheduler",
     "ctx": ".setName @767",
-    "vars": []
+    "vars": [],
+    "es": "Planificador"
   },
   "cards-settings_0156": {
     "en": "Cards use the scheduler chosen under MCQ Tracker, Review. A card can override it with its own scheduler property. A card reviewed with FSRS stores its memory state in the note, and switching back to the simple ladder is lossless.",
     "ctx": ".setDesc @767",
-    "vars": []
+    "vars": [],
+    "es": "Las tarjetas usan el planificador elegido en MCQ Tracker, Repaso. Una tarjeta puede cambiarlo con su propia propiedad de planificador. Una tarjeta repasada con FSRS guarda su estado de memoria en la nota, y volver a la escala simple no pierde nada."
   },
   "cards-settings_0157": {
     "en": "Open Cards view",
     "ctx": ".setButtonText @771",
-    "vars": []
+    "vars": [],
+    "es": "Abrir la vista de tarjetas"
   },
   "cards-settings_0158": {
     "en": "Flashcard generator",
     "ctx": ".setName @777",
-    "vars": []
+    "vars": [],
+    "es": "Generador de tarjetas"
   },
   "cards-settings_0159": {
     "en": "Default card count",
     "ctx": ".setName @791",
-    "vars": []
+    "vars": [],
+    "es": "Número de tarjetas por defecto"
   },
   "cards-settings_0160": {
     "en": "Between 1 and 20. The generator can change this for a single run.",
     "ctx": ".setDesc @792",
-    "vars": []
+    "vars": [],
+    "es": "Entre 1 y 20. El generador puede cambiarlo para una sola ejecución."
   },
   "cards-settings_0161": {
     "en": "Default card layout",
     "ctx": ".setName @803",
-    "vars": []
+    "vars": [],
+    "es": "Formato de tarjeta por defecto"
   },
   "cards-settings_0162": {
     "en": "Inline uses one line per card; multiline puts the separator on its own line. The separator is editable for each run.",
     "ctx": ".setDesc @803",
-    "vars": []
+    "vars": [],
+    "es": "En línea usa una línea por tarjeta; multilínea pone el separador en su propia línea. El separador se puede editar en cada ejecución."
   },
   "cards-settings_0163": {
     "en": "Hide inserted cards in reading view",
     "ctx": ".setName @814",
-    "vars": []
+    "vars": [],
+    "es": "Ocultar tarjetas insertadas en vista de lectura"
   },
   "cards-settings_0164": {
     "en": "Wraps only the optional inserted block in Obsidian comment markers. Tracked card notes are never hidden or changed.",
     "ctx": ".setDesc @816",
-    "vars": []
+    "vars": [],
+    "es": "Solo envuelve el bloque insertado opcional en marcadores de comentario de Obsidian. Las notas de tarjetas con seguimiento nunca se ocultan ni se cambian."
   },
   "cards-settings_0165": {
     "en": "Generate from this note or selection",
     "ctx": ".setName @824",
-    "vars": []
+    "vars": [],
+    "es": "Generar desde esta nota o selección"
   },
   "cards-settings_0166": {
     "en": "Open generator",
     "ctx": ".setButtonText @824",
-    "vars": []
+    "vars": [],
+    "es": "Abrir generador"
   },
   "cards-settings_0167": {
     "en": "Auto Anki",
     "ctx": ".setName @824",
-    "vars": []
+    "vars": [],
+    "es": "Auto Anki"
   },
   "cards-settings_0168": {
     "en": "Auto Anki card count",
     "ctx": ".setName @839",
-    "vars": []
+    "vars": [],
+    "es": "Número de tarjetas de Auto Anki"
   },
   "cards-settings_0169": {
     "en": "Between 1 and 20. The command can change this for one run.",
     "ctx": ".setDesc @840",
-    "vars": []
+    "vars": [],
+    "es": "Entre 1 y 20. El comando puede cambiarlo para una ejecución."
   },
   "cards-settings_0170": {
     "en": "Auto Anki deck",
     "ctx": ".setName @848",
-    "vars": []
+    "vars": [],
+    "es": "Mazo de Auto Anki"
   },
   "cards-settings_0171": {
     "en": "Deck for generated cards. Leave blank to use each card's deck or the configured default.",
     "ctx": ".setDesc @851",
-    "vars": []
+    "vars": [],
+    "es": "Mazo para las tarjetas generadas. En blanco para usar el mazo de cada tarjeta o el defecto configurado."
   },
   "cards-settings_0172": {
     "en": "Send this note or selection",
     "ctx": ".setName @857",
-    "vars": []
+    "vars": [],
+    "es": "Enviar esta nota o selección"
   },
   "cards-settings_0173": {
     "en": "Open Auto Anki",
     "ctx": ".setButtonText @857",
-    "vars": []
+    "vars": [],
+    "es": "Abrir Auto Anki"
   },
   "cards-settings_0174": {
     "en": "Text2Anki",
     "ctx": ".setName @857",
-    "vars": []
+    "vars": [],
+    "es": "Text2Anki"
   },
   "cards-settings_0175": {
     "en": "Text2Anki card count",
     "ctx": ".setName @872",
-    "vars": []
+    "vars": [],
+    "es": "Número de tarjetas de Text2Anki"
   },
   "cards-settings_0176": {
     "en": "Between 1 and 20. The command always uses the selection.",
     "ctx": ".setDesc @873",
-    "vars": []
+    "vars": [],
+    "es": "Entre 1 y 20. El comando usa siempre la selección."
   },
   "cards-settings_0177": {
     "en": "Text2Anki deck",
     "ctx": ".setName @880",
-    "vars": []
+    "vars": [],
+    "es": "Mazo de Text2Anki"
   },
   "cards-settings_0178": {
     "en": "Default deck for the shortcut. A Deck: line in the note or selection overrides it; leave blank to use the configured default deck.",
     "ctx": ".setDesc @881",
-    "vars": []
+    "vars": [],
+    "es": "Mazo por defecto para el atajo. Una línea Deck: en la nota o la selección lo cambia; en blanco para usar el mazo por defecto configurado."
   },
   "cards-settings_0179": {
     "en": "Text2Anki extra instruction",
     "ctx": ".setName @888",
-    "vars": []
+    "vars": [],
+    "es": "Instrucción extra de Text2Anki"
   },
   "cards-settings_0180": {
     "en": "Optional guidance for the card generator, such as 'focus on definitions'. It cannot change the JSON shape or use outside facts.",
     "ctx": ".setDesc @890",
-    "vars": []
+    "vars": [],
+    "es": "Guía opcional para el generador de tarjetas, como «céntrate en definiciones». No puede cambiar la forma JSON ni usar datos externos."
   },
   "cards-settings_0181": {
     "en": "Send the current selection",
     "ctx": ".setName @897",
-    "vars": []
+    "vars": [],
+    "es": "Enviar la selección actual"
   },
   "cards-settings_0182": {
     "en": "Send selection now",
     "ctx": ".setButtonText @898",
-    "vars": []
+    "vars": [],
+    "es": "Enviar selección ahora"
   },
   "cards-settings_0183": {
     "en": "Version",
     "ctx": ".setName @923",
-    "vars": []
+    "vars": [],
+    "es": "Versión"
   },
   "cards-settings_0184": {
     "en": "Open Cards",
     "ctx": ".setButtonText @930",
-    "vars": []
+    "vars": [],
+    "es": "Abrir Tarjetas"
   },
   "cards-settings_0185": {
     "en": "Create a flashcard",
     "ctx": ".setButtonText @930",
-    "vars": []
+    "vars": [],
+    "es": "Crear una tarjeta"
   },
   "cards-settings_0186": {
     "en": "Decks",
     "ctx": "prop label: @14",
-    "vars": []
+    "vars": [],
+    "es": "Mazos"
   },
   "cards-settings_0187": {
     "en": "Review",
     "ctx": "prop label: @15",
-    "vars": []
+    "vars": [],
+    "es": "Repaso"
   },
   "cards-settings_0188": {
     "en": "Sync",
     "ctx": "prop label: @16",
-    "vars": []
+    "vars": [],
+    "es": "Sincronizar"
   },
   "cards-settings_0189": {
     "en": "About",
     "ctx": "prop label: @17",
-    "vars": []
+    "vars": [],
+    "es": "Acerca de"
   },
   "cards-settings_0190": {
     "en": "The Flashcards module is off. Turn it on under Global, Modules; these settings are kept while it is off.",
     "ctx": "prop text: @33",
-    "vars": []
+    "vars": [],
+    "es": "El módulo de tarjetas está desactivado. Actívalo en Global, Módulos; estos ajustes se conservan mientras esté desactivado."
   },
   "cards-settings_0191": {
     "en": "A deck is a named group of cards. Give it a folder and a course, and every card in that folder inherits the course tag. Cards can also set deck and course themselves.",
     "ctx": "prop text: @53",
-    "vars": []
+    "vars": [],
+    "es": "Un mazo es un grupo de tarjetas con nombre. Dale una carpeta y una asignatura, y cada tarjeta de esa carpeta hereda la etiqueta de asignatura. Las tarjetas también pueden fijar su mazo y asignatura."
   },
   "cards-settings_0192": {
     "en": "Optional. Treat every note under one folder as a card without Anki markup. Split the front and back with ---, use two --- lines for reversed cards, or wrap text in ~~tildes~~ for a cloze. Subfolders become nested Anki decks with ::. Notes outside the folder and every existing card setting stay unchanged.",
     "ctx": "prop text: @83",
-    "vars": []
+    "vars": [],
+    "es": "Opcional. Trata cada nota bajo una carpeta como tarjeta sin marcado Anki. Separa anverso y reverso con ---, usa dos líneas --- para tarjetas invertidas, o envuelve texto en ~~tildes~~ para un cloze. Las subcarpetas se vuelven mazos Anki anidados con ::. Las notas fuera de la carpeta y todos los ajustes de tarjetas existentes quedan igual."
   },
   "cards-settings_0193": {
     "en": "No decks yet. Create one below, or use New card in the Cards view.",
     "ctx": "prop text: @114",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay mazos. Crea uno abajo o usa Nueva tarjeta en la vista de Tarjetas."
   },
   "cards-settings_0194": {
     "en": "Optional two-way sync with a running Anki desktop and the AnkiConnect add-on. New cards are pushed, linked cards pull Anki edits, and cards changed on both sides are reported instead of overwritten. Nothing is sent until this is on. AnkiConnect listens on your computer only; this does not use AnkiWeb.",
     "ctx": "prop text: @285",
-    "vars": []
+    "vars": [],
+    "es": "Sincronización bidireccional opcional con un Anki de escritorio en marcha y el complemento AnkiConnect. Las tarjetas nuevas se suben, las enlazadas reciben ediciones de Anki, y las cambiadas en ambos lados se avisan en vez de sobrescribirse. No se envía nada hasta activarla. AnkiConnect solo escucha en tu ordenador; esto no usa AnkiWeb."
   },
   "cards-settings_0195": {
     "en": "Optional two-way sync of card review state. Only scheduling properties and review history are sent; card text stays in your vault. The newest review wins the schedule, while both histories are kept.",
     "ctx": "prop text: @458",
-    "vars": []
+    "vars": [],
+    "es": "Sincronización bidireccional opcional del estado de repaso de tarjetas. Solo se envían propiedades de programa e historial de repasos; el texto queda en tu vault. El repaso más reciente gana el programa, y ambos historiales se conservan."
   },
   "cards-settings_0196": {
     "en": "Cards that exist only in CouchDB are counted but not created locally, because the note text is not stored remotely.",
     "ctx": "prop text: @558",
-    "vars": []
+    "vars": [],
+    "es": "Las tarjetas que solo existen en CouchDB se cuentan pero no se crean en local, porque el texto de la nota no se guarda en remoto."
   },
   "cards-settings_0197": {
     "en": "Ratings map to the scheduler as Again, Hard, Good and Easy. Typed answers are graded locally first; accepted_variants and grading_strictness on a card override the defaults. A card's history stays in the note next to its question history.",
     "ctx": "prop text: @670",
-    "vars": []
+    "vars": [],
+    "es": "Las calificaciones se asignan al planificador como Otra vez, Difícil, Bien y Fácil. Las respuestas escritas se califican primero en local; accepted_variants y grading_strictness de una tarjeta prevalecen sobre los defectos. El historial de una tarjeta queda en la nota junto a su historial de preguntas."
   },
   "cards-settings_0198": {
     "en": "Generate flashcards from the open note or its selection with an optional custom instruction. The command always opens these choices so you can change them for one run; the last choices are remembered here. Tracked flashcard notes are the default; inserting a formatted block into the note is optional and is not scheduled.",
     "ctx": "prop text: @678",
-    "vars": []
+    "vars": [],
+    "es": "Genera tarjetas desde la nota abierta o su selección con una instrucción personalizada opcional. El comando siempre abre estas opciones para cambiarlas en una ejecución; las últimas elegidas se recuerdan aquí. Las notas de tarjetas con seguimiento son el defecto; insertar un bloque con formato en la nota es opcional y no se programa."
   },
   "cards-settings_0199": {
     "en": "One command drafts cards from the open note or selection and sends only those cards through the existing AnkiConnect bridge. Re-running on unchanged source text reuses the existing cards instead of generating duplicates.",
     "ctx": "prop text: @721",
-    "vars": []
+    "vars": [],
+    "es": "Un comando redacta tarjetas desde la nota abierta o la selección y solo envía esas tarjetas por el puente AnkiConnect existente. Repetirlo con el texto sin cambios reutiliza las tarjetas existentes en vez de generar duplicados."
   },
   "cards-settings_0200": {
     "en": "A one-shot shortcut for the selected text. It drafts cards, writes ordinary tracked card notes and sends only those cards to Anki without opening a confirmation window. Re-running on the same selection reuses the existing cards. Add a line like Deck: Computer Science::Python to the note or the selection to choose its Anki deck for that run.",
     "ctx": "prop text: @755",
-    "vars": []
+    "vars": [],
+    "es": "Atajo de un solo uso para el texto seleccionado. Redacta tarjetas, escribe notas de tarjetas con seguimiento normales y envía solo esas tarjetas a Anki sin ventana de confirmación. Repetirlo con la misma selección reutiliza las tarjetas existentes. Añade una línea como Deck: Computer Science::Python a la nota o la selección para elegir su mazo de Anki en esa ejecución."
   },
   "cards-settings_0201": {
     "en": "Flashcards and vocabulary",
     "ctx": "prop text: @790",
-    "vars": []
+    "vars": [],
+    "es": "Tarjetas y vocabulario"
   },
   "cards-settings_0202": {
     "en": "One Markdown note per card. Deck and course are ordinary properties, so cards stay readable, searchable and portable.",
     "ctx": "prop text: @792",
-    "vars": []
+    "vars": [],
+    "es": "Una nota Markdown por tarjeta. Mazo y asignatura son propiedades normales, así las tarjetas siguen legibles, buscables y portables."
   },
   "cards-settings_0203": {
     "en": "---\ncard_id: c-abc123\nitem_type: card        # card | vocab\ndeck: Spanish verbs\ncourse: SPAN 101\ncard_type: basic       # basic | reversed | cloze\n---\n\n## Front\nhablar\n\n## Back\nto speak",
     "ctx": "prop text: @799",
-    "vars": []
+    "vars": [],
+    "es": "---\ncard_id: c-abc123\nitem_type: card        # card | vocab\ndeck: Spanish verbs\ncourse: SPAN 101\ncard_type: basic       # basic | reversed | cloze\n---\n\n## Front\nhablar\n\n## Back\nto speak"
   }
 }
