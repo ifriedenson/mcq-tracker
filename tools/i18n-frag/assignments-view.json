@@ -136,5 +136,102 @@
     "ctx": "prop text: @265",
     "vars": [],
     "es": "Marcar como hecha"
+  },
+  "assignments-view_0024": {
+    "en": "Gradebook counts: {counts}.",
+    "es": "Conteo de calificaciones: {counts}.",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "counts"
+    ]
+  },
+  "assignments-view_0025": {
+    "en": "{credits} · {graded} graded of {total}",
+    "es": "{credits} · {graded} calificadas de {total}",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "credits",
+      "graded",
+      "total"
+    ]
+  },
+  "assignments-view_0026.one": {
+    "en": "{count} credit",
+    "es": "{count} crédito",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "assignments-view_0026.other": {
+    "en": "{count} credits",
+    "es": "{count} créditos",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "assignments-view_0027": {
+    "en": "{count} ungraded",
+    "es": "{count} sin calificar",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "assignments-view_0028": {
+    "en": "Open assignment: {title}",
+    "es": "Abrir la tarea: {title}",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "title"
+    ]
+  },
+  "assignments-view_0029": {
+    "en": "Mark done: {title}",
+    "es": "Marcar como hecha: {title}",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "title"
+    ]
+  },
+  "assignments-view_0030": {
+    "en": "Grade",
+    "es": "Calificar",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "assignments-view_0031": {
+    "en": "Edit grade",
+    "es": "Editar la nota",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "assignments-view_0032": {
+    "en": "Grade: {title}",
+    "es": "Calificar: {title}",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "title"
+    ]
+  },
+  "assignments-view_0033": {
+    "en": "Edit grade: {title}",
+    "es": "Editar la nota: {title}",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "title"
+    ]
+  },
+  "assignments-view_0034": {
+    "en": "Target {target}% · final worth {finalWeight}% · add a graded assignment to see what you need.",
+    "es": "Objetivo {target} % · el examen final vale {finalWeight} % · añade una tarea calificada para ver lo que necesitas.",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "target",
+      "finalWeight"
+    ]
+  },
+  "assignments-view_0035": {
+    "en": "Could not update the assignment.",
+    "es": "No se pudo actualizar la tarea.",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
   }
 }

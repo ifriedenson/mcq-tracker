@@ -82,7 +82,7 @@ class AssignmentsView extends ItemView {
         item.createSpan({ cls: "qt-assignment-summary-label", text: label });
       }
       line.setAttr("role", "group");
-      line.setAttr("aria-label", `Gradebook counts: ${counts.join(", ")}.`);
+      line.setAttr("aria-label", t("assignments-view_0024", { counts: counts.join(", ") }));
     }
     const actions = root.createDiv({ cls: "qt-row qt-assignment-actions" });
     actions.createEl("button", { text: t("assignments-view_0007"), cls: "mod-cta qt-primary" }).addEventListener("click", () => this.openNew());
@@ -189,7 +189,7 @@ class AssignmentsView extends ItemView {
     const head = card.createDiv({ cls: "qt-assignment-course-head" });
     const name = head.createDiv({ cls: "qt-assignment-course-name" });
     name.createDiv({ cls: "qt-today-title", text: course.course });
-    name.createDiv({ cls: "qt-today-meta", text: `${course.credits} credit${course.credits === 1 ? "" : "s"} · ${course.graded} graded of ${course.total}` });
+    name.createDiv({ cls: "qt-today-meta", text: t("assignments-view_0025", { credits: tp("assignments-view_0026", course.credits), graded: course.graded, total: course.total }) });
     const grade = head.createDiv({ cls: "qt-assignment-course-grade" });
     grade.createDiv({ cls: "qt-assignment-letter", text: course.letter });
     grade.createDiv({ cls: "qt-today-meta", text: numberText(course.current) });
@@ -199,10 +199,10 @@ class AssignmentsView extends ItemView {
       const line = bars.createDiv({ cls: "qt-assignment-category" });
       line.createSpan({ cls: "qt-assignment-category-name", text: `${cat.label} ${cat.weight}%` });
       line.createSpan({ cls: "qt-assignment-category-score", text: cat.percent === null ? "—" : numberText(cat.percent) });
-      if (cat.graded < cat.assignments) line.createSpan({ cls: "qt-toggle-hint", text: `${cat.assignments - cat.graded} ungraded` });
+      if (cat.graded < cat.assignments) line.createSpan({ cls: "qt-toggle-hint", text: t("assignments-view_0027", { count: cat.assignments - cat.graded }) });
     }
 
-    let targetText = `Target ${course.target}% · final worth ${course.finalWeight}% · add a graded assignment to see what you need.`;
+    let targetText = t("assignments-view_0034", { target: course.target, finalWeight: course.finalWeight });
     let targetClass = "qt-assignment-target";
     if (course.current !== null && course.neededFinal === null) {
       targetText = `Target ${course.target}% · set a final weight below 100% to calculate the final score.`;
@@ -260,22 +260,22 @@ class AssignmentsView extends ItemView {
       row.createSpan({ cls: `qt-assignment-status is-${a.status}`, text: a.statusLabel });
       const buttons = row.createDiv({ cls: "qt-assignment-task-actions" });
       const openButton = buttons.createEl("button", { text: t("assignments-view_0022"), cls: "qt-link" });
-      openButton.setAttr("aria-label", `Open assignment: ${a.title}`);
+      openButton.setAttr("aria-label", t("assignments-view_0028", { title: a.title }));
       openButton.addEventListener("click", () => p.openAssignmentNote(a));
       if (a.open) {
         const doneButton = buttons.createEl("button", { text: t("assignments-view_0023") });
-        doneButton.setAttr("aria-label", `Mark done: ${a.title}`);
+        doneButton.setAttr("aria-label", t("assignments-view_0029", { title: a.title }));
         doneButton.addEventListener("click", async () => {
           try {
             await p.setAssignmentStatus(a, "submitted");
             this.render();
           } catch (e) {
-            new Notice((e && e.message) || "Could not update the assignment.");
+            new Notice((e && e.message) || t("assignments-view_0035"));
           }
         });
       }
-      const gradeButton = buttons.createEl("button", { text: a.percent === null ? "Grade" : "Edit grade" });
-      gradeButton.setAttr("aria-label", `${a.percent === null ? "Grade" : "Edit grade"}: ${a.title}`);
+      const gradeButton = buttons.createEl("button", { text: a.percent === null ? t("assignments-view_0030") : t("assignments-view_0031") });
+      gradeButton.setAttr("aria-label", a.percent === null ? t("assignments-view_0032", { title: a.title }) : t("assignments-view_0033", { title: a.title }));
       gradeButton.addEventListener("click", () => this.edit(a));
     }
   }

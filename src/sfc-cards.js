@@ -52,6 +52,15 @@ const TYPE_LABELS = {
   sprint: "Wrong-answer sprint",
   source: "Source-marked recall",
 };
+const TYPE_LABEL_KEYS = {
+  basic: "sfc-cards_0009",
+  reversed: "sfc-cards_0010",
+  cloze: "sfc-cards_0011",
+  essay: "sfc-cards_0012",
+  worked: "sfc-cards_0013",
+  sprint: "sfc-cards_0014",
+  source: "sfc-cards_0015",
+}; // i18n-allow-dynamic: keys recorded in TYPE_LABEL_KEYS above
 
 function clean(value) {
   return str(value).replace(/\s+/g, " ").trim();
@@ -332,17 +341,21 @@ function revealSfcCard(card) {
 function renderSfcCardsBlock(plugin, source, el) {
   const parsed = parseSfcCardsBlock(source);
   const box = el.createDiv({ cls: "qt-sfc-cards" });
-  box.createDiv({ cls: "qt-sfc-cards-title", text: `SFC Cards · ${parsed.deck}` });
+  box.createDiv({ cls: "qt-sfc-cards-title", text: t("sfc-cards_0005", { deck: parsed.deck }) });
+  const cardBit = tp("sfc-cards_0007", parsed.count);
+  const typeBit = tp("sfc-cards_0008", parsed.types.length);
   box.createDiv({
     cls: "qt-sfc-cards-meta",
-    text: `${parsed.count} card${parsed.count === 1 ? "" : "s"} · ${parsed.types.length} type${parsed.types.length === 1 ? "" : "s"} · local preview · no attempts recorded`,
+    text: t("sfc-cards_0006", { cards: cardBit, types: typeBit }),
   });
   for (const issue of parsed.issues.slice(0, 8)) box.createDiv({ cls: "qt-sfc-cards-issue", text: issue });
 
   for (const [index, card] of parsed.cards.entries()) {
     if (!card.valid) continue;
     const cardEl = box.createDiv({ cls: "qt-sfc-cards-card" });
-    cardEl.createDiv({ cls: "qt-sfc-cards-type", text: `${index + 1}. ${TYPE_LABELS[card.type] || card.type}` });
+    const cardTypeKey = TYPE_LABEL_KEYS[card.type];
+    const cardTypeLabel = cardTypeKey ? t(cardTypeKey) : card.type; // i18n-allow-dynamic: key comes from TYPE_LABEL_KEYS above
+    cardEl.createDiv({ cls: "qt-sfc-cards-type", text: t("sfc-cards_0016", { index: index + 1, type: cardTypeLabel }) });
     let frontText = "";
     if (card.type === "basic") frontText = card.front;
     else if (card.type === "reversed") frontText = card.back;
@@ -350,7 +363,7 @@ function renderSfcCardsBlock(plugin, source, el) {
     else if (card.type === "worked") frontText = card.problem;
     else frontText = card.prompt;
     cardEl.createDiv({ cls: "qt-sfc-cards-prompt", text: frontText });
-    if (card.source) cardEl.createDiv({ cls: "qt-sfc-cards-source", text: `Source: ${card.source}` });
+    if (card.source) cardEl.createDiv({ cls: "qt-sfc-cards-source", text: t("sfc-cards_0017", { source: card.source }) });
 
     const feedback = cardEl.createDiv({ cls: "qt-sfc-cards-feedback" });
     const verdict = (text, state) => {
@@ -370,7 +383,7 @@ function renderSfcCardsBlock(plugin, source, el) {
         button.addEventListener("click", () => {
           for (const entry of buttons) entry.disabled = true;
           const graded = gradeSfcCard(card, choice.letter);
-          verdict(graded.correct ? "Correct" : `Not quite. Answer: ${graded.key}`, graded.correct);
+          verdict(graded.correct ? t("sfc-cards_0018") : t("sfc-cards_0019", { key: graded.key }), graded.correct);
         });
       }
     } else if (card.type === "essay") {
@@ -378,8 +391,8 @@ function renderSfcCardsBlock(plugin, source, el) {
       for (const criterion of card.criteria) list.createDiv({ cls: "qt-sfc-cards-criterion", text: t("sfc-cards_0001", { criterion }) });
       if (card.model) cardEl.createDiv({ cls: "qt-sfc-cards-model", text: card.model });
       const row = cardEl.createDiv({ cls: "qt-sfc-cards-selfcheck" });
-      row.createEl("button", { text: t("sfc-cards_0002") }).addEventListener("click", () => verdict("Self-checked: covered", true));
-      row.createEl("button", { text: t("sfc-cards_0003") }).addEventListener("click", () => verdict("Self-checked: needs work", false));
+      row.createEl("button", { text: t("sfc-cards_0002") }).addEventListener("click", () => verdict(t("sfc-cards_0020"), true));
+      row.createEl("button", { text: t("sfc-cards_0003") }).addEventListener("click", () => verdict(t("sfc-cards_0021"), false));
     } else if (card.type === "worked") {
       const steps = cardEl.createDiv({ cls: "qt-sfc-cards-steps" });
       let shown = 0;
@@ -390,7 +403,7 @@ function renderSfcCardsBlock(plugin, source, el) {
         shown += 1;
         if (shown >= card.steps.length) {
           next.disabled = true;
-          if (card.answer) verdict(`Answer: ${card.answer}`, true);
+          if (card.answer) verdict(t("sfc-cards_0022", { answer: card.answer }), true);
         }
       });
     } else {

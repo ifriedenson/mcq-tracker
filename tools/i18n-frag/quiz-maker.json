@@ -46,5 +46,86 @@
     "ctx": "prop text: @297",
     "vars": [],
     "es": "Comprobar"
+  },
+  "quiz-maker_0009": {
+    "en": "Quiz Maker · {pack}",
+    "es": "Quiz Maker · {pack}",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "pack"
+    ]
+  },
+  "quiz-maker_0010.one": {
+    "en": "{count} question · local preview · no attempts recorded",
+    "es": "{count} pregunta · vista previa local · sin intentos registrados",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "quiz-maker_0010.other": {
+    "en": "{count} questions · local preview · no attempts recorded",
+    "es": "{count} preguntas · vista previa local · sin intentos registrados",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "quiz-maker_0011": {
+    "en": "Assertion and reason",
+    "es": "Afirmación y razón",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "quiz-maker_0012": {
+    "en": "Error correction",
+    "es": "Corrección de errores",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "quiz-maker_0013": {
+    "en": "Evidence selection",
+    "es": "Selección de evidencias",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "quiz-maker_0014": {
+    "en": "Branching scenario",
+    "es": "Escenario con ramificaciones",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "quiz-maker_0015": {
+    "en": "{index}. {type}",
+    "es": "{index}. {type}",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "index",
+      "type"
+    ]
+  },
+  "quiz-maker_0017": {
+    "en": "Reason: {reason}",
+    "es": "Motivo: {reason}",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "reason"
+    ]
+  },
+  "quiz-maker_0018": {
+    "en": "No outcome was written for that choice.",
+    "es": "No se escribió ningún desenlace para esa opción.",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "quiz-maker_0019": {
+    "en": "Correct",
+    "es": "Correcta",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "quiz-maker_0020": {
+    "en": "Not quite. Answer: {key}",
+    "es": "Casi. Respuesta: {key}",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "key"
+    ]
   }
 }

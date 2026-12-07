@@ -138,5 +138,59 @@
     "ctx": "prop text: @173",
     "vars": [],
     "es": "Atrás"
+  },
+  "card-generator-modal_0024": {
+    "en": "insert",
+    "es": "insertar",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "card-generator-modal_0025": {
+    "en": "save",
+    "es": "guardar",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "card-generator-modal_0026": {
+    "en": "create",
+    "es": "crear",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "card-generator-modal_0027.one": {
+    "en": "Ready to {verb} {count} card",
+    "es": "Lista para {verb} {count} tarjeta",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "verb"
+    ]
+  },
+  "card-generator-modal_0027.other": {
+    "en": "Ready to {verb} {count} cards",
+    "es": "Lista para {verb} {count} tarjetas",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "verb"
+    ]
+  },
+  "card-generator-modal_0028": {
+    "en": "…and {count} more.",
+    "es": "…y {count} más.",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "card-generator-modal_0029.one": {
+    "en": "Inserted {count} card at the end of the note. Use Ctrl/Cmd+Z to undo.",
+    "es": "Insertada {count} tarjeta al final de la nota. Usa Ctrl/Cmd+Z para deshacer.",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "card-generator-modal_0029.other": {
+    "en": "Inserted {count} cards at the end of the note. Use Ctrl/Cmd+Z to undo.",
+    "es": "Insertadas {count} tarjetas al final de la nota. Usa Ctrl/Cmd+Z para deshacer.",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
   }
 }

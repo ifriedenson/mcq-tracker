@@ -114,5 +114,108 @@
     "ctx": "prop text: @186",
     "vars": [],
     "es": "Crear estos"
+  },
+  "transcript-modal_0020": {
+    "en": "Source: {path}. Destination: {dest}.",
+    "es": "Fuente: {path}. Destino: {dest}.",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "path",
+      "dest"
+    ]
+  },
+  "transcript-modal_0021": {
+    "en": "{folder}",
+    "es": "{folder}",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "folder"
+    ]
+  },
+  "transcript-modal_0022": {
+    "en": "deck {deck}",
+    "es": "mazo {deck}",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "deck"
+    ]
+  },
+  "transcript-modal_0023": {
+    "en": "Draft questions",
+    "es": "Redactar preguntas",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "transcript-modal_0024": {
+    "en": "Draft cards",
+    "es": "Redactar tarjetas",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "transcript-modal_0025": {
+    "en": "question",
+    "es": "pregunta",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "transcript-modal_0026": {
+    "en": "card",
+    "es": "tarjeta",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "transcript-modal_0031": {
+    "en": "questions",
+    "es": "preguntas",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "transcript-modal_0032": {
+    "en": "cards",
+    "es": "tarjetas",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "transcript-modal_0027.one": {
+    "en": "Ready to write {count} {kind}",
+    "es": "Lista para escribir {count} {kind}",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "kind"
+    ]
+  },
+  "transcript-modal_0027.other": {
+    "en": "Ready to write {count} {kind}",
+    "es": "Lista para escribir {count} {kind}",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "kind"
+    ]
+  },
+  "transcript-modal_0028": {
+    "en": "Source: {source}. Destination: {dest}{extra}.",
+    "es": "Fuente: {source}. Destino: {dest}{extra}.",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "source",
+      "dest",
+      "extra"
+    ]
+  },
+  "transcript-modal_0029": {
+    "en": " · difficulty {difficulty}",
+    "es": " · dificultad {difficulty}",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "difficulty"
+    ]
+  },
+  "transcript-modal_0030": {
+    "en": "…and {count} more.",
+    "es": "…y {count} más.",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "count"
+    ]
   }
 }

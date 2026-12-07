@@ -24,5 +24,139 @@
     "ctx": "prop text: @385",
     "vars": [],
     "es": "Mostrar el siguiente paso"
+  },
+  "sfc-cards_0005": {
+    "en": "SFC Cards · {deck}",
+    "es": "SFC Cards · {deck}",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "deck"
+    ]
+  },
+  "sfc-cards_0006": {
+    "en": "{cards} · {types} · local preview · no attempts recorded",
+    "es": "{cards} · {types} · vista previa local · sin intentos registrados",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "cards",
+      "types"
+    ]
+  },
+  "sfc-cards_0007.one": {
+    "en": "{count} card",
+    "es": "{count} tarjeta",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "sfc-cards_0007.other": {
+    "en": "{count} cards",
+    "es": "{count} tarjetas",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "sfc-cards_0008.one": {
+    "en": "{count} type",
+    "es": "{count} tipo",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "sfc-cards_0008.other": {
+    "en": "{count} types",
+    "es": "{count} tipos",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "sfc-cards_0009": {
+    "en": "Basic",
+    "es": "Básica",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "sfc-cards_0010": {
+    "en": "Reversed",
+    "es": "Invertida",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "sfc-cards_0011": {
+    "en": "Cloze",
+    "es": "Cloze",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "sfc-cards_0012": {
+    "en": "Essay",
+    "es": "Ensayo",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "sfc-cards_0013": {
+    "en": "Worked solution",
+    "es": "Solución desarrollada",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "sfc-cards_0014": {
+    "en": "Wrong-answer sprint",
+    "es": "Sprint de respuestas erróneas",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "sfc-cards_0015": {
+    "en": "Source-marked recall",
+    "es": "Recuerdo con fuente",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "sfc-cards_0016": {
+    "en": "{index}. {type}",
+    "es": "{index}. {type}",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "index",
+      "type"
+    ]
+  },
+  "sfc-cards_0017": {
+    "en": "Source: {source}",
+    "es": "Fuente: {source}",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "source"
+    ]
+  },
+  "sfc-cards_0018": {
+    "en": "Correct",
+    "es": "Correcta",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "sfc-cards_0019": {
+    "en": "Not quite. Answer: {key}",
+    "es": "Casi. Respuesta: {key}",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "key"
+    ]
+  },
+  "sfc-cards_0020": {
+    "en": "Self-checked: covered",
+    "es": "Autocorregida: cubierta",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "sfc-cards_0021": {
+    "en": "Self-checked: needs work",
+    "es": "Autocorregida: necesita trabajo",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "sfc-cards_0022": {
+    "en": "Answer: {answer}",
+    "es": "Respuesta: {answer}",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "answer"
+    ]
   }
 }

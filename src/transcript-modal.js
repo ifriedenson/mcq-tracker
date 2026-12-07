@@ -145,7 +145,7 @@ class TranscriptPracticeModal extends QtModal {
     });
     el.createDiv({
       cls: "qt-hint",
-      text: `Source: ${this.info.path}. Destination: ${this.mode === "questions" ? this.folder : `deck ${this.deck}`}.`,
+      text: t("transcript-modal_0020", { path: this.info.path, dest: this.mode === "questions" ? t("transcript-modal_0021", { folder: this.folder }) : t("transcript-modal_0022", { deck: this.deck }) }),
     });
     el.createDiv({
       cls: "qt-hint",
@@ -156,7 +156,7 @@ class TranscriptPracticeModal extends QtModal {
     const cancel = row.createEl("button", { text: t("transcript-modal_0017"), cls: "qt-grow" });
     cancel.addEventListener("click", () => this.close());
     const go = row.createEl("button", {
-      text: this.mode === "questions" ? "Draft questions" : "Draft cards",
+      text: this.mode === "questions" ? t("transcript-modal_0023") : t("transcript-modal_0024"),
       cls: "mod-cta qt-grow",
     });
     go.disabled = (this.mode === "questions" && !canQuestions) || (this.mode !== "questions" && !canCards);
@@ -165,10 +165,12 @@ class TranscriptPracticeModal extends QtModal {
 
   renderPreview(el) {
     const g = this.generated;
-    el.createEl("h4", { text: `Ready to write ${g.items.length} ${g.kind === "questions" ? "question" : "card"}${g.items.length === 1 ? "" : "s"}` });
+    const kindSingle = g.kind === "questions" ? t("transcript-modal_0025") : t("transcript-modal_0026");
+    const kindPlural = g.kind === "questions" ? t("transcript-modal_0031") : t("transcript-modal_0032");
+    el.createEl("h4", { text: tp("transcript-modal_0027", g.items.length, { kind: g.items.length === 1 ? kindSingle : kindPlural }) });
     el.createDiv({
       cls: "qt-hint",
-      text: `Source: ${g.title || g.sourcePath}. Destination: ${g.kind === "questions" ? g.folder || this.folder : `deck ${this.deck}`}${g.kind === "questions" ? ` · difficulty ${g.difficulty || "mixed"}` : ""}.`,
+      text: t("transcript-modal_0028", { source: g.title || g.sourcePath, dest: g.kind === "questions" ? g.folder || this.folder : t("transcript-modal_0022", { deck: this.deck }), extra: g.kind === "questions" ? t("transcript-modal_0029", { difficulty: g.difficulty || "mixed" }) : "" }),
     });
     if (g.errors && g.errors.length) el.createEl("p", { cls: "qt-error", text: g.errors[0] });
     const list = el.createEl("ul", { cls: "qt-extract-preview" });
@@ -177,7 +179,7 @@ class TranscriptPracticeModal extends QtModal {
         text: g.kind === "questions" ? `${item.question} (answer ${item.answer})` : `${item.front} → ${item.back}`,
       });
     }
-    if (g.items.length > 20) el.createEl("p", { cls: "qt-hint", text: `…and ${g.items.length - 20} more.` });
+    if (g.items.length > 20) el.createEl("p", { cls: "qt-hint", text: t("transcript-modal_0030", { count: g.items.length - 20 }) });
     const row = el.createDiv({ cls: "qt-row" });
     const back = row.createEl("button", { text: t("transcript-modal_0018"), cls: "qt-grow" });
     back.addEventListener("click", () => {

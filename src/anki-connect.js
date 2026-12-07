@@ -716,7 +716,7 @@ class AnkiConnectModal extends QtModal {
     const count = p.filteredCards({ deck: this.options.deck, course: this.options.course }).length;
     contentEl.createEl("p", {
       cls: "setting-item-description",
-      text: `${count} card${count === 1 ? "" : "s"} in the current deck and course filter. Preview first: creates, updates, pulls, conflicts and Anki-side deletions are listed before anything is sent. AnkiConnect must be installed in a running Anki desktop.`,
+      text: tp("anki-connect_0011", count),
     });
     if (!settings.enabled) {
       contentEl.createEl("p", {
@@ -786,7 +786,7 @@ class AnkiConnectModal extends QtModal {
         const detail = entry.detail || (entry.deck ? `deck: ${entry.deck}` : "");
         list.createEl("li", { text: `${label}: ${entry.path}${detail ? " — " + detail : ""}` });
       }
-      if (result.entries.length > 40) el.createEl("p", { cls: "qt-hint", text: `…and ${result.entries.length - 40} more.` });
+      if (result.entries.length > 40) el.createEl("p", { cls: "qt-hint", text: t("anki-connect_0013", { count: result.entries.length - 40 }) });
     }
     if (result.warnings && result.warnings.length) el.createEl("p", { cls: "qt-hint", text: result.warnings[0] });
     if (result.errors && result.errors.length) el.createEl("p", { cls: "qt-error", text: result.errors[0] });

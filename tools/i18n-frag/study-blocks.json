@@ -88,5 +88,45 @@
     "ctx": "prop text: @690",
     "vars": [],
     "es": "No hay tareas abiertas con fecha de entrega en este intervalo. Añade una nota de tarea con `assignment: true` y una fecha de entrega."
+  },
+  "study-blocks_0016": {
+    "en": "{known} knew · {missed} to review · {asked} asked",
+    "es": "{known} sabidas · {missed} por repasar · {asked} preguntadas",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "known",
+      "missed",
+      "asked"
+    ]
+  },
+  "study-blocks_0017": {
+    "en": "Session complete — {known} of {total} recalled.",
+    "es": "Sesión completa — {known} de {total} recordadas.",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "known",
+      "total"
+    ]
+  },
+  "study-blocks_0018": {
+    "en": "Question {index} of {total}",
+    "es": "Pregunta {index} de {total}",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "index",
+      "total"
+    ]
+  },
+  "study-blocks_0019.one": {
+    "en": "next {count} day",
+    "es": "el próximo día",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "study-blocks_0019.other": {
+    "en": "next {count} days",
+    "es": "los próximos {count} días",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
   }
 }

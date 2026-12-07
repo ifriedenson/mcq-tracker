@@ -593,8 +593,8 @@ async function renderGrillBlock(plugin, source, el, ctx) {
   const draw = () => {
     card.empty();
     if (index >= questions.length) {
-      progress.setText(`${known} knew · ${missed} to review · ${questions.length} asked`);
-      card.createDiv({ cls: "qt-grill-done", text: `Session complete — ${known} of ${questions.length} recalled.` });
+      progress.setText(t("study-blocks_0016", { known, missed, asked: questions.length }));
+      card.createDiv({ cls: "qt-grill-done", text: t("study-blocks_0017", { known, total: questions.length }) });
       card.createDiv({ cls: "qt-grill-note", text: t("study-blocks_0008") });
       card.createEl("button", { cls: "mod-cta", text: t("study-blocks_0009") }).addEventListener("click", () => {
         index = 0;
@@ -607,7 +607,7 @@ async function renderGrillBlock(plugin, source, el, ctx) {
       return;
     }
     const q = questions[index];
-    progress.setText(`Question ${index + 1} of ${questions.length}`);
+    progress.setText(t("study-blocks_0018", { index: index + 1, total: questions.length }));
     card.createDiv({ cls: "qt-grill-question", text: q.question });
     card.createDiv({ cls: "qt-grill-kind", text: q.kind === "definition" ? "Definition" : q.kind === "heading" ? "Explain" : q.kind === "term" ? "Key term" : "Recall" });
     if (!revealed) {
@@ -686,7 +686,7 @@ function renderDeadlinesBlock(plugin, source, el, today) {
   const rows = deadlineRows(assignments, settings, today);
   const head = shell.createDiv({ cls: "qt-deadlines-head" });
   head.createEl("strong", { text: t("study-blocks_0014") });
-  head.createSpan({ cls: "qt-deadlines-note", text: `next ${settings.days} day${settings.days === 1 ? "" : "s"}` });
+  head.createSpan({ cls: "qt-deadlines-note", text: tp("study-blocks_0019", settings.days) });
   if (!rows.length) {
     shell.createDiv({ cls: "qt-deadlines-empty", text: t("study-blocks_0015") });
     return { ok: true, rows: [] };

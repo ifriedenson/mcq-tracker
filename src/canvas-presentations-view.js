@@ -39,17 +39,17 @@ class PresentationPlanModal extends QtModal {
       if (slide.body) section.createEl("p", { cls: "qt-presentation-body", text: slide.body });
       if (slide.links.length) {
         const links = section.createDiv({ cls: "qt-presentation-links" });
-        links.createEl("h5", { text: "Links out (" + (slide.links.length + slide.linksMore) + ")" });
+        links.createEl("h5", { text: t("canvas-presentations-view_0009", { count: slide.links.length + slide.linksMore }) });
         const list = links.createEl("ul", { cls: "qt-presentation-cards" });
         for (const link of slide.links) list.createEl("li", { text: link });
         if (slide.linksMore) {
-          links.createDiv({ cls: "qt-hint", text: slide.linksMore + " more link" + (slide.linksMore === 1 ? "" : "s") + "." });
+          links.createDiv({ cls: "qt-hint", text: tp("canvas-presentations-view_0012", slide.linksMore) });
         }
       }
     }
     if (this.report.unplaced.length) {
       const loose = contentEl.createDiv({ cls: "qt-presentation-unplaced" });
-      loose.createEl("h4", { text: "Not on a slide (" + this.report.unplaced.length + ")" });
+      loose.createEl("h4", { text: t("canvas-presentations-view_0010", { count: this.report.unplaced.length }) });
       const list = loose.createEl("ul", { cls: "qt-presentation-cards" });
       for (const card of this.report.unplaced) list.createEl("li", { text: card.label });
     }
@@ -91,7 +91,7 @@ class PresentationModal extends QtModal {
     contentEl.createEl("h3", { text: slide.title });
     contentEl.createEl("p", {
       cls: "setting-item-description",
-      text: "Slide " + slide.number + " of " + this.plan.slides.length,
+      text: t("canvas-presentations-view_0011", { n: slide.number, total: this.plan.slides.length }),
     });
     if (slide.members.length) {
       const list = contentEl.createEl("ul", { cls: "qt-presentation-cards" });
@@ -103,7 +103,7 @@ class PresentationModal extends QtModal {
     if (slide.body) contentEl.createEl("p", { cls: "qt-presentation-body", text: slide.body });
     if (slide.links.length) {
       const links = contentEl.createDiv({ cls: "qt-presentation-links" });
-      links.createEl("h5", { text: "Links out (" + (slide.links.length + slide.linksMore) + ")" });
+      links.createEl("h5", { text: t("canvas-presentations-view_0009", { count: slide.links.length + slide.linksMore }) });
       const list = links.createEl("ul", { cls: "qt-presentation-cards" });
       for (const link of slide.links) list.createEl("li", { text: link.label });
     }

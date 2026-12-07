@@ -289,5 +289,25 @@
     "ctx": "anki-connect manual",
     "vars": [],
     "es": "El mazo propio de cada tarjeta"
+  },
+  "anki-connect_0011.one": {
+    "en": "{count} card in the current deck and course filter. Preview first: creates, updates, pulls, conflicts and Anki-side deletions are listed before anything is sent. AnkiConnect must be installed in a running Anki desktop.",
+    "es": "{count} tarjeta en el filtro actual de mazo y asignatura. Revisa primero: las creaciones, actualizaciones, extracciones, conflictos y eliminaciones del lado de Anki se listan antes de enviar nada. AnkiConnect debe estar instalado en un Anki de escritorio en ejecución.",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "anki-connect_0011.other": {
+    "en": "{count} cards in the current deck and course filter. Preview first: creates, updates, pulls, conflicts and Anki-side deletions are listed before anything is sent. AnkiConnect must be installed in a running Anki desktop.",
+    "es": "{count} tarjetas en el filtro actual de mazo y asignatura. Revisa primero: las creaciones, actualizaciones, extracciones, conflictos y eliminaciones del lado de Anki se listan antes de enviar nada. AnkiConnect debe estar instalado en un Anki de escritorio en ejecución.",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "anki-connect_0013": {
+    "en": "…and {count} more.",
+    "es": "…y {count} más.",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "count"
+    ]
   }
 }

@@ -46,5 +46,42 @@
     "ctx": "prop text: @116",
     "vars": [],
     "es": "Salir"
+  },
+  "canvas-presentations-view_0009": {
+    "en": "Links out ({count})",
+    "es": "Enlaces salientes ({count})",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "canvas-presentations-view_0010": {
+    "en": "Not on a slide ({count})",
+    "es": "Sin diapositiva ({count})",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "canvas-presentations-view_0011": {
+    "en": "Slide {n} of {total}",
+    "es": "Diapositiva {n} de {total}",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "n",
+      "total"
+    ]
+  },
+  "canvas-presentations-view_0012.one": {
+    "en": "{count} more link.",
+    "es": "{count} enlace más.",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "canvas-presentations-view_0012.other": {
+    "en": "{count} more links.",
+    "es": "{count} enlaces más.",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
   }
 }

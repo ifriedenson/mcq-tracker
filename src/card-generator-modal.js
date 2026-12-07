@@ -149,13 +149,13 @@ class CardGeneratorModal extends QtModal {
 
   renderPreview(el) {
     const g = this.generated;
-    const verb = this.config.output === "insert" ? "insert" : this.config.output === "spaced" ? "save" : "create";
-    el.createEl("h4", { text: `Ready to ${verb} ${g.items.length} card${g.items.length === 1 ? "" : "s"}` });
+    const verbKey = this.config.output === "insert" ? "card-generator-modal_0024" : this.config.output === "spaced" ? "card-generator-modal_0025" : "card-generator-modal_0026"; // i18n-allow-dynamic: key comes from the verb map above
+    el.createEl("h4", { text: tp("card-generator-modal_0027", g.items.length, { verb: t(verbKey) }) });
     const list = el.createEl("ul", { cls: "qt-extract-preview" });
     for (const card of g.items.slice(0, 20)) {
       list.createEl("li", { text: `${card.front} → ${this.config.hideInPreview && !this.reveal ? "•••" : card.back}` });
     }
-    if (g.items.length > 20) el.createEl("p", { cls: "qt-hint", text: `…and ${g.items.length - 20} more.` });
+    if (g.items.length > 20) el.createEl("p", { cls: "qt-hint", text: t("card-generator-modal_0028", { count: g.items.length - 20 }) });
     if (this.config.hideInPreview && !this.reveal) {
       el.createEl("button", { text: t("card-generator-modal_0022") }).addEventListener("click", () => {
         this.reveal = true;
@@ -211,7 +211,7 @@ class CardGeneratorModal extends QtModal {
     try {
       if (this.config.output === "insert") {
         const result = await this.plugin.insertGeneratedCards(this.generated, this.config);
-        new Notice(`Inserted ${result.inserted} card${result.inserted === 1 ? "" : "s"} at the end of the note. Use Ctrl/Cmd+Z to undo.`, 6000);
+        new Notice(tp("card-generator-modal_0029", result.inserted), 6000);
         this.close();
         this.onDone(result);
         return;

@@ -45,6 +45,12 @@ const TYPE_LABELS = {
   evidence: "Evidence selection",
   branch: "Branching scenario",
 };
+const TYPE_LABEL_KEYS = {
+  assertion: "quiz-maker_0011",
+  correction: "quiz-maker_0012",
+  evidence: "quiz-maker_0013",
+  branch: "quiz-maker_0014",
+}; // i18n-allow-dynamic: keys recorded in TYPE_LABEL_KEYS above
 
 function clean(value) {
   return str(value).replace(/\s+/g, " ").trim();
@@ -260,24 +266,26 @@ function gradeQuizMakerQuestion(question, response) {
 function renderQuizMakerBlock(plugin, source, el, ctx) {
   const parsed = parseQuizMakerBlock(source);
   const box = el.createDiv({ cls: "qt-quiz-maker" });
-  box.createDiv({ cls: "qt-quiz-maker-title", text: `Quiz Maker · ${parsed.pack}` });
-  box.createDiv({ cls: "qt-quiz-maker-meta", text: `${parsed.questions.length} question${parsed.questions.length === 1 ? "" : "s"} · local preview · no attempts recorded` });
+  box.createDiv({ cls: "qt-quiz-maker-title", text: t("quiz-maker_0009", { pack: parsed.pack }) });
+  box.createDiv({ cls: "qt-quiz-maker-meta", text: tp("quiz-maker_0010", parsed.questions.length) });
   for (const issue of parsed.issues.slice(0, 8)) box.createDiv({ cls: "qt-quiz-maker-issue", text: issue });
   for (const [index, question] of parsed.questions.entries()) {
     if (!question.valid) continue;
     const card = box.createDiv({ cls: "qt-quiz-maker-question" });
-    card.createDiv({ cls: "qt-quiz-maker-type", text: `${index + 1}. ${TYPE_LABELS[question.type] || question.type}` });
+    const typeKey = TYPE_LABEL_KEYS[question.type];
+    const typeLabel = typeKey ? t(typeKey) : question.type; // i18n-allow-dynamic: key comes from TYPE_LABEL_KEYS above
+    card.createDiv({ cls: "qt-quiz-maker-type", text: t("quiz-maker_0015", { index: index + 1, type: typeLabel }) });
     card.createDiv({ cls: "qt-quiz-maker-prompt", text: question.prompt });
-    if (question.reason) card.createDiv({ cls: "qt-quiz-maker-reason", text: `Reason: ${question.reason}` });
+    if (question.reason) card.createDiv({ cls: "qt-quiz-maker-reason", text: t("quiz-maker_0017", { reason: question.reason }) });
     const feedback = card.createDiv({ cls: "qt-quiz-maker-feedback" });
     const show = (graded) => {
       feedback.empty();
       feedback.toggleClass("is-correct", graded.correct === true);
       feedback.toggleClass("is-wrong", graded.correct === false);
       if (graded.type === "branch") {
-        feedback.createDiv({ cls: "qt-quiz-maker-outcome", text: graded.outcome || "No outcome was written for that choice." });
+        feedback.createDiv({ cls: "qt-quiz-maker-outcome", text: graded.outcome || t("quiz-maker_0018") });
       } else {
-        feedback.createDiv({ cls: "qt-quiz-maker-verdict", text: graded.correct ? "Correct" : `Not quite. Answer: ${graded.key}` });
+        feedback.createDiv({ cls: "qt-quiz-maker-verdict", text: graded.correct ? t("quiz-maker_0019") : t("quiz-maker_0020", { key: graded.key }) });
         if (graded.feedback) feedback.createDiv({ cls: "qt-hint", text: graded.feedback });
       }
     };
