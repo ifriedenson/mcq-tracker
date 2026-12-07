@@ -34,7 +34,8 @@ test("document cards: the modal previews before writing", () => {
   const source = require("fs").readFileSync(require("path").join(__dirname, "..", "src", "document-cards.js"), "utf8");
   assert.match(source, /t\("document-cards_0013"\)/);
   assert.equal(require("../src/i18n-en")["document-cards_0013"], "Preview cards");
-  assert.match(source, /Nothing is written yet/);
+  assert.equal(require("../src/i18n-en")["document-cards_0016.one"], "{count} card found{where}. Nothing is written yet.");
+  assert.equal(require("../src/i18n-en")["document-cards_0016.other"], "{count} cards found{where}. Nothing is written yet.");
   assert.match(source, /importParsedCards/);
 });
 

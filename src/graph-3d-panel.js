@@ -298,7 +298,7 @@ function renderThreeD(root) {
     const entry = this.threeDCurves[index];
     const row = curveForm.createDiv({ cls: "qt-row qt-ref-geometry-object" });
     row.createSpan({ cls: "qt-ref-geometry-object-text", text: t("graph-3d-panel_0043", { text: entry.text, tmin: entry.tMin, tmax: entry.tMax, color: entry.color }) });
-    const removeCurve = row.createEl("button", { cls: "qt-ref-graph-remove", attr: { type: "button", "aria-label": t("graph-3d-panel_0044", { n: index + 1 }) } });
+    const removeCurve = row.createEl("button", { text: "", cls: "qt-ref-graph-remove", attr: { type: "button", "aria-label": t("graph-3d-panel_0044", { n: index + 1 }) } });
     setIcon(removeCurve.createSpan({ cls: "qt-ic" }), "x");
     removeCurve.addEventListener("click", () => this.removeThreeDCurve(index));
   }

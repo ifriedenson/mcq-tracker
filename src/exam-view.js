@@ -325,7 +325,7 @@ class TestView extends ItemView {
     this.shownAt = now;
     this.deadline = this.sections[this.sections.length - 1].endAt;
     this.allowedSeconds = Math.max(1, Math.round((this.deadline - this.startedAt) / 1000));
-    this.pendingSectionAnnounce = `Section ${next + 1} of ${this.sections.length}: ${this.sections[next].name}.`;
+    this.pendingSectionAnnounce = t("exam-view_0124", { n: next + 1, total: this.sections.length, name: this.sections[next].name });
     this.persist();
     this.render("advance");
   }

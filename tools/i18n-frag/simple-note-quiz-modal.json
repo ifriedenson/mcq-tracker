@@ -90,8 +90,8 @@
     "es": "Cerrar"
   },
   "simple-note-quiz-modal_0016.one": {
-    "en": "{count} question · {known} known · {unknown} missed · {unmarked} unmarked.",
-    "es": "{count} pregunta · {known} sabidas · {unknown} falladas · {unmarked} sin marcar.",
+    "en": "{count} question · {known} known · {unknown} missed · {unmarked} unmarked",
+    "es": "{count} pregunta · {known} sabidas · {unknown} falladas · {unmarked} sin marcar",
     "ctx": "counts one",
     "vars": [
       "count",
@@ -101,8 +101,8 @@
     ]
   },
   "simple-note-quiz-modal_0016.other": {
-    "en": "{count} questions · {known} known · {unknown} missed · {unmarked} unmarked.",
-    "es": "{count} preguntas · {known} sabidas · {unknown} falladas · {unmarked} sin marcar.",
+    "en": "{count} questions · {known} known · {unknown} missed · {unmarked} unmarked",
+    "es": "{count} preguntas · {known} sabidas · {unknown} falladas · {unmarked} sin marcar",
     "ctx": "counts other",
     "vars": [
       "count",

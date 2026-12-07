@@ -79,9 +79,10 @@ test("the swept views keep the accessible names the review added", () => {
     ["reference-view.json", "reference-view_0196", "Exam"],
     ["reference-view.json", "reference-view_0202", "Target AP score"],
     ["study-stats-view.json", "study-stats-view_0028", "{when}: future day, nothing recorded yet"],
+    ["view-helpers.json", "view-helpers_0002", "Match item {index}"],
   ];
   const expected = [
-    ["exam-view.js", [/aria-label": `Questions in section \$\{i \+ 1\}`/, /aria-label": `Minutes in section \$\{i \+ 1\}`/, /aria-label": t\("exam-view_0033"\)/, /aria-label": t\("exam-view_0039"\)/]],
+    ["exam-view.js", [/aria-label": t\("exam-view_0077", \{ n: i \+ 1 \}\)/, /aria-label": t\("exam-view_0078", \{ n: i \+ 1 \}\)/, /aria-label": t\("exam-view_0033"\)/, /aria-label": t\("exam-view_0039"\)/]],
     ["insights-view.js", [/aria-label": t\("insights-view_0037"\)/, /"aria-label": t\("insights-view_0005"\)/, /role: "tablist"/, /"role", "tabpanel"/]],
     ["today-view.js", [/aria-labelledby": scopeLabelId/]],
     ["local-events-view.js", [/aria-label": label/, /aria-label": t\("local-events-view_0002"\)/, /aria-label": t\("local-events-view_0004"\)/, /aria-label": t\("local-events-view_0006"\)/, /aria-label": t\("local-events-view_0008"\)/]],
@@ -89,11 +90,11 @@ test("the swept views keep the accessible names the review added", () => {
     ["ai-connection-form.js", [/aria-label": t\("ai-connection-form_0003"\)/, /aria-label": t\("ai-connection-form_0010"\)/, /aria-label": t\("ai-connection-form_0015"\)/, /aria-label": t\("ai-connection-form_0019"\)/]],
     ["reference-view.js", [/qt-ref-punnett-field[\s\S]{0,200}"aria-label": label/, /aria-label": t\("reference-view_0186"\)/, /aria-label": t\("reference-view_0196"\)/, /aria-label": t\("reference-view_0202"\)/]],
     ["study-workspace-view.js", [/aria-label": label/, /aria-label": t\(SCORE_LABELS\[dimension\]\)/, /label: `Read sentence \$\{index \+ 1\} aloud`/]],
-    ["study-stats-view.js", [/aria-disabled", "true"/, /t\("study-stats-view_0028", \{ when \}\)/, /shortDay\(day\.date\)/, /No reviews recorded on/]],
-    ["assignments-view.js", [/Open assignment: \$\{a\.title\}/, /Gradebook counts:/, /Showing \$\{count\}/, /role: "status", "aria-live": "polite"/]],
-    ["exam-view.js", [/Question \$\{i \+ 1\}/, /aria-current", current/, /aria-live", "off"/, /role: "group", "aria-label": t\("exam-view_0014"\)/, /Section \$\{next \+ 1\} of/]],
-    ["import-window.js", [/setAttribute\("role", "region"\)/, /"Import questions"/, /tabindex/ , /focusPanel\(session\)/]],
-    ["view-helpers.js", [/aria-label": `Match item \$\{i \+ 1\}`/]],
+    ["study-stats-view.js", [/aria-disabled", "true"/, /t\("study-stats-view_0028", \{ when \}\)/, /shortDay\(day\.date\)/, /t\("study-stats-view_0039", \{ day: shortDay\(this\.selectedHeatDay\) \}\)/]],
+    ["assignments-view.js", [/t\("assignments-view_0028", \{ title: a\.title \}\)/, /t\("assignments-view_0024", \{ counts: counts\.join/, /Showing \$\{count\}/, /role: "status", "aria-live": "polite"/]],
+    ["exam-view.js", [/t\("exam-view_0098", \{ n: i \+ 1 \}\)/, /aria-current", current/, /aria-live", "off"/, /role: "group", "aria-label": t\("exam-view_0014"\)/, /t\("exam-view_0124", \{ n: next \+ 1, total: this\.sections\.length, name: this\.sections\[next\]\.name \}\)/]],
+    ["import-window.js", [/setAttribute\("role", "region"\)/, /setAttribute\("aria-label", t\("import-window_0001"\)\)/, /tabindex/ , /focusPanel\(session\)/]],
+    ["view-helpers.js", [/aria-label": t\("view-helpers_0002", \{ index: i \+ 1 \}\)/]],
   ];
   for (const [file, patterns] of expected) {
     const text = source(file);

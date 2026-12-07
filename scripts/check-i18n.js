@@ -236,56 +236,22 @@ for (const key of enKeys) {
 // conversion are listed in RAW_EXEMPT with their owner batch; the list must
 // shrink to zero — a stale entry (file fully converted) fails too.
 const RAW_EXEMPT = new Set([
-  "agent-edit-review-modal.js",
   "agent-view.js",
 
-  "analytics-embed.js",
-  "anki-connect.js",
-  "assignments-view.js",
-  "calculator.js",
   "calendar-view.js",
-  "canvas-query.js",
   "card-generator-modal.js",
-  "cards-import.js",
-  "cbt-exam.js",
-  "chat-panel.js",
-  "chat-pdf.js",
-  "complex.js",
   "cornell-view.js",
 
   "document-cards.js",
 
-  "exam-view.js",
-  "frq-modal.js",
-  "hotkey-audit-modal.js",
-  "import-modal.js",
-  "local-events-view.js",
-  "mixed-review.js",
   "pdf-editor-modal.js",
   "pdf-ink-modal.js",
-  "plugin.js",
-  "practice-view.js",
   "quiz-generator-modal.js",
-  "quiz-maker.js",
 
   "reading-view.js",
-  "recent-files-view.js",
-  "reference-view.js",
-  "review-calendar-view.js",
-  "review-sidebar.js",
-  "sfc-cards.js",
-  "simple-flashcards-view.js",
-  "source-recall.js",
-  "study-blocks.js",
-  "study-map.js",
-  "study-status-modal.js",
   "study-workspace-view.js",
-  "tag-timer-view.js",
   "tally-view.js",
-  "task-list-view.js",
   "today-view.js",
-  "vault-search.js",
-  "welcome-modal.js",
 ]);
 const rawPatterns = [
   /new Notice\(\s*["'`]/,
@@ -313,9 +279,21 @@ const rawHits = (text) => {
     for (const pattern of rawPatterns) {
       const rx = new RegExp(pattern.source, "g");
       for (const m of line.matchAll(rx)) {
-        const rest = line.slice(m.index + m[0].length, m.index + m[0].length + 150);
+        const rest = line.slice(m.index + m[0].length);
         if (/^\s*t\(/.test(rest)) continue;
-        if (!/[A-Za-z]{3,}/.test(rest)) continue;
+        // Judge the literal itself, not the code after it: attribute names
+        // like cls or aria-label carry 3-letter runs but are not prose.
+        const quote = m[0][m[0].length - 1];
+        if (rest[0] === quote) continue; // empty literal (text: "") carries no prose
+        let lit = "";
+        let i = 0;
+        while (i < rest.length && rest[i] !== quote) {
+          if (rest[i] === "\\" && i + 1 < rest.length) { lit += "  "; i += 2; continue; }
+          lit += rest[i];
+          i += 1;
+        }
+        const words = quote === "`" ? lit.replace(/\$\{[^}]*\}/g, "") : lit;
+        if (!/[A-Za-z]{3,}/.test(words)) continue;
         hits.push(`${pattern} :: ${trimmed.slice(0, 120)}`);
       }
     }

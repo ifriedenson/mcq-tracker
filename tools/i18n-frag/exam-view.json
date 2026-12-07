@@ -903,5 +903,15 @@
     "vars": [
       "count"
     ]
+  },
+  "exam-view_0124": {
+    "en": "Section {n} of {total}: {name}.",
+    "es": "Sección {n} de {total}: {name}.",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "n",
+      "total",
+      "name"
+    ]
   }
 }

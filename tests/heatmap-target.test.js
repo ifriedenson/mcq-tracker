@@ -35,7 +35,7 @@ test("the heatmap day cell meets the 24 px minimum target", () => {
 test("a future day stays a non-focusable reading", () => {
   const future = block(".qt-study-stats-heatmap-cell.is-future");
   assert.match(future, /cursor: default/, "a future day is not a click target");
-  const branch = source.slice(source.indexOf("if (day.future)"), source.indexOf("cell.setAttr(\"aria-label\", `${when}: ${day.reviews}"));
+  const branch = source.slice(source.indexOf("if (day.future)"), source.indexOf("cell.setAttr(\"aria-label\", tp(\"study-stats-view_0038\""));
   assert.match(branch, /aria-disabled/, "and it still says it is disabled");
   assert.doesNotMatch(branch, /makeKeyboardClickable/, "and it is never made a stop");
 });

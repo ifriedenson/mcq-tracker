@@ -837,14 +837,14 @@
     "vars": []
   },
   "import-modal_0109.one": {
-    "en": "{count} repeat a question you already have",
-    "es": "{count} repite una pregunta que ya tienes",
+    "en": "{count} repeats a question you already have",
+    "es": "{count} repite una pregunta que ya tiene",
     "ctx": "import dialog (human)",
     "vars": []
   },
   "import-modal_0109.other": {
-    "en": "{count} repeats a question you already have",
-    "es": "{count} repiten una pregunta que ya tienes",
+    "en": "{count} repeat a question you already have",
+    "es": "{count} repiten una pregunta que ya tiene",
     "ctx": "import dialog (human)",
     "vars": []
   },
@@ -1463,7 +1463,7 @@
   },
   "import-modal_0203": {
     "en": "answer check failed: AI chose {ans}",
-    "es": "comprobación fallida: la IA eligió {ans}",
+    "es": "falló la comprobación de la respuesta: la IA eligió {ans}",
     "ctx": "review tag (human)",
     "vars": [
       "ans"
@@ -1471,7 +1471,7 @@
   },
   "import-modal_0204": {
     "en": "answer check did not finish",
-    "es": "la comprobación no terminó",
+    "es": "la comprobación de la respuesta no terminó",
     "ctx": "review tag (human)",
     "vars": []
   },

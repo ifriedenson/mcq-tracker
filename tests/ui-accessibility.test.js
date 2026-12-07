@@ -29,10 +29,10 @@ test("the audited dialogs keep their specific accessible names", () => {
   const expected = [
     ["src/modals.js", /input\.setAttribute\("aria-label", this\.title \|\| "Name"\)/, null],
     ["src/assignments-modal.js", /input\.setAttribute\("aria-label", label\)/, null],
-    ["src/assignments-modal.js", /due\.setAttribute\("aria-label", "Due date"\)/, null],
+    ["src/assignments-modal.js", /due\.setAttribute\("aria-label", t\("assignments-modal_0010"\)\)/, ["assignments-modal.json", "assignments-modal_0010", "Due date"]],
     ["src/frq-import-modal.js", /course\.setAttribute\("aria-label", t\("frq-import-modal_0015"\)\)/, ["frq-import-modal.json", "frq-import-modal_0015", "Course for this batch"]],
-    ["src/pdf-ink-modal.js", /textEl\.setAttribute\("aria-label", "Annotation text"\)/, null],
-    ["src/pdf-annotator-sidebar.js", /search\.setAttribute\("aria-label", "Search annotations"\)/, null],
+    ["src/pdf-ink-modal.js", /textEl\.setAttribute\("aria-label", t\("pdf-ink-modal_0064"\)\)/, ["pdf-ink-modal.json", "pdf-ink-modal_0064", "Annotation text"]],
+    ["src/pdf-annotator-sidebar.js", /search\.setAttribute\("aria-label", t\("pdf-annotator-sidebar_0014"\)\)/, ["pdf-annotator-sidebar.json", "pdf-annotator-sidebar_0014", "Search annotations"]],
     ["src/calendar-view.js", /select\.setAttribute\("aria-label", t\("calendar-view_0128"\)\)/, ["calendar-view.json", "calendar-view_0128", "Questions for this session"]],
   ];
   for (const [file, pattern, pin] of expected) {
