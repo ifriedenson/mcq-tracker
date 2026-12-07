@@ -69,11 +69,11 @@ const VIEW_TYPE_INSIGHTS = "question-tracker-insights";
 
 /* The five sections, in the order the tab strip draws them. */
 const INSIGHTS_TABS = [
-  ["overview", "Overview"],
-  ["progress", "Progress"],
-  ["weak", "Weak spots"],
-  ["concepts", "Concepts"],
-  ["errors", "Error log"],
+  ["overview", "insights-view_tab_overview"],
+  ["progress", "insights-view_tab_progress"],
+  ["weak", "insights-view_tab_weak"],
+  ["concepts", "insights-view_tab_concepts"],
+  ["errors", "insights-view_tab_errors"],
 ];
 
 class InsightsView extends ItemView {
@@ -231,10 +231,10 @@ class InsightsView extends ItemView {
       cls: "qt-row qt-small-row qt-tabbar",
       attr: { role: "tablist", "aria-label": t("insights-view_0005") },
     });
-    for (const [id, label] of INSIGHTS_TABS) {
+    for (const [id, key] of INSIGHTS_TABS) {
       const active = this.tab === id;
       const b = tabs.createEl("button", {
-        text: label,
+        text: t(key), // i18n-allow-dynamic: key is always one of the INSIGHTS_TABS literals above
         attr: {
           role: "tab",
           id: this.tabElementId(id),

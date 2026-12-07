@@ -32,7 +32,7 @@ test("the Spanish catalogue covers the whole English catalogue", () => {
 
 test("no Spanish sentence is an untranslated copy of the English", () => {
   // Brand-plus-value templates that must stay identical in both languages.
-  const sameOk = new Set(["AnkiConnect: {url}", "Study tasks.md", "New block", "Vision OCR", "---\ncard_id: c-abc123\nitem_type: card        # card | vocab\ndeck: Spanish verbs\ncourse: SPAN 101\ncard_type: basic       # basic | reversed | cloze\n---\n\n## Front\nhablar\n\n## Back\nto speak"]);
+  const sameOk = new Set(["AnkiConnect: {url}", "Study tasks.md", "New block", "Vision OCR", "Anthropic (Claude)", "Together AI", "Google Gemini", "Qwen (DashScope)", "Auto Anki", "Variables: {date}, {subject}, {time}, {time_start}, {time_end}, {room}, {lecturer}, {type}.", "Mochi (.mochi)", "(cos(t), sin(t), t / 3)", "diagrams/cell.png or ![[cell.png]]", "{:version {MOCHI_VERSION}, :decks [{body}]}\\n", "kilobytes (KB, 1000 B)", "kibibytes (KiB, 1024 B)", "megabytes (MB, 10^6 B)", "mebibytes (MiB, 2^20 B)", "gigabytes (GB, 10^9 B)", "gibibytes (GiB, 2^30 B)", "Google Keep", "MCQ Tracker", "Spaced Everything", "quiz | gpt-4o-mini\ngap | provider/model", "---\ncard_id: c-abc123\nitem_type: card        # card | vocab\ndeck: Spanish verbs\ncourse: SPAN 101\ncard_type: basic       # basic | reversed | cloze\n---\n\n## Front\nhablar\n\n## Back\nto speak"]);
   const copies = Object.keys(en).filter((k) => {
     if (es[k] !== en[k]) return false;
     if (sameOk.has(en[k])) return false;

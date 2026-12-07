@@ -544,5 +544,35 @@
     "vars": [
       "n"
     ]
+  },
+  "insights-view_tab_overview": {
+    "en": "Overview",
+    "es": "Resumen",
+    "ctx": "tab strip label (human)",
+    "vars": []
+  },
+  "insights-view_tab_progress": {
+    "en": "Progress",
+    "es": "Progreso",
+    "ctx": "tab strip label (human)",
+    "vars": []
+  },
+  "insights-view_tab_weak": {
+    "en": "Weak spots",
+    "es": "Puntos débiles",
+    "ctx": "tab strip label (human)",
+    "vars": []
+  },
+  "insights-view_tab_concepts": {
+    "en": "Concepts",
+    "es": "Conceptos",
+    "ctx": "tab strip label (human)",
+    "vars": []
+  },
+  "insights-view_tab_errors": {
+    "en": "Error log",
+    "es": "Registro de errores",
+    "ctx": "tab strip label (human)",
+    "vars": []
   }
 }

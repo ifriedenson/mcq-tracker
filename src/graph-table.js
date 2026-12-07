@@ -126,7 +126,7 @@ function compileTableExpression(value, names) {
     while (pos < source.length && /\s/.test(source[pos])) pos += 1;
   };
   const syntax = (key, vars) => {
-    throw new Error(t(key, vars) + t("graph-table_at_char", { pos: pos + 1 }));
+    throw new Error(t(key, vars) + t("graph-table_at_char", { pos: pos + 1 })); // i18n-allow-dynamic: key is always one of the graph-table_* literals passed to syntax()
   };
 
   const parseArguments = () => {

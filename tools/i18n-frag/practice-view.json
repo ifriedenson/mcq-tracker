@@ -1150,7 +1150,7 @@
   },
   "practice-view_0033-sel.one": {
     "en": " ({n} set active)",
-    "es": " (1 conjunto activo)",
+    "es": " ({n} conjunto activo)",
     "ctx": "filters plural one (rebuilt, human)",
     "vars": [
       "n"

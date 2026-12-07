@@ -239,11 +239,5 @@
       "course"
     ],
     "es": "**Asignatura:** {course}"
-  },
-  "course-templates_safe_name": {
-    "en": "Course note",
-    "ctx": "course-templates manual",
-    "vars": [],
-    "es": "Nota de asignatura"
   }
 }

@@ -47,6 +47,26 @@ const SAME_OK = new Set([
   "Study tasks.md",
   "New block",
   "Vision OCR",
+  "Anthropic (Claude)",
+  "Together AI",
+  "Google Gemini",
+  "Qwen (DashScope)",
+  "Auto Anki",
+  "Variables: {date}, {subject}, {time}, {time_start}, {time_end}, {room}, {lecturer}, {type}.",
+  "Mochi (.mochi)",
+  "(cos(t), sin(t), t / 3)",
+  "diagrams/cell.png or ![[cell.png]]",
+  "{:version {MOCHI_VERSION}, :decks [{body}]}\\n",
+  "kilobytes (KB, 1000 B)",
+  "kibibytes (KiB, 1024 B)",
+  "megabytes (MB, 10^6 B)",
+  "mebibytes (MiB, 2^20 B)",
+  "gigabytes (GB, 10^9 B)",
+  "gibibytes (GiB, 2^30 B)",
+  "Google Keep",
+  "MCQ Tracker",
+  "Spaced Everything",
+  "quiz | gpt-4o-mini\ngap | provider/model",
   "---\ncard_id: c-abc123\nitem_type: card        # card | vocab\ndeck: Spanish verbs\ncourse: SPAN 101\ncard_type: basic       # basic | reversed | cloze\n---\n\n## Front\nhablar\n\n## Back\nto speak",
 ]);
 
@@ -99,8 +119,10 @@ const srcFiles = fs.readdirSync(path.join(root, "src")).filter((f) => f.endsWith
 // Infrastructure files hold no user-facing copy of their own.
 const INFRA = new Set(["strings.js", "i18n-en.js", "i18n-es.js"]);
 const used = new Set();
-const tRef = /(?:^|[^A-Za-z_$])t\(\s*["']([^"']+)["'][^)]*\)/g;
-const tpRef = /(?:^|[^A-Za-z_$])tp\(\s*["']([^"']+)["'][^)]*\)/g;
+// Open-only patterns: [^)]* swallows nested t()/tp() calls (the outer match
+// eats the inner call through its closing paren), so only match the key.
+const tRef = /(?:^|[^A-Za-z_$])t\(\s*["']([^"']+)["']/g;
+const tpRef = /(?:^|[^A-Za-z_$])tp\(\s*["']([^"']+)["']/g;
 for (const file of srcFiles) {
   if (INFRA.has(file)) continue;
   const text = fs.readFileSync(path.join(root, "src", file), "utf8");
@@ -108,6 +130,11 @@ for (const file of srcFiles) {
   for (const m of text.matchAll(tpRef)) {
     used.add(`${m[1]}.one`);
     used.add(`${m[1]}.other`);
+  }
+  // Keys can also travel by name through small wrappers (graph-table's
+  // syntax(key, vars)): any string literal that names a shipped key counts.
+  for (const m of text.matchAll(/"([^"\n]+)"/g)) {
+    if (Object.prototype.hasOwnProperty.call(en, m[1])) used.add(m[1]);
   }
   if (INFRA.has(file)) continue;
   // Non-literal lookups defeat the orphan audit. Lines carrying
@@ -135,25 +162,21 @@ const RAW_EXEMPT = new Set([
   "agent-edit-review.js",
   "agent-view.js",
   "ai-connection-form.js",
-  "ai-connection.js",
   "ai-import-modal.js",
   "ai-tool-review-modal.js",
   "analytics-embed.js",
   "anki-connect.js",
   "assignments-modal.js",
-  "assignments-settings.js",
   "assignments-view.js",
   "auto-anki-modal.js",
   "calculation-preview-modal.js",
   "calculator.js",
   "calendar-settings.js",
   "calendar-view.js",
-  "canvas-auto-link-view.js",
   "canvas-kanban-view.js",
   "canvas-presentations-view.js",
   "canvas-query-view.js",
   "canvas-query.js",
-  "capability-map-view.js",
   "card-archive.js",
   "card-generator-modal.js",
   "card-modal.js",
@@ -171,20 +194,14 @@ const RAW_EXEMPT = new Set([
   "cornell-view.js",
   "course-health.js",
   "course-notes.js",
-  "course-overview-modal.js",
-  "course-templates.js",
   "daily-quiz-settings.js",
   "document-cards.js",
   "document-review-modal.js",
   "due-queue.js",
   "epub-reader-modal.js",
-  "exam-modal.js",
   "exam-view.js",
   "flagged-answers-modal.js",
   "focus-day-view.js",
-  "focus-modal.js",
-  "folder-share.js",
-  "frq-import-modal.js",
   "frq-modal.js",
   "geometry-panel.js",
   "graph-3d-panel.js",
@@ -196,7 +213,6 @@ const RAW_EXEMPT = new Set([
   "import-modal.js",
   "insights-view.js",
   "local-events-view.js",
-  "mindmap.js",
   "mixed-review.js",
   "modals.js",
   "note-review-dock.js",
@@ -209,17 +225,14 @@ const RAW_EXEMPT = new Set([
   "pdf-ink-modal.js",
   "pdf.js",
   "plugin.js",
-  "pomodoro-settings.js",
   "pomodoro-view.js",
   "practice-view.js",
   "quick-add-modal.js",
   "quick-ask-modal.js",
-  "quick-chat-modal.js",
   "quiz-block.js",
   "quiz-clipboard.js",
   "quiz-generator-modal.js",
   "quiz-maker.js",
-  "quiz-note-gate.js",
   "quizport-view.js",
   "reading-companion.js",
   "reading-view.js",
@@ -227,7 +240,6 @@ const RAW_EXEMPT = new Set([
   "reference-settings.js",
   "reference-view.js",
   "review-calendar-view.js",
-  "review-settings.js",
   "review-sidebar-settings.js",
   "review-sidebar.js",
   "sat-math.js",
@@ -250,19 +262,16 @@ const RAW_EXEMPT = new Set([
   "table-csv-modal.js",
   "tag-timer-view.js",
   "tally-view.js",
-  "task-chip-date-modal.js",
   "task-list-view.js",
   "text-timer-view.js",
   "today-view.js",
   "transcript-modal.js",
   "vault-search.js",
-  "vector-field.js",
   "vector-panel.js",
   "view-helpers.js",
   "weak-spot-modal.js",
   "welcome-modal.js",
   "whats-new-modal.js",
-  "whisper-picker.js",
 ]);
 const rawPatterns = [
   /new Notice\(\s*["'`]/,

@@ -34,11 +34,5 @@
     "es": "Desglose por dificultad",
     "ctx": "breakdown section",
     "vars": []
-  },
-  "analytics_field_weak": {
-    "en": "Weak spots",
-    "es": "Puntos débiles",
-    "ctx": "breakdown fallback",
-    "vars": []
   }
 }
