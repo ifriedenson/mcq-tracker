@@ -34,5 +34,13 @@
     "ctx": "prop text: @147",
     "vars": [],
     "es": "Tablas avanzadas"
+  },
+  "table-controls-view_0007": {
+    "en": "The table action failed: {detail}. Nothing was changed; try again.",
+    "es": "La acción de la tabla falló: {detail}. No se cambió nada; inténtalo de nuevo.",
+    "ctx": "table action failure (human)",
+    "vars": [
+      "detail"
+    ]
   }
 }

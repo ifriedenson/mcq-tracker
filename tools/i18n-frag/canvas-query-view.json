@@ -28,5 +28,66 @@
     "ctx": "prop text: @57",
     "vars": [],
     "es": "Hecho"
+  },
+  "canvas-query-view_0006.one": {
+    "en": "{label} — {count} match",
+    "es": "{label} — {count} coincidencia",
+    "ctx": "match group heading one (human)",
+    "vars": [
+      "label",
+      "count"
+    ]
+  },
+  "canvas-query-view_0006.other": {
+    "en": "{label} — {count} matches",
+    "es": "{label} — {count} coincidencias",
+    "ctx": "match group heading other (human)",
+    "vars": [
+      "label",
+      "count"
+    ]
+  },
+  "canvas-query-view_0007": {
+    "en": "Looking for: {terms}",
+    "es": "Buscando: {terms}",
+    "ctx": "query terms line (human)",
+    "vars": [
+      "terms"
+    ]
+  },
+  "canvas-query-view_0008.one": {
+    "en": "{count} more match beyond the member limit.",
+    "es": "{count} coincidencia más además del límite de miembros.",
+    "ctx": "overflow hint one (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "canvas-query-view_0008.other": {
+    "en": "{count} more matches beyond the member limit.",
+    "es": "{count} coincidencias más además del límite de miembros.",
+    "ctx": "overflow hint other (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "canvas-query-view_0009": {
+    "en": "Inside but not matching ({count})",
+    "es": "Dentro pero sin coincidir ({count})",
+    "ctx": "stray group heading (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "canvas-query-view_0010": {
+    "en": "Frame: {width} × {height} at {x}, {y}",
+    "es": "Marco: {width} × {height} en {x}, {y}",
+    "ctx": "frame geometry line (human)",
+    "vars": [
+      "width",
+      "height",
+      "x",
+      "y"
+    ]
   }
 }

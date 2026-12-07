@@ -71,7 +71,7 @@ class TallyBlock extends MarkdownRenderChild {
     if (!this.statsEl) return;
     const stats = tallyStats(this.state, this.now());
     const accuracy = stats.accuracy === null ? "—" : `${Math.round(stats.accuracy * 100)}%`;
-    this.statsEl.setText(`Total ${stats.total} · ${accuracy} accuracy · ${stats.cps.toFixed(2)} CPS · ${formatTallyClock(stats.elapsedMs)}`);
+    this.statsEl.setText(t("tally-view_0005", { total: stats.total, accuracy, cps: stats.cps.toFixed(2), elapsed: formatTallyClock(stats.elapsedMs) }));
   }
 
   paintCounts() {

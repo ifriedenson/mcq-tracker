@@ -15,7 +15,7 @@ const session = require("./review-session");
 const { t, tp } = require("./strings");
 
 const GRADES = ["again", "hard", "good", "easy"];
-const GRADE_LABELS = { again: "Again", hard: "Hard", good: "Good", easy: "Easy" };
+const GRADE_LABELS = { again: "note-review-dock_g_again", hard: "note-review-dock_g_hard", good: "note-review-dock_g_good", easy: "note-review-dock_g_easy" };
 const SNAPSHOT_KEYS = [
   "history",
   "attempts",
@@ -260,7 +260,7 @@ class NoteReviewDock {
     this.currentTitle = item.title;
     const head = bar.createDiv({ cls: "qt-note-review-dock-head" });
     head.createSpan({ cls: "qt-note-review-dock-title", text: t("note-review-dock_0001") });
-    head.createSpan({ cls: "qt-note-review-dock-meta", text: `${item.title} · ${item.set} · ${item.isNew ? "new" : `due ${item.dueDate}`}` });
+    head.createSpan({ cls: "qt-note-review-dock-meta", text: t("note-review-dock_0010", { title: item.title, set: item.set, state: item.isNew ? t("note-review-dock_0011") : t("note-review-dock_0012", { due: item.dueDate }) }) });
     const close = head.createEl("button", { cls: "qt-note-review-dock-close", text: "" });
     setIcon(close.createSpan({ cls: "qt-ic" }), "x");
     close.setAttr("aria-label", t("note-review-dock_0009"));
@@ -286,15 +286,16 @@ class NoteReviewDock {
       const panel = bar.createDiv({ cls: "qt-note-review-dock-lapse" });
       panel.createDiv({
         cls: "qt-note-review-dock-message",
-        text: `This note has lapsed ${this.pendingLapse.streak} times in a row. What should happen next?`,
+        text: tp("note-review-dock_0013", this.pendingLapse.streak),
       });
       const actions = panel.createDiv({ cls: "qt-row qt-note-review-dock-actions" });
-      for (const [action, label] of [
-        ["reset", "Reset progress"],
-        ["rest", "Rest for a week"],
-        ["remove", "Remove from review"],
-        ["carry", "Carry on"],
+      for (const [action, key] of [
+        ["reset", "note-review-dock_0014"],
+        ["rest", "note-review-dock_0015"],
+        ["remove", "note-review-dock_0016"],
+        ["carry", "note-review-dock_0017"],
       ]) {
+        const label = t(key); // i18n-allow-dynamic: key is one of the action literals above
         actions.createEl("button", { text: label }).addEventListener("click", () => this.lapseAction(action));
       }
       return;
@@ -305,9 +306,10 @@ class NoteReviewDock {
     for (const grade of GRADES) {
       const preview = previews[grade];
       const button = grades.createEl("button", { cls: `qt-note-review-dock-grade is-${grade}` });
-      button.createSpan({ cls: "qt-note-review-dock-grade-label", text: GRADE_LABELS[grade] });
+      const gradeLabel = t(GRADE_LABELS[grade]); // i18n-allow-dynamic: grade is always one of the GRADE_LABELS keys above
+      button.createSpan({ cls: "qt-note-review-dock-grade-label", text: gradeLabel });
       button.createSpan({ cls: "qt-note-review-dock-grade-interval", text: preview.label });
-      button.setAttr("aria-label", `${GRADE_LABELS[grade]}, next review ${preview.label}`);
+      button.setAttr("aria-label", t("note-review-dock_0021", { grade: gradeLabel, label: preview.label }));
       button.addEventListener("click", () => this.grade(grade));
     }
 
@@ -320,9 +322,9 @@ class NoteReviewDock {
     secondary.createEl("button", { text: t("note-review-dock_0008") }).addEventListener("click", () => this.openNext(item.path));
     bar.createDiv({
       cls: "qt-note-review-dock-hint",
-      text: this.settings().keyboard ? "Keys: 1–4 or 0–5 to grade · n skip · p postpone · u undo" : "Keyboard grading is off in settings.",
+      text: this.settings().keyboard ? t("note-review-dock_0022") : t("note-review-dock_0023"),
     });
-    bar.setAttr("aria-label", `Whole-note review for ${item.title}`);
+    bar.setAttr("aria-label", t("note-review-dock_0024", { title: item.title }));
   }
 
   sessionItem(file) {

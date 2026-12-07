@@ -162,5 +162,71 @@
     "ctx": "prop text: @486",
     "vars": [],
     "es": "Omitir"
+  },
+  "review-sidebar_0028": {
+    "en": "Open {title}",
+    "es": "Abrir {title}",
+    "ctx": "row title aria (human)",
+    "vars": [
+      "title"
+    ]
+  },
+  "review-sidebar_0029": {
+    "en": "{days}d overdue",
+    "es": "{days}d de retraso",
+    "ctx": "overdue label (human)",
+    "vars": [
+      "days"
+    ]
+  },
+  "review-sidebar_0030": {
+    "en": "due today",
+    "es": "pendiente hoy",
+    "ctx": "due-today label (human)",
+    "vars": []
+  },
+  "review-sidebar_0031": {
+    "en": "due {due}",
+    "es": "pendiente {due}",
+    "ctx": "due-date label (human)",
+    "vars": [
+      "due"
+    ]
+  },
+  "review-sidebar_0032": {
+    "en": "new",
+    "es": "nueva",
+    "ctx": "new badge (human)",
+    "vars": []
+  },
+  "review-sidebar_0033": {
+    "en": "Review {title}",
+    "es": "Repasar {title}",
+    "ctx": "review button aria (human)",
+    "vars": [
+      "title"
+    ]
+  },
+  "review-sidebar_0034": {
+    "en": "Actions for {title}",
+    "es": "Acciones para {title}",
+    "ctx": "actions button aria (human)",
+    "vars": [
+      "title"
+    ]
+  },
+  "review-sidebar_0035": {
+    "en": "Actions",
+    "es": "Acciones",
+    "ctx": "actions tooltip (human)",
+    "vars": []
+  },
+  "review-sidebar_0036": {
+    "en": "Removed “{name}” from review. Its schedule and history are kept.",
+    "es": "Se quitó “{name}” del repaso. Se conservan su planificación y su historial.",
+    "ctx": "removed-from-review notice (human)",
+    "vars": [
+      "name"
+    ]
   }
 }

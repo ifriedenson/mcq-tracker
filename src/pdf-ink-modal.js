@@ -13,7 +13,7 @@ const { normalizeRect } = require("./pdf-deep-link");
 const { formFields, loadEditorDocument } = require("./pdf-editor");
 const { t, tp } = require("./strings");
 
-const TOOL_LABELS = { pen: "Pen", highlighter: "Highlighter", text: t("pdf-ink-modal_0013"), highlight: "Highlight", underline: "Underline", strike: "Strike-through", box: "Box", select: "Select text", eraser: "Eraser" };
+const TOOL_LABELS = { pen: "pdf-ink-modal_0051", highlighter: "pdf-ink-modal_0052", text: "pdf-ink-modal_0013", highlight: "pdf-ink-modal_0053", underline: "pdf-ink-modal_0054", strike: "pdf-ink-modal_0055", box: "pdf-ink-modal_0056", select: "pdf-ink-modal_0057", eraser: "pdf-ink-modal_0058" };
 const MARK_TOOLS = ["highlight", "underline", "strike", "box", "select"];
 const COLOR_LABELS = { yellow: "Yellow", green: "Green", blue: "Blue", red: "Red", purple: "Purple", gray: "Gray" };
 const SIZE_PRESETS = {
@@ -148,7 +148,7 @@ class TextBoxPromptModal extends QtModal {
         throw new Error(t("pdf-ink-modal_0038"));
       }
       await navigator.clipboard.writeText(link);
-      if (this.linkStatusEl) this.linkStatusEl.setText("Copied " + link);
+      if (this.linkStatusEl) this.linkStatusEl.setText(t("pdf-ink-modal_0046", { link }));
       return true;
     } catch (error) {
       if (this.linkStatusEl) this.linkStatusEl.setText(t("pdf-ink-modal_0004"));
@@ -165,7 +165,7 @@ class TextBoxPromptModal extends QtModal {
         throw new Error(t("pdf-ink-modal_0039"));
       }
       await navigator.clipboard.writeText(text);
-      if (this.copyStatusEl) this.copyStatusEl.setText(`Copied ${text.length} character${text.length === 1 ? "" : "s"}.`);
+      if (this.copyStatusEl) this.copyStatusEl.setText(tp("pdf-ink-modal_0047", text.length));
       return true;
     } catch (error) {
       if (this.copyStatusEl) this.copyStatusEl.setText(t("pdf-ink-modal_0006"));
@@ -335,7 +335,8 @@ class PdfInkModal extends QtModal {
     this.drawing = null;
     this.erasing = false;
     if (this.pageInputEl) this.pageInputEl.value = String(this.page);
-    if (this.pageTotalEl) this.pageTotalEl.setText(`of ${this.total || "?"}`);
+    const totalLabel = this.total || "?";
+    if (this.pageTotalEl) this.pageTotalEl.setText(t("pdf-ink-modal_0048", { total: totalLabel }));
     return layer;
   }
 
@@ -422,7 +423,10 @@ class PdfInkModal extends QtModal {
     next.addEventListener("click", () => this.stepPage(1));
 
     new Setting(el).setName(t("pdf-ink-modal_0009")).addDropdown((d) => {
-      for (const tool of [...INK_TOOLS, "underline", "strike", "box", "select", "text", "highlight", "eraser"]) d.addOption(tool, TOOL_LABELS[tool]);
+      for (const tool of [...INK_TOOLS, "underline", "strike", "box", "select", "text", "highlight", "eraser"]) {
+        const toolKey = TOOL_LABELS[tool];
+        d.addOption(tool, toolKey ? t(toolKey) : tool); // i18n-allow-dynamic: toolKey is always one of the TOOL_LABELS literals above
+      }
       d.setValue(this.tool).onChange((v) => {
         this.tool = INK_TOOLS.includes(v) || ["underline", "strike", "box", "select", "text", "highlight", "eraser"].includes(v) ? v : "pen";
         if (this.tool === "highlighter" && this.color === "blue") this.color = "yellow";
@@ -521,7 +525,8 @@ class PdfInkModal extends QtModal {
       this.applyPageAnnotations(this.page);
       this.page = clampPage(this.page, this.total);
       if (this.pageInputEl) this.pageInputEl.value = String(this.page);
-      if (this.pageTotalEl) this.pageTotalEl.setText(`of ${this.total || "?"}`);
+      const totalLabel = this.total || "?";
+      if (this.pageTotalEl) this.pageTotalEl.setText(t("pdf-ink-modal_0048", { total: totalLabel }));
       this.scrollPageIntoView(this.page);
       await this.refreshAnnotations();
       if (token !== this.loadToken) return;
@@ -937,7 +942,7 @@ class PdfInkModal extends QtModal {
           ? formatPdfDeepLink(this.pdfPath, this.page, { selection: this.lastSelection.selection, color: this.color })
           : "";
         const preview = picked.quote.split("\n").join(" ").slice(0, 160);
-        new TextBoxPromptModal(this.app, { title: "Note on this quote", text: "", hint: preview, copyText: picked.quote, linkToCopy: link, tags: [] }, (value, tagsText) => {
+        new TextBoxPromptModal(this.app, { title: t("pdf-ink-modal_0049"), text: "", hint: preview, copyText: picked.quote, linkToCopy: link, tags: [] }, (value, tagsText) => {
           this.saveQuote({ quote: picked.quote, areas: picked.areas, note: value, color: this.color, tags: tagInput(tagsText) });
         }).open();
         this.redraw();
@@ -946,7 +951,9 @@ class PdfInkModal extends QtModal {
       const area = normalizeHighlightArea({ ...rect, color: this.color, style, note: "" });
       this.redraw();
       if (!area) return;
-      new TextBoxPromptModal(this.app, { title: `${TOOL_LABELS[style] || "Mark"} note`, text: "", tags: this.markTags[style] || [] }, (value, tagsText) => {
+      const styleKey = TOOL_LABELS[style];
+      const styleLabel = styleKey ? t(styleKey) : t("pdf-ink-modal_0060"); // i18n-allow-dynamic: styleKey is always one of the TOOL_LABELS literals above
+      new TextBoxPromptModal(this.app, { title: t("pdf-ink-modal_0050", { tool: styleLabel }), text: "", tags: this.markTags[style] || [] }, (value, tagsText) => {
         area.note = String(value || "").trim();
         this.markTags[style] = tagInput(tagsText);
         this.pushHistory();
@@ -1143,7 +1150,8 @@ class PdfInkModal extends QtModal {
       return false;
     }
     const sent = await this.plugin.askPdfPassage(this.pdfPath, { page: this.page, type: "page", quote, note: "", tags: [], id: "" });
-    this.setStatus(sent ? `Asked the Study agent about page ${this.page}.` : "The page question was not sent.");
+    const askedPage = this.page;
+    this.setStatus(sent ? t("pdf-ink-modal_0061", { page: askedPage }) : t("pdf-ink-modal_0062"));
     return sent;
   }
 
@@ -1152,13 +1160,14 @@ class PdfInkModal extends QtModal {
     const row = this.annotationRows.find((entry) => entry.id === id);
     if (!row) return false;
     const sent = await this.plugin.askPdfPassage(this.pdfPath, row);
-    this.setStatus(sent ? `Asked the Study agent about page ${rowPage(row)}.` : "The passage question was not sent.");
+    const askedRowPage = rowPage(row);
+    this.setStatus(sent ? t("pdf-ink-modal_0061", { page: askedRowPage }) : t("pdf-ink-modal_0063"));
     return sent;
   }
 
   renderSidebarPanel() {
     if (!this.sidebarEl) return;
-    if (this.toggleEl && this.toggleEl.setText) this.toggleEl.setText(`Annotations (${this.annotationRows.length})`);
+    if (this.toggleEl && this.toggleEl.setText) this.toggleEl.setText(t("pdf-ink-modal_0059", { count: this.annotationRows.length }));
     if (!this.sidebarOpen) {
       this.sidebarEl.empty();
       return;

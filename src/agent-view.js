@@ -455,7 +455,7 @@ class AgentView extends ItemView {
       pdfs: (tab.pdfs || []).slice(),
     });
     this.saveTabHistory(fork, plan.messages);
-    new Notice(`Forked this conversation into "${plan.title}". The original is unchanged.`, 7000);
+    new Notice(t("agent-view_0043", { title: plan.title }), 7000);
     return true;
   }
 
@@ -570,12 +570,12 @@ class AgentView extends ItemView {
     if (existing) return existing;
     const result = chatProjects.ensureProject(ai.chatProjects, clean, Date.now());
     if (!result.project) {
-      new Notice(`You can have at most ${chatProjects.MAX_PROJECTS} chat projects. Remove one first.`, 7000);
+      new Notice(t("agent-view_0044", { max: chatProjects.MAX_PROJECTS }), 7000);
       return null;
     }
     ai.chatProjects = result.projects;
     this.plugin.save();
-    new Notice(`Created the chat project "${result.project.name}".`, 5000);
+    new Notice(t("agent-view_0045", { name: result.project.name }), 5000);
     return result.project;
   }
 
@@ -650,7 +650,10 @@ class AgentView extends ItemView {
       const label = tab.title || (tab.messages.length ? titleFromMessages(tab.messages) : "New chat");
       const open = wrap.createEl("button", {
         cls: "qt-chat-tab-open",
-        text: `${label}${tab.panel && tab.panel.busy ? " · streaming" : ""}${tab.queue.length ? ` · ${tab.queue.length} queued` : ""}`,
+        text: t("agent-view_0048", {
+          label,
+          state: (tab.panel && tab.panel.busy ? t("agent-view_0046") : "") + (tab.queue.length ? t("agent-view_0047", { count: tab.queue.length }) : ""),
+        }),
         attr: {
           "aria-label": t("agent-view_0038", { label }),
           role: "tab",
@@ -1321,13 +1324,13 @@ class AgentView extends ItemView {
     }
     if (!this.results.length) {
       this.resultsEl.setText(t("agent-view_0023"));
-      this.announceResults("No matching notes.");
+      this.announceResults(t("agent-view_0049"));
       return;
     }
-    this.announceResults(`${this.results.length} cited result${this.results.length === 1 ? "" : "s"}.`);
+    this.announceResults(tp("agent-view_0053", this.results.length));
     this.resultsEl.createDiv({
       cls: "qt-hint",
-      text: `${this.results.length} cited result${this.results.length === 1 ? "" : "s"}. These are also shared with the next chat question.`,
+      text: t("agent-view_0054", { results: tp("agent-view_0053", this.results.length) }),
     });
     for (const hit of this.results) {
       const row = this.resultsEl.createDiv({ cls: "qt-agent-hit" });
@@ -1363,11 +1366,11 @@ class AgentView extends ItemView {
       const result = await insertReplyIntoNote(this.app, text);
       new Notice(
         result.mode === "append"
-          ? `Added the reply to the end of ${result.path}.`
-          : `Inserted the reply into ${result.path}.`
+          ? t("agent-view_0050", { path: result.path })
+          : t("agent-view_0051", { path: result.path })
       );
     } catch (error) {
-      new Notice(`Could not insert the reply: ${errorDetail(error)}. The note was not changed; open it and try again.`, 8000);
+      new Notice(t("agent-view_0052", { detail: errorDetail(error) }), 8000);
     }
   }
 }

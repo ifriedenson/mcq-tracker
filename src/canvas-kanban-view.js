@@ -34,7 +34,7 @@ class KanbanReportModal extends QtModal {
     }
     if (this.report.unassigned.length) {
       const loose = contentEl.createDiv({ cls: "qt-kanban-unsorted" });
-      loose.createEl("h4", { text: "Unassigned (" + this.report.unassigned.length + ")" });
+      loose.createEl("h4", { text: t("canvas-kanban-view_0006", { count: this.report.unassigned.length }) });
       const list = loose.createEl("ul", { cls: "qt-kanban-cards" });
       for (const card of this.report.unassigned) list.createEl("li", { text: card.label });
     }

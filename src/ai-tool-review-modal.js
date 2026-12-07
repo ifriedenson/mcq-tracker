@@ -5,9 +5,9 @@ const { proposalPreview } = require("./ai-tools");
 const { t, tp } = require("./strings");
 
 const TOOL_LABELS = {
-  create_question: "New practice question",
-  create_card: "New flashcard",
-  update_section: "Section edit",
+  create_question: "ai-tool-review-modal_0008",
+  create_card: "ai-tool-review-modal_0009",
+  update_section: "ai-tool-review-modal_0010",
 };
 
 class AiToolReviewModal extends QtModal {
@@ -40,10 +40,12 @@ class AiToolReviewModal extends QtModal {
     for (const proposal of this.proposals) {
       const box = el.createDiv({ cls: "qt-agent-file" });
       const head = box.createDiv({ cls: "qt-agent-file-head" });
-      const check = head.createEl("input", { type: "checkbox", attr: { "aria-label": `Apply ${TOOL_LABELS[proposal.tool] || proposal.tool}` } });
+      const toolKey = TOOL_LABELS[proposal.tool];
+      const toolLabel = toolKey ? t(toolKey) : proposal.tool; // i18n-allow-dynamic: toolKey is always one of the TOOL_LABELS literals above
+      const check = head.createEl("input", { type: "checkbox", attr: { "aria-label": t("ai-tool-review-modal_0011", { tool: toolLabel }) } });
       check.checked = true;
       this.boxes.push({ check, proposal });
-      head.createSpan({ cls: "qt-agent-file-name", text: TOOL_LABELS[proposal.tool] || proposal.tool });
+      head.createSpan({ cls: "qt-agent-file-name", text: toolLabel });
       if (proposal.tool === "update_section") head.createSpan({ cls: "qt-hint", text: proposal.path });
       const details = box.createEl("details", { cls: "qt-agent-details", open: "" });
       details.createEl("summary", { text: t("ai-tool-review-modal_0005") });
@@ -70,10 +72,10 @@ class AiToolReviewModal extends QtModal {
     try {
       const result = await this.plugin.applyByokToolProposals(selected);
       if (result.created || result.updated) {
-        new Notice(`Applied ${result.created + result.updated} AI action${result.created + result.updated === 1 ? "" : "s"}.`, 7000);
+        new Notice(tp("ai-tool-review-modal_0012", result.created + result.updated), 7000);
       }
       if (result.errors && result.errors.length) {
-        new Notice(`${result.errors.length} action${result.errors.length === 1 ? "" : "s"} could not be applied: ${result.errors[0]}`, 10000);
+        new Notice(tp("ai-tool-review-modal_0014", result.errors.length, { error: result.errors[0] }), 10000);
       }
       const applied = Math.max(0, Number(result.created) || 0) + Math.max(0, Number(result.updated) || 0);
       this.finish({

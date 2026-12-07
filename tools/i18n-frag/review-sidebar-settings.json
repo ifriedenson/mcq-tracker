@@ -154,5 +154,23 @@
     "es": "«Nota de repaso siguiente» y «Nota de repaso anterior» son comandos, así que se les pueden asignar atajos propios en Obsidian → Atajos de teclado.",
     "ctx": "prop text: @118",
     "vars": []
+  },
+  "review-sidebar-settings_0027.one": {
+    "en": "{count} note · {workload} in the next 7 days.",
+    "es": "{count} nota · {workload} en los próximos 7 días.",
+    "ctx": "queue summary one (human)",
+    "vars": [
+      "count",
+      "workload"
+    ]
+  },
+  "review-sidebar-settings_0027.other": {
+    "en": "{count} notes · {workload} in the next 7 days.",
+    "es": "{count} notas · {workload} en los próximos 7 días.",
+    "ctx": "queue summary other (human)",
+    "vars": [
+      "count",
+      "workload"
+    ]
   }
 }

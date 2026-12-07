@@ -39,7 +39,7 @@ class HotkeyAuditModal extends QtModal {
     });
     el.createDiv({
       cls: "qt-hotkey-audit-counts",
-      text: `${report.pluginBindingCount} MCQ Tracker shortcut${report.pluginBindingCount === 1 ? "" : "s"} checked against ${report.coreBindingCount} assigned Obsidian core shortcut${report.coreBindingCount === 1 ? "" : "s"}.`,
+      text: tp("hotkey-audit-modal_0006", report.pluginBindingCount, { core: tp("hotkey-audit-modal_0007", report.coreBindingCount) }),
     });
 
     if (!report.conflicts.length) {
@@ -48,8 +48,8 @@ class HotkeyAuditModal extends QtModal {
       clear.createEl("p", {
         text:
           report.pluginBindingCount === 0
-            ? "MCQ Tracker has no assigned shortcuts, so there is nothing to collide with."
-            : "Every MCQ Tracker shortcut is distinct from the Obsidian core shortcuts currently assigned on this device.",
+            ? t("hotkey-audit-modal_0008")
+            : t("hotkey-audit-modal_0009"),
       });
       this.renderActions(el);
       return;
@@ -57,7 +57,7 @@ class HotkeyAuditModal extends QtModal {
 
     el.createEl("p", {
       cls: "qt-hotkey-audit-summary",
-      text: `${report.conflicts.length} shortcut${report.conflicts.length === 1 ? "" : "s"} also used by Obsidian:`,
+      text: tp("hotkey-audit-modal_0010", report.conflicts.length),
     });
     const list = el.createDiv({ cls: "qt-hotkey-audit-list" });
     for (const conflict of report.conflicts) {

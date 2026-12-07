@@ -111,7 +111,7 @@ function renderTools(containerEl, plugin, redisplay) {
   card.createEl("h3", { text: t("reference-settings_0028") });
   card.createEl("p", {
     cls: "setting-item-description",
-    text: `${FORMULAS.length} formulas across ${REFERENCE_SUBJECTS.length - 1} subjects, ${CONSTANTS.length} constants, ${UNIT_CATEGORIES.length} unit categories, all ${ELEMENTS.length} elements, and an offline calculator.`,
+    text: t("reference-settings_0033", { formulas: FORMULAS.length, subjects: REFERENCE_SUBJECTS.length - 1, constants: CONSTANTS.length, categories: UNIT_CATEGORIES.length, elements: ELEMENTS.length }),
   });
   card.createEl("p", {
     cls: "setting-item-description",

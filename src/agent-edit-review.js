@@ -9,6 +9,7 @@
  */
 const { pathInside } = require("./ai-write-guard");
 const { str } = require("./util");
+const { t } = require("./strings");
 
 function normalizeText(value) {
   if (value === null || value === undefined) return null;
@@ -67,7 +68,7 @@ function diffPreview(before, after, maxLines) {
   let lines = raw;
   if (truncated) {
     const half = Math.floor(limit / 2);
-    lines = raw.slice(0, half).concat([{ kind: "meta", text: `... ${raw.length - limit} more changed lines ...`, oldNo: null, newNo: null }], raw.slice(-half));
+    lines = raw.slice(0, half).concat([{ kind: "meta", text: t("agent-edit-review_0001", { count: raw.length - limit }), oldNo: null, newNo: null }], raw.slice(-half));
   }
   return { lines, added: added.length, removed: removed.length, truncated };
 }

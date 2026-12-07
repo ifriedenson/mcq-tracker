@@ -28,5 +28,15 @@
     "ctx": "prop text: @153",
     "vars": [],
     "es": "Cancelar"
+  },
+  "card-archive_0006": {
+    "en": "Card archive: {created} created, {updated} updated, {skipped} skipped.",
+    "es": "Archivo de tarjetas: {created} creadas, {updated} actualizadas, {skipped} omitidas.",
+    "ctx": "import result notice (human)",
+    "vars": [
+      "created",
+      "updated",
+      "skipped"
+    ]
   }
 }

@@ -769,5 +769,606 @@
       "row"
     ],
     "es": "{source}: la fila {row} necesita anverso y reverso."
+  },
+  "cards-import_0096": {
+    "en": "Using {name}. It is read on this device and is not copied into the vault.",
+    "es": "Usando {name}. Se lee en este dispositivo y no se copia en la bóveda.",
+    "ctx": "import UI (human)",
+    "vars": [
+      "name"
+    ]
+  },
+  "cards-import_0097": {
+    "en": "Choose a PDF printed from Quizlet. It is read locally, not uploaded, and not added to the vault. Scanned PDFs need OCR first.",
+    "es": "Elige un PDF impreso desde Quizlet. Se lee localmente, no se sube y no se añade a la bóveda. Los PDF escaneados necesitan OCR primero.",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0098": {
+    "en": "No .txt, .csv or .pdf files found",
+    "es": "No se encontraron archivos .txt, .csv o .pdf",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0099": {
+    "en": "No .txt, .tsv, .csv, .gift, .xml, .json, .apkg, .md or .zip files found",
+    "es": "No se encontraron archivos .txt, .tsv, .csv, .gift, .xml, .json, .apkg, .md o .zip",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0100": {
+    "en": "Folder to scan",
+    "es": "Carpeta para explorar",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0101": {
+    "en": "Mochi Markdown folder",
+    "es": "Carpeta Markdown de Mochi",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0102": {
+    "en": "LearnKit note or folder",
+    "es": "Nota o carpeta de LearnKit",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0103": {
+    "en": "CrowdAnki JSON file",
+    "es": "Archivo JSON de CrowdAnki",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0104": {
+    "en": "Quizlet text export or PDF",
+    "es": "Exportación de texto o PDF de Quizlet",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0105": {
+    "en": "Anki text export",
+    "es": "Exportación de texto de Anki",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0106": {
+    "en": "Anki package",
+    "es": "Paquete de Anki",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0107": {
+    "en": "Moodle GIFT file",
+    "es": "Archivo GIFT de Moodle",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0108": {
+    "en": "Moodle XML file",
+    "es": "Archivo XML de Moodle",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0109": {
+    "en": "QTI XML file",
+    "es": "Archivo XML QTI",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0110": {
+    "en": "FlashQuiz text file",
+    "es": "Archivo de texto de FlashQuiz",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0111": {
+    "en": "QuizPort JSON file",
+    "es": "Archivo JSON de QuizPort",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0112": {
+    "en": "Markdown quiz note",
+    "es": "Nota de prueba en Markdown",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0113": {
+    "en": "Markdown table note",
+    "es": "Nota de tabla en Markdown",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0114": {
+    "en": "CSV or TSV file",
+    "es": "Archivo CSV o TSV",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0115": {
+    "en": "Kahoot CSV",
+    "es": "CSV de Kahoot",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0116": {
+    "en": "Blooket CSV",
+    "es": "CSV de Blooket",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0117": {
+    "en": "Gimkit CSV",
+    "es": "CSV de Gimkit",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0118": {
+    "en": "Import file",
+    "es": "Archivo para importar",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0119": {
+    "en": "Whole vault",
+    "es": "Toda la bóveda",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0120": {
+    "en": "CSV import",
+    "es": "Importación CSV",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0121": {
+    "en": "Markdown table",
+    "es": "Tabla en Markdown",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0122": {
+    "en": "Anki export",
+    "es": "Exportación de Anki",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0123": {
+    "en": "Moodle GIFT file",
+    "es": "Archivo GIFT de Moodle",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0124": {
+    "en": "Moodle XML quiz",
+    "es": "Prueba XML de Moodle",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0125": {
+    "en": "QTI quiz",
+    "es": "Prueba QTI",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0126": {
+    "en": "Mochi Markdown",
+    "es": "Markdown de Mochi",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0127": {
+    "en": "CrowdAnki JSON",
+    "es": "JSON de CrowdAnki",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0128": {
+    "en": "FlashQuiz text",
+    "es": "Texto de FlashQuiz",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0129": {
+    "en": "QuizPort JSON",
+    "es": "JSON de QuizPort",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0130": {
+    "en": "Markdown quiz",
+    "es": "Prueba en Markdown",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0131": {
+    "en": "Quizlet export",
+    "es": "Exportación de Quizlet",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0133": {
+    "en": "Spaced Repetition note",
+    "es": "Nota de repaso espaciado",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0132": {
+    "en": "Quizlet PDF",
+    "es": "PDF de Quizlet",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0158.one": {
+    "en": "Imported {count} card",
+    "es": "Importada {count} tarjeta",
+    "ctx": "import UI (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-import_0158.other": {
+    "en": "Imported {count} cards",
+    "es": "Importadas {count} tarjetas",
+    "ctx": "import UI (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-import_0162": {
+    "en": "{count} updated",
+    "es": "{count} actualizadas",
+    "ctx": "import UI (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-import_0163": {
+    "en": "{count} copied",
+    "es": "{count} copiadas",
+    "ctx": "import UI (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-import_0164": {
+    "en": "{count} skipped",
+    "es": "{count} omitidas",
+    "ctx": "import UI (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-import_0165": {
+    "en": "{count} failed",
+    "es": "{count} fallidas",
+    "ctx": "import UI (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-import_0166.one": {
+    "en": "{count} warning",
+    "es": "{count} aviso",
+    "ctx": "import UI (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-import_0166.other": {
+    "en": "{count} warnings",
+    "es": "{count} avisos",
+    "ctx": "import UI (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-import_0167": {
+    "en": "Import failed.",
+    "es": "La importación falló.",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0134": {
+    "en": "{label} column",
+    "es": "Columna: {label}",
+    "ctx": "import UI (human)",
+    "vars": [
+      "label"
+    ]
+  },
+  "cards-import_0135": {
+    "en": "{i}. {header}",
+    "es": "{i}. {header}",
+    "ctx": "import UI (human)",
+    "vars": [
+      "i",
+      "header"
+    ]
+  },
+  "cards-import_0136": {
+    "en": "Choose the Front and Back columns.",
+    "es": "Elige las columnas de anverso y reverso.",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0137.one": {
+    "en": "{count} card ready",
+    "es": "{count} tarjeta lista",
+    "ctx": "import UI (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-import_0137.other": {
+    "en": "{count} cards ready",
+    "es": "{count} tarjetas listas",
+    "ctx": "import UI (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-import_0138.one": {
+    "en": ", {count} row skipped",
+    "es": ", {count} fila omitida",
+    "ctx": "import UI (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-import_0138.other": {
+    "en": ", {count} rows skipped",
+    "es": ", {count} filas omitidas",
+    "ctx": "import UI (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-import_0139": {
+    "en": "{cards}{skipped}.",
+    "es": "{cards}{skipped}.",
+    "ctx": "import UI (human)",
+    "vars": [
+      "cards",
+      "skipped"
+    ]
+  },
+  "cards-import_0140": {
+    "en": "Row {row}: {front} → {back}{deck}",
+    "es": "Fila {row}: {front} → {back}{deck}",
+    "ctx": "import UI (human)",
+    "vars": [
+      "row",
+      "front",
+      "back",
+      "deck"
+    ]
+  },
+  "cards-import_0141": {
+    "en": "Row {row}",
+    "es": "Fila {row}",
+    "ctx": "import UI (human)",
+    "vars": [
+      "row"
+    ]
+  },
+  "cards-import_0142": {
+    "en": "Item",
+    "es": "Elemento",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0143": {
+    "en": "{status} · {where}",
+    "es": "{status} · {where}",
+    "ctx": "import UI (human)",
+    "vars": [
+      "status",
+      "where"
+    ]
+  },
+  "cards-import_0144": {
+    "en": " — {reason}",
+    "es": " — {reason}",
+    "ctx": "import UI (human)",
+    "vars": [
+      "reason"
+    ]
+  },
+  "cards-import_0145.one": {
+    "en": "…and {count} more row.",
+    "es": "…y {count} fila más.",
+    "ctx": "import UI (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-import_0145.other": {
+    "en": "…and {count} more rows.",
+    "es": "…y {count} filas más.",
+    "ctx": "import UI (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-import_0146.one": {
+    "en": "{count} row was skipped.",
+    "es": "Se omitió {count} fila.",
+    "ctx": "import UI (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-import_0146.other": {
+    "en": "{count} rows were skipped.",
+    "es": "Se omitieron {count} filas.",
+    "ctx": "import UI (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-import_0147.one": {
+    "en": "{count} media file stayed in Anki",
+    "es": "{count} archivo multimedia se quedó en Anki",
+    "ctx": "import UI (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-import_0147.other": {
+    "en": "{count} media files stayed in Anki",
+    "es": "{count} archivos multimedia se quedaron en Anki",
+    "ctx": "import UI (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-import_0148": {
+    "en": ": {list}{more}",
+    "es": ": {list}{more}",
+    "ctx": "import UI (human)",
+    "vars": [
+      "list",
+      "more"
+    ]
+  },
+  "cards-import_0149": {
+    "en": "{media}{names}.",
+    "es": "{media}{names}.",
+    "ctx": "import UI (human)",
+    "vars": [
+      "media",
+      "names"
+    ]
+  },
+  "cards-import_0150": {
+    "en": ", +{count} more",
+    "es": ", +{count} más",
+    "ctx": "import UI (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-import_0151.one": {
+    "en": "…and {count} more error.",
+    "es": "…y {count} error más.",
+    "ctx": "import UI (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-import_0151.other": {
+    "en": "…and {count} more errors.",
+    "es": "…y {count} errores más.",
+    "ctx": "import UI (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-import_0152.one": {
+    "en": "Review {count} existing card",
+    "es": "Revisa {count} tarjeta existente",
+    "ctx": "import UI (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-import_0152.other": {
+    "en": "Review {count} existing cards",
+    "es": "Revisa {count} tarjetas existentes",
+    "ctx": "import UI (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-import_0153": {
+    "en": "Existing card",
+    "es": "Tarjeta existente",
+    "ctx": "import UI (human)",
+    "vars": []
+  },
+  "cards-import_0154": {
+    "en": "{label}: {before} → {after}",
+    "es": "{label}: {before} → {after}",
+    "ctx": "import UI (human)",
+    "vars": [
+      "label",
+      "before",
+      "after"
+    ]
+  },
+  "cards-import_0155.one": {
+    "en": "…and {count} more.",
+    "es": "…y {count} más.",
+    "ctx": "import UI (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-import_0155.other": {
+    "en": "…and {count} more.",
+    "es": "…y {count} más.",
+    "ctx": "import UI (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-import_0156.one": {
+    "en": "{count} flashcard",
+    "es": "{count} tarjeta",
+    "ctx": "import UI (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-import_0156.other": {
+    "en": "{count} flashcards",
+    "es": "{count} tarjetas",
+    "ctx": "import UI (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-import_0157": {
+    "en": "PDF preview: {cards}",
+    "es": "Vista previa del PDF: {cards}",
+    "ctx": "import UI (human)",
+    "vars": [
+      "cards"
+    ]
+  },
+  "cards-import_0159": {
+    "en": "→ {back}{page}",
+    "es": "→ {back}{page}",
+    "ctx": "import UI (human)",
+    "vars": [
+      "back",
+      "page"
+    ]
+  },
+  "cards-import_0160": {
+    "en": " · page {page}",
+    "es": " · página {page}",
+    "ctx": "import UI (human)",
+    "vars": [
+      "page"
+    ]
+  },
+  "cards-import_0161.one": {
+    "en": "{count} card in the current deck and course filter. Exports are written to the vault as a file you can upload to the platform.",
+    "es": "{count} tarjeta en el filtro actual de mazo y asignatura. Las exportaciones se escriben en la bóveda como un archivo para subir a la plataforma.",
+    "ctx": "import UI (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-import_0161.other": {
+    "en": "{count} cards in the current deck and course filter. Exports are written to the vault as a file you can upload to the platform.",
+    "es": "{count} tarjetas en el filtro actual de mazo y asignatura. Las exportaciones se escriben en la bóveda como un archivo para subir a la plataforma.",
+    "ctx": "import UI (human)",
+    "vars": [
+      "count"
+    ]
   }
 }

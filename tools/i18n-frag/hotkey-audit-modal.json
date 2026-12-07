@@ -28,5 +28,67 @@
     "ctx": "prop text: @81",
     "vars": [],
     "es": "Cerrar"
+  },
+  "hotkey-audit-modal_0006.one": {
+    "en": "{count} MCQ Tracker shortcut checked against {core}.",
+    "es": "Se comprobó {count} atajo de MCQ Tracker frente a {core}.",
+    "ctx": "audit counts one (human)",
+    "vars": [
+      "count",
+      "core"
+    ]
+  },
+  "hotkey-audit-modal_0006.other": {
+    "en": "{count} MCQ Tracker shortcuts checked against {core}.",
+    "es": "Se comprobaron {count} atajos de MCQ Tracker frente a {core}.",
+    "ctx": "audit counts other (human)",
+    "vars": [
+      "count",
+      "core"
+    ]
+  },
+  "hotkey-audit-modal_0007.one": {
+    "en": "{count} assigned Obsidian core shortcut",
+    "es": "{count} atajo asignado del núcleo de Obsidian",
+    "ctx": "core count one (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "hotkey-audit-modal_0007.other": {
+    "en": "{count} assigned Obsidian core shortcuts",
+    "es": "{count} atajos asignados del núcleo de Obsidian",
+    "ctx": "core count other (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "hotkey-audit-modal_0008": {
+    "en": "MCQ Tracker has no assigned shortcuts, so there is nothing to collide with.",
+    "es": "MCQ Tracker no tiene atajos asignados, así que no hay nada con lo que pueda chocar.",
+    "ctx": "no shortcuts note (human)",
+    "vars": []
+  },
+  "hotkey-audit-modal_0009": {
+    "en": "Every MCQ Tracker shortcut is distinct from the Obsidian core shortcuts currently assigned on this device.",
+    "es": "Cada atajo de MCQ Tracker es distinto de los atajos del núcleo de Obsidian asignados actualmente en este dispositivo.",
+    "ctx": "all distinct note (human)",
+    "vars": []
+  },
+  "hotkey-audit-modal_0010.one": {
+    "en": "{count} shortcut also used by Obsidian:",
+    "es": "{count} atajo también usado por Obsidian:",
+    "ctx": "conflict summary one (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "hotkey-audit-modal_0010.other": {
+    "en": "{count} shortcuts also used by Obsidian:",
+    "es": "{count} atajos también usados por Obsidian:",
+    "ctx": "conflict summary other (human)",
+    "vars": [
+      "count"
+    ]
   }
 }

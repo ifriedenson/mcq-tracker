@@ -194,8 +194,9 @@ function renderThreeD(root) {
   const surfaceForm = root.createDiv({ cls: "qt-ref-geometry-form" });
   surfaceForm.createDiv({ cls: "qt-ref-graph-data-head", text: t("graph-3d-panel_0005") });
   const modes = surfaceForm.createDiv({ cls: "qt-row qt-ref-calculator-modes" });
-  for (const [mode, label] of [["explicit", "Explicit"], ["implicit", "Implicit"]]) {
-    const button = modes.createEl("button", { text: label, cls: "qt-ref-tab", attr: { type: "button", "aria-label": `3D ${label.toLowerCase()} surface mode` } });
+  for (const [mode, key] of [["explicit", "graph-3d-panel_0039"], ["implicit", "graph-3d-panel_0040"]]) {
+    const modeLabel = t(key); // i18n-allow-dynamic: key is one of the mode literals above
+    const button = modes.createEl("button", { text: modeLabel, cls: "qt-ref-tab", attr: { type: "button", "aria-label": t("graph-3d-panel_0041", { mode: modeLabel.toLowerCase() }) } });
     if (this.threeDMode === mode) button.addClass("mod-cta");
     button.addEventListener("click", () => this.switchThreeDMode(mode));
   }
@@ -204,7 +205,7 @@ function renderThreeD(root) {
   surfaceWrap.createSpan({ text: implicit ? "F(x, y, z) = 0" : "z = f(x, y)" });
   const surfaceInput = surfaceWrap.createEl("input", {
     cls: "qt-ref-amount qt-ref-3d-expression",
-    attr: { type: "text", placeholder: implicit ? "x^2 + y^2 + z^2 = 9" : "z = x^2 + y^2", "aria-label": `3D ${implicit ? "implicit" : "explicit"} surface expression` },
+    attr: { type: "text", placeholder: implicit ? "x^2 + y^2 + z^2 = 9" : "z = x^2 + y^2", "aria-label": t("graph-3d-panel_0042", { mode: (implicit ? t("graph-3d-panel_0040") : t("graph-3d-panel_0039")).toLowerCase() }) },
   });
   surfaceInput.value = this.threeDSurface;
   const applySurface = () => this.applyThreeDSurface(surfaceInput.value);
@@ -296,8 +297,8 @@ function renderThreeD(root) {
   for (let index = 0; index < this.threeDCurves.length; index++) {
     const entry = this.threeDCurves[index];
     const row = curveForm.createDiv({ cls: "qt-row qt-ref-geometry-object" });
-    row.createSpan({ cls: "qt-ref-geometry-object-text", text: `${entry.text} · t ${entry.tMin} to ${entry.tMax} · ${entry.color}` });
-    const removeCurve = row.createEl("button", { text: "", cls: "qt-ref-graph-remove", attr: { type: "button", "aria-label": `Remove 3D curve ${index + 1}` } });
+    row.createSpan({ cls: "qt-ref-geometry-object-text", text: t("graph-3d-panel_0043", { text: entry.text, tmin: entry.tMin, tmax: entry.tMax, color: entry.color }) });
+    const removeCurve = row.createEl("button", { text: "", cls: "qt-ref-graph-remove", attr: { type: "button", "aria-label": t("graph-3d-panel_0044", { n: index + 1 }) } });
     setIcon(removeCurve.createSpan({ cls: "qt-ic" }), "x");
     removeCurve.addEventListener("click", () => this.removeThreeDCurve(index));
   }

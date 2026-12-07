@@ -66,5 +66,22 @@
     "ctx": "prop text: @193",
     "vars": [],
     "es": "Cancelar"
+  },
+  "pdf-annotator-sidebar_0012": {
+    "en": "{shown} of {total}",
+    "es": "{shown} de {total}",
+    "ctx": "sidebar count (human)",
+    "vars": [
+      "shown",
+      "total"
+    ]
+  },
+  "pdf-annotator-sidebar_0013": {
+    "en": "Open {label} annotation",
+    "es": "Abrir la anotación {label}",
+    "ctx": "sidebar row aria (human)",
+    "vars": [
+      "label"
+    ]
   }
 }

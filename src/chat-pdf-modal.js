@@ -52,7 +52,7 @@ class PdfAttachModal extends QtModal {
     this.pagesInput.value = chatPdf.DEFAULT_PAGES;
     contentEl.createDiv({
       cls: "qt-hint",
-      text: `Use 1-20 or 2,4,6-8. At most ${chatPdf.MAX_PAGES} pages and ${chatPdf.MAX_PDFS} PDFs per chat. Leave Pages blank for the first ${chatPdf.MAX_PAGES} pages.`,
+      text: t("chat-pdf-modal_0014", { pages: chatPdf.MAX_PAGES, pdfs: chatPdf.MAX_PDFS }),
     });
     this.statusEl = contentEl.createDiv({ cls: "qt-hint" });
 

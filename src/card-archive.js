@@ -162,7 +162,7 @@ class CardArchiveImportModal {
     try {
       const report = await this.plugin.importCardArchiveText(this.text, this.mode);
       const { Notice } = require("obsidian");
-      new Notice(`Card archive: ${report.create.length} created, ${report.update.length} updated, ${report.skip.length} skipped.`, 6000);
+      new Notice(t("card-archive_0006", { created: report.create.length, updated: report.update.length, skipped: report.skip.length }), 6000);
       this.modal.close();
     } catch (e) {
       this.busy = false;

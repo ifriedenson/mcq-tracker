@@ -153,9 +153,9 @@ class StudyStatsView extends ItemView {
       const row = card.createDiv({ cls: "qt-study-stats-dist-row" });
       row.createSpan({ cls: "qt-study-stats-dist-label", text: bucket.rating.charAt(0).toUpperCase() + bucket.rating.slice(1) });
       bar(row, bucket.count, max, `is-${bucket.rating}`, `${bucket.rating} reviews`);
-      row.createSpan({ cls: "qt-study-stats-dist-count", text: `${bucket.count} · ${pct(bucket.share)}` });
+      row.createSpan({ cls: "qt-study-stats-dist-count", text: t("study-stats-view_0029", { count: bucket.count, share: pct(bucket.share) }) });
     }
-    card.createDiv({ cls: "qt-hint", text: `Again rate ${pct(mix.againRate)} across ${mix.total} rated review${mix.total === 1 ? "" : "s"}.` });
+    card.createDiv({ cls: "qt-hint", text: tp("study-stats-view_0030", mix.total, { rate: pct(mix.againRate) }) });
     const split = data.buttonMixByMaturity;
     if (split) {
       card.createDiv({ cls: "qt-study-stats-dist-title", text: t("study-stats-view_0008") });
@@ -182,7 +182,7 @@ class StudyStatsView extends ItemView {
     }
     card.createDiv({
       cls: "qt-hint",
-      text: `${summary.durable} durable · ${summary.learning} still learning · ${pct(summary.retention)} of tracked items recalled on ${data.settings.durableDays}+ distinct days.`,
+      text: t("study-stats-view_0031", { durable: summary.durable, learning: summary.learning, retention: pct(summary.retention), days: data.settings.durableDays }),
     });
     const list = card.createDiv({ cls: "qt-study-list" });
     for (const row of summary.rows.slice(0, 20)) {
@@ -191,7 +191,7 @@ class StudyStatsView extends ItemView {
       main.createDiv({ cls: "qt-study-row-title", text: row.title || row.path });
       main.createDiv({
         cls: "qt-study-row-meta",
-        text: `${row.count}/${row.requiredDays} day${row.count === 1 ? "" : "s"}${row.durableOn ? ` · durable ${row.durableOn}` : ""} · ${row.path}`,
+        text: tp("study-stats-view_0032", row.count, { required: row.requiredDays, durable: row.durableOn ? t("study-stats-view_0033", { date: row.durableOn }) : "", path: row.path }),
       });
     }
   }
@@ -202,7 +202,7 @@ class StudyStatsView extends ItemView {
     const map = data.heatmap;
     card.createDiv({
       cls: "qt-hint",
-      text: `${map.activeDays} active day${map.activeDays === 1 ? "" : "s"} in the last ${map.weeks.length} week${map.weeks.length === 1 ? "" : "s"}. These counters are permanent and survive history trimming.`,
+      text: t("study-stats-view_0036", { days: tp("study-stats-view_0034", map.activeDays), weeks: tp("study-stats-view_0035", map.weeks.length) }),
     });
     const grid = card.createDiv({ cls: "qt-study-stats-heatmap" });
     grid.setAttr("role", "grid");
@@ -225,7 +225,7 @@ class StudyStatsView extends ItemView {
     for (const week of map.weeks) {
       const column = grid.createDiv({ cls: "qt-study-stats-heatmap-week" });
       column.setAttr("role", "row");
-      if (week.days.length) column.setAttr("aria-label", `Week of ${shortDay(week.days[0].date)}`);
+      if (week.days.length) column.setAttr("aria-label", t("study-stats-view_0037", { day: shortDay(week.days[0].date) }));
       for (const day of week.days) {
         const cell = column.createDiv({ cls: `qt-study-stats-heatmap-cell is-level-${day.level}` });
         cell.setAttr("data-date", day.date);
@@ -239,7 +239,7 @@ class StudyStatsView extends ItemView {
           cell.setAttr("role", "gridcell");
           continue;
         }
-        cell.setAttr("aria-label", `${when}: ${day.reviews} review${day.reviews === 1 ? "" : "s"}, ${day.minutes} minutes`);
+        cell.setAttr("aria-label", tp("study-stats-view_0038", day.reviews, { when, minutes: day.minutes }));
         makeKeyboardClickable(cell, () => {
           this.selectedHeatDay = this.selectedHeatDay === day.date ? "" : day.date;
           this.render();
@@ -250,15 +250,15 @@ class StudyStatsView extends ItemView {
     const detail = counterDay(data.counters, this.selectedHeatDay);
     const panel = card.createDiv({ cls: "qt-study-stats-day-detail" });
     if (!detail) {
-      panel.createDiv({ cls: "qt-study-row-meta", text: `No reviews recorded on ${shortDay(this.selectedHeatDay)}.` });
+        panel.createDiv({ cls: "qt-study-row-meta", text: t("study-stats-view_0039", { day: shortDay(this.selectedHeatDay) }) });
       return;
     }
     panel.createDiv({ cls: "qt-study-row-title", text: shortDay(this.selectedHeatDay) });
     panel.createDiv({
       cls: "qt-study-row-meta",
-      text: `${detail.reviews} review${detail.reviews === 1 ? "" : "s"} · ${pct(detail.accuracy)} · ${detail.minutes} min · ${detail.cards} cards · ${detail.questions} questions · ${detail.notes} notes`,
+      text: tp("study-stats-view_0040", detail.reviews, { accuracy: pct(detail.accuracy), minutes: detail.minutes, cards: detail.cards, questions: detail.questions, notes: detail.notes }),
     });
-    panel.createDiv({ cls: "qt-study-row-meta", text: `Again ${detail.again} · Hard ${detail.hard} · Good ${detail.good} · Easy ${detail.easy}` });
+    panel.createDiv({ cls: "qt-study-row-meta", text: t("study-stats-view_0041", { again: detail.again, hard: detail.hard, good: detail.good, easy: detail.easy }) });
   }
 
   renderDecks(root, data) {
@@ -313,7 +313,7 @@ class StudyStatsView extends ItemView {
     }
     const line = card.createDiv({ cls: "qt-study-stats-memory" });
     line.createDiv({ cls: "qt-study-stats-big", text: pct(data.metrics.memoryNow) });
-    line.createDiv({ cls: "qt-study-row-meta", text: `${data.metrics.memoryCards} FSRS card${data.metrics.memoryCards === 1 ? "" : "s"} with a stability estimate.` });
+    line.createDiv({ cls: "qt-study-row-meta", text: tp("study-stats-view_0042", data.metrics.memoryCards) });
     bar(card, data.metrics.memoryNow * 100, 100, "is-memory", "Chance of recall now");
   }
 
@@ -336,7 +336,7 @@ class StudyStatsView extends ItemView {
         continue;
       }
       if (dist.median !== null && dist.median !== undefined) {
-        block.createDiv({ cls: "qt-study-row-meta", text: `Median ${formatMedian(dist.median, key)}` });
+        block.createDiv({ cls: "qt-study-row-meta", text: t("study-stats-view_0043", { median: formatMedian(dist.median, key) }) });
       }
       const max = Math.max(...dist.buckets.map((bucket) => bucket.count), 1);
       for (const bucket of dist.buckets) {
@@ -350,14 +350,14 @@ class StudyStatsView extends ItemView {
     if (timing && timing.targeted) {
       card.createDiv({
         cls: "qt-hint",
-        text: `${timing.slow.count} of ${timing.targeted} timed answer${timing.targeted === 1 ? "" : "s"} went over ${timing.slow.threshold}× target (${pct(timing.slow.share)}). Average ${timing.averageSeconds}s; ${timing.fast} were at or under 75% of target.`,
+        text: tp("study-stats-view_0044", timing.targeted, { slow: timing.slow.count, threshold: timing.slow.threshold, share: pct(timing.slow.share), avg: timing.averageSeconds, fast: timing.fast }),
       });
       if (timing.slow.rows.length) {
         const list = card.createDiv({ cls: "qt-study-list" });
         for (const row of timing.slow.rows.slice(0, 5)) {
           list.createDiv({
             cls: "qt-study-row-meta",
-            text: `${row.title || row.path} · ${row.seconds}s against ${row.target}s target (${row.ratio}×) · ${row.date}`,
+            text: t("study-stats-view_0045", { title: row.title || row.path, seconds: row.seconds, target: row.target, ratio: row.ratio, date: row.date }),
           });
         }
       }
@@ -396,10 +396,10 @@ class StudyStatsView extends ItemView {
       main.createDiv({ cls: "qt-study-row-title", text: day.date });
       main.createDiv({
         cls: "qt-study-row-meta",
-        text: `${day.attempts} review${day.attempts === 1 ? "" : "s"} · ${pct(day.accuracy)} · ${day.minutes} min · ${day.cards} cards · ${day.questions} questions · ${day.notes} notes`,
+        text: tp("study-stats-view_0046", day.attempts, { accuracy: pct(day.accuracy), minutes: day.minutes, cards: day.cards, questions: day.questions, notes: day.notes }),
       });
       const buttons = row.createDiv({ cls: "qt-study-row-actions" });
-      buttons.createEl("button", { text: day.date === this.selectedDay ? "Shown" : "Show" }).addEventListener("click", () => {
+      buttons.createEl("button", { text: day.date === this.selectedDay ? t("study-stats-view_0051") : t("study-stats-view_0052") }).addEventListener("click", () => {
         this.selectedDay = this.selectedDay === day.date ? "" : day.date;
         this.render();
       });
@@ -408,7 +408,7 @@ class StudyStatsView extends ItemView {
         for (const item of day.items) {
           detail.createDiv({
             cls: "qt-study-row-meta",
-            text: `${item.kind} · ${item.title} · ${item.correct ? "correct" : "missed"} · ${item.maturity}`,
+            text: t("study-stats-view_0047", { kind: item.kind, title: item.title, verdict: item.correct ? t("study-stats-view_0048") : t("study-stats-view_0049"), maturity: item.maturity }),
           });
         }
       }
@@ -427,7 +427,7 @@ class StudyStatsView extends ItemView {
       const line = list.createDiv({ cls: "qt-study-row" });
       const main = line.createDiv({ cls: "qt-study-row-main" });
       main.createDiv({ cls: "qt-study-row-title", text: row.title });
-      main.createDiv({ cls: "qt-study-row-meta", text: `${row.kind} · ${row.lapses} lapse${row.lapses === 1 ? "" : "s"} · ${row.path}` });
+      main.createDiv({ cls: "qt-study-row-meta", text: tp("study-stats-view_0050", row.lapses, { kind: row.kind, path: row.path }) });
       const buttons = line.createDiv({ cls: "qt-study-row-actions" });
       buttons.createEl("button", { text: t("study-stats-view_0026") }).addEventListener("click", () => {
         const file = this.plugin.app.vault.getAbstractFileByPath(row.path);

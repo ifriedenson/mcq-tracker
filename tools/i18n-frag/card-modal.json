@@ -280,5 +280,13 @@
     "ctx": "prop text: @178",
     "vars": [],
     "es": "Crear tarjeta"
+  },
+  "card-modal_0048": {
+    "en": "Could not create the card: {detail}. Your fields are still filled in; fix anything it asks for, then try again.",
+    "es": "No se pudo crear la tarjeta: {detail}. Tus campos siguen rellenos; corrige lo que te pida e inténtalo de nuevo.",
+    "ctx": "save error notice (human)",
+    "vars": [
+      "detail"
+    ]
   }
 }

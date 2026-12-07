@@ -105,7 +105,7 @@ class AssignmentModal extends QtModal {
         this.onDone(result);
       } catch (e) {
         save.disabled = false;
-        new Notice(`Could not save the assignment: ${errorDetail(e)}. Your edits are still on the form; fix anything it asks for, then try again.`, 9000);
+        new Notice(t("assignments-modal_0008", { detail: errorDetail(e) }), 9000);
       }
     });
   }

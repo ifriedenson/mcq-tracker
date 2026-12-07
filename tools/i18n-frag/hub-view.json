@@ -1,1 +1,1 @@
-{}
+{"hub-view_0001":{"en":"{title} has no sections turned on. Turn them on in Settings, Global, Modules.","es":"{title} no tiene secciones activadas. Actívalas en Ajustes, Global, Módulos.","ctx":"hub empty state (human)","vars":["title"]},"hub-view_0002":{"en":"{title} sections","es":"Secciones de {title}","ctx":"hub tablist aria-label (human)","vars":["title"]},"hub-view_0003":{"en":"This {label} section could not open.","es":"No se pudo abrir la sección {label}.","ctx":"hub tab error (human)","vars":["label"]}}

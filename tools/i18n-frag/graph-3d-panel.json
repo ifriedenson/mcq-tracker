@@ -232,5 +232,52 @@
     "ctx": "prop \"aria-label\": @317",
     "vars": [],
     "es": "Renderizado de superficie 3D. Cambia la expresión, el recuadro o la cámara para redibujarlo."
+  },
+  "graph-3d-panel_0039": {
+    "en": "Explicit",
+    "es": "Explícita",
+    "ctx": "3D panel label (human)",
+    "vars": []
+  },
+  "graph-3d-panel_0040": {
+    "en": "Implicit",
+    "es": "Implícita",
+    "ctx": "3D panel label (human)",
+    "vars": []
+  },
+  "graph-3d-panel_0041": {
+    "en": "3D {mode} surface mode",
+    "es": "Superficie 3D {mode}",
+    "ctx": "3D panel label (human)",
+    "vars": [
+      "mode"
+    ]
+  },
+  "graph-3d-panel_0042": {
+    "en": "3D {mode} surface expression",
+    "es": "Expresión de superficie 3D {mode}",
+    "ctx": "3D panel label (human)",
+    "vars": [
+      "mode"
+    ]
+  },
+  "graph-3d-panel_0043": {
+    "en": "{text} · t {tmin} to {tmax} · {color}",
+    "es": "{text} · t de {tmin} a {tmax} · {color}",
+    "ctx": "3D panel label (human)",
+    "vars": [
+      "text",
+      "tmin",
+      "tmax",
+      "color"
+    ]
+  },
+  "graph-3d-panel_0044": {
+    "en": "Remove 3D curve {n}",
+    "es": "Eliminar curva 3D {n}",
+    "ctx": "3D panel label (human)",
+    "vars": [
+      "n"
+    ]
   }
 }

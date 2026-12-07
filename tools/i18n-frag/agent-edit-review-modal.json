@@ -34,5 +34,113 @@
     "ctx": "prop text: @75",
     "vars": [],
     "es": "Aplicar selección"
+  },
+  "agent-edit-review-modal_0007": {
+    "en": "New note",
+    "es": "Nota nueva",
+    "ctx": "review agent edits (human)",
+    "vars": []
+  },
+  "agent-edit-review-modal_0008": {
+    "en": "Changed",
+    "es": "Cambiada",
+    "ctx": "review agent edits (human)",
+    "vars": []
+  },
+  "agent-edit-review-modal_0009": {
+    "en": "Deleted",
+    "es": "Eliminada",
+    "ctx": "review agent edits (human)",
+    "vars": []
+  },
+  "agent-edit-review-modal_0010": {
+    "en": "OpenCode's edits are paused and have been removed from your notes. Nothing is saved until you press Apply selected. Close this window or choose Discard to keep the notes unchanged.",
+    "es": "Las ediciones de OpenCode están en pausa y se han retirado de tus notas. No se guarda nada hasta que pulses Aplicar selección. Cierra esta ventana o elige Descartar para mantener las notas sin cambios.",
+    "ctx": "review agent edits (human)",
+    "vars": []
+  },
+  "agent-edit-review-modal_0011.one": {
+    "en": "{count} note changed: {added} added, {modified} modified, {deleted} deleted.",
+    "es": "{count} nota modificada: {added} añadidas, {modified} modificadas, {deleted} eliminadas.",
+    "ctx": "summary plural one",
+    "vars": [
+      "added",
+      "modified",
+      "deleted"
+    ]
+  },
+  "agent-edit-review-modal_0011.other": {
+    "en": "{count} notes changed: {added} added, {modified} modified, {deleted} deleted.",
+    "es": "{count} notas modificadas: {added} añadidas, {modified} modificadas, {deleted} eliminadas.",
+    "ctx": "summary plural other",
+    "vars": [
+      "added",
+      "modified",
+      "deleted"
+    ]
+  },
+  "agent-edit-review-modal_0012": {
+    "en": "Apply {path}",
+    "es": "Aplicar {path}",
+    "ctx": "review agent edits (human)",
+    "vars": [
+      "path"
+    ]
+  },
+  "agent-edit-review-modal_0013": {
+    "en": "Show the proposed change to {path} in its note",
+    "es": "Mostrar el cambio propuesto de {path} en su nota",
+    "ctx": "review agent edits (human)",
+    "vars": [
+      "path"
+    ]
+  },
+  "agent-edit-review-modal_0014": {
+    "en": "Show diff",
+    "es": "Mostrar diferencias",
+    "ctx": "review agent edits (human)",
+    "vars": []
+  },
+  "agent-edit-review-modal_0015": {
+    "en": "No text changes",
+    "es": "Sin cambios de texto",
+    "ctx": "review agent edits (human)",
+    "vars": []
+  },
+  "agent-edit-review-modal_0016.one": {
+    "en": "Applied agent edits to {count} note. Use \"{undo}\" to reverse them.",
+    "es": "Se han aplicado las ediciones del agente a {count} nota. Usa «{undo}» para revertirlas.",
+    "ctx": "applied notice one",
+    "vars": [
+      "undo"
+    ]
+  },
+  "agent-edit-review-modal_0016.other": {
+    "en": "Applied agent edits to {count} notes. Use \"{undo}\" to reverse them.",
+    "es": "Se han aplicado las ediciones del agente a {count} notas. Usa «{undo}» para revertirlas.",
+    "ctx": "applied notice other",
+    "vars": [
+      "undo"
+    ]
+  },
+  "agent-edit-review-modal_0017.one": {
+    "en": "Skipped {count} note because it changed after the agent finished. Apply it again if you still want it.",
+    "es": "Se ha omitido {count} nota porque cambió después de que el agente terminara. Aplícala de nuevo si aún la quieres.",
+    "ctx": "skipped notice one",
+    "vars": []
+  },
+  "agent-edit-review-modal_0017.other": {
+    "en": "Skipped {count} notes because they changed after the agent finished. Apply them again if you still want them.",
+    "es": "Se han omitido {count} notas porque cambiaron después de que el agente terminara. Aplícalas de nuevo si aún las quieres.",
+    "ctx": "skipped notice other",
+    "vars": []
+  },
+  "agent-edit-review-modal_0018": {
+    "en": "Could not apply the agent edits: {detail}",
+    "es": "No se pudieron aplicar las ediciones del agente: {detail}",
+    "ctx": "review agent edits (human)",
+    "vars": [
+      "detail"
+    ]
   }
 }

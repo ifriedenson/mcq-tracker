@@ -40,5 +40,19 @@
     "ctx": "prop text: @57",
     "vars": [],
     "es": "Copiar CSV"
+  },
+  "table-csv-modal_0008": {
+    "en": "Could not copy the table as CSV: {detail}",
+    "es": "No se pudo copiar la tabla como CSV: {detail}",
+    "ctx": "csv copy failure (human)",
+    "vars": [
+      "detail"
+    ]
+  },
+  "table-csv-modal_0009": {
+    "en": "Could not copy the table as CSV.",
+    "es": "No se pudo copiar la tabla como CSV.",
+    "ctx": "csv copy failure short (human)",
+    "vars": []
   }
 }

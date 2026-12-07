@@ -270,5 +270,133 @@
     "ctx": "thrown error @1365",
     "vars": [],
     "es": "Ese PDF ya no está en el vault."
+  },
+  "pdf-ink-modal_0046": {
+    "en": "Copied {link}",
+    "es": "Copiado {link}",
+    "ctx": "copied link",
+    "vars": [
+      "link"
+    ]
+  },
+  "pdf-ink-modal_0047.one": {
+    "en": "Copied {count} character.",
+    "es": "Copiado {count} carácter.",
+    "ctx": "copied chars one",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-ink-modal_0047.other": {
+    "en": "Copied {count} characters.",
+    "es": "Copiados {count} caracteres.",
+    "ctx": "copied chars other",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-ink-modal_0048": {
+    "en": "of {total}",
+    "es": "de {total}",
+    "ctx": "page total",
+    "vars": [
+      "total"
+    ]
+  },
+  "pdf-ink-modal_0049": {
+    "en": "Note on this quote",
+    "es": "Nota sobre esta cita",
+    "ctx": "quote note title",
+    "vars": []
+  },
+  "pdf-ink-modal_0050": {
+    "en": "{tool} note",
+    "es": "nota de {tool}",
+    "ctx": "tool note title",
+    "vars": [
+      "tool"
+    ]
+  },
+  "pdf-ink-modal_0051": {
+    "en": "Pen",
+    "es": "Lápiz",
+    "ctx": "tool name",
+    "vars": []
+  },
+  "pdf-ink-modal_0052": {
+    "en": "Highlighter",
+    "es": "Resaltador",
+    "ctx": "tool name",
+    "vars": []
+  },
+  "pdf-ink-modal_0053": {
+    "en": "Highlight",
+    "es": "Resaltado",
+    "ctx": "tool name",
+    "vars": []
+  },
+  "pdf-ink-modal_0054": {
+    "en": "Underline",
+    "es": "Subrayado",
+    "ctx": "tool name",
+    "vars": []
+  },
+  "pdf-ink-modal_0055": {
+    "en": "Strike-through",
+    "es": "Tachado",
+    "ctx": "tool name",
+    "vars": []
+  },
+  "pdf-ink-modal_0056": {
+    "en": "Box",
+    "es": "Recuadro",
+    "ctx": "tool name",
+    "vars": []
+  },
+  "pdf-ink-modal_0057": {
+    "en": "Select text",
+    "es": "Seleccionar texto",
+    "ctx": "tool name",
+    "vars": []
+  },
+  "pdf-ink-modal_0058": {
+    "en": "Eraser",
+    "es": "Borrador",
+    "ctx": "tool name",
+    "vars": []
+  },
+  "pdf-ink-modal_0059": {
+    "en": "Annotations ({count})",
+    "es": "Anotaciones ({count})",
+    "ctx": "sidebar toggle",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-ink-modal_0060": {
+    "en": "Mark",
+    "es": "Marca",
+    "ctx": "tool fallback",
+    "vars": []
+  },
+  "pdf-ink-modal_0061": {
+    "en": "Asked the Study agent about page {page}.",
+    "es": "Se preguntó al agente de estudio sobre la página {page}.",
+    "ctx": "ask status",
+    "vars": [
+      "page"
+    ]
+  },
+  "pdf-ink-modal_0062": {
+    "en": "The page question was not sent.",
+    "es": "La pregunta de la página no se envió.",
+    "ctx": "ask fail page",
+    "vars": []
+  },
+  "pdf-ink-modal_0063": {
+    "en": "The passage question was not sent.",
+    "es": "La pregunta del pasaje no se envió.",
+    "ctx": "ask fail passage",
+    "vars": []
   }
 }

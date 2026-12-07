@@ -144,5 +144,13 @@
     "ctx": "thrown error @139",
     "vars": [],
     "es": "Ese PDF ya no está en el vault."
+  },
+  "pdf-annotation-modal_0025": {
+    "en": "Saved page {n}.",
+    "es": "Página {n} guardada.",
+    "ctx": "status line (human)",
+    "vars": [
+      "n"
+    ]
   }
 }

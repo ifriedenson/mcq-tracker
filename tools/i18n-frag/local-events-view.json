@@ -178,5 +178,21 @@
     "ctx": "prop text: @399",
     "vars": [],
     "es": "Eliminar"
+  },
+  "local-events-view_0031": {
+    "en": "Could not save the event: {detail}. Your details are still on the form; fix anything it asks for, then try again.",
+    "es": "No se pudo guardar el evento: {detail}. Tus datos siguen en el formulario; corrige lo que sea necesario e inténtalo de nuevo.",
+    "ctx": "save failure notice (human)",
+    "vars": [
+      "detail"
+    ]
+  },
+  "local-events-view_0032": {
+    "en": "Delete event {title}",
+    "es": "Eliminar el evento {title}",
+    "ctx": "delete button aria (human)",
+    "vars": [
+      "title"
+    ]
   }
 }

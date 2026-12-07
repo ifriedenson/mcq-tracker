@@ -318,7 +318,7 @@ class PaperScannerModal extends QtModal {
     }
     if (!this.cropDraft) this.cropDraft = normalizeCrop(item.crop || FULL_CROP);
     const card = el.createDiv({ cls: "qt-scan-crop" });
-    card.createEl("h4", { text: `Crop photo ${this.cropIndex + 1}` });
+    card.createEl("h4", { text: t("paper-scanner_0029", { n: this.cropIndex + 1 }) });
     card.createEl("p", { cls: "qt-hint", text: t("paper-scanner_0017") });
     const wrap = card.createDiv({ cls: "qt-scan-crop-wrap" });
     const image = wrap.createEl("img", { cls: "qt-scan-crop-img" });
@@ -427,7 +427,7 @@ class PaperScannerModal extends QtModal {
     try {
       const images = [];
       for (let i = 0; i < this.images.length; i++) {
-        status.setText(`Converting photo ${i + 1} of ${this.images.length}...`);
+        status.setText(t("paper-scanner_0030", { i: i + 1, total: this.images.length }));
         const item = this.images[i];
         images.push(await fileToJpeg(item.file, 2400, { crop: item.crop, rotation: item.rotation }));
       }
@@ -450,7 +450,7 @@ class PaperScannerModal extends QtModal {
   showDone(el, path, pages) {
     el.empty();
     el.createEl("h3", { text: t("paper-scanner_0025") });
-    el.createEl("p", { text: `Saved ${pages} page${pages === 1 ? "" : "s"} in ${path}.` });
+    el.createEl("p", { text: tp("paper-scanner_0031", pages, { path }) });
     el.createEl("p", { cls: "qt-hint", text: t("paper-scanner_0026") });
     const row = el.createDiv({ cls: "qt-row" });
     row.createEl("button", { text: t("paper-scanner_0027"), cls: "qt-grow" }).addEventListener("click", () => this.close());

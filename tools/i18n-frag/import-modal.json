@@ -682,5 +682,449 @@
       "count"
     ],
     "es": "Añadir {n} de {count} preguntas."
+  },
+  "import-modal_0098": {
+    "en": "Enter the password for {name}. It is used only while this import is open and is not saved.",
+    "es": "Escribe la contraseña de {name}. Solo se usa mientras esta importación está abierta y no se guarda.",
+    "ctx": "import dialog (human)",
+    "vars": [
+      "name"
+    ]
+  },
+  "import-modal_0099": {
+    "en": "Enter the password for this PDF. It is used only while this import is open and is not saved.",
+    "es": "Escribe la contraseña de este PDF. Solo se usa mientras esta importación está abierta y no se guarda.",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0100": {
+    "en": "Couldn't add those files: {detail}",
+    "es": "No se pudieron añadir esos archivos: {detail}",
+    "ctx": "import dialog (human)",
+    "vars": [
+      "detail"
+    ]
+  },
+  "import-modal_0101": {
+    "en": "Importing {index} of {total}: {name}",
+    "es": "Importando {index} de {total}: {name}",
+    "ctx": "import dialog (human)",
+    "vars": [
+      "index",
+      "total",
+      "name"
+    ]
+  },
+  "import-modal_0103": {
+    "en": "Imported {made} from {file}",
+    "es": "Importado {made} de {file}",
+    "ctx": "import dialog (human)",
+    "vars": [
+      "made",
+      "file"
+    ]
+  },
+  "import-modal_0104": {
+    "en": "File {index} of {total} finished. Starting the next file...",
+    "es": "Archivo {index} de {total} terminado. Empezando el siguiente archivo...",
+    "ctx": "import dialog (human)",
+    "vars": [
+      "index",
+      "total"
+    ]
+  },
+  "import-modal_0107": {
+    "en": "Skipped {count} already in your vault",
+    "es": "Omitidos {count}: ya están en la bóveda",
+    "ctx": "import dialog (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "import-modal_0108": {
+    "en": "{id} is already in ",
+    "es": "{id} ya está en ",
+    "ctx": "import dialog (human)",
+    "vars": [
+      "id"
+    ]
+  },
+  "import-modal_0110": {
+    "en": " has the same ID ({id}) as ",
+    "es": " tiene el mismo ID ({id}) que ",
+    "ctx": "import dialog (human)",
+    "vars": [
+      "id"
+    ]
+  },
+  "import-modal_0113": {
+    "en": "{problem} ({count})",
+    "es": "{problem} ({count})",
+    "ctx": "import dialog (human)",
+    "vars": [
+      "problem",
+      "count"
+    ]
+  },
+  "import-modal_0114": {
+    "en": "and {count} more (see the saved list)",
+    "es": "y {count} más (ver la lista guardada)",
+    "ctx": "import dialog (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "import-modal_0115": {
+    "en": "Couldn't import {name}",
+    "es": "No se pudo importar {name}",
+    "ctx": "import dialog (human)",
+    "vars": [
+      "name"
+    ]
+  },
+  "import-modal_0116": {
+    "en": "File {index} of {total} · {name}",
+    "es": "Archivo {index} de {total} · {name}",
+    "ctx": "import dialog (human)",
+    "vars": [
+      "index",
+      "total",
+      "name"
+    ]
+  },
+  "import-modal_0118": {
+    "en": "Could not delete that import. {detail}",
+    "es": "No se pudo eliminar esa importación. {detail}",
+    "ctx": "import dialog (human)",
+    "vars": [
+      "detail"
+    ]
+  },
+  "import-modal_0119": {
+    "en": "Import questions from files",
+    "es": "Importar preguntas de archivos",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0120": {
+    "en": "Import questions from a file",
+    "es": "Importar preguntas de un archivo",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0105.one": {
+    "en": "{count} has an answer or explanation written by the AI. It is marked at the top of the note with the model and date. Please check it.",
+    "es": "{count} tiene una respuesta o explicación escrita por la IA. Está marcada al principio de la nota con el modelo y la fecha. Revísala.",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0105.other": {
+    "en": "{count} have an answer or explanation written by the AI. They are marked at the top of the note with the model and date. Please check them.",
+    "es": "{count} tienen una respuesta o explicación escrita por la IA. Están marcadas al principio de la nota con el modelo y la fecha. Revísalas.",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0106.one": {
+    "en": "{count} has no answer, so you'll grade it yourself.",
+    "es": "{count} no tiene respuesta; habrá que calificarla.",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0106.other": {
+    "en": "{count} have no answer, so you'll grade those yourself.",
+    "es": "{count} no tienen respuesta; habrá que calificarlas.",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0109.one": {
+    "en": "{count} repeat a question you already have",
+    "es": "{count} repite una pregunta que ya tienes",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0109.other": {
+    "en": "{count} repeats a question you already have",
+    "es": "{count} repiten una pregunta que ya tienes",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0111.one": {
+    "en": "Move the {count} repeat to the trash",
+    "es": "Mover la {count} repetida a la papelera",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0111.other": {
+    "en": "Move the {count} repeats to the trash",
+    "es": "Mover las {count} repetidas a la papelera",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0112.one": {
+    "en": "Needs a look ({count} note)",
+    "es": "Revisar ({count} nota)",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0112.other": {
+    "en": "Needs a look ({count} notes)",
+    "es": "Revisar ({count} notas)",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0117.one": {
+    "en": "Practice all {count} note in this folder",
+    "es": "Practicar la {count} nota de esta carpeta",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0117.other": {
+    "en": "Practice all {count} notes in this folder",
+    "es": "Practicar las {count} notas de esta carpeta",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0121": {
+    "en": "Choose two or more PDFs, PowerPoints or Word files. We will read each one first and tell you which are usable before you connect AI. Nothing is written to your vault in this step.",
+    "es": "Elige dos o más archivos PDF, PowerPoint o Word. Primero se lee cada uno y se indica cuáles sirven antes de conectar la IA. En este paso no se escribe nada en la bóveda.",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0122": {
+    "en": "Choose a PDF, PowerPoint or Word file. We will read its text first and tell you whether it is usable before you connect AI. Nothing is written to your vault in this step.",
+    "es": "Elige un archivo PDF, PowerPoint o Word. Primero se lee su texto y se indica si sirve antes de conectar la IA. En este paso no se escribe nada en la bóveda.",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0123": {
+    "en": "Ready to check {count} files.",
+    "es": "Listo para revisar {count} archivos.",
+    "ctx": "import dialog (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "import-modal_0124": {
+    "en": "Ready to check this file.",
+    "es": "Listo para revisar este archivo.",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0125": {
+    "en": "Choose a file to check.",
+    "es": "Elige un archivo para revisar.",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0126": {
+    "en": "Check {count} files",
+    "es": "Revisar {count} archivos",
+    "ctx": "import dialog (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "import-modal_0127": {
+    "en": "Check this file",
+    "es": "Revisar este archivo",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0128": {
+    "en": "Skip this file",
+    "es": "Omitir este archivo",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0130": {
+    "en": "Readable",
+    "es": "Legible",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0131": {
+    "en": "Skipped",
+    "es": "Omitido",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0132": {
+    "en": "{good} of {total} files are readable",
+    "es": "{good} de {total} archivos se pueden leer",
+    "ctx": "import dialog (human)",
+    "vars": [
+      "good",
+      "total"
+    ]
+  },
+  "import-modal_0133": {
+    "en": "Folder for every file",
+    "es": "Carpeta para cada archivo",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0134": {
+    "en": "Folder for the notes",
+    "es": "Carpeta para las notas",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0135": {
+    "en": "Each file gets a subfolder here. If a subfolder already has files, you'll be asked before questions are added to it.",
+    "es": "Cada archivo tendrá aquí su subcarpeta. Si una subcarpeta ya tiene archivos, se preguntará antes de añadir preguntas.",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0136": {
+    "en": "It's created if it doesn't exist. If it already has files, you'll be asked before the questions are added to it.",
+    "es": "Se crea si no existe. Si ya tiene archivos, se preguntará antes de añadir las preguntas.",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0137": {
+    "en": "The OpenCode agent reads the file and writes the note files itself. Direct AI sends the text to your provider and the plugin writes the files after you review them.",
+    "es": "El agente OpenCode lee el archivo y escribe él mismo las notas. La IA directa envía el texto a tu proveedor y el plugin escribe los archivos después de revisarlos.",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0138": {
+    "en": "Direct AI sends the file's text to your provider, and the plugin writes the files after you review them. To let the OpenCode agent write the files itself, switch the AI backend to OpenCode in settings (desktop only).",
+    "es": "La IA directa envía el texto del archivo a tu proveedor y el plugin escribe los archivos después de revisarlos. Para que el agente OpenCode escriba los archivos él mismo, cambia el motor de IA a OpenCode en los ajustes (solo escritorio).",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0139": {
+    "en": "Test",
+    "es": "Prueba",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0140": {
+    "en": "Course",
+    "es": "Asignatura",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0141": {
+    "en": "Section",
+    "es": "Sección",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0142": {
+    "en": "Domain",
+    "es": "Dominio",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0143": {
+    "en": "Unit",
+    "es": "Unidad",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0144": {
+    "en": "Difficulty",
+    "es": "Dificultad",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0145": {
+    "en": "Skill (optional)",
+    "es": "Habilidad (opcional)",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0146": {
+    "en": "Example: SAT, AP World History",
+    "es": "Ejemplo: SAT, AP World History",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0147": {
+    "en": "Example: 3",
+    "es": "Ejemplo: 3",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0148": {
+    "en": "easy, medium or hard",
+    "es": "fácil, media o difícil",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0149": {
+    "en": "Blank lets the file's own labels through",
+    "es": "En blanco se usan las etiquetas del archivo",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0150": {
+    "en": "Import {count} files",
+    "es": "Importar {count} archivos",
+    "ctx": "import dialog (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "import-modal_0151": {
+    "en": "Start import",
+    "es": "Empezar la importación",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0152": {
+    "en": "Start {count} files overnight",
+    "es": "Empezar {count} archivos por la noche",
+    "ctx": "import dialog (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "import-modal_0153": {
+    "en": "Start overnight",
+    "es": "Empezar por la noche",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0154": {
+    "en": "Importing",
+    "es": "Importando",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0155.one": {
+    "en": "Found {count} question",
+    "es": "Se encontró {count} pregunta",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0155.other": {
+    "en": "Found {count} questions",
+    "es": "Se encontraron {count} preguntas",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0156": {
+    "en": "No questions found",
+    "es": "No se encontraron preguntas",
+    "ctx": "import dialog (human)",
+    "vars": []
+  },
+  "import-modal_0157": {
+    "en": "Include {label}",
+    "es": "Incluir {label}",
+    "ctx": "import dialog (human)",
+    "vars": [
+      "label"
+    ]
+  },
+  "import-modal_0158": {
+    "en": "{count} files will be imported one after another. Each gets its own subfolder under the folder below.",
+    "es": "{count} archivos se importarán uno tras otro. Cada uno tendrá su propia subcarpeta dentro de la carpeta indicada.",
+    "ctx": "import dialog (human)",
+    "vars": [
+      "count"
+    ]
   }
 }

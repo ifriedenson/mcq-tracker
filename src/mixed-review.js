@@ -147,7 +147,8 @@ class MixedReviewModal extends QtModal {
         this.current = { row, card: { ...row.source, body: parseCardBody(text, row.source.fm) } };
       }
     } catch (e) {
-      new Notice(`Could not open ${row.title || row.path}.`);
+      const what = row.title || row.path;
+      new Notice(t("mixed-review_0027", { what }));
       this.queue.splice(this.index, 1);
       return this.loadCurrent();
     }
@@ -242,7 +243,7 @@ class MixedReviewModal extends QtModal {
     if (!this.revealed) return;
     const answer = box.createDiv({ cls: "qt-cards-box qt-cards-answer qt-mixed-answer" });
     answer.createDiv({ cls: "qt-cards-answer-label", text: t("mixed-review_0018") });
-    if (data.key) answer.createDiv({ cls: "qt-mixed-key", text: `Correct answer: ${data.key}` });
+    if (data.key) answer.createDiv({ cls: "qt-mixed-key", text: t("mixed-review_0028", { key: data.key }) });
     const rationale = extractRationale(sections.answer) || sections.answer;
     if (rationale) this.md(rationale, answer.createDiv({ cls: "qt-cards-back" }), this.current.row.path);
     else answer.createDiv({ cls: "qt-hint", text: t("mixed-review_0019") });
@@ -309,7 +310,8 @@ class MixedReviewModal extends QtModal {
       await this.loadCurrent();
     } catch (e) {
       this.busy = false;
-      new Notice(`Could not save this review: ${errorDetail(e)}. The review was not recorded; try again.`, 9000);
+      const detail = errorDetail(e);
+      new Notice(t("mixed-review_0029", { detail }), 9000);
       this.render();
     }
   }
@@ -326,11 +328,11 @@ class MixedReviewModal extends QtModal {
     card.createEl("h3", { text: t("mixed-review_0023") });
     card.createDiv({
       cls: "qt-onboard-text",
-      text: `${s.reviewed} item${s.reviewed === 1 ? "" : "s"} reviewed · ${s.correct} recalled.`,
+      text: tp("mixed-review_0030", s.reviewed, { correct: s.correct }),
     });
     card.createDiv({
       cls: "qt-cards-summary",
-      text: `Again ${s.grades.again} · Hard ${s.grades.hard} · Good ${s.grades.good} · Easy ${s.grades.easy}`,
+      text: t("mixed-review_0031", { again: s.grades.again, hard: s.grades.hard, good: s.grades.good, easy: s.grades.easy }),
     });
     const row = card.createDiv({ cls: "qt-row" });
     row.createEl("button", { text: t("mixed-review_0024"), cls: "mod-cta qt-primary" }).addEventListener("click", () => this.rebuild());

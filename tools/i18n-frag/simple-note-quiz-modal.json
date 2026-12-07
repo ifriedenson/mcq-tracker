@@ -88,5 +88,151 @@
     "ctx": "prop text: @181",
     "vars": [],
     "es": "Cerrar"
+  },
+  "simple-note-quiz-modal_0016.one": {
+    "en": "{count} question · {known} known · {unknown} missed · {unmarked} unmarked.",
+    "es": "{count} pregunta · {known} sabidas · {unknown} falladas · {unmarked} sin marcar.",
+    "ctx": "counts one",
+    "vars": [
+      "count",
+      "known",
+      "unknown",
+      "unmarked"
+    ]
+  },
+  "simple-note-quiz-modal_0016.other": {
+    "en": "{count} questions · {known} known · {unknown} missed · {unmarked} unmarked.",
+    "es": "{count} preguntas · {known} sabidas · {unknown} falladas · {unmarked} sin marcar.",
+    "ctx": "counts other",
+    "vars": [
+      "count",
+      "known",
+      "unknown",
+      "unmarked"
+    ]
+  },
+  "simple-note-quiz-modal_0017": {
+    "en": "Start all ({count})",
+    "es": "Empezar todas ({count})",
+    "ctx": "start all",
+    "vars": [
+      "count"
+    ]
+  },
+  "simple-note-quiz-modal_0018": {
+    "en": "Review unmarked ({count})",
+    "es": "Repasar sin marcar ({count})",
+    "ctx": "review unmarked",
+    "vars": [
+      "count"
+    ]
+  },
+  "simple-note-quiz-modal_0019": {
+    "en": "Review missed ({count})",
+    "es": "Repasar falladas ({count})",
+    "ctx": "review missed",
+    "vars": [
+      "count"
+    ]
+  },
+  "simple-note-quiz-modal_0020": {
+    "en": "…and {count} more.",
+    "es": "…y {count} más.",
+    "ctx": "overflow",
+    "vars": [
+      "count"
+    ]
+  },
+  "simple-note-quiz-modal_0021": {
+    "en": "All questions",
+    "es": "Todas las preguntas",
+    "ctx": "mode all",
+    "vars": []
+  },
+  "simple-note-quiz-modal_0022": {
+    "en": "Unmarked",
+    "es": "Sin marcar",
+    "ctx": "mode unmarked",
+    "vars": []
+  },
+  "simple-note-quiz-modal_0023": {
+    "en": "Missed",
+    "es": "Falladas",
+    "ctx": "mode unknown",
+    "vars": []
+  },
+  "simple-note-quiz-modal_0024": {
+    "en": "{mode} · {pos} of {total}",
+    "es": "{mode} · {pos} de {total}",
+    "ctx": "question hint",
+    "vars": [
+      "mode",
+      "pos",
+      "total"
+    ]
+  },
+  "simple-note-quiz-modal_0025": {
+    "en": "Previously marked {mark}.",
+    "es": "Marcada previamente como {mark}.",
+    "ctx": "marked progress",
+    "vars": [
+      "mark"
+    ]
+  },
+  "simple-note-quiz-modal_0026": {
+    "en": "Not marked yet.",
+    "es": "Aún sin marcar.",
+    "ctx": "unmarked progress",
+    "vars": []
+  },
+  "simple-note-quiz-modal_0027": {
+    "en": "Known {known} of {total}{suffix}.",
+    "es": "Sabidas {known} de {total}{suffix}.",
+    "ctx": "score",
+    "vars": [
+      "known",
+      "total",
+      "suffix"
+    ]
+  },
+  "simple-note-quiz-modal_0028": {
+    "en": " · {unknown} still learning",
+    "es": " · {unknown} aún aprendiendo",
+    "ctx": "learning suffix",
+    "vars": [
+      "unknown"
+    ]
+  },
+  "simple-note-quiz-modal_0029.one": {
+    "en": "Saved {count} note quiz mark.",
+    "es": "Se guardó {count} marca de repaso de nota.",
+    "ctx": "saved one",
+    "vars": [
+      "count"
+    ]
+  },
+  "simple-note-quiz-modal_0029.other": {
+    "en": "Saved {count} note quiz marks.",
+    "es": "Se guardaron {count} marcas de repaso de nota.",
+    "ctx": "saved other",
+    "vars": [
+      "count"
+    ]
+  },
+  "simple-note-quiz-modal_0030.one": {
+    "en": "Cleared {count} note quiz mark.",
+    "es": "Se borró {count} marca de repaso de nota.",
+    "ctx": "cleared one",
+    "vars": [
+      "count"
+    ]
+  },
+  "simple-note-quiz-modal_0030.other": {
+    "en": "Cleared {count} note quiz marks.",
+    "es": "Se borraron {count} marcas de repaso de nota.",
+    "ctx": "cleared other",
+    "vars": [
+      "count"
+    ]
   }
 }

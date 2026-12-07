@@ -478,5 +478,47 @@
     "ctx": "prop text: @248",
     "vars": [],
     "es": "Abre el formulario de comentarios de MCQ Tracker en tu navegador. No se envía nada hasta que lo envías allí."
+  },
+  "settings-global_0081": {
+    "en": "{label}: {state}. Open settings.",
+    "es": "{label}: {state}. Abrir los ajustes.",
+    "ctx": "module index button name",
+    "vars": [
+      "label",
+      "state"
+    ]
+  },
+  "settings-global_0082": {
+    "en": "on",
+    "es": "activado",
+    "ctx": "module on, lower case",
+    "vars": []
+  },
+  "settings-global_0083": {
+    "en": "off",
+    "es": "desactivado",
+    "ctx": "module off, lower case",
+    "vars": []
+  },
+  "settings-global_0084": {
+    "en": "On",
+    "es": "Activado",
+    "ctx": "module on, title case",
+    "vars": []
+  },
+  "settings-global_0085": {
+    "en": "Off",
+    "es": "Desactivado",
+    "ctx": "module off, title case",
+    "vars": []
+  },
+  "settings-global_0086": {
+    "en": "{enabled} of {total}",
+    "es": "{enabled} de {total}",
+    "ctx": "enabled module count",
+    "vars": [
+      "enabled",
+      "total"
+    ]
   }
 }

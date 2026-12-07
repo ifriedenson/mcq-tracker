@@ -94,15 +94,15 @@ class StudyStatusModal extends QtModal {
       return;
     }
 
-    for (const [status, label] of [
-      ["excluded", "Excluded"],
-      ["suspended", "Suspended"],
-      ["buried", "Buried"],
-      ["known", "Known"],
+    for (const [status, key] of [
+      ["excluded", "study-status-modal_0011"],
+      ["suspended", "study-status-modal_0012"],
+      ["buried", "study-status-modal_0013"],
+      ["known", "study-status-modal_0014"],
     ]) {
       const rows = visible.filter((item) => item.status === status);
       if (!rows.length) continue;
-      this.listEl.createEl("h4", { text: `${label} (${rows.length})` });
+      this.listEl.createEl("h4", { text: `${t(key)} (${rows.length})` }); // i18n-allow-dynamic: key is always one of the status key literals above
       const list = this.listEl.createDiv({ cls: "qt-status-list" });
       for (const item of rows) {
         const row = list.createDiv({ cls: `qt-status-row qt-status-${status}` });
@@ -125,7 +125,8 @@ class StudyStatusModal extends QtModal {
     if (button) button.disabled = true;
     try {
       await this.plugin.setStudyStatus(item.file, "active");
-      new Notice(`${str(item.title) || "Item"} is back in practice.`);
+      const restoredTitle = str(item.title) || t("study-status-modal_0016");
+      new Notice(t("study-status-modal_0015", { title: restoredTitle }));
       this.items = this.plugin.studyStatusItems();
       if (!this.items.length) {
         this.onOpen();
@@ -135,7 +136,7 @@ class StudyStatusModal extends QtModal {
       this.renderRows();
     } catch (e) {
       if (button) button.disabled = false;
-      new Notice(`Could not restore that item: ${errorDetail(e)}. Nothing was changed; try again.`, 9000);
+      new Notice(t("study-status-modal_0017", { detail: errorDetail(e) }), 9000);
     }
   }
 

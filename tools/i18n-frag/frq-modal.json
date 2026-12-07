@@ -316,5 +316,138 @@
     "vars": [
       "n"
     ]
+  },
+  "frq-modal_0053": {
+    "en": "{label} points",
+    "es": "{label} puntos",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "label"
+    ]
+  },
+  "frq-modal_0054": {
+    "en": "{taken} · {grader}",
+    "es": "{taken} · {grader}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "taken",
+      "grader"
+    ]
+  },
+  "frq-modal_0055": {
+    "en": "undated",
+    "es": "sin fecha",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "frq-modal_0056": {
+    "en": "self",
+    "es": "propia",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "frq-modal_0057": {
+    "en": "Missed: {items}",
+    "es": "Falladas: {items}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "items"
+    ]
+  },
+  "frq-modal_0058": {
+    "en": "Practice band: {rating} · {grader}",
+    "es": "Nivel de práctica: {rating} · {grader}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "rating",
+      "grader"
+    ]
+  },
+  "frq-modal_0059": {
+    "en": "not scored",
+    "es": "sin puntuar",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "frq-modal_0060": {
+    "en": "Two AI passes agree",
+    "es": "Las dos pasadas de la IA coinciden",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "frq-modal_0062": {
+    "en": "Pass 1 {first}/{max} · pass 2 {second}/{max}. Choose the score you trust before saving.",
+    "es": "Pasada 1 {first}/{max} · pasada 2 {second}/{max}. Elige la puntuación en la que confíes antes de guardar.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "first",
+      "max",
+      "second"
+    ]
+  },
+  "frq-modal_0063": {
+    "en": "{label}: {first} / {max} first, {second} / {max} second.",
+    "es": "{label}: {first} / {max} en la primera, {second} / {max} en la segunda.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "label",
+      "first",
+      "max",
+      "second"
+    ]
+  },
+  "frq-modal_0064": {
+    "en": "Created {path}",
+    "es": "Creada {path}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "path"
+    ]
+  },
+  "frq-modal_0065": {
+    "en": "_This note has no ## Question section._",
+    "es": "_Esta nota no tiene sección ## Pregunta._",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "frq-modal_0066": {
+    "en": "No description.",
+    "es": "Sin descripción.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "frq-modal_0052.one": {
+    "en": "{course} · {count} rubric point · graded from your note",
+    "es": "{course} · {count} punto de rúbrica · calificada desde tu nota",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "course",
+      "count"
+    ]
+  },
+  "frq-modal_0052.other": {
+    "en": "{course} · {count} rubric points · graded from your note",
+    "es": "{course} · {count} puntos de rúbrica · calificada desde tu nota",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "course",
+      "count"
+    ]
+  },
+  "frq-modal_0061.one": {
+    "en": "Two AI passes disagree on {count} criterion",
+    "es": "Las dos pasadas de la IA no coinciden en {count} criterio",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "frq-modal_0061.other": {
+    "en": "Two AI passes disagree on {count} criteria",
+    "es": "Las dos pasadas de la IA no coinciden en {count} criterios",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "count"
+    ]
   }
 }

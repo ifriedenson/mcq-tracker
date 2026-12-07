@@ -78,8 +78,8 @@ class TableCsvModal extends QtModal {
     try {
       await clipboard.writeText(csv);
     } catch (e) {
-      new Notice(`Could not copy the table as CSV: ${str(e && e.message ? e.message : e)}`);
-      return { ok: false, reason: "clipboard", message: "Could not copy the table as CSV." };
+      new Notice(t("table-csv-modal_0008", { detail: str(e && e.message ? e.message : e) }));
+      return { ok: false, reason: "clipboard", message: t("table-csv-modal_0009") };
     }
     this.copies += 1;
     if (this.onCopy) this.onCopy(csv, this.includeHeader);

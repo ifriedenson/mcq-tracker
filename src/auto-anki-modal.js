@@ -95,10 +95,12 @@ class AutoAnkiModal extends QtModal {
     const r = this.result;
     const added = r.pushed && Number.isFinite(Number(r.pushed.added)) ? Number(r.pushed.added) : 0;
     const updated = r.pushed && Number.isFinite(Number(r.pushed.updated)) ? Number(r.pushed.updated) : 0;
-    el.createEl("h4", { text: r.reused ? "Reused the existing cards" : `Created ${r.created} card${r.created === 1 ? "" : "s"}` });
+    const sourceWord = r.sourceKind === "selection" ? t("auto-anki-modal_0020") : t("auto-anki-modal_0021");
+    const updatedBits = updated ? t("auto-anki-modal_0022", { updated }) : "";
+    el.createEl("h4", { text: r.reused ? t("auto-anki-modal_0018") : tp("auto-anki-modal_0019", r.created) });
     el.createEl("p", {
       cls: "qt-hint",
-      text: `${r.cards} card${r.cards === 1 ? "" : "s"} from ${r.sourceKind === "selection" ? "the selection" : "the note"} · ${added} added to Anki${updated ? `, ${updated} updated` : ""}.`,
+      text: tp("auto-anki-modal_0023", r.cards, { source: sourceWord, added, updatedBits }),
     });
     if (r.pushed && Array.isArray(r.pushed.warnings) && r.pushed.warnings.length) {
       el.createEl("p", { cls: "qt-hint", text: r.pushed.warnings.slice(0, 3).join(" ") });

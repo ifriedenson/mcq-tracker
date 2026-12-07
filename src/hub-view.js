@@ -7,6 +7,7 @@
  * child is never destroyed, so switching back is instant.
  */
 const { ItemView } = require("obsidian");
+const { t, tp } = require("./strings");
 
 class QtHubView extends ItemView {
   constructor(leaf, plugin, spec) {
@@ -74,10 +75,10 @@ class QtHubView extends ItemView {
     if (!this.activeTab || !tabs.some((tab) => tab.id === this.activeTab)) this.activeTab = tabs.length ? tabs[0].id : "";
     const root = el.createDiv({ cls: "qt-wrap qt-hub" });
     if (!tabs.length) {
-      root.createDiv({ cls: "qt-hub-empty", text: `${this.spec.title} has no sections turned on. Turn them on in Settings, Global, Modules.` });
+      root.createDiv({ cls: "qt-hub-empty", text: t("hub-view_0001", { title: this.spec.title }) });
       return;
     }
-    const bar = root.createDiv({ cls: "qt-hub-tabs", attr: { role: "tablist", "aria-label": `${this.spec.title} sections` } });
+    const bar = root.createDiv({ cls: "qt-hub-tabs", attr: { role: "tablist", "aria-label": t("hub-view_0002", { title: this.spec.title }) } });
     this.tabButtons = {};
     for (const tab of tabs) {
       const active = tab.id === this.activeTab;
@@ -168,7 +169,7 @@ class QtHubView extends ItemView {
       }
     }
     if (!view) {
-      entry.el.createDiv({ cls: "qt-hub-error", text: `This ${entry.tab.label} section could not open.` });
+      entry.el.createDiv({ cls: "qt-hub-error", text: t("hub-view_0003", { label: entry.tab.label }) });
       return null;
     }
     entry.view = view;

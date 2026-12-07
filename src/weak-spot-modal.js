@@ -49,10 +49,13 @@ class WeakSpotModal extends QtModal {
     const skillWrap = el.createDiv({ cls: "qt-field" });
     skillWrap.createEl("label", { text: t("weak-spot-modal_0005") });
     const skill = skillWrap.createEl("select", { cls: "qt-select" });
-    skill.setAttribute("aria-label", "Weak spot");
+    skill.setAttribute("aria-label", t("weak-spot-modal_0005"));
     for (const row of this.rows) {
       const pct = Math.round((row.accuracy || 0) * 100);
-      skill.createEl("option", { value: row.value, text: `${row.value} (${pct}%, ${row.attempts} attempts)` });
+      skill.createEl("option", {
+        value: row.value,
+        text: tp("weak-spot-modal_0018", row.attempts, { value: row.value, pct }),
+      });
     }
     skill.value = this.skill;
     skill.addEventListener("change", () => (this.skill = skill.value));
@@ -60,7 +63,7 @@ class WeakSpotModal extends QtModal {
     const kindWrap = el.createDiv({ cls: "qt-field" });
     kindWrap.createEl("label", { text: t("weak-spot-modal_0006") });
     const kind = kindWrap.createEl("select", { cls: "qt-select" });
-    kind.setAttribute("aria-label", "What should it make?");
+    kind.setAttribute("aria-label", t("weak-spot-modal_0006"));
     kind.createEl("option", { value: "questions", text: t("weak-spot-modal_0007") });
     kind.createEl("option", { value: "cards", text: t("weak-spot-modal_0008") });
     kind.value = this.kind;
@@ -73,7 +76,7 @@ class WeakSpotModal extends QtModal {
     const countWrap = el.createDiv({ cls: "qt-field" });
     countWrap.createEl("label", { text: t("weak-spot-modal_0009") });
     const count = countWrap.createEl("select", { cls: "qt-select" });
-    count.setAttribute("aria-label", "How many items?");
+    count.setAttribute("aria-label", t("weak-spot-modal_0017"));
     for (const n of [5, 8, 10, 12, 15, 20]) count.createEl("option", { value: String(n), text: t("weak-spot-modal_0010", { n }) });
     count.value = String(this.count);
     count.addEventListener("change", () => (this.count = Number(count.value)));
@@ -91,17 +94,25 @@ class WeakSpotModal extends QtModal {
 
   renderPreview(el) {
     const g = this.generated;
-    el.createEl("h4", { text: `Ready to write ${g.items.length} ${g.kind === "questions" ? "question" : "card"}${g.items.length === 1 ? "" : "s"}` });
+    const readyHeadline =
+      g.kind === "questions" ? tp("weak-spot-modal_0019", g.items.length) : tp("weak-spot-modal_0020", g.items.length);
+    el.createEl("h4", { text: readyHeadline });
     const list = el.createEl("ul", { cls: "qt-extract-preview" });
     for (const item of g.items.slice(0, 20)) {
-      list.createEl("li", { text: g.kind === "questions" ? `${item.question} (answer ${item.answer})` : `${item.front} → ${item.back}` });
+      list.createEl("li", {
+        text:
+          g.kind === "questions"
+            ? t("weak-spot-modal_0021", { question: item.question, answer: item.answer })
+            : `${item.front} → ${item.back}`,
+      });
     }
-    if (g.items.length > 20) el.createEl("p", { cls: "qt-hint", text: `…and ${g.items.length - 20} more.` });
+    if (g.items.length > 20)
+      el.createEl("p", { cls: "qt-hint", text: t("weak-spot-modal_0022", { count: g.items.length - 20 }) });
     if (g.verification) {
       const v = g.verification;
-      const bits = [`Checked ${v.checked} AI-written answer${v.checked === 1 ? "" : "s"} without showing the key.`];
-      if (v.dropped) bits.push(`${v.dropped} mismatch${v.dropped === 1 ? " was" : "es were"} dropped by your setting.`);
-      if (v.failed) bits.push(`${v.failed} check${v.failed === 1 ? "" : "s"} could not finish and will be marked for review.`);
+      const bits = [tp("weak-spot-modal_0023", v.checked)];
+      if (v.dropped) bits.push(tp("weak-spot-modal_0024", v.dropped));
+      if (v.failed) bits.push(tp("weak-spot-modal_0025", v.failed));
       el.createDiv({ cls: "qt-hint", text: bits.join(" ") });
     }
     el.createDiv({ cls: "qt-hint", text: t("weak-spot-modal_0014") });
@@ -125,9 +136,9 @@ class WeakSpotModal extends QtModal {
         count: this.count,
         course: (this.rows.find((row) => row.value === this.skill) || {}).course || "",
       });
-      if (!this.generated.items.length) this.error = "The AI returned no usable items. Try again or pick another weak spot.";
+      if (!this.generated.items.length) this.error = t("weak-spot-modal_0026");
     } catch (e) {
-      this.error = str(e && e.message ? e.message : e) || "Could not generate practice items.";
+      this.error = str(e && e.message ? e.message : e) || t("weak-spot-modal_0027");
     }
     this.busy = false;
     this.render();
@@ -140,11 +151,12 @@ class WeakSpotModal extends QtModal {
     try {
       const result = await this.plugin.writeTranscriptPractice(this.generated, { deck: this.deck, folder: this.folder });
       const made = result.created || 0;
-      new Notice(made ? `Created ${made} ${this.generated.kind === "questions" ? "question" : "card"}${made === 1 ? "" : "s"}.` : "Nothing new was written.", 6000);
+      const madeKind = this.generated.kind === "questions" ? tp("weak-spot-modal_0028", made) : tp("weak-spot-modal_0029", made);
+      new Notice(made ? madeKind : t("weak-spot-modal_0030"), 6000);
       this.close();
       this.onDone(result);
     } catch (e) {
-      this.error = str(e && e.message ? e.message : e) || "Could not write the generated items.";
+      this.error = str(e && e.message ? e.message : e) || t("weak-spot-modal_0031");
       this.busy = false;
       this.render();
     }

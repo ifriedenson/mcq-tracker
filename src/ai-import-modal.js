@@ -63,10 +63,10 @@ class AiImportHelpModal extends QtModal {
     });
     if (this.options.preflight) {
       const checked = this.options.preflight;
-      const pages = `${checked.pages} page${checked.pages === 1 ? "" : "s"}`;
+      const pageDetail = tp("ai-import-modal_0004", checked.pages, { chars: checked.chars.toLocaleString() });
       el.createEl("p", {
         cls: "qt-hint",
-        text: `This file passed the text check (${pages}, ${checked.chars.toLocaleString()} characters). Nothing has been sent yet.`,
+        text: t("ai-import-modal_0003", { detail: pageDetail }),
       });
     }
     el.createEl("p", {

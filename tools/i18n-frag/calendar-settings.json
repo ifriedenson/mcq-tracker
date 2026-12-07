@@ -760,5 +760,38 @@
     "ctx": "prop text: @485",
     "vars": [],
     "es": "Texto sin formato"
+  },
+  "calendar-settings_0128": {
+    "en": "{versionBit}Calendar module adapted from University Schedule and Calendar (MIT, Cesemess).",
+    "es": "{versionBit}Módulo de calendario adaptado de University Schedule and Calendar (MIT, Cesemess).",
+    "ctx": "about attribution (human)",
+    "vars": [
+      "versionBit"
+    ]
+  },
+  "calendar-settings_0129": {
+    "en": "{where}{synced}",
+    "es": "{where}{synced}",
+    "ctx": "schedule source description (human)",
+    "vars": [
+      "where",
+      "synced"
+    ]
+  },
+  "calendar-settings_0130": {
+    "en": " · last synced {date}",
+    "es": " · última sincronización: {date}",
+    "ctx": "schedule last-sync suffix (human)",
+    "vars": [
+      "date"
+    ]
+  },
+  "calendar-settings_0131": {
+    "en": "Could not sync that schedule: {detail}. Check the source still exists, then try again.",
+    "es": "No se pudo sincronizar ese horario: {detail}. Comprueba que la fuente siga existiendo e inténtalo de nuevo.",
+    "ctx": "sync failure notice (human)",
+    "vars": [
+      "detail"
+    ]
   }
 }

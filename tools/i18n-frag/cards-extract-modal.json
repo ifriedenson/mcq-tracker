@@ -88,5 +88,87 @@
     "ctx": "prop text: @94",
     "vars": [],
     "es": "Cancelar"
+  },
+  "cards-extract-modal_0016.one": {
+    "en": "{count} card ready from {file}. Nothing is written until you press Extract cards.",
+    "es": "{count} tarjeta lista de {file}. No se escribe nada hasta que pulses Extraer tarjetas.",
+    "ctx": "preview summary one",
+    "vars": [
+      "count",
+      "file"
+    ]
+  },
+  "cards-extract-modal_0016.other": {
+    "en": "{count} cards ready from {file}. Nothing is written until you press Extract cards.",
+    "es": "{count} tarjetas listas de {file}. No se escribe nada hasta que pulses Extraer tarjetas.",
+    "ctx": "preview summary other",
+    "vars": [
+      "count",
+      "file"
+    ]
+  },
+  "cards-extract-modal_0017": {
+    "en": " (cloze)",
+    "es": " (cloze)",
+    "ctx": "cloze marker, technical term kept",
+    "vars": []
+  },
+  "cards-extract-modal_0018": {
+    "en": "{front} → {back}{suffix}",
+    "es": "{front} → {back}{suffix}",
+    "ctx": "preview row",
+    "vars": [
+      "front",
+      "back",
+      "suffix"
+    ]
+  },
+  "cards-extract-modal_0019": {
+    "en": "…and {count} more.",
+    "es": "…y {count} más.",
+    "ctx": "preview overflow",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-extract-modal_0020.one": {
+    "en": "Extract {count} card",
+    "es": "Extraer {count} tarjeta",
+    "ctx": "extract button one",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-extract-modal_0020.other": {
+    "en": "Extract {count} cards",
+    "es": "Extraer {count} tarjetas",
+    "ctx": "extract button other",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-extract-modal_0021": {
+    "en": "This note is opted in with `flashcards: true`.",
+    "es": "Esta nota participa con `flashcards: true`.",
+    "ctx": "flag note",
+    "vars": []
+  },
+  "cards-extract-modal_0022": {
+    "en": "This note has no `flashcards` flag yet; extracting will mark it `flashcards: true` so later bulk extraction can find it.",
+    "es": "Esta nota aún no tiene el indicador `flashcards`; al extraer se marcará `flashcards: true` para que la extracción masiva la encuentre.",
+    "ctx": "flag note",
+    "vars": []
+  },
+  "cards-extract-modal_0023": {
+    "en": "Could not read this note.",
+    "es": "No se pudo leer esta nota.",
+    "ctx": "error fallback",
+    "vars": []
+  },
+  "cards-extract-modal_0024": {
+    "en": "Could not extract cards.",
+    "es": "No se pudieron extraer las tarjetas.",
+    "ctx": "error fallback",
+    "vars": []
   }
 }

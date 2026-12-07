@@ -40,5 +40,35 @@
     "ctx": "prop text: @131",
     "vars": [],
     "es": "Hecho"
+  },
+  "study-match-modal_0008.other": {
+    "en": "{matched} / {total} matched · {count} tries",
+    "es": "{matched} / {total} emparejadas · {count} intentos",
+    "ctx": "match progress, plural",
+    "vars": [
+      "matched",
+      "total"
+    ]
+  },
+  "study-match-modal_0009.other": {
+    "en": "All pairs matched in {count} tries.",
+    "es": "Todas las parejas emparejadas en {count} intentos.",
+    "ctx": "match complete, plural",
+    "vars": []
+  },
+  "study-match-modal_0008.one": {
+    "en": "{matched} / {total} matched · {count} try",
+    "es": "{matched} / {total} emparejadas · {count} intento",
+    "ctx": "match progress, singular",
+    "vars": [
+      "matched",
+      "total"
+    ]
+  },
+  "study-match-modal_0009.one": {
+    "en": "All pairs matched in {count} try.",
+    "es": "Todas las parejas emparejadas en {count} intento.",
+    "ctx": "match complete, singular",
+    "vars": []
   }
 }

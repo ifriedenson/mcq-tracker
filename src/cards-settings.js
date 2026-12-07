@@ -200,7 +200,7 @@ function renderDecks(containerEl, plugin, redisplay) {
     const effective = effectiveScheduler(plugin.settings, deck.name);
     if (effective === "ladder") {
       const timing = new Setting(containerEl)
-        .setName(`${deck.name} · ladder timing`)
+        .setName(t("cards-settings_0204", { name: deck.name }))
         .setDesc(t("cards-settings_0054"))
         .addText((field) =>
           field
@@ -215,7 +215,7 @@ function renderDecks(containerEl, plugin, redisplay) {
       timing.settingEl.addClass("qt-deck-timing");
     } else if (effective === "fsrs") {
       new Setting(containerEl)
-        .setName(`${deck.name} · FSRS retention`)
+        .setName(t("cards-settings_0205", { name: deck.name }))
         .setDesc(t("cards-settings_0055"))
         .addDropdown((d) =>
           d
@@ -232,7 +232,7 @@ function renderDecks(containerEl, plugin, redisplay) {
         );
     } else if (effective === "sm2") {
       new Setting(containerEl)
-        .setName(`${deck.name} · SM-2 timing`)
+        .setName(t("cards-settings_0206", { name: deck.name }))
         .setDesc(t("cards-settings_0056"))
         .addText((field) =>
           field
@@ -622,10 +622,10 @@ function renderSync(containerEl, plugin) {
   }
   const actions = new Setting(containerEl)
     .setName(t("cards-settings_0132"))
-    .setDesc(current.lastSync ? `Last sync: ${current.lastSync}` : "No sync yet.")
+    .setDesc(current.lastSync ? t("cards-settings_0207", { sync: current.lastSync }) : t("cards-settings_0208"))
     .addButton((b) => b.setButtonText(t("cards-settings_0133")).onClick(() => plugin.testCouchDbConnection()))
     .addButton((b) => b.setButtonText(t("cards-settings_0134")).setCta().onClick(() => plugin.syncCardsCouchDb()));
-  if (current.lastError) actions.setDesc(`Last error: ${current.lastError}`);
+  if (current.lastError) actions.setDesc(t("cards-settings_0209", { error: current.lastError }));
   containerEl.createEl("p", {
     cls: "setting-item-description",
     text: t("cards-settings_0196"),
@@ -905,7 +905,7 @@ function renderAbout(containerEl, plugin) {
   });
   new Setting(containerEl)
     .setName(t("cards-settings_0183"))
-    .setDesc(version ? `Cards in MCQ Tracker ${version}.` : "MCQ Tracker")
+    .setDesc(version ? t("cards-settings_0210", { version }) : "MCQ Tracker")
     .addButton((b) => b.setButtonText(t("cards-settings_0184")).onClick(() => plugin.activateCards()))
     .addButton((b) => b.setButtonText(t("cards-settings_0185")).onClick(() => plugin.openNewCard()));
 }

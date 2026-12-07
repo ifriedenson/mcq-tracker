@@ -278,8 +278,10 @@ function renderSkips(container, data) {
     const line = list.createDiv({ cls: "qt-ins-row" });
     const main = line.createDiv({ cls: "qt-ins-main" });
     main.createDiv({ cls: "qt-ins-name", text: row.value });
-    main.createDiv({ cls: "qt-hint", text: `${row.skipped} logged skip${row.skipped === 1 ? "" : "s"} · ${fmtPct(row.accuracy)} accuracy on ${row.attempts} attempt${row.attempts === 1 ? "" : "s"}` });
-    line.createSpan({ cls: "qt-ins-pct", text: `${Math.round(row.skipRate * 100)}% skipped` });
+    const skipBit = tp("analytics-embed_0018", row.skipped);
+    const skipAttemptBit = tp("analytics-embed_attempt", row.attempts);
+    main.createDiv({ cls: "qt-hint", text: t("analytics-embed_0019", { skips: skipBit, accuracy: fmtPct(row.accuracy), attempts: skipAttemptBit }) });
+    line.createSpan({ cls: "qt-ins-pct", text: t("analytics-embed_0020", { pct: Math.round(row.skipRate * 100) }) });
   }
   container.createDiv({ cls: "qt-hint", text: t("analytics-embed_0009") });
 }
@@ -307,20 +309,20 @@ function renderGrade(container, data) {
     for (const row of grades.courses) {
       const line = box.createDiv({ cls: "qt-grade-row" });
       line.createSpan({ cls: "qt-ins-name", text: row.course });
-      line.createSpan({ cls: "qt-hint", text: `${fmtPct(row.accuracy)} · ${tp("analytics-embed_attempt", row.attempts)}` });
+      line.createSpan({ cls: "qt-hint", text: t("analytics-embed_0021", { accuracy: fmtPct(row.accuracy), attempts: tp("analytics-embed_attempt", row.attempts) }) });
       line.createSpan({ cls: "qt-dash-value", text: row.grade });
     }
   }
   if (gradebook.length) {
     const box = pair.createDiv({ cls: "qt-dash-exam qt-grade-snapshot" });
-    const gpa = data.gradebook.gpa === null || data.gradebook.gpa === undefined ? "" : ` · GPA ${data.gradebook.gpa}`;
+    const gpaBit = data.gradebook.gpa === null || data.gradebook.gpa === undefined ? "" : t("analytics-embed_0022", { gpa: data.gradebook.gpa });
     box.createDiv({ cls: "qt-dash-value", text: gradebook.slice(0, 3).map((row) => row.letter).join(" · ") });
-    box.createDiv({ cls: "qt-today-meta", text: `${tp("analytics-embed_gb_course", gradebook.length)}${gpa}` });
+    box.createDiv({ cls: "qt-today-meta", text: t("analytics-embed_0023", { courses: tp("analytics-embed_gb_course", gradebook.length), gpa: gpaBit }) });
     box.createDiv({ cls: "qt-hint", text: t("analytics-embed_0012") });
     for (const row of gradebook.slice(0, 6)) {
       const line = box.createDiv({ cls: "qt-grade-row" });
       line.createSpan({ cls: "qt-ins-name", text: row.course });
-      line.createSpan({ cls: "qt-hint", text: `${row.current}% · ${tp("analytics-embed_graded", row.graded)}` });
+      line.createSpan({ cls: "qt-hint", text: t("analytics-embed_0024", { current: row.current, graded: tp("analytics-embed_graded", row.graded) }) });
       line.createSpan({ cls: "qt-dash-value", text: row.letter });
     }
   }
@@ -339,7 +341,7 @@ function renderCourses(container, data) {
     const line = list.createDiv({ cls: "qt-ins-row qt-dash-course" });
     const main = line.createDiv({ cls: "qt-ins-main" });
     main.createDiv({ cls: "qt-ins-name", text: course });
-    main.createDiv({ cls: "qt-hint", text: `${minutes} minute${minutes === 1 ? "" : "s"}` });
+    main.createDiv({ cls: "qt-hint", text: tp("analytics-embed_0025", minutes) });
     paintMeter(line, {
       pct: Math.round((minutes / max) * 100),
       band: "is-high",

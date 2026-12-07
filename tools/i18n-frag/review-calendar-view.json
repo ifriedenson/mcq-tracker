@@ -164,5 +164,14 @@
     "vars": [
       "due"
     ]
+  },
+  "review-calendar-view_0027": {
+    "en": "{day}, {total} due",
+    "es": "{day}, {total} pendientes",
+    "ctx": "day cell label (human)",
+    "vars": [
+      "day",
+      "total"
+    ]
   }
 }

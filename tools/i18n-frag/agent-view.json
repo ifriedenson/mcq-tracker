@@ -266,5 +266,102 @@
     "ctx": "setAttr @628",
     "vars": [],
     "es": "Pestañas de conversación"
+  },
+  "agent-view_0043": {
+    "en": "Forked this conversation into \"{title}\". The original is unchanged.",
+    "es": "Se ha bifurcado esta conversación en «{title}». La original no ha cambiado.",
+    "ctx": "study agent (human)",
+    "vars": [
+      "title"
+    ]
+  },
+  "agent-view_0044": {
+    "en": "You can have at most {max} chat projects. Remove one first.",
+    "es": "Puedes tener como máximo {max} proyectos de chat. Elimina uno primero.",
+    "ctx": "study agent (human)",
+    "vars": [
+      "max"
+    ]
+  },
+  "agent-view_0045": {
+    "en": "Created the chat project \"{name}\".",
+    "es": "Se ha creado el proyecto de chat «{name}».",
+    "ctx": "study agent (human)",
+    "vars": [
+      "name"
+    ]
+  },
+  "agent-view_0046": {
+    "en": " · streaming",
+    "es": " · transmitiendo",
+    "ctx": "study agent (human)",
+    "vars": []
+  },
+  "agent-view_0047": {
+    "en": " · {count} queued",
+    "es": " · {count} en cola",
+    "ctx": "study agent (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "agent-view_0048": {
+    "en": "{label}{state}",
+    "es": "{label}{state}",
+    "ctx": "study agent (human)",
+    "vars": [
+      "label",
+      "state"
+    ]
+  },
+  "agent-view_0049": {
+    "en": "No matching notes.",
+    "es": "Sin notas coincidentes.",
+    "ctx": "study agent (human)",
+    "vars": []
+  },
+  "agent-view_0050": {
+    "en": "Added the reply to the end of {path}.",
+    "es": "Respuesta añadida al final de {path}.",
+    "ctx": "study agent (human)",
+    "vars": [
+      "path"
+    ]
+  },
+  "agent-view_0051": {
+    "en": "Inserted the reply into {path}.",
+    "es": "Respuesta insertada en {path}.",
+    "ctx": "study agent (human)",
+    "vars": [
+      "path"
+    ]
+  },
+  "agent-view_0052": {
+    "en": "Could not insert the reply: {detail}. The note was not changed; open it and try again.",
+    "es": "No se pudo insertar la respuesta: {detail}. La nota no ha cambiado; ábrela e inténtalo de nuevo.",
+    "ctx": "study agent (human)",
+    "vars": [
+      "detail"
+    ]
+  },
+  "agent-view_0053.one": {
+    "en": "{count} cited result.",
+    "es": "{count} resultado citado.",
+    "ctx": "results count one",
+    "vars": []
+  },
+  "agent-view_0053.other": {
+    "en": "{count} cited results.",
+    "es": "{count} resultados citados.",
+    "ctx": "results count other",
+    "vars": []
+  },
+  "agent-view_0054": {
+    "en": "{results} These are also shared with the next chat question.",
+    "es": "{results} También se comparten con la siguiente pregunta del chat.",
+    "ctx": "study agent (human)",
+    "vars": [
+      "results"
+    ]
   }
 }

@@ -1216,5 +1216,59 @@
     "ctx": "prop text: @799",
     "vars": [],
     "es": "---\ncard_id: c-abc123\nitem_type: card        # card | vocab\ndeck: Spanish verbs\ncourse: SPAN 101\ncard_type: basic       # basic | reversed | cloze\n---\n\n## Front\nhablar\n\n## Back\nto speak"
+  },
+  "cards-settings_0204": {
+    "en": "{name} · ladder timing",
+    "es": "{name} · intervalos de escalera",
+    "ctx": "per-deck scheduler name",
+    "vars": [
+      "name"
+    ]
+  },
+  "cards-settings_0205": {
+    "en": "{name} · FSRS retention",
+    "es": "{name} · retención FSRS",
+    "ctx": "per-deck scheduler name",
+    "vars": [
+      "name"
+    ]
+  },
+  "cards-settings_0206": {
+    "en": "{name} · SM-2 timing",
+    "es": "{name} · intervalos SM-2",
+    "ctx": "per-deck scheduler name",
+    "vars": [
+      "name"
+    ]
+  },
+  "cards-settings_0207": {
+    "en": "Last sync: {sync}",
+    "es": "Última sincronización: {sync}",
+    "ctx": "sync status",
+    "vars": [
+      "sync"
+    ]
+  },
+  "cards-settings_0208": {
+    "en": "No sync yet.",
+    "es": "Aún sin sincronizar.",
+    "ctx": "sync status",
+    "vars": []
+  },
+  "cards-settings_0209": {
+    "en": "Last error: {error}",
+    "es": "Último error: {error}",
+    "ctx": "sync status",
+    "vars": [
+      "error"
+    ]
+  },
+  "cards-settings_0210": {
+    "en": "Cards in MCQ Tracker {version}.",
+    "es": "Tarjetas en MCQ Tracker {version}.",
+    "ctx": "about row",
+    "vars": [
+      "version"
+    ]
   }
 }

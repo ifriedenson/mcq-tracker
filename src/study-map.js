@@ -191,13 +191,16 @@ async function renderStudyMapBlock(plugin, source, el) {
       ? plugin.app.vault.getAbstractFileByPath(parsed.path)
       : null;
     if (!file) {
-      el.createDiv({ cls: "qt-study-map-issue", text: `Source note not found: ${parsed.path}` });
+      el.createDiv({ cls: "qt-study-map-issue", text: t("study-map_0004", { path: parsed.path }) });
       return null;
     }
     try {
       text = str(await plugin.app.vault.cachedRead(file));
     } catch (e) {
-      el.createDiv({ cls: "qt-study-map-issue", text: `Could not read ${parsed.path}: ${str(e && e.message ? e.message : e)}` });
+      el.createDiv({
+        cls: "qt-study-map-issue",
+        text: t("study-map_0005", { path: parsed.path, detail: str(e && e.message ? e.message : e) }),
+      });
       return null;
     }
   }

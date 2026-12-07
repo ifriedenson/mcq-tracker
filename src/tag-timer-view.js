@@ -153,7 +153,7 @@ class TagTimerBlock extends MarkdownRenderChild {
     details.createEl("summary", { text: t("tag-timer-view_0003") });
     details.createDiv({
       cls: "qt-tag-timer-totals",
-      text: `Today ${formatTagDuration(summary.todayTotal)} · Last 7 days ${formatTagDuration(summary.weekTotal)}`,
+      text: t("tag-timer-view_0008", { today: formatTagDuration(summary.todayTotal), week: formatTagDuration(summary.weekTotal) }),
     });
     if (!summary.rows.length) {
       details.createDiv({ cls: "qt-tag-timer-empty", text: t("tag-timer-view_0004") });

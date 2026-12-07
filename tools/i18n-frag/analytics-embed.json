@@ -683,5 +683,90 @@
     "es": " · todo el historial",
     "ctx": "practice label",
     "vars": []
+  },
+  "analytics-embed_0018.one": {
+    "en": "{count} logged skip",
+    "es": "{count} repaso omitido",
+    "ctx": "skips plural one",
+    "vars": [
+      "count"
+    ]
+  },
+  "analytics-embed_0018.other": {
+    "en": "{count} logged skips",
+    "es": "{count} repasos omitidos",
+    "ctx": "skips plural other",
+    "vars": [
+      "count"
+    ]
+  },
+  "analytics-embed_0019": {
+    "en": "{skips} · {accuracy} accuracy on {attempts}",
+    "es": "{skips} · precisión del {accuracy} en {attempts}",
+    "ctx": "dashboard embed (human)",
+    "vars": [
+      "skips",
+      "accuracy",
+      "attempts"
+    ]
+  },
+  "analytics-embed_0020": {
+    "en": "{pct}% skipped",
+    "es": "{pct} % omitidos",
+    "ctx": "dashboard embed (human)",
+    "vars": [
+      "pct"
+    ]
+  },
+  "analytics-embed_0021": {
+    "en": "{accuracy} · {attempts}",
+    "es": "{accuracy} · {attempts}",
+    "ctx": "dashboard embed (human)",
+    "vars": [
+      "accuracy",
+      "attempts"
+    ]
+  },
+  "analytics-embed_0022": {
+    "en": " · GPA {gpa}",
+    "es": " · promedio: {gpa}",
+    "ctx": "dashboard embed (human)",
+    "vars": [
+      "gpa"
+    ]
+  },
+  "analytics-embed_0023": {
+    "en": "{courses}{gpa}",
+    "es": "{courses}{gpa}",
+    "ctx": "dashboard embed (human)",
+    "vars": [
+      "courses",
+      "gpa"
+    ]
+  },
+  "analytics-embed_0024": {
+    "en": "{current}% · {graded}",
+    "es": "{current} % · {graded}",
+    "ctx": "dashboard embed (human)",
+    "vars": [
+      "current",
+      "graded"
+    ]
+  },
+  "analytics-embed_0025.one": {
+    "en": "{count} minute",
+    "es": "{count} minuto",
+    "ctx": "minutes plural one",
+    "vars": [
+      "count"
+    ]
+  },
+  "analytics-embed_0025.other": {
+    "en": "{count} minutes",
+    "es": "{count} minutos",
+    "ctx": "minutes plural other",
+    "vars": [
+      "count"
+    ]
   }
 }

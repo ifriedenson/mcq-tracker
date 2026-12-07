@@ -192,5 +192,17 @@
     "es": "Las fórmulas y constantes están escritas para este plugin y no copiadas de un conjunto de datos de terceros. Las unidades, constantes y fórmulas se contrastaron con definiciones estándar; una asignatura concreta puede redondear las constantes o usar otro criterio.",
     "ctx": "prop text: @116",
     "vars": []
+  },
+  "reference-settings_0033": {
+    "en": "{formulas} formulas across {subjects} subjects, {constants} constants, {categories} unit categories, all {elements} elements, and an offline calculator.",
+    "es": "{formulas} fórmulas en {subjects} asignaturas, {constants} constantes, {categories} categorías de unidades, los {elements} elementos y una calculadora sin conexión.",
+    "ctx": "reference coverage line (human)",
+    "vars": [
+      "formulas",
+      "subjects",
+      "constants",
+      "categories",
+      "elements"
+    ]
   }
 }

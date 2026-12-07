@@ -26,5 +26,16 @@
       "step"
     ],
     "es": "Contar en grupos de {step}"
+  },
+  "tally-view_0005": {
+    "en": "Total {total} · {accuracy} accuracy · {cps} CPS · {elapsed}",
+    "es": "Total {total} · precisión {accuracy} · {cps} CPS · {elapsed}",
+    "ctx": "tally stats line (human)",
+    "vars": [
+      "total",
+      "accuracy",
+      "cps",
+      "elapsed"
+    ]
   }
 }

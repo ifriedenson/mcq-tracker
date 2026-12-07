@@ -105,5 +105,65 @@
       "priority"
     ],
     "es": "prioridad {priority}"
+  },
+  "note-review-modal_0010": {
+    "en": "Whole-note review",
+    "es": "Repaso de nota completa",
+    "ctx": "modal title (human)",
+    "vars": []
+  },
+  "note-review-modal_0011.one": {
+    "en": "{count} note due · rate how the review went.",
+    "es": "{count} nota pendiente · califica cómo fue el repaso.",
+    "ctx": "spaced hint one (human)",
+    "vars": []
+  },
+  "note-review-modal_0011.other": {
+    "en": "{count} notes due · rate how the review went.",
+    "es": "{count} notas pendientes · califica cómo fue el repaso.",
+    "ctx": "spaced hint other (human)",
+    "vars": []
+  },
+  "note-review-modal_0012.one": {
+    "en": "{count} note due or new · {new} new",
+    "es": "{count} nota pendiente o nueva · {new} nuevas",
+    "ctx": "hint one (human)",
+    "vars": [
+      "new"
+    ]
+  },
+  "note-review-modal_0012.other": {
+    "en": "{count} notes due or new · {new} new",
+    "es": "{count} notas pendientes o nuevas · {new} nuevas",
+    "ctx": "hint other (human)",
+    "vars": [
+      "new"
+    ]
+  },
+  "note-review-modal_0013": {
+    "en": "Review complete.",
+    "es": "Repaso completo.",
+    "ctx": "done line (human)",
+    "vars": []
+  },
+  "note-review-modal_0014": {
+    "en": "No notes are due in the Spaced Everything queue.",
+    "es": "No hay notas pendientes en la cola de Spaced Everything.",
+    "ctx": "empty spaced (human)",
+    "vars": []
+  },
+  "note-review-modal_0015": {
+    "en": "No notes are due in the configured sets.",
+    "es": "No hay notas pendientes en los conjuntos configurados.",
+    "ctx": "empty sets (human)",
+    "vars": []
+  },
+  "note-review-modal_0016": {
+    "en": "Could not record this note review: {detail}",
+    "es": "No se pudo registrar el repaso de esta nota: {detail}",
+    "ctx": "error notice (human)",
+    "vars": [
+      "detail"
+    ]
   }
 }

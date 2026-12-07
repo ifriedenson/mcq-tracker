@@ -46,23 +46,26 @@ class AgentEditHistoryModal extends QtModal {
     for (const record of records) {
       const row = host.createDiv({ cls: "qt-agent-file" });
       const head = row.createDiv({ cls: "qt-agent-file-head" });
-      head.createSpan({ cls: "qt-agent-file-name", text: `${record.date} · ${record.changes.length} note${record.changes.length === 1 ? "" : "s"}` });
+      head.createSpan({ cls: "qt-agent-file-name", text: tp("agent-edit-history-modal_0006", record.changes.length, { date: record.date }) });
       if (str(record.label).trim()) head.createSpan({ cls: "qt-agent-count", text: str(record.label).trim() });
       const undo = head.createEl("button", { text: t("agent-edit-history-modal_0005"), cls: "qt-link" });
-      undo.setAttribute("aria-label", `Undo the agent edits from ${record.date}`);
+      undo.setAttribute("aria-label", t("agent-edit-history-modal_0007", { date: record.date }));
       undo.addEventListener("click", async () => {
         undo.disabled = true;
         undo.setText(t("agent-edit-history-modal_0001"));
         try {
           const result = await this.plugin.undoAgentEdit(record.id);
+          const skippedSuffix = result.skipped
+            ? t("agent-edit-history-modal_0009", { skipped: result.skipped })
+            : t("agent-edit-history-modal_0010");
           new Notice(
             result.restored
-              ? `Restored ${result.restored} note${result.restored === 1 ? "" : "s"} from ${record.date}${result.skipped ? `; ${result.skipped} skipped (changed since).` : "."}`
-              : "Nothing to undo: those notes changed since that review.",
+              ? tp("agent-edit-history-modal_0008", result.restored, { date: record.date }) + skippedSuffix
+              : t("agent-edit-history-modal_0011"),
             9000
           );
         } catch (error) {
-          new Notice(`Could not undo those edits: ${error && error.message ? error.message : error}`, 10000);
+          new Notice(t("agent-edit-history-modal_0012", { detail: error && error.message ? error.message : error }), 10000);
         }
         this.onOpen();
       });

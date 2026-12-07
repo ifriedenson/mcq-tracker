@@ -87,7 +87,7 @@ function renderAbout(containerEl, plugin) {
   const version = (plugin.manifest && plugin.manifest.version) || "";
   new Setting(containerEl)
     .setName(t("calendar-settings_0001"))
-    .setDesc(`${version ? `Version ${version}. ` : ""}Calendar module adapted from University Schedule and Calendar (MIT, Cesemess).`)
+    .setDesc(t("calendar-settings_0128", { versionBit: version ? `Version ${version}. ` : "" }))
     .addButton((b) =>
       b.setButtonText(t("calendar-settings_0002")).onClick(() => openExternal(REPO_URL))
     )
@@ -132,7 +132,7 @@ function renderSchedules(containerEl, plugin, redisplay) {
   for (const src of cal.sources) {
     new Setting(containerEl)
       .setName(src.name)
-      .setDesc(`${src.type === "url" ? src.url : src.path}${src.lastSync ? ` · last synced ${new Date(src.lastSync).toLocaleDateString()}` : ""}`)
+      .setDesc(t("calendar-settings_0129", { where: src.type === "url" ? src.url : src.path, synced: src.lastSync ? t("calendar-settings_0130", { date: new Date(src.lastSync).toLocaleDateString() }) : "" }))
       .addToggle((field) =>
         field.setValue(!src.hidden).onChange(async (v) => {
           src.hidden = !v;
@@ -147,7 +147,7 @@ function renderSchedules(containerEl, plugin, redisplay) {
             await plugin.syncCalendarSource(src.id);
             new Notice(t("calendar-settings_0014"));
           } catch (e) {
-            new Notice(`Could not sync that schedule: ${errorDetail(e)}. Check the source still exists, then try again.`, 9000);
+            new Notice(t("calendar-settings_0131", { detail: errorDetail(e) }), 9000);
           }
           redisplay();
         })

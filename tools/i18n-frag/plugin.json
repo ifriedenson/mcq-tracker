@@ -5062,5 +5062,271 @@
     "es": "No hay temporizadores de etiqueta en marcha.",
     "ctx": "recovered from pre-i18n original (human)",
     "vars": []
+  },
+  "plugin_0701": {
+    "en": "Step {step} of {total}",
+    "es": "Paso {step} de {total}",
+    "ctx": "quiz/user-facing string (human)",
+    "vars": [
+      "step",
+      "total"
+    ]
+  },
+  "plugin_0702": {
+    "en": "SMILES: {error}",
+    "es": "SMILES: {error}",
+    "ctx": "renderer error label + sibling message (human)",
+    "vars": [
+      "error"
+    ]
+  },
+  "plugin_0703": {
+    "en": "Chemistry: {error}",
+    "es": "Química: {error}",
+    "ctx": "renderer error label + sibling message (human)",
+    "vars": [
+      "error"
+    ]
+  },
+  "plugin_0704": {
+    "en": "Biology: {error}",
+    "es": "Biología: {error}",
+    "ctx": "renderer error label + sibling message (human)",
+    "vars": [
+      "error"
+    ]
+  },
+  "plugin_0705": {
+    "en": "Circuit: {error}",
+    "es": "Circuito: {error}",
+    "ctx": "renderer error label + sibling message (human)",
+    "vars": [
+      "error"
+    ]
+  },
+  "plugin_0706": {
+    "en": "Could not open {path}.",
+    "es": "No se pudo abrir {path}.",
+    "ctx": "quiz/user-facing string (human)",
+    "vars": [
+      "path"
+    ]
+  },
+  "plugin_0707": {
+    "en": "Slide {slide} of {total}: {title}",
+    "es": "Diapositiva {slide} de {total}: {title}",
+    "ctx": "quiz/user-facing string (human)",
+    "vars": [
+      "slide",
+      "total",
+      "title"
+    ]
+  },
+  "plugin_0708.one": {
+    "en": "Presenting {count} slide. Slide 1 of {count}: {title}",
+    "es": "Presentando {count} diapositiva. Diapositiva 1 de {count}: {title}",
+    "ctx": "quiz/user-facing string (human)",
+    "vars": []
+  },
+  "plugin_0708.other": {
+    "en": "Presenting {count} slides. Slide 1 of {count}: {title}",
+    "es": "Presentando {count} diapositivas. Diapositiva 1 de {count}: {title}",
+    "ctx": "quiz/user-facing string (human)",
+    "vars": []
+  },
+  "plugin_0709": {
+    "en": "OpenCode could not be checked: {detail}",
+    "es": "No se pudo comprobar OpenCode: {detail}",
+    "ctx": "quiz/user-facing string (human)",
+    "vars": [
+      "detail"
+    ]
+  },
+  "plugin_0710": {
+    "en": "No quiz-definition block with ID \"{id}\" was found.",
+    "es": "No se encontró ningún bloque quiz-definition con el ID «{id}».",
+    "ctx": "quiz/user-facing string (human)",
+    "vars": [
+      "id"
+    ]
+  },
+  "plugin_0711": {
+    "en": "This {kind} block points to \"{id}\", but no mcq-quiz block with that id was found. Add Id: {id} to the source block or check the spelling.",
+    "es": "Este bloque {kind} apunta a «{id}», pero no se encontró ningún bloque mcq-quiz con ese id. Añade Id: {id} al bloque de origen o comprueba la ortografía.",
+    "ctx": "quiz/user-facing string (human)",
+    "vars": [
+      "kind",
+      "id"
+    ]
+  },
+  "plugin_0712.one": {
+    "en": "{count} card ready",
+    "es": "{count} tarjeta lista",
+    "ctx": "quiz/user-facing string (human)",
+    "vars": []
+  },
+  "plugin_0712.other": {
+    "en": "{count} cards ready",
+    "es": "{count} tarjetas listas",
+    "ctx": "quiz/user-facing string (human)",
+    "vars": []
+  },
+  "plugin_0713": {
+    "en": "Quiz complete: {correct}/{total} correct ({score}%).",
+    "es": "Prueba completada: {correct}/{total} correctas ({score} %).",
+    "ctx": "quiz/user-facing string (human)",
+    "vars": [
+      "correct",
+      "total",
+      "score"
+    ]
+  },
+  "plugin_0714": {
+    "en": "{streak} day streak · best {best}",
+    "es": "Racha de {streak} días · mejor {best}",
+    "ctx": "quiz/user-facing string (human)",
+    "vars": [
+      "streak",
+      "best"
+    ]
+  },
+  "plugin_0715": {
+    "en": "Legacy JavaScript quiz block (disabled)",
+    "es": "Bloque de prueba JavaScript heredado (desactivado)",
+    "ctx": "quiz/user-facing string (human)",
+    "vars": []
+  },
+  "plugin_0716": {
+    "en": "Quiz cards",
+    "es": "Tarjetas de la prueba",
+    "ctx": "quiz/user-facing string (human)",
+    "vars": []
+  },
+  "plugin_0717.one": {
+    "en": "{count} card available to a quiz block.",
+    "es": "{count} tarjeta disponible para un bloque de prueba.",
+    "ctx": "quiz/user-facing string (human)",
+    "vars": []
+  },
+  "plugin_0717.other": {
+    "en": "{count} cards available to a quiz block.",
+    "es": "{count} tarjetas disponibles para un bloque de prueba.",
+    "ctx": "quiz/user-facing string (human)",
+    "vars": []
+  },
+  "plugin_0718": {
+    "en": "No usable cards in this block.",
+    "es": "Ninguna tarjeta utilizable en este bloque.",
+    "ctx": "quiz/user-facing string (human)",
+    "vars": []
+  },
+  "plugin_0719": {
+    "en": "{streak} day streak",
+    "es": "Racha de {streak} días",
+    "ctx": "quiz/user-facing string (human)",
+    "vars": [
+      "streak"
+    ]
+  },
+  "plugin_0720": {
+    "en": "{cards} · {quizzes} today",
+    "es": "{cards} · {quizzes} hoy",
+    "ctx": "quiz/user-facing string (human)",
+    "vars": [
+      "cards",
+      "quizzes"
+    ]
+  },
+  "plugin_0721.one": {
+    "en": "{count} card reviewed today",
+    "es": "{count} tarjeta repasada hoy",
+    "ctx": "quiz/user-facing string (human)",
+    "vars": []
+  },
+  "plugin_0721.other": {
+    "en": "{count} cards reviewed today",
+    "es": "{count} tarjetas repasadas hoy",
+    "ctx": "quiz/user-facing string (human)",
+    "vars": []
+  },
+  "plugin_0722.one": {
+    "en": "{count} quiz",
+    "es": "{count} prueba",
+    "ctx": "quiz/user-facing string (human)",
+    "vars": []
+  },
+  "plugin_0722.other": {
+    "en": "{count} quizzes",
+    "es": "{count} pruebas",
+    "ctx": "quiz/user-facing string (human)",
+    "vars": []
+  },
+  "plugin_0723": {
+    "en": "This week: {weekCards} cards · {weekQuizzes} quizzes · week streak {weekStreak}",
+    "es": "Esta semana: {weekCards} tarjetas · {weekQuizzes} pruebas · racha semanal {weekStreak}",
+    "ctx": "quiz/user-facing string (human)",
+    "vars": [
+      "weekCards",
+      "weekQuizzes",
+      "weekStreak"
+    ]
+  },
+  "plugin_0724": {
+    "en": "30-day total: {cards} cards · {quizzes} quizzes",
+    "es": "Total de 30 días: {cards} tarjetas · {quizzes} pruebas",
+    "ctx": "quiz/user-facing string (human)",
+    "vars": [
+      "cards",
+      "quizzes"
+    ]
+  },
+  "plugin_0725": {
+    "en": "Course: {course}",
+    "es": "Asignatura: {course}",
+    "ctx": "quiz/user-facing string (human)",
+    "vars": [
+      "course"
+    ]
+  },
+  "plugin_0726": {
+    "en": "Pages to convert (for example 1-3)",
+    "es": "Páginas para convertir (por ejemplo 1-3)",
+    "ctx": "quiz/user-facing string (human)",
+    "vars": []
+  },
+  "plugin_0727": {
+    "en": "Name this skill",
+    "es": "Nombra esta habilidad",
+    "ctx": "quiz/user-facing string (human)",
+    "vars": []
+  },
+  "plugin_0728": {
+    "en": "Name the new chat project",
+    "es": "Nombra el nuevo proyecto de chat",
+    "ctx": "quiz/user-facing string (human)",
+    "vars": []
+  },
+  "plugin_0729": {
+    "en": "Plan a multi-step task",
+    "es": "Planifica una tarea de varios pasos",
+    "ctx": "quiz/user-facing string (human)",
+    "vars": []
+  },
+  "plugin_0730": {
+    "en": "Wrote {path}.",
+    "es": "Se escribió {path}.",
+    "ctx": "quiz/user-facing string (human)",
+    "vars": [
+      "path"
+    ]
+  },
+  "plugin_0731": {
+    "en": "Moved “{title}” to {key}.",
+    "es": "Se movió «{title}» a {key}.",
+    "ctx": "quiz/user-facing string (human)",
+    "vars": [
+      "title",
+      "key"
+    ]
   }
 }

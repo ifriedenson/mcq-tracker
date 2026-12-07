@@ -231,12 +231,12 @@ class WelcomeModal extends QtModal {
         const version = result && result.version ? ` v${result.version}` : "";
         status.setText(
           result && result.already
-            ? "Step 1 done: OpenCode is already installed. Step 2: open Import, then press Test OpenCode and Continue to import there (do not install again)."
-            : `Step 1 done: OpenCode${version} installed. Step 2: open Import, then press Test OpenCode and Continue to import there (do not install again).`
+            ? t("welcome-modal_0049")
+            : t("welcome-modal_0050", { version })
         );
         install.setText(t("welcome-modal_0007"));
       } catch (e) {
-        status.setText(`OpenCode install failed: ${String((e && e.message) || e)}`);
+        status.setText(t("welcome-modal_0048", { detail: String((e && e.message) || e) }));
         install.disabled = false;
         install.setText(t("welcome-modal_0008"));
       }

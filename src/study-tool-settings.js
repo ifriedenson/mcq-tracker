@@ -1114,7 +1114,7 @@ function renderStudyToolSettings(containerEl, plugin, redisplay, moduleId) {
   const page = entry.page;
   heading(containerEl, page.title, page.description);
   new Setting(containerEl)
-    .setName(`Enable ${entry.label}`)
+    .setName(t("study-tool-settings_0283", { label: entry.label }))
     .setDesc(page.toggleDesc || DISABLED_HINT)
     .addToggle((field) =>
       field.setValue(plugin[page.enabledGetter]()).onChange(async (v) => {

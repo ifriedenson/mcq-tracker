@@ -16,5 +16,22 @@
     "ctx": "prop text: @219",
     "vars": [],
     "es": "Abrir origen"
+  },
+  "study-map_0004": {
+    "en": "Source note not found: {path}",
+    "es": "No se encontró la nota de origen: {path}",
+    "ctx": "missing study-map source note",
+    "vars": [
+      "path"
+    ]
+  },
+  "study-map_0005": {
+    "en": "Could not read {path}: {detail}",
+    "es": "No se pudo leer {path}: {detail}",
+    "ctx": "unreadable study-map source note",
+    "vars": [
+      "path",
+      "detail"
+    ]
   }
 }

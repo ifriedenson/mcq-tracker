@@ -138,7 +138,9 @@ class TimeBlocksTourModal extends QtModal {
     el.textContent = "";
     el.createEl("h2", { text: step.title });
     el.createEl("p", { text: step.body });
-    el.createEl("div", { cls: "qt-hint", text: "Step " + (this.index + 1) + " of " + this.steps.length });
+    const stepNo = this.index + 1;
+    const stepTotal = this.steps.length;
+    el.createEl("div", { cls: "qt-hint", text: t("plugin_0701", { step: stepNo, total: stepTotal }) });
     const row = el.createDiv({ cls: "qt-row qt-study-actions" });
     if (this.index > 0) row.createEl("button", { text: t("plugin_0217") }).addEventListener("click", () => { this.index -= 1; this.renderStep(); });
     if (this.index < this.steps.length - 1) {
@@ -1185,7 +1187,7 @@ class QuestionTrackerPlugin extends Plugin {
     this.registerMarkdownCodeBlockProcessor("smiles", (source, el) => {
       const result = renderSmilesSvg(source);
       if (!result.ok) {
-        el.createDiv({ cls: "qt-smiles-error", text: `SMILES: ${result.error}` });
+        el.createDiv({ cls: "qt-smiles-error", text: t("plugin_0702", { error: result.error }) });
         return;
       }
       const box = el.createDiv({ cls: "qt-smiles" });
@@ -1194,7 +1196,7 @@ class QuestionTrackerPlugin extends Plugin {
     this.registerMarkdownCodeBlockProcessor("chem", (source, el) => {
       const result = renderChemistryDiagram(source);
       if (!result.ok) {
-        el.createDiv({ cls: "qt-stem-error", text: `Chemistry: ${result.error}` });
+        el.createDiv({ cls: "qt-stem-error", text: t("plugin_0703", { error: result.error }) });
         return;
       }
       el.createDiv({ cls: "qt-stem-block" }).innerHTML = result.html;
@@ -1202,7 +1204,7 @@ class QuestionTrackerPlugin extends Plugin {
     this.registerMarkdownCodeBlockProcessor("biology", (source, el) => {
       const result = renderBiologyDiagram(source);
       if (!result.ok) {
-        el.createDiv({ cls: "qt-stem-error", text: `Biology: ${result.error}` });
+        el.createDiv({ cls: "qt-stem-error", text: t("plugin_0704", { error: result.error }) });
         return;
       }
       el.createDiv({ cls: "qt-stem-block" }).innerHTML = result.html;
@@ -1210,7 +1212,7 @@ class QuestionTrackerPlugin extends Plugin {
     this.registerMarkdownCodeBlockProcessor("biosequence", (source, el) => {
       const result = renderBiologyDiagram(source);
       if (!result.ok) {
-        el.createDiv({ cls: "qt-stem-error", text: `Biology: ${result.error}` });
+        el.createDiv({ cls: "qt-stem-error", text: t("plugin_0704", { error: result.error }) });
         return;
       }
       el.createDiv({ cls: "qt-stem-block" }).innerHTML = result.html;
@@ -1218,7 +1220,7 @@ class QuestionTrackerPlugin extends Plugin {
     this.registerMarkdownCodeBlockProcessor("circuit", (source, el) => {
       const result = renderCircuitDiagram(source);
       if (!result.ok) {
-        el.createDiv({ cls: "qt-stem-error", text: `Circuit: ${result.error}` });
+        el.createDiv({ cls: "qt-stem-error", text: t("plugin_0705", { error: result.error }) });
         return;
       }
       el.createDiv({ cls: "qt-stem-block" }).innerHTML = result.html;
@@ -3687,7 +3689,7 @@ class QuestionTrackerPlugin extends Plugin {
       await this.app.workspace.openLinkText(path, "", false);
       return true;
     } catch (e) {
-      new Notice("Could not open " + path + ".");
+      new Notice(t("plugin_0706", { path }));
       return false;
     }
   }
@@ -4457,12 +4459,13 @@ class QuestionTrackerPlugin extends Plugin {
       return plan;
     }
     const modal = new (require("./canvas-presentations-view").PresentationModal)(this.app, plan, (step) => {
-      new Notice("Slide " + (step.index + 1) + " of " + step.total + ": " + step.slide.title);
+      const slideNo = step.index + 1;
+      new Notice(t("plugin_0707", { slide: slideNo, total: step.total, title: step.slide.title }));
     });
     modal.open();
     const first = plan.slides[0];
     const total = plan.slides.length;
-    new Notice("Presenting " + total + (total === 1 ? " slide" : " slides") + ". Slide 1 of " + total + ": " + first.title);
+    new Notice(tp("plugin_0708", total, { title: first.title }));
     return { ok: true, path: file.path, slides: total, mode: plan.mode, summary: plan.summary, stats: plan.stats, modal };
   }
 
@@ -6099,7 +6102,7 @@ class QuestionTrackerPlugin extends Plugin {
   async createSkillNote(name) {
     const value = str(name).trim();
     if (!value) {
-      new NameModal(this.app, "Name this skill", "", (next) => this.createSkillNote(next)).open();
+      new NameModal(this.app, t("plugin_0727"), "", (next) => this.createSkillNote(next)).open();
       return null;
     }
     const folder = chatSkills.normalizeSkillsFolder(this.settings.ai.skillsFolder);
@@ -6128,7 +6131,7 @@ class QuestionTrackerPlugin extends Plugin {
   /** The name prompt behind the project pickers. No AI, network or file write. */
   promptNewChatProject(view, tab) {
     if (!view || typeof view.createChatProject !== "function") return false;
-    new NameModal(this.app, "Name the new chat project", "", (name) => {
+    new NameModal(this.app, t("plugin_0728"), "", (name) => {
       const project = view.createChatProject(name);
       if (project) view.assignChatProjectById(project.id, tab);
     }).open();
@@ -6247,7 +6250,7 @@ class QuestionTrackerPlugin extends Plugin {
       new Notice(t("plugin_0097"));
       return false;
     }
-    new NameModal(this.app, "Plan a multi-step task", "", (goal) => {
+    new NameModal(this.app, t("plugin_0729"), "", (goal) => {
       this.startAgentPlan(goal).catch((e) => {
         this.recordDiagnosticError("chat plan", e);
         new Notice(t("plugin_0493", { detail: String((e && e.message) || e) }), 8000);
@@ -7800,7 +7803,8 @@ class QuestionTrackerPlugin extends Plugin {
     try {
       status = await aiConnection.openCodeStatus(this);
     } catch (e) {
-      status = { running: false, text: `OpenCode could not be checked: ${str(e && e.message ? e.message : e)}` };
+      const checkDetail = str(e && e.message ? e.message : e);
+      status = { running: false, text: t("plugin_0709", { detail: checkDetail }) };
     } finally {
       note.hide();
     }
@@ -8479,7 +8483,7 @@ class QuestionTrackerPlugin extends Plugin {
     }
     const target = await this.findQuizBlockSourceById(parsed.id, ctx && ctx.sourcePath, "quiz-definition");
     if (!target) {
-      el.createDiv({ cls: "qt-quiz-definition-error", text: `No quiz-definition block with ID "${parsed.id}" was found.` });
+      el.createDiv({ cls: "qt-quiz-definition-error", text: t("plugin_0710", { id: parsed.id }) });
       return;
     }
     await this.renderQuizBlock(target, el, ctx);
@@ -8499,7 +8503,10 @@ class QuestionTrackerPlugin extends Plugin {
       if (!targetSource) {
         el.createDiv({
           cls: "qt-quiz-empty",
-          text: `This ${readOnly ? "bind" : "copy"} block points to "${bindingId}", but no mcq-quiz block with that id was found. Add Id: ${bindingId} to the source block or check the spelling.`,
+          text: (() => {
+            const bindKind = readOnly ? "bind" : "copy";
+            return t("plugin_0711", { kind: bindKind, id: bindingId });
+          })(),
         });
         return;
       }
@@ -9118,7 +9125,7 @@ class QuestionTrackerPlugin extends Plugin {
     let correct = 0;
     const renderStart = () => {
       stage.empty();
-      stage.createDiv({ cls: "qt-simple-quiz-meta", text: `${cards.length} card${cards.length === 1 ? "" : "s"} ready` });
+      stage.createDiv({ cls: "qt-simple-quiz-meta", text: tp("plugin_0712", cards.length) });
       stage.createEl("button", { cls: "mod-cta", text: t("plugin_0250") }).addEventListener("click", () => {
         index = 0;
         correct = 0;
@@ -9135,9 +9142,10 @@ class QuestionTrackerPlugin extends Plugin {
       paintSummary();
       stage.empty();
       const score = Math.round((correct / cards.length) * 100);
-      stage.createDiv({ cls: "qt-simple-quiz-result", text: `Quiz complete: ${correct}/${cards.length} correct (${score}%).` });
+      const quizTotal = cards.length;
+      stage.createDiv({ cls: "qt-simple-quiz-result", text: t("plugin_0713", { correct, total: quizTotal, score }) });
       const stats = simpleQuizDaySummary(this.settings.simpleQuiz, localDate());
-      stage.createDiv({ cls: "qt-simple-quiz-meta", text: `${stats.streak} day streak · best ${stats.best}` });
+      stage.createDiv({ cls: "qt-simple-quiz-meta", text: t("plugin_0714", { streak: stats.streak, best: stats.best }) });
       stage.createEl("button", { text: t("plugin_0251") }).addEventListener("click", renderStart);
     };
     const renderCard = () => {
@@ -9184,13 +9192,13 @@ class QuestionTrackerPlugin extends Plugin {
     const parsed = kind === "js" ? { cards: [], issues: [legacyQuizJsNotice()] } : parseSimpleQuizCards(source);
     box.createDiv({
       cls: "qt-simple-quiz-data-title",
-      text: kind === "js" ? "Legacy JavaScript quiz block (disabled)" : "Quiz cards",
+      text: kind === "js" ? t("plugin_0715") : t("plugin_0716"),
     });
     box.createDiv({
       cls: "qt-simple-quiz-meta",
       text: parsed.cards.length
-        ? `${parsed.cards.length} card${parsed.cards.length === 1 ? "" : "s"} available to a quiz block.`
-        : "No usable cards in this block.",
+        ? tp("plugin_0717", parsed.cards.length)
+        : t("plugin_0718"),
     });
     for (const issue of parsed.issues.slice(0, 6)) box.createDiv({ cls: "qt-simple-quiz-issue", text: issue });
   }
@@ -9202,9 +9210,11 @@ class QuestionTrackerPlugin extends Plugin {
     const box = el.createDiv({ cls: `qt-simple-quiz-today${parsed.options && parsed.options.minify ? " is-minified" : ""}` });
     if (!parsed.options || !parsed.options.minify) box.createDiv({ cls: "qt-simple-quiz-title", text: t("plugin_0255") });
     if (!parsed.options || !parsed.options.hideCounters) {
-      box.createDiv({ cls: "qt-simple-quiz-big", text: `${stats.streak} day streak` });
-      box.createDiv({ cls: "qt-simple-quiz-meta", text: `${stats.cards} card${stats.cards === 1 ? "" : "s"} reviewed today · ${stats.quizzes} quiz${stats.quizzes === 1 ? "" : "zes"} today` });
-      box.createDiv({ cls: "qt-simple-quiz-meta", text: `This week: ${stats.weekCards} cards · ${stats.weekQuizzes} quizzes · week streak ${stats.weekStreak}` });
+      box.createDiv({ cls: "qt-simple-quiz-big", text: t("plugin_0719", { streak: stats.streak }) });
+      const todayCardsBit = tp("plugin_0721", stats.cards);
+      const todayQuizzesBit = tp("plugin_0722", stats.quizzes);
+      box.createDiv({ cls: "qt-simple-quiz-meta", text: t("plugin_0720", { cards: todayCardsBit, quizzes: todayQuizzesBit }) });
+      box.createDiv({ cls: "qt-simple-quiz-meta", text: t("plugin_0723", { weekCards: stats.weekCards, weekQuizzes: stats.weekQuizzes, weekStreak: stats.weekStreak }) });
     }
     for (const issue of parsed.issues.slice(0, 3)) box.createDiv({ cls: "qt-simple-quiz-issue", text: issue });
   }
@@ -9228,7 +9238,7 @@ class QuestionTrackerPlugin extends Plugin {
       quizBar.style.height = `${Math.round((row.quizzes / Math.max(1, series.maxQuizzes)) * 100)}%`;
       col.createDiv({ cls: "qt-simple-quiz-chart-label", text: row.label });
     }
-    box.createDiv({ cls: "qt-simple-quiz-meta", text: `30-day total: ${series.totalCards} cards · ${series.totalQuizzes} quizzes` });
+    box.createDiv({ cls: "qt-simple-quiz-meta", text: t("plugin_0724", { cards: series.totalCards, quizzes: series.totalQuizzes }) });
     for (const issue of parsed.issues.slice(0, 3)) box.createDiv({ cls: "qt-simple-quiz-issue", text: issue });
   }
 
@@ -10814,7 +10824,7 @@ ${body}
       const footer = box.createDiv({ cls: "qt-row qt-small-row qt-dash-embed-footer" });
       footer.createSpan({ cls: "qt-hint", text: t("plugin_0260") });
       footer.createEl("button", { text: t("plugin_0261") }).addEventListener("click", draw);
-      if (opts.course) footer.createSpan({ cls: "qt-hint", text: `Course: ${opts.course}` });
+      if (opts.course) footer.createSpan({ cls: "qt-hint", text: t("plugin_0725", { course: opts.course }) });
     };
     draw();
   }
@@ -12106,10 +12116,10 @@ ${body}
       new Notice(t("plugin_0181"));
       return;
     }
-    new NameModal(this.app, "Pages to convert (for example 1-3)", "1", async (spec) => {
+    new NameModal(this.app, t("plugin_0726"), "1", async (spec) => {
       try {
         const result = await this.convertPdfToLatex(active.path, spec);
-        if (result) new Notice("Wrote " + result.path + ".");
+        if (result) new Notice(t("plugin_0730", { path: result.path }));
       } catch (e) {
         new Notice(e && e.message ? e.message : String(e));
       }
@@ -12173,7 +12183,7 @@ ${body}
       return null;
     }
     await this.app.vault.create(target, mindmap.markmindMarkdown(root));
-    new Notice("Wrote " + target + ".");
+    new Notice(t("plugin_0730", { path: target }));
     return target;
   }
 
@@ -16181,7 +16191,7 @@ ${body}
     if (!existing || !key || existing.date === key) return null;
     return this.deleteWithUndo({
       label: existing.title,
-      text: `Moved \u201c${existing.title}\u201d to ${key}.`,
+      text: t("plugin_0731", { title: existing.title, key }),
       capture: () => this.timeBlocksSettings().blocks,
       restore: async (blocks) => {
         this.settings.timeBlocks = timeBlocks.normalizeTimeBlocks({ ...this.timeBlocksSettings(), blocks });
@@ -16200,7 +16210,7 @@ ${body}
     if (!task || !key || source.date === key) return null;
     return this.deleteWithUndo({
       label: task.title,
-      text: `Moved \u201c${task.title}\u201d to ${key}.`,
+      text: t("plugin_0731", { title: task.title, key }),
       capture: () => this.timeBlocksSettings().blocks,
       restore: async (blocks) => {
         this.settings.timeBlocks = timeBlocks.normalizeTimeBlocks({ ...this.timeBlocksSettings(), blocks });

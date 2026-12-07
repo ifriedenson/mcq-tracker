@@ -96,5 +96,154 @@
     "ctx": "prop text: @112",
     "vars": [],
     "es": "Crear estos"
+  },
+  "weak-spot-modal_0017": {
+    "en": "How many items?",
+    "es": "¿Cuántos elementos?",
+    "ctx": "count select name",
+    "vars": []
+  },
+  "weak-spot-modal_0018.one": {
+    "en": "{value} ({pct}%, {count} attempt)",
+    "es": "{value} ({pct} %, {count} intento)",
+    "ctx": "skill option, singular",
+    "vars": [
+      "value",
+      "pct"
+    ]
+  },
+  "weak-spot-modal_0018.other": {
+    "en": "{value} ({pct}%, {count} attempts)",
+    "es": "{value} ({pct} %, {count} intentos)",
+    "ctx": "skill option, plural",
+    "vars": [
+      "value",
+      "pct"
+    ]
+  },
+  "weak-spot-modal_0019.one": {
+    "en": "Ready to write {count} question.",
+    "es": "Listo para escribir {count} pregunta.",
+    "ctx": "preview headline questions, singular",
+    "vars": []
+  },
+  "weak-spot-modal_0019.other": {
+    "en": "Ready to write {count} questions.",
+    "es": "Listo para escribir {count} preguntas.",
+    "ctx": "preview headline questions, plural",
+    "vars": []
+  },
+  "weak-spot-modal_0020.one": {
+    "en": "Ready to write {count} card.",
+    "es": "Listo para escribir {count} tarjeta.",
+    "ctx": "preview headline cards, singular",
+    "vars": []
+  },
+  "weak-spot-modal_0020.other": {
+    "en": "Ready to write {count} cards.",
+    "es": "Listo para escribir {count} tarjetas.",
+    "ctx": "preview headline cards, plural",
+    "vars": []
+  },
+  "weak-spot-modal_0021": {
+    "en": "{question} (answer {answer})",
+    "es": "{question} (respuesta {answer})",
+    "ctx": "preview question row",
+    "vars": [
+      "question",
+      "answer"
+    ]
+  },
+  "weak-spot-modal_0022": {
+    "en": "…and {count} more.",
+    "es": "…y {count} más.",
+    "ctx": "preview overflow",
+    "vars": [
+      "count"
+    ]
+  },
+  "weak-spot-modal_0023.one": {
+    "en": "Checked {count} AI-written answer without showing the key.",
+    "es": "Se comprobó {count} respuesta escrita por IA sin mostrar la clave.",
+    "ctx": "verification bit, singular",
+    "vars": []
+  },
+  "weak-spot-modal_0023.other": {
+    "en": "Checked {count} AI-written answers without showing the key.",
+    "es": "Se comprobaron {count} respuestas escritas por IA sin mostrar la clave.",
+    "ctx": "verification bit, plural",
+    "vars": []
+  },
+  "weak-spot-modal_0024.one": {
+    "en": "{count} mismatch was dropped by your setting.",
+    "es": "Se descartó {count} discrepancia según tu ajuste.",
+    "ctx": "dropped bit, singular",
+    "vars": []
+  },
+  "weak-spot-modal_0024.other": {
+    "en": "{count} mismatches were dropped by your setting.",
+    "es": "Se descartaron {count} discrepancias según tu ajuste.",
+    "ctx": "dropped bit, plural",
+    "vars": []
+  },
+  "weak-spot-modal_0025.one": {
+    "en": "{count} check could not finish and will be marked for review.",
+    "es": "{count} comprobación no pudo terminarse y se marcará para repaso.",
+    "ctx": "failed check bit, singular",
+    "vars": []
+  },
+  "weak-spot-modal_0025.other": {
+    "en": "{count} checks could not finish and will be marked for review.",
+    "es": "{count} comprobaciones no pudieron terminarse y se marcarán para repaso.",
+    "ctx": "failed check bit, plural",
+    "vars": []
+  },
+  "weak-spot-modal_0026": {
+    "en": "The AI returned no usable items. Try again or pick another weak spot.",
+    "es": "La IA no devolvió elementos utilizables. Inténtalo de nuevo o elige otro punto débil.",
+    "ctx": "empty generation error",
+    "vars": []
+  },
+  "weak-spot-modal_0027": {
+    "en": "Could not generate practice items.",
+    "es": "No se pudieron generar elementos de práctica.",
+    "ctx": "generation failure fallback",
+    "vars": []
+  },
+  "weak-spot-modal_0028.one": {
+    "en": "Created {count} question.",
+    "es": "Se creó {count} pregunta.",
+    "ctx": "made questions, singular",
+    "vars": []
+  },
+  "weak-spot-modal_0028.other": {
+    "en": "Created {count} questions.",
+    "es": "Se crearon {count} preguntas.",
+    "ctx": "made questions, plural",
+    "vars": []
+  },
+  "weak-spot-modal_0029.one": {
+    "en": "Created {count} card.",
+    "es": "Se creó {count} tarjeta.",
+    "ctx": "made cards, singular",
+    "vars": []
+  },
+  "weak-spot-modal_0029.other": {
+    "en": "Created {count} cards.",
+    "es": "Se crearon {count} tarjetas.",
+    "ctx": "made cards, plural",
+    "vars": []
+  },
+  "weak-spot-modal_0030": {
+    "en": "Nothing new was written.",
+    "es": "No se escribió nada nuevo.",
+    "ctx": "nothing written notice",
+    "vars": []
+  },
+  "weak-spot-modal_0031": {
+    "en": "Could not write the generated items.",
+    "es": "No se pudieron escribir los elementos generados.",
+    "ctx": "write failure fallback",
+    "vars": []
   }
 }

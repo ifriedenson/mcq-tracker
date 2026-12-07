@@ -623,5 +623,380 @@
     "es": "Practicar FRQ",
     "ctx": "study-plan FRQ button (human)",
     "vars": []
+  },
+  "today-view_0079.one": {
+    "en": "{due} due · {fresh} new · {count} question{hidden}",
+    "es": "{due} pendientes · {fresh} nuevas · {count} pregunta{hidden}",
+    "ctx": "today view (human)",
+    "vars": [
+      "due",
+      "fresh",
+      "hidden"
+    ]
+  },
+  "today-view_0079.other": {
+    "en": "{due} due · {fresh} new · {count} questions{hidden}",
+    "es": "{due} pendientes · {fresh} nuevas · {count} preguntas{hidden}",
+    "ctx": "today view (human)",
+    "vars": [
+      "due",
+      "fresh",
+      "hidden"
+    ]
+  },
+  "today-view_0079-hidden": {
+    "en": " · {count} hidden",
+    "es": " · {count} ocultas",
+    "ctx": "today view (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "today-view_0080": {
+    "en": "{date} · {countdown}",
+    "es": "{date} · {countdown}",
+    "ctx": "today view (human)",
+    "vars": [
+      "date",
+      "countdown"
+    ]
+  },
+  "today-view_0081": {
+    "en": "Local only · shown once a day from {time} · {delivery}",
+    "es": "Solo local · se muestra una vez al día desde las {time} · {delivery}",
+    "ctx": "today view (human)",
+    "vars": [
+      "time",
+      "delivery"
+    ]
+  },
+  "today-view_0081-sent": {
+    "en": "sent to the operating system when allowed",
+    "es": "se envía al sistema operativo cuando está permitido",
+    "ctx": "today view (human)",
+    "vars": []
+  },
+  "today-view_0081-none": {
+    "en": "no notification is sent",
+    "es": "no se envía ninguna notificación",
+    "ctx": "today view (human)",
+    "vars": []
+  },
+  "today-view_0082.one": {
+    "en": "{course} · {score} · {count} missed rubric line",
+    "es": "{course} · {score} · {count} línea de rúbrica sin acertar",
+    "ctx": "today view (human)",
+    "vars": [
+      "course",
+      "score"
+    ]
+  },
+  "today-view_0082.other": {
+    "en": "{course} · {score} · {count} missed rubric lines",
+    "es": "{course} · {score} · {count} líneas de rúbrica sin acertar",
+    "ctx": "today view (human)",
+    "vars": [
+      "course",
+      "score"
+    ]
+  },
+  "today-view_0082-na": {
+    "en": "not scored",
+    "es": "sin calificar",
+    "ctx": "today view (human)",
+    "vars": []
+  },
+  "today-view_0083.one": {
+    "en": "Streak {count} day · best {best}{freeze}{done}",
+    "es": "Racha de {count} día · mejor {best}{freeze}{done}",
+    "ctx": "today view (human)",
+    "vars": [
+      "best",
+      "freeze",
+      "done"
+    ]
+  },
+  "today-view_0083.other": {
+    "en": "Streak {count} days · best {best}{freeze}{done}",
+    "es": "Racha de {count} días · mejor {best}{freeze}{done}",
+    "ctx": "today view (human)",
+    "vars": [
+      "best",
+      "freeze",
+      "done"
+    ]
+  },
+  "today-view_0083-freeze.one": {
+    "en": " · {count} freeze",
+    "es": " · {count} protector",
+    "ctx": "today view (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "today-view_0083-freeze.other": {
+    "en": " · {count} freezes",
+    "es": " · {count} protectores",
+    "ctx": "today view (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "today-view_0083-done": {
+    "en": " · finish once counts once",
+    "es": " · terminar una vez cuenta una vez",
+    "ctx": "today view (human)",
+    "vars": []
+  },
+  "today-view_0084": {
+    "en": "Practice again",
+    "es": "Practicar de nuevo",
+    "ctx": "today view (human)",
+    "vars": []
+  },
+  "today-view_0085": {
+    "en": "{parts} due or new{deferred}",
+    "es": "{parts} pendientes o nuevas{deferred}",
+    "ctx": "today view (human)",
+    "vars": [
+      "parts",
+      "deferred"
+    ]
+  },
+  "today-view_0085-q.one": {
+    "en": "{count} question",
+    "es": "{count} pregunta",
+    "ctx": "today view (human)",
+    "vars": []
+  },
+  "today-view_0085-q.other": {
+    "en": "{count} questions",
+    "es": "{count} preguntas",
+    "ctx": "today view (human)",
+    "vars": []
+  },
+  "today-view_0085-c.one": {
+    "en": "{count} flashcard",
+    "es": "{count} tarjeta",
+    "ctx": "today view (human)",
+    "vars": []
+  },
+  "today-view_0085-c.other": {
+    "en": "{count} flashcards",
+    "es": "{count} tarjetas",
+    "ctx": "today view (human)",
+    "vars": []
+  },
+  "today-view_0085-deferred": {
+    "en": " · {count} held by the daily cap",
+    "es": " · {count} retenidas por el límite diario",
+    "ctx": "today view (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "today-view_0086": {
+    "en": "Open {title}",
+    "es": "Abrir {title}",
+    "ctx": "today view (human)",
+    "vars": [
+      "title"
+    ]
+  },
+  "today-view_0087": {
+    "en": "New",
+    "es": "Nueva",
+    "ctx": "today view (human)",
+    "vars": []
+  },
+  "today-view_0088": {
+    "en": "Due",
+    "es": "Pendiente",
+    "ctx": "today view (human)",
+    "vars": []
+  },
+  "today-view_0089.one": {
+    "en": "Practice {count} question",
+    "es": "Practicar {count} pregunta",
+    "ctx": "today view (human)",
+    "vars": []
+  },
+  "today-view_0089.other": {
+    "en": "Practice {count} questions",
+    "es": "Practicar {count} preguntas",
+    "ctx": "today view (human)",
+    "vars": []
+  },
+  "today-view_0090.one": {
+    "en": "Review {count} card",
+    "es": "Repasar {count} tarjeta",
+    "ctx": "today view (human)",
+    "vars": []
+  },
+  "today-view_0090.other": {
+    "en": "Review {count} cards",
+    "es": "Repasar {count} tarjetas",
+    "ctx": "today view (human)",
+    "vars": []
+  },
+  "today-view_0091": {
+    "en": "+{count} more",
+    "es": "+{count} más",
+    "ctx": "today view (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "today-view_0092": {
+    "en": "Estimated workload · today {today} · next 7 days {week}{overdue}",
+    "es": "Carga estimada · hoy {today} · próximos 7 días {week}{overdue}",
+    "ctx": "today view (human)",
+    "vars": [
+      "today",
+      "week",
+      "overdue"
+    ]
+  },
+  "today-view_0092-overdue": {
+    "en": " · overdue {mins}",
+    "es": " · atrasado {mins}",
+    "ctx": "today view (human)",
+    "vars": [
+      "mins"
+    ]
+  },
+  "today-view_0093": {
+    "en": "Focus · {course}",
+    "es": "Enfoque · {course}",
+    "ctx": "today view (human)",
+    "vars": [
+      "course"
+    ]
+  },
+  "today-view_0094": {
+    "en": "Focus session",
+    "es": "Sesión de enfoque",
+    "ctx": "today view (human)",
+    "vars": []
+  },
+  "today-view_0095": {
+    "en": "{today} / {goal} min today · {streak}-day streak",
+    "es": "{today} / {goal} min hoy · racha de {streak} días",
+    "ctx": "today view (human)",
+    "vars": [
+      "today",
+      "goal",
+      "streak"
+    ]
+  },
+  "today-view_0096": {
+    "en": "{week} min in the last 7 days · goal {pct}% today",
+    "es": "{week} min en los últimos 7 días · meta {pct}% hoy",
+    "ctx": "today view (human)",
+    "vars": [
+      "week",
+      "pct"
+    ]
+  },
+  "today-view_0097": {
+    "en": "{elapsed} · {rest}",
+    "es": "{elapsed} · {rest}",
+    "ctx": "today view (human)",
+    "vars": [
+      "elapsed",
+      "rest"
+    ]
+  },
+  "today-view_0097-left": {
+    "en": "{clock} left",
+    "es": "quedan {clock}",
+    "ctx": "today view (human)",
+    "vars": [
+      "clock"
+    ]
+  },
+  "today-view_0097-elapsed": {
+    "en": "{clock} elapsed",
+    "es": "transcurridos {clock}",
+    "ctx": "today view (human)",
+    "vars": [
+      "clock"
+    ]
+  },
+  "today-view_0098": {
+    "en": "{kind}{stale}: {title}",
+    "es": "{kind}{stale}: {title}",
+    "ctx": "today view (human)",
+    "vars": [
+      "kind",
+      "stale",
+      "title"
+    ]
+  },
+  "today-view_0098-attached": {
+    "en": "Attached resource",
+    "es": "Recurso enlazado",
+    "ctx": "today view (human)",
+    "vars": []
+  },
+  "today-view_0098-saved": {
+    "en": "Saved resource",
+    "es": "Recurso guardado",
+    "ctx": "today view (human)",
+    "vars": []
+  },
+  "today-view_0098-stale": {
+    "en": " (stale)",
+    "es": " (desactualizado)",
+    "ctx": "today view (human)",
+    "vars": []
+  },
+  "today-view_0099.one": {
+    "en": "Last {count} day",
+    "es": "Último {count} día",
+    "ctx": "today view (human)",
+    "vars": []
+  },
+  "today-view_0099.other": {
+    "en": "Last {count} days",
+    "es": "Últimos {count} días",
+    "ctx": "today view (human)",
+    "vars": []
+  },
+  "today-view_0100": {
+    "en": "All time",
+    "es": "Todo",
+    "ctx": "today view (human)",
+    "vars": []
+  },
+  "today-view_0101": {
+    "en": "Until {time}",
+    "es": "Hasta las {time}",
+    "ctx": "today view (human)",
+    "vars": [
+      "time"
+    ]
+  },
+  "today-view_0102": {
+    "en": "{start}–{end} · {duration}",
+    "es": "{start}–{end} · {duration}",
+    "ctx": "today view (human)",
+    "vars": [
+      "start",
+      "end",
+      "duration"
+    ]
+  },
+  "today-view_0103": {
+    "en": "In class now",
+    "es": "En clase ahora",
+    "ctx": "today view (human)",
+    "vars": []
+  },
+  "today-view_0104": {
+    "en": "Next class",
+    "es": "Próxima clase",
+    "ctx": "today view (human)",
+    "vars": []
   }
 }

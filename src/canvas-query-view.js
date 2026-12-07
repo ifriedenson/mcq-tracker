@@ -24,21 +24,21 @@ class QueryGroupsModal extends QtModal {
     }
     for (const group of this.report.groups) {
       const section = contentEl.createDiv({ cls: "qt-query-group" });
-      section.createEl("h4", { text: group.label + " — " + group.members.length + " match" + (group.members.length === 1 ? "" : "es") });
+      section.createEl("h4", { text: tp("canvas-query-view_0006", group.members.length, { label: group.label }) });
       if (group.terms.length) {
-        section.createDiv({ cls: "qt-query-terms", text: "Looking for: " + group.terms.join(", ") });
+        section.createDiv({ cls: "qt-query-terms", text: t("canvas-query-view_0007", { terms: group.terms.join(", ") }) });
       }
       if (group.message) section.createDiv({ cls: "qt-hint", text: group.message });
       if (group.members.length) {
         const list = section.createEl("ul", { cls: "qt-query-members" });
         for (const member of group.members) list.createEl("li", { text: member });
         if (group.dropped) {
-          section.createDiv({ cls: "qt-hint", text: group.dropped + " more match" + (group.dropped === 1 ? "" : "es") + " beyond the member limit." });
+          section.createDiv({ cls: "qt-hint", text: tp("canvas-query-view_0008", group.dropped) });
         }
       }
       if (group.strayCount) {
         const loose = section.createDiv({ cls: "qt-query-strays" });
-        loose.createEl("h5", { text: "Inside but not matching (" + group.strayCount + ")" });
+        loose.createEl("h5", { text: t("canvas-query-view_0009", { count: group.strayCount }) });
         const list = loose.createEl("ul", { cls: "qt-query-members" });
         for (const stray of group.strays) list.createEl("li", { text: stray });
         loose.createDiv({ cls: "qt-hint", text: t("canvas-query-view_0003") });
@@ -46,7 +46,7 @@ class QueryGroupsModal extends QtModal {
       if (group.fit) {
         section.createDiv({
           cls: "qt-query-fit",
-          text: "Frame: " + group.fit.width + " × " + group.fit.height + " at " + group.fit.x + ", " + group.fit.y,
+          text: t("canvas-query-view_0010", { width: group.fit.width, height: group.fit.height, x: group.fit.x, y: group.fit.y }),
         });
       }
     }

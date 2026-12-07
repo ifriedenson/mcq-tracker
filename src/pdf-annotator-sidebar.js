@@ -91,7 +91,7 @@ function renderSidebar(container, model, handlers) {
   const wrap = el.createDiv({ cls: "qt-pdf-sidebar" });
   const head = wrap.createDiv({ cls: "qt-pdf-sidebar-head" });
   head.createEl("h4", { text: t("pdf-annotator-sidebar_0001") });
-  head.createSpan({ cls: "qt-pdf-sidebar-count", text: `${data.rows.length} of ${data.total || 0}` });
+  head.createSpan({ cls: "qt-pdf-sidebar-count", text: t("pdf-annotator-sidebar_0012", { shown: data.rows.length, total: data.total || 0 }) });
   head
     .createEl("button", { text: t("pdf-annotator-sidebar_0002"), cls: "qt-pdf-sidebar-hide" })
     .addEventListener("click", () => h.onToggle && h.onToggle(false));
@@ -133,7 +133,7 @@ function renderSidebar(container, model, handlers) {
     const jumpTarget = top.createSpan({
       cls: "qt-pdf-sidebar-type",
       text: row.label,
-      attr: { role: "button", tabindex: "0", "aria-label": `Open ${row.label} annotation` },
+      attr: { role: "button", tabindex: "0", "aria-label": t("pdf-annotator-sidebar_0013", { label: row.label }) },
     });
     jumpTarget.addEventListener("click", jump);
     jumpTarget.addEventListener("keydown", (event) => {

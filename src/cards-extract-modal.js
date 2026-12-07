@@ -25,7 +25,7 @@ class CardExtractModal extends QtModal {
     try {
       preview = await p.previewNoteCards(this.path, this.options);
     } catch (e) {
-      contentEl.createEl("p", { cls: "qt-error", text: str(e && e.message) || "Could not read this note." });
+      contentEl.createEl("p", { cls: "qt-error", text: str(e && e.message) || t("cards-extract-modal_0023") });
       return;
     }
     this.preview = preview;
@@ -38,7 +38,7 @@ class CardExtractModal extends QtModal {
 
     contentEl.createEl("p", {
       cls: "setting-item-description",
-      text: `${preview.cards.length} card${preview.cards.length === 1 ? "" : "s"} ready from ${preview.file.basename}. Nothing is written until you press Extract cards.`,
+      text: tp("cards-extract-modal_0016", preview.cards.length, { file: preview.file.basename }),
     });
     if (preview.warnings.length) {
       contentEl.createEl("p", { cls: "qt-hint", text: preview.warnings[0] });
@@ -72,21 +72,22 @@ class CardExtractModal extends QtModal {
     if (preview.cards.length) {
       const list = contentEl.createEl("ul", { cls: "qt-extract-preview" });
       for (const card of preview.cards.slice(0, 8)) {
+        const clozeSuffix = card.cardType === "cloze" ? t("cards-extract-modal_0017") : "";
         list.createEl("li", {
-          text: `${card.front} → ${card.back}${card.cardType === "cloze" ? " (cloze)" : ""}`,
+          text: t("cards-extract-modal_0018", { front: card.front, back: card.back, suffix: clozeSuffix }),
         });
       }
       if (preview.cards.length > 8) {
         contentEl.createEl("p", {
           cls: "qt-hint",
-          text: `…and ${preview.cards.length - 8} more.`,
+          text: t("cards-extract-modal_0019", { count: preview.cards.length - 8 }),
         });
       }
       contentEl.createEl("p", {
         cls: "qt-hint",
         text: preview.flashcards === true
-          ? "This note is opted in with `flashcards: true`."
-          : "This note has no `flashcards` flag yet; extracting will mark it `flashcards: true` so later bulk extraction can find it.",
+          ? t("cards-extract-modal_0021")
+          : t("cards-extract-modal_0022"),
       });
     }
 
@@ -94,7 +95,7 @@ class CardExtractModal extends QtModal {
     const row = contentEl.createDiv({ cls: "qt-row" });
     const cancel = row.createEl("button", { text: t("cards-extract-modal_0015"), cls: "qt-grow" });
     const go = row.createEl("button", {
-      text: `Extract ${preview.cards.length} card${preview.cards.length === 1 ? "" : "s"}`,
+      text: tp("cards-extract-modal_0020", preview.cards.length),
       cls: "mod-cta qt-grow",
     });
     if (!preview.cards.length) go.disabled = true;
@@ -121,7 +122,7 @@ class CardExtractModal extends QtModal {
         }
       } catch (e) {
         go.disabled = false;
-        note.setText(str(e && e.message) || "Could not extract cards.");
+        note.setText(str(e && e.message) || t("cards-extract-modal_0024"));
       }
     });
   }

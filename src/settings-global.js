@@ -70,9 +70,10 @@ function renderStudyToolIndex(containerEl, plugin, openModule, rows) {
   for (const row of rows || studyToolOverview(plugin)) {
     const button = index.createEl("button", { cls: `qt-module-link${row.enabled ? "" : " is-off"}` });
     button.setAttr("type", "button");
-    button.setAttr("aria-label", `${row.label}: ${row.enabled ? "on" : "off"}. Open settings.`);
+    const stateWord = row.enabled ? t("settings-global_0082") : t("settings-global_0083");
+    button.setAttr("aria-label", t("settings-global_0081", { label: row.label, state: stateWord }));
     button.createSpan({ cls: "qt-module-link-label", text: row.label });
-    button.createSpan({ cls: "qt-module-link-state", text: row.enabled ? "On" : "Off" });
+    button.createSpan({ cls: "qt-module-link-state", text: row.enabled ? t("settings-global_0084") : t("settings-global_0085") });
     if (typeof openModule === "function") button.addEventListener("click", () => openModule(row.id));
   }
   return index;
@@ -100,7 +101,10 @@ function renderModules(containerEl, plugin, redisplay, openModule) {
   const overviewStatus = overview.createDiv({ cls: "qt-settings-overview-status" });
   overviewStatus.createSpan({
     cls: "qt-settings-overview-count",
-    text: `${mainModules.filter((module) => module.enabled).length} of ${mainModules.length}`,
+    text: t("settings-global_0086", {
+      enabled: mainModules.filter((module) => module.enabled).length,
+      total: mainModules.length,
+    }),
   });
   overviewStatus.createSpan({ cls: "qt-settings-overview-caption", text: t("settings-global_0076") });
 

@@ -46,7 +46,7 @@ class StudyMatchModal extends QtModal {
     });
     el.createDiv({
       cls: "qt-count",
-      text: `${this.matched.length} / ${this.pairs.length} matched · ${this.tries} ${this.tries === 1 ? "try" : "tries"}`,
+      text: tp("study-match-modal_0008", this.tries, { matched: this.matched.length, total: this.pairs.length }),
     });
     if (this.message) el.createDiv({ cls: "qt-hint qt-match-message", text: this.message });
 
@@ -57,7 +57,7 @@ class StudyMatchModal extends QtModal {
     }
 
     if (this.matched.length === this.pairs.length) {
-      el.createDiv({ cls: "qt-count", text: `All pairs matched in ${this.tries} ${this.tries === 1 ? "try" : "tries"}.` });
+      el.createDiv({ cls: "qt-count", text: tp("study-match-modal_0009", this.tries) });
       this.addDone(el);
       return;
     }

@@ -4,5 +4,13 @@
     "ctx": "prop text: @168",
     "vars": [],
     "es": "Elige…"
+  },
+  "view-helpers_0002": {
+    "en": "Match item {index}",
+    "es": "Emparejar el elemento {index}",
+    "ctx": "match select aria (human)",
+    "vars": [
+      "index"
+    ]
   }
 }

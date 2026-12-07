@@ -179,11 +179,14 @@ class FrqGraderModal extends QtModal {
     const note = this.note;
     if (!note) return;
     root.createEl("h3", { text: note.title });
-    root.createDiv({ cls: "qt-hint", text: `${note.course} · ${note.maxPoints} rubric point${note.maxPoints === 1 ? "" : "s"} · graded from your note` });
+          root.createDiv({
+        cls: "qt-hint",
+        text: tp("frq-modal_0052", note.maxPoints, { course: note.course }),
+      });
     for (const warning of note.warnings || []) root.createDiv({ cls: "qt-hint qt-frq-warning", text: warning });
 
     const promptEl = root.createDiv({ cls: "qt-frq-prompt" });
-    renderMarkdownInto(this.app, note.prompt || "_This note has no ## Question section._", promptEl, note.path, this);
+          renderMarkdownInto(this.app, note.prompt || t("frq-modal_0065"), promptEl, note.path, this);
     if (note.stimulus) {
       root.createEl("h4", { text: t("frq-modal_0011") });
       const stimulusEl = root.createDiv({ cls: "qt-frq-stimulus" });
@@ -253,11 +256,11 @@ class FrqGraderModal extends QtModal {
       if (criterion.category && criterion.category !== "other") {
         text.createSpan({ cls: "qt-frq-category", text: rubricCategoryLabel(criterion.category) });
       }
-      text.createDiv({ cls: "qt-hint", text: criterion.description || "No description." });
+              text.createDiv({ cls: "qt-hint", text: criterion.description || t("frq-modal_0066") });
       const score = row.createEl("input", {
         type: "number",
         cls: "qt-frq-score",
-        attr: { min: "0", max: String(criterion.points), step: "0.5", "aria-label": `${criterion.label} points` },
+        attr: { min: "0", max: String(criterion.points), step: "0.5", "aria-label": t("frq-modal_0053", { label: criterion.label }) },
       });
       const saved = this.scores[criterion.id];
       score.value = saved === undefined || saved === "" ? "0" : String(saved);
@@ -331,8 +334,19 @@ class FrqGraderModal extends QtModal {
     for (const entry of this.attempts.slice(0, 5)) {
       const row = history.createDiv({ cls: "qt-frq-attempt" });
       row.createSpan({ cls: "qt-frq-attempt-score", text: `${entry.earned}/${entry.max} (${entry.percent}%)` });
-      row.createSpan({ cls: "qt-hint", text: `${entry.takenOn || "undated"} · ${entry.gradedBy || "self"}` });
-      if (entry.missed && entry.missed.length) row.createSpan({ cls: "qt-hint", text: `Missed: ${entry.missed.join(", ")}` });
+      row.createSpan({
+        cls: "qt-hint",
+        text: t("frq-modal_0054", {
+          taken: entry.takenOn || t("frq-modal_0055"),
+          grader: entry.gradedBy || t("frq-modal_0056"),
+        }),
+      });
+      if (entry.missed && entry.missed.length) {
+        row.createSpan({
+          cls: "qt-hint",
+          text: t("frq-modal_0057", { items: entry.missed.join(", ") }),
+        });
+      }
     }
   }
 
@@ -407,7 +421,13 @@ class FrqGraderModal extends QtModal {
     if (!result) return;
     const head = el.createDiv({ cls: "qt-frq-result-head" });
     head.createEl("strong", { text: `${result.earned} / ${result.max} (${result.percent}%)` });
-    head.createSpan({ cls: "qt-hint", text: `Practice band: ${result.rating || "not scored"} · ${result.gradedBy}` });
+          head.createSpan({
+        cls: "qt-hint",
+        text: t("frq-modal_0058", {
+          rating: result.rating || t("frq-modal_0059"),
+          grader: result.gradedBy,
+        }),
+      });
     if (result.needsReview) {
       el.createDiv({
         cls: "qt-hint qt-frq-warning",
@@ -429,19 +449,36 @@ class FrqGraderModal extends QtModal {
       const box = el.createDiv({ cls: "qt-frq-comparison" });
       box.createEl("strong", {
         text: result.comparison.agrees
-          ? "Two AI passes agree"
-          : `Two AI passes disagree on ${result.comparison.disagreements.length} criteria`,
+          ? t("frq-modal_0060")
+          : tp("frq-modal_0061", result.comparison.disagreements.length),
       });
       box.createDiv({
         cls: "qt-hint",
-        text: `Pass 1 ${result.comparison.firstTotal}/${result.comparison.max} · pass 2 ${result.comparison.secondTotal}/${result.comparison.max}. Choose the score you trust before saving.`,
+        text: t("frq-modal_0062", {
+          first: result.comparison.firstTotal,
+          max: result.comparison.max,
+          second: result.comparison.secondTotal,
+        }),
       });
       for (const item of result.comparison.disagreements) {
-        box.createDiv({ cls: "qt-hint", text: `${item.label}: ${item.first === null ? "—" : item.first} / ${item.max} first, ${item.second === null ? "—" : item.second} / ${item.max} second.` });
+        box.createDiv({
+          cls: "qt-hint",
+          text: t("frq-modal_0063", {
+            label: item.label,
+            first: item.first === null ? "—" : item.first,
+            max: item.max,
+            second: item.second === null ? "—" : item.second,
+          }),
+        });
       }
     }
     if (result.overall) el.createDiv({ cls: "qt-hint", text: result.overall });
-    if (result.missed.length) el.createDiv({ cls: "qt-hint", text: `Missed: ${result.missedLabels.join(", ")}` });
+    if (result.missed.length) {
+      el.createDiv({
+        cls: "qt-hint",
+        text: t("frq-modal_0057", { items: result.missedLabels.join(", ") }),
+      });
+    }
   }
 
   async runAi() {
@@ -662,7 +699,7 @@ class NewFrqNoteModal extends QtModal {
           rubricSource: this.rubricSource,
           sampleAnswer: sample.value,
         });
-        new Notice(`Created ${created.path}`);
+        new Notice(t("frq-modal_0064", { path: created.path }));
         this.close();
         if (this.onDone) this.onDone(created);
       } catch (error) {

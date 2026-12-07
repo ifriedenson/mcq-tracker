@@ -364,7 +364,7 @@ function genericCardType(value, front) {
  */
 function parseGenericCsv(text, options) {
   const opts = options || {};
-  const source = str(opts.sourcePath || "CSV import");
+  const source = str(opts.sourcePath) || t("cards-import_0120");
   const fallbackDeck = str(opts.deck).trim() || t("cards-import_imported_deck");
   const body = str(text).replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n").trim();
   const delimiter = opts.delimiter || genericDelimiter(body);
@@ -510,7 +510,7 @@ function markdownTableSeparator(line) {
  */
 function parseMarkdownTable(text, options) {
   const opts = options || {};
-  const source = str(opts.sourcePath || "Markdown table");
+  const source = str(opts.sourcePath) || t("cards-import_0121");
   const fallbackDeck = str(opts.deck).trim() || t("cards-import_imported_deck");
   const body = stripFrontmatter(str(text)).replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
   const lines = body.split("\n");
@@ -751,7 +751,7 @@ function separatorFor(value) {
 
 function parseAnkiText(text, options) {
   const opts = options || {};
-  const source = str(opts.sourcePath || "Anki export");
+  const source = str(opts.sourcePath) || t("cards-import_0122");
   const defaultDeck = str(opts.deck).trim() || t("cards-import_imported_deck");
   const lines = str(text).replace(/\r\n/g, "\n").split("\n");
   const meta = { separator: separatorFor(opts.separator || "\t"), html: false, notetype: 0, deck: 0, tags: 0, guid: 0 };
@@ -892,7 +892,7 @@ function giftAnswers(block) {
  */
 function parseGiftText(text, options) {
   const opts = options || {};
-  const source = str(opts.sourcePath || "Moodle GIFT file");
+  const source = str(opts.sourcePath) || t("cards-import_0123");
   const deck = str(opts.deck).trim() || t("cards-import_imported_deck");
   const body = str(text).replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
   const cards = [];
@@ -961,7 +961,7 @@ function xmlTagText(value, tag) {
 /** Moodle XML: one <question> becomes one card, with correct <answer> blocks on the back. */
 function parseMoodleXml(text, options) {
   const opts = options || {};
-  const source = str(opts.sourcePath || "Moodle XML quiz");
+  const source = str(opts.sourcePath) || t("cards-import_0124");
   const deck = str(opts.deck).trim() || t("cards-import_imported_deck");
   const body = str(text).replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
   const cards = [];
@@ -1048,7 +1048,7 @@ function qtiCorrectIds(block) {
 /** QTI 1.2 and QTI 2.1: match response identifiers to their visible choice text. */
 function parseQtiXml(text, options) {
   const opts = options || {};
-  const source = str(opts.sourcePath || "QTI quiz");
+  const source = str(opts.sourcePath) || t("cards-import_0125");
   const deck = str(opts.deck).trim() || t("cards-import_imported_deck");
   const body = str(text).replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
   const cards = [];
@@ -1096,7 +1096,7 @@ function parseLmsXml(text, options) {
 /** Mochi Markdown export: one file per card, with sides separated by --- or ***. */
 function parseMochiMarkdown(text, options) {
   const opts = options || {};
-  const source = str(opts.sourcePath || "Mochi Markdown");
+  const source = str(opts.sourcePath) || t("cards-import_0126");
   const deck = str(opts.deck).trim() || t("cards-import_imported_deck");
   const body = stripFrontmatter(text).replace(/\r\n?/g, "\n");
   const parts = [];
@@ -1156,7 +1156,7 @@ function crowdAnkiTags(note) {
  */
 function parseCrowdAnkiJson(text, options) {
   const opts = options || {};
-  const source = str(opts.sourcePath || "CrowdAnki JSON");
+  const source = str(opts.sourcePath) || t("cards-import_0127");
   const fallbackDeck = str(opts.deck).trim() || t("cards-import_imported_deck");
   let data;
   try {
@@ -1244,7 +1244,7 @@ function flashQuizOption(line) {
  */
 function parseFlashQuizText(text, options) {
   const opts = options || {};
-  const source = str(opts.sourcePath || "FlashQuiz text");
+  const source = str(opts.sourcePath) || t("cards-import_0128");
   const deck = str(opts.deck).trim() || t("cards-import_imported_deck");
   const body = str(text).replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
   const blocks = [];
@@ -1379,7 +1379,7 @@ function quizPortCorrect(value, choices) {
  */
 function parseQuizPortJson(text, options) {
   const opts = options || {};
-  const source = str(opts.sourcePath || "QuizPort JSON");
+  const source = str(opts.sourcePath) || t("cards-import_0129");
   let data;
   try {
     data = JSON.parse(str(text));
@@ -1389,7 +1389,7 @@ function parseQuizPortJson(text, options) {
   const list = Array.isArray(data)
     ? data
     : ["questions", "quiz", "items"].reduce((found, key) => (found.length ? found : Array.isArray(data && data[key]) ? data[key] : []), []);
-  const deck = str(opts.deck).trim() || str(data && (data.deck || data.title)).trim() || "Imported";
+  const deck = str(opts.deck).trim() || str(data && (data.deck || data.title)).trim() || t("cards-import_imported_deck");
   const cards = [];
   let skipped = 0;
   if (!list.length) return { cards, skipped: 1, errors: [t("cards-import_no_questions_array")], source, format: "quizport" };
@@ -1435,7 +1435,7 @@ function parseQuizPortJson(text, options) {
  */
 function parseMarkdownQuiz(text, options) {
   const opts = options || {};
-  const source = str(opts.sourcePath || "Markdown quiz");
+  const source = str(opts.sourcePath) || t("cards-import_0130");
   const deck = str(opts.deck).trim() || t("cards-import_imported_deck");
   const body = stripFrontmatter(str(text)).replace(/\r\n?/g, "\n");
   const blocks = [];
@@ -1561,7 +1561,7 @@ function quizletSemicolonRecords(body) {
  */
 function parseQuizletText(text, options) {
   const opts = options || {};
-  const source = str(opts.sourcePath || "Quizlet export");
+  const source = str(opts.sourcePath) || t("cards-import_0131");
   const deck = str(opts.deck).trim() || t("cards-import_imported_deck");
   const body = str(text).replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n").trim();
   const cards = [];
@@ -1938,7 +1938,7 @@ function parsePdfQuestions(lines, answers) {
 /** Parses a flashcard printout: two-column rows, dashed pairs, or one card per block. */
 function parsePdfTerms(lines, options) {
   const opts = options || {};
-  const source = str(opts.sourcePath || "Quizlet PDF");
+  const source = str(opts.sourcePath) || t("cards-import_0132");
   const deck = str(opts.deck).trim() || t("cards-import_imported_deck");
   const cards = [];
   const errors = [];
@@ -2041,7 +2041,7 @@ function parsePdfTerms(lines, options) {
  */
 function parseQuizletPdf(pages, options) {
   const opts = options || {};
-  const source = str(opts.sourcePath || "Quizlet PDF");
+  const source = str(opts.sourcePath) || t("cards-import_0132");
   const list = Array.isArray(pages) ? pages : [{ n: 1, text: str(pages) }];
   const chars = list.reduce((total, page) => {
     const text = str(page && page.text).trim();
@@ -2120,10 +2120,10 @@ function blockTags(block) {
  */
 function parseSpacedRepetition(text, options) {
   const opts = options || {};
-  const source = str(opts.sourcePath || "Spaced Repetition note");
+  const source = str(opts.sourcePath) || t("cards-import_0133");
   const body = stripCodeFences(stripFrontmatter(text));
   const tagged = /#flashcards(?:\/|\b)/i.test(body);
-  let deck = str(opts.deck).trim() || "Imported";
+  let deck = str(opts.deck).trim() || t("cards-import_imported_deck");
   const cards = [];
   const blocks = body.split(/\n\s*\n+/);
   for (let b = 0; b < blocks.length; b++) {
@@ -2284,8 +2284,8 @@ class CardImportModal extends QtModal {
       clearDevice.disabled = !this.devicePdf;
       deviceNote.setText(
         this.devicePdf
-          ? `Using ${this.devicePdf.name}. It is read on this device and is not copied into the vault.`
-          : "Choose a PDF printed from Quizlet. It is read locally, not uploaded, and not added to the vault. Scanned PDFs need OCR first."
+          ? t("cards-import_0096", { name: this.devicePdf.name })
+          : t("cards-import_0097")
       );
     };
     chooseDevice.addEventListener("click", () => deviceInput.click());
@@ -2312,7 +2312,7 @@ class CardImportModal extends QtModal {
       if (this.type === "spaced" || this.type === "mochi" || this.type === "learnkit") {
         const folders = ["", ...new Set((files || []).map((f) => f.parent && f.parent.path).filter((x) => x && x !== "/"))];
         folders.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
-        for (const folder of folders) source.createEl("option", { text: folder || "Whole vault", value: folder });
+        for (const folder of folders) source.createEl("option", { text: folder || t("cards-import_0119"), value: folder });
         if (this.type === "learnkit") {
           const notes = (files || []).filter((file) => /\.md$/i.test(file.path || ""));
           for (const note of notes) source.createEl("option", { text: note.path, value: note.path });
@@ -2320,12 +2320,12 @@ class CardImportModal extends QtModal {
       } else {
         const pattern = this.type === "quizlet" ? /\.(txt|tsv|csv|pdf)$/i : /\.(txt|tsv|csv|gift|xml|json|apkg|md|zip)$/i;
         const candidates = (files || []).filter((f) => pattern.test(f.path || ""));
-        const missing = this.type === "quizlet" ? "No .txt, .csv or .pdf files found" : "No .txt, .tsv, .csv, .gift, .xml, .json, .apkg, .md or .zip files found";
+        const missing = this.type === "quizlet" ? t("cards-import_0098") : t("cards-import_0099");
         if (!candidates.length) source.createEl("option", { text: missing, value: "" });
         for (const f of candidates) source.createEl("option", { text: f.path, value: f.path });
       }
-      const sourceLabels = { spaced: "Folder to scan", mochi: "Mochi Markdown folder", learnkit: "LearnKit note or folder", crowdanki: "CrowdAnki JSON file", quizlet: "Quizlet text export or PDF", anki: "Anki text export", apkg: "Anki package", gift: "Moodle GIFT file", moodlexml: "Moodle XML file", qti: "QTI XML file", flashquiz: "FlashQuiz text file", quizport: "QuizPort JSON file", mdquiz: "Markdown quiz note", mdtable: "Markdown table note", csv: "CSV or TSV file", kahoot: "Kahoot CSV", blooket: "Blooket CSV", gimkit: "Gimkit CSV" };
-      sourceLabel.setText(sourceLabels[this.type] || "Import file");
+      const sourceLabels = { spaced: "cards-import_0100", mochi: "cards-import_0101", learnkit: "cards-import_0102", crowdanki: "cards-import_0103", quizlet: "cards-import_0104", anki: "cards-import_0105", apkg: "cards-import_0106", gift: "cards-import_0107", moodlexml: "cards-import_0108", qti: "cards-import_0109", flashquiz: "cards-import_0110", quizport: "cards-import_0111", mdquiz: "cards-import_0112", mdtable: "cards-import_0113", csv: "cards-import_0114", kahoot: "cards-import_0115", blooket: "cards-import_0116", gimkit: "cards-import_0117" };
+      sourceLabel.setText(t(sourceLabels[this.type] || "cards-import_0118")); // i18n-allow-dynamic: key is always one of the sourceLabels literals above
     };
     refreshOptions();
     source.addEventListener("change", () => {
@@ -2356,7 +2356,7 @@ class CardImportModal extends QtModal {
 
     const deckWrap = contentEl.createDiv({ cls: "qt-field" });
     deckWrap.createEl("label", { text: t("cards-import_0038") });
-    const deck = deckWrap.createEl("input", { type: "text", attr: { placeholder: p.settings.cards.defaultDeck || "Imported", "aria-label": t("cards-import_0039") } });
+    const deck = deckWrap.createEl("input", { type: "text", attr: { placeholder: p.settings.cards.defaultDeck || t("cards-import_imported_deck"), "aria-label": t("cards-import_0039") } });
     if (this.options.deck) deck.value = this.options.deck;
     const courseWrap = contentEl.createDiv({ cls: "qt-field" });
     courseWrap.createEl("label", { text: t("cards-import_0040") });
@@ -2389,9 +2389,9 @@ class CardImportModal extends QtModal {
       for (const [field] of GENERIC_FIELDS) {
         const line = csvGrid.createDiv({ cls: "qt-csv-map-row" });
         line.createEl("label", { text: GENERIC_LABELS[field] });
-        const select = line.createEl("select", { cls: "dropdown", attr: { "aria-label": `${GENERIC_LABELS[field]} column` } });
+        const select = line.createEl("select", { cls: "dropdown", attr: { "aria-label": t("cards-import_0134", { label: GENERIC_LABELS[field] }) } });
         select.createEl("option", { text: t("cards-import_0052"), value: "-1" });
-        parsed.headers.forEach((header, i) => select.createEl("option", { text: `${i + 1}. ${header}`, value: String(i) }));
+        parsed.headers.forEach((header, i) => select.createEl("option", { text: t("cards-import_0135", { i: i + 1, header }), value: String(i) }));
         const current = this.csvMapping && this.csvMapping[field] !== undefined && this.csvMapping[field] !== null ? Number(this.csvMapping[field]) : -1;
         select.value = String(current >= 0 ? current : -1);
         select.addEventListener("change", async () => {
@@ -2405,16 +2405,18 @@ class CardImportModal extends QtModal {
       csvPreview.empty();
       if (!parsed) return;
       const missing = parsed.mapping.front < 0 || parsed.mapping.back < 0;
+      const readyCards = tp("cards-import_0137", parsed.cards.length);
+      const skippedRows = parsed.skipped ? tp("cards-import_0138", parsed.skipped) : "";
       csvPreview.createEl("p", {
         text: missing
-          ? "Choose the Front and Back columns."
-          : `${parsed.cards.length} card${parsed.cards.length === 1 ? "" : "s"} ready${parsed.skipped ? `, ${parsed.skipped} row${parsed.skipped === 1 ? "" : "s"} skipped` : ""}.`,
+          ? t("cards-import_0136")
+          : t("cards-import_0139", { cards: readyCards, skipped: skippedRows }),
       });
       if (parsed.errors.length) csvPreview.createEl("p", { text: parsed.errors[0] });
       if (parsed.preview && parsed.preview.length) {
         const list = csvPreview.createEl("ul");
         for (const row of parsed.preview) {
-          list.createEl("li", { text: `Row ${row.row}: ${row.front || "—"} → ${row.back || "—"}${row.deck ? ` · ${row.deck}` : ""}` });
+          list.createEl("li", { text: t("cards-import_0140", { row: row.row, front: row.front || "—", back: row.back || "—", deck: row.deck ? ` · ${row.deck}` : "" }) });
         }
       }
     };
@@ -2511,20 +2513,20 @@ class CardImportModal extends QtModal {
         const list = resultBox.createEl("ul", { cls: "qt-import-rows" });
         for (const item of rows.slice(0, 25)) {
           const rowEl = list.createEl("li");
-          const where = item.row !== undefined ? `Row ${item.row}` : item.path || item.source || "Item";
-          rowEl.createSpan({ cls: "qt-import-status", text: `${item.status || "item"} · ${where}` });
-          if (item.reason) rowEl.createSpan({ text: ` — ${item.reason}` });
+          const where = item.row !== undefined ? t("cards-import_0141", { row: item.row }) : item.path || item.source || t("cards-import_0142");
+          rowEl.createSpan({ cls: "qt-import-status", text: t("cards-import_0143", { status: item.status || t("cards-import_0142"), where }) });
+          if (item.reason) rowEl.createSpan({ text: t("cards-import_0144", { reason: item.reason }) });
         }
-        if (rows.length > 25) resultBox.createDiv({ cls: "qt-hint", text: `…and ${rows.length - 25} more rows.` });
+        if (rows.length > 25) resultBox.createDiv({ cls: "qt-hint", text: tp("cards-import_0145", rows.length - 25) });
       }
-      if (skipped.length && !rows.length) resultBox.createDiv({ cls: "qt-hint", text: `${skipped.length} rows were skipped.` });
+      if (skipped.length && !rows.length) resultBox.createDiv({ cls: "qt-hint", text: tp("cards-import_0146", skipped.length) });
       if (result.media && result.media.total) {
         const names = Array.isArray(result.media.names) ? result.media.names : [];
-        resultBox.createDiv({ cls: "qt-warning", text: `${result.media.total} media file${result.media.total === 1 ? "" : "s"} stayed in Anki${names.length ? `: ${names.slice(0, 8).join(", ")}${names.length > 8 ? `, +${names.length - 8} more` : ""}` : ""}.` });
+        resultBox.createDiv({ cls: "qt-warning", text: t("cards-import_0149", { media: tp("cards-import_0147", result.media.total), names: names.length ? t("cards-import_0148", { list: names.slice(0, 8).join(", "), more: names.length > 8 ? t("cards-import_0150", { count: names.length - 8 }) : "" }) : "" }) });
       }
       for (const warning of Array.isArray(result.warnings) ? result.warnings : []) resultBox.createDiv({ cls: "qt-warning", text: warning });
       for (const error of Array.isArray(result.errors) ? result.errors.slice(0, 10) : []) resultBox.createDiv({ cls: "qt-error", text: error });
-      if (Array.isArray(result.errors) && result.errors.length > 10) resultBox.createDiv({ cls: "qt-hint", text: `…and ${result.errors.length - 10} more errors.` });
+      if (Array.isArray(result.errors) && result.errors.length > 10) resultBox.createDiv({ cls: "qt-hint", text: tp("cards-import_0151", result.errors.length - 10) });
       const done = resultBox.createEl("button", { text: t("cards-import_0057"), cls: "mod-cta" });
       done.addEventListener("click", () => this.close());
     };
@@ -2539,7 +2541,7 @@ class CardImportModal extends QtModal {
         return;
       }
       diffBox.toggleClass("qt-hidden", false);
-      diffBox.createEl("h4", { text: `Review ${details.length} existing card${details.length === 1 ? "" : "s"}` });
+      diffBox.createEl("h4", { text: tp("cards-import_0152", details.length) });
       diffBox.createDiv({
         cls: "qt-hint",
         text: t("cards-import_0058"),
@@ -2547,13 +2549,13 @@ class CardImportModal extends QtModal {
       const list = diffBox.createEl("ul", { cls: "qt-write-preview-list" });
       for (const diff of details.slice(0, 8)) {
         const item = list.createEl("li");
-        item.createDiv({ cls: "qt-write-preview-path", text: diff.path || "Existing card" });
+        item.createDiv({ cls: "qt-write-preview-path", text: diff.path || t("cards-import_0153") });
         if (!diff.fields.length) item.createDiv({ cls: "qt-hint", text: t("cards-import_0059") });
         for (const field of diff.fields) {
-          item.createDiv({ cls: "qt-write-preview-field", text: `${field.label}: ${field.before || "—"} → ${field.after || "—"}` });
+          item.createDiv({ cls: "qt-write-preview-field", text: t("cards-import_0154", { label: field.label, before: field.before || "—", after: field.after || "—" }) });
         }
       }
-      if (details.length > 8) diffBox.createDiv({ cls: "qt-hint", text: `…and ${details.length - 8} more.` });
+      if (details.length > 8) diffBox.createDiv({ cls: "qt-hint", text: tp("cards-import_0155", details.length - 8) });
       const confirmWrap = diffBox.createDiv({ cls: "qt-write-preview-confirm" });
       const reviewed = confirmWrap.createEl("input", { type: "checkbox", attr: { "aria-label": t("cards-import_0060") } });
       reviewed.checked = !!this.reviewedUpdates;
@@ -2586,14 +2588,14 @@ class CardImportModal extends QtModal {
         return;
       }
       cardPreview.toggleClass("qt-hidden", false);
-      cardPreview.createEl("h4", { text: `PDF preview: ${parsed.cards.length} flashcard${parsed.cards.length === 1 ? "" : "s"}` });
+      cardPreview.createEl("h4", { text: t("cards-import_0157", { cards: tp("cards-import_0156", parsed.cards.length) }) });
       const list = cardPreview.createEl("ul", { cls: "qt-import-rows" });
       for (const card of parsed.cards.slice(0, 8)) {
         const item = list.createEl("li");
         item.createDiv({ text: card.front });
-        item.createDiv({ cls: "qt-hint", text: `→ ${card.back}${card.sourcePage ? ` · page ${card.sourcePage}` : ""}` });
+        item.createDiv({ cls: "qt-hint", text: t("cards-import_0159", { back: card.back, page: card.sourcePage ? t("cards-import_0160", { page: card.sourcePage }) : "" }) });
       }
-      if (parsed.cards.length > 8) cardPreview.createDiv({ cls: "qt-hint", text: `…and ${parsed.cards.length - 8} more.` });
+      if (parsed.cards.length > 8) cardPreview.createDiv({ cls: "qt-hint", text: tp("cards-import_0155", parsed.cards.length - 8) });
       for (const warning of Array.isArray(parsed.warnings) ? parsed.warnings.slice(0, 3) : []) cardPreview.createDiv({ cls: "qt-warning", text: warning });
     };
     cancel.addEventListener("click", () => this.close());
@@ -2693,12 +2695,12 @@ class CardImportModal extends QtModal {
                           : this.type === "moodlexml" || this.type === "qti"
                             ? await p.importCardsFromLmsXml(path, this.type, options)
                             : await p.importCardsFromAnki(path, options);
-        const bits = [`Imported ${result.created} card${result.created === 1 ? "" : "s"}`];
-        if (result.updated) bits.push(`${result.updated} updated`);
-        if (result.copied) bits.push(`${result.copied} copied`);
-        if (result.skipped) bits.push(`${result.skipped} skipped`);
-        if (result.errors && result.errors.length) bits.push(`${result.errors.length} failed`);
-        if (result.warnings && result.warnings.length) bits.push(`${result.warnings.length} warning${result.warnings.length === 1 ? "" : "s"}`);
+        const bits = [tp("cards-import_0158", result.created)];
+        if (result.updated) bits.push(t("cards-import_0162", { count: result.updated }));
+        if (result.copied) bits.push(t("cards-import_0163", { count: result.copied }));
+        if (result.skipped) bits.push(t("cards-import_0164", { count: result.skipped }));
+        if (result.errors && result.errors.length) bits.push(t("cards-import_0165", { count: result.errors.length }));
+        if (result.warnings && result.warnings.length) bits.push(tp("cards-import_0166", result.warnings.length));
         note.setText(bits.join(" · "));
         new Notice(bits.join(" · "), 6000);
         showImportResult(result);
@@ -2706,7 +2708,7 @@ class CardImportModal extends QtModal {
         if (!result.created) go.disabled = false;
       } catch (e) {
         go.disabled = false;
-        note.setText(str(e && e.message) || "Import failed.");
+        note.setText(str(e && e.message) || t("cards-import_0167"));
       }
     });
   }
@@ -2735,7 +2737,7 @@ class CardExportModal extends QtModal {
     const count = p.filteredCards({ deck: this.options.deck, course: this.options.course }).length;
     contentEl.createEl("p", {
       cls: "setting-item-description",
-      text: `${count} card${count === 1 ? "" : "s"} in the current deck and course filter. Exports are written to the vault as a file you can upload to the platform.`,
+      text: tp("cards-import_0161", count),
     });
 
     const wrap = contentEl.createDiv({ cls: "qt-field" });

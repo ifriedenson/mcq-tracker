@@ -31,10 +31,13 @@ class WhatsNewModal extends QtModal {
     const card = el.createDiv({ cls: "qt-whats-new" });
     card.createDiv({
       cls: "qt-whats-new-kicker",
-      text: this.automatic ? `Updated to ${release.version}` : "What's new",
+      text: this.automatic ? t("whats-new-modal_0008", { version: release.version }) : t("whats-new-modal_0009"),
     });
     card.createEl("h2", { text: release.title });
-    card.createDiv({ cls: "qt-whats-new-meta", text: `Version ${release.version} · ${release.date}` });
+    card.createDiv({
+      cls: "qt-whats-new-meta",
+      text: t("whats-new-modal_0007", { version: release.version, date: release.date }),
+    });
 
     const list = card.createEl("ul", { cls: "qt-whats-new-bullets" });
     for (const line of release.bullets) {

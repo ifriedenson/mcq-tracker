@@ -523,5 +523,59 @@
       "index"
     ],
     "es": "El enlace {index} aún no tiene acción."
+  },
+  "pdf-editor-modal_0087": {
+    "en": "Page {number}",
+    "es": "Página {number}",
+    "ctx": "page label",
+    "vars": [
+      "number"
+    ]
+  },
+  "pdf-editor-modal_0088": {
+    "en": "(unnamed field)",
+    "es": "(campo sin nombre)",
+    "ctx": "unnamed field",
+    "vars": []
+  },
+  "pdf-editor-modal_0089": {
+    "en": "page {n}",
+    "es": "página {n}",
+    "ctx": "field page hint",
+    "vars": [
+      "n"
+    ]
+  },
+  "pdf-editor-modal_0090.one": {
+    "en": "{count} annotation can be drawn now, and undone like any other edit.",
+    "es": "{count} anotación se puede dibujar ahora y deshacer como cualquier otro cambio.",
+    "ctx": "drawable hint one",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-editor-modal_0090.other": {
+    "en": "{count} annotations can be drawn now, and undone like any other edit.",
+    "es": "{count} anotaciones se pueden dibujar ahora y deshacer como cualquier otro cambio.",
+    "ctx": "drawable hint other",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-editor-modal_0091.one": {
+    "en": "Burn {count} annotation into the copy",
+    "es": "Fijar {count} anotación en la copia",
+    "ctx": "burn label one",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-editor-modal_0091.other": {
+    "en": "Burn {count} annotations into the copy",
+    "es": "Fijar {count} anotaciones en la copia",
+    "ctx": "burn label other",
+    "vars": [
+      "count"
+    ]
   }
 }

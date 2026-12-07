@@ -4,10 +4,16 @@ const { Modal, Notice } = require("obsidian");
 const { summarize } = require("./agent-edit-review");
 const { t, tp } = require("./strings");
 
+/** The change status in the reader's language; unknown values pass through. */
+function statusLabel(status) {
+  const key = STATUS_LABELS[status] || null;
+  return key ? t(key) : status; // i18n-allow-dynamic: key is always one of the STATUS_LABELS literals above
+}
+
 const STATUS_LABELS = {
-  added: "New note",
-  modified: "Changed",
-  deleted: "Deleted",
+  added: "agent-edit-review-modal_0007",
+  modified: "agent-edit-review-modal_0008",
+  deleted: "agent-edit-review-modal_0009",
 };
 
 class AgentEditReviewModal extends QtModal {
@@ -27,39 +33,41 @@ class AgentEditReviewModal extends QtModal {
     contentEl.createEl("h3", { text: t("agent-edit-review-modal_0003") });
     contentEl.createEl("p", {
       cls: "setting-item-description",
-      text:
-        "OpenCode's edits are paused and have been removed from your notes. Nothing is saved until you press Apply selected. " +
-        "Close this window or choose Discard to keep the notes unchanged.",
+      text: t("agent-edit-review-modal_0010"),
     });
     const summary = summarize(this.changes);
     contentEl.createEl("p", {
       cls: "qt-hint",
-      text: `${summary.total} note${summary.total === 1 ? "" : "s"} changed: ${summary.added} added, ${summary.modified} modified, ${summary.deleted} deleted.`,
+      text: tp("agent-edit-review-modal_0011", summary.total, {
+        added: summary.added,
+        modified: summary.modified,
+        deleted: summary.deleted,
+      }),
     });
 
     this.boxes = new Map();
     for (const change of this.changes) {
       const wrap = contentEl.createDiv({ cls: "qt-agent-file" });
       const head = wrap.createDiv({ cls: "qt-agent-file-head" });
-      const check = head.createEl("input", { type: "checkbox", attr: { "aria-label": `Apply ${change.path}` } });
+      const check = head.createEl("input", { type: "checkbox", attr: { "aria-label": t("agent-edit-review-modal_0012", { path: change.path }) } });
       check.checked = true;
       this.boxes.set(change.path, check);
       const label = head.createSpan({ cls: "qt-agent-file-name", text: change.path });
       label.title = change.path;
-      head.createSpan({ cls: `qt-agent-status is-${change.status}`, text: STATUS_LABELS[change.status] || change.status });
+      head.createSpan({ cls: `qt-agent-status is-${change.status}`, text: statusLabel(change.status) });
       const counts = change.diff.added || change.diff.removed ? ` +${change.diff.added} -${change.diff.removed}` : "";
       if (counts) head.createSpan({ cls: "qt-agent-count", text: counts.trim() });
       const show = head.createEl("button", {
         text: t("agent-edit-review-modal_0004"),
         cls: "qt-link",
-        attr: { "aria-label": `Show the proposed change to ${change.path} in its note` },
+        attr: { "aria-label": t("agent-edit-review-modal_0013", { path: change.path }) },
       });
       show.addEventListener("click", () => {
         if (this.plugin && typeof this.plugin.revealChangeInNote === "function") this.plugin.revealChangeInNote(change, 0);
       });
 
       const details = wrap.createEl("details", { cls: "qt-agent-details" });
-      details.createEl("summary", { text: change.diff.lines.length ? "Show diff" : "No text changes" });
+      details.createEl("summary", { text: change.diff.lines.length ? t("agent-edit-review-modal_0014") : t("agent-edit-review-modal_0015") });
       if (change.diff.lines.length) {
         const pre = details.createEl("pre", { cls: "qt-agent-diff" });
         for (const line of change.diff.lines) {
@@ -101,14 +109,10 @@ class AgentEditReviewModal extends QtModal {
       const applied = (result && result.applied) || [];
       const conflicts = (result && result.conflicts) || [];
       if (applied.length) {
-        new Notice(`Applied agent edits to ${applied.length} note${applied.length === 1 ? "" : "s"}. Use "AI: undo the last agent edits" to reverse them.`,
-          8000
-        );
+        new Notice(tp("agent-edit-review-modal_0016", applied.length, { undo: t("cmd_ai_undo_agent_edits") }), 8000);
       }
       if (conflicts.length) {
-        new Notice(`Skipped ${conflicts.length} note${conflicts.length === 1 ? "" : "s"} because they changed after the agent finished. Apply them again if you still want them.`,
-          10000
-        );
+        new Notice(tp("agent-edit-review-modal_0017", conflicts.length), 10000);
       }
       this.finished = true;
       if (this.onDone) this.onDone(result);
@@ -118,7 +122,7 @@ class AgentEditReviewModal extends QtModal {
         this.applyButton.disabled = false;
         this.applyButton.setText(t("agent-edit-review-modal_0002"));
       }
-      new Notice(`Could not apply the agent edits: ${e && e.message ? e.message : e}`, 10000);
+      new Notice(t("agent-edit-review-modal_0018", { detail: e && e.message ? e.message : e }), 10000);
     } finally {
       this.applying = false;
     }

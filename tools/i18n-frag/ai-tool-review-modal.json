@@ -40,5 +40,65 @@
     "ctx": "prop text: @53",
     "vars": [],
     "es": "Aplicar selección"
+  },
+  "ai-tool-review-modal_0008": {
+    "en": "New practice question",
+    "es": "Nueva pregunta de práctica",
+    "ctx": "tool label",
+    "vars": []
+  },
+  "ai-tool-review-modal_0009": {
+    "en": "New flashcard",
+    "es": "Nueva tarjeta",
+    "ctx": "tool label",
+    "vars": []
+  },
+  "ai-tool-review-modal_0010": {
+    "en": "Section edit",
+    "es": "Edición de sección",
+    "ctx": "tool label",
+    "vars": []
+  },
+  "ai-tool-review-modal_0011": {
+    "en": "Apply {tool}",
+    "es": "Aplicar {tool}",
+    "ctx": "checkbox aria-label",
+    "vars": [
+      "tool"
+    ]
+  },
+  "ai-tool-review-modal_0012.one": {
+    "en": "Applied {count} AI action.",
+    "es": "Se aplicó {count} acción de IA.",
+    "ctx": "result notice one",
+    "vars": [
+      "count"
+    ]
+  },
+  "ai-tool-review-modal_0012.other": {
+    "en": "Applied {count} AI actions.",
+    "es": "Se aplicaron {count} acciones de IA.",
+    "ctx": "result notice other",
+    "vars": [
+      "count"
+    ]
+  },
+  "ai-tool-review-modal_0014.one": {
+    "en": "{count} action could not be applied: {error}",
+    "es": "{count} acción no se pudo aplicar: {error}",
+    "ctx": "error notice one",
+    "vars": [
+      "count",
+      "error"
+    ]
+  },
+  "ai-tool-review-modal_0014.other": {
+    "en": "{count} actions could not be applied: {error}",
+    "es": "{count} acciones no se pudieron aplicar: {error}",
+    "ctx": "error notice other",
+    "vars": [
+      "count",
+      "error"
+    ]
   }
 }

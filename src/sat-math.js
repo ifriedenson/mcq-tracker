@@ -369,7 +369,7 @@ function renderSatMathBlock(plugin, source, el) {
   box.createDiv({ cls: "qt-sat-math-title", text: t("sat-math_0002") });
   box.createDiv({
     cls: "qt-sat-math-meta",
-    text: `${parsed.problems.length} problem${parsed.problems.length === 1 ? "" : "s"} · local solver · no score estimate`,
+    text: tp("sat-math_0003", parsed.problems.length),
   });
   for (const issue of parsed.issues.slice(0, 8)) box.createDiv({ cls: "qt-sat-math-issue", text: issue });
   for (const problem of parsed.problems) {

@@ -130,7 +130,7 @@ function renderAiConnectionForm(container, options) {
     body.createDiv({ cls: "qt-label", text: t("ai-connection-form_0002") });
     const providerSelect = body.createEl("select", { cls: "qt-select", attr: { "aria-label": t("ai-connection-form_0003") } });
     for (const [id, item] of Object.entries(API_PRESETS)) {
-      const recommended = isRecommendedProvider(id) ? " — recommended" : "";
+      const recommended = isRecommendedProvider(id) ? t("ai-connection-form_0038") : "";
       providerSelect.createEl("option", { value: id, text: `${item.label}${recommended}` });
     }
     providerSelect.value = provider;

@@ -1,7 +1,7 @@
 "use strict";
 const { ItemView, Notice } = require("obsidian");
 const { VIEW_TYPE_TASK_LIST } = require("./constants");
-const { localDate } = require("./util");
+const { localDate, str } = require("./util");
 const { formatTaskTime, previewTaskEntry } = require("./task-dates");
 const { agendaSections, compareStudyTasks, isHighPriority, normalizeStudyTasks, taskSummary } = require("./study-workspace");
 const { taskIcon, paintStarButton, iconPill } = require("./view-helpers");
@@ -66,12 +66,13 @@ class TaskListView extends ItemView {
 
   dueLabel(due, today, time) {
     const clock = formatTaskTime(time);
-    const suffix = clock ? ` · ${clock}` : "";
+    const clockSuffix = clock ? ` · ${clock}` : "";
     const label = this.dueDateLabel(due);
-    if (due < today) return `Overdue · ${label}${suffix}`;
-    if (due === today) return `Due today${suffix}`;
-    return `Due ${label}${suffix}`;
+    if (due < today) return t("task-list-view_0054", { label, clockSuffix });
+    if (due === today) return t("task-list-view_0055", { clockSuffix });
+    return t("task-list-view_0056", { label, clockSuffix });
   }
+
 
   /**
    * A repaint keeps the reader's place: completing a task deep in a long list
@@ -105,14 +106,14 @@ class TaskListView extends ItemView {
     titlebar.createEl("h2", { text: t("task-list-view_0006") });
     titlebar.createSpan({ cls: "qt-task-list-badge", text: `${summary.open}/${summary.total}`, attr: { "aria-hidden": "true" } });
     // The badge shows "3/7"; assistive technology gets the sentence instead.
-    titlebar.createSpan({ cls: "qt-sr-only", text: `${summary.open} open of ${summary.total} tasks` });
+    titlebar.createSpan({ cls: "qt-sr-only", text: tp("task-list-view_0032", summary.total, { open: summary.open }) });
     const agenda = this.plugin.settings.studyTasks.agenda === true;
     const layout = titlebar.createDiv({ cls: "qt-task-list-layout", attr: { role: "group", "aria-label": t("task-list-view_0007") } });
-    for (const [id, label] of [["list", "List"], ["agenda", "Agenda"]]) {
+    for (const [id, key] of [["list", "task-list-view_0052"], ["agenda", "task-list-view_0053"]]) {
       const active = (id === "agenda") === agenda;
       const tab = layout.createEl("button", {
         cls: `qt-task-list-layout-tab${active ? " is-active" : ""}`,
-        text: label,
+        text: t(key), // i18n-allow-dynamic: key is always one of the two layout-tab literals above
         attr: { "aria-pressed": active ? "true" : "false" },
       });
       tab.addEventListener("click", async () => {
@@ -125,17 +126,17 @@ class TaskListView extends ItemView {
     const sub = head.createDiv({ cls: "qt-task-list-sub" });
     sub.createDiv({
       cls: "qt-task-list-count",
-      text: `${summary.open} open · ${summary.overdue} overdue · ${summary.dueToday} due today`,
+      text: t("task-list-view_0033", { open: summary.open, overdue: summary.overdue, dueToday: summary.dueToday }),
     });
     sub
       .createEl("button", { text: t("task-list-view_0008"), cls: "qt-link qt-task-list-open" })
       .addEventListener("click", () => this.plugin.activateStudyWorkspace("tasks"));
     sub
-      .createEl("button", { text: t("task-list-view_0009"), cls: "qt-link qt-task-list-open", attr: { title: "Copy the tasks into a note for search and other plugins" } })
+      .createEl("button", { text: t("task-list-view_0009"), cls: "qt-link qt-task-list-open", attr: { title: t("task-list-view_0051") } })
       .addEventListener("click", async () => {
         try {
           const result = await this.plugin.syncStudyTasksToNote();
-          new Notice(`Mirrored ${result.open} open task${result.open === 1 ? "" : "s"} to ${result.path}.`);
+          new Notice(tp("task-list-view_0034", result.open, { path: result.path }));
         } catch (error) {
           new Notice(t("task-list-view_0001"));
         }
@@ -219,12 +220,12 @@ class TaskListView extends ItemView {
         previewText = "";
         return;
       }
-      const bits = [`Adds “${name}”`];
-      if (draft.due) bits.push(`due ${this.dueDateLabel(draft.due)}`);
+      const bits = [t("task-list-view_0058", { name })];
+      if (draft.due) bits.push(t("task-list-view_0059", { date: this.dueDateLabel(draft.due) }));
       if (draft.time) bits.push(formatTaskTime(draft.time));
-      if (draft.repeat) bits.push(`repeats ${draft.repeat === "weekday" ? "weekdays" : draft.repeat}`);
-      if (tags.value.trim()) bits.push(`tags ${tags.value.trim()}`);
-      if (addHigh) bits.push("high priority");
+      if (draft.repeat) bits.push(t("task-list-view_0060", { repeat: repeatWord(draft.repeat === "weekday" ? "weekdays" : draft.repeat) }));
+      if (tags.value.trim()) bits.push(t("task-list-view_0061", { tags: tags.value.trim() }));
+      if (addHigh) bits.push(t("task-list-view_0062"));
       const next = bits.join(" · ");
       // The live region only rewrites when the sentence changed, not per key.
       if (next === previewText) return;
@@ -282,7 +283,7 @@ class TaskListView extends ItemView {
       return;
     }
     if (!visible.length) {
-      root.createDiv({ cls: "qt-task-list-empty qt-task-list-blank", text: `Nothing tagged #${this.tagFilter} yet.` });
+      root.createDiv({ cls: "qt-task-list-empty qt-task-list-blank", text: t("task-list-view_0035", { tag: this.tagFilter }) });
       return;
     }
 
@@ -306,7 +307,7 @@ class TaskListView extends ItemView {
     const box = checkWrap.createEl("input", {
       type: "checkbox",
       cls: "qt-task-check",
-      attr: { "aria-label": task.done ? `Reopen ${task.title}` : `Complete ${task.title}` },
+      attr: { "aria-label": task.done ? t("task-list-view_0042", { title: task.title }) : t("task-list-view_0043", { title: task.title }) },
     });
     box.checked = !!task.done;
     box.addEventListener("change", () => this.toggle(task));
@@ -318,13 +319,13 @@ class TaskListView extends ItemView {
     if (task.course) meta.createSpan({ cls: "qt-task-pill qt-task-course", text: task.course });
     const due = meta.createSpan({
       cls: "qt-task-pill qt-task-due",
-      text: task.due ? this.dueLabel(task.due, today, task.time) : formatTaskTime(task.time) || "No due date",
+      text: task.due ? this.dueLabel(task.due, today, task.time) : formatTaskTime(task.time) || t("task-list-view_0057"),
     });
     if (overdue) due.addClass("is-overdue");
     else if (dueToday) due.addClass("is-today");
-    if (isHighPriority(task)) iconPill(meta, "qt-task-pill qt-task-high", "star", "High");
+    if (isHighPriority(task)) iconPill(meta, "qt-task-pill qt-task-high", "star", t("task-list-view_0063"));
     const repeatName = task.repeat === "weekday" ? "weekdays" : task.repeat;
-    if (repeatName) iconPill(meta, "qt-task-pill qt-task-repeat", "repeat", repeatName);
+    if (repeatName) iconPill(meta, "qt-task-pill qt-task-repeat", "repeat", repeatWord(repeatName));
     if (task.source === "exam") meta.createSpan({ cls: "qt-task-pill qt-task-source", text: t("task-list-view_0022") });
 
     const tags = this.tagsOf(task);
@@ -355,7 +356,7 @@ class TaskListView extends ItemView {
       const input = meta.createEl("input", {
         type: "text",
         cls: "qt-input qt-task-tag-input",
-        attr: { "aria-label": `Tags for ${task.title}`, placeholder: t("task-list-view_0026") },
+        attr: { "aria-label": t("task-list-view_0036", { title: task.title }), placeholder: t("task-list-view_0026") },
       });
       input.value = tags.join(", ");
       const save = async () => {
@@ -403,19 +404,19 @@ class TaskListView extends ItemView {
     const repeatName2 = task.repeat === "daily" ? "daily" : task.repeat === "weekday" ? "weekdays" : task.repeat === "weekly" ? "weekly" : "off";
     const repeat = actions.createEl("button", {
       cls: "qt-task-list-repeat",
-      attr: { "aria-label": `Repeat for ${task.title}: ${task.repeat || "off"}`, title: "Cycle repeat: off, daily, weekdays, weekly" },
+      attr: { "aria-label": t("task-list-view_0037", { title: task.title, repeat: repeatWord(task.repeat || "off") }), title: t("task-list-view_0038") },
     });
     taskIcon(repeat, "repeat", "qt-task-ic");
-    repeat.createSpan({ text: t("task-list-view_0027", { repeatName2 }) });
+    repeat.createSpan({ text: t("task-list-view_0027", { repeatName2: repeatWord(repeatName2) }) });
     repeat.addEventListener("click", async () => {
       const next = !task.repeat ? "daily" : task.repeat === "daily" ? "weekday" : task.repeat === "weekday" ? "weekly" : "";
       const name = next === "weekday" ? "weekdays" : next || "off";
-      await this.plugin.updateStudyTaskWithUndo(task.id, { repeat: next }, () => this.render(), `Repeat for \u201c${task.title}\u201d set to ${name}.`);
+      await this.plugin.updateStudyTaskWithUndo(task.id, { repeat: next }, () => this.render(), t("task-list-view_0046", { title: task.title, name: repeatWord(name) }));
     });
     const remove = actions.createEl("button", {
       cls: "qt-task-list-remove",
       text: "",
-      attr: { "aria-label": `Delete ${task.title}`, title: "Delete task" },
+      attr: { "aria-label": t("task-list-view_0039", { title: task.title }), title: t("task-list-view_0040") },
     });
     taskIcon(remove, "x", "qt-task-ic");
     remove.addEventListener("click", async () => {
@@ -435,7 +436,7 @@ class TaskListView extends ItemView {
     for (const section of sections) {
       host.createEl("h3", { cls: "qt-task-list-agenda-title", text: section.title });
       if (section.capped) {
-        host.createDiv({ cls: "qt-task-list-meta", text: `Showing ${section.tasks.length} of ${section.total}. Add dates to more tasks to plan further ahead.` });
+        host.createDiv({ cls: "qt-task-list-meta", text: t("task-list-view_0041", { shown: section.tasks.length, total: section.total }) });
       }
       for (const task of section.tasks) this.renderRow(host, task, today);
     }
@@ -444,9 +445,22 @@ class TaskListView extends ItemView {
   async toggle(task) {
     // Completing or reopening is one click, so it leaves the same eight-second
     // Undo every other task action does; a repeat's successor goes back too.
-    const text = task.done ? `Reopened \u201c${task.title}\u201d.` : `Completed \u201c${task.title}\u201d.`;
+    const text = task.done ? t("task-list-view_0044", { title: task.title }) : t("task-list-view_0045", { title: task.title });
     await this.plugin.updateStudyTaskWithUndo(task.id, { done: !task.done }, () => this.render(), text);
   }
+}
+
+const REPEAT_WORD_KEYS = {
+  daily: "task-list-view_0047",
+  weekdays: "task-list-view_0048",
+  weekly: "task-list-view_0049",
+  off: "task-list-view_0050",
+};
+
+/** The repeat word in the reader's language; unknown values pass through. */
+function repeatWord(value) {
+  const key = REPEAT_WORD_KEYS[value] || null;
+  return key ? t(key) : str(value); // i18n-allow-dynamic: key is always one of the REPEAT_WORD_KEYS literals above
 }
 
 module.exports = { TaskListView };

@@ -28,5 +28,73 @@
     "ctx": "prop text: @50",
     "vars": [],
     "es": "Deshacer"
+  },
+  "agent-edit-history-modal_0006.one": {
+    "en": "{date} · {count} note",
+    "es": "{date} · {count} nota",
+    "ctx": "history row label (human)",
+    "vars": [
+      "date"
+    ]
+  },
+  "agent-edit-history-modal_0006.other": {
+    "en": "{date} · {count} notes",
+    "es": "{date} · {count} notas",
+    "ctx": "history row label (human)",
+    "vars": [
+      "date"
+    ]
+  },
+  "agent-edit-history-modal_0007": {
+    "en": "Undo the agent edits from {date}",
+    "es": "Deshacer las ediciones del agente de {date}",
+    "ctx": "undo button aria-label (human)",
+    "vars": [
+      "date"
+    ]
+  },
+  "agent-edit-history-modal_0008.one": {
+    "en": "Restored {count} note from {date}",
+    "es": "Restaurada {count} nota de {date}",
+    "ctx": "undo result notice (human)",
+    "vars": [
+      "date"
+    ]
+  },
+  "agent-edit-history-modal_0008.other": {
+    "en": "Restored {count} notes from {date}",
+    "es": "Restauradas {count} notas de {date}",
+    "ctx": "undo result notice (human)",
+    "vars": [
+      "date"
+    ]
+  },
+  "agent-edit-history-modal_0009": {
+    "en": "; {skipped} skipped (changed since).",
+    "es": "; {skipped} omitidas (han cambiado desde entonces).",
+    "ctx": "undo result suffix (human)",
+    "vars": [
+      "skipped"
+    ]
+  },
+  "agent-edit-history-modal_0010": {
+    "en": ".",
+    "es": ".",
+    "ctx": "sentence end (human)",
+    "vars": []
+  },
+  "agent-edit-history-modal_0011": {
+    "en": "Nothing to undo: those notes changed since that review.",
+    "es": "Nada que deshacer: esas notas cambiaron desde esa revisión.",
+    "ctx": "undo result notice (human)",
+    "vars": []
+  },
+  "agent-edit-history-modal_0012": {
+    "en": "Could not undo those edits: {detail}",
+    "es": "No se pudieron deshacer esas ediciones: {detail}",
+    "ctx": "undo error notice (human)",
+    "vars": [
+      "detail"
+    ]
   }
 }

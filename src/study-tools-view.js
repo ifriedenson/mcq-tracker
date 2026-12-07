@@ -209,14 +209,14 @@ class StudyToolsView extends ItemView {
       } else {
         card.createDiv({ cls: "qt-study-empty", text: t("study-tools-view_0015") });
       }
-      card.createEl("button", { text: summary.next ? "Open goals" : "Set a goal", cls: "qt-link qt-study-card-action" }).addEventListener("click", () => this.setTab("goals"));
+      card.createEl("button", { text: summary.next ? t("study-tools-view_0061") : t("study-tools-view_0062"), cls: "qt-link qt-study-card-action" }).addEventListener("click", () => this.setTab("goals"));
     }
     if (data.lectureLog.enabled) {
       const card = grid.createDiv({ cls: "qt-study-card" });
       card.createEl("h3", { text: t("study-tools-view_0016") });
       if (next) {
         card.createDiv({ cls: "qt-study-next-title", text: next.title });
-        card.createDiv({ cls: "qt-study-next-meta", text: `${next.course} · ${this.dateLabel(next.date)}${next.topics ? ` · ${next.topics}` : ""}` });
+        card.createDiv({ cls: "qt-study-next-meta", text: t("study-tools-view_0046", { course: next.course, date: this.dateLabel(next.date), topics: next.topics ? ` · ${next.topics}` : "" }) });
       } else {
         card.createDiv({ cls: "qt-study-empty", text: t("study-tools-view_0017") });
       }
@@ -314,7 +314,7 @@ class StudyToolsView extends ItemView {
     }
     listCard.createDiv({
       cls: "qt-study-next-meta",
-      text: `${summary.open} open · ${summary.done} done · ${formatStudyMinutes(summary.minutes)} of ${formatStudyMinutes(summary.target)} logged`,
+      text: t("study-tools-view_0047", { open: summary.open, done: summary.done, minutes: formatStudyMinutes(summary.minutes), target: formatStudyMinutes(summary.target) }),
     });
     const list = listCard.createDiv({ cls: "qt-study-list" });
     for (const goal of goals.slice().sort((a, b) => Number(a.done) - Number(b.done) || (a.due || "9999").localeCompare(b.due || "9999"))) {
@@ -334,26 +334,26 @@ class StudyToolsView extends ItemView {
       bar.createDiv({ cls: "qt-study-bar-fill" }).style.width = `${goalPercent(goal)}%`;
       const buttons = row.createDiv({ cls: "qt-study-row-actions" });
       if (!goal.done) {
-        const quarter = buttons.createEl("button", { text: "+15m", attr: { "aria-label": `Add 15 minutes to ${goal.title}` } });
+        const quarter = buttons.createEl("button", { text: t("study-tools-view_0063"), attr: { "aria-label": t("study-tools-view_0048", { title: goal.title }) } });
         quarter.addEventListener("click", async () => {
           await this.plugin.addStudyGoalProgress(goal.id, 15);
           this.render(`focus:goal:${goal.id}:15`);
         });
         this.claimFocus(`focus:goal:${goal.id}:15`, quarter);
-        const half = buttons.createEl("button", { text: "+30m", attr: { "aria-label": `Add 30 minutes to ${goal.title}` } });
+        const half = buttons.createEl("button", { text: t("study-tools-view_0064"), attr: { "aria-label": t("study-tools-view_0049", { title: goal.title }) } });
         half.addEventListener("click", async () => {
           await this.plugin.addStudyGoalProgress(goal.id, 30);
           this.render(`focus:goal:${goal.id}:30`);
         });
         this.claimFocus(`focus:goal:${goal.id}:30`, half);
-        const done = buttons.createEl("button", { text: t("study-tools-view_0029"), attr: { "aria-label": `Mark ${goal.title} done` } });
+        const done = buttons.createEl("button", { text: t("study-tools-view_0029"), attr: { "aria-label": t("study-tools-view_0050", { title: goal.title }) } });
         done.addEventListener("click", async () => {
           await this.plugin.updateStudyGoal(goal.id, { done: true });
           this.render(`focus:goal:${goal.id}:done`);
         });
         this.claimFocus(`focus:goal:${goal.id}:done`, done);
       } else {
-        const reopen = buttons.createEl("button", { text: t("study-tools-view_0030"), attr: { "aria-label": `Reopen ${goal.title}` } });
+        const reopen = buttons.createEl("button", { text: t("study-tools-view_0030"), attr: { "aria-label": t("study-tools-view_0051", { title: goal.title }) } });
         reopen.addEventListener("click", async () => {
           await this.plugin.updateStudyGoal(goal.id, { done: false, minutes: Math.min(goal.minutes, goal.targetMinutes - 1) });
           this.render(`focus:goal:${goal.id}:reopen`);
@@ -361,7 +361,7 @@ class StudyToolsView extends ItemView {
         this.claimFocus(`focus:goal:${goal.id}:reopen`, reopen);
       }
       buttons
-        .createEl("button", { text: t("study-tools-view_0031"), cls: "qt-danger", attr: { "aria-label": `Delete goal ${goal.title}` } })
+        .createEl("button", { text: t("study-tools-view_0031"), cls: "qt-danger", attr: { "aria-label": t("study-tools-view_0052", { title: goal.title }) } })
         .addEventListener("click", async () => {
           await this.plugin.deleteWithUndo({ label: goal.title, remove: () => this.plugin.removeStudyGoal(goal.id), onChange: () => this.render("focus:goal-add") });
         });
@@ -422,7 +422,7 @@ class StudyToolsView extends ItemView {
       const issues = bulkCard.createDiv({ cls: "qt-study-issues", attr: { role: "status", "aria-live": "polite" } });
       for (const issue of this.issues.slice(0, 8)) issues.createDiv({ cls: "qt-study-issue", text: issue });
       const hidden = this.issues.length - 8;
-      if (hidden > 0) issues.createDiv({ cls: "qt-study-issue", text: `And ${hidden} more line${hidden === 1 ? "" : "s"} that ${hidden === 1 ? "was" : "were"} not added.` });
+      if (hidden > 0) issues.createDiv({ cls: "qt-study-issue", text: tp("study-tools-view_0053", hidden) });
     }
 
     const listCard = root.createDiv({ cls: "qt-study-card" });
@@ -445,7 +445,7 @@ class StudyToolsView extends ItemView {
       if (generated.questions) linked.push(`${generated.questions} question${generated.questions === 1 ? "" : "s"}`);
       main.createDiv({
         cls: "qt-study-row-meta",
-        text: `${lecture.course} · ${this.dateLabel(lecture.date)}${lecture.topics ? ` · ${lecture.topics}` : ""} · ${lecture.processed ? `Compiled${lecture.processedOn ? ` ${this.dateLabel(lecture.processedOn)}` : ""}` : "Not compiled"}${linked.length ? ` · Generated: ${linked.join(", ")}` : ""}`,
+        text: t("study-tools-view_0058", { course: lecture.course, date: this.dateLabel(lecture.date), topics: lecture.topics ? ` · ${lecture.topics}` : "", compiled: lecture.processed ? (lecture.processedOn ? t("study-tools-view_0055", { date: this.dateLabel(lecture.processedOn) }) : t("study-tools-view_0054")) : t("study-tools-view_0056"), linked: linked.length ? t("study-tools-view_0057", { items: linked.join(", ") }) : "" }),
       });
       const actions = row.createDiv({ cls: "qt-study-row-actions" });
       const sourcePath = str(lecture.processedPath || lecture.notePath).trim();
@@ -453,7 +453,7 @@ class StudyToolsView extends ItemView {
         actions.createEl("button", { text: t("study-tools-view_0040") }).addEventListener("click", () => this.plugin.openLecturePractice(lecture));
       }
       actions
-        .createEl("button", { text: t("study-tools-view_0041"), cls: "qt-danger", attr: { "aria-label": `Delete lecture ${lecture.title}` } })
+        .createEl("button", { text: t("study-tools-view_0041"), cls: "qt-danger", attr: { "aria-label": t("study-tools-view_0059", { title: lecture.title }) } })
         .addEventListener("click", async () => {
           await this.plugin.deleteWithUndo({ label: lecture.title, remove: () => this.plugin.removeStudyLecture(lecture.id), onChange: () => this.render() });
         });
@@ -479,7 +479,7 @@ class StudyToolsView extends ItemView {
         this.saveMessage(`Created ${file.path}.`);
         this.render("focus:cornell-create");
       } catch (e) {
-        new Notice(`Could not create the Cornell note: ${str(e && e.message ? e.message : e)}`);
+        new Notice(t("study-tools-view_0060", { detail: str(e && e.message ? e.message : e) }));
       }
     });
     this.claimFocus("focus:cornell-create", create);

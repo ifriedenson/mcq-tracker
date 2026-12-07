@@ -28,5 +28,19 @@
     "ctx": "prop text: @41",
     "vars": [],
     "es": "Cancelar"
+  },
+  "spaced-everything-modal_0006": {
+    "en": "Captured thought in {path}.",
+    "es": "Idea guardada en {path}.",
+    "ctx": "capture notice (human)",
+    "vars": [
+      "path"
+    ]
+  },
+  "spaced-everything-modal_0007": {
+    "en": "Could not create the captured thought.",
+    "es": "No se pudo crear la idea guardada.",
+    "ctx": "capture error (human)",
+    "vars": []
   }
 }

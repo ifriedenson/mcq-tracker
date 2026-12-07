@@ -1171,13 +1171,13 @@ class ReferenceView extends ItemView {
       const field = columnFields.createDiv({ cls: "qt-ref-graph-column" });
       const nameInput = field.createEl("input", {
         cls: "qt-ref-graph-column-name",
-        attr: { type: "text", "aria-label": `Table column ${index + 1} name`, placeholder: t("reference-view_0116"), name: "graph-column-name", autocomplete: "off" },
+        attr: { type: "text", "aria-label": t("reference-view_0211", { index: index + 1 }), placeholder: t("reference-view_0116"), name: "graph-column-name", autocomplete: "off" },
       });
       nameInput.value = column.name;
       nameInput.addEventListener("change", () => this.renameGraphColumn(index, nameInput.value));
       const expressionInput = field.createEl("input", {
         cls: "qt-ref-graph-column-expression",
-        attr: { type: "text", "aria-label": `Table column ${index + 1} expression`, placeholder: t("reference-view_0117") },
+        attr: { type: "text", "aria-label": t("reference-view_0212", { index: index + 1 }), placeholder: t("reference-view_0117") },
       });
       expressionInput.value = column.expression;
       expressionInput.addEventListener("input", () => {
@@ -1363,7 +1363,7 @@ class ReferenceView extends ItemView {
       }
       let best = traces[0];
       for (const trace of traces) if (Math.abs(trace.y - at.y) < Math.abs(best.y - at.y)) best = trace;
-      this.graphTraceEl.setText(`x = ${formatGraphTick(best.x)} · y = ${formatGraphTick(best.y)} · row ${best.rowIndex + 1}`);
+      this.graphTraceEl.setText(t("reference-view_0213", { x: formatGraphTick(best.x), y: formatGraphTick(best.y), row: best.rowIndex + 1 }));
     };
     this.graphCanvas.addEventListener("pointerdown", (event) => {
       if (!this.graphBuilt) return;
@@ -1449,7 +1449,7 @@ class ReferenceView extends ItemView {
     const wrap = rowEl.createDiv({ cls: "qt-ref-graph-slider" });
     const range = wrap.createEl("input", {
       cls: "qt-ref-graph-range",
-      attr: { type: "range", min: row.min, max: row.max, step: row.step, "aria-label": `${row.name} slider` },
+      attr: { type: "range", min: row.min, max: row.max, step: row.step, "aria-label": t("reference-view_0214", { name: row.name }) },
     });
     range.value = String(row.value);
     // Symbolic readout (no words): concatenation keeps it out of the catalogue.
@@ -1582,7 +1582,7 @@ class ReferenceView extends ItemView {
     toggle.addEventListener("click", () => this.toggleGraphFolder(index));
     const input = wrap.createEl("input", {
       cls: "qt-ref-graph-folder-name",
-      attr: { type: "text", placeholder: t("reference-view_0134"), "aria-label": `Folder name ${index + 1}` },
+      attr: { type: "text", placeholder: t("reference-view_0134"), "aria-label": t("reference-view_0215", { index: index + 1 }) },
     });
     input.value = row.folder;
     input.addEventListener("input", () => {

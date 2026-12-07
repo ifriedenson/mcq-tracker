@@ -165,7 +165,7 @@ function renderMatchPicker(options) {
   pairs.forEach((pair, i) => {
     const row = list.createDiv({ cls: "qt-match-row" });
     opts.renderLeft(pair.left, row.createDiv({ cls: "qt-match-left" }));
-    const sel = row.createEl("select", { cls: "qt-select qt-match-select", attr: { "aria-label": `Match item ${i + 1}` } });
+    const sel = row.createEl("select", { cls: "qt-select qt-match-select", attr: { "aria-label": t("view-helpers_0002", { index: i + 1 }) } });
     sel.createEl("option", { value: "", text: t("view-helpers_0001") });
     for (const idx of order) if (pairs[idx]) sel.createEl("option", { value: String(idx), text: str(pairs[idx].right) });
     sel.value = Number.isInteger(picks[i]) && picks[i] >= 0 ? String(picks[i]) : "";

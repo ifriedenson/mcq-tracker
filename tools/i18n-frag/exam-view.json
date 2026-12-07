@@ -403,5 +403,505 @@
     "ctx": "setAttr @444",
     "vars": [],
     "es": "Una prueba necesita al menos una sección"
+  },
+  "exam-view_0068": {
+    "en": "Could not restore your saved timed test: {detail}. It was set aside so the setup screen can open; start a new test, or check the developer console for details.",
+    "es": "No se pudo recuperar tu prueba cronometrada guardada: {detail}. Se apartó para que se pueda abrir la pantalla inicial; empieza una prueba nueva o revisa la consola de desarrollo para más detalles.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "detail"
+    ]
+  },
+  "exam-view_0069": {
+    "en": "Something went wrong drawing this screen: {detail}",
+    "es": "Algo salió mal al dibujar esta pantalla: {detail}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "detail"
+    ]
+  },
+  "exam-view_0071": {
+    "en": " (of {total})",
+    "es": " (de {total})",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "total"
+    ]
+  },
+  "exam-view_0072": {
+    "en": "Total: {questions} · {minutes}",
+    "es": "Total: {questions} · {minutes}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "questions",
+      "minutes"
+    ]
+  },
+  "exam-view_0075": {
+    "en": "Section {n}",
+    "es": "Sección {n}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "n"
+    ]
+  },
+  "exam-view_0076": {
+    "en": "Section {n} name",
+    "es": "Nombre de la sección {n}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "n"
+    ]
+  },
+  "exam-view_0077": {
+    "en": "Questions in section {n}",
+    "es": "Preguntas de la sección {n}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "n"
+    ]
+  },
+  "exam-view_0078": {
+    "en": "Minutes in section {n}",
+    "es": "Minutos de la sección {n}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "n"
+    ]
+  },
+  "exam-view_0079": {
+    "en": "{name} ({count} questions · {minutes} min)",
+    "es": "{name} ({count} preguntas · {minutes} min)",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "name",
+      "count",
+      "minutes"
+    ]
+  },
+  "exam-view_0082": {
+    "en": "No questions with an answer key or FRQ prompts matched. Check your filters and the written-response count.",
+    "es": "Ninguna pregunta con clave de respuestas ni enunciado de respuesta libre coincide. Revisa tus filtros y el número de respuestas escritas.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "exam-view_0083": {
+    "en": "Could not save the result for {name}.",
+    "es": "No se pudo guardar el resultado de {name}.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "name"
+    ]
+  },
+  "exam-view_0085": {
+    "en": "No missed question could become a flashcard.",
+    "es": "Ninguna pregunta fallada pudo convertirse en tarjeta.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "exam-view_0087": {
+    "en": "Could not make flashcards: {detail}",
+    "es": "No se pudieron crear las tarjetas: {detail}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "detail"
+    ]
+  },
+  "exam-view_0088": {
+    "en": "{label}: {correct}/{total} correct",
+    "es": "{label}: {correct}/{total} correctas",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "label",
+      "correct",
+      "total"
+    ]
+  },
+  "exam-view_0089": {
+    "en": "Rated {rated} of {answered} answered · average {avg} per answered question",
+    "es": "Calificadas {rated} de {answered} respondidas · media de {avg} por pregunta respondida",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "rated",
+      "answered",
+      "avg"
+    ]
+  },
+  "exam-view_0090": {
+    "en": "{name}: {correct}/{total}{frq} · {time}",
+    "es": "{name}: {correct}/{total}{frq} · {time}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "name",
+      "correct",
+      "total",
+      "frq",
+      "time"
+    ]
+  },
+  "exam-view_0091": {
+    "en": " + {n} FRQ",
+    "es": " + {n} FRQ",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "n"
+    ]
+  },
+  "exam-view_0092": {
+    "en": "{k}: {right}/{n}",
+    "es": "{k}: {right}/{n}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "k",
+      "right",
+      "n"
+    ]
+  },
+  "exam-view_0094": {
+    "en": "{n}. {name}",
+    "es": "{n}. {name}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "n",
+      "name"
+    ]
+  },
+  "exam-view_0095": {
+    "en": "FRQ: {title}",
+    "es": "FRQ: {title}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "title"
+    ]
+  },
+  "exam-view_0096": {
+    "en": "(blank)",
+    "es": "(en blanco)",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "exam-view_0097": {
+    "en": "A test needs at least one section, so Remove is unavailable until you add another.",
+    "es": "Una prueba necesita al menos una sección, así que Quitar no está disponible hasta que añadas otra.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "exam-view_0098": {
+    "en": "Question {n}",
+    "es": "Pregunta {n}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "n"
+    ]
+  },
+  "exam-view_0099": {
+    "en": "Answered",
+    "es": "Respondida",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "exam-view_0100": {
+    "en": "Not answered",
+    "es": "Sin responder",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "exam-view_0101": {
+    "en": "marked for review",
+    "es": "marcada para repasar",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "exam-view_0102": {
+    "en": "Five minutes left.",
+    "es": "Quedan cinco minutos.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "exam-view_0103": {
+    "en": "One minute left.",
+    "es": "Queda un minuto.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "exam-view_0104": {
+    "en": "Response saved",
+    "es": "Respuesta guardada",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "exam-view_0105": {
+    "en": "No response",
+    "es": "Sin respuesta",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "exam-view_0107": {
+    "en": "marked",
+    "es": "marcada",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "exam-view_0108": {
+    "en": "Matched {right}/{total}",
+    "es": "Coinciden {right}/{total}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "right",
+      "total"
+    ]
+  },
+  "exam-view_0109": {
+    "en": "You: {sel}",
+    "es": "Tu: {sel}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "sel"
+    ]
+  },
+  "exam-view_0110": {
+    "en": "No answer",
+    "es": "Sin respuesta",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "exam-view_0111": {
+    "en": "Answer: {key}",
+    "es": "Respuesta: {key}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "key"
+    ]
+  },
+  "exam-view_0112": {
+    "en": "Confidence: {label}",
+    "es": "Seguridad: {label}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "label"
+    ]
+  },
+  "exam-view_0113": {
+    "en": "Hide",
+    "es": "Ocultar",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "exam-view_0114": {
+    "en": "Review",
+    "es": "Repasar",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "exam-view_0115": {
+    "en": "No description.",
+    "es": "Sin descripción.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "exam-view_0116": {
+    "en": "Correct: {right}",
+    "es": "Correcta: {right}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "right"
+    ]
+  },
+  "exam-view_0117": {
+    "en": "You: {pick}",
+    "es": "Tu: {pick}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "pick"
+    ]
+  },
+  "exam-view_0118": {
+    "en": "Your answer: {mine} · Correct answer: {right}",
+    "es": "Tu respuesta: {mine} · Respuesta correcta: {right}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "mine",
+      "right"
+    ]
+  },
+  "exam-view_0119": {
+    "en": "Variant: {variant}",
+    "es": "Variante: {variant}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "variant"
+    ]
+  },
+  "exam-view_0120": {
+    "en": "All",
+    "es": "Todas",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "exam-view_0121": {
+    "en": "Missed",
+    "es": "Falladas",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "exam-view_0122": {
+    "en": "Marked",
+    "es": "Marcadas",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "exam-view_0123": {
+    "en": "Blank",
+    "es": "En blanco",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "exam-view_0070.one": {
+    "en": "{count} question in this range{range}. Change the filters in the practice view first if you want a different set.",
+    "es": "{count} pregunta en este intervalo{range}. Cambia los filtros primero en la vista de práctica si quieres otro conjunto.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "count",
+      "range"
+    ]
+  },
+  "exam-view_0070.other": {
+    "en": "{count} questions in this range{range}. Change the filters in the practice view first if you want a different set.",
+    "es": "{count} preguntas en este intervalo{range}. Cambia los filtros primero en la vista de práctica si quieres otro conjunto.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "count",
+      "range"
+    ]
+  },
+  "exam-view_0073.one": {
+    "en": "{count} question",
+    "es": "{count} pregunta",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "exam-view_0073.other": {
+    "en": "{count} questions",
+    "es": "{count} preguntas",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "exam-view_0074.one": {
+    "en": "{count} minute",
+    "es": "{count} minuto",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "exam-view_0074.other": {
+    "en": "{count} minutes",
+    "es": "{count} minutos",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "exam-view_0080.one": {
+    "en": "{count} question was left out because it has no answer key.",
+    "es": "Se omitió {count} pregunta porque no tiene clave de respuestas.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "exam-view_0080.other": {
+    "en": "{count} questions were left out because they have no answer key.",
+    "es": "Se omitieron {count} preguntas porque no tienen clave de respuestas.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "exam-view_0081.one": {
+    "en": "{count} parameterized question was left out because its variant could not be built.",
+    "es": "Se omitió {count} pregunta parametrizada porque no se pudo generar su variante.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "exam-view_0081.other": {
+    "en": "{count} parameterized questions were left out because their variants could not be built.",
+    "es": "Se omitieron {count} preguntas parametrizadas porque no se pudieron generar sus variantes.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "exam-view_0084.one": {
+    "en": "Made {count} flashcard in {deck}.",
+    "es": "Se creó {count} tarjeta en {deck}.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "count",
+      "deck"
+    ]
+  },
+  "exam-view_0084.other": {
+    "en": "Made {count} flashcards in {deck}.",
+    "es": "Se crearon {count} tarjetas en {deck}.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "count",
+      "deck"
+    ]
+  },
+  "exam-view_0086.one": {
+    "en": "Made {count} flashcard",
+    "es": "{count} tarjeta creada",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "exam-view_0086.other": {
+    "en": "Made {count} flashcards",
+    "es": "{count} tarjetas creadas",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "exam-view_0093.one": {
+    "en": "Make {count} flashcard from misses",
+    "es": "Crear {count} tarjeta de los fallos",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "exam-view_0093.other": {
+    "en": "Make {count} flashcards from misses",
+    "es": "Crear {count} tarjetas de los fallos",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "exam-view_0106.one": {
+    "en": "{count} rubric point",
+    "es": "{count} punto de rúbrica",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "exam-view_0106.other": {
+    "en": "{count} rubric points",
+    "es": "{count} puntos de rúbrica",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "count"
+    ]
   }
 }

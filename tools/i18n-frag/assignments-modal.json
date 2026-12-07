@@ -40,5 +40,13 @@
     "ctx": "prop text: @74",
     "vars": [],
     "es": "Cancelar"
+  },
+  "assignments-modal_0008": {
+    "en": "Could not save the assignment: {detail}. Your edits are still on the form; fix anything it asks for, then try again.",
+    "es": "No se pudo guardar la tarea: {detail}. Tus ediciones siguen en el formulario; corrige lo que te pida e inténtalo de nuevo.",
+    "ctx": "save error notice (human)",
+    "vars": [
+      "detail"
+    ]
   }
 }

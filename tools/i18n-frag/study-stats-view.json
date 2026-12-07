@@ -168,5 +168,330 @@
       "when"
     ],
     "es": "{when}: día futuro, nada registrado aún"
+  },
+  "study-stats-view_0029": {
+    "en": "{count} · {share}",
+    "es": "{count} · {share}",
+    "ctx": "study statistics UI (human)",
+    "vars": [
+      "count",
+      "share"
+    ]
+  },
+  "study-stats-view_0030.one": {
+    "en": "Again rate {rate} across {count} rated review.",
+    "es": "Tasa de Again {rate} en {count} repaso calificado.",
+    "ctx": "study statistics UI (human)",
+    "vars": [
+      "rate",
+      "count"
+    ]
+  },
+  "study-stats-view_0030.other": {
+    "en": "Again rate {rate} across {count} rated reviews.",
+    "es": "Tasa de Again {rate} en {count} repasos calificados.",
+    "ctx": "study statistics UI (human)",
+    "vars": [
+      "rate",
+      "count"
+    ]
+  },
+  "study-stats-view_0031": {
+    "en": "{durable} durable · {learning} still learning · {retention} of tracked items recalled on {days}+ distinct days.",
+    "es": "{durable} duraderos · {learning} aún en aprendizaje · {retention} de los elementos seguidos recordados en {days}+ días distintos.",
+    "ctx": "study statistics UI (human)",
+    "vars": [
+      "durable",
+      "learning",
+      "retention",
+      "days"
+    ]
+  },
+  "study-stats-view_0032.one": {
+    "en": "{count}/{required} day{durable} · {path}",
+    "es": "{count}/{required} día{durable} · {path}",
+    "ctx": "study statistics UI (human)",
+    "vars": [
+      "count",
+      "required",
+      "durable",
+      "path"
+    ]
+  },
+  "study-stats-view_0032.other": {
+    "en": "{count}/{required} days{durable} · {path}",
+    "es": "{count}/{required} días{durable} · {path}",
+    "ctx": "study statistics UI (human)",
+    "vars": [
+      "count",
+      "required",
+      "durable",
+      "path"
+    ]
+  },
+  "study-stats-view_0033": {
+    "en": " · durable {date}",
+    "es": " · duradero desde {date}",
+    "ctx": "study statistics UI (human)",
+    "vars": [
+      "date"
+    ]
+  },
+  "study-stats-view_0034.one": {
+    "en": "{count} active day",
+    "es": "{count} día activo",
+    "ctx": "study statistics UI (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "study-stats-view_0034.other": {
+    "en": "{count} active days",
+    "es": "{count} días activos",
+    "ctx": "study statistics UI (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "study-stats-view_0035.one": {
+    "en": "{count} week",
+    "es": "{count} semana",
+    "ctx": "study statistics UI (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "study-stats-view_0035.other": {
+    "en": "{count} weeks",
+    "es": "{count} semanas",
+    "ctx": "study statistics UI (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "study-stats-view_0036": {
+    "en": "{days} in the last {weeks}. These counters are permanent and survive history trimming.",
+    "es": "{days} en las últimas {weeks}. Estos contadores son permanentes y sobreviven a la limpieza del historial.",
+    "ctx": "study statistics UI (human)",
+    "vars": [
+      "days",
+      "weeks"
+    ]
+  },
+  "study-stats-view_0037": {
+    "en": "Week of {day}",
+    "es": "Semana del {day}",
+    "ctx": "study statistics UI (human)",
+    "vars": [
+      "day"
+    ]
+  },
+  "study-stats-view_0038.one": {
+    "en": "{when}: {count} review, {minutes} minutes",
+    "es": "{when}: {count} repaso, {minutes} minutos",
+    "ctx": "study statistics UI (human)",
+    "vars": [
+      "when",
+      "count",
+      "minutes"
+    ]
+  },
+  "study-stats-view_0038.other": {
+    "en": "{when}: {count} reviews, {minutes} minutes",
+    "es": "{when}: {count} repasos, {minutes} minutos",
+    "ctx": "study statistics UI (human)",
+    "vars": [
+      "when",
+      "count",
+      "minutes"
+    ]
+  },
+  "study-stats-view_0039": {
+    "en": "No reviews recorded on {day}.",
+    "es": "Sin repasos registrados el {day}.",
+    "ctx": "study statistics UI (human)",
+    "vars": [
+      "day"
+    ]
+  },
+  "study-stats-view_0040.one": {
+    "en": "{count} review · {accuracy} · {minutes} min · {cards} cards · {questions} questions · {notes} notes",
+    "es": "{count} repaso · {accuracy} · {minutes} min · {cards} tarjetas · {questions} preguntas · {notes} notas",
+    "ctx": "study statistics UI (human)",
+    "vars": [
+      "count",
+      "accuracy",
+      "minutes",
+      "cards",
+      "questions",
+      "notes"
+    ]
+  },
+  "study-stats-view_0040.other": {
+    "en": "{count} reviews · {accuracy} · {minutes} min · {cards} cards · {questions} questions · {notes} notes",
+    "es": "{count} repasos · {accuracy} · {minutes} min · {cards} tarjetas · {questions} preguntas · {notes} notas",
+    "ctx": "study statistics UI (human)",
+    "vars": [
+      "count",
+      "accuracy",
+      "minutes",
+      "cards",
+      "questions",
+      "notes"
+    ]
+  },
+  "study-stats-view_0041": {
+    "en": "Again {again} · Hard {hard} · Good {good} · Easy {easy}",
+    "es": "Again {again} · Hard {hard} · Good {good} · Easy {easy}",
+    "ctx": "study statistics UI (human)",
+    "vars": [
+      "again",
+      "hard",
+      "good",
+      "easy"
+    ]
+  },
+  "study-stats-view_0042.one": {
+    "en": "{count} FSRS card with a stability estimate.",
+    "es": "{count} tarjeta FSRS con una estimación de estabilidad.",
+    "ctx": "study statistics UI (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "study-stats-view_0042.other": {
+    "en": "{count} FSRS cards with a stability estimate.",
+    "es": "{count} tarjetas FSRS con una estimación de estabilidad.",
+    "ctx": "study statistics UI (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "study-stats-view_0043": {
+    "en": "Median {median}",
+    "es": "Mediana {median}",
+    "ctx": "study statistics UI (human)",
+    "vars": [
+      "median"
+    ]
+  },
+  "study-stats-view_0044.one": {
+    "en": "{slow} of {count} timed answer went over {threshold}× target ({share}). Average {avg}s; {fast} were at or under 75% of target.",
+    "es": "{slow} de {count} respuesta cronometrada superó el objetivo de {threshold}× ({share}). Media {avg}s; {fast} quedaron en el 75% del objetivo o por debajo.",
+    "ctx": "study statistics UI (human)",
+    "vars": [
+      "slow",
+      "count",
+      "threshold",
+      "share",
+      "avg",
+      "fast"
+    ]
+  },
+  "study-stats-view_0044.other": {
+    "en": "{slow} of {count} timed answers went over {threshold}× target ({share}). Average {avg}s; {fast} were at or under 75% of target.",
+    "es": "{slow} de {count} respuestas cronometradas superaron el objetivo de {threshold}× ({share}). Media {avg}s; {fast} quedaron en el 75% del objetivo o por debajo.",
+    "ctx": "study statistics UI (human)",
+    "vars": [
+      "slow",
+      "count",
+      "threshold",
+      "share",
+      "avg",
+      "fast"
+    ]
+  },
+  "study-stats-view_0045": {
+    "en": "{title} · {seconds}s against {target}s target ({ratio}×) · {date}",
+    "es": "{title} · {seconds}s frente al objetivo de {target}s ({ratio}×) · {date}",
+    "ctx": "study statistics UI (human)",
+    "vars": [
+      "title",
+      "seconds",
+      "target",
+      "ratio",
+      "date"
+    ]
+  },
+  "study-stats-view_0046.one": {
+    "en": "{count} review · {accuracy} · {minutes} min · {cards} cards · {questions} questions · {notes} notes",
+    "es": "{count} repaso · {accuracy} · {minutes} min · {cards} tarjetas · {questions} preguntas · {notes} notas",
+    "ctx": "study statistics UI (human)",
+    "vars": [
+      "count",
+      "accuracy",
+      "minutes",
+      "cards",
+      "questions",
+      "notes"
+    ]
+  },
+  "study-stats-view_0046.other": {
+    "en": "{count} reviews · {accuracy} · {minutes} min · {cards} cards · {questions} questions · {notes} notes",
+    "es": "{count} repasos · {accuracy} · {minutes} min · {cards} tarjetas · {questions} preguntas · {notes} notas",
+    "ctx": "study statistics UI (human)",
+    "vars": [
+      "count",
+      "accuracy",
+      "minutes",
+      "cards",
+      "questions",
+      "notes"
+    ]
+  },
+  "study-stats-view_0047": {
+    "en": "{kind} · {title} · {verdict} · {maturity}",
+    "es": "{kind} · {title} · {verdict} · {maturity}",
+    "ctx": "study statistics UI (human)",
+    "vars": [
+      "kind",
+      "title",
+      "verdict",
+      "maturity"
+    ]
+  },
+  "study-stats-view_0048": {
+    "en": "correct",
+    "es": "correcta",
+    "ctx": "study statistics UI (human)",
+    "vars": []
+  },
+  "study-stats-view_0049": {
+    "en": "missed",
+    "es": "fallada",
+    "ctx": "study statistics UI (human)",
+    "vars": []
+  },
+  "study-stats-view_0050.one": {
+    "en": "{kind} · {count} lapse · {path}",
+    "es": "{kind} · {count} lapso · {path}",
+    "ctx": "study statistics UI (human)",
+    "vars": [
+      "kind",
+      "count",
+      "path"
+    ]
+  },
+  "study-stats-view_0050.other": {
+    "en": "{kind} · {count} lapses · {path}",
+    "es": "{kind} · {count} lapsos · {path}",
+    "ctx": "study statistics UI (human)",
+    "vars": [
+      "kind",
+      "count",
+      "path"
+    ]
+  },
+  "study-stats-view_0051": {
+    "en": "Shown",
+    "es": "Mostrado",
+    "ctx": "study statistics UI (human)",
+    "vars": []
+  },
+  "study-stats-view_0052": {
+    "en": "Show",
+    "es": "Mostrar",
+    "ctx": "study statistics UI (human)",
+    "vars": []
   }
 }

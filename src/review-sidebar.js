@@ -286,22 +286,22 @@ class ReviewSidebarView extends ItemView {
     const main = item.createDiv({ cls: "qt-review-sidebar-row-main" });
     const titleRow = main.createDiv({ cls: "qt-review-sidebar-row-title-row" });
     const title = titleRow.createEl("button", { cls: "qt-review-sidebar-row-title", text: row.title });
-    title.setAttr("aria-label", `Open ${row.title}`);
+    title.setAttr("aria-label", t("review-sidebar_0028", { title: row.title }));
     title.addEventListener("click", () => this.openPath(row.path));
     if (row.isNew) titleRow.createSpan({ cls: "qt-review-sidebar-badge", text: t("review-sidebar_0019") });
     const meta = main.createDiv({ cls: "qt-review-sidebar-row-meta" });
-    const dueLabel = row.status === "overdue" ? `${Math.abs(row.days)}d overdue` : row.status === "due" ? "due today" : `due ${row.due}`;
+    const dueLabel = row.status === "overdue" ? t("review-sidebar_0029", { days: Math.abs(row.days) }) : row.status === "due" ? t("review-sidebar_0030") : t("review-sidebar_0031", { due: row.due });
     meta.setText([row.set, dueLabel, workloadLabel(row.minutes), this.algorithmFor(row.path)].filter(Boolean).join(" · "));
-    if (row.isNew) meta.setText([row.set, "new", workloadLabel(row.minutes), this.algorithmFor(row.path)].filter(Boolean).join(" · "));
+    if (row.isNew) meta.setText([row.set, t("review-sidebar_0032"), workloadLabel(row.minutes), this.algorithmFor(row.path)].filter(Boolean).join(" · "));
 
     const actions = item.createDiv({ cls: "qt-review-sidebar-row-actions" });
     const review = actions.createEl("button", { cls: "qt-review-sidebar-review", text: t("review-sidebar_0020") });
-    review.setAttr("aria-label", `Review ${row.title}`);
+    review.setAttr("aria-label", t("review-sidebar_0033", { title: row.title }));
     review.addEventListener("click", (event) => {
       event.stopPropagation();
       this.openForReview(row.path);
     });
-    const more = actions.createEl("button", { cls: "qt-icon-button", attr: { "aria-label": `Actions for ${row.title}`, title: "Actions" } });
+    const more = actions.createEl("button", { cls: "qt-icon-button", attr: { "aria-label": t("review-sidebar_0034", { title: row.title }), title: t("review-sidebar_0035") } });
     setIcon(more, "more-horizontal");
     more.addEventListener("click", (event) => {
       event.stopPropagation();
@@ -452,7 +452,7 @@ class ReviewSidebarView extends ItemView {
     }
     await this.plugin.deleteWithUndo({
       label: file.basename,
-      text: `Removed “${file.basename}” from review. Its schedule and history are kept.`,
+      text: t("review-sidebar_0036", { name: file.basename }),
       capture: () => ({ excluded: readExcluded() }),
       remove: () => this.plugin.removeNoteFromReview(file, { silent: true }),
       restore: (before) => this.plugin.setNoteReviewExcluded(file, before.excluded === true),

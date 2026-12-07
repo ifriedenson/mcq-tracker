@@ -23,7 +23,7 @@ const VIEW_TYPE_TEST = "question-tracker-test";
 const WARN_MARKS = [300, 60];
 
 function timeWarningText(mark) {
-  return mark > 60 ? "Five minutes left." : "One minute left.";
+  return mark > 60 ? t("exam-view_0102") : t("exam-view_0103");
 }
 
 /** A matching item is answered only when every row has a pick. */
@@ -156,7 +156,7 @@ class TestView extends ItemView {
     } catch (e) {
       console.error("MCQ Tracker: couldn't restore the saved timed test", e);
       // A silent reset looked like the saved test vanished on its own.
-      new Notice(`Could not restore your saved timed test: ${errorDetail(e)}. It was set aside so the setup screen can open; start a new test, or check the developer console for details.`, 12000);
+      new Notice(t("exam-view_0068", { detail: errorDetail(e) }), 12000);
       this.items = [];
       this.phase = "setup";
       this.plugin.settings.testSession = null; // a broken saved test must not block the view
@@ -382,7 +382,7 @@ class TestView extends ItemView {
       root.empty();
       root.removeClass("qt-wide");
       root.createEl("h2", { text: t("exam-view_0008") });
-      root.createDiv({ cls: "qt-hint", text: `Something went wrong drawing this screen: ${e && e.message ? e.message : e}` });
+      root.createDiv({ cls: "qt-hint", text: t("exam-view_0069", { detail: e && e.message ? e.message : e }) });
       const reset = root.createEl("button", { text: t("exam-view_0009"), cls: "mod-cta qt-primary" });
       reset.addEventListener("click", async () => {
         this.items = [];
@@ -407,7 +407,9 @@ class TestView extends ItemView {
     const pool = sliceQuestionRange(all, d.from, d.to);
     root.createDiv({
       cls: "qt-count",
-      text: `${pool.length} question${pool.length === 1 ? "" : "s"} in this range${pool.length !== all.length ? ` (of ${all.length})` : ""}. Change the filters in the practice view first if you want a different set.`,
+      text: tp("exam-view_0070", pool.length, {
+        range: pool.length !== all.length ? t("exam-view_0071", { total: all.length }) : "",
+      }),
     });
     root.createDiv({
       cls: "qt-hint",
@@ -415,7 +417,7 @@ class TestView extends ItemView {
     });
 
     if (!Array.isArray(this.sectionsDraft) || !this.sectionsDraft.length) {
-      this.sectionsDraft = [{ name: "Section 1", count: d.count, minutes: d.minutes }];
+      this.sectionsDraft = [{ name: t("exam-view_0075", { n: 1 }), count: d.count, minutes: d.minutes }];
     }
     const draft = this.sectionsDraft;
     root.createDiv({ cls: "qt-label", text: t("exam-view_0012") });
@@ -426,22 +428,24 @@ class TestView extends ItemView {
     const refreshTotal = () => {
       const n = draft.reduce((sum, s) => sum + Math.max(1, parseInt(s.count, 10) || 1), 0);
       const mins = draft.reduce((sum, s) => sum + Math.max(1, parseInt(s.minutes, 10) || 1), 0);
-      totalLine.setText(`Total: ${n} question${n === 1 ? "" : "s"} · ${mins} minute${mins === 1 ? "" : "s"}`);
+      totalLine.setText(
+        t("exam-view_0072", { questions: tp("exam-view_0073", n), minutes: tp("exam-view_0074", mins) })
+      );
     };
     const paintSections = () => {
       sectionRows.empty();
       draft.forEach((section, i) => {
         const row = sectionRows.createDiv({ cls: "qt-row qt-section-row" });
-        const name = row.createEl("input", { type: "text", cls: "qt-fsearch", attr: { placeholder: `Section ${i + 1}`, "aria-label": `Section ${i + 1} name` } });
-        name.value = section.name || `Section ${i + 1}`;
+        const name = row.createEl("input", { type: "text", cls: "qt-fsearch", attr: { placeholder: t("exam-view_0075", { n: i + 1 }), "aria-label": t("exam-view_0076", { n: i + 1 }) } });
+        name.value = section.name || t("exam-view_0075", { n: i + 1 });
         name.addEventListener("input", () => (section.name = name.value));
-        const count = row.createEl("input", { type: "number", cls: "qt-spr", attr: { min: "1", max: "200", "aria-label": `Questions in section ${i + 1}` } });
+        const count = row.createEl("input", { type: "number", cls: "qt-spr", attr: { min: "1", max: "200", "aria-label": t("exam-view_0077", { n: i + 1 }) } });
         count.value = String(section.count || 1);
         count.addEventListener("input", () => {
           section.count = Math.max(1, parseInt(count.value, 10) || 1);
           refreshTotal();
         });
-        const mins = row.createEl("input", { type: "number", cls: "qt-spr", attr: { min: "1", max: "300", "aria-label": `Minutes in section ${i + 1}` } });
+        const mins = row.createEl("input", { type: "number", cls: "qt-spr", attr: { min: "1", max: "300", "aria-label": t("exam-view_0078", { n: i + 1 }) } });
         mins.value = String(section.minutes || 1);
         mins.addEventListener("input", () => {
           section.minutes = Math.max(1, parseInt(mins.value, 10) || 1);
@@ -457,14 +461,12 @@ class TestView extends ItemView {
         });
       });
       refreshTotal();
-      removeHint.setText(
-        draft.length === 1 ? "A test needs at least one section, so Remove is unavailable until you add another." : ""
-      );
+      removeHint.setText(draft.length === 1 ? t("exam-view_0097") : "");
     };
     paintSections();
     const addSection = root.createEl("button", { text: t("exam-view_0016") });
     addSection.addEventListener("click", () => {
-      draft.push({ name: `Section ${draft.length + 1}`, count: 10, minutes: 12 });
+      draft.push({ name: t("exam-view_0075", { n: draft.length + 1 }), count: 10, minutes: 12 });
       this.render();
     });
 
@@ -508,7 +510,12 @@ class TestView extends ItemView {
       root.createDiv({ cls: "qt-label", text: t("exam-view_0038") });
       const bpSel = root.createEl("select", { cls: "qt-select", attr: { "aria-label": t("exam-view_0039") } });
       bpSel.createEl("option", { value: "", text: t("exam-view_0040") });
-      st.testBlueprints.forEach((bp, i) => bpSel.createEl("option", { value: String(i), text: `${bp.name} (${bp.count} questions · ${bp.minutes} min)` }));
+      st.testBlueprints.forEach((bp, i) =>
+        bpSel.createEl("option", {
+          value: String(i),
+          text: t("exam-view_0079", { name: bp.name, count: bp.count, minutes: bp.minutes }),
+        })
+      );
       bpSel.addEventListener("change", () => {
         const bp = st.testBlueprints[Number(bpSel.value)];
         if (!bp) return;
@@ -650,18 +657,14 @@ class TestView extends ItemView {
     const frqNotes = frqCount ? await this.frqCandidates(frqCount) : [];
     for (const note of frqNotes) items.push(frqTestItem(this.app, note));
     if (!items.length) {
-      new Notice(
-        variantErrors
-          ? `${variantErrors} parameterized question${variantErrors === 1 ? " was" : "s were"} left out because its variant could not be built.`
-          : "No questions with an answer key or FRQ prompts matched. Check your filters and the written-response count."
-      );
+      new Notice(variantErrors ? tp("exam-view_0081", variantErrors) : t("exam-view_0082"));
       this.phase = "setup";
       this.sections = [];
       this.render();
       return;
     }
-    if (noKey) new Notice(`${noKey} question${noKey === 1 ? " was" : "s were"} left out because ${noKey === 1 ? "it has" : "they have"} no answer key.`, 6000);
-    if (variantErrors) new Notice(`${variantErrors} parameterized question${variantErrors === 1 ? " was" : "s were"} left out because its variant could not be built.`, 7000);
+    if (noKey) new Notice(tp("exam-view_0080", noKey), 6000);
+    if (variantErrors) new Notice(tp("exam-view_0081", variantErrors), 7000);
     if (frqCount && !frqNotes.length) new Notice(t("exam-view_0003"), 6000);
     this.items = items;
     this.startedAt = Date.now();
@@ -709,10 +712,12 @@ class TestView extends ItemView {
       /* The name stays "Question 3" so a repaint can hand focus back; the
          answered and flagged state travels beside it as the description and
          the current question is marked with aria-current. */
-      btn.setAttr("aria-label", `Question ${i + 1}`);
+      btn.setAttr("aria-label", t("exam-view_0098", { n: i + 1 }));
       btn.setAttr("aria-current", current ? "true" : "false");
       if (desc) {
-        const state = [answered ? "Answered" : "Not answered", flagged ? "marked for review" : ""].filter(Boolean).join(", ");
+        const state = [answered ? t("exam-view_0099") : t("exam-view_0100"), flagged ? t("exam-view_0101") : ""]
+          .filter(Boolean)
+          .join(", ");
         desc.setText(state);
       }
     });
@@ -992,7 +997,7 @@ class TestView extends ItemView {
           variantSeed: it.variant && it.variant.ok ? it.variant.seed : undefined,
         });
       } catch (e) {
-        new Notice(`Couldn't save the result for ${it.file.basename}.`);
+        new Notice(t("exam-view_0083", { name: it.file.basename }));
       }
     }
     const objective = this.items.filter((it) => it.mode !== "frq");
@@ -1043,9 +1048,9 @@ class TestView extends ItemView {
     try {
       const deck = str(this.result && this.result.course) || "Test misses";
       const made = await this.plugin.createCardsFromMissed(missed, { deck });
-      new Notice(made ? `Made ${made} flashcard${made === 1 ? "" : "s"} in ${deck}.` : "No missed question could become a flashcard.", 8000);
+      new Notice(made ? tp("exam-view_0084", made, { deck }) : t("exam-view_0085"), 8000);
       if (button) {
-        if (made) button.setText(`Made ${made} flashcard${made === 1 ? "" : "s"}`);
+        if (made) button.setText(tp("exam-view_0086", made));
         else {
           button.disabled = false;
           button.setText(t("exam-view_0005"));
@@ -1056,7 +1061,7 @@ class TestView extends ItemView {
         button.disabled = false;
         button.setText(t("exam-view_0006"));
       }
-      new Notice(`Could not make flashcards: ${e && e.message ? e.message : e}`, 8000);
+      new Notice(t("exam-view_0087", { detail: e && e.message ? e.message : e }), 8000);
     } finally {
       this.busy = false;
     }
@@ -1092,12 +1097,16 @@ class TestView extends ItemView {
         if (!level.total) continue;
         confChips.createSpan({
           cls: "qt-chip",
-          text: `${level.label}: ${level.correct}/${level.total} correct`,
+          text: t("exam-view_0088", { label: level.label, correct: level.correct, total: level.total }),
         });
       }
       root.createDiv({
         cls: "qt-hint",
-        text: `Rated ${r.confidence.rated} of ${r.answered} answered · average ${fmtClock(r.avgSeconds)} per answered question`,
+        text: t("exam-view_0089", {
+          rated: r.confidence.rated,
+          answered: r.answered,
+          avg: fmtClock(r.avgSeconds),
+        }),
       });
     }
 
@@ -1107,7 +1116,13 @@ class TestView extends ItemView {
       for (const section of r.sections) {
         sectionChips.createSpan({
           cls: "qt-chip",
-          text: `${section.name}: ${section.correct}/${section.total}${section.frq ? ` + ${section.frq} FRQ` : ""} · ${fmtClock(section.seconds)}`,
+          text: t("exam-view_0090", {
+            name: section.name,
+            correct: section.correct,
+            total: section.total,
+            frq: section.frq ? t("exam-view_0091", { n: section.frq }) : "",
+            time: fmtClock(section.seconds),
+          }),
         });
       }
     }
@@ -1126,7 +1141,7 @@ class TestView extends ItemView {
       root.createDiv({ cls: "qt-label", text: t("exam-view_0054") });
       const chips = root.createDiv({ cls: "qt-chips" });
       for (const [k, e] of [...bySkill.entries()].sort((a, b) => a[1].right / a[1].n - b[1].right / b[1].n)) {
-        chips.createSpan({ cls: "qt-chip", text: `${k}: ${e.right}/${e.n}` });
+        chips.createSpan({ cls: "qt-chip", text: t("exam-view_0092", { k, right: e.right, n: e.n }) });
       }
     }
 
@@ -1142,14 +1157,19 @@ class TestView extends ItemView {
     const missed = this.items.filter((it) => it.mode !== "frq" && it.answered && !it.correct);
     if (missed.length && typeof p.createCardsFromMissed === "function") {
       const cards = acts.createEl("button", {
-        text: `Make ${missed.length} flashcard${missed.length === 1 ? "" : "s"} from misses`,
+        text: tp("exam-view_0093", missed.length),
         cls: "qt-grow",
       });
       cards.addEventListener("click", () => this.makeFlashcards(cards, missed));
     }
 
     const fl = root.createDiv({ cls: "qt-chips" });
-    const filters = [["all", "All"], ["missed", "Missed"], ["flagged", "Marked"], ["blank", "Blank"]];
+    const filters = [
+      ["all", t("exam-view_0120")],
+      ["missed", t("exam-view_0121")],
+      ["flagged", t("exam-view_0122")],
+      ["blank", t("exam-view_0123")],
+    ];
     for (const [id, label] of filters) {
       const c = fl.createEl("button", { text: label, cls: "qt-chip" });
       if (this.filter === id) c.addClass("is-selected");
@@ -1171,27 +1191,35 @@ class TestView extends ItemView {
       const mark = isFrq ? "✎" : !it.answered ? "-" : it.correct ? "✓" : "✗";
       head.createSpan({ cls: `qt-tmark ${!it.answered ? "is-blank" : it.correct ? "is-right" : "is-wrong"}`, text: mark });
       const info = head.createDiv({ cls: "qt-ins-main" });
-      info.createDiv({ cls: "qt-ins-name", text: `${i + 1}. ${isFrq ? `FRQ: ${it.note.title}` : it.fm.skill || it.file.basename}` });
+      info.createDiv({
+        cls: "qt-ins-name",
+        text: t("exam-view_0094", {
+          n: i + 1,
+          name: isFrq ? t("exam-view_0095", { title: it.note.title }) : it.fm.skill || it.file.basename,
+        }),
+      });
       const bits = isFrq
         ? [
-            it.answered ? "Response saved" : "No response",
-            `${it.note.maxPoints} rubric point${it.note.maxPoints === 1 ? "" : "s"}`,
+            it.answered ? t("exam-view_0104") : t("exam-view_0105"),
+            tp("exam-view_0106", it.note.maxPoints),
             fmtClock(Math.round(it.seconds)),
-            it.flagged ? "marked" : "",
+            it.flagged ? t("exam-view_0107") : "",
           ].filter(Boolean)
         : [
             it.answered
               ? it.mode === "match" && it.answerCheck
-                ? `Matched ${it.answerCheck.right}/${it.answerCheck.total}`
-                : `You: ${it.sel}`
-              : "No answer",
-            it.key ? `Answer: ${it.key}` : "",
+                ? t("exam-view_0108", { right: it.answerCheck.right, total: it.answerCheck.total })
+                : t("exam-view_0109", { sel: it.sel })
+              : t("exam-view_0110"),
+            it.key ? t("exam-view_0111", { key: it.key }) : "",
             fmtClock(Math.round(it.seconds)),
-            it.answered && it.conf ? `Confidence: ${p.settings.confidenceLabels[it.conf - 1] || it.conf}` : "",
-            it.flagged ? "marked" : "",
+            it.answered && it.conf
+              ? t("exam-view_0112", { label: p.settings.confidenceLabels[it.conf - 1] || it.conf })
+              : "",
+            it.flagged ? t("exam-view_0107") : "",
           ].filter(Boolean);
       info.createDiv({ cls: "qt-hint", text: bits.join(" · ") });
-      const tg = head.createEl("button", { text: this.expanded.has(i) ? "Hide" : "Review" });
+      const tg = head.createEl("button", { text: this.expanded.has(i) ? t("exam-view_0113") : t("exam-view_0114") });
       tg.addEventListener("click", () => {
         if (this.expanded.has(i)) this.expanded.delete(i);
         else this.expanded.add(i);
@@ -1220,7 +1248,7 @@ class TestView extends ItemView {
         const row = rubric.createDiv({ cls: "qt-frq-criterion" });
         const text = row.createDiv({ cls: "qt-frq-criterion-text" });
         text.createEl("strong", { text: criterion.label });
-        text.createDiv({ cls: "qt-hint", text: criterion.description || "No description." });
+        text.createDiv({ cls: "qt-hint", text: criterion.description || t("exam-view_0115") });
         row.createSpan({ cls: "qt-frq-max", text: `/ ${criterion.points}` });
       }
       const row = d.createDiv({ cls: "qt-row" });
@@ -1263,19 +1291,30 @@ class TestView extends ItemView {
       for (const row of it.answerCheck.rows) {
         const line = list.createDiv({ cls: `qt-match-review-row ${row.correct ? "is-right" : "is-wrong"}` });
         renderMarkdownInto(this.app, row.left, line.createDiv({ cls: "qt-match-left" }), path, this);
-        line.createDiv({ cls: "qt-match-review-answer", text: `Correct: ${row.right}` });
-        if (!row.correct) line.createDiv({ cls: "qt-match-review-mine", text: `You: ${row.picked || "(blank)"}` });
+        line.createDiv({ cls: "qt-match-review-answer", text: t("exam-view_0116", { right: row.right }) });
+        if (!row.correct) {
+          line.createDiv({
+            cls: "qt-match-review-mine",
+            text: t("exam-view_0117", { pick: row.picked || t("exam-view_0096") }),
+          });
+        }
       }
     }
     if (it.mode === "multi") {
       const keyText = formatChoiceSet(parseChoiceSet(it.key)) || it.key;
-      const mineText = formatChoiceSet(parseChoiceSet(it.sel)) || it.sel || "(blank)";
+      const mineText = formatChoiceSet(parseChoiceSet(it.sel)) || it.sel || t("exam-view_0096");
       d.createDiv({ cls: "qt-hint", text: t("exam-view_0062", { keyText, mineText }) });
     }
     if (it.mode === "spr") {
-      d.createDiv({ cls: "qt-hint", text: `Your answer: ${it.sel || "(blank)"} · Correct answer: ${it.key}` });
+      d.createDiv({
+        cls: "qt-hint",
+        text: t("exam-view_0118", { mine: it.sel || t("exam-view_0096"), right: it.key }),
+      });
       if (it.variant && it.variant.ok && Object.keys(it.variant.values || {}).length) {
-        d.createDiv({ cls: "qt-hint qt-variant", text: `Variant: ${variantSummary(it.variant.values)}` });
+        d.createDiv({
+          cls: "qt-hint qt-variant",
+          text: t("exam-view_0119", { variant: variantSummary(it.variant.values) }),
+        });
       }
       if (it.answerCheck && it.answerCheck.interpreted) {
         d.createDiv({ cls: "qt-hint qt-numeric-check", text: it.answerCheck.interpreted });

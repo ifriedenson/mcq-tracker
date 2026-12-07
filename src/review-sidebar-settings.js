@@ -112,7 +112,7 @@ function renderReviewSidebarSettings(containerEl, plugin, redisplay) {
   const queue = plugin.getNoteQueue({ limit: 0 });
   new Setting(containerEl)
     .setName(t("review-sidebar-settings_0021"))
-    .setDesc(`${queue.counts.due} note${queue.counts.due === 1 ? "" : "s"} · ${workloadLabel(plugin.reviewCalendarSnapshot({ days: 7 }).next7.minutes)} in the next 7 days.`)
+    .setDesc(tp("review-sidebar-settings_0027", queue.counts.due, { workload: workloadLabel(plugin.reviewCalendarSnapshot({ days: 7 }).next7.minutes) }))
     .addButton((button) => button.setButtonText(t("review-sidebar-settings_0022")).onClick(() => plugin.activateReviewSidebar()))
     .addButton((button) => button.setButtonText(t("review-sidebar-settings_0023")).onClick(() => plugin.activateReviewCalendar()));
   containerEl.createEl("p", {

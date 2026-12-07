@@ -28,5 +28,115 @@
     "ctx": "prop text: @70",
     "vars": [],
     "es": "Aplicar marcadas"
+  },
+  "calculation-preview-modal_0006": {
+    "en": "Apply {path}",
+    "es": "Aplicar {path}",
+    "ctx": "checkbox aria-label",
+    "vars": [
+      "path"
+    ]
+  },
+  "calculation-preview-modal_0007": {
+    "en": "Agrees",
+    "es": "Coincide",
+    "ctx": "status chip",
+    "vars": []
+  },
+  "calculation-preview-modal_0008": {
+    "en": "Disagrees",
+    "es": "No coincide",
+    "ctx": "status chip",
+    "vars": []
+  },
+  "calculation-preview-modal_0009": {
+    "en": "Could not check",
+    "es": "No se pudo comprobar",
+    "ctx": "status chip",
+    "vars": []
+  },
+  "calculation-preview-modal_0010": {
+    "en": "Needs review",
+    "es": "Requiere revisión",
+    "ctx": "status chip",
+    "vars": []
+  },
+  "calculation-preview-modal_0011": {
+    "en": "Nothing has been written yet. The plugin compared each note's stored numeric answer with its calculation or answer formula. Tick the notes you want to update, then apply the check results.",
+    "es": "Aún no se ha escrito nada. El complemento comparó la respuesta numérica guardada de cada nota con su cálculo o fórmula de respuesta. Marca las notas que quieras actualizar y aplica los resultados.",
+    "ctx": "header description",
+    "vars": []
+  },
+  "calculation-preview-modal_0012": {
+    "en": "{key}: {before} → {after}",
+    "es": "{key}: {before} → {after}",
+    "ctx": "change row",
+    "vars": [
+      "key",
+      "before",
+      "after"
+    ]
+  },
+  "calculation-preview-modal_0013.one": {
+    "en": "Updated calculation checks in {count} note.",
+    "es": "Comprobaciones de cálculo actualizadas en {count} nota.",
+    "ctx": "applied notice one",
+    "vars": [
+      "count"
+    ]
+  },
+  "calculation-preview-modal_0013.other": {
+    "en": "Updated calculation checks in {count} notes.",
+    "es": "Comprobaciones de cálculo actualizadas en {count} notas.",
+    "ctx": "applied notice other",
+    "vars": [
+      "count"
+    ]
+  },
+  "calculation-preview-modal_0014.one": {
+    "en": "Skipped {count} note that changed during review.",
+    "es": "Se omitió {count} nota que cambió durante la revisión.",
+    "ctx": "skipped notice one",
+    "vars": [
+      "count"
+    ]
+  },
+  "calculation-preview-modal_0014.other": {
+    "en": "Skipped {count} notes that changed during review.",
+    "es": "Se omitieron {count} notas que cambiaron durante la revisión.",
+    "ctx": "skipped notice other",
+    "vars": [
+      "count"
+    ]
+  },
+  "calculation-preview-modal_0015.one": {
+    "en": "Could not update {count} note.",
+    "es": "No se pudo actualizar {count} nota.",
+    "ctx": "failed notice one",
+    "vars": [
+      "count"
+    ]
+  },
+  "calculation-preview-modal_0015.other": {
+    "en": "Could not update {count} notes.",
+    "es": "No se pudieron actualizar {count} notas.",
+    "ctx": "failed notice other",
+    "vars": [
+      "count"
+    ]
+  },
+  "calculation-preview-modal_0016": {
+    "en": "Could not apply the calculation checks: {error}",
+    "es": "No se pudieron aplicar las comprobaciones de cálculo: {error}",
+    "ctx": "apply error",
+    "vars": [
+      "error"
+    ]
+  },
+  "calculation-preview-modal_0017": {
+    "en": "(empty)",
+    "es": "(vacío)",
+    "ctx": "empty value",
+    "vars": []
   }
 }

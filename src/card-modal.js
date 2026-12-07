@@ -212,7 +212,7 @@ class CardModal extends QtModal {
         this.onDone(result);
       } catch (e) {
         save.disabled = false;
-        new Notice(`Could not create the card: ${errorDetail(e)}. Your fields are still filled in; fix anything it asks for, then try again.`, 9000);
+        new Notice(t("card-modal_0048", { detail: errorDetail(e) }), 9000);
       }
     });
   }

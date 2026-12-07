@@ -166,5 +166,38 @@
     "ctx": "prop text: @456",
     "vars": [],
     "es": "Abrir PDF"
+  },
+  "paper-scanner_0029": {
+    "en": "Crop photo {n}",
+    "es": "Recortar foto {n}",
+    "ctx": "crop heading (human)",
+    "vars": [
+      "n"
+    ]
+  },
+  "paper-scanner_0030": {
+    "en": "Converting photo {i} of {total}...",
+    "es": "Convirtiendo la foto {i} de {total}...",
+    "ctx": "progress status (human)",
+    "vars": [
+      "i",
+      "total"
+    ]
+  },
+  "paper-scanner_0031.one": {
+    "en": "Saved {count} page in {path}.",
+    "es": "Se guardó {count} página en {path}.",
+    "ctx": "done summary one (human)",
+    "vars": [
+      "path"
+    ]
+  },
+  "paper-scanner_0031.other": {
+    "en": "Saved {count} pages in {path}.",
+    "es": "Se guardaron {count} páginas en {path}.",
+    "ctx": "done summary other (human)",
+    "vars": [
+      "path"
+    ]
   }
 }

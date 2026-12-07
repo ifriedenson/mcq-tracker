@@ -173,7 +173,7 @@ class TableControlsView extends ItemView {
             try {
               pending = this.plugin.runTableAction(id);
             } catch (error) {
-              new Notice(`The table action failed: ${errorDetail(error)}. Nothing was changed; try again.`, 9000);
+              new Notice(t("table-controls-view_0007", { detail: errorDetail(error) }), 9000);
               return;
             }
             Promise.resolve(pending)
@@ -181,7 +181,7 @@ class TableControlsView extends ItemView {
                 if (value && value.ok === false && value.message) new Notice(value.message);
                 this.draw();
               })
-              .catch((error) => new Notice(`The table action failed: ${errorDetail(error)}. Nothing was changed; try again.`, 9000));
+              .catch((error) => new Notice(t("table-controls-view_0007", { detail: errorDetail(error) }), 9000));
           });
         }
       }

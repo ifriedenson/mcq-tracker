@@ -38,7 +38,7 @@ class ChatMemoryModal extends QtModal {
         this.plugin.updateMemoryFact(fact.id, input.value);
         this.render();
       });
-      const remove = row.createEl("button", { text: t("chat-memory-modal_0006"), attr: { "aria-label": `Remove saved fact ${fact.text}` } });
+      const remove = row.createEl("button", { text: t("chat-memory-modal_0006"), attr: { "aria-label": t("chat-memory-modal_0010", { fact: fact.text }) } });
       remove.addEventListener("click", () => {
         this.plugin.deleteWithUndo({ label: fact.text, remove: () => this.plugin.removeMemoryFact(fact.id), onChange: () => this.render() });
       });
@@ -56,7 +56,7 @@ class ChatMemoryModal extends QtModal {
     });
     contentEl.createDiv({
       cls: "qt-hint",
-      text: `At most ${chatMemory.MAX_FACTS} facts of ${chatMemory.MAX_FACT} characters each. Nothing leaves this device.`,
+      text: t("chat-memory-modal_0011", { max: chatMemory.MAX_FACTS, chars: chatMemory.MAX_FACT }),
     });
   }
 }

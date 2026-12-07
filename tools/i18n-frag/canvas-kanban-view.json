@@ -28,5 +28,13 @@
     "ctx": "prop text: @45",
     "vars": [],
     "es": "Hecho"
+  },
+  "canvas-kanban-view_0006": {
+    "en": "Unassigned ({count})",
+    "es": "Sin asignar ({count})",
+    "ctx": "column heading (human)",
+    "vars": [
+      "count"
+    ]
   }
 }

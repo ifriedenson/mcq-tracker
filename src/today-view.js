@@ -122,9 +122,10 @@ class TodayView extends ItemView {
     // The heading comes first in the DOM; CSS orders the date above it visually.
     header.createEl("h2", { text: t("today-view_0004") });
     this.dateEl = header.createDiv({ cls: "qt-today-date", text: now.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" }) });
+    const hiddenBit = hidden ? t("today-view_0079-hidden", { count: hidden }) : "";
     this.countEl = header.createDiv({
       cls: "qt-today-count",
-      text: `${due.length} due · ${fresh.length} new · ${visible.length} question${visible.length === 1 ? "" : "s"}${hiddenText}`,
+      text: tp("today-view_0079", visible.length, { due: due.length, fresh: fresh.length, hidden: hiddenBit }),
       attr: { role: "status", "aria-live": "polite" },
     });
     const manage = header.createDiv({ cls: "qt-row qt-small-row" });
@@ -257,7 +258,8 @@ class TodayView extends ItemView {
     const fresh = visible.filter((q) => !Number(q.fm.attempts));
     const hiddenText = hidden ? ` · ${hidden} hidden` : "";
     if (this.countEl) {
-      this.countEl.setText(`${due.length} due · ${fresh.length} new · ${visible.length} question${visible.length === 1 ? "" : "s"}${hiddenText}`);
+      const hiddenRefresh = hidden ? t("today-view_0079-hidden", { count: hidden }) : "";
+      this.countEl.setText(tp("today-view_0079", visible.length, { due: due.length, fresh: fresh.length, hidden: hiddenRefresh }));
     }
   }
 
@@ -317,13 +319,13 @@ class TodayView extends ItemView {
       const event = classStatus.event;
       const details = event.details || parseClassDetails(event.summary, event.description, event.location);
       const when = classStatus.state === "ongoing"
-        ? `Until ${formatTime(settings, event.dtend)}`
-        : `${formatTime(settings, event.dtstart)}–${formatTime(settings, event.dtend)} · ${humanizeDuration(classStatus.startsInMs)}`;
-      this.nextClassKickerEl.setText(classStatus.state === "ongoing" ? "In class now" : "Next class");
+        ? t("today-view_0101", { time: formatTime(settings, event.dtend) })
+        : t("today-view_0102", { start: formatTime(settings, event.dtstart), end: formatTime(settings, event.dtend), duration: humanizeDuration(classStatus.startsInMs) });
+      this.nextClassKickerEl.setText(classStatus.state === "ongoing" ? t("today-view_0103") : t("today-view_0104"));
       this.nextClassWhenEl.setText([when, details.room].filter(Boolean).join(" · "));
     }
     if (exam && this.nextExamMetaEl) {
-      this.nextExamMetaEl.setText(`${formatDateValue(settings.dateFormat, exam.dateKey)} · ${examCountdown(exam, now)}`);
+      this.nextExamMetaEl.setText(t("today-view_0080", { date: formatDateValue(settings.dateFormat, exam.dateKey), countdown: examCountdown(exam, now) }));
     }
   }
 
@@ -358,7 +360,7 @@ class TodayView extends ItemView {
     card.createDiv({ cls: "qt-today-title", text: info.text });
     card.createDiv({
       cls: "qt-today-meta",
-      text: `Local only · shown once a day from ${String(info.hour).padStart(2, "0")}:00 · ${info.osNotifications ? "sent to the operating system when allowed" : "no notification is sent"}`,
+      text: t("today-view_0081", { time: `${String(info.hour).padStart(2, "0")}:00`, delivery: info.osNotifications ? t("today-view_0081-sent") : t("today-view_0081-none") }),
     });
     const row = card.createDiv({ cls: "qt-row qt-small-row" });
     if (info.counts.daily) {
@@ -427,7 +429,7 @@ class TodayView extends ItemView {
       }
       const range = container.createDiv({ cls: "qt-chips qt-progress-window" });
       for (const option of [0, ...MASTERY_WINDOWS]) {
-        const chip = range.createEl("button", { text: option ? `Last ${option} days` : "All time", cls: "qt-chip" });
+        const chip = range.createEl("button", { text: option ? tp("today-view_0099", option) : t("today-view_0100"), cls: "qt-chip" });
         if (days === option) chip.addClass("is-selected");
         chip.setAttr("aria-pressed", days === option ? "true" : "false");
         chip.addEventListener("click", () => {
@@ -567,7 +569,7 @@ class TodayView extends ItemView {
       main.createDiv({ cls: "qt-ins-name", text: row.title });
       main.createDiv({
         cls: "qt-hint",
-        text: `${row.course} · ${row.percent === null ? "not scored" : `${Math.round(row.percent)}%`} · ${row.missed.length} missed rubric line${row.missed.length === 1 ? "" : "s"}`,
+        text: tp("today-view_0082", row.missed.length, { course: row.course, score: row.percent === null ? t("today-view_0082-na") : `${Math.round(row.percent)}%` }),
       });
       line.createEl("button", { text: t("today-view_0037"), cls: "qt-link" }).addEventListener("click", () => p.openFrqGrader({ path: row.path }));
     }
@@ -591,13 +593,14 @@ class TodayView extends ItemView {
       cls: "qt-today-title",
       text: done ? "Today is complete" : `${count} question${count === 1 ? "" : "s"} today`,
     });
-    const freezeText = daily.freezeEnabled ? ` · ${daily.freezes} freeze${daily.freezes === 1 ? "" : "s"}` : "";
+    const freezeText = daily.freezeEnabled ? tp("today-view_0083-freeze", daily.freezes) : "";
+    const doneText = done ? t("today-view_0083-done") : "";
     card.createDiv({
       cls: "qt-today-meta",
-      text: `Streak ${streak} day${streak === 1 ? "" : "s"} · best ${daily.best}${freezeText}${done ? " · finish once counts once" : ""}`,
+      text: tp("today-view_0083", streak, { best: daily.best, freeze: freezeText, done: doneText }),
     });
     card
-      .createEl("button", { text: done ? "Practice again" : "Start daily quiz", cls: "mod-cta qt-primary" })
+      .createEl("button", { text: done ? t("today-view_0084") : t("today-view_0016"), cls: "mod-cta qt-primary" })
       .addEventListener("click", () => p.startDailyQuiz());
   }
 
@@ -652,32 +655,33 @@ class TodayView extends ItemView {
     const panel = root.createDiv({ cls: "qt-today-panel qt-today-panel-wide" });
     panel.createEl("h3", { cls: "qt-today-section", text: t("today-view_0074") });
     const parts = [];
-    if (counts.questions) parts.push(`${counts.questions} question${counts.questions === 1 ? "" : "s"}`);
-    if (cardCount) parts.push(`${cardCount} flashcard${cardCount === 1 ? "" : "s"}`);
+    if (counts.questions) parts.push(tp("today-view_0085-q", counts.questions));
+    if (cardCount) parts.push(tp("today-view_0085-c", cardCount));
+    const deferredBit = queue.deferred ? t("today-view_0085-deferred", { count: queue.deferred }) : "";
     panel.createDiv({
       cls: "qt-today-count",
-      text: `${parts.join(" · ")} due or new${queue.deferred ? ` · ${queue.deferred} held by the daily cap` : ""}`,
+      text: t("today-view_0085", { parts: parts.join(" · "), deferred: deferredBit }),
     });
     const list = panel.createDiv({ cls: "qt-due-list" });
     for (const item of queue.items) {
       // One click to the note itself; the buttons below start the sessions.
       const row = list.createEl("button", {
         cls: `qt-due-row qt-due-${item.type}`,
-        attr: { "aria-label": `Open ${item.title}` },
+        attr: { "aria-label": t("today-view_0086", { title: item.title }) },
       });
       const main = row.createDiv({ cls: "qt-due-main" });
       main.createDiv({ cls: "qt-due-title", text: item.title });
       main.createDiv({ cls: "qt-due-meta", text: item.meta });
-      row.createSpan({ cls: `qt-due-badge${item.isNew ? " is-new" : ""}`, text: item.isNew ? "New" : "Due" });
+      row.createSpan({ cls: `qt-due-badge${item.isNew ? " is-new" : ""}`, text: item.isNew ? t("today-view_0087") : t("today-view_0088") });
       if (pending.get(item.path)) row.createSpan({ cls: "qt-due-badge is-pending", text: t("today-view_0075") });
       row.addEventListener("click", () => this.openResource(item));
     }
     const actions = panel.createDiv({ cls: "qt-row" });
     const both = counts.questions > 0 && cardCount > 0;
     if (both) actions.createEl("button", { text: t("today-view_0046"), cls: "mod-cta qt-primary" }).addEventListener("click", () => p.openMixedReview());
-    if (counts.questions) {
-      actions
-        .createEl("button", { text: `Practice ${counts.questions} question${counts.questions === 1 ? "" : "s"}`, cls: both ? "mod-cta" : "mod-cta qt-primary" })
+      if (counts.questions) {
+        actions
+          .createEl("button", { text: tp("today-view_0089", counts.questions), cls: both ? "mod-cta" : "mod-cta qt-primary" })
         .addEventListener("click", async () => {
           const full = p.getDueQueue({ limit: 100 });
           const pool = ((full && full.all) || []).filter((item) => item.type === "question").map((item) => item.source);
@@ -688,9 +692,9 @@ class TodayView extends ItemView {
           await p.startQuickPractice({ minutes: 5, pool, mode: "smart", label: t("today-view_0047") });
         });
     }
-    if (cardCount) {
-      actions
-        .createEl("button", { text: `Review ${cardCount} card${cardCount === 1 ? "" : "s"}`, cls: both ? "" : "mod-cta qt-primary" })
+      if (cardCount) {
+        actions
+          .createEl("button", { text: tp("today-view_0090", cardCount), cls: both ? "" : "mod-cta qt-primary" })
         .addEventListener("click", async () => {
           const full = p.getDueQueue({ limit: 100 });
           const pool = ((full && full.all) || []).filter((item) => item.type !== "question").map((item) => item.source);
@@ -746,7 +750,7 @@ class TodayView extends ItemView {
           review.addEventListener("click", () => p.reviewCard(card));
         }
       }
-      if (pendingCards.length > 3) list.createDiv({ cls: "qt-pending-more", text: `+${pendingCards.length - 3} more` });
+      if (pendingCards.length > 3) list.createDiv({ cls: "qt-pending-more", text: t("today-view_0091", { count: pendingCards.length - 3 }) });
       this.gradeStatusEl = card.createDiv({ cls: "qt-today-meta", attr: { role: "status", "aria-live": "polite" } });
       if (this.gradeMessage) this.gradeStatusEl.setText(this.gradeMessage);
       const actions = box.createDiv({ cls: "qt-row" });
@@ -812,9 +816,12 @@ class TodayView extends ItemView {
       }
     }
     if (work.total) {
+      const todayEst = formatEstimate(work.todayMinutes) || "0m";
+      const weekEst = formatEstimate(work.weekMinutes) || "0m";
+      const overdueBit = work.overdueMinutes ? t("today-view_0092-overdue", { mins: formatEstimate(work.overdueMinutes) }) : "";
       card.createDiv({
         cls: "qt-today-meta",
-        text: `Estimated workload · today ${formatEstimate(work.todayMinutes) || "0m"} · next 7 days ${formatEstimate(work.weekMinutes) || "0m"}${work.overdueMinutes ? ` · overdue ${formatEstimate(work.overdueMinutes)}` : ""}`,
+        text: t("today-view_0092", { today: todayEst, week: weekEst, overdue: overdueBit }),
       });
     }
     const actions = card.createDiv({ cls: "qt-row qt-small-row" });
@@ -830,7 +837,7 @@ class TodayView extends ItemView {
     const card = panel.createDiv({ cls: "qt-today-card qt-focus-card" });
     const focus = p.focus;
     if (focus) {
-      card.createDiv({ cls: "qt-today-kicker", text: focus.course ? `Focus · ${focus.course}` : "Focus session" });
+      card.createDiv({ cls: "qt-today-kicker", text: focus.course ? t("today-view_0093", { course: focus.course }) : t("today-view_0094") });
       this.focusClockEl = card.createDiv({ cls: "qt-focus-clock" });
       const row = card.createDiv({ cls: "qt-row qt-small-row" });
       row.createEl("button", { text: focus.runningSince ? "Pause" : "Resume", cls: "mod-cta" }).addEventListener("click", () =>
@@ -844,7 +851,7 @@ class TodayView extends ItemView {
       card.createDiv({ cls: "qt-today-kicker", text: t("today-view_0064") });
       card.createDiv({
         cls: "qt-today-meta",
-        text: `${summary.todayMinutes} / ${summary.goalMinutes} min today · ${summary.streak}-day streak`,
+        text: t("today-view_0095", { today: summary.todayMinutes, goal: summary.goalMinutes, streak: summary.streak }),
       });
       const course = card.createEl("input", {
         cls: "qt-focus-course",
@@ -866,7 +873,7 @@ class TodayView extends ItemView {
       card.createEl("button", { text: t("today-view_0068"), cls: "qt-link qt-focus-log" }).addEventListener("click", () => p.openFocusLog());
     }
     if (summary.weekMinutes || summary.todayMinutes) {
-      card.createDiv({ cls: "qt-toggle-hint", text: `${summary.weekMinutes} min in the last 7 days · goal ${summary.goalPct}% today` });
+      card.createDiv({ cls: "qt-toggle-hint", text: t("today-view_0096", { week: summary.weekMinutes, pct: summary.goalPct }) });
     }
     const courses = Object.entries(summary.byCourse).filter(([name]) => name !== "No course").sort((a, b) => b[1] - a[1]).slice(0, 3);
     if (courses.length) card.createDiv({ cls: "qt-toggle-hint", text: courses.map(([name, mins]) => `${name}: ${mins} min`).join(" · ") });
@@ -878,8 +885,9 @@ class TodayView extends ItemView {
     if (!focus) return;
     const left = focusRemainingMs(focus, Date.now());
     const elapsed = elapsedFocusMs(focus, Date.now());
-    const text = left > 0 ? `${formatFocusClock(left)} left` : `${formatFocusClock(elapsed)} elapsed`;
-    this.focusClockEl.setText(`${formatFocusClock(elapsed)} · ${text}`);
+    const tickClock = formatFocusClock(elapsed);
+    const tickRest = left > 0 ? t("today-view_0097-left", { clock: formatFocusClock(left) }) : t("today-view_0097-elapsed", { clock: formatFocusClock(elapsed) });
+    this.focusClockEl.setText(t("today-view_0097", { elapsed: tickClock, rest: tickRest }));
   }
 
   renderNext(root, now) {
@@ -916,7 +924,7 @@ class TodayView extends ItemView {
       const card = panel.createDiv({ cls: "qt-today-card" });
       card.createDiv({ cls: "qt-today-kicker", text: t("today-view_0070") });
       card.createDiv({ cls: "qt-today-title", text: cleanSubjectTitle(exam.summary) || exam.summary || "Exam" });
-      this.nextExamMetaEl = card.createDiv({ cls: "qt-today-meta", text: `${formatDateValue(settings.dateFormat, exam.dateKey)} · ${examCountdown(exam, now)}` });
+      this.nextExamMetaEl = card.createDiv({ cls: "qt-today-meta", text: t("today-view_0080", { date: formatDateValue(settings.dateFormat, exam.dateKey), countdown: examCountdown(exam, now) }) });
       const resource =
         p.referenceEnabled && p.referenceEnabled() && p.getApResourceNotes
           ? recommendApResource(exam, p.getApResourceNotes())
@@ -924,7 +932,9 @@ class TodayView extends ItemView {
       if (resource) {
         const attached = !!(resource.examUid && exam.uid && resource.examUid === exam.uid);
         const row = card.createDiv({ cls: "qt-today-resource" });
-        row.createDiv({ cls: "qt-today-meta", text: `${attached ? "Attached resource" : "Saved resource"}${resource.stale ? " (stale)" : ""}: ${resourceTitle(resource)}` });
+        const attachedBit = attached ? t("today-view_0098-attached") : t("today-view_0098-saved");
+      const staleBit = resource.stale ? t("today-view_0098-stale") : "";
+      row.createDiv({ cls: "qt-today-meta", text: t("today-view_0098", { kind: attachedBit, stale: staleBit, title: resourceTitle(resource) }) });
         if (!attached && p.attachApResourceToExam) {
           row.createEl("button", { text: t("today-view_0071"), cls: "qt-link" }).addEventListener("click", () => this.attachResource(resource, exam));
         }

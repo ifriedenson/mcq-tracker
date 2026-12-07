@@ -157,7 +157,7 @@ class OcrModal extends QtModal {
       this.engineLabel = this.plugin.aiModelLabel("ocr");
       for (let i = 0; i < rendered.pages.length; i++) {
         const page = rendered.pages[i];
-        status.setText(`Reading page ${page.n} (${i + 1} of ${rendered.pages.length}) with ${this.engineLabel}...`);
+        status.setText(t("ocr-modal_0034", { n: page.n, i: i + 1, total: rendered.pages.length, engine: this.engineLabel }));
         const reply = await this.plugin.aiVision(OCR_SYSTEM, ocrPrompt(page.n), [{ data: bytesToBase64(page.png), mime: "image/png" }], { maxTokens: 1800 });
         results.push({ n: page.n, text: cleanOcrText(reply) });
       }
@@ -178,9 +178,9 @@ class OcrModal extends QtModal {
       text: t("ocr-modal_0022"),
     });
     this.results.forEach((page, index) => {
-      el.createEl("h4", { text: `Page ${page.n}` });
+      el.createEl("h4", { text: t("ocr-modal_0035", { n: page.n }) });
       const area = el.createEl("textarea", { cls: "qt-ocr-text", attr: { "aria-label": t("ocr-modal_0023") } });
-      area.setAttribute("aria-label", `Page ${page.n} text`);
+      area.setAttribute("aria-label", t("ocr-modal_0036", { n: page.n }));
       area.value = page.text;
       area.rows = Math.max(6, Math.min(18, page.text.split("\n").length + 2));
       area.addEventListener("input", () => (this.results[index].text = area.value));
@@ -234,7 +234,7 @@ class OcrModal extends QtModal {
     const el = this.contentEl;
     el.empty();
     el.createEl("h3", { text: t("ocr-modal_0030") });
-    el.createEl("p", { text: `Saved ${pages} page${pages === 1 ? "" : "s"} in ${path}.` });
+    el.createEl("p", { text: tp("ocr-modal_0037", pages, { path }) });
     el.createEl("p", { cls: "qt-hint", text: t("ocr-modal_0031") });
     const row = el.createDiv({ cls: "qt-row" });
     row.createEl("button", { text: t("ocr-modal_0032"), cls: "qt-grow" }).addEventListener("click", () => this.close());

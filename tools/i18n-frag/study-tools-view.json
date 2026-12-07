@@ -310,5 +310,162 @@
     "vars": [
       "when"
     ]
+  },
+  "study-tools-view_0046": {
+    "en": "{course} · {date}{topics}",
+    "es": "{course} · {date}{topics}",
+    "ctx": "study tools UI (human)",
+    "vars": [
+      "course",
+      "date",
+      "topics"
+    ]
+  },
+  "study-tools-view_0047": {
+    "en": "{open} open · {done} done · {minutes} of {target} logged",
+    "es": "{open} pendientes · {done} hechas · {minutes} de {target} registradas",
+    "ctx": "study tools UI (human)",
+    "vars": [
+      "open",
+      "done",
+      "minutes",
+      "target"
+    ]
+  },
+  "study-tools-view_0048": {
+    "en": "Add 15 minutes to {title}",
+    "es": "Añadir 15 minutos a {title}",
+    "ctx": "study tools UI (human)",
+    "vars": [
+      "title"
+    ]
+  },
+  "study-tools-view_0049": {
+    "en": "Add 30 minutes to {title}",
+    "es": "Añadir 30 minutos a {title}",
+    "ctx": "study tools UI (human)",
+    "vars": [
+      "title"
+    ]
+  },
+  "study-tools-view_0050": {
+    "en": "Mark {title} done",
+    "es": "Marcar {title} como terminada",
+    "ctx": "study tools UI (human)",
+    "vars": [
+      "title"
+    ]
+  },
+  "study-tools-view_0051": {
+    "en": "Reopen {title}",
+    "es": "Reabrir {title}",
+    "ctx": "study tools UI (human)",
+    "vars": [
+      "title"
+    ]
+  },
+  "study-tools-view_0052": {
+    "en": "Delete goal {title}",
+    "es": "Eliminar el objetivo {title}",
+    "ctx": "study tools UI (human)",
+    "vars": [
+      "title"
+    ]
+  },
+  "study-tools-view_0053.one": {
+    "en": "And {count} more line that was not added.",
+    "es": "Y {count} línea más que no se añadió.",
+    "ctx": "study tools UI (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "study-tools-view_0053.other": {
+    "en": "And {count} more lines that were not added.",
+    "es": "Y {count} líneas más que no se añadieron.",
+    "ctx": "study tools UI (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "study-tools-view_0054": {
+    "en": "Compiled",
+    "es": "Compilada",
+    "ctx": "study tools UI (human)",
+    "vars": []
+  },
+  "study-tools-view_0055": {
+    "en": "Compiled {date}",
+    "es": "Compilada el {date}",
+    "ctx": "study tools UI (human)",
+    "vars": [
+      "date"
+    ]
+  },
+  "study-tools-view_0056": {
+    "en": "Not compiled",
+    "es": "Sin compilar",
+    "ctx": "study tools UI (human)",
+    "vars": []
+  },
+  "study-tools-view_0057": {
+    "en": " · Generated: {items}",
+    "es": " · Generado: {items}",
+    "ctx": "study tools UI (human)",
+    "vars": [
+      "items"
+    ]
+  },
+  "study-tools-view_0058": {
+    "en": "{course} · {date}{topics} · {compiled}{linked}",
+    "es": "{course} · {date}{topics} · {compiled}{linked}",
+    "ctx": "study tools UI (human)",
+    "vars": [
+      "course",
+      "date",
+      "topics",
+      "compiled",
+      "linked"
+    ]
+  },
+  "study-tools-view_0059": {
+    "en": "Delete lecture {title}",
+    "es": "Eliminar la clase {title}",
+    "ctx": "study tools UI (human)",
+    "vars": [
+      "title"
+    ]
+  },
+  "study-tools-view_0060": {
+    "en": "Could not create the Cornell note: {detail}",
+    "es": "No se pudo crear la nota Cornell: {detail}",
+    "ctx": "study tools UI (human)",
+    "vars": [
+      "detail"
+    ]
+  },
+  "study-tools-view_0061": {
+    "en": "Open goals",
+    "es": "Abrir los objetivos",
+    "ctx": "study tools UI (human)",
+    "vars": []
+  },
+  "study-tools-view_0062": {
+    "en": "Set a goal",
+    "es": "Fijar un objetivo",
+    "ctx": "study tools UI (human)",
+    "vars": []
+  },
+  "study-tools-view_0063": {
+    "en": "+15m",
+    "es": "+15m",
+    "ctx": "symbol-only button label (human)",
+    "vars": []
+  },
+  "study-tools-view_0064": {
+    "en": "+30m",
+    "es": "+30m",
+    "ctx": "symbol-only button label (human)",
+    "vars": []
   }
 }

@@ -1,1 +1,10 @@
-{}
+{
+  "agent-edit-review_0001": {
+    "en": "... {count} more changed lines ...",
+    "es": "... {count} líneas cambiadas más ...",
+    "ctx": "diff truncation marker (human)",
+    "vars": [
+      "count"
+    ]
+  }
+}

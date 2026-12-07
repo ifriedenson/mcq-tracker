@@ -52,5 +52,118 @@
     "ctx": "setAttr @265",
     "vars": [],
     "es": "Ocultar la barra de repaso"
+  },
+  "note-review-dock_0010": {
+    "en": "{title} · {set} · {state}",
+    "es": "{title} · {set} · {state}",
+    "ctx": "dock meta (human)",
+    "vars": [
+      "title",
+      "set",
+      "state"
+    ]
+  },
+  "note-review-dock_0011": {
+    "en": "new",
+    "es": "nueva",
+    "ctx": "state word (human)",
+    "vars": []
+  },
+  "note-review-dock_0012": {
+    "en": "due {due}",
+    "es": "pendiente {due}",
+    "ctx": "state word (human)",
+    "vars": [
+      "due"
+    ]
+  },
+  "note-review-dock_0013.one": {
+    "en": "This note has lapsed {count} time in a row. What should happen next?",
+    "es": "Esta nota ha recaído {count} vez seguida. ¿Qué debería pasar ahora?",
+    "ctx": "lapse one (human)",
+    "vars": []
+  },
+  "note-review-dock_0013.other": {
+    "en": "This note has lapsed {count} times in a row. What should happen next?",
+    "es": "Esta nota ha recaído {count} veces seguidas. ¿Qué debería pasar ahora?",
+    "ctx": "lapse other (human)",
+    "vars": []
+  },
+  "note-review-dock_0014": {
+    "en": "Reset progress",
+    "es": "Restablecer el progreso",
+    "ctx": "lapse action (human)",
+    "vars": []
+  },
+  "note-review-dock_0015": {
+    "en": "Rest for a week",
+    "es": "Descansar una semana",
+    "ctx": "lapse action (human)",
+    "vars": []
+  },
+  "note-review-dock_0016": {
+    "en": "Remove from review",
+    "es": "Quitar del repaso",
+    "ctx": "lapse action (human)",
+    "vars": []
+  },
+  "note-review-dock_0017": {
+    "en": "Carry on",
+    "es": "Continuar",
+    "ctx": "lapse action (human)",
+    "vars": []
+  },
+  "note-review-dock_g_again": {
+    "en": "Again",
+    "es": "Otra vez",
+    "ctx": "grade name (human)",
+    "vars": []
+  },
+  "note-review-dock_g_hard": {
+    "en": "Hard",
+    "es": "Difícil",
+    "ctx": "grade name (human)",
+    "vars": []
+  },
+  "note-review-dock_g_good": {
+    "en": "Good",
+    "es": "Bien",
+    "ctx": "grade name (human)",
+    "vars": []
+  },
+  "note-review-dock_g_easy": {
+    "en": "Easy",
+    "es": "Fácil",
+    "ctx": "grade name (human)",
+    "vars": []
+  },
+  "note-review-dock_0021": {
+    "en": "{grade}, next review {label}",
+    "es": "{grade}, próximo repaso {label}",
+    "ctx": "grade aria (human)",
+    "vars": [
+      "grade",
+      "label"
+    ]
+  },
+  "note-review-dock_0022": {
+    "en": "Keys: 1–4 or 0–5 to grade · n skip · p postpone · u undo",
+    "es": "Teclas: 1–4 o 0–5 para calificar · n omitir · p posponer · u deshacer",
+    "ctx": "hint (human)",
+    "vars": []
+  },
+  "note-review-dock_0023": {
+    "en": "Keyboard grading is off in settings.",
+    "es": "La calificación por teclado está desactivada en los ajustes.",
+    "ctx": "hint (human)",
+    "vars": []
+  },
+  "note-review-dock_0024": {
+    "en": "Whole-note review for {title}",
+    "es": "Repaso de nota completa para {title}",
+    "ctx": "bar aria (human)",
+    "vars": [
+      "title"
+    ]
   }
 }

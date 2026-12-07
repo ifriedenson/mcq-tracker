@@ -299,7 +299,7 @@ class ReviewCalendarView extends ItemView {
       day.createDiv({ cls: "qt-review-calendar-cell-day", text: String(cell.day) });
       if (cell.total) day.createDiv({ cls: "qt-review-calendar-cell-count", text: `${cell.total}` });
       makeKeyboardClickable(day, () => this.selectDay(cell.key, `month:${cell.key}`), {
-        label: `${dayLabel(cell.key)}, ${cell.total} due`,
+        label: t("review-calendar-view_0027", { day: dayLabel(cell.key), total: cell.total }),
       });
       day.setAttr("tabindex", cell.key === tabKey ? "0" : "-1");
       day.addEventListener("keydown", (event) => this.onStripKey(event, keys, index, "month"));

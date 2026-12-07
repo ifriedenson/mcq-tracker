@@ -190,10 +190,11 @@ class DocumentCardsModal extends QtModal {
       return;
     }
     const p = this.preview;
+    const foundWhere = p.ai ? t("document-cards_0017") : t("document-cards_0018");
     this.status.setText(
       p.cards.length
-        ? `${p.cards.length} card${p.cards.length === 1 ? "" : "s"} found${p.ai ? " with AI" : " locally"}. Nothing is written yet.`
-        : "No cards found. Markdown headings, Q:/A: pairs, tables, :: lines and cloze marks work best."
+        ? tp("document-cards_0016", p.cards.length, { where: foundWhere })
+        : t("document-cards_0019")
     );
     if (p.warnings.length) this.status.setText(`${this.status.getText()} ${p.warnings[0]}`);
     for (const card of p.cards.slice(0, 40)) {
@@ -202,7 +203,10 @@ class DocumentCardsModal extends QtModal {
       row.createDiv({ cls: "qt-doc-card-back", text: card.back });
     }
     if (p.cards.length) {
-      const importBtn = this.actions.createEl("button", { text: `Import ${p.cards.length} cards`, cls: "mod-cta" });
+      const importBtn = this.actions.createEl("button", {
+        text: tp("document-cards_0020", p.cards.length),
+        cls: "mod-cta",
+      });
       importBtn.addEventListener("click", () => this.importCards());
     }
     this.actions.createEl("button", { text: t("document-cards_0015") }).addEventListener("click", () => this.close());
@@ -221,11 +225,12 @@ class DocumentCardsModal extends QtModal {
         errors: this.preview.warnings,
       });
       this.plugin.refreshViews();
-      new Notice(`Imported ${result.created} card${result.created === 1 ? "" : "s"}${result.skipped ? `, skipped ${result.skipped}` : ""}.`);
+      const skippedBit = result.skipped ? t("document-cards_0022", { skipped: result.skipped }) : "";
+      new Notice(tp("document-cards_0021", result.created, { skipped: skippedBit }));
       this.onDone(result);
       this.close();
     } catch (error) {
-      this.status.setText(str(error && error.message) || "Could not import these cards.");
+      this.status.setText(str(error && error.message) || t("document-cards_0023"));
     }
   }
 }

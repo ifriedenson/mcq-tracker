@@ -222,5 +222,11 @@
     "ctx": "setAttr @160",
     "vars": [],
     "es": "Crea una clave de API en tu navegador"
+  },
+  "ai-connection-form_0038": {
+    "en": " — recommended",
+    "es": " — recomendado",
+    "ctx": "provider option suffix (human)",
+    "vars": []
   }
 }

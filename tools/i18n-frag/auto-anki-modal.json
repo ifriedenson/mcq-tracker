@@ -102,5 +102,63 @@
     "ctx": "prop text: @105",
     "vars": [],
     "es": "Cerrar"
+  },
+  "auto-anki-modal_0018": {
+    "en": "Reused the existing cards",
+    "es": "Se han reutilizado las tarjetas existentes",
+    "ctx": "result heading (human)",
+    "vars": []
+  },
+  "auto-anki-modal_0019.one": {
+    "en": "Created {count} card",
+    "es": "Creada {count} tarjeta",
+    "ctx": "result heading (human)",
+    "vars": []
+  },
+  "auto-anki-modal_0019.other": {
+    "en": "Created {count} cards",
+    "es": "Creadas {count} tarjetas",
+    "ctx": "result heading (human)",
+    "vars": []
+  },
+  "auto-anki-modal_0020": {
+    "en": "the selection",
+    "es": "la selección",
+    "ctx": "card source word (human)",
+    "vars": []
+  },
+  "auto-anki-modal_0021": {
+    "en": "the note",
+    "es": "la nota",
+    "ctx": "card source word (human)",
+    "vars": []
+  },
+  "auto-anki-modal_0022": {
+    "en": ", {updated} updated",
+    "es": ", {updated} actualizadas",
+    "ctx": "updated clause (human)",
+    "vars": [
+      "updated"
+    ]
+  },
+  "auto-anki-modal_0023.one": {
+    "en": "{count} card from {source} · {added} added to Anki{updatedBits}.",
+    "es": "{count} tarjeta de {source} · {added} añadidas a Anki{updatedBits}.",
+    "ctx": "result summary (human)",
+    "vars": [
+      "source",
+      "added",
+      "updatedBits"
+    ]
+  },
+  "auto-anki-modal_0023.other": {
+    "en": "{count} cards from {source} · {added} added to Anki{updatedBits}.",
+    "es": "{count} tarjetas de {source} · {added} añadidas a Anki{updatedBits}.",
+    "ctx": "result summary (human)",
+    "vars": [
+      "source",
+      "added",
+      "updatedBits"
+    ]
   }
 }

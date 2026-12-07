@@ -196,5 +196,48 @@
     "ctx": "prop text: @239",
     "vars": [],
     "es": "Abrir nota"
+  },
+  "ocr-modal_0034": {
+    "en": "Reading page {n} ({i} of {total}) with {engine}...",
+    "es": "Leyendo la página {n} ({i} de {total}) con {engine}...",
+    "ctx": "progress status (human)",
+    "vars": [
+      "n",
+      "i",
+      "total",
+      "engine"
+    ]
+  },
+  "ocr-modal_0035": {
+    "en": "Page {n}",
+    "es": "Página {n}",
+    "ctx": "result heading (human)",
+    "vars": [
+      "n"
+    ]
+  },
+  "ocr-modal_0036": {
+    "en": "Page {n} text",
+    "es": "Texto de la página {n}",
+    "ctx": "textarea aria (human)",
+    "vars": [
+      "n"
+    ]
+  },
+  "ocr-modal_0037.one": {
+    "en": "Saved {count} page in {path}.",
+    "es": "Se guardó {count} página en {path}.",
+    "ctx": "done summary one (human)",
+    "vars": [
+      "path"
+    ]
+  },
+  "ocr-modal_0037.other": {
+    "en": "Saved {count} pages in {path}.",
+    "es": "Se guardaron {count} páginas en {path}.",
+    "ctx": "done summary other (human)",
+    "vars": [
+      "path"
+    ]
   }
 }

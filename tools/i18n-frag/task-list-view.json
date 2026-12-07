@@ -196,5 +196,260 @@
     "vars": [
       "title"
     ]
+  },
+  "task-list-view_0032.one": {
+    "en": "{open} open of {count} task",
+    "es": "{open} abierta de {count} tarea",
+    "ctx": "badge sr-only sentence one",
+    "vars": [
+      "open"
+    ]
+  },
+  "task-list-view_0032.other": {
+    "en": "{open} open of {count} tasks",
+    "es": "{open} abiertas de {count} tareas",
+    "ctx": "badge sr-only sentence other",
+    "vars": [
+      "open"
+    ]
+  },
+  "task-list-view_0033": {
+    "en": "{open} open · {overdue} overdue · {dueToday} due today",
+    "es": "{open} abiertas · {overdue} vencidas · {dueToday} para hoy",
+    "ctx": "task list (human)",
+    "vars": [
+      "open",
+      "overdue",
+      "dueToday"
+    ]
+  },
+  "task-list-view_0034.one": {
+    "en": "Mirrored {count} open task to {path}.",
+    "es": "Se ha reflejado {count} tarea abierta en {path}.",
+    "ctx": "mirror notice one",
+    "vars": [
+      "path"
+    ]
+  },
+  "task-list-view_0034.other": {
+    "en": "Mirrored {count} open tasks to {path}.",
+    "es": "Se han reflejado {count} tareas abiertas en {path}.",
+    "ctx": "mirror notice other",
+    "vars": [
+      "path"
+    ]
+  },
+  "task-list-view_0035": {
+    "en": "Nothing tagged #{tag} yet.",
+    "es": "Aún no hay nada etiquetado con #{tag}.",
+    "ctx": "task list (human)",
+    "vars": [
+      "tag"
+    ]
+  },
+  "task-list-view_0036": {
+    "en": "Tags for {title}",
+    "es": "Etiquetas de {title}",
+    "ctx": "task list (human)",
+    "vars": [
+      "title"
+    ]
+  },
+  "task-list-view_0037": {
+    "en": "Repeat for {title}: {repeat}",
+    "es": "Repetición de {title}: {repeat}",
+    "ctx": "task list (human)",
+    "vars": [
+      "title",
+      "repeat"
+    ]
+  },
+  "task-list-view_0038": {
+    "en": "Cycle repeat: off, daily, weekdays, weekly",
+    "es": "Ciclo de repetición: desactivada, diaria, días laborables, semanal",
+    "ctx": "task list (human)",
+    "vars": []
+  },
+  "task-list-view_0039": {
+    "en": "Delete {title}",
+    "es": "Eliminar {title}",
+    "ctx": "task list (human)",
+    "vars": [
+      "title"
+    ]
+  },
+  "task-list-view_0040": {
+    "en": "Delete task",
+    "es": "Eliminar tarea",
+    "ctx": "task list (human)",
+    "vars": []
+  },
+  "task-list-view_0041": {
+    "en": "Showing {shown} of {total}. Add dates to more tasks to plan further ahead.",
+    "es": "Mostrando {shown} de {total}. Añade fechas a más tareas para planificar más adelante.",
+    "ctx": "task list (human)",
+    "vars": [
+      "shown",
+      "total"
+    ]
+  },
+  "task-list-view_0042": {
+    "en": "Reopen {title}",
+    "es": "Reabrir {title}",
+    "ctx": "task list (human)",
+    "vars": [
+      "title"
+    ]
+  },
+  "task-list-view_0043": {
+    "en": "Complete {title}",
+    "es": "Completar {title}",
+    "ctx": "task list (human)",
+    "vars": [
+      "title"
+    ]
+  },
+  "task-list-view_0044": {
+    "en": "Reopened “{title}”.",
+    "es": "«{title}» reabierta.",
+    "ctx": "task list (human)",
+    "vars": [
+      "title"
+    ]
+  },
+  "task-list-view_0045": {
+    "en": "Completed “{title}”.",
+    "es": "«{title}» completada.",
+    "ctx": "task list (human)",
+    "vars": [
+      "title"
+    ]
+  },
+  "task-list-view_0046": {
+    "en": "Repeat for “{title}” set to {name}.",
+    "es": "Repetición de «{title}» ajustada a {name}.",
+    "ctx": "task list (human)",
+    "vars": [
+      "title",
+      "name"
+    ]
+  },
+  "task-list-view_0047": {
+    "en": "daily",
+    "es": "diaria",
+    "ctx": "task list (human)",
+    "vars": []
+  },
+  "task-list-view_0048": {
+    "en": "weekdays",
+    "es": "días laborables",
+    "ctx": "task list (human)",
+    "vars": []
+  },
+  "task-list-view_0049": {
+    "en": "weekly",
+    "es": "semanal",
+    "ctx": "task list (human)",
+    "vars": []
+  },
+  "task-list-view_0050": {
+    "en": "off",
+    "es": "desactivada",
+    "ctx": "task list (human)",
+    "vars": []
+  },
+  "task-list-view_0051": {
+    "en": "Copy the tasks into a note for search and other plugins",
+    "es": "Copia las tareas en una nota para buscarlas y usarlas con otros complementos",
+    "ctx": "task list (human)",
+    "vars": []
+  },
+  "task-list-view_0052": {
+    "en": "List",
+    "es": "Lista",
+    "ctx": "task list (human)",
+    "vars": []
+  },
+  "task-list-view_0053": {
+    "en": "Agenda",
+    "es": "Agenda",
+    "ctx": "task list (human)",
+    "vars": []
+  },
+  "task-list-view_0054": {
+    "en": "Overdue · {label}{clockSuffix}",
+    "es": "Vencida · {label}{clockSuffix}",
+    "ctx": "task list (human)",
+    "vars": [
+      "label",
+      "clockSuffix"
+    ]
+  },
+  "task-list-view_0055": {
+    "en": "Due today{clockSuffix}",
+    "es": "Para hoy{clockSuffix}",
+    "ctx": "task list (human)",
+    "vars": [
+      "clockSuffix"
+    ]
+  },
+  "task-list-view_0056": {
+    "en": "Due {label}{clockSuffix}",
+    "es": "Vence: {label}{clockSuffix}",
+    "ctx": "task list (human)",
+    "vars": [
+      "label",
+      "clockSuffix"
+    ]
+  },
+  "task-list-view_0057": {
+    "en": "No due date",
+    "es": "Sin fecha",
+    "ctx": "task list (human)",
+    "vars": []
+  },
+  "task-list-view_0058": {
+    "en": "Adds “{name}”",
+    "es": "Añade «{name}»",
+    "ctx": "task list (human)",
+    "vars": [
+      "name"
+    ]
+  },
+  "task-list-view_0059": {
+    "en": "due {date}",
+    "es": "vence el {date}",
+    "ctx": "task list (human)",
+    "vars": [
+      "date"
+    ]
+  },
+  "task-list-view_0060": {
+    "en": "repeats {repeat}",
+    "es": "se repite: {repeat}",
+    "ctx": "task list (human)",
+    "vars": [
+      "repeat"
+    ]
+  },
+  "task-list-view_0061": {
+    "en": "tags {tags}",
+    "es": "etiquetas: {tags}",
+    "ctx": "task list (human)",
+    "vars": [
+      "tags"
+    ]
+  },
+  "task-list-view_0062": {
+    "en": "high priority",
+    "es": "prioridad alta",
+    "ctx": "task list (human)",
+    "vars": []
+  },
+  "task-list-view_0063": {
+    "en": "High",
+    "es": "Alta",
+    "ctx": "task list (human)",
+    "vars": []
   }
 }

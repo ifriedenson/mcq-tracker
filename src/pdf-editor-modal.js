@@ -594,7 +594,7 @@ class PdfEditorModal extends QtModal {
       }
 
       const meta = card.createDiv({ cls: "qt-pdf-editor-meta" });
-      meta.createDiv({ cls: "qt-pdf-editor-title", text: `Page ${page.number}` });
+      meta.createDiv({ cls: "qt-pdf-editor-title", text: t("pdf-editor-modal_0087", { number: page.number }) });
       meta.createDiv({
         cls: "qt-hint",
         text: `${Math.round(page.width)} × ${Math.round(page.height)} pt${page.rotation ? ` · ${page.rotation}°` : ""}`,
@@ -797,8 +797,8 @@ class PdfEditorModal extends QtModal {
     for (const field of this.fields) {
       const row = host.createDiv({ cls: "qt-pdf-editor-field" });
       const label = row.createEl("label", { cls: "qt-pdf-editor-field-label" });
-      label.createSpan({ cls: "qt-pdf-editor-field-name", text: field.name || "(unnamed field)" });
-      if (field.page >= 0) label.createSpan({ cls: "qt-hint", text: `page ${field.page + 1}` });
+      label.createSpan({ cls: "qt-pdf-editor-field-name", text: field.name || t("pdf-editor-modal_0088") });
+      if (field.page >= 0) label.createSpan({ cls: "qt-hint", text: t("pdf-editor-modal_0089", { n: field.page + 1 }) });
       if (field.kind === "checkbox") {
         const box = row.createEl("input", { type: "checkbox" });
         box.checked = Boolean(field.value);
@@ -1139,7 +1139,7 @@ class PdfEditorModal extends QtModal {
       burn.addEventListener("click", () => this.burnContent());
       markRow.createSpan({
         cls: "qt-hint",
-        text: `${this.annotations.length} annotation${this.annotations.length === 1 ? "" : "s"} can be drawn now, and undone like any other edit.`,
+        text: tp("pdf-editor-modal_0090", this.annotations.length),
       });
     }
   }
@@ -1311,7 +1311,7 @@ class PdfEditorModal extends QtModal {
     const select = wrap.createEl("select", { cls: "dropdown" });
     select.setAttribute("aria-label", ariaLabel);
     select.createEl("option", { text: t("pdf-editor-modal_0062"), attr: { value: "all" } });
-    this.pages.forEach((page) => select.createEl("option", { text: `Page ${page.number}`, attr: { value: String(page.index) } }));
+    this.pages.forEach((page) => select.createEl("option", { text: t("pdf-editor-modal_0087", { number: page.number }), attr: { value: String(page.index) } }));
     select.value = str(this.content[key]);
     select.addEventListener("change", () => {
       this.content[key] = select.value;
@@ -1738,7 +1738,7 @@ class PdfEditorModal extends QtModal {
       box.addEventListener("change", () => {
         this.flattenMarks = box.checked;
       });
-      label.createSpan({ text: `Burn ${this.annotations.length} annotation${this.annotations.length === 1 ? "" : "s"} into the copy` });
+      label.createSpan({ text: tp("pdf-editor-modal_0091", this.annotations.length) });
     }
     if (this.fields.length) {
       const label = host.createEl("label", { cls: "qt-pdf-editor-option" });

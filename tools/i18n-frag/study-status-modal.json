@@ -58,5 +58,51 @@
     "ctx": "prop text: @116",
     "vars": [],
     "es": "Restaurar"
+  },
+  "study-status-modal_0011": {
+    "en": "Excluded",
+    "es": "Excluidas",
+    "ctx": "status section heading",
+    "vars": []
+  },
+  "study-status-modal_0012": {
+    "en": "Suspended",
+    "es": "Suspendidas",
+    "ctx": "status section heading",
+    "vars": []
+  },
+  "study-status-modal_0013": {
+    "en": "Buried",
+    "es": "Enterradas",
+    "ctx": "status section heading",
+    "vars": []
+  },
+  "study-status-modal_0014": {
+    "en": "Known",
+    "es": "Conocidas",
+    "ctx": "status section heading",
+    "vars": []
+  },
+  "study-status-modal_0015": {
+    "en": "{title} is back in practice.",
+    "es": "{title} vuelve a la práctica.",
+    "ctx": "restored item notice",
+    "vars": [
+      "title"
+    ]
+  },
+  "study-status-modal_0016": {
+    "en": "Item",
+    "es": "Elemento",
+    "ctx": "untitled item fallback",
+    "vars": []
+  },
+  "study-status-modal_0017": {
+    "en": "Could not restore that item: {detail}. Nothing was changed; try again.",
+    "es": "No se pudo restaurar ese elemento: {detail}. No se cambió nada; inténtalo de nuevo.",
+    "ctx": "restore failure notice",
+    "vars": [
+      "detail"
+    ]
   }
 }

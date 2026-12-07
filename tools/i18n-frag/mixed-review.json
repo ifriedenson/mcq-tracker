@@ -154,5 +154,58 @@
     "ctx": "prop text: @338",
     "vars": [],
     "es": "Cerrar"
+  },
+  "mixed-review_0027": {
+    "en": "Could not open {what}.",
+    "es": "No se pudo abrir {what}.",
+    "ctx": "open error",
+    "vars": [
+      "what"
+    ]
+  },
+  "mixed-review_0028": {
+    "en": "Correct answer: {key}",
+    "es": "Respuesta correcta: {key}",
+    "ctx": "answer key",
+    "vars": [
+      "key"
+    ]
+  },
+  "mixed-review_0029": {
+    "en": "Could not save this review: {detail}. The review was not recorded; try again.",
+    "es": "No se pudo guardar este repaso: {detail}. El repaso no quedó registrado; inténtalo de nuevo.",
+    "ctx": "save error",
+    "vars": [
+      "detail"
+    ]
+  },
+  "mixed-review_0030.one": {
+    "en": "{count} item reviewed · {correct} recalled.",
+    "es": "{count} elemento repasado · {correct} recordados.",
+    "ctx": "summary one",
+    "vars": [
+      "count",
+      "correct"
+    ]
+  },
+  "mixed-review_0030.other": {
+    "en": "{count} items reviewed · {correct} recalled.",
+    "es": "{count} elementos repasados · {correct} recordados.",
+    "ctx": "summary other",
+    "vars": [
+      "count",
+      "correct"
+    ]
+  },
+  "mixed-review_0031": {
+    "en": "Again {again} · Hard {hard} · Good {good} · Easy {easy}",
+    "es": "Again {again} · Hard {hard} · Good {good} · Easy {easy}",
+    "ctx": "grades row",
+    "vars": [
+      "again",
+      "hard",
+      "good",
+      "easy"
+    ]
   }
 }

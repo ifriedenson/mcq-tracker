@@ -68,5 +68,14 @@
     "vars": [
       "n"
     ]
+  },
+  "tag-timer-view_0008": {
+    "en": "Today {today} · Last 7 days {week}",
+    "es": "Hoy {today} · Últimos 7 días {week}",
+    "ctx": "tag totals line (human)",
+    "vars": [
+      "today",
+      "week"
+    ]
   }
 }

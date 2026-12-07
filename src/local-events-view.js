@@ -114,7 +114,7 @@ class LocalEventModal extends QtModal {
         await this.plugin.saveLocalEvent(value);
         this.close();
       } catch (e) {
-        new Notice(`Could not save the event: ${errorDetail(e)}. Your details are still on the form; fix anything it asks for, then try again.`, 9000);
+        new Notice(t("local-events-view_0031", { detail: errorDetail(e) }), 9000);
       }
     });
   }
@@ -334,7 +334,7 @@ class LocalEventsView extends ItemView {
       const buttons = row.createDiv({ cls: "qt-study-row-actions" });
       buttons.createEl("button", { text: t("local-events-view_0023") }).addEventListener("click", () => this.openEdit(event.id));
       buttons
-        .createEl("button", { text: t("local-events-view_0024"), cls: "qt-danger", attr: { "aria-label": `Delete event ${event.title}` } })
+        .createEl("button", { text: t("local-events-view_0024"), cls: "qt-danger", attr: { "aria-label": t("local-events-view_0032", { title: event.title }) } })
         .addEventListener("click", async () => {
           await this.plugin.deleteWithUndo({ label: event.title, remove: () => this.plugin.deleteLocalEvent(event.id), onChange: () => this.render() });
         });
@@ -397,7 +397,7 @@ class LocalEventsView extends ItemView {
       const buttons = row.createDiv({ cls: "qt-study-row-actions" });
       buttons.createEl("button", { text: t("local-events-view_0029") }).addEventListener("click", () => this.openEdit(event.id));
       buttons
-        .createEl("button", { text: t("local-events-view_0030"), cls: "qt-danger", attr: { "aria-label": `Delete event ${event.title}` } })
+        .createEl("button", { text: t("local-events-view_0030"), cls: "qt-danger", attr: { "aria-label": t("local-events-view_0032", { title: event.title }) } })
         .addEventListener("click", async () => {
           await this.plugin.deleteWithUndo({ label: event.title, remove: () => this.plugin.deleteLocalEvent(event.id), onChange: () => this.render() });
         });

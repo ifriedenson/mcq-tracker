@@ -4,14 +4,14 @@ const { Modal, Notice } = require("obsidian");
 const { t, tp } = require("./strings");
 
 const STATUS_LABELS = {
-  match: "Agrees",
-  mismatch: "Disagrees",
-  error: "Could not check",
-  review: "Needs review",
+  match: "calculation-preview-modal_0007",
+  mismatch: "calculation-preview-modal_0008",
+  error: "calculation-preview-modal_0009",
+  review: "calculation-preview-modal_0010",
 };
 
 function displayValue(value) {
-  if (value === undefined || value === null || value === "") return "(empty)";
+  if (value === undefined || value === null || value === "") return t("calculation-preview-modal_0017");
   if (Array.isArray(value)) return value.join(", ");
   return String(value);
 }
@@ -31,9 +31,7 @@ class CalculationPreviewModal extends QtModal {
     contentEl.createEl("h3", { text: t("calculation-preview-modal_0003") });
     contentEl.createEl("p", {
       cls: "setting-item-description",
-      text:
-        "Nothing has been written yet. The plugin compared each note's stored numeric answer with its calculation or answer formula. " +
-        "Tick the notes you want to update, then apply the check results.",
+      text: t("calculation-preview-modal_0011"),
     });
     const p = this.preview;
     contentEl.createEl("p", {
@@ -47,20 +45,23 @@ class CalculationPreviewModal extends QtModal {
     for (const item of p.items || []) {
       const wrap = contentEl.createDiv({ cls: "qt-agent-file" });
       const head = wrap.createDiv({ cls: "qt-agent-file-head" });
-      const box = head.createEl("input", { type: "checkbox", attr: { "aria-label": `Apply ${item.path}` } });
+      const box = head.createEl("input", { type: "checkbox", attr: { "aria-label": t("calculation-preview-modal_0006", { path: item.path }) } });
       box.checked = true;
       this.boxes.set(item.path, box);
       const name = head.createSpan({ cls: "qt-agent-file-name", text: item.path });
       name.title = item.path;
-      head.createSpan({ cls: `qt-agent-status is-${item.status}`, text: STATUS_LABELS[item.status] || item.status });
+      const statusKey = STATUS_LABELS[item.status];
+      head.createSpan({ cls: `qt-agent-status is-${item.status}`, text: statusKey ? t(statusKey) : item.status }); // i18n-allow-dynamic: statusKey is always one of the STATUS_LABELS literals above
       if (item.result && item.result.reason) {
         wrap.createDiv({ cls: "qt-hint", text: item.result.reason });
       }
       const list = wrap.createDiv({ cls: "qt-calc-changes" });
       for (const change of item.changes || []) {
+        const beforeText = displayValue(change.before);
+        const afterText = displayValue(change.after);
         list.createDiv({
           cls: "qt-calc-change",
-          text: `${change.key}: ${displayValue(change.before)} → ${displayValue(change.after)}`,
+          text: t("calculation-preview-modal_0012", { key: change.key, before: beforeText, after: afterText }),
         });
       }
     }
@@ -97,13 +98,13 @@ class CalculationPreviewModal extends QtModal {
       const conflicts = (result && result.conflicts) || [];
       const failed = (result && result.failed) || [];
       if (applied.length) {
-        new Notice(`Updated calculation checks in ${applied.length} note${applied.length === 1 ? "" : "s"}.`, 7000);
+        new Notice(tp("calculation-preview-modal_0013", applied.length), 7000);
       }
       if (conflicts.length) {
-        new Notice(`Skipped ${conflicts.length} note${conflicts.length === 1 ? "" : "s"} that changed during review.`, 9000);
+        new Notice(tp("calculation-preview-modal_0014", conflicts.length), 9000);
       }
       if (failed.length) {
-        new Notice(`Could not update ${failed.length} note${failed.length === 1 ? "" : "s"}.`, 9000);
+        new Notice(tp("calculation-preview-modal_0015", failed.length), 9000);
       }
       this.close();
     } catch (e) {
@@ -111,7 +112,8 @@ class CalculationPreviewModal extends QtModal {
         this.applyButton.disabled = false;
         this.applyButton.setText(t("calculation-preview-modal_0002"));
       }
-      new Notice(`Could not apply the calculation checks: ${e && e.message ? e.message : e}`, 10000);
+      const detail = e && e.message ? e.message : e;
+      new Notice(t("calculation-preview-modal_0016", { error: detail }), 10000);
     } finally {
       this.applying = false;
     }

@@ -55,11 +55,11 @@ class SpacedEverythingCaptureModal extends QtModal {
     this.draw();
     try {
       const result = await this.plugin.captureSpacedThought(thought);
-      new Notice(`Captured thought in ${result.path}.`, 5000);
+      new Notice(t("spaced-everything-modal_0006", { path: result.path }), 5000);
       this.close();
     } catch (e) {
       this.busy = false;
-      this.error = str(e && e.message ? e.message : e) || "Could not create the captured thought.";
+      this.error = str(e && e.message ? e.message : e) || t("spaced-everything-modal_0007");
       this.draw();
     }
   }

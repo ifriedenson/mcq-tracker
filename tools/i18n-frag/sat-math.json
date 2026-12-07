@@ -10,5 +10,21 @@
     "ctx": "prop text: @368",
     "vars": [],
     "es": "SAT Math · paso a paso"
+  },
+  "sat-math_0003.one": {
+    "en": "{count} problem · local solver · no score estimate",
+    "es": "{count} problema · solucionador local · sin estimación de nota",
+    "ctx": "parse summary one (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "sat-math_0003.other": {
+    "en": "{count} problems · local solver · no score estimate",
+    "es": "{count} problemas · solucionador local · sin estimación de nota",
+    "ctx": "parse summary other (human)",
+    "vars": [
+      "count"
+    ]
   }
 }

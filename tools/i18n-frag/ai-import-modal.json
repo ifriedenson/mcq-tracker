@@ -10,5 +10,29 @@
     "ctx": "prop text: @95",
     "vars": [],
     "es": "Cerrar"
+  },
+  "ai-import-modal_0003": {
+    "en": "This file passed the text check ({detail}). Nothing has been sent yet.",
+    "es": "Este archivo ha pasado la comprobación de texto ({detail}). Aún no se ha enviado nada.",
+    "ctx": "preflight hint (human)",
+    "vars": [
+      "detail"
+    ]
+  },
+  "ai-import-modal_0004.one": {
+    "en": "{count} page ({chars} characters)",
+    "es": "{count} página ({chars} caracteres)",
+    "ctx": "page detail (human)",
+    "vars": [
+      "chars"
+    ]
+  },
+  "ai-import-modal_0004.other": {
+    "en": "{count} pages ({chars} characters)",
+    "es": "{count} páginas ({chars} caracteres)",
+    "ctx": "page detail (human)",
+    "vars": [
+      "chars"
+    ]
   }
 }

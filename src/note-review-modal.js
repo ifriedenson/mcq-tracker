@@ -48,20 +48,21 @@ class NoteReviewModal extends QtModal {
     const el = this.contentEl;
     el.empty();
     const isSpaced = this.mode === "spaced";
-    el.createEl("h3", { text: isSpaced ? "Spaced Everything" : "Whole-note review" });
+    el.createEl("h3", { text: isSpaced ? "Spaced Everything" : t("note-review-modal_0010") });
     if (isSpaced) {
+      const spacedDue = this.counts && this.counts.due ? this.counts.due : this.queue.length;
       el.createDiv({
         cls: "qt-hint",
-        text: `${this.counts && this.counts.due ? this.counts.due : this.queue.length} note${(this.counts && this.counts.due ? this.counts.due : this.queue.length) === 1 ? "" : "s"} due · rate how the review went.`,
+        text: tp("note-review-modal_0011", spacedDue),
       });
     } else {
       el.createDiv({
         cls: "qt-hint",
-        text: `${this.counts.due} note${this.counts.due === 1 ? "" : "s"} due or new · ${this.counts.new} new`,
+        text: tp("note-review-modal_0012", this.counts.due, { new: this.counts.new }),
       });
     }
     if (this.index >= this.queue.length) {
-      el.createDiv({ cls: "qt-hint", text: this.queue.length ? "Review complete." : (isSpaced ? "No notes are due in the Spaced Everything queue." : "No notes are due in the configured sets.") });
+      el.createDiv({ cls: "qt-hint", text: this.queue.length ? t("note-review-modal_0013") : (isSpaced ? t("note-review-modal_0014") : t("note-review-modal_0015")) });
       return;
     }
 
@@ -135,7 +136,7 @@ class NoteReviewModal extends QtModal {
       this.index++;
       await this.render();
     } catch (e) {
-      new Notice(`Could not record this note review: ${str(e && e.message ? e.message : e)}`);
+      new Notice(t("note-review-modal_0016", { detail: str(e && e.message ? e.message : e) }));
     }
   }
 

@@ -163,7 +163,7 @@ class PdfAnnotationModal extends QtModal {
       if (existing) await this.app.vault.modify(existing, result.text);
       else await this.app.vault.create(path, result.text);
       new Notice(t("pdf-annotation-modal_0015", { path }));
-      if (this.statusEl) this.statusEl.setText(`Saved page ${result.annotations[result.annotations.length - 1].page}.`);
+      if (this.statusEl) this.statusEl.setText(t("pdf-annotation-modal_0025", { n: result.annotations[result.annotations.length - 1].page }));
       this.close();
     } catch (e) {
       if (this.statusEl) this.statusEl.setText(e && e.message ? e.message : String(e));

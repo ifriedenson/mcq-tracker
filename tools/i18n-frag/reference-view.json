@@ -2164,5 +2164,47 @@
     "vars": [
       "count"
     ]
+  },
+  "reference-view_0211": {
+    "en": "Table column {index} name",
+    "es": "Nombre de la columna {index} de la tabla",
+    "ctx": "graph section (human)",
+    "vars": [
+      "index"
+    ]
+  },
+  "reference-view_0212": {
+    "en": "Table column {index} expression",
+    "es": "Expresión de la columna {index} de la tabla",
+    "ctx": "graph section (human)",
+    "vars": [
+      "index"
+    ]
+  },
+  "reference-view_0213": {
+    "en": "x = {x} · y = {y} · row {row}",
+    "es": "x = {x} · y = {y} · fila {row}",
+    "ctx": "graph section (human)",
+    "vars": [
+      "x",
+      "y",
+      "row"
+    ]
+  },
+  "reference-view_0214": {
+    "en": "{name} slider",
+    "es": "Deslizador de {name}",
+    "ctx": "graph section (human)",
+    "vars": [
+      "name"
+    ]
+  },
+  "reference-view_0215": {
+    "en": "Folder name {index}",
+    "es": "Nombre de la carpeta {index}",
+    "ctx": "graph section (human)",
+    "vars": [
+      "index"
+    ]
   }
 }
