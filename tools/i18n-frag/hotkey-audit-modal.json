@@ -2,26 +2,31 @@
   "hotkey-audit-modal_0001": {
     "en": "Hotkey audit",
     "ctx": "prop text: @23",
-    "vars": []
+    "vars": [],
+    "es": "Auditoría de atajos"
   },
   "hotkey-audit-modal_0002": {
     "en": "A read-only check of MCQ Tracker's assigned shortcuts against Obsidian's own commands. Nothing is changed.",
     "ctx": "prop text: @37",
-    "vars": []
+    "vars": [],
+    "es": "Comprobación de solo lectura de los atajos asignados de MCQ Tracker frente a los comandos propios de Obsidian. No se cambia nada."
   },
   "hotkey-audit-modal_0003": {
     "en": "No collisions found.",
     "ctx": "prop text: @46",
-    "vars": []
+    "vars": [],
+    "es": "No se encontraron conflictos."
   },
   "hotkey-audit-modal_0004": {
     "en": "Obsidian core:",
     "ctx": "prop text: @68",
-    "vars": []
+    "vars": [],
+    "es": "Núcleo de Obsidian:"
   },
   "hotkey-audit-modal_0005": {
     "en": "Close",
     "ctx": "prop text: @81",
-    "vars": []
+    "vars": [],
+    "es": "Cerrar"
   }
 }

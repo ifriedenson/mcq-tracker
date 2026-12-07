@@ -4,36 +4,43 @@
     "ctx": "new Notice @170",
     "vars": [
       "path"
-    ]
+    ],
+    "es": "No se encontró {path}."
   },
   "recent-files-view_0002": {
     "en": "This Obsidian build cannot open that file from the recent list.",
     "ctx": "new Notice @175",
-    "vars": []
+    "vars": [],
+    "es": "Esta versión de Obsidian no puede abrir ese archivo desde la lista de recientes."
   },
   "recent-files-view_0003": {
     "en": "Recent files",
     "ctx": "prop text: @93",
-    "vars": []
+    "vars": [],
+    "es": "Archivos recientes"
   },
   "recent-files-view_0004": {
     "en": "Refresh",
     "ctx": "prop text: @94",
-    "vars": []
+    "vars": [],
+    "es": "Actualizar"
   },
   "recent-files-view_0005": {
     "en": "Filter recent files",
     "ctx": "prop placeholder: @101",
-    "vars": []
+    "vars": [],
+    "es": "Filtrar archivos recientes"
   },
   "recent-files-view_0006": {
     "en": "Filter recent files",
     "ctx": "prop \"aria-label\": @102",
-    "vars": []
+    "vars": [],
+    "es": "Filtrar archivos recientes"
   },
   "recent-files-view_0007": {
     "en": "Recent order comes from Obsidian. Pins and the search filter are local; no note is copied or modified.",
     "ctx": "prop text: @132",
-    "vars": []
+    "vars": [],
+    "es": "El orden reciente viene de Obsidian. Los fijados y el filtro de búsqueda son locales; ninguna nota se copia ni se modifica."
   }
 }

@@ -2,16 +2,19 @@
   "text-timer-view_0001": {
     "en": "Start",
     "ctx": "prop text: @86",
-    "vars": []
+    "vars": [],
+    "es": "Empezar"
   },
   "text-timer-view_0002": {
     "en": "Reset",
     "ctx": "prop text: @88",
-    "vars": []
+    "vars": [],
+    "es": "Restablecer"
   },
   "text-timer-view_0003": {
     "en": "Counts up while you read. It does not change your study history.",
     "ctx": "prop text: @90",
-    "vars": []
+    "vars": [],
+    "es": "Cuenta el tiempo de lectura. No cambia el historial de estudio."
   }
 }

@@ -2,11 +2,13 @@
   "apkg-export_0001": {
     "en": "No cards with front text can be exported to Anki.",
     "ctx": "thrown error @219",
-    "vars": []
+    "vars": [],
+    "es": "No hay tarjetas con texto en el anverso para exportar a Anki."
   },
   "apkg-export_0002": {
     "en": "Anki package: save the .apkg and open it with File → Import in Anki. Basic, reversed, cloze and multiple-choice cards are written as normal notes; images and audio are not bundled. Anki will schedule the imported cards as new.",
     "ctx": "returned text @257",
-    "vars": []
+    "vars": [],
+    "es": "Paquete Anki: guarda el .apkg y ábrelo con Archivo → Importar en Anki. Las tarjetas básicas, inversas, cloze y de opción múltiple se escriben como notas normales; las imágenes y el audio no se incluyen. Anki programará las tarjetas importadas como nuevas."
   }
 }

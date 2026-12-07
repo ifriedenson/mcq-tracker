@@ -2,31 +2,37 @@
   "agent-edit-review-modal_0001": {
     "en": "Applying...",
     "ctx": ".setText @96",
-    "vars": []
+    "vars": [],
+    "es": "Aplicando…"
   },
   "agent-edit-review-modal_0002": {
     "en": "Apply selected",
     "ctx": ".setText @120",
-    "vars": []
+    "vars": [],
+    "es": "Aplicar selección"
   },
   "agent-edit-review-modal_0003": {
     "en": "Review agent edits",
     "ctx": "prop text: @26",
-    "vars": []
+    "vars": [],
+    "es": "Revisar ediciones del agente"
   },
   "agent-edit-review-modal_0004": {
     "en": "Show in note",
     "ctx": "prop text: @52",
-    "vars": []
+    "vars": [],
+    "es": "Mostrar en la nota"
   },
   "agent-edit-review-modal_0005": {
     "en": "Discard all",
     "ctx": "prop text: @73",
-    "vars": []
+    "vars": [],
+    "es": "Descartar todo"
   },
   "agent-edit-review-modal_0006": {
     "en": "Apply selected",
     "ctx": "prop text: @75",
-    "vars": []
+    "vars": [],
+    "es": "Aplicar selección"
   }
 }

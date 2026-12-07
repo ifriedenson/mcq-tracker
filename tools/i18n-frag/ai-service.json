@@ -2,36 +2,43 @@
   "ai-service_0001": {
     "en": "Assistant chat",
     "ctx": "prop label: @15",
-    "vars": []
+    "vars": [],
+    "es": "Chat del asistente"
   },
   "ai-service_0002": {
     "en": "Generate practice and import",
     "ctx": "prop label: @20",
-    "vars": []
+    "vars": [],
+    "es": "Generar práctica e importar"
   },
   "ai-service_0003": {
     "en": "Check AI-written answers",
     "ctx": "prop label: @25",
-    "vars": []
+    "vars": [],
+    "es": "Comprobar respuestas escritas por la IA"
   },
   "ai-service_0004": {
     "en": "Grade typed flashcard answers",
     "ctx": "prop label: @30",
-    "vars": []
+    "vars": [],
+    "es": "Calificar respuestas escritas de tarjetas"
   },
   "ai-service_0005": {
     "en": "Grade free-response answers",
     "ctx": "prop label: @35",
-    "vars": []
+    "vars": [],
+    "es": "Calificar respuestas libres"
   },
   "ai-service_0006": {
     "en": "Vision OCR",
     "ctx": "prop label: @40",
-    "vars": []
+    "vars": [],
+    "es": "Vision OCR"
   },
   "ai-service_0007": {
     "en": "Read handwritten answers",
     "ctx": "prop label: @46",
-    "vars": []
+    "vars": [],
+    "es": "Leer respuestas manuscritas"
   }
 }

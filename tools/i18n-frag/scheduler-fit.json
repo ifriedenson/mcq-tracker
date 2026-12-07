@@ -2,26 +2,31 @@
   "scheduler-fit_0001": {
     "en": "1-3 days",
     "ctx": "prop label: @21",
-    "vars": []
+    "vars": [],
+    "es": "1-3 días"
   },
   "scheduler-fit_0002": {
     "en": "4-10 days",
     "ctx": "prop label: @22",
-    "vars": []
+    "vars": [],
+    "es": "4-10 días"
   },
   "scheduler-fit_0003": {
     "en": "11-30 days",
     "ctx": "prop label: @23",
-    "vars": []
+    "vars": [],
+    "es": "11-30 días"
   },
   "scheduler-fit_0004": {
     "en": "31-90 days",
     "ctx": "prop label: @24",
-    "vars": []
+    "vars": [],
+    "es": "31-90 días"
   },
   "scheduler-fit_0005": {
     "en": "90+ days",
     "ctx": "prop label: @25",
-    "vars": []
+    "vars": [],
+    "es": "90+ días"
   }
 }

@@ -2,25 +2,29 @@
   "tally-view_0001": {
     "en": "Step",
     "ctx": "prop text: @117",
-    "vars": []
+    "vars": [],
+    "es": "Paso"
   },
   "tally-view_0002": {
     "en": "×{step}",
     "ctx": "prop text: @120",
     "vars": [
       "step"
-    ]
+    ],
+    "es": "×{step}"
   },
   "tally-view_0003": {
     "en": "Reset",
     "ctx": "prop text: @125",
-    "vars": []
+    "vars": [],
+    "es": "Restablecer"
   },
   "tally-view_0004": {
     "en": "Count {step} at a time",
     "ctx": "setAttr @121",
     "vars": [
       "step"
-    ]
+    ],
+    "es": "Contar en grupos de {step}"
   }
 }

@@ -2,26 +2,31 @@
   "math-rendering_0001": {
     "en": "Fraction",
     "ctx": "prop label: @14",
-    "vars": []
+    "vars": [],
+    "es": "Fracción"
   },
   "math-rendering_0002": {
     "en": "Matrix",
     "ctx": "prop label: @15",
-    "vars": []
+    "vars": [],
+    "es": "Matriz"
   },
   "math-rendering_0003": {
     "en": "Integral",
     "ctx": "prop label: @16",
-    "vars": []
+    "vars": [],
+    "es": "Integral"
   },
   "math-rendering_0004": {
     "en": "Chemical formula",
     "ctx": "prop label: @17",
-    "vars": []
+    "vars": [],
+    "es": "Fórmula química"
   },
   "math-rendering_0005": {
     "en": "Chemical equation",
     "ctx": "prop label: @18",
-    "vars": []
+    "vars": [],
+    "es": "Ecuación química"
   }
 }

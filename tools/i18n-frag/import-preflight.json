@@ -4,7 +4,8 @@
     "ctx": "returned text @30",
     "vars": [
       "OCR_HINT"
-    ]
+    ],
+    "es": "Este PDF casi no tiene texto legible, así que probablemente sean imágenes escaneadas. Los PDF escaneados aún no son compatibles. {OCR_HINT}"
   },
   "import-preflight_0002": {
     "en": "Read {pageText} ({charText}). No numbered question starts spotted yet.",
@@ -12,6 +13,7 @@
     "vars": [
       "pageText",
       "charText"
-    ]
+    ],
+    "es": "Leído {pageText} ({charText}). Aún no se detecta ningún inicio de pregunta numerada."
   }
 }

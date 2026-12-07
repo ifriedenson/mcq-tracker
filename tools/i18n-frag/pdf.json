@@ -4,48 +4,57 @@
     "ctx": "thrown error @15",
     "vars": [
       "s"
-    ]
+    ],
+    "es": "No se pudo leer el intervalo de páginas «{s}». Usa algo como 1-10 o 2,4,6-8."
   },
   "pdf_0002": {
     "en": "That page range has no pages (the document has {total}).",
     "ctx": "thrown error @20",
     "vars": [
       "total"
-    ]
+    ],
+    "es": "Ese intervalo no tiene páginas (el documento tiene {total})."
   },
   "pdf_0003": {
     "en": "This version of Obsidian can't read PDFs from plugins.",
     "ctx": "thrown error @541",
-    "vars": []
+    "vars": [],
+    "es": "Esta versión de Obsidian no puede leer PDF desde plugins."
   },
   "pdf_0004": {
     "en": "That PDF is empty. Choose a PDF with selectable text, or paste the questions instead.",
     "ctx": "thrown error @542",
-    "vars": []
+    "vars": [],
+    "es": "Ese PDF está vacío. Elige un PDF con texto seleccionable o pega las preguntas."
   },
   "pdf_0005": {
     "en": "I couldn't open that PDF. It may be damaged or password-protected. Remove its password or export a new PDF with selectable text, then try again.",
     "ctx": "thrown error @554",
-    "vars": []
+    "vars": [],
+    "es": "No se pudo abrir ese PDF. Puede estar dañado o protegido con contraseña. Quita su contraseña o exporta un nuevo PDF con texto seleccionable e inténtalo de nuevo."
   },
   "pdf_0006": {
     "en": "This version of Obsidian can't read PDFs from plugins.",
     "ctx": "thrown error @663",
-    "vars": []
+    "vars": [],
+    "es": "Esta versión de Obsidian no puede leer PDF desde plugins."
   },
   "pdf_0007": {
     "en": "I couldn't open that PDF. It may be damaged or password protected.",
     "ctx": "thrown error @669",
-    "vars": []
+    "vars": [],
+    "es": "No se pudo abrir ese PDF. Puede estar dañado o protegido con contraseña."
   },
   "pdf_0008": {
     "en": "This version of Obsidian can't read PDFs from plugins.",
     "ctx": "thrown error @705",
-    "vars": []
+    "vars": [],
+    "es": "Esta versión de Obsidian no puede leer PDF desde plugins."
   },
   "pdf_0009": {
     "en": "I couldn't open that PDF. It may be damaged or password protected.",
     "ctx": "thrown error @711",
-    "vars": []
+    "vars": [],
+    "es": "No se pudo abrir ese PDF. Puede estar dañado o protegido con contraseña."
   }
 }

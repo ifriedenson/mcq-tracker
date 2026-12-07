@@ -4,14 +4,16 @@
     "ctx": "prop text: @125",
     "vars": [
       "running"
-    ]
+    ],
+    "es": "{running}, pero aún no hay ningún proveedor de IA conectado. Añade una clave de proveedor en Ajustes > Agente de estudio > IA e importa de nuevo."
   },
   "ai-connection_0002": {
     "en": "{running} and answering normally. Import the file again whenever you are ready.",
     "ctx": "prop text: @127",
     "vars": [
       "running"
-    ]
+    ],
+    "es": "{running} y respondiendo con normalidad. Importa el archivo de nuevo cuando quieras."
   },
   "ai-connection_0003": {
     "en": "{where} {why}",
@@ -19,6 +21,7 @@
     "vars": [
       "where",
       "why"
-    ]
+    ],
+    "es": "{where} {why}"
   }
 }

@@ -5,6 +5,7 @@
     "vars": [
       "lhs",
       "rhs"
-    ]
+    ],
+    "es": "{lhs} = {rhs}"
   }
 }

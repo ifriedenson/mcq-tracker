@@ -2,31 +2,37 @@
   "table-controls-view_0001": {
     "en": "Align",
     "ctx": "prop label: @26",
-    "vars": []
+    "vars": [],
+    "es": "Alinear"
   },
   "table-controls-view_0002": {
     "en": "Move",
     "ctx": "prop label: @34",
-    "vars": []
+    "vars": [],
+    "es": "Mover"
   },
   "table-controls-view_0003": {
     "en": "Edit",
     "ctx": "prop label: @44",
-    "vars": []
+    "vars": [],
+    "es": "Editar"
   },
   "table-controls-view_0004": {
     "en": "Sort and formulas",
     "ctx": "prop label: @55",
-    "vars": []
+    "vars": [],
+    "es": "Ordenar y fórmulas"
   },
   "table-controls-view_0005": {
     "en": "More",
     "ctx": "prop label: @63",
-    "vars": []
+    "vars": [],
+    "es": "Más"
   },
   "table-controls-view_0006": {
     "en": "Advanced Tables",
     "ctx": "prop text: @147",
-    "vars": []
+    "vars": [],
+    "es": "Tablas avanzadas"
   }
 }

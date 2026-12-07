@@ -2,16 +2,19 @@
   "modals_0001": {
     "en": "Type a folder name...",
     "ctx": ".setPlaceholder @105",
-    "vars": []
+    "vars": [],
+    "es": "Escribe un nombre de carpeta…"
   },
   "modals_0002": {
     "en": "Type a question ID...",
     "ctx": ".setPlaceholder @127",
-    "vars": []
+    "vars": [],
+    "es": "Escribe un ID de pregunta…"
   },
   "modals_0003": {
     "en": "Save",
     "ctx": "prop text: @31",
-    "vars": []
+    "vars": [],
+    "es": "Guardar"
   }
 }

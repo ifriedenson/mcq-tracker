@@ -4,30 +4,35 @@
     "ctx": "returned text @53",
     "vars": [
       "MAX_SPEC"
-    ]
+    ],
+    "es": "Mantén la lista de páginas por debajo de {MAX_SPEC} caracteres."
   },
   "chat-pdf_0002": {
     "en": "Use page numbers like 1-20 or 2,4,6-8.",
     "ctx": "returned text @55",
-    "vars": []
+    "vars": [],
+    "es": "Usa números de página como 1-20 o 2,4,6-8."
   },
   "chat-pdf_0003": {
     "en": "Page numbers start at 1.",
     "ctx": "returned text @63",
-    "vars": []
+    "vars": [],
+    "es": "Los números de página empiezan en 1."
   },
   "chat-pdf_0004": {
     "en": "Choose at most {MAX_PAGES} pages per PDF.",
     "ctx": "returned text @66",
     "vars": [
       "MAX_PAGES"
-    ]
+    ],
+    "es": "Elige como máximo {MAX_PAGES} páginas por PDF."
   },
   "chat-pdf_0005": {
     "en": "Choose at most {MAX_PAGES} pages per PDF.",
     "ctx": "returned text @69",
     "vars": [
       "MAX_PAGES"
-    ]
+    ],
+    "es": "Elige como máximo {MAX_PAGES} páginas por PDF."
   }
 }

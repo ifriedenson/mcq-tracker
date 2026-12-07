@@ -2,41 +2,49 @@
   "card-generator_0001": {
     "en": "Inline (front :: back)",
     "ctx": "prop label: @12",
-    "vars": []
+    "vars": [],
+    "es": "En línea (anverso :: reverso)"
   },
   "card-generator_0002": {
     "en": "Multiline (separator on its own line)",
     "ctx": "prop label: @13",
-    "vars": []
+    "vars": [],
+    "es": "Multilínea (separador en su propia línea)"
   },
   "card-generator_0003": {
     "en": "Create tracked card notes",
     "ctx": "prop label: @16",
-    "vars": []
+    "vars": [],
+    "es": "Crear notas de tarjetas con seguimiento"
   },
   "card-generator_0004": {
     "en": "Save as a Spaced Repetition quiz note",
     "ctx": "prop label: @17",
-    "vars": []
+    "vars": [],
+    "es": "Guardar como nota de cuestionario de Spaced Repetition"
   },
   "card-generator_0005": {
     "en": "Insert into this note (not tracked)",
     "ctx": "prop label: @18",
-    "vars": []
+    "vars": [],
+    "es": "Insertar en esta nota (sin seguimiento)"
   },
   "card-generator_0006": {
     "en": "Selection if available, otherwise the whole note",
     "ctx": "prop label: @21",
-    "vars": []
+    "vars": [],
+    "es": "Selección si la hay; si no, toda la nota"
   },
   "card-generator_0007": {
     "en": "Whole note",
     "ctx": "prop label: @22",
-    "vars": []
+    "vars": [],
+    "es": "Toda la nota"
   },
   "card-generator_0008": {
     "en": "Selection only",
     "ctx": "prop label: @23",
-    "vars": []
+    "vars": [],
+    "es": "Solo la selección"
   }
 }

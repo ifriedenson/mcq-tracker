@@ -5,11 +5,13 @@
     "vars": [
       "dir",
       "title"
-    ]
+    ],
+    "es": "{dir}/{title}.md"
   },
   "whisper-note_0002": {
     "en": "Transcript",
     "ctx": "note heading @110",
-    "vars": []
+    "vars": [],
+    "es": "Transcripción"
   }
 }

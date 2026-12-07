@@ -2,37 +2,44 @@
   "epub-reader-modal_0001": {
     "en": "Colour",
     "ctx": ".setName @98",
-    "vars": []
+    "vars": [],
+    "es": "Color"
   },
   "epub-reader-modal_0002": {
     "en": "Highlight saved beside the book.",
     "ctx": "new Notice @128",
-    "vars": []
+    "vars": [],
+    "es": "Resaltado guardado junto al libro."
   },
   "epub-reader-modal_0003": {
     "en": "Previous",
     "ctx": "prop text: @73",
-    "vars": []
+    "vars": [],
+    "es": "Anterior"
   },
   "epub-reader-modal_0004": {
     "en": "Next",
     "ctx": "prop text: @76",
-    "vars": []
+    "vars": [],
+    "es": "Siguiente"
   },
   "epub-reader-modal_0005": {
     "en": "Remove",
     "ctx": "prop text: @93",
-    "vars": []
+    "vars": [],
+    "es": "Quitar"
   },
   "epub-reader-modal_0006": {
     "en": "that highlight",
     "ctx": "prop label: @166",
-    "vars": []
+    "vars": [],
+    "es": "ese resaltado"
   },
   "epub-reader-modal_0007": {
     "en": "EPUB reader",
     "ctx": "returned text @19",
-    "vars": []
+    "vars": [],
+    "es": "Lector EPUB"
   },
   "epub-reader-modal_no_save_highlight": {
     "en": "Could not save the highlight beside the book: {detail}. The book and its annotations are unchanged; try again.",

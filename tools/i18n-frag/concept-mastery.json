@@ -2,16 +2,19 @@
   "concept-mastery_0001": {
     "en": "Needs work",
     "ctx": "prop label: @10",
-    "vars": []
+    "vars": [],
+    "es": "Necesita trabajo"
   },
   "concept-mastery_0002": {
     "en": "Developing",
     "ctx": "prop label: @11",
-    "vars": []
+    "vars": [],
+    "es": "En desarrollo"
   },
   "concept-mastery_0003": {
     "en": "Strong",
     "ctx": "prop label: @12",
-    "vars": []
+    "vars": [],
+    "es": "Fuerte"
   }
 }

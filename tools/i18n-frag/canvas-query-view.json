@@ -2,26 +2,31 @@
   "canvas-query-view_0001": {
     "en": "Query groups",
     "ctx": "prop text: @19",
-    "vars": []
+    "vars": [],
+    "es": "Grupos de consulta"
   },
   "canvas-query-view_0002": {
     "en": "This board has no query group.",
     "ctx": "prop text: @22",
-    "vars": []
+    "vars": [],
+    "es": "Este tablero no tiene ningún grupo de consulta."
   },
   "canvas-query-view_0003": {
     "en": "These cards stay exactly where they are.",
     "ctx": "prop text: @43",
-    "vars": []
+    "vars": [],
+    "es": "Estas tarjetas se quedan exactamente donde están."
   },
   "canvas-query-view_0004": {
     "en": "Applying fits each group frame around its matches; no card is moved.",
     "ctx": "prop text: @54",
-    "vars": []
+    "vars": [],
+    "es": "Aplicar ajusta cada marco de grupo a sus coincidencias; no se mueve ninguna tarjeta."
   },
   "canvas-query-view_0005": {
     "en": "Done",
     "ctx": "prop text: @57",
-    "vars": []
+    "vars": [],
+    "es": "Hecho"
   }
 }

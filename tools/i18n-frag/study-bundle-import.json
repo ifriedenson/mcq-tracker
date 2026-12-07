@@ -2,31 +2,37 @@
   "study-bundle-import_0001": {
     "en": "That ZIP is not an MCQ Tracker study bundle: manifest.json is missing.",
     "ctx": "thrown error @55",
-    "vars": []
+    "vars": [],
+    "es": "Ese ZIP no es un paquete de estudio de MCQ Tracker: falta manifest.json."
   },
   "study-bundle-import_0002": {
     "en": "That study bundle's manifest.json is not valid JSON.",
     "ctx": "thrown error @60",
-    "vars": []
+    "vars": [],
+    "es": "El manifest.json de ese paquete de estudio no es un JSON válido."
   },
   "study-bundle-import_0003": {
     "en": "That study bundle's manifest.json is not an object.",
     "ctx": "thrown error @62",
-    "vars": []
+    "vars": [],
+    "es": "El manifest.json de ese paquete de estudio no es un objeto."
   },
   "study-bundle-import_0004": {
     "en": "That ZIP is not an MCQ Tracker study bundle.",
     "ctx": "thrown error @66",
-    "vars": []
+    "vars": [],
+    "es": "Ese ZIP no es un paquete de estudio de MCQ Tracker."
   },
   "study-bundle-import_0005": {
     "en": "That study bundle's manifest has no note list.",
     "ctx": "thrown error @69",
-    "vars": []
+    "vars": [],
+    "es": "El manifiesto de ese paquete de estudio no tiene lista de notas."
   },
   "study-bundle-import_0006": {
     "en": "That study bundle has too many notes to import in one go.",
     "ctx": "thrown error @72",
-    "vars": []
+    "vars": [],
+    "es": "Ese paquete de estudio tiene demasiadas notas para importarlas de una vez."
   }
 }

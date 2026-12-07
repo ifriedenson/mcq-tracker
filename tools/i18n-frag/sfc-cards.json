@@ -4,21 +4,25 @@
     "ctx": "prop text: @377",
     "vars": [
       "criterion"
-    ]
+    ],
+    "es": "• {criterion}"
   },
   "sfc-cards_0002": {
     "en": "Covered it",
     "ctx": "prop text: @380",
-    "vars": []
+    "vars": [],
+    "es": "Lo cubrí"
   },
   "sfc-cards_0003": {
     "en": "Needs work",
     "ctx": "prop text: @381",
-    "vars": []
+    "vars": [],
+    "es": "Necesita trabajo"
   },
   "sfc-cards_0004": {
     "en": "Show next step",
     "ctx": "prop text: @385",
-    "vars": []
+    "vars": [],
+    "es": "Mostrar el siguiente paso"
   }
 }

@@ -2,41 +2,49 @@
   "canvas-presentations-view_0001": {
     "en": "Presentation plan",
     "ctx": "prop text: @21",
-    "vars": []
+    "vars": [],
+    "es": "Plan de presentación"
   },
   "canvas-presentations-view_0002": {
     "en": "This board has no slides.",
     "ctx": "prop text: @24",
-    "vars": []
+    "vars": [],
+    "es": "Este tablero no tiene diapositivas."
   },
   "canvas-presentations-view_0003": {
     "en": "This step has no cards.",
     "ctx": "prop text: @30",
-    "vars": []
+    "vars": [],
+    "es": "Este paso no tiene tarjetas."
   },
   "canvas-presentations-view_0004": {
     "en": "Done",
     "ctx": "prop text: @55",
-    "vars": []
+    "vars": [],
+    "es": "Hecho"
   },
   "canvas-presentations-view_0005": {
     "en": "That presentation has no slides.",
     "ctx": "prop text: @87",
-    "vars": []
+    "vars": [],
+    "es": "Esa presentación no tiene diapositivas."
   },
   "canvas-presentations-view_0006": {
     "en": "Previous",
     "ctx": "prop text: @110",
-    "vars": []
+    "vars": [],
+    "es": "Anterior"
   },
   "canvas-presentations-view_0007": {
     "en": "Next",
     "ctx": "prop text: @113",
-    "vars": []
+    "vars": [],
+    "es": "Siguiente"
   },
   "canvas-presentations-view_0008": {
     "en": "Exit",
     "ctx": "prop text: @116",
-    "vars": []
+    "vars": [],
+    "es": "Salir"
   }
 }

@@ -2,41 +2,49 @@
   "cornell-view_0001": {
     "en": "Cornell notes are off. Turn on Cornell notes under Settings, Global, Modules.",
     "ctx": "prop text: @34",
-    "vars": []
+    "vars": [],
+    "es": "Las notas Cornell están desactivadas. Actívalas en Ajustes, Global, Módulos."
   },
   "cornell-view_0002": {
     "en": "Start recall",
     "ctx": "prop text: @44",
-    "vars": []
+    "vars": [],
+    "es": "Empezar el recuerdo"
   },
   "cornell-view_0003": {
     "en": "This Cornell note needs a small fix",
     "ctx": "prop text: @49",
-    "vars": []
+    "vars": [],
+    "es": "Esta nota Cornell necesita un pequeño arreglo"
   },
   "cornell-view_0004": {
     "en": "Cues",
     "ctx": "prop text: @60",
-    "vars": []
+    "vars": [],
+    "es": "Pistas"
   },
   "cornell-view_0005": {
     "en": "Notes",
     "ctx": "prop text: @61",
-    "vars": []
+    "vars": [],
+    "es": "Notas"
   },
   "cornell-view_0006": {
     "en": "Margins",
     "ctx": "prop text: @62",
-    "vars": []
+    "vars": [],
+    "es": "Márgenes"
   },
   "cornell-view_0007": {
     "en": "Reveal",
     "ctx": "prop text: @75",
-    "vars": []
+    "vars": [],
+    "es": "Mostrar"
   },
   "cornell-view_0008": {
     "en": "Summary",
     "ctx": "prop text: @101",
-    "vars": []
+    "vars": [],
+    "es": "Resumen"
   }
 }

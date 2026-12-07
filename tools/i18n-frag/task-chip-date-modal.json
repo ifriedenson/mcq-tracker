@@ -2,16 +2,19 @@
   "task-chip-date-modal_0001": {
     "en": "Task due date",
     "ctx": "prop text: @20",
-    "vars": []
+    "vars": [],
+    "es": "Fecha de vencimiento de la tarea"
   },
   "task-chip-date-modal_0002": {
     "en": "Clear",
     "ctx": "prop text: @25",
-    "vars": []
+    "vars": [],
+    "es": "Borrar"
   },
   "task-chip-date-modal_0003": {
     "en": "Set date",
     "ctx": "prop text: @30",
-    "vars": []
+    "vars": [],
+    "es": "Fijar fecha"
   }
 }

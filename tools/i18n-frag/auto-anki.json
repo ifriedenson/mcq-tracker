@@ -2,11 +2,13 @@
   "auto-anki_0001": {
     "en": "Select some text in the note first, or use the whole note.",
     "ctx": "thrown error @29",
-    "vars": []
+    "vars": [],
+    "es": "Selecciona primero texto en la nota o usa la nota entera."
   },
   "auto-anki_0002": {
     "en": "That note has no readable text to turn into cards.",
     "ctx": "thrown error @33",
-    "vars": []
+    "vars": [],
+    "es": "Esa nota no tiene texto legible para convertir en tarjetas."
   }
 }

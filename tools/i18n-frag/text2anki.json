@@ -2,11 +2,13 @@
   "text2anki_0001": {
     "en": "Select some text in the note first.",
     "ctx": "thrown error @44",
-    "vars": []
+    "vars": [],
+    "es": "Selecciona primero algún texto de la nota."
   },
   "text2anki_0002": {
     "en": "The selection has no text after the Deck line.",
     "ctx": "thrown error @47",
-    "vars": []
+    "vars": [],
+    "es": "La selección no tiene texto después de la línea Deck."
   }
 }

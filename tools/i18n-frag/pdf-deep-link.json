@@ -7,11 +7,13 @@
       "beginOffset",
       "endIndex",
       "endOffset"
-    ]
+    ],
+    "es": "{beginIndex},{beginOffset},{endIndex},{endOffset}"
   },
   "pdf-deep-link_0002": {
     "en": "That is not a PDF deep link.",
     "ctx": "returned text @138",
-    "vars": []
+    "vars": [],
+    "es": "Eso no es un enlace profundo de PDF."
   }
 }

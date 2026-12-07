@@ -2,21 +2,25 @@
   "agent-note_0001": {
     "en": "There is no reply to insert.",
     "ctx": "thrown error @22",
-    "vars": []
+    "vars": [],
+    "es": "No hay respuesta que insertar."
   },
   "agent-note_0002": {
     "en": "Open a note first, then insert the reply.",
     "ctx": "thrown error @27",
-    "vars": []
+    "vars": [],
+    "es": "Abre primero una nota e inserta la respuesta."
   },
   "agent-note_0003": {
     "en": "The active file is not a Markdown note.",
     "ctx": "thrown error @28",
-    "vars": []
+    "vars": [],
+    "es": "El archivo activo no es una nota Markdown."
   },
   "agent-note_0004": {
     "en": "Open the note in the editor so the reply can be inserted.",
     "ctx": "thrown error @45",
-    "vars": []
+    "vars": [],
+    "es": "Abre la nota en el editor para poder insertar la respuesta."
   }
 }

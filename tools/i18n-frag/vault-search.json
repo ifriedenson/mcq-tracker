@@ -2,11 +2,13 @@
   "vault-search_0001": {
     "en": "Vault search is off. Turn it on in Settings, Global, Modules.",
     "ctx": "prop text: @190",
-    "vars": []
+    "vars": [],
+    "es": "La búsqueda del vault está desactivada. Actívala en Ajustes, Global, Módulos."
   },
   "vault-search_0002": {
     "en": "Open note",
     "ctx": "prop text: @212",
-    "vars": []
+    "vars": [],
+    "es": "Abrir nota"
   }
 }

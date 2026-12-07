@@ -2,26 +2,31 @@
   "course-overview-modal_0001": {
     "en": "Course overview",
     "ctx": "prop text: @18",
-    "vars": []
+    "vars": [],
+    "es": "Resumen de la asignatura"
   },
   "course-overview-modal_0002": {
     "en": "That course is no longer in the registry or dashboard.",
     "ctx": "prop text: @19",
-    "vars": []
+    "vars": [],
+    "es": "Esa asignatura ya no está en el registro ni en el panel."
   },
   "course-overview-modal_0003": {
     "en": "Everything here is derived from your notes and local settings. Open a row to jump to its source.",
     "ctx": "prop text: @28",
-    "vars": []
+    "vars": [],
+    "es": "Todo esto se deriva de tus notas y ajustes locales. Abre una fila para saltar a su origen."
   },
   "course-overview-modal_0004": {
     "en": "Nothing is scheduled or due for this course yet.",
     "ctx": "prop text: @31",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay nada programado ni pendiente para esta asignatura."
   },
   "course-overview-modal_0005": {
     "en": "Open",
     "ctx": "prop text: @51",
-    "vars": []
+    "vars": [],
+    "es": "Abrir"
   }
 }

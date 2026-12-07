@@ -2,27 +2,32 @@
   "course-templates_0001": {
     "en": "Create a course note",
     "ctx": "prop text: @185",
-    "vars": []
+    "vars": [],
+    "es": "Crear una nota de asignatura"
   },
   "course-templates_0002": {
     "en": "Choose a note type and fill the fields. The template body is editable in Settings, Global, Modules.",
     "ctx": "prop text: @186",
-    "vars": []
+    "vars": [],
+    "es": "Elige un tipo de nota y rellena los campos. El cuerpo de la plantilla se puede editar en Ajustes, Global, Módulos."
   },
   "course-templates_0003": {
     "en": "Note type",
     "ctx": "prop text: @191",
-    "vars": []
+    "vars": [],
+    "es": "Tipo de nota"
   },
   "course-templates_0004": {
     "en": "Note type",
     "ctx": "prop \"aria-label\": @192",
-    "vars": []
+    "vars": [],
+    "es": "Tipo de nota"
   },
   "course-templates_0005": {
     "en": "Cancel",
     "ctx": "prop text: @203",
-    "vars": []
+    "vars": [],
+    "es": "Cancelar"
   },
   "course-templates_note_created": {
     "en": "Course note created: {path}",

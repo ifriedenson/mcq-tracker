@@ -2,26 +2,31 @@
   "transcript_0001": {
     "en": "Stimulus",
     "ctx": "note heading @318",
-    "vars": []
+    "vars": [],
+    "es": "Texto base"
   },
   "transcript_0002": {
     "en": "Question",
     "ctx": "note heading @322",
-    "vars": []
+    "vars": [],
+    "es": "Pregunta"
   },
   "transcript_0003": {
     "en": "Answer Choices",
     "ctx": "note heading @323",
-    "vars": []
+    "vars": [],
+    "es": "Opciones de respuesta"
   },
   "transcript_0004": {
     "en": "Answer",
     "ctx": "note heading @325",
-    "vars": []
+    "vars": [],
+    "es": "Respuesta"
   },
   "transcript_0005": {
     "en": "My Notes",
     "ctx": "note heading @327",
-    "vars": []
+    "vars": [],
+    "es": "Mis notas"
   }
 }

@@ -2,21 +2,25 @@
   "pdf-editor_0001": {
     "en": "Letter",
     "ctx": "prop label: @64",
-    "vars": []
+    "vars": [],
+    "es": "Carta"
   },
   "pdf-editor_0002": {
     "en": "Legal",
     "ctx": "prop label: @65",
-    "vars": []
+    "vars": [],
+    "es": "Legal"
   },
   "pdf-editor_0003": {
     "en": "the copied field's parent is not a field dictionary",
     "ctx": "thrown error @396",
-    "vars": []
+    "vars": [],
+    "es": "el padre del campo copiado no es un diccionario de campos"
   },
   "pdf-editor_0004": {
     "en": "The PDF engine reported an unknown problem.",
     "ctx": "returned text @87",
-    "vars": []
+    "vars": [],
+    "es": "El motor de PDF informó de un problema desconocido."
   }
 }

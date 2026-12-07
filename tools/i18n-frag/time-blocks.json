@@ -2,23 +2,27 @@
   "time-blocks_0001": {
     "en": "Daily",
     "ctx": "prop label: @1096",
-    "vars": []
+    "vars": [],
+    "es": "Diario"
   },
   "time-blocks_0002": {
     "en": "Weekdays",
     "ctx": "prop label: @1097",
-    "vars": []
+    "vars": [],
+    "es": "Entre semana"
   },
   "time-blocks_0003": {
     "en": "Weekends",
     "ctx": "prop label: @1098",
-    "vars": []
+    "vars": [],
+    "es": "Fines de semana"
   },
   "time-blocks_0004": {
     "en": "Monthly on {day}",
     "ctx": "prop label: @1102",
     "vars": [
       "day"
-    ]
+    ],
+    "es": "Mensual el {day}"
   }
 }

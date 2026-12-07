@@ -2,11 +2,13 @@
   "ai-import-modal_0001": {
     "en": "Connect AI to import a file",
     "ctx": "prop text: @56",
-    "vars": []
+    "vars": [],
+    "es": "Conecta la IA para importar un archivo"
   },
   "ai-import-modal_0002": {
     "en": "Close",
     "ctx": "prop text: @95",
-    "vars": []
+    "vars": [],
+    "es": "Cerrar"
   }
 }

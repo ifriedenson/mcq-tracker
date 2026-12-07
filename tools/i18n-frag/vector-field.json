@@ -5,6 +5,7 @@
     "vars": [
       "pSource",
       "qSource"
-    ]
+    ],
+    "es": "P = {pSource}, Q = {qSource}"
   }
 }

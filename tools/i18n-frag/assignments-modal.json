@@ -2,36 +2,43 @@
   "assignments-modal_0001": {
     "en": "Category weights (homework, quizzes, tests, exams) are under Settings, Assignments, Grading. Weight here only orders assignments within one category. A time estimate is optional; 0 or blank means no estimate.",
     "ctx": ".setText @74",
-    "vars": []
+    "vars": [],
+    "es": "Los pesos por categoría (deberes, cuestionarios, pruebas, exámenes) están en Ajustes, Tareas, Calificación. El peso aquí solo ordena las tareas dentro de una categoría. La estimación de tiempo es opcional; 0 o en blanco significa sin estimación."
   },
   "assignments-modal_0002": {
     "en": "Give the assignment a title.",
     "ctx": "new Notice @93",
-    "vars": []
+    "vars": [],
+    "es": "Pon un título a la tarea."
   },
   "assignments-modal_0003": {
     "en": "Add a course so the grade can be calculated.",
     "ctx": "new Notice @97",
-    "vars": []
+    "vars": [],
+    "es": "Añade una asignatura para poder calcular la nota."
   },
   "assignments-modal_0004": {
     "en": "Type",
     "ctx": "prop text: @39",
-    "vars": []
+    "vars": [],
+    "es": "Tipo"
   },
   "assignments-modal_0005": {
     "en": "Due date",
     "ctx": "prop text: @46",
-    "vars": []
+    "vars": [],
+    "es": "Fecha de vencimiento"
   },
   "assignments-modal_0006": {
     "en": "Status",
     "ctx": "prop text: @52",
-    "vars": []
+    "vars": [],
+    "es": "Estado"
   },
   "assignments-modal_0007": {
     "en": "Cancel",
     "ctx": "prop text: @74",
-    "vars": []
+    "vars": [],
+    "es": "Cancelar"
   }
 }

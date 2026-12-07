@@ -2,26 +2,31 @@
   "quiz-generator_0001": {
     "en": "Multiple choice (one answer)",
     "ctx": "prop label: @40",
-    "vars": []
+    "vars": [],
+    "es": "Opción múltiple (una respuesta)"
   },
   "quiz-generator_0002": {
     "en": "Select all that apply",
     "ctx": "prop label: @41",
-    "vars": []
+    "vars": [],
+    "es": "Marca todas las que correspondan"
   },
   "quiz-generator_0003": {
     "en": "True / false",
     "ctx": "prop label: @42",
-    "vars": []
+    "vars": [],
+    "es": "Verdadero / falso"
   },
   "quiz-generator_0004": {
     "en": "notes",
     "ctx": "prop text : @58",
-    "vars": []
+    "vars": [],
+    "es": "notas"
   },
   "quiz-generator_0005": {
     "en": "English",
     "ctx": "prop text : @81",
-    "vars": []
+    "vars": [],
+    "es": "inglés"
   }
 }

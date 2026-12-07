@@ -2,6 +2,7 @@
   "epub-annotations_0001": {
     "en": "That is not an EPUB annotation.",
     "ctx": "returned text @224",
-    "vars": []
+    "vars": [],
+    "es": "Eso no es una anotación EPUB."
   }
 }

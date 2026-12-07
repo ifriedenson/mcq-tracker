@@ -2,21 +2,25 @@
   "course-health_0001": {
     "en": "No grade items yet, so the course estimate is empty.",
     "ctx": "prop text: @94",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay elementos de calificación, así que la estimación de la asignatura está vacía."
   },
   "course-health_0002": {
     "en": "No lectures or absences logged for this course.",
     "ctx": "prop text: @97",
-    "vars": []
+    "vars": [],
+    "es": "No hay clases ni ausencias registradas para esta asignatura."
   },
   "course-health_0003": {
     "en": "No course folder set; notes are not grouped for this course.",
     "ctx": "prop text: @137",
-    "vars": []
+    "vars": [],
+    "es": "No hay carpeta de asignatura; las notas no están agrupadas para esta asignatura."
   },
   "course-health_0004": {
     "en": "No open issue found.",
     "ctx": "prop text: @139",
-    "vars": []
+    "vars": [],
+    "es": "No se encontró ningún problema abierto."
   }
 }

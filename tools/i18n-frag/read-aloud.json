@@ -2,26 +2,31 @@
   "read-aloud_0001": {
     "en": "Skip code blocks",
     "ctx": "prop label: @16",
-    "vars": []
+    "vars": [],
+    "es": "Omitir bloques de código"
   },
   "read-aloud_0002": {
     "en": "Read code blocks",
     "ctx": "prop label: @17",
-    "vars": []
+    "vars": [],
+    "es": "Leer bloques de código"
   },
   "read-aloud_0003": {
     "en": "Full note",
     "ctx": "prop label: @22",
-    "vars": []
+    "vars": [],
+    "es": "Nota completa"
   },
   "read-aloud_0004": {
     "en": "90-second briefing",
     "ctx": "prop label: @23",
-    "vars": []
+    "vars": [],
+    "es": "Resumen de 90 segundos"
   },
   "read-aloud_0005": {
     "en": "Key points",
     "ctx": "prop label: @24",
-    "vars": []
+    "vars": [],
+    "es": "Puntos clave"
   }
 }

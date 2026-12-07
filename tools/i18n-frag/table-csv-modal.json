@@ -2,36 +2,43 @@
   "table-csv-modal_0001": {
     "en": "The table is no longer available.",
     "ctx": "new Notice @69",
-    "vars": []
+    "vars": [],
+    "es": "La tabla ya no está disponible."
   },
   "table-csv-modal_0002": {
     "en": "Clipboard access is unavailable.",
     "ctx": "new Notice @74",
-    "vars": []
+    "vars": [],
+    "es": "El acceso al portapapeles no está disponible."
   },
   "table-csv-modal_0003": {
     "en": "Export table as CSV",
     "ctx": "prop text: @34",
-    "vars": []
+    "vars": [],
+    "es": "Exportar tabla como CSV"
   },
   "table-csv-modal_0004": {
     "en": "Include table headers",
     "ctx": "prop \"aria-label\": @36",
-    "vars": []
+    "vars": [],
+    "es": "Incluir encabezados de tabla"
   },
   "table-csv-modal_0005": {
     "en": "Include table headers",
     "ctx": "prop text: @39",
-    "vars": []
+    "vars": [],
+    "es": "Incluir encabezados de tabla"
   },
   "table-csv-modal_0006": {
     "en": "Separate with tabs",
     "ctx": "prop text: @44",
-    "vars": []
+    "vars": [],
+    "es": "Separar con tabulaciones"
   },
   "table-csv-modal_0007": {
     "en": "Copy CSV",
     "ctx": "prop text: @57",
-    "vars": []
+    "vars": [],
+    "es": "Copiar CSV"
   }
 }

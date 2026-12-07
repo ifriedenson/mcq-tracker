@@ -2,26 +2,31 @@
   "study-plan_0001": {
     "en": "Accuracy",
     "ctx": "prop label: @184",
-    "vars": []
+    "vars": [],
+    "es": "Precisión"
   },
   "study-plan_0002": {
     "en": "Question coverage",
     "ctx": "prop label: @185",
-    "vars": []
+    "vars": [],
+    "es": "Cobertura de preguntas"
   },
   "study-plan_0003": {
     "en": "Due backlog",
     "ctx": "prop label: @186",
-    "vars": []
+    "vars": [],
+    "es": "Atrasos pendientes"
   },
   "study-plan_0004": {
     "en": "Topic coverage",
     "ctx": "prop label: @188",
-    "vars": []
+    "vars": [],
+    "es": "Cobertura de temas"
   },
   "study-plan_0005": {
     "en": "Reading workload",
     "ctx": "prop label: @189",
-    "vars": []
+    "vars": [],
+    "es": "Carga de lectura"
   }
 }

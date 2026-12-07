@@ -2,26 +2,31 @@
   "agent-edit-history-modal_0001": {
     "en": "Undoing…",
     "ctx": ".setText @54",
-    "vars": []
+    "vars": [],
+    "es": "Deshaciendo…"
   },
   "agent-edit-history-modal_0002": {
     "en": "Agent edit history",
     "ctx": "prop text: @30",
-    "vars": []
+    "vars": [],
+    "es": "Historial de ediciones del agente"
   },
   "agent-edit-history-modal_0003": {
     "en": "Each entry is one applied review. Undo restores the notes to how they were before that review; notes you edited since are left alone and listed as skipped.",
     "ctx": "prop text: @33",
-    "vars": []
+    "vars": [],
+    "es": "Cada entrada es una revisión aplicada. Deshacer devuelve las notas a su estado anterior a esa revisión; las notas que editaste después no se tocan y aparecen como omitidas."
   },
   "agent-edit-history-modal_0004": {
     "en": "No applied agent edits yet. Apply an OpenCode review to start a history.",
     "ctx": "prop text: @42",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay ediciones del agente aplicadas. Aplica una revisión de OpenCode para empezar un historial."
   },
   "agent-edit-history-modal_0005": {
     "en": "Undo",
     "ctx": "prop text: @50",
-    "vars": []
+    "vars": [],
+    "es": "Deshacer"
   }
 }

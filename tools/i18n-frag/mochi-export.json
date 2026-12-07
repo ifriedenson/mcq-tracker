@@ -5,6 +5,7 @@
     "vars": [
       "MOCHI_VERSION",
       "body"
-    ]
+    ],
+    "es": "{:version {MOCHI_VERSION}, :decks [{body}]}\\n"
   }
 }

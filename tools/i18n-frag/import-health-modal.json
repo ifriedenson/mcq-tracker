@@ -2,37 +2,44 @@
   "import-health-modal_0001": {
     "en": "No file available",
     "ctx": "dropdown option @43",
-    "vars": []
+    "vars": [],
+    "es": "Ningún archivo disponible"
   },
   "import-health-modal_0002": {
     "en": "Re-link to",
     "ctx": ".setName @39",
-    "vars": []
+    "vars": [],
+    "es": "Reenlazar con"
   },
   "import-health-modal_0003": {
     "en": "Re-linking...",
     "ctx": ".setText @77",
-    "vars": []
+    "vars": [],
+    "es": "Reenlazando…"
   },
   "import-health-modal_0004": {
     "en": "Re-link",
     "ctx": ".setText @87",
-    "vars": []
+    "vars": [],
+    "es": "Reenlazar"
   },
   "import-health-modal_0005": {
     "en": "Import folder health",
     "ctx": "prop text: @25",
-    "vars": []
+    "vars": [],
+    "es": "Estado de la carpeta de importación"
   },
   "import-health-modal_0006": {
     "en": "Re-link",
     "ctx": "prop text: @57",
-    "vars": []
+    "vars": [],
+    "es": "Reenlazar"
   },
   "import-health-modal_0007": {
     "en": "Close",
     "ctx": "prop text: @69",
-    "vars": []
+    "vars": [],
+    "es": "Cerrar"
   },
   "import-health-modal_points_here.one": {
     "en": "{count} note points here",

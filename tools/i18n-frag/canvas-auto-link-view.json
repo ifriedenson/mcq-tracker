@@ -2,21 +2,25 @@
   "canvas-auto-link-view_0001": {
     "en": "Nothing here.",
     "ctx": "prop text: @19",
-    "vars": []
+    "vars": [],
+    "es": "Nada por aquí."
   },
   "canvas-auto-link-view_0002": {
     "en": "Proposed canvas links",
     "ctx": "prop text: @31",
-    "vars": []
+    "vars": [],
+    "es": "Enlaces de lienzo propuestos"
   },
   "canvas-auto-link-view_0003": {
     "en": "Apply the Canvas auto-link command to write the proposals that are listed.",
     "ctx": "prop text: @43",
-    "vars": []
+    "vars": [],
+    "es": "Aplica el comando de autoenlace del lienzo para escribir las propuestas listadas."
   },
   "canvas-auto-link-view_0004": {
     "en": "Done",
     "ctx": "prop text: @45",
-    "vars": []
+    "vars": [],
+    "es": "Hecho"
   }
 }

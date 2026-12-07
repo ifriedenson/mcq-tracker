@@ -2,6 +2,7 @@
   "importer_0001": {
     "en": "OpenCode has no AI provider connected yet. Open Settings > Study agent > AI and the assistant, choose a provider and paste an API key.",
     "ctx": "thrown error @551",
-    "vars": []
+    "vars": [],
+    "es": "OpenCode aún no tiene ningún proveedor de IA conectado. Abre Ajustes > Agente de estudio > IA y el asistente, elige un proveedor y pega una clave de API."
   }
 }

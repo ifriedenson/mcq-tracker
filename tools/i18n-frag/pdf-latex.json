@@ -2,13 +2,15 @@
   "pdf-latex_0001": {
     "en": "There is no LaTeX text to save.",
     "ctx": "thrown error @71",
-    "vars": []
+    "vars": [],
+    "es": "No hay texto LaTeX que guardar."
   },
   "pdf-latex_0002": {
     "en": "{safe} (LaTeX).md",
     "ctx": "returned text @60",
     "vars": [
       "safe"
-    ]
+    ],
+    "es": "{safe} (LaTeX).md"
   }
 }

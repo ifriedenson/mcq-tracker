@@ -2,41 +2,49 @@
   "quick-chat-modal_0001": {
     "en": "Type a question first.",
     "ctx": ".setText @65",
-    "vars": []
+    "vars": [],
+    "es": "Escribe primero una pregunta."
   },
   "quick-chat-modal_0002": {
     "en": "Sending to the Study agent...",
     "ctx": ".setText @70",
-    "vars": []
+    "vars": [],
+    "es": "Enviando al Agente de estudio…"
   },
   "quick-chat-modal_0003": {
     "en": "Quick Chat",
     "ctx": "prop text: @31",
-    "vars": []
+    "vars": [],
+    "es": "Chat rápido"
   },
   "quick-chat-modal_0004": {
     "en": "Sends through the active Study agent conversation: same model, mentions, context switches, token budget, streaming and Stop.",
     "ctx": "prop text: @34",
-    "vars": []
+    "vars": [],
+    "es": "Se envía por la conversación activa del Agente de estudio: mismo modelo, menciones, cambios de contexto, presupuesto de tokens, emisión en directo y Detener."
   },
   "quick-chat-modal_0005": {
     "en": "Ask a quick question...",
     "ctx": "prop placeholder: @38",
-    "vars": []
+    "vars": [],
+    "es": "Haz una pregunta rápida…"
   },
   "quick-chat-modal_0006": {
     "en": "Quick Chat question",
     "ctx": "prop \"aria-label\": @38",
-    "vars": []
+    "vars": [],
+    "es": "Pregunta del chat rápido"
   },
   "quick-chat-modal_0007": {
     "en": "Send to Study agent",
     "ctx": "prop text: @47",
-    "vars": []
+    "vars": [],
+    "es": "Enviar al Agente de estudio"
   },
   "quick-chat-modal_0008": {
     "en": "Close",
     "ctx": "prop text: @49",
-    "vars": []
+    "vars": [],
+    "es": "Cerrar"
   }
 }

@@ -2,26 +2,31 @@
   "canvas-kanban-view_0001": {
     "en": "Kanban columns",
     "ctx": "prop text: @19",
-    "vars": []
+    "vars": [],
+    "es": "Columnas Kanban"
   },
   "canvas-kanban-view_0002": {
     "en": "No columns were found on this board.",
     "ctx": "prop text: @22",
-    "vars": []
+    "vars": [],
+    "es": "No se encontraron columnas en este tablero."
   },
   "canvas-kanban-view_0003": {
     "en": "No cards in this column.",
     "ctx": "prop text: @28",
-    "vars": []
+    "vars": [],
+    "es": "No hay tarjetas en esta columna."
   },
   "canvas-kanban-view_0004": {
     "en": "Re-stack the board with the Canvas command to line the columns up.",
     "ctx": "prop text: @42",
-    "vars": []
+    "vars": [],
+    "es": "Reapila el tablero con el comando de lienzo para alinear las columnas."
   },
   "canvas-kanban-view_0005": {
     "en": "Done",
     "ctx": "prop text: @45",
-    "vars": []
+    "vars": [],
+    "es": "Hecho"
   }
 }

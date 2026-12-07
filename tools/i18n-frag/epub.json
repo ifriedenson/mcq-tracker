@@ -2,33 +2,39 @@
   "epub_0001": {
     "en": "That EPUB is empty.",
     "ctx": "thrown error @103",
-    "vars": []
+    "vars": [],
+    "es": "Ese EPUB está vacío."
   },
   "epub_0002": {
     "en": "That file isn't an EPUB: its ZIP container can't be read.",
     "ctx": "thrown error @108",
-    "vars": []
+    "vars": [],
+    "es": "Ese archivo no es un EPUB: su contenedor ZIP no se puede leer."
   },
   "epub_0003": {
     "en": "That EPUB has no META-INF/container.xml, so its package cannot be found.",
     "ctx": "thrown error @111",
-    "vars": []
+    "vars": [],
+    "es": "Ese EPUB no tiene META-INF/container.xml, así que no se encuentra su paquete."
   },
   "epub_0004": {
     "en": "That EPUB's container does not name a package document.",
     "ctx": "thrown error @114",
-    "vars": []
+    "vars": [],
+    "es": "El contenedor de ese EPUB no nombra ningún documento de paquete."
   },
   "epub_0005": {
     "en": "That EPUB is missing its package document ({opfPath}).",
     "ctx": "thrown error @116",
     "vars": [
       "opfPath"
-    ]
+    ],
+    "es": "A ese EPUB le falta su documento de paquete ({opfPath})."
   },
   "epub_0006": {
     "en": "That EPUB has no readable chapters.",
     "ctx": "thrown error @156",
-    "vars": []
+    "vars": [],
+    "es": "Ese EPUB no tiene capítulos legibles."
   }
 }

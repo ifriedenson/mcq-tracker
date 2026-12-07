@@ -2,46 +2,55 @@
   "note-review-dock_0001": {
     "en": "Whole-note review",
     "ctx": "prop text: @261",
-    "vars": []
+    "vars": [],
+    "es": "Repaso de notas completas"
   },
   "note-review-dock_0002": {
     "en": "Review session finished.",
     "ctx": "prop text: @272",
-    "vars": []
+    "vars": [],
+    "es": "Sesión de repaso terminada."
   },
   "note-review-dock_0003": {
     "en": "Save session report",
     "ctx": "prop text: @275",
-    "vars": []
+    "vars": [],
+    "es": "Guardar informe de la sesión"
   },
   "note-review-dock_0004": {
     "en": "Close",
     "ctx": "prop text: @277",
-    "vars": []
+    "vars": [],
+    "es": "Cerrar"
   },
   "note-review-dock_0005": {
     "en": "Skip",
     "ctx": "prop text: @314",
-    "vars": []
+    "vars": [],
+    "es": "Omitir"
   },
   "note-review-dock_0006": {
     "en": "Postpone 1 day",
     "ctx": "prop text: @315",
-    "vars": []
+    "vars": [],
+    "es": "Posponer 1 día"
   },
   "note-review-dock_0007": {
     "en": "Undo",
     "ctx": "prop text: @316",
-    "vars": []
+    "vars": [],
+    "es": "Deshacer"
   },
   "note-review-dock_0008": {
     "en": "Open next",
     "ctx": "prop text: @319",
-    "vars": []
+    "vars": [],
+    "es": "Abrir siguiente"
   },
   "note-review-dock_0009": {
     "en": "Hide the review bar",
     "ctx": "setAttr @265",
-    "vars": []
+    "vars": [],
+    "es": "Ocultar la barra de repaso"
   }
 }

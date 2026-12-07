@@ -2,22 +2,26 @@
   "tag-timer-view_0001": {
     "en": "Stop",
     "ctx": "prop text: @141",
-    "vars": []
+    "vars": [],
+    "es": "Detener"
   },
   "tag-timer-view_0002": {
     "en": "Reset",
     "ctx": "prop text: @143",
-    "vars": []
+    "vars": [],
+    "es": "Restablecer"
   },
   "tag-timer-view_0003": {
     "en": "Per-tag analytics",
     "ctx": "prop text: @152",
-    "vars": []
+    "vars": [],
+    "es": "Análisis por etiqueta"
   },
   "tag-timer-view_0004": {
     "en": "No completed sessions yet. Stop a timer to record one.",
     "ctx": "prop text: @158",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay sesiones completadas. Detén un temporizador para registrar una."
   },
   "tag-timer-view_0005": {
     "en": "{today}{total} total · {sessions}",
@@ -32,12 +36,14 @@
   "tag-timer-view_0006": {
     "en": "Tag timers",
     "ctx": "prop text: @176",
-    "vars": []
+    "vars": [],
+    "es": "Temporizadores de etiqueta"
   },
   "tag-timer-view_0007": {
     "en": "Add a timer line such as #study/biology stopwatch or #study/chemistry countdown 25.",
     "ctx": "prop text: @179",
-    "vars": []
+    "vars": [],
+    "es": "Añade una línea de temporizador como #study/biology stopwatch o #study/chemistry countdown 25."
   },
   "tag-timer-view_0005-today": {
     "en": "{elapsed} today · ",

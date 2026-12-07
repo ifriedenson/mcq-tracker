@@ -2,26 +2,31 @@
   "spaced-everything-modal_0001": {
     "en": "Capture thought",
     "ctx": "prop text: @25",
-    "vars": []
+    "vars": [],
+    "es": "Capturar idea"
   },
   "spaced-everything-modal_0002": {
     "en": "Create an onboarded note from your thought. The title and note templates support {{date}}, {{time}}, {{unixtime}} and {{thought}}.",
     "ctx": "prop text: @28",
-    "vars": []
+    "vars": [],
+    "es": "Crea una nota de incorporación desde tu idea. Las plantillas de título y de nota admiten {{date}}, {{time}}, {{unixtime}} y {{thought}}."
   },
   "spaced-everything-modal_0003": {
     "en": "Write the thought you want to develop…",
     "ctx": "prop placeholder: @32",
-    "vars": []
+    "vars": [],
+    "es": "Escribe la idea que quieres desarrollar…"
   },
   "spaced-everything-modal_0004": {
     "en": "Thought",
     "ctx": "prop \"aria-label\": @32",
-    "vars": []
+    "vars": [],
+    "es": "Idea"
   },
   "spaced-everything-modal_0005": {
     "en": "Cancel",
     "ctx": "prop text: @41",
-    "vars": []
+    "vars": [],
+    "es": "Cancelar"
   }
 }

@@ -2,21 +2,25 @@
   "folder-share_0001": {
     "en": "Choose a question folder to share",
     "ctx": ".setPlaceholder @74",
-    "vars": []
+    "vars": [],
+    "es": "Elige una carpeta de preguntas para compartir"
   },
   "folder-share_0002": {
     "en": "Choose a questions ZIP to import",
     "ctx": ".setPlaceholder @100",
-    "vars": []
+    "vars": [],
+    "es": "Elige un ZIP de preguntas para importar"
   },
   "folder-share_0003": {
     "en": "Share a question folder as a ZIP",
     "ctx": "returned text @79",
-    "vars": []
+    "vars": [],
+    "es": "Compartir una carpeta de preguntas como ZIP"
   },
   "folder-share_0004": {
     "en": "Import questions and flashcards from a ZIP",
     "ctx": "returned text @105",
-    "vars": []
+    "vars": [],
+    "es": "Importar preguntas y tarjetas desde un ZIP"
   }
 }

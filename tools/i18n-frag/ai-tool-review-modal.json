@@ -2,36 +2,43 @@
   "ai-tool-review-modal_0001": {
     "en": "Applying...",
     "ctx": ".setText @68",
-    "vars": []
+    "vars": [],
+    "es": "Aplicando…"
   },
   "ai-tool-review-modal_0002": {
     "en": "Apply selected",
     "ctx": ".setText @87",
-    "vars": []
+    "vars": [],
+    "es": "Aplicar selección"
   },
   "ai-tool-review-modal_0003": {
     "en": "Review Direct AI actions",
     "ctx": "prop text: @34",
-    "vars": []
+    "vars": [],
+    "es": "Revisar acciones de IA directa"
   },
   "ai-tool-review-modal_0004": {
     "en": "The Direct AI cannot touch your files. These are allow-listed proposals: a new question, a new flashcard or one safe body section. Nothing is written until you press Apply selected.",
     "ctx": "prop text: @37",
-    "vars": []
+    "vars": [],
+    "es": "La IA directa no puede tocar tus archivos. Son propuestas autorizadas: una pregunta nueva, una tarjeta nueva o una sección segura del cuerpo. No se escribe nada hasta que pulses Aplicar selección."
   },
   "ai-tool-review-modal_0005": {
     "en": "Show preview",
     "ctx": "prop text: @48",
-    "vars": []
+    "vars": [],
+    "es": "Mostrar vista previa"
   },
   "ai-tool-review-modal_0006": {
     "en": "Discard all",
     "ctx": "prop text: @52",
-    "vars": []
+    "vars": [],
+    "es": "Descartar todo"
   },
   "ai-tool-review-modal_0007": {
     "en": "Apply selected",
     "ctx": "prop text: @53",
-    "vars": []
+    "vars": [],
+    "es": "Aplicar selección"
   }
 }

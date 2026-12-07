@@ -2,31 +2,37 @@
   "hubs_0001": {
     "en": "Today",
     "ctx": "prop label: @51",
-    "vars": []
+    "vars": [],
+    "es": "Hoy"
   },
   "hubs_0002": {
     "en": "Statistics",
     "ctx": "prop label: @52",
-    "vars": []
+    "vars": [],
+    "es": "Estadísticas"
   },
   "hubs_0003": {
     "en": "Pomodoro",
     "ctx": "prop label: @53",
-    "vars": []
+    "vars": [],
+    "es": "Pomodoro"
   },
   "hubs_0004": {
     "en": "Calendar",
     "ctx": "prop label: @64",
-    "vars": []
+    "vars": [],
+    "es": "Calendario"
   },
   "hubs_0005": {
     "en": "Workspace",
     "ctx": "prop label: @73",
-    "vars": []
+    "vars": [],
+    "es": "Espacio de trabajo"
   },
   "hubs_0006": {
     "en": "Study Tools",
     "ctx": "prop label: @74",
-    "vars": []
+    "vars": [],
+    "es": "Herramientas de estudio"
   }
 }
