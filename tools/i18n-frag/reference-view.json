@@ -1520,5 +1520,440 @@
     "es": "circunferencia circunscrita",
     "ctx": "geometry type",
     "vars": []
+  },
+  "reference-view_bound_min": {
+    "en": "min",
+    "es": "mínimo",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "reference-view_bound_max": {
+    "en": "max",
+    "es": "máximo",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "reference-view_bound_step": {
+    "en": "step",
+    "es": "paso",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "reference-view_matrix_cell": {
+    "en": "{label} row {row} column {col}",
+    "es": "{label}, fila {row}, columna {col}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "label",
+      "row",
+      "col"
+    ]
+  },
+  "reference-view_graph_expression": {
+    "en": "Graph expression {n}",
+    "es": "Expresión del gráfico {n}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "n"
+    ]
+  },
+  "reference-view_graph_remove_expr": {
+    "en": "Remove expression {n}",
+    "es": "Quitar la expresión {n}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "n"
+    ]
+  },
+  "reference-view_graph_copy_expr": {
+    "en": "Copy expression {n}",
+    "es": "Copiar la expresión {n}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "n"
+    ]
+  },
+  "reference-view_graph_dup_expr": {
+    "en": "Duplicate expression {n}",
+    "es": "Duplicar la expresión {n}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "n"
+    ]
+  },
+  "reference-view_table_remove_col": {
+    "en": "Remove table column {name}",
+    "es": "Quitar la columna {name}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "name"
+    ]
+  },
+  "reference-view_table_data_cell": {
+    "en": "Data {name} row {row}",
+    "es": "Dato {name}, fila {row}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "name",
+      "row"
+    ]
+  },
+  "reference-view_table_remove_point": {
+    "en": "Remove data point {n}",
+    "es": "Quitar el punto {n}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "n"
+    ]
+  },
+  "reference-view_stats_aria": {
+    "en": "Statistics {stat}",
+    "es": "Estadísticas: {stat}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "stat"
+    ]
+  },
+  "reference-view_stats_values": {
+    "en": "Values",
+    "es": "Valores",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "reference-view_stats_xvalues": {
+    "en": "x values",
+    "es": "valores de x",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "reference-view_stats_yvalues": {
+    "en": "y values",
+    "es": "valores de y",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "reference-view_graph_pause": {
+    "en": "Pause",
+    "es": "Pausar",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "reference-view_graph_play": {
+    "en": "Play",
+    "es": "Reproducir",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "reference-view_graph_pause_aria": {
+    "en": "Pause {name}",
+    "es": "Pausar {name}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "name"
+    ]
+  },
+  "reference-view_graph_animate_aria": {
+    "en": "Animate {name}",
+    "es": "Animar {name}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "name"
+    ]
+  },
+  "reference-view_slider_bound": {
+    "en": "{name} {bound}",
+    "es": "{name} {bound}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "name",
+      "bound"
+    ]
+  },
+  "reference-view_slider_for": {
+    "en": "{name} for expression {n}",
+    "es": "{name} para la expresión {n}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "name",
+      "n"
+    ]
+  },
+  "reference-view_slider_dashed": {
+    "en": "Dashed line for expression {n}",
+    "es": "Línea discontinua para la expresión {n}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "n"
+    ]
+  },
+  "reference-view_folder_toggle": {
+    "en": "{action} folder {name}",
+    "es": "{action} la carpeta {name}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "action",
+      "name"
+    ]
+  },
+  "reference-view_folder_expand": {
+    "en": "Expand",
+    "es": "Expandir",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "reference-view_folder_collapse": {
+    "en": "Collapse",
+    "es": "Contraer",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "reference-view_ap_saved_notice": {
+    "en": "Saved {path}.",
+    "es": "Guardado: {path}.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "path"
+    ]
+  },
+  "reference-view_ap_trend": {
+    "en": "{count} saved · average {avg}%",
+    "es": "{count} guardados · media {avg} %",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count",
+      "avg"
+    ]
+  },
+  "reference-view_ap_frq_change": {
+    "en": " · {sign}{delta} {w} points vs previous",
+    "es": " · {sign}{delta} puntos de {w} respecto al anterior",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "sign",
+      "delta",
+      "w"
+    ]
+  },
+  "reference-view_ap_frq_avg": {
+    "en": " · {label} avg {avg}%{change}",
+    "es": " · {label}: media {avg} %{change}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "label",
+      "avg",
+      "change"
+    ]
+  },
+  "reference-view_ap_points_vs": {
+    "en": "{sign}{delta} points vs previous",
+    "es": "{sign}{delta} puntos respecto al anterior",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "sign",
+      "delta"
+    ]
+  },
+  "reference-view_ap_section_delta": {
+    "en": " ({sign}{delta})",
+    "es": " ({sign}{delta})",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "sign",
+      "delta"
+    ]
+  },
+  "reference-view_ap_section_avg": {
+    "en": "{label} {avg}%{change}",
+    "es": "{label}: {avg} %{change}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "label",
+      "avg",
+      "change"
+    ]
+  },
+  "reference-view_ap_taken": {
+    "en": "{date} · {course}",
+    "es": "{date} · {course}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "date",
+      "course"
+    ]
+  },
+  "reference-view_ap_undated": {
+    "en": "Undated",
+    "es": "Sin fecha",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "reference-view_ap_entry_frq": {
+    "en": " · {label} {earned}/{max} ({percent}%)",
+    "es": " · {label}: {earned}/{max} ({percent} %)",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "label",
+      "earned",
+      "max",
+      "percent"
+    ]
+  },
+  "reference-view_ap_entry_sections": {
+    "en": " · {list}",
+    "es": " · {list}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "list"
+    ]
+  },
+  "reference-view_ap_entry_section": {
+    "en": "{label} {earned}/{max}",
+    "es": "{label}: {earned}/{max}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "label",
+      "earned",
+      "max"
+    ]
+  },
+  "reference-view_ap_composite": {
+    "en": "{composite}% composite · estimated {estimated}{range}{frq}{sections}",
+    "es": "{composite} % compuesto · estimado {estimated}{range}{frq}{sections}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "composite",
+      "estimated",
+      "range",
+      "frq",
+      "sections"
+    ]
+  },
+  "reference-view_ap_range": {
+    "en": "({low}-{high})",
+    "es": "({low}-{high})",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "low",
+      "high"
+    ]
+  },
+  "reference-view_ap_detached_exam": {
+    "en": "Detached the exam from {path}.",
+    "es": "Examen desvinculado de {path}.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "path"
+    ]
+  },
+  "reference-view_ap_detached_block": {
+    "en": "Detached the study block from {path}.",
+    "es": "Bloque de estudio desvinculado de {path}.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "path"
+    ]
+  },
+  "reference-view_ap_checked_notice": {
+    "en": "Checked {path}.",
+    "es": "Comprobado: {path}.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "path"
+    ]
+  },
+  "reference-view_punnett_genotypes": {
+    "en": "Genotypes {aa} AA : {ab} Aa : {bb} aa (ratio {ratio}).",
+    "es": "Genotipos: {aa} AA : {ab} Aa : {bb} aa (proporción {ratio}).",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "aa",
+      "ab",
+      "bb",
+      "ratio"
+    ]
+  },
+  "reference-view_punnett_summary": {
+    "en": "{dominant} of {total} offspring show the dominant trait and {recessive} show the recessive trait.",
+    "es": "{dominant} de {total} descendientes muestran el rasgo dominante y {recessive} el recesivo.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "dominant",
+      "total",
+      "recessive"
+    ]
+  },
+  "reference-view_policy_checked": {
+    "en": "Checked {date}. Links can move; report a stale link rather than copying the page into your vault.",
+    "es": "Revisado el {date}. Los enlaces pueden cambiar; avisa de un enlace obsoleto en lugar de copiar la página en tu vault.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "date"
+    ]
+  },
+  "reference-view_ap_weight": {
+    "en": "{pct}% of exam",
+    "es": "{pct} % del examen",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "pct"
+    ]
+  },
+  "reference-view_ap_correct": {
+    "en": "Correct (out of {max})",
+    "es": "Correctas (de {max})",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "max"
+    ]
+  },
+  "reference-view_ap_input": {
+    "en": "{section}: {part}",
+    "es": "{section}: {part}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "section",
+      "part"
+    ]
+  },
+  "reference-view_ap_estimated": {
+    "en": "Estimated AP score: {score}",
+    "es": "Nota AP estimada: {score}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "score"
+    ]
+  },
+  "reference-view_ap_weighted": {
+    "en": "{composite}% weighted",
+    "es": "{composite} % ponderado",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "composite"
+    ]
+  },
+  "reference-view_ap_target": {
+    "en": "To reach a {target} (cutoff {cutoff}%)",
+    "es": "Para llegar a un {target} (corte {cutoff} %)",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "target",
+      "cutoff"
+    ]
+  },
+  "reference-view_folder_count.one": {
+    "en": "{count} expression",
+    "es": "{count} expresión",
+    "ctx": "recovered (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "reference-view_folder_count.other": {
+    "en": "{count} expressions",
+    "es": "{count} expresiones",
+    "ctx": "recovered (human)",
+    "vars": [
+      "count"
+    ]
   }
 }

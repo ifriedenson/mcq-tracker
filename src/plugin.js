@@ -3215,7 +3215,7 @@ class QuestionTrackerPlugin extends Plugin {
       });
     }
     this._cardIndex = null;
-    new Notice(changed ? tp("plugin_0568", changed, { target }) : t("plugin_0569"), 8000);
+    new Notice(changed ? tp("plugin_0568", changed, { changed, target }) : t("plugin_0569"), 8000);
     return changed;
   }
 
@@ -16084,7 +16084,7 @@ ${body}
   async mirrorStudyTasksCommand() {
     try {
       const result = await this.syncStudyTasksToNote();
-      const due = result.due ? ` and ${result.due} due item${result.due === 1 ? "" : "s"}` : "";
+      const due = result.due ? tp("plugin_0529_due", result.due) : "";
       new Notice(tp("plugin_0529", result.open, { open: result.open, due: due, path: result.path }));
     } catch (error) {
       new Notice(t("plugin_0530", { detail: errorDetail(error) }));

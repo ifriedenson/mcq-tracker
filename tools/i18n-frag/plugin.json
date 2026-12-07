@@ -2549,15 +2549,17 @@
     ]
   },
   "plugin_0457.one": {
-    "en": "Graded {graded} typed answer that were waiting for AI.",
-    "ctx": "Notice plural @524",
+    "en": "Graded {graded} typed answer that was waiting for AI.",
+    "es": "Calificada {graded} respuesta escrita que esperaba a la IA.",
+    "ctx": "recovered from pre-i18n original (human)",
     "vars": [
       "graded"
     ]
   },
   "plugin_0457.other": {
     "en": "Graded {graded} typed answers that were waiting for AI.",
-    "ctx": "Notice plural @524",
+    "es": "Calificadas {graded} respuestas escritas que esperaban a la IA.",
+    "ctx": "recovered from pre-i18n original (human)",
     "vars": [
       "graded"
     ]
@@ -2571,28 +2573,32 @@
   },
   "plugin_0459.one": {
     "en": "{remaining} result still waiting for the vault to be writable.",
-    "ctx": "Notice plural @715",
+    "es": "{remaining} resultado aún esperando que el vault admita escritura.",
+    "ctx": "recovered from pre-i18n original (human)",
     "vars": [
       "remaining"
     ]
   },
   "plugin_0459.other": {
     "en": "{remaining} results still waiting for the vault to be writable.",
-    "ctx": "Notice plural @715",
+    "es": "{remaining} resultados aún esperando que el vault admita escritura.",
+    "ctx": "recovered from pre-i18n original (human)",
     "vars": [
       "remaining"
     ]
   },
   "plugin_0460.one": {
     "en": "Saved {sent} offline result.",
-    "ctx": "Notice plural @716",
+    "es": "Guardado {sent} resultado sin conexión.",
+    "ctx": "recovered from pre-i18n original (human)",
     "vars": [
       "sent"
     ]
   },
   "plugin_0460.other": {
     "en": "Saved {sent} offline results.",
-    "ctx": "Notice plural @716",
+    "es": "Guardados {sent} resultados sin conexión.",
+    "ctx": "recovered from pre-i18n original (human)",
     "vars": [
       "sent"
     ]
@@ -2613,7 +2619,8 @@
   },
   "plugin_0463.one": {
     "en": "Graded {graded}; {remaining} answer still waiting.",
-    "ctx": "Notice plural @972",
+    "es": "Calificadas {graded}; {remaining} respuesta aún en espera.",
+    "ctx": "recovered from pre-i18n original (human)",
     "vars": [
       "graded",
       "remaining"
@@ -2621,7 +2628,8 @@
   },
   "plugin_0463.other": {
     "en": "Graded {graded}; {remaining} answers still waiting.",
-    "ctx": "Notice plural @972",
+    "es": "Calificadas {graded}; {remaining} respuestas aún en espera.",
+    "ctx": "recovered from pre-i18n original (human)",
     "vars": [
       "graded",
       "remaining"
@@ -2629,14 +2637,16 @@
   },
   "plugin_0464.one": {
     "en": "Graded {graded} pending answer.",
-    "ctx": "Notice plural @973",
+    "es": "Calificada {graded} respuesta pendiente.",
+    "ctx": "recovered from pre-i18n original (human)",
     "vars": [
       "graded"
     ]
   },
   "plugin_0464.other": {
     "en": "Graded {graded} pending answers.",
-    "ctx": "Notice plural @973",
+    "es": "Calificadas {graded} respuestas pendientes.",
+    "ctx": "recovered from pre-i18n original (human)",
     "vars": [
       "graded"
     ]
@@ -2722,50 +2732,57 @@
     ]
   },
   "plugin_0476.one": {
-    "en": "{failed} note could not be read and were skipped. Open them once, then build the record again.",
-    "ctx": "Notice plural @1947",
+    "en": "{failed} note could not be read and was skipped. Open it once, then build the record again.",
+    "es": "{failed} nota no se pudo leer y se omitió. Ábrela una vez y vuelve a generar el registro.",
+    "ctx": "recovered from pre-i18n original (human)",
     "vars": [
       "failed"
     ]
   },
   "plugin_0476.other": {
     "en": "{failed} notes could not be read and were skipped. Open them once, then build the record again.",
-    "ctx": "Notice plural @1947",
+    "es": "{failed} notas no se pudieron leer y se omitieron. Ábrelas una vez y vuelve a generar el registro.",
+    "ctx": "recovered from pre-i18n original (human)",
     "vars": [
       "failed"
     ]
   },
   "plugin_0477.one": {
     "en": "Overnight import: checking {length} answer...",
-    "ctx": "Notice plural @2748",
+    "es": "Importación nocturna: comprobando {length} respuesta…",
+    "ctx": "recovered from pre-i18n original (human)",
     "vars": [
       "length"
     ]
   },
   "plugin_0477.other": {
     "en": "Overnight import: checking {length} answers...",
-    "ctx": "Notice plural @2748",
+    "es": "Importación nocturna: comprobando {length} respuestas…",
+    "ctx": "recovered from pre-i18n original (human)",
     "vars": [
       "length"
     ]
   },
   "plugin_0478.one": {
     "en": "Undid the overnight import: removed {removed} file.",
-    "ctx": "Notice plural @2936",
+    "es": "Importación nocturna deshecha: {removed} archivo eliminado.",
+    "ctx": "recovered from pre-i18n original (human)",
     "vars": [
       "removed"
     ]
   },
   "plugin_0478.other": {
     "en": "Undid the overnight import: removed {removed} files.",
-    "ctx": "Notice plural @2936",
+    "es": "Importación nocturna deshecha: {removed} archivos eliminados.",
+    "ctx": "recovered from pre-i18n original (human)",
     "vars": [
       "removed"
     ]
   },
   "plugin_0479.one": {
     "en": "Removed {removed} empty folder under {root}. Notes were not touched.",
-    "ctx": "Notice plural @3020",
+    "es": "{removed} carpeta vacía eliminada en {root}. Las notas no se tocaron.",
+    "ctx": "recovered from pre-i18n original (human)",
     "vars": [
       "removed",
       "root"
@@ -2773,7 +2790,8 @@
   },
   "plugin_0479.other": {
     "en": "Removed {removed} empty folders under {root}. Notes were not touched.",
-    "ctx": "Notice plural @3020",
+    "es": "{removed} carpetas vacías eliminadas en {root}. Las notas no se tocaron.",
+    "ctx": "recovered from pre-i18n original (human)",
     "vars": [
       "removed",
       "root"
@@ -2846,14 +2864,16 @@
   },
   "plugin_0489.one": {
     "en": "Created {length} image occlusion card.",
-    "ctx": "Notice plural @5874",
+    "es": "Creada {length} tarjeta de oclusión de imagen.",
+    "ctx": "recovered from pre-i18n original (human)",
     "vars": [
       "length"
     ]
   },
   "plugin_0489.other": {
     "en": "Created {length} image occlusion cards.",
-    "ctx": "Notice plural @5874",
+    "es": "Creadas {length} tarjetas de oclusión de imagen.",
+    "ctx": "recovered from pre-i18n original (human)",
     "vars": [
       "length"
     ]
@@ -2888,14 +2908,16 @@
   },
   "plugin_0494.one": {
     "en": "Undid agent edits in {restored} note.",
-    "ctx": "Notice plural @7284",
+    "es": "Ediciones del agente deshechas en {restored} nota.",
+    "ctx": "recovered from pre-i18n original (human)",
     "vars": [
       "restored"
     ]
   },
   "plugin_0494.other": {
     "en": "Undid agent edits in {restored} notes.",
-    "ctx": "Notice plural @7284",
+    "es": "Ediciones del agente deshechas en {restored} notas.",
+    "ctx": "recovered from pre-i18n original (human)",
     "vars": [
       "restored"
     ]
@@ -3051,7 +3073,8 @@
   },
   "plugin_0514.one": {
     "en": "Exported {count} question to {path}.",
-    "ctx": "Notice plural @11364",
+    "es": "{count} pregunta exportada a {path}.",
+    "ctx": "recovered from pre-i18n original (human)",
     "vars": [
       "count",
       "path"
@@ -3059,7 +3082,8 @@
   },
   "plugin_0514.other": {
     "en": "Exported {count} questions to {path}.",
-    "ctx": "Notice plural @11364",
+    "es": "{count} preguntas exportadas a {path}.",
+    "ctx": "recovered from pre-i18n original (human)",
     "vars": [
       "count",
       "path"
@@ -3074,7 +3098,8 @@
   },
   "plugin_0516.one": {
     "en": "Exported {count} due question to {path}.",
-    "ctx": "Notice plural @11402",
+    "es": "{count} pregunta pendiente exportada a {path}.",
+    "ctx": "recovered from pre-i18n original (human)",
     "vars": [
       "count",
       "path"
@@ -3082,7 +3107,8 @@
   },
   "plugin_0516.other": {
     "en": "Exported {count} due questions to {path}.",
-    "ctx": "Notice plural @11402",
+    "es": "{count} preguntas pendientes exportadas a {path}.",
+    "ctx": "recovered from pre-i18n original (human)",
     "vars": [
       "count",
       "path"
@@ -3120,34 +3146,38 @@
     ]
   },
   "plugin_0521.one": {
-    "en": "Exported {exported} card to {path}.",
-    "ctx": "Notice plural @12840",
+    "en": "Exported {count} card to {path}.",
+    "es": "{count} tarjeta exportada a {path}.",
+    "ctx": "recovered from pre-i18n original (human)",
     "vars": [
-      "exported",
+      "count",
       "path"
     ]
   },
   "plugin_0521.other": {
-    "en": "Exported {exported} cards to {path}.",
-    "ctx": "Notice plural @12840",
+    "en": "Exported {count} cards to {path}.",
+    "es": "{count} tarjetas exportadas a {path}.",
+    "ctx": "recovered from pre-i18n original (human)",
     "vars": [
-      "exported",
+      "count",
       "path"
     ]
   },
   "plugin_0522.one": {
-    "en": "Checked {length} note; repaired {changed}.",
-    "ctx": "Notice plural @13307",
+    "en": "Checked {count} note; repaired {changed}.",
+    "es": "Revisada {count} nota; reparadas {changed}.",
+    "ctx": "recovered from pre-i18n original (human)",
     "vars": [
-      "length",
+      "count",
       "changed"
     ]
   },
   "plugin_0522.other": {
-    "en": "Checked {length} notes; repaired {changed}.",
-    "ctx": "Notice plural @13307",
+    "en": "Checked {count} notes; repaired {changed}.",
+    "es": "Revisadas {count} notas; reparadas {changed}.",
+    "ctx": "recovered from pre-i18n original (human)",
     "vars": [
-      "length",
+      "count",
       "changed"
     ]
   },
@@ -3185,7 +3215,8 @@
   },
   "plugin_0526.one": {
     "en": "Exported {count} card to {path}.",
-    "ctx": "Notice plural @15397",
+    "es": "{count} tarjeta exportada a {path}.",
+    "ctx": "recovered from pre-i18n original (human)",
     "vars": [
       "count",
       "path"
@@ -3193,7 +3224,8 @@
   },
   "plugin_0526.other": {
     "en": "Exported {count} cards to {path}.",
-    "ctx": "Notice plural @15397",
+    "es": "{count} tarjetas exportadas a {path}.",
+    "ctx": "recovered from pre-i18n original (human)",
     "vars": [
       "count",
       "path"
@@ -3215,7 +3247,8 @@
   },
   "plugin_0529.one": {
     "en": "Mirrored {open} open task{due} to {path}.",
-    "ctx": "Notice plural @16001",
+    "es": "Sincronizada {open} tarea abierta{due} en {path}.",
+    "ctx": "recovered from pre-i18n original (human)",
     "vars": [
       "open",
       "due",
@@ -3224,7 +3257,8 @@
   },
   "plugin_0529.other": {
     "en": "Mirrored {open} open tasks{due} to {path}.",
-    "ctx": "Notice plural @16001",
+    "es": "Sincronizadas {open} tareas abiertas{due} en {path}.",
+    "ctx": "recovered from pre-i18n original (human)",
     "vars": [
       "open",
       "due",
@@ -3239,17 +3273,19 @@
     ]
   },
   "plugin_0531.one": {
-    "en": "Added missing properties to {touched} note.",
-    "ctx": "Notice plural @17098",
+    "en": "Added missing properties to {count} note.",
+    "es": "Propiedades ausentes añadidas a {count} nota.",
+    "ctx": "recovered from pre-i18n original (human)",
     "vars": [
-      "touched"
+      "count"
     ]
   },
   "plugin_0531.other": {
-    "en": "Added missing properties to {touched} notes.",
-    "ctx": "Notice plural @17098",
+    "en": "Added missing properties to {count} notes.",
+    "es": "Propiedades ausentes añadidas a {count} notas.",
+    "ctx": "recovered from pre-i18n original (human)",
     "vars": [
-      "touched"
+      "count"
     ]
   },
   "plugin_0532": {
@@ -3272,5 +3308,1234 @@
     "vars": [
       "target"
     ]
+  },
+  "plugin_0663": {
+    "en": "Correct",
+    "es": "Correcta",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0664": {
+    "en": "Not quite",
+    "es": "Casi",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0665": {
+    "en": "Imprecise",
+    "es": "Imprecisa",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0542": {
+    "en": "Quick Practice link failed: {detail}.",
+    "es": "El enlace de práctica rápida falló: {detail}.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "detail"
+    ]
+  },
+  "plugin_0543": {
+    "en": "unknown error",
+    "es": "error desconocido",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0552": {
+    "en": "The calculation agrees with the stored answer.",
+    "es": "El cálculo coincide con la respuesta guardada.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0553": {
+    "en": "The calculation gives {answer}; the note says {key}. Marked for review.",
+    "es": "El cálculo da {answer}; la nota dice {key}. Marcado para repaso.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "answer",
+      "key"
+    ]
+  },
+  "plugin_0554": {
+    "en": "Could not verify that answer.",
+    "es": "No se pudo verificar esa respuesta.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0555": {
+    "en": "The AI agrees with the stored answer.",
+    "es": "La IA coincide con la respuesta guardada.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0556": {
+    "en": "The AI chose {answer}; the note says {key}. Marked for review.",
+    "es": "La IA eligió {answer}; la nota dice {key}. Marcado para repaso.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "answer",
+      "key"
+    ]
+  },
+  "plugin_0558": {
+    "en": "No plain Markdown cards found in the configured folder.",
+    "es": "No hay tarjetas Markdown en la carpeta configurada.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "one": {
+    "en": "plugin_0456",
+    "es": "Saved {sent} practice results that were waiting offline.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": "Guardados {sent} resultados de práctica que esperaban sin conexión."
+  },
+  "other": {
+    "en": "Saved {sent} practice result that was waiting offline.",
+    "es": "Guardado {sent} resultado de práctica que esperaba sin conexión.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": "Guardados {sent} resultados de práctica que esperaban sin conexión."
+  },
+  "plugin_0557.one": {
+    "en": "Found {count} plain Markdown card.",
+    "es": "{count} tarjeta Markdown encontrada.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0557.other": {
+    "en": "Found {count} plain Markdown cards.",
+    "es": "{count} tarjetas Markdown encontradas.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0559": {
+    "en": "No notes use source_question_id.",
+    "es": "Ninguna nota usa source_question_id.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0611": {
+    "en": "Checking answers",
+    "es": "Comprobando respuestas",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0612": {
+    "en": "Starting...",
+    "es": "Empezando…",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0544": {
+    "en": "No {root} folder yet, so there is nothing to clean up.",
+    "es": "Aún no hay carpeta {root}, así que no hay nada que limpiar.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "root"
+    ]
+  },
+  "plugin_0613": {
+    "en": "Undo",
+    "es": "Deshacer",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0567": {
+    "en": "Those flashcards are already back.",
+    "es": "Esas tarjetas ya están de vuelta.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0569": {
+    "en": "No note needed re-linking.",
+    "es": "Ninguna nota necesitaba reenlazarse.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0570": {
+    "en": "Wrote {written}.",
+    "es": "Escrito: {written}.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "written"
+    ]
+  },
+  "plugin_0571": {
+    "en": "No annotations to export yet.",
+    "es": "Aún no hay anotaciones que exportar.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0630": {
+    "en": "no request cap set.",
+    "es": "sin límite de peticiones.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0631": {
+    "en": "{left} AI requests left today — the queue pauses if they run out.",
+    "es": "{left} peticiones de IA restantes hoy; la cola se pausa si se agotan.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "left"
+    ]
+  },
+  "plugin_0560.one": {
+    "en": "Renamed the property on {count} note.",
+    "es": "Propiedad renombrada en {count} nota.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0560.other": {
+    "en": "Renamed the property on {count} notes.",
+    "es": "Propiedad renombrada en {count} notas.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0629.one": {
+    "en": "Overnight import: {count} file queued · about {count}+ answer checks after writing ·",
+    "es": "Importación nocturna: {count} archivo en cola · unas {count}+ verificaciones tras escribir ·",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0629.other": {
+    "en": "Overnight import: {count} files queued · about {count}+ answer checks after writing ·",
+    "es": "Importación nocturna: {count} archivos en cola · unas {count}+ verificaciones tras escribir ·",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0564.one": {
+    "en": "Resuming the overnight import: {count} file left.",
+    "es": "Reanudando la importación nocturna: queda {count} archivo.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0564.other": {
+    "en": "Resuming the overnight import: {count} files left.",
+    "es": "Reanudando la importación nocturna: quedan {count} archivos.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0565.one": {
+    "en": "Resuming the overnight import: checking {count} note.",
+    "es": "Reanudando la importación nocturna: comprobando {count} nota.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0565.other": {
+    "en": "Resuming the overnight import: checking {count} notes.",
+    "es": "Reanudando la importación nocturna: comprobando {count} notas.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0562.one": {
+    "en": "The overnight import paused with {count} file left — resuming now.",
+    "es": "La importación nocturna se pausó con {count} archivo pendiente; reanudando.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0562.other": {
+    "en": "The overnight import paused with {count} files left — resuming now.",
+    "es": "La importación nocturna se pausó con {count} archivos pendientes; reanudando.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0563.one": {
+    "en": "The overnight import paused during answer checks with {count} note still to check — resuming now.",
+    "es": "La importación nocturna se pausó verificando con {count} nota por comprobar; reanudando.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0563.other": {
+    "en": "The overnight import paused during answer checks with {count} notes still to check — resuming now.",
+    "es": "La importación nocturna se pausó verificando con {count} notas por comprobar; reanudando.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0610.one": {
+    "en": "Checking answers ({count} note)",
+    "es": "Comprobando respuestas ({count} nota)",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0610.other": {
+    "en": "Checking answers ({count} notes)",
+    "es": "Comprobando respuestas ({count} notas)",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0566.one": {
+    "en": "Restored {count} flashcard.",
+    "es": "Restaurada {count} tarjeta.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0566.other": {
+    "en": "Restored {count} flashcards.",
+    "es": "Restauradas {count} tarjetas.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0568.one": {
+    "en": "Re-linked {changed} note to {target}.",
+    "es": "Reenlazada {changed} nota a {target}.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "changed",
+      "target"
+    ]
+  },
+  "plugin_0568.other": {
+    "en": "Re-linked {changed} notes to {target}.",
+    "es": "Reenlazadas {changed} notas a {target}.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "changed",
+      "target"
+    ]
+  },
+  "plugin_0572": {
+    "en": "Opened {path}; the change is listed in the proposal card.",
+    "es": "{path} abierto; el cambio está en la tarjeta de propuesta.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "path"
+    ]
+  },
+  "plugin_0573": {
+    "en": "Opened {path}.",
+    "es": "{path} abierto.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "path"
+    ]
+  },
+  "plugin_0547": {
+    "en": "Settings backed up as {name} ({kept} kept).",
+    "es": "Ajustes guardados como {name} (se conservan {kept}).",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "name",
+      "kept"
+    ]
+  },
+  "plugin_0614": {
+    "en": "Score: {percent}% · {band} · {answered}/{total} answered",
+    "es": "Puntuación: {percent} % · {band} · {answered}/{total} respondidas",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "percent",
+      "band",
+      "answered",
+      "total"
+    ]
+  },
+  "plugin_0601": {
+    "en": "{identical} already there",
+    "es": "{identical} ya estaba",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "identical"
+    ]
+  },
+  "plugin_0602": {
+    "en": "{conflicts} skipped (different note exists)",
+    "es": "{conflicts} omitidos (ya existe otra nota)",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "conflicts"
+    ]
+  },
+  "plugin_0604": {
+    "en": "{invalid} invalid",
+    "es": "{invalid} no válidos",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "invalid"
+    ]
+  },
+  "plugin_0545.one": {
+    "en": "This chat is about {cost} at your local prices ({count} reply; an estimate, not an invoice).",
+    "es": "Este chat cuesta unos {cost} a tus precios locales ({count} respuesta; una estimación, no una factura).",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count",
+      "cost"
+    ]
+  },
+  "plugin_0545.other": {
+    "en": "This chat is about {cost} at your local prices ({count} replies; an estimate, not an invoice).",
+    "es": "Este chat cuesta unos {cost} a tus precios locales ({count} respuestas; una estimación, no una factura).",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count",
+      "cost"
+    ]
+  },
+  "plugin_0600.one": {
+    "en": "Restored {count} note",
+    "es": "Restaurada {count} nota",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0600.other": {
+    "en": "Restored {count} notes",
+    "es": "Restauradas {count} notas",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0603.one": {
+    "en": "{count} card skipped (Cards is off)",
+    "es": "{count} tarjeta omitida (Tarjetas está desactivado)",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0603.other": {
+    "en": "{count} cards skipped (Cards is off)",
+    "es": "{count} tarjetas omitidas (Tarjetas está desactivado)",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0535.one": {
+    "en": "ID: {id} · {count} question",
+    "es": "ID: {id} · {count} pregunta",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "id",
+      "count"
+    ]
+  },
+  "plugin_0535.other": {
+    "en": "ID: {id} · {count} questions",
+    "es": "ID: {id} · {count} preguntas",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "id",
+      "count"
+    ]
+  },
+  "plugin_0536.one": {
+    "en": "No ID · {count} question",
+    "es": "Sin ID · {count} pregunta",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0536.other": {
+    "en": "No ID · {count} questions",
+    "es": "Sin ID · {count} preguntas",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0615.one": {
+    "en": "Answer key · {count} question",
+    "es": "Solucionario · {count} pregunta",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0615.other": {
+    "en": "Answer key · {count} questions",
+    "es": "Solucionario · {count} preguntas",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0677": {
+    "en": "{letter}. {text}",
+    "es": "{letter}. {text}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "letter",
+      "text"
+    ]
+  },
+  "plugin_0655": {
+    "en": "Answer: {answer}",
+    "es": "Respuesta: {answer}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "answer"
+    ]
+  },
+  "plugin_0700": {
+    "en": "{letter}. {verdict} ",
+    "es": "{letter}. {verdict} ",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "letter",
+      "verdict"
+    ]
+  },
+  "plugin_0658": {
+    "en": "Correct",
+    "es": "Correcta",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0659": {
+    "en": "Why",
+    "es": "Por qué",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0660": {
+    "en": "Your choice",
+    "es": "Tu elección",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0669": {
+    "en": "Tolerance ±{tolerance}",
+    "es": "Tolerancia ±{tolerance}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "tolerance"
+    ]
+  },
+  "plugin_0675": {
+    "en": "Hint: {context}",
+    "es": "Pista: {context}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "context"
+    ]
+  },
+  "plugin_0676": {
+    "en": "Hint: {context}",
+    "es": "Pista: {context}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "context"
+    ]
+  },
+  "plugin_0661": {
+    "en": "{score}% · {band}{suffix}",
+    "es": "{score} % · {band}{suffix}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "score",
+      "band",
+      "suffix"
+    ]
+  },
+  "plugin_0662": {
+    "en": " · AI/local check",
+    "es": " · comprobación por IA/local",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0666": {
+    "en": "Correct",
+    "es": "Correcta",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0667": {
+    "en": "Imprecise",
+    "es": "Imprecisa",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0668": {
+    "en": "Not quite",
+    "es": "Casi",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0680": {
+    "en": "{position}. {question}",
+    "es": "{position}. {question}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "position",
+      "question"
+    ]
+  },
+  "plugin_0682": {
+    "en": "Level {level}",
+    "es": "Nivel {level}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "level"
+    ]
+  },
+  "plugin_0683": {
+    "en": "Weight {weight}",
+    "es": "Peso {weight}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "weight"
+    ]
+  },
+  "plugin_0639": {
+    "en": "{position}. {choice}",
+    "es": "{position}. {choice}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "position",
+      "choice"
+    ]
+  },
+  "plugin_0640": {
+    "en": "Move {choice} up",
+    "es": "Subir {choice}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "choice"
+    ]
+  },
+  "plugin_0641": {
+    "en": "Move {choice} down",
+    "es": "Bajar {choice}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "choice"
+    ]
+  },
+  "plugin_0670": {
+    "en": " · {bounds}",
+    "es": " · {bounds}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "bounds"
+    ]
+  },
+  "plugin_0673": {
+    "en": "Range {min}–{max}",
+    "es": "Intervalo {min}–{max}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "min",
+      "max"
+    ]
+  },
+  "plugin_0674": {
+    "en": " · ±{tolerance} accepted",
+    "es": " · se acepta ±{tolerance}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "tolerance"
+    ]
+  },
+  "plugin_0678": {
+    "en": "{letter}. {text}",
+    "es": "{letter}. {text}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "letter",
+      "text"
+    ]
+  },
+  "plugin_0679": {
+    "en": "{letter}. {text}",
+    "es": "{letter}. {text}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "letter",
+      "text"
+    ]
+  },
+  "plugin_0684": {
+    "en": "{letter}. {verdict} ",
+    "es": "{letter}. {verdict} ",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "letter",
+      "verdict"
+    ]
+  },
+  "plugin_0632": {
+    "en": "The calendar module is off. Turn it on in Settings, Global.",
+    "es": "El módulo de calendario está desactivado. Actívalo en Ajustes, Global.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0633": {
+    "en": "The Flashcards module is off. Turn it on in Settings, Global.",
+    "es": "El módulo de tarjetas está desactivado. Actívalo en Ajustes, Global.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0634": {
+    "en": "The Assignments module is off. Turn it on in Settings, Global.",
+    "es": "El módulo de tareas está desactivado. Actívalo en Ajustes, Global.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0635": {
+    "en": "The Reference module is off. Turn it on in Settings, Global.",
+    "es": "El módulo de referencia está desactivado. Actívalo en Ajustes, Global.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0636": {
+    "en": "The MCQ Tracker module is off. Turn it on in Settings, Global.",
+    "es": "El módulo MCQ Tracker está desactivado. Actívalo en Ajustes, Global.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0616.one": {
+    "en": "{count} day streak · {cards} cards today · {quizzes} quizzes today",
+    "es": "Racha de {count} día · {cards} tarjetas hoy · {quizzes} pruebas hoy",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count",
+      "cards",
+      "quizzes"
+    ]
+  },
+  "plugin_0616.other": {
+    "en": "{count} day streaks · {cards} cards today · {quizzes} quizzes today",
+    "es": "Racha de {count} días · {cards} tarjetas hoy · {quizzes} pruebas hoy",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count",
+      "cards",
+      "quizzes"
+    ]
+  },
+  "plugin_0618.one": {
+    "en": "{count} whole note due for review",
+    "es": "{count} nota completa por repasar",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0618.other": {
+    "en": "{count} whole notes due for review",
+    "es": "{count} notas completas por repasar",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0617": {
+    "en": "Notes due: {due}",
+    "es": "Notas por repasar: {due}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "due"
+    ]
+  },
+  "plugin_0627": {
+    "en": "Added {root} to whole-note review.{suffix}",
+    "es": "{root} añadido al repaso de notas completas.{suffix}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "root",
+      "suffix"
+    ]
+  },
+  "plugin_0628": {
+    "en": "{root} is already in whole-note review.{suffix}",
+    "es": "{root} ya está en el repaso de notas completas.{suffix}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "root",
+      "suffix"
+    ]
+  },
+  "plugin_0619": {
+    "en": "{label} {display}. Open Pomodoro.",
+    "es": "{label} {display}. Abrir Pomodoro.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "label",
+      "display"
+    ]
+  },
+  "plugin_0579": {
+    "en": "Added {entry} to {path}.",
+    "es": "{entry} añadido a {path}.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "entry",
+      "path"
+    ]
+  },
+  "plugin_0580": {
+    "en": "resource",
+    "es": "recurso",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0581": {
+    "en": "That resource is already linked in the class note.",
+    "es": "Ese recurso ya está enlazado en la nota de clase.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0576": {
+    "en": "Marked {event} attended.",
+    "es": "{event} marcada como asistida.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "event"
+    ]
+  },
+  "plugin_0577": {
+    "en": "Marked {event} absent.",
+    "es": "{event} marcada como ausente.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "event"
+    ]
+  },
+  "plugin_0578": {
+    "en": "class",
+    "es": "la clase",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0620": {
+    "en": "MCQ",
+    "es": "MCQ",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0621": {
+    "en": "MCQ: {text}",
+    "es": "MCQ: {text}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "text"
+    ]
+  },
+  "plugin_0622": {
+    "en": "{text}. Open Today.",
+    "es": "{text}. Abrir Hoy.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "text"
+    ]
+  },
+  "plugin_0537.one": {
+    "en": "CouchDB sync: {pulled} pulled, {pushed} pushed, {count} conflict left for next sync",
+    "es": "Sincronización CouchDB: {pulled} recibidos, {pushed} enviados, {count} conflicto pendiente",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count",
+      "pulled",
+      "pushed"
+    ]
+  },
+  "plugin_0537.other": {
+    "en": "CouchDB sync: {pulled} pulled, {pushed} pushed, {count} conflicts left for next sync",
+    "es": "Sincronización CouchDB: {pulled} recibidos, {pushed} enviados, {count} conflictos pendientes",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count",
+      "pulled",
+      "pushed"
+    ]
+  },
+  "plugin_0582.one": {
+    "en": "Removed the AI summary from {count} note.",
+    "es": "Resumen de IA eliminado de {count} nota.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0582.other": {
+    "en": "Removed the AI summary from {count} notes.",
+    "es": "Resumen de IA eliminado de {count} notas.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0583.one": {
+    "en": "Removed {count} AI-generated note.",
+    "es": "{count} nota generada por IA eliminada.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0583.other": {
+    "en": "Removed {count} AI-generated notes.",
+    "es": "{count} notas generadas por IA eliminadas.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0586.one": {
+    "en": "Removed {count} local transcription file. Recordings and transcripts were left alone.",
+    "es": "{count} archivo local de transcripción eliminado. Las grabaciones y transcripciones no se tocaron.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0586.other": {
+    "en": "Removed {count} local transcription files. Recordings and transcripts were left alone.",
+    "es": "{count} archivos locales de transcripción eliminados. Las grabaciones y transcripciones no se tocaron.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0548.one": {
+    "en": "Formatted {count} table.",
+    "es": "{count} tabla con formato.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0548.other": {
+    "en": "Formatted {count} tables.",
+    "es": "{count} tablas con formato.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0538": {
+    "en": "CouchDB sync: {pulled} pulled, {pushed} pushed.",
+    "es": "Sincronización CouchDB: {pulled} recibidos, {pushed} enviados.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "pulled",
+      "pushed"
+    ]
+  },
+  "plugin_0539": {
+    "en": "{service} import: {length} note(s) written to {folder}",
+    "es": "Importación de {service}: {length} nota(s) escritas en {folder}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "service",
+      "length",
+      "folder"
+    ]
+  },
+  "plugin_0540": {
+    "en": ", {skipped} already there",
+    "es": ", {skipped} ya estaban",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "skipped"
+    ]
+  },
+  "plugin_0541": {
+    "en": ", {skipped} empty or trashed skipped",
+    "es": ", {skipped} vacías o en papelera omitidas",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "skipped"
+    ]
+  },
+  "plugin_0594": {
+    "en": "Study status updated.",
+    "es": "Estado de estudio actualizado.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0595": {
+    "en": "Known for {days} days (until {until}).",
+    "es": "Conocida desde hace {days} días (hasta {until}).",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "days",
+      "until"
+    ]
+  },
+  "plugin_0596": {
+    "en": "Excluded from practice. Restore it from Manage hidden study items.",
+    "es": "Excluida de la práctica. Restáurala desde Gestionar elementos ocultos.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0597": {
+    "en": "Suspended. Restore it from Manage hidden study items.",
+    "es": "Suspendida. Restáurala desde Gestionar elementos ocultos.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0598": {
+    "en": "Buried for today. It returns tomorrow ({until}).",
+    "es": "Oculta por hoy. Vuelve mañana ({until}).",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "until"
+    ]
+  },
+  "plugin_0599": {
+    "en": "Restored to practice.",
+    "es": "Devuelta a la práctica.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0584": {
+    "en": "That AI summary is already gone.",
+    "es": "Ese resumen de IA ya no está.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0585": {
+    "en": "Those generated notes are already gone.",
+    "es": "Esas notas generadas ya no están.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0587": {
+    "en": "There were no local transcription files to remove.",
+    "es": "No había archivos locales de transcripción que eliminar.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0588": {
+    "en": "Due {day}.",
+    "es": "Vence {day}.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "day"
+    ]
+  },
+  "plugin_0589": {
+    "en": "Due date cleared.",
+    "es": "Fecha de vencimiento borrada.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0550.one": {
+    "en": "Imported {count} row from the clipboard.",
+    "es": "Importada {count} fila del portapapeles.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0550.other": {
+    "en": "Imported {count} rows from the clipboard.",
+    "es": "Importadas {count} filas del portapapeles.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0529_due.one": {
+    "en": " and {count} due item",
+    "es": " y {count} pendiente",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0529_due.other": {
+    "en": " and {count} due items",
+    "es": " y {count} pendientes",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0637.one": {
+    "en": "{count} study task due: {titles}{more}",
+    "es": "{count} tarea de estudio por hacer: {titles}{more}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count",
+      "titles",
+      "more"
+    ]
+  },
+  "plugin_0637.other": {
+    "en": "{count} study tasks due: {titles}{more}",
+    "es": "{count} tareas de estudio por hacer: {titles}{more}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count",
+      "titles",
+      "more"
+    ]
+  },
+  "plugin_0590": {
+    "en": "Sorted by {label} {direction}.",
+    "es": "Ordenada por {label} ({direction}).",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "label",
+      "direction"
+    ]
+  },
+  "plugin_0591": {
+    "en": "ascending",
+    "es": "ascendente",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0592": {
+    "en": "descending",
+    "es": "descendente",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0593": {
+    "en": "The table is already sorted.",
+    "es": "La tabla ya está ordenada.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0605": {
+    "en": "{rescheduled} rescheduled",
+    "es": "{rescheduled} reprogramadas",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "rescheduled"
+    ]
+  },
+  "plugin_0606": {
+    "en": "{completed} completed",
+    "es": "{completed} completadas",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "completed"
+    ]
+  },
+  "plugin_0607": {
+    "en": "{reopened} reopened",
+    "es": "{reopened} reabiertas",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "reopened"
+    ]
+  },
+  "plugin_0608": {
+    "en": "{cancelled} cancelled",
+    "es": "{cancelled} canceladas",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "cancelled"
+    ]
+  },
+  "plugin_0609": {
+    "en": "Applied the mirror note: {bits}.",
+    "es": "Nota espejo aplicada: {bits}.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "bits"
+    ]
+  },
+  "plugin_0638": {
+    "en": "No study tasks are due today.",
+    "es": "Hoy no hay tareas de estudio por hacer.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "plugin_0623.one": {
+    "en": "Calculation check: {count} numeric answer checked",
+    "es": "Comprobación de cálculo: {count} respuesta numérica comprobada",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0623.other": {
+    "en": "Calculation check: {count} numeric answers checked",
+    "es": "Comprobación de cálculo: {count} respuestas numéricas comprobadas",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0574.one": {
+    "en": "Stopped {count} running tag timer.",
+    "es": "Temporizador de etiqueta en marcha detenido: {count}.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0574.other": {
+    "en": "Stopped {count} running tag timers.",
+    "es": "Temporizadores de etiqueta en marcha detenidos: {count}.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0624": {
+    "en": "; {unchanged} already up to date",
+    "es": "; {unchanged} ya actualizadas",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "unchanged"
+    ]
+  },
+  "plugin_0625": {
+    "en": "; {mismatched} disagree",
+    "es": "; {mismatched} no coinciden",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "mismatched"
+    ]
+  },
+  "plugin_0626": {
+    "en": "; {errors} could not be checked",
+    "es": "; {errors} no se pudieron comprobar",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "errors"
+    ]
+  },
+  "plugin_0575": {
+    "en": "No tag timers are running.",
+    "es": "No hay temporizadores de etiqueta en marcha.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
   }
 }
