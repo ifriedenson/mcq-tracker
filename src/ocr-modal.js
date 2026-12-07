@@ -91,7 +91,7 @@ class OcrModal extends QtModal {
     new Setting(el)
       .setName(t("ocr-modal_0005"))
       .setDesc(t("ocr-modal_0006"))
-      .addText((t) => t.setPlaceholder(t("ocr-modal_0007")).setValue(this.pages).onChange((v) => (this.pages = v)));
+      .addText((text) => text.setPlaceholder(t("ocr-modal_0007")).setValue(this.pages).onChange((v) => (this.pages = v)));
     new Setting(el)
       .setName(t("ocr-modal_0008"))
       .setDesc(t("ocr-modal_0009"))

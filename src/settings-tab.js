@@ -339,7 +339,7 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       .setName(t("settings-tab_0031"))
       .setDesc(t("settings-tab_0032"))
       .addText((field) =>
-        t
+        field
           .setPlaceholder(t("settings-tab_0033"))
           .setValue(formatCourseDays(st.knownDaysByCourse))
           .onChange(async (v) => {
@@ -875,7 +875,7 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       .setName(t("settings-tab_0113"))
       .setDesc(t("settings-tab_0114"))
       .addTextArea((field) =>
-        t
+        field
           .setPlaceholder(t("settings-tab_0115"))
           .setValue(studyCommandsText(ai.studyCommands))
           .onChange(async (v) => {
@@ -888,7 +888,7 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       .setName(t("settings-tab_0116"))
       .setDesc(t("settings-tab_0117"))
       .addText((field) =>
-        t
+        field
           .setPlaceholder(chatSkills.DEFAULT_SKILLS_FOLDER)
           .setValue(ai.skillsFolder || chatSkills.DEFAULT_SKILLS_FOLDER)
           .onChange(async (v) => {
@@ -911,7 +911,7 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       .setName(t("settings-tab_0121"))
       .setDesc(t("settings-tab_0122"))
       .addTextArea((field) =>
-        t
+        field
           .setPlaceholder(t("settings-tab_0123"))
           .setValue(commandModelsText(ai.commandModels))
           .onChange(async (v) => {
@@ -1017,7 +1017,7 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
         );
       if (typed) {
         row.addText((field) =>
-          t
+          field
             .setPlaceholder(t("settings-tab_0134"))
             .setValue(saved)
             .onChange(async (v) => {
@@ -1578,7 +1578,7 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       .setName(t("settings-tab_0205"))
       .setDesc(t("settings-tab_0206"))
       .addTextArea((field) =>
-        t
+        field
           .setPlaceholder(t("settings-tab_0207"))
           .setValue(chatPricing.pricingText(ai.pricing))
           .onChange(async (v) => {

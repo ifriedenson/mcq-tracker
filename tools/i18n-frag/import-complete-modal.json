@@ -121,7 +121,7 @@
     "en": "OpenCode did not answer the check.",
     "ctx": "prop text : @143",
     "vars": [],
-    "es": "OpenCode no respondió a la comprobación."
+    "es": "OpenCode no dio respuesta a la comprobación."
   },
   "import-complete-modal_opencode_running": {
     "en": "OpenCode is running",

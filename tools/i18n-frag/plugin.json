@@ -4026,7 +4026,7 @@
   },
   "plugin_0629.one": {
     "en": "Overnight import: {count} file queued · about {count}+ answer checks after writing ·",
-    "es": "Importación nocturna: {count} archivo en cola · unas {count}+ verificaciones tras escribir ·",
+    "es": "Importación nocturna: {count} archivo en cola · unas {count}+ comprobaciones de respuestas tras escribir ·",
     "ctx": "recovered from pre-i18n original (human)",
     "vars": [
       "count"
@@ -4034,7 +4034,7 @@
   },
   "plugin_0629.other": {
     "en": "Overnight import: {count} files queued · about {count}+ answer checks after writing ·",
-    "es": "Importación nocturna: {count} archivos en cola · unas {count}+ verificaciones tras escribir ·",
+    "es": "Importación nocturna: {count} archivos en cola · unas {count}+ comprobaciones de respuestas tras escribir ·",
     "ctx": "recovered from pre-i18n original (human)",
     "vars": [
       "count"
@@ -4090,7 +4090,7 @@
   },
   "plugin_0563.one": {
     "en": "The overnight import paused during answer checks with {count} note still to check — resuming now.",
-    "es": "La importación nocturna se pausó verificando con {count} nota por comprobar; reanudando.",
+    "es": "La importación nocturna se pausó en las comprobaciones de respuestas con {count} nota por comprobar; reanudando.",
     "ctx": "recovered from pre-i18n original (human)",
     "vars": [
       "count"
@@ -4098,7 +4098,7 @@
   },
   "plugin_0563.other": {
     "en": "The overnight import paused during answer checks with {count} notes still to check — resuming now.",
-    "es": "La importación nocturna se pausó verificando con {count} notas por comprobar; reanudando.",
+    "es": "La importación nocturna se pausó en las comprobaciones de respuestas con {count} notas por comprobar; reanudando.",
     "ctx": "recovered from pre-i18n original (human)",
     "vars": [
       "count"
@@ -4300,7 +4300,7 @@
   },
   "plugin_0615.one": {
     "en": "Answer key · {count} question",
-    "es": "Solucionario · {count} pregunta",
+    "es": "Clave de respuestas · {count} pregunta",
     "ctx": "recovered from pre-i18n original (human)",
     "vars": [
       "count"
@@ -4308,7 +4308,7 @@
   },
   "plugin_0615.other": {
     "en": "Answer key · {count} questions",
-    "es": "Solucionario · {count} preguntas",
+    "es": "Clave de respuestas · {count} preguntas",
     "ctx": "recovered from pre-i18n original (human)",
     "vars": [
       "count"

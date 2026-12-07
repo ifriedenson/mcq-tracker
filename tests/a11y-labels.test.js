@@ -10,15 +10,31 @@ function read(relative) {
   return fs.readFileSync(path.join(root, relative), "utf8");
 }
 
+const enCatalogue = require("../src/i18n-en.js");
+
 function labelled(source, label) {
-  return source.includes(`"aria-label": "${label}"`) || source.includes(`setAttribute("aria-label", "${label}")`);
+  if (source.includes(`"aria-label": "${label}"`) || source.includes(`setAttribute("aria-label", "${label}")`)) {
+    return true;
+  }
+  // i18n: "aria-label": t("file_NNNN") whose catalogue English is the label.
+  for (const m of source.matchAll(/"aria-label":\s*t\("([^"]+)"\)|setAttribute\("aria-label",\s*t\("([^"]+)"\)/g)) {
+    if (enCatalogue[m[1] || m[2]] === label) return true;
+  }
+  return false;
 }
 
 /** A visible <label for> whose text starts with the name, tied to a control with that id. */
 function labelledByFor(source, label) {
   const pattern = new RegExp(`text: "${label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[^"]*"[^}]*for: "([^"]+)"`);
   const match = source.match(pattern);
-  return !!(match && source.includes(`id: "${match[1]}"`));
+  if (match && source.includes(`id: "${match[1]}"`)) return true;
+  // i18n: text: t("file_NNNN") whose catalogue English starts with the label,
+  // tied to a control with the for: id.
+  for (const m of source.matchAll(/text:\s*t\("([^"]+)"\)[^}]*?for:\s*"([^"]+)"/g)) {
+    const en = enCatalogue[m[1]];
+    if (typeof en === "string" && en.startsWith(label) && source.includes(`id: "${m[2]}"`)) return true;
+  }
+  return false;
 }
 
 test("shared field helpers pass the visible label to the control", () => {
@@ -145,13 +161,22 @@ test("representative dialogs keep their own names", () => {
   assert.match(read("src/a11y.js"), /aria-labelledby/);
   assert.match(read("src/a11y.js"), /aria-modal/);
   assert.match(read("src/modals.js"), /return "Choose a question folder";/);
-  assert.match(read("src/pdf-editor-modal.js"), /return "Choose an image";/);
-  assert.match(read("src/chat-pdf-modal.js"), /return "Attach a PDF";/);
-  assert.match(read("src/epub-reader-modal.js"), /return "EPUB reader";/);
+  assert.ok(dialogLabel(read("src/pdf-editor-modal.js"), "Choose an image"), "the image picker keeps its name");
+  assert.ok(dialogLabel(read("src/chat-pdf-modal.js"), "Attach a PDF"), "the PDF picker keeps its name");
+  assert.ok(dialogLabel(read("src/epub-reader-modal.js"), "EPUB reader"), "the EPUB reader keeps its name");
   assert.ok(labelled(read("src/practice-view.js"), "Question actions"));
   assert.ok(labelled(read("src/practice-view.js"), "Question menu"));
   assert.ok(labelled(read("src/practice-view.js"), "Review actions"));
 });
+
+/** A qtDialogLabel() returning the name directly or through the catalogue. */
+function dialogLabel(source, label) {
+  if (source.includes(`return "${label}";`)) return true;
+  for (const m of source.matchAll(/return t\("([^"]+)"\)/g)) {
+    if (enCatalogue[m[1]] === label) return true;
+  }
+  return false;
+}
 
 test("primary views and modals name their inputs", () => {
   const expected = [

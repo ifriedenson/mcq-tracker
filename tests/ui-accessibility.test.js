@@ -25,16 +25,18 @@ test("every audited form control carries an accessible name", () => {
 });
 
 test("the audited dialogs keep their specific accessible names", () => {
+  const frag = (file) => JSON.parse(fs.readFileSync(path.join("tools", "i18n-frag", file), "utf8"));
   const expected = [
-    ["src/modals.js", /input\.setAttribute\("aria-label", this\.title \|\| "Name"\)/],
-    ["src/assignments-modal.js", /input\.setAttribute\("aria-label", label\)/],
-    ["src/assignments-modal.js", /due\.setAttribute\("aria-label", "Due date"\)/],
-    ["src/frq-import-modal.js", /course\.setAttribute\("aria-label", "Course for this batch"\)/],
-    ["src/pdf-ink-modal.js", /textEl\.setAttribute\("aria-label", "Annotation text"\)/],
-    ["src/pdf-annotator-sidebar.js", /search\.setAttribute\("aria-label", "Search annotations"\)/],
-    ["src/calendar-view.js", /select\.setAttribute\("aria-label", "Questions for this session"\)/],
+    ["src/modals.js", /input\.setAttribute\("aria-label", this\.title \|\| "Name"\)/, null],
+    ["src/assignments-modal.js", /input\.setAttribute\("aria-label", label\)/, null],
+    ["src/assignments-modal.js", /due\.setAttribute\("aria-label", "Due date"\)/, null],
+    ["src/frq-import-modal.js", /course\.setAttribute\("aria-label", t\("frq-import-modal_0015"\)\)/, ["frq-import-modal.json", "frq-import-modal_0015", "Course for this batch"]],
+    ["src/pdf-ink-modal.js", /textEl\.setAttribute\("aria-label", "Annotation text"\)/, null],
+    ["src/pdf-annotator-sidebar.js", /search\.setAttribute\("aria-label", "Search annotations"\)/, null],
+    ["src/calendar-view.js", /select\.setAttribute\("aria-label", t\("calendar-view_0128"\)\)/, ["calendar-view.json", "calendar-view_0128", "Questions for this session"]],
   ];
-  for (const [file, pattern] of expected) {
+  for (const [file, pattern, pin] of expected) {
     assert.match(fs.readFileSync(file, "utf8"), pattern, `${file} keeps its control label`);
+    if (pin) assert.equal(frag(pin[0])[pin[1]].en, pin[2], `${file} keeps its English name`);
   }
 });

@@ -20,7 +20,7 @@ const { triageCounts, triageIssues } = require("./card-triage");
 const { t, tp } = require("./strings");
 
 const REVIEW_KEYS = { "1": "again", "2": "hard", "3": "good", "4": "easy" };
-const GRADE_LABELS = { again: "Again", hard: "Hard", good: "Good", easy: "Easy" };
+const GRADE_LABELS = { again: "cards-view_g_again", hard: "cards-view_g_hard", good: "cards-view_g_good", easy: "cards-view_g_easy" };
 
 /** Read the OS preference and CSS support once per reveal, with safe fallbacks. */
 function revealEnvironment() {
@@ -154,11 +154,11 @@ class CardView extends ItemView {
       if (body.image) this.md(`![[${body.image}]]`, wrap.createDiv({ cls: "qt-cards-occlusion-fallback" }), card.file.path);
       wrap.createDiv({
         cls: "qt-hint",
-        text: body.image ? `Diagram: ${body.image}` : "This image occlusion card has no image path.",
+        text: body.image ? t("cards-view_0166", { image: body.image }) : t("cards-view_0167"),
       });
       return;
     }
-    wrap.createEl("img", { cls: "qt-cards-occlusion-image", attr: { src, alt: "Occlusion diagram" } });
+    wrap.createEl("img", { cls: "qt-cards-occlusion-image", attr: { src, alt: t("cards-view_0168") } });
     const mask = body.mask || { x: 0, y: 0, w: 100, h: 100 };
     const box = wrap.createDiv({ cls: "qt-cards-occlusion-mask" });
     box.style.left = `${mask.x}%`;
@@ -332,7 +332,7 @@ class CardView extends ItemView {
       if (this.speechRecognition === recognition) this.speechRecognition = null;
       button.disabled = false;
       const heard = !!(finalText || interimText);
-      button.setText(failed ? "Try dictation again" : heard ? "Dictate again" : "Dictate");
+      button.setText(failed ? t("cards-view_0007") : heard ? t("cards-view_0001") : t("cards-view_0010"));
       if (!failed) {
         hint.setText(
           heard
@@ -377,15 +377,15 @@ class CardView extends ItemView {
     const st = (this.plugin && this.plugin.settings) || {};
     const cards = st.cards || {};
     if (cards.aiGrading !== true) {
-      return "AI grading is off. This answer is checked locally on this device; the stored answer appears after you check so you can self-check.";
+      return t("cards-view_0162");
     }
     if (!st.ai || st.ai.enabled !== true) {
-      return "No AI provider is configured, so this answer is checked locally on this device. Check it, then compare with the stored answer and rate yourself.";
+      return t("cards-view_0163");
     }
     if (!this.aiCredentialsConfigured()) {
-      return "AI features are on, but no provider credentials are configured. This answer is checked locally; compare it with the stored answer and rate yourself.";
+      return t("cards-view_0164");
     }
-    return "If the local check is unsure, the AI grader compares only the card front, stored answer, your answer and the strictness.";
+    return t("cards-view_0165");
   }
 
   /** Resolve Auto to type on desktop and flip on mobile. */
@@ -464,25 +464,25 @@ class CardView extends ItemView {
     const dueHere = shown.filter((c) => !Number(c.fm.attempts) || isDue(c.fm, today, now)).length;
     const hero = root.createDiv({ cls: "qt-cards-hero" });
     const heroCopy = hero.createDiv({ cls: "qt-cards-hero-copy" });
-    heroCopy.createDiv({ cls: "qt-cards-hero-kicker", text: dueHere ? "Review queue" : shown.length ? "Flashcard library" : "Filtered view" });
+    heroCopy.createDiv({ cls: "qt-cards-hero-kicker", text: dueHere ? t("cards-view_0169") : shown.length ? t("cards-view_0170") : t("cards-view_0171") });
     heroCopy.createDiv({
       cls: "qt-cards-hero-title",
       text: dueHere
-                  ? `${dueHere} flashcard${dueHere === 1 ? "" : "s"} ready to review`
+        ? tp("cards-view_0172", dueHere)
         : shown.length
-          ? `${shown.length} flashcard${shown.length === 1 ? "" : "s"} in this view`
-          : "No flashcards match this view",
+          ? tp("cards-view_0173", shown.length)
+          : t("cards-view_0174"),
     });
     heroCopy.createDiv({
       cls: "qt-cards-hero-meta",
       text: dueHere
-        ? "Clear the due queue first, then work through any new flashcards."
+        ? t("cards-view_0175")
         : shown.length
-          ? "Everything in this view is scheduled ahead. Start a review to browse the deck."
-          : "Clear a deck or course filter, or add a flashcard to this deck.",
+          ? t("cards-view_0176")
+          : t("cards-view_0177"),
     });
     const start = hero.createEl("button", {
-      text: dueHere ? `Start review (${dueHere})` : "Review all flashcards",
+      text: dueHere ? t("cards-view_0178", { due: dueHere }) : t("cards-view_0179"),
       cls: "mod-cta qt-primary qt-cards-start",
     });
     start.disabled = !shown.length;
@@ -524,17 +524,17 @@ class CardView extends ItemView {
     const sync = tools.createEl("button", { text: t("cards-view_0038") });
     sync.addEventListener("click", async () => {
       const n = await p.tagCardsByCourse();
-      new Notice(n ? `Tagged ${n} flashcard${n === 1 ? "" : "s"} with a course.` : "Every flashcard already has a course tag.");
+      new Notice(n ? tp("cards-view_0099", n) : t("cards-view_0100"));
       this.render();
     });
 
     const summary = root.createDiv({ cls: "qt-cards-stats qt-summary-strip" });
-    summary.createSpan({ text: `${stats.total} flashcard${stats.total === 1 ? "" : "s"}` });
-    summary.createSpan({ text: `${stats.due} due` });
-    summary.createSpan({ text: `${stats.fresh} new` });
+    summary.createSpan({ text: tp("cards-view_0101", stats.total) });
+    summary.createSpan({ text: t("cards-view_0102", { due: stats.due }) });
+    summary.createSpan({ text: t("cards-view_0103", { fresh: stats.fresh }) });
     if (pending.length) {
       summary.addClass("has-pending");
-      summary.createSpan({ cls: "qt-cards-pending-count", text: `${pending.length} pending` });
+      summary.createSpan({ cls: "qt-cards-pending-count", text: t("cards-view_0104", { pending: pending.length }) });
     }
 
     this.renderPendingGrades(root, pending);
@@ -552,7 +552,7 @@ class CardView extends ItemView {
     triageBar.createSpan({ cls: "qt-cards-filter-label", text: t("cards-view_0039") });
     const triageChips = triageBar.createDiv({ cls: "qt-chips" });
     const triageChip = triageChips.createEl("button", {
-      text: triageCount ? `Needs review ${triageCount}` : "Needs review 0",
+      text: t("cards-view_0105", { triageCount }),
       cls: "qt-chip",
     });
     if (this.triageOnly) triageChip.addClass("is-selected");
@@ -564,7 +564,7 @@ class CardView extends ItemView {
     });
     if (!triageCount) triageChips.createSpan({ cls: "qt-hint", text: t("cards-view_0040") });
 
-    root.createEl("h3", { cls: "qt-cards-heading", text: this.triageOnly ? "Needs review" : "In this view" });
+    root.createEl("h3", { cls: "qt-cards-heading", text: this.triageOnly ? t("cards-view_0106") : t("cards-view_0107") });
     if (this.triageOnly) {
       this.renderTriageList(root, triage, shown);
       this.renderCardRetention(root, shown, today);
@@ -594,7 +594,7 @@ class CardView extends ItemView {
       const tick = tickWrap.createEl("input", {
         type: "checkbox",
         cls: "qt-cards-select",
-        attr: { "aria-label": `Select ${str(card.fm.card_title || card.file.basename)}`, title: "Select for a bulk action" },
+        attr: { "aria-label": t("cards-view_0108", { name: str(card.fm.card_title || card.file.basename) }), title: t("cards-view_0109") },
       });
       tick.checked = this.selected.has(card.file.path);
       tick.addEventListener("change", () => {
@@ -605,20 +605,21 @@ class CardView extends ItemView {
       const main = row.createDiv({ cls: "qt-cards-row-main" });
       const rowTitle = str(card.fm.card_title || card.file.basename);
       main.createDiv({ cls: "qt-cards-row-title", text: rowTitle, attr: { title: rowTitle } });
-      const kindLabel = String(card.fm && card.fm.card_type).toLowerCase() === "image-occlusion" ? CARD_TYPE_LABELS["image-occlusion"] : card.kind === "vocab" ? "Vocabulary" : "Flashcard";
+      const kindLabel = String(card.fm && card.fm.card_type).toLowerCase() === "image-occlusion" ? CARD_TYPE_LABELS["image-occlusion"] : card.kind === "vocab" ? t("cards-view_0077") : t("cards-view_0213");
       const bits = [card.deck, card.course, kindLabel].filter(Boolean);
       main.createDiv({ cls: "qt-cards-row-meta", text: bits.join(" · ") });
       const queued = pendingByPath.get(card.file.path) || 0;
-      if (queued) row.createSpan({ cls: "qt-cards-pending-badge", text: queued > 1 ? `Pending ${queued}` : "Pending grade" });
-      const due = !Number(card.fm.attempts) ? "New" : isDue(card.fm, today, now) ? "Due" : `Due ${str(card.fm.next_review).slice(0, 10)}`;
-      row.createSpan({ cls: `qt-cards-due${due === "Due" ? " is-due" : ""}`, text: due });
-      const action = row.createEl("button", { text: queued ? "Review" : "Open", cls: "qt-link" });
+      if (queued) row.createSpan({ cls: "qt-cards-pending-badge", text: tp("cards-view_0110", queued) });
+      const dueState = !Number(card.fm.attempts) ? "new" : isDue(card.fm, today, now) ? "due" : "later";
+      const due = dueState === "new" ? t("cards-view_0111") : dueState === "due" ? t("cards-view_0112") : t("cards-view_0113", { date: str(card.fm.next_review).slice(0, 10) });
+      row.createSpan({ cls: `qt-cards-due${dueState === "due" ? " is-due" : ""}`, text: due });
+      const action = row.createEl("button", { text: queued ? t("cards-view_0114") : t("cards-view_0115"), cls: "qt-link" });
       action.addEventListener("click", () =>
         queued ? this.reviewCard(card) : this.app.workspace.getLeaf("tab").openFile(card.file)
       );
-      const del = row.createEl("button", { text: t("cards-view_0042"), cls: "qt-link", attr: { title: `Delete ${card.file.path} and move it to trash. You can restore it from Obsidian's trash or sync history.`, "aria-label": `Delete flashcard ${str(card.fm.card_title || card.file.basename)}` } });
+      const del = row.createEl("button", { text: t("cards-view_0042"), cls: "qt-link", attr: { title: t("cards-view_0116", { path: card.file.path }), "aria-label": t("cards-view_0117", { title: str(card.fm.card_title || card.file.basename) }) } });
       del.addEventListener("click", async () => {
-        const ok = typeof confirm === "function" ? confirm(`Delete this flashcard?\n\n${card.file.path}\n\nThe note is moved to trash. Review history on other flashcards is kept.`) : true;
+        const ok = typeof confirm === "function" ? confirm(t("cards-view_0118", { path: card.file.path })) : true;
         if (!ok) return;
         try {
           await this.plugin.deleteCardNote(card.file);
@@ -627,7 +628,8 @@ class CardView extends ItemView {
       });
     }
     if (shown.length > preview.length) {
-      const more = root.createEl("button", { text: `Show ${Math.min(this.windowSize, shown.length - preview.length)} more (${preview.length} of ${shown.length})`, cls: "qt-cards-more" });
+      const moreCount = Math.min(this.windowSize, shown.length - preview.length);
+      const more = root.createEl("button", { text: t("cards-view_0119", { more: moreCount, shown: preview.length, total: shown.length }), cls: "qt-cards-more" });
       more.addEventListener("click", () => {
         this.windowSize += 40;
         this.render();
@@ -690,7 +692,7 @@ class CardView extends ItemView {
       if (course === null) return;
       const cards = shown.filter((card) => this.selected.has(card.file.path));
       const n = await this.plugin.setCardsCourse(cards, course);
-      new Notice(n ? `Tagged ${n} flashcard${n === 1 ? "" : "s"}.` : "No flashcard needed a course change.", 7000);
+      new Notice(n ? tp("cards-view_0120", n) : t("cards-view_0121"), 7000);
       this.selected.clear();
       this.render();
     });
@@ -698,12 +700,12 @@ class CardView extends ItemView {
     del.addEventListener("click", async () => {
       const cards = shown.filter((card) => this.selected.has(card.file.path));
       if (!cards.length) return;
-      const ok = typeof confirm === "function" ? confirm(`Delete ${cards.length} flashcard${cards.length === 1 ? "" : "s"}?\n\nThey are moved to trash and you can Undo right away.`) : true;
+      const ok = typeof confirm === "function" ? confirm(tp("cards-view_0122", cards.length)) : true;
       if (!ok) return;
       del.disabled = true;
       const n = await this.plugin.deleteCardsWithUndo(cards, () => this.render());
       this.selected.clear();
-      new Notice(`Deleted ${n} flashcard${n === 1 ? "" : "s"}. Undo is in the notice.`, 6000);
+      new Notice(tp("cards-view_0123", n), 6000);
       this.render();
     });
   }
@@ -716,11 +718,11 @@ class CardView extends ItemView {
     }
     const counts = triageCounts(triage);
     const bits = [];
-    if (counts.duplicate) bits.push(`${counts.duplicate} duplicate`);
-    if (counts["too-long"]) bits.push(`${counts["too-long"]} too long`);
-    if (counts["answer-in-question"]) bits.push(`${counts["answer-in-question"]} answer in front`);
-    if (counts["single-cloze"]) bits.push(`${counts["single-cloze"]} single cloze`);
-    root.createDiv({ cls: "qt-hint", text: `${triage.length} flashcard${triage.length === 1 ? "" : "s"} to review: ${bits.join(" · ")}.` });
+    if (counts.duplicate) bits.push(tp("cards-view_0125", counts.duplicate));
+    if (counts["too-long"]) bits.push(tp("cards-view_0126", counts["too-long"]));
+    if (counts["answer-in-question"]) bits.push(tp("cards-view_0127", counts["answer-in-question"]));
+    if (counts["single-cloze"]) bits.push(tp("cards-view_0128", counts["single-cloze"]));
+    root.createDiv({ cls: "qt-hint", text: tp("cards-view_0124", triage.length, { count: triage.length, bits: bits.join(" · ") }) });
     const list = root.createDiv({ cls: "qt-cards-list qt-cards-triage" });
     for (const row of triage) {
       const card = shown.find((entry) => entry.file.path === row.path);
@@ -729,14 +731,14 @@ class CardView extends ItemView {
       main.createDiv({ cls: "qt-cards-row-title", text: row.title, attr: { title: row.title } });
       main.createDiv({ cls: "qt-cards-row-meta", text: row.reasons.map((reason) => reason.label).join(" · ") });
       if (!card) continue;
-      const fix = item.createEl("button", { text: t("cards-view_0048"), cls: "qt-link", attr: { "aria-label": `Fix ${row.title}` } });
+      const fix = item.createEl("button", { text: t("cards-view_0048"), cls: "qt-link", attr: { "aria-label": t("cards-view_0129", { title: row.title }) } });
       fix.addEventListener("click", () => {
         if (typeof this.openCardModal === "function") this.openCardModal(card);
         else this.app.workspace.getLeaf("tab").openFile(card.file);
       });
-      const del = item.createEl("button", { text: t("cards-view_0049"), cls: "qt-link", attr: { "aria-label": `Delete ${row.title}` } });
+      const del = item.createEl("button", { text: t("cards-view_0049"), cls: "qt-link", attr: { "aria-label": t("cards-view_0130", { title: row.title }) } });
       del.addEventListener("click", async () => {
-        const ok = typeof confirm === "function" ? confirm(`Delete this flashcard?\n\n${card.file.path}`) : true;
+        const ok = typeof confirm === "function" ? confirm(t("cards-view_0131", { path: card.file.path })) : true;
         if (!ok) return;
         try {
           await this.plugin.deleteCardNote(card.file);
@@ -764,9 +766,9 @@ class CardView extends ItemView {
     const chart = box.createDiv({ cls: "qt-trend" });
     for (const week of retention.weeks) {
       const column = chart.createDiv({ cls: "qt-trend-col" });
-      column.setAttr(
+              column.setAttr(
         "title",
-        week.attempts ? `${week.start}: ${Math.round((week.accuracy || 0) * 100)}% of ${week.attempts} repeat reviews` : `${week.start}: no repeat reviews`
+        week.attempts ? tp("cards-view_0180", week.attempts, { start: week.start, pct: Math.round((week.accuracy || 0) * 100), attempts: week.attempts }) : t("cards-view_0181", { start: week.start })
       );
       const bar = column.createDiv({ cls: "qt-trend-bar" });
       const band = week.accuracy === null ? "" : week.accuracy < 0.6 ? "is-low" : week.accuracy < 0.8 ? "is-mid" : "is-high";
@@ -775,7 +777,11 @@ class CardView extends ItemView {
     }
     box.createDiv({
       cls: "qt-hint",
-      text: `${Math.round((retention.accuracy || 0) * 100)}% over ${retention.attempts} repeat review${retention.attempts === 1 ? "" : "s"} in the last ${retention.weeks.length} weeks.`,
+      text: tp("cards-view_0132", retention.attempts, {
+        pct: Math.round((retention.accuracy || 0) * 100),
+        attempts: retention.attempts,
+        weeks: retention.weeks.length,
+      }),
     });
   }
 
@@ -802,10 +808,10 @@ class CardView extends ItemView {
       card.createDiv({ cls: "qt-dash-label", text: label });
       card.createDiv({ cls: "qt-hint", text: hint });
     };
-    stat(data.totals.ai, "AI graded", data.totals.ai ? `${this.percent(data.totals.aiAgreement)} agreement` : "No AI grades yet");
-    stat(data.totals.local, "Local graded", data.totals.local ? `${this.percent(data.totals.localAgreement)} agreement` : "No local grades yet");
-    stat(data.totals.self, "Self-graded", "Rated without a suggestion");
-    stat(data.totals.overrides, "Overrides", data.totals.graded ? `${this.percent(data.totals.agreement)} overall agreement` : "No grader suggestions");
+    stat(data.totals.ai, t("cards-view_0182"), data.totals.ai ? t("cards-view_0186", { pct: this.percent(data.totals.aiAgreement) }) : t("cards-view_0187"));
+    stat(data.totals.local, t("cards-view_0183"), data.totals.local ? t("cards-view_0186", { pct: this.percent(data.totals.localAgreement) }) : t("cards-view_0188"));
+    stat(data.totals.self, t("cards-view_0184"), t("cards-view_0189"));
+    stat(data.totals.overrides, t("cards-view_0185"), data.totals.graded ? t("cards-view_0190", { pct: this.percent(data.totals.agreement) }) : t("cards-view_0191"));
 
     if (data.weeks.some((week) => week.graded)) {
       box.createDiv({ cls: "qt-card-grader-trend-title", text: t("cards-view_0055") });
@@ -815,8 +821,8 @@ class CardView extends ItemView {
         column.setAttr(
           "title",
           week.graded
-            ? `${week.start}: ${this.percent(week.agreement)} agreement on ${week.graded} graded card${week.graded === 1 ? "" : "s"} (${week.ai} AI, ${week.local} local, ${week.self} self)`
-            : `${week.start}: no graded cards`
+            ? tp("cards-view_0192", week.graded, { start: week.start, pct: this.percent(week.agreement), graded: week.graded, ai: week.ai, local: week.local, self: week.self })
+            : t("cards-view_0193", { start: week.start })
         );
         const bar = column.createDiv({ cls: "qt-trend-bar" });
         const band = week.agreement === null ? "" : week.agreement < 0.6 ? "is-low" : week.agreement < 0.8 ? "is-mid" : "is-high";
@@ -826,8 +832,8 @@ class CardView extends ItemView {
     }
 
     const notes = [];
-    if (data.totals.undated) notes.push(`${data.totals.undated} latest grade${data.totals.undated === 1 ? " has" : "s have"} no date and are outside the trend.`);
-    if (data.totals.outside) notes.push(`${data.totals.outside} dated ${data.totals.outside === 1 ? "entry falls" : "entries fall"} outside the 8-week trend.`);
+    if (data.totals.undated) notes.push(tp("cards-view_0194", data.totals.undated));
+    if (data.totals.outside) notes.push(tp("cards-view_0195", data.totals.outside));
     if (notes.length) box.createDiv({ cls: "qt-hint", text: notes.join(" ") });
   }
 
@@ -919,7 +925,7 @@ class CardView extends ItemView {
         });
       });
     }
-    if (pendingCards.length > 5) list.createDiv({ cls: "qt-pending-more", text: `+${pendingCards.length - 5} more` });
+    if (pendingCards.length > 5) list.createDiv({ cls: "qt-pending-more", text: t("cards-view_0133", { more: pendingCards.length - 5 }) });
     const actions = panel.createDiv({ cls: "qt-row" });
     const grade = actions.createEl("button", { text: t("cards-view_0066"), cls: "mod-cta" });
     grade.addEventListener("click", () => this.gradePending(grade));
@@ -931,13 +937,13 @@ class CardView extends ItemView {
     if (button) button.disabled = true;
     try {
       const r = await p.flushPendingCardGrades();
-      const flagged = r.stale ? `; ${r.stale} flagged because the card changed` : "";
+      const flagged = r.stale ? t("cards-view_0134", { stale: r.stale }) : "";
       if (r.disabled) new Notice(t("cards-view_0015"), 6000);
-      else if (r.remaining) new Notice(`Graded ${r.graded}${flagged}; ${r.remaining} answer${r.remaining === 1 ? "" : "s"} still waiting.`, 6000);
-      else if (r.graded) new Notice(`Graded ${r.graded} pending answer${r.graded === 1 ? "" : "s"}${flagged}.`, 5000);
+      else if (r.remaining) new Notice(tp("cards-view_0135", r.remaining, { graded: r.graded, flagged, remaining: r.remaining }), 6000);
+      else if (r.graded) new Notice(tp("cards-view_0136", r.graded, { graded: r.graded, flagged }), 5000);
       else new Notice(t("cards-view_0016"));
     } catch (e) {
-      new Notice((e && e.message) || "Could not grade pending answers.");
+      new Notice((e && e.message) || t("cards-view_0137"));
     } finally {
       this.render();
     }
@@ -948,13 +954,13 @@ class CardView extends ItemView {
     if (!this.pendingGrade) return;
     const panel = root.createDiv({ cls: "qt-cards-pending-panel qt-cards-pending-review" });
     panel.createDiv({ cls: "qt-cards-pending-title", text: t("cards-view_0067") });
-    panel.createDiv({ cls: "qt-cards-pending-text", text: this.aiError || "An earlier answer on this card is waiting for the AI grader." });
+    panel.createDiv({ cls: "qt-cards-pending-text", text: this.aiError || t("cards-view_0138") });
     panel.createDiv({ cls: "qt-hint", text: t("cards-view_0068") });
     if (this.verdict) {
-      const local = this.verdict.verdict === "correct" ? "Correct" : this.verdict.verdict === "partial" ? "Partly correct" : "Not yet";
-      panel.createDiv({ cls: "qt-hint", text: `Local check: ${local}. ${this.verdict.reason}` });
+      const local = this.verdict.verdict === "correct" ? t("cards-view_0139") : this.verdict.verdict === "partial" ? t("cards-view_0140") : t("cards-view_0141");
+      panel.createDiv({ cls: "qt-hint", text: t("cards-view_0142", { local, reason: this.verdict.reason }) });
     }
-    if (this.typedAnswer) panel.createDiv({ cls: "qt-cards-verdict-typed", text: `You wrote: ${this.typedAnswer}` });
+    if (this.typedAnswer) panel.createDiv({ cls: "qt-cards-verdict-typed", text: t("cards-view_0143", { answer: this.typedAnswer }) });
     const actions = panel.createDiv({ cls: "qt-row" });
     const grade = actions.createEl("button", { text: t("cards-view_0069"), cls: "mod-cta" });
     grade.addEventListener("click", () => this.gradePendingFromReview(grade));
@@ -997,10 +1003,10 @@ class CardView extends ItemView {
         await this.showCard();
         return;
       }
-      new Notice(r.remaining ? `Still pending; ${r.remaining} answer${r.remaining === 1 ? "" : "s"} waiting.` : "That pending answer is no longer in the queue.", 6000);
+      new Notice(r.remaining ? tp("cards-view_0144", r.remaining) : t("cards-view_0145"), 6000);
       await this.showCard();
     } catch (e) {
-      new Notice((e && e.message) || "Could not grade the pending answer.");
+      new Notice((e && e.message) || t("cards-view_0146"));
       this.render();
     } finally {
       if (button) button.disabled = false;
@@ -1021,7 +1027,7 @@ class CardView extends ItemView {
       this.plugin,
       { deck: this.deck, course: this.course },
       (result) => {
-        if (result && result.path) new Notice(`Created ${result.path}.`);
+        if (result && result.path) new Notice(t("cards-view_0147", { path: result.path }));
         this.render();
       }
     ).open();
@@ -1089,7 +1095,7 @@ class CardView extends ItemView {
       this.pendingGradeId = queued ? queued.id : "";
       this.gradeAttemptId = queued ? queued.id : "";
     } catch (e) {
-      new Notice(`Could not read ${card.file.path}. It was skipped for this session; check the note still exists, then reopen Cards.`, 8000);
+      new Notice(t("cards-view_0148", { path: card.file.path }), 8000);
       this.queue.splice(this.index, 1);
       return this.showCard();
     }
@@ -1178,7 +1184,7 @@ class CardView extends ItemView {
         this.pendingGrade = !!this.pendingGradeId;
       } catch (err) {
         this.pendingGradeId = "";
-        this.aiError = `${this.aiError} This answer could not be queued, so it was not saved as pending.`;
+        this.aiError = [this.aiError, t("cards-view_0196")].join(" ");
       }
     } finally {
       this.aiChecking = false;
@@ -1237,7 +1243,7 @@ class CardView extends ItemView {
       await this.showCard();
     } catch (e) {
       this.busy = false;
-      new Notice(`Could not save this review: ${errorDetail(e)}. The review was not recorded; press the grade again.`, 7000);
+      new Notice(t("cards-view_0149", { detail: errorDetail(e) }), 7000);
     }
   }
 
@@ -1286,7 +1292,7 @@ class CardView extends ItemView {
       this.index = Math.min(this.index, this.queue.length - 1);
       await this.showCard();
     } catch (e) {
-      new Notice(`Could not update this card: ${errorDetail(e)}. Nothing was changed; try again.`, 7000);
+      new Notice(t("cards-view_0150", { detail: errorDetail(e) }), 7000);
     }
   }
 
@@ -1309,7 +1315,7 @@ class CardView extends ItemView {
     });
     top.createDiv({
       cls: "qt-cards-progress",
-      text: this.mother ? `Known ${this.motherTotal - this.queue.length} / ${this.motherTotal}` : `${this.index + 1} / ${this.queue.length}`,
+      text: this.mother ? t("cards-view_0212", { done: this.motherTotal - this.queue.length, total: this.motherTotal }) : `${this.index + 1} / ${this.queue.length}`,
     });
     if (this.mother) top.createDiv({ cls: "qt-cards-mother-mode", text: t("cards-view_0074") });
     else if (this.cram) top.createDiv({ cls: "qt-cards-cram-mode", text: t("cards-view_0075") });
@@ -1325,7 +1331,7 @@ class CardView extends ItemView {
     if (card.course) chips.createSpan({ cls: "qt-cards-course", text: card.course });
     if (card.body.kind === "vocab") chips.createSpan({ cls: "qt-cards-kind", text: t("cards-view_0077") });
     else if (card.body.cardType !== "basic") chips.createSpan({ cls: "qt-cards-kind", text: CARD_TYPE_LABELS[card.body.cardType] || card.body.cardType });
-    const open = head.createEl("button", { cls: "qt-icon-btn", attr: { "aria-label": t("cards-view_0078"), title: "Open note" } });
+    const open = head.createEl("button", { cls: "qt-icon-btn",     attr: { "aria-label": t("cards-view_0078"), title: t("cards-view_0078") } });
     setIcon(open, "file-text");
     open.addEventListener("click", () => this.app.workspace.getLeaf("tab").openFile(card.file));
 
@@ -1335,7 +1341,7 @@ class CardView extends ItemView {
     }
     if (card.body.cardType === "image-occlusion") this.renderOcclusion(front, card);
     if (card.body.frontExpectation) {
-      front.createDiv({ cls: "qt-cards-expectation", text: `Expected: ${card.body.frontExpectation}` });
+      front.createDiv({ cls: "qt-cards-expectation", text: t("cards-view_0160", { expectation: card.body.frontExpectation }) });
     }
     this.md(card.body.front || "*This card has no front.*", front.createDiv({ cls: "qt-cards-term" }), card.file.path);
     this.renderPendingReview(root);
@@ -1365,11 +1371,7 @@ class CardView extends ItemView {
         dictate.setAttr("title", speech.reason);
       }
       const dictateHint = typedWrap.createDiv({ cls: "qt-hint qt-cards-dictate-hint" });
-      dictateHint.setText(
-        speech.available
-          ? "Dictate, then edit the transcript before checking. Audio is not recorded or uploaded by this plugin."
-          : speech.reason
-      );
+      dictateHint.setText(speech.available ? t("cards-view_0151") : speech.reason);
       dictate.addEventListener("click", () => this.startDictation(typed, dictate, dictateHint));
       const check = root.createEl("button", { text: t("cards-view_0082"), cls: "mod-cta qt-primary qt-cards-show" });
       check.addEventListener("click", () => this.checkTyped(typed.value));
@@ -1390,7 +1392,7 @@ class CardView extends ItemView {
       show.addEventListener("click", () => this.reveal());
       root.createDiv({
         cls: "qt-hint",
-        text: this.mother ? "Cram: flip the card, then choose Know or Do not know. Space or Enter flips." : "Space or Enter also flips the card.",
+        text: this.mother ? t("cards-view_0152") : t("cards-view_0153"),
       });
       return;
     }
@@ -1400,19 +1402,19 @@ class CardView extends ItemView {
       const verdict = root.createDiv({ cls: `qt-cards-verdict qt-cards-verdict-${kind}` });
       verdict.createDiv({
         cls: "qt-cards-verdict-title",
-        text: this.aiChecking ? "Checking with AI…" : this.verdict.verdict === "correct" ? "Correct" : this.verdict.verdict === "partial" ? "Partly correct" : "Not yet",
+        text: this.aiChecking ? t("cards-view_0154") : this.verdict.verdict === "correct" ? t("cards-view_0139") : this.verdict.verdict === "partial" ? t("cards-view_0140") : t("cards-view_0141"),
       });
       verdict.createDiv({
         cls: "qt-cards-verdict-reason",
-        text: this.aiChecking ? "The local check was unsure, so the AI is taking a second look." : this.verdict.reason,
+        text: this.aiChecking ? t("cards-view_0155") : this.verdict.reason,
       });
-      if (this.typedAnswer) verdict.createDiv({ cls: "qt-cards-verdict-typed", text: `You wrote: ${this.typedAnswer}` });
+      if (this.typedAnswer) verdict.createDiv({ cls: "qt-cards-verdict-typed", text: t("cards-view_0143", { answer: this.typedAnswer }) });
       if (!this.aiChecking && this.verdict.gradedBy === "ai") {
         if (Array.isArray(this.verdict.present) && this.verdict.present.length) {
-          verdict.createDiv({ cls: "qt-hint qt-cards-verdict-ideas", text: `Key ideas present: ${this.verdict.present.join(", ")}.` });
+          verdict.createDiv({ cls: "qt-hint qt-cards-verdict-ideas", text: t("cards-view_0156", { ideas: this.verdict.present.join(", ") }) });
         }
         if (Array.isArray(this.verdict.missing) && this.verdict.missing.length) {
-          verdict.createDiv({ cls: "qt-hint qt-cards-verdict-ideas", text: `Missing: ${this.verdict.missing.join(", ")}.` });
+          verdict.createDiv({ cls: "qt-hint qt-cards-verdict-ideas", text: t("cards-view_0157", { missing: this.verdict.missing.join(", ") }) });
         }
         const confidence = Number(this.verdict.confidence);
         verdict.createDiv({
@@ -1432,9 +1434,9 @@ class CardView extends ItemView {
       attr: { role: "status", "aria-live": "polite", "aria-label": t("cards-view_0087"), tabindex: "-1" },
     });
     this.claimFocus("focus:answer", answer);
-    answer.createDiv({ cls: "qt-cards-answer-label", text: card.body.kind === "vocab" ? "Definition" : "Answer" });
+    answer.createDiv({ cls: "qt-cards-answer-label", text: card.body.kind === "vocab" ? t("cards-view_0158") : t("cards-view_0159") });
     if (card.body.backExpectation) {
-      answer.createDiv({ cls: "qt-cards-expectation", text: `Expected: ${card.body.backExpectation}` });
+      answer.createDiv({ cls: "qt-cards-expectation", text: t("cards-view_0160", { expectation: card.body.backExpectation }) });
     }
     this.md(card.body.back || "*This card has no answer.*", answer.createDiv({ cls: "qt-cards-back" }), card.file.path);
     if (card.body.example) {
@@ -1498,7 +1500,7 @@ class CardView extends ItemView {
       b.addEventListener("click", () => this.rate(grade));
     }
     const manage = root.createDiv({ cls: "qt-row qt-cards-manage" });
-    const known = manage.createEl("button", { text: `Known ${this.plugin.knownDaysForFile(this.current.file)}d`, cls: "qt-link" });
+    const known = manage.createEl("button", { text: t("cards-view_0161", { days: this.plugin.knownDaysForFile(this.current.file) }), cls: "qt-link" });
     known.addEventListener("click", () => this.setCurrentStudyStatus("known"));
     const bury = manage.createEl("button", { text: t("cards-view_0094"), cls: "qt-link" });
     bury.addEventListener("click", () => this.setCurrentStudyStatus("buried"));
@@ -1506,17 +1508,19 @@ class CardView extends ItemView {
     suspend.addEventListener("click", () => this.setCurrentStudyStatus("suspended"));
     const exclude = manage.createEl("button", { text: t("cards-view_0096"), cls: "qt-link qt-status-exclude" });
     exclude.addEventListener("click", () => this.setCurrentStudyStatus("excluded"));
+    const suggestedRating = t(GRADE_LABELS[this.suggestedGrade] || GRADE_LABELS.good); // i18n-allow-dynamic: grade key from GRADE_LABELS
+    const rateHint = this.aiChecking
+      ? t("cards-view_0197")
+      : this.pendingGrade
+        ? t("cards-view_0198")
+        : this.verdict
+          ? t("cards-view_0199", { rating: suggestedRating })
+          : this.cram
+            ? t("cards-view_0200")
+            : t("cards-view_0201");
     root.createDiv({
       cls: "qt-hint",
-      text: this.aiChecking
-        ? "Waiting for the AI check. You can rate the card after it finishes."
-        : this.pendingGrade
-          ? "The AI grade is pending and is not counted as incorrect. Grade it now, rate the card yourself, or discard it."
-          : this.verdict
-            ? `Suggested rating: ${GRADE_LABELS[this.suggestedGrade] || "Good"}. Choose another rating to record an override.`
-            : this.cram
-              ? "Cram timing: Again 3m · Hard 5m · Good 10m · Easy 1d."
-              : "Rate how well you recalled it. 1 = again, 4 = easy.",
+      text: rateHint,
     });
   }
 
@@ -1529,21 +1533,25 @@ class CardView extends ItemView {
   renderSummary(root) {
     const s = this.session;
     const box = root.createDiv({ cls: "qt-onboard-card" });
-    box.createEl("h3", { text: this.mother ? "Cram complete" : this.cram ? "Cram session complete" : "Review complete" });
+    box.createEl("h3", { text: this.mother ? t("cards-view_0202") : this.cram ? t("cards-view_0203") : t("cards-view_0204") });
     box.createDiv({
       cls: "qt-onboard-text",
       text: this.mother
-        ? `${this.motherTotal} card${this.motherTotal === 1 ? "" : "s"} cleared in ${s.reviewed} answer${s.reviewed === 1 ? "" : "s"}${s.motherUnknown ? ` · ${s.motherUnknown} marked Do not know along the way` : ""}.`
-        : `${s.reviewed} card${s.reviewed === 1 ? "" : "s"} reviewed · ${s.correct} recalled.`,
+        ? tp("cards-view_0205", this.motherTotal, {
+          total: this.motherTotal,
+          reviewed: s.reviewed,
+          unknownBit: s.motherUnknown ? t("cards-view_0206", { unknown: s.motherUnknown }) : "",
+        })
+        : tp("cards-view_0207", s.reviewed, { reviewed: s.reviewed, correct: s.correct }),
     });
     const row = box.createDiv({ cls: "qt-row" });
     row.createEl("span", {
       cls: "qt-cards-summary",
       text: this.mother
-        ? `Known ${s.correct} · Do not know ${s.motherUnknown}`
-        : `Again ${s.grades.again} · Hard ${s.grades.hard} · Good ${s.grades.good} · Easy ${s.grades.easy}`,
+        ? t("cards-view_0208", { known: s.correct, unknown: s.motherUnknown })
+        : t("cards-view_0209", { again: s.grades.again, hard: s.grades.hard, good: s.grades.good, easy: s.grades.easy }),
     });
-    const again = box.createEl("button", { text: this.mother ? "Cram again" : this.cram ? "Cram again" : "Review again", cls: "mod-cta qt-primary" });
+    const again = box.createEl("button", { text: this.mother || this.cram ? t("cards-view_0210") : t("cards-view_0211"), cls: "mod-cta qt-primary" });
     again.addEventListener("click", () => this.startReview("all", undefined, this.cram, this.mother));
     const back = box.createEl("button", { text: t("cards-view_0097") });
     back.addEventListener("click", () => {

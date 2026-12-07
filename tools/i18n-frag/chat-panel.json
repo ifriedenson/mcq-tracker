@@ -576,5 +576,738 @@
     "ctx": "setAttr @1546",
     "vars": [],
     "es": "Espera a que termine la respuesta antes de eliminar una conversación."
+  },
+  "chat-panel_0097": {
+    "en": "Think first: {secs}s remaining.",
+    "es": "Piensa primero: quedan {secs} s.",
+    "ctx": "status: think-first countdown (human)",
+    "vars": [
+      "secs"
+    ]
+  },
+  "chat-panel_0098": {
+    "en": "/{id} — {label}",
+    "es": "/{id} — {label}",
+    "ctx": "tutor command option (human)",
+    "vars": [
+      "id",
+      "label"
+    ]
+  },
+  "chat-panel_0099": {
+    "en": "/{id} — {name}",
+    "es": "/{id} — {name}",
+    "ctx": "saved study command option (human)",
+    "vars": [
+      "id",
+      "name"
+    ]
+  },
+  "chat-panel_0100.one": {
+    "en": "Queued {count} message — sends after the current reply.",
+    "es": "En cola {count} mensaje — se envía tras la respuesta actual.",
+    "ctx": "queue title plural one (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "chat-panel_0100.other": {
+    "en": "Queued {count} messages — sends after the current reply.",
+    "es": "En cola {count} mensajes — se envían tras la respuesta actual.",
+    "ctx": "queue title plural other (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "chat-panel_0101": {
+    "en": "Cancel queued message {index}",
+    "es": "Cancelar el mensaje en cola {index}",
+    "ctx": "aria-label: cancel queued message (human)",
+    "vars": [
+      "index"
+    ]
+  },
+  "chat-panel_0102": {
+    "en": "The queue is full ({max} messages). Cancel one or wait for the reply to finish.",
+    "es": "La cola está llena ({max} mensajes). Cancela uno o espera a que termine la respuesta.",
+    "ctx": "status: queue full (human)",
+    "vars": [
+      "max"
+    ]
+  },
+  "chat-panel_0103": {
+    "en": "{kind}: {label}",
+    "es": "{kind}: {label}",
+    "ctx": "mention option label (human)",
+    "vars": [
+      "kind",
+      "label"
+    ]
+  },
+  "chat-panel_0103-folder": {
+    "en": "Folder",
+    "es": "Carpeta",
+    "ctx": "mention kind folder (human)",
+    "vars": []
+  },
+  "chat-panel_0103-note": {
+    "en": "Note",
+    "es": "Nota",
+    "ctx": "mention kind note (human)",
+    "vars": []
+  },
+  "chat-panel_0104": {
+    "en": "Remove mention {path}",
+    "es": "Quitar la mención {path}",
+    "ctx": "aria-label: remove mention (human)",
+    "vars": [
+      "path"
+    ]
+  },
+  "chat-panel_0105": {
+    "en": "Context usage: about {used} of {limit} tokens, {percent} percent",
+    "es": "Uso de contexto: unas {used} de {limit} tokens, {percent} por ciento",
+    "ctx": "aria-label: context gauge (human)",
+    "vars": [
+      "used",
+      "limit",
+      "percent"
+    ]
+  },
+  "chat-panel_0106": {
+    "en": "{percent}% · ~{used} / {limit} tokens",
+    "es": "{percent} % · ~{used} / {limit} tokens",
+    "ctx": "context gauge text (human)",
+    "vars": [
+      "percent",
+      "used",
+      "limit"
+    ]
+  },
+  "chat-panel_0107": {
+    "en": "Model: {model} ({source})",
+    "es": "Modelo: {model} ({source})",
+    "ctx": "model line (human)",
+    "vars": [
+      "model",
+      "source"
+    ]
+  },
+  "chat-panel_0108": {
+    "en": "{whose} model {requested} is unavailable ({reason}); using {model} instead.",
+    "es": "El modelo {requested} de {whose} no está disponible ({reason}); se usa {model} en su lugar.",
+    "ctx": "fallback model warning (human)",
+    "vars": [
+      "whose",
+      "requested",
+      "reason",
+      "model"
+    ]
+  },
+  "chat-panel_0108-chat": {
+    "en": "This chat's",
+    "es": "este chat",
+    "ctx": "fallback owner chat (human)",
+    "vars": []
+  },
+  "chat-panel_0108-cmd": {
+    "en": "That command's",
+    "es": "ese comando",
+    "ctx": "fallback owner command (human)",
+    "vars": []
+  },
+  "chat-panel_0109": {
+    "en": "{ctx} — ~{used} / {limit} tokens",
+    "es": "{ctx} — ~{used} / {limit} tokens",
+    "ctx": "context footer line (human)",
+    "vars": [
+      "ctx",
+      "used",
+      "limit"
+    ]
+  },
+  "chat-panel_0110": {
+    "en": "Estimated cost: {total} ({input} input + up to {output} reply at local prices)",
+    "es": "Coste estimado: {total} ({input} de entrada + hasta {output} de respuesta a precios locales)",
+    "ctx": "cost line (human)",
+    "vars": [
+      "total",
+      "input",
+      "output"
+    ]
+  },
+  "chat-panel_0111.one": {
+    "en": "Conversation estimate: {total} across {count} reply (local prices; an estimate, not an invoice)",
+    "es": "Estimación de la conversación: {total} en {count} respuesta (precios locales; una estimación, no una factura)",
+    "ctx": "conversation estimate plural one (human)",
+    "vars": [
+      "total",
+      "count"
+    ]
+  },
+  "chat-panel_0111.other": {
+    "en": "Conversation estimate: {total} across {count} replies (local prices; an estimate, not an invoice)",
+    "es": "Estimación de la conversación: {total} en {count} respuestas (precios locales; una estimación, no una factura)",
+    "ctx": "conversation estimate plural other (human)",
+    "vars": [
+      "total",
+      "count"
+    ]
+  },
+  "chat-panel_0112": {
+    "en": "Skills: {names}",
+    "es": "Habilidades: {names}",
+    "ctx": "skills line (human)",
+    "vars": [
+      "names"
+    ]
+  },
+  "chat-panel_0113": {
+    "en": "Skills: none found in the configured folder.",
+    "es": "Habilidades: no se encontró ninguna en la carpeta configurada.",
+    "ctx": "skills line empty (human)",
+    "vars": []
+  },
+  "chat-panel_0114": {
+    "en": "current note",
+    "es": "nota actual",
+    "ctx": "context label (human)",
+    "vars": []
+  },
+  "chat-panel_0115": {
+    "en": "selection",
+    "es": "selección",
+    "ctx": "context label (human)",
+    "vars": []
+  },
+  "chat-panel_0116.one": {
+    "en": "{count} skill",
+    "es": "{count} habilidad",
+    "ctx": "context skills plural one (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "chat-panel_0116.other": {
+    "en": "{count} skills",
+    "es": "{count} habilidades",
+    "ctx": "context skills plural other (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "chat-panel_0117": {
+    "en": "skills (none)",
+    "es": "habilidades (ninguna)",
+    "ctx": "context skills none (human)",
+    "vars": []
+  },
+  "chat-panel_0118.one": {
+    "en": "{count} memory fact",
+    "es": "{count} dato memorizado",
+    "ctx": "context memory plural one (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "chat-panel_0118.other": {
+    "en": "{count} memory facts",
+    "es": "{count} datos memorizados",
+    "ctx": "context memory plural other (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "chat-panel_0119": {
+    "en": "memory (none)",
+    "es": "memoria (ninguna)",
+    "ctx": "context memory none (human)",
+    "vars": []
+  },
+  "chat-panel_0120": {
+    "en": "{kind} {path}{off}",
+    "es": "{kind} {path}{off}",
+    "ctx": "context mention label (human)",
+    "vars": [
+      "kind",
+      "path",
+      "off"
+    ]
+  },
+  "chat-panel_0121": {
+    "en": " (off)",
+    "es": " (desactivada)",
+    "ctx": "context mention off suffix (human)",
+    "vars": []
+  },
+  "chat-panel_0122": {
+    "en": "PDF {desc}",
+    "es": "PDF {desc}",
+    "ctx": "context pdf label (human)",
+    "vars": [
+      "desc"
+    ]
+  },
+  "chat-panel_0123.one": {
+    "en": "{count} history message",
+    "es": "{count} mensaje de historial",
+    "ctx": "context history plural one (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "chat-panel_0123.other": {
+    "en": "{count} history messages",
+    "es": "{count} mensajes de historial",
+    "ctx": "context history plural other (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "chat-panel_0124": {
+    "en": "No extra context",
+    "es": "Sin contexto adicional",
+    "ctx": "context empty (human)",
+    "vars": []
+  },
+  "chat-panel_0125": {
+    "en": "At most {max} PDFs can be attached to one chat. Remove one first.",
+    "es": "Como máximo se pueden adjuntar {max} PDF a este chat. Quita uno primero.",
+    "ctx": "pdf limit (human)",
+    "vars": [
+      "max"
+    ]
+  },
+  "chat-panel_0126": {
+    "en": "Choose a PDF from the vault.",
+    "es": "Elige un PDF del almacén.",
+    "ctx": "pdf error (human)",
+    "vars": []
+  },
+  "chat-panel_0127": {
+    "en": "That PDF is already attached. Remove it first to change the pages.",
+    "es": "Ese PDF ya está adjunto. Quítalo primero para cambiar las páginas.",
+    "ctx": "pdf error (human)",
+    "vars": []
+  },
+  "chat-panel_0128": {
+    "en": "PDF attachment is unavailable in this view.",
+    "es": "El adjunto de PDF no está disponible en esta vista.",
+    "ctx": "pdf error (human)",
+    "vars": []
+  },
+  "chat-panel_0129": {
+    "en": "Reading {path}...",
+    "es": "Leyendo {path}...",
+    "ctx": "pdf status (human)",
+    "vars": [
+      "path"
+    ]
+  },
+  "chat-panel_0130": {
+    "en": "Reading the PDF...",
+    "es": "Leyendo el PDF...",
+    "ctx": "pdf status fallback (human)",
+    "vars": []
+  },
+  "chat-panel_0131": {
+    "en": "{path} has no extractable text layer. OCR it first, then attach the resulting note.",
+    "es": "{path} no tiene capa de texto extraíble. Pásale un OCR primero y adjunta la nota resultante.",
+    "ctx": "pdf error (human)",
+    "vars": [
+      "path"
+    ]
+  },
+  "chat-panel_0132": {
+    "en": "Those PDFs would add more than {max} characters to this chat. Remove one or choose fewer pages.",
+    "es": "Esos PDF añadirían más de {max} caracteres a este chat. Quita uno o elige menos páginas.",
+    "ctx": "pdf error (human)",
+    "vars": [
+      "max"
+    ]
+  },
+  "chat-panel_0133": {
+    "en": "Attached {desc}. Its text is sent only when you press Send.",
+    "es": "Se adjuntó {desc}. Su texto solo se envía al pulsar Enviar.",
+    "ctx": "pdf status (human)",
+    "vars": [
+      "desc"
+    ]
+  },
+  "chat-panel_0134": {
+    "en": "Could not read {path}: {detail}.",
+    "es": "No se pudo leer {path}: {detail}.",
+    "ctx": "pdf error (human)",
+    "vars": [
+      "path",
+      "detail"
+    ]
+  },
+  "chat-panel_0135": {
+    "en": "PDF: {desc}",
+    "es": "PDF: {desc}",
+    "ctx": "pdf chip (human)",
+    "vars": [
+      "desc"
+    ]
+  },
+  "chat-panel_0136": {
+    "en": "Remove PDF {path}",
+    "es": "Quitar el PDF {path}",
+    "ctx": "aria-label: remove pdf (human)",
+    "vars": [
+      "path"
+    ]
+  },
+  "chat-panel_0137": {
+    "en": "Agent (notes)",
+    "es": "Agente (notas)",
+    "ctx": "mode title api (human)",
+    "vars": []
+  },
+  "chat-panel_0138": {
+    "en": "Agent (files)",
+    "es": "Agente (archivos)",
+    "ctx": "mode title local (human)",
+    "vars": []
+  },
+  "chat-panel_0139": {
+    "en": "{pinned}{title}{project}{when}{model}{archived}",
+    "es": "{pinned}{title}{project}{when}{model}{archived}",
+    "ctx": "library row (human)",
+    "vars": [
+      "pinned",
+      "title",
+      "project",
+      "when",
+      "model",
+      "archived"
+    ]
+  },
+  "chat-panel_0140": {
+    "en": "Pinned · ",
+    "es": "Fijada · ",
+    "ctx": "library pinned mark (human)",
+    "vars": []
+  },
+  "chat-panel_0141": {
+    "en": " (archived)",
+    "es": " (archivada)",
+    "ctx": "library archived mark (human)",
+    "vars": []
+  },
+  "chat-panel_0142": {
+    "en": "Unpin",
+    "es": "Quitar",
+    "ctx": "library unpin (human)",
+    "vars": []
+  },
+  "chat-panel_0143": {
+    "en": "Pin",
+    "es": "Fijar",
+    "ctx": "library pin (human)",
+    "vars": []
+  },
+  "chat-panel_0144": {
+    "en": "Delete conversation {title}",
+    "es": "Eliminar la conversación {title}",
+    "ctx": "aria-label: delete conversation (human)",
+    "vars": [
+      "title"
+    ]
+  },
+  "chat-panel_0145": {
+    "en": "Could not save the chat: {detail}. The transcript is still here; try Save chat again.",
+    "es": "No se pudo guardar el chat: {detail}. La transcripción sigue aquí; prueba a guardar el chat de nuevo.",
+    "ctx": "notice: save chat failed (human)",
+    "vars": [
+      "detail"
+    ]
+  },
+  "chat-panel_0146.one": {
+    "en": "Compacted {count} older message into a local summary. The last {kept} messages are unchanged. About {tokens} tokens now.",
+    "es": "Se compactó {count} mensaje anterior en un resumen local. Los últimos {kept} mensajes no cambian. Unos {tokens} tokens ahora.",
+    "ctx": "status: compacted plural one (human)",
+    "vars": [
+      "count",
+      "kept",
+      "tokens"
+    ]
+  },
+  "chat-panel_0146.other": {
+    "en": "Compacted {count} older messages into a local summary. The last {kept} messages are unchanged. About {tokens} tokens now.",
+    "es": "Se compactaron {count} mensajes anteriores en un resumen local. Los últimos {kept} mensajes no cambian. Unos {tokens} tokens ahora.",
+    "ctx": "status: compacted plural other (human)",
+    "vars": [
+      "count",
+      "kept",
+      "tokens"
+    ]
+  },
+  "chat-panel_0147.one": {
+    "en": "Restored protected review state in {count} note.",
+    "es": "Se restauró el estado de repaso protegido en {count} nota.",
+    "ctx": "notice: restored plural one (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "chat-panel_0147.other": {
+    "en": "Restored protected review state in {count} notes.",
+    "es": "Se restauró el estado de repaso protegido en {count} notas.",
+    "ctx": "notice: restored plural other (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "chat-panel_0148": {
+    "en": "Could not stage the agent's edits: {detail}.",
+    "es": "No se pudieron preparar los cambios del agente: {detail}.",
+    "ctx": "error: stage edits (human)",
+    "vars": [
+      "detail"
+    ]
+  },
+  "chat-panel_0149": {
+    "en": "The plan request tried to change a note; nothing was applied.",
+    "es": "La solicitud del plan intentó cambiar una nota; no se aplicó nada.",
+    "ctx": "plan refused message (human)",
+    "vars": []
+  },
+  "chat-panel_0150.one": {
+    "en": "Agent changes to {count} note are paused. Review them before applying.",
+    "es": "Los cambios del agente en {count} nota están en pausa. Revísalos antes de aplicarlos.",
+    "ctx": "status: paused plural one (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "chat-panel_0150.other": {
+    "en": "Agent changes to {count} notes are paused. Review them before applying.",
+    "es": "Los cambios del agente en {count} notas están en pausa. Revísalos antes de aplicarlos.",
+    "ctx": "status: paused plural other (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "chat-panel_0151": {
+    "en": "Some AI actions were ignored: {errors}",
+    "es": "Se ignoraron algunas acciones de IA: {errors}",
+    "ctx": "notice: ignored actions (human)",
+    "vars": [
+      "errors"
+    ]
+  },
+  "chat-panel_0152": {
+    "en": "Show suggestion {index} of {total}: {label}",
+    "es": "Mostrar la sugerencia {index} de {total}: {label}",
+    "ctx": "aria-label: suggestion (human)",
+    "vars": [
+      "index",
+      "total",
+      "label"
+    ]
+  },
+  "chat-panel_0153": {
+    "en": "Proposed study actions",
+    "es": "Acciones de estudio propuestas",
+    "ctx": "proposal title tools (human)",
+    "vars": []
+  },
+  "chat-panel_0154": {
+    "en": "Proposed note edits",
+    "es": "Ediciones de nota propuestas",
+    "ctx": "proposal title edits (human)",
+    "vars": []
+  },
+  "chat-panel_0156": {
+    "en": "New practice question",
+    "es": "Pregunta de práctica nueva",
+    "ctx": "proposal tool label (human)",
+    "vars": []
+  },
+  "chat-panel_0157": {
+    "en": "New flashcard",
+    "es": "Tarjeta nueva",
+    "ctx": "proposal tool label (human)",
+    "vars": []
+  },
+  "chat-panel_0158": {
+    "en": "Section edit",
+    "es": "Edición de sección",
+    "ctx": "proposal tool label (human)",
+    "vars": []
+  },
+  "chat-panel_0159": {
+    "en": "Action",
+    "es": "Acción",
+    "ctx": "proposal tool fallback (human)",
+    "vars": []
+  },
+  "chat-panel_0160": {
+    "en": "Awaiting review",
+    "es": "Pendiente",
+    "ctx": "proposal status (human)",
+    "vars": []
+  },
+  "chat-panel_0161": {
+    "en": "Applied",
+    "es": "Aplicada",
+    "ctx": "proposal status (human)",
+    "vars": []
+  },
+  "chat-panel_0162": {
+    "en": "Partly applied",
+    "es": "Aplicada en parte",
+    "ctx": "proposal status (human)",
+    "vars": []
+  },
+  "chat-panel_0163": {
+    "en": "Discarded",
+    "es": "Descartada",
+    "ctx": "proposal status (human)",
+    "vars": []
+  },
+  "chat-panel_0164": {
+    "en": "New note",
+    "es": "Nota nueva",
+    "ctx": "proposal file label (human)",
+    "vars": []
+  },
+  "chat-panel_0165": {
+    "en": "Changed",
+    "es": "Cambiada",
+    "ctx": "proposal file label (human)",
+    "vars": []
+  },
+  "chat-panel_0166": {
+    "en": "Deleted",
+    "es": "Eliminada",
+    "ctx": "proposal file label (human)",
+    "vars": []
+  },
+  "chat-panel_0167.one": {
+    "en": "{count} action ready for review.",
+    "es": "{count} acción lista para revisar.",
+    "ctx": "proposal count plural one (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "chat-panel_0167.other": {
+    "en": "{count} actions ready for review.",
+    "es": "{count} acciones listas para revisar.",
+    "ctx": "proposal count plural other (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "chat-panel_0169.one": {
+    "en": "{count} note changed: {added} added, {modified} modified, {deleted} deleted.",
+    "es": "{count} nota cambiada: {added} añadidas, {modified} modificadas, {deleted} eliminadas.",
+    "ctx": "proposal summary plural one (human)",
+    "vars": [
+      "count",
+      "added",
+      "modified",
+      "deleted"
+    ]
+  },
+  "chat-panel_0169.other": {
+    "en": "{count} notes changed: {added} added, {modified} modified, {deleted} deleted.",
+    "es": "{count} notas cambiadas: {added} añadidas, {modified} modificadas, {deleted} eliminadas.",
+    "ctx": "proposal summary plural other (human)",
+    "vars": [
+      "count",
+      "added",
+      "modified",
+      "deleted"
+    ]
+  },
+  "chat-panel_0170.one": {
+    "en": "And {count} more note.",
+    "es": "Y {count} nota más.",
+    "ctx": "proposal more plural one (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "chat-panel_0170.other": {
+    "en": "And {count} more notes.",
+    "es": "Y {count} notas más.",
+    "ctx": "proposal more plural other (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "chat-panel_0171": {
+    "en": "Sources ({count})",
+    "es": "Fuentes ({count})",
+    "ctx": "sources summary (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "chat-panel_0172": {
+    "en": "OpenCode has no AI provider connected yet. Open Settings > Study agent > AI and the assistant, choose a provider and paste an API key.",
+    "es": "OpenCode aún no tiene ningún proveedor de IA conectado. Abre Ajustes > Agente de estudio > IA y el asistente, elige un proveedor y pega una clave de API.",
+    "ctx": "error: no provider (human)",
+    "vars": []
+  },
+  "chat-panel_0168.one": {
+    "en": "And {count} more action.",
+    "es": "Y {count} acción más.",
+    "ctx": "proposal more plural one (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "chat-panel_0168.other": {
+    "en": "And {count} more actions.",
+    "es": "Y {count} acciones más.",
+    "ctx": "proposal more plural other (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "chat-panel_0173": {
+    "en": "Show the proposed change to {path} in its note",
+    "es": "Mostrar el cambio propuesto de {path} en su nota",
+    "ctx": "aria-label: show change (human)",
+    "vars": [
+      "path"
+    ]
+  },
+  "chat-panel_0174": {
+    "en": "Diff preview for {path}",
+    "es": "Vista previa de cambios de {path}",
+    "ctx": "aria-label: diff preview (human)",
+    "vars": [
+      "path"
+    ]
+  },
+  "chat-panel_0175": {
+    "en": "Nothing is written until you apply the review window.",
+    "es": "No se escribe nada hasta que apliques la ventana de revisión.",
+    "ctx": "proposal status note (human)",
+    "vars": []
+  },
+  "chat-panel_0176": {
+    "en": "Applied through the existing review guard.",
+    "es": "Aplicado mediante la revisión habitual.",
+    "ctx": "proposal status note (human)",
+    "vars": []
+  },
+  "chat-panel_0177": {
+    "en": "Some changes were skipped or could not be applied.",
+    "es": "Algunos cambios se omitieron o no se pudieron aplicar.",
+    "ctx": "proposal status note (human)",
+    "vars": []
+  },
+  "chat-panel_0178": {
+    "en": "Discarded. Your notes are unchanged.",
+    "es": "Descartado. Tus notas no han cambiado.",
+    "ctx": "proposal status note (human)",
+    "vars": []
   }
 }

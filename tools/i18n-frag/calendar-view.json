@@ -394,5 +394,642 @@
     "ctx": "setAttr @938",
     "vars": [],
     "es": "Hoy"
+  },
+  "calendar-view_0064": {
+    "en": "All day",
+    "es": "Todo el día",
+    "ctx": "event time when all-day (human)",
+    "vars": []
+  },
+  "calendar-view_0065.one": {
+    "en": "{count} min left",
+    "es": "queda {count} min",
+    "ctx": "countdown singular (human)",
+    "vars": []
+  },
+  "calendar-view_0065.other": {
+    "en": "{count} min left",
+    "es": "quedan {count} min",
+    "ctx": "countdown plural (human)",
+    "vars": []
+  },
+  "calendar-view_0066": {
+    "en": "Reading week",
+    "es": "Semana de repaso",
+    "ctx": "term badge (human)",
+    "vars": []
+  },
+  "calendar-view_0067": {
+    "en": "Reading week · {label}",
+    "es": "Semana de repaso · {label}",
+    "ctx": "term badge with label (human)",
+    "vars": [
+      "label"
+    ]
+  },
+  "calendar-view_0068": {
+    "en": "Open event note",
+    "es": "Abrir nota del evento",
+    "ctx": "badge title (human)",
+    "vars": []
+  },
+  "calendar-view_0069": {
+    "en": "Open note",
+    "es": "Abrir nota",
+    "ctx": "badge title (human)",
+    "vars": []
+  },
+  "calendar-view_0070": {
+    "en": "Click to create note",
+    "es": "Pulsa para crear la nota",
+    "ctx": "badge title (human)",
+    "vars": []
+  },
+  "calendar-view_0071": {
+    "en": "Event note",
+    "es": "Nota del evento",
+    "ctx": "badge text (human)",
+    "vars": []
+  },
+  "calendar-view_0072": {
+    "en": "Note exists",
+    "es": "Nota existente",
+    "ctx": "badge text (human)",
+    "vars": []
+  },
+  "calendar-view_0073": {
+    "en": "Missing note",
+    "es": "Sin nota",
+    "ctx": "badge text (human)",
+    "vars": []
+  },
+  "calendar-view_0074": {
+    "en": "Class",
+    "es": "Clase",
+    "ctx": "fallback event title (human)",
+    "vars": []
+  },
+  "calendar-view_0075": {
+    "en": "Open event note for",
+    "es": "Abrir la nota del evento de",
+    "ctx": "aria action (human)",
+    "vars": []
+  },
+  "calendar-view_0076": {
+    "en": "Open note for",
+    "es": "Abrir la nota de",
+    "ctx": "aria action (human)",
+    "vars": []
+  },
+  "calendar-view_0077": {
+    "en": "Create note for",
+    "es": "Crear la nota de",
+    "ctx": "aria action (human)",
+    "vars": []
+  },
+  "calendar-view_0078": {
+    "en": ", reading week class",
+    "es": ", clase de la semana de repaso",
+    "ctx": "aria suffix (human)",
+    "vars": []
+  },
+  "calendar-view_0080": {
+    "en": "Planning window {start}–{end}. Classes stay read-only; blocks belong to Time blocks and are never written to the calendar.",
+    "es": "Ventana de planificación {start}–{end}. Las clases son de solo lectura; los bloques pertenecen a Bloques de tiempo y nunca se escriben en el calendario.",
+    "ctx": "planner hint (human)",
+    "vars": [
+      "start",
+      "end"
+    ]
+  },
+  "calendar-view_0081": {
+    "en": "Could not open the class note: {detail}. Check the note still exists in this vault, then try again.",
+    "es": "No se pudo abrir la nota de clase: {detail}. Comprueba que la nota aún exista en esta bóveda e inténtalo de nuevo.",
+    "ctx": "notice (human)",
+    "vars": [
+      "detail"
+    ]
+  },
+  "calendar-view_0082": {
+    "en": "Remove planned block {title}",
+    "es": "Quitar el bloque planificado {title}",
+    "ctx": "aria (human)",
+    "vars": [
+      "title"
+    ]
+  },
+  "calendar-view_0083": {
+    "en": " · before {subject}",
+    "es": " · antes de {subject}",
+    "ctx": "slot meta suffix (human)",
+    "vars": [
+      "subject"
+    ]
+  },
+  "calendar-view_0084": {
+    "en": "Plan a study block for {start}–{end}",
+    "es": "Planificar un bloque de estudio de {start} a {end}",
+    "ctx": "slot title (human)",
+    "vars": [
+      "start",
+      "end"
+    ]
+  },
+  "calendar-view_0085": {
+    "en": "Plan a review block after {title}",
+    "es": "Planificar un bloque de repaso después de {title}",
+    "ctx": "chip title (human)",
+    "vars": [
+      "title"
+    ]
+  },
+  "calendar-view_0086": {
+    "en": "{gap} free",
+    "es": "{gap} libres",
+    "ctx": "free badge (human)",
+    "vars": [
+      "gap"
+    ]
+  },
+  "calendar-view_0087": {
+    "en": "No classes scheduled for this day.",
+    "es": "No hay clases programadas para este día.",
+    "ctx": "empty title (human)",
+    "vars": []
+  },
+  "calendar-view_0088": {
+    "en": "No classes this week. Use the break to review.",
+    "es": "No hay clases esta semana. Usa el descanso para repasar.",
+    "ctx": "empty subtext (human)",
+    "vars": []
+  },
+  "calendar-view_0089": {
+    "en": "Enjoy your free time or review your notes!",
+    "es": "¡Disfruta tu tiempo libre o repasa tus notas!",
+    "ctx": "empty subtext (human)",
+    "vars": []
+  },
+  "calendar-view_0090": {
+    "en": "the task list",
+    "es": "la lista de tareas",
+    "ctx": "aria target (human)",
+    "vars": []
+  },
+  "calendar-view_0091": {
+    "en": "the due queue",
+    "es": "la cola de repasos",
+    "ctx": "aria target (human)",
+    "vars": []
+  },
+  "calendar-view_0092": {
+    "en": "{title}: open {target}",
+    "es": "{title}: abrir {target}",
+    "ctx": "aria merged row (human)",
+    "vars": [
+      "title",
+      "target"
+    ]
+  },
+  "calendar-view_0093": {
+    "en": "Schedule & Calendar",
+    "es": "Horario y calendario",
+    "ctx": "view display name (human)",
+    "vars": []
+  },
+  "calendar-view_0094": {
+    "en": "No university schedule added yet",
+    "es": "Aún no hay horario universitario añadido",
+    "ctx": "empty state (human)",
+    "vars": []
+  },
+  "calendar-view_0095": {
+    "en": "Add an .ics file to your vault, or a public calendar feed, to see your classes and exams here.",
+    "es": "Añade un archivo .ics a tu bóveda, o un calendario público, para ver aquí tus clases y exámenes.",
+    "ctx": "empty state (human)",
+    "vars": []
+  },
+  "calendar-view_0096": {
+    "en": "Add a schedule",
+    "es": "Añadir un horario",
+    "ctx": "empty state button (human)",
+    "vars": []
+  },
+  "calendar-view_0097": {
+    "en": "Also today",
+    "es": "También hoy",
+    "ctx": "merged rows title (human)",
+    "vars": []
+  },
+  "calendar-view_0098": {
+    "en": "Month",
+    "es": "Mes",
+    "ctx": "mode button (human)",
+    "vars": []
+  },
+  "calendar-view_0099": {
+    "en": "Week",
+    "es": "Semana",
+    "ctx": "mode button (human)",
+    "vars": []
+  },
+  "calendar-view_0100": {
+    "en": "Day",
+    "es": "Día",
+    "ctx": "mode button (human)",
+    "vars": []
+  },
+  "calendar-view_0101": {
+    "en": "Upcoming",
+    "es": "Próximos",
+    "ctx": "mode button (human)",
+    "vars": []
+  },
+  "calendar-view_0102": {
+    "en": "No classes",
+    "es": "Sin clases",
+    "ctx": "count (human)",
+    "vars": []
+  },
+  "calendar-view_0103": {
+    "en": "1 class",
+    "es": "1 clase",
+    "ctx": "count (human)",
+    "vars": []
+  },
+  "calendar-view_0104": {
+    "en": "{count} classes",
+    "es": "{count} clases",
+    "ctx": "count (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "calendar-view_0105": {
+    "en": "Attached: {name}",
+    "es": "Adjunto: {name}",
+    "ctx": "exam resource (human)",
+    "vars": [
+      "name"
+    ]
+  },
+  "calendar-view_0106": {
+    "en": "Could not add the resource to the class note: {detail}. Check the resource is still attached, then try again.",
+    "es": "No se pudo añadir el recurso a la nota de clase: {detail}. Comprueba que el recurso siga adjunto e inténtalo de nuevo.",
+    "ctx": "notice (human)",
+    "vars": [
+      "detail"
+    ]
+  },
+  "calendar-view_0107": {
+    "en": "Previous month",
+    "es": "Mes anterior",
+    "ctx": "nav (human)",
+    "vars": []
+  },
+  "calendar-view_0108": {
+    "en": "Next month",
+    "es": "Mes siguiente",
+    "ctx": "nav (human)",
+    "vars": []
+  },
+  "calendar-view_0109": {
+    "en": "Previous day",
+    "es": "Día anterior",
+    "ctx": "nav (human)",
+    "vars": []
+  },
+  "calendar-view_0110": {
+    "en": "Next day",
+    "es": "Día siguiente",
+    "ctx": "nav (human)",
+    "vars": []
+  },
+  "calendar-view_0111": {
+    "en": "Previous week",
+    "es": "Semana anterior",
+    "ctx": "nav (human)",
+    "vars": []
+  },
+  "calendar-view_0112": {
+    "en": "Next week",
+    "es": "Semana siguiente",
+    "ctx": "nav (human)",
+    "vars": []
+  },
+  "calendar-view_0113": {
+    "en": "Export the week as a PNG image",
+    "es": "Exportar la semana como imagen PNG",
+    "ctx": "nav (human)",
+    "vars": []
+  },
+  "calendar-view_0114": {
+    "en": "Refresh schedule",
+    "es": "Actualizar horario",
+    "ctx": "nav (human)",
+    "vars": []
+  },
+  "calendar-view_0115": {
+    "en": "Calendar settings",
+    "es": "Ajustes de calendario",
+    "ctx": "nav (human)",
+    "vars": []
+  },
+  "calendar-view_0116": {
+    "en": "Hide breaks between classes",
+    "es": "Ocultar los descansos entre clases",
+    "ctx": "break toggle (human)",
+    "vars": []
+  },
+  "calendar-view_0117": {
+    "en": "Show breaks between classes",
+    "es": "Mostrar los descansos entre clases",
+    "ctx": "break toggle (human)",
+    "vars": []
+  },
+  "calendar-view_0118": {
+    "en": "Could not refresh any calendar feed.",
+    "es": "No se pudo actualizar ninguna fuente de calendario.",
+    "ctx": "notice (human)",
+    "vars": []
+  },
+  "calendar-view_0119": {
+    "en": "Schedule updated, but {failed} of {total} feeds could not refresh.",
+    "es": "Horario actualizado, pero {failed} de {total} fuentes no se pudieron actualizar.",
+    "ctx": "notice (human)",
+    "vars": [
+      "failed",
+      "total"
+    ]
+  },
+  "calendar-view_0120": {
+    "en": "{head} {name}: {message}",
+    "es": "{head} {name}: {message}",
+    "ctx": "notice (human)",
+    "vars": [
+      "head",
+      "name",
+      "message"
+    ]
+  },
+  "calendar-view_0121": {
+    "en": "Week of {label}",
+    "es": "Semana del {label}",
+    "ctx": "week header (human)",
+    "vars": [
+      "label"
+    ]
+  },
+  "calendar-view_0122": {
+    "en": "Open {day}",
+    "es": "Abrir {day}",
+    "ctx": "aria/title (human)",
+    "vars": [
+      "day"
+    ]
+  },
+  "calendar-view_0123": {
+    "en": "Nothing scheduled",
+    "es": "Nada programado",
+    "ctx": "empty state (human)",
+    "vars": []
+  },
+  "calendar-view_0124": {
+    "en": "No classes, events or review work in the next two weeks.",
+    "es": "No hay clases, eventos ni repasos en las próximas dos semanas.",
+    "ctx": "empty state (human)",
+    "vars": []
+  },
+  "calendar-view_0125.one": {
+    "en": "Short sessions use your current question filters. {count} minute before the next class stay free.",
+    "es": "Las sesiones cortas usan tus filtros de preguntas actuales. {count} minuto antes de la próxima clase queda libre.",
+    "ctx": "slot explainer singular (human)",
+    "vars": []
+  },
+  "calendar-view_0125.other": {
+    "en": "Short sessions use your current question filters. {count} minutes before the next class stay free.",
+    "es": "Las sesiones cortas usan tus filtros de preguntas actuales. {count} minutos antes de la próxima clase quedan libres.",
+    "ctx": "slot explainer plural (human)",
+    "vars": []
+  },
+  "calendar-view_0126": {
+    "en": "{start} – {end} · {gap} usable",
+    "es": "{start} – {end} · {gap} utilizables",
+    "ctx": "slot option (human)",
+    "vars": [
+      "start",
+      "end",
+      "gap"
+    ]
+  },
+  "calendar-view_0127": {
+    "en": "Free period",
+    "es": "Periodo libre",
+    "ctx": "aria (human)",
+    "vars": []
+  },
+  "calendar-view_0128": {
+    "en": "Questions for this session",
+    "es": "Preguntas para esta sesión",
+    "ctx": "aria (human)",
+    "vars": []
+  },
+  "calendar-view_0129": {
+    "en": "Next class: {subject}",
+    "es": "Próxima clase: {subject}",
+    "ctx": "choice (human)",
+    "vars": [
+      "subject"
+    ]
+  },
+  "calendar-view_0130.one": {
+    "en": "{count} question available",
+    "es": "{count} pregunta disponible",
+    "ctx": "slot count singular (human)",
+    "vars": []
+  },
+  "calendar-view_0130.other": {
+    "en": "{count} questions available",
+    "es": "{count} preguntas disponibles",
+    "ctx": "slot count plural (human)",
+    "vars": []
+  },
+  "calendar-view_0131": {
+    "en": "due review",
+    "es": "repaso pendiente",
+    "ctx": "practice label (human)",
+    "vars": []
+  },
+  "calendar-view_0132": {
+    "en": "your filters",
+    "es": "tus filtros",
+    "ctx": "practice label (human)",
+    "vars": []
+  },
+  "calendar-view_0133": {
+    "en": "Attached",
+    "es": "Adjunto",
+    "ctx": "resource kind (human)",
+    "vars": []
+  },
+  "calendar-view_0134": {
+    "en": "Suggested",
+    "es": "Sugerido",
+    "ctx": "resource kind (human)",
+    "vars": []
+  },
+  "calendar-view_0135": {
+    "en": " (stale)",
+    "es": " (obsoleto)",
+    "ctx": "resource flag (human)",
+    "vars": []
+  },
+  "calendar-view_0136": {
+    "en": "{kind}: {name}{stale}",
+    "es": "{kind}: {name}{stale}",
+    "ctx": "resource row (human)",
+    "vars": [
+      "kind",
+      "name",
+      "stale"
+    ]
+  },
+  "calendar-view_0137": {
+    "en": "Could not add that .ics file: {detail}. Check the file is a calendar export, then try again.",
+    "es": "No se pudo añadir ese archivo .ics: {detail}. Comprueba que el archivo sea una exportación de calendario e inténtalo de nuevo.",
+    "ctx": "notice (human)",
+    "vars": [
+      "detail"
+    ]
+  },
+  "calendar-view_0138": {
+    "en": "Choose an .ics file from your vault.",
+    "es": "Elige un archivo .ics de tu bóveda.",
+    "ctx": "setting desc (human)",
+    "vars": []
+  },
+  "calendar-view_0139": {
+    "en": "No .ics files in the vault yet. Drop one into any folder first.",
+    "es": "Aún no hay archivos .ics en la bóveda. Suelta uno en cualquier carpeta primero.",
+    "ctx": "setting desc (human)",
+    "vars": []
+  },
+  "calendar-view_0140": {
+    "en": "Could not download that calendar.",
+    "es": "No se pudo descargar ese calendario.",
+    "ctx": "notice fallback (human)",
+    "vars": []
+  },
+  "calendar-view_0141": {
+    "en": "Spring",
+    "es": "Primavera",
+    "ctx": "season (human)",
+    "vars": []
+  },
+  "calendar-view_0142": {
+    "en": "Summer",
+    "es": "Verano",
+    "ctx": "season (human)",
+    "vars": []
+  },
+  "calendar-view_0143": {
+    "en": "Fall",
+    "es": "Otoño",
+    "ctx": "season (human)",
+    "vars": []
+  },
+  "calendar-view_0144": {
+    "en": "{season} {year}",
+    "es": "{season} {year}",
+    "ctx": "semester default (human)",
+    "vars": [
+      "season",
+      "year"
+    ]
+  },
+  "calendar-view_0145.one": {
+    "en": "{count} course",
+    "es": "{count} asignatura",
+    "ctx": "rollover count singular (human)",
+    "vars": []
+  },
+  "calendar-view_0145.other": {
+    "en": "{count} courses",
+    "es": "{count} asignaturas",
+    "ctx": "rollover count plural (human)",
+    "vars": []
+  },
+  "calendar-view_0146": {
+    "en": " as “{label}”",
+    "es": " como «{label}»",
+    "ctx": "rollover label (human)",
+    "vars": [
+      "label"
+    ]
+  },
+  "calendar-view_0147": {
+    "en": "Stamped {courses}{asLabel}. The calendar now starts {start}.",
+    "es": "Se han etiquetado {courses}{asLabel}. El calendario ahora empieza el {start}.",
+    "ctx": "notice (human)",
+    "vars": [
+      "courses",
+      "asLabel",
+      "start"
+    ]
+  },
+  "calendar-view_0148": {
+    "en": "a feed",
+    "es": "una fuente",
+    "ctx": "sync fallback (human)",
+    "vars": []
+  },
+  "calendar-view_0149": {
+    "en": "could not be read.",
+    "es": "no se pudo leer.",
+    "ctx": "sync fallback (human)",
+    "vars": []
+  },
+  "calendar-view_0150": {
+    "en": "Calendar is off",
+    "es": "El calendario está apagado",
+    "ctx": "empty state (human)",
+    "vars": []
+  },
+  "calendar-view_0151": {
+    "en": "Turn on the calendar module in Settings, Calendar, to import a class schedule.",
+    "es": "Activa el módulo de calendario en Ajustes, Calendario, para importar un horario de clases.",
+    "ctx": "empty state (human)",
+    "vars": []
+  },
+  "calendar-view_0152": {
+    "en": "Open settings",
+    "es": "Abrir ajustes",
+    "ctx": "empty state button (human)",
+    "vars": []
+  },
+  "calendar-view_0153": {
+    "en": "Hide",
+    "es": "Ocultar",
+    "ctx": "layer toggle (human)",
+    "vars": []
+  },
+  "calendar-view_0154": {
+    "en": "Show",
+    "es": "Mostrar",
+    "ctx": "layer toggle (human)",
+    "vars": []
+  },
+  "calendar-view_0160": {
+    "en": "this class",
+    "es": "esta clase",
+    "ctx": "aria fallback (human)",
+    "vars": []
+  },
+  "calendar-view_0161": {
+    "en": "Free period: {timeRange}. Click to study.",
+    "es": "Periodo libre: {timeRange}. Pulsa para estudiar.",
+    "ctx": "gap title (human)",
+    "vars": [
+      "timeRange"
+    ]
   }
 }

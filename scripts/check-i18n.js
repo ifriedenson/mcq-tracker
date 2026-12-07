@@ -145,6 +145,68 @@ for (const file of srcFiles) {
     if (/i18n-allow-dynamic/.test(line)) continue;
     fail(`${file}: non-literal i18n lookup ${JSON.stringify(m[0].trim())}`);
   }
+  // Callback parameters colliding with the strings import throw at runtime.
+  // Variant A: (t)=> / (tp)=> shadowing with a literal t("/tp(" call inside
+  // phones the component (import-modal folder setup). Variant B (inverse):
+  // any other param name with the body phoning bare t.set/t.inputEl as if
+  // t were the component (settings-tab study-commands box). Brace-match
+  // every single-param arrow; nested arrow bodies belong to the inner
+  // callback and are excluded from the outer body before testing.
+  const arrows = [];
+  for (const m of text.matchAll(/\(\s*([A-Za-z_$][\w$]*)\s*\)\s*=>/g)) {
+    let i = m.index + m[0].length;
+    while (text[i] === " " || text[i] === "\n" || text[i] === "\t" || text[i] === "\r") i++;
+    let end = i;
+    if (text[i] === "{") {
+      let depth = 0;
+      let j = i;
+      for (; j < text.length; j++) {
+        if (text[j] === "{") depth++;
+        if (text[j] === "}") {
+          depth--;
+          if (!depth) break;
+        }
+      }
+      end = j + 1;
+    } else {
+      let j = i;
+      let open = 0;
+      for (; j < text.length; j++) {
+        if (text[j] === "(") open++;
+        if (text[j] === ")") {
+          if (!open) break;
+          open--;
+        }
+        if ((text[j] === ";" || text[j] === "\n") && !open) break;
+      }
+      end = j;
+    }
+    arrows.push({ param: m[1], start: m.index, end, body: text.slice(i, end) });
+  }
+  const ownBody = (entry) => {
+    let body = entry.body;
+    for (const inner of arrows) {
+      if (inner !== entry && inner.start >= entry.start && inner.end <= entry.end) {
+        body = body.split(text.slice(inner.start, inner.end)).join("");
+      }
+    }
+    return body;
+  };
+  for (const entry of arrows) {
+    const line = scanLines[text.slice(0, entry.start).split("\n").length - 1] || "";
+    const brief = JSON.stringify(line.trim().slice(0, 100));
+    if (entry.param === "t" || entry.param === "tp") {
+      const body = ownBody(entry);
+      if (/\bt\(\s*["']/.test(body) || /\btp\(\s*["']/.test(body)) {
+        fail(`${file}: callback parameter "${entry.param}" shadows the i18n import but its body calls t()/tp() (${brief}) — rename the parameter`);
+      }
+    } else {
+      const stripped = ownBody(entry).replace(/\(\s*(t|tp)\s*\)\s*=>/g, "");
+      if (/(^|[^a-zA-Z_$.])t\s*\.\s*(set|inputEl|addOption)/.test(stripped)) {
+        fail(`${file}: callback parameter "${entry.param}" leaves a bare t.set/t.inputEl component call (${brief}) — use the named parameter`);
+      }
+    }
+  }
 }
 for (const key of used) {
   if (!Object.prototype.hasOwnProperty.call(en, key)) fail(`call site names unknown key "${key}"`);
@@ -211,7 +273,6 @@ const RAW_EXEMPT = new Set([
   "import-complete-modal.js",
   "import-health-modal.js",
   "import-modal.js",
-  "insights-view.js",
   "local-events-view.js",
   "mixed-review.js",
   "modals.js",

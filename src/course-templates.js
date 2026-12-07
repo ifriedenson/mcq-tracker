@@ -61,6 +61,77 @@ const DEFAULT_TEMPLATES = [
   { id: "syllabus", type: "syllabus" },
 ];
 
+function slug(value, fallback) {
+  const clean = str(value)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 40);
+  return clean || fallback;
+}
+
+function normalizeTemplate(value, index) {
+  const source = value && typeof value === "object" && !Array.isArray(value) ? value : {};
+  const type = NOTE_TYPES.includes(str(source.type).toLowerCase()) ? str(source.type).toLowerCase() : "lecture";
+  const name = str(source.name).replace(/\s+/g, " ").trim().slice(0, 120) || defaultTemplateName(type);
+  const body = str(source.body).slice(0, MAX_BODY) || defaultTemplateBody(type);
+  return { id: slug(source.id || name, `template-${index + 1}`), name, type, body };
+}
+
+function normalizeCourseTemplates(value) {
+  const source = value && typeof value === "object" && !Array.isArray(value) ? value : {};
+  const folder = str(source.folder).trim().replace(/^\/+|\/+$/g, "");
+  const raw = Array.isArray(source.templates) ? source.templates : DEFAULT_TEMPLATES;
+  const templates = [];
+  const seen = new Set();
+  for (const entry of raw) {
+    const template = normalizeTemplate(entry, templates.length);
+    if (seen.has(template.id)) continue;
+    seen.add(template.id);
+    templates.push(template);
+    if (templates.length >= MAX_TEMPLATES) break;
+  }
+  return {
+    enabled: !(value === false || source.enabled === false),
+    folder: folder && !/\.\./.test(folder) ? folder.slice(0, 160) : DEFAULT_FOLDER,
+    templates: templates.length ? templates : DEFAULT_TEMPLATES.map((entry, index) => normalizeTemplate(entry, index)),
+  };
+}
+
+function templateVariables(input) {
+  const source = input && typeof input === "object" ? input : {};
+  return {
+    course: str(source.course).trim().slice(0, 120),
+    title: str(source.title).trim().slice(0, 160),
+    date: /^\d{4}-\d{2}-\d{2}$/.test(str(source.date)) ? str(source.date) : localDate(),
+    type: str(source.type).trim().toLowerCase() || "lecture",
+  };
+}
+
+function fillTemplate(body, variables) {
+  const vars = templateVariables(variables);
+  return str(body).replace(/\{\{\s*(course|title|date|type)\s*\}\}/gi, (_match, key) => vars[key.toLowerCase()] || "");
+}
+
+function findTemplate(settings, typeOrId) {
+  const wanted = str(typeOrId).trim().toLowerCase();
+  return (
+    settings.templates.find((template) => template.id === wanted) ||
+    settings.templates.find((template) => template.type === wanted) ||
+    settings.templates[0]
+  );
+}
+
+function safeFileName(value) {
+  return (
+    str(value)
+      .replace(/[\\/:*?"<>|#^[\]]+/g, "-")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 90) || "Course note"
+  );
+}
+
 function renderCourseNote(input, settingsValue) {
   const settings = normalizeCourseTemplates(settingsValue);
   const vars = templateVariables(input);

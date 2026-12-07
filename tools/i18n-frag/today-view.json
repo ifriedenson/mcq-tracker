@@ -593,5 +593,17 @@
     "es": "Tarjetas repasadas",
     "ctx": "h3 cards mode (human)",
     "vars": []
+  },
+  "today-view_0074": {
+    "en": "Due across modules",
+    "es": "Pendiente en los módulos",
+    "ctx": "due panel heading (human)",
+    "vars": []
+  },
+  "today-view_0075": {
+    "en": "Pending",
+    "es": "Pendiente",
+    "ctx": "due badge (human)",
+    "vars": []
   }
 }

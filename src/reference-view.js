@@ -63,6 +63,11 @@ const { apExamTrend } = require("./ap-exam-history");
 const { PUNNETT_GENOTYPES, TRIG_IDENTITIES, UNIT_CIRCLE, normalizeGenotype, punnettSquare, searchCodons } = require("./reference-sheets");
 const { t, tp } = require("./strings");
 
+/* An AP section/part label in the current language (SAQ/DBQ/LEQ are proper nouns). */
+function apText(label) {
+  return label === undefined || label === null ? "" : String(label);
+}
+
 /* One colour per expression row, cycled when the list grows. */
 const GRAPH_COLORS = ["#5b8def", "#e5534b", "#2ea043", "#d29922", "#a371f7", "#39c5cf", "#f778ba", "#db6d28"];
 

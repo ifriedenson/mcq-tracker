@@ -1,0 +1,110 @@
+{
+  "ribbon_open_agent": {
+    "en": "Open Study agent",
+    "es": "Abrir el agente de estudio",
+    "ctx": "ribbon button title (human)",
+    "vars": []
+  },
+  "ribbon_open_assignments": {
+    "en": "Open assignments and grades",
+    "es": "Abrir tareas y notas",
+    "ctx": "ribbon button title (human)",
+    "vars": []
+  },
+  "ribbon_open_calendar": {
+    "en": "Open calendar",
+    "es": "Abrir el calendario",
+    "ctx": "ribbon button title (human)",
+    "vars": []
+  },
+  "ribbon_open_flashcards": {
+    "en": "Open flashcards",
+    "es": "Abrir las tarjetas",
+    "ctx": "ribbon button title (human)",
+    "vars": []
+  },
+  "ribbon_open_focus_day": {
+    "en": "Open Focus day",
+    "es": "Abrir el día de enfoque",
+    "ctx": "ribbon button title (human)",
+    "vars": []
+  },
+  "ribbon_open_local_events": {
+    "en": "Open local events",
+    "es": "Abrir los eventos locales",
+    "ctx": "ribbon button title (human)",
+    "vars": []
+  },
+  "ribbon_open_next_due": {
+    "en": "Open the next due note",
+    "es": "Abrir la siguiente nota pendiente",
+    "ctx": "ribbon button title (human)",
+    "vars": []
+  },
+  "ribbon_open_plan": {
+    "en": "Open Plan",
+    "es": "Abrir el plan",
+    "ctx": "ribbon button title (human)",
+    "vars": []
+  },
+  "ribbon_open_pomodoro": {
+    "en": "Open Pomodoro timer",
+    "es": "Abrir el temporizador Pomodoro",
+    "ctx": "ribbon button title (human)",
+    "vars": []
+  },
+  "ribbon_open_practice": {
+    "en": "Open practice view",
+    "es": "Abrir la vista de práctica",
+    "ctx": "ribbon button title (human)",
+    "vars": []
+  },
+  "ribbon_open_reference": {
+    "en": "Open Reference",
+    "es": "Abrir la referencia",
+    "ctx": "ribbon button title (human)",
+    "vars": []
+  },
+  "ribbon_open_review_calendar": {
+    "en": "Open review calendar",
+    "es": "Abrir el calendario de repaso",
+    "ctx": "ribbon button title (human)",
+    "vars": []
+  },
+  "ribbon_open_review_sidebar": {
+    "en": "Open review sidebar",
+    "es": "Abrir la barra de repaso",
+    "ctx": "ribbon button title (human)",
+    "vars": []
+  },
+  "ribbon_open_study_stats": {
+    "en": "Open study statistics",
+    "es": "Abrir las estadísticas de estudio",
+    "ctx": "ribbon button title (human)",
+    "vars": []
+  },
+  "ribbon_open_study_tools": {
+    "en": "Open Study Tools",
+    "es": "Abrir las herramientas de estudio",
+    "ctx": "ribbon button title (human)",
+    "vars": []
+  },
+  "ribbon_open_task_list": {
+    "en": "Open the task list",
+    "es": "Abrir la lista de tareas",
+    "ctx": "ribbon button title (human)",
+    "vars": []
+  },
+  "ribbon_open_today": {
+    "en": "Open today",
+    "es": "Abrir hoy",
+    "ctx": "ribbon button title (human)",
+    "vars": []
+  },
+  "ribbon_open_workspace": {
+    "en": "Open Study Workspace",
+    "es": "Abrir el espacio de estudio",
+    "ctx": "ribbon button title (human)",
+    "vars": []
+  }
+}

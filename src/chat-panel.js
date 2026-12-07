@@ -61,20 +61,20 @@ const TOOL_TITLES = {
   task: "Started task",
 };
 const PROPOSAL_TOOL_LABELS = {
-  create_question: "New practice question",
-  create_card: "New flashcard",
-  update_section: "Section edit",
+  create_question: "chat-panel_0156",
+  create_card: "chat-panel_0157",
+  update_section: "chat-panel_0158",
 };
 const PROPOSAL_STATUS_LABELS = {
-  pending: "Awaiting review",
-  applied: "Applied",
-  partial: "Partly applied",
-  declined: "Discarded",
+  pending: "chat-panel_0160",
+  applied: "chat-panel_0161",
+  partial: "chat-panel_0162",
+  declined: "chat-panel_0163",
 };
 const PROPOSAL_FILE_LABELS = {
-  added: "New note",
-  modified: "Changed",
-  deleted: "Deleted",
+  added: "chat-panel_0164",
+  modified: "chat-panel_0165",
+  deleted: "chat-panel_0166",
 };
 
 /** Provider errors whose fix is a setting, not another identical request. */
@@ -228,7 +228,10 @@ class ChatPanel {
     if (this.sendBtn) this.sendBtn.disabled = waiting;
     if (waiting) {
       this.thinkFirstStatus = true;
-      if (this.status && !this.busy) this.status.setText(`Think first: ${Math.ceil(remaining / 1000)}s remaining.`);
+      if (this.status && !this.busy) {
+        const thinkSecs = Math.ceil(remaining / 1000);
+        this.status.setText(t("chat-panel_0097", { secs: thinkSecs }));
+      }
       return;
     }
     if (this.thinkFirstStatus && this.status && !this.busy) this.status.setText("");
@@ -287,7 +290,7 @@ class ChatPanel {
     modeSel.createEl("option", {
       value: "agent",
       text: t("chat-panel_0028"),
-      attr: { title: this.view.plugin.backend() === "api" ? "Agent (notes)" : "Agent (files)" },
+      attr: { title: this.view.plugin.backend() === "api" ? t("chat-panel_0137") : t("chat-panel_0138") },
     });
     modeSel.value = this.ai.mode;
     modeSel.addEventListener("change", () => {
@@ -440,7 +443,7 @@ class ChatPanel {
       attr: { "aria-label": t("chat-panel_0040"), title: "Insert a tutor command" },
     });
     command.createEl("option", { value: "", text: t("chat-panel_0041") });
-    for (const item of TUTOR_COMMANDS) command.createEl("option", { value: item.id, text: `/${item.id} — ${item.label}` });
+    for (const item of TUTOR_COMMANDS) command.createEl("option", { value: item.id, text: t("chat-panel_0098", { id: item.id, label: item.label }) });
     command.addEventListener("change", () => {
       const chosen = TUTOR_COMMANDS.find((item) => item.id === command.value);
       if (chosen) {
@@ -456,7 +459,7 @@ class ChatPanel {
         attr: { "aria-label": t("chat-panel_0042"), title: "Insert a study command" },
       });
       saved.createEl("option", { value: "", text: t("chat-panel_0043") });
-      for (const item of savedCommands) saved.createEl("option", { value: item.id, text: `/${item.id} — ${item.name}` });
+      for (const item of savedCommands) saved.createEl("option", { value: item.id, text: t("chat-panel_0099", { id: item.id, name: item.name }) });
       saved.addEventListener("change", () => {
         const chosen = savedCommands.find((item) => item.id === saved.value);
         if (chosen) {
@@ -535,7 +538,7 @@ class ChatPanel {
     if (!rows.length) return;
     this.queueEl.createDiv({
       cls: "qt-chat-queue-title",
-      text: `Queued ${rows.length} message${rows.length === 1 ? "" : "s"} — sends after the current reply.`,
+      text: tp("chat-panel_0100", rows.length),
     });
     rows.forEach((text, index) => {
       const item = this.queueEl.createDiv({ cls: "qt-chat-queue-item" });
@@ -545,7 +548,7 @@ class ChatPanel {
       });
       const cancel = item.createEl("button", {
         text: t("chat-panel_0050"),
-        attr: { "aria-label": `Cancel queued message ${index + 1}` },
+        attr: { "aria-label": t("chat-panel_0101", { index: index + 1 }) },
       });
       cancel.addEventListener("click", () => this.removeQueued(index));
     });
@@ -556,7 +559,7 @@ class ChatPanel {
     const value = str(text).trim();
     if (!value || !this.ai.enabled) return false;
     if (this.queueItems().length >= chatQueue.MAX_QUEUE) {
-      if (this.status) this.status.setText(`The queue is full (${chatQueue.MAX_QUEUE} messages). Cancel one or wait for the reply to finish.`);
+      if (this.status) this.status.setText(t("chat-panel_0102", { max: chatQueue.MAX_QUEUE }));
       return false;
     }
     const next = chatQueue.enqueue(this.queue, value);
@@ -763,7 +766,10 @@ class ChatPanel {
     }
     for (const candidate of candidates) {
       const button = this.mentionPicker.createEl("button", {
-        text: `${candidate.kind === "folder" ? "Folder" : "Note"}: ${candidate.label}`,
+        text: t("chat-panel_0103", {
+          kind: candidate.kind === "folder" ? t("chat-panel_0103-folder") : t("chat-panel_0103-note"),
+          label: candidate.label,
+        }),
         cls: "qt-chat-mention-option",
       });
       button.addEventListener("click", () => this.addMention(candidate));
@@ -781,8 +787,13 @@ class ChatPanel {
     this.mentionChipsEl.toggleClass("qt-hidden", !targets.length);
     for (const target of targets) {
       const chip = this.mentionChipsEl.createEl("span", { cls: "qt-chat-mention" });
-      chip.createEl("span", { text: `${target.kind === "folder" ? "Folder" : "Note"}: ${target.path}` });
-      const remove = chip.createEl("button", { text: "", attr: { "aria-label": `Remove mention ${target.path}` } });
+      chip.createEl("span", {
+        text: t("chat-panel_0103", {
+          kind: target.kind === "folder" ? t("chat-panel_0103-folder") : t("chat-panel_0103-note"),
+          label: target.path,
+        }),
+      });
+      const remove = chip.createEl("button", { text: "", attr: { "aria-label": t("chat-panel_0104", { path: target.path }) } });
       setIcon(remove.createSpan({ cls: "qt-ic" }), "x");
       remove.addEventListener("click", () => {
         this.input.value = chatMentions.removeMentionToken(this.input.value, target);
@@ -916,22 +927,28 @@ class ChatPanel {
 
   contextAttachmentLabels() {
     const labels = [];
-    if (this.includeNote) labels.push("current note");
-    if (this.includeSelection) labels.push("selection");
-    if (this.includeSkills) labels.push(this.skills.length ? `${this.skills.length} skill${this.skills.length === 1 ? "" : "s"}` : "skills (none)");
+    if (this.includeNote) labels.push(t("chat-panel_0114"));
+    if (this.includeSelection) labels.push(t("chat-panel_0115"));
+    if (this.includeSkills) labels.push(this.skills.length ? tp("chat-panel_0116", this.skills.length) : t("chat-panel_0117"));
     if (this.includeMemory) {
       const facts = chatMemory.normalizeFacts(this.ai.chatMemory);
-      labels.push(facts.length ? `${facts.length} memor${facts.length === 1 ? "y fact" : "y facts"}` : "memory (none)");
+      labels.push(facts.length ? tp("chat-panel_0118", facts.length) : t("chat-panel_0119"));
     }
     for (const target of this.mentionTargets()) {
-      labels.push(`${target.kind} ${target.path}${this.includeMentions ? "" : " (off)"}`);
+      labels.push(
+      t("chat-panel_0120", {
+        kind: target.kind,
+        path: target.path,
+        off: this.includeMentions ? "" : t("chat-panel_0121"),
+      })
+    );
     }
-    for (const pdf of this.pdfs) labels.push(`PDF ${chatPdf.describeAttachment(pdf)}`);
+    for (const pdf of this.pdfs) labels.push(t("chat-panel_0122", { desc: chatPdf.describeAttachment(pdf) }));
     const draft = str(this.input && this.input.value).trim();
     if (/^\/[a-z0-9][a-z0-9-]*\b/i.test(draft)) labels.push(draft.split(/\s/)[0]);
     const history = this.view.plugin.backend() === "api" ? this.apiHistory().length : this.turns.length;
-    if (history) labels.push(`${history} history message${history === 1 ? "" : "s"}`);
-    return labels.length ? labels.join(" · ") : "No extra context";
+    if (history) labels.push(tp("chat-panel_0123", history));
+    return labels.length ? labels.join(" · ") : t("chat-panel_0124");
   }
 
   historyCount() {
@@ -960,10 +977,23 @@ class ChatPanel {
     this.lastGauge = { tokens, limit, ratio, percent };
     this.tokenGauge.toggleClass("is-warn", budget.warn === true);
     this.tokenGauge.toggleClass("is-over", budget.over === true);
-    this.tokenGauge.setAttr("aria-label", `Context usage: about ${chatBudget.formatTokenCount(tokens)} of ${chatBudget.formatTokenCount(limit)} tokens, ${percent} percent`);
+    this.tokenGauge.setAttr(
+      "aria-label",
+      t("chat-panel_0105", {
+        used: chatBudget.formatTokenCount(tokens),
+        limit: chatBudget.formatTokenCount(limit),
+        percent,
+      })
+    );
     this.tokenGauge.style.setProperty("--qt-budget-percent", `${percent}%`);
     if (this.tokenGaugeLabel) {
-      this.tokenGaugeLabel.setText(`${percent}% · ~${chatBudget.formatTokenCount(tokens)} / ${chatBudget.formatTokenCount(limit)} tokens`);
+      this.tokenGaugeLabel.setText(
+      t("chat-panel_0106", {
+        percent,
+        used: chatBudget.formatTokenCount(tokens),
+        limit: chatBudget.formatTokenCount(limit),
+      })
+    );
     }
     return true;
   }
@@ -981,17 +1011,29 @@ class ChatPanel {
     this.budgetEl.toggleClass("is-over", budget.over);
     this.budgetEl.createDiv({
       cls: "qt-chat-budget-line qt-chat-model-line",
-      text: `Model: ${chatModels.effectiveModelLabel(plan)} (${chatModels.modelSourceLabel(plan.source)})`,
+      text: t("chat-panel_0107", {
+        model: chatModels.effectiveModelLabel(plan),
+        source: chatModels.modelSourceLabel(plan.source),
+      }),
     });
     for (const fallback of plan.fallbacks) {
       this.budgetEl.createDiv({
         cls: "qt-chat-budget-warning",
-        text: `${fallback.source === "chat" ? "This chat's" : "That command's"} model ${fallback.requested} is unavailable (${fallback.reason}); using ${chatModels.effectiveModelLabel(plan)} instead.`,
+        text: t("chat-panel_0108", {
+        whose: fallback.source === "chat" ? t("chat-panel_0108-chat") : t("chat-panel_0108-cmd"),
+        requested: fallback.requested,
+        reason: fallback.reason,
+        model: chatModels.effectiveModelLabel(plan),
+      }),
       });
     }
     this.budgetEl.createDiv({
       cls: "qt-chat-budget-line",
-      text: `${this.contextAttachmentLabels()} — ~${chatBudget.formatTokenCount(budget.tokens)} / ${chatBudget.formatTokenCount(budget.limit)} tokens`,
+      text: t("chat-panel_0109", {
+        ctx: this.contextAttachmentLabels(),
+        used: chatBudget.formatTokenCount(budget.tokens),
+        limit: chatBudget.formatTokenCount(budget.limit),
+      }),
     });
     const cost = chatPricing.estimateCost(
       this.ai.pricing,
@@ -1002,7 +1044,11 @@ class ChatPanel {
     if (cost.ok) {
       this.budgetEl.createDiv({
         cls: "qt-chat-budget-line qt-chat-cost-line",
-        text: `Estimated cost: ${chatPricing.formatUsd(cost.total)} (${chatPricing.formatUsd(cost.inputCost)} input + up to ${chatPricing.formatUsd(cost.outputCost)} reply at local prices)`,
+        text: t("chat-panel_0110", {
+        total: chatPricing.formatUsd(cost.total),
+        input: chatPricing.formatUsd(cost.inputCost),
+        output: chatPricing.formatUsd(cost.outputCost),
+      }),
       });
     }
     const history = typeof this.opts.getApiHistory === "function" ? this.opts.getApiHistory() : [];
@@ -1013,14 +1059,14 @@ class ChatPanel {
     if (conversation.ok) {
       this.budgetEl.createDiv({
         cls: "qt-chat-budget-line qt-chat-cost-total",
-        text: `Conversation estimate: ${chatPricing.formatUsd(conversation.total)} across ${conversation.turns} repl${conversation.turns === 1 ? "y" : "ies"} (local prices; an estimate, not an invoice)`,
+        text: tp("chat-panel_0111", conversation.turns, { total: chatPricing.formatUsd(conversation.total) }),
       });
     }
     if (this.includeSkills) {
       const names = this.skills.map((skill) => skill.name).filter(Boolean).join(", ");
       this.budgetEl.createDiv({
         cls: "qt-chat-budget-line qt-chat-skills-line",
-        text: names ? `Skills: ${names}` : "Skills: none found in the configured folder.",
+        text: names ? t("chat-panel_0112", { names }) : t("chat-panel_0113"),
       });
       for (const warning of this.skillWarnings) {
         this.budgetEl.createDiv({ cls: "qt-chat-budget-warning", text: warning });
@@ -1129,7 +1175,7 @@ class ChatPanel {
       return false;
     }
     if (this.pdfs.length >= chatPdf.MAX_PDFS) {
-      if (this.status) this.status.setText(`At most ${chatPdf.MAX_PDFS} PDFs can be attached to one chat. Remove one first.`);
+      if (this.status) this.status.setText(t("chat-panel_0125", { max: chatPdf.MAX_PDFS }));
       return false;
     }
     const files = this.listPdfs();
@@ -1145,29 +1191,29 @@ class ChatPanel {
   /** Read one PDF locally, then store only its path, pages and bounded size. */
   async addPdf(choice) {
     if (this.pdfs.length >= chatPdf.MAX_PDFS) {
-      return { ok: false, error: `At most ${chatPdf.MAX_PDFS} PDFs can be attached to one chat. Remove one first.` };
+      return { ok: false, error: t("chat-panel_0125", { max: chatPdf.MAX_PDFS }) };
     }
     const specError = chatPdf.pageSpecError(choice && choice.pages);
     if (specError) return { ok: false, error: specError };
     const attachment = chatPdf.normalizeAttachment(choice);
-    if (!attachment) return { ok: false, error: "Choose a PDF from the vault." };
+    if (!attachment) return { ok: false, error: t("chat-panel_0126") };
     if (this.pdfs.some((item) => item.path === attachment.path)) {
-      return { ok: false, error: "That PDF is already attached. Remove it first to change the pages." };
+      return { ok: false, error: t("chat-panel_0127") };
     }
     if (typeof this.opts.readPdf !== "function") {
-      return { ok: false, error: "PDF attachment is unavailable in this view." };
+      return { ok: false, error: t("chat-panel_0128") };
     }
     this.pdfBusy = true;
-    if (this.status) this.status.setText(`Reading ${attachment.path}...`);
+    if (this.status) this.status.setText(t("chat-panel_0129", { path: attachment.path }));
     try {
       const result = await this.opts.readPdf(attachment, (message) => {
-        if (this.status) this.status.setText(str(message) || "Reading the PDF...");
+        if (this.status) this.status.setText(str(message) || t("chat-panel_0130"));
       });
       const built = chatPdf.buildBlock(attachment, result && result.pages, { maxChars: chatPdf.MAX_CHARS });
       if (!built.ok) {
         return {
           ok: false,
-          error: `${attachment.path} has no extractable text layer. OCR it first, then attach the resulting note.`,
+          error: t("chat-panel_0131", { path: attachment.path }),
         };
       }
       const next = {
@@ -1180,19 +1226,22 @@ class ChatPanel {
       if (total > chatPdf.MAX_TOTAL_CHARS) {
         return {
           ok: false,
-          error: `Those PDFs would add more than ${chatPdf.MAX_TOTAL_CHARS} characters to this chat. Remove one or choose fewer pages.`,
+          error: t("chat-panel_0132", { max: chatPdf.MAX_TOTAL_CHARS }),
         };
       }
       this.pdfCache.set(chatPdf.key(next), result);
       this.setPdfs([...this.pdfs, next]);
       if (this.status) {
-        this.status.setText(`Attached ${chatPdf.describeAttachment(next)}. Its text is sent only when you press Send.`);
+        this.status.setText(t("chat-panel_0133", { desc: chatPdf.describeAttachment(next) }));
       }
       return { ok: true };
     } catch (e) {
       return {
         ok: false,
-        error: `Could not read ${attachment.path}: ${str(e && e.message ? e.message : e) || "unknown error"}.`,
+        error: t("chat-panel_0134", {
+          path: attachment.path,
+          detail: str(e && e.message ? e.message : e) || t("plugin_0543"),
+        }),
       };
     } finally {
       this.pdfBusy = false;
@@ -1226,10 +1275,10 @@ class ChatPanel {
     this.pdfChipsEl.toggleClass("qt-hidden", !this.pdfs.length);
     for (const attachment of this.pdfs) {
       const chip = this.pdfChipsEl.createEl("span", { cls: "qt-chat-pdf" });
-      chip.createEl("span", { text: `PDF: ${chatPdf.describeAttachment(attachment)}` });
+      chip.createEl("span", { text: t("chat-panel_0135", { desc: chatPdf.describeAttachment(attachment) }) });
       const remove = chip.createEl("button", {
         text: "",
-        attr: { "aria-label": `Remove PDF ${attachment.path}` },
+        attr: { "aria-label": t("chat-panel_0136", { path: attachment.path }) },
       });
       setIcon(remove.createSpan({ cls: "qt-ic" }), "x");
       remove.addEventListener("click", () => this.removePdf(attachment));
@@ -1534,11 +1583,18 @@ class ChatPanel {
       });
       const open = item.createEl("button", {
         cls: "qt-chat-library-open",
-        text: `${row.pinned ? "Pinned · " : ""}${row.title}${row.projectName ? ` · ${row.projectName}` : ""}${row.when ? ` — ${row.when}` : ""}${row.model ? ` · ${row.model}` : ""}${row.archived ? " (archived)" : ""}`,
+        text: t("chat-panel_0139", {
+          pinned: row.pinned ? t("chat-panel_0140") : "",
+          title: row.title,
+          project: row.projectName ? " · " + row.projectName : "",
+          when: row.when ? " — " + row.when : "",
+          model: row.model ? " · " + row.model : "",
+          archived: row.archived ? t("chat-panel_0141") : "",
+        }),
       });
       open.addEventListener("click", () => this.openLibraryRow(row));
       const actions = item.createDiv({ cls: "qt-row qt-small-row qt-chat-library-actions" });
-      const pin = actions.createEl("button", { text: row.pinned ? "Unpin" : "Pin" });
+      const pin = actions.createEl("button", { text: row.pinned ? t("chat-panel_0142") : t("chat-panel_0143") });
       pin.addEventListener("click", () => this.pinLibraryRow(row));
       const exportButton = actions.createEl("button", { text: t("chat-panel_0076") });
       exportButton.addEventListener("click", () => this.exportLibraryRow(row));
@@ -1552,7 +1608,7 @@ class ChatPanel {
       const remove = actions.createEl("button", {
         text: t("chat-panel_0079"),
         cls: "qt-chat-library-delete",
-        attr: { "aria-label": `Delete conversation ${row.title}` },
+        attr: { "aria-label": t("chat-panel_0144", { title: row.title }) },
       });
       // A reply in flight already blocks the delete; say so on the control
       // instead of accepting the click and quietly doing nothing.
@@ -1756,7 +1812,7 @@ class ChatPanel {
     try {
       await this.opts.onSaveChat(text);
     } catch (e) {
-      new Notice(`Could not save the chat: ${errorDetail(e)}. The transcript is still here; try Save chat again.`, 9000);
+      new Notice(t("chat-panel_0145", { detail: errorDetail(e) }), 9000);
     }
   }
 
@@ -1890,7 +1946,11 @@ class ChatPanel {
     this.draw();
     this.refreshTokenFooter();
     if (this.status) {
-      this.status.setText(`Compacted ${result.removed} older message${result.removed === 1 ? "" : "s"} into a local summary. The last ${result.kept} messages are unchanged. About ${chatBudget.formatTokenCount(result.tokens)} tokens now.`
+      this.status.setText(
+        tp("chat-panel_0146", result.removed, {
+          kept: result.kept,
+          tokens: chatBudget.formatTokenCount(result.tokens),
+        })
       );
     }
     return true;
@@ -2080,7 +2140,7 @@ class ChatPanel {
         try {
           const restored = await plugin.restoreProtectedState(guard);
           if (restored.length) {
-            new Notice(`Restored protected review state in ${restored.length} note${restored.length === 1 ? "" : "s"}.`, 6000);
+            new Notice(tp("chat-panel_0147", restored.length), 6000);
           }
         } catch (e) {
           new Notice(t("chat-panel_0019"), 7000);
@@ -2091,7 +2151,7 @@ class ChatPanel {
         try {
           staged = await plugin.stageAgentEdits(baseline);
         } catch (e) {
-          this.setError(`Could not stage the agent's edits: ${str(e && e.message ? e.message : e)}`);
+          this.setError(t("chat-panel_0148", { detail: str(e && e.message ? e.message : e) }));
           new Notice(this.error, 10000);
         }
       }
@@ -2106,7 +2166,7 @@ class ChatPanel {
         if (this.planRequest) {
           this.setProposalCard({ kind: "edits", status: "declined", changes: staged });
           this.settlePlanRequest({ kind: "reply", text: "" });
-          this.settlePlanStep({ kind: "refused", message: "The plan request tried to change a note; nothing was applied." });
+          this.settlePlanStep({ kind: "refused", message: t("chat-panel_0149") });
         } else {
           this.setProposalCard({ kind: "edits", status: "pending", changes: staged });
           const modal = new AgentEditReviewModal(this.view.app, plugin, staged, (result) => {
@@ -2119,7 +2179,7 @@ class ChatPanel {
           modal.open();
         }
         if (this.status) {
-          this.status.setText(`Agent changes to ${staged.length} note${staged.length === 1 ? "" : "s"} are paused. Review them before applying.`
+          this.status.setText(tp("chat-panel_0150", staged.length)
           );
         }
       } else {
@@ -2499,7 +2559,7 @@ class ChatPanel {
       if (agent && !planning && typeof this.view.plugin.parseByokToolProposals === "function") {
         const parsed = this.view.plugin.parseByokToolProposals(finalText);
         proposals = parsed.proposals;
-        if (parsed.errors.length) new Notice(`Some AI actions were ignored: ${parsed.errors.join(" ")}`, 8000);
+        if (parsed.errors.length) new Notice(t("chat-panel_0151", { errors: parsed.errors.join(" ") }), 8000);
       }
     } catch (e) {
       if (token !== this.apiCancelToken) return;
@@ -2577,7 +2637,7 @@ class ChatPanel {
     }
     if (n === 0) {
       const error = new Error(
-        "OpenCode has no AI provider connected yet. Open Settings > Study agent > AI and the assistant, choose a provider and paste an API key."
+        t("chat-panel_0172")
       );
       error.aiConfig = true;
       error.code = "ai-config";
@@ -2723,7 +2783,7 @@ class ChatPanel {
           cls: `qt-agent-suggestion-dot${offset === 0 ? " is-active" : ""}`,
           attr: {
             type: "button",
-            "aria-label": `Show suggestion ${index + 1} of ${items.length}: ${item.label}`,
+            "aria-label": t("chat-panel_0152", { index: index + 1, total: items.length, label: item.label }),
             "aria-pressed": offset === 0 ? "true" : "false",
           },
         });
@@ -2805,37 +2865,55 @@ class ChatPanel {
       attr: { "aria-hidden": "true" },
     });
     const titles = head.createDiv({ cls: "qt-agent-proposal-titles" });
-    titles.createDiv({ cls: "qt-agent-proposal-title", text: proposal.kind === "tools" ? "Proposed study actions" : "Proposed note edits" });
+    titles.createDiv({ cls: "qt-agent-proposal-title", text: proposal.kind === "tools" ? t("chat-panel_0153") : t("chat-panel_0154") });
     if (proposal.kind === "tools") {
       const items = Array.isArray(proposal.proposals) ? proposal.proposals : [];
       titles.createDiv({
         cls: "qt-agent-proposal-detail",
-        text: `${items.length} action${items.length === 1 ? "" : "s"} ready for review.`,
+        text: tp("chat-panel_0167", items.length),
       });
       for (const item of items.slice(0, 4)) {
         const row = card.createDiv({ cls: "qt-agent-proposal-file" });
-        row.createSpan({ cls: "qt-agent-proposal-path", text: PROPOSAL_TOOL_LABELS[item.tool] || str(item.tool) || "Action" });
+        row.createSpan({
+          cls: "qt-agent-proposal-path",
+          // i18n-allow-dynamic: toolKey is always one of the PROPOSAL_TOOL_LABELS literals above
+          text: (() => {
+            const toolKey = PROPOSAL_TOOL_LABELS[item.tool];
+            return toolKey ? t(toolKey) : str(item.tool) || t("chat-panel_0159"); // i18n-allow-dynamic: toolKey is always one of the PROPOSAL_TOOL_LABELS literals above
+          })(),
+        });
         const preview = proposalPreview(item).split("\n").filter(Boolean)[0] || "";
         if (preview) row.createSpan({ cls: "qt-agent-proposal-file-state", text: preview });
       }
       if (items.length > 4) {
-        card.createDiv({ cls: "qt-agent-proposal-note", text: `And ${items.length - 4} more action${items.length - 4 === 1 ? "" : "s"}.` });
+        card.createDiv({ cls: "qt-agent-proposal-note", text: tp("chat-panel_0168", items.length - 4) });
       }
     } else {
       const changes = Array.isArray(proposal.changes) ? proposal.changes : [];
       const summary = summarizeEdits(changes);
       titles.createDiv({
         cls: "qt-agent-proposal-detail",
-        text: `${summary.total} note${summary.total === 1 ? "" : "s"} changed: ${summary.added} added, ${summary.modified} modified, ${summary.deleted} deleted.`,
+        text: tp("chat-panel_0169", summary.total, {
+          added: summary.added,
+          modified: summary.modified,
+          deleted: summary.deleted,
+        }),
       });
       for (const change of changes.slice(0, 4)) {
         const diff = change && change.diff ? change.diff : { lines: [], added: 0, removed: 0 };
         const row = card.createDiv({ cls: "qt-agent-proposal-file" });
         row.createSpan({ cls: "qt-agent-proposal-path", text: str(change.path) || "Note" });
-        row.createSpan({ cls: "qt-agent-proposal-file-state", text: PROPOSAL_FILE_LABELS[change.status] || "Changed" });
+        row.createSpan({
+          cls: "qt-agent-proposal-file-state",
+          // i18n-allow-dynamic: fileKey is always one of the PROPOSAL_FILE_LABELS literals above
+          text: (() => {
+            const fileKey = PROPOSAL_FILE_LABELS[change.status];
+            return fileKey ? t(fileKey) : t("chat-panel_0165"); // i18n-allow-dynamic: fileKey is always one of the PROPOSAL_FILE_LABELS literals above
+          })(),
+        });
         row.createSpan({ cls: "qt-agent-proposal-count", text: `+${Number(diff.added) || 0} -${Number(diff.removed) || 0}` });
         const showButton = row.createEl("button", { cls: "qt-link qt-agent-proposal-show", text: t("chat-panel_0088") });
-        showButton.setAttr("aria-label", `Show the proposed change to ${change.path} in its note`);
+        showButton.setAttr("aria-label", t("chat-panel_0173", { path: change.path }));
         showButton.addEventListener("click", () => {
           if (this.view && this.view.plugin && typeof this.view.plugin.revealChangeInNote === "function") {
             this.view.plugin.revealChangeInNote(change, 0);
@@ -2843,7 +2921,10 @@ class ChatPanel {
         });
         const lines = Array.isArray(diff.lines) ? diff.lines.slice(0, 6) : [];
         if (lines.length) {
-          const preview = card.createDiv({ cls: "qt-agent-proposal-diff", attr: { "aria-label": `Diff preview for ${change.path}` } });
+          const preview = card.createDiv({
+            cls: "qt-agent-proposal-diff",
+            attr: { "aria-label": t("chat-panel_0174", { path: change.path }) },
+          });
           for (const line of lines) {
             const kind = line && line.kind === "add" ? "add" : line && line.kind === "del" ? "del" : "context";
             const marker = kind === "add" ? "+" : kind === "del" ? "-" : " ";
@@ -2852,20 +2933,24 @@ class ChatPanel {
         }
       }
       if (changes.length > 4) {
-        card.createDiv({ cls: "qt-agent-proposal-note", text: `And ${changes.length - 4} more note${changes.length - 4 === 1 ? "" : "s"}.` });
+        card.createDiv({ cls: "qt-agent-proposal-note", text: tp("chat-panel_0170", changes.length - 4) });
       }
     }
-    head.createSpan({ cls: `qt-agent-proposal-status is-${status}`, text: PROPOSAL_STATUS_LABELS[status] });
+    head.createSpan({
+      cls: "qt-agent-proposal-status is-" + status,
+      // i18n-allow-dynamic: status is validated above, always one of the PROPOSAL_STATUS_LABELS literals
+      text: t(PROPOSAL_STATUS_LABELS[status]), // i18n-allow-dynamic: status is validated above, always one of the PROPOSAL_STATUS_LABELS literals
+    });
     card.createDiv({
       cls: "qt-agent-proposal-note",
       text:
         status === "pending"
-          ? "Nothing is written until you apply the review window."
+          ? t("chat-panel_0175")
           : status === "applied"
-            ? "Applied through the existing review guard."
+            ? t("chat-panel_0176")
             : status === "partial"
-              ? "Some changes were skipped or could not be applied."
-              : "Discarded. Your notes are unchanged.",
+              ? t("chat-panel_0177")
+              : t("chat-panel_0178"),
     });
   }
 
@@ -2930,7 +3015,7 @@ class ChatPanel {
   renderSources(parent, paths) {
     if (!paths.length) return;
     const details = parent.createEl("details", { cls: "qt-agent-sources" });
-    details.createEl("summary", { text: `Sources (${paths.length})` });
+    details.createEl("summary", { text: t("chat-panel_0171", { count: paths.length }) });
     const list = details.createEl("ul", { cls: "qt-agent-sources-list" });
     for (const path of paths) {
       const item = list.createEl("li");

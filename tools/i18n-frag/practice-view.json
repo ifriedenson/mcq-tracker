@@ -57,7 +57,7 @@
     "en": "Match needs at least two questions with a prompt and an answer key.",
     "ctx": "new Notice @449",
     "vars": [],
-    "es": "El emparejamiento necesita al menos dos preguntas con enunciado y solucionario."
+    "es": "El emparejamiento necesita al menos dos preguntas con enunciado y clave de respuestas."
   },
   "practice-view_0011": {
     "en": "Today's daily quiz questions are no longer available — they may have been edited or deleted. Open Today and start the quiz again.",
@@ -383,7 +383,7 @@
     "en": "This note has no answer key or explanation.",
     "ctx": "prop text: @1087",
     "vars": [],
-    "es": "Esta nota no tiene solucionario ni explicación."
+    "es": "Esta nota no tiene clave de respuestas ni explicación."
   },
   "practice-view_0065": {
     "en": "Next card",
@@ -603,7 +603,7 @@
     "en": "No answer key found in this note. Grade yourself after you've worked it out.",
     "ctx": "prop text: @1820",
     "vars": [],
-    "es": "No hay solucionario en esta nota. Ponte nota cuando la hayas resuelto."
+    "es": "No hay clave de respuestas en esta nota. Ponte nota cuando la hayas resuelto."
   },
   "practice-view_0101": {
     "en": "Submit",
@@ -885,7 +885,7 @@
     "en": "Direct API chat has no file access. Tutor mode answers from this question; Agent mode can propose new questions, cards and one safe body-section edit, and you review every action before it is written.",
     "ctx": "prop text: @3023",
     "vars": [],
-    "es": "El chat directo por API no accede a archivos. El modo tutor responde desde esta pregunta; el modo agente puede proponer preguntas nuevas, tarjetas y una edición segura en el cuerpo, y revisas cada acción antes de que se escriba."
+    "es": "El chat directo por API no accede a archivos. El modo tutor da respuestas desde esta pregunta; el modo agente puede proponer preguntas nuevas, tarjetas y una edición segura en el cuerpo, y revisas cada acción antes de que se escriba."
   },
   "practice-view_0148": {
     "en": "What should I study now?",
@@ -1182,6 +1182,1357 @@
     "en": "Study cards complete",
     "es": "Tarjetas de estudio completadas",
     "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "practice-view_0190": {
+    "en": "Could not save this review: {detail}. The review was not recorded; press the grade again.",
+    "es": "No se pudo guardar este repaso: {detail}. El repaso no quedó registrado; pulsa de nuevo la calificación.",
+    "ctx": "new Notice (template site)",
+    "vars": [
+      "detail"
+    ]
+  },
+  "practice-view_0191": {
+    "en": "No questions match {label}.",
+    "es": "Ninguna pregunta coincide con {label}.",
+    "ctx": "new Notice (template site)",
+    "vars": [
+      "label"
+    ]
+  },
+  "practice-view_0192": {
+    "en": "No questions match your current filters.",
+    "es": "Ninguna pregunta coincide con los filtros actuales.",
+    "ctx": "new Notice (raw string)",
+    "vars": []
+  },
+  "practice-view_0193.one": {
+    "en": "Only {count} question matched, so Quick Practice will use what is available.",
+    "es": "Solo {count} pregunta coincidió, así que la práctica rápida usará lo disponible.",
+    "ctx": "tp plural (template site)",
+    "vars": []
+  },
+  "practice-view_0193.other": {
+    "en": "Only {count} questions matched, so Quick Practice will use what is available.",
+    "es": "Solo {count} preguntas coincidieron, así que la práctica rápida usará lo disponible.",
+    "ctx": "tp plural (template site)",
+    "vars": []
+  },
+  "practice-view_0194": {
+    "en": "Quick Practice time is up.",
+    "es": "Se acabó el tiempo de la práctica rápida.",
+    "ctx": "finishQuick message",
+    "vars": []
+  },
+  "practice-view_0195": {
+    "en": "Daily quiz complete.",
+    "es": "Cuestionario diario completado.",
+    "ctx": "finishQuick message",
+    "vars": []
+  },
+  "practice-view_0196": {
+    "en": "Quick Practice complete.",
+    "es": "Práctica rápida completada.",
+    "ctx": "finishQuick message",
+    "vars": []
+  },
+  "practice-view_0197": {
+    "en": "A question in this session is no longer available.",
+    "es": "Una pregunta de esta sesión ya no está disponible.",
+    "ctx": "finishQuick message",
+    "vars": []
+  },
+  "practice-view_0198": {
+    "en": "Could not update this item: {detail}. Nothing was changed; try again.",
+    "es": "No se pudo actualizar este elemento: {detail}. No se cambió nada; inténtalo de nuevo.",
+    "ctx": "new Notice (template site)",
+    "vars": [
+      "detail"
+    ]
+  },
+  "practice-view_0199.one": {
+    "en": "Daily streak: {count} day.",
+    "es": "Racha diaria: {count} día.",
+    "ctx": "tp streak",
+    "vars": []
+  },
+  "practice-view_0199.other": {
+    "en": "Daily streak: {count} days.",
+    "es": "Racha diaria: {count} días.",
+    "ctx": "tp streak",
+    "vars": []
+  },
+  "practice-view_0200": {
+    "en": "{message} {streak}",
+    "es": "{message} {streak}",
+    "ctx": "finishQuick daily notice",
+    "vars": [
+      "message",
+      "streak"
+    ]
+  },
+  "practice-view_0201": {
+    "en": "Logged a skip. Next review {next}.",
+    "es": "Repaso omitido. Próximo repaso: {next}.",
+    "ctx": "skip notice",
+    "vars": [
+      "next"
+    ]
+  },
+  "practice-view_0202": {
+    "en": "Logged a skip.",
+    "es": "Repaso omitido.",
+    "ctx": "skip notice",
+    "vars": []
+  },
+  "practice-view_0203": {
+    "en": "Could not log this skip: {detail}. Nothing was changed; try Skip again.",
+    "es": "No se pudo registrar esta omisión: {detail}. No se cambió nada; pulsa Omitir de nuevo.",
+    "ctx": "new Notice (template site)",
+    "vars": [
+      "detail"
+    ]
+  },
+  "practice-view_0204": {
+    "en": "Quick Practice ended.",
+    "es": "Práctica rápida terminada.",
+    "ctx": "finishQuick message",
+    "vars": []
+  },
+  "practice-view_0205": {
+    "en": "Exclude this item?",
+    "es": "¿Excluir este elemento?",
+    "ctx": "askConfirm title",
+    "vars": []
+  },
+  "practice-view_0206": {
+    "en": "It will be skipped by practice, Quick Practice, timed tests and the due queue. The note stays in your vault, and you can restore it from Settings, MCQ Tracker, Review, Manage known and excluded items.",
+    "es": "La práctica, la práctica rápida, las pruebas cronometradas y la cola de pendientes lo omitirán. La nota permanece en tu archivo y puedes restaurarla desde Ajustes, MCQ Tracker, Repaso, Gestionar elementos conocidos y excluidos.",
+    "ctx": "askConfirm message",
+    "vars": []
+  },
+  "practice-view_0207": {
+    "en": "Exclude",
+    "es": "Excluir",
+    "ctx": "askConfirm button",
+    "vars": []
+  },
+  "practice-view_0208": {
+    "en": "Practising only {name}",
+    "es": "Practicando solo {name}",
+    "ctx": "only-note bar",
+    "vars": [
+      "name"
+    ]
+  },
+  "practice-view_0209": {
+    "en": "Set {n}",
+    "es": "Serie {n}",
+    "ctx": "filter set head",
+    "vars": [
+      "n"
+    ]
+  },
+  "practice-view_0210": {
+    "en": "{match} match · {due} due · {fresh} new · {mode} in this mode",
+    "es": "{match} coincidencia · {due} pendiente · {fresh} nuevo · {mode} en este modo",
+    "ctx": "home count line",
+    "vars": [
+      "match",
+      "due",
+      "fresh",
+      "mode"
+    ]
+  },
+  "practice-view_0211": {
+    "en": "This session: {correct}/{total} correct",
+    "es": "Esta sesión: {correct}/{total} correctas",
+    "ctx": "session tally",
+    "vars": [
+      "correct",
+      "total"
+    ]
+  },
+  "practice-view_0212.one": {
+    "en": "1 note in your vault looks like a question but can't be used yet.",
+    "es": "1 nota de tu archivo parece una pregunta, pero aún no se puede usar.",
+    "ctx": "tp broken notes",
+    "vars": []
+  },
+  "practice-view_0212.other": {
+    "en": "{count} notes in your vault look like questions but can't be used yet.",
+    "es": "{count} notas de tu archivo parecen preguntas, pero aún no se pueden usar.",
+    "ctx": "tp broken notes",
+    "vars": []
+  },
+  "practice-view_0213": {
+    "en": "{problem} ({count})",
+    "es": "{problem} ({count})",
+    "ctx": "broken problem row",
+    "vars": [
+      "problem",
+      "count"
+    ]
+  },
+  "practice-view_0214": {
+    "en": "and {rest} more",
+    "es": "y {rest} más",
+    "ctx": "broken overflow",
+    "vars": [
+      "rest"
+    ]
+  },
+  "practice-view_0215": {
+    "en": "Saved offline",
+    "es": "Guardado sin conexión",
+    "ctx": "recorded status",
+    "vars": []
+  },
+  "practice-view_0216": {
+    "en": "Recorded",
+    "es": "Registrado",
+    "ctx": "recorded status",
+    "vars": []
+  },
+  "practice-view_0217": {
+    "en": " · next review {next}",
+    "es": " · próximo repaso: {next}",
+    "ctx": "recorded next",
+    "vars": [
+      "next"
+    ]
+  },
+  "practice-view_0218": {
+    "en": "{status}{next}",
+    "es": "{status}{next}",
+    "ctx": "recorded line",
+    "vars": [
+      "status",
+      "next"
+    ]
+  },
+  "practice-view_0219": {
+    "en": "Your answer: {picked} · Correct: {key}",
+    "es": "Tu respuesta: {picked} · Correcta: {key}",
+    "ctx": "study result row",
+    "vars": [
+      "picked",
+      "key"
+    ]
+  },
+  "practice-view_0220.one": {
+    "en": "{count} question available in {mode}.",
+    "es": "{count} pregunta disponible en {mode}.",
+    "ctx": "tp quick count",
+    "vars": []
+  },
+  "practice-view_0220.other": {
+    "en": "{count} questions available in {mode}.",
+    "es": "{count} preguntas disponibles en {mode}.",
+    "ctx": "tp quick count",
+    "vars": []
+  },
+  "practice-view_0221": {
+    "en": "Smart mix",
+    "es": "Mezcla inteligente",
+    "ctx": "quick mode name",
+    "vars": []
+  },
+  "practice-view_0222": {
+    "en": "Show buttons",
+    "es": "Mostrar botones",
+    "ctx": "filter toggle",
+    "vars": []
+  },
+  "practice-view_0223": {
+    "en": "Search",
+    "es": "Buscar",
+    "ctx": "filter toggle",
+    "vars": []
+  },
+  "practice-view_0224": {
+    "en": "the preset",
+    "es": "el ajuste predefinido",
+    "ctx": "deleteWithUndo label",
+    "vars": []
+  },
+  "practice-view_0225": {
+    "en": "Study cards",
+    "es": "Tarjetas de estudio",
+    "ctx": "study skin fallback",
+    "vars": []
+  },
+  "practice-view_0226": {
+    "en": "Your answer · correct",
+    "es": "Tu respuesta · correcta",
+    "ctx": "study tag",
+    "vars": []
+  },
+  "practice-view_0227": {
+    "en": "Correct answer",
+    "es": "Respuesta correcta",
+    "ctx": "study tag",
+    "vars": []
+  },
+  "practice-view_0228": {
+    "en": "Your answer",
+    "es": "Tu respuesta",
+    "ctx": "study tag / spr field",
+    "vars": []
+  },
+  "practice-view_0229": {
+    "en": "{error} This question is self-graded until the formula or variables are fixed.",
+    "es": "{error} Esta pregunta se califica a mano hasta que se corrija la fórmula o las variables.",
+    "ctx": "variant banner",
+    "vars": [
+      "error"
+    ]
+  },
+  "practice-view_0230": {
+    "en": "Answer checks disagree. ",
+    "es": "Las comprobaciones de respuestas no coinciden. ",
+    "ctx": "verify prefix",
+    "vars": []
+  },
+  "practice-view_0231": {
+    "en": "Calculation check failed. ",
+    "es": "La comprobación de cálculo falló. ",
+    "ctx": "verify prefix",
+    "vars": []
+  },
+  "practice-view_0232": {
+    "en": "Answer check failed. ",
+    "es": "La comprobación de respuesta falló. ",
+    "ctx": "verify prefix",
+    "vars": []
+  },
+  "practice-view_0233": {
+    "en": "Calculation check did not finish. ",
+    "es": "La comprobación de cálculo no terminó. ",
+    "ctx": "verify prefix",
+    "vars": []
+  },
+  "practice-view_0234": {
+    "en": "Answer check did not finish. ",
+    "es": "La comprobación de respuesta no terminó. ",
+    "ctx": "verify prefix",
+    "vars": []
+  },
+  "practice-view_0235": {
+    "en": "The AI check and the calculation disagree; this note is marked for review.",
+    "es": "La comprobación de la IA y el cálculo no coinciden; esta nota está marcada para revisión.",
+    "ctx": "verify body",
+    "vars": []
+  },
+  "practice-view_0236": {
+    "en": "A calculation gives {value}, but this note says {note}.",
+    "es": "Un cálculo da {value}, pero esta nota dice {note}.",
+    "ctx": "verify body",
+    "vars": [
+      "value",
+      "note"
+    ]
+  },
+  "practice-view_0237": {
+    "en": "An independent AI pass chose {value}, but this note says {note}.",
+    "es": "Una pasada independiente de la IA eligió {value}, pero esta nota dice {note}.",
+    "ctx": "verify body",
+    "vars": [
+      "value",
+      "note"
+    ]
+  },
+  "practice-view_0238": {
+    "en": "a different value",
+    "es": "un valor distinto",
+    "ctx": "verify fallback",
+    "vars": []
+  },
+  "practice-view_0239": {
+    "en": "no answer",
+    "es": "ninguna respuesta",
+    "ctx": "verify fallback",
+    "vars": []
+  },
+  "practice-view_0240": {
+    "en": "a different answer",
+    "es": "una respuesta distinta",
+    "ctx": "verify fallback",
+    "vars": []
+  },
+  "practice-view_0241": {
+    "en": "This answer has not been checked by calculation.",
+    "es": "Esta respuesta aún no se ha comprobado mediante cálculo.",
+    "ctx": "verify body",
+    "vars": []
+  },
+  "practice-view_0242": {
+    "en": "This answer has not been checked against a second answer.",
+    "es": "Esta respuesta aún no se ha contrastado con una segunda respuesta.",
+    "ctx": "verify body",
+    "vars": []
+  },
+  "practice-view_0243": {
+    "en": "Unit {unit}",
+    "es": "Unidad {unit}",
+    "ctx": "meta unit",
+    "vars": [
+      "unit"
+    ]
+  },
+  "practice-view_0244": {
+    "en": "Directions and help",
+    "es": "Instrucciones y ayuda",
+    "ctx": "help title",
+    "vars": []
+  },
+  "practice-view_0245": {
+    "en": "Resume",
+    "es": "Continuar",
+    "ctx": "pause button",
+    "vars": []
+  },
+  "practice-view_0246": {
+    "en": "Pause",
+    "es": "Pausar",
+    "ctx": "pause button",
+    "vars": []
+  },
+  "practice-view_0247": {
+    "en": "Show",
+    "es": "Mostrar",
+    "ctx": "timer toggle",
+    "vars": []
+  },
+  "practice-view_0248": {
+    "en": "Hide",
+    "es": "Ocultar",
+    "ctx": "timer toggle",
+    "vars": []
+  },
+  "practice-view_0249": {
+    "en": "Show the timer",
+    "es": "Mostrar el temporizador",
+    "ctx": "timer title",
+    "vars": []
+  },
+  "practice-view_0250": {
+    "en": "Hide the timer",
+    "es": "Ocultar el temporizador",
+    "ctx": "timer title",
+    "vars": []
+  },
+  "practice-view_0251": {
+    "en": "Highlights & Notes",
+    "es": "Resaltados y notas",
+    "ctx": "tool button",
+    "vars": []
+  },
+  "practice-view_0252": {
+    "en": "Calculator",
+    "es": "Calculadora",
+    "ctx": "tool button",
+    "vars": []
+  },
+  "practice-view_0253": {
+    "en": "Reference",
+    "es": "Referencia",
+    "ctx": "tool button",
+    "vars": []
+  },
+  "practice-view_0254": {
+    "en": "More",
+    "es": "Más",
+    "ctx": "tool button",
+    "vars": []
+  },
+  "practice-view_0255": {
+    "en": "Marked for Review",
+    "es": "Marcada para repaso",
+    "ctx": "flag button",
+    "vars": []
+  },
+  "practice-view_0256": {
+    "en": "Mark for Review",
+    "es": "Marcar para repaso",
+    "ctx": "flag button",
+    "vars": []
+  },
+  "practice-view_0257": {
+    "en": "Flagged",
+    "es": "Marcada",
+    "ctx": "flag aria",
+    "vars": []
+  },
+  "practice-view_0258": {
+    "en": "Flag for review",
+    "es": "Marcar para repaso",
+    "ctx": "flag aria",
+    "vars": []
+  },
+  "practice-view_0259": {
+    "en": "Math",
+    "es": "Matemáticas",
+    "ctx": "section name",
+    "vars": []
+  },
+  "practice-view_0260": {
+    "en": "Reading and Writing",
+    "es": "Lectura y escritura",
+    "ctx": "section name",
+    "vars": []
+  },
+  "practice-view_0261": {
+    "en": "Practice",
+    "es": "Práctica",
+    "ctx": "section name",
+    "vars": []
+  },
+  "practice-view_0262": {
+    "en": "Section {num}: {name}",
+    "es": "Sección {num}: {name}",
+    "ctx": "section title",
+    "vars": [
+      "num",
+      "name"
+    ]
+  },
+  "practice-view_0263": {
+    "en": "answered",
+    "es": "respondida",
+    "ctx": "nav state",
+    "vars": []
+  },
+  "practice-view_0264": {
+    "en": "unanswered",
+    "es": "sin responder",
+    "ctx": "nav state",
+    "vars": []
+  },
+  "practice-view_0265": {
+    "en": ", marked for review",
+    "es": ", marcada para repaso",
+    "ctx": "nav suffix",
+    "vars": []
+  },
+  "practice-view_0266": {
+    "en": ", current",
+    "es": ", actual",
+    "ctx": "nav suffix",
+    "vars": []
+  },
+  "practice-view_0267": {
+    "en": "Question {number}, {state}{flagged}{current}",
+    "es": "Pregunta {number}, {state}{flagged}{current}",
+    "ctx": "nav label",
+    "vars": [
+      "number",
+      "state",
+      "flagged",
+      "current"
+    ]
+  },
+  "practice-view_0268": {
+    "en": "Current",
+    "es": "Actual",
+    "ctx": "nav legend",
+    "vars": []
+  },
+  "practice-view_0269": {
+    "en": "Unanswered",
+    "es": "Sin responder",
+    "ctx": "nav legend",
+    "vars": []
+  },
+  "practice-view_0270": {
+    "en": "For Review",
+    "es": "Para repaso",
+    "ctx": "nav legend",
+    "vars": []
+  },
+  "practice-view_0271": {
+    "en": "{name} Questions",
+    "es": "{name}: preguntas",
+    "ctx": "nav title",
+    "vars": [
+      "name"
+    ]
+  },
+  "practice-view_0272": {
+    "en": "Question {number} of {total}",
+    "es": "Pregunta {number} de {total}",
+    "ctx": "nav pill",
+    "vars": [
+      "number",
+      "total"
+    ]
+  },
+  "practice-view_0273": {
+    "en": "Question {number}",
+    "es": "Pregunta {number}",
+    "ctx": "nav pill",
+    "vars": [
+      "number"
+    ]
+  },
+  "practice-view_0274": {
+    "en": "Skip or log",
+    "es": "Omitir o registrar",
+    "ctx": "menu section",
+    "vars": []
+  },
+  "practice-view_0275": {
+    "en": "Set aside",
+    "es": "Apartar",
+    "ctx": "menu section",
+    "vars": []
+  },
+  "practice-view_0276": {
+    "en": "Session",
+    "es": "Sesión",
+    "ctx": "menu section",
+    "vars": []
+  },
+  "practice-view_0277": {
+    "en": "Skip without logging",
+    "es": "Omitir sin registrar",
+    "ctx": "menu item",
+    "vars": []
+  },
+  "practice-view_0278": {
+    "en": "Move on; nothing is recorded.",
+    "es": "Seguir adelante; no se registra nada.",
+    "ctx": "menu hint",
+    "vars": []
+  },
+  "practice-view_0279": {
+    "en": "Don't know",
+    "es": "No lo sé",
+    "ctx": "menu item",
+    "vars": []
+  },
+  "practice-view_0280": {
+    "en": "Log a skip without marking it wrong.",
+    "es": "Registrar una omisión sin marcarla como error.",
+    "ctx": "menu hint",
+    "vars": []
+  },
+  "practice-view_0281": {
+    "en": "Known for {days} days",
+    "es": "Conocida desde hace {days} días",
+    "ctx": "menu item",
+    "vars": [
+      "days"
+    ]
+  },
+  "practice-view_0282": {
+    "en": "Hide it, then bring it back.",
+    "es": "Ocultarla y traerla de vuelta después.",
+    "ctx": "menu hint",
+    "vars": []
+  },
+  "practice-view_0283": {
+    "en": "Bury",
+    "es": "Enterrar",
+    "ctx": "menu item",
+    "vars": []
+  },
+  "practice-view_0284": {
+    "en": "Hide it until tomorrow.",
+    "es": "Ocultarla hasta mañana.",
+    "ctx": "menu hint",
+    "vars": []
+  },
+  "practice-view_0285": {
+    "en": "Suspend",
+    "es": "Suspender",
+    "ctx": "menu item",
+    "vars": []
+  },
+  "practice-view_0286": {
+    "en": "Hide it until you restore it.",
+    "es": "Ocultarla hasta restaurarla.",
+    "ctx": "menu hint",
+    "vars": []
+  },
+  "practice-view_0287": {
+    "en": "Exclude",
+    "es": "Excluir",
+    "ctx": "menu item",
+    "vars": []
+  },
+  "practice-view_0288": {
+    "en": "Keep the note, but leave it out of practice.",
+    "es": "Conservar la nota, pero dejarla fuera de la práctica.",
+    "ctx": "menu hint",
+    "vars": []
+  },
+  "practice-view_0289": {
+    "en": "End session",
+    "es": "Terminar la sesión",
+    "ctx": "menu item",
+    "vars": []
+  },
+  "practice-view_0290": {
+    "en": "Leave practice and return to the picker.",
+    "es": "Salir de la práctica y volver al selector.",
+    "ctx": "menu hint",
+    "vars": []
+  },
+  "practice-view_0291": {
+    "en": "Skip",
+    "es": "Omitir",
+    "ctx": "sheet item",
+    "vars": []
+  },
+  "practice-view_0292": {
+    "en": "Known {days}d",
+    "es": "Conocida {days}d",
+    "ctx": "known button",
+    "vars": [
+      "days"
+    ]
+  },
+  "practice-view_0293": {
+    "en": "Open question note",
+    "es": "Abrir la nota de la pregunta",
+    "ctx": "menu item",
+    "vars": []
+  },
+  "practice-view_0294": {
+    "en": "Question menu",
+    "es": "Menú de pregunta",
+    "ctx": "menu item",
+    "vars": []
+  },
+  "practice-view_0295": {
+    "en": "Testing tools",
+    "es": "Herramientas de prueba",
+    "ctx": "menu item",
+    "vars": []
+  },
+  "practice-view_0296": {
+    "en": "Bring back choice {letter}",
+    "es": "Traer de vuelta la opción {letter}",
+    "ctx": "cross-out aria",
+    "vars": [
+      "letter"
+    ]
+  },
+  "practice-view_0297": {
+    "en": "Cross out choice {letter}",
+    "es": "Tachar la opción {letter}",
+    "ctx": "cross-out aria",
+    "vars": [
+      "letter"
+    ]
+  },
+  "practice-view_0298": {
+    "en": "Bring this choice back",
+    "es": "Traer de vuelta esta opción",
+    "ctx": "cross-out title",
+    "vars": []
+  },
+  "practice-view_0299": {
+    "en": "Cross out this choice",
+    "es": "Tachar esta opción",
+    "ctx": "cross-out title",
+    "vars": []
+  },
+  "practice-view_0300": {
+    "en": "Type the missing word or phrase",
+    "es": "Escribe la palabra o frase que falta",
+    "ctx": "spr placeholder",
+    "vars": []
+  },
+  "practice-view_0302": {
+    "en": "Missing word or phrase",
+    "es": "Palabra o frase que falta",
+    "ctx": "spr aria",
+    "vars": []
+  },
+  "practice-view_0303": {
+    "en": "Match every item, then submit.",
+    "es": "Empareja todo y envía.",
+    "ctx": "match hint",
+    "vars": []
+  },
+  "practice-view_0304": {
+    "en": "I got it right",
+    "es": "Acerté",
+    "ctx": "self grade",
+    "vars": []
+  },
+  "practice-view_0305": {
+    "en": "I got it wrong",
+    "es": "Fallé",
+    "ctx": "self grade",
+    "vars": []
+  },
+  "practice-view_0306": {
+    "en": "How sure?",
+    "es": "¿Confianza?",
+    "ctx": "confidence",
+    "vars": []
+  },
+  "practice-view_0307": {
+    "en": "How sure are you?",
+    "es": "¿Nivel de confianza?",
+    "ctx": "confidence",
+    "vars": []
+  },
+  "practice-view_0308": {
+    "en": "Help",
+    "es": "Ayuda",
+    "ctx": "more menu",
+    "vars": []
+  },
+  "practice-view_0309": {
+    "en": "Shortcuts",
+    "es": "Atajos",
+    "ctx": "more menu",
+    "vars": []
+  },
+  "practice-view_0310": {
+    "en": "Assistive technology",
+    "es": "Tecnología de asistencia",
+    "ctx": "more menu",
+    "vars": []
+  },
+  "practice-view_0311": {
+    "en": "Line reader: on",
+    "es": "Lector de líneas: activado",
+    "ctx": "more menu",
+    "vars": []
+  },
+  "practice-view_0312": {
+    "en": "Line reader",
+    "es": "Lector de líneas",
+    "ctx": "more menu / assist row",
+    "vars": []
+  },
+  "practice-view_0313": {
+    "en": "Color contrast: on",
+    "es": "Contraste de color: activado",
+    "ctx": "more menu",
+    "vars": []
+  },
+  "practice-view_0314": {
+    "en": "Color contrast",
+    "es": "Contraste de color",
+    "ctx": "more menu / assist row",
+    "vars": []
+  },
+  "practice-view_0315": {
+    "en": "Zoom {label}",
+    "es": "Zoom {label}",
+    "ctx": "more menu",
+    "vars": [
+      "label"
+    ]
+  },
+  "practice-view_0316": {
+    "en": "Show the question again",
+    "es": "Mostrar la pregunta de nuevo",
+    "ctx": "more menu",
+    "vars": []
+  },
+  "practice-view_0317": {
+    "en": "Expand the passage",
+    "es": "Ampliar el pasaje",
+    "ctx": "more menu",
+    "vars": []
+  },
+  "practice-view_0318": {
+    "en": "Unscheduled break",
+    "es": "Pausa no programada",
+    "ctx": "more menu",
+    "vars": []
+  },
+  "practice-view_0319": {
+    "en": "End Quick Practice",
+    "es": "Terminar la práctica rápida",
+    "ctx": "more menu",
+    "vars": []
+  },
+  "practice-view_0320": {
+    "en": "Expanded passage",
+    "es": "Pasaje ampliado",
+    "ctx": "assist row",
+    "vars": []
+  },
+  "practice-view_0321": {
+    "en": "On",
+    "es": "Activado",
+    "ctx": "assist toggle",
+    "vars": []
+  },
+  "practice-view_0322": {
+    "en": "Off",
+    "es": "Desactivado",
+    "ctx": "assist toggle",
+    "vars": []
+  },
+  "practice-view_0323": {
+    "en": "{label}: {state}",
+    "es": "{label}: {state}",
+    "ctx": "assist aria",
+    "vars": [
+      "label",
+      "state"
+    ]
+  },
+  "practice-view_0324": {
+    "en": "on",
+    "es": "activado",
+    "ctx": "assist state",
+    "vars": []
+  },
+  "practice-view_0325": {
+    "en": "off",
+    "es": "desactivado",
+    "ctx": "assist state",
+    "vars": []
+  },
+  "practice-view_0326": {
+    "en": "Text size is {label}.",
+    "es": "El tamaño del texto es {label}.",
+    "ctx": "assist hint",
+    "vars": [
+      "label"
+    ]
+  },
+  "practice-view_0327": {
+    "en": "On break for {time}",
+    "es": "En pausa durante {time}",
+    "ctx": "break clock",
+    "vars": [
+      "time"
+    ]
+  },
+  "practice-view_0328": {
+    "en": "Enter an expression of x",
+    "es": "Escribe una expresión de x",
+    "ctx": "calc graph hint",
+    "vars": []
+  },
+  "practice-view_0329": {
+    "en": "x from {min} to {max}",
+    "es": "x desde {min} hasta {max}",
+    "ctx": "calc range",
+    "vars": [
+      "min",
+      "max"
+    ]
+  },
+  "practice-view_0330": {
+    "en": "Make this figure smaller",
+    "es": "Achicar esta figura",
+    "ctx": "figure button",
+    "vars": []
+  },
+  "practice-view_0331": {
+    "en": "Make this figure larger",
+    "es": "Agrandar esta figura",
+    "ctx": "figure button",
+    "vars": []
+  },
+  "practice-view_0332": {
+    "en": "Reset the figure size",
+    "es": "Restablecer el tamaño de la figura",
+    "ctx": "figure button",
+    "vars": []
+  },
+  "practice-view_0333": {
+    "en": "Expand the figure",
+    "es": "Ampliar la figura",
+    "ctx": "figure button",
+    "vars": []
+  },
+  "practice-view_0334": {
+    "en": "Show timer",
+    "es": "Mostrar temporizador",
+    "ctx": "tool fallback",
+    "vars": []
+  },
+  "practice-view_0335": {
+    "en": "Crossed out: {letters}. Click a crossed-out choice to bring it back.",
+    "es": "Tachadas: {letters}. Pulsa una opción tachada para traerla de vuelta.",
+    "ctx": "eliminator hint",
+    "vars": [
+      "letters"
+    ]
+  },
+  "practice-view_0336": {
+    "en": "Click a choice to cross it out. Click it again to bring it back.",
+    "es": "Pulsa una opción para tacharla. Pulsa de nuevo para traerla de vuelta.",
+    "ctx": "eliminator hint",
+    "vars": []
+  },
+  "practice-view_0337.one": {
+    "en": "Bring back {count} crossed out",
+    "es": "Traer de vuelta {count} tachada",
+    "ctx": "tp bring-back",
+    "vars": []
+  },
+  "practice-view_0337.other": {
+    "en": "Bring back {count} crossed out",
+    "es": "Traer de vuelta {count} tachadas",
+    "ctx": "tp bring-back",
+    "vars": []
+  },
+  "practice-view_0338": {
+    "en": "Switch to highlight",
+    "es": "Cambiar a resaltado",
+    "ctx": "highlight bar",
+    "vars": []
+  },
+  "practice-view_0339": {
+    "en": "Underline",
+    "es": "Subrayado",
+    "ctx": "highlight bar",
+    "vars": []
+  },
+  "practice-view_0340": {
+    "en": "Make this highlight {label}",
+    "es": "Convertir este resaltado en {label}",
+    "ctx": "highlight aria",
+    "vars": [
+      "label"
+    ]
+  },
+  "practice-view_0341": {
+    "en": "{label} highlight",
+    "es": "Resaltado {label}",
+    "ctx": "highlight aria",
+    "vars": [
+      "label"
+    ]
+  },
+  "practice-view_0342": {
+    "en": "Switch this highlight to highlight",
+    "es": "Cambiar este resaltado a resaltado",
+    "ctx": "highlight aria",
+    "vars": []
+  },
+  "practice-view_0343": {
+    "en": "Switch this highlight to underline",
+    "es": "Cambiar este resaltado a subrayado",
+    "ctx": "highlight aria",
+    "vars": []
+  },
+  "practice-view_0344": {
+    "en": "{answered} answered · {flagged} flagged · {skipped} skipped · {total} in this session",
+    "es": "{answered} respondidas · {flagged} marcadas · {skipped} omitidas · {total} en esta sesión",
+    "ctx": "navigator summary",
+    "vars": [
+      "answered",
+      "flagged",
+      "skipped",
+      "total"
+    ]
+  },
+  "practice-view_0345": {
+    "en": "{label}, {status}{flagged}",
+    "es": "{label}, {status}{flagged}",
+    "ctx": "navigator aria",
+    "vars": [
+      "label",
+      "status",
+      "flagged"
+    ]
+  },
+  "practice-view_0346": {
+    "en": ", flagged",
+    "es": ", marcada",
+    "ctx": "navigator suffix",
+    "vars": []
+  },
+  "practice-view_0347": {
+    "en": "Questions come from this Quick Practice session.",
+    "es": "Las preguntas vienen de esta sesión de práctica rápida.",
+    "ctx": "navigator hint",
+    "vars": []
+  },
+  "practice-view_0348": {
+    "en": "Questions you have opened in this practice session.",
+    "es": "Preguntas abiertas en esta sesión de práctica.",
+    "ctx": "navigator hint",
+    "vars": []
+  },
+  "practice-view_0349": {
+    "en": "{attempted} attempted · {correct} correct · {wrong} incorrect · {pct}% accuracy",
+    "es": "{attempted} intentadas · {correct} correctas · {wrong} incorrectas · {pct} % de precisión",
+    "ctx": "summary line",
+    "vars": [
+      "attempted",
+      "correct",
+      "wrong",
+      "pct"
+    ]
+  },
+  "practice-view_0350": {
+    "en": "Attempted",
+    "es": "Intentadas",
+    "ctx": "summary stat",
+    "vars": []
+  },
+  "practice-view_0351": {
+    "en": "Correct",
+    "es": "Correctas",
+    "ctx": "summary stat",
+    "vars": []
+  },
+  "practice-view_0352": {
+    "en": "Accuracy",
+    "es": "Precisión",
+    "ctx": "summary stat",
+    "vars": []
+  },
+  "practice-view_0353": {
+    "en": "you chose {chosen} · answer {key}",
+    "es": "elegida {chosen} · respuesta {key}",
+    "ctx": "missed row",
+    "vars": [
+      "chosen",
+      "key"
+    ]
+  },
+  "practice-view_0354": {
+    "en": "answer {key}",
+    "es": "respuesta {key}",
+    "ctx": "missed row",
+    "vars": [
+      "key"
+    ]
+  },
+  "practice-view_0355": {
+    "en": "Correct",
+    "es": "Correcta",
+    "ctx": "verdict",
+    "vars": []
+  },
+  "practice-view_0356": {
+    "en": "Incorrect",
+    "es": "Incorrecta",
+    "ctx": "verdict",
+    "vars": []
+  },
+  "practice-view_0357": {
+    "en": "You matched {right} of {total}",
+    "es": "Emparejadas {right} de {total}",
+    "ctx": "banner sub",
+    "vars": [
+      "right",
+      "total"
+    ]
+  },
+  "practice-view_0358": {
+    "en": "You chose {chosen}{answer}",
+    "es": "Elección: {chosen}{answer}",
+    "ctx": "banner sub",
+    "vars": [
+      "chosen",
+      "answer"
+    ]
+  },
+  "practice-view_0359": {
+    "en": ", answer {key}",
+    "es": ", respuesta {key}",
+    "ctx": "banner sub",
+    "vars": [
+      "key"
+    ]
+  },
+  "practice-view_0360": {
+    "en": " (target {target})",
+    "es": " (objetivo {target})",
+    "ctx": "banner sub",
+    "vars": [
+      "target"
+    ]
+  },
+  "practice-view_0361": {
+    "en": "Unflag this question",
+    "es": "Quitar la marca de esta pregunta",
+    "ctx": "flag aria",
+    "vars": []
+  },
+  "practice-view_0362": {
+    "en": "Flag this question",
+    "es": "Marcar esta pregunta",
+    "ctx": "flag aria",
+    "vars": []
+  },
+  "practice-view_0363": {
+    "en": "Exam ready · {streak} correct in a row",
+    "es": "Lista para el examen · {streak} correctas seguidas",
+    "ctx": "exam ready",
+    "vars": [
+      "streak"
+    ]
+  },
+  "practice-view_0364": {
+    "en": "Streak {streak} · {correct}/{attempts} correct overall · next review {next}",
+    "es": "Racha {streak} · {correct}/{attempts} correctas en total · próximo repaso: {next}",
+    "ctx": "streak line",
+    "vars": [
+      "streak",
+      "correct",
+      "attempts",
+      "next"
+    ]
+  },
+  "practice-view_0365": {
+    "en": "Next review moved to {date} to stay ahead of {name} on {examDate}.",
+    "es": "Próximo repaso movido al {date} para ir por delante de {name} el {examDate}.",
+    "ctx": "exam cap",
+    "vars": [
+      "date",
+      "name",
+      "examDate"
+    ]
+  },
+  "practice-view_0366": {
+    "en": "Leech: {lapses} misses in a row. This question is suspended; restore it under Settings, Practice, Hidden study items.",
+    "es": "Tarjeta difícil: {lapses} fallos seguidos. Esta pregunta está suspendida; restáurala en Ajustes, Práctica, Elementos de estudio ocultos.",
+    "ctx": "leech suspended",
+    "vars": [
+      "lapses"
+    ]
+  },
+  "practice-view_0367": {
+    "en": "Leech: {lapses} misses in a row. It stays in rotation and clears after a correct answer.",
+    "es": "Tarjeta difícil: {lapses} fallos seguidos. Sigue en rotación y se libera tras una respuesta correcta.",
+    "ctx": "leech active",
+    "vars": [
+      "lapses"
+    ]
+  },
+  "practice-view_0368.one": {
+    "en": "Needs fixing: missed on {days} different day.",
+    "es": "Necesita arreglo: falló en {days} día distinto.",
+    "ctx": "tp needs-fixing",
+    "vars": []
+  },
+  "practice-view_0368.other": {
+    "en": "Needs fixing: missed on {days} different days.",
+    "es": "Necesita arreglo: falló en {days} días distintos.",
+    "ctx": "tp needs-fixing",
+    "vars": []
+  },
+  "practice-view_0371": {
+    "en": "Needs fixing: missed on several different days.",
+    "es": "Necesita arreglo: falló en varios días distintos.",
+    "ctx": "needs-fixing fallback",
+    "vars": []
+  },
+  "practice-view_0372": {
+    "en": " at page {page}",
+    "es": " en la página {page}",
+    "ctx": "reread suffix",
+    "vars": [
+      "page"
+    ]
+  },
+  "practice-view_0373": {
+    "en": "Reread the source{page}",
+    "es": "Releer la fuente{page}",
+    "ctx": "reread aria",
+    "vars": [
+      "page"
+    ]
+  },
+  "practice-view_0374": {
+    "en": "Variant: {summary}",
+    "es": "Variante: {summary}",
+    "ctx": "variant hint",
+    "vars": [
+      "summary"
+    ]
+  },
+  "practice-view_0375": {
+    "en": "Correct: {right}",
+    "es": "Correcta: {right}",
+    "ctx": "match review",
+    "vars": [
+      "right"
+    ]
+  },
+  "practice-view_0376": {
+    "en": "You: {picked}",
+    "es": "Respuesta dada: {picked}",
+    "ctx": "match review",
+    "vars": [
+      "picked"
+    ]
+  },
+  "practice-view_0377": {
+    "en": "(blank)",
+    "es": "(en blanco)",
+    "ctx": "blank fallback",
+    "vars": []
+  },
+  "practice-view_0378": {
+    "en": "Your answer: {mine} · Correct answer: {key}",
+    "es": "Tu respuesta: {mine} · Respuesta correcta: {key}",
+    "ctx": "tf review",
+    "vars": [
+      "mine",
+      "key"
+    ]
+  },
+  "practice-view_0379": {
+    "en": "(not stored)",
+    "es": "(no guardada)",
+    "ctx": "not-stored fallback",
+    "vars": []
+  },
+  "practice-view_0380": {
+    "en": "Your answer: {mine} · Correct answer: {key}",
+    "es": "Tu respuesta: {mine} · Respuesta correcta: {key}",
+    "ctx": "spr review",
+    "vars": [
+      "mine",
+      "key"
+    ]
+  },
+  "practice-view_0381": {
+    "en": "Correct answer: {key}",
+    "es": "Respuesta correcta: {key}",
+    "ctx": "self review",
+    "vars": [
+      "key"
+    ]
+  },
+  "practice-view_0382": {
+    "en": "Next quick question",
+    "es": "Siguiente pregunta rápida",
+    "ctx": "mobile review bar",
+    "vars": []
+  },
+  "practice-view_0383": {
+    "en": "Next question",
+    "es": "Siguiente pregunta",
+    "ctx": "mobile review bar",
+    "vars": []
+  },
+  "practice-view_0384": {
+    "en": "Review",
+    "es": "Repaso",
+    "ctx": "mobile status",
+    "vars": []
+  },
+  "practice-view_0385": {
+    "en": "Hide AI",
+    "es": "Ocultar IA",
+    "ctx": "ai toggle",
+    "vars": []
+  },
+  "practice-view_0386": {
+    "en": "Ask AI",
+    "es": "Preguntar a la IA",
+    "ctx": "ai toggle",
     "vars": []
   }
 }

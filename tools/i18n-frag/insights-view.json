@@ -163,13 +163,13 @@
     "en": "Answer a question, review a card or log a focus session. Grades, memory and study trends appear here once there is something to measure.",
     "ctx": "prop text: @486",
     "vars": [],
-    "es": "Responde una pregunta, repasa una tarjeta o registra una sesión de concentración. Las notas, la memoria y las tendencias de estudio aparecen aquí cuando haya algo que medir."
+    "es": "Da una respuesta a una pregunta, repasa una tarjeta o registra una sesión de concentración. Las notas, la memoria y las tendencias de estudio aparecen aquí cuando haya algo que medir."
   },
   "insights-view_0027": {
     "en": "Nothing to chart yet. Answer a question, review a card, save an FRQ attempt or log a focus session and this page fills in.",
     "ctx": "prop text: @536",
     "vars": [],
-    "es": "Aún no hay nada que graficar. Responde una pregunta, repasa una tarjeta, guarda un intento de FRQ o registra una sesión de concentración y esta página se rellena."
+    "es": "Aún no hay nada que graficar. Da una respuesta a una pregunta, repasa una tarjeta, guarda un intento de FRQ o registra una sesión de concentración y esta página se rellena."
   },
   "insights-view_0028": {
     "en": "Today's study goal",
@@ -574,5 +574,1294 @@
     "es": "Registro de errores",
     "ctx": "tab strip label (human)",
     "vars": []
+  },
+  "insights-view_0086": {
+    "en": "At risk",
+    "es": "En riesgo",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0087": {
+    "en": "Watch",
+    "es": "En observación",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0088": {
+    "en": "{name} · {status}",
+    "es": "{name} · {status}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "name",
+      "status"
+    ]
+  },
+  "insights-view_0092": {
+    "en": "{date}: {minutes} study minutes, {attempts} attempts",
+    "es": "{date}: {minutes} minutos de estudio, {attempts} intentos",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "date",
+      "minutes",
+      "attempts"
+    ]
+  },
+  "insights-view_0093": {
+    "en": "Skill",
+    "es": "Habilidad",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0094": {
+    "en": "Domain",
+    "es": "Dominio",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0095": {
+    "en": "Difficulty",
+    "es": "Dificultad",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0097": {
+    "en": "of {minutes} min",
+    "es": "de {minutes} min",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "minutes"
+    ]
+  },
+  "insights-view_0098": {
+    "en": "{minutes} min to go",
+    "es": "Faltan {minutes} min",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "minutes"
+    ]
+  },
+  "insights-view_0099": {
+    "en": "Goal reached",
+    "es": "Meta alcanzada",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0101": {
+    "en": "{sign}{delta}{unit} vs last week",
+    "es": "{sign}{delta}{unit} respecto a la semana pasada",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "sign",
+      "delta",
+      "unit"
+    ]
+  },
+  "insights-view_0102": {
+    "en": "{count} · {pct}",
+    "es": "{count} · {pct}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "count",
+      "pct"
+    ]
+  },
+  "insights-view_0105": {
+    "en": "Weakest skill: {value}",
+    "es": "Habilidad más débil: {value}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "value"
+    ]
+  },
+  "insights-view_0108": {
+    "en": "Review {due} due",
+    "es": "Repasar {due} pendientes",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "due"
+    ]
+  },
+  "insights-view_0109": {
+    "en": "Practice {fresh} new",
+    "es": "Practicar {fresh} nuevas",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "fresh"
+    ]
+  },
+  "insights-view_0110": {
+    "en": "Practice my weakest skill: {value}",
+    "es": "Practicar mi habilidad más débil: {value}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "value"
+    ]
+  },
+  "insights-view_0112": {
+    "en": " (not many yet, so this may change)",
+    "es": " (aún hay pocas, así que puede cambiar)",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0113": {
+    "en": "The knowledge record could not be built: {detail}. Nothing was changed; try again.",
+    "es": "No se pudo crear el registro de conocimiento: {detail}. No se cambió nada; prueba de nuevo.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "detail"
+    ]
+  },
+  "insights-view_0115": {
+    "en": "The knowledge record could not be rebuilt: {detail}. Nothing was changed; try again.",
+    "es": "No se pudo reconstruir el registro de conocimiento: {detail}. No se cambió nada; prueba de nuevo.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "detail"
+    ]
+  },
+  "insights-view_0116": {
+    "en": "{known}/{total} concepts known · {tested} tested · {due} due{missing}",
+    "es": "{known}/{total} conceptos conocidos · {tested} evaluados · {due} pendientes{missing}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "known",
+      "total",
+      "tested",
+      "due",
+      "missing"
+    ]
+  },
+  "insights-view_0117": {
+    "en": " · source missing",
+    "es": " · falta la fuente",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0119": {
+    "en": " · {concepts}",
+    "es": " · {concepts}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "concepts"
+    ]
+  },
+  "insights-view_0120": {
+    "en": "{label}{missing} · {correct}/{attempts} right{tag}",
+    "es": "{label}{missing} · {correct}/{attempts} aciertos{tag}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "label",
+      "missing",
+      "correct",
+      "attempts",
+      "tag"
+    ]
+  },
+  "insights-view_0121": {
+    "en": "That source note is no longer in the vault: {path}",
+    "es": "Esa nota de origen ya no está en el almacén: {path}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "path"
+    ]
+  },
+  "insights-view_0123": {
+    "en": "Folder",
+    "es": "Carpeta",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0124": {
+    "en": "Notes",
+    "es": "Notas",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0125": {
+    "en": "Concepts",
+    "es": "Conceptos",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0126": {
+    "en": "Known",
+    "es": "Conocidos",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0127": {
+    "en": "Due",
+    "es": "Pendientes",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0128": {
+    "en": "Attempts",
+    "es": "Intentos",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0129": {
+    "en": "Accuracy",
+    "es": "Precisión",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0130": {
+    "en": "Study today",
+    "es": "Estudio hoy",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0131": {
+    "en": "Cards due",
+    "es": "Tarjetas pendientes",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0132": {
+    "en": "Memory now",
+    "es": "Memoria ahora",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0133": {
+    "en": "Due next 7 days",
+    "es": "Pendiente en 7 días",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0134": {
+    "en": "Assignments",
+    "es": "Tareas",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0135": {
+    "en": "Logged skips",
+    "es": "Omitidos registrados",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0136": {
+    "en": "Mastery",
+    "es": "Dominio",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0137": {
+    "en": "Study time",
+    "es": "Tiempo de estudio",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0139": {
+    "en": " · {n} FRQ",
+    "es": " · {n} FRQ",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "n"
+    ]
+  },
+  "insights-view_0140": {
+    "en": "{acc} on questions{frq}",
+    "es": "{acc} en preguntas{frq}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "acc",
+      "frq"
+    ]
+  },
+  "insights-view_0141": {
+    "en": " · {avg} on FRQ",
+    "es": " · {avg} en FRQ",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "avg"
+    ]
+  },
+  "insights-view_0142": {
+    "en": "No attempts yet",
+    "es": "Aún sin intentos",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0143": {
+    "en": "{count} day streak",
+    "es": "racha de {count} día",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "insights-view_0144": {
+    "en": "{total} cards in decks",
+    "es": "{total} tarjetas en los mazos",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "total"
+    ]
+  },
+  "insights-view_0147": {
+    "en": "{overdue} overdue · {total} total",
+    "es": "{overdue} vencidas · {total} en total",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "overdue",
+      "total"
+    ]
+  },
+  "insights-view_0148": {
+    "en": "{today} due today · {total} total",
+    "es": "{today} vencen hoy · {total} en total",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "today",
+      "total"
+    ]
+  },
+  "insights-view_0149": {
+    "en": "Not counted as wrong",
+    "es": "No cuenta como fallo",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0150": {
+    "en": "None logged",
+    "es": "Ninguno registrado",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0151": {
+    "en": "{minutes} of {goal} study minutes today",
+    "es": "{minutes} de {goal} minutos de estudio hoy",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "minutes",
+      "goal"
+    ]
+  },
+  "insights-view_0154": {
+    "en": "Goal is {minutes} min a day",
+    "es": "La meta es {minutes} min al día",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "minutes"
+    ]
+  },
+  "insights-view_0155": {
+    "en": " in the last {days} days",
+    "es": " de los últimos {days} días",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "days"
+    ]
+  },
+  "insights-view_0156": {
+    "en": "{mastered} of {total} mastered{days}",
+    "es": "{mastered} de {total} dominados{days}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "mastered",
+      "total",
+      "days"
+    ]
+  },
+  "insights-view_0157": {
+    "en": "{name} credit-weighted accuracy",
+    "es": "Precisión ponderada por créditos de {name}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "name"
+    ]
+  },
+  "insights-view_0158": {
+    "en": " in {scope}",
+    "es": " en {scope}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "scope"
+    ]
+  },
+  "insights-view_0159": {
+    "en": "Practice {label} {value}{scope}",
+    "es": "Practicar {label} {value}{scope}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "label",
+      "value",
+      "scope"
+    ]
+  },
+  "insights-view_0160": {
+    "en": "Adaptive focus · {name}",
+    "es": "Enfoque adaptativo · {name}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "name"
+    ]
+  },
+  "insights-view_0162": {
+    "en": "{notes} questions, none attempted yet.",
+    "es": "{notes} preguntas, aún sin intentos.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "notes"
+    ]
+  },
+  "insights-view_0163": {
+    "en": "Every skill you've tried is at 100%. Nothing to fix yet.",
+    "es": "Todas las habilidades que has probado están al 100 %. Nada que corregir por ahora.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0164": {
+    "en": "Your weakest skill shows up here once your notes have a skill property and you've answered some questions.",
+    "es": "Tu habilidad más débil aparecerá aquí cuando tus notas tengan la propiedad de habilidad y hayas respondido preguntas.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0165": {
+    "en": " · {tag}",
+    "es": " · {tag}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "tag"
+    ]
+  },
+  "insights-view_0167": {
+    "en": "{questions} questions · not tried yet",
+    "es": "{questions} preguntas · aún sin probar",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "questions"
+    ]
+  },
+  "insights-view_0168": {
+    "en": "Last {days} days",
+    "es": "Últimos {days} días",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "days"
+    ]
+  },
+  "insights-view_0169": {
+    "en": "All time",
+    "es": "Todo el periodo",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0170": {
+    "en": " in {scope}",
+    "es": " en {scope}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "scope"
+    ]
+  },
+  "insights-view_0171": {
+    "en": " in the last {days} days",
+    "es": " en los últimos {days} días",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "days"
+    ]
+  },
+  "insights-view_0172": {
+    "en": " from the last {days} days",
+    "es": " de los últimos {days} días",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "days"
+    ]
+  },
+  "insights-view_0174": {
+    "en": "No questions in {scope} yet.",
+    "es": "Aún no hay preguntas en {scope}.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "scope"
+    ]
+  },
+  "insights-view_0175": {
+    "en": "No question notes yet. Every question you try lands in a band here.",
+    "es": "Aún no hay notas de preguntas. Cada pregunta que pruebes cae en una banda aquí.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0178": {
+    "en": " · last {days} days",
+    "es": " · últimos {days} días",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "days"
+    ]
+  },
+  "insights-view_0179": {
+    "en": " · all time",
+    "es": " · todo el periodo",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0180": {
+    "en": " · {scope}",
+    "es": " · {scope}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "scope"
+    ]
+  },
+  "insights-view_0181": {
+    "en": "{label}{scope}{window}",
+    "es": "{label}{scope}{window}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "label",
+      "scope",
+      "window"
+    ]
+  },
+  "insights-view_0184": {
+    "en": "{course} practice accuracy",
+    "es": "Precisión de práctica de {course}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "course"
+    ]
+  },
+  "insights-view_0185": {
+    "en": "not tried yet",
+    "es": "aún sin probar",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0186": {
+    "en": "Grades",
+    "es": "Notas",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0187": {
+    "en": "Course health",
+    "es": "Salud de los cursos",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0188": {
+    "en": "FSRS depth",
+    "es": "Profundidad FSRS",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0189": {
+    "en": "Due load",
+    "es": "Carga pendiente",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0190": {
+    "en": "Readiness",
+    "es": "Preparación",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0193": {
+    "en": "Nothing graded yet",
+    "es": "Nada calificado aún",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0195": {
+    "en": "{watch} to watch · {atRisk} at risk",
+    "es": "{watch} en observación · {atRisk} en riesgo",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "watch",
+      "atRisk"
+    ]
+  },
+  "insights-view_0196": {
+    "en": "No courses tracked yet",
+    "es": "Aún no se sigue ningún curso",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0198": {
+    "en": " · {accuracy} on repeats",
+    "es": " · {accuracy} en repeticiones",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "accuracy"
+    ]
+  },
+  "insights-view_0199": {
+    "en": "No stability estimates yet",
+    "es": "Aún no hay estimaciones de estabilidad",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0202": {
+    "en": "{course} · {when}",
+    "es": "{course} · {when}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "course",
+      "when"
+    ]
+  },
+  "insights-view_0203": {
+    "en": "No exam in the plan window",
+    "es": "Ningún examen en el periodo del plan",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0204": {
+    "en": "exam today",
+    "es": "examen hoy",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0206": {
+    "en": "No reason picked",
+    "es": "Sin motivo elegido",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0209": {
+    "en": "Show fewer",
+    "es": "Mostrar menos",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0212": {
+    "en": "Practice all missed",
+    "es": "Practicar todas las falladas",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0213": {
+    "en": "{label} concept coverage",
+    "es": "Cobertura de conceptos de {label}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "label"
+    ]
+  },
+  "insights-view_0214": {
+    "en": "Open",
+    "es": "Abierta",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0215": {
+    "en": "Fixed",
+    "es": "Resuelta",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0216": {
+    "en": " (source missing)",
+    "es": " (falta la fuente)",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0217": {
+    "en": "{course} free-response average",
+    "es": "Media de respuesta libre de {course}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "course"
+    ]
+  },
+  "insights-view_0084.one": {
+    "en": "All {count} course clear: no warning in grades, attendance, overdue tasks or upcoming exams.",
+    "es": "Un curso despejado ({count}): sin avisos en notas, asistencia, tareas vencidas ni próximos exámenes.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0084.other": {
+    "en": "All {count} courses clear: no warning in grades, attendance, overdue tasks or upcoming exams.",
+    "es": "Los {count} cursos despejados: sin avisos en notas, asistencia, tareas vencidas ni próximos exámenes.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0085.one": {
+    "en": "{good} good · {watch} to watch · {atRisk} at risk · {count} warning. Checks run locally.",
+    "es": "{good} bien · {watch} en observación · {atRisk} en riesgo · {count} aviso. Las comprobaciones se ejecutan en local.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "good",
+      "watch",
+      "atRisk"
+    ]
+  },
+  "insights-view_0085.other": {
+    "en": "{good} good · {watch} to watch · {atRisk} at risk · {count} warnings. Checks run locally.",
+    "es": "{good} bien · {watch} en observación · {atRisk} en riesgo · {count} avisos. Las comprobaciones se ejecutan en local.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "good",
+      "watch",
+      "atRisk"
+    ]
+  },
+  "insights-view_0089.one": {
+    "en": "Last 12 weeks · {count} active day · {minutes}",
+    "es": "Últimas 12 semanas · {count} día activo · {minutes}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "minutes"
+    ]
+  },
+  "insights-view_0089.other": {
+    "en": "Last 12 weeks · {count} active days · {minutes}",
+    "es": "Últimas 12 semanas · {count} días activos · {minutes}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "minutes"
+    ]
+  },
+  "insights-view_0090.one": {
+    "en": "{count} logged minute",
+    "es": "{count} minuto registrado",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0090.other": {
+    "en": "{count} logged minutes",
+    "es": "{count} minutos registrados",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0091.one": {
+    "en": "{date}: {minutes} study min · {count} attempt",
+    "es": "{date}: {minutes} min de estudio · {count} intento",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "date",
+      "minutes"
+    ]
+  },
+  "insights-view_0091.other": {
+    "en": "{date}: {minutes} study min · {count} attempts",
+    "es": "{date}: {minutes} min de estudio · {count} intentos",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "date",
+      "minutes"
+    ]
+  },
+  "insights-view_0096.one": {
+    "en": "{count} minute",
+    "es": "{count} minuto",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0096.other": {
+    "en": "{count} minutes",
+    "es": "{count} minutos",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0100.one": {
+    "en": "{streak} day streak · {minutes} min in the last 7 days · {count} session today",
+    "es": "Racha de {streak} días · {minutes} min en los últimos 7 días · {count} sesión hoy",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "streak",
+      "minutes"
+    ]
+  },
+  "insights-view_0100.other": {
+    "en": "{streak} day streak · {minutes} min in the last 7 days · {count} sessions today",
+    "es": "Racha de {streak} días · {minutes} min en los últimos 7 días · {count} sesiones hoy",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "streak",
+      "minutes"
+    ]
+  },
+  "insights-view_0103.one": {
+    "en": "{count} saved FRQ attempt averaging {avg}. This uses the same practice-accuracy scale as questions, not a predicted AP score.",
+    "es": "{count} intento de FRQ guardado con una media de {avg}. Usa la misma escala de precisión de práctica que las preguntas, no una nota AP prevista.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "avg"
+    ]
+  },
+  "insights-view_0103.other": {
+    "en": "{count} saved FRQ attempts averaging {avg}. This uses the same practice-accuracy scale as questions, not a predicted AP score.",
+    "es": "{count} intentos de FRQ guardados con una media de {avg}. Usa la misma escala de precisión de práctica que las preguntas, no una nota AP prevista.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "avg"
+    ]
+  },
+  "insights-view_0104.one": {
+    "en": "{count} attempt · {band}",
+    "es": "{count} intento · {band}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "band"
+    ]
+  },
+  "insights-view_0104.other": {
+    "en": "{count} attempts · {band}",
+    "es": "{count} intentos · {band}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "band"
+    ]
+  },
+  "insights-view_0106.one": {
+    "en": "{accuracy} correct over {count} attempt",
+    "es": "{accuracy} de aciertos en {count} intento",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "accuracy"
+    ]
+  },
+  "insights-view_0106.other": {
+    "en": "{accuracy} correct over {count} attempts",
+    "es": "{accuracy} de aciertos en {count} intentos",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "accuracy"
+    ]
+  },
+  "insights-view_0107.one": {
+    "en": "{due} due · {fresh} new · {hidden} hidden · {count} card due",
+    "es": "{due} pendientes · {fresh} nuevas · {hidden} ocultas · {count} tarjeta pendiente",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "due",
+      "fresh",
+      "hidden"
+    ]
+  },
+  "insights-view_0107.other": {
+    "en": "{due} due · {fresh} new · {hidden} hidden · {count} cards due",
+    "es": "{due} pendientes · {fresh} nuevas · {hidden} ocultas · {count} tarjetas pendientes",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "due",
+      "fresh",
+      "hidden"
+    ]
+  },
+  "insights-view_0111.one": {
+    "en": "{accuracy} correct over {count} attempt{note}.",
+    "es": "{accuracy} de aciertos en {count} intento{note}.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "accuracy",
+      "note"
+    ]
+  },
+  "insights-view_0111.other": {
+    "en": "{accuracy} correct over {count} attempts{note}.",
+    "es": "{accuracy} de aciertos en {count} intentos{note}.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "accuracy",
+      "note"
+    ]
+  },
+  "insights-view_0114.one": {
+    "en": "{count} source note missing. Their concepts are retained as owed until the note returns or is removed.",
+    "es": "Falta {count} nota de origen. Sus conceptos se conservan como pendientes hasta que la nota vuelva o se elimine.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0114.other": {
+    "en": "{count} source notes missing. Their concepts are retained as owed until the note returns or is removed.",
+    "es": "Faltan {count} notas de origen. Sus conceptos se conservan como pendientes hasta que la nota vuelva o se elimine.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0118.one": {
+    "en": "{count} miss across {notes} notes{concepts}.",
+    "es": "{count} fallo en {notes} notas{concepts}.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "notes",
+      "concepts"
+    ]
+  },
+  "insights-view_0118.other": {
+    "en": "{count} misses across {notes} notes{concepts}.",
+    "es": "{count} fallos en {notes} notas{concepts}.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "notes",
+      "concepts"
+    ]
+  },
+  "insights-view_0122.one": {
+    "en": "{course} · short in {misses} of {count} attempt",
+    "es": "{course} · con fallos en {misses} de {count} intento",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "course",
+      "misses"
+    ]
+  },
+  "insights-view_0122.other": {
+    "en": "{course} · short in {misses} of {count} attempts",
+    "es": "{course} · con fallos en {misses} de {count} intentos",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "course",
+      "misses"
+    ]
+  },
+  "insights-view_0138.one": {
+    "en": "{seen} of {count} question tried{frq}",
+    "es": "{seen} de {count} pregunta probada{frq}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "seen",
+      "frq"
+    ]
+  },
+  "insights-view_0138.other": {
+    "en": "{seen} of {count} questions tried{frq}",
+    "es": "{seen} de {count} preguntas probadas{frq}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "seen",
+      "frq"
+    ]
+  },
+  "insights-view_0143.one": {
+    "en": "{count} day streak",
+    "es": "racha de {count} día",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0143.other": {
+    "en": "{count} day streak",
+    "es": "racha de {count} días",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0145.one": {
+    "en": "{count} FSRS card with a stability estimate",
+    "es": "{count} tarjeta FSRS con una estimación de estabilidad",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0145.other": {
+    "en": "{count} FSRS cards with a stability estimate",
+    "es": "{count} tarjetas FSRS con una estimación de estabilidad",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0146.one": {
+    "en": "{count} scheduled day",
+    "es": "{count} día programado",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0146.other": {
+    "en": "{count} scheduled days",
+    "es": "{count} días programados",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0152.one": {
+    "en": "{count} attempt this week",
+    "es": "{count} intento esta semana",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0152.other": {
+    "en": "{count} attempts this week",
+    "es": "{count} intentos esta semana",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0153.one": {
+    "en": "{count} active day",
+    "es": "{count} día activo",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0153.other": {
+    "en": "{count} active days",
+    "es": "{count} días activos",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0161.one": {
+    "en": "{count} attempt on {seen} of {notes} questions · {accuracy} correct · {seconds} per question",
+    "es": "{count} intento en {seen} de {notes} preguntas · {accuracy} de aciertos · {seconds} por pregunta",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "seen",
+      "notes",
+      "accuracy",
+      "seconds"
+    ]
+  },
+  "insights-view_0161.other": {
+    "en": "{count} attempts on {seen} of {notes} questions · {accuracy} correct · {seconds} per question",
+    "es": "{count} intentos en {seen} de {notes} preguntas · {accuracy} de aciertos · {seconds} por pregunta",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "seen",
+      "notes",
+      "accuracy",
+      "seconds"
+    ]
+  },
+  "insights-view_0166.one": {
+    "en": "{questions} questions · {accuracy} correct over {count} attempt",
+    "es": "{questions} preguntas · {accuracy} de aciertos en {count} intento",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "questions",
+      "accuracy"
+    ]
+  },
+  "insights-view_0166.other": {
+    "en": "{questions} questions · {accuracy} correct over {count} attempts",
+    "es": "{questions} preguntas · {accuracy} de aciertos en {count} intentos",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "questions",
+      "accuracy"
+    ]
+  },
+  "insights-view_0173.one": {
+    "en": "{tried} of {count} question{scope} tried{window}. Mastery is practice accuracy on each note, weakest band first.",
+    "es": "{tried} de {count} pregunta{scope} probada{window}. El dominio es la precisión de práctica de cada nota, de la banda más débil primero.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "tried",
+      "scope",
+      "window"
+    ]
+  },
+  "insights-view_0173.other": {
+    "en": "{tried} of {count} questions{scope} tried{window}. Mastery is practice accuracy on each note, weakest band first.",
+    "es": "{tried} de {count} preguntas{scope} probadas{window}. El dominio es la precisión de práctica de cada nota, de la banda más débil primero.",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "tried",
+      "scope",
+      "window"
+    ]
+  },
+  "insights-view_0176.one": {
+    "en": "{label}: {count} question ({pct})",
+    "es": "{label}: {count} pregunta ({pct})",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "label",
+      "pct"
+    ]
+  },
+  "insights-view_0176.other": {
+    "en": "{label}: {count} questions ({pct})",
+    "es": "{label}: {count} preguntas ({pct})",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "label",
+      "pct"
+    ]
+  },
+  "insights-view_0177.one": {
+    "en": "Practice {count} {label} question{scope}{window}",
+    "es": "Practicar {count} pregunta de {label}{scope}{window}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "label",
+      "scope",
+      "window"
+    ]
+  },
+  "insights-view_0177.other": {
+    "en": "Practice {count} {label} questions{scope}{window}",
+    "es": "Practicar {count} preguntas de {label}{scope}{window}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "label",
+      "scope",
+      "window"
+    ]
+  },
+  "insights-view_0182.one": {
+    "en": "{count} attempt · {minutes} min studied",
+    "es": "{count} intento · {minutes} min estudiados",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "minutes"
+    ]
+  },
+  "insights-view_0182.other": {
+    "en": "{count} attempts · {minutes} min studied",
+    "es": "{count} intentos · {minutes} min estudiados",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "minutes"
+    ]
+  },
+  "insights-view_0183.one": {
+    "en": "{count} note · not tried yet · {minutes} min studied",
+    "es": "{count} nota · aún sin probar · {minutes} min estudiados",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "minutes"
+    ]
+  },
+  "insights-view_0183.other": {
+    "en": "{count} notes · not tried yet · {minutes} min studied",
+    "es": "{count} notas · aún sin probar · {minutes} min estudiados",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "minutes"
+    ]
+  },
+  "insights-view_0192.one": {
+    "en": "{count} weighted gradebook course",
+    "es": "{count} curso con nota ponderada",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0192.other": {
+    "en": "{count} weighted gradebook courses",
+    "es": "{count} cursos con nota ponderada",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0194.one": {
+    "en": " · {count} graded course",
+    "es": " · {count} curso calificado",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0194.other": {
+    "en": " · {count} graded courses",
+    "es": " · {count} cursos calificados",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0197.one": {
+    "en": "{count} card{retention}",
+    "es": "{count} tarjeta{retention}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "retention"
+    ]
+  },
+  "insights-view_0197.other": {
+    "en": "{count} cards{retention}",
+    "es": "{count} tarjetas{retention}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "retention"
+    ]
+  },
+  "insights-view_0200.one": {
+    "en": "{count} card due now{days}",
+    "es": "{count} tarjeta pendiente ahora{days}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "days"
+    ]
+  },
+  "insights-view_0200.other": {
+    "en": "{count} cards due now{days}",
+    "es": "{count} tarjetas pendientes ahora{days}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "days"
+    ]
+  },
+  "insights-view_0201.one": {
+    "en": " · {count} day ahead",
+    "es": " · con {count} día de antelación",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0201.other": {
+    "en": " · {count} days ahead",
+    "es": " · con {count} días de antelación",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0205.one": {
+    "en": "{count} day away",
+    "es": "a {count} día",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0205.other": {
+    "en": "{count} days away",
+    "es": "a {count} días",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0207.one": {
+    "en": "{count} still missed · {total} in all",
+    "es": "{count} aún fallada · {total} en total",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "total"
+    ]
+  },
+  "insights-view_0207.other": {
+    "en": "{count} still missed · {total} in all",
+    "es": "{count} aún falladas · {total} en total",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "total"
+    ]
+  },
+  "insights-view_0208.one": {
+    "en": "{count} still missed",
+    "es": "{count} aún fallada",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0208.other": {
+    "en": "{count} still missed",
+    "es": "{count} aún falladas",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0210.one": {
+    "en": "Show all {count}",
+    "es": "Mostrar las {count}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0210.other": {
+    "en": "Show all {count}",
+    "es": "Mostrar las {count}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0211.one": {
+    "en": "Practice these ({count})",
+    "es": "Practicar estas ({count})",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0211.other": {
+    "en": "Practice these ({count})",
+    "es": "Practicar estas ({count})",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": []
+  },
+  "insights-view_0191": {
+    "en": "{accuracy} practice{courses}",
+    "es": "{accuracy} de práctica{courses}",
+    "ctx": "pass-2 template conversion (human)",
+    "vars": [
+      "accuracy",
+      "courses"
+    ]
   }
 }

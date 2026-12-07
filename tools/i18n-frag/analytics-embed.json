@@ -15,7 +15,7 @@
     "en": "No confidence ratings yet. Rate how sure you are when you answer.",
     "ctx": "prop text: @134",
     "vars": [],
-    "es": "Aún no hay valoraciones de seguridad. Indica el nivel de seguridad al responder."
+    "es": "Aún no hay valoraciones de seguridad. Indica tu nivel de seguridad en cada respuesta."
   },
   "analytics-embed_0004": {
     "en": "Bars show how often you were right when you chose each confidence level.",
@@ -47,19 +47,19 @@
     "en": "No logged skips yet. Use “Don’t know” in practice to record that a question is not in memory yet. It lowers the next review without counting as a wrong answer.",
     "ctx": "prop text: @224",
     "vars": [],
-    "es": "Aún no hay omisiones registradas. Usa «No lo sé» al practicar para indicar que aún no recuerdas una pregunta. Adelanta el próximo repaso sin contar como fallo."
+    "es": "Aún no hay omisiones registradas. Usa «No lo sé» al practicar para indicar que aún no recuerdas una pregunta. Adelanta el próximo repaso sin que cuente como respuesta incorrecta."
   },
   "analytics-embed_0009": {
     "en": "Skips are not wrong answers: accuracy and streaks stay untouched. The plain Skip button still records nothing.",
     "ctx": "prop text: @236",
     "vars": [],
-    "es": "Omitir no es fallar: la precisión y la racha no cambian. El botón Omitir no registra nada."
+    "es": "Las omisiones no son respuestas incorrectas: la precisión y la racha no cambian. El botón Omitir no registra nada."
   },
   "analytics-embed_0010": {
     "en": "No practice or assignment grade yet. Answer a question or add a graded assignment to start the snapshot.",
     "ctx": "prop text: @244",
     "vars": [],
-    "es": "Aún no hay notas de práctica ni de tareas. Responde una pregunta o añade una tarea calificada para empezar."
+    "es": "Aún no hay notas de práctica ni de tareas. Da una respuesta a una pregunta o añade una tarea calificada para empezar."
   },
   "analytics-embed_0011": {
     "en": "Practice accuracy on questions, not the weighted assignment gradebook.",

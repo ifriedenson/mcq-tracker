@@ -607,5 +607,1075 @@
     "vars": [
       "pct"
     ]
+  },
+  "cards-view_0099.one": {
+    "en": "Tagged {count} flashcard with a course.",
+    "es": "Etiquetada {count} tarjeta con una asignatura.",
+    "ctx": "Notice ternary @527",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-view_0099.other": {
+    "en": "Tagged {count} flashcards with a course.",
+    "es": "Etiquetadas {count} tarjetas con una asignatura.",
+    "ctx": "Notice ternary @527",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-view_0100": {
+    "en": "Every flashcard already has a course tag.",
+    "es": "Todas las tarjetas ya tienen etiqueta de asignatura.",
+    "ctx": "Notice else @527",
+    "vars": []
+  },
+  "cards-view_0101.one": {
+    "en": "{count} flashcard",
+    "es": "{count} tarjeta",
+    "ctx": "summary @532",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-view_0101.other": {
+    "en": "{count} flashcards",
+    "es": "{count} tarjetas",
+    "ctx": "summary @532",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-view_0102": {
+    "en": "{due} due",
+    "es": "{due} pendientes",
+    "ctx": "summary @533",
+    "vars": [
+      "due"
+    ]
+  },
+  "cards-view_0103": {
+    "en": "{fresh} new",
+    "es": "{fresh} nuevas",
+    "ctx": "summary @534",
+    "vars": [
+      "fresh"
+    ]
+  },
+  "cards-view_0104": {
+    "en": "{pending} pending",
+    "es": "{pending} pendientes",
+    "ctx": "summary @537",
+    "vars": [
+      "pending"
+    ]
+  },
+  "cards-view_0105": {
+    "en": "Needs review {triageCount}",
+    "es": "{triageCount} por revisar",
+    "ctx": "chip @555",
+    "vars": [
+      "triageCount"
+    ]
+  },
+  "cards-view_0106": {
+    "en": "Needs review",
+    "es": "Por revisar",
+    "ctx": "h3 triage @567",
+    "vars": []
+  },
+  "cards-view_0107": {
+    "en": "In this view",
+    "es": "En esta vista",
+    "ctx": "h3 else @567",
+    "vars": []
+  },
+  "cards-view_0108": {
+    "en": "Select {name}",
+    "es": "Seleccionar {name}",
+    "ctx": "aria-label @597",
+    "vars": [
+      "name"
+    ]
+  },
+  "cards-view_0109": {
+    "en": "Select for a bulk action",
+    "es": "Seleccionar para una acción en lote",
+    "ctx": "title @597",
+    "vars": []
+  },
+  "cards-view_0110.one": {
+    "en": "Pending grade",
+    "es": "Calificación pendiente",
+    "ctx": "badge @612",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-view_0110.other": {
+    "en": "Pending {count}",
+    "es": "{count} pendientes",
+    "ctx": "badge @612",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-view_0111": {
+    "en": "New",
+    "es": "Nueva",
+    "ctx": "due @614",
+    "vars": []
+  },
+  "cards-view_0112": {
+    "en": "Due",
+    "es": "Pendiente",
+    "ctx": "due @614",
+    "vars": []
+  },
+  "cards-view_0113": {
+    "en": "Due {date}",
+    "es": "Pendiente {date}",
+    "ctx": "due @614",
+    "vars": [
+      "date"
+    ]
+  },
+  "cards-view_0114": {
+    "en": "Review",
+    "es": "Repasar",
+    "ctx": "action @615",
+    "vars": []
+  },
+  "cards-view_0115": {
+    "en": "Open",
+    "es": "Abrir",
+    "ctx": "action @615",
+    "vars": []
+  },
+  "cards-view_0116": {
+    "en": "Delete {path} and move it to trash. You can restore it from Obsidian's trash or sync history.",
+    "es": "Eliminar {path} y moverla a la papelera. Puedes restaurarla desde la papelera de Obsidian o el historial de sincronización.",
+    "ctx": "title @619",
+    "vars": [
+      "path"
+    ]
+  },
+  "cards-view_0117": {
+    "en": "Delete flashcard {title}",
+    "es": "Eliminar la tarjeta {title}",
+    "ctx": "aria-label @619",
+    "vars": [
+      "title"
+    ]
+  },
+  "cards-view_0118": {
+    "en": "Delete this flashcard?\n\n{path}\n\nThe note is moved to trash. Review history on other flashcards is kept.",
+    "es": "¿Eliminar esta tarjeta?\n\n{path}\n\nLa nota se mueve a la papelera. El historial de repaso de las demás tarjetas se conserva.",
+    "ctx": "confirm @621",
+    "vars": [
+      "path"
+    ]
+  },
+  "cards-view_0119": {
+    "en": "Show {more} more ({shown} of {total})",
+    "es": "Mostrar {more} más ({shown} de {total})",
+    "ctx": "more @630",
+    "vars": [
+      "more",
+      "shown",
+      "total"
+    ]
+  },
+  "cards-view_0120.one": {
+    "en": "Tagged {count} flashcard.",
+    "es": "Etiquetada {count} tarjeta.",
+    "ctx": "Notice @693",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-view_0120.other": {
+    "en": "Tagged {count} flashcards.",
+    "es": "Etiquetadas {count} tarjetas.",
+    "ctx": "Notice @693",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-view_0121": {
+    "en": "No flashcard needed a course change.",
+    "es": "Ninguna tarjeta necesitaba cambiar de asignatura.",
+    "ctx": "Notice else @693",
+    "vars": []
+  },
+  "cards-view_0122.one": {
+    "en": "Delete {count} flashcard?\n\nIt is moved to trash and you can Undo right away.",
+    "es": "¿Eliminar {count} tarjeta?\n\nSe mueve a la papelera y puedes Deshacer al momento.",
+    "ctx": "confirm @701",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-view_0122.other": {
+    "en": "Delete {count} flashcards?\n\nThey are moved to trash and you can Undo right away.",
+    "es": "¿Eliminar {count} tarjetas?\n\nSe mueven a la papelera y puedes Deshacer al momento.",
+    "ctx": "confirm @701",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-view_0123.one": {
+    "en": "Deleted {count} flashcard. Undo is in the notice.",
+    "es": "Eliminada {count} tarjeta. Deshacer está en el aviso.",
+    "ctx": "Notice @706",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-view_0123.other": {
+    "en": "Deleted {count} flashcards. Undo is in the notice.",
+    "es": "Eliminadas {count} tarjetas. Deshacer está en el aviso.",
+    "ctx": "Notice @706",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-view_0124.one": {
+    "en": "{count} flashcard to review: {bits}.",
+    "es": "{count} tarjeta por revisar: {bits}.",
+    "ctx": "hint @723",
+    "vars": [
+      "count",
+      "bits"
+    ]
+  },
+  "cards-view_0124.other": {
+    "en": "{count} flashcards to review: {bits}.",
+    "es": "{count} tarjetas por revisar: {bits}.",
+    "ctx": "hint @723",
+    "vars": [
+      "count",
+      "bits"
+    ]
+  },
+  "cards-view_0125.one": {
+    "en": "{count} duplicate",
+    "es": "{count} duplicada",
+    "ctx": "bit @719",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-view_0125.other": {
+    "en": "{count} duplicates",
+    "es": "{count} duplicadas",
+    "ctx": "bit @719",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-view_0126.one": {
+    "en": "{count} too long",
+    "es": "{count} demasiado larga",
+    "ctx": "bit @720",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-view_0126.other": {
+    "en": "{count} too long",
+    "es": "{count} demasiado largas",
+    "ctx": "bit @720",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-view_0127.one": {
+    "en": "{count} answer in front",
+    "es": "{count} respuesta en el anverso",
+    "ctx": "bit @721",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-view_0127.other": {
+    "en": "{count} answers in front",
+    "es": "{count} respuestas en el anverso",
+    "ctx": "bit @721",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-view_0128.one": {
+    "en": "{count} single cloze",
+    "es": "{count} hueco único",
+    "ctx": "bit @722",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-view_0128.other": {
+    "en": "{count} single clozes",
+    "es": "{count} huecos únicos",
+    "ctx": "bit @722",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-view_0129": {
+    "en": "Fix {title}",
+    "es": "Corregir {title}",
+    "ctx": "aria-label @732",
+    "vars": [
+      "title"
+    ]
+  },
+  "cards-view_0130": {
+    "en": "Delete {title}",
+    "es": "Eliminar {title}",
+    "ctx": "aria-label @737",
+    "vars": [
+      "title"
+    ]
+  },
+  "cards-view_0131": {
+    "en": "Delete this flashcard?\n\n{path}",
+    "es": "¿Eliminar esta tarjeta?\n\n{path}",
+    "ctx": "confirm @739",
+    "vars": [
+      "path"
+    ]
+  },
+  "cards-view_0132.one": {
+    "en": "{pct}% over {attempts} repeat review in the last {weeks} weeks.",
+    "es": "{pct} % en {attempts} repaso repetido en las últimas {weeks} semanas.",
+    "ctx": "hint @778",
+    "vars": [
+      "count",
+      "pct",
+      "attempts",
+      "weeks"
+    ]
+  },
+  "cards-view_0132.other": {
+    "en": "{pct}% over {attempts} repeat reviews in the last {weeks} weeks.",
+    "es": "{pct} % en {attempts} repasos repetidos en las últimas {weeks} semanas.",
+    "ctx": "hint @778",
+    "vars": [
+      "count",
+      "pct",
+      "attempts",
+      "weeks"
+    ]
+  },
+  "cards-view_0133": {
+    "en": "+{more} more",
+    "es": "+{more} más",
+    "ctx": "pending more @922",
+    "vars": [
+      "more"
+    ]
+  },
+  "cards-view_0134": {
+    "en": "; {stale} flagged because the card changed",
+    "es": "; {stale} marcada porque la tarjeta cambió",
+    "ctx": "flagged bit @934",
+    "vars": [
+      "stale"
+    ]
+  },
+  "cards-view_0135.one": {
+    "en": "Graded {graded}{flagged}; {remaining} answer still waiting.",
+    "es": "Calificada {graded}{flagged}; {remaining} respuesta aún en espera.",
+    "ctx": "Notice @936",
+    "vars": [
+      "count",
+      "graded",
+      "flagged",
+      "remaining"
+    ]
+  },
+  "cards-view_0135.other": {
+    "en": "Graded {graded}{flagged}; {remaining} answers still waiting.",
+    "es": "Calificadas {graded}{flagged}; {remaining} respuestas aún en espera.",
+    "ctx": "Notice @936",
+    "vars": [
+      "count",
+      "graded",
+      "flagged",
+      "remaining"
+    ]
+  },
+  "cards-view_0136.one": {
+    "en": "Graded {graded} pending answer{flagged}.",
+    "es": "Calificada {graded} respuesta pendiente{flagged}.",
+    "ctx": "Notice @937",
+    "vars": [
+      "count",
+      "graded",
+      "flagged"
+    ]
+  },
+  "cards-view_0136.other": {
+    "en": "Graded {graded} pending answers{flagged}.",
+    "es": "Calificadas {graded} respuestas pendientes{flagged}.",
+    "ctx": "Notice @937",
+    "vars": [
+      "count",
+      "graded",
+      "flagged"
+    ]
+  },
+  "cards-view_0137": {
+    "en": "Could not grade pending answers.",
+    "es": "No se pudieron calificar las respuestas pendientes.",
+    "ctx": "Notice fallback @940",
+    "vars": []
+  },
+  "cards-view_0138": {
+    "en": "An earlier answer on this card is waiting for the AI grader.",
+    "es": "Una respuesta anterior de esta tarjeta está esperando al calificador de IA.",
+    "ctx": "pending text @951",
+    "vars": []
+  },
+  "cards-view_0139": {
+    "en": "Correct",
+    "es": "Correcta",
+    "ctx": "verdict @953/1403",
+    "vars": []
+  },
+  "cards-view_0140": {
+    "en": "Partly correct",
+    "es": "Parcialmente correcta",
+    "ctx": "verdict @953/1403",
+    "vars": []
+  },
+  "cards-view_0141": {
+    "en": "Not yet",
+    "es": "Aún no",
+    "ctx": "verdict @953/1403",
+    "vars": []
+  },
+  "cards-view_0142": {
+    "en": "Local check: {local}. {reason}",
+    "es": "Comprobación local: {local}. {reason}",
+    "ctx": "hint @955",
+    "vars": [
+      "local",
+      "reason"
+    ]
+  },
+  "cards-view_0143": {
+    "en": "You wrote: {answer}",
+    "es": "Tu respuesta: {answer}",
+    "ctx": "verdict typed @957/1409",
+    "vars": [
+      "answer"
+    ]
+  },
+  "cards-view_0144.one": {
+    "en": "Still pending; {count} answer waiting.",
+    "es": "Aún pendiente; {count} respuesta en espera.",
+    "ctx": "Notice @1000",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-view_0144.other": {
+    "en": "Still pending; {count} answers waiting.",
+    "es": "Aún pendientes; {count} respuestas en espera.",
+    "ctx": "Notice @1000",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-view_0145": {
+    "en": "That pending answer is no longer in the queue.",
+    "es": "Esa respuesta pendiente ya no está en la cola.",
+    "ctx": "Notice else @1000",
+    "vars": []
+  },
+  "cards-view_0146": {
+    "en": "Could not grade the pending answer.",
+    "es": "No se pudo calificar la respuesta pendiente.",
+    "ctx": "Notice fallback @1003",
+    "vars": []
+  },
+  "cards-view_0147": {
+    "en": "Created {path}.",
+    "es": "Se ha creado {path}.",
+    "ctx": "Notice @1024",
+    "vars": [
+      "path"
+    ]
+  },
+  "cards-view_0148": {
+    "en": "Could not read {path}. It was skipped for this session; check the note still exists, then reopen Cards.",
+    "es": "No se pudo leer {path}. Se omitió en esta sesión; comprueba que la nota siga existiendo y vuelve a abrir Tarjetas.",
+    "ctx": "Notice @1092",
+    "vars": [
+      "path"
+    ]
+  },
+  "cards-view_0149": {
+    "en": "Could not save this review: {detail}. The review was not recorded; press the grade again.",
+    "es": "No se pudo guardar este repaso: {detail}. El repaso no quedó registrado; pulsa la calificación de nuevo.",
+    "ctx": "Notice @1240",
+    "vars": [
+      "detail"
+    ]
+  },
+  "cards-view_0150": {
+    "en": "Could not update this card: {detail}. Nothing was changed; try again.",
+    "es": "No se pudo actualizar esta tarjeta: {detail}. No se cambió nada; inténtalo de nuevo.",
+    "ctx": "Notice @1289",
+    "vars": [
+      "detail"
+    ]
+  },
+  "cards-view_0151": {
+    "en": "Dictate, then edit the transcript before checking. Audio is not recorded or uploaded by this plugin.",
+    "es": "Dicta y edita la transcripción antes de comprobar. El plugin no graba ni sube audio.",
+    "ctx": "dictateHint @1367",
+    "vars": []
+  },
+  "cards-view_0152": {
+    "en": "Cram: flip the card, then choose Know or Do not know. Space or Enter flips.",
+    "es": "Intensivo: voltea la tarjeta y elige La sé o No la sé. Espacio o Intro también voltea.",
+    "ctx": "hint @1393",
+    "vars": []
+  },
+  "cards-view_0153": {
+    "en": "Space or Enter also flips the card.",
+    "es": "Espacio o Intro también voltea la tarjeta.",
+    "ctx": "hint @1393",
+    "vars": []
+  },
+  "cards-view_0154": {
+    "en": "Checking with AI…",
+    "es": "Consultando a la IA…",
+    "ctx": "verdict title @1403",
+    "vars": []
+  },
+  "cards-view_0155": {
+    "en": "The local check was unsure, so the AI is taking a second look.",
+    "es": "La comprobación local no está segura, así que la IA lo está revisando.",
+    "ctx": "verdict reason @1407",
+    "vars": []
+  },
+  "cards-view_0156": {
+    "en": "Key ideas present: {ideas}.",
+    "es": "Ideas clave presentes: {ideas}.",
+    "ctx": "verdict @1412",
+    "vars": [
+      "ideas"
+    ]
+  },
+  "cards-view_0157": {
+    "en": "Missing: {missing}.",
+    "es": "Falta: {missing}.",
+    "ctx": "verdict @1415",
+    "vars": [
+      "missing"
+    ]
+  },
+  "cards-view_0158": {
+    "en": "Definition",
+    "es": "Definición",
+    "ctx": "answer label @1435",
+    "vars": []
+  },
+  "cards-view_0159": {
+    "en": "Answer",
+    "es": "Respuesta",
+    "ctx": "answer label @1435",
+    "vars": []
+  },
+  "cards-view_0160": {
+    "en": "Expected: {expectation}",
+    "es": "Esperado: {expectation}",
+    "ctx": "expectation @1338/1437",
+    "vars": [
+      "expectation"
+    ]
+  },
+  "cards-view_0161": {
+    "en": "Known {days}d",
+    "es": "Conocida {days}d",
+    "ctx": "manage @1501",
+    "vars": [
+      "days"
+    ]
+  },
+  "cards-view_0162": {
+    "en": "AI grading is off. This answer is checked locally on this device; the stored answer appears after you check so you can self-check.",
+    "es": "La calificación con IA está desactivada. Esta respuesta se comprueba en este dispositivo; la respuesta guardada aparece tras comprobar para que te autocalifiques.",
+    "ctx": "aiGradingHint off",
+    "vars": []
+  },
+  "cards-view_0163": {
+    "en": "No AI provider is configured, so this answer is checked locally on this device. Check it, then compare with the stored answer and rate yourself.",
+    "es": "No hay proveedor de IA configurado, así que esta respuesta se comprueba en este dispositivo. Compruébala, compárala con la respuesta guardada y califícate.",
+    "ctx": "aiGradingHint no provider",
+    "vars": []
+  },
+  "cards-view_0164": {
+    "en": "AI features are on, but no provider credentials are configured. This answer is checked locally; compare it with the stored answer and rate yourself.",
+    "es": "Las funciones de IA están activadas, pero no hay credenciales de proveedor. Esta respuesta se comprueba en local; compárala con la respuesta guardada y califícate.",
+    "ctx": "aiGradingHint no creds",
+    "vars": []
+  },
+  "cards-view_0165": {
+    "en": "If the local check is unsure, the AI grader compares only the card front, stored answer, your answer and the strictness.",
+    "es": "Si la comprobación local no está segura, el calificador de IA solo compara el anverso, la respuesta guardada, tu respuesta y el rigor.",
+    "ctx": "aiGradingHint unsure",
+    "vars": []
+  },
+  "cards-view_0166": {
+    "en": "Diagram: {image}",
+    "es": "Diagrama: {image}",
+    "ctx": "occlusion @157",
+    "vars": [
+      "image"
+    ]
+  },
+  "cards-view_0167": {
+    "en": "This image occlusion card has no image path.",
+    "es": "Esta tarjeta de oclusión de imagen no tiene ruta de imagen.",
+    "ctx": "occlusion @157",
+    "vars": []
+  },
+  "cards-view_0168": {
+    "en": "Occlusion diagram",
+    "es": "Diagrama de oclusión",
+    "ctx": "img alt @163",
+    "vars": []
+  },
+  "cards-view_0169": {
+    "en": "Review queue",
+    "es": "Cola de repaso",
+    "ctx": "hero kicker @467",
+    "vars": []
+  },
+  "cards-view_0170": {
+    "en": "Flashcard library",
+    "es": "Biblioteca de tarjetas",
+    "ctx": "hero kicker @467",
+    "vars": []
+  },
+  "cards-view_0171": {
+    "en": "Filtered view",
+    "es": "Vista filtrada",
+    "ctx": "hero kicker @467",
+    "vars": []
+  },
+  "cards-view_0172.one": {
+    "en": "{count} flashcard ready to review",
+    "es": "{count} tarjeta lista para repasar",
+    "ctx": "hero title @471",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-view_0172.other": {
+    "en": "{count} flashcards ready to review",
+    "es": "{count} tarjetas listas para repasar",
+    "ctx": "hero title @471",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-view_0173.one": {
+    "en": "{count} flashcard in this view",
+    "es": "{count} tarjeta en esta vista",
+    "ctx": "hero title @473",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-view_0173.other": {
+    "en": "{count} flashcards in this view",
+    "es": "{count} tarjetas en esta vista",
+    "ctx": "hero title @473",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-view_0174": {
+    "en": "No flashcards match this view",
+    "es": "Ninguna tarjeta coincide con esta vista",
+    "ctx": "hero title @475",
+    "vars": []
+  },
+  "cards-view_0175": {
+    "en": "Clear the due queue first, then work through any new flashcards.",
+    "es": "Ponte al día con lo pendiente y luego repasa las tarjetas nuevas.",
+    "ctx": "hero meta @479",
+    "vars": []
+  },
+  "cards-view_0176": {
+    "en": "Everything in this view is scheduled ahead. Start a review to browse the deck.",
+    "es": "Todo lo de esta vista está programado. Inicia un repaso para ver el mazo.",
+    "ctx": "hero meta @481",
+    "vars": []
+  },
+  "cards-view_0177": {
+    "en": "Clear a deck or course filter, or add a flashcard to this deck.",
+    "es": "Borra un filtro de mazo o asignatura, o añade una tarjeta a este mazo.",
+    "ctx": "hero meta @483",
+    "vars": []
+  },
+  "cards-view_0178": {
+    "en": "Start review ({due})",
+    "es": "Empezar repaso ({due})",
+    "ctx": "hero start @485",
+    "vars": [
+      "due"
+    ]
+  },
+  "cards-view_0179": {
+    "en": "Review all flashcards",
+    "es": "Repasar todas las tarjetas",
+    "ctx": "hero start @485",
+    "vars": []
+  },
+  "cards-view_0180.one": {
+    "en": "{start}: {pct}% of {attempts} repeat review",
+    "es": "{start}: {pct} % de {attempts} repaso repetido",
+    "ctx": "trend title @769",
+    "vars": [
+      "count",
+      "start",
+      "pct",
+      "attempts"
+    ]
+  },
+  "cards-view_0180.other": {
+    "en": "{start}: {pct}% of {attempts} repeat reviews",
+    "es": "{start}: {pct} % de {attempts} repasos repetidos",
+    "ctx": "trend title @769",
+    "vars": [
+      "count",
+      "start",
+      "pct",
+      "attempts"
+    ]
+  },
+  "cards-view_0181": {
+    "en": "{start}: no repeat reviews",
+    "es": "{start}: sin repasos repetidos",
+    "ctx": "trend title @769",
+    "vars": [
+      "start"
+    ]
+  },
+  "cards-view_0182": {
+    "en": "AI graded",
+    "es": "Calificadas por IA",
+    "ctx": "stat @805",
+    "vars": []
+  },
+  "cards-view_0183": {
+    "en": "Local graded",
+    "es": "Calificadas en local",
+    "ctx": "stat @806",
+    "vars": []
+  },
+  "cards-view_0184": {
+    "en": "Self-graded",
+    "es": "Autocalificadas",
+    "ctx": "stat @807",
+    "vars": []
+  },
+  "cards-view_0185": {
+    "en": "Overrides",
+    "es": "Excepciones",
+    "ctx": "stat @808",
+    "vars": []
+  },
+  "cards-view_0186": {
+    "en": "{pct} agreement",
+    "es": "{pct} de coincidencia",
+    "ctx": "stat hint @805/806",
+    "vars": [
+      "pct"
+    ]
+  },
+  "cards-view_0187": {
+    "en": "No AI grades yet",
+    "es": "Aún no hay calificaciones de IA",
+    "ctx": "stat hint @805",
+    "vars": []
+  },
+  "cards-view_0188": {
+    "en": "No local grades yet",
+    "es": "Aún no hay calificaciones locales",
+    "ctx": "stat hint @806",
+    "vars": []
+  },
+  "cards-view_0189": {
+    "en": "Rated without a suggestion",
+    "es": "Calificadas sin sugerencia",
+    "ctx": "stat hint @807",
+    "vars": []
+  },
+  "cards-view_0190": {
+    "en": "{pct} overall agreement",
+    "es": "{pct} de coincidencia total",
+    "ctx": "stat hint @808",
+    "vars": [
+      "pct"
+    ]
+  },
+  "cards-view_0191": {
+    "en": "No grader suggestions",
+    "es": "Sin sugerencias del calificador",
+    "ctx": "stat hint @808",
+    "vars": []
+  },
+  "cards-view_0192.one": {
+    "en": "{start}: {pct} agreement on {graded} graded card ({ai} AI, {local} local, {self} self)",
+    "es": "{start}: {pct} de coincidencia en {graded} tarjeta calificada ({ai} IA, {local} en local, {self} propia)",
+    "ctx": "trend title @818",
+    "vars": [
+      "count",
+      "start",
+      "pct",
+      "graded",
+      "ai",
+      "local",
+      "self"
+    ]
+  },
+  "cards-view_0192.other": {
+    "en": "{start}: {pct} agreement on {graded} graded cards ({ai} AI, {local} local, {self} self)",
+    "es": "{start}: {pct} de coincidencia en {graded} tarjetas calificadas ({ai} IA, {local} en local, {self} propias)",
+    "ctx": "trend title @818",
+    "vars": [
+      "count",
+      "start",
+      "pct",
+      "graded",
+      "ai",
+      "local",
+      "self"
+    ]
+  },
+  "cards-view_0193": {
+    "en": "{start}: no graded cards",
+    "es": "{start}: sin tarjetas calificadas",
+    "ctx": "trend title @819",
+    "vars": [
+      "start"
+    ]
+  },
+  "cards-view_0194.one": {
+    "en": "{count} latest grade has no date and is outside the trend.",
+    "es": "{count} calificación reciente sin fecha, fuera de la tendencia.",
+    "ctx": "note @829",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-view_0194.other": {
+    "en": "{count} latest grades have no date and are outside the trend.",
+    "es": "{count} calificaciones recientes sin fecha, fuera de la tendencia.",
+    "ctx": "note @829",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-view_0195.one": {
+    "en": "{count} dated entry falls outside the 8-week trend.",
+    "es": "{count} entrada fechada fuera de la tendencia de 8 semanas.",
+    "ctx": "note @830",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-view_0195.other": {
+    "en": "{count} dated entries fall outside the 8-week trend.",
+    "es": "{count} entradas fechadas fuera de la tendencia de 8 semanas.",
+    "ctx": "note @830",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-view_0196": {
+    "en": "This answer could not be queued, so it was not saved as pending.",
+    "es": "Esta respuesta no se pudo poner en cola, así que no quedó guardada como pendiente.",
+    "ctx": "aiError @1181",
+    "vars": []
+  },
+  "cards-view_0197": {
+    "en": "Waiting for the AI check. You can rate the card after it finishes.",
+    "es": "Esperando la comprobación de IA. Puedes calificar la tarjeta cuando termine.",
+    "ctx": "rate hint",
+    "vars": []
+  },
+  "cards-view_0198": {
+    "en": "The AI grade is pending and is not counted as incorrect. Grade it now, rate the card yourself, or discard it.",
+    "es": "La calificación de IA está pendiente y no cuenta como incorrecta. Califícala ahora, califica la tarjeta manualmente o descártala.",
+    "ctx": "rate hint",
+    "vars": []
+  },
+  "cards-view_0199": {
+    "en": "Suggested rating: {rating}. Choose another rating to record an override.",
+    "es": "Calificación sugerida: {rating}. Elige otra calificación para registrar una excepción.",
+    "ctx": "rate hint",
+    "vars": [
+      "rating"
+    ]
+  },
+  "cards-view_0200": {
+    "en": "Cram timing: Again 3m · Hard 5m · Good 10m · Easy 1d.",
+    "es": "Tiempos del intensivo: Otra vez 3 min · Difícil 5 min · Bien 10 min · Fácil 1 d.",
+    "ctx": "rate hint",
+    "vars": []
+  },
+  "cards-view_0201": {
+    "en": "Rate how well you recalled it. 1 = again, 4 = easy.",
+    "es": "Valora lo bien que la recordaste. 1 = otra vez, 4 = fácil.",
+    "ctx": "rate hint",
+    "vars": []
+  },
+  "cards-view_0202": {
+    "en": "Cram complete",
+    "es": "Intensivo completado",
+    "ctx": "summary h3",
+    "vars": []
+  },
+  "cards-view_0203": {
+    "en": "Cram session complete",
+    "es": "Sesión intensiva completada",
+    "ctx": "summary h3",
+    "vars": []
+  },
+  "cards-view_0204": {
+    "en": "Review complete",
+    "es": "Repaso completado",
+    "ctx": "summary h3",
+    "vars": []
+  },
+  "cards-view_0205.one": {
+    "en": "{total} card cleared in {reviewed} answers{unknownBit}.",
+    "es": "{total} tarjeta superada en {reviewed} respuestas{unknownBit}.",
+    "ctx": "summary mother",
+    "vars": [
+      "count",
+      "total",
+      "reviewed",
+      "unknownBit"
+    ]
+  },
+  "cards-view_0205.other": {
+    "en": "{total} cards cleared in {reviewed} answers{unknownBit}.",
+    "es": "{total} tarjetas superadas en {reviewed} respuestas{unknownBit}.",
+    "ctx": "summary mother",
+    "vars": [
+      "count",
+      "total",
+      "reviewed",
+      "unknownBit"
+    ]
+  },
+  "cards-view_0206": {
+    "en": " · {unknown} marked Do not know along the way",
+    "es": " · {unknown} marcadas «No la sé» por el camino",
+    "ctx": "summary unknown bit",
+    "vars": [
+      "unknown"
+    ]
+  },
+  "cards-view_0207.one": {
+    "en": "{reviewed} card reviewed · {correct} recalled.",
+    "es": "{reviewed} tarjeta repasada · {correct} recordada.",
+    "ctx": "summary",
+    "vars": [
+      "count",
+      "reviewed",
+      "correct"
+    ]
+  },
+  "cards-view_0207.other": {
+    "en": "{reviewed} cards reviewed · {correct} recalled.",
+    "es": "{reviewed} tarjetas repasadas · {correct} recordadas.",
+    "ctx": "summary",
+    "vars": [
+      "count",
+      "reviewed",
+      "correct"
+    ]
+  },
+  "cards-view_0208": {
+    "en": "Known {known} · Do not know {unknown}",
+    "es": "La sé {known} · No la sé {unknown}",
+    "ctx": "summary mother row",
+    "vars": [
+      "known",
+      "unknown"
+    ]
+  },
+  "cards-view_0209": {
+    "en": "Again {again} · Hard {hard} · Good {good} · Easy {easy}",
+    "es": "Otra vez {again} · Difícil {hard} · Bien {good} · Fácil {easy}",
+    "ctx": "summary row",
+    "vars": [
+      "again",
+      "hard",
+      "good",
+      "easy"
+    ]
+  },
+  "cards-view_0210": {
+    "en": "Cram again",
+    "es": "Intensivo de nuevo",
+    "ctx": "summary again",
+    "vars": []
+  },
+  "cards-view_0211": {
+    "en": "Review again",
+    "es": "Repasar de nuevo",
+    "ctx": "summary again",
+    "vars": []
+  },
+  "cards-view_0212": {
+    "en": "Known {done} / {total}",
+    "es": "Sabidas {done} / {total}",
+    "ctx": "progress @1312",
+    "vars": [
+      "done",
+      "total"
+    ]
+  },
+  "cards-view_g_again": {
+    "en": "Again",
+    "es": "Otra vez",
+    "ctx": "grade label",
+    "vars": []
+  },
+  "cards-view_g_hard": {
+    "en": "Hard",
+    "es": "Difícil",
+    "ctx": "grade label",
+    "vars": []
+  },
+  "cards-view_g_good": {
+    "en": "Good",
+    "es": "Bien",
+    "ctx": "grade label",
+    "vars": []
+  },
+  "cards-view_g_easy": {
+    "en": "Easy",
+    "es": "Fácil",
+    "ctx": "grade label",
+    "vars": []
+  },
+  "cards-view_0213": {
+    "en": "Flashcard",
+    "es": "Tarjeta",
+    "ctx": "kind singular @607",
+    "vars": []
   }
 }

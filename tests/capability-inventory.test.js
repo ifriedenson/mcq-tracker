@@ -177,18 +177,34 @@ test("the README's Study Workspace count matches the tabs the view registers", (
   assert.ok(readme.includes("twenty-one independent modules"), "the README heading states the count");
   assert.ok(readme.includes("twenty-one local workflows"), "the README body states the count");
   assert.ok(!/twenty independent modules/.test(readme), "the stale count is gone");
-  for (const label of ["Feynman", "Recall", "Time blocks", "Reading library", "Quiz index"]) {
-    assert.ok(view.includes('label: "' + label + '"'), `the ${label} tab is registered`);
+  // Tab labels are i18n keys now; pin the registration (id + key) and the
+  // catalogue English, so a renamed or dropped tab fails here, not silently.
+  const enCatalogue = require("../src/i18n-en.js");
+  for (const [id, label] of [
+    ["feynman", "Feynman"],
+    ["recall", "Recall"],
+    ["timeBlocks", "Time blocks"],
+    ["readingLibrary", "Reading library"],
+    ["quizIndex", "Quiz index"],
+  ]) {
+    const row = [...view.matchAll(new RegExp(`\\{ id: "${id}", label: t\\("([^"]+)"\\)`, "g"))].map((m) => m[1]);
+    assert.equal(row.length, 1, `the ${label} tab is registered once`);
+    assert.equal(enCatalogue[row[0]], label, `the ${label} tab keeps its English label`);
   }
 });
 
 test("the settings headings the README describes still exist in the settings code", () => {
   const settingsFiles = fs.readdirSync(path.join(ROOT, "src")).filter((f) => f.endsWith(".js") && /settings/i.test(f));
   assert.ok(settingsFiles.length >= 3, `${settingsFiles.length} settings files`);
+  // Headings are i18n keys now; resolve them through the English catalogue so
+  // a renamed or dropped heading fails here, not silently.
+  const enCatalogue = require("../src/i18n-en.js");
   const headings = new Set();
   for (const file of settingsFiles) {
     const text = fs.readFileSync(path.join(ROOT, "src", file), "utf8");
-    for (const match of text.matchAll(/setName\("([^"]+)"\)\s*\.setHeading\(\)/g)) headings.add(match[1]);
+    for (const match of text.matchAll(/setName\((?:"([^"]+)"|t\("([^"]+)"\))\)\s*\.setHeading\(\)/g)) {
+      headings.add(match[1] || enCatalogue[match[2]]);
+    }
   }
   assert.ok(headings.size >= 30, `${headings.size} headings are drawn`);
   const documented = [

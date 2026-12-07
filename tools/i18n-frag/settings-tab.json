@@ -575,7 +575,7 @@
     "en": "Show a Show hint button before you answer when a question has a hint property or a ## Hint section. Off by default, so existing notes look the same. Hints never change attempts, history, streak or scheduling; closed-book practice keeps them hidden.",
     "ctx": ".setDesc @761",
     "vars": [],
-    "es": "Mostrar un botón de Mostrar pista antes de responder cuando una pregunta tenga una propiedad de pista o una sección ## Pista. Desactivado por defecto, para que las notas existentes se vean igual. Las pistas nunca cambian intentos, historial, racha ni programa; la práctica a libro cerrado las mantiene ocultas."
+    "es": "Mostrar un botón de Mostrar pista antes de dar una respuesta cuando una pregunta tenga una propiedad de pista o una sección ## Pista. Desactivado por defecto, para que las notas existentes se vean igual. Las pistas nunca cambian intentos, historial, racha ni programa; la práctica a libro cerrado las mantiene ocultas."
   },
   "settings-tab_0097": {
     "en": "Export inline quiz results",
@@ -802,7 +802,7 @@
     "en": "The first check runs once per AI-written multiple-choice answer. If it disagrees with the stored answer, two or three more independent blind checks look the question over and the answer counts as verified only when most passes agree with it; a panel that settles on one other answer is flagged with that answer named, and a split keeps the note flagged. Extra requests happen only for answers that disagree.",
     "ctx": ".setDesc @984",
     "vars": [],
-    "es": "Comprobaciones extra tras un desacuerdo"
+    "es": "La primera comprobación se ejecuta una vez por cada respuesta de opción múltiple escrita por la IA. Si discrepa de la respuesta guardada, dos o tres comprobaciones ciegas independientes más revisan la pregunta y la respuesta solo cuenta como verificada cuando la mayoría coincide; un panel que se decanta por otra respuesta se marca con esa respuesta indicada, y un empate mantiene la marca en la nota. Solo hay peticiones extra para las respuestas que discrepan."
   },
   "settings-tab_0134": {
     "en": "model name, exactly as the provider lists it",

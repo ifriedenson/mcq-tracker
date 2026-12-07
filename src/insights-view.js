@@ -330,42 +330,46 @@ class InsightsView extends ItemView {
     };
     const gradedCourses = data.gradebook && Array.isArray(data.gradebook.courses) ? data.gradebook.courses.filter((row) => row.current !== null) : [];
     const practiceGrade = data.grades && data.grades.overall && data.grades.overall.attempts ? data.grades.overall : null;
+    const gradedBit = gradedCourses.length ? tp("insights-view_0194", gradedCourses.length) : "";
     summary(
-      "Grades",
+      t("insights-view_0186"),
       practiceGrade ? practiceGrade.grade : gradedCourses.length ? gradedCourses.slice(0, 3).map((row) => row.letter).join(" · ") : "—",
       practiceGrade
-        ? `${fmtPct(practiceGrade.accuracy)} practice${gradedCourses.length ? ` · ${gradedCourses.length} graded course${gradedCourses.length === 1 ? "" : "s"}` : ""}`
+        ? t("insights-view_0191", { accuracy: fmtPct(practiceGrade.accuracy), courses: gradedBit })
         : gradedCourses.length
-          ? `${gradedCourses.length} weighted gradebook course${gradedCourses.length === 1 ? "" : "s"}`
-          : "Nothing graded yet"
+          ? tp("insights-view_0192", gradedCourses.length)
+          : t("insights-view_0193")
     );
     summary(
-      "Course health",
+      t("insights-view_0187"),
       health && health.total ? `${health.good}/${health.total}` : "—",
-      health && health.total ? `${health.watch} to watch · ${health.atRisk} at risk` : "No courses tracked yet"
+      health && health.total ? t("insights-view_0195", { watch: health.watch, atRisk: health.atRisk }) : t("insights-view_0196")
     );
     const memoryCards = data.memory && data.memory.cards ? data.memory.cards : 0;
+    const retentionBit = data.retention && data.retention.attempts ? t("insights-view_0198", { accuracy: fmtPct(data.retention.accuracy) }) : "";
     summary(
-      "FSRS depth",
+      t("insights-view_0188"),
       memoryCards ? fmtPct(data.memory.now) : "—",
       memoryCards
-        ? `${memoryCards} card${memoryCards === 1 ? "" : "s"}${data.retention && data.retention.attempts ? ` · ${fmtPct(data.retention.accuracy)} on repeats` : ""}`
-        : "No stability estimates yet"
+        ? tp("insights-view_0197", memoryCards, { retention: retentionBit })
+        : t("insights-view_0199")
     );
     const dueDays = data.forward.days.filter((day) => day.count).length;
+    const dueDaysBit = tp("insights-view_0201", dueDays);
     summary(
-      "Due load",
+      t("insights-view_0189"),
       String(data.forward.total),
-      `${data.cardStats.due} card${data.cardStats.due === 1 ? "" : "s"} due now · ${dueDays} day${dueDays === 1 ? "" : "s"} ahead`
+      tp("insights-view_0200", data.cardStats.due, { days: dueDaysBit })
     );
     const readiness =
       plan && plan.readiness !== null && plan.readiness !== undefined && Number.isFinite(Number(plan.readiness))
         ? Number(plan.readiness)
         : null;
+    const readinessWhen = plan ? (plan.daysLeft === 0 ? t("insights-view_0204") : tp("insights-view_0205", plan.daysLeft)) : "";
     summary(
-      "Readiness",
+      t("insights-view_0190"),
       readiness === null ? "—" : `${Math.round(readiness)}%`,
-      plan ? `${plan.course} · ${plan.daysLeft === 0 ? "exam today" : `${plan.daysLeft} day${plan.daysLeft === 1 ? "" : "s"} away`}` : "No exam in the plan window"
+      plan ? t("insights-view_0202", { course: plan.course, when: readinessWhen }) : t("insights-view_0203")
     );
 
     root.createEl("h3", { cls: "qt-today-section", text: t("insights-view_0010") });
@@ -374,18 +378,19 @@ class InsightsView extends ItemView {
     } else if (!health.watch && !health.atRisk) {
       root.createDiv({
         cls: "qt-hint qt-dash-watch-note",
-        text: `All ${health.total} course${health.total === 1 ? "" : "s"} clear: no warning in grades, attendance, overdue tasks or upcoming exams.`,
+        text: tp("insights-view_0084", health.total),
       });
     } else {
       root.createDiv({
         cls: "qt-hint",
-        text: `${health.good} good · ${health.watch} to watch · ${health.atRisk} at risk · ${health.warnings} warning${health.warnings === 1 ? "" : "s"}. Checks run locally.`,
+        text: tp("insights-view_0085", health.warnings, { good: health.good, watch: health.watch, atRisk: health.atRisk }),
       });
       const healthList = root.createDiv({ cls: "qt-ins-list" });
       for (const row of health.rows.filter((entry) => entry.status !== "good")) {
         const line = healthList.createDiv({ cls: "qt-ins-row" });
         const main = line.createDiv({ cls: "qt-ins-main" });
-        main.createDiv({ cls: "qt-ins-name", text: `${row.name} · ${row.status === "at-risk" ? "At risk" : "Watch"}` });
+        const statusText = row.status === "at-risk" ? t("insights-view_0086") : t("insights-view_0087");
+        main.createDiv({ cls: "qt-ins-name", text: t("insights-view_0088", { name: row.name, status: statusText }) });
         for (const check of row.checks.filter((entry) => entry.level === "warn").slice(0, 3)) main.createDiv({ cls: "qt-hint", text: check.text });
       }
     }
@@ -399,28 +404,33 @@ class InsightsView extends ItemView {
       box.createDiv({ cls: "qt-dash-label", text: label });
       if (hint) box.createDiv({ cls: "qt-hint", text: hint });
     };
-    tile("Attempts", String(data.knowledge.attempts), `${o.seen} of ${o.notes} questions tried${data.frq && data.frq.attempts ? ` · ${data.frq.attempts} FRQ` : ""}`);
-    tile("Accuracy", fmtPct(data.knowledge.accuracy), data.knowledge.attempts ? `${fmtPct(o.accuracy)} on questions${data.frq && data.frq.attempts ? ` · ${fmtPct(data.frq.average)} on FRQ` : ""}` : "No attempts yet");
-    tile("Study today", `${data.study.todayMinutes} min`, `${data.study.streak} day streak`);
-    tile("Cards due", String(data.cardStats.due), `${data.cardStats.total} cards in decks`);
-    if (data.memory && data.memory.cards) tile("Memory now", fmtPct(data.memory.now), `${data.memory.cards} FSRS card${data.memory.cards === 1 ? "" : "s"} with a stability estimate`);
-    tile("Due next 7 days", String(data.forward.total), `${data.forward.days.filter((day) => day.count).length} scheduled day${data.forward.days.filter((day) => day.count).length === 1 ? "" : "s"}`);
-    if (data.assignments) tile("Assignments", String(data.assignments.open), data.assignments.overdue ? `${data.assignments.overdue} overdue · ${data.assignments.total} total` : `${data.assignments.dueToday} due today · ${data.assignments.total} total`);
-    tile("Logged skips", String(o.skipped), o.skipped ? "Not counted as wrong" : "None logged");
+    const frqBit = data.frq && data.frq.attempts ? t("insights-view_0139", { n: data.frq.attempts }) : "";
+    const attemptsHint = tp("insights-view_0138", o.notes, { seen: o.seen, frq: frqBit });
+    const accuracyFrqBit = data.frq && data.frq.attempts ? t("insights-view_0141", { avg: fmtPct(data.frq.average) }) : "";
+    const accuracyHint = data.knowledge.attempts ? t("insights-view_0140", { acc: fmtPct(o.accuracy), frq: accuracyFrqBit }) : t("insights-view_0142");
+    tile(t("insights-view_0128"), String(data.knowledge.attempts), attemptsHint);
+    tile(t("insights-view_0129"), fmtPct(data.knowledge.accuracy), accuracyHint);
+    tile(t("insights-view_0130"), `${data.study.todayMinutes} min`, tp("insights-view_0143", data.study.streak));
+    tile(t("insights-view_0131"), String(data.cardStats.due), t("insights-view_0144", { total: data.cardStats.total }));
+    if (data.memory && data.memory.cards) tile(t("insights-view_0132"), fmtPct(data.memory.now), tp("insights-view_0145", data.memory.cards));
+    tile(t("insights-view_0133"), String(data.forward.total), tp("insights-view_0146", data.forward.days.filter((day) => day.count).length));
+    if (data.assignments) tile(t("insights-view_0134"), String(data.assignments.open), data.assignments.overdue ? t("insights-view_0147", { overdue: data.assignments.overdue, total: data.assignments.total }) : t("insights-view_0148", { today: data.assignments.dueToday, total: data.assignments.total }));
+    tile(t("insights-view_0135"), String(o.skipped), o.skipped ? t("insights-view_0149") : t("insights-view_0150"));
     renderGrade(root, data);
 
     root.createEl("h3", { cls: "qt-today-section", text: t("insights-view_0014") });
+    const loggedMinutes = tp("insights-view_0090", studyMinutes);
     root.createDiv({
       cls: "qt-hint",
-      text: `Last 12 weeks · ${activeDays} active day${activeDays === 1 ? "" : "s"} · ${studyMinutes} logged minute${studyMinutes === 1 ? "" : "s"}`,
+      text: tp("insights-view_0089", activeDays, { minutes: loggedMinutes }),
     });
     const heat = root.createDiv({ cls: "qt-dash-heat" });
     for (const week of data.heatmap) {
       const col = heat.createDiv({ cls: "qt-dash-week" });
       for (const day of week.days) {
         const cell = col.createDiv({ cls: `qt-dash-day is-level-${day.level}${day.future ? " is-future" : ""}` });
-        cell.setAttr("title", `${day.date}: ${day.minutes} study min · ${day.attempts} attempt${day.attempts === 1 ? "" : "s"}`);
-        cell.setAttr("aria-label", `${day.date}: ${day.minutes} study minutes, ${day.attempts} attempts`);
+        cell.setAttr("title", tp("insights-view_0091", day.attempts, { date: day.date, minutes: day.minutes }));
+        cell.setAttr("aria-label", t("insights-view_0092", { date: day.date, minutes: day.minutes, attempts: day.attempts }));
       }
     }
     const legend = root.createDiv({ cls: "qt-dash-legend" });
@@ -432,8 +442,9 @@ class InsightsView extends ItemView {
     renderRetention(root, data);
 
     const chips = root.createDiv({ cls: "qt-chips", attr: { role: "group", "aria-label": t("insights-view_0017") } });
-    for (const [field, label] of [["skill", "Skill"], ["domain", "Domain"], ["difficulty", "Difficulty"]]) {
-      const chip = chips.createEl("button", { text: label, cls: "qt-chip" });
+    for (const [field, key] of [["skill", "insights-view_0093"], ["domain", "insights-view_0094"], ["difficulty", "insights-view_0095"]]) {
+      const chip = chips.createEl("button", { text: t(key), // i18n-allow-dynamic: key is always one of the field label keys above
+        cls: "qt-chip" });
       if (this.overviewField === field) chip.addClass("is-selected");
       chip.setAttr("aria-pressed", this.overviewField === field ? "true" : "false");
       chip.addEventListener("click", () => {
@@ -454,7 +465,7 @@ class InsightsView extends ItemView {
         const row = list.createDiv({ cls: "qt-ins-row qt-dash-course" });
         const main = row.createDiv({ cls: "qt-ins-main" });
         main.createDiv({ cls: "qt-ins-name", text: course });
-        main.createDiv({ cls: "qt-hint", text: `${minutes} minute${minutes === 1 ? "" : "s"}` });
+        main.createDiv({ cls: "qt-hint", text: tp("insights-view_0096", minutes) });
         paintMeter(row, {
           pct: Math.round((minutes / max) * 100),
           band: "is-high",
@@ -561,16 +572,16 @@ class InsightsView extends ItemView {
     const ring = hero.createDiv({ cls: "qt-progress-ring" });
     ring.setCssProps({ "--qt-pct": `${progress.goal.pct}%` });
     ring.setAttr("role", "img");
-    ring.setAttr("aria-label", `${progress.goal.minutes} of ${progress.goal.goalMinutes} study minutes today`);
+    ring.setAttr("aria-label", t("insights-view_0151", { minutes: progress.goal.minutes, goal: progress.goal.goalMinutes }));
     const face = ring.createDiv({ cls: "qt-progress-ring-face" });
     face.createDiv({ cls: "qt-progress-ring-value", text: String(progress.goal.minutes) });
-    face.createDiv({ cls: "qt-progress-ring-label", text: `of ${progress.goal.goalMinutes} min` });
+    face.createDiv({ cls: "qt-progress-ring-label", text: t("insights-view_0097", { minutes: progress.goal.goalMinutes }) });
     const heroMain = hero.createDiv({ cls: "qt-progress-hero-main" });
     heroMain.createDiv({ cls: "qt-today-kicker", text: t("insights-view_0028") });
-    heroMain.createDiv({ cls: "qt-today-title", text: progress.goal.remaining ? `${progress.goal.remaining} min to go` : "Goal reached" });
+    heroMain.createDiv({ cls: "qt-today-title", text: progress.goal.remaining ? t("insights-view_0098", { minutes: progress.goal.remaining }) : t("insights-view_0099") });
     heroMain.createDiv({
       cls: "qt-today-meta",
-      text: `${progress.goal.streak} day streak · ${progress.study.weekMinutes} min in the last 7 days · ${progress.goal.sessionsToday} session${progress.goal.sessionsToday === 1 ? "" : "s"} today`,
+      text: tp("insights-view_0100", progress.goal.sessionsToday, { streak: progress.goal.streak, minutes: progress.study.weekMinutes }),
     });
     const heroRow = heroMain.createDiv({ cls: "qt-row qt-small-row" });
     heroRow.createEl("button", { text: t("insights-view_0029") }).addEventListener("click", () => p.openFocusLog());
@@ -584,24 +595,30 @@ class InsightsView extends ItemView {
     const tiles = root.createDiv({ cls: "qt-dash-stats" });
     const tile = (label, value, delta, unit, hint) => {
       const box = tiles.createDiv({ cls: "qt-dash-stat" });
+      const deltaSign = delta > 0 ? "+" : "";
       box.createDiv({ cls: "qt-dash-value", text: value });
       box.createDiv({ cls: "qt-dash-label", text: label });
       if (delta === null || delta === undefined) box.createDiv({ cls: "qt-hint", text: t("insights-view_0033") });
       else if (!delta) box.createDiv({ cls: "qt-progress-delta", text: t("insights-view_0034") });
-      else box.createDiv({ cls: `qt-progress-delta ${delta > 0 ? "is-up" : "is-down"}`, text: `${delta > 0 ? "+" : ""}${delta}${unit} vs last week` });
+      else box.createDiv({ cls: `qt-progress-delta ${delta > 0 ? "is-up" : "is-down"}`, text: t("insights-view_0101", { sign: deltaSign, delta, unit }) });
       if (hint) box.createDiv({ cls: "qt-hint", text: hint });
     };
+    const masteryDaysBit = progress.masteryDays ? t("insights-view_0155", { days: progress.masteryDays }) : "";
+    const masteryHint = t("insights-view_0156", { mastered: progress.mastery.mastered, total: progress.mastery.total, days: masteryDaysBit });
     if (momentum) {
-      tile("Accuracy", fmtPct(momentum.current.accuracy), momentum.accuracyDelta, " pts", `${momentum.current.attempts} attempt${momentum.current.attempts === 1 ? "" : "s"} this week`);
-      tile("Attempts", String(momentum.current.attempts), momentum.attemptsDelta, "", `${momentum.current.activeDays} active day${momentum.current.activeDays === 1 ? "" : "s"}`);
-      tile("Study time", `${momentum.current.minutes} min`, momentum.minutesDelta, " min", `Goal is ${progress.goal.goalMinutes} min a day`);
+      const weekAttemptsHint = tp("insights-view_0152", momentum.current.attempts);
+      const activeDaysHint = tp("insights-view_0153", momentum.current.activeDays);
+      const goalHint = t("insights-view_0154", { minutes: progress.goal.goalMinutes });
+      tile(t("insights-view_0129"), fmtPct(momentum.current.accuracy), momentum.accuracyDelta, " pts", weekAttemptsHint);
+      tile(t("insights-view_0128"), String(momentum.current.attempts), momentum.attemptsDelta, "", activeDaysHint);
+      tile(t("insights-view_0137"), `${momentum.current.minutes} min`, momentum.minutesDelta, " min", goalHint);
     }
     tile(
-      "Mastery",
+      t("insights-view_0136"),
       progress.mastery.total ? fmtPct(progress.mastery.total ? progress.mastery.mastered / progress.mastery.total : null) : "-",
       null,
       "",
-      `${progress.mastery.mastered} of ${progress.mastery.total} mastered${progress.masteryDays ? ` in the last ${progress.masteryDays} days` : ""}`
+      masteryHint
     );
 
     root.createEl("h3", { cls: "qt-today-section", text: t("insights-view_0035") });
@@ -624,7 +641,7 @@ class InsightsView extends ItemView {
     }
     const windowRow = root.createDiv({ cls: "qt-chips qt-progress-window" });
     for (const days of [0, ...MASTERY_WINDOWS]) {
-      const chip = windowRow.createEl("button", { text: days ? `Last ${days} days` : "All time", cls: "qt-chip" });
+      const chip = windowRow.createEl("button", { text: days ? t("insights-view_0168", { days }) : t("insights-view_0169"), cls: "qt-chip" });
       if (progress.masteryDays === days) chip.addClass("is-selected");
       chip.setAttr("aria-pressed", progress.masteryDays === days ? "true" : "false");
       chip.addEventListener("click", () => {
@@ -636,16 +653,16 @@ class InsightsView extends ItemView {
         this.render();
       });
     }
-    const scopeLabel = progress.masteryScope ? ` in ${progress.masteryScope}` : "";
-    const windowLabel = progress.masteryDays ? ` in the last ${progress.masteryDays} days` : "";
-    const practiceWindow = progress.masteryDays ? ` from the last ${progress.masteryDays} days` : "";
+    const scopeLabel = progress.masteryScope ? t("insights-view_0170", { scope: progress.masteryScope }) : "";
+    const windowLabel = progress.masteryDays ? t("insights-view_0171", { days: progress.masteryDays }) : "";
+    const practiceWindow = progress.masteryDays ? t("insights-view_0172", { days: progress.masteryDays }) : "";
     root.createDiv({
       cls: "qt-hint",
       text: mastery.total
-        ? `${mastery.tried} of ${mastery.total} question${mastery.total === 1 ? "" : "s"}${scopeLabel} tried${windowLabel}. Mastery is practice accuracy on each note, weakest band first.`
+        ? tp("insights-view_0173", mastery.total, { tried: mastery.tried, scope: scopeLabel, window: windowLabel })
         : progress.masteryScope
-          ? `No questions in ${progress.masteryScope} yet.`
-          : "No question notes yet. Every question you try lands in a band here.",
+          ? t("insights-view_0174", { scope: progress.masteryScope })
+          : t("insights-view_0175"),
     });
     if (!progress.masteryScopes.length) {
       root.createDiv({ cls: "qt-hint", text: t("insights-view_0039") });
@@ -660,14 +677,14 @@ class InsightsView extends ItemView {
         "aria-label",
         mastery.bands
           .filter((band) => band.count)
-          .map((band) => `${band.label}: ${band.count} question${band.count === 1 ? "" : "s"} (${fmtPct(band.pct)})`)
+          .map((band) => tp("insights-view_0176", band.count, { label: band.label, pct: fmtPct(band.pct) }))
           .join(" · ")
       );
       for (const band of mastery.bands) {
         if (!band.count) continue;
         const seg = stack.createDiv({ cls: `qt-progress-seg is-${band.id}` });
         seg.setCssProps({ "--qt-pct": `${band.pct * 100}%` });
-        seg.setAttr("title", `${band.label}: ${band.count} question${band.count === 1 ? "" : "s"} (${fmtPct(band.pct)})`);
+        seg.setAttr("title", tp("insights-view_0176", band.count, { label: band.label, pct: fmtPct(band.pct) }));
         /* The legend below is the readable copy of this bar. */
         seg.setAttr("aria-hidden", "true");
       }
@@ -676,17 +693,19 @@ class InsightsView extends ItemView {
         const line = legend.createDiv({ cls: "qt-progress-legend-row" });
         line.createSpan({ cls: `qt-progress-swatch is-${band.id}` });
         line.createSpan({ cls: "qt-progress-legend-label", text: band.label });
-        line.createSpan({ cls: "qt-progress-legend-count", text: `${band.count} · ${fmtPct(band.pct)}` });
+        line.createSpan({ cls: "qt-progress-legend-count", text: t("insights-view_0102", { count: band.count, pct: fmtPct(band.pct) }) });
         if (!band.count) continue;
         const go = line.createEl("button", { text: t("insights-view_0040"), cls: "qt-link" });
+        const bandLabel = band.label.toLowerCase();
         go.setAttr(
           "aria-label",
-          `Practice ${band.count} ${band.label.toLowerCase()} question${band.count === 1 ? "" : "s"}${scopeLabel}${practiceWindow}`
+          tp("insights-view_0177", band.count, { label: bandLabel, scope: scopeLabel, window: practiceWindow })
         );
         go.addEventListener("click", () => {
           const pool = bandQuestions(questionsInScope(questions, progress.masteryScope, registry), band.id, { days: progress.masteryDays, today: now });
-          const windowText = progress.masteryDays ? ` · last ${progress.masteryDays} days` : " · all time";
-          p.practiceQuestionPool(pool, `${band.label}${progress.masteryScope ? ` · ${progress.masteryScope}` : ""}${windowText}`);
+          const windowText = progress.masteryDays ? t("insights-view_0178", { days: progress.masteryDays }) : t("insights-view_0179");
+          const poolScope = progress.masteryScope ? t("insights-view_0180", { scope: progress.masteryScope }) : "";
+          p.practiceQuestionPool(pool, t("insights-view_0181", { label: band.label, scope: poolScope, window: windowText }));
         });
       }
       root.createDiv({ cls: "qt-hint", text: MASTERY_POOL_NOTE });
@@ -717,16 +736,16 @@ class InsightsView extends ItemView {
         main.createDiv({
           cls: "qt-hint",
           text: row.attempts
-            ? `${row.attempts} attempt${row.attempts === 1 ? "" : "s"} · ${row.minutes} min studied`
-            : `${row.notes} note${row.notes === 1 ? "" : "s"} · not tried yet · ${row.minutes} min studied`,
+            ? tp("insights-view_0182", row.attempts, { minutes: row.minutes })
+            : tp("insights-view_0183", row.notes, { minutes: row.minutes }),
         });
         const band = row.accuracy === null ? "" : row.accuracy < 0.6 ? "is-low" : row.accuracy < 0.8 ? "is-mid" : "is-high";
         paintMeter(line, {
           pct: Math.round((row.accuracy || 0) * 100),
           band,
-          label: `${row.course} practice accuracy`,
+          label: t("insights-view_0184", { course: row.course }),
           text: fmtPct(row.accuracy),
-          valueText: row.accuracy === null ? "not tried yet" : fmtPct(row.accuracy),
+          valueText: row.accuracy === null ? t("insights-view_0185") : fmtPct(row.accuracy),
         });
         if (row.notes && row.course !== "No course") {
           line.createEl("button", { text: t("insights-view_0044") }).addEventListener("click", () => p.practiceWith({ course: [row.course] }, "smart"));
@@ -738,19 +757,19 @@ class InsightsView extends ItemView {
       root.createEl("h3", { cls: "qt-today-section", text: t("insights-view_0045") });
       root.createDiv({
         cls: "qt-hint",
-        text: `${progress.frq.attempts} saved FRQ attempt${progress.frq.attempts === 1 ? "" : "s"} averaging ${fmtPct(progress.frq.average / 100)}. This uses the same practice-accuracy scale as questions, not a predicted AP score.`,
+        text: tp("insights-view_0103", progress.frq.attempts, { avg: fmtPct(progress.frq.average / 100) }),
       });
       const frqList = root.createDiv({ cls: "qt-ins-list" });
       for (const row of progress.frq.courses.slice(0, 6)) {
         const line = frqList.createDiv({ cls: "qt-ins-row" });
         const main = line.createDiv({ cls: "qt-ins-main" });
         main.createDiv({ cls: "qt-ins-name", text: row.course });
-        main.createDiv({ cls: "qt-hint", text: `${row.attempts} attempt${row.attempts === 1 ? "" : "s"} · ${row.band}` });
+        main.createDiv({ cls: "qt-hint", text: tp("insights-view_0104", row.attempts, { band: row.band }) });
         const band = row.average < 60 ? "is-low" : row.average < 80 ? "is-mid" : "is-high";
         paintMeter(line, {
           pct: Math.round(row.average),
           band,
-          label: `${row.course} free-response average`,
+          label: t("insights-view_0217", { course: row.course }),
           text: fmtPct(row.average / 100),
           valueText: fmtPct(row.average / 100),
         });
@@ -763,10 +782,10 @@ class InsightsView extends ItemView {
     if (next.weak) {
       const line = box.createDiv({ cls: "qt-progress-next-row" });
       const main = line.createDiv({ cls: "qt-ins-main" });
-      main.createDiv({ cls: "qt-ins-name", text: `Weakest skill: ${next.weak.value}` });
+      main.createDiv({ cls: "qt-ins-name", text: t("insights-view_0105", { value: next.weak.value }) });
       main.createDiv({
         cls: "qt-hint",
-        text: `${fmtPct(next.weak.accuracy)} correct over ${next.weak.attempts} attempt${next.weak.attempts === 1 ? "" : "s"}`,
+        text: tp("insights-view_0106", next.weak.attempts, { accuracy: fmtPct(next.weak.accuracy) }),
       });
       line.createEl("button", { text: t("insights-view_0047"), cls: "mod-cta" }).addEventListener("click", () => p.practiceWith({ skill: [next.weak.value] }, "smart"));
     } else {
@@ -774,11 +793,11 @@ class InsightsView extends ItemView {
     }
     box.createDiv({
       cls: "qt-hint",
-      text: `${next.due} due · ${next.fresh} new · ${next.hidden} hidden · ${next.dueCards} card${next.dueCards === 1 ? "" : "s"} due`,
+      text: tp("insights-view_0107", next.dueCards, { due: next.due, fresh: next.fresh, hidden: next.hidden }),
     });
     const row = box.createDiv({ cls: "qt-row qt-small-row" });
-    if (next.due) row.createEl("button", { text: `Review ${next.due} due`, cls: "mod-cta" }).addEventListener("click", () => p.practiceWith({}, "due"));
-    if (next.fresh) row.createEl("button", { text: `Practice ${next.fresh} new` }).addEventListener("click", () => p.practiceWith({}, "unseen"));
+    if (next.due) row.createEl("button", { text: t("insights-view_0108", { due: next.due }), cls: "mod-cta" }).addEventListener("click", () => p.practiceWith({}, "due"));
+    if (next.fresh) row.createEl("button", { text: t("insights-view_0109", { fresh: next.fresh }) }).addEventListener("click", () => p.practiceWith({}, "unseen"));
     if (cards.length) row.createEl("button", { text: next.dueCards ? "Review flashcards" : "Open flashcards" }).addEventListener("click", () => p.activateCards());
 
     root.createDiv({ cls: "qt-hint qt-dash-privacy", text: t("insights-view_0049") });
@@ -820,15 +839,16 @@ class InsightsView extends ItemView {
       paintMeter(line, {
         pct: Math.round(row.effective * 100),
         band,
-        label: `${adaptiveFacetName(row)} credit-weighted accuracy`,
+          label: t("insights-view_0157", { name: adaptiveFacetName(row) }),
         text: fmtPct(row.effective),
         valueText: fmtPct(row.effective),
       });
       if (!row.pool.length) continue;
       const go = line.createEl("button", { text: t("insights-view_0052") });
       const scope = row.scopeLabel || row.scope;
-      go.setAttr("aria-label", `Practice ${row.label.toLowerCase()} ${row.value}${scope ? ` in ${scope}` : ""}`);
-      go.addEventListener("click", () => this.plugin.practiceQuestionPool(row.pool, `Adaptive focus · ${adaptiveFacetName(row)}`));
+      const goScope = scope ? t("insights-view_0158", { scope }) : "";
+      go.setAttr("aria-label", t("insights-view_0159", { label: row.label.toLowerCase(), value: row.value, scope: goScope }));
+      go.addEventListener("click", () => p.practiceQuestionPool(row.pool, t("insights-view_0160", { name: adaptiveFacetName(row) })));
     }
     root.createDiv({ cls: "qt-hint", text: t("insights-view_0053") });
   }
@@ -840,32 +860,35 @@ class InsightsView extends ItemView {
     root.createDiv({
       cls: "qt-count",
       text: o.attempts
-        ? `${o.attempts} attempt${o.attempts === 1 ? "" : "s"} on ${o.seen} of ${o.notes} questions · ${fmtPct(o.accuracy)} correct · ${fmtClock(Math.round(o.avgSeconds))} per question`
-        : `${o.notes} questions, none attempted yet.`,
+        ? tp("insights-view_0161", o.attempts, { seen: o.seen, notes: o.notes, accuracy: fmtPct(o.accuracy), seconds: fmtClock(Math.round(o.avgSeconds)) })
+        : t("insights-view_0162", { notes: o.notes }),
     });
 
     this.renderWeekly(root, questions);
 
     const weak = weakestRow(computeStats(questions, "skill"));
     if (weak && weak.accuracy < 1) {
-      const b = root.createEl("button", { cls: "mod-cta qt-primary", text: `Practice my weakest skill: ${weak.value}` });
+      const weakNote = weak.attempts < WEAK_MIN_ATTEMPTS ? t("insights-view_0112") : "";
+      const b = root.createEl("button", { cls: "mod-cta qt-primary", text: t("insights-view_0110", { value: weak.value }) });
       root.createDiv({
         cls: "qt-hint",
-        text: `${fmtPct(weak.accuracy)} correct over ${weak.attempts} attempt${weak.attempts === 1 ? "" : "s"}${weak.attempts < WEAK_MIN_ATTEMPTS ? " (not many yet, so this may change)" : ""}.`,
+        text: tp("insights-view_0111", weak.attempts, { accuracy: fmtPct(weak.accuracy), note: weakNote }),
       });
       b.addEventListener("click", () => p.practiceWith({ skill: [weak.value] }, "smart"));
     } else {
       root.createDiv({
         cls: "qt-hint",
         text: weak
-          ? "Every skill you've tried is at 100%. Nothing to fix yet."
-          : "Your weakest skill shows up here once your notes have a skill property and you've answered some questions.",
+          ? t("insights-view_0163")
+          : t("insights-view_0164"),
       });
     }
 
+    const STAT_FIELD_KEYS = { skill: "insights-view_0093", domain: "insights-view_0094", difficulty: "insights-view_0095", folder: "insights-view_0123" };
     const chips = root.createDiv({ cls: "qt-chips", attr: { role: "group", "aria-label": t("insights-view_0054") } });
-    for (const [key, label] of STAT_FIELDS) {
-      const c = chips.createEl("button", { text: label, cls: "qt-chip" });
+    for (const [key] of STAT_FIELDS) {
+      const c = chips.createEl("button", { text: t(STAT_FIELD_KEYS[key] || STAT_FIELD_KEYS.skill), // i18n-allow-dynamic: key is always one of the stat field keys above
+        cls: "qt-chip" });
       if (this.field === key) c.addClass("is-selected");
       c.setAttr("aria-pressed", this.field === key ? "true" : "false");
       c.addEventListener("click", () => {
@@ -933,7 +956,7 @@ class InsightsView extends ItemView {
           // A failed build used to leave the button disabled for good, so the
           // only control on an empty panel stopped responding with no way back.
           button.disabled = false;
-          new Notice(`The knowledge record could not be built: ${(e && e.message) || e}. Nothing was changed; try again.`, 8000);
+          new Notice(t("insights-view_0113", { detail: (e && e.message) || e }), 8000);
         }
       });
       return;
@@ -951,27 +974,27 @@ class InsightsView extends ItemView {
           this.render();
         } catch (e) {
           button.disabled = false;
-          new Notice(`The knowledge record could not be built: ${(e && e.message) || e}. Nothing was changed; try again.`, 8000);
+          new Notice(t("insights-view_0113", { detail: (e && e.message) || e }), 8000);
         }
       });
       return;
     }
 
     const kpis = root.createDiv({ cls: "qt-knowledge-kpis" });
-    for (const [value, label] of [
-      [summary.notes, "Notes"],
-      [summary.concepts, "Concepts"],
-      [summary.known, "Known"],
-      [summary.due, "Due"],
+    for (const [value, key] of [
+      [summary.notes, "insights-view_0124"],
+      [summary.concepts, "insights-view_0125"],
+      [summary.known, "insights-view_0126"],
+      [summary.due, "insights-view_0127"],
     ]) {
       const card = kpis.createDiv({ cls: "qt-knowledge-kpi" });
       card.createEl("b", { text: String(value) });
-      card.createSpan({ text: label });
+      card.createSpan({ text: t(key) }); // i18n-allow-dynamic: key is always one of the KPI label keys above
     }
     if (summary.missing) {
       root.createDiv({
         cls: "qt-hint qt-knowledge-missing",
-        text: `${summary.missing} source note${summary.missing === 1 ? "" : "s"} missing. Their concepts are retained as owed until the note returns or is removed.`,
+        text: tp("insights-view_0114", summary.missing),
       });
     }
     const actions = root.createDiv({ cls: "qt-knowledge-actions" });
@@ -982,7 +1005,7 @@ class InsightsView extends ItemView {
         await plugin.rebuildKnowledgeRecord();
         this.render();
       } catch (e) {
-        new Notice(`The knowledge record could not be rebuilt: ${(e && e.message) || e}. Nothing was changed; try again.`, 8000);
+        new Notice(t("insights-view_0115", { detail: (e && e.message) || e }), 8000);
         rebuild.disabled = false;
       }
     });
@@ -999,16 +1022,17 @@ class InsightsView extends ItemView {
         const link = main.createEl("a", { cls: `qt-link is-${row.band}`, text: row.label });
         makeKeyboardClickable(link, () => this.openKnowledgeNote(row.path), { role: "link" });
         if (row.missing) line.addClass("is-missing");
+        const conceptMissing = row.missing ? t("insights-view_0117") : "";
         main.createDiv({
           cls: "qt-hint",
-          text: `${row.known}/${row.total} concepts known · ${row.tested} tested · ${row.due} due${row.missing ? " · source missing" : ""}`,
+          text: t("insights-view_0116", { known: row.known, total: row.total, tested: row.tested, due: row.due, missing: conceptMissing }),
         });
         const band = row.band === "strong" ? "is-high" : row.band === "developing" ? "is-mid" : row.band === "weak" ? "is-low" : "";
         const covered = `${Math.round(row.coverage * 100)}%`;
         paintMeter(line, {
           pct: Math.round(row.coverage * 100),
           band,
-          label: `${row.label} concept coverage`,
+          label: t("insights-view_0213", { label: row.label }),
           text: covered,
           valueText: covered,
         });
@@ -1024,10 +1048,11 @@ class InsightsView extends ItemView {
         const main = line.createDiv({ cls: "qt-ins-main" });
         const title = main.createDiv({ cls: "qt-knowledge-mis-title" });
         title.createSpan({ cls: "qt-knowledge-mis-label", text: row.label });
-        title.createSpan({ cls: `qt-knowledge-state is-${row.open ? "open" : "fixed"}`, text: row.open ? "Open" : "Fixed" });
+        title.createSpan({ cls: `qt-knowledge-state is-${row.open ? "open" : "fixed"}`, text: row.open ? t("insights-view_0214") : t("insights-view_0215") });
+        const misconceptionConcepts = row.concepts.length ? t("insights-view_0119", { concepts: row.concepts.join(", ") }) : "";
         main.createDiv({
           cls: "qt-hint",
-          text: `${row.count} miss${row.count === 1 ? "" : "es"} across ${row.notes.length} note${row.notes.length === 1 ? "" : "s"}${row.concepts.length ? ` · ${row.concepts.join(", ")}` : ""}`,
+          text: tp("insights-view_0118", row.count, { notes: row.notes.length, concepts: misconceptionConcepts }),
         });
       }
     }
@@ -1044,9 +1069,11 @@ class InsightsView extends ItemView {
         const line = list.createDiv({ cls: "qt-ins-row qt-knowledge-concept" });
         const main = line.createDiv({ cls: "qt-ins-main" });
         main.createDiv({ cls: "qt-knowledge-concept-label", text: concept.label });
+        const conceptMissingNote = concept.missingNote ? t("insights-view_0216") : "";
+        const conceptTag = concept.lastError ? t("insights-view_0165", { tag: knowledgeRecord.tagLabel(concept.lastError).toLowerCase() }) : "";
         main.createDiv({
           cls: "qt-hint",
-          text: `${concept.noteLabel}${concept.missingNote ? " (source missing)" : ""} · ${concept.correct}/${concept.attempts} right${concept.lastError ? ` · ${knowledgeRecord.tagLabel(concept.lastError).toLowerCase()}` : ""}`,
+          text: t("insights-view_0120", { label: concept.noteLabel, missing: conceptMissingNote, correct: concept.correct, attempts: concept.attempts, tag: conceptTag }),
         });
       }
     }
@@ -1084,23 +1111,23 @@ class InsightsView extends ItemView {
         () => {
           const file = this.app.vault.getAbstractFileByPath(row.path) || (this.app.metadataCache.getFirstLinkpathDest ? this.app.metadataCache.getFirstLinkpathDest(row.path, "") : null);
           if (file) this.app.workspace.getLeaf("tab").openFile(file);
-          else root.createDiv({ cls: "qt-hint", text: `That source note is no longer in the vault: ${row.path}` });
+          else root.createDiv({ cls: "qt-hint", text: t("insights-view_0121", { path: row.path }) });
         },
         { role: "link" }
       );
       main.createDiv({
         cls: "qt-hint",
         text: row.attempts
-          ? `${row.questions} question${row.questions === 1 ? "" : "s"} · ${fmtPct(row.accuracy)} correct over ${row.attempts} attempt${row.attempts === 1 ? "" : "s"}`
-          : `${row.questions} question${row.questions === 1 ? "" : "s"} · not tried yet`,
+          ? tp("insights-view_0166", row.attempts, { questions: row.questions, accuracy: fmtPct(row.accuracy) })
+          : t("insights-view_0167", { questions: row.questions }),
       });
       const band = row.band === "weak" ? "is-low" : row.band === "developing" ? "is-mid" : row.band === "strong" ? "is-high" : "";
       paintMeter(line, {
         pct: Math.round((row.accuracy || 0) * 100),
         band,
-        label: `${row.label} practice accuracy`,
+        label: t("insights-view_0184", { course: row.label }),
         text: row.accuracy === null ? "—" : fmtPct(row.accuracy),
-        valueText: row.accuracy === null ? "not tried yet" : fmtPct(row.accuracy),
+        valueText: row.accuracy === null ? t("insights-view_0185") : fmtPct(row.accuracy),
       });
     }
     root.createDiv({ cls: "qt-hint", text: t("insights-view_0073") });
@@ -1148,7 +1175,7 @@ class InsightsView extends ItemView {
       main.createDiv({ cls: "qt-ins-name", text: row.criterion });
       main.createDiv({
         cls: "qt-hint",
-        text: `${row.course} · short in ${row.misses} of ${row.attempts} attempt${row.attempts === 1 ? "" : "s"}`,
+        text: tp("insights-view_0122", row.attempts, { course: row.course, misses: row.misses }),
       });
       const go = line.createEl("button", { text: t("insights-view_0079"), cls: "qt-link" });
       go.addEventListener("click", () => this.plugin.openFrqGrader(row.path ? { path: row.path } : undefined));
@@ -1176,10 +1203,10 @@ class InsightsView extends ItemView {
       const listId = `qt-ins-notes-${slug}`;
       const box = root.createDiv({ cls: "qt-ins-group", attr: { role: "group", "aria-labelledby": headId } });
       const head = box.createDiv({ cls: "qt-fset-head" });
-      head.createEl("h4", { cls: "qt-ins-name", text: g.type || "No reason picked", attr: { id: headId } });
+      head.createEl("h4", { cls: "qt-ins-name", text: g.type || t("insights-view_0206"), attr: { id: headId } });
       head.createSpan({
         cls: "qt-hint",
-        text: g.type ? `${g.notes.length} still missed · ${g.total} in all` : `${g.notes.length} still missed`,
+        text: g.type ? tp("insights-view_0207", g.notes.length, { total: g.total }) : tp("insights-view_0208", g.notes.length),
       });
       const expanded = Boolean(this.showAll[key]);
       const shown = expanded ? g.notes : g.notes.slice(0, 8);
@@ -1192,7 +1219,7 @@ class InsightsView extends ItemView {
         if (bits) row.createSpan({ cls: "qt-hint", text: bits });
       }
       if (g.notes.length > shown.length || expanded) {
-        const more = box.createEl("button", { text: expanded ? "Show fewer" : `Show all ${g.notes.length}`, cls: "qt-link" });
+        const more = box.createEl("button", { text: expanded ? t("insights-view_0209") : tp("insights-view_0210", g.notes.length), cls: "qt-link" });
         more.setAttr("aria-expanded", expanded ? "true" : "false");
         more.setAttr("aria-controls", listId);
         this.claimFocus(`showall:${key}`, more);
@@ -1201,7 +1228,7 @@ class InsightsView extends ItemView {
           this.render(`showall:${key}`);
         });
       }
-      const go = box.createEl("button", { text: g.type ? `Practice these (${g.notes.length})` : `Practice all missed` });
+      const go = box.createEl("button", { text: g.type ? tp("insights-view_0211", g.notes.length) : t("insights-view_0212") });
       go.addEventListener("click", () => p.practiceWith(g.type ? { last_error_type: [g.type] } : {}, "missed"));
     }
   }

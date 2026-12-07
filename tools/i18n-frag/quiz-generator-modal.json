@@ -63,7 +63,7 @@
     "en": "Question brief",
     "ctx": "prop \"aria-label\": @141",
     "vars": [],
-    "es": "Instrucción"
+    "es": "Instrucción para las preguntas"
   },
   "quiz-generator-modal_0012": {
     "en": "Name the subject, level, exam style, difficulty or source preference. Examples: “hard IB biology questions on membranes” or “US History questions in a document-based style”.",
@@ -119,7 +119,7 @@
     "en": "Questions are original and may be wrong. A blind answer check runs before you see the list, and you can untick anything before Create questions.",
     "ctx": "prop text: @195",
     "vars": [],
-    "es": "Las preguntas son originales y pueden estar mal. Antes de ver la lista se pasa una verificación ciega, y puedes desmarcar lo que sea antes de Crear preguntas."
+    "es": "Las preguntas son originales y pueden estar mal. Antes de ver la lista se pasa una verificación ciega de respuestas, y puedes desmarcar lo que sea antes de Crear preguntas."
   },
   "quiz-generator-modal_0021": {
     "en": "Cancel",

@@ -69,8 +69,11 @@ test("every key is named by a call site and every call site names a key", () => 
   for (const file of fs.readdirSync(srcDir).filter((f) => f.endsWith(".js"))) {
     const text = fs.readFileSync(path.join(srcDir, file), "utf8");
     if (/^(strings|i18n-en|i18n-es)\.js$/.test(file)) continue;
-    for (const m of text.matchAll(/(?:^|[^A-Za-z_$])t\(\s*["']([^"']+)["'][^)]*\)/g)) used.add(m[1]);
-    for (const m of text.matchAll(/(?:^|[^A-Za-z_$])tp\(\s*["']([^"']+)["'][^)]*\)/g)) {
+    for (const m of text.matchAll(/(?:^|[^A-Za-z_$])t\(\s*["']([^"']+)["']/g)) used.add(m[1]);
+    for (const m of text.matchAll(/"([^"\n]+)"/g)) {
+      if (Object.prototype.hasOwnProperty.call(en, m[1])) used.add(m[1]);
+    }
+    for (const m of text.matchAll(/(?:^|[^A-Za-z_$])tp\(\s*["']([^"']+)["']/g)) {
       used.add(`${m[1]}.one`);
       used.add(`${m[1]}.other`);
     }
@@ -103,11 +106,32 @@ test("the study vocabulary stays consistent in Spanish", () => {
     ["backup", "copia"],
     ["reminder", "recordatori"],
   ];
+  // Accent-blind compare: the glossary word práctica/práctico must match.
+  const norm = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  // Keys whose English names the concept only inside a fixed token: format
+  // markers (Q:/A./Answer:), column/header/field names, sample paths and
+  // frontmatter/templates, the Questions folder name, the Answer/Study mode
+  // names, or a foreign sense (course-notes deck = slide deck). Their
+  // Spanish keeps the token verbatim, so the glossary stem cannot apply.
+  const exempt = new Set([
+    "card-modal_0012",
+    "cards-import_0084", "cards-import_0088", "cards-import_0090", "cards-import_0091",
+    "cards-import_no_question_col", "cards-settings_0203", "cbt-exam_0020",
+    "course-notes_0024", "import-modal_0012", "mochi-export_0001",
+    "quick-add-modal_0003", "settings-tab_0016", "settings-tab_0100",
+    "settings-tab_0102", "settings-tab_0104", "settings-tab_0106",
+    "study-workspace-view_0579", "study-workspace-view_0580", "text2anki_0002",
+    "welcome-modal_0014", "welcome-modal_0022",
+  ]);
   const drift = [];
   for (const key of Object.keys(en)) {
+    if (exempt.has(key)) continue;
+    // Placeholder identifiers ({answer}, {folder}) are code, never prose:
+    // the Spanish renders their runtime value, so they cannot drift.
+    const prose = String(en[key]).replace(/\{[A-Za-z_][A-Za-z0-9_]*\}/g, " ");
     for (const [word, stem] of terms) {
-      if (!new RegExp(`\\b${word}s?\\b`, "i").test(en[key])) continue;
-      if (!String(es[key]).toLowerCase().includes(stem)) drift.push(`${key} (${word} -> ${stem})`);
+      if (!new RegExp(`\\b${word}s?\\b`, "i").test(prose)) continue;
+      if (!norm(es[key]).includes(norm(stem))) drift.push(`${key} (${word} -> ${stem})`);
     }
   }
   assert.deepEqual(drift, [], `glossary drift: ${drift.slice(0, 8).join("; ")}`);

@@ -230,7 +230,7 @@ function renderGlobalAbout(containerEl, plugin, redisplay) {
     .setName(t("settings-global_0029"))
     .setDesc(t("settings-global_0030"))
     .addText((field) =>
-      t
+      field
         .setPlaceholder(t("settings-global_0031"))
         .setValue(support.feedbackUrl)
         .onChange(async (v) => {
@@ -242,7 +242,7 @@ function renderGlobalAbout(containerEl, plugin, redisplay) {
     .setName(t("settings-global_0032"))
     .setDesc(t("settings-global_0033"))
     .addText((field) =>
-      t
+      field
         .setPlaceholder(t("settings-global_0034"))
         .setValue(support.donationUrl)
         .onChange(async (v) => {

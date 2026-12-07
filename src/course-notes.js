@@ -241,15 +241,15 @@ class CourseNotesModal extends QtModal {
     new Setting(el)
       .setName(t("course-notes_0008"))
       .setDesc(t("course-notes_0009"))
-      .addText((t) => t.setPlaceholder(t("course-notes_0010")).setValue(this.title).onChange((v) => (this.title = v)));
+      .addText((text) => text.setPlaceholder(t("course-notes_0010")).setValue(this.title).onChange((v) => (this.title = v)));
     new Setting(el)
       .setName(t("course-notes_0011"))
       .setDesc(t("course-notes_0012"))
-      .addText((t) => t.setPlaceholder(t("course-notes_0013")).setValue(this.course).onChange((v) => (this.course = v)));
+      .addText((text) => text.setPlaceholder(t("course-notes_0013")).setValue(this.course).onChange((v) => (this.course = v)));
     new Setting(el)
       .setName(t("course-notes_0014"))
       .setDesc(t("course-notes_0015"))
-      .addText((t) => t.setPlaceholder(t("course-notes_0016")).setValue(this.pages).onChange((v) => (this.pages = v)));
+      .addText((text) => text.setPlaceholder(t("course-notes_0016")).setValue(this.pages).onChange((v) => (this.pages = v)));
     new Setting(el)
       .setName(t("course-notes_0017"))
       .setDesc(t("course-notes_0018"))

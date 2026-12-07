@@ -225,7 +225,7 @@
     "en": "Write the current deck as Quizlet text, Anki text, an Anki .apkg package, a Mochi .mochi file, a LearnKit note, or a Kahoot, Blooket or Gimkit CSV. Question-set choices and the correct answer stay with the card.",
     "ctx": ".setDesc @63",
     "vars": [],
-    "es": "Escribe el mazo actual como texto Quizlet, texto Anki, paquete .apkg de Anki, archivo .mochi de Mochi, nota LearnKit o CSV de Kahoot, Blooket o Gimkit. Las opciones y la respuesta correcta acompañan a la tarjeta."
+    "es": "Escribe el mazo actual como texto Quizlet, texto Anki, paquete .apkg de Anki, archivo .mochi de Mochi, nota LearnKit o CSV de Kahoot, Blooket o Gimkit. Las opciones del conjunto de preguntas y la respuesta correcta acompañan a la tarjeta."
   },
   "cards-settings_0039": {
     "en": "Export cards",
@@ -909,7 +909,7 @@
     "en": "On the simple ladder, each further correct answer in a row adds 15% to the next interval, up to four steps. FSRS and SM-2 already adapt from their own memory state. Off by default.",
     "ctx": ".setDesc @746",
     "vars": [],
-    "es": "En la escala simple, cada acierto seguido suma un 15 % al próximo intervalo, hasta cuatro pasos. FSRS y SM-2 ya se adaptan desde su propio estado de memoria. Desactivado por defecto."
+    "es": "En la escala simple, cada respuesta correcta seguida suma un 15 % al próximo intervalo, hasta cuatro pasos. FSRS y SM-2 ya se adaptan desde su propio estado de memoria. Desactivado por defecto."
   },
   "cards-settings_0153": {
     "en": "Due markers in the file explorer",

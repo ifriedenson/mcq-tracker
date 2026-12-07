@@ -43,7 +43,12 @@ test("the practice pane keeps the names, timers and labels the audit added", () 
 test("the import dialog keeps its progress readings and announcements", () => {
   const s = source("import-modal.js");
   assert.equal((s.match(/role: "progressbar"/g) || []).length, 3, "the batch row, running and success bars stay named progress readings");
-  assert.equal((s.match(/"aria-label": "Import progress"/g) || []).length, 3, "each one says what it measures");
+  const importBars = ["import-modal_0029", "import-modal_0057", "import-modal_0060"];
+  const importFrag = JSON.parse(fs.readFileSync(path.join(root, "tools", "i18n-frag", "import-modal.json"), "utf8"));
+  for (const key of importBars) {
+    assert.match(s, new RegExp(`"aria-label": t\\("${key}"\\)`), `${key} still names its bar`);
+    assert.equal(importFrag[key].en, "Import progress", `${key} keeps its English name`);
+  }
   assert.match(s, /qt-import-selection", attr: \{ role: "status", "aria-live": "polite" \}/, "the review count stays a status line");
   assert.equal((s.match(/cls: "qt-error", attr: \{ role: "alert" \}/g) || []).length, 2, "both failure screens stay announced");
   assert.match(s, /qt-import-addmore-hint/, "the queue button keeps its visible sentence");
@@ -51,24 +56,51 @@ test("the import dialog keeps its progress readings and announcements", () => {
 });
 
 test("the swept views keep the accessible names the review added", () => {
+  const frag = (file) => JSON.parse(fs.readFileSync(path.join(root, "tools", "i18n-frag", file), "utf8"));
+  // Converted names pin the t() call site plus the English the catalogue keeps.
+  const enPins = [
+    ["exam-view.json", "exam-view_0033", "Pick questions"],
+    ["exam-view.json", "exam-view_0039", "Saved blueprint"],
+    ["exam-view.json", "exam-view_0014", "Sections"],
+    ["insights-view.json", "insights-view_0037", "Show mastery for"],
+    ["insights-view.json", "insights-view_0005", "Insights sections"],
+    ["local-events-view.json", "local-events-view_0002", "Category"],
+    ["local-events-view.json", "local-events-view_0004", "Colour"],
+    ["local-events-view.json", "local-events-view_0006", "Repeat"],
+    ["local-events-view.json", "local-events-view_0008", "Description"],
+    ["practice-view.json", "practice-view_0026", "Filter preset"],
+    ["practice-view.json", "practice-view_0075", "Session length"],
+    ["practice-view.json", "practice-view_0078", "Session length value"],
+    ["ai-connection-form.json", "ai-connection-form_0003", "AI provider"],
+    ["ai-connection-form.json", "ai-connection-form_0010", "API key"],
+    ["ai-connection-form.json", "ai-connection-form_0015", "Model"],
+    ["ai-connection-form.json", "ai-connection-form_0019", "Model name"],
+    ["reference-view.json", "reference-view_0186", "AP course"],
+    ["reference-view.json", "reference-view_0196", "Exam"],
+    ["reference-view.json", "reference-view_0202", "Target AP score"],
+    ["study-stats-view.json", "study-stats-view_0028", "{when}: future day, nothing recorded yet"],
+  ];
   const expected = [
-    ["exam-view.js", [/aria-label": `Questions in section \$\{i \+ 1\}`/, /aria-label": `Minutes in section \$\{i \+ 1\}`/, /aria-label": "Pick questions"/, /aria-label": "Saved blueprint"/]],
-    ["insights-view.js", [/aria-label": "Show mastery for"/, /"aria-label": "Insights sections"/, /role: "tablist"/, /"role", "tabpanel"/]],
+    ["exam-view.js", [/aria-label": `Questions in section \$\{i \+ 1\}`/, /aria-label": `Minutes in section \$\{i \+ 1\}`/, /aria-label": t\("exam-view_0033"\)/, /aria-label": t\("exam-view_0039"\)/]],
+    ["insights-view.js", [/aria-label": t\("insights-view_0037"\)/, /"aria-label": t\("insights-view_0005"\)/, /role: "tablist"/, /"role", "tabpanel"/]],
     ["today-view.js", [/aria-labelledby": scopeLabelId/]],
-    ["local-events-view.js", [/aria-label": label/, /aria-label": "Category"/, /aria-label": "Colour"/, /aria-label": "Repeat"/, /aria-label": "Description"/]],
-    ["practice-view.js", [/aria-label": "Filter preset"/, /aria-labelledby": "qt-practice-mode-label"/, /aria-label": "Session length"/, /aria-label": "Session length value"/]],
-    ["ai-connection-form.js", [/aria-label": "AI provider"/, /aria-label": "API key"/, /aria-label": "Model"/, /aria-label": "Model name"/]],
-    ["reference-view.js", [/qt-ref-punnett-field[\s\S]{0,200}"aria-label": label/, /aria-label": "AP course"/, /aria-label": "Exam"/, /aria-label": "Target AP score"/]],
-    ["study-workspace-view.js", [/aria-label": label/, /aria-label": SCORE_LABELS\[dimension\]/, /label: `Read sentence \$\{index \+ 1\} aloud`/]],
-    ["study-stats-view.js", [/aria-disabled", "true"/, /future day, nothing recorded yet/, /shortDay\(day\.date\)/, /No reviews recorded on/]],
+    ["local-events-view.js", [/aria-label": label/, /aria-label": t\("local-events-view_0002"\)/, /aria-label": t\("local-events-view_0004"\)/, /aria-label": t\("local-events-view_0006"\)/, /aria-label": t\("local-events-view_0008"\)/]],
+    ["practice-view.js", [/aria-label": t\("practice-view_0026"\)/, /aria-labelledby": "qt-practice-mode-label"/, /aria-label": t\("practice-view_0075"\)/, /aria-label": t\("practice-view_0078"\)/]],
+    ["ai-connection-form.js", [/aria-label": t\("ai-connection-form_0003"\)/, /aria-label": t\("ai-connection-form_0010"\)/, /aria-label": t\("ai-connection-form_0015"\)/, /aria-label": t\("ai-connection-form_0019"\)/]],
+    ["reference-view.js", [/qt-ref-punnett-field[\s\S]{0,200}"aria-label": label/, /aria-label": t\("reference-view_0186"\)/, /aria-label": t\("reference-view_0196"\)/, /aria-label": t\("reference-view_0202"\)/]],
+    ["study-workspace-view.js", [/aria-label": label/, /aria-label": t\(SCORE_LABELS\[dimension\]\)/, /label: `Read sentence \$\{index \+ 1\} aloud`/]],
+    ["study-stats-view.js", [/aria-disabled", "true"/, /t\("study-stats-view_0028", \{ when \}\)/, /shortDay\(day\.date\)/, /No reviews recorded on/]],
     ["assignments-view.js", [/Open assignment: \$\{a\.title\}/, /Gradebook counts:/, /Showing \$\{count\}/, /role: "status", "aria-live": "polite"/]],
-    ["exam-view.js", [/Question \$\{i \+ 1\}/, /aria-current", current/, /aria-live", "off"/, /role: "group", "aria-label": "Sections"/, /Section \$\{next \+ 1\} of/]],
+    ["exam-view.js", [/Question \$\{i \+ 1\}/, /aria-current", current/, /aria-live", "off"/, /role: "group", "aria-label": t\("exam-view_0014"\)/, /Section \$\{next \+ 1\} of/]],
     ["import-window.js", [/setAttribute\("role", "region"\)/, /"Import questions"/, /tabindex/ , /focusPanel\(session\)/]],
     ["view-helpers.js", [/aria-label": `Match item \$\{i \+ 1\}`/]],
   ];
   for (const [file, patterns] of expected) {
     const text = source(file);
     for (const pattern of patterns) assert.match(text, pattern, `${file} keeps ${pattern}`);
+  }
+  for (const [file, key, en] of enPins) {
+    assert.equal(frag(file)[key].en, en, `${key} keeps its English name`);
   }
 });
 

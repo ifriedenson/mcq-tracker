@@ -11,32 +11,34 @@ const path = require("node:path");
 const EXPECTED = [
   ["src/agent-view.js", "Could not insert the reply: ${errorDetail(error)}. The note was not changed; open it and try again."],
   ["src/assignments-modal.js", "Could not save the assignment: ${errorDetail(e)}. Your edits are still on the form"],
-  ["src/calendar-view.js", "Could not add that .ics file: ${errorDetail(e)}. Check the file is a calendar export"],
+  // Converted to a catalogue key: the call site plus the exact catalogue
+  // English pin the operation and the next step instead of raw source text.
+  ["src/calendar-view.js", 't("calendar-view_0137", { detail: errorDetail(e) })', "calendar-view_0137", "Could not add that .ics file: {detail}. Check the file is a calendar export, then try again."],
   ["src/card-modal.js", "Could not create the card: ${errorDetail(e)}. Your fields are still filled in"],
-  ["src/chat-panel.js", "Could not save the chat: ${errorDetail(e)}. The transcript is still here"],
-  ["src/exam-modal.js", "Could not create the exam note: ${errorDetail(e)}. Your details are still on the form"],
+  ["src/chat-panel.js", 't("chat-panel_0145", { detail: errorDetail(e) })', "chat-panel_0145", "Could not save the chat: {detail}. The transcript is still here; try Save chat again."],
+  ["src/exam-modal.js", 't("exam-modal_0019", { error: errorDetail(e) })', "exam-modal_0019", "Could not create the exam note: {error}. Your details are still on the form; fix anything it asks for, then try again."],
   ["src/image-occlusion-modal.js", "Could not create the image occlusion cards: ${errorDetail(e)}. The image and masks are unchanged"],
   ["src/local-events-view.js", "Could not save the event: ${errorDetail(e)}. Your details are still on the form"],
   ["src/mixed-review.js", "Could not save this review: ${errorDetail(e)}. The review was not recorded"],
-  ["src/plugin.js", "Could not undo that change: ${errorDetail(e)}. Nothing was changed; try again."],
-  ["src/plugin.js", "Could not save the simple-quiz result: ${errorDetail(e)}. Your score is still on screen"],
-  ["src/practice-view.js", "Could not save this review: ${errorDetail(e)}. The review was not recorded; press the grade again."],
-  ["src/practice-view.js", "Could not update this item: ${errorDetail(e)}. Nothing was changed; try again."],
-  ["src/practice-view.js", "Could not log this skip: ${errorDetail(e)}. Nothing was changed; try Skip again."],
+  ["src/plugin.js", 't("plugin_0523", { detail: errorDetail(e) })', "plugin_0523", "Could not undo that change: {detail}. Nothing was changed; try again."],
+  ["src/plugin.js", 't("plugin_0503", { detail: errorDetail(e) })', "plugin_0503", "Could not save the simple-quiz result: {detail}. Your score is still on screen; check that the plugin can write its settings, then try again."],
+  ["src/practice-view.js", 't("practice-view_0190", { detail: errorDetail(e) })', "practice-view_0190", "Could not save this review: {detail}. The review was not recorded; press the grade again."],
+  ["src/practice-view.js", 't("practice-view_0198", { detail: errorDetail(e) })', "practice-view_0198", "Could not update this item: {detail}. Nothing was changed; try again."],
+  ["src/practice-view.js", 't("practice-view_0203", { detail: errorDetail(e) })', "practice-view_0203", "Could not log this skip: {detail}. Nothing was changed; try Skip again."],
   ["src/quick-ask-modal.js", "Could not insert the answer: ${errorDetail(e)}. The note was not changed"],
-  ["src/settings-tab.js", "Could not check OpenCode: ${errorDetail(e)}. Check the program path below"],
-  ["src/settings-tab.js", "OpenCode setup did not finish: ${errorDetail(e)}. Check the status below, then try again."],
-  ["src/settings-tab.js", "Could not save that provider key: ${errorDetail(e)}. Check that OpenCode's config folder is writable"],
+  ["src/settings-tab.js", 't("settings-tab_0267", { error: errorDetail(e) })', "settings-tab_0267", "Could not check OpenCode: {error}. Check the program path below, then press Check again."],
+  ["src/settings-tab.js", 't("settings-tab_0268", { error: errorDetail(e) })', "settings-tab_0268", "OpenCode setup did not finish: {error}. Check the status below, then try again."],
+  ["src/settings-tab.js", 't("settings-tab_0270", { error: errorDetail(e) })', "settings-tab_0270", "Could not save that provider key: {error}. Check that OpenCode's config folder is writable, then try again."],
   ["src/study-status-modal.js", "Could not restore that item: ${errorDetail(e)}. Nothing was changed; try again."],
   ["src/table-controls-view.js", "The table action failed: ${errorDetail(error)}. Nothing was changed; try again."],
-  ["src/calendar-view.js", "Could not open the class note: ${errorDetail(err)}. Check the note still exists in this vault"],
-  ["src/calendar-view.js", "Could not add the resource to the class note: ${errorDetail(err)}. Check the resource is still attached"],
+  ["src/calendar-view.js", 't("calendar-view_0081", { detail: errorDetail(err) })', "calendar-view_0081", "Could not open the class note: {detail}. Check the note still exists in this vault, then try again."],
+  ["src/calendar-view.js", 't("calendar-view_0106", { detail: errorDetail(err) })', "calendar-view_0106", "Could not add the resource to the class note: {detail}. Check the resource is still attached, then try again."],
   ["src/calendar-settings.js", "Could not sync that schedule: ${errorDetail(e)}. Check the source still exists, then try again."],
-  ["src/cards-view.js", "Could not save this review: ${errorDetail(e)}. The review was not recorded; press the grade again."],
-  ["src/cards-view.js", "Could not update this card: ${errorDetail(e)}. Nothing was changed; try again."],
-  ["src/plugin.js", "Could not check that answer by calculation: ${errorDetail(e)}. The note was not changed"],
-  ["src/plugin.js", "Could not start the note quiz: ${errorDetail(e)}. Check the note has a quiz block"],
-  ["src/plugin.js", "Could not export the archive: ${errorDetail(e)}. Check the destination folder is writable"],
+  ["src/cards-view.js", 't("cards-view_0149", { detail: errorDetail(e) })', "cards-view_0149", "Could not save this review: {detail}. The review was not recorded; press the grade again."],
+  ["src/cards-view.js", 't("cards-view_0150", { detail: errorDetail(e) })', "cards-view_0150", "Could not update this card: {detail}. Nothing was changed; try again."],
+  ["src/plugin.js", 't("plugin_0462", { detail: errorDetail(e) })', "plugin_0462", "Could not check that answer by calculation: {detail}. The note was not changed; try again."],
+  ["src/plugin.js", 't("plugin_0473", { detail: errorDetail(e) })', "plugin_0473", "Could not start the note quiz: {detail}. Check the note has a quiz block, then try again."],
+  ["src/plugin.js", 't("plugin_0474", { detail: errorDetail(e) })', "plugin_0474", "Could not export the archive: {detail}. Check the destination folder is writable, then try again."],
   ["src/table-controls-view.js", "The table action failed: ${errorDetail(error)}. Nothing was changed; try again."],
 ];
 
@@ -49,12 +51,26 @@ const NETWORK = [
   "Could not verify that answer.",
   "Text2Anki could not send the selection.",
   "new Notice(str(e && e.message ? e.message : e), 9000);",
+  // Keyed forms of two request-path fallbacks above: the shared message moved
+  // into the i18n catalogue during conversion, with its English pinned below
+  // so the exemption cannot drift. Both sit on request paths whose upstream
+  // errors are already human-readable (calendar download, AI answer check).
+  't("calendar-view_0140")',
+  't("plugin_0554")',
 ];
 
+const en = require("../src/i18n-en.js");
+
 test("notices: every local failure path keeps its operation and its next step", () => {
-  for (const [file, fragment] of EXPECTED) {
-    const text = fs.readFileSync(path.join(__dirname, "..", file), "utf8");
-    assert.ok(text.includes(fragment), `${file} keeps: ${fragment}`);
+  for (const row of EXPECTED) {
+    const text = fs.readFileSync(path.join(__dirname, "..", row[0]), "utf8");
+    if (row.length === 2) {
+      assert.ok(text.includes(row[1]), `${row[0]} keeps: ${row[1]}`);
+      continue;
+    }
+    const [file, callSite, key, enText] = row;
+    assert.ok(text.includes(callSite), `${file} keeps the call: ${callSite}`);
+    assert.equal(en[key], enText, `${file} keeps the operation and next step in ${key}`);
   }
 });
 
@@ -70,7 +86,11 @@ test("notices: no plugin notice interpolates a raw exception again", () => {
   }
   const stragglers = offenders.filter((line) => !NETWORK.some((allowed) => line.includes(allowed)));
   assert.deepEqual(stragglers, [], `raw exception notices remain:\n${stragglers.join("\n")}`);
-  // Six matching lines for five patterns: the Quick Chat message appears once in
-  // src/agent-view.js and once in src/quick-chat-modal.js.
+  // Six matching lines: the Quick Chat message appears once in
+  // src/agent-view.js and once in src/quick-chat-modal.js, plus the calendar
+  // download and the AI answer check in their keyed catalogue forms.
   assert.equal(offenders.length, 6, `unexpected raw-notice count: ${offenders.length}`);
+  // The keyed exemptions above must stay the shared request-path messages.
+  assert.equal(en["calendar-view_0140"], "Could not download that calendar.");
+  assert.equal(en["plugin_0554"], "Could not verify that answer.");
 });

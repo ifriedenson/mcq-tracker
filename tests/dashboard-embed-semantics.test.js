@@ -6,8 +6,12 @@
  */
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("fs");
+const path = require("path");
 const { load } = require("./helpers/load");
 const { makeDom } = require("./helpers/fake");
+
+const enCatalogue = require("../src/i18n-en.js");
 
 const { T } = load();
 
@@ -65,7 +69,7 @@ test("dashboard embed: days are labelled images, and future days stay decoration
   assert.ok(future.length > 0 && past.length > 0);
   for (const day of past) {
     assert.equal(day.meta.attrs.role, "img", "a day is a labelled reading");
-    assert.match(day.meta.attrs["aria-label"], /^\w{3} \d{1,2}: \d+ study minutes, \d+ attempts$/);
+    assert.match(day.meta.attrs["aria-label"], /^\w{3} \d{1,2}: \d+ study minutes?, \d+ attempts?$/);
     assert.equal(day.meta.attrs.tabindex, undefined, "and it is not one of 187 tab stops");
   }
   for (const day of future) {
@@ -75,4 +79,11 @@ test("dashboard embed: days are labelled images, and future days stay decoration
   }
   const stops = days.filter((day) => day.meta.attrs.tabindex !== undefined);
   assert.equal(stops.length, 0, "only the group is a stop");
+  // i18n: the reading is built with tp(), so one day/minute reads singular.
+  const source = fs.readFileSync(path.join(__dirname, "..", "src", "analytics-embed.js"), "utf8");
+  assert.ok(source.includes('tp("analytics-embed_day_attempt"'), "the day reading pluralizes through the catalogue");
+  assert.equal(enCatalogue["analytics-embed_day_attempt.one"], "{count} attempt");
+  assert.equal(enCatalogue["analytics-embed_day_attempt.other"], "{count} attempts");
+  assert.equal(enCatalogue["analytics-embed_day_minute.one"], "{count} study minute");
+  assert.equal(enCatalogue["analytics-embed_day_minute.other"], "{count} study minutes");
 });

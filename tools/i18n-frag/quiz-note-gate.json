@@ -9,7 +9,7 @@
     "en": "Answer every question above; the rest of the note will appear.",
     "ctx": "prop text: @52",
     "vars": [],
-    "es": "Responder todas las preguntas de arriba; el resto de la nota aparecerá."
+    "es": "Da una respuesta a cada pregunta de arriba; el resto de la nota aparecerá."
   },
   "quiz-note-gate_progress.one": {
     "en": "{count} of {total} answered",

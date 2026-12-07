@@ -255,7 +255,9 @@ test("reference: the periodic search announces how many elements match", async (
   assert.equal(view.elementStatusEl.__own.meta.attrs["aria-live"], "polite");
   view.elementQuery = "xenon";
   view.renderElementGrid();
-  assert.match(view.elementStatusEl.__own.meta.text, /^\d+ elements? match$/);
+  assert.match(view.elementStatusEl.__own.meta.text, /^\d+ elements match$|^\d+ element matches$/);
+  assert.equal(require("../src/i18n-en.js")["reference-view_element_match.one"], "{count} element matches");
+  assert.equal(require("../src/i18n-en.js")["reference-view_element_match.other"], "{count} elements match");
 });
 
 test("reference: the converter names its amount and reads with an arrow", async () => {

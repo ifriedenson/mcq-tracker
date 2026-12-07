@@ -1,10 +1,14 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("fs");
+const path = require("path");
 const { load } = require("./helpers/load");
 const { makeDom } = require("./helpers/fake");
 
 const { T } = load();
+
+const enCatalogue = require("../src/i18n-en.js");
 
 const q = (path, fm) => ({ file: { path, basename: path.split("/").pop().replace(/\.md$/, "") }, fm: Object.assign({ question_id: "Q" }, fm) });
 
@@ -88,8 +92,13 @@ test("the retention columns name their week instead of relying on a tooltip", ()
     assert.ok(column.meta.attrs["aria-label"], "each column reads as a sentence");
     assert.equal(column.meta.attrs["aria-label"], column.meta.attrs.title, "the tooltip and the reading agree");
     assert.doesNotMatch(column.meta.attrs["aria-label"], /\d{4}-\d{2}-\d{2}/);
-    assert.match(column.meta.attrs["aria-label"], /review attempts/);
+    assert.match(column.meta.attrs["aria-label"], /review attempts?/);
   }
+  // i18n: the column reading is built with tp(), so one attempt reads singular.
+  const source = fs.readFileSync(path.join(__dirname, "..", "src", "analytics-embed.js"), "utf8");
+  assert.ok(source.includes('tp("analytics-embed_retention_attempt"'), "the retention reading pluralizes through the catalogue");
+  assert.equal(enCatalogue["analytics-embed_retention_attempt.one"], "{count} review attempt");
+  assert.equal(enCatalogue["analytics-embed_retention_attempt.other"], "{count} review attempts");
 });
 
 test("every practice button in the embed names the row it starts", () => {

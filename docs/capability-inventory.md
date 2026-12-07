@@ -5,7 +5,7 @@ plugin's registered commands, not from prose. Each row names the exports a group
 and the test files that cite that group; `tests/capability-inventory.test.js` re-derives
 the table and fails if a group, export count, command or citing test drifts.
 
-**Modules:** 478 groups, 3363 exports. **Commands:** 256. **Gaps:** 3 groups and 0 commands with no citing test (listed at the end).
+**Modules:** 479 groups, 3374 exports. **Commands:** 256. **Gaps:** 3 groups and 0 commands with no citing test (listed at the end).
 
 ## Modules
 
@@ -29,7 +29,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `CardView` | 0 | `tests/card-cram.test.js`, `tests/card-learning.test.js`, `tests/card-mother-cram.test.js`, `tests/card-reveal.test.js`, `tests/card-speech.test.js`, `tests/cards-a11y.test.js`, `tests/cards.test.js`, `tests/flashcard-generate.test.js`, `tests/followups.test.js`, `tests/interval-preview.test.js`, `tests/mobile-module-layout.test.js`, `tests/source-recall.test.js`, `tests/study-status.test.js`, `tests/undo-everywhere.test.js` |
 | `ChatPanel` | 1 | `tests/agent-view.test.js`, `tests/chat-branches.test.js`, `tests/chat-panel-copilot.test.js`, `tests/chat-panel-mentions.test.js`, `tests/diagnostics-gauge.test.js`, `tests/memory-export.test.js`, `tests/note-context.test.js`, `tests/quick-ask.test.js`, `tests/security-hardening.test.js`, `tests/skills-pricing.test.js`, `tests/study-agent-a11y.test.js`, `tests/think-first.test.js` |
 | `CourseOverviewModal` | 0 | `tests/core-values.test.js` |
-| `DEFAULT_SETTINGS` | 118 | `tests/grading.test.js`, `tests/miss-reasons.test.js`, `tests/web-browser-removed.test.js` |
+| `DEFAULT_SETTINGS` | 119 | `tests/grading.test.js`, `tests/miss-reasons.test.js`, `tests/web-browser-removed.test.js` |
 | `DocumentReviewModal` | 0 | `tests/feature-surfaces.test.js`, `tests/import-edge-robustness.test.js` |
 | `DueQueueModal` | 0 | `tests/due-queue.test.js`, `tests/feature-surfaces.test.js` |
 | `EpubReaderModal` | 0 | `tests/epub.test.js` |
@@ -110,8 +110,8 @@ the table and fails if a group, export count, command or citing test drifts.
 | `aiTools` | 7 | `tests/ai-tools.test.js` |
 | `aiWriteGuard` | 7 | `tests/ai-write-guard.test.js` |
 | `aiWrites` | 7 | `tests/ai-writes.test.js` |
-| `analytics` | 18 | `tests/feature-surfaces.test.js`, `tests/p1-knowledge.test.js` |
-| `analyticsEmbed` | 11 | `tests/feature-surfaces.test.js` |
+| `analytics` | 19 | `tests/feature-surfaces.test.js`, `tests/p1-knowledge.test.js` |
+| `analyticsEmbed` | 12 | `tests/feature-surfaces.test.js` |
 | `ankiConnect` | 21 | `tests/anki-connect.test.js`, `tests/anki-folder-exclusions.test.js`, `tests/security-inventory.test.js` |
 | `answerCheckQueue` | 4 | `tests/answer-check-queue.test.js` |
 | `answerFromSection` | 0 | `tests/grading.test.js`, `tests/math-rendering.test.js` |
@@ -264,7 +264,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `graph3d` | 23 | `tests/feature-surfaces.test.js`, `tests/graph-3d.test.js`, `tests/reference-advanced.test.js` |
 | `graph3dExport` | 3 | `tests/reference-advanced.test.js` |
 | `graph3dPanel` | 19 | `tests/feature-surfaces.test.js` |
-| `graphAccessibility` | 5 | `tests/reference-tools.test.js` |
+| `graphAccessibility` | 6 | `tests/reference-tools.test.js` |
 | `graphComplex` | 4 | `tests/graph-complex.test.js` |
 | `graphExamples` | 3 | `tests/reference-tools.test.js` |
 | `graphExport` | 7 | `tests/reference-tools.test.js` |
@@ -383,7 +383,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `readingLibrary` | 16 | `tests/reading-library.test.js` |
 | `recentFiles` | 6 | `tests/recent-files.test.js` |
 | `recentFilesView` | 1 | `tests/recent-files.test.js` |
-| `referenceData` | 13 | `tests/graph-3d.test.js`, `tests/reference-advanced.test.js`, `tests/reference.test.js` |
+| `referenceData` | 14 | `tests/graph-3d.test.js`, `tests/reference-advanced.test.js`, `tests/reference.test.js` |
 | `referenceElements` | 5 | `tests/reference-tools.test.js` |
 | `referenceGraph` | 41 | `tests/reference-tools.test.js` |
 | `referenceSheets` | 9 | `tests/reference-sheets.test.js` |
@@ -426,6 +426,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `statVals` | 0 | `tests/uncited-groups.test.js` |
 | `statistics` | 8 | `tests/reference-tools.test.js` |
 | `stemDiagrams` | 6 | `tests/security-inventory.test.js`, `tests/stem-diagrams.test.js` |
+| `strings` | 6 | `tests/i18n-catalogue.test.js` |
 | `studyBlocks` | 14 | `tests/study-blocks.test.js` |
 | `studyBundle` | 8 | `tests/folder-share.test.js`, `tests/study-bundle-import.test.js`, `tests/study-bundle.test.js` |
 | `studyBundleImport` | 4 | `tests/study-bundle-import.test.js` |
@@ -518,7 +519,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `check-opencode` | Check that OpenCode is running | `checkOpenCodeServer` | `tests/opencode-status.test.js` |
 | `import-service-export` | Import notes from an export (Airtable, Notion, Evernote, Keep, Bear, Roam) | `importActiveServiceExport` | `tests/error-message-paths.test.js`, `tests/service-import.test.js` |
 | `import-service-clipboard` | Import notes from a pasted export | `importServiceClipboard` | `tests/error-message-paths.test.js`, `tests/service-import.test.js` |
-| `quick-add` | Quick add questions from pasted text | `openQuickAdd` | `tests/a11y-labels.test.js`, `tests/ai-import-help.test.js`, `tests/hotkey-audit.test.js`, `tests/import-preflight.test.js`, `tests/note-quiz-clipboard.test.js`, `tests/plugin.test.js`, `tests/quick-add.test.js`, `tests/quiz-generator.test.js`, `tests/starter-pack.test.js`, `tests/task-agenda.test.js`, `tests/task-priority-quickadd.test.js` |
+| `quick-add` | Quick add questions from pasted text | `openQuickAdd` | `tests/a11y-labels.test.js`, `tests/ai-import-help.test.js`, `tests/hotkey-audit.test.js`, `tests/i18n-catalogue.test.js`, `tests/import-preflight.test.js`, `tests/note-quiz-clipboard.test.js`, `tests/plugin.test.js`, `tests/quick-add.test.js`, `tests/quiz-generator.test.js`, `tests/starter-pack.test.js`, `tests/task-agenda.test.js`, `tests/task-priority-quickadd.test.js` |
 | `import-quiz-clipboard` | Import a generated quiz from the clipboard | `openQuizClipboardImport` | `tests/note-quiz-clipboard.test.js` |
 | `export-study-bundle` | Export a study bundle (backup of questions and flashcards) | `exportStudyBundle` | `tests/study-bundle-import.test.js`, `tests/study-bundle.test.js` |
 | `export-question-folder-zip` | Export a question folder as a shareable ZIP | `exportQuestionFolderCommand` | `tests/folder-share.test.js` |

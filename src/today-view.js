@@ -650,7 +650,7 @@ class TodayView extends ItemView {
     const cardCount = counts.cards + counts.vocab;
     if (!counts.questions && !cardCount) return;
     const panel = root.createDiv({ cls: "qt-today-panel qt-today-panel-wide" });
-    panel.createEl("h3", { cls: "qt-today-section", text: t("today-view_0044") });
+    panel.createEl("h3", { cls: "qt-today-section", text: t("today-view_0074") });
     const parts = [];
     if (counts.questions) parts.push(`${counts.questions} question${counts.questions === 1 ? "" : "s"}`);
     if (cardCount) parts.push(`${cardCount} flashcard${cardCount === 1 ? "" : "s"}`);
@@ -669,7 +669,7 @@ class TodayView extends ItemView {
       main.createDiv({ cls: "qt-due-title", text: item.title });
       main.createDiv({ cls: "qt-due-meta", text: item.meta });
       row.createSpan({ cls: `qt-due-badge${item.isNew ? " is-new" : ""}`, text: item.isNew ? "New" : "Due" });
-      if (pending.get(item.path)) row.createSpan({ cls: "qt-due-badge is-pending", text: t("today-view_0045") });
+      if (pending.get(item.path)) row.createSpan({ cls: "qt-due-badge is-pending", text: t("today-view_0075") });
       row.addEventListener("click", () => this.openResource(item));
     }
     const actions = panel.createDiv({ cls: "qt-row" });

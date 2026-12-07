@@ -1061,10 +1061,10 @@ class PdfImportModal extends QtModal {
     new Setting(el)
       .setName(multiple ? "Folder for every file" : "Folder for the notes")
       .setDesc(multiple ? "Each file gets a subfolder here. If a subfolder already has files, you'll be asked before questions are added to it." : "It's created if it doesn't exist. If it already has files, you'll be asked before the questions are added to it.")
-      .addText((t) => {
-        this.folderText = t;
-        new FolderSuggest(this.app, t.inputEl);
-        t.setPlaceholder(t("import-modal_0012")).setValue(this.folder).onChange((v) => {
+      .addText((text) => {
+        this.folderText = text;
+        new FolderSuggest(this.app, text.inputEl);
+        text.setPlaceholder(t("import-modal_0012")).setValue(this.folder).onChange((v) => {
           this.folder = v;
           this.folderTouched = true;
         });

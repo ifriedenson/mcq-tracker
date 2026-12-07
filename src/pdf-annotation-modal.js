@@ -92,8 +92,8 @@ class PdfAnnotationModal extends QtModal {
     new Setting(el)
       .setName(t("pdf-annotation-modal_0005"))
       .setDesc(t("pdf-annotation-modal_0006"))
-      .addTextArea((t) => {
-        t.setPlaceholder(t("pdf-annotation-modal_0007")).setValue(this.quote).onChange((v) => {
+      .addTextArea((text) => {
+        text.setPlaceholder(t("pdf-annotation-modal_0007")).setValue(this.quote).onChange((v) => {
           this.quote = v;
         });
       });
@@ -101,8 +101,8 @@ class PdfAnnotationModal extends QtModal {
     new Setting(el)
       .setName(t("pdf-annotation-modal_0008"))
       .setDesc(t("pdf-annotation-modal_0009"))
-      .addTextArea((t) => {
-        t.setPlaceholder(t("pdf-annotation-modal_0010")).setValue(this.text).onChange((v) => {
+      .addTextArea((text) => {
+        text.setPlaceholder(t("pdf-annotation-modal_0010")).setValue(this.text).onChange((v) => {
           this.text = v;
         });
       });
@@ -110,8 +110,8 @@ class PdfAnnotationModal extends QtModal {
     new Setting(el)
       .setName(t("pdf-annotation-modal_0011"))
       .setDesc(t("pdf-annotation-modal_0012"))
-      .addTextArea((t) => {
-        t.setPlaceholder(t("pdf-annotation-modal_0013")).setValue(this.note).onChange((v) => {
+      .addTextArea((text) => {
+        text.setPlaceholder(t("pdf-annotation-modal_0013")).setValue(this.note).onChange((v) => {
           this.note = v;
         });
       });

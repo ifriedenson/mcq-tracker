@@ -122,7 +122,7 @@
     "en": "Create a cue-first note, then use Recall mode in the block to hide the notes until you answer each cue.",
     "ctx": "prop text: @220",
     "vars": [],
-    "es": "Crea una nota empezando por las pistas y usa el modo Recuerdo en el bloque para ocultar las notas hasta responder cada pista."
+    "es": "Crea una nota empezando por las pistas y usa el modo Recuerdo en el bloque para ocultar las notas hasta dar la respuesta a cada pista."
   },
   "study-tools-view_0021": {
     "en": "Create Cornell note",

@@ -30,11 +30,11 @@ class FocusLogModal extends QtModal {
       t.inputEl.type = "number";
       t.setValue(this.minutes).onChange((v) => (this.minutes = v));
     });
-    new Setting(el).setName(t("focus-modal_0003")).addText((t) =>
-      t.setPlaceholder(t("focus-modal_0004")).setValue(this.course).onChange((v) => (this.course = v))
+    new Setting(el).setName(t("focus-modal_0003")).addText((text) =>
+      text.setPlaceholder(t("focus-modal_0004")).setValue(this.course).onChange((v) => (this.course = v))
     );
-    new Setting(el).setName(t("focus-modal_0005")).addText((t) =>
-      t.setPlaceholder(t("focus-modal_0006")).setValue(this.note).onChange((v) => (this.note = v))
+    new Setting(el).setName(t("focus-modal_0005")).addText((text) =>
+      text.setPlaceholder(t("focus-modal_0006")).setValue(this.note).onChange((v) => (this.note = v))
     );
     const row = el.createDiv({ cls: "qt-row qt-focus-actions" });
     row.createEl("button", { text: t("focus-modal_0010"), cls: "mod-cta qt-grow" }).addEventListener("click", () => this.save());

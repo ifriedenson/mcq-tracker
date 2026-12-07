@@ -108,7 +108,7 @@ function renderDecks(containerEl, plugin, redisplay) {
     .setName(t("cards-settings_0048"))
     .setDesc(t("cards-settings_0049"))
     .addText((field) =>
-      t
+      field
         .setPlaceholder(t("cards-settings_0050"))
         .setValue(plain.folder || "")
         .onChange(async (v) => {
@@ -137,7 +137,7 @@ function renderDecks(containerEl, plugin, redisplay) {
     if (deck.course) bits.push(deck.course);
     const s = new Setting(containerEl).setName(deck.name).setDesc(bits.join(" · "));
     s.addText((field) =>
-      t
+      field
         .setPlaceholder(t("cards-settings_0052"))
         .setValue(deck.folder || "")
         .onChange(async (v) => {
@@ -147,7 +147,7 @@ function renderDecks(containerEl, plugin, redisplay) {
         })
     );
     s.addText((field) =>
-      t
+      field
         .setPlaceholder(t("cards-settings_0053"))
         .setValue(deck.course || "")
         .onChange(async (v) => {
@@ -203,7 +203,7 @@ function renderDecks(containerEl, plugin, redisplay) {
         .setName(`${deck.name} · ladder timing`)
         .setDesc(t("cards-settings_0054"))
         .addText((field) =>
-          t
+          field
             .setPlaceholder((plugin.settings.intervals || [1, 3, 7, 21, 60]).join(", "))
             .setValue(configured && configured.intervals && configured.intervals.length ? configured.intervals.join(", ") : "")
             .onChange(async (v) => {
@@ -235,7 +235,7 @@ function renderDecks(containerEl, plugin, redisplay) {
         .setName(`${deck.name} · SM-2 timing`)
         .setDesc(t("cards-settings_0056"))
         .addText((field) =>
-          t
+          field
             .setPlaceholder("2.5, 4, 1.2, 1.3")
             .setValue(sm2TimingText(configured && configured.sm2))
             .onChange(async (v) => {
@@ -325,7 +325,7 @@ function renderDecks(containerEl, plugin, redisplay) {
     .setName(t("cards-settings_0075"))
     .setDesc(t("cards-settings_0076"))
     .addText((field) =>
-      t
+      field
         .setPlaceholder(t("cards-settings_0077"))
         .setValue(anki.deck || "")
         .onChange(async (v) => {
@@ -337,7 +337,7 @@ function renderDecks(containerEl, plugin, redisplay) {
     .setName(t("cards-settings_0078"))
     .setDesc(t("cards-settings_0079"))
     .addText((field) =>
-      t
+      field
         .setPlaceholder(t("cards-settings_0080"))
         .setValue(anki.vaultTags || "")
         .onChange(async (v) => {
@@ -358,7 +358,7 @@ function renderDecks(containerEl, plugin, redisplay) {
     .setName(t("cards-settings_0083"))
     .setDesc(t("cards-settings_0084"))
     .addText((field) =>
-      t
+      field
         .setPlaceholder(t("cards-settings_0085"))
         .setValue(anki.excludeTags || "")
         .onChange(async (v) => {
@@ -370,7 +370,7 @@ function renderDecks(containerEl, plugin, redisplay) {
     .setName(t("cards-settings_0086"))
     .setDesc(t("cards-settings_0087"))
     .addText((field) =>
-      t
+      field
         .setPlaceholder(t("cards-settings_0088"))
         .setValue(anki.excludeDecks || "")
         .onChange(async (v) => {
@@ -382,7 +382,7 @@ function renderDecks(containerEl, plugin, redisplay) {
     .setName(t("cards-settings_0089"))
     .setDesc(t("cards-settings_0090"))
     .addText((field) =>
-      t
+      field
         .setPlaceholder(t("cards-settings_0091"))
         .setValue(anki.excludeFolders || "")
         .onChange(async (v) => {
@@ -394,7 +394,7 @@ function renderDecks(containerEl, plugin, redisplay) {
     .setName(t("cards-settings_0092"))
     .setDesc(t("cards-settings_0093"))
     .addText((field) =>
-      t
+      field
         .setPlaceholder("e.g. %%[^%]*%%")
         .setValue(anki.omitRegex || "")
         .onChange(async (v) => {
@@ -417,7 +417,7 @@ function renderDecks(containerEl, plugin, redisplay) {
       .setName(t("cards-settings_0096"))
       .setDesc(t("cards-settings_0097"))
       .addText((field) =>
-        t
+        field
           .setPlaceholder(t("cards-settings_0098"))
           .setValue(excalidraw.folder || "")
           .onChange(async (v) => {
@@ -542,7 +542,7 @@ function renderSync(containerEl, plugin) {
     .setName(t("cards-settings_0117"))
     .setDesc(t("cards-settings_0118"))
     .addText((field) =>
-      t
+      field
         .setPlaceholder(t("cards-settings_0119"))
         .setValue(current.url)
         .onChange(async (v) => {
@@ -554,7 +554,7 @@ function renderSync(containerEl, plugin) {
     .setName(t("cards-settings_0120"))
     .setDesc(t("cards-settings_0121"))
     .addText((field) =>
-      t
+      field
         .setPlaceholder(t("cards-settings_0122"))
         .setValue(current.database)
         .onChange(async (v) => {
@@ -566,7 +566,7 @@ function renderSync(containerEl, plugin) {
     .setName(t("cards-settings_0123"))
     .setDesc(t("cards-settings_0124"))
     .addText((field) =>
-      t
+      field
         .setValue(current.username)
         .onChange(async (v) => {
           plugin.settings.cards.couchdb = { ...normalizeCouchDb(plugin.settings.cards.couchdb), username: v };

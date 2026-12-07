@@ -2231,5 +2231,3954 @@
     "vars": [
       "page"
     ]
+  },
+  "study-workspace-view_0329": {
+    "en": "Start with one concept",
+    "es": "Empieza con un concepto",
+    "ctx": "empty-state title (human)",
+    "vars": []
+  },
+  "study-workspace-view_0330": {
+    "en": "Name a concept you can already explain roughly.",
+    "es": "Nombra un concepto que ya puedas explicar a grandes rasgos.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0331": {
+    "en": "Work through the four prompts without looking it up.",
+    "es": "Responde a las cuatro preguntas sin consultar nada.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0332": {
+    "en": "Score the explanation and drill the weakest dimension.",
+    "es": "Puntúa la explicación y repasa la dimensión más floja.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0333": {
+    "en": "Build your first recall queue",
+    "es": "Crea tu primera cola de repaso",
+    "ctx": "empty-state title (human)",
+    "vars": []
+  },
+  "study-workspace-view_0334": {
+    "en": "Choose headings for structure or fragments for detail.",
+    "es": "Elige encabezados para la estructura o fragmentos para el detalle.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0335": {
+    "en": "Point the queue at a folder if you want a narrower scope.",
+    "es": "Apunta la cola a una carpeta si quieres un ámbito más reducido.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0336": {
+    "en": "Review only the units that are due today.",
+    "es": "Repasa solo las unidades que toquen hoy.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0337": {
+    "en": "Turn an exam date into a plan",
+    "es": "Convierte una fecha de examen en un plan",
+    "ctx": "empty-state title (human)",
+    "vars": []
+  },
+  "study-workspace-view_0338": {
+    "en": "Set the exam date and keep a buffer before it.",
+    "es": "Fija la fecha del examen y deja un margen antes.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0339": {
+    "en": "Add one topic per line and choose the number of passes.",
+    "es": "Añade un tema por línea y elige el número de pasadas.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0340": {
+    "en": "Tick off passes as you complete them; the day grid follows.",
+    "es": "Marca las pasadas al completarlas; la cuadrícula de días sigue el avance.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0341": {
+    "en": "Capture a source while it is fresh",
+    "es": "Captura una fuente mientras está fresca",
+    "ctx": "empty-state title (human)",
+    "vars": []
+  },
+  "study-workspace-view_0342": {
+    "en": "Paste the passage and the source path.",
+    "es": "Pega el pasaje y la ruta de la fuente.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0343": {
+    "en": "Explain it once in your own words.",
+    "es": "Explícalo una vez con tus propias palabras.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0344": {
+    "en": "Draft a card or mark the excerpt understood.",
+    "es": "Redacta un borrador de tarjeta o marca el pasaje como entendido.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0345": {
+    "en": "Add the courses you are tracking",
+    "es": "Añade las asignaturas que sigues",
+    "ctx": "empty-state title (human)",
+    "vars": []
+  },
+  "study-workspace-view_0346": {
+    "en": "Give each subject a name and a folder.",
+    "es": "Da a cada asignatura un nombre y una carpeta.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0347": {
+    "en": "Pick a colour for course chips and dashboards.",
+    "es": "Elige un color para las fichas de asignatura y los paneles.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0348": {
+    "en": "Add projects or absences from this tab later.",
+    "es": "Añade proyectos o faltas desde esta pestaña más adelante.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0349": {
+    "en": "Build a course dashboard",
+    "es": "Crea un panel de asignatura",
+    "ctx": "empty-state title (human)",
+    "vars": []
+  },
+  "study-workspace-view_0350": {
+    "en": "Add a subject or a first grade above.",
+    "es": "Añade una asignatura o una primera nota arriba.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0351": {
+    "en": "Weighted entries become the course average.",
+    "es": "Las entradas ponderadas forman la media de la asignatura.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0352": {
+    "en": "Open a course overview for lectures, exams and readings.",
+    "es": "Abre un resumen de asignatura para clases, exámenes y lecturas.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0353": {
+    "en": "Plan where the work happens",
+    "es": "Planifica dónde ocurre el trabajo",
+    "ctx": "empty-state title (human)",
+    "vars": []
+  },
+  "study-workspace-view_0354": {
+    "en": "Choose a day and add a block with a start and end time.",
+    "es": "Elige un día y añade un bloque con hora de inicio y fin.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0355": {
+    "en": "Put small tasks inside the block; link an existing study task from the backlog.",
+    "es": "Coloca tareas pequeñas dentro del bloque; enlaza una tarea existente del backlog.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0356": {
+    "en": "Use routines for repeating work and Project/domain lenses to see where the hours went.",
+    "es": "Usa rutinas para el trabajo repetido y las lentes de proyecto o dominio para ver a dónde fueron las horas.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0357": {
+    "en": "Keep the next study action visible",
+    "es": "Mantén visible la próxima acción de estudio",
+    "ctx": "empty-state title (human)",
+    "vars": []
+  },
+  "study-workspace-view_0358": {
+    "en": "Add a manual task, or generate passes from an exam date.",
+    "es": "Añade una tarea manual o genera pasadas desde una fecha de examen.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0359": {
+    "en": "The queue sorts open work by due date.",
+    "es": "La cola ordena el trabajo pendiente por fecha.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0360": {
+    "en": "Mark work done without touching any note.",
+    "es": "Marca el trabajo hecho sin tocar ninguna nota.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0361": {
+    "en": "Keep the question with the quote",
+    "es": "Guarda la pregunta junto a la cita",
+    "ctx": "empty-state title (human)",
+    "vars": []
+  },
+  "study-workspace-view_0362": {
+    "en": "Paste a passage or use the current editor selection.",
+    "es": "Pega un pasaje o usa la selección actual del editor.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0363": {
+    "en": "Write the question it raised and your answer.",
+    "es": "Escribe la pregunta que plantea y tu respuesta.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0364": {
+    "en": "Search the index by quote, source or question later.",
+    "es": "Busca en el índice por cita, fuente o pregunta más adelante.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0365": {
+    "en": "Interrogate one idea",
+    "es": "Interroga una idea",
+    "ctx": "empty-state title (human)",
+    "vars": []
+  },
+  "study-workspace-view_0366": {
+    "en": "Start with a claim you want to test.",
+    "es": "Empieza con una afirmación que quieras poner a prueba.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0367": {
+    "en": "Move through five local Socratic prompts.",
+    "es": "Avanza por las cinco preguntas socráticas locales.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0368": {
+    "en": "Finish at synthesis; no model is called.",
+    "es": "Termina en síntesis; no se llama a ningún modelo.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0369": {
+    "en": "Forecast what is coming due",
+    "es": "Pronostica lo que va a vencer",
+    "ctx": "empty-state title (human)",
+    "vars": []
+  },
+  "study-workspace-view_0370": {
+    "en": "Scan the cards already in this vault.",
+    "es": "Analiza las tarjetas que ya hay en este vault.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0371": {
+    "en": "See due, new and overdue work for the next 30 days.",
+    "es": "Mira el trabajo pendiente, nuevo y atrasado de los próximos 30 días.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0372": {
+    "en": "The scan is read-only and never moves a schedule.",
+    "es": "El análisis es de solo lectura y nunca mueve un repaso.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0373": {
+    "en": "Start a local word bank",
+    "es": "Empieza un banco local de palabras",
+    "ctx": "empty-state title (human)",
+    "vars": []
+  },
+  "study-workspace-view_0374": {
+    "en": "Add a term, definition and optional example.",
+    "es": "Añade un término, su definición y un ejemplo opcional.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0375": {
+    "en": "Bulk import a list when you have one.",
+    "es": "Importa una lista en bloque cuando tengas una.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0376": {
+    "en": "Review each word on a simple 1/3/7/21-day ladder.",
+    "es": "Repasa cada palabra en una escalera simple de 1, 3, 7 y 21 días.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0377": {
+    "en": "Build a local citation library",
+    "es": "Crea una biblioteca local de citas",
+    "ctx": "empty-state title (human)",
+    "vars": []
+  },
+  "study-workspace-view_0378": {
+    "en": "Import a vault .bib file.",
+    "es": "Importa un archivo .bib del vault.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0379": {
+    "en": "Review the parsed authors, year, journal and DOI.",
+    "es": "Revisa autores, año, revista y DOI analizados.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0380": {
+    "en": "Copy a reference or create a citation note; nothing leaves the vault.",
+    "es": "Copia una referencia o crea una nota de cita; nada sale del vault.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0381": {
+    "en": "Open your reading shelf",
+    "es": "Abre tu estantería de lectura",
+    "ctx": "empty-state title (human)",
+    "vars": []
+  },
+  "study-workspace-view_0382": {
+    "en": "Add a book to Want to read or Reading.",
+    "es": "Añade un libro a Por leer o Leyendo.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0383": {
+    "en": "Log page progress and keep the quotes that matter.",
+    "es": "Registra el avance de páginas y guarda las citas que importen.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0384": {
+    "en": "Finished books move to their own shelf.",
+    "es": "Los libros terminados pasan a su propia estantería.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0385": {
+    "en": "Index the quizzes already in your vault",
+    "es": "Indexa los cuestionarios que ya hay en tu vault",
+    "ctx": "empty-state title (human)",
+    "vars": []
+  },
+  "study-workspace-view_0386": {
+    "en": "Scan the whole vault or one folder.",
+    "es": "Analiza todo el vault o una carpeta.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0387": {
+    "en": "See quiz, question, result and attempt counts.",
+    "es": "Mira recuentos de cuestionarios, preguntas, resultados e intentos.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0388": {
+    "en": "Scanning is read-only; no attempts are created.",
+    "es": "El análisis es de solo lectura; no se crea ningún intento.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0389": {
+    "en": "See which course needs attention",
+    "es": "Mira qué asignatura necesita atención",
+    "ctx": "empty-state title (human)",
+    "vars": []
+  },
+  "study-workspace-view_0390": {
+    "en": "Add a subject, lecture or grade.",
+    "es": "Añade una asignatura, una clase o una nota.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0391": {
+    "en": "Course health checks grades, attendance and overdue work.",
+    "es": "La salud de la asignatura revisa notas, asistencia y trabajo atrasado.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0392": {
+    "en": "Open the reasons behind every Good, Watch or At-risk row.",
+    "es": "Abre los motivos detrás de cada fila Bien, Vigilar o En riesgo.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0393": {
+    "en": "Turn the lecture log into a study note",
+    "es": "Convierte el registro de clases en un apunte de estudio",
+    "ctx": "empty-state title (human)",
+    "vars": []
+  },
+  "study-workspace-view_0394": {
+    "en": "Add lectures with a course, title, date and topics.",
+    "es": "Añade clases con asignatura, título, fecha y temas.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0395": {
+    "en": "Preview one note with concepts and vocabulary.",
+    "es": "Previsualiza una nota con conceptos y vocabulario.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0396": {
+    "en": "Save it with a numbered filename; nothing is overwritten.",
+    "es": "Guárdala con un nombre de archivo numerado; nada se sobrescribe.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0397": {
+    "en": "Load a note and listen",
+    "es": "Carga una nota y escúchala",
+    "ctx": "empty-state title (human)",
+    "vars": []
+  },
+  "study-workspace-view_0398": {
+    "en": "Load the active note or paste text.",
+    "es": "Carga la nota activa o pega texto.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0399": {
+    "en": "Choose Full note, a briefing or key points.",
+    "es": "Elige nota completa, resumen o puntos clave.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0400": {
+    "en": "Start reading; the current sentence stays highlighted.",
+    "es": "Empieza a leer; la frase actual queda resaltada.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0401": {
+    "en": "Mark the parts worth hearing again",
+    "es": "Marca las partes que merezca volver a oír",
+    "ctx": "empty-state title (human)",
+    "vars": []
+  },
+  "study-workspace-view_0402": {
+    "en": "Point at an audio attachment in the vault.",
+    "es": "Apunta a un adjunto de audio del vault.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0403": {
+    "en": "Add a timestamp and a short label.",
+    "es": "Añade una marca de tiempo y una etiqueta corta.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0404": {
+    "en": "Copy a media link that opens at that moment.",
+    "es": "Copia un enlace multimedia que abra en ese momento.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0405": {
+    "en": "Get a second opinion on an explanation",
+    "es": "Pide una segunda opinión sobre una explicación",
+    "ctx": "empty-state title (human)",
+    "vars": []
+  },
+  "study-workspace-view_0406": {
+    "en": "Complete a Feynman cycle with at least one answer.",
+    "es": "Completa un ciclo Feynman con al menos una respuesta.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0407": {
+    "en": "Turn on AI under Settings and choose a provider.",
+    "es": "Activa la IA en Ajustes y elige un proveedor.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0408": {
+    "en": "AI scores sit beside your own; they never replace them.",
+    "es": "Las puntuaciones de la IA acompañan a las tuyas; nunca las sustituyen.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0409": {
+    "en": "Index your PDF annotations",
+    "es": "Indexa tus anotaciones de PDF",
+    "ctx": "empty-state title (human)",
+    "vars": []
+  },
+  "study-workspace-view_0410": {
+    "en": "Annotate a PDF so its sidecar exists in the vault.",
+    "es": "Anota un PDF para que su sidecar exista en el vault.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0411": {
+    "en": "Scan the sidecars without creating or editing files.",
+    "es": "Analiza los sidecars sin crear ni editar archivos.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0412": {
+    "en": "Open the PDF or sidecar from every row.",
+    "es": "Abre el PDF o el sidecar desde cada fila.",
+    "ctx": "empty-state step (human)",
+    "vars": []
+  },
+  "study-workspace-view_0413": {
+    "en": "Start here",
+    "es": "Empieza aquí",
+    "ctx": "empty-state fallback (human)",
+    "vars": []
+  },
+  "study-workspace-view_0414": {
+    "en": "Concept",
+    "es": "Concepto",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0415": {
+    "en": "Cellular respiration",
+    "es": "Respiración celular",
+    "ctx": "field placeholder",
+    "vars": []
+  },
+  "study-workspace-view_0416": {
+    "en": "Course",
+    "es": "Asignatura",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0417": {
+    "en": "Biology",
+    "es": "Biología",
+    "ctx": "field placeholder",
+    "vars": []
+  },
+  "study-workspace-view_0418": {
+    "en": "Add a concept first.",
+    "es": "Añade un concepto primero.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0419": {
+    "en": "Cycle started.",
+    "es": "Ciclo iniciado.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0420": {
+    "en": "No Feynman cycles yet. Start with one concept you can explain in your own words.",
+    "es": "Aún no hay ciclos Feynman. Empieza con un concepto que puedas explicar con tus propias palabras.",
+    "ctx": "empty copy",
+    "vars": []
+  },
+  "study-workspace-view_0421": {
+    "en": "Open",
+    "es": "Abrir",
+    "ctx": "button",
+    "vars": []
+  },
+  "study-workspace-view_0422": {
+    "en": "Review",
+    "es": "Repasar",
+    "ctx": "button",
+    "vars": []
+  },
+  "study-workspace-view_0423": {
+    "en": "Complete",
+    "es": "Completado",
+    "ctx": "status",
+    "vars": []
+  },
+  "study-workspace-view_0424": {
+    "en": "Step {step} of {total}",
+    "es": "Paso {step} de {total}",
+    "ctx": "status",
+    "vars": [
+      "step",
+      "total"
+    ]
+  },
+  "study-workspace-view_0425": {
+    "en": "Clarity",
+    "es": "Claridad",
+    "ctx": "score dimension",
+    "vars": []
+  },
+  "study-workspace-view_0426": {
+    "en": "Accuracy",
+    "es": "Precisión",
+    "ctx": "score dimension",
+    "vars": []
+  },
+  "study-workspace-view_0427": {
+    "en": "Simplicity",
+    "es": "Simplicidad",
+    "ctx": "score dimension",
+    "vars": []
+  },
+  "study-workspace-view_0428": {
+    "en": "Review: {dims}",
+    "es": "Repasa: {dims}",
+    "ctx": "meta",
+    "vars": [
+      "dims"
+    ]
+  },
+  "study-workspace-view_0429": {
+    "en": "No weak dimension recorded. Start another cycle for a new concept.",
+    "es": "No se registró ninguna dimensión floja. Empieza otro ciclo con un concepto nuevo.",
+    "ctx": "meta",
+    "vars": []
+  },
+  "study-workspace-view_0430": {
+    "en": "Step {step}: {name}",
+    "es": "Paso {step}: {name}",
+    "ctx": "step label",
+    "vars": [
+      "step",
+      "name"
+    ]
+  },
+  "study-workspace-view_0431": {
+    "en": "Write what you already know without looking anything up.",
+    "es": "Escribe lo que ya sepas sin consultar nada.",
+    "ctx": "prompt",
+    "vars": []
+  },
+  "study-workspace-view_0432": {
+    "en": "Where did you hesitate, hand-wave or use a term you cannot define?",
+    "es": "¿Dónde dudaste, improvisaste o usaste un término que no puedes definir?",
+    "ctx": "prompt",
+    "vars": []
+  },
+  "study-workspace-view_0433": {
+    "en": "Rewrite the explanation with a concrete example or analogy.",
+    "es": "Reescribe la explicación con un ejemplo o una analogía concretos.",
+    "ctx": "prompt",
+    "vars": []
+  },
+  "study-workspace-view_0434": {
+    "en": "Explain it again as if teaching someone who has never seen it.",
+    "es": "Explícalo de nuevo como si enseñaras a alguien que nunca lo ha visto.",
+    "ctx": "prompt",
+    "vars": []
+  },
+  "study-workspace-view_0435": {
+    "en": "Write your explanation in your own words.",
+    "es": "Escribe tu explicación con tus propias palabras.",
+    "ctx": "placeholder",
+    "vars": []
+  },
+  "study-workspace-view_0436": {
+    "en": "Finish and score",
+    "es": "Terminar y puntuar",
+    "ctx": "button",
+    "vars": []
+  },
+  "study-workspace-view_0437": {
+    "en": "Next step",
+    "es": "Siguiente paso",
+    "ctx": "button",
+    "vars": []
+  },
+  "study-workspace-view_0438": {
+    "en": "Write an explanation before moving on.",
+    "es": "Escribe una explicación antes de continuar.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0439": {
+    "en": "Saved. Keep going.",
+    "es": "Guardado. Sigue adelante.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0440": {
+    "en": "Cycle complete. Weak dimensions are ready to drill.",
+    "es": "Ciclo completo. Las dimensiones flojas están listas para repasar.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0441": {
+    "en": "Started {date}",
+    "es": "Empezado el {date}",
+    "ctx": "meta",
+    "vars": [
+      "date"
+    ]
+  },
+  "study-workspace-view_0442": {
+    "en": "Mode",
+    "es": "Modo",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0443": {
+    "en": "Folder (optional)",
+    "es": "Carpeta (opcional)",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0444": {
+    "en": "Limit",
+    "es": "Límite",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0445": {
+    "en": "{tracked} tracked · {due} due · {learned} reviewed",
+    "es": "{tracked} en seguimiento · {due} pendientes · {learned} repasadas",
+    "ctx": "meta",
+    "vars": [
+      "tracked",
+      "due",
+      "learned"
+    ]
+  },
+  "study-workspace-view_0446.one": {
+    "en": "Loaded {count} due unit.",
+    "es": "Se cargó {count} unidad pendiente.",
+    "ctx": "save message plural one",
+    "vars": [
+      "count"
+    ]
+  },
+  "study-workspace-view_0446.other": {
+    "en": "Loaded {count} due units.",
+    "es": "Se cargaron {count} unidades pendientes.",
+    "ctx": "save message plural other",
+    "vars": [
+      "count"
+    ]
+  },
+  "study-workspace-view_0447": {
+    "en": "No due recall units in that scope.",
+    "es": "No hay unidades pendientes en ese ámbito.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0448": {
+    "en": "Could not build the recall queue: {detail}",
+    "es": "No se pudo crear la cola de repaso: {detail}",
+    "ctx": "notice",
+    "vars": [
+      "detail"
+    ]
+  },
+  "study-workspace-view_0449": {
+    "en": "Choose a mode and build a queue. Only units that are due now are included.",
+    "es": "Elige un modo y crea una cola. Solo se incluyen las unidades que toquen ahora.",
+    "ctx": "empty copy",
+    "vars": []
+  },
+  "study-workspace-view_0450": {
+    "en": "Heading",
+    "es": "Encabezado",
+    "ctx": "recall kind",
+    "vars": []
+  },
+  "study-workspace-view_0451": {
+    "en": "Fragment",
+    "es": "Fragmento",
+    "ctx": "recall kind",
+    "vars": []
+  },
+  "study-workspace-view_0452": {
+    "en": "{kind} {index} of {total}",
+    "es": "{kind} {index} de {total}",
+    "ctx": "step label",
+    "vars": [
+      "kind",
+      "index",
+      "total"
+    ]
+  },
+  "study-workspace-view_0453": {
+    "en": "Again",
+    "es": "Otra vez",
+    "ctx": "grade button",
+    "vars": []
+  },
+  "study-workspace-view_0454": {
+    "en": "Hard",
+    "es": "Difícil",
+    "ctx": "grade button",
+    "vars": []
+  },
+  "study-workspace-view_0455": {
+    "en": "Good",
+    "es": "Bien",
+    "ctx": "grade button",
+    "vars": []
+  },
+  "study-workspace-view_0456": {
+    "en": "Easy",
+    "es": "Fácil",
+    "ctx": "grade button",
+    "vars": []
+  },
+  "study-workspace-view_0457": {
+    "en": "Rated {grade}.",
+    "es": "Calificado: {grade}.",
+    "ctx": "save message",
+    "vars": [
+      "grade"
+    ]
+  },
+  "study-workspace-view_0458": {
+    "en": "Exam date",
+    "es": "Fecha del examen",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0459": {
+    "en": "Buffer days",
+    "es": "Días de margen",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0460": {
+    "en": "Passes per topic",
+    "es": "Pasadas por tema",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0461": {
+    "en": "Topics (one per line)",
+    "es": "Temas (uno por línea)",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0462": {
+    "en": "Cell structure\nRespiration\nPhotosynthesis",
+    "es": "Estructura celular\nRespiración\nFotosíntesis",
+    "ctx": "field placeholder",
+    "vars": []
+  },
+  "study-workspace-view_0464.one": {
+    "en": "Loaded {count} topic from {from}.",
+    "es": "Se cargó {count} tema de {from}.",
+    "ctx": "save message plural one",
+    "vars": [
+      "count",
+      "from"
+    ]
+  },
+  "study-workspace-view_0464.other": {
+    "en": "Loaded {count} topics from {from}.",
+    "es": "Se cargaron {count} temas de {from}.",
+    "ctx": "save message plural other",
+    "vars": [
+      "count",
+      "from"
+    ]
+  },
+  "study-workspace-view_0465": {
+    "en": "the exam",
+    "es": "el examen",
+    "ctx": "fallback",
+    "vars": []
+  },
+  "study-workspace-view_0466": {
+    "en": "Add a course and an exam date first.",
+    "es": "Añade una asignatura y una fecha de examen primero.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0467": {
+    "en": "Plan created.",
+    "es": "Plan creado.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0468": {
+    "en": "No topic plans yet. Add an exam date and a few topics to get a day-by-day allocation.",
+    "es": "Aún no hay planes de temas. Añade una fecha de examen y algunos temas para obtener una asignación día a día.",
+    "ctx": "empty copy",
+    "vars": []
+  },
+  "study-workspace-view_0469.one": {
+    "en": "{count} day left{exam}",
+    "es": "{count} día restante{exam}",
+    "ctx": "meta plural one",
+    "vars": [
+      "count",
+      "exam"
+    ]
+  },
+  "study-workspace-view_0469.other": {
+    "en": "{count} days left{exam}",
+    "es": "{count} días restantes{exam}",
+    "ctx": "meta plural other",
+    "vars": [
+      "count",
+      "exam"
+    ]
+  },
+  "study-workspace-view_0470": {
+    "en": " · exam {date}",
+    "es": " · examen {date}",
+    "ctx": "meta suffix",
+    "vars": [
+      "date"
+    ]
+  },
+  "study-workspace-view_0471": {
+    "en": "{passes} of {target} passes · {bufferDays} buffer day(s)",
+    "es": "{passes} de {target} pasadas · {bufferDays} día(s) de margen",
+    "ctx": "meta",
+    "vars": [
+      "passes",
+      "target",
+      "bufferDays"
+    ]
+  },
+  "study-workspace-view_0472": {
+    "en": "Next allocation: {date} — {topics}",
+    "es": "Próxima asignación: {date} — {topics}",
+    "ctx": "meta",
+    "vars": [
+      "date",
+      "topics"
+    ]
+  },
+  "study-workspace-view_0473": {
+    "en": "No study day fits before the buffer. Move the exam date or shorten the buffer.",
+    "es": "Ningún día de estudio cabe antes del margen. Mueve la fecha del examen o acorta el margen.",
+    "ctx": "meta",
+    "vars": []
+  },
+  "study-workspace-view_0474": {
+    "en": "Add topic",
+    "es": "Añadir tema",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0475": {
+    "en": "Krebs cycle",
+    "es": "Ciclo de Krebs",
+    "ctx": "field placeholder",
+    "vars": []
+  },
+  "study-workspace-view_0476": {
+    "en": "Target passes",
+    "es": "Pasadas objetivo",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0477": {
+    "en": "{passes} / {target} passes",
+    "es": "{passes} / {target} pasadas",
+    "ctx": "meta",
+    "vars": [
+      "passes",
+      "target"
+    ]
+  },
+  "study-workspace-view_0478": {
+    "en": "Remove topic {topic}",
+    "es": "Quitar tema {topic}",
+    "ctx": "aria-label",
+    "vars": [
+      "topic"
+    ]
+  },
+  "study-workspace-view_0479": {
+    "en": "Free",
+    "es": "Libre",
+    "ctx": "day topic",
+    "vars": []
+  },
+  "study-workspace-view_0480": {
+    "en": "+{count} more days",
+    "es": "+{count} días más",
+    "ctx": "meta",
+    "vars": [
+      "count"
+    ]
+  },
+  "study-workspace-view_0481": {
+    "en": "{course} (open)",
+    "es": "{course} (abierto)",
+    "ctx": "button",
+    "vars": [
+      "course"
+    ]
+  },
+  "study-workspace-view_0482": {
+    "en": "Source path",
+    "es": "Ruta de la fuente",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0483": {
+    "en": "Excerpt",
+    "es": "Fragmento",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0484": {
+    "en": "Paste the passage or your raw notes",
+    "es": "Pega el pasaje o tus notas en bruto",
+    "ctx": "field placeholder",
+    "vars": []
+  },
+  "study-workspace-view_0485": {
+    "en": "What it means",
+    "es": "Qué significa",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0486": {
+    "en": "Explain it in your own words",
+    "es": "Explícalo con tus propias palabras",
+    "ctx": "field placeholder",
+    "vars": []
+  },
+  "study-workspace-view_0487": {
+    "en": "Card draft (optional)",
+    "es": "Borrador de tarjeta (opcional)",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0488": {
+    "en": "Question :: Answer",
+    "es": "Pregunta :: Respuesta",
+    "ctx": "field placeholder",
+    "vars": []
+  },
+  "study-workspace-view_0489": {
+    "en": "Add an excerpt first.",
+    "es": "Añade un fragmento primero.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0490": {
+    "en": "Excerpt added to the inbox.",
+    "es": "Fragmento añadido a la bandeja.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0491": {
+    "en": "No source excerpts yet. Capture the first passage above; it stays in this vault.",
+    "es": "Aún no hay fragmentos de fuentes. Captura el primer pasaje arriba; queda en este vault.",
+    "ctx": "empty copy",
+    "vars": []
+  },
+  "study-workspace-view_0492": {
+    "en": "{inbox} inbox · {review} reviewing · {understood} understood · {cards} card drafts",
+    "es": "{inbox} en bandeja · {review} en repaso · {understood} entendidos · {cards} borradores",
+    "ctx": "meta",
+    "vars": [
+      "inbox",
+      "review",
+      "understood",
+      "cards"
+    ]
+  },
+  "study-workspace-view_0493": {
+    "en": "All",
+    "es": "Todo",
+    "ctx": "filter",
+    "vars": []
+  },
+  "study-workspace-view_0494": {
+    "en": "Inbox",
+    "es": "Bandeja",
+    "ctx": "filter",
+    "vars": []
+  },
+  "study-workspace-view_0495": {
+    "en": "Reviewing",
+    "es": "En repaso",
+    "ctx": "filter",
+    "vars": []
+  },
+  "study-workspace-view_0496": {
+    "en": "Understood",
+    "es": "Entendido",
+    "ctx": "filter",
+    "vars": []
+  },
+  "study-workspace-view_0497": {
+    "en": "Unlinked source",
+    "es": "Fuente sin vincular",
+    "ctx": "fallback",
+    "vars": []
+  },
+  "study-workspace-view_0498": {
+    "en": "Card draft: {card}",
+    "es": "Borrador de tarjeta: {card}",
+    "ctx": "meta",
+    "vars": [
+      "card"
+    ]
+  },
+  "study-workspace-view_0499": {
+    "en": "Delete excerpt from {source}",
+    "es": "Eliminar fragmento de {source}",
+    "ctx": "aria-label",
+    "vars": [
+      "source"
+    ]
+  },
+  "study-workspace-view_0500": {
+    "en": "an unlinked source",
+    "es": "una fuente sin vincular",
+    "ctx": "fallback",
+    "vars": []
+  },
+  "study-workspace-view_0501": {
+    "en": "Running · {path} · {minutes} min",
+    "es": "En curso · {path} · {minutes} min",
+    "ctx": "meta",
+    "vars": [
+      "path",
+      "minutes"
+    ]
+  },
+  "study-workspace-view_0502": {
+    "en": "No session running.",
+    "es": "Ninguna sesión en curso.",
+    "ctx": "meta",
+    "vars": []
+  },
+  "study-workspace-view_0503": {
+    "en": "Writing session cancelled.",
+    "es": "Sesión de escritura cancelada.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0504": {
+    "en": "Writing session started.",
+    "es": "Sesión de escritura iniciada.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0505": {
+    "en": "Quizzes",
+    "es": "Cuestionarios",
+    "ctx": "field placeholder",
+    "vars": []
+  },
+  "study-workspace-view_0506": {
+    "en": "Found {quizzes} quiz(zes) with {questions} question(s).",
+    "es": "Se encontraron {quizzes} cuestionario(s) con {questions} pregunta(s).",
+    "ctx": "save message",
+    "vars": [
+      "quizzes",
+      "questions"
+    ]
+  },
+  "study-workspace-view_0507": {
+    "en": "Could not scan quizzes: {detail}",
+    "es": "No se pudieron analizar los cuestionarios: {detail}",
+    "ctx": "notice",
+    "vars": [
+      "detail"
+    ]
+  },
+  "study-workspace-view_0508": {
+    "en": "Scan the vault to build the quiz index.",
+    "es": "Analiza el vault para crear el índice de cuestionarios.",
+    "ctx": "empty copy",
+    "vars": []
+  },
+  "study-workspace-view_0509": {
+    "en": "quizzes",
+    "es": "cuestionarios",
+    "ctx": "stat label",
+    "vars": []
+  },
+  "study-workspace-view_0510": {
+    "en": "questions",
+    "es": "preguntas",
+    "ctx": "stat label",
+    "vars": []
+  },
+  "study-workspace-view_0511": {
+    "en": "recorded results",
+    "es": "resultados registrados",
+    "ctx": "stat label",
+    "vars": []
+  },
+  "study-workspace-view_0512": {
+    "en": "average result",
+    "es": "resultado medio",
+    "ctx": "stat label",
+    "vars": []
+  },
+  "study-workspace-view_0513": {
+    "en": "no results yet",
+    "es": "aún sin resultados",
+    "ctx": "stat label",
+    "vars": []
+  },
+  "study-workspace-view_0514": {
+    "en": "recorded attempts",
+    "es": "intentos registrados",
+    "ctx": "stat label",
+    "vars": []
+  },
+  "study-workspace-view_0515": {
+    "en": "first-attempt accuracy",
+    "es": "precisión al primer intento",
+    "ctx": "stat label",
+    "vars": []
+  },
+  "study-workspace-view_0516.one": {
+    "en": "{id} · {count} question",
+    "es": "{id} · {count} pregunta",
+    "ctx": "row plural one",
+    "vars": [
+      "id",
+      "count"
+    ]
+  },
+  "study-workspace-view_0516.other": {
+    "en": "{id} · {count} questions",
+    "es": "{id} · {count} preguntas",
+    "ctx": "row plural other",
+    "vars": [
+      "id",
+      "count"
+    ]
+  },
+  "study-workspace-view_0517": {
+    "en": "Recorded: {pct}% ({score}/{total}){passed}",
+    "es": "Registrado: {pct} % ({score}/{total}){passed}",
+    "ctx": "meta",
+    "vars": [
+      "pct",
+      "score",
+      "total",
+      "passed"
+    ]
+  },
+  "study-workspace-view_0518": {
+    "en": " · passed",
+    "es": " · superado",
+    "ctx": "meta suffix",
+    "vars": []
+  },
+  "study-workspace-view_0519": {
+    "en": "Attempts: {attempts} · first {first}% · last {last}%",
+    "es": "Intentos: {attempts} · primero {first} % · último {last} %",
+    "ctx": "meta",
+    "vars": [
+      "attempts",
+      "first",
+      "last"
+    ]
+  },
+  "study-workspace-view_0520": {
+    "en": "Grade item",
+    "es": "Nota",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0521": {
+    "en": "Midterm",
+    "es": "Parcial",
+    "ctx": "field placeholder",
+    "vars": []
+  },
+  "study-workspace-view_0522": {
+    "en": "Score",
+    "es": "Puntuación",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0523": {
+    "en": "Weight",
+    "es": "Peso",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0524": {
+    "en": "Date",
+    "es": "Fecha",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0525": {
+    "en": "Add a course and a grade-item name first.",
+    "es": "Añade primero una asignatura y el nombre de una nota.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0526": {
+    "en": "Grade added.",
+    "es": "Nota añadida.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0527": {
+    "en": "Add a grade or a subject to build the course dashboard.",
+    "es": "Añade una nota o una asignatura para crear el panel de asignatura.",
+    "ctx": "empty copy",
+    "vars": []
+  },
+  "study-workspace-view_0528": {
+    "en": "courses",
+    "es": "asignaturas",
+    "ctx": "stat label",
+    "vars": []
+  },
+  "study-workspace-view_0529": {
+    "en": "grades",
+    "es": "notas",
+    "ctx": "stat label",
+    "vars": []
+  },
+  "study-workspace-view_0530": {
+    "en": "weighted average",
+    "es": "media ponderada",
+    "ctx": "stat label",
+    "vars": []
+  },
+  "study-workspace-view_0531": {
+    "en": "courses graded",
+    "es": "asignaturas calificadas",
+    "ctx": "stat label",
+    "vars": []
+  },
+  "study-workspace-view_0532": {
+    "en": "No grades",
+    "es": "Sin notas",
+    "ctx": "grade chip",
+    "vars": []
+  },
+  "study-workspace-view_0533": {
+    "en": "{lectures} lecture(s) · {absences} absence(s){folder}",
+    "es": "{lectures} clase(s) · {absences} falta(s){folder}",
+    "ctx": "meta",
+    "vars": [
+      "lectures",
+      "absences",
+      "folder"
+    ]
+  },
+  "study-workspace-view_0534": {
+    "en": " · {folder}",
+    "es": " · {folder}",
+    "ctx": "meta suffix",
+    "vars": [
+      "folder"
+    ]
+  },
+  "study-workspace-view_0535": {
+    "en": "Class meetings for {name}",
+    "es": "Reuniones de clase de {name}",
+    "ctx": "aria-label",
+    "vars": [
+      "name"
+    ]
+  },
+  "study-workspace-view_0536": {
+    "en": "note exists",
+    "es": "la nota existe",
+    "ctx": "dot status",
+    "vars": []
+  },
+  "study-workspace-view_0537": {
+    "en": "attendance checked, no note",
+    "es": "asistencia registrada, sin nota",
+    "ctx": "dot status",
+    "vars": []
+  },
+  "study-workspace-view_0538": {
+    "en": "no class held yet — create the note",
+    "es": "aún no hubo clase — crea la nota",
+    "ctx": "dot status",
+    "vars": []
+  },
+  "study-workspace-view_0539": {
+    "en": "{key}: {status}",
+    "es": "{key}: {status}",
+    "ctx": "title",
+    "vars": [
+      "key",
+      "status"
+    ]
+  },
+  "study-workspace-view_0540": {
+    "en": "note exists, open it",
+    "es": "la nota existe, ábrela",
+    "ctx": "dot status",
+    "vars": []
+  },
+  "study-workspace-view_0541": {
+    "en": "attendance checked, open or create the note",
+    "es": "asistencia registrada, abre o crea la nota",
+    "ctx": "dot status",
+    "vars": []
+  },
+  "study-workspace-view_0542": {
+    "en": "no class held yet, create the note",
+    "es": "aún no hubo clase, crea la nota",
+    "ctx": "dot status",
+    "vars": []
+  },
+  "study-workspace-view_0543": {
+    "en": "{name} on {key}: {status}",
+    "es": "{name} en {key}: {status}",
+    "ctx": "aria-label",
+    "vars": [
+      "name",
+      "key",
+      "status"
+    ]
+  },
+  "study-workspace-view_0544": {
+    "en": "Last lecture: {date} · {title}",
+    "es": "Última clase: {date} · {title}",
+    "ctx": "meta",
+    "vars": [
+      "date",
+      "title"
+    ]
+  },
+  "study-workspace-view_0545": {
+    "en": "{date} · weight {weight}",
+    "es": "{date} · peso {weight}",
+    "ctx": "meta",
+    "vars": [
+      "date",
+      "weight"
+    ]
+  },
+  "study-workspace-view_0546": {
+    "en": "No date",
+    "es": "Sin fecha",
+    "ctx": "fallback",
+    "vars": []
+  },
+  "study-workspace-view_0547": {
+    "en": "Task",
+    "es": "Tarea",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0548": {
+    "en": "Review cell respiration",
+    "es": "Repasar la respiración celular",
+    "ctx": "field placeholder",
+    "vars": []
+  },
+  "study-workspace-view_0549": {
+    "en": "Due",
+    "es": "Vence",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0550": {
+    "en": "Tags (optional)",
+    "es": "Etiquetas (opcional)",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0551": {
+    "en": "Add a task name first.",
+    "es": "Añade primero un nombre de tarea.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0552": {
+    "en": "Task added.",
+    "es": "Tarea añadida.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0553": {
+    "en": "In use: {tags}",
+    "es": "En uso: {tags}",
+    "ctx": "meta",
+    "vars": [
+      "tags"
+    ]
+  },
+  "study-workspace-view_0554": {
+    "en": "No tags yet. Add tags when you add a task, or with + tag in the sidebar task list.",
+    "es": "Aún no hay etiquetas. Añade etiquetas al añadir una tarea, o con + etiqueta en la lista de tareas de la barra lateral.",
+    "ctx": "meta",
+    "vars": []
+  },
+  "study-workspace-view_0555": {
+    "en": "Tag to rename",
+    "es": "Etiqueta a renombrar",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0556": {
+    "en": "New tag name",
+    "es": "Nuevo nombre de etiqueta",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0557.one": {
+    "en": "Generated {count} task.",
+    "es": "Se generó {count} tarea.",
+    "ctx": "save message plural one",
+    "vars": [
+      "count"
+    ]
+  },
+  "study-workspace-view_0557.other": {
+    "en": "Generated {count} tasks.",
+    "es": "Se generaron {count} tareas.",
+    "ctx": "save message plural other",
+    "vars": [
+      "count"
+    ]
+  },
+  "study-workspace-view_0558": {
+    "en": "Add a course, a future exam date and at least one topic.",
+    "es": "Añade una asignatura, una fecha futura de examen y al menos un tema.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0559": {
+    "en": "Found {rows} checkbox line(s) in {files} note(s).",
+    "es": "Se encontraron {rows} línea(s) de casilla en {files} nota(s).",
+    "ctx": "save message",
+    "vars": [
+      "rows",
+      "files"
+    ]
+  },
+  "study-workspace-view_0560": {
+    "en": "Could not read the vault checkboxes.",
+    "es": "No se pudieron leer las casillas del vault.",
+    "ctx": "fallback",
+    "vars": []
+  },
+  "study-workspace-view_0561": {
+    "en": "{rows} checkbox line(s) · {open} open · {done} done · {files} note(s)",
+    "es": "{rows} línea(s) de casilla · {open} abiertas · {done} hechas · {files} nota(s)",
+    "ctx": "meta",
+    "vars": [
+      "rows",
+      "open",
+      "done",
+      "files"
+    ]
+  },
+  "study-workspace-view_0562": {
+    "en": "No tasks yet. Add one above or generate passes from an exam date; nothing is written to a note.",
+    "es": "Aún no hay tareas. Añade una arriba o genera pasadas desde una fecha de examen; nada se escribe en una nota.",
+    "ctx": "empty copy",
+    "vars": []
+  },
+  "study-workspace-view_0563": {
+    "en": "{open} open · {overdue} overdue · {dueToday} due today · {done} done",
+    "es": "{open} abiertas · {overdue} atrasadas · {dueToday} vencen hoy · {done} hechas",
+    "ctx": "meta",
+    "vars": [
+      "open",
+      "overdue",
+      "dueToday",
+      "done"
+    ]
+  },
+  "study-workspace-view_0564": {
+    "en": "Copy the tasks into a note for search and other plugins",
+    "es": "Copiar las tareas a una nota para la búsqueda y otros complementos",
+    "ctx": "title",
+    "vars": []
+  },
+  "study-workspace-view_0566": {
+    "en": "Could not mirror the tasks.",
+    "es": "No se pudieron reflejar las tareas.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0567": {
+    "en": "Delete {title}",
+    "es": "Eliminar {title}",
+    "ctx": "aria-label",
+    "vars": [
+      "title"
+    ]
+  },
+  "study-workspace-view_0568": {
+    "en": "Quote",
+    "es": "Cita",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0569": {
+    "en": "Paste a passage or use the current selection",
+    "es": "Pega un pasaje o usa la selección actual",
+    "ctx": "field placeholder",
+    "vars": []
+  },
+  "study-workspace-view_0570": {
+    "en": "Your question",
+    "es": "Tu pregunta",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0571": {
+    "en": "Why does this happen?",
+    "es": "¿Por qué ocurre esto?",
+    "ctx": "field placeholder",
+    "vars": []
+  },
+  "study-workspace-view_0572": {
+    "en": "Your answer",
+    "es": "Tu respuesta",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0573": {
+    "en": "Write the answer in your own words",
+    "es": "Escribe la respuesta con tus propias palabras",
+    "ctx": "field placeholder",
+    "vars": []
+  },
+  "study-workspace-view_0574": {
+    "en": "Open a Markdown note and select some text first.",
+    "es": "Abre primero una nota Markdown y selecciona algo de texto.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0575": {
+    "en": "Select some text in the active note first.",
+    "es": "Selecciona primero algo de texto en la nota activa.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0576": {
+    "en": "Add a quote first.",
+    "es": "Añade primero una cita.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0577": {
+    "en": "Annotation added.",
+    "es": "Anotación añadida.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0578": {
+    "en": "No annotations yet. Capture a passage and the question it raised; the source note is never modified.",
+    "es": "Aún no hay anotaciones. Captura un pasaje y la pregunta que planteó; la nota fuente nunca se modifica.",
+    "ctx": "empty copy",
+    "vars": []
+  },
+  "study-workspace-view_0579": {
+    "en": "Q: {question}",
+    "es": "P: {question}",
+    "ctx": "meta",
+    "vars": [
+      "question"
+    ]
+  },
+  "study-workspace-view_0580": {
+    "en": "A: {answer}",
+    "es": "R: {answer}",
+    "ctx": "meta",
+    "vars": [
+      "answer"
+    ]
+  },
+  "study-workspace-view_0581": {
+    "en": "Delete annotation from {source}",
+    "es": "Eliminar anotación de {source}",
+    "ctx": "aria-label",
+    "vars": [
+      "source"
+    ]
+  },
+  "study-workspace-view_0582": {
+    "en": "Topic",
+    "es": "Tema",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0583": {
+    "en": "Natural selection",
+    "es": "Selección natural",
+    "ctx": "field placeholder",
+    "vars": []
+  },
+  "study-workspace-view_0584": {
+    "en": "Add a topic first.",
+    "es": "Añade primero un tema.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0585": {
+    "en": "Session started.",
+    "es": "Sesión iniciada.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0586": {
+    "en": "No Deep Notes sessions yet. Start with one idea you want to interrogate.",
+    "es": "Aún no hay sesiones de notas profundas. Empieza con una idea que quieras interrogar.",
+    "ctx": "empty copy",
+    "vars": []
+  },
+  "study-workspace-view_0587": {
+    "en": "Delete deep notes {topic}",
+    "es": "Eliminar notas profundas {topic}",
+    "ctx": "aria-label",
+    "vars": [
+      "topic"
+    ]
+  },
+  "study-workspace-view_0588": {
+    "en": "Finish session",
+    "es": "Terminar sesión",
+    "ctx": "button",
+    "vars": []
+  },
+  "study-workspace-view_0589": {
+    "en": "Next prompt",
+    "es": "Siguiente pregunta",
+    "ctx": "button",
+    "vars": []
+  },
+  "study-workspace-view_0590": {
+    "en": "Write an answer before moving on.",
+    "es": "Escribe una respuesta antes de continuar.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0591": {
+    "en": "Saved. Next prompt.",
+    "es": "Guardado. Siguiente pregunta.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0592": {
+    "en": "Session complete.",
+    "es": "Sesión completa.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0593": {
+    "en": "Turn on Flashcards to forecast flashcard retention.",
+    "es": "Activa las tarjetas para pronosticar la retención.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0594.one": {
+    "en": "Scanned {count} card.",
+    "es": "Se analizó {count} tarjeta.",
+    "ctx": "save message plural one",
+    "vars": [
+      "count"
+    ]
+  },
+  "study-workspace-view_0594.other": {
+    "en": "Scanned {count} cards.",
+    "es": "Se analizaron {count} tarjetas.",
+    "ctx": "save message plural other",
+    "vars": [
+      "count"
+    ]
+  },
+  "study-workspace-view_0595": {
+    "en": "Scan the card module to see due work and a 30-day forecast. The scan does not change a schedule.",
+    "es": "Analiza el módulo de tarjetas para ver el trabajo pendiente y un pronóstico de 30 días. El análisis no cambia ningún repaso.",
+    "ctx": "empty copy",
+    "vars": []
+  },
+  "study-workspace-view_0596": {
+    "en": "{count} due",
+    "es": "{count} pendientes",
+    "ctx": "meta",
+    "vars": [
+      "count"
+    ]
+  },
+  "study-workspace-view_0597": {
+    "en": "Unsorted",
+    "es": "Sin ordenar",
+    "ctx": "fallback",
+    "vars": []
+  },
+  "study-workspace-view_0598": {
+    "en": "{reports} deck(s) · {ready} with enough reviews · {suggestions} suggestion(s)",
+    "es": "{reports} mazo(s) · {ready} con suficientes repasos · {suggestions} sugerencia(s)",
+    "ctx": "meta",
+    "vars": [
+      "reports",
+      "ready",
+      "suggestions"
+    ]
+  },
+  "study-workspace-view_0599": {
+    "en": "Apply {value}",
+    "es": "Aplicar {value}",
+    "ctx": "button",
+    "vars": [
+      "value"
+    ]
+  },
+  "study-workspace-view_0600": {
+    "en": "Applied {value} to {deck}.",
+    "es": "Se aplicó {value} a {deck}.",
+    "ctx": "save message",
+    "vars": [
+      "value",
+      "deck"
+    ]
+  },
+  "study-workspace-view_0601": {
+    "en": " · custom",
+    "es": " · personalizado",
+    "ctx": "meta suffix",
+    "vars": []
+  },
+  "study-workspace-view_0602": {
+    "en": "Cells\nRespiration\nPhotosynthesis",
+    "es": "Células\nRespiración\nFotosíntesis",
+    "ctx": "field placeholder",
+    "vars": []
+  },
+  "study-workspace-view_0603": {
+    "en": "Passes",
+    "es": "Pasadas",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0604": {
+    "en": "{reviews} review(s) · {cards} card(s) · current {current}{custom}",
+    "es": "{reviews} repaso(s) · {cards} tarjeta(s) · actual {current}{custom}",
+    "ctx": "meta",
+    "vars": [
+      "reviews",
+      "cards",
+      "current",
+      "custom"
+    ]
+  },
+  "study-workspace-view_0605": {
+    "en": "cards",
+    "es": "tarjetas",
+    "ctx": "stat label",
+    "vars": []
+  },
+  "study-workspace-view_0606": {
+    "en": "due now",
+    "es": "pendientes ahora",
+    "ctx": "stat label",
+    "vars": []
+  },
+  "study-workspace-view_0607": {
+    "en": "new",
+    "es": "nuevas",
+    "ctx": "stat label",
+    "vars": []
+  },
+  "study-workspace-view_0608": {
+    "en": "overdue",
+    "es": "atrasadas",
+    "ctx": "stat label",
+    "vars": []
+  },
+  "study-workspace-view_0609": {
+    "en": "Term",
+    "es": "Término",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0610": {
+    "en": "osmosis",
+    "es": "ósmosis",
+    "ctx": "field placeholder",
+    "vars": []
+  },
+  "study-workspace-view_0611": {
+    "en": "Definition",
+    "es": "Definición",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0612": {
+    "en": "Movement of water across a membrane",
+    "es": "Movimiento del agua a través de una membrana",
+    "ctx": "field placeholder",
+    "vars": []
+  },
+  "study-workspace-view_0613": {
+    "en": "Example (optional)",
+    "es": "Ejemplo (opcional)",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0614": {
+    "en": "Water enters the cell.",
+    "es": "El agua entra en la célula.",
+    "ctx": "field placeholder",
+    "vars": []
+  },
+  "study-workspace-view_0615": {
+    "en": "Language (optional)",
+    "es": "Idioma (opcional)",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0616": {
+    "en": "Media (optional)",
+    "es": "Medios (opcional)",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0617": {
+    "en": "Add a term first.",
+    "es": "Añade primero un término.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0618": {
+    "en": "Word added.",
+    "es": "Palabra añadida.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0619": {
+    "en": "No words yet. Add one above, or open the bulk list when you have several ready.",
+    "es": "Aún no hay palabras. Añade una arriba o abre la lista en bloque cuando tengas varias listas.",
+    "ctx": "empty copy",
+    "vars": []
+  },
+  "study-workspace-view_0620": {
+    "en": "Imported {count} word(s).{issues}",
+    "es": "Se importaron {count} palabra(s).{issues}",
+    "ctx": "save message",
+    "vars": [
+      "count",
+      "issues"
+    ]
+  },
+  "study-workspace-view_0621": {
+    "en": "No valid lines. Use term | definition.",
+    "es": "Líneas no válidas. Usa término | definición.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0622": {
+    "en": "words",
+    "es": "palabras",
+    "ctx": "stat label",
+    "vars": []
+  },
+  "study-workspace-view_0623": {
+    "en": "due",
+    "es": "pendientes",
+    "ctx": "stat label",
+    "vars": []
+  },
+  "study-workspace-view_0624": {
+    "en": "new",
+    "es": "nuevas",
+    "ctx": "stat label",
+    "vars": []
+  },
+  "study-workspace-view_0625": {
+    "en": "reviewed",
+    "es": "repasadas",
+    "ctx": "stat label",
+    "vars": []
+  },
+  "study-workspace-view_0626": {
+    "en": "accuracy",
+    "es": "precisión",
+    "ctx": "stat label",
+    "vars": []
+  },
+  "study-workspace-view_0627": {
+    "en": "No word matches that search.",
+    "es": "Ninguna palabra coincide con esa búsqueda.",
+    "ctx": "empty",
+    "vars": []
+  },
+  "study-workspace-view_0628": {
+    "en": "No words yet. Add one or paste a list.",
+    "es": "Aún no hay palabras. Añade una o pega una lista.",
+    "ctx": "empty",
+    "vars": []
+  },
+  "study-workspace-view_0629": {
+    "en": "Example: {example}",
+    "es": "Ejemplo: {example}",
+    "ctx": "meta",
+    "vars": [
+      "example"
+    ]
+  },
+  "study-workspace-view_0630": {
+    "en": "Media: {media}",
+    "es": "Medios: {media}",
+    "ctx": "meta",
+    "vars": [
+      "media"
+    ]
+  },
+  "study-workspace-view_0631": {
+    "en": "Rated {term} {grade}.",
+    "es": "Calificado {term}: {grade}.",
+    "ctx": "save message",
+    "vars": [
+      "term",
+      "grade"
+    ]
+  },
+  "study-workspace-view_0632": {
+    "en": "Delete word {term}",
+    "es": "Eliminar palabra {term}",
+    "ctx": "aria-label",
+    "vars": [
+      "term"
+    ]
+  },
+  "study-workspace-view_0633": {
+    "en": "No term matches that lookup.",
+    "es": "Ningún término coincide con esa búsqueda.",
+    "ctx": "meta",
+    "vars": []
+  },
+  "study-workspace-view_0634": {
+    "en": "No definitions found yet.",
+    "es": "Aún no se encontraron definiciones.",
+    "ctx": "meta",
+    "vars": []
+  },
+  "study-workspace-view_0635": {
+    "en": "Vocabulary list",
+    "es": "Lista de vocabulario",
+    "ctx": "fallback",
+    "vars": []
+  },
+  "study-workspace-view_0636": {
+    "en": "{words} words · {synsets} synsets · {senses} senses · {folder}",
+    "es": "{words} palabras · {synsets} synsets · {senses} sentidos · {folder}",
+    "ctx": "meta",
+    "vars": [
+      "words",
+      "synsets",
+      "senses",
+      "folder"
+    ]
+  },
+  "study-workspace-view_0637": {
+    "en": "Not loaded. Data folder: {folder}",
+    "es": "No cargado. Carpeta de datos: {folder}",
+    "ctx": "meta",
+    "vars": [
+      "folder"
+    ]
+  },
+  "study-workspace-view_0638": {
+    "en": "Could not read {name}.",
+    "es": "No se pudo leer {name}.",
+    "ctx": "save message",
+    "vars": [
+      "name"
+    ]
+  },
+  "study-workspace-view_0639": {
+    "en": "Imported {synsets} synsets from {folder}.",
+    "es": "Se importaron {synsets} synsets de {folder}.",
+    "ctx": "save message",
+    "vars": [
+      "synsets",
+      "folder"
+    ]
+  },
+  "study-workspace-view_0640": {
+    "en": "Could not import WordNet.",
+    "es": "No se pudo importar WordNet.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0641": {
+    "en": "Loaded {words} words from {folder}.",
+    "es": "Se cargaron {words} palabras de {folder}.",
+    "ctx": "save message",
+    "vars": [
+      "words",
+      "folder"
+    ]
+  },
+  "study-workspace-view_0642": {
+    "en": "Could not load WordNet.",
+    "es": "No se pudo cargar WordNet.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0643": {
+    "en": "{count} sense(s) for “{word}”.",
+    "es": "{count} sentido(s) de «{word}».",
+    "ctx": "meta",
+    "vars": [
+      "count",
+      "word"
+    ]
+  },
+  "study-workspace-view_0644": {
+    "en": "Synonyms: {list}",
+    "es": "Sinónimos: {list}",
+    "ctx": "meta",
+    "vars": [
+      "list"
+    ]
+  },
+  "study-workspace-view_0645": {
+    "en": "Subject",
+    "es": "Asignatura",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0646": {
+    "en": "Folder",
+    "es": "Carpeta",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0647": {
+    "en": "Color",
+    "es": "Color",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0648": {
+    "en": "Add a subject name first.",
+    "es": "Añade primero un nombre de asignatura.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0649": {
+    "en": "Subject added.",
+    "es": "Asignatura añadida.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0650": {
+    "en": "No subjects yet. Add the courses you are tracking; projects and absences become available afterwards.",
+    "es": "Aún no hay asignaturas. Añade las asignaturas que sigues; los proyectos y las faltas estarán disponibles después.",
+    "ctx": "empty copy",
+    "vars": []
+  },
+  "study-workspace-view_0651": {
+    "en": "{mark} {title}{due}",
+    "es": "{mark} {title}{due}",
+    "ctx": "row",
+    "vars": [
+      "mark",
+      "title",
+      "due"
+    ]
+  },
+  "study-workspace-view_0652": {
+    "en": " · due {due}",
+    "es": " · vence {due}",
+    "ctx": "row suffix",
+    "vars": [
+      "due"
+    ]
+  },
+  "study-workspace-view_0653": {
+    "en": "Reopen",
+    "es": "Reabrir",
+    "ctx": "button",
+    "vars": []
+  },
+  "study-workspace-view_0654": {
+    "en": "Done",
+    "es": "Hecho",
+    "ctx": "button",
+    "vars": []
+  },
+  "study-workspace-view_0655": {
+    "en": "Delete project {title}",
+    "es": "Eliminar proyecto {title}",
+    "ctx": "aria-label",
+    "vars": [
+      "title"
+    ]
+  },
+  "study-workspace-view_0656": {
+    "en": "Delete subject {name}",
+    "es": "Eliminar asignatura {name}",
+    "ctx": "aria-label",
+    "vars": [
+      "name"
+    ]
+  },
+  "study-workspace-view_0657": {
+    "en": "Add a project title first.",
+    "es": "Añade primero un título de proyecto.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0658": {
+    "en": "Project added.",
+    "es": "Proyecto añadido.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0659": {
+    "en": "Choose a subject and a real date.",
+    "es": "Elige una asignatura y una fecha real.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0660": {
+    "en": "Delete absence for {subject} on {date}",
+    "es": "Eliminar falta de {subject} el {date}",
+    "ctx": "aria-label",
+    "vars": [
+      "subject",
+      "date"
+    ]
+  },
+  "study-workspace-view_0661": {
+    "en": "No explanation has an answer yet. Complete a Feynman cycle first.",
+    "es": "Ninguna explicación tiene aún respuesta. Completa primero un ciclo Feynman.",
+    "ctx": "empty copy",
+    "vars": []
+  },
+  "study-workspace-view_0670": {
+    "en": "This explanation has no answers to score yet.",
+    "es": "Esta explicación aún no tiene respuestas que puntuar.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0662": {
+    "en": "Scored: clarity {clarity}/5, accuracy {accuracy}/5, simplicity {simplicity}/5.",
+    "es": "Puntuado: claridad {clarity}/5, precisión {accuracy}/5, simplicidad {simplicity}/5.",
+    "ctx": "save message",
+    "vars": [
+      "clarity",
+      "accuracy",
+      "simplicity"
+    ]
+  },
+  "study-workspace-view_0663": {
+    "en": "AI average {avg}/5 · clarity {clarity} · accuracy {accuracy} · simplicity {simplicity}",
+    "es": "Media de IA {avg}/5 · claridad {clarity} · precisión {accuracy} · simplicidad {simplicity}",
+    "ctx": "meta",
+    "vars": [
+      "avg",
+      "clarity",
+      "accuracy",
+      "simplicity"
+    ]
+  },
+  "study-workspace-view_0664": {
+    "en": "Clear AI feedback for {topic}",
+    "es": "Borrar comentarios de IA para {topic}",
+    "ctx": "aria-label",
+    "vars": [
+      "topic"
+    ]
+  },
+  "study-workspace-view_0665": {
+    "en": "AI feedback cleared; your manual scores are kept.",
+    "es": "Comentarios de IA borrados; tus puntuaciones manuales se conservan.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0666": {
+    "en": "{terms} term(s) · {files} note(s){vocab}{dups}{trunc}",
+    "es": "{terms} término(s) · {files} nota(s){vocab}{dups}{trunc}",
+    "ctx": "meta",
+    "vars": [
+      "terms",
+      "files",
+      "vocab",
+      "dups",
+      "trunc"
+    ]
+  },
+  "study-workspace-view_0667": {
+    "en": " · {vocabulary} from the vocabulary list",
+    "es": " · {vocabulary} de la lista de vocabulario",
+    "ctx": "meta suffix",
+    "vars": [
+      "vocabulary"
+    ]
+  },
+  "study-workspace-view_0668": {
+    "en": " · {duplicates} duplicate(s) kept out",
+    "es": " · {duplicates} duplicado(s) excluido(s)",
+    "ctx": "meta suffix",
+    "vars": [
+      "duplicates"
+    ]
+  },
+  "study-workspace-view_0669": {
+    "en": " · first matches only",
+    "es": " · solo las primeras coincidencias",
+    "ctx": "meta suffix",
+    "vars": []
+  },
+  "study-workspace-view_0671": {
+    "en": "{events} event(s) · {busy} booked{conflicts}",
+    "es": "{events} evento(s) · {busy} reservado(s){conflicts}",
+    "ctx": "meta",
+    "vars": [
+      "events",
+      "busy",
+      "conflicts"
+    ]
+  },
+  "study-workspace-view_0672": {
+    "en": " · {n} block(s) overlap",
+    "es": " · {n} bloque(s) en conflicto",
+    "ctx": "meta suffix",
+    "vars": [
+      "n"
+    ]
+  },
+  "study-workspace-view_0673": {
+    "en": "Overlaps: {list}",
+    "es": "Solapamientos: {list}",
+    "ctx": "meta",
+    "vars": [
+      "list"
+    ]
+  },
+  "study-workspace-view_0674": {
+    "en": "All day",
+    "es": "Todo el día",
+    "ctx": "event time",
+    "vars": []
+  },
+  "study-workspace-view_0675": {
+    "en": "Day",
+    "es": "Día",
+    "ctx": "nav label",
+    "vars": []
+  },
+  "study-workspace-view_0676": {
+    "en": "Week",
+    "es": "Semana",
+    "ctx": "nav label",
+    "vars": []
+  },
+  "study-workspace-view_0677": {
+    "en": "Grid",
+    "es": "Cuadrícula",
+    "ctx": "nav label",
+    "vars": []
+  },
+  "study-workspace-view_0678": {
+    "en": "Backlog",
+    "es": "Backlog",
+    "ctx": "nav label",
+    "vars": []
+  },
+  "study-workspace-view_0679": {
+    "en": "Routines",
+    "es": "Rutinas",
+    "ctx": "nav label",
+    "vars": []
+  },
+  "study-workspace-view_0680": {
+    "en": "Projects & domains",
+    "es": "Proyectos y dominios",
+    "ctx": "nav label",
+    "vars": []
+  },
+  "study-workspace-view_0681": {
+    "en": "Timeline",
+    "es": "Línea de tiempo",
+    "ctx": "nav label",
+    "vars": []
+  },
+  "study-workspace-view_0682": {
+    "en": "{blocks} block(s) · {busy} planned · {open} open task(s) on this day",
+    "es": "{blocks} bloque(s) · {busy} planificados · {open} tarea(s) abierta(s) en este día",
+    "ctx": "meta",
+    "vars": [
+      "blocks",
+      "busy",
+      "open"
+    ]
+  },
+  "study-workspace-view_0683": {
+    "en": "{blocks} block(s) · {busy} planned",
+    "es": "{blocks} bloque(s) · {busy} planificados",
+    "ctx": "meta",
+    "vars": [
+      "blocks",
+      "busy"
+    ]
+  },
+  "study-workspace-view_0684": {
+    "en": "Colour for {course}",
+    "es": "Color para {course}",
+    "ctx": "aria-label",
+    "vars": [
+      "course"
+    ]
+  },
+  "study-workspace-view_0685": {
+    "en": "Colour saved for {course}.",
+    "es": "Color guardado para {course}.",
+    "ctx": "save message",
+    "vars": [
+      "course"
+    ]
+  },
+  "study-workspace-view_0686": {
+    "en": "Colour cleared for {course}.",
+    "es": "Color borrado para {course}.",
+    "ctx": "save message",
+    "vars": [
+      "course"
+    ]
+  },
+  "study-workspace-view_0687": {
+    "en": "Resize {title}",
+    "es": "Redimensionar {title}",
+    "ctx": "aria-label",
+    "vars": [
+      "title"
+    ]
+  },
+  "study-workspace-view_0688": {
+    "en": "New block",
+    "es": "New block",
+    "ctx": "fallback",
+    "vars": []
+  },
+  "study-workspace-view_0689": {
+    "en": "Saved {path}.",
+    "es": "Guardado {path}.",
+    "ctx": "save message",
+    "vars": [
+      "path"
+    ]
+  },
+  "study-workspace-view_0690": {
+    "en": "Daily-note lines previewed.",
+    "es": "Líneas de nota diaria previsualizadas.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0691": {
+    "en": "Use Back and Next in the tour, then Open Day view.",
+    "es": "Usa Atrás y Siguiente en el recorrido y luego abre la vista de día.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0692": {
+    "en": "Block",
+    "es": "Bloque",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0693": {
+    "en": "Deep work: cell respiration",
+    "es": "Trabajo profundo: respiración celular",
+    "ctx": "field placeholder",
+    "vars": []
+  },
+  "study-workspace-view_0694": {
+    "en": "Start",
+    "es": "Inicio",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0695": {
+    "en": "End",
+    "es": "Fin",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0696": {
+    "en": "Type",
+    "es": "Tipo",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0697": {
+    "en": "study",
+    "es": "Estudio",
+    "ctx": "block type",
+    "vars": []
+  },
+  "study-workspace-view_0698": {
+    "en": "class",
+    "es": "Clase",
+    "ctx": "block type",
+    "vars": []
+  },
+  "study-workspace-view_0699": {
+    "en": "personal",
+    "es": "Personal",
+    "ctx": "block type",
+    "vars": []
+  },
+  "study-workspace-view_0700": {
+    "en": "review",
+    "es": "Repaso",
+    "ctx": "block type",
+    "vars": []
+  },
+  "study-workspace-view_0701": {
+    "en": "practice",
+    "es": "Práctica",
+    "ctx": "block type",
+    "vars": []
+  },
+  "study-workspace-view_0702": {
+    "en": "other",
+    "es": "Otro",
+    "ctx": "block type",
+    "vars": []
+  },
+  "study-workspace-view_0703": {
+    "en": "Project or domain",
+    "es": "Proyecto o dominio",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0704": {
+    "en": "Course (optional)",
+    "es": "Asignatura (opcional)",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0705": {
+    "en": "focus, exam",
+    "es": "enfoque, examen",
+    "ctx": "field placeholder",
+    "vars": []
+  },
+  "study-workspace-view_0706": {
+    "en": "Notes (optional)",
+    "es": "Notas (opcional)",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0707": {
+    "en": "What is this block for?",
+    "es": "¿Para qué es este bloque?",
+    "ctx": "field placeholder",
+    "vars": []
+  },
+  "study-workspace-view_0708": {
+    "en": "Add a name and a valid end time after the start.",
+    "es": "Añade un nombre y una hora de fin válida posterior al inicio.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0709": {
+    "en": "Block added.",
+    "es": "Bloque añadido.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0710": {
+    "en": "{message} The planner never writes to the daily note.",
+    "es": "{message} El planificador nunca escribe en la nota diaria.",
+    "ctx": "hint",
+    "vars": [
+      "message"
+    ]
+  },
+  "study-workspace-view_0711": {
+    "en": "Read-only preview of {path}. Nothing is changed until you add the blocks; the daily note itself is never written.",
+    "es": "Vista previa de solo lectura de {path}. Nada cambia hasta que añadas los bloques; la propia nota diaria nunca se escribe.",
+    "ctx": "hint",
+    "vars": [
+      "path"
+    ]
+  },
+  "study-workspace-view_0712": {
+    "en": "{rows} line(s) · {new} new · {dups} already planned",
+    "es": "{rows} línea(s) · {new} nuevas · {dups} ya planificadas",
+    "ctx": "meta",
+    "vars": [
+      "rows",
+      "new",
+      "dups"
+    ]
+  },
+  "study-workspace-view_0713.one": {
+    "en": "Add {count} block",
+    "es": "Añadir {count} bloque",
+    "ctx": "button plural one",
+    "vars": [
+      "count"
+    ]
+  },
+  "study-workspace-view_0713.other": {
+    "en": "Add {count} blocks",
+    "es": "Añadir {count} bloques",
+    "ctx": "button plural other",
+    "vars": [
+      "count"
+    ]
+  },
+  "study-workspace-view_0714": {
+    "en": "Nothing new to add",
+    "es": "Nada nuevo que añadir",
+    "ctx": "button",
+    "vars": []
+  },
+  "study-workspace-view_0715.one": {
+    "en": "Added {count} block from {path}.",
+    "es": "Se añadió {count} bloque de {path}.",
+    "ctx": "save message plural one",
+    "vars": [
+      "count",
+      "path"
+    ]
+  },
+  "study-workspace-view_0715.other": {
+    "en": "Added {count} blocks from {path}.",
+    "es": "Se añadieron {count} bloques de {path}.",
+    "ctx": "save message plural other",
+    "vars": [
+      "count",
+      "path"
+    ]
+  },
+  "study-workspace-view_0716": {
+    "en": "Nothing new to add.",
+    "es": "Nada nuevo que añadir.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0717": {
+    "en": "Unscheduled · {count} task(s)",
+    "es": "Sin programar · {count} tarea(s)",
+    "ctx": "meta",
+    "vars": [
+      "count"
+    ]
+  },
+  "study-workspace-view_0718": {
+    "en": "Start cards",
+    "es": "Empezar tarjetas",
+    "ctx": "button",
+    "vars": []
+  },
+  "study-workspace-view_0719": {
+    "en": "Start practice",
+    "es": "Empezar práctica",
+    "ctx": "button",
+    "vars": []
+  },
+  "study-workspace-view_0720": {
+    "en": "Cancel edit",
+    "es": "Cancelar edición",
+    "ctx": "button",
+    "vars": []
+  },
+  "study-workspace-view_0721": {
+    "en": "Edit",
+    "es": "Editar",
+    "ctx": "button",
+    "vars": []
+  },
+  "study-workspace-view_0722": {
+    "en": "Edit block {title}",
+    "es": "Editar bloque {title}",
+    "ctx": "aria-label",
+    "vars": [
+      "title"
+    ]
+  },
+  "study-workspace-view_0723": {
+    "en": "Delete block {title}",
+    "es": "Eliminar bloque {title}",
+    "ctx": "aria-label",
+    "vars": [
+      "title"
+    ]
+  },
+  "study-workspace-view_0724": {
+    "en": "Block removed.",
+    "es": "Bloque eliminado.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0725": {
+    "en": "Keep a name and an end time after the start.",
+    "es": "Mantén un nombre y una hora de fin posterior al inicio.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0726": {
+    "en": "Block saved and moved to {date}.",
+    "es": "Bloque guardado y movido al {date}.",
+    "ctx": "save message",
+    "vars": [
+      "date"
+    ]
+  },
+  "study-workspace-view_0727": {
+    "en": "Block saved.",
+    "es": "Bloque guardado.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0728": {
+    "en": "Status of {title}: {status}. Click to advance; right-click or Shift+F10 to cancel.",
+    "es": "Estado de {title}: {status}. Pulsa para avanzar; clic derecho o Mayús+F10 para cancelar.",
+    "ctx": "aria-label",
+    "vars": [
+      "title",
+      "status"
+    ]
+  },
+  "study-workspace-view_0729": {
+    "en": "Name the task first.",
+    "es": "Nombra primero la tarea.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0730": {
+    "en": "Task moved to {day}.",
+    "es": "Tarea movida al {day}.",
+    "ctx": "save message",
+    "vars": [
+      "day"
+    ]
+  },
+  "study-workspace-view_0731": {
+    "en": "Task saved.",
+    "es": "Tarea guardada.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0732": {
+    "en": "{busy} planned",
+    "es": "{busy} planificados",
+    "ctx": "meta",
+    "vars": [
+      "busy"
+    ]
+  },
+  "study-workspace-view_0733": {
+    "en": " · intensity {intensity}/5",
+    "es": " · intensidad {intensity}/5",
+    "ctx": "meta suffix",
+    "vars": [
+      "intensity"
+    ]
+  },
+  "study-workspace-view_0734": {
+    "en": "Status for {name}",
+    "es": "Estado de {name}",
+    "ctx": "aria-label",
+    "vars": [
+      "name"
+    ]
+  },
+  "study-workspace-view_0735": {
+    "en": "active",
+    "es": "Activo",
+    "ctx": "project status",
+    "vars": []
+  },
+  "study-workspace-view_0736": {
+    "en": "inactive",
+    "es": "Inactivo",
+    "ctx": "project status",
+    "vars": []
+  },
+  "study-workspace-view_0737": {
+    "en": "archived",
+    "es": "Archivado",
+    "ctx": "project status",
+    "vars": []
+  },
+  "study-workspace-view_0738": {
+    "en": "Recorded {state} for {project} on {date}.",
+    "es": "Se registró {state} para {project} el {date}.",
+    "ctx": "save message",
+    "vars": [
+      "state",
+      "project",
+      "date"
+    ]
+  },
+  "study-workspace-view_0739": {
+    "en": "{blocks} blocks · {busy} total · {tasks} tasks",
+    "es": "{blocks} bloques · {busy} en total · {tasks} tareas",
+    "ctx": "meta",
+    "vars": [
+      "blocks",
+      "busy",
+      "tasks"
+    ]
+  },
+  "study-workspace-view_0740": {
+    "en": "{events} calendar · {busy}",
+    "es": "{events} calendario · {busy}",
+    "ctx": "meta",
+    "vars": [
+      "events",
+      "busy"
+    ]
+  },
+  "study-workspace-view_0741": {
+    "en": "All day · {title}",
+    "es": "Todo el día · {title}",
+    "ctx": "meta",
+    "vars": [
+      "title"
+    ]
+  },
+  "study-workspace-view_0742": {
+    "en": "{start} · {title}",
+    "es": "{start} · {title}",
+    "ctx": "meta",
+    "vars": [
+      "start",
+      "title"
+    ]
+  },
+  "study-workspace-view_0743": {
+    "en": "Routine on {day}",
+    "es": "Rutina el {day}",
+    "ctx": "aria-label",
+    "vars": [
+      "day"
+    ]
+  },
+  "study-workspace-view_0744": {
+    "en": "New intention",
+    "es": "Nueva intención",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0745": {
+    "en": "Review the chapter 4 summary",
+    "es": "Repasa el resumen del capítulo 4",
+    "ctx": "field placeholder",
+    "vars": []
+  },
+  "study-workspace-view_0746": {
+    "en": "Resurface on (optional)",
+    "es": "Recuperar el (opcional)",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0747": {
+    "en": "Name the intention first.",
+    "es": "Nombra primero la intención.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0748": {
+    "en": "Backlog intention added.",
+    "es": "Intención de backlog añadida.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0749": {
+    "en": "The backlog is clear. Add an intention above or leave it empty until something new appears.",
+    "es": "El backlog está despejado. Añade una intención arriba o déjalo vacío hasta que aparezca algo nuevo.",
+    "ctx": "empty copy",
+    "vars": []
+  },
+  "study-workspace-view_0750": {
+    "en": "Scheduled {title}.",
+    "es": "Programado {title}.",
+    "ctx": "save message",
+    "vars": [
+      "title"
+    ]
+  },
+  "study-workspace-view_0751": {
+    "en": "Use an end time after the start.",
+    "es": "Usa una hora de fin posterior al inicio.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0752": {
+    "en": "resurface {date}",
+    "es": "reaparece {date}",
+    "ctx": "meta",
+    "vars": [
+      "date"
+    ]
+  },
+  "study-workspace-view_0753": {
+    "en": "unscheduled",
+    "es": "sin programar",
+    "ctx": "meta",
+    "vars": []
+  },
+  "study-workspace-view_0754.one": {
+    "en": "Added {count} routine block.",
+    "es": "Se añadió {count} bloque de rutina.",
+    "ctx": "save message plural one",
+    "vars": [
+      "count"
+    ]
+  },
+  "study-workspace-view_0754.other": {
+    "en": "Added {count} routine blocks.",
+    "es": "Se añadieron {count} bloques de rutina.",
+    "ctx": "save message plural other",
+    "vars": [
+      "count"
+    ]
+  },
+  "study-workspace-view_0755": {
+    "en": "This day already has every matching routine.",
+    "es": "Este día ya tiene todas las rutinas coincidentes.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0756": {
+    "en": "Routine",
+    "es": "Rutina",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0757": {
+    "en": "Morning review",
+    "es": "Revisión matutina",
+    "ctx": "field placeholder",
+    "vars": []
+  },
+  "study-workspace-view_0758": {
+    "en": "Add a name, a valid time range and at least one day.",
+    "es": "Añade un nombre, un rango de horas válido y al menos un día.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0759": {
+    "en": "Routine added.",
+    "es": "Rutina añadida.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0760": {
+    "en": "No routines yet. Add one above; it stays an offer until you place it on a day.",
+    "es": "Aún no hay rutinas. Añade una arriba; sigue siendo una oferta hasta que la coloques en un día.",
+    "ctx": "empty copy",
+    "vars": []
+  },
+  "study-workspace-view_0761": {
+    "en": "Name",
+    "es": "Nombre",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0762": {
+    "en": "Kind",
+    "es": "Tipo",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0763": {
+    "en": "Colour (optional)",
+    "es": "Color (opcional)",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0764": {
+    "en": "Name the project or domain first.",
+    "es": "Nombra primero el proyecto o dominio.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0765": {
+    "en": "Project added.",
+    "es": "Proyecto añadido.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0766": {
+    "en": "No projects or domains yet. Add one above to group blocks and see where the hours went.",
+    "es": "Aún no hay proyectos ni dominios. Añade uno arriba para agrupar bloques y ver a dónde fueron las horas.",
+    "ctx": "empty copy",
+    "vars": []
+  },
+  "study-workspace-view_0767": {
+    "en": "No project time yet. Add a block and a project to build the timeline.",
+    "es": "Aún no hay tiempo de proyecto. Añade un bloque y un proyecto para crear la cronología.",
+    "ctx": "empty copy",
+    "vars": []
+  },
+  "study-workspace-view_0768": {
+    "en": "Found {a} annotation(s) in {f} sidecar file(s).",
+    "es": "Se encontraron {a} anotación(es) en {f} archivo(s) sidecar.",
+    "ctx": "save message",
+    "vars": [
+      "a",
+      "f"
+    ]
+  },
+  "study-workspace-view_0769": {
+    "en": "Could not read the annotation sidecars.",
+    "es": "No se pudieron leer los sidecars de anotaciones.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0770": {
+    "en": "Scan a vault with at least one annotated PDF first.",
+    "es": "Analiza primero un vault con al menos un PDF anotado.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0771": {
+    "en": "Wrote {path}.",
+    "es": "Se escribió {path}.",
+    "ctx": "save message",
+    "vars": [
+      "path"
+    ]
+  },
+  "study-workspace-view_0772": {
+    "en": "No annotations to export yet.",
+    "es": "Aún no hay anotaciones que exportar.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0773": {
+    "en": "Scan to list the PDF annotations already in this vault.",
+    "es": "Analiza para listar las anotaciones de PDF que ya hay en este vault.",
+    "ctx": "empty copy",
+    "vars": []
+  },
+  "study-workspace-view_0774": {
+    "en": "{a} annotations · {p} PDFs · {f} sidecars · {pg} annotated pages",
+    "es": "{a} anotaciones · {p} PDF · {f} sidecars · {pg} páginas anotadas",
+    "ctx": "meta",
+    "vars": [
+      "a",
+      "p",
+      "f",
+      "pg"
+    ]
+  },
+  "study-workspace-view_0775": {
+    "en": "No sidecar annotations found. Annotate a PDF first.",
+    "es": "No se encontraron anotaciones sidecar. Anota primero un PDF.",
+    "ctx": "empty copy",
+    "vars": []
+  },
+  "study-workspace-view_0776": {
+    "en": "Showing {shown} of {total} annotations",
+    "es": "Mostrando {shown} de {total} anotaciones",
+    "ctx": "meta",
+    "vars": [
+      "shown",
+      "total"
+    ]
+  },
+  "study-workspace-view_0777": {
+    "en": "Open at page {page}",
+    "es": "Abrir en la página {page}",
+    "ctx": "button",
+    "vars": [
+      "page"
+    ]
+  },
+  "study-workspace-view_0778": {
+    "en": "Note: {note}",
+    "es": "Nota: {note}",
+    "ctx": "meta",
+    "vars": [
+      "note"
+    ]
+  },
+  "study-workspace-view_0779": {
+    "en": "Copied {target}.",
+    "es": "Se copió {target}.",
+    "ctx": "save message",
+    "vars": [
+      "target"
+    ]
+  },
+  "study-workspace-view_0780": {
+    "en": "Could not copy {target} in this view.",
+    "es": "No se pudo copiar {target} en esta vista.",
+    "ctx": "save message",
+    "vars": [
+      "target"
+    ]
+  },
+  "study-workspace-view_0781": {
+    "en": "BibTeX file",
+    "es": "Archivo BibTeX",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0782": {
+    "en": "Imported {a} citation(s); skipped {s} duplicate(s).",
+    "es": "Se importaron {a} cita(s); se omitieron {s} duplicada(s).",
+    "ctx": "save message",
+    "vars": [
+      "a",
+      "s"
+    ]
+  },
+  "study-workspace-view_0783": {
+    "en": "{total} citation(s) · {doi} with DOI · saved notes go to {folder}",
+    "es": "{total} cita(s) · {doi} con DOI · las notas guardadas van a {folder}",
+    "ctx": "meta",
+    "vars": [
+      "total",
+      "doi",
+      "folder"
+    ]
+  },
+  "study-workspace-view_0784": {
+    "en": "No citations yet. Import a .bib file above; parsing and storage stay local.",
+    "es": "Aún no hay citas. Importa un archivo .bib arriba; el análisis y el almacenamiento siguen siendo locales.",
+    "ctx": "empty copy",
+    "vars": []
+  },
+  "study-workspace-view_0785": {
+    "en": "No citations match this filter.",
+    "es": "Ninguna cita coincide con este filtro.",
+    "ctx": "empty copy",
+    "vars": []
+  },
+  "study-workspace-view_0786": {
+    "en": "Citation copied.",
+    "es": "Cita copiada.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0787": {
+    "en": "Could not copy the citation in this view.",
+    "es": "No se pudo copiar la cita en esta vista.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0788": {
+    "en": "Saved {path}.",
+    "es": "Guardado {path}.",
+    "ctx": "save message",
+    "vars": [
+      "path"
+    ]
+  },
+  "study-workspace-view_0789": {
+    "en": "Day",
+    "es": "Día",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0790": {
+    "en": "Edit task {title}",
+    "es": "Editar tarea {title}",
+    "ctx": "aria-label",
+    "vars": [
+      "title"
+    ]
+  },
+  "study-workspace-view_0791": {
+    "en": "Remove task {title}",
+    "es": "Quitar tarea {title}",
+    "ctx": "aria-label",
+    "vars": [
+      "title"
+    ]
+  },
+  "study-workspace-view_0792": {
+    "en": "Add a title first, and avoid adding the same book twice.",
+    "es": "Añade primero un título y evita añadir el mismo libro dos veces.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0793": {
+    "en": "Added {title}.",
+    "es": "Añadido {title}.",
+    "ctx": "save message",
+    "vars": [
+      "title"
+    ]
+  },
+  "study-workspace-view_0794": {
+    "en": "No books on the shelf yet. Add one above; page progress, shelves and quotes stay local.",
+    "es": "Aún no hay libros en la estantería. Añade uno arriba; el avance de páginas, las estanterías y las citas siguen siendo locales.",
+    "ctx": "empty copy",
+    "vars": []
+  },
+  "study-workspace-view_0795": {
+    "en": "reading",
+    "es": "leyendo",
+    "ctx": "stat label",
+    "vars": []
+  },
+  "study-workspace-view_0796": {
+    "en": "finished",
+    "es": "terminado",
+    "ctx": "stat label",
+    "vars": []
+  },
+  "study-workspace-view_0797": {
+    "en": "pages read",
+    "es": "páginas leídas",
+    "ctx": "stat label",
+    "vars": []
+  },
+  "study-workspace-view_0798": {
+    "en": "quotes",
+    "es": "citas",
+    "ctx": "stat label",
+    "vars": []
+  },
+  "study-workspace-view_0799": {
+    "en": "Finished books are hidden from the All shelf. Choose Finished to see them.",
+    "es": "Los libros terminados están ocultos en la estantería Todos. Elige Terminado para verlos.",
+    "ctx": "hint",
+    "vars": []
+  },
+  "study-workspace-view_0800": {
+    "en": "Use a shelf to narrow the list; page progress and ratings stay local.",
+    "es": "Usa una estantería para acotar la lista; el avance de páginas y las valoraciones siguen siendo locales.",
+    "ctx": "hint",
+    "vars": []
+  },
+  "study-workspace-view_0801": {
+    "en": "{cur}/{total} pages ({pct}%)",
+    "es": "{cur}/{total} páginas ({pct} %)",
+    "ctx": "meta",
+    "vars": [
+      "cur",
+      "total",
+      "pct"
+    ]
+  },
+  "study-workspace-view_0802": {
+    "en": "{cur} pages",
+    "es": "{cur} páginas",
+    "ctx": "meta",
+    "vars": [
+      "cur"
+    ]
+  },
+  "study-workspace-view_0803": {
+    "en": " · {rating}/5",
+    "es": " · {rating}/5",
+    "ctx": "meta suffix",
+    "vars": [
+      "rating"
+    ]
+  },
+  "study-workspace-view_0804": {
+    "en": "Course: {course}",
+    "es": "Asignatura: {course}",
+    "ctx": "meta",
+    "vars": [
+      "course"
+    ]
+  },
+  "study-workspace-view_0805": {
+    "en": "Due {due}",
+    "es": "Vence {due}",
+    "ctx": "meta",
+    "vars": [
+      "due"
+    ]
+  },
+  "study-workspace-view_0806": {
+    "en": "{status} · {progress}",
+    "es": "{status} · {progress}",
+    "ctx": "row",
+    "vars": [
+      "status",
+      "progress"
+    ]
+  },
+  "study-workspace-view_0807": {
+    "en": "Delete book {title}",
+    "es": "Eliminar libro {title}",
+    "ctx": "aria-label",
+    "vars": [
+      "title"
+    ]
+  },
+  "study-workspace-view_0808": {
+    "en": "Quote saved.",
+    "es": "Cita guardada.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0809": {
+    "en": "Write a quote first.",
+    "es": "Escribe primero una cita.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0810": {
+    "en": "Add a subject, a lecture or a grade to build the course list. Every check below is local.",
+    "es": "Añade una asignatura, una clase o una nota para crear la lista de asignaturas. Cada revisión de abajo es local.",
+    "ctx": "empty copy",
+    "vars": []
+  },
+  "study-workspace-view_0811": {
+    "en": "{total} courses · {good} good · {watch} to watch · {atRisk} at risk · {warnings} warning(s) to clear",
+    "es": "{total} asignaturas · {good} bien · {watch} en seguimiento · {atRisk} en riesgo · {warnings} aviso(s) que resolver",
+    "ctx": "meta",
+    "vars": [
+      "total",
+      "good",
+      "watch",
+      "atRisk",
+      "warnings"
+    ]
+  },
+  "study-workspace-view_0812": {
+    "en": "At risk",
+    "es": "En riesgo",
+    "ctx": "status",
+    "vars": []
+  },
+  "study-workspace-view_0813": {
+    "en": "Watch",
+    "es": "En seguimiento",
+    "ctx": "status",
+    "vars": []
+  },
+  "study-workspace-view_0814": {
+    "en": "Good",
+    "es": "Bien",
+    "ctx": "status",
+    "vars": []
+  },
+  "study-workspace-view_0815": {
+    "en": "{name} · {status}",
+    "es": "{name} · {status}",
+    "ctx": "row",
+    "vars": [
+      "name",
+      "status"
+    ]
+  },
+  "study-workspace-view_0816": {
+    "en": "{lectures} lecture(s) · {absences} absence(s){attendance}",
+    "es": "{lectures} clase(s) · {absences} falta(s){attendance}",
+    "ctx": "meta",
+    "vars": [
+      "lectures",
+      "absences",
+      "attendance"
+    ]
+  },
+  "study-workspace-view_0817": {
+    "en": " · {pct}% attendance",
+    "es": " · {pct} % de asistencia",
+    "ctx": "meta suffix",
+    "vars": [
+      "pct"
+    ]
+  },
+  "study-workspace-view_0818.one": {
+    "en": "{count} warning to clear",
+    "es": "{count} aviso que resolver",
+    "ctx": "meta plural one",
+    "vars": [
+      "count"
+    ]
+  },
+  "study-workspace-view_0818.other": {
+    "en": "{count} warnings to clear",
+    "es": "{count} avisos que resolver",
+    "ctx": "meta plural other",
+    "vars": [
+      "count"
+    ]
+  },
+  "study-workspace-view_0819": {
+    "en": "The lecture log is empty. Add a lecture in Study Tools first; the compiler only reads that local log.",
+    "es": "El registro de clases está vacío. Añade una clase primero en Herramientas de estudio; el compilador solo lee ese registro local.",
+    "ctx": "empty copy",
+    "vars": []
+  },
+  "study-workspace-view_0820": {
+    "en": "Turns the local lecture log, and the transcript notes in the transcript folder, into one note with an overview, key concepts, a vocabulary table and one section per lecture. Everything stays on this computer.",
+    "es": "Convierte el registro local de clases, y las notas de transcripción de la carpeta de transcripciones, en un apunte con resumen, conceptos clave, tabla de vocabulario y una sección por clase. Todo queda en este ordenador.",
+    "ctx": "hint",
+    "vars": []
+  },
+  "study-workspace-view_0821": {
+    "en": "Turns the local lecture log into one note with an overview, key concepts, a vocabulary table and one section per lecture. Turn on local transcription to include its transcript notes too.",
+    "es": "Convierte el registro local de clases en un apunte con resumen, conceptos clave, tabla de vocabulario y una sección por clase. Activa la transcripción local para incluir también sus notas de transcripción.",
+    "ctx": "hint",
+    "vars": []
+  },
+  "study-workspace-view_0822": {
+    "en": "Add lectures with a course, title, date and topics first.",
+    "es": "Añade primero clases con asignatura, título, fecha y temas.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0823": {
+    "en": "Saved {path}.",
+    "es": "Guardado {path}.",
+    "ctx": "save message",
+    "vars": [
+      "path"
+    ]
+  },
+  "study-workspace-view_0824": {
+    "en": "Could not save the study note.",
+    "es": "No se pudo guardar el apunte de estudio.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0825": {
+    "en": "{lectures} lectures · {concepts} concepts · {vocab} vocabulary rows · {from} to {to}",
+    "es": "{lectures} clases · {concepts} conceptos · {vocab} filas de vocabulario · {from} a {to}",
+    "ctx": "meta",
+    "vars": [
+      "lectures",
+      "concepts",
+      "vocab",
+      "from",
+      "to"
+    ]
+  },
+  "study-workspace-view_0826": {
+    "en": "Finished reading.",
+    "es": "Lectura terminada.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0827": {
+    "en": "This device has no speech synthesis available.",
+    "es": "Este dispositivo no tiene síntesis de voz disponible.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0828": {
+    "en": "The device refused to speak this sentence.",
+    "es": "El dispositivo se negó a leer esta frase.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0829": {
+    "en": "Recording is not available on this device.",
+    "es": "La grabación no está disponible en este dispositivo.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0830": {
+    "en": "Nothing was recorded.",
+    "es": "No se grabó nada.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0831": {
+    "en": "This device could not hand over the recording.",
+    "es": "Este dispositivo no pudo entregar la grabación.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0832": {
+    "en": "Saved {path}{note}.",
+    "es": "Guardado {path}{note}.",
+    "ctx": "save message",
+    "vars": [
+      "path",
+      "note"
+    ]
+  },
+  "study-workspace-view_0833": {
+    "en": " and added a line to {notePath}",
+    "es": " y se añadió una línea a {notePath}",
+    "ctx": "save message suffix",
+    "vars": [
+      "notePath"
+    ]
+  },
+  "study-workspace-view_0834": {
+    "en": "Recording. Press Stop and save when you are done.",
+    "es": "Grabando. Pulsa Detener y guarda cuando termines.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0835": {
+    "en": "No recording is running.",
+    "es": "Ninguna grabación en curso.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0836": {
+    "en": "Could not stop the recording.",
+    "es": "No se pudo detener la grabación.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0837": {
+    "en": "Rate",
+    "es": "Ritmo",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0838": {
+    "en": "Record with this device's microphone. Stopping saves the audio to {folder}{daily}. Nothing is uploaded or sent to a model; local transcription is opt-in.",
+    "es": "Graba con el micrófono de este dispositivo. Al detener se guarda el audio en {folder}{daily}. Nada se sube ni se envía a un modelo; la transcripción local es opcional.",
+    "ctx": "hint",
+    "vars": [
+      "folder",
+      "daily"
+    ]
+  },
+  "study-workspace-view_0839": {
+    "en": " and appends one timestamped line to the day's note in {dailyFolder}",
+    "es": " y añade una línea con marca de tiempo a la nota del día en {dailyFolder}",
+    "ctx": "hint part",
+    "vars": [
+      "dailyFolder"
+    ]
+  },
+  "study-workspace-view_0840": {
+    "en": "; set a daily-note folder in settings to also append a line to the day's note",
+    "es": "; configura una carpeta de notas diarias en los ajustes para añadir también una línea a la nota del día",
+    "ctx": "hint part",
+    "vars": []
+  },
+  "study-workspace-view_0841": {
+    "en": "Recording since {since}.",
+    "es": "Grabando desde {since}.",
+    "ctx": "meta",
+    "vars": [
+      "since"
+    ]
+  },
+  "study-workspace-view_0842": {
+    "en": "Audio files are saved as {file} (the name follows the recording time).",
+    "es": "Los archivos de audio se guardan como {file} (el nombre sigue la hora de grabación).",
+    "ctx": "meta",
+    "vars": [
+      "file"
+    ]
+  },
+  "study-workspace-view_0843": {
+    "en": "Transcribing {name}...",
+    "es": "Transcribiendo {name}...",
+    "ctx": "save message",
+    "vars": [
+      "name"
+    ]
+  },
+  "study-workspace-view_0844": {
+    "en": "Saved the transcript.",
+    "es": "Transcripción guardada.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0845": {
+    "en": "Transcription failed.",
+    "es": "Falló la transcripción.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0846": {
+    "en": "Open a note first.",
+    "es": "Abre primero una nota.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0847": {
+    "en": "Loaded {path}.",
+    "es": "Cargado {path}.",
+    "ctx": "save message",
+    "vars": [
+      "path"
+    ]
+  },
+  "study-workspace-view_0848": {
+    "en": "Load a note or paste text first.",
+    "es": "Carga una nota o pega texto primero.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0849": {
+    "en": "Reading {count} sentence(s) · about {duration}.",
+    "es": "Leyendo {count} frase(s) · unos {duration}.",
+    "ctx": "save message",
+    "vars": [
+      "count",
+      "duration"
+    ]
+  },
+  "study-workspace-view_0850": {
+    "en": "Load a note or paste text above to build a speaking plan. Nothing is uploaded and no voice settings leave this device.",
+    "es": "Carga una nota o pega texto arriba para crear un plan de lectura. Nada se sube y ningún ajuste de voz sale de este dispositivo.",
+    "ctx": "empty copy",
+    "vars": []
+  },
+  "study-workspace-view_0851": {
+    "en": "{count} sentences · about {duration}{truncated}",
+    "es": "{count} frases · unos {duration}{truncated}",
+    "ctx": "meta",
+    "vars": [
+      "count",
+      "duration",
+      "truncated"
+    ]
+  },
+  "study-workspace-view_0852": {
+    "en": " · shortened from {total}",
+    "es": " · acortado de {total}",
+    "ctx": "meta suffix",
+    "vars": [
+      "total"
+    ]
+  },
+  "study-workspace-view_0853": {
+    "en": "Audio file",
+    "es": "Archivo de audio",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0854": {
+    "en": "Timestamp",
+    "es": "Marca de tiempo",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0855": {
+    "en": "Label (optional)",
+    "es": "Etiqueta (opcional)",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0856": {
+    "en": "Cell respiration",
+    "es": "Respiración celular",
+    "ctx": "field placeholder",
+    "vars": []
+  },
+  "study-workspace-view_0857": {
+    "en": "Use a timestamp like 1:23 or 01:02:03.",
+    "es": "Usa una marca de tiempo como 1:23 o 01:02:03.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0858": {
+    "en": "Use an audio path that ends in mp3, m4a, wav, ogg, flac, aac, opus, webm or mp4.",
+    "es": "Usa una ruta de audio que termine en mp3, m4a, wav, ogg, flac, aac, opus, webm o mp4.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0859": {
+    "en": "Bookmark saved at {at}.",
+    "es": "Marcador guardado en {at}.",
+    "ctx": "save message",
+    "vars": [
+      "at"
+    ]
+  },
+  "study-workspace-view_0860": {
+    "en": "No bookmarks yet. Add the first timestamp above; the plugin stores the path and time, never the audio.",
+    "es": "Aún no hay marcadores. Añade la primera marca de tiempo arriba; el complemento guarda la ruta y el momento, nunca el audio.",
+    "ctx": "empty copy",
+    "vars": []
+  },
+  "study-workspace-view_0861.one": {
+    "en": "{count} bookmark",
+    "es": "{count} marcador",
+    "ctx": "meta plural one",
+    "vars": [
+      "count"
+    ]
+  },
+  "study-workspace-view_0861.other": {
+    "en": "{count} bookmarks",
+    "es": "{count} marcadores",
+    "ctx": "meta plural other",
+    "vars": [
+      "count"
+    ]
+  },
+  "study-workspace-view_0862": {
+    "en": "Delete bookmark {title}",
+    "es": "Eliminar marcador {title}",
+    "ctx": "aria-label",
+    "vars": [
+      "title"
+    ]
+  },
+  "study-workspace-view_0863": {
+    "en": "Style",
+    "es": "Estilo",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0864": {
+    "en": "Code blocks",
+    "es": "Bloques de código",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0865": {
+    "en": "Title",
+    "es": "Título",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0866": {
+    "en": "Author (optional)",
+    "es": "Autor (opcional)",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0867": {
+    "en": "Due (optional)",
+    "es": "Vence (opcional)",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0868": {
+    "en": "Pages (optional)",
+    "es": "Páginas (opcional)",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0869": {
+    "en": "Saved page {page}.",
+    "es": "Página guardada {page}.",
+    "ctx": "save message",
+    "vars": [
+      "page"
+    ]
+  },
+  "study-workspace-view_0870": {
+    "en": "That book is gone.",
+    "es": "Ese libro ya no está.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0871": {
+    "en": "this chapter",
+    "es": "este capítulo",
+    "ctx": "fallback",
+    "vars": []
+  },
+  "study-workspace-view_0565.one": {
+    "en": "Mirrored {count} open task to {path}.",
+    "es": "Se reflejó {count} tarea abierta en {path}.",
+    "ctx": "save message plural one",
+    "vars": [
+      "count",
+      "path"
+    ]
+  },
+  "study-workspace-view_0565.other": {
+    "en": "Mirrored {count} open tasks to {path}.",
+    "es": "Se reflejaron {count} tareas abiertas en {path}.",
+    "ctx": "save message plural other",
+    "vars": [
+      "count",
+      "path"
+    ]
+  },
+  "study-workspace-view_0872": {
+    "en": "Delete explanation {topic}",
+    "es": "Eliminar explicación {topic}",
+    "ctx": "aria-label",
+    "vars": [
+      "topic"
+    ]
+  },
+  "study-workspace-view_0873": {
+    "en": "Average score: {score}/5",
+    "es": "Puntuación media: {score}/5",
+    "ctx": "meta",
+    "vars": [
+      "score"
+    ]
+  },
+  "study-workspace-view_0874": {
+    "en": "{count} session(s) · {minutes} min · +{words} words",
+    "es": "{count} sesión(es) · {minutes} min · +{words} palabras",
+    "ctx": "meta",
+    "vars": [
+      "count",
+      "minutes",
+      "words"
+    ]
+  },
+  "study-workspace-view_0875": {
+    "en": "Delete grade {title}",
+    "es": "Eliminar nota {title}",
+    "ctx": "aria-label",
+    "vars": [
+      "title"
+    ]
+  },
+  "study-workspace-view_0876": {
+    "en": "{lectures} lecture(s) · {absences} absence(s) · {projects} open project(s){attendance}{folder}",
+    "es": "{lectures} clase(s) · {absences} falta(s) · {projects} proyecto(s) abierto(s){attendance}{folder}",
+    "ctx": "meta",
+    "vars": [
+      "lectures",
+      "absences",
+      "projects",
+      "attendance",
+      "folder"
+    ]
+  },
+  "study-workspace-view_0877": {
+    "en": " · {pct}% attendance",
+    "es": " · {pct} % de asistencia",
+    "ctx": "meta suffix",
+    "vars": [
+      "pct"
+    ]
+  },
+  "study-workspace-view_0878": {
+    "en": "Next project: {title} · due {due}",
+    "es": "Próximo proyecto: {title} · vence {due}",
+    "ctx": "meta",
+    "vars": [
+      "title",
+      "due"
+    ]
+  },
+  "study-workspace-view_0879": {
+    "en": "No projects or time blocks yet. Add a project or a block first.",
+    "es": "Aún no hay proyectos ni bloques de tiempo. Añade primero un proyecto o un bloque.",
+    "ctx": "empty copy",
+    "vars": []
+  },
+  "study-workspace-view_0880": {
+    "en": "Delete backlog item {title}",
+    "es": "Eliminar elemento de backlog {title}",
+    "ctx": "aria-label",
+    "vars": [
+      "title"
+    ]
+  },
+  "study-workspace-view_0881": {
+    "en": "Repeating blocks are offers, not automatic writes. Add the missing routines to {date} when you want them.",
+    "es": "Los bloques repetidos son ofertas, no escrituras automáticas. Añade las rutinas que falten al {date} cuando las quieras.",
+    "ctx": "hint",
+    "vars": [
+      "date"
+    ]
+  },
+  "study-workspace-view_0882": {
+    "en": "Delete routine {title}",
+    "es": "Eliminar rutina {title}",
+    "ctx": "aria-label",
+    "vars": [
+      "title"
+    ]
+  },
+  "study-workspace-view_0883": {
+    "en": "Delete project {name}",
+    "es": "Eliminar proyecto {name}",
+    "ctx": "aria-label",
+    "vars": [
+      "name"
+    ]
+  },
+  "study-workspace-view_0884": {
+    "en": "{path} · page {page}",
+    "es": "{path} · página {page}",
+    "ctx": "row",
+    "vars": [
+      "path",
+      "page"
+    ]
+  },
+  "study-workspace-view_0885.one": {
+    "en": "{count} book finished today. Add a quote while it is fresh.",
+    "es": "{count} libro terminado hoy. Añade una cita mientras está fresca.",
+    "ctx": "hint plural one",
+    "vars": [
+      "count"
+    ]
+  },
+  "study-workspace-view_0885.other": {
+    "en": "{count} books finished today. Add a quote while it is fresh.",
+    "es": "{count} libros terminados hoy. Añade una cita mientras está fresca.",
+    "ctx": "hint plural other",
+    "vars": [
+      "count"
+    ]
+  },
+  "study-workspace-view_0886": {
+    "en": "Shelf",
+    "es": "Estantería",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0887": {
+    "en": "No books on this shelf yet. Add one above, or switch shelves.",
+    "es": "Aún no hay libros en esta estantería. Añade uno arriba o cambia de estantería.",
+    "ctx": "empty copy",
+    "vars": []
+  },
+  "study-workspace-view_0888": {
+    "en": "{count} lecture(s) in the log{transcripts} · saves to {folder}",
+    "es": "{count} clase(s) en el registro{transcripts} · se guarda en {folder}",
+    "ctx": "meta",
+    "vars": [
+      "count",
+      "transcripts",
+      "folder"
+    ]
+  },
+  "study-workspace-view_0889": {
+    "en": " · transcript notes are included when they exist",
+    "es": " · se incluyen notas de transcripción cuando existen",
+    "ctx": "meta suffix",
+    "vars": []
+  },
+  "study-workspace-view_0890": {
+    "en": "Website addresses",
+    "es": "Direcciones web",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0891": {
+    "en": "Acronyms",
+    "es": "Acrónimos",
+    "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0892": {
+    "en": "{blocks} blocks · {busy} planned · {open} open tasks",
+    "es": "{blocks} bloques · {busy} planificados · {open} tareas abiertas",
+    "ctx": "meta",
+    "vars": [
+      "blocks",
+      "busy",
+      "open"
+    ]
+  },
+  "study-workspace-view_0893": {
+    "en": "Unscheduled",
+    "es": "Sin programar",
+    "ctx": "meta",
+    "vars": []
+  },
+  "study-workspace-view_0894": {
+    "en": "Intensity for {name}",
+    "es": "Intensidad para {name}",
+    "ctx": "aria-label (human)",
+    "vars": [
+      "name"
+    ]
   }
 }

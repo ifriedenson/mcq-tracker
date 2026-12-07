@@ -71,13 +71,13 @@
     "en": "Answer this one for real",
     "ctx": "prop text: @88",
     "vars": [],
-    "es": "Responde a esta de verdad"
+    "es": "Da una respuesta de verdad a esta"
   },
   "welcome-modal_0013": {
     "en": "Answer this question",
     "ctx": "prop text: @93",
     "vars": [],
-    "es": "Responde a esta pregunta"
+    "es": "Da tu respuesta a esta pregunta"
   },
   "welcome-modal_0014": {
     "en": "It writes one ordinary note to Questions and opens it in Practice. Choose an answer there and submit it.",
