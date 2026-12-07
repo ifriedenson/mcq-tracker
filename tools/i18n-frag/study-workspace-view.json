@@ -6456,5 +6456,29 @@
       "transcripts",
       "folder"
     ]
+  },
+  "study-workspace-view_0896": {
+    "en": "Search quotes, questions and sources",
+    "es": "Buscar citas, preguntas y fuentes",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "study-workspace-view_0897": {
+    "en": "Write your answer in your own words.",
+    "es": "Escribe tu respuesta con tus palabras.",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "study-workspace-view_0898": {
+    "en": "Search terms, definitions and examples",
+    "es": "Buscar términos, definiciones y ejemplos",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "study-workspace-view_0899": {
+    "en": "Search subjects",
+    "es": "Buscar asignaturas",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
   }
 }

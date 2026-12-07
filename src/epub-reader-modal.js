@@ -70,7 +70,7 @@ class EpubReaderModal extends QtModal {
     el.createDiv({ cls: "qt-epub-title", text: this.book ? `${this.book.title} — ${this.path}` : this.path });
     if (!this.book) return;
     const nav = el.createDiv({ cls: "qt-epub-nav" });
-    nav.createDiv({ cls: "qt-epub-count", text: `Chapter ${this.chapter} of ${this.book.total}` });
+    nav.createDiv({ cls: "qt-epub-count", text: t("epub-reader-modal_0008", { chapter: this.chapter, total: this.book.total }) });
     const previous = nav.createEl("button", { text: t("epub-reader-modal_0003") });
     previous.disabled = this.chapter <= 1;
     previous.onclick = () => this.goTo(this.chapter - 1);
@@ -78,7 +78,7 @@ class EpubReaderModal extends QtModal {
     next.disabled = this.chapter >= this.book.total;
     next.onclick = () => this.goTo(this.chapter + 1);
     if (this.damaged.length) {
-      el.createDiv({ cls: "qt-epub-damaged", text: `${this.damaged.length} annotation(s) could not be read: ${this.damaged[0]}` });
+      el.createDiv({ cls: "qt-epub-damaged", text: tp("epub-reader-modal_0009", this.damaged.length, { first: this.damaged[0] }) });
     }
     const chapter = this.chapterEntry();
     el.createDiv({ cls: "qt-epub-chapter-title", text: chapter ? chapter.title : "" });

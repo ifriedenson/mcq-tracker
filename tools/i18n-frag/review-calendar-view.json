@@ -173,5 +173,14 @@
       "day",
       "total"
     ]
+  },
+  "review-calendar-view_0028": {
+    "en": "{label}, {total} due",
+    "es": "{label}, {total} pendientes",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "label",
+      "total"
+    ]
   }
 }

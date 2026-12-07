@@ -398,5 +398,59 @@
     "es": "La pregunta del pasaje no se envió.",
     "ctx": "ask fail passage",
     "vars": []
+  },
+  "pdf-ink-modal_0064": {
+    "en": "Annotation text",
+    "es": "Texto de la anotación",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "pdf-ink-modal_0065": {
+    "en": "Annotation tags",
+    "es": "Etiquetas de la anotación",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "pdf-ink-modal_0066": {
+    "en": "e.g. exam, weak-spot",
+    "es": "p. ej. examen, punto débil",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "pdf-ink-modal_0067": {
+    "en": "Page number",
+    "es": "Número de página",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "pdf-ink-modal_0068": {
+    "en": "Continuous PDF pages",
+    "es": "Páginas continuas del PDF",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "pdf-ink-modal_0069": {
+    "en": "Page {n} of {total}",
+    "es": "Página {n} de {total}",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "n",
+      "total"
+    ]
+  },
+  "pdf-ink-modal_0070": {
+    "en": "{name}{suffix}",
+    "es": "{name}{suffix}",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "name",
+      "suffix"
+    ]
+  },
+  "pdf-ink-modal_0071": {
+    "en": " (read-only)",
+    "es": " (solo lectura)",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
   }
 }

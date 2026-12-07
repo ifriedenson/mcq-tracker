@@ -5,6 +5,7 @@
  * the prompt names the source link so an answer can cite the exact page.
  */
 const { str } = require("./util");
+const { t } = require("./strings");
 const { annotationLink } = require("./pdf-annotations");
 
 const MAX_QUOTE = 4000;
@@ -94,10 +95,10 @@ function passagePrompt(pdfPath, row, question) {
   ];
   if (tags.length) lines.push(`Tags: ${tags.map((tag) => `#${tag}`).join(" ")}`);
   if (quote) {
-    lines.push("", type === "page" ? "Page text:" : "Passage:");
+    lines.push("", type === "page" ? t("reading-companion_0001") : t("reading-companion_0002"));
     for (const line of quote.split("\n")) lines.push(`> ${line}`);
   }
-  if (note) lines.push("", `My note: ${note}`);
+  if (note) lines.push("", t("reading-companion_0003", { note }));
   lines.push(
     "",
     `Question: ${asked}`,

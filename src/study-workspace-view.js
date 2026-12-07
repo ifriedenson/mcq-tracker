@@ -1395,7 +1395,7 @@ class StudyWorkspaceView extends ItemView {
     const search = root.createDiv({ cls: "qt-study-card" });
     search.createEl("h3", { text: t("study-workspace-view_0118") });
     const filter = search.createEl("input", { cls: "qt-input", type: "search", attr: { "aria-label": t("study-workspace-view_0119") } });
-    filter.placeholder = "Search quotes, questions and sources";
+    filter.placeholder = t("study-workspace-view_0896");
     filter.value = this.annotationFilter;
     filter.addEventListener("input", () => {
       this.annotationFilter = filter.value.toLowerCase();
@@ -1516,7 +1516,7 @@ class StudyWorkspaceView extends ItemView {
     const textarea = card.createEl("textarea", { cls: "qt-study-bulk qt-workspace-answer", attr: { "aria-label": t("study-workspace-view_0130") } });
     textarea.rows = 7;
     textarea.value = session.answers[current.key] || "";
-    textarea.placeholder = "Write your answer in your own words.";
+    textarea.placeholder = t("study-workspace-view_0897");
     const controls = card.createDiv({ cls: "qt-row qt-study-actions" });
     if (step > 0) {
       controls.createEl("button", { text: t("study-workspace-view_0131") }).addEventListener("click", async () => {
@@ -1723,7 +1723,7 @@ class StudyWorkspaceView extends ItemView {
     const listCard = root.createDiv({ cls: "qt-study-card" });
     listCard.createEl("h3", { text: t("study-workspace-view_0150") });
     const filter = listCard.createEl("input", { cls: "qt-input", type: "search", attr: { "aria-label": t("study-workspace-view_0151") } });
-    filter.placeholder = "Search terms, definitions and examples";
+    filter.placeholder = t("study-workspace-view_0898");
     filter.value = this.vocabFilter;
     filter.addEventListener("input", () => {
       this.vocabFilter = filter.value.toLowerCase();
@@ -1941,7 +1941,7 @@ class StudyWorkspaceView extends ItemView {
     const search = root.createDiv({ cls: "qt-study-card" });
     search.createEl("h3", { text: t("study-workspace-view_0166") });
     const filter = search.createEl("input", { cls: "qt-input", type: "search", attr: { "aria-label": t("study-workspace-view_0167") } });
-    filter.placeholder = "Search subjects";
+    filter.placeholder = t("study-workspace-view_0899");
     filter.value = this.subjectFilter;
     filter.addEventListener("input", () => {
       this.subjectFilter = filter.value.toLowerCase();

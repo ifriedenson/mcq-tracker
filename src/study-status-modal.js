@@ -52,7 +52,7 @@ class StudyStatusModal extends QtModal {
     );
     if (courses.length > 1) {
       const select = controls.createEl("select", { cls: "dropdown qt-status-course" });
-      select.setAttribute("aria-label", "Course filter");
+      select.setAttribute("aria-label", t("study-status-modal_0018"));
       const all = select.createEl("option", { text: t("study-status-modal_0006") });
       all.value = "all";
       for (const course of courses) {

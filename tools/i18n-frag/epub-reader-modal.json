@@ -72,5 +72,30 @@
       "detail"
     ],
     "es": "No se pudo eliminar esa anotación: {detail}. No se ha cambiado nada. Se puede reintentar la acción."
+  },
+  "epub-reader-modal_0008": {
+    "en": "Chapter {chapter} of {total}",
+    "es": "Capítulo {chapter} de {total}",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "chapter",
+      "total"
+    ]
+  },
+  "epub-reader-modal_0009.one": {
+    "en": "{count} annotation could not be read: {first}",
+    "es": "{count} anotación no se pudo leer: {first}",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "first"
+    ]
+  },
+  "epub-reader-modal_0009.other": {
+    "en": "{count} annotations could not be read: {first}",
+    "es": "{count} anotaciones no se pudieron leer: {first}",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "first"
+    ]
   }
 }

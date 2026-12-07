@@ -1,1 +1,22 @@
-{}
+{
+  "reading-companion_0001": {
+    "en": "Page text:",
+    "es": "Texto de la página:",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "reading-companion_0002": {
+    "en": "Passage:",
+    "es": "Pasaje:",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "reading-companion_0003": {
+    "en": "My note: {note}",
+    "es": "Mi nota: {note}",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "note"
+    ]
+  }
+}

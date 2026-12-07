@@ -577,5 +577,73 @@
     "vars": [
       "count"
     ]
+  },
+  "pdf-editor-modal_0090": {
+    "en": "Insert a blank page at this position",
+    "es": "Insertar una página en blanco en esta posición",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "pdf-editor-modal_0091": {
+    "en": "Select page {page} for extraction",
+    "es": "Seleccionar la página {page} para extraerla",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "page"
+    ]
+  },
+  "pdf-editor-modal_0092": {
+    "en": "Text to add",
+    "es": "Texto para añadir",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "pdf-editor-modal_0093": {
+    "en": "Link address",
+    "es": "Dirección del enlace",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "pdf-editor-modal_0094": {
+    "en": "Bookmarks, one per line as Title | page",
+    "es": "Marcadores, uno por línea como Título | página",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "pdf-editor-modal_0095": {
+    "en": "Watermark text",
+    "es": "Texto de la marca de agua",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "pdf-editor-modal_0096": {
+    "en": "DRAFT",
+    "es": "BORRADOR",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "pdf-editor-modal_0097": {
+    "en": "comma separated",
+    "es": "separados por comas",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "pdf-editor-modal_0098": {
+    "en": "Burn annotations into the pages",
+    "es": "Integrar las anotaciones en las páginas",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "pdf-editor-modal_0099": {
+    "en": "New field starts checked",
+    "es": "El campo nuevo empieza marcado",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "pdf-editor-modal_0100": {
+    "en": "Add a form field to the copy",
+    "es": "Añadir un campo de formulario a la copia",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
   }
 }

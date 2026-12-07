@@ -104,5 +104,11 @@
     "vars": [
       "detail"
     ]
+  },
+  "study-status-modal_0018": {
+    "en": "Course filter",
+    "es": "Filtro de asignatura",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
   }
 }

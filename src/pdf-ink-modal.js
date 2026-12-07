@@ -121,15 +121,15 @@ class TextBoxPromptModal extends QtModal {
       this.linkStatusEl = el.createDiv({ cls: "qt-hint" });
     }
     this.textEl = el.createEl("textarea", { cls: "qt-pdf-ink-textarea" });
-    this.textEl.setAttribute("aria-label", "Annotation text");
+    this.textEl.setAttribute("aria-label", t("pdf-ink-modal_0064"));
     this.textEl.rows = 5;
     this.textEl.value = this.options.text || "";
     this.tagEl = null;
     if (Array.isArray(this.options.tags)) {
       el.createDiv({ cls: "qt-hint", text: t("pdf-ink-modal_0017") });
       this.tagEl = el.createEl("input", { cls: "qt-input", type: "text" });
-      this.tagEl.setAttribute("aria-label", "Annotation tags");
-      this.tagEl.placeholder = "e.g. exam, weak-spot";
+      this.tagEl.setAttribute("aria-label", t("pdf-ink-modal_0065"));
+      this.tagEl.placeholder = t("pdf-ink-modal_0066");
       this.tagEl.value = this.options.tags.map((tag) => `#${tag}`).join(" ");
     }
     const row = el.createDiv({ cls: "qt-row qt-pdf-ink-actions" });
@@ -414,7 +414,7 @@ class PdfInkModal extends QtModal {
     prev.addEventListener("click", () => this.stepPage(-1));
     const pageLabel = nav.createEl("label", { cls: "qt-pdf-ink-page-label", text: t("pdf-ink-modal_0024") });
     this.pageInputEl = pageLabel.createEl("input", { type: "number", cls: "qt-pdf-ink-page-input" });
-    this.pageInputEl.setAttribute("aria-label", "Page number");
+    this.pageInputEl.setAttribute("aria-label", t("pdf-ink-modal_0067"));
     this.pageInputEl.min = "1";
     this.pageInputEl.value = String(this.page);
     this.pageInputEl.addEventListener("change", () => this.goToPage(this.pageInputEl.value));
@@ -476,7 +476,7 @@ class PdfInkModal extends QtModal {
     const layout = el.createDiv({ cls: "qt-pdf-ink-layout" });
     this.stageEl = layout.createDiv({ cls: "qt-pdf-ink-stage" });
     if (this.stageEl.setAttribute) {
-      this.stageEl.setAttribute("aria-label", "Continuous PDF pages");
+      this.stageEl.setAttribute("aria-label", t("pdf-ink-modal_0068"));
       this.stageEl.setAttribute("role", "region");
     }
     if (this.stageEl.addEventListener) this.stageEl.addEventListener("scroll", () => this.onStageScroll());
@@ -639,7 +639,7 @@ class PdfInkModal extends QtModal {
       const wrap = this.stageEl.createDiv({ cls: "qt-pdf-ink-page-wrap" });
       if (wrap.setAttribute) {
         wrap.setAttribute("data-page", String(n));
-        wrap.setAttribute("aria-label", `Page ${n} of ${this.total || pages.length}`);
+        wrap.setAttribute("aria-label", t("pdf-ink-modal_0069", { n, total: this.total || pages.length }));
       }
       this.stageEl.createDiv({ cls: "qt-pdf-ink-page-number", text: t("pdf-ink-modal_0037", { n }) });
       const image = wrap.createEl("img", { cls: "qt-pdf-ink-page" });
@@ -686,7 +686,7 @@ class PdfInkModal extends QtModal {
         box.style.top = `${rect.y * 100}%`;
         box.style.width = `${rect.width * 100}%`;
         box.style.height = `${rect.height * 100}%`;
-        box.setAttribute("title", `${field.name}${field.readOnly ? " (read-only)" : ""}`);
+        box.setAttribute("title", t("pdf-ink-modal_0070", { name: field.name, suffix: field.readOnly ? t("pdf-ink-modal_0071") : "" }));
         box.createSpan({ text: field.value ? `${field.name}: ${field.value}` : field.name });
       }
     }

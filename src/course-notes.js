@@ -363,7 +363,7 @@ class CourseNotesModal extends QtModal {
   showDone(el, path, pages, sourceLink, summaryError) {
     el.empty();
     el.createEl("h3", { text: t("course-notes_0032") });
-    el.createEl("p", { text: `Saved ${pages} page${pages === 1 ? "" : "s"} in ${path}.` });
+    el.createEl("p", { text: tp("course-notes_0038", pages, { path }) });
     if (sourceLink) el.createEl("p", { cls: "qt-hint", text: t("course-notes_0033", { sourceLink }) });
     if (summaryError) el.createEl("p", { cls: "qt-error", text: summaryError });
     const row = el.createDiv({ cls: "qt-row" });

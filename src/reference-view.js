@@ -3049,7 +3049,7 @@ class ReferenceView extends ItemView {
         preview.setAttr("aria-label", t("reference-view_0210"));
         return;
       }
-      preview.setAttr("aria-label", `Structure drawing for ${this.smilesInput}`);
+      preview.setAttr("aria-label", t("reference-view_0333", { input: this.smilesInput }));
       preview.innerHTML = safeSvg(result.svg);
     };
     input.addEventListener("input", draw);

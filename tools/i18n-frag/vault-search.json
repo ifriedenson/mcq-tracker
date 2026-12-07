@@ -10,5 +10,38 @@
     "ctx": "prop text: @212",
     "vars": [],
     "es": "Abrir nota"
+  },
+  "vault-search_0003": {
+    "en": "{results} · {scanned} · local index, no network",
+    "es": "{results} · {scanned} · índice local, sin red",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "results",
+      "scanned"
+    ]
+  },
+  "vault-search_0004.one": {
+    "en": "{count} result",
+    "es": "{count} resultado",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "vault-search_0004.other": {
+    "en": "{count} results",
+    "es": "{count} resultados",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "vault-search_0005.one": {
+    "en": "scanned {count} note",
+    "es": "analizada {count} nota",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "vault-search_0005.other": {
+    "en": "scanned {count} notes",
+    "es": "analizadas {count} notas",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
   }
 }

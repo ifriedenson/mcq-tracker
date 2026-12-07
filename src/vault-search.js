@@ -200,7 +200,7 @@ async function renderVaultSearchBlock(plugin, source, el) {
   const found = searchDocs(docs, parsed.query, { folder: parsed.folder, limit: parsed.limit || normalizeVaultSearchSettings(plugin && plugin.settings && plugin.settings.vaultSearch).limit });
   box.createDiv({
     cls: "qt-vault-search-meta",
-    text: `${found.results.length} result${found.results.length === 1 ? "" : "s"} · scanned ${found.scanned} note${found.scanned === 1 ? "" : "s"} · local index, no network`,
+    text: t("vault-search_0003", { results: tp("vault-search_0004", found.results.length), scanned: tp("vault-search_0005", found.scanned) }),
   });
   for (const issue of found.issues.slice(0, 4)) box.createDiv({ cls: "qt-vault-search-issue", text: issue });
   const list = box.createDiv({ cls: "qt-vault-search-list" });

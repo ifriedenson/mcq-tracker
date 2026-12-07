@@ -260,5 +260,17 @@
       "count"
     ],
     "es": "Copiadas {count} figuras."
+  },
+  "course-notes_0038.one": {
+    "en": "Saved {count} page in {path}.",
+    "es": "Guardada {count} página en {path}.",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "course-notes_0038.other": {
+    "en": "Saved {count} pages in {path}.",
+    "es": "Guardadas {count} páginas en {path}.",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
   }
 }

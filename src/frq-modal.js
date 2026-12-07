@@ -610,14 +610,14 @@ class NewFrqNoteModal extends QtModal {
     const courseRow = root.createDiv({ cls: "qt-row" });
     courseRow.createEl("label", { text: t("frq-modal_0032") });
     const course = courseRow.createEl("select", { cls: "dropdown" });
-    course.setAttribute("aria-label", "Course");
+    course.setAttribute("aria-label", t("frq-modal_0067"));
     for (const item of FRQ_COURSES) course.createEl("option", { text: item.name, value: item.id });
     course.value = this.courseId;
 
     const kindRow = root.createDiv({ cls: "qt-row" });
     kindRow.createEl("label", { text: t("frq-modal_0033") });
     const kind = kindRow.createEl("select", { cls: "dropdown" });
-    kind.setAttribute("aria-label", "Question type");
+    kind.setAttribute("aria-label", t("frq-modal_0068"));
     const fillKinds = () => {
       kind.empty();
       for (const preset of presetsForCourse(this.courseId)) kind.createEl("option", { text: preset.label, value: preset.id });
@@ -636,14 +636,14 @@ class NewFrqNoteModal extends QtModal {
 
     root.createEl("label", { text: t("frq-modal_0043") });
     const rubric = root.createEl("textarea", { cls: "qt-frq-answer", attr: { rows: "8" } });
-    rubric.setAttribute("aria-label", "Rubric");
+    rubric.setAttribute("aria-label", t("frq-modal_0069"));
     rubric.value = presetText(this.courseId, this.kind);
     root.createDiv({ cls: "qt-hint", text: t("frq-modal_0044") });
 
     const sourceRow = root.createDiv({ cls: "qt-row" });
     sourceRow.createEl("label", { text: t("frq-modal_0045") });
     const source = sourceRow.createEl("select", { cls: "dropdown" });
-    source.setAttribute("aria-label", "Rubric source");
+    source.setAttribute("aria-label", t("frq-modal_0070"));
     source.createEl("option", { text: t("frq-modal_0046"), value: "user" });
     source.createEl("option", { text: t("frq-modal_0047"), value: "official" });
     source.value = this.rubricSource;

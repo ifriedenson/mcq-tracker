@@ -240,7 +240,7 @@ class ReviewCalendarView extends ItemView {
       cell.createDiv({ cls: "qt-day-agenda-day-label", text: labels[index] });
       cell.createDiv({ cls: "qt-day-agenda-day-number", text: String(Number(key.slice(8))) });
       const total = byDay.has(key) ? byDay.get(key).total : 0;
-      cell.setAttr("aria-label", `${dayLabel(key)}, ${total} due`);
+      cell.setAttr("aria-label", t("review-calendar-view_0028", { label: dayLabel(key), total }));
       cell.createDiv({ cls: "qt-day-agenda-day-count", text: String(total) });
       makeKeyboardClickable(cell, () => this.selectDay(key, `agenda:${key}`));
       cell.setAttr("tabindex", key === tabKey ? "0" : "-1");

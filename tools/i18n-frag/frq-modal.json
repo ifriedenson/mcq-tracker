@@ -449,5 +449,29 @@
     "vars": [
       "count"
     ]
+  },
+  "frq-modal_0067": {
+    "en": "Course",
+    "es": "Asignatura",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "frq-modal_0068": {
+    "en": "Question type",
+    "es": "Tipo de pregunta",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "frq-modal_0069": {
+    "en": "Rubric",
+    "es": "Rúbrica",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "frq-modal_0070": {
+    "en": "Rubric source",
+    "es": "Fuente de la rúbrica",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
   }
 }

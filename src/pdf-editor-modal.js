@@ -284,7 +284,7 @@ class PdfEditorModal extends QtModal {
     const insertLabel = bar.createEl("label", { cls: "qt-pdf-editor-select" });
     insertLabel.createSpan({ text: t("pdf-editor-modal_0010") });
     const insertPosition = insertLabel.createEl("input", { cls: "qt-pdf-editor-input", type: "number" });
-    insertPosition.setAttribute("aria-label", "Insert a blank page at this position");
+    insertPosition.setAttribute("aria-label", t("pdf-editor-modal_0090"));
     insertPosition.min = "1";
     insertPosition.value = str(this.content.insertAt);
     insertPosition.addEventListener("change", () => {
@@ -611,7 +611,7 @@ class PdfEditorModal extends QtModal {
       const select = row.createEl("label", { cls: "qt-pdf-editor-select" });
       const box = select.createEl("input", { type: "checkbox" });
       box.checked = this.selection.has(index);
-      box.setAttribute("aria-label", `Select page ${page.number} for extraction`);
+      box.setAttribute("aria-label", t("pdf-editor-modal_0091", { page: page.number }));
       box.addEventListener("change", () => {
         if (box.checked) this.selection.add(index);
         else this.selection.delete(index);
@@ -876,7 +876,7 @@ class PdfEditorModal extends QtModal {
 
     const textRow = host.createDiv({ cls: "qt-pdf-editor-row" });
     const textArea = textRow.createEl("textarea", { cls: "qt-pdf-editor-input" });
-    textArea.setAttribute("aria-label", "Text to add");
+    textArea.setAttribute("aria-label", t("pdf-editor-modal_0092"));
     textArea.rows = 2;
     textArea.value = this.content.text;
     textArea.addEventListener("change", () => {
@@ -963,7 +963,7 @@ class PdfEditorModal extends QtModal {
     host.createEl("h4", { text: t("pdf-editor-modal_0032") });
     const linkRow = host.createDiv({ cls: "qt-row qt-pdf-editor-row" });
     const linkUrl = linkRow.createEl("input", { cls: "qt-pdf-editor-input", type: "text" });
-    linkUrl.setAttribute("aria-label", "Link address");
+    linkUrl.setAttribute("aria-label", t("pdf-editor-modal_0093"));
     linkUrl.placeholder = "https://example.com";
     linkUrl.value = this.content.linkUrl;
     linkUrl.addEventListener("change", () => {
@@ -1067,7 +1067,7 @@ class PdfEditorModal extends QtModal {
     host.createEl("h4", { text: t("pdf-editor-modal_0044") });
     const bookmarkRow = host.createDiv({ cls: "qt-pdf-editor-row" });
     const bookmarkArea = bookmarkRow.createEl("textarea", { cls: "qt-pdf-editor-input" });
-    bookmarkArea.setAttribute("aria-label", "Bookmarks, one per line as Title | page");
+    bookmarkArea.setAttribute("aria-label", t("pdf-editor-modal_0094"));
     bookmarkArea.rows = 4;
     if (this.content.bookmarks === null) this.content.bookmarks = formatBookmarkText(readOutline(this.doc).entries);
     bookmarkArea.value = this.content.bookmarks;
@@ -1089,8 +1089,8 @@ class PdfEditorModal extends QtModal {
     host.createEl("h4", { text: t("pdf-editor-modal_0048") });
     const watermarkRow = host.createDiv({ cls: "qt-row qt-pdf-editor-row" });
     const watermarkText = watermarkRow.createEl("input", { cls: "qt-pdf-editor-input", type: "text" });
-    watermarkText.setAttribute("aria-label", "Watermark text");
-    watermarkText.placeholder = "DRAFT";
+    watermarkText.setAttribute("aria-label", t("pdf-editor-modal_0095"));
+    watermarkText.placeholder = t("pdf-editor-modal_0096");
     watermarkText.value = this.content.watermarkText;
     watermarkText.addEventListener("change", () => {
       this.content.watermarkText = watermarkText.value;
@@ -1117,7 +1117,7 @@ class PdfEditorModal extends QtModal {
       const field = this.contentInput(propertyRow, label, "text", `Document ${key}`, this.content.properties[key], (value) => {
         this.content.properties[key] = value;
       });
-      if (key === "keywords") field.placeholder = "comma separated";
+      if (key === "keywords") field.placeholder = t("pdf-editor-modal_0097");
     }
     const propertyButton = propertyRow.createEl("button", { text: t("pdf-editor-modal_0050"), cls: "qt-grow" });
     propertyButton.addEventListener("click", () => this.propertiesContent());
@@ -1135,7 +1135,7 @@ class PdfEditorModal extends QtModal {
     if (this.annotations.length) {
       const markRow = host.createDiv({ cls: "qt-row qt-pdf-editor-row" });
       const burn = markRow.createEl("button", { text: t("pdf-editor-modal_0052"), cls: "qt-grow" });
-      burn.setAttribute("aria-label", "Burn annotations into the pages");
+      burn.setAttribute("aria-label", t("pdf-editor-modal_0098"));
       burn.addEventListener("click", () => this.burnContent());
       markRow.createSpan({
         cls: "qt-hint",
@@ -1195,7 +1195,7 @@ class PdfEditorModal extends QtModal {
       const wrap = detail.createEl("label", { cls: "qt-pdf-editor-field-group" });
       const box = wrap.createEl("input", { type: "checkbox" });
       box.checked = Boolean(this.content.fieldChecked);
-      box.setAttribute("aria-label", "New field starts checked");
+      box.setAttribute("aria-label", t("pdf-editor-modal_0099"));
       box.addEventListener("change", () => {
         this.content.fieldChecked = Boolean(box.checked);
       });
@@ -1204,13 +1204,13 @@ class PdfEditorModal extends QtModal {
       const options = this.contentInput(detail, "Options", "text", "New field options", this.content.fieldOptions, (value) => {
         this.content.fieldOptions = value;
       });
-      options.placeholder = "comma separated";
+      options.placeholder = t("pdf-editor-modal_0097");
       this.contentInput(detail, "Initial choice", "text", "New field initial choice", this.content.fieldSelect, (value) => {
         this.content.fieldSelect = value;
       });
     }
     const button = host.createEl("button", { text: t("pdf-editor-modal_0056"), cls: "qt-grow" });
-    button.setAttribute("aria-label", "Add a form field to the copy");
+    button.setAttribute("aria-label", t("pdf-editor-modal_0100"));
     button.addEventListener("click", () => this.addFieldContent());
 
     host.createEl("h4", { text: t("pdf-editor-modal_0057") });

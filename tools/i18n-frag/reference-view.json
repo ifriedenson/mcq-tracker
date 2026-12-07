@@ -2206,5 +2206,13 @@
     "vars": [
       "index"
     ]
+  },
+  "reference-view_0333": {
+    "en": "Structure drawing for {input}",
+    "es": "Dibujo de la estructura de {input}",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "input"
+    ]
   }
 }
