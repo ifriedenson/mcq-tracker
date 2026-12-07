@@ -32,7 +32,11 @@ const ENTRY = "main";
  * load: enough for ordinary feature work, still far below the 525 KB pdf-lib or the PDF
  * editor stack.
  */
-const BUDGET = { modules: 360, bytes: 5_600_000 };
+// Measured 2026-12-07: the i18n catalogues ship eagerly (en is the default
+// language and must render on first paint; es loads lazily in setLanguage).
+// en table ~500 KB at 7,700 keys, strings dispatcher +1 module. Headroom
+// covers the pass-2 key completion (~150 KB more English). PDF stack lazy.
+const BUDGET = { modules: 363, bytes: 6_300_000 };
 
 /*
  * The modules that must not be evaluated with the entry point. The PDF editor

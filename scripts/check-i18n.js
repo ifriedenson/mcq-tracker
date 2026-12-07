@@ -206,6 +206,18 @@ for (const file of srcFiles) {
         fail(`${file}: callback parameter "${entry.param}" leaves a bare t.set/t.inputEl component call (${brief}) — use the named parameter`);
       }
     }
+    // Variant C: a Setting-callback parameter phoning .get()/.set(). Setting
+    // components have getValue/setValue but no .get/.set, so param.get( or
+    // param.set( always means the callback shadowed an outer row spec
+    // (study-tool-settings numberField). Test the full body: nested uses
+    // still resolve to the shadowed component and must be caught too.
+    if (/\.(addText|addTextArea|addToggle|addDropdown|addSlider)\(\s*$/.test(text.slice(0, entry.start))) {
+      const err = new RegExp(`\\b${entry.param}\\.(get|set)\\(`);
+      if (err.test(entry.body)) {
+        const line = scanLines[text.slice(0, entry.start).split("\n").length - 1] || "";
+        fail(`${file}: Setting callback parameter "${entry.param}" calls .${entry.body.match(err)[1]}() but components have no such method (${JSON.stringify(line.trim().slice(0, 100))}) — the callback shadows an outer spec, rename it`);
+      }
+    }
   }
 }
 for (const key of used) {

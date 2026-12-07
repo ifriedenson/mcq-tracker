@@ -102,7 +102,7 @@ test("DELIMITER_CELL accepts aligned colons, rejects prose", () => {
 test("every check script is wired into npm run check", () => {
   const check = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8")).scripts.check;
   const wired = new Set(
-    [...check.matchAll(/node (scripts\/[a-z-]+\.js)/g)].map((match) => match[1])
+    [...check.matchAll(/node (scripts\/[a-z0-9-]+\.js)/g)].map((match) => match[1])
   );
   for (const file of fs.readdirSync(path.join(ROOT, "scripts"))) {
     if (!file.startsWith("check-") || !file.endsWith(".js")) continue;

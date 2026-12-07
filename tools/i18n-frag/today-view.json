@@ -605,5 +605,23 @@
     "es": "Pendiente",
     "ctx": "due badge (human)",
     "vars": []
+  },
+  "today-view_0076": {
+    "en": "Readings",
+    "es": "Lecturas",
+    "ctx": "readings panel heading (human)",
+    "vars": []
+  },
+  "today-view_0077": {
+    "en": "Open Study Tools",
+    "es": "Abrir las herramientas de estudio",
+    "ctx": "study-tools button (human)",
+    "vars": []
+  },
+  "today-view_0078": {
+    "en": "Practice FRQ",
+    "es": "Practicar FRQ",
+    "ctx": "study-plan FRQ button (human)",
+    "vars": []
   }
 }

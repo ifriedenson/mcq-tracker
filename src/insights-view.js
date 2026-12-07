@@ -509,7 +509,7 @@ class InsightsView extends ItemView {
   renderOverviewEmpty(root, { questions, data, gradebook }) {
     const p = this.plugin;
     const card = root.createDiv({ cls: "qt-dash-empty" });
-    card.createDiv({ cls: "qt-today-kicker", text: t("insights-view_0024") });
+    card.createDiv({ cls: "qt-today-kicker", text: t("insights-view_0218") });
     card.createEl("h3", { text: t("insights-view_0025") });
     card.createDiv({
       cls: "qt-hint qt-dash-empty-copy",
@@ -848,7 +848,7 @@ class InsightsView extends ItemView {
       const scope = row.scopeLabel || row.scope;
       const goScope = scope ? t("insights-view_0158", { scope }) : "";
       go.setAttr("aria-label", t("insights-view_0159", { label: row.label.toLowerCase(), value: row.value, scope: goScope }));
-      go.addEventListener("click", () => p.practiceQuestionPool(row.pool, t("insights-view_0160", { name: adaptiveFacetName(row) })));
+      go.addEventListener("click", () => this.plugin.practiceQuestionPool(row.pool, t("insights-view_0160", { name: adaptiveFacetName(row) })));
     }
     root.createDiv({ cls: "qt-hint", text: t("insights-view_0053") });
   }

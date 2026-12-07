@@ -189,12 +189,14 @@ test("focus day: its ribbon entry lives in the Plan hub", async () => {
   };
   plugin.ribbonAdded = {};
   plugin.ribbonButtons = {};
+  plugin.ribbonKeys = {};
   plugin.refreshRibbon();
   assert.ok(ribbon.some((item) => item.icon === "calendar-days" && item.title === "Open Plan"), "Plan hub button");
   assert.ok(!ribbon.some((item) => item.title === "Open Focus day"), "no separate Focus day button");
   plugin.settings.ribbonLayout = "classic";
   plugin.ribbonAdded = {};
   plugin.ribbonButtons = {};
+  plugin.ribbonKeys = {};
   plugin.refreshRibbon();
   assert.ok(ribbon.some((item) => item.icon === "calendar-days" && item.title === "Open Focus day"), "classic layout keeps it");
 });

@@ -43,7 +43,8 @@ test("a future day stays a non-focusable reading", () => {
 test("the scrolling heatmap grid is a keyboard stop that says it scrolls", () => {
   assert.match(source, /grid\.setAttr\("tabindex", "0"\)/, "the grid takes focus so arrow keys scroll it");
   assert.match(source, /grid\.setAttr\("aria-describedby", hintId\)/, "focus reads the scroll sentence");
-  assert.match(source, /Scroll sideways to see earlier weeks\./, "the sentence exists");
+  assert.match(source, /t\("study-stats-view_0012"\)/, "the sentence exists");
+  assert.equal(require("../src/i18n-en")["study-stats-view_0012"], "Scroll sideways to see earlier weeks.");
   const rule = block(".qt-study-stats-heatmap");
   assert.match(rule, /overflow-x: auto/, "and the strip really scrolls");
 });

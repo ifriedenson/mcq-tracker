@@ -1863,5 +1863,11 @@
       "accuracy",
       "courses"
     ]
+  },
+  "insights-view_0218": {
+    "en": "Your study snapshot",
+    "es": "Tu resumen de estudio",
+    "ctx": "onboarding kicker (human)",
+    "vars": []
   }
 }

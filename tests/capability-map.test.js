@@ -11,6 +11,7 @@ const { load } = require("./helpers/load");
 const { makeApp, makeDom } = require("./helpers/fake");
 
 const { T, Plugin: QT } = load();
+const en = require("../src/i18n-en");
 const map = T.capabilityMap;
 const { CapabilityMapView } = T.capabilityMapView;
 const root = path.join(__dirname, "..");
@@ -80,7 +81,8 @@ test("capability map: the view draws a named 44 px button per row and runs it", 
 });
 
 test("capability map: Today and the palette both reach it", () => {
-  assert.match(source("today-view.js"), /What can this do\?/, "Today carries the door");
+  assert.match(source("today-view.js"), /t\("today-view_0006"\)/, "Today carries the door");
+  assert.equal(en["today-view_0006"], "What can this do?");
   assert.match(source("today-view.js"), /openCapabilityMap/);
   assert.match(source("plugin.js"), /id: "open-capability-map"/);
   assert.equal(/the most powerful|everything you need|revolutionary/i.test(source("capability-map.js")), false, "no marketing voice");

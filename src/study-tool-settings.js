@@ -83,12 +83,12 @@ function numberField(containerEl, field, plugin) {
   new Setting(containerEl)
     .setName(field.name)
     .setDesc(field.desc || "")
-    .addText((field) => {
-      field.inputEl.type = "number";
-      if (field.min !== undefined) field.inputEl.min = String(field.min);
-      if (field.max !== undefined) field.inputEl.max = String(field.max);
-      field.setValue(String(field.get(plugin)));
-      field.onChange(async (v) => {
+    .addText((control) => {
+      control.inputEl.type = "number";
+      if (field.min !== undefined) control.inputEl.min = String(field.min);
+      if (field.max !== undefined) control.inputEl.max = String(field.max);
+      control.setValue(String(field.get(plugin)));
+      control.onChange(async (v) => {
         await field.set(plugin, v);
         await plugin.save();
         if (typeof field.after === "function") field.after(plugin);
@@ -100,10 +100,10 @@ function textField(containerEl, field, plugin) {
   new Setting(containerEl)
     .setName(field.name)
     .setDesc(field.desc || "")
-    .addText((field) => {
-      if (field.placeholder) field.setPlaceholder(field.placeholder);
-      field.setValue(String(field.get(plugin)));
-      field.onChange(async (v) => {
+    .addText((control) => {
+      if (field.placeholder) control.setPlaceholder(field.placeholder);
+      control.setValue(String(field.get(plugin)));
+      control.onChange(async (v) => {
         await field.set(plugin, v);
         await plugin.save();
         if (typeof field.after === "function") field.after(plugin);
@@ -115,8 +115,8 @@ function toggleField(containerEl, field, plugin) {
   new Setting(containerEl)
     .setName(field.name)
     .setDesc(field.desc || "")
-    .addToggle((field) =>
-      field.setValue(field.get(plugin) === true).onChange(async (v) => {
+    .addToggle((control) =>
+      control.setValue(field.get(plugin) === true).onChange(async (v) => {
         await field.set(plugin, v);
         await plugin.save();
         if (typeof field.after === "function") field.after(plugin);

@@ -92,8 +92,9 @@ test("feedback: settings has one Send feedback button and no local survey form",
   }
 
   const text = source("settings-global.js");
-  assert.equal((text.match(/setButtonText\("Send feedback"\)/g) || []).length, 1);
-  assert.match(text, /setButtonText\("Send feedback"\)\.onClick\(\(\) => openExternal\(links\.feedback\)\)/);
+  assert.equal((text.match(/setButtonText\(t\("settings-global_0040"\)\)/g) || []).length, 1);
+  assert.match(text, /setButtonText\(t\("settings-global_0040"\)\)\.onClick\(\(\) => openExternal\(links\.feedback\)\)/);
+  assert.equal(require("../src/i18n-en")["settings-global_0040"], "Send feedback");
   assert.equal(T.support.normalizeSupport({}).feedbackUrl, FEEDBACK_URL, "the button's default URL is the form");
   assert.equal(T.support.supportLinks({}).feedback, FEEDBACK_URL);
 });

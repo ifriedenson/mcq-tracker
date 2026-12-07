@@ -218,7 +218,8 @@ test("settings use SecretComponent and the shared helper for both password rows"
   assert.match(cards, /new SecretComponent\(plugin\.app, el\)/);
   assert.match(cards, /selectPasswordSecret\(next, value\)/);
   assert.match(cards, /qt-settings-secret-row/);
-  assert.match(cards, /stored as plain text in data\.json/);
+  assert.match(cards, /t\("cards-settings_0131"\)/);
+  assert.match(require("../src/i18n-en")["cards-settings_0131"], /stored as plain text in data\.json/);
 });
 
 test("plugin load migrates a saved API key before saving settings", async () => {

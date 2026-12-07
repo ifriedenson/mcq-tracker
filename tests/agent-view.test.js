@@ -5,6 +5,7 @@ const { load } = require("./helpers/load");
 const { makeApp, makeDom } = require("./helpers/fake");
 
 const { T, Plugin: QT } = load();
+const en = require("../src/i18n-en");
 const a = T.agentView;
 const note = T.agentNote;
 
@@ -40,14 +41,16 @@ test("study agent: full-vault context is opt-in and local search needs no provid
   const source = require("fs").readFileSync(require("path").join(__dirname, "..", "src", "agent-view.js"), "utf8");
   assert.match(source, /this\.includeVaultIndex = false/);
   assert.match(source, /if \(this\.includeVaultIndex\)/);
-  assert.match(source, /Local vault search still works/);
+  assert.match(source, /t\("agent-view_0026"\)/);
+  assert.match(en["agent-view_0026"], /Local vault search still works/);
 });
 
 test("study agent: card creation goes through the existing approval window", () => {
   const viewSource = require("fs").readFileSync(require("path").join(__dirname, "..", "src", "agent-view.js"), "utf8");
   const panelSource = require("fs").readFileSync(require("path").join(__dirname, "..", "src", "chat-panel.js"), "utf8");
   assert.match(viewSource, /ChatPanel/);
-  assert.match(panelSource, /nothing is saved without approval/i);
+  assert.match(panelSource, /t\("chat-panel_0032"\)/);
+  assert.match(en["chat-panel_0032"], /nothing is saved without approval/i);
 });
 
 test("study agent: context assembly includes citations, retrieval hits, active note and opt-in index", () => {

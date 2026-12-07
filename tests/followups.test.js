@@ -46,8 +46,10 @@ test("follow-ups: the flashcards view offers a Needs review filter with reasons"
 
 test("follow-ups: the quality and health commands are real palette commands", () => {
   const source = fs.readFileSync(path.join(__dirname, "..", "src", "plugin.js"), "utf8");
-  assert.match(source, /id: "check-import-health", name: "Check import folder health[^"]*", callback: \(\) => this\.checkImportHealth\(\)/);
-  assert.match(source, /id: "review-card-quality", name: "Review flashcard quality", callback: \(\) => this\.activateCards\(\{ triage: true \}\)/);
+  assert.match(source, /id: "check-import-health", key: "cmd_check_import_health", name: t\("cmd_check_import_health"\), callback: \(\) => this\.checkImportHealth\(\)/);
+  assert.match(source, /id: "review-card-quality", key: "cmd_review_card_quality", name: t\("cmd_review_card_quality"\), callback: \(\) => this\.activateCards\(\{ triage: true \}\)/);
+  assert.equal(require("../src/i18n-en")["cmd_check_import_health"], "Check import folder health (missing source files)");
+  assert.equal(require("../src/i18n-en")["cmd_review_card_quality"], "Review flashcard quality");
 });
 
 /* ---------------------------------------------------------------- #5 bulk */

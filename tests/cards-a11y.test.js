@@ -7,6 +7,7 @@ const { load } = require("./helpers/load");
 const { makeApp, makeDom } = require("./helpers/fake");
 
 const { T, Plugin: QT } = load();
+const en = require("../src/i18n-en");
 
 const CARD = (name, front, back, extra) => ({
   path: `Cards/${name}.md`,
@@ -92,7 +93,9 @@ test("flashcards: the typed answer's label is tied to its box", async () => {
 test("flashcards: the dictate button is named by its current text", () => {
   const source = fs.readFileSync(path.join(__dirname, "..", "src", "cards-view.js"), "utf8");
   assert.ok(!source.includes("Dictate your answer with the microphone"), "no stale name override survives on the button");
-  assert.match(source, /button\.setText\("Stop dictation"\)/, "the button still relabels itself while listening");
+  assert.ok(/button\.setText\(t\("cards-view_0005"\)\)/.test(source) || /button\.setText\(t\("cards-view_0008"\)\)/.test(source), "the button still relabels itself while listening");
+  assert.equal(en["cards-view_0005"], "Stop dictation");
+  assert.equal(en["cards-view_0008"], "Stop dictation");
 });
 
 test("flashcards: the Cram buttons describe themselves and every row title carries its text", async () => {

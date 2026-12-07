@@ -734,7 +734,7 @@ class StudyWorkspaceView extends ItemView {
     const head = card.createDiv({ cls: "qt-workspace-head" });
     head.createEl("h3", { text: plan.course });
     head.createSpan({ cls: "qt-study-row-meta", text: tp("study-workspace-view_0469", summary.daysLeft, { exam: summary.examDate ? t("study-workspace-view_0470", { date: summary.examDate }) : "" }) });
-    card.createDiv({ cls: "qt-study-next-meta", text: t("study-workspace-view_0471", { passes: summary.passes, target: summary.target, bufferDays: summary.bufferDays }) });
+    card.createDiv({ cls: "qt-study-next-meta", text: tp("study-workspace-view_0471", summary.bufferDays, { passes: summary.passes, target: summary.target }) });
     const bar = card.createDiv({ cls: "qt-study-bar" });
     bar.createDiv({ cls: "qt-study-bar-fill" }).style.width = `${summary.percent}%`;
     if (summary.examDate && summary.percent < 100) {
@@ -953,7 +953,7 @@ class StudyWorkspaceView extends ItemView {
       if (report.totals.count) {
         card.createDiv({
           cls: "qt-study-row-meta",
-          text: t("study-workspace-view_0874", { count: report.totals.count, minutes: report.totals.minutes, words: report.totals.words }),
+          text: tp("study-workspace-view_0874", report.totals.count, { minutes: report.totals.minutes, words: report.totals.words }),
         });
         const list = card.createDiv({ cls: "qt-study-list" });
         for (const session of report.sessions.slice(-5).reverse()) {
@@ -986,7 +986,10 @@ class StudyWorkspaceView extends ItemView {
           limit: this.quizIndexLimit,
         });
         const stats = this.quizIndexData.stats;
-        this.saveMessage(t("study-workspace-view_0506", { quizzes: stats.quizzes, questions: stats.questions }));
+        this.saveMessage(t("study-workspace-view_0506", {
+          quizzes: tp("study-workspace-view_0506-quizzes", stats.quizzes),
+          questions: tp("study-workspace-view_0506-questions", stats.questions),
+        }));
         this.render();
       } catch (e) {
         new Notice(t("study-workspace-view_0507", { detail: str(e && e.message ? e.message : e) }));
@@ -1136,7 +1139,14 @@ class StudyWorkspaceView extends ItemView {
       const chip = head.createSpan({ cls: "qt-workspace-grade", text: entry.graded ? `${entry.letter} · ${entry.weighted}%` : t("study-workspace-view_0532") });
       if (entry.graded) chip.addClass(`is-${entry.letter.toLowerCase()}`);
       head.createEl("button", { text: t("study-workspace-view_0092"), cls: "qt-link" }).addEventListener("click", () => this.plugin.openCourseOverview(entry.courseId || entry.name));
-      card.createDiv({ cls: "qt-study-row-meta", text: t("study-workspace-view_0533", { lectures: entry.lectures, absences: entry.absences, folder: entry.folder ? t("study-workspace-view_0534", { folder: entry.folder }) : "" }) });
+      card.createDiv({
+        cls: "qt-study-row-meta",
+        text: t("study-workspace-view_0533", {
+          lectures: tp("study-workspace-view_0533-lectures", entry.lectures),
+          absences: tp("study-workspace-view_0533-absences", entry.absences),
+          folder: entry.folder ? t("study-workspace-view_0534", { folder: entry.folder }) : "",
+        }),
+      });
       const dots = dotsByCourse.get(str(entry.name).trim().toLowerCase().replace(/\s+/g, " "));
       if (dots && dots.dots.length) {
         const row = card.createDiv({ cls: "qt-course-dots" });
@@ -1615,7 +1625,11 @@ class StudyWorkspaceView extends ItemView {
     const suggestions = reports.filter((row) => row.accepted);
     card.createDiv({
       cls: "qt-study-row-meta",
-      text: t("study-workspace-view_0598", { reports: reports.length, ready: ready.length, suggestions: suggestions.length }),
+      text: t("study-workspace-view_0598", {
+        reports: tp("study-workspace-view_0598-reports", reports.length),
+        ready: ready.length,
+        suggestions: tp("study-workspace-view_0598-suggestions", suggestions.length),
+      }),
     });
     const list = card.createDiv({ cls: "qt-study-list" });
     for (const report of reports) {
@@ -1626,7 +1640,12 @@ class StudyWorkspaceView extends ItemView {
       const current = Number(report.current) > 0 ? Number(report.current).toFixed(2) : "—";
       main.createDiv({
         cls: "qt-study-row-meta",
-        text: t("study-workspace-view_0604", { reviews: report.reviews, cards: report.cards, current, custom: report.custom ? t("study-workspace-view_0601") : "" }),
+        text: t("study-workspace-view_0604", {
+          reviews: tp("study-workspace-view_0604-reviews", report.reviews),
+          cards: tp("study-workspace-view_0604-cards", report.cards),
+          current,
+          custom: report.custom ? t("study-workspace-view_0601") : "",
+        }),
       });
       const buttons = row.createDiv({ cls: "qt-row qt-study-row-actions" });
       if (report.accepted) {
@@ -1682,7 +1701,7 @@ class StudyWorkspaceView extends ItemView {
     const bulkActions = bulk.createDiv({ cls: "qt-row qt-study-actions" });
     bulkActions.createEl("button", { text: t("study-workspace-view_0149") }).addEventListener("click", async () => {
       const result = await this.plugin.importVocabWords(lines.value);
-      this.saveMessage(result.count ? t("study-workspace-view_0620", { count: result.count, issues: result.issues.length ? " " + result.issues[0] : "" }) : t("study-workspace-view_0621"));
+      this.saveMessage(result.count ? tp("study-workspace-view_0620", result.count, { issues: result.issues.length ? " " + result.issues[0] : "" }) : t("study-workspace-view_0621"));
       this.render();
     });
     if (!hasWords) {
@@ -1876,7 +1895,7 @@ class StudyWorkspaceView extends ItemView {
       }
       return;
     }
-    card.createDiv({ cls: "qt-study-row-meta", text: t("study-workspace-view_0643", { count: result.senses.length, word: result.word }) });
+    card.createDiv({ cls: "qt-study-row-meta", text: tp("study-workspace-view_0643", result.senses.length, { word: result.word }) });
     const list = card.createDiv({ cls: "qt-study-list" });
     for (const sense of result.senses) {
       const row = list.createDiv({ cls: "qt-study-row" });
@@ -1942,7 +1961,13 @@ class StudyWorkspaceView extends ItemView {
         title.createSpan({ text: subject.name });
         main.createDiv({
           cls: "qt-study-row-meta",
-          text: t("study-workspace-view_0876", { lectures: subject.lectures, absences: subject.absences, projects: subject.openProjects, attendance: subject.attendance !== null ? t("study-workspace-view_0877", { pct: subject.attendance }) : "", folder: subject.folder ? ` · ${subject.folder}` : "" }),
+          text: t("study-workspace-view_0876", {
+            lectures: tp("study-workspace-view_0876-lectures", subject.lectures),
+            absences: tp("study-workspace-view_0876-absences", subject.absences),
+            projects: tp("study-workspace-view_0876-projects", subject.openProjects),
+            attendance: subject.attendance !== null ? t("study-workspace-view_0877", { pct: subject.attendance }) : "",
+            folder: subject.folder ? ` · ${subject.folder}` : "",
+          }),
         });
         if (subject.nextProject) main.createDiv({ cls: "qt-study-row-meta", text: t("study-workspace-view_0878", { title: subject.nextProject.title, due: subject.nextProject.due }) });
         for (const project of (subject.projects || []).slice(0, 8)) {
@@ -2140,7 +2165,11 @@ class StudyWorkspaceView extends ItemView {
     card.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0187") });
     card.createDiv({
       cls: "qt-study-row-meta",
-      text: t("study-workspace-view_0671", { events: summary.events, busy: timeBlocks.durationLabel(summary.busyMinutes), conflicts: summary.conflicts ? t("study-workspace-view_0672", { n: summary.conflicts }) : "" }),
+      text: t("study-workspace-view_0671", {
+        events: tp("study-workspace-view_0671-events", summary.events),
+        busy: timeBlocks.durationLabel(summary.busyMinutes),
+        conflicts: summary.conflicts ? tp("study-workspace-view_0672", summary.conflicts) : "",
+      }),
     });
     if (!summary.rows.length) {
       card.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0188") });
@@ -2210,7 +2239,11 @@ class StudyWorkspaceView extends ItemView {
     const summary = timeBlocks.blockSummary(data.blocks, this.timeBlockDate);
     root.createDiv({
       cls: "qt-study-row-meta",
-      text: t("study-workspace-view_0682", { blocks: summary.blocks, busy: timeBlocks.durationLabel(summary.minutes), open: summary.open }),
+      text: t("study-workspace-view_0682", {
+        blocks: tp("study-workspace-view_0682-blocks", summary.blocks),
+        busy: timeBlocks.durationLabel(summary.minutes),
+        open: tp("study-workspace-view_0682-open", summary.open),
+      }),
     });
     this.renderTimeBlockSubjectColors(root, data);
     if (this.timeBlockView === "day") this.renderTimeBlockDay(root, data);
@@ -2226,14 +2259,14 @@ class StudyWorkspaceView extends ItemView {
     const rows = timeBlocks.subjectColorRows(data.blocks, data.subjectColors, data.projects);
     if (!rows.length) return;
     const card = root.createEl("details", { cls: "qt-study-card qt-workspace-disclosure" });
-    card.createEl("summary", { cls: "qt-workspace-disclosure-title", text: t("study-workspace-view_0196") });
+    card.createEl("summary", { cls: "qt-workspace-disclosure-title", text: t("study-workspace-view_0895") });
     card.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0197") });
     const list = card.createDiv({ cls: "qt-study-list" });
     for (const row of rows) {
       const item = list.createDiv({ cls: "qt-study-row qt-time-block-color-row" });
       const main = item.createDiv({ cls: "qt-study-row-main" });
       main.createDiv({ cls: "qt-study-row-title", text: row.course });
-      main.createDiv({ cls: "qt-study-row-meta", text: t("study-workspace-view_0683", { blocks: row.blocks, busy: timeBlocks.durationLabel(row.minutes) }) });
+      main.createDiv({ cls: "qt-study-row-meta", text: tp("study-workspace-view_0683", row.blocks, { busy: timeBlocks.durationLabel(row.minutes) }) });
       const field = item.createDiv({ cls: "qt-row qt-time-block-color-input" });
       const input = field.createEl("input", { type: "color", attr: { "aria-label": t("study-workspace-view_0684", { course: row.course }) } });
       input.value = row.color || "#6f8ff5";
@@ -2523,7 +2556,7 @@ class StudyWorkspaceView extends ItemView {
     card.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0711", { path: preview.path }) });
     card.createDiv({
       cls: "qt-study-row-meta",
-      text: t("study-workspace-view_0712", { rows: preview.rows.length, new: preview.newRows.length, dups: preview.duplicates }),
+      text: tp("study-workspace-view_0712", preview.rows.length, { new: preview.newRows.length, dups: preview.duplicates }),
     });
     if (!preview.rows.length) {
       card.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0212") });
@@ -2559,7 +2592,7 @@ class StudyWorkspaceView extends ItemView {
     }
     const head = card.createDiv({ cls: "qt-workspace-head" });
     const main = head.createDiv({ cls: "qt-time-block-main" });
-    main.createDiv({ cls: "qt-time-block-time", text: block.untimed ? t("study-workspace-view_0717", { count: block.tasks.length }) : block.start + " – " + block.end + " · " + timeBlocks.durationLabel(timeBlocks.durationMinutes(block)) });
+    main.createDiv({ cls: "qt-time-block-time", text: block.untimed ? tp("study-workspace-view_0717", block.tasks.length) : block.start + " – " + block.end + " · " + timeBlocks.durationLabel(timeBlocks.durationMinutes(block)) });
     main.createDiv({ cls: "qt-time-block-title", text: block.title });
     const meta = [block.type, this.timeBlockProjectName(data, block.projectId), block.course].filter(Boolean).join(" · ");
     if (meta) main.createDiv({ cls: "qt-study-row-meta", text: meta });
@@ -3497,13 +3530,20 @@ class StudyWorkspaceView extends ItemView {
       this.renderTabsEmpty(root, t("study-workspace-view_0810"));
       return;
     }
-    card.createDiv({ cls: "qt-study-row-meta", text: t("study-workspace-view_0811", { total: report.total, good: report.good, watch: report.watch, atRisk: report.atRisk, warnings: report.warnings }) });
+    card.createDiv({ cls: "qt-study-row-meta", text: tp("study-workspace-view_0811", report.warnings, { total: report.total, good: report.good, watch: report.watch, atRisk: report.atRisk }) });
     const list = card.createDiv({ cls: "qt-study-list" });
     for (const row of report.rows) {
       const item = list.createDiv({ cls: "qt-study-row" });
       const main = item.createDiv({ cls: "qt-study-row-main" });
       main.createDiv({ cls: "qt-study-row-title", text: t("study-workspace-view_0815", { name: row.name, status: row.status === "at-risk" ? t("study-workspace-view_0812") : row.status === "watch" ? t("study-workspace-view_0813") : t("study-workspace-view_0814") }) });
-      main.createDiv({ cls: "qt-study-row-meta", text: t("study-workspace-view_0816", { lectures: row.lectures, absences: row.absences, attendance: row.attendance !== null ? t("study-workspace-view_0817", { pct: row.attendance }) : "" }) });
+      main.createDiv({
+        cls: "qt-study-row-meta",
+        text: t("study-workspace-view_0816", {
+          lectures: tp("study-workspace-view_0816-lectures", row.lectures),
+          absences: tp("study-workspace-view_0816-absences", row.absences),
+          attendance: row.attendance !== null ? t("study-workspace-view_0817", { pct: row.attendance }) : "",
+        }),
+      });
       for (const check of row.checks) {
         main.createDiv({ cls: "qt-study-row-meta", text: `${check.level === "warn" ? "⚠" : "·"} ${check.text}` });
       }
@@ -3534,7 +3574,7 @@ class StudyWorkspaceView extends ItemView {
     }
     card.createDiv({
       cls: "qt-study-row-meta",
-      text: t("study-workspace-view_0888", { count: lectures.length, transcripts: transcripts ? t("study-workspace-view_0889") : "", folder: data.folder }),
+      text: tp("study-workspace-view_0888", lectures.length, { transcripts: transcripts ? t("study-workspace-view_0889") : "", folder: data.folder }),
     });
     const actions = card.createDiv({ cls: "qt-row qt-study-actions" });
     actions.createEl("button", { text: t("study-workspace-view_0306"), cls: "mod-cta" }).addEventListener("click", async () => {
@@ -3822,7 +3862,7 @@ class StudyWorkspaceView extends ItemView {
       this.readAloudPlan = current;
       this.readAloudIndex = 0;
       this.readAloudPlaying = true;
-        this.saveMessage(t("study-workspace-view_0849", { count: current.sentences.length, duration: durationLabel(current.estimatedSeconds) }));
+        this.saveMessage(tp("study-workspace-view_0849", current.sentences.length, { duration: durationLabel(current.estimatedSeconds) }));
       this.render();
       this.speakSentence(0);
     });

@@ -31,6 +31,7 @@ function ribbonOf(plugin) {
   };
   plugin.ribbonAdded = {};
   plugin.ribbonButtons = {};
+  plugin.ribbonKeys = {};
   plugin.refreshRibbon();
   return ribbon;
 }

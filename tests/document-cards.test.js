@@ -32,7 +32,8 @@ test("document cards: pages are joined in order and blank pages are skipped", ()
 
 test("document cards: the modal previews before writing", () => {
   const source = require("fs").readFileSync(require("path").join(__dirname, "..", "src", "document-cards.js"), "utf8");
-  assert.match(source, /Preview cards/);
+  assert.match(source, /t\("document-cards_0013"\)/);
+  assert.equal(require("../src/i18n-en")["document-cards_0013"], "Preview cards");
   assert.match(source, /Nothing is written yet/);
   assert.match(source, /importParsedCards/);
 });
