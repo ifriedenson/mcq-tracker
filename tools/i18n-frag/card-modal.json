@@ -2,236 +2,283 @@
   "card-modal_0001": {
     "en": "A card needs both sides filled in.",
     "ctx": "new Notice @182",
-    "vars": []
+    "vars": [],
+    "es": "La tarjeta necesita ambas caras completas."
   },
   "card-modal_0002": {
     "en": "Type",
     "ctx": "prop text: @34",
-    "vars": []
+    "vars": [],
+    "es": "Tipo"
   },
   "card-modal_0003": {
     "en": "Flashcard",
     "ctx": "prop text: @37",
-    "vars": []
+    "vars": [],
+    "es": "Tarjeta"
   },
   "card-modal_0004": {
     "en": "Vocabulary",
     "ctx": "prop text: @38",
-    "vars": []
+    "vars": [],
+    "es": "Vocabulario"
   },
   "card-modal_0005": {
     "en": "Card style",
     "ctx": "prop text: @42",
-    "vars": []
+    "vars": [],
+    "es": "Estilo de tarjeta"
   },
   "card-modal_0006": {
     "en": "Deck",
     "ctx": "prop text: @54",
-    "vars": []
+    "vars": [],
+    "es": "Mazo"
   },
   "card-modal_0007": {
     "en": "New deck…",
     "ctx": "prop text: @62",
-    "vars": []
+    "vars": [],
+    "es": "Mazo nuevo…"
   },
   "card-modal_0008": {
     "en": "New deck name",
     "ctx": "prop text: @66",
-    "vars": []
+    "vars": [],
+    "es": "Nombre del mazo nuevo"
   },
   "card-modal_0009": {
     "en": "e.g. Spanish verbs",
     "ctx": "prop placeholder: @67",
-    "vars": []
+    "vars": [],
+    "es": "p. ej. verbos en español"
   },
   "card-modal_0010": {
     "en": "New deck name",
     "ctx": "prop \"aria-label\": @67",
-    "vars": []
+    "vars": [],
+    "es": "Nombre del mazo nuevo"
   },
   "card-modal_0011": {
     "en": "Deck folder (optional)",
     "ctx": "prop text: @68",
-    "vars": []
+    "vars": [],
+    "es": "Carpeta del mazo (opcional)"
   },
   "card-modal_0012": {
     "en": "Defaults to Cards/<deck name>",
     "ctx": "prop placeholder: @71",
-    "vars": []
+    "vars": [],
+    "es": "Por defecto, Cards/<deck name>"
   },
   "card-modal_0013": {
     "en": "Deck folder",
     "ctx": "prop \"aria-label\": @71",
-    "vars": []
+    "vars": [],
+    "es": "Carpeta del mazo"
   },
   "card-modal_0014": {
     "en": "Deck course (optional)",
     "ctx": "prop text: @73",
-    "vars": []
+    "vars": [],
+    "es": "Asignatura del mazo (opcional)"
   },
   "card-modal_0015": {
     "en": "e.g. BIOL 201",
     "ctx": "prop placeholder: @76",
-    "vars": []
+    "vars": [],
+    "es": "p. ej. BIOL 201"
   },
   "card-modal_0016": {
     "en": "Deck course",
     "ctx": "prop \"aria-label\": @76",
-    "vars": []
+    "vars": [],
+    "es": "Asignatura del mazo"
   },
   "card-modal_0017": {
     "en": "The deck and its folder/course settings are saved automatically with the first card.",
     "ctx": "prop text: @80",
-    "vars": []
+    "vars": [],
+    "es": "El mazo y sus ajustes de carpeta y asignatura se guardan automáticamente con la primera tarjeta."
   },
   "card-modal_0018": {
     "en": "Course (optional)",
     "ctx": "prop text: @84",
-    "vars": []
+    "vars": [],
+    "es": "Asignatura (opcional)"
   },
   "card-modal_0019": {
     "en": "e.g. BIOL 201",
     "ctx": "prop placeholder: @85",
-    "vars": []
+    "vars": [],
+    "es": "p. ej. BIOL 201"
   },
   "card-modal_0020": {
     "en": "Course",
     "ctx": "prop \"aria-label\": @85",
-    "vars": []
+    "vars": [],
+    "es": "Asignatura"
   },
   "card-modal_0021": {
     "en": "Scheduler (optional)",
     "ctx": "prop text: @89",
-    "vars": []
+    "vars": [],
+    "es": "Planificador (opcional)"
   },
   "card-modal_0022": {
     "en": "Use deck or global scheduler",
     "ctx": "prop text: @92",
-    "vars": []
+    "vars": [],
+    "es": "Usar el planificador del mazo o el global"
   },
   "card-modal_0023": {
     "en": "Simple ladder (Leitner)",
     "ctx": "prop text: @93",
-    "vars": []
+    "vars": [],
+    "es": "Escalera simple (Leitner)"
   },
   "card-modal_0024": {
     "en": "SM-2",
     "ctx": "prop text: @94",
-    "vars": []
+    "vars": [],
+    "es": "SM-2"
   },
   "card-modal_0025": {
     "en": "FSRS",
     "ctx": "prop text: @95",
-    "vars": []
+    "vars": [],
+    "es": "FSRS"
   },
   "card-modal_0026": {
     "en": "Source anchor",
     "ctx": "prop text: @99",
-    "vars": []
+    "vars": [],
+    "es": "Ancla de origen"
   },
   "card-modal_0027": {
     "en": "The selected passage is stored as the anchor and prefilled as the answer. Edit either side before saving.",
     "ctx": "prop text: @105",
-    "vars": []
+    "vars": [],
+    "es": "El texto seleccionado se guarda como ancla y se prerrellena como respuesta. Edita cualquier cara antes de guardar."
   },
   "card-modal_0028": {
     "en": "Front",
     "ctx": "prop text: @110",
-    "vars": []
+    "vars": [],
+    "es": "Anverso"
   },
   "card-modal_0029": {
     "en": "What should the card ask?",
     "ctx": "prop placeholder: @111",
-    "vars": []
+    "vars": [],
+    "es": "¿Qué debe preguntar la tarjeta?"
   },
   "card-modal_0030": {
     "en": "Card front",
     "ctx": "prop \"aria-label\": @111",
-    "vars": []
+    "vars": [],
+    "es": "Anverso de la tarjeta"
   },
   "card-modal_0031": {
     "en": "Back",
     "ctx": "prop text: @115",
-    "vars": []
+    "vars": [],
+    "es": "Reverso"
   },
   "card-modal_0032": {
     "en": "The answer",
     "ctx": "prop placeholder: @116",
-    "vars": []
+    "vars": [],
+    "es": "La respuesta"
   },
   "card-modal_0033": {
     "en": "Card back",
     "ctx": "prop \"aria-label\": @116",
-    "vars": []
+    "vars": [],
+    "es": "Reverso de la tarjeta"
   },
   "card-modal_0034": {
     "en": "What each side expects (optional)",
     "ctx": "prop text: @120",
-    "vars": []
+    "vars": [],
+    "es": "Qué espera cada cara (opcional)"
   },
   "card-modal_0035": {
     "en": "Front expectation, e.g. capital city",
     "ctx": "prop placeholder: @124",
-    "vars": []
+    "vars": [],
+    "es": "Lo esperado en el anverso, p. ej. capital"
   },
   "card-modal_0036": {
     "en": "Front expectation",
     "ctx": "prop \"aria-label\": @124",
-    "vars": []
+    "vars": [],
+    "es": "Lo esperado en el anverso"
   },
   "card-modal_0037": {
     "en": "Back expectation, e.g. country",
     "ctx": "prop placeholder: @128",
-    "vars": []
+    "vars": [],
+    "es": "Lo esperado en el reverso, p. ej. país"
   },
   "card-modal_0038": {
     "en": "Back expectation",
     "ctx": "prop \"aria-label\": @128",
-    "vars": []
+    "vars": [],
+    "es": "Lo esperado en el reverso"
   },
   "card-modal_0039": {
     "en": "Live preview",
     "ctx": "prop text: @132",
-    "vars": []
+    "vars": [],
+    "es": "Vista previa en directo"
   },
   "card-modal_0040": {
     "en": "Example sentence (optional)",
     "ctx": "prop text: @139",
-    "vars": []
+    "vars": [],
+    "es": "Frase de ejemplo (opcional)"
   },
   "card-modal_0041": {
     "en": "Part of speech and language (optional)",
     "ctx": "prop text: @144",
-    "vars": []
+    "vars": [],
+    "es": "Categoría gramatical e idioma (opcional)"
   },
   "card-modal_0042": {
     "en": "noun",
     "ctx": "prop placeholder: @146",
-    "vars": []
+    "vars": [],
+    "es": "sustantivo"
   },
   "card-modal_0043": {
     "en": "Part of speech",
     "ctx": "prop \"aria-label\": @146",
-    "vars": []
+    "vars": [],
+    "es": "Categoría gramatical"
   },
   "card-modal_0044": {
     "en": "Spanish",
     "ctx": "prop placeholder: @147",
-    "vars": []
+    "vars": [],
+    "es": "español"
   },
   "card-modal_0045": {
     "en": "Language",
     "ctx": "prop \"aria-label\": @147",
-    "vars": []
+    "vars": [],
+    "es": "Idioma"
   },
   "card-modal_0046": {
     "en": "Cancel",
     "ctx": "prop text: @177",
-    "vars": []
+    "vars": [],
+    "es": "Cancelar"
   },
   "card-modal_0047": {
     "en": "Create card",
     "ctx": "prop text: @178",
-    "vars": []
+    "vars": [],
+    "es": "Crear tarjeta"
   }
 }

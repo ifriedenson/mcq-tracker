@@ -2,67 +2,80 @@
   "study-tools-view_0001": {
     "en": "Overview",
     "ctx": "prop label: @23",
-    "vars": []
+    "vars": [],
+    "es": "Resumen"
   },
   "study-tools-view_0002": {
     "en": "Goals",
     "ctx": "prop label: @24",
-    "vars": []
+    "vars": [],
+    "es": "Objetivos"
   },
   "study-tools-view_0003": {
     "en": "Lectures",
     "ctx": "prop label: @25",
-    "vars": []
+    "vars": [],
+    "es": "Clases"
   },
   "study-tools-view_0004": {
     "en": "Cornell notes",
     "ctx": "prop label: @26",
-    "vars": []
+    "vars": [],
+    "es": "Notas Cornell"
   },
   "study-tools-view_0005": {
     "en": "Study Tools",
     "ctx": "prop text: @118",
-    "vars": []
+    "vars": [],
+    "es": "Herramientas de estudio"
   },
   "study-tools-view_0006": {
     "en": "Study Tools",
     "ctx": "prop text: @127",
-    "vars": []
+    "vars": [],
+    "es": "Herramientas de estudio"
   },
   "study-tools-view_0007": {
     "en": "Local study workflows that do not belong in Practice, Flashcards, Calendar or Assignments.",
     "ctx": "prop text: @128",
-    "vars": []
+    "vars": [],
+    "es": "Flujos de trabajo de estudio locales que no encajan en Práctica, Tarjetas, Calendario ni Tareas."
   },
   "study-tools-view_0008": {
     "en": "Study Tools sections",
     "ctx": "prop \"aria-label\": @129",
-    "vars": []
+    "vars": [],
+    "es": "Secciones de herramientas de estudio"
   },
   "study-tools-view_0009": {
     "en": "Study Tools are off",
     "ctx": "prop text: @160",
-    "vars": []
+    "vars": [],
+    "es": "Las herramientas de estudio están desactivadas"
   },
   "study-tools-view_0010": {
     "en": "Cornell notes, the lecture log and study goals each have their own switch under Settings, Global, Modules. Your notes and saved data are untouched while they are off.",
     "ctx": "prop text: @163",
-    "vars": []
+    "vars": [],
+    "es": "Las notas Cornell, el registro de clases y los objetivos de estudio tienen su propio interruptor en Ajustes, Global, Módulos. Tus notas y datos guardados no se tocan mientras están desactivados."
   },
   "study-tools-view_0011": {
     "en": "Open settings",
     "ctx": "prop text: @165",
-    "vars": []
+    "vars": [],
+    "es": "Abrir ajustes"
   },
   "study-tools-view_0012": {
     "en": "Turn on at least one study tool in Settings.",
     "ctx": "prop text: @184",
-    "vars": []
+    "vars": [],
+    "es": "Activa al menos una herramienta de estudio en Ajustes."
   },
   "study-tools-view_0013": {
     "en": "Study goals",
     "ctx": "prop text: @191",
-    "vars": []
+    "vars": [],
+    "es": "Objetivos de estudio"
   },
   "study-tools-view_0014": {
     "en": "{course}{spent} of {target}{due}",
@@ -78,67 +91,80 @@
   "study-tools-view_0015": {
     "en": "No open goals yet. Set one to keep a small, concrete target in view.",
     "ctx": "prop text: @202",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay objetivos abiertos. Fija uno para mantener a la vista un objetivo pequeño y concreto."
   },
   "study-tools-view_0016": {
     "en": "Next lecture",
     "ctx": "prop text: @208",
-    "vars": []
+    "vars": [],
+    "es": "Próxima clase"
   },
   "study-tools-view_0017": {
     "en": "No upcoming lecture is logged. Add one after class or paste a whole timetable line.",
     "ctx": "prop text: @213",
-    "vars": []
+    "vars": [],
+    "es": "No hay próxima clase registrada. Añade una después de clase o pega una línea entera del horario."
   },
   "study-tools-view_0018": {
     "en": "Open lecture log",
     "ctx": "prop text: @215",
-    "vars": []
+    "vars": [],
+    "es": "Abrir el registro de clases"
   },
   "study-tools-view_0019": {
     "en": "Cornell notes",
     "ctx": "prop text: @219",
-    "vars": []
+    "vars": [],
+    "es": "Notas Cornell"
   },
   "study-tools-view_0020": {
     "en": "Create a cue-first note, then use Recall mode in the block to hide the notes until you answer each cue.",
     "ctx": "prop text: @220",
-    "vars": []
+    "vars": [],
+    "es": "Crea una nota empezando por las pistas y usa el modo Recuerdo en el bloque para ocultar las notas hasta responder cada pista."
   },
   "study-tools-view_0021": {
     "en": "Create Cornell note",
     "ctx": "prop text: @221",
-    "vars": []
+    "vars": [],
+    "es": "Crear nota Cornell"
   },
   "study-tools-view_0022": {
     "en": "How the tools fit together",
     "ctx": "prop text: @225",
-    "vars": []
+    "vars": [],
+    "es": "Cómo encajan las herramientas"
   },
   "study-tools-view_0023": {
     "en": "Add a study goal",
     "ctx": "prop text: @263",
-    "vars": []
+    "vars": [],
+    "es": "Añadir un objetivo de estudio"
   },
   "study-tools-view_0024": {
     "en": "Add goal",
     "ctx": "prop text: @270",
-    "vars": []
+    "vars": [],
+    "es": "Añadir objetivo"
   },
   "study-tools-view_0025": {
     "en": "Use next exam",
     "ctx": "prop text: @288",
-    "vars": []
+    "vars": [],
+    "es": "Usar el próximo examen"
   },
   "study-tools-view_0026": {
     "en": "Goals",
     "ctx": "prop text: @302",
-    "vars": []
+    "vars": [],
+    "es": "Objetivos"
   },
   "study-tools-view_0027": {
     "en": "No goals yet. A goal can be one focused study block.",
     "ctx": "prop text: @304",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay objetivos. Un objetivo puede ser un bloque de estudio concentrado."
   },
   "study-tools-view_0028": {
     "en": "{course}{spent} / {target}{due}",
@@ -154,87 +180,104 @@
   "study-tools-view_0029": {
     "en": "Done",
     "ctx": "prop text: @336",
-    "vars": []
+    "vars": [],
+    "es": "Hecho"
   },
   "study-tools-view_0030": {
     "en": "Reopen",
     "ctx": "prop text: @343",
-    "vars": []
+    "vars": [],
+    "es": "Reabrir"
   },
   "study-tools-view_0031": {
     "en": "Delete",
     "ctx": "prop text: @351",
-    "vars": []
+    "vars": [],
+    "es": "Eliminar"
   },
   "study-tools-view_0032": {
     "en": "Log a lecture",
     "ctx": "prop text: @361",
-    "vars": []
+    "vars": [],
+    "es": "Registrar una clase"
   },
   "study-tools-view_0033": {
     "en": "Add lecture",
     "ctx": "prop text: @368",
-    "vars": []
+    "vars": [],
+    "es": "Añadir clase"
   },
   "study-tools-view_0034": {
     "en": "Bulk add",
     "ctx": "prop text: @387",
-    "vars": []
+    "vars": [],
+    "es": "Añadir en bloque"
   },
   "study-tools-view_0035": {
     "en": "One lecture per line: Course | YYYY-MM-DD | Lecture title | Optional topics",
     "ctx": "prop text: @388",
-    "vars": []
+    "vars": [],
+    "es": "Una clase por línea: Asignatura | AAAA-MM-DD | Título de la clase | Temas opcionales"
   },
   "study-tools-view_0036": {
     "en": "Pasted lectures",
     "ctx": "prop \"aria-label\": @389",
-    "vars": []
+    "vars": [],
+    "es": "Clases pegadas"
   },
   "study-tools-view_0037": {
     "en": "Add pasted lectures",
     "ctx": "prop text: @393",
-    "vars": []
+    "vars": [],
+    "es": "Añadir las clases pegadas"
   },
   "study-tools-view_0038": {
     "en": "Lecture log",
     "ctx": "prop text: @416",
-    "vars": []
+    "vars": [],
+    "es": "Registro de clases"
   },
   "study-tools-view_0039": {
     "en": "No lectures logged yet.",
     "ctx": "prop text: @419",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay clases registradas."
   },
   "study-tools-view_0040": {
     "en": "Generate practice",
     "ctx": "prop text: @440",
-    "vars": []
+    "vars": [],
+    "es": "Generar práctica"
   },
   "study-tools-view_0041": {
     "en": "Delete",
     "ctx": "prop text: @443",
-    "vars": []
+    "vars": [],
+    "es": "Eliminar"
   },
   "study-tools-view_0042": {
     "en": "Create a Cornell note",
     "ctx": "prop text: @452",
-    "vars": []
+    "vars": [],
+    "es": "Crear una nota Cornell"
   },
   "study-tools-view_0043": {
     "en": "Create note",
     "ctx": "prop text: @457",
-    "vars": []
+    "vars": [],
+    "es": "Crear nota"
   },
   "study-tools-view_0044": {
     "en": "Block format",
     "ctx": "prop text: @475",
-    "vars": []
+    "vars": [],
+    "es": "Formato del bloque"
   },
   "study-tools-view_0045": {
     "en": "Write a fenced cornell-note block in any note. Use one Cue: and Note: pair for each idea, an optional Margin: for a key term or aside, then a Summary:.",
     "ctx": "prop text: @476",
-    "vars": []
+    "vars": [],
+    "es": "Escribe un bloque cercado cornell-note en cualquier nota. Usa un par Cue: y Note: para cada idea, un Margin: opcional para un término clave o un apunte, y un Summary: al final."
   },
   "study-tools-view_0014-course": {
     "en": "{course} · ",
