@@ -1,6 +1,7 @@
 "use strict";
 const { ItemView } = require("obsidian");
 const { VIEW_TYPE_IMPORT_WINDOW } = require("./constants");
+const { t, tp } = require("./strings");
 
 /**
  * A full popout window for one import session.
@@ -21,7 +22,7 @@ class ImportWindowView extends ItemView {
   }
 
   getDisplayText() {
-    return "Import questions";
+    return t("import-window_0001");
   }
 
   getIcon() {

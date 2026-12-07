@@ -15,6 +15,7 @@
  */
 
 const { str } = require("./util");
+const { t, tp } = require("./strings");
 
 const HISTORY_LIMIT = 20;
 const HISTORY_BYTES = 96 * 1024 * 1024;
@@ -51,7 +52,7 @@ function normalizeHistory(history) {
   const limit = normalizeLimit(source.limit);
   const byteLimit = normalizeByteLimit(source.byteLimit);
   const states = Array.isArray(source.states) ? source.states.map(normalizeEntry) : [];
-  if (!states.length) return { states: [{ label: "Open the PDF", bytes: null, state: {} }], cursor: 0, limit, byteLimit };
+  if (!states.length) return { states: [{ label: t("pdf-editor-history_0001"), bytes: null, state: {} }], cursor: 0, limit, byteLimit };
   const raw = Math.round(Number(source.cursor));
   const cursor = Number.isFinite(raw) ? Math.max(0, Math.min(states.length - 1, raw)) : states.length - 1;
   return { states, cursor, limit, byteLimit };
@@ -155,7 +156,7 @@ function historySummary(history) {
   const value = normalizeHistory(history);
   const undoable = value.cursor;
   const redoable = value.states.length - 1 - value.cursor;
-  if (!undoable && !redoable) return "No changes yet.";
+  if (!undoable && !redoable) return t("pdf-editor-history_0002");
   const parts = [];
   if (undoable) parts.push(`${undoable} change${undoable === 1 ? "" : "s"} to undo`);
   if (redoable) parts.push(`${redoable} to redo`);

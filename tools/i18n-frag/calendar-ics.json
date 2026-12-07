@@ -1,0 +1,18 @@
+{
+  "calendar-ics_0001": {
+    "en": "{name} ({host})",
+    "ctx": "returned text @495",
+    "vars": [
+      "name",
+      "host"
+    ]
+  },
+  "calendar-ics_0002": {
+    "en": "{host} ({last})",
+    "ctx": "returned text @501",
+    "vars": [
+      "host",
+      "last"
+    ]
+  }
+}

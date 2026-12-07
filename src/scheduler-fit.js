@@ -9,6 +9,7 @@
  * that changes the existing `fsrsRetention` setting.
  */
 const { str } = require("./util");
+const { t, tp } = require("./strings");
 
 const DEFAULT_MIN_SAMPLES = 20;
 const MIN_SAMPLES = 10;
@@ -18,11 +19,11 @@ const RETENTION_CEILING = 0.95;
 const RETENTION_STEP = 0.05;
 
 const BUCKETS = [
-  { key: "short", label: "1-3 days", low: 0, high: 3 },
-  { key: "week", label: "4-10 days", low: 4, high: 10 },
-  { key: "fortnight", label: "11-30 days", low: 11, high: 30 },
-  { key: "month", label: "31-90 days", low: 31, high: 90 },
-  { key: "long", label: "90+ days", low: 91, high: Infinity },
+  { key: "short", label: t("scheduler-fit_0001"), low: 0, high: 3 },
+  { key: "week", label: t("scheduler-fit_0002"), low: 4, high: 10 },
+  { key: "fortnight", label: t("scheduler-fit_0003"), low: 11, high: 30 },
+  { key: "month", label: t("scheduler-fit_0004"), low: 31, high: 90 },
+  { key: "long", label: t("scheduler-fit_0005"), low: 91, high: Infinity },
 ];
 
 function normalizeSchedulerFitSettings(value) {

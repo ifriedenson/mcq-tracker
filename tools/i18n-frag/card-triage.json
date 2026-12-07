@@ -1,0 +1,17 @@
+{
+  "card-triage_0001": {
+    "en": "Same front as another flashcard",
+    "ctx": "prop label: @58",
+    "vars": []
+  },
+  "card-triage_0002": {
+    "en": "The answer appears in the front",
+    "ctx": "prop label: @65",
+    "vars": []
+  },
+  "card-triage_0003": {
+    "en": "Only one cloze deletion",
+    "ctx": "prop label: @69",
+    "vars": []
+  }
+}

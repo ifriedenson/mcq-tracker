@@ -1,0 +1,203 @@
+{
+  "apkg_0001": {
+    "en": "Reading ZIP archives (.apkg and zipped QTI) needs desktop Obsidian because it uses the local decompressor. On mobile, export the deck or quiz as text or XML first.",
+    "ctx": "fail() @65",
+    "vars": []
+  },
+  "apkg_0002": {
+    "en": "This Obsidian build cannot open .apkg files. Export the deck from Anki as Notes in Plain Text instead.",
+    "ctx": "fail() @68",
+    "vars": []
+  },
+  "apkg_0003": {
+    "en": "That .apkg file is damaged: one of its ZIP entries could not be decompressed.",
+    "ctx": "fail() @73",
+    "vars": []
+  },
+  "apkg_0004": {
+    "en": "That file is not a valid .apkg archive.",
+    "ctx": "fail() @82",
+    "vars": []
+  },
+  "apkg_0005": {
+    "en": "That file is not a valid .apkg archive: the ZIP directory is missing.",
+    "ctx": "fail() @91",
+    "vars": []
+  },
+  "apkg_0006": {
+    "en": "ZIP64 .apkg files are not supported. Export the deck as Anki text instead.",
+    "ctx": "fail() @96",
+    "vars": []
+  },
+  "apkg_0007": {
+    "en": "That .apkg file is damaged: its ZIP directory is outside the file.",
+    "ctx": "fail() @97",
+    "vars": []
+  },
+  "apkg_0008": {
+    "en": "That .apkg file has a damaged ZIP directory.",
+    "ctx": "fail() @101",
+    "vars": []
+  },
+  "apkg_0009": {
+    "en": "That .apkg file has a damaged ZIP entry name.",
+    "ctx": "fail() @111",
+    "vars": []
+  },
+  "apkg_0010": {
+    "en": "The .apkg entry {name} is encrypted and cannot be read.",
+    "ctx": "fail() @113",
+    "vars": [
+      "name"
+    ]
+  },
+  "apkg_0011": {
+    "en": "ZIP64 .apkg files are not supported. Export the deck as Anki text instead.",
+    "ctx": "fail() @114",
+    "vars": []
+  },
+  "apkg_0012": {
+    "en": "That .apkg file expands to too much data.",
+    "ctx": "fail() @116",
+    "vars": []
+  },
+  "apkg_0013": {
+    "en": "The .apkg entry {name} has a damaged local header.",
+    "ctx": "fail() @117",
+    "vars": [
+      "name"
+    ]
+  },
+  "apkg_0014": {
+    "en": "The .apkg entry {name} is truncated.",
+    "ctx": "fail() @121",
+    "vars": [
+      "name"
+    ]
+  },
+  "apkg_0015": {
+    "en": "The .apkg entry {name} uses an unsupported ZIP compression method ({method}).",
+    "ctx": "fail() @128",
+    "vars": [
+      "name",
+      "method"
+    ]
+  },
+  "apkg_0016": {
+    "en": "The .apkg entry {name} has the wrong size after decompression.",
+    "ctx": "fail() @130",
+    "vars": [
+      "name"
+    ]
+  },
+  "apkg_0017": {
+    "en": "The Anki collection is truncated.",
+    "ctx": "fail() @142",
+    "vars": []
+  },
+  "apkg_0018": {
+    "en": "The Anki collection has a truncated record.",
+    "ctx": "fail() @173",
+    "vars": []
+  },
+  "apkg_0019": {
+    "en": "The Anki collection has a damaged record header.",
+    "ctx": "fail() @180",
+    "vars": []
+  },
+  "apkg_0020": {
+    "en": "The Anki collection has a damaged record header.",
+    "ctx": "fail() @188",
+    "vars": []
+  },
+  "apkg_0021": {
+    "en": "The Anki collection has a truncated record.",
+    "ctx": "fail() @195",
+    "vars": []
+  },
+  "apkg_0022": {
+    "en": "The Anki collection inside this .apkg is not a SQLite database.",
+    "ctx": "fail() @217",
+    "vars": []
+  },
+  "apkg_0023": {
+    "en": "The Anki collection has an invalid SQLite page size.",
+    "ctx": "fail() @220",
+    "vars": []
+  },
+  "apkg_0024": {
+    "en": "The Anki collection has an invalid SQLite page layout.",
+    "ctx": "fail() @224",
+    "vars": []
+  },
+  "apkg_0025": {
+    "en": "The Anki collection points to a missing SQLite page.",
+    "ctx": "fail() @230",
+    "vars": []
+  },
+  "apkg_0026": {
+    "en": "The Anki collection is truncated.",
+    "ctx": "fail() @234",
+    "vars": []
+  },
+  "apkg_0027": {
+    "en": "The Anki collection has a looping overflow page.",
+    "ctx": "fail() @247",
+    "vars": []
+  },
+  "apkg_0028": {
+    "en": "The Anki collection has a truncated overflow page.",
+    "ctx": "fail() @254",
+    "vars": []
+  },
+  "apkg_0029": {
+    "en": "The Anki collection has a looping SQLite page.",
+    "ctx": "fail() @266",
+    "vars": []
+  },
+  "apkg_0030": {
+    "en": "The Anki collection uses an unsupported SQLite b-tree page.",
+    "ctx": "fail() @300",
+    "vars": []
+  },
+  "apkg_0031": {
+    "en": "This .apkg uses Anki's newer compressed collection format, which this plugin cannot read yet. Open it in Anki and export Notes in Plain Text.",
+    "ctx": "fail() @424",
+    "vars": []
+  },
+  "apkg_0032": {
+    "en": "That .apkg has no Anki collection inside it. Export the deck again from Anki.",
+    "ctx": "fail() @426",
+    "vars": []
+  },
+  "apkg_0033": {
+    "en": "That .apkg has no notes table. It may be a media-only package.",
+    "ctx": "fail() @430",
+    "vars": []
+  },
+  "apkg_too_large_mb": {
+    "en": "That .apkg file is too large (over {mb} MB).",
+    "ctx": "fail(), size",
+    "vars": [
+      "mb"
+    ],
+    "es": "Ese archivo .apkg es demasiado grande (más de {mb} MB)."
+  },
+  "apkg_too_many_entries": {
+    "en": "That .apkg file has too many ZIP entries (over {max}).",
+    "ctx": "fail(), count",
+    "vars": [
+      "max"
+    ],
+    "es": "Ese archivo .apkg tiene demasiadas entradas ZIP (más de {max})."
+  },
+  "apkg_entry_too_large_mb": {
+    "en": "The .apkg entry {name} is too large (over {mb} MB).",
+    "ctx": "fail(), entry size",
+    "vars": [
+      "name",
+      "mb"
+    ],
+    "es": "La entrada {name} del .apkg es demasiado grande (más de {mb} MB)."
+  }
+}

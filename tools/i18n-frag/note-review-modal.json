@@ -1,0 +1,106 @@
+{
+  "note-review-modal_0001": {
+    "en": "This note is not in the due review queue.",
+    "ctx": "new Notice @40",
+    "vars": []
+  },
+  "note-review-modal_0002": {
+    "en": "due {due} · interval {interval}d · ease {ease} · {pos}/{total}",
+    "ctx": "hint, onboarded",
+    "vars": [
+      "due",
+      "interval",
+      "ease",
+      "pos",
+      "total"
+    ],
+    "es": ""
+  },
+  "note-review-modal_0004": {
+    "en": "Could not read this note.",
+    "ctx": "prop text: @96",
+    "vars": []
+  },
+  "note-review-modal_0005": {
+    "en": "Open note",
+    "ctx": "prop text: @106",
+    "vars": []
+  },
+  "note-review-modal_0002_new": {
+    "en": "not onboarded yet · interval {interval}d · ease {ease} · {pos}/{total}",
+    "ctx": "hint, new card",
+    "vars": [
+      "interval",
+      "ease",
+      "pos",
+      "total"
+    ],
+    "es": ""
+  },
+  "note-review-modal_0007": {
+    "en": "{set} · {priority} · {state} · {pos}/{total}",
+    "ctx": "hint, non-spaced",
+    "vars": [
+      "set",
+      "priority",
+      "state",
+      "pos",
+      "total"
+    ],
+    "es": ""
+  },
+  "note-review-modal_0008": {
+    "en": "Note priority",
+    "ctx": "aria-label",
+    "vars": [],
+    "es": ""
+  },
+  "note-review-modal_0009": {
+    "en": "Priority set to {priority}.",
+    "ctx": "Notice",
+    "vars": [
+      "priority"
+    ],
+    "es": ""
+  },
+  "note-review-modal_priority_high": {
+    "en": "high",
+    "ctx": "priority option",
+    "vars": [],
+    "es": ""
+  },
+  "note-review-modal_priority_normal": {
+    "en": "normal",
+    "ctx": "priority option",
+    "vars": [],
+    "es": ""
+  },
+  "note-review-modal_priority_low": {
+    "en": "low",
+    "ctx": "priority option",
+    "vars": [],
+    "es": ""
+  },
+  "note-review-modal_state_new": {
+    "en": "new",
+    "ctx": "card state",
+    "vars": [],
+    "es": ""
+  },
+  "note-review-modal_state_due": {
+    "en": "due {due}",
+    "ctx": "card state",
+    "vars": [
+      "due"
+    ],
+    "es": ""
+  },
+  "note-review-modal_priority_option": {
+    "en": "{priority} priority",
+    "ctx": "priority option/state label",
+    "vars": [
+      "priority"
+    ],
+    "es": ""
+  }
+}

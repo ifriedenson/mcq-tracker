@@ -9,6 +9,7 @@ const {
   formatReferenceNumber,
   searchConstants,
   searchFormulas,
+  subjectLabel,
   unitCategory,
 } = require("./reference-data");
 const { ELEMENTS, categoryLabel, searchElements } = require("./reference-elements");
@@ -60,32 +61,72 @@ const {
 } = require("./ap-resources");
 const { apExamTrend } = require("./ap-exam-history");
 const { PUNNETT_GENOTYPES, TRIG_IDENTITIES, UNIT_CIRCLE, normalizeGenotype, punnettSquare, searchCodons } = require("./reference-sheets");
+const { t, tp } = require("./strings");
 
 /* One colour per expression row, cycled when the list grows. */
 const GRAPH_COLORS = ["#5b8def", "#e5534b", "#2ea043", "#d29922", "#a371f7", "#39c5cf", "#f778ba", "#db6d28"];
 
 /* The graph keypad inserts these tokens at the caret of the focused expression row. */
 const GRAPH_KEYPAD = [
-  { token: "x", label: "Insert x" },
-  { token: "y", label: "Insert y" },
-  { token: "^", label: "Insert power" },
-  { token: "sqrt(", label: "Insert square root" },
-  { token: "pi", label: "Insert pi" },
-  { token: "theta", label: "Insert theta" },
-  { token: "sin(", label: "Insert sine" },
-  { token: "cos(", label: "Insert cosine" },
-  { token: "tan(", label: "Insert tangent" },
-  { token: "ln(", label: "Insert natural logarithm" },
-  { token: "log(", label: "Insert logarithm" },
-  { token: "e", label: "Insert Euler's number" },
-  { token: "(", label: "Insert open parenthesis" },
-  { token: ")", label: "Insert close parenthesis" },
-  { token: "abs(", label: "Insert absolute value" },
-  { token: "<=", label: "Insert less than or equal" },
-  { token: ">=", label: "Insert greater than or equal" },
+  { token: "x", label: () => t("reference-view_0015") },
+  { token: "y", label: () => t("reference-view_0016") },
+  { token: "^", label: () => t("reference-view_0017") },
+  { token: "sqrt(", label: () => t("reference-view_0018") },
+  { token: "pi", label: () => t("reference-view_0019") },
+  { token: "theta", label: () => t("reference-view_0020") },
+  { token: "sin(", label: () => t("reference-view_0021") },
+  { token: "cos(", label: () => t("reference-view_0022") },
+  { token: "tan(", label: () => t("reference-view_0023") },
+  { token: "ln(", label: () => t("reference-view_0024") },
+  { token: "log(", label: () => t("reference-view_0025") },
+  { token: "e", label: () => t("reference-view_0026") },
+  { token: "(", label: () => t("reference-view_0027") },
+  { token: ")", label: () => t("reference-view_0028") },
+  { token: "abs(", label: () => t("reference-view_0029") },
+  { token: "<=", label: () => t("reference-view_0030") },
+  { token: ">=", label: () => t("reference-view_0031") },
 ];
 
-/** A grid step near the requested division count: 1, 2, 5 times a power of ten. */
+/** Translated slider bound name (min/max/step are shown words, not ids). */
+function boundKeyLabel(key) {
+  if (key === "min") return t("reference-view_bound_min");
+  if (key === "max") return t("reference-view_bound_max");
+  if (key === "step") return t("reference-view_bound_step");
+  return key;
+}
+
+/** Translated geometry object type for a stable type id (render-time). */
+function geometryTypeName(type) {
+  if (type === "point") return t("reference-view_geom_point");
+  if (type === "segment") return t("reference-view_geom_segment");
+  if (type === "line") return t("reference-view_geom_line");
+  if (type === "ray") return t("reference-view_geom_ray");
+  if (type === "circle") return t("reference-view_geom_circle");
+  if (type === "polygon") return t("reference-view_geom_polygon");
+  if (type === "midpoint") return t("reference-view_geom_midpoint");
+  if (type === "intersection") return t("reference-view_geom_intersection");
+  if (type === "parallel") return t("reference-view_geom_parallel");
+  if (type === "perpendicular") return t("reference-view_geom_perpendicular");
+  if (type === "perpendicularBisector") return t("reference-view_geom_perpbis");
+  if (type === "angleBisector") return t("reference-view_geom_anglebis");
+  if (type === "circumcircle") return t("reference-view_geom_circumcircle");
+  return type;
+}
+
+/** Translated gallery example name for a stable example id (render-time). */
+function exampleName(example) {
+  const id = example && example.id;
+  if (id === "parabola") return t("reference-view_example_parabola");
+  if (id === "trig") return t("reference-view_example_trig");
+  if (id === "polar") return t("reference-view_example_polar");
+  if (id === "parametric") return t("reference-view_example_parametric");
+  if (id === "inequality") return t("reference-view_example_inequality");
+  if (id === "points") return t("reference-view_example_points");
+  if (id === "piecewise") return t("reference-view_example_piecewise");
+  return (example && example.name) || "";
+}
+
+/* A grid step near the requested division count: 1, 2, 5 times a power of ten. */
 function niceStep(span, divisions) {
   const rough = Math.abs(span) / Math.max(1, divisions);
   if (!(rough > 0) || !Number.isFinite(rough)) return 1;
@@ -134,7 +175,7 @@ class ReferenceView extends ItemView {
     this.unitResultEl = null;
     const storedGraph = (plugin.settings && plugin.settings.reference && plugin.settings.reference.graph) || {};
     this.graphRows = [
-      { text: "sin(x)", hidden: false },
+      { text: t("reference-view_0032"), hidden: false },
       { text: "x^2 + y^2 = 9", hidden: false },
     ];
     if (Array.isArray(storedGraph.rows) && storedGraph.rows.length) {
@@ -370,22 +411,22 @@ class ReferenceView extends ItemView {
     this.frameEl = root;
     if (!this.plugin.referenceEnabled()) {
       const card = root.createDiv({ cls: "qt-settings-card" });
-      card.createEl("h3", { text: "Reference is off" });
+      card.createEl("h3", { text: t("reference-view_0033") });
       card.createDiv({
         cls: "setting-item-description",
-        text: "Turn the Reference module on under Settings, Global, Modules to use the formula sheet and unit converter.",
+        text: t("reference-view_0034"),
       });
-      card.createEl("button", { text: "Open settings", cls: "mod-cta qt-primary" }).addEventListener("click", () => this.plugin.openSettings());
+      card.createEl("button", { text: t("reference-view_0035"), cls: "mod-cta qt-primary" }).addEventListener("click", () => this.plugin.openSettings());
       // The off card has no frame to reuse: turning the module on must remount.
       this.frameEl = null;
       return;
     }
 
     const head = root.createDiv({ cls: "qt-screen-head" });
-    head.createEl("h2", { text: "Reference" });
+    head.createEl("h2", { text: t("reference-view_0036") });
     head.createDiv({
       cls: "qt-ref-intro",
-      text: "Bundled formulas, constants, unit conversions, one-screen reference sheets, a local calculator and an unofficial AP score estimator. Everything is local and works offline.",
+      text: t("reference-view_0037"),
     });
 
     const sections = [
@@ -406,7 +447,7 @@ class ReferenceView extends ItemView {
     ];
     const picker = root.createEl("select", {
       cls: "qt-ref-picker qt-select",
-      attr: { "aria-label": "Reference section" },
+      attr: { "aria-label": t("reference-view_0038") },
     });
     this.pickerEl = picker;
     this.tabSections = sections;
@@ -463,25 +504,25 @@ class ReferenceView extends ItemView {
   renderCalculator(root) {
     const settings = this.plugin.settings.reference || {};
     if (settings.calculator === false) {
-      root.createDiv({ cls: "qt-ref-note", text: "The calculator is turned off under Settings, Reference, Tools." });
+      root.createDiv({ cls: "qt-ref-note", text: t("reference-view_0039") });
       return;
     }
     if (this.plugin.timedTestRunning() && settings.hideCalculatorDuringTests !== false) {
       root.createDiv({
         cls: "qt-ref-note",
-        text: "The calculator is hidden while a timed test is running, so a no-calculator section stays closed-book. You can change this under Settings, Reference, Tools.",
+        text: t("reference-view_0040"),
       });
       return;
     }
 
     root.createDiv({
       cls: "qt-ref-note",
-      text: "A local calculator. Basic mode has the four operations; scientific mode adds powers, parentheses, roots, logarithms, trigonometry, pi and e. Turn on Complex to use i and complex results. Nothing is sent anywhere.",
+      text: t("reference-view_0041"),
     });
 
     const modes = root.createDiv({ cls: "qt-row qt-ref-calculator-modes" });
     for (const mode of ["basic", "scientific"]) {
-      const button = modes.createEl("button", { text: mode === "basic" ? "Basic" : "Scientific", cls: "qt-ref-tab" });
+      const button = modes.createEl("button", { text: mode === "basic" ? t("reference-view_calc_basic") : t("reference-view_calc_scientific"), cls: "qt-ref-tab" });
       if (this.calculatorMode === mode) button.addClass("mod-cta");
       button.addEventListener("click", () => {
         this.calculatorMode = mode;
@@ -490,7 +531,7 @@ class ReferenceView extends ItemView {
     }
 
     const complexField = root.createEl("label", { cls: "qt-ref-graph-polar" });
-    const complexBox = complexField.createEl("input", { attr: { type: "checkbox", "aria-label": "Complex calculator" } });
+    const complexBox = complexField.createEl("input", { attr: { type: "checkbox", "aria-label": t("reference-view_0042") } });
     complexBox.checked = this.complexCalculator;
     complexBox.addEventListener("change", () => {
       this.complexCalculator = complexBox.checked === true;
@@ -499,12 +540,12 @@ class ReferenceView extends ItemView {
       this.persistCalculatorMode();
       this.paintCalculator();
     });
-    complexField.createSpan({ text: "complex" });
+    complexField.createSpan({ text: t("reference-view_0043") });
 
     const display = root.createDiv({ cls: "qt-calc-display" });
     const input = display.createEl("input", {
       cls: "qt-calc-input",
-      attr: { type: "text", inputmode: "decimal", placeholder: "0", "aria-label": "Calculator expression", name: "calculator-expression", autocomplete: "off", spellcheck: "false" },
+      attr: { type: "text", inputmode: "decimal", placeholder: "0", "aria-label": t("reference-view_0044"), name: "calculator-expression", autocomplete: "off", spellcheck: "false" },
     });
     input.value = this.calculatorExpression;
     this.calculatorExpressionEl = input;
@@ -586,7 +627,7 @@ class ReferenceView extends ItemView {
   renderMatrix(root) {
     root.createDiv({
       cls: "qt-ref-note",
-      text: "A local matrix calculator. Enter A and B, then add, subtract, multiply, transpose, scale, find a determinant, inverse or reduced row-echelon form, or solve A x = b using the first column of B. Every operation stays on this device.",
+      text: t("reference-view_0045"),
     });
 
     const gridSection = (key, label) => {
@@ -600,7 +641,7 @@ class ReferenceView extends ItemView {
         row.forEach((cell, c) => {
           const input = rowEl.createEl("input", {
             cls: "qt-ref-matrix-cell",
-            attr: { type: "number", step: "any", "aria-label": `${label} row ${r + 1} column ${c + 1}`, name: "matrix-cell", autocomplete: "off" },
+            attr: { type: "number", step: "any", "aria-label": t("reference-view_matrix_cell", { label, row: r + 1, col: c + 1 }), name: "matrix-cell", autocomplete: "off" },
           });
           input.value = cell;
           input.addEventListener("input", () => {
@@ -610,15 +651,16 @@ class ReferenceView extends ItemView {
         });
       });
       const size = section.createDiv({ cls: "qt-row qt-ref-matrix-size" });
-      size.createEl("button", { text: "Add row", attr: { type: "button", "aria-label": `Add row to ${label}` } })
+      size.createEl("button", { text: t("reference-view_0046"), attr: { type: "button", "aria-label": t("reference-view_0047", { label }) } })
         .addEventListener("click", () => this.changeMatrixSize(key, "row", 1));
-      size.createEl("button", { text: "Remove row", attr: { type: "button", "aria-label": `Remove row from ${label}` } })
+      size.createEl("button", { text: t("reference-view_0048"), attr: { type: "button", "aria-label": t("reference-view_0049", { label }) } })
         .addEventListener("click", () => this.changeMatrixSize(key, "row", -1));
-      size.createEl("button", { text: "Add column", attr: { type: "button", "aria-label": `Add column to ${label}` } })
+      size.createEl("button", { text: t("reference-view_0050"), attr: { type: "button", "aria-label": t("reference-view_0051", { label }) } })
         .addEventListener("click", () => this.changeMatrixSize(key, "column", 1));
-      size.createEl("button", { text: "Remove column", attr: { type: "button", "aria-label": `Remove column from ${label}` } })
+      size.createEl("button", { text: t("reference-view_0052"), attr: { type: "button", "aria-label": t("reference-view_0053", { label }) } })
         .addEventListener("click", () => this.changeMatrixSize(key, "column", -1));
-      section.createDiv({ cls: "qt-ref-matrix-dimensions", text: `${rows.length} × ${columns}` });
+      // Symbolic dimensions (no words): concatenation keeps it out of the catalogue.
+      section.createDiv({ cls: "qt-ref-matrix-dimensions", text: rows.length + " × " + columns });
     };
 
     gridSection("a", "Matrix A");
@@ -626,10 +668,10 @@ class ReferenceView extends ItemView {
 
     const scalarRow = root.createDiv({ cls: "qt-row qt-ref-matrix-scalar" });
     const scalarLabel = scalarRow.createEl("label", { cls: "qt-ref-graph-bound" });
-    scalarLabel.createSpan({ text: "scalar" });
+    scalarLabel.createSpan({ text: t("reference-view_0054") });
     const scalarInput = scalarLabel.createEl("input", {
       cls: "qt-ref-amount",
-      attr: { type: "number", step: "any", "aria-label": "Matrix scalar", name: "matrix-scalar", autocomplete: "off" },
+      attr: { type: "number", step: "any", "aria-label": t("reference-view_0055"), name: "matrix-scalar", autocomplete: "off" },
     });
     scalarInput.value = this.matrixScalar;
     scalarInput.addEventListener("input", () => {
@@ -657,13 +699,13 @@ class ReferenceView extends ItemView {
     operation("solve A x = b", "Solve A x = b using the first column of B", () => this.runMatrix("solve"));
 
     const resultSection = root.createDiv({ cls: "qt-ref-matrix-result" });
-    resultSection.createDiv({ cls: "qt-ref-graph-data-head", text: "Result" });
+    resultSection.createDiv({ cls: "qt-ref-graph-data-head", text: t("reference-view_0056") });
     this.matrixResultEl = resultSection.createEl("pre", {
       cls: "qt-ref-matrix-output",
-      attr: { "aria-live": "polite", "aria-label": "Matrix result" },
+      attr: { "aria-live": "polite", "aria-label": t("reference-view_0057") },
     });
     this.matrixResultEl.setText(this.matrixError || this.matrixResult || "Choose an operation.");
-    root.createDiv({ cls: "qt-ref-matrix-hint", text: "Blank or non-numeric cells are reported in the result area; the matrices are not changed." });
+    root.createDiv({ cls: "qt-ref-matrix-hint", text: t("reference-view_0058") });
   }
 
   changeMatrixSize(key, dimension, delta) {
@@ -751,10 +793,10 @@ class ReferenceView extends ItemView {
   renderGeometry(root) {
     root.createDiv({
       cls: "qt-ref-note",
-      text: "A local Euclidean drawing. Add points by coordinate, then make segments, lines, rays, circles or polygons from those points. Every object is listed with its measurements and can be removed without touching the vault.",
+      text: t("reference-view_0059"),
     });
     const pointForm = root.createDiv({ cls: "qt-ref-geometry-form" });
-    pointForm.createDiv({ cls: "qt-ref-graph-data-head", text: "Add a point" });
+    pointForm.createDiv({ cls: "qt-ref-graph-data-head", text: t("reference-view_0060") });
     const pointFields = pointForm.createDiv({ cls: "qt-row qt-ref-geometry-fields" });
     const field = (label, aria) => {
       const wrap = pointFields.createEl("label", { cls: "qt-ref-graph-bound" });
@@ -765,12 +807,12 @@ class ReferenceView extends ItemView {
     };
     const xInput = field("x", "New point x");
     const yInput = field("y", "New point y");
-    pointForm.createEl("button", { text: "Add point", attr: { type: "button", "aria-label": "Add point" } })
+    pointForm.createEl("button", { text: t("reference-view_0061"), attr: { type: "button", "aria-label": t("reference-view_0062") } })
       .addEventListener("click", () => this.addGeometryPoint(xInput.value, yInput.value));
 
     const points = this.geometryModel.objects.filter((object) => object.type === "point");
     const objectForm = root.createDiv({ cls: "qt-ref-geometry-form" });
-    objectForm.createDiv({ cls: "qt-ref-graph-data-head", text: "Add an object" });
+    objectForm.createDiv({ cls: "qt-ref-graph-data-head", text: t("reference-view_0063") });
     const selectPoint = (label, aria) => {
       const wrap = objectForm.createEl("label", { cls: "qt-ref-graph-bound" });
       wrap.createSpan({ text: label });
@@ -780,9 +822,9 @@ class ReferenceView extends ItemView {
     };
     this.geometryA = this.geometryA || (points[0] && points[0].id) || "";
     this.geometryB = this.geometryB || (points[1] && points[1].id) || "";
-    const first = selectPoint("first point", "Geometry first point");
-    const second = selectPoint("second point", "Geometry second point");
-    const third = selectPoint("third point", "Geometry third point");
+    const first = selectPoint(t("reference-view_geom_first"), t("reference-view_geom_first_aria"));
+    const second = selectPoint(t("reference-view_geom_second"), t("reference-view_geom_second_aria"));
+    const third = selectPoint(t("reference-view_geom_third"), t("reference-view_geom_third_aria"));
     first.value = this.geometryA;
     second.value = this.geometryB;
     third.value = this.geometryB;
@@ -793,41 +835,41 @@ class ReferenceView extends ItemView {
       wrap.createSpan({ text: label });
       const select = wrap.createEl("select", { cls: "qt-ref-amount", attr: { "aria-label": aria } });
       for (const object of this.geometryModel.objects.filter((entry) => entry.type !== "point")) {
-        select.createEl("option", { text: `${object.type} ${object.label || object.id}`, value: object.id });
+        select.createEl("option", { text: t("reference-view_geom_option", { type: geometryTypeName(object.type), name: object.label || object.id }), value: object.id });
       }
       return select;
     };
-    const sourceA = selectSource("source A", "Geometry source A");
-    const sourceB = selectSource("source B", "Geometry source B");
+    const sourceA = selectSource(t("reference-view_geom_source_a"), t("reference-view_geom_source_a_aria"));
+    const sourceB = selectSource(t("reference-view_geom_source_b"), t("reference-view_geom_source_b_aria"));
     const typeWrap = objectForm.createEl("label", { cls: "qt-ref-graph-bound" });
-    typeWrap.createSpan({ text: "type" });
-    const typeSelect = typeWrap.createEl("select", { cls: "qt-ref-amount", attr: { "aria-label": "Geometry object type" } });
-    for (const type of ["segment", "line", "ray", "circle", "midpoint", "intersection", "parallel", "perpendicular", "perpendicularBisector", "angleBisector", "circumcircle"]) typeSelect.createEl("option", { text: type, value: type });
+    typeWrap.createSpan({ text: t("reference-view_0064") });
+    const typeSelect = typeWrap.createEl("select", { cls: "qt-ref-amount", attr: { "aria-label": t("reference-view_0065") } });
+    for (const type of ["segment", "line", "ray", "circle", "midpoint", "intersection", "parallel", "perpendicular", "perpendicularBisector", "angleBisector", "circumcircle"]) typeSelect.createEl("option", { text: geometryTypeName(type), value: type });
     typeSelect.value = "segment";
     const polygonWrap = objectForm.createEl("label", { cls: "qt-ref-graph-bound" });
-    polygonWrap.createSpan({ text: "polygon point ids" });
-    const polygonInput = polygonWrap.createEl("input", { cls: "qt-ref-amount", attr: { type: "text", "aria-label": "Polygon point ids", placeholder: "p1, p2, p3" } });
+    polygonWrap.createSpan({ text: t("reference-view_0066") });
+    const polygonInput = polygonWrap.createEl("input", { cls: "qt-ref-amount", attr: { type: "text", "aria-label": t("reference-view_0067"), placeholder: "p1, p2, p3" } });
     polygonInput.value = this.geometryPolygonIds;
     polygonInput.addEventListener("input", () => { this.geometryPolygonIds = polygonInput.value; });
-    objectForm.createEl("button", { text: "Add object", attr: { type: "button", "aria-label": "Add geometry object" } })
+    objectForm.createEl("button", { text: t("reference-view_0068"), attr: { type: "button", "aria-label": t("reference-view_0069") } })
       .addEventListener("click", () => this.addGeometryObject(typeSelect.value, first.value, second.value, polygonInput.value, third.value, sourceA.value, sourceB.value));
 
     geometryPanel.renderTransformForm(this, root);
     const list = root.createDiv({ cls: "qt-ref-geometry-list" });
-    list.createDiv({ cls: "qt-ref-graph-data-head", text: "Objects" });
-    if (!this.geometryModel.objects.length) list.createDiv({ cls: "qt-ref-matrix-hint", text: "Start with a point." });
+    list.createDiv({ cls: "qt-ref-graph-data-head", text: t("reference-view_0070") });
+    if (!this.geometryModel.objects.length) list.createDiv({ cls: "qt-ref-matrix-hint", text: t("reference-view_0071") });
     for (const object of this.geometryModel.objects) {
       const row = list.createDiv({ cls: "qt-ref-geometry-object" });
       row.createSpan({ cls: "qt-ref-geometry-object-text", text: geometry.describe(this.geometryModel, object) });
-      const removeObject = row.createEl("button", { text: "", cls: "qt-ref-graph-remove", attr: { type: "button", "aria-label": `Remove ${object.type} ${object.label || object.id}` } });
+      const removeObject = row.createEl("button", { text: "", cls: "qt-ref-graph-remove", attr: { type: "button", "aria-label": t("reference-view_geom_remove", { type: geometryTypeName(object.type), name: object.label || object.id }) } });
       setIcon(removeObject.createSpan({ cls: "qt-ic" }), "x");
       removeObject.addEventListener("click", () => this.removeGeometryObject(object.id));
     }
-    this.geometryStatusEl = root.createDiv({ cls: "qt-ref-geometry-status", attr: { "aria-live": "polite", "aria-label": "Geometry status" } });
+    this.geometryStatusEl = root.createDiv({ cls: "qt-ref-geometry-status", attr: { "aria-live": "polite", "aria-label": t("reference-view_0072") } });
     this.geometryStatusEl.setText(geometry.summary(this.geometryModel));
     this.geometryCanvas = root.createEl("canvas", {
       cls: "qt-ref-canvas qt-ref-geometry-canvas",
-      attr: { tabindex: "0", role: "application", "aria-label": "Geometry drawing. Use the coordinate fields and object list to create and remove objects." },
+      attr: { tabindex: "0", role: "application", "aria-label": t("reference-view_0073") },
     });
     this.drawGeometry();
   }
@@ -835,7 +877,7 @@ class ReferenceView extends ItemView {
   renderGraph(root) {
     root.createDiv({
       cls: "qt-ref-note",
-      text: "One expression per row, like a Desmos list. A row can be sin(x), y = sin(x), f(x) = x^2 (reuse f, g or h in later rows) or an implicit relation such as y^2 = 2x + 1 and x^2 + y^2 = 9. Polar rows start with r, like r = 1 + cos(theta) or r = 2 sin(3 theta): theta (or θ) sweeps 0 to 2π, sliders work inside the radius, an optional {theta > 0} or {r > 0} restriction limits the sweep, and the polar grid control overlays rings and spokes on any row. A parametric row is a pair of expressions in a shared parameter, like (cos(t), sin(t)): t (or theta) runs 0 to 2π unless a two-sided bound such as {0 < t < 2pi} sets the range, other {…} conditions filter the sweep, sliders and definitions work in both coordinates, and the word fill after the pair shades a closed curve. A pair without the parameter, like (1, 2) or (a, b) with sliders, is a point marker: add open for a hollow marker or closed for a filled one, and a quoted text such as \"A\" replaces its coordinate label. Square brackets hold a list, like [(1, 2), (3, 4)], and restrictions filter which points show. A row with <, >, <=, >=, ≤ or ≥ shades a region, like y < 2x + 1 or x^2 + y^2 <= 9, with a dashed boundary when the comparison is strict. A trailing brace restricts a row to part of its domain or range, like y = x^2 {0 < x < 3} or {0 < y < 1}, and braces with cases make a piecewise row, like y = {x < 0: -x, x >= 0: x}. A row with ~ fits a model to the data table below, like y ~ m x + b or y ~ a e^(b x); every other name in the row becomes a fitted parameter, shown with R² under the row. Use x, y, pi, e, tau and sin, cos, tan, sec, csc, cot, asin, acos, atan, sinh, cosh, tanh, csch, sech, coth, asinh, acosh, atanh, acsch, asech, acoth, sqrt, abs, ln, log, exp, floor, ceil, sign or round, plus mod, nthroot, gcd, lcm, nCr and nPr, which take two values. Operators are + - * / ^. Roots, y-intercepts, extrema and crossings between rows are marked with small rings, which the points-of-interest control turns off, and hovering the canvas reads out the x and y of the nearest curve.",
+      text: t("reference-view_0074"),
     });
     const controls = root.createDiv({ cls: "qt-ref-graph-controls" });
     for (const [key, label] of [["xMin", "min x"], ["xMax", "max x"], ["yMin", "min y"], ["yMax", "max y"]]) {
@@ -843,14 +885,14 @@ class ReferenceView extends ItemView {
       field.createEl("span", { text: label });
       const input = field.createEl("input", {
         cls: "qt-ref-amount",
-        attr: { type: "number", step: "any", "aria-label": `Graph ${label}`, name: "graph-bound", autocomplete: "off" },
+        attr: { type: "number", step: "any", "aria-label": t("reference-view_0075", { label }), name: "graph-bound", autocomplete: "off" },
       });
       input.value = formatGraphTick(this.graphViewport[key]);
       this.graphViewInputs[key] = input;
       input.addEventListener("change", () => {
         if (this.graphLocked) {
           input.value = formatGraphTick(this.graphViewport[key]);
-          if (this.graphTraceEl) this.graphTraceEl.setText("The viewport is locked. Unlock it to change the window.");
+          if (this.graphTraceEl) this.graphTraceEl.setText(t("reference-view_0001"));
           return;
         }
         const next = Object.assign({}, this.graphViewport, { [key]: Number(input.value) });
@@ -866,41 +908,41 @@ class ReferenceView extends ItemView {
     }
 
     const polarField = controls.createEl("label", { cls: "qt-ref-graph-polar" });
-    const polarToggle = polarField.createEl("input", { attr: { type: "checkbox", "aria-label": "Polar grid" } });
+    const polarToggle = polarField.createEl("input", { attr: { type: "checkbox", "aria-label": t("reference-view_0076") } });
     polarToggle.checked = this.graphPolarGrid;
     polarToggle.addEventListener("change", () => {
       this.graphPolarGrid = polarToggle.checked === true;
       this.drawGraph();
     });
-    polarField.createSpan({ text: "polar grid" });
+    polarField.createSpan({ text: t("reference-view_0077") });
 
     const complexField = controls.createEl("label", { cls: "qt-ref-graph-polar" });
-    const complexToggle = complexField.createEl("input", { attr: { type: "checkbox", "aria-label": "Complex graph mode" } });
+    const complexToggle = complexField.createEl("input", { attr: { type: "checkbox", "aria-label": t("reference-view_0078") } });
     complexToggle.checked = this.graphComplex;
     complexToggle.addEventListener("change", () => {
       this.graphComplex = complexToggle.checked === true;
       this.persistGraphState();
       this.drawGraph();
     });
-    complexField.createSpan({ text: "complex" });
+    complexField.createSpan({ text: t("reference-view_0079") });
 
     const interestField = controls.createEl("label", { cls: "qt-ref-graph-polar" });
-    const interestToggle = interestField.createEl("input", { attr: { type: "checkbox", "aria-label": "Points of interest" } });
+    const interestToggle = interestField.createEl("input", { attr: { type: "checkbox", "aria-label": t("reference-view_0080") } });
     interestToggle.checked = this.graphInterest;
     interestToggle.addEventListener("change", () => {
       this.graphInterest = interestToggle.checked === true;
       this.drawGraph();
     });
-    interestField.createSpan({ text: "points of interest" });
+    interestField.createSpan({ text: t("reference-view_0081") });
 
     const viewActions = controls.createDiv({ cls: "qt-row qt-ref-graph-view" });
-    const graphOut = viewActions.createEl("button", { text: "", attr: { type: "button", "aria-label": "Zoom out" } });
+    const graphOut = viewActions.createEl("button", { text: "", attr: { type: "button", "aria-label": t("reference-view_0082") } });
     setIcon(graphOut.createSpan({ cls: "qt-ic" }), "minus");
     graphOut.addEventListener("click", () => this.zoomGraph(1.25));
-    const graphIn = viewActions.createEl("button", { text: "", attr: { type: "button", "aria-label": "Zoom in" } });
+    const graphIn = viewActions.createEl("button", { text: "", attr: { type: "button", "aria-label": t("reference-view_0083") } });
     setIcon(graphIn.createSpan({ cls: "qt-ic" }), "plus");
     graphIn.addEventListener("click", () => this.zoomGraph(0.8));
-    viewActions.createEl("button", { text: "Reset view", attr: { type: "button", "aria-label": "Reset view to fit the expressions" } })
+    viewActions.createEl("button", { text: t("reference-view_0084"), attr: { type: "button", "aria-label": t("reference-view_0085") } })
       .addEventListener("click", () => this.resetGraphView());
     viewActions.createEl("button", {
       text: this.graphLocked ? "Unlock view" : "Lock view",
@@ -931,8 +973,8 @@ class ReferenceView extends ItemView {
     displayBox("axisLabels", "Axis labels");
     displayBox("piTicks", "Pi ticks");
     const angleField = displayActions.createEl("label", { cls: "qt-ref-graph-polar" });
-    angleField.createSpan({ text: "angle" });
-    const angleSelect = angleField.createEl("select", { cls: "qt-ref-amount", attr: { "aria-label": "Angle mode" } });
+    angleField.createSpan({ text: t("reference-view_0086") });
+    const angleSelect = angleField.createEl("select", { cls: "qt-ref-amount", attr: { "aria-label": t("reference-view_0087") } });
     for (const [value, label] of [["radians", "Radians"], ["degrees", "Degrees"]]) {
       const option = angleSelect.createEl("option", { text: label });
       option.value = value;
@@ -948,43 +990,43 @@ class ReferenceView extends ItemView {
     });
 
     const paperGridField = displayActions.createEl("label", { cls: "qt-ref-graph-polar" });
-    const paperGrid = paperGridField.createEl("input", { attr: { type: "checkbox", "aria-label": "Show graph grid" } });
+    const paperGrid = paperGridField.createEl("input", { attr: { type: "checkbox", "aria-label": t("reference-view_0088") } });
     paperGrid.checked = this.graphPaper.grid;
     paperGrid.addEventListener("change", () => this.setGraphPaper("grid", paperGrid.checked === true));
-    paperGridField.createSpan({ text: "grid" });
+    paperGridField.createSpan({ text: t("reference-view_0089") });
     const paperAxesField = displayActions.createEl("label", { cls: "qt-ref-graph-polar" });
-    const paperAxes = paperAxesField.createEl("input", { attr: { type: "checkbox", "aria-label": "Show graph axes" } });
+    const paperAxes = paperAxesField.createEl("input", { attr: { type: "checkbox", "aria-label": t("reference-view_0090") } });
     paperAxes.checked = this.graphPaper.axes;
     paperAxes.addEventListener("change", () => this.setGraphPaper("axes", paperAxes.checked === true));
-    paperAxesField.createSpan({ text: "axes" });
+    paperAxesField.createSpan({ text: t("reference-view_0091") });
     const paperStepField = displayActions.createEl("label", { cls: "qt-ref-graph-bound qt-ref-graph-paper-step" });
-    paperStepField.createSpan({ text: "grid step" });
+    paperStepField.createSpan({ text: t("reference-view_0092") });
     this.graphPaperStepEl = paperStepField.createEl("input", {
       cls: "qt-ref-amount",
-      attr: { type: "number", step: "any", min: "0.001", max: "1000", "aria-label": "Grid step", placeholder: "auto", name: "graph-grid-step", autocomplete: "off" },
+      attr: { type: "number", step: "any", min: "0.001", max: "1000", "aria-label": t("reference-view_0093"), placeholder: t("reference-view_0094"), name: "graph-grid-step", autocomplete: "off" },
     });
     this.graphPaperStepEl.value = this.graphPaper.step === null ? "" : String(this.graphPaper.step);
     this.graphPaperStepEl.addEventListener("change", () => this.setGraphPaperStep(this.graphPaperStepEl.value));
 
     const keypad = root.createDiv({ cls: "qt-row qt-ref-graph-keypad" });
-    keypad.createSpan({ cls: "qt-ref-graph-keypad-label", text: "Keypad" });
+    keypad.createSpan({ cls: "qt-ref-graph-keypad-label", text: t("reference-view_0095") });
     for (const key of GRAPH_KEYPAD) {
       keypad.createEl("button", {
         cls: "qt-ref-graph-key",
         text: key.token,
-        attr: { type: "button", "aria-label": key.label },
+        attr: { type: "button", "aria-label": key.label() },
       }).addEventListener("click", () => this.insertGraphToken(key.token));
     }
 
     const gallery = root.createDiv({ cls: "qt-row qt-ref-graph-examples" });
-    gallery.createSpan({ cls: "qt-ref-graph-examples-label", text: "Examples" });
-    for (const example of EXAMPLES) {
-      gallery.createEl("button", {
-        cls: "qt-ref-graph-example",
-        text: example.name,
-        attr: { type: "button", "aria-label": `Load example: ${example.name}` },
-      }).addEventListener("click", () => this.loadGraphExample(example.id));
-    }
+    gallery.createSpan({ cls: "qt-ref-graph-examples-label", text: t("reference-view_0096") });
+          for (const example of EXAMPLES) {
+        gallery.createEl("button", {
+          cls: "qt-ref-graph-example",
+          text: exampleName(example),
+          attr: { type: "button", "aria-label": t("reference-view_gallery_example", { name: exampleName(example) }) },
+        }).addEventListener("click", () => this.loadGraphExample(example.id));
+      }
 
     const list = root.createDiv({ cls: "qt-ref-graph-rows" });
     this.graphRowErrorEls = [];
@@ -1013,7 +1055,7 @@ class ReferenceView extends ItemView {
       });
       const input = rowEl.createEl("input", {
         cls: "qt-ref-graph-input",
-        attr: { type: "text", placeholder: index === 0 ? "y = sin(x)" : index === 1 ? "y^2 = 2x + 1" : "y ~ m x + b", "aria-label": `Graph expression ${index + 1}`, name: "graph-expression", autocomplete: "off", spellcheck: "false" },
+                  attr: { type: "text", placeholder: index === 0 ? "y = sin(x)" : index === 1 ? "y^2 = 2x + 1" : "y ~ m x + b", "aria-label": t("reference-view_graph_expression", { n: index + 1 }), name: "graph-expression", autocomplete: "off", spellcheck: "false" },
       });
       input.value = row.text;
       input.style.borderLeft = `3px solid ${color}`;
@@ -1048,21 +1090,21 @@ class ReferenceView extends ItemView {
       const removeRow = rowEl.createEl("button", {
         cls: "qt-ref-graph-remove",
         text: "",
-        attr: { "aria-label": `Remove expression ${index + 1}` },
+        attr: { "aria-label": t("reference-view_graph_remove_expr", { n: index + 1 }) },
       });
       setIcon(removeRow.createSpan({ cls: "qt-ic" }), "x");
       removeRow.addEventListener("click", () => this.removeGraphRow(index));
       const copyRow = rowEl.createEl("button", {
         cls: "qt-ref-graph-remove",
         text: "",
-        attr: { type: "button", "aria-label": `Copy expression ${index + 1}` },
+        attr: { type: "button", "aria-label": t("reference-view_graph_copy_expr", { n: index + 1 }) },
       });
       setIcon(copyRow.createSpan({ cls: "qt-ic" }), "copy");
       copyRow.addEventListener("click", () => this.copyGraphExpression(index));
       const duplicateRow = rowEl.createEl("button", {
         cls: "qt-ref-graph-remove qt-ref-graph-duplicate",
         text: "",
-        attr: { type: "button", "aria-label": `Duplicate expression ${index + 1}` },
+        attr: { type: "button", "aria-label": t("reference-view_graph_dup_expr", { n: index + 1 }) },
       });
       setIcon(duplicateRow.createSpan({ cls: "qt-ic" }), "copy-plus");
       duplicateRow.addEventListener("click", () => this.duplicateGraphRow(index));
@@ -1090,47 +1132,47 @@ class ReferenceView extends ItemView {
     });
 
     const actions = root.createDiv({ cls: "qt-row qt-ref-graph-actions" });
-    this.graphUndoEl = actions.createEl("button", { text: "Undo", cls: "qt-ref-graph-add qt-ref-graph-undo", attr: { type: "button", "aria-label": "Undo expression change" } });
+    this.graphUndoEl = actions.createEl("button", { text: t("reference-view_0097"), cls: "qt-ref-graph-add qt-ref-graph-undo", attr: { type: "button", "aria-label": t("reference-view_0098") } });
     this.graphUndoEl.addEventListener("click", () => this.undoGraphChange());
-    this.graphRedoEl = actions.createEl("button", { text: "Redo", cls: "qt-ref-graph-add qt-ref-graph-redo", attr: { type: "button", "aria-label": "Redo expression change" } });
+    this.graphRedoEl = actions.createEl("button", { text: t("reference-view_0099"), cls: "qt-ref-graph-add qt-ref-graph-redo", attr: { type: "button", "aria-label": t("reference-view_0100") } });
     this.graphRedoEl.addEventListener("click", () => this.redoGraphChange());
     this.syncGraphHistoryControls();
-    actions.createEl("button", { text: "Add expression", cls: "qt-ref-graph-add" }).addEventListener("click", () => this.addGraphRow());
-    actions.createEl("button", { text: "Add folder", cls: "qt-ref-graph-add", attr: { type: "button", "aria-label": "Add folder" } })
+    actions.createEl("button", { text: t("reference-view_0101"), cls: "qt-ref-graph-add" }).addEventListener("click", () => this.addGraphRow());
+    actions.createEl("button", { text: t("reference-view_0102"), cls: "qt-ref-graph-add", attr: { type: "button", "aria-label": t("reference-view_0103") } })
       .addEventListener("click", () => this.addGraphFolder());
 
     const exportActions = root.createDiv({ cls: "qt-row qt-ref-graph-export" });
-    exportActions.createEl("button", { text: "Export PNG", attr: { type: "button", "aria-label": "Export graph as PNG" } })
+    exportActions.createEl("button", { text: t("reference-view_0104"), attr: { type: "button", "aria-label": t("reference-view_0105") } })
       .addEventListener("click", () => this.exportGraphImage());
-    exportActions.createEl("button", { text: "Export CSV", attr: { type: "button", "aria-label": "Export data table as CSV" } })
+    exportActions.createEl("button", { text: t("reference-view_0106"), attr: { type: "button", "aria-label": t("reference-view_0107") } })
       .addEventListener("click", () => this.exportGraphCsv());
-    exportActions.createEl("button", { text: "Copy expressions", attr: { type: "button", "aria-label": "Copy all expressions" } })
+    exportActions.createEl("button", { text: t("reference-view_0108"), attr: { type: "button", "aria-label": t("reference-view_0109") } })
       .addEventListener("click", () => this.copyGraphExpressions());
-    exportActions.createEl("button", { text: "Print graph", attr: { type: "button", "aria-label": "Print graph" } })
+    exportActions.createEl("button", { text: t("reference-view_0110"), attr: { type: "button", "aria-label": t("reference-view_0111") } })
       .addEventListener("click", () => this.printGraph());
-    exportActions.createEl("button", { text: "Save print sheet", attr: { type: "button", "aria-label": "Save print sheet" } })
+    exportActions.createEl("button", { text: t("reference-view_0112"), attr: { type: "button", "aria-label": t("reference-view_0113") } })
       .addEventListener("click", () => this.saveGraphPrint());
     this.graphPrintStatusEl = root.createDiv({
       cls: "qt-ref-graph-print-status",
-      attr: { "aria-live": "polite", "aria-label": "Print status" },
+      attr: { "aria-live": "polite", "aria-label": t("reference-view_0114") },
     });
     this.renderGraphImageControls(root);
 
     const dataSection = root.createDiv({ cls: "qt-ref-graph-data" });
-    dataSection.createDiv({ cls: "qt-ref-graph-data-head", text: "Data table for regression rows" });
+    dataSection.createDiv({ cls: "qt-ref-graph-data-head", text: t("reference-view_0115") });
     const tableState = resolveTable(this.graphColumns, this.graphData);
     const columnFields = dataSection.createDiv({ cls: "qt-ref-graph-columns" });
     this.graphColumns.forEach((column, index) => {
       const field = columnFields.createDiv({ cls: "qt-ref-graph-column" });
       const nameInput = field.createEl("input", {
         cls: "qt-ref-graph-column-name",
-        attr: { type: "text", "aria-label": `Table column ${index + 1} name`, placeholder: "name", name: "graph-column-name", autocomplete: "off" },
+        attr: { type: "text", "aria-label": `Table column ${index + 1} name`, placeholder: t("reference-view_0116"), name: "graph-column-name", autocomplete: "off" },
       });
       nameInput.value = column.name;
       nameInput.addEventListener("change", () => this.renameGraphColumn(index, nameInput.value));
       const expressionInput = field.createEl("input", {
         cls: "qt-ref-graph-column-expression",
-        attr: { type: "text", "aria-label": `Table column ${index + 1} expression`, placeholder: "expression (optional)" },
+        attr: { type: "text", "aria-label": `Table column ${index + 1} expression`, placeholder: t("reference-view_0117") },
       });
       expressionInput.value = column.expression;
       expressionInput.addEventListener("input", () => {
@@ -1138,23 +1180,23 @@ class ReferenceView extends ItemView {
         this.persistGraphState();
         this.drawGraph();
       });
-      if (column.expression) field.createSpan({ cls: "qt-ref-graph-column-computed", text: "computed" });
+      if (column.expression) field.createSpan({ cls: "qt-ref-graph-column-computed", text: t("reference-view_0118") });
       const removeColumn = field.createEl("button", {
         cls: "qt-ref-graph-remove",
         text: "",
-        attr: { type: "button", "aria-label": `Remove table column ${column.name}` },
+        attr: { type: "button", "aria-label": t("reference-view_table_remove_col", { name: column.name }) },
       });
       setIcon(removeColumn.createSpan({ cls: "qt-ic" }), "x");
       removeColumn.addEventListener("click", () => this.removeGraphColumn(index));
     });
     const columnActions = dataSection.createDiv({ cls: "qt-row qt-ref-graph-column-actions" });
-    columnActions.createEl("button", { text: "Add column", cls: "qt-ref-graph-add", attr: { type: "button", "aria-label": "Add table column" } })
+    columnActions.createEl("button", { text: t("reference-view_0119"), cls: "qt-ref-graph-add", attr: { type: "button", "aria-label": t("reference-view_0120") } })
       .addEventListener("click", () => this.addGraphColumn());
     const pairRow = dataSection.createDiv({ cls: "qt-row qt-ref-graph-pair" });
     const pairField = (axis, label) => {
       const field = pairRow.createEl("label", { cls: "qt-ref-graph-bound" });
       field.createSpan({ text: label });
-      const select = field.createEl("select", { cls: "qt-ref-amount", attr: { "aria-label": `Regression ${axis} column` } });
+      const select = field.createEl("select", { cls: "qt-ref-amount", attr: { "aria-label": t("reference-view_0121", { axis }) } });
       for (const column of this.graphColumns) select.createEl("option", { text: column.name, value: column.name });
       select.value = this.graphRegression[axis];
       select.addEventListener("change", () => {
@@ -1165,7 +1207,7 @@ class ReferenceView extends ItemView {
     };
     pairField("x", "regression x");
     pairField("y", "regression y");
-    dataSection.createDiv({ cls: "qt-ref-graph-table-note", text: "A column with an expression is computed from the other columns by name." });
+    dataSection.createDiv({ cls: "qt-ref-graph-table-note", text: t("reference-view_0122") });
     const dataRows = dataSection.createDiv({ cls: "qt-ref-graph-data-rows" });
     this.graphData.forEach((point, index) => {
       const dataRow = dataRows.createDiv({ cls: "qt-ref-graph-data-row" });
@@ -1180,7 +1222,7 @@ class ReferenceView extends ItemView {
         }
         const input = dataRow.createEl("input", {
           cls: "qt-ref-graph-data-input",
-          attr: { type: "number", step: "any", placeholder: column.name, "aria-label": `Data ${column.name} row ${index + 1}` },
+          attr: { type: "number", step: "any", placeholder: column.name, "aria-label": t("reference-view_table_data_cell", { name: column.name, row: index + 1 }) },
         });
         input.value = point[column.name] === undefined ? "" : point[column.name];
         input.addEventListener("input", () => {
@@ -1192,7 +1234,7 @@ class ReferenceView extends ItemView {
       const removePoint = dataRow.createEl("button", {
         cls: "qt-ref-graph-remove",
         text: "",
-        attr: { "aria-label": `Remove data point ${index + 1}` },
+        attr: { "aria-label": t("reference-view_table_remove_point", { n: index + 1 }) },
       });
       setIcon(removePoint.createSpan({ cls: "qt-ic" }), "x");
       removePoint.addEventListener("click", () => this.removeGraphData(index));
@@ -1205,7 +1247,7 @@ class ReferenceView extends ItemView {
       });
     }
     const dataActions = dataSection.createDiv({ cls: "qt-row qt-ref-graph-data-actions" });
-    dataActions.createEl("button", { text: "Add data point", cls: "qt-ref-graph-add" }).addEventListener("click", () => {
+    dataActions.createEl("button", { text: t("reference-view_0123"), cls: "qt-ref-graph-add" }).addEventListener("click", () => {
       const row = {};
       for (const column of this.graphColumns) row[column.name] = "";
       this.graphData.push(row);
@@ -1215,14 +1257,14 @@ class ReferenceView extends ItemView {
 
     this.graphStats = this.graphStats || { values: "", x: "", y: "", result: "" };
     const statsSection = root.createDiv({ cls: "qt-ref-graph-statistics" });
-    statsSection.createDiv({ cls: "qt-ref-graph-data-head", text: "Statistics" });
+    statsSection.createDiv({ cls: "qt-ref-graph-data-head", text: t("reference-view_0124") });
     const statsFields = statsSection.createDiv({ cls: "qt-row qt-ref-graph-stats-fields" });
     const statsField = (key, label, placeholder) => {
       const field = statsFields.createEl("label", { cls: "qt-ref-graph-bound" });
       field.createSpan({ text: label });
       const input = field.createEl("input", {
         cls: "qt-ref-amount",
-        attr: { type: "text", "aria-label": `Statistics ${label.toLowerCase()}`, placeholder },
+        attr: { type: "text", "aria-label": t("reference-view_stats_aria", { stat: label.toLowerCase() }), placeholder },
       });
       input.value = this.graphStats[key];
       input.addEventListener("input", () => {
@@ -1230,17 +1272,17 @@ class ReferenceView extends ItemView {
       });
       return input;
     };
-    statsField("values", "Values", "1, 2, 3, 4");
-    statsField("x", "x values", "1, 2, 3");
-    statsField("y", "y values", "2, 4, 6");
-    statsSection.createEl("button", { text: "Calculate statistics", attr: { type: "button", "aria-label": "Calculate statistics" } })
+    statsField("values", t("reference-view_stats_values"), "1, 2, 3, 4");
+    statsField("x", t("reference-view_stats_xvalues"), "1, 2, 3");
+    statsField("y", t("reference-view_stats_yvalues"), "2, 4, 6");
+    statsSection.createEl("button", { text: t("reference-view_0125"), attr: { type: "button", "aria-label": t("reference-view_0126") } })
       .addEventListener("click", () => this.calculateGraphStatistics());
     this.graphStatsEl = statsSection.createDiv({ cls: "qt-ref-graph-stats-result", attr: { "aria-live": "polite" } });
     this.graphStatsEl.setText(this.graphStats.result || "");
 
     this.graphCalculus = this.graphCalculus || { expression: "", a: "", b: "", result: "" };
     const calculusSection = root.createDiv({ cls: "qt-ref-graph-calculus" });
-    calculusSection.createDiv({ cls: "qt-ref-graph-data-head", text: "Calculus" });
+    calculusSection.createDiv({ cls: "qt-ref-graph-data-head", text: t("reference-view_0127") });
     const calculusFields = calculusSection.createDiv({ cls: "qt-row qt-ref-graph-calculus-fields" });
     const calculusField = (key, label, aria, placeholder) => {
       const field = calculusFields.createEl("label", { cls: "qt-ref-graph-bound" });
@@ -1273,21 +1315,21 @@ class ReferenceView extends ItemView {
       attr: {
         tabindex: "0",
         role: "application",
-        "aria-label": "Graph of the expressions. Drag to pan, scroll to zoom, arrow keys pan and plus or minus zoom.",
+        "aria-label": t("reference-view_0128"),
       },
     });
     this.graphTraceEl = root.createDiv({ cls: "qt-ref-graph-trace", attr: { "aria-live": "polite" } });
     const accessibility = root.createDiv({ cls: "qt-ref-graph-accessibility" });
-    accessibility.createDiv({ cls: "qt-ref-graph-data-head", text: "Accessible summary" });
+    accessibility.createDiv({ cls: "qt-ref-graph-data-head", text: t("reference-view_0129") });
     this.graphSummaryEl = accessibility.createDiv({
       cls: "qt-ref-graph-summary qt-sr-only",
-      attr: { "aria-live": "polite", "aria-label": "Graph row summaries" },
+      attr: { "aria-live": "polite", "aria-label": t("reference-view_0130") },
     });
     const tableField = accessibility.createEl("label", { cls: "qt-ref-graph-polar" });
-    const tableToggle = tableField.createEl("input", { attr: { type: "checkbox", "aria-label": "Show graph data table" } });
+    const tableToggle = tableField.createEl("input", { attr: { type: "checkbox", "aria-label": t("reference-view_0131") } });
     tableToggle.checked = this.graphTableView === true;
     tableToggle.addEventListener("change", () => this.toggleGraphTable(tableToggle.checked === true));
-    tableField.createSpan({ text: "data table view" });
+    tableField.createSpan({ text: t("reference-view_0132") });
     this.graphTableEl = accessibility.createDiv({ cls: "qt-ref-graph-table" });
     const pointAt = (event) => {
       const graph = this.graphBuilt;
@@ -1311,7 +1353,7 @@ class ReferenceView extends ItemView {
       if (!graph || !this.graphTraceEl) return;
       const traces = traceAt(graph, at.x);
       if (!traces.length) {
-        this.graphTraceEl.setText("No curve at this x.");
+        this.graphTraceEl.setText(t("reference-view_0002"));
         return;
       }
       let best = traces[0];
@@ -1379,7 +1421,7 @@ class ReferenceView extends ItemView {
       if (!at) return;
       if (event.preventDefault) event.preventDefault();
       if (this.graphLocked) {
-        if (this.graphTraceEl) this.graphTraceEl.setText("The viewport is locked. Unlock it to zoom.");
+        if (this.graphTraceEl) this.graphTraceEl.setText(t("reference-view_0003"));
         return;
       }
       const factor = Math.min(2, Math.max(0.5, Math.exp((Number(event.deltaY) || 0) * 0.0015)));
@@ -1405,24 +1447,25 @@ class ReferenceView extends ItemView {
       attr: { type: "range", min: row.min, max: row.max, step: row.step, "aria-label": `${row.name} slider` },
     });
     range.value = String(row.value);
-    const readout = wrap.createDiv({ cls: "qt-ref-graph-slider-readout", text: `${row.name} = ${formatGraphFit(row.value)}` });
+    // Symbolic readout (no words): concatenation keeps it out of the catalogue.
+    const readout = wrap.createDiv({ cls: "qt-ref-graph-slider-readout", text: row.name + " = " + formatGraphFit(row.value) });
     range.addEventListener("input", () => {
       row.value = Number(range.value);
-      readout.setText(`${row.name} = ${formatGraphFit(row.value)}`);
+      readout.setText(row.name + " = " + formatGraphFit(row.value));
       this.drawGraph();
     });
     wrap.createEl("button", {
       cls: "qt-ref-graph-play",
-      text: row.playing ? "Pause" : "Play",
-      attr: { "aria-label": row.playing ? `Pause ${row.name}` : `Animate ${row.name}` },
+      text: row.playing ? t("reference-view_graph_pause") : t("reference-view_graph_play"),
+      attr: { "aria-label": row.playing ? t("reference-view_graph_pause_aria", { name: row.name }) : t("reference-view_graph_animate_aria", { name: row.name }) },
     }).addEventListener("click", () => this.toggleGraphAnimation(index));
     const bounds = rowEl.createDiv({ cls: "qt-ref-graph-slider-bounds" });
     for (const key of ["min", "max", "step"]) {
       const field = bounds.createDiv({ cls: "qt-ref-graph-bound" });
-      field.createEl("span", { text: key });
+      field.createEl("span", { text: boundKeyLabel(key) });
       const input = field.createEl("input", {
         cls: "qt-ref-amount",
-        attr: { type: "number", step: "any", "aria-label": `${row.name} ${key}` },
+        attr: { type: "number", step: "any", "aria-label": t("reference-view_slider_bound", { name: row.name, bound: boundKeyLabel(key) }) },
       });
       input.value = row[key];
       input.addEventListener("change", () => {
@@ -1493,7 +1536,7 @@ class ReferenceView extends ItemView {
       field.createSpan({ text: name });
       const input = field.createEl("input", {
         cls: "qt-ref-amount",
-        attr: { type: "number", min, max, step, "aria-label": `${name} for expression ${index + 1}` },
+        attr: { type: "number", min, max, step, "aria-label": t("reference-view_slider_for", { name, n: index + 1 }) },
       });
       input.value = String(style[key]);
       input.addEventListener("change", () => {
@@ -1506,14 +1549,14 @@ class ReferenceView extends ItemView {
     if (strokes) numberField("width", "Line width", STYLE_LIMITS.minWidth, STYLE_LIMITS.maxWidth, 0.5);
     if (strokes) {
       const field = wrap.createEl("label", { cls: "qt-ref-graph-polar" });
-      const box = field.createEl("input", { attr: { type: "checkbox", "aria-label": `Dashed line for expression ${index + 1}` } });
+      const box = field.createEl("input", { attr: { type: "checkbox", "aria-label": t("reference-view_slider_dashed", { n: index + 1 }) } });
       box.checked = style.dashed;
       box.addEventListener("change", () => {
         row.styling = resolveRowStyle(Object.assign({}, row.styling, { dashed: box.checked === true }));
         this.persistGraphState();
         this.drawGraph();
       });
-      field.createSpan({ text: "dashed" });
+      field.createSpan({ text: t("reference-view_0133") });
     }
     if (filled) numberField("fillOpacity", "Fill opacity", 0, 1, 0.05);
     if (points) numberField("pointSize", "Point size", STYLE_LIMITS.minPoint, STYLE_LIMITS.maxPoint, 0.5);
@@ -1527,14 +1570,14 @@ class ReferenceView extends ItemView {
       text: row.collapsed ? "\u25b8" : "\u25be",
       attr: {
         type: "button",
-        "aria-label": `${row.collapsed ? "Expand" : "Collapse"} folder ${name}`,
+        "aria-label": t("reference-view_folder_toggle", { action: row.collapsed ? t("reference-view_folder_expand") : t("reference-view_folder_collapse"), name }),
         "aria-expanded": String(!row.collapsed),
       },
     });
     toggle.addEventListener("click", () => this.toggleGraphFolder(index));
     const input = wrap.createEl("input", {
       cls: "qt-ref-graph-folder-name",
-      attr: { type: "text", placeholder: "Folder", "aria-label": `Folder name ${index + 1}` },
+      attr: { type: "text", placeholder: t("reference-view_0134"), "aria-label": `Folder name ${index + 1}` },
     });
     input.value = row.folder;
     input.addEventListener("input", () => {
@@ -1543,11 +1586,11 @@ class ReferenceView extends ItemView {
     });
     const group = folderGroups(this.graphRows).find((entry) => entry.index === index);
     const count = group ? group.count : 0;
-    wrap.createSpan({ cls: "qt-ref-graph-folder-count", text: `${count} expression${count === 1 ? "" : "s"}` });
+    wrap.createSpan({ cls: "qt-ref-graph-folder-count", text: tp("reference-view_folder_count", count) });
     wrap.createEl("button", {
       cls: "qt-ref-graph-remove",
       text: "\u00d7",
-      attr: { type: "button", "aria-label": `Remove folder ${name}` },
+      attr: { type: "button", "aria-label": t("reference-view_0135", { name }) },
     }).addEventListener("click", () => this.removeGraphFolder(index));
   }
 
@@ -1790,7 +1833,7 @@ class ReferenceView extends ItemView {
 
   addGraphColumn() {
     if (this.graphColumns.length >= MAX_COLUMNS) {
-      new Notice(`A table can have at most ${MAX_COLUMNS} columns.`);
+      new Notice(t("reference-view_0004", { MAX_COLUMNS }));
       return { ok: false, reason: "maximum" };
     }
     const next = normalizeColumns(this.graphColumns.concat([{ name: `column${this.graphColumns.length + 1}` }]));
@@ -1804,7 +1847,7 @@ class ReferenceView extends ItemView {
 
   removeGraphColumn(index) {
     if (this.graphColumns.length <= 2) {
-      new Notice("Keep at least two table columns.");
+      new Notice(t("reference-view_0005"));
       return { ok: false, reason: "minimum" };
     }
     const column = this.graphColumns[index];
@@ -1978,23 +2021,23 @@ class ReferenceView extends ItemView {
   renderGraphImageControls(root) {
     const state = this.graphImageState;
     const section = root.createDiv({ cls: "qt-ref-graph-image" });
-    section.createDiv({ cls: "qt-ref-graph-data-head", text: "Background image" });
+    section.createDiv({ cls: "qt-ref-graph-data-head", text: t("reference-view_0136") });
     section.createDiv({
       cls: "qt-ref-graph-table-note",
-      text: "Enter a vault image path, then calibrate two image points. Image points run from 0 to 1 across and down.",
+      text: t("reference-view_0137"),
     });
     const pathRow = section.createDiv({ cls: "qt-row qt-ref-graph-image-path" });
     const pathField = pathRow.createEl("label", { cls: "qt-ref-graph-bound" });
-    pathField.createSpan({ text: "image path" });
+    pathField.createSpan({ text: t("reference-view_0138") });
     const pathInput = pathField.createEl("input", {
       cls: "qt-ref-amount",
-      attr: { type: "text", "aria-label": "Background image path", placeholder: "Attachments/diagram.png" },
+      attr: { type: "text", "aria-label": t("reference-view_0139"), placeholder: t("reference-view_0140") },
     });
     pathInput.value = state.path;
     pathInput.addEventListener("change", () => this.insertGraphImage(pathInput.value));
-    pathRow.createEl("button", { text: "Insert image", attr: { type: "button", "aria-label": "Insert background image" } })
+    pathRow.createEl("button", { text: t("reference-view_0141"), attr: { type: "button", "aria-label": t("reference-view_0142") } })
       .addEventListener("click", () => this.insertGraphImage(pathInput.value));
-    pathRow.createEl("button", { text: "Remove image", attr: { type: "button", "aria-label": "Remove background image" } })
+    pathRow.createEl("button", { text: t("reference-view_0143"), attr: { type: "button", "aria-label": t("reference-view_0144") } })
       .addEventListener("click", () => this.removeGraphImage());
     const points = section.createDiv({ cls: "qt-ref-graph-image-points" });
     for (const [key, label] of [["pointA", "Image point 1"], ["pointB", "Image point 2"]]) {
@@ -2005,7 +2048,7 @@ class ReferenceView extends ItemView {
         fieldWrap.createSpan({ text: suffix });
         const input = fieldWrap.createEl("input", {
           cls: "qt-ref-amount",
-          attr: { type: "number", step: "any", "aria-label": `${label} ${suffix}` },
+          attr: { type: "number", step: "any", "aria-label": t("reference-view_0145", { label, suffix }) },
         });
         input.value = String(state[key][field]);
         input.addEventListener("change", () => this.setGraphImagePoint(key, field, input.value));
@@ -2013,10 +2056,10 @@ class ReferenceView extends ItemView {
     }
     const opacityRow = section.createDiv({ cls: "qt-row qt-ref-graph-image-opacity" });
     const opacityField = opacityRow.createEl("label", { cls: "qt-ref-graph-bound" });
-    opacityField.createSpan({ text: "opacity" });
+    opacityField.createSpan({ text: t("reference-view_0146") });
     const opacity = opacityField.createEl("input", {
       cls: "qt-ref-graph-image-opacity-input",
-      attr: { type: "range", min: "0", max: "1", step: "0.05", "aria-label": "Background image opacity" },
+      attr: { type: "range", min: "0", max: "1", step: "0.05", "aria-label": t("reference-view_0147") },
     });
     opacity.value = String(state.opacity);
     opacity.addEventListener("input", () => this.setGraphImageOpacity(opacity.value));
@@ -2078,7 +2121,7 @@ class ReferenceView extends ItemView {
     const next = normalizeImageState(Object.assign({}, this.graphImageState, { path: String(path === null || path === undefined ? "" : path).trim() }));
     if (!next.path) {
       this.announceGraphImage("Enter a vault image path first.");
-      new Notice("Enter a vault image path first.");
+      new Notice(t("reference-view_0006"));
       return { ok: false, reason: "path" };
     }
     this.graphImageState = next;
@@ -2235,7 +2278,7 @@ class ReferenceView extends ItemView {
         });
         graph.complexImage = image;
         graph.rows.push({ index: activeIndex, text: active.text, kind: "complex", error: "", detail: image.summary });
-        if (this.graphRowErrorEls[activeIndex]) this.graphRowErrorEls[activeIndex].setText("Domain coloring");
+        if (this.graphRowErrorEls[activeIndex]) this.graphRowErrorEls[activeIndex].setText(t("reference-view_0007"));
       } catch (e) {
         const message = e && e.message ? e.message : "That complex expression could not be drawn.";
         graph.rows.push({ index: activeIndex, text: active.text, kind: "complex", error: message, detail: message });
@@ -2534,7 +2577,7 @@ class ReferenceView extends ItemView {
 
   zoomGraph(factor, focus) {
     if (this.graphLocked) {
-      if (this.graphTraceEl) this.graphTraceEl.setText("The viewport is locked. Unlock it to zoom.");
+      if (this.graphTraceEl) this.graphTraceEl.setText(t("reference-view_0008"));
       return;
     }
     this.graphViewport = zoomView(this.graphViewport, factor, focus);
@@ -2545,7 +2588,7 @@ class ReferenceView extends ItemView {
 
   resetGraphView() {
     if (this.graphLocked) {
-      if (this.graphTraceEl) this.graphTraceEl.setText("The viewport is locked. Unlock it to auto-fit.");
+      if (this.graphTraceEl) this.graphTraceEl.setText(t("reference-view_0009"));
       return;
     }
     this.graphViewport = fitView(this.graphBuilt);
@@ -2903,7 +2946,7 @@ class ReferenceView extends ItemView {
   renderPeriodic(root) {
     const search = root.createEl("input", {
       cls: "qt-ref-search",
-      attr: { type: "search", placeholder: "Search by name, symbol or atomic number", "aria-label": "Search elements" },
+      attr: { type: "search", placeholder: t("reference-view_0148"), "aria-label": t("reference-view_0149") },
     });
     search.value = this.elementQuery;
     this.elementStatusEl = root.createDiv({ cls: "qt-hint", attr: { role: "status", "aria-live": "polite" } });
@@ -2913,13 +2956,13 @@ class ReferenceView extends ItemView {
     });
     root.createDiv({
       cls: "qt-ref-note",
-      text: "Atomic masses and blanks follow the AP Chemistry Periodic Table of the Elements (2020).",
+      text: t("reference-view_0150"),
     });
     const periodicWrap = root.createDiv({
       cls: "qt-ref-periodic-wrap",
-      attr: { role: "region", "aria-label": "Periodic table, scroll horizontally" },
+      attr: { role: "region", "aria-label": t("reference-view_0151") },
     });
-    this.periodicGridEl = periodicWrap.createDiv({ cls: "qt-ref-periodic", attr: { role: "grid", "aria-label": "Periodic table" } });
+    this.periodicGridEl = periodicWrap.createDiv({ cls: "qt-ref-periodic", attr: { role: "grid", "aria-label": t("reference-view_0152") } });
     this.periodicDetailEl = root.createDiv({ cls: "qt-ref-element-detail" });
     this.renderElementGrid();
     this.renderElementDetail();
@@ -2932,13 +2975,13 @@ class ReferenceView extends ItemView {
     const matches = searchElements(this.elementQuery);
     if (this.elementStatusEl) {
       this.elementStatusEl.setText(
-        matches.length ? `${matches.length} element${matches.length === 1 ? "" : "s"} match` : "No elements match that search."
+        matches.length ? tp("reference-view_element_match", matches.length) : t("reference-view_element_nomatch")
       );
     }
     for (const element of matches) {
       const cell = grid.createEl("button", {
         cls: `qt-ref-element is-${element.category}${this.selectedElement && this.selectedElement.z === element.z ? " is-selected" : ""}`,
-        attr: { "aria-label": `${element.name}, atomic number ${element.z}`, role: "gridcell" },
+        attr: { "aria-label": t("reference-view_element_cell", { name: element.label(), z: String(element.z) }), role: "gridcell" },
       });
       if (element.block === "f") {
         const index = element.z <= 71 ? element.z - 57 : element.z - 89;
@@ -2955,7 +2998,7 @@ class ReferenceView extends ItemView {
         this.render();
       });
     }
-    if (!matches.length) grid.createDiv({ cls: "qt-hint", text: "No elements match that search." });
+    if (!matches.length) grid.createDiv({ cls: "qt-hint", text: t("reference-view_0153") });
   }
 
   renderElementDetail() {
@@ -2964,31 +3007,31 @@ class ReferenceView extends ItemView {
     detail.empty();
     const element = this.selectedElement;
     if (!element) {
-      detail.createDiv({ cls: "qt-ref-note", text: "Select an element to see its name, atomic mass and category." });
+      detail.createDiv({ cls: "qt-ref-note", text: t("reference-view_0154") });
       return;
     }
-    detail.createEl("h3", { text: `${element.symbol} - ${element.name}` });
-    const mass = element.mass ? `mass ${element.mass}` : "mass not listed on the AP table";
-    detail.createDiv({ cls: "qt-ref-note", text: `Atomic number ${element.z} - ${mass} - ${categoryLabel(element.category)}` });
+    detail.createEl("h3", { text: t("reference-view_element_title", { symbol: element.symbol, name: element.label() }) });
+    const mass = element.mass ? t("reference-view_element_mass", { mass: element.mass }) : t("reference-view_element_nomass");
+    detail.createDiv({ cls: "qt-ref-note", text: t("reference-view_element_detail", { z: String(element.z), mass, category: categoryLabel(element.category) }) });
     const placement =
       element.block === "f"
-        ? `Period ${element.period}, ${categoryLabel(element.category)}, f-block.`
-        : `Period ${element.period}, group ${element.group}, ${element.block}-block.`;
+        ? t("reference-view_element_fblock", { period: String(element.period), category: categoryLabel(element.category) })
+        : t("reference-view_element_placement", { period: String(element.period), group: String(element.group), block: element.block });
     detail.createDiv({ cls: "qt-ref-note", text: placement });
   }
 
   renderStructures(root) {
-    root.createEl("h3", { text: "Chemical structures" });
+    root.createEl("h3", { text: t("reference-view_0155") });
     root.createDiv({
       cls: "qt-hint",
-      text: "Paste a SMILES string to draw it locally. You can also put a smiles code block in any note. No structure data or drawing service is contacted.",
+      text: t("reference-view_0156"),
     });
     const input = root.createEl("input", {
       cls: "qt-ref-search",
-      attr: { type: "text", placeholder: "SMILES (for example: c1ccccc1, CCO, CC(=O)O)", "aria-label": "SMILES string" },
+      attr: { type: "text", placeholder: t("reference-view_0157"), "aria-label": t("reference-view_0158") },
     });
     input.value = this.smilesInput;
-    const preview = root.createDiv({ cls: "qt-ref-smiles", attr: { role: "img", "aria-label": "Structure drawing" } });
+    const preview = root.createDiv({ cls: "qt-ref-smiles", attr: { role: "img", "aria-label": t("reference-view_0159") } });
     const error = root.createDiv({ cls: "qt-smiles-error", attr: { role: "alert" } });
     const draw = () => {
       this.smilesInput = input.value.trim();
@@ -2998,7 +3041,7 @@ class ReferenceView extends ItemView {
       const result = renderSmilesSvg(this.smilesInput);
       if (!result.ok) {
         error.setText(result.error);
-        preview.setAttr("aria-label", "Structure drawing, no structure");
+        preview.setAttr("aria-label", t("reference-view_0210"));
         return;
       }
       preview.setAttr("aria-label", `Structure drawing for ${this.smilesInput}`);
@@ -3015,14 +3058,14 @@ class ReferenceView extends ItemView {
     draw();
     root.createEl("p", {
       cls: "qt-ref-note",
-      text: "Supported: common organic atoms, bracket atoms with charge and hydrogen counts, single/double/triple/aromatic bonds, branches, ring labels and disconnected fragments. Unsupported SMILES shows an error rather than a guessed structure.",
+      text: t("reference-view_0160"),
     });
   }
 
   renderFormulas(root) {
     const search = root.createEl("input", {
       cls: "qt-ref-search",
-      attr: { type: "search", placeholder: "Search formulas (e.g. quadratic)", "aria-label": "Search formulas" },
+      attr: { type: "search", placeholder: t("reference-view_0161"), "aria-label": t("reference-view_0162") },
     });
     search.value = this.query;
     this.formulaCountEl = root.createDiv({ cls: "qt-hint", attr: { role: "status", "aria-live": "polite" } });
@@ -3033,7 +3076,7 @@ class ReferenceView extends ItemView {
 
     const subjects = root.createDiv({ cls: "qt-row qt-small-row qt-ref-subjects" });
     for (const subject of REFERENCE_SUBJECTS) {
-      const button = subjects.createEl("button", { text: subject.label, cls: "qt-ref-subject", attr: { "aria-pressed": this.subject === subject.id ? "true" : "false" } });
+      const button = subjects.createEl("button", { text: subject.label(), cls: "qt-ref-subject", attr: { "aria-pressed": this.subject === subject.id ? "true" : "false" } });
       if (this.subject === subject.id) button.addClass("mod-cta");
       button.addEventListener("click", () => {
         this.subject = subject.id;
@@ -3044,7 +3087,7 @@ class ReferenceView extends ItemView {
     if (this.subject === "chemistry") {
       root.createDiv({
         cls: "qt-ref-note",
-        text: "Chemistry equations and constants follow the AP Chemistry Equations and Constants (2025).",
+        text: t("reference-view_0163"),
       });
     }
 
@@ -3059,24 +3102,24 @@ class ReferenceView extends ItemView {
     const formulas = searchFormulas(this.query, this.subject);
     if (this.formulaCountEl) {
       this.formulaCountEl.setText(
-        formulas.length ? `${formulas.length} formula${formulas.length === 1 ? "" : "s"} match` : "No formulas match that search."
+        formulas.length ? tp("reference-view_formula_match", formulas.length) : t("reference-view_formula_nomatch")
       );
     }
     if (!formulas.length) return;
     for (const formula of formulas) {
       const card = list.createDiv({ cls: "qt-ref-formula" });
       const head = card.createDiv({ cls: "qt-ref-formula-head" });
-      head.createEl("strong", { text: formula.name });
-      head.createSpan({ cls: "qt-ref-badge", text: formula.subject });
+      head.createEl("strong", { text: formula.label() });
+      head.createSpan({ cls: "qt-ref-badge", text: subjectLabel(formula.subject) });
       card.createEl("code", { cls: "qt-ref-equation", text: formula.formula });
-      if (formula.note) card.createDiv({ cls: "qt-ref-note", text: formula.note });
+      if (formula.note) card.createDiv({ cls: "qt-ref-note", text: formula.noteLabel() });
     }
   }
 
   renderUnits(root) {
     const categories = root.createDiv({ cls: "qt-row qt-small-row qt-ref-subjects" });
     for (const category of UNIT_CATEGORIES) {
-      const button = categories.createEl("button", { text: category.label, cls: "qt-ref-subject", attr: { "aria-pressed": this.unitCategoryId === category.id ? "true" : "false" } });
+      const button = categories.createEl("button", { text: category.label(), cls: "qt-ref-subject", attr: { "aria-pressed": this.unitCategoryId === category.id ? "true" : "false" } });
       if (this.unitCategoryId === category.id) button.addClass("mod-cta");
       button.addEventListener("click", () => {
         this.unitCategoryId = category.id;
@@ -3090,7 +3133,7 @@ class ReferenceView extends ItemView {
     const category = unitCategory(this.unitCategoryId);
     if (!category) return;
     const card = root.createDiv({ cls: "qt-ref-converter" });
-    card.createEl("label", { text: "Value to convert", attr: { for: "qt-ref-convert-amount", id: "qt-ref-convert-amount-label" } });
+    card.createEl("label", { text: t("reference-view_0164"), attr: { for: "qt-ref-convert-amount", id: "qt-ref-convert-amount-label" } });
     const amount = card.createEl("input", {
       cls: "qt-ref-amount",
       attr: { id: "qt-ref-convert-amount", type: "number", step: "any", inputmode: "decimal", name: "convert-amount", autocomplete: "off", "aria-labelledby": "qt-ref-convert-amount-label" },
@@ -3101,10 +3144,10 @@ class ReferenceView extends ItemView {
       this.updateUnitResult();
     });
 
-    const from = this.makeUnitSelect(card, category, this.fromUnit, "From unit");
-    const arrow = card.createSpan({ cls: "qt-ref-arrow", text: "to" });
+    const from = this.makeUnitSelect(card, category, this.fromUnit, t("reference-view_unit_from"));
+    const arrow = card.createSpan({ cls: "qt-ref-arrow", text: t("reference-view_0165") });
     arrow.setAttr("aria-hidden", "true");
-    const to = this.makeUnitSelect(card, category, this.toUnit, "To unit");
+    const to = this.makeUnitSelect(card, category, this.toUnit, t("reference-view_unit_to"));
     from.addEventListener("change", () => {
       this.fromUnit = from.value;
       this.updateUnitResult();
@@ -3116,7 +3159,7 @@ class ReferenceView extends ItemView {
 
     this.unitResultEl = card.createDiv({ cls: "qt-ref-result", attr: { "aria-live": "polite" } });
     this.updateUnitResult();
-    card.createDiv({ cls: "qt-ref-note", text: "Conversions use exact defined factors where possible. Temperature conversions are exact offsets." });
+    card.createDiv({ cls: "qt-ref-note", text: t("reference-view_0166") });
   }
 
   makeUnitSelect(parent, category, selected, label) {
@@ -3124,9 +3167,9 @@ class ReferenceView extends ItemView {
       cls: "qt-ref-unit",
       attr: { "aria-label": label },
     });
-    for (const unit of category.units) {
-      select.createEl("option", { text: unit.label, value: unit.id });
-    }
+          for (const unit of category.units) {
+        select.createEl("option", { text: unit.label(), value: unit.id });
+      }
     select.value = selected;
     return select;
   }
@@ -3135,19 +3178,19 @@ class ReferenceView extends ItemView {
     if (!this.unitResultEl) return;
     const out = convertUnit(this.amount, this.unitCategoryId, this.fromUnit, this.toUnit);
     if (out === null) {
-      this.unitResultEl.setText("Enter a number to convert.");
+      this.unitResultEl.setText(t("reference-view_0010"));
       return;
     }
     const category = unitCategory(this.unitCategoryId);
     const toUnit = category ? category.units.find((u) => u.id === this.toUnit) : null;
-    const suffix = toUnit ? toUnit.label.replace(/^.*\(([^)]+)\)$/, "$1") : this.toUnit;
+          const suffix = toUnit ? toUnit.label().replace(/^.*\(([^)]+)\)$/, "$1") : this.toUnit;
     this.unitResultEl.setText(`${formatReferenceNumber(this.amount)} → ${formatReferenceNumber(out)} ${suffix}`);
   }
 
   renderConstants(root) {
     const search = root.createEl("input", {
       cls: "qt-ref-search",
-      attr: { type: "search", placeholder: "Search constants", "aria-label": "Search constants" },
+      attr: { type: "search", placeholder: t("reference-view_0167"), "aria-label": t("reference-view_0168") },
     });
     search.value = this.constantQuery;
     this.constantCountEl = root.createDiv({ cls: "qt-hint", attr: { role: "status", "aria-live": "polite" } });
@@ -3166,7 +3209,7 @@ class ReferenceView extends ItemView {
     const constants = searchConstants(this.constantQuery);
     if (this.constantCountEl) {
       this.constantCountEl.setText(
-        constants.length ? `${constants.length} constant${constants.length === 1 ? "" : "s"} match` : "No constants match that search."
+        constants.length ? tp("reference-view_constant_match", constants.length) : t("reference-view_constant_nomatch")
       );
     }
     if (!constants.length) return;
@@ -3174,22 +3217,22 @@ class ReferenceView extends ItemView {
       const row = list.createDiv({ cls: "qt-ref-constant" });
       row.createEl("strong", { cls: "qt-ref-symbol", text: constant.symbol });
       const body = row.createDiv({ cls: "qt-ref-constant-body" });
-      body.createDiv({ cls: "qt-ref-constant-name", text: constant.name });
-      body.createEl("code", { cls: "qt-ref-constant-value", text: `${constant.value} ${constant.unit}` });
+      body.createDiv({ cls: "qt-ref-constant-name", text: constant.label() });
+      body.createEl("code", { cls: "qt-ref-constant-value", text: constant.value + " " + (typeof constant.unitLabel === "function" ? constant.unitLabel() : constant.unit) });
     }
   }
 
   async saveApExam(profile, result, button) {
     if (this.apSaving) return;
     if (!this.plugin.saveApExamResult) {
-      new Notice("Practice-exam history is unavailable in this build.");
+      new Notice(t("reference-view_0011"));
       return;
     }
     this.apSaving = true;
     if (button) button.disabled = true;
     try {
       const saved = await this.plugin.saveApExamResult(profile, result, this.apCutoffs);
-      new Notice(`Saved ${saved.path}.`);
+      new Notice(t("reference-view_ap_saved_notice", { path: saved.path }));
       await this.loadApHistory(saved.entry);
     } catch (err) {
       new Notice(err && err.message ? err.message : "Could not save this practice exam.");
@@ -3221,39 +3264,39 @@ class ReferenceView extends ItemView {
     el.empty();
     const trend = apExamTrend(entries);
     if (!trend.count) {
-      el.createDiv({ cls: "qt-hint", text: "No saved practice exams yet. Enter every section and save one to start a trend." });
+      el.createDiv({ cls: "qt-hint", text: t("reference-view_0169") });
       return;
     }
     const summary = el.createDiv({ cls: "qt-ap-history-summary" });
-    summary.createSpan({ text: `${trend.count} saved · average ${trend.average}%` });
+    summary.createSpan({ text: t("reference-view_ap_trend", { count: trend.count, avg: trend.average }) });
     const writtenLabel = trend.writtenLabel || "FRQ";
     if (trend.frqAverage !== null) {
       const frqSign = trend.frqDelta > 0 ? "+" : "";
-      const frqChange = trend.frqDelta === null ? "" : ` · ${frqSign}${trend.frqDelta} ${writtenLabel.toLowerCase()} points vs previous`;
-      summary.createSpan({ cls: "qt-ap-history-frq", text: ` · ${writtenLabel} avg ${trend.frqAverage}%${frqChange}` });
+      const frqChange = trend.frqDelta === null ? "" : t("reference-view_ap_frq_change", { sign: frqSign, delta: trend.frqDelta, w: writtenLabel.toLowerCase() });
+      summary.createSpan({ cls: "qt-ap-history-frq", text: t("reference-view_ap_frq_avg", { label: writtenLabel, avg: trend.frqAverage, change: frqChange }) });
     }
     if (trend.count > 1) {
       const sign = trend.delta > 0 ? "+" : "";
-      summary.createSpan({ cls: `qt-ap-trend qt-ap-trend-${trend.direction}`, text: `${sign}${trend.delta} points vs previous` });
+      summary.createSpan({ cls: `qt-ap-trend qt-ap-trend-${trend.direction}`, text: t("reference-view_ap_points_vs", { sign, delta: trend.delta }) });
     }
     if (trend.written.length > 1) {
       const details = trend.written.map((section) => {
         const sign = section.delta > 0 ? "+" : "";
-        const change = section.delta === null ? "" : ` (${sign}${section.delta})`;
-        return `${section.label} ${section.average}%${change}`;
+        const change = section.delta === null ? "" : t("reference-view_ap_section_delta", { sign, delta: section.delta });
+        return t("reference-view_ap_section_avg", { label: apText(section.label), avg: section.average, change });
       }).join(" · ");
       el.createDiv({ cls: "qt-ap-written-sections", text: details });
     }
     for (const entry of entries.slice(0, 8)) {
       const row = el.createDiv({ cls: "qt-ap-history-row" });
       const text = row.createDiv({ cls: "qt-ap-history-text" });
-      text.createEl("strong", { text: `${entry.takenOn || "Undated"} · ${entry.course}` });
-      const frq = entry.frqPercent === null || entry.frqPercent === undefined ? "" : ` · ${trend.writtenLabel || "FRQ"} ${entry.frqEarned}/${entry.frqMax} (${entry.frqPercent}%)`;
+      text.createEl("strong", { text: t("reference-view_ap_taken", { date: entry.takenOn || t("reference-view_ap_undated"), course: entry.course }) });
+      const frq = entry.frqPercent === null || entry.frqPercent === undefined ? "" : t("reference-view_ap_entry_frq", { label: trend.writtenLabel || "FRQ", earned: entry.frqEarned, max: entry.frqMax, percent: entry.frqPercent });
       const sections = entry.writtenSections && entry.writtenSections.length > 1
-        ? ` · ${entry.writtenSections.map((section) => `${section.label} ${section.earned}/${section.max}`).join(" · ")}`
+        ? t("reference-view_ap_entry_sections", { list: entry.writtenSections.map((section) => t("reference-view_ap_entry_section", { label: apText(section.label), earned: section.earned, max: section.max })).join(" · ") })
         : "";
-      text.createDiv({ cls: "qt-hint", text: `${entry.composite}% composite · estimated ${entry.estimated}${entry.low !== entry.high ? ` (${entry.low}-${entry.high})` : ""}${frq}${sections}` });
-      row.createEl("button", { text: "Open", cls: "qt-link" }).addEventListener("click", () => {
+      text.createDiv({ cls: "qt-hint", text: t("reference-view_ap_composite", { composite: entry.composite, estimated: entry.estimated, range: entry.low !== entry.high ? t("reference-view_ap_range", { low: entry.low, high: entry.high }) : "", frq, sections }) });
+      row.createEl("button", { text: t("reference-view_0170"), cls: "qt-link" }).addEventListener("click", () => {
         if (this.app && this.app.workspace && this.app.workspace.openLinkText) this.app.workspace.openLinkText(entry.path, "", false);
       });
     }
@@ -3262,7 +3305,7 @@ class ReferenceView extends ItemView {
   async saveApResource(course, resource, button) {
     if (this.apResourceSaving) return;
     if (!this.plugin.saveApResourceNote) {
-      new Notice("Saved resource notes are unavailable in this build.");
+      new Notice(t("reference-view_0012"));
       return;
     }
     this.apResourceSaving = true;
@@ -3300,32 +3343,32 @@ class ReferenceView extends ItemView {
     if (!el) return;
     el.empty();
     if (!entries.length) {
-      el.createDiv({ cls: "qt-hint", text: "No saved resource notes yet. Save a link to keep its course, unit and checked date." });
+      el.createDiv({ cls: "qt-hint", text: t("reference-view_0171") });
       return;
     }
     const stale = entries.filter((entry) => entry.stale).length;
     const summary = el.createDiv({ cls: "qt-ap-saved-summary" });
-    summary.createSpan({ text: `${entries.length} saved${stale ? ` · ${stale} stale` : ""}` });
+    summary.createSpan({ text: t("reference-view_ap_saved", { count: entries.length, extra: stale ? t("reference-view_ap_saved_stale", { stale }) : "" }) });
     for (const entry of entries.slice(0, 12)) {
       const row = el.createDiv({ cls: "qt-ap-saved-row" });
       const text = row.createDiv({ cls: "qt-ap-saved-text" });
       const title = entry.path.split("/").pop().replace(/\.md$/i, "");
       text.createEl("strong", { text: title });
-      text.createDiv({ cls: "qt-hint", text: `${entry.course}${entry.unit ? ` · ${entry.unit}` : ""} · checked ${entry.checkedOn || "unknown"}` });
-      if (entry.stale) text.createSpan({ cls: "qt-ap-stale", text: `Stale${entry.ageDays === null ? "" : ` · ${entry.ageDays} days old`}` });
-      if (entry.examUid) text.createDiv({ cls: "qt-hint", text: `Attached to exam: ${entry.examTitle || entry.examDate || "an exam"}` });
+      text.createDiv({ cls: "qt-hint", text: t("reference-view_ap_checked", { course: entry.course, unit: entry.unit ? t("reference-view_ap_unit", { unit: entry.unit }) : "", checked: entry.checkedOn ? entry.checkedOn : t("reference-view_ap_unknown") }) });
+      if (entry.stale) text.createSpan({ cls: "qt-ap-stale", text: t("reference-view_ap_stale", { extra: entry.ageDays === null ? "" : ` · ${tp("reference-view_ap_age", entry.ageDays)}` }) });
+      if (entry.examUid) text.createDiv({ cls: "qt-hint", text: t("reference-view_ap_attached", { exam: entry.examTitle || entry.examDate || t("reference-view_ap_an_exam") }) });
       if (entry.studySlotDate) {
-        text.createDiv({ cls: "qt-hint", text: `Study block: ${entry.studySlotDate}${entry.studySlotStart ? ` ${entry.studySlotStart}` : ""}${entry.studySlotSubject ? ` · ${entry.studySlotSubject}` : ""}` });
+        text.createDiv({ cls: "qt-hint", text: t("reference-view_ap_studyblock", { date: entry.studySlotDate, start: entry.studySlotStart ? ` ${entry.studySlotStart}` : "", subject: entry.studySlotSubject ? t("reference-view_ap_subject", { subject: entry.studySlotSubject }) : "" }) });
       }
       const actions = row.createDiv({ cls: "qt-row qt-ap-saved-actions" });
-      actions.createEl("button", { text: "Mark checked", cls: "qt-link" }).addEventListener("click", () => this.markApResourceChecked(entry));
+      actions.createEl("button", { text: t("reference-view_0173"), cls: "qt-link" }).addEventListener("click", () => this.markApResourceChecked(entry));
       if (entry.examUid) {
-        actions.createEl("button", { text: "Detach exam", cls: "qt-link" }).addEventListener("click", () => this.detachApResource(entry, "exam"));
+        actions.createEl("button", { text: t("reference-view_0174"), cls: "qt-link" }).addEventListener("click", () => this.detachApResource(entry, "exam"));
       }
       if (entry.studySlotDate) {
-        actions.createEl("button", { text: "Detach block", cls: "qt-link" }).addEventListener("click", () => this.detachApResource(entry, "study"));
+        actions.createEl("button", { text: t("reference-view_0175"), cls: "qt-link" }).addEventListener("click", () => this.detachApResource(entry, "study"));
       }
-      actions.createEl("button", { text: "Open", cls: "qt-link" }).addEventListener("click", () => {
+      actions.createEl("button", { text: t("reference-view_0176"), cls: "qt-link" }).addEventListener("click", () => {
         if (this.app && this.app.workspace && this.app.workspace.openLinkText) this.app.workspace.openLinkText(entry.path, "", false);
       });
     }
@@ -3337,10 +3380,10 @@ class ReferenceView extends ItemView {
     try {
       const updated = await detach.call(this.plugin, entry.path);
       if (!updated) {
-        new Notice("That resource note is no longer in the vault.");
+        new Notice(t("reference-view_0013"));
         return;
       }
-      new Notice(`Detached ${kind === "exam" ? "the exam" : "the study block"} from ${updated.path}.`);
+      new Notice(kind === "exam" ? t("reference-view_ap_detached_exam", { path: updated.path }) : t("reference-view_ap_detached_block", { path: updated.path }));
       await this.loadApResourceNotes(updated);
     } catch (err) {
       new Notice(err && err.message ? err.message : "Could not detach that resource.");
@@ -3352,10 +3395,10 @@ class ReferenceView extends ItemView {
     try {
       const updated = await this.plugin.markApResourceChecked(entry.path);
       if (!updated) {
-        new Notice("That resource note is no longer in the vault.");
+        new Notice(t("reference-view_0014"));
         return;
       }
-      new Notice(`Checked ${updated.path}.`);
+      new Notice(t("reference-view_ap_checked_notice", { path: updated.path }));
       await this.loadApResourceNotes(updated);
     } catch (err) {
       new Notice(err && err.message ? err.message : "Could not update the checked date.");
@@ -3367,7 +3410,7 @@ class ReferenceView extends ItemView {
   renderSheets(root) {
     root.createDiv({
       cls: "qt-ref-note",
-      text: "One-screen references bundled with the plugin. Everything here is local and works offline; nothing is fetched.",
+      text: t("reference-view_0177"),
     });
     const sub = root.createDiv({ cls: "qt-row qt-small-row qt-ref-subjects" });
     for (const [id, label] of [
@@ -3392,7 +3435,7 @@ class ReferenceView extends ItemView {
   renderUnitCircle(root) {
     root.createDiv({
       cls: "qt-ref-note",
-      text: "sin is the y-coordinate, cos is the x-coordinate and tan is sin / cos. At 90 and 270 degrees the tangent is undefined.",
+      text: t("reference-view_0178"),
     });
     const wrap = root.createDiv({ cls: "qt-ref-table-wrap" });
     const table = wrap.createEl("table", { cls: "qt-ref-table" });
@@ -3420,14 +3463,14 @@ class ReferenceView extends ItemView {
   renderCodonTable(root) {
     const search = root.createEl("input", {
       cls: "qt-ref-search",
-      attr: { type: "search", placeholder: "Search a codon or amino acid (for example: AUG, methionine)", "aria-label": "Search codons or amino acids" },
+      attr: { type: "search", placeholder: t("reference-view_0179"), "aria-label": t("reference-view_0180") },
     });
     search.value = this.codonQuery;
     search.addEventListener("input", () => {
       this.codonQuery = search.value;
       this.renderCodonList();
     });
-    root.createDiv({ cls: "qt-ref-note", text: "The standard RNA genetic code. DNA codons use T; the lookup accepts either spelling." });
+    root.createDiv({ cls: "qt-ref-note", text: t("reference-view_0181") });
     this.codonListEl = root.createDiv({ cls: "qt-ref-table-wrap" });
     this.renderCodonList();
   }
@@ -3438,7 +3481,7 @@ class ReferenceView extends ItemView {
     wrap.empty();
     const rows = searchCodons(this.codonQuery);
     if (!rows.length) {
-      wrap.createDiv({ cls: "qt-hint", text: "No codons match that search." });
+      wrap.createDiv({ cls: "qt-hint", text: t("reference-view_0182") });
       return;
     }
     const table = wrap.createEl("table", { cls: "qt-ref-table" });
@@ -3456,7 +3499,7 @@ class ReferenceView extends ItemView {
   renderPunnett(root) {
     root.createDiv({
       cls: "qt-ref-note",
-      text: "A one-gene cross. Each parent contributes one allele; the grid shows every equally likely offspring genotype.",
+      text: t("reference-view_0183"),
     });
     const controls = root.createDiv({ cls: "qt-row qt-ref-punnett-controls" });
     const makeSelect = (label, value, onChange) => {
@@ -3480,7 +3523,8 @@ class ReferenceView extends ItemView {
     const wrap = root.createDiv({ cls: "qt-ref-table-wrap" });
     const table = wrap.createEl("table", { cls: "qt-ref-table qt-ref-punnett" });
     const head = table.createEl("thead").createEl("tr");
-    head.createEl("th", { text: `${result.parentA} x ${result.parentB}` });
+          // Symbolic cross (no words): concatenation keeps it out of the catalogue.
+      head.createEl("th", { text: result.parentA + " x " + result.parentB });
     for (const allele of [result.parentB[0], result.parentB[1]]) head.createEl("th", { text: allele });
     const body = table.createEl("tbody");
     for (let i = 0; i < 2; i++) {
@@ -3490,11 +3534,11 @@ class ReferenceView extends ItemView {
     }
     root.createDiv({
       cls: "qt-ref-result",
-      text: `Genotypes ${result.counts.AA} AA : ${result.counts.Aa} Aa : ${result.counts.aa} aa (ratio ${result.ratio}).`,
+      text: t("reference-view_punnett_genotypes", { aa: result.counts.AA, ab: result.counts.Aa, bb: result.counts.aa, ratio: result.ratio }),
     });
     root.createDiv({
       cls: "qt-hint",
-      text: `${result.dominant} of ${result.total} offspring show the dominant trait and ${result.recessive} show the recessive trait.`,
+      text: t("reference-view_punnett_summary", { dominant: result.dominant, total: result.total, recessive: result.recessive }),
     });
   }
 
@@ -3502,23 +3546,23 @@ class ReferenceView extends ItemView {
     const pack = resourcesForCourse(this.apResourceCourse);
     root.createDiv({
       cls: "qt-ref-note",
-      text: "Official study links for the four supported AP courses. This is a link index, not a copy of AP material: prompts, rubrics, videos and question banks stay on College Board's sites.",
+      text: t("reference-view_0184"),
     });
 
     const controls = root.createDiv({ cls: "qt-row qt-ap-controls" });
-    controls.createEl("label", { cls: "qt-ap-label", text: "Course" });
-    const select = controls.createEl("select", { cls: "dropdown", attr: { "aria-label": "AP course" } });
+    controls.createEl("label", { cls: "qt-ap-label", text: t("reference-view_0185") });
+    const select = controls.createEl("select", { cls: "dropdown", attr: { "aria-label": t("reference-view_0186") } });
     for (const course of AP_RESOURCE_COURSES) select.createEl("option", { text: course.name, value: course.id });
     select.value = pack.course.id;
     select.addEventListener("change", () => {
       this.apResourceCourse = select.value;
       this.render();
     });
-    const source = controls.createEl("button", { text: "Open course page", cls: "qt-link" });
+    const source = controls.createEl("button", { text: t("reference-view_0187"), cls: "qt-link" });
     source.addEventListener("click", () => openExternal(pack.resources[0].url));
     const unitWrap = controls.createDiv({ cls: "qt-ap-unit" });
-    unitWrap.createEl("label", { cls: "qt-ap-label", text: "Unit" });
-    const unit = unitWrap.createEl("input", { type: "text", attr: { placeholder: "e.g. Unit 3", "aria-label": "Unit" } });
+    unitWrap.createEl("label", { cls: "qt-ap-label", text: t("reference-view_0188") });
+    const unit = unitWrap.createEl("input", { type: "text", attr: { placeholder: t("reference-view_0189"), "aria-label": t("reference-view_0190") } });
     unit.value = this.apResourceUnit;
     unit.addEventListener("input", () => (this.apResourceUnit = unit.value));
 
@@ -3538,7 +3582,7 @@ class ReferenceView extends ItemView {
       head.createSpan({ cls: "qt-ap-resource-type", text: resourceTypeLabel(resource.type) });
       card.createDiv({ cls: "qt-ap-resource-desc", text: resource.description });
       const actions = card.createDiv({ cls: "qt-row qt-ap-resource-actions" });
-      const save = actions.createEl("button", { text: "Save as note", cls: "qt-link" });
+      const save = actions.createEl("button", { text: t("reference-view_0191"), cls: "qt-link" });
       save.addEventListener("click", () => this.saveApResource(pack.course, resource, save));
       actions.createEl("button", { text: actionLabels[resource.type] || "Open link", cls: "qt-link" }).addEventListener("click", () =>
         openExternal(resource.url),
@@ -3547,11 +3591,11 @@ class ReferenceView extends ItemView {
 
     const policy = root.createDiv({ cls: "qt-ap-policy" });
     for (const line of AP_RESOURCE_POLICY) policy.createDiv({ cls: "qt-hint", text: line });
-    policy.createDiv({ cls: "qt-hint", text: `Checked ${pack.checkedOn}. Links can move; report a stale link rather than copying the page into your vault.` });
+    policy.createDiv({ cls: "qt-hint", text: t("reference-view_policy_checked", { date: pack.checkedOn }) });
 
     const saved = root.createDiv({ cls: "qt-ap-saved" });
-    saved.createEl("h4", { text: "Saved resource notes" });
-    saved.createDiv({ cls: "qt-hint", text: "Saved notes keep a course, optional unit, type, official URL and checked-on date. A link checked more than 180 days ago is marked stale." });
+    saved.createEl("h4", { text: t("reference-view_0192") });
+    saved.createDiv({ cls: "qt-hint", text: t("reference-view_0193") });
     this.apResourceNotesEl = saved.createDiv({ cls: "qt-ap-saved-list" });
     this.loadApResourceNotes();
   }
@@ -3560,12 +3604,12 @@ class ReferenceView extends ItemView {
     const profile = profileById(this.apCourse);
     root.createDiv({
       cls: "qt-ref-note",
-      text: "An unofficial practice estimate, not a College Board score. Section weights and point values come from the official 2027 exam pages; cut scores are editable practice defaults because curves vary by year and form.",
+      text: t("reference-view_0194"),
     });
 
     const controls = root.createDiv({ cls: "qt-row qt-ap-controls" });
-    controls.createEl("label", { cls: "qt-ap-label", text: "Exam" });
-    const select = controls.createEl("select", { cls: "dropdown", attr: { "aria-label": "Exam" } });
+    controls.createEl("label", { cls: "qt-ap-label", text: t("reference-view_0195") });
+    const select = controls.createEl("select", { cls: "dropdown", attr: { "aria-label": t("reference-view_0196") } });
     for (const item of AP_PROFILES) select.createEl("option", { text: item.name, value: item.id });
     select.value = profile.id;
     select.addEventListener("change", () => {
@@ -3573,7 +3617,7 @@ class ReferenceView extends ItemView {
       this.apScores = {};
       this.render();
     });
-    const source = controls.createEl("button", { text: "Official exam page", cls: "qt-link" });
+    const source = controls.createEl("button", { text: t("reference-view_0197"), cls: "qt-link" });
     source.addEventListener("click", () => openExternal(profile.source));
 
     const sections = root.createDiv({ cls: "qt-ap-sections" });
@@ -3581,12 +3625,12 @@ class ReferenceView extends ItemView {
       const card = sections.createDiv({ cls: "qt-ap-section" });
       const head = card.createDiv({ cls: "qt-ap-section-head" });
       head.createEl("strong", { text: section.label });
-      head.createSpan({ cls: "qt-ap-weight", text: `${Math.round(Number(section.weight) * 100)}% of exam` });
-      const parts = section.parts && section.parts.length ? section.parts : [{ id: "score", label: `Correct (out of ${section.max})`, max: section.max }];
+      head.createSpan({ cls: "qt-ap-weight", text: t("reference-view_ap_weight", { pct: Math.round(Number(section.weight) * 100) }) });
+      const parts = section.parts && section.parts.length ? section.parts : [{ id: "score", label: t("reference-view_ap_correct", { max: section.max }), max: section.max }];
       for (const part of parts) {
         const row = card.createDiv({ cls: "qt-ap-input-row" });
-        row.createEl("label", { text: part.label });
-        const input = row.createEl("input", { type: "number", attr: { min: "0", max: String(part.max), step: "0.5", "aria-label": `${section.label}: ${part.label}` } });
+        row.createEl("label", { text: apText(part.label) });
+        const input = row.createEl("input", { type: "number", attr: { min: "0", max: String(part.max), step: "0.5", "aria-label": t("reference-view_ap_input", { section: apText(section.label), part: apText(part.label) }) } });
         const saved = this.apScores[section.id] && this.apScores[section.id][part.id];
         input.value = saved === undefined ? "" : String(saved);
         input.addEventListener("input", () => {
@@ -3594,18 +3638,19 @@ class ReferenceView extends ItemView {
           this.apScores[section.id][part.id] = input.value;
           this.renderApResult();
         });
-        row.createSpan({ cls: "qt-ap-max", text: `/ ${part.max}` });
+        // Symbolic maximum (no words): concatenation keeps it out of the catalogue.
+        row.createSpan({ cls: "qt-ap-max", text: "/ " + part.max });
       }
     }
 
     const cutCard = root.createDiv({ cls: "qt-ap-section qt-ap-cutoffs" });
-    cutCard.createEl("strong", { text: "Practice cut scores" });
-    cutCard.createDiv({ cls: "qt-hint", text: "Percent of the weighted exam needed for each score. Replace these with a released scoring worksheet if you have one." });
+    cutCard.createEl("strong", { text: t("reference-view_0198") });
+    cutCard.createDiv({ cls: "qt-hint", text: t("reference-view_0199") });
     const cutRow = cutCard.createDiv({ cls: "qt-ap-cutoff-row" });
     for (const score of [5, 4, 3, 2]) {
       const wrap = cutRow.createDiv({ cls: "qt-ap-cutoff" });
       wrap.createSpan({ text: String(score) });
-      const input = wrap.createEl("input", { type: "number", attr: { min: "0", max: "100", step: "1", "aria-label": `Minimum percent for a ${score}` } });
+      const input = wrap.createEl("input", { type: "number", attr: { min: "0", max: "100", step: "1", "aria-label": t("reference-view_0200", { score }) } });
       input.value = String(this.apCutoffs[score]);
       input.addEventListener("input", () => {
         this.apCutoffs[score] = input.value;
@@ -3614,15 +3659,15 @@ class ReferenceView extends ItemView {
     }
 
     const reverse = root.createDiv({ cls: "qt-row qt-ap-controls" });
-    reverse.createEl("label", { cls: "qt-ap-label", text: "What do I need for a" });
-    const target = reverse.createEl("select", { cls: "dropdown", attr: { "aria-label": "Target AP score" } });
+    reverse.createEl("label", { cls: "qt-ap-label", text: t("reference-view_0201") });
+    const target = reverse.createEl("select", { cls: "dropdown", attr: { "aria-label": t("reference-view_0202") } });
     for (const score of [5, 4, 3, 2]) target.createEl("option", { text: String(score), value: String(score) });
     target.value = this.apTarget;
     target.addEventListener("change", () => {
       this.apTarget = target.value;
       this.renderApResult();
     });
-    reverse.createEl("button", { text: "Reset cut scores", cls: "qt-link" }).addEventListener("click", () => {
+    reverse.createEl("button", { text: t("reference-view_0203"), cls: "qt-link" }).addEventListener("click", () => {
       this.apCutoffs = { ...DEFAULT_CUTOFFS };
       this.render();
     });
@@ -3631,8 +3676,8 @@ class ReferenceView extends ItemView {
     this.renderApResult();
 
     const history = root.createDiv({ cls: "qt-ap-history" });
-    history.createEl("h4", { text: "Saved practice exams" });
-    history.createDiv({ cls: "qt-hint", text: "Saving writes an ordinary note with your section scores and practice cut scores, so the result stays in the vault and can be edited or deleted." });
+    history.createEl("h4", { text: t("reference-view_0204") });
+    history.createDiv({ cls: "qt-hint", text: t("reference-view_0205") });
     this.apHistoryEl = history.createDiv({ cls: "qt-ap-history-list" });
     this.loadApHistory();
   }
@@ -3645,14 +3690,14 @@ class ReferenceView extends ItemView {
     const result = calculateApScore(profile, this.apScores, this.apCutoffs);
     const card = el.createDiv({ cls: "qt-ap-result-card" });
     if (!result || !result.complete) {
-      card.createEl("h3", { text: "Incomplete estimate" });
-      card.createDiv({ cls: "qt-hint", text: "Enter every section to get a score. You can still see the section breakdown below." });
+      card.createEl("h3", { text: t("reference-view_0206") });
+      card.createDiv({ cls: "qt-hint", text: t("reference-view_0207") });
     } else {
-      card.createEl("h3", { text: `Estimated AP score: ${result.estimated}` });
-      card.createDiv({ cls: "qt-ap-big", text: `${result.composite}% weighted` });
+      card.createEl("h3", { text: t("reference-view_ap_estimated", { score: result.estimated }) });
+      card.createDiv({ cls: "qt-ap-big", text: t("reference-view_ap_weighted", { composite: result.composite }) });
       const range = result.range && result.range[0] !== result.range[1] ? `${result.range[0]}–${result.range[1]}` : String(result.estimated);
-      card.createDiv({ cls: "qt-hint", text: `Likely band at ±4 composite points: ${range}. This is a study estimate, not an official score.` });
-      const save = card.createEl("button", { text: "Save practice exam", cls: "mod-cta qt-ap-save" });
+      card.createDiv({ cls: "qt-hint", text: t("reference-view_0208", { range }) });
+      const save = card.createEl("button", { text: t("reference-view_0209"), cls: "mod-cta qt-ap-save" });
       save.disabled = this.apSaving;
       save.addEventListener("click", () => this.saveApExam(profile, result, save));
     }
@@ -3670,7 +3715,7 @@ class ReferenceView extends ItemView {
     const reverse = requiredForTarget(profile, this.apScores, this.apTarget, this.apCutoffs);
     if (!reverse) return;
     const plan = el.createDiv({ cls: "qt-ap-section qt-ap-reverse" });
-    plan.createEl("strong", { text: `To reach a ${reverse.target} (cutoff ${reverse.cutoff}%)` });
+          plan.createEl("strong", { text: t("reference-view_ap_target", { target: reverse.target, cutoff: reverse.cutoff }) });
     for (const item of reverse.requirements) {
       let text;
       if (item.possible === null) text = `${item.label}: ${item.reason}`;

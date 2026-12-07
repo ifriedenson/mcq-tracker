@@ -1,0 +1,112 @@
+{
+  "image-occlusion-modal_0001": {
+    "en": "Choose an image in your vault first.",
+    "ctx": "new Notice @73",
+    "vars": []
+  },
+  "image-occlusion-modal_0002": {
+    "en": "Add at least one mask: x, y, width, height, label.",
+    "ctx": "new Notice @77",
+    "vars": []
+  },
+  "image-occlusion-modal_0003": {
+    "en": "Image occlusion",
+    "ctx": "prop text: @20",
+    "vars": []
+  },
+  "image-occlusion-modal_0004": {
+    "en": "Use an image already in your vault. Each mask becomes its own card, sharing the same diagram and prompt, so every mask has its own review history.",
+    "ctx": "prop text: @23",
+    "vars": []
+  },
+  "image-occlusion-modal_0005": {
+    "en": "Deck",
+    "ctx": "prop text: @27",
+    "vars": []
+  },
+  "image-occlusion-modal_0006": {
+    "en": "e.g. Biology",
+    "ctx": "prop placeholder: @28",
+    "vars": []
+  },
+  "image-occlusion-modal_0007": {
+    "en": "Deck",
+    "ctx": "prop \"aria-label\": @28",
+    "vars": []
+  },
+  "image-occlusion-modal_0008": {
+    "en": "Course (optional)",
+    "ctx": "prop text: @32",
+    "vars": []
+  },
+  "image-occlusion-modal_0009": {
+    "en": "e.g. BIOL 201",
+    "ctx": "prop placeholder: @33",
+    "vars": []
+  },
+  "image-occlusion-modal_0010": {
+    "en": "Course",
+    "ctx": "prop \"aria-label\": @33",
+    "vars": []
+  },
+  "image-occlusion-modal_0011": {
+    "en": "Image path",
+    "ctx": "prop text: @37",
+    "vars": []
+  },
+  "image-occlusion-modal_0012": {
+    "en": "diagrams/cell.png or ![[cell.png]]",
+    "ctx": "prop placeholder: @40",
+    "vars": []
+  },
+  "image-occlusion-modal_0013": {
+    "en": "Image path",
+    "ctx": "prop \"aria-label\": @40",
+    "vars": []
+  },
+  "image-occlusion-modal_0014": {
+    "en": "Prompt",
+    "ctx": "prop text: @44",
+    "vars": []
+  },
+  "image-occlusion-modal_0015": {
+    "en": "What is hidden in the highlighted area?",
+    "ctx": "prop placeholder: @47",
+    "vars": []
+  },
+  "image-occlusion-modal_0016": {
+    "en": "Prompt",
+    "ctx": "prop \"aria-label\": @47",
+    "vars": []
+  },
+  "image-occlusion-modal_0017": {
+    "en": "Masks, one per line",
+    "ctx": "prop text: @52",
+    "vars": []
+  },
+  "image-occlusion-modal_0018": {
+    "en": "20, 30, 15, 10, Nucleus\n55, 60, 12, 10, Mitochondrion",
+    "ctx": "prop placeholder: @56",
+    "vars": []
+  },
+  "image-occlusion-modal_0019": {
+    "en": "Masks, one per line",
+    "ctx": "prop \"aria-label\": @57",
+    "vars": []
+  },
+  "image-occlusion-modal_0020": {
+    "en": "Each line is x, y, width, height, label. Coordinates are percentages of the image, so they resize with it.",
+    "ctx": "prop text: @62",
+    "vars": []
+  },
+  "image-occlusion-modal_0021": {
+    "en": "Cancel",
+    "ctx": "prop text: @66",
+    "vars": []
+  },
+  "image-occlusion-modal_0022": {
+    "en": "Create cards",
+    "ctx": "prop text: @67",
+    "vars": []
+  }
+}

@@ -11,6 +11,7 @@
  */
 const { str } = require("./util");
 const { zipStore } = require("./zip-write");
+const { t, tp } = require("./strings");
 
 const BUNDLE_SCHEMA = 1;
 const BUNDLE_PREFIX = "mcq-study-bundle";
@@ -18,7 +19,7 @@ const FOLDER_PREFIX = "mcq-folder";
 
 function safeDay(value) {
   const text = str(value).trim();
-  return /^\d{4}-\d{2}-\d{2}$/.test(text) ? text : "export";
+  return /^\d{4}-\d{2}-\d{2}$/.test(text) ? text : t("study-bundle_0001");
 }
 
 function bundleFileName(date) {

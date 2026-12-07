@@ -1,0 +1,189 @@
+{
+  "ai-connection-form_0001": {
+    "en": "Installing... (wait, do not close)",
+    "ctx": ".setText @326",
+    "vars": []
+  },
+  "ai-connection-form_0002": {
+    "en": "AI provider",
+    "ctx": "prop text: @129",
+    "vars": []
+  },
+  "ai-connection-form_0003": {
+    "en": "AI provider",
+    "ctx": "prop \"aria-label\": @130",
+    "vars": []
+  },
+  "ai-connection-form_0004": {
+    "en": "Create a key ↗",
+    "ctx": "prop text: @159",
+    "vars": []
+  },
+  "ai-connection-form_0005": {
+    "en": "Opens {host} in your browser. Sign in, create a key, copy it, then paste it below. This page stays in Obsidian.",
+    "ctx": "prop text: @164",
+    "vars": [
+      "host"
+    ]
+  },
+  "ai-connection-form_0006": {
+    "en": "Server address",
+    "ctx": "prop text: @169",
+    "vars": []
+  },
+  "ai-connection-form_0007": {
+    "en": "https://.../v1",
+    "ctx": "prop placeholder: @173",
+    "vars": []
+  },
+  "ai-connection-form_0008": {
+    "en": "Server address",
+    "ctx": "prop \"aria-label\": @173",
+    "vars": []
+  },
+  "ai-connection-form_0009": {
+    "en": "API key",
+    "ctx": "prop text: @187",
+    "vars": []
+  },
+  "ai-connection-form_0010": {
+    "en": "API key",
+    "ctx": "prop \"aria-label\": @193",
+    "vars": []
+  },
+  "ai-connection-form_0011": {
+    "en": "No key needed. Start the local server first, then fetch its models.",
+    "ctx": "prop text: @213",
+    "vars": []
+  },
+  "ai-connection-form_0012": {
+    "en": "Fetch models",
+    "ctx": "prop text: @217",
+    "vars": []
+  },
+  "ai-connection-form_0013": {
+    "en": "Test connection",
+    "ctx": "prop text: @222",
+    "vars": []
+  },
+  "ai-connection-form_0014": {
+    "en": "Model",
+    "ctx": "prop text: @233",
+    "vars": []
+  },
+  "ai-connection-form_0015": {
+    "en": "Model",
+    "ctx": "prop \"aria-label\": @234",
+    "vars": []
+  },
+  "ai-connection-form_0016": {
+    "en": "Other model…",
+    "ctx": "prop text: @248",
+    "vars": []
+  },
+  "ai-connection-form_0017": {
+    "en": "Model name",
+    "ctx": "prop text: @275",
+    "vars": []
+  },
+  "ai-connection-form_0018": {
+    "en": "exact model id",
+    "ctx": "prop placeholder: @279",
+    "vars": []
+  },
+  "ai-connection-form_0019": {
+    "en": "Model name",
+    "ctx": "prop \"aria-label\": @279",
+    "vars": []
+  },
+  "ai-connection-form_0020": {
+    "en": "Continue to import",
+    "ctx": "prop text: @293",
+    "vars": []
+  },
+  "ai-connection-form_0021": {
+    "en": "OpenCode agent",
+    "ctx": "prop text: @304",
+    "vars": []
+  },
+  "ai-connection-form_0022": {
+    "en": "OpenCode is the recommended desktop setup. It runs on this computer, can read notes and use tools, and keeps its provider login in OpenCode's own config.",
+    "ctx": "prop text: @307",
+    "vars": []
+  },
+  "ai-connection-form_0023": {
+    "en": "The installer downloads the supported OpenCode 1.x build from GitHub, checks its SHA-256, and keeps it outside your vault. It only runs while Obsidian is open.",
+    "ctx": "prop text: @314",
+    "vars": []
+  },
+  "ai-connection-form_0024": {
+    "en": "Step 1: press Install OpenCode once and wait until it finishes. Do not press it twice and do not close this window.",
+    "ctx": "prop text: @319",
+    "vars": []
+  },
+  "ai-connection-form_0025": {
+    "en": "Install OpenCode",
+    "ctx": "prop text: @321",
+    "vars": []
+  },
+  "ai-connection-form_0026": {
+    "en": "OpenCode provider",
+    "ctx": "prop text: @337",
+    "vars": []
+  },
+  "ai-connection-form_0027": {
+    "en": "OpenCode provider",
+    "ctx": "prop \"aria-label\": @338",
+    "vars": []
+  },
+  "ai-connection-form_0028": {
+    "en": "Paste a provider key, or skip this if OpenCode is already signed in.",
+    "ctx": "prop text: @346",
+    "vars": []
+  },
+  "ai-connection-form_0029": {
+    "en": "Paste provider key (optional)",
+    "ctx": "prop placeholder: @350",
+    "vars": []
+  },
+  "ai-connection-form_0030": {
+    "en": "OpenCode provider key",
+    "ctx": "prop \"aria-label\": @350",
+    "vars": []
+  },
+  "ai-connection-form_0031": {
+    "en": "Save provider key",
+    "ctx": "prop text: @357",
+    "vars": []
+  },
+  "ai-connection-form_0032": {
+    "en": "Test OpenCode",
+    "ctx": "prop text: @378",
+    "vars": []
+  },
+  "ai-connection-form_0033": {
+    "en": "More AI settings",
+    "ctx": "prop text: @383",
+    "vars": []
+  },
+  "ai-connection-form_0034": {
+    "en": "Continue to import",
+    "ctx": "prop text: @393",
+    "vars": []
+  },
+  "ai-connection-form_0035": {
+    "en": "Paste questions instead (works offline)",
+    "ctx": "prop text: @402",
+    "vars": []
+  },
+  "ai-connection-form_0036": {
+    "en": "This provider",
+    "ctx": "prop label : @548",
+    "vars": []
+  },
+  "ai-connection-form_0037": {
+    "en": "Create an API key in your browser",
+    "ctx": "setAttr @160",
+    "vars": []
+  }
+}

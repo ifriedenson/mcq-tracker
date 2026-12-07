@@ -1,0 +1,328 @@
+{
+  "graph-access_kind_curve": {
+    "en": "curve",
+    "es": "curva",
+    "ctx": "kind label",
+    "vars": []
+  },
+  "graph-access_kind_fitted": {
+    "en": "fitted curve",
+    "es": "curva ajustada",
+    "ctx": "kind label",
+    "vars": []
+  },
+  "graph-access_kind_implicit": {
+    "en": "implicit curve",
+    "es": "curva implícita",
+    "ctx": "kind label",
+    "vars": []
+  },
+  "graph-access_kind_inequality": {
+    "en": "inequality",
+    "es": "desigualdad",
+    "ctx": "kind label",
+    "vars": []
+  },
+  "graph-access_kind_polar": {
+    "en": "polar curve",
+    "es": "curva polar",
+    "ctx": "kind label",
+    "vars": []
+  },
+  "graph-access_kind_parametric": {
+    "en": "parametric curve",
+    "es": "curva paramétrica",
+    "ctx": "kind label",
+    "vars": []
+  },
+  "graph-access_kind_point": {
+    "en": "point",
+    "es": "punto",
+    "ctx": "kind label",
+    "vars": []
+  },
+  "graph-access_kind_points": {
+    "en": "point list",
+    "es": "lista de puntos",
+    "ctx": "kind label",
+    "vars": []
+  },
+  "graph-access_kind_definition": {
+    "en": "definition",
+    "es": "definición",
+    "ctx": "kind label",
+    "vars": []
+  },
+  "graph-access_kind_slider": {
+    "en": "slider",
+    "es": "deslizador",
+    "ctx": "kind label",
+    "vars": []
+  },
+  "graph-access_kind_complex": {
+    "en": "complex domain",
+    "es": "dominio complejo",
+    "ctx": "kind label",
+    "vars": []
+  },
+  "graph-access_kind_row": {
+    "en": "row",
+    "es": "fila",
+    "ctx": "kind fallback",
+    "vars": []
+  },
+  "graph-access_nothing": {
+    "en": "nothing to draw",
+    "es": "nada que dibujar",
+    "ctx": "row detail",
+    "vars": []
+  },
+  "graph-access_complex_coloring": {
+    "en": "a complex domain coloring",
+    "es": "un coloreado de dominio complejo",
+    "ctx": "row detail",
+    "vars": []
+  },
+  "graph-access_definition": {
+    "en": "a definition, not drawn",
+    "es": "una definición, sin dibujar",
+    "ctx": "row detail",
+    "vars": []
+  },
+  "graph-access_slider": {
+    "en": "a slider with value {value}",
+    "es": "un deslizador con valor {value}",
+    "ctx": "row detail",
+    "vars": [
+      "value"
+    ]
+  },
+  "graph-access_markers": {
+    "en": "{kind} with {markers}",
+    "es": "{kind} con {markers}",
+    "ctx": "row detail",
+    "vars": [
+      "kind",
+      "markers"
+    ]
+  },
+  "graph-access_marker.one": {
+    "en": "{count} marker",
+    "es": "{count} marcador",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "graph-access_marker.other": {
+    "en": "{count} markers",
+    "es": "{count} marcadores",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "graph-access_shaded_inequality": {
+    "en": "a shaded inequality region",
+    "es": "una región de desigualdad sombreada",
+    "ctx": "row detail",
+    "vars": []
+  },
+  "graph-access_unshaded_inequality": {
+    "en": "an inequality with no shaded region in this window",
+    "es": "una desigualdad sin región sombreada en esta ventana",
+    "ctx": "row detail",
+    "vars": []
+  },
+  "graph-access_sampled": {
+    "en": "{kind} with {points}",
+    "es": "{kind} con {points}",
+    "ctx": "row detail",
+    "vars": [
+      "kind",
+      "points"
+    ]
+  },
+  "graph-access_sample.one": {
+    "en": "{count} sampled point",
+    "es": "{count} punto muestreado",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "graph-access_sample.other": {
+    "en": "{count} sampled points",
+    "es": "{count} puntos muestreados",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "graph-access_no_real": {
+    "en": "{kind} with no real values in this window",
+    "es": "{kind} sin valores reales en esta ventana",
+    "ctx": "row detail",
+    "vars": [
+      "kind"
+    ]
+  },
+  "graph-access_nothing_drawn": {
+    "en": "{kind} with nothing drawn in this window",
+    "es": "{kind} sin nada dibujado en esta ventana",
+    "ctx": "row detail",
+    "vars": [
+      "kind"
+    ]
+  },
+  "graph-access_shaded_region": {
+    "en": "a shaded region",
+    "es": "una región sombreada",
+    "ctx": "row detail",
+    "vars": []
+  },
+  "graph-access_segments": {
+    "en": "{kind} with {segments}",
+    "es": "{kind} con {segments}",
+    "ctx": "row detail",
+    "vars": [
+      "kind",
+      "segments"
+    ]
+  },
+  "graph-access_segment.one": {
+    "en": "{count} segment",
+    "es": "{count} segmento",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "graph-access_segment.other": {
+    "en": "{count} segments",
+    "es": "{count} segmentos",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "graph-access_interest": {
+    "en": " and {count}",
+    "es": " y {count}",
+    "ctx": "row detail suffix",
+    "vars": [
+      "count"
+    ]
+  },
+  "graph-access_ipoi.one": {
+    "en": "{count} point of interest",
+    "es": "{count} punto de interés",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "graph-access_ipoi.other": {
+    "en": "{count} points of interest",
+    "es": "{count} puntos de interés",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "graph-access_row_with": {
+    "en": "Row {number}, {text}",
+    "es": "Fila {number}, {text}",
+    "ctx": "row head",
+    "vars": [
+      "number",
+      "text"
+    ]
+  },
+  "graph-access_row_bare": {
+    "en": "Row {number}",
+    "es": "Fila {number}",
+    "ctx": "row head",
+    "vars": [
+      "number"
+    ]
+  },
+  "graph-access_empty": {
+    "en": "The graph is empty. Add an expression to draw a graph.",
+    "es": "El gráfico está vacío. Añade una expresión para dibujar un gráfico.",
+    "ctx": "graph summary",
+    "vars": []
+  },
+  "graph-access_window": {
+    "en": "x from {xMin} to {xMax}, y from {yMin} to {yMax}.",
+    "es": "x de {xMin} a {xMax}, y de {yMin} a {yMax}.",
+    "ctx": "graph window",
+    "vars": [
+      "xMin",
+      "xMax",
+      "yMin",
+      "yMax"
+    ]
+  },
+  "graph-access_graph_head": {
+    "en": "Graph with {rows}. Window {window}",
+    "es": "Gráfico con {rows}. Ventana: {window}",
+    "ctx": "graph summary",
+    "vars": [
+      "rows",
+      "window"
+    ]
+  },
+  "graph-access_graph_row.one": {
+    "en": "{count} row",
+    "es": "{count} fila",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "graph-access_graph_row.other": {
+    "en": "{count} rows",
+    "es": "{count} filas",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "graph-access_table_empty": {
+    "en": "Draw a graph before opening the data table.",
+    "es": "Dibuja un gráfico antes de abrir la tabla de datos.",
+    "ctx": "table refusal",
+    "vars": []
+  },
+  "graph-access_table_caption": {
+    "en": "Graph data table",
+    "es": "Tabla de datos del gráfico",
+    "ctx": "table caption",
+    "vars": []
+  },
+  "graph-access_head_row": {
+    "en": "Row",
+    "es": "Fila",
+    "ctx": "table header",
+    "vars": []
+  },
+  "graph-access_head_expression": {
+    "en": "Expression",
+    "es": "Expresión",
+    "ctx": "table header",
+    "vars": []
+  },
+  "graph-access_head_kind": {
+    "en": "Kind",
+    "es": "Tipo",
+    "ctx": "table header",
+    "vars": []
+  },
+  "graph-access_head_drawn": {
+    "en": "What is drawn",
+    "es": "Qué se dibuja",
+    "ctx": "table header",
+    "vars": []
+  }
+}

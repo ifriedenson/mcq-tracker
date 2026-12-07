@@ -5,6 +5,7 @@ const { VIEW_TYPE_REVIEW_SIDEBAR } = require("./constants");
 const { normalizeReviewSidebarSettings, buildReviewSidebar, adjacentPath, workloadLabel } = require("./review-sidebar-model");
 const { monthCells, monthLabel, addUtcDays, todayKey, validDayKey, formatDayLabel } = require("./utc-dates");
 const { makeKeyboardClickable } = require("./view-helpers");
+const { t, tp } = require("./strings");
 
 const SORT_LABELS = { due: "Due date", title: "Title", time: "Longest first", priority: "Priority" };
 const FILTER_LABELS = { all: "All", due: "Due today", upcoming: "Upcoming", overdue: "Overdue" };
@@ -95,29 +96,29 @@ class ReviewSidebarView extends ItemView {
     const config = this.settings();
     if (!config.enabled) {
       const card = root.createDiv({ cls: "qt-onboard-card" });
-      card.createEl("h3", { text: "Review sidebar is off" });
-      card.createDiv({ cls: "qt-onboard-text", text: "Turn it on in Settings → Review schedule." });
-      card.createEl("button", { text: "Open settings", cls: "mod-cta qt-primary" }).addEventListener("click", () => this.plugin.openSettings());
+      card.createEl("h3", { text: t("review-sidebar_0003") });
+      card.createDiv({ cls: "qt-onboard-text", text: t("review-sidebar_0004") });
+      card.createEl("button", { text: t("review-sidebar_0005"), cls: "mod-cta qt-primary" }).addEventListener("click", () => this.plugin.openSettings());
       return;
     }
 
     const head = root.createDiv({ cls: "qt-review-sidebar-head qt-screen-head" });
     const title = head.createDiv();
-    title.createEl("h2", { text: "Review schedule" });
-    title.createDiv({ cls: "qt-hint", text: "Whole notes due from your review sets. Times are estimates and never change a schedule." });
+    title.createEl("h2", { text: t("review-sidebar_0006") });
+    title.createDiv({ cls: "qt-hint", text: t("review-sidebar_0007") });
     const headActions = head.createDiv({ cls: "qt-review-sidebar-head-actions" });
-    const calendarButton = headActions.createEl("button", { cls: "qt-icon-button", attr: { "aria-label": "Open the full review calendar", title: "Full review calendar" } });
+    const calendarButton = headActions.createEl("button", { cls: "qt-icon-button", attr: { "aria-label": t("review-sidebar_0008"), title: "Full review calendar" } });
     setIcon(calendarButton, "calendar-days");
     calendarButton.addEventListener("click", () => this.plugin.activateReviewCalendar());
-    const addButton = headActions.createEl("button", { cls: "qt-icon-button", attr: { "aria-label": "Add the current note to review", title: "Add this note" } });
+    const addButton = headActions.createEl("button", { cls: "qt-icon-button", attr: { "aria-label": t("review-sidebar_0009"), title: "Add this note" } });
     setIcon(addButton, "plus");
     addButton.addEventListener("click", async () => {
       const result = await this.plugin.addActiveNoteToReview();
-      if (result) new Notice(`${result} is now in review.`);
+      if (result) new Notice(t("review-sidebar_0001", { result }));
       this.render();
     });
 
-    const tabs = root.createDiv({ cls: "qt-review-sidebar-tabs", attr: { role: "tablist", "aria-label": "Review sidebar view" } });
+    const tabs = root.createDiv({ cls: "qt-review-sidebar-tabs", attr: { role: "tablist", "aria-label": t("review-sidebar_0010") } });
     for (const [id, label, icon] of [["list", "List", "list"], ["calendar", "Calendar", "calendar-days"]]) {
       const button = tabs.createEl("button", {
         cls: "qt-review-sidebar-tab",
@@ -154,7 +155,7 @@ class ReviewSidebarView extends ItemView {
     if (this.selectedDay) {
       const selected = panel.createDiv({ cls: "qt-review-sidebar-selected" });
       selected.createSpan({ text: formatDayLabel(this.selectedDay, { weekday: "short", month: "short", day: "numeric" }) });
-      selected.createEl("button", { cls: "qt-link", text: "Clear" }).addEventListener("click", () => {
+      selected.createEl("button", { cls: "qt-link", text: t("review-sidebar_0011") }).addEventListener("click", () => {
         this.selectedDay = "";
         this.render();
       });
@@ -186,7 +187,7 @@ class ReviewSidebarView extends ItemView {
     const config = this.settings();
     const bar = root.createDiv({ cls: "qt-review-sidebar-toolbar" });
     const sortWrap = bar.createDiv({ cls: "qt-review-sidebar-select" });
-    sortWrap.createEl("label", { text: "Sort", attr: { for: "qt-review-sidebar-sort" } });
+    sortWrap.createEl("label", { text: t("review-sidebar_0012"), attr: { for: "qt-review-sidebar-sort" } });
     const sort = sortWrap.createEl("select", { cls: "dropdown", attr: { id: "qt-review-sidebar-sort", name: "review-sort" } });
     for (const [value, label] of Object.entries(SORT_LABELS)) sort.createEl("option", { value, text: label });
     sort.value = config.sort;
@@ -197,7 +198,7 @@ class ReviewSidebarView extends ItemView {
     });
     this.claimFocus("focus:sort", sort);
     const filterWrap = bar.createDiv({ cls: "qt-review-sidebar-select" });
-    filterWrap.createEl("label", { text: "Show", attr: { for: "qt-review-sidebar-filter" } });
+    filterWrap.createEl("label", { text: t("review-sidebar_0013"), attr: { for: "qt-review-sidebar-filter" } });
     const filter = filterWrap.createEl("select", { cls: "dropdown", attr: { id: "qt-review-sidebar-filter", name: "review-filter" } });
     for (const [value, label] of Object.entries(FILTER_LABELS)) filter.createEl("option", { value, text: label });
     filter.value = config.filter;
@@ -209,7 +210,7 @@ class ReviewSidebarView extends ItemView {
     this.claimFocus("focus:filter", filter);
 
     const time = bar.createDiv({ cls: "qt-review-sidebar-time" });
-    time.createEl("label", { text: "Extra time", attr: { for: "qt-review-sidebar-extra-hours" } });
+    time.createEl("label", { text: t("review-sidebar_0014"), attr: { for: "qt-review-sidebar-extra-hours" } });
     const hours = time.createEl("input", { cls: "qt-input", attr: { id: "qt-review-sidebar-extra-hours", type: "number", min: "0", max: "24" } });
     hours.setAttr("name", "qt-review-extra-hours");
     hours.setAttr("autocomplete", "off");
@@ -222,7 +223,7 @@ class ReviewSidebarView extends ItemView {
     });
     this.claimFocus("focus:hours", hours);
     time.createSpan({ text: "h" });
-    const minutes = time.createEl("input", { cls: "qt-input", attr: { type: "number", min: "0", max: "59", "aria-label": "Extra minutes" } });
+    const minutes = time.createEl("input", { cls: "qt-input", attr: { type: "number", min: "0", max: "59", "aria-label": t("review-sidebar_0015") } });
     minutes.setAttr("name", "qt-review-extra-minutes");
     minutes.setAttr("autocomplete", "off");
     minutes.setAttr("inputmode", "numeric");
@@ -234,9 +235,9 @@ class ReviewSidebarView extends ItemView {
     });
     this.claimFocus("focus:minutes", minutes);
     time.createSpan({ text: "m" });
-    const mode = time.createEl("select", { cls: "dropdown", attr: { "aria-label": "How extra time applies" } });
-    mode.createEl("option", { value: "add", text: "Add" });
-    mode.createEl("option", { value: "replace", text: "Replace" });
+    const mode = time.createEl("select", { cls: "dropdown", attr: { "aria-label": t("review-sidebar_0016") } });
+    mode.createEl("option", { value: "add", text: t("review-sidebar_0017") });
+    mode.createEl("option", { value: "replace", text: t("review-sidebar_0018") });
     mode.value = config.overrideMode;
     mode.addEventListener("change", async () => {
       this.plugin.settings.reviewSidebar = { ...config, overrideMode: mode.value };
@@ -287,14 +288,14 @@ class ReviewSidebarView extends ItemView {
     const title = titleRow.createEl("button", { cls: "qt-review-sidebar-row-title", text: row.title });
     title.setAttr("aria-label", `Open ${row.title}`);
     title.addEventListener("click", () => this.openPath(row.path));
-    if (row.isNew) titleRow.createSpan({ cls: "qt-review-sidebar-badge", text: "new" });
+    if (row.isNew) titleRow.createSpan({ cls: "qt-review-sidebar-badge", text: t("review-sidebar_0019") });
     const meta = main.createDiv({ cls: "qt-review-sidebar-row-meta" });
     const dueLabel = row.status === "overdue" ? `${Math.abs(row.days)}d overdue` : row.status === "due" ? "due today" : `due ${row.due}`;
     meta.setText([row.set, dueLabel, workloadLabel(row.minutes), this.algorithmFor(row.path)].filter(Boolean).join(" · "));
     if (row.isNew) meta.setText([row.set, "new", workloadLabel(row.minutes), this.algorithmFor(row.path)].filter(Boolean).join(" · "));
 
     const actions = item.createDiv({ cls: "qt-review-sidebar-row-actions" });
-    const review = actions.createEl("button", { cls: "qt-review-sidebar-review", text: "Review" });
+    const review = actions.createEl("button", { cls: "qt-review-sidebar-review", text: t("review-sidebar_0020") });
     review.setAttr("aria-label", `Review ${row.title}`);
     review.addEventListener("click", (event) => {
       event.stopPropagation();
@@ -320,13 +321,13 @@ class ReviewSidebarView extends ItemView {
         this.claimFocus(`grade:${row.path}:${grade}`, button);
       }
       const secondary = detail.createDiv({ cls: "qt-review-sidebar-secondary" });
-      const postpone = secondary.createEl("button", { text: "Postpone 1 day" });
+      const postpone = secondary.createEl("button", { text: t("review-sidebar_0021") });
       postpone.addEventListener("click", (event) => {
         event.stopPropagation();
         this.postpone(row.path);
       });
       this.claimFocus(`postpone:${row.path}`, postpone);
-      secondary.createEl("button", { text: "Remove from review", cls: "qt-danger" }).addEventListener("click", (event) => {
+      secondary.createEl("button", { text: t("review-sidebar_0022"), cls: "qt-danger" }).addEventListener("click", (event) => {
         event.stopPropagation();
         this.remove(row.path);
       });
@@ -353,14 +354,14 @@ class ReviewSidebarView extends ItemView {
     for (const row of data.rows) counts.set(row.due, (counts.get(row.due) || 0) + 1);
     const card = root.createDiv({ cls: "qt-study-card qt-review-sidebar-calendar" });
     const head = card.createDiv({ cls: "qt-review-sidebar-calendar-head" });
-    const prev = head.createEl("button", { cls: "qt-icon-button", attr: { "aria-label": "Previous month" } });
+    const prev = head.createEl("button", { cls: "qt-icon-button", attr: { "aria-label": t("review-sidebar_0023") } });
     setIcon(prev, "chevron-left");
     prev.addEventListener("click", () => this.shiftMonth(-1, "focus:cal-prev"));
     head.createEl("h3", { text: monthLabel(this.cursor.getUTCFullYear(), this.cursor.getUTCMonth()) });
-    const next = head.createEl("button", { cls: "qt-icon-button", attr: { "aria-label": "Next month" } });
+    const next = head.createEl("button", { cls: "qt-icon-button", attr: { "aria-label": t("review-sidebar_0024") } });
     setIcon(next, "chevron-right");
     next.addEventListener("click", () => this.shiftMonth(1, "focus:cal-next"));
-    const today = head.createEl("button", { cls: "qt-link", text: "Today" });
+    const today = head.createEl("button", { cls: "qt-link", text: t("review-sidebar_0025") });
     today.addEventListener("click", () => {
       const now = new Date();
       this.cursor = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
@@ -398,7 +399,7 @@ class ReviewSidebarView extends ItemView {
   async openPath(path) {
     const file = this.plugin.app.vault.getAbstractFileByPath(path);
     if (!file) {
-      new Notice("That note is no longer in the vault.");
+      new Notice(t("review-sidebar_0002"));
       return;
     }
     await this.plugin.app.workspace.getLeaf("tab").openFile(file);
@@ -478,12 +479,12 @@ class ReviewSidebarView extends ItemView {
       this.plugin.togglePomodoro().catch(() => {});
       this.render("focus:pomodoro-start");
     });
-    const reset = actions.createEl("button", { text: "Reset" });
+    const reset = actions.createEl("button", { text: t("review-sidebar_0026") });
     reset.addEventListener("click", () => {
       this.plugin.resetPomodoro().catch(() => {});
       this.render("focus:pomodoro-reset");
     });
-    const skip = actions.createEl("button", { text: "Skip" });
+    const skip = actions.createEl("button", { text: t("review-sidebar_0027") });
     skip.addEventListener("click", () => {
       this.plugin.skipPomodoro().catch(() => {});
       this.render("focus:pomodoro-skip");

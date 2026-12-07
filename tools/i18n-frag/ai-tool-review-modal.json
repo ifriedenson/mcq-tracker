@@ -1,0 +1,37 @@
+{
+  "ai-tool-review-modal_0001": {
+    "en": "Applying...",
+    "ctx": ".setText @68",
+    "vars": []
+  },
+  "ai-tool-review-modal_0002": {
+    "en": "Apply selected",
+    "ctx": ".setText @87",
+    "vars": []
+  },
+  "ai-tool-review-modal_0003": {
+    "en": "Review Direct AI actions",
+    "ctx": "prop text: @34",
+    "vars": []
+  },
+  "ai-tool-review-modal_0004": {
+    "en": "The Direct AI cannot touch your files. These are allow-listed proposals: a new question, a new flashcard or one safe body section. Nothing is written until you press Apply selected.",
+    "ctx": "prop text: @37",
+    "vars": []
+  },
+  "ai-tool-review-modal_0005": {
+    "en": "Show preview",
+    "ctx": "prop text: @48",
+    "vars": []
+  },
+  "ai-tool-review-modal_0006": {
+    "en": "Discard all",
+    "ctx": "prop text: @52",
+    "vars": []
+  },
+  "ai-tool-review-modal_0007": {
+    "en": "Apply selected",
+    "ctx": "prop text: @53",
+    "vars": []
+  }
+}

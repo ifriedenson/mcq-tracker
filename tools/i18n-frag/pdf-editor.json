@@ -1,0 +1,22 @@
+{
+  "pdf-editor_0001": {
+    "en": "Letter",
+    "ctx": "prop label: @64",
+    "vars": []
+  },
+  "pdf-editor_0002": {
+    "en": "Legal",
+    "ctx": "prop label: @65",
+    "vars": []
+  },
+  "pdf-editor_0003": {
+    "en": "the copied field's parent is not a field dictionary",
+    "ctx": "thrown error @396",
+    "vars": []
+  },
+  "pdf-editor_0004": {
+    "en": "The PDF engine reported an unknown problem.",
+    "ctx": "returned text @87",
+    "vars": []
+  }
+}

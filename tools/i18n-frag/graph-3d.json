@@ -1,0 +1,58 @@
+{
+  "graph-3d_0001": {
+    "en": "Draft",
+    "ctx": "prop label: @236",
+    "vars": [],
+    "es": "Borrador"
+  },
+  "graph-3d_0002": {
+    "en": "Balanced",
+    "ctx": "prop label: @237",
+    "vars": [],
+    "es": "Media"
+  },
+  "graph-3d_0003": {
+    "en": "High",
+    "ctx": "prop label: @238",
+    "vars": [],
+    "es": "Alta"
+  },
+  "graph-3d_no_expression": {
+    "en": "Enter a 3D expression.",
+    "es": "Escribe una expresión 3D.",
+    "ctx": "throw site",
+    "vars": []
+  },
+  "graph-3d_implicit_equals": {
+    "en": "An implicit 3D surface needs one equals sign, like x^2 + y^2 + z^2 = 9.",
+    "es": "Una superficie 3D implícita necesita un signo igual, como x^2 + y^2 + z^2 = 9.",
+    "ctx": "throw site",
+    "vars": []
+  },
+  "graph-3d_no_curve": {
+    "en": "Enter a 3D curve, like (cos(t), sin(t), t / 3).",
+    "es": "Escribe una curva 3D, como (cos(t), sin(t), t / 3).",
+    "ctx": "throw site",
+    "vars": []
+  },
+  "graph-3d_curve_parts": {
+    "en": "A 3D curve needs three comma-separated expressions in t, like (cos(t), sin(t), t / 3).",
+    "es": "Una curva 3D necesita tres expresiones en t separadas por comas, como (cos(t), sin(t), t / 3).",
+    "ctx": "throw site",
+    "vars": []
+  },
+  "graph-3d_curve_empty": {
+    "en": "The {component} component of the 3D curve is empty.",
+    "es": "El componente {component} de la curva 3D está vacío.",
+    "ctx": "throw site",
+    "vars": [
+      "component"
+    ]
+  },
+  "graph-3d_curve_range": {
+    "en": "A 3D curve needs a finite start below its end.",
+    "es": "Una curva 3D necesita un inicio finito menor que su final.",
+    "ctx": "throw site",
+    "vars": []
+  }
+}

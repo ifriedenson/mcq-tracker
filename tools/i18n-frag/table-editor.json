@@ -1,0 +1,137 @@
+{
+  "table-editor_0001": {
+    "en": "Insert row below",
+    "ctx": "prop label: @19",
+    "vars": []
+  },
+  "table-editor_0002": {
+    "en": "Insert row above",
+    "ctx": "prop label: @20",
+    "vars": []
+  },
+  "table-editor_0003": {
+    "en": "Delete row",
+    "ctx": "prop label: @21",
+    "vars": []
+  },
+  "table-editor_0004": {
+    "en": "Move row up",
+    "ctx": "prop label: @22",
+    "vars": []
+  },
+  "table-editor_0005": {
+    "en": "Move row down",
+    "ctx": "prop label: @23",
+    "vars": []
+  },
+  "table-editor_0006": {
+    "en": "Insert column right",
+    "ctx": "prop label: @24",
+    "vars": []
+  },
+  "table-editor_0007": {
+    "en": "Insert column left",
+    "ctx": "prop label: @25",
+    "vars": []
+  },
+  "table-editor_0008": {
+    "en": "Delete column",
+    "ctx": "prop label: @26",
+    "vars": []
+  },
+  "table-editor_0009": {
+    "en": "Move column left",
+    "ctx": "prop label: @27",
+    "vars": []
+  },
+  "table-editor_0010": {
+    "en": "Move column right",
+    "ctx": "prop label: @28",
+    "vars": []
+  },
+  "table-editor_0011": {
+    "en": "Bold cell text",
+    "ctx": "prop label: @33",
+    "vars": []
+  },
+  "table-editor_0012": {
+    "en": "Italic cell text",
+    "ctx": "prop label: @34",
+    "vars": []
+  },
+  "table-editor_0013": {
+    "en": "Inline code",
+    "ctx": "prop label: @35",
+    "vars": []
+  },
+  "table-editor_0014": {
+    "en": "Strikethrough cell text",
+    "ctx": "prop label: @36",
+    "vars": []
+  },
+  "table-editor_0015": {
+    "en": "Align column left",
+    "ctx": "prop label: @37",
+    "vars": []
+  },
+  "table-editor_0016": {
+    "en": "Align column center",
+    "ctx": "prop label: @38",
+    "vars": []
+  },
+  "table-editor_0017": {
+    "en": "Align column right",
+    "ctx": "prop label: @39",
+    "vars": []
+  },
+  "table-editor_0018": {
+    "en": "Default column alignment",
+    "ctx": "prop label: @40",
+    "vars": []
+  },
+  "table-editor_0019": {
+    "en": "Sort rows ascending by this column",
+    "ctx": "prop label: @44",
+    "vars": []
+  },
+  "table-editor_0020": {
+    "en": "Sort rows descending by this column",
+    "ctx": "prop label: @45",
+    "vars": []
+  },
+  "table-editor_0021": {
+    "en": "Evaluate table formulas",
+    "ctx": "prop label: @49",
+    "vars": []
+  },
+  "table-editor_0022": {
+    "en": "Copy table as CSV",
+    "ctx": "prop label: @50",
+    "vars": []
+  },
+  "table-editor_0023": {
+    "en": "Import CSV or TSV below this table",
+    "ctx": "prop label: @55",
+    "vars": []
+  },
+  "table-editor_0024": {
+    "en": "Replace the table rows with CSV or TSV",
+    "ctx": "prop label: @56",
+    "vars": []
+  },
+  "table-editor_0025": {
+    "en": "Transpose rows and columns",
+    "ctx": "prop label: @61",
+    "vars": []
+  },
+  "table-editor_0026": {
+    "en": "Toggle the header row",
+    "ctx": "prop label: @62",
+    "vars": []
+  },
+  "table-editor_0027": {
+    "en": "Show the row and column count",
+    "ctx": "prop label: @63",
+    "vars": []
+  }
+}

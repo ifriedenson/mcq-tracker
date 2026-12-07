@@ -29,44 +29,45 @@ const voiceMemo = require("./voice-memo");
 const whisperRegistry = require("./whisper-registry");
 const wordnet = require("./wordnet");
 const tableEditor = require("./table-editor");
+const { t, tp } = require("./strings");
 
 /** Sidebar order follows the plan: local tools, then the workspace, then analysis. */
 const STUDY_TOOL_SETTINGS_MODULES = [
-  { id: "cornell", label: "Cornell notes", icon: "notebook-pen" },
-  { id: "lecture-log", label: "Lecture log", icon: "presentation" },
-  { id: "study-goals", label: "Study goals", icon: "target" },
-  { id: "feynman", label: "Feynman Learning", icon: "brain" },
-  { id: "recall-scheduler", label: "Recall Scheduler", icon: "rotate-ccw" },
-  { id: "topic-planner", label: "Topic planner", icon: "map" },
-  { id: "study-flow", label: "Study Flow", icon: "inbox" },
-  { id: "subjects", label: "Subject Manager", icon: "folder-tree" },
-  { id: "courses", label: "Courses", icon: "graduation-cap" },
-  { id: "study-tasks", label: "Tasks", icon: "check-square" },
-  { id: "time-blocks", label: "Time blocks", icon: "calendar-clock" },
-  { id: "annotations", label: "Annotations", icon: "highlighter" },
-  { id: "deep-notes", label: "Deep Notes", icon: "messages-square" },
-  { id: "retention", label: "Retention", icon: "line-chart" },
-  { id: "vocabulary", label: "Vocabulary", icon: "book-a" },
-  { id: "advanced-tables", label: "Advanced Tables", icon: "table" },
-  { id: "reading-library", label: "Reading library", icon: "library" },
-  { id: "citations", label: "Citations", icon: "book-marked" },
-  { id: "quiz-index", label: "Quiz index", icon: "list-checks" },
-  { id: "quiz-maker", label: "Quiz Maker blocks", icon: "puzzle" },
-  { id: "sat-math", label: "SAT math solver", icon: "calculator" },
-  { id: "cbt-exam", label: "CBT exam blocks", icon: "monitor" },
-  { id: "sfc-cards", label: "SFC card blocks", icon: "gallery-horizontal" },
-  { id: "course-health", label: "Course health", icon: "stethoscope" },
-  { id: "read-aloud", label: "Read aloud", icon: "volume-2" },
-  { id: "lecture-notes", label: "Lecture notes", icon: "file-text" },
-  { id: "audio-bookmarks", label: "Audio bookmarks", icon: "bookmark" },
-  { id: "feynman-ai", label: "Feynman AI feedback", icon: "sparkles" },
-  { id: "pdf-annotations", label: "PDF annotations", icon: "file-search" },
-  { id: "scheduler-fit", label: "Scheduler fitting", icon: "gauge" },
-  { id: "study-map", label: "Study map", icon: "network" },
-  { id: "vault-search", label: "Vault search", icon: "search" },
-  { id: "card-archive", label: "Card archive", icon: "archive" },
-  { id: "study-nudge", label: "Study nudge", icon: "bell" },
-  { id: "course-templates", label: "Course templates", icon: "file-plus" },
+  { id: "cornell", label: t("study-tool-settings_0004"), icon: "notebook-pen" },
+  { id: "lecture-log", label: t("study-tool-settings_0005"), icon: "presentation" },
+  { id: "study-goals", label: t("study-tool-settings_0006"), icon: "target" },
+  { id: "feynman", label: t("study-tool-settings_0007"), icon: "brain" },
+  { id: "recall-scheduler", label: t("study-tool-settings_0008"), icon: "rotate-ccw" },
+  { id: "topic-planner", label: t("study-tool-settings_0009"), icon: "map" },
+  { id: "study-flow", label: t("study-tool-settings_0010"), icon: "inbox" },
+  { id: "subjects", label: t("study-tool-settings_0011"), icon: "folder-tree" },
+  { id: "courses", label: t("study-tool-settings_0012"), icon: "graduation-cap" },
+  { id: "study-tasks", label: t("study-tool-settings_0013"), icon: "check-square" },
+  { id: "time-blocks", label: t("study-tool-settings_0014"), icon: "calendar-clock" },
+  { id: "annotations", label: t("study-tool-settings_0015"), icon: "highlighter" },
+  { id: "deep-notes", label: t("study-tool-settings_0016"), icon: "messages-square" },
+  { id: "retention", label: t("study-tool-settings_0017"), icon: "line-chart" },
+  { id: "vocabulary", label: t("study-tool-settings_0018"), icon: "book-a" },
+  { id: "advanced-tables", label: t("study-tool-settings_0019"), icon: "table" },
+  { id: "reading-library", label: t("study-tool-settings_0020"), icon: "library" },
+  { id: "citations", label: t("study-tool-settings_0021"), icon: "book-marked" },
+  { id: "quiz-index", label: t("study-tool-settings_0022"), icon: "list-checks" },
+  { id: "quiz-maker", label: t("study-tool-settings_0023"), icon: "puzzle" },
+  { id: "sat-math", label: t("study-tool-settings_0024"), icon: "calculator" },
+  { id: "cbt-exam", label: t("study-tool-settings_0025"), icon: "monitor" },
+  { id: "sfc-cards", label: t("study-tool-settings_0026"), icon: "gallery-horizontal" },
+  { id: "course-health", label: t("study-tool-settings_0027"), icon: "stethoscope" },
+  { id: "read-aloud", label: t("study-tool-settings_0028"), icon: "volume-2" },
+  { id: "lecture-notes", label: t("study-tool-settings_0029"), icon: "file-text" },
+  { id: "audio-bookmarks", label: t("study-tool-settings_0030"), icon: "bookmark" },
+  { id: "feynman-ai", label: t("study-tool-settings_0031"), icon: "sparkles" },
+  { id: "pdf-annotations", label: t("study-tool-settings_0032"), icon: "file-search" },
+  { id: "scheduler-fit", label: t("study-tool-settings_0033"), icon: "gauge" },
+  { id: "study-map", label: t("study-tool-settings_0034"), icon: "network" },
+  { id: "vault-search", label: t("study-tool-settings_0035"), icon: "search" },
+  { id: "card-archive", label: t("study-tool-settings_0036"), icon: "archive" },
+  { id: "study-nudge", label: t("study-tool-settings_0037"), icon: "bell" },
+  { id: "course-templates", label: t("study-tool-settings_0038"), icon: "file-plus" },
 ];
 
 const DISABLED_HINT = "Off keeps its settings and your notes; it only hides the view, ribbon entry and command.";
@@ -82,12 +83,12 @@ function numberField(containerEl, field, plugin) {
   new Setting(containerEl)
     .setName(field.name)
     .setDesc(field.desc || "")
-    .addText((t) => {
-      t.inputEl.type = "number";
-      if (field.min !== undefined) t.inputEl.min = String(field.min);
-      if (field.max !== undefined) t.inputEl.max = String(field.max);
-      t.setValue(String(field.get(plugin)));
-      t.onChange(async (v) => {
+    .addText((field) => {
+      field.inputEl.type = "number";
+      if (field.min !== undefined) field.inputEl.min = String(field.min);
+      if (field.max !== undefined) field.inputEl.max = String(field.max);
+      field.setValue(String(field.get(plugin)));
+      field.onChange(async (v) => {
         await field.set(plugin, v);
         await plugin.save();
         if (typeof field.after === "function") field.after(plugin);
@@ -99,10 +100,10 @@ function textField(containerEl, field, plugin) {
   new Setting(containerEl)
     .setName(field.name)
     .setDesc(field.desc || "")
-    .addText((t) => {
-      if (field.placeholder) t.setPlaceholder(field.placeholder);
-      t.setValue(String(field.get(plugin)));
-      t.onChange(async (v) => {
+    .addText((field) => {
+      if (field.placeholder) field.setPlaceholder(field.placeholder);
+      field.setValue(String(field.get(plugin)));
+      field.onChange(async (v) => {
         await field.set(plugin, v);
         await plugin.save();
         if (typeof field.after === "function") field.after(plugin);
@@ -114,8 +115,8 @@ function toggleField(containerEl, field, plugin) {
   new Setting(containerEl)
     .setName(field.name)
     .setDesc(field.desc || "")
-    .addToggle((t) =>
-      t.setValue(field.get(plugin) === true).onChange(async (v) => {
+    .addToggle((field) =>
+      field.setValue(field.get(plugin) === true).onChange(async (v) => {
         await field.set(plugin, v);
         await plugin.save();
         if (typeof field.after === "function") field.after(plugin);
@@ -161,9 +162,9 @@ async function refreshModule(plugin, method) {
 
 const PAGES = {
   cornell: {
-    title: "Cornell notes",
+    title: t("study-tool-settings_0089"),
     description:
-      "A read-only cornell-note block with cues, notes, margins, a summary and a recall mode, plus a note creator in Study Tools. Formatting only: it never writes questions, cards or schedules.",
+      t("study-tool-settings_0090"),
     enabledGetter: "cornellNotesEnabled",
     enable: (plugin, v) => update(plugin, "cornellNotes", studyTools.normalizeCornellSettings, { enabled: v }),
     afterToggle: "onStudyToolToggled",
@@ -171,20 +172,20 @@ const PAGES = {
       const notes = plugin.app && plugin.app.vault ? plugin.app.vault.getMarkdownFiles().filter((f) => f.path) : [];
       return `Cornell blocks render in any Markdown note. ${notes.length} Markdown note${notes.length === 1 ? "" : "s"} can use a block.`;
     },
-    open: { label: "Open Study Tools", run: (plugin) => plugin.activateStudyTools("cornell") },
+    open: { label: t("study-tool-settings_0039"), run: (plugin) => plugin.activateStudyTools("cornell") },
   },
   "lecture-log": {
-    title: "Lecture log",
+    title: t("study-tool-settings_0091"),
     description:
-      "A local log of lectures by course, date and topic, with bulk paste and an upcoming-lecture card on Today. The optional after-class prompt asks you to mark attendance. No audio, transcript, account or network request is added.",
+      t("study-tool-settings_0092"),
     enabledGetter: "lectureLogEnabled",
     enable: (plugin, v) => update(plugin, "lectureLog", studyTools.normalizeLectureLog, { enabled: v }),
     afterToggle: "onStudyToolToggled",
     fields: [
       {
         type: "toggle",
-        name: "Prompt after class",
-        desc: "After a calendar class has ended, Today shows Mark attended / Mark absent until that class has a lecture or absence row. Off by default; no notification is sent.",
+        name: t("study-tool-settings_0093"),
+        desc: t("study-tool-settings_0094"),
         get: (plugin) => studyTools.normalizeLectureLog(plugin.settings.lectureLog).afterClassPrompt,
         set: async (plugin, v) => update(plugin, "lectureLog", studyTools.normalizeLectureLog, { afterClassPrompt: v }),
       },
@@ -194,12 +195,12 @@ const PAGES = {
       const next = studyTools.nextLecture(data.lectures, new Date().toISOString().slice(0, 10));
       return `${data.lectures.length} lecture${data.lectures.length === 1 ? "" : "s"} logged${next ? `; next: ${next.title} on ${next.date}` : ""}.`;
     },
-    open: { label: "Open Lecture log", run: (plugin) => plugin.activateStudyTools("lectures") },
+    open: { label: t("study-tool-settings_0040"), run: (plugin) => plugin.activateStudyTools("lectures") },
   },
   "study-goals": {
-    title: "Study goals",
+    title: t("study-tool-settings_0095"),
     description:
-      "Small local goals with minute progress, an optional due date and a next-exam shortcut. Goals live in plugin data and appear on Today while they are open.",
+      t("study-tool-settings_0096"),
     enabledGetter: "studyGoalsEnabled",
     enable: (plugin, v) => update(plugin, "studyGoals", studyTools.normalizeStudyGoals, { enabled: v }),
     afterToggle: "onStudyToolToggled",
@@ -207,71 +208,71 @@ const PAGES = {
       const data = studyTools.normalizeStudyGoals(plugin.settings.studyGoals);
       return `${studyTools.openGoals(data.goals).length} open goal${studyTools.openGoals(data.goals).length === 1 ? "" : "s"} of ${data.goals.length}.`;
     },
-    open: { label: "Open goals", run: (plugin) => plugin.activateStudyTools("goals") },
+    open: { label: t("study-tool-settings_0041"), run: (plugin) => plugin.activateStudyTools("goals") },
   },
   feynman: {
-    title: "Feynman Learning",
+    title: t("study-tool-settings_0097"),
     description:
-      "A four-step explanation cycle with local self-scoring, a session browser and weak-dimension drills. Scoring is yours; AI feedback is a separate module.",
+      t("study-tool-settings_0098"),
     enabledGetter: "feynmanLearningEnabled",
     enable: (plugin, v) => update(plugin, "feynmanLearning", studyWorkspace.normalizeFeynmanSettings, { enabled: v }),
     afterToggle: "onStudyWorkspaceToggled",
     status: (plugin) => `${studyWorkspace.normalizeFeynmanSettings(plugin.settings.feynmanLearning).sessions.length} saved cycle(s).`,
-    open: { label: "Open Feynman", run: (plugin) => plugin.activateStudyWorkspace("feynman") },
+    open: { label: t("study-tool-settings_0042"), run: (plugin) => plugin.activateStudyWorkspace("feynman") },
   },
   "recall-scheduler": {
-    title: "Recall Scheduler",
+    title: t("study-tool-settings_0099"),
     description:
-      "Heading and knowledge-fragment queues with due filtering, grading and interval tracking. It is separate from the card and whole-note schedulers.",
+      t("study-tool-settings_0100"),
     enabledGetter: "recallSchedulerEnabled",
     enable: (plugin, v) => update(plugin, "recallScheduler", studyWorkspace.normalizeRecallScheduler, { enabled: v }),
     afterToggle: "onStudyWorkspaceToggled",
     fields: [
       {
         type: "dropdown",
-        name: "Queue source",
-        desc: "Headings carve a note at # headings; fragments use one recall unit per paragraph.",
+        name: t("study-tool-settings_0101"),
+        desc: t("study-tool-settings_0102"),
         options: [
-          { id: "headings", label: "Headings" },
-          { id: "fragments", label: "Fragments" },
+          { id: "headings", label: t("study-tool-settings_0043") },
+          { id: "fragments", label: t("study-tool-settings_0044") },
         ],
         get: (plugin) => studyWorkspace.normalizeRecallScheduler(plugin.settings.recallScheduler).mode,
         set: async (plugin, v) => update(plugin, "recallScheduler", studyWorkspace.normalizeRecallScheduler, { mode: v }),
       },
       {
         type: "text",
-        name: "Folder filter",
-        desc: "Only scan notes in this folder. Leave empty for the whole vault.",
-        placeholder: "Study/Biology",
+        name: t("study-tool-settings_0103"),
+        desc: t("study-tool-settings_0104"),
+        placeholder: t("study-tool-settings_0045"),
         get: (plugin) => studyWorkspace.normalizeRecallScheduler(plugin.settings.recallScheduler).folder,
         set: async (plugin, v) => update(plugin, "recallScheduler", studyWorkspace.normalizeRecallScheduler, { folder: v }),
       },
       {
         type: "number",
-        name: "Queue limit",
-        desc: "How many recall units one queue may hold (1-100).",
+        name: t("study-tool-settings_0105"),
+        desc: t("study-tool-settings_0106"),
         min: 1,
         max: 100,
         get: (plugin) => studyWorkspace.normalizeRecallScheduler(plugin.settings.recallScheduler).limit,
         set: async (plugin, v) => update(plugin, "recallScheduler", studyWorkspace.normalizeRecallScheduler, { limit: v }),
       },
     ],
-    open: { label: "Open Recall", run: (plugin) => plugin.activateStudyWorkspace("recall") },
+    open: { label: t("study-tool-settings_0046"), run: (plugin) => plugin.activateStudyWorkspace("recall") },
   },
   "topic-planner": {
-    title: "Topic planner",
+    title: t("study-tool-settings_0107"),
     description:
-      "Multi-pass exam planning with exam dates, buffer days and a day-level allocation. It plans local topics; it does not create cards or move reviews.",
+      t("study-tool-settings_0108"),
     enabledGetter: "lerntrackerEnabled",
     enable: (plugin, v) => update(plugin, "lerntracker", studyWorkspace.normalizePlanner, { enabled: v }),
     afterToggle: "onStudyWorkspaceToggled",
     status: (plugin) => `${studyWorkspace.normalizePlanner(plugin.settings.lerntracker).plans.length} plan(s).`,
-    open: { label: "Open Topic planner", run: (plugin) => plugin.activateStudyWorkspace("planner") },
+    open: { label: t("study-tool-settings_0047"), run: (plugin) => plugin.activateStudyWorkspace("planner") },
   },
   "study-flow": {
-    title: "Study Flow",
+    title: t("study-tool-settings_0109"),
     description:
-      "A source excerpt inbox: capture an excerpt, write your understanding and a card draft, then mark it reviewed. PDF extraction stays in the existing PDF workflow.",
+      t("study-tool-settings_0110"),
     enabledGetter: "studyFlowEnabled",
     enable: (plugin, v) => update(plugin, "studyFlow", studyWorkspace.normalizeStudyFlow, { enabled: v }),
     afterToggle: "onStudyWorkspaceToggled",
@@ -279,12 +280,12 @@ const PAGES = {
       const stats = studyWorkspace.flowStats(studyWorkspace.normalizeStudyFlow(plugin.settings.studyFlow).excerpts);
       return `${stats.inbox} in the inbox, ${stats.reviewed} reviewed, ${stats.understood} understood.`;
     },
-    open: { label: "Open Study Flow", run: (plugin) => plugin.activateStudyWorkspace("flow") },
+    open: { label: t("study-tool-settings_0048"), run: (plugin) => plugin.activateStudyWorkspace("flow") },
   },
   subjects: {
-    title: "Subject Manager",
+    title: t("study-tool-settings_0111"),
     description:
-      "Subjects with local projects, due dates, done/reopen state, attendance from the lecture and absence logs, and search across subjects and projects.",
+      t("study-tool-settings_0112"),
     enabledGetter: "subjectManagerEnabled",
     enable: (plugin, v) => update(plugin, "subjectManager", studyWorkspace.normalizeSubjectManager, { enabled: v }),
     afterToggle: "onStudyWorkspaceToggled",
@@ -292,22 +293,22 @@ const PAGES = {
       const data = studyWorkspace.normalizeSubjectManager(plugin.settings.subjectManager);
       return `${data.subjects.length} subject(s), ${data.absences.length} absence(s).`;
     },
-    open: { label: "Open Subjects", run: (plugin) => plugin.activateStudyWorkspace("subjects") },
+    open: { label: t("study-tool-settings_0049"), run: (plugin) => plugin.activateStudyWorkspace("subjects") },
   },
   courses: {
     title: "Courses",
     description:
-      "A course dashboard with weighted grade chips, lecture and absence counts, and the same local course registry used by Course health and Assignments.",
+      t("study-tool-settings_0113"),
     enabledGetter: "courseHubEnabled",
     enable: (plugin, v) => update(plugin, "courseHub", studyWorkspace.normalizeCourseHub, { enabled: v }),
     afterToggle: "onStudyWorkspaceToggled",
     status: (plugin) => `${studyWorkspace.normalizeCourseHub(plugin.settings.courseHub).grades.length} grade chip(s).`,
-    open: { label: "Open Courses", run: (plugin) => plugin.activateStudyWorkspace("courses") },
+    open: { label: t("study-tool-settings_0050"), run: (plugin) => plugin.activateStudyWorkspace("courses") },
   },
   "study-tasks": {
     title: "Tasks",
     description:
-      "Manual tasks and generated exam study tasks with due dates, completion and local reminders. It reads the same course and planner data as Today.",
+      t("study-tool-settings_0114"),
     enabledGetter: "studyTasksEnabled",
     enable: (plugin, v) => update(plugin, "studyTasks", studyWorkspace.normalizeStudyTasks, { enabled: v }),
     afterToggle: "onStudyWorkspaceToggled",
@@ -315,135 +316,135 @@ const PAGES = {
       const tasks = studyWorkspace.normalizeStudyTasks(plugin.settings.studyTasks).tasks;
       return `${studyWorkspace.dueStudyTasks(tasks, new Date().toISOString().slice(0, 10)).length} due today of ${tasks.length}.`;
     },
-    open: { label: "Open Tasks", run: (plugin) => plugin.activateStudyWorkspace("tasks") },
+    open: { label: t("study-tool-settings_0051"), run: (plugin) => plugin.activateStudyWorkspace("tasks") },
     fields: [
       {
         type: "text",
-        name: "Mirror note",
-        desc: "One-way copy of the study loop into this note: study tasks, exam-plan tasks and today's due questions, cards and vocabulary as Tasks-compatible lines (with links, for search, backlinks and the graph). Edits in the note are overwritten; leave empty for Study tasks.md.",
-        placeholder: "Study tasks.md",
+        name: t("study-tool-settings_0115"),
+        desc: t("study-tool-settings_0116"),
+        placeholder: t("study-tool-settings_0052"),
         get: (plugin) => studyWorkspace.normalizeStudyTasks(plugin.settings.studyTasks).mirrorNote,
         set: async (plugin, v) => update(plugin, "studyTasks", studyWorkspace.normalizeStudyTasks, { mirrorNote: v }),
       },
     ],
   },
   "time-blocks": {
-    title: "Time blocks",
+    title: t("study-tool-settings_0117"),
     description:
-      "A local day planner: blocks own a span of time, tasks live inside them, and projects or domains are optional lenses. It reuses study tasks and courses, offers routines for the selected day, and keeps a backlog for work that has not been placed yet. No calendar sync or provider is added.",
+      t("study-tool-settings_0118"),
     enabledGetter: "timeBlocksEnabled",
     enable: (plugin, v) => update(plugin, "timeBlocks", timeBlocks.normalizeTimeBlocks, { enabled: v }),
     afterToggle: "onStudyWorkspaceToggled",
     fields: [
       {
         type: "dropdown",
-        name: "Week starts on",
-        desc: "Controls the Week and Grid columns.",
+        name: t("study-tool-settings_0119"),
+        desc: t("study-tool-settings_0120"),
         options: [
-          { id: "monday", label: "Monday" },
-          { id: "sunday", label: "Sunday" },
+          { id: "monday", label: t("study-tool-settings_0053") },
+          { id: "sunday", label: t("study-tool-settings_0054") },
         ],
         get: (plugin) => timeBlocks.normalizeTimeBlocks(plugin.settings.timeBlocks).weekStartsOn,
         set: async (plugin, v) => update(plugin, "timeBlocks", timeBlocks.normalizeTimeBlocks, { weekStartsOn: v }),
       },
       {
         type: "text",
-        name: "Day starts at",
-        desc: "The first hour shown in the Day timeline.",
+        name: t("study-tool-settings_0121"),
+        desc: t("study-tool-settings_0122"),
         placeholder: "07:00",
         get: (plugin) => timeBlocks.normalizeTimeBlocks(plugin.settings.timeBlocks).dayStart,
         set: async (plugin, v) => update(plugin, "timeBlocks", timeBlocks.normalizeTimeBlocks, { dayStart: v }),
       },
       {
         type: "text",
-        name: "Day ends at",
-        desc: "The last hour shown in the Day timeline.",
+        name: t("study-tool-settings_0123"),
+        desc: t("study-tool-settings_0124"),
         placeholder: "22:00",
         get: (plugin) => timeBlocks.normalizeTimeBlocks(plugin.settings.timeBlocks).dayEnd,
         set: async (plugin, v) => update(plugin, "timeBlocks", timeBlocks.normalizeTimeBlocks, { dayEnd: v }),
       },
       {
         type: "text",
-        name: "Schedule heading",
-        desc: "The heading the planner reads and writes in a daily note. Canonical form is ## Schedule.",
-        placeholder: "## Schedule",
+        name: t("study-tool-settings_0125"),
+        desc: t("study-tool-settings_0126"),
+        placeholder: t("study-tool-settings_0055"),
         get: (plugin) => timeBlocks.normalizeTimeBlocks(plugin.settings.timeBlocks).scheduleHeading,
         set: async (plugin, v) => update(plugin, "timeBlocks", timeBlocks.normalizeTimeBlocks, { scheduleHeading: v }),
       },
       {
         type: "text",
-        name: "Projects folder",
-        desc: "Where project and domain Markdown files are written and imported from.",
-        placeholder: "Projects",
+        name: t("study-tool-settings_0127"),
+        desc: t("study-tool-settings_0128"),
+        placeholder: t("study-tool-settings_0056"),
         get: (plugin) => timeBlocks.normalizeTimeBlocks(plugin.settings.timeBlocks).projectsFolder,
         set: async (plugin, v) => update(plugin, "timeBlocks", timeBlocks.normalizeTimeBlocks, { projectsFolder: v }),
       },
       {
         type: "text",
-        name: "Domains folder",
-        desc: "Where domain files are written and imported from.",
-        placeholder: "Domains",
+        name: t("study-tool-settings_0129"),
+        desc: t("study-tool-settings_0130"),
+        placeholder: t("study-tool-settings_0057"),
         get: (plugin) => timeBlocks.normalizeTimeBlocks(plugin.settings.timeBlocks).domainsFolder,
         set: async (plugin, v) => update(plugin, "timeBlocks", timeBlocks.normalizeTimeBlocks, { domainsFolder: v }),
       },
       {
         type: "text",
-        name: "Backlog file",
-        desc: "The Markdown file the backlog imports from and writes to.",
-        placeholder: "Backlog.md",
+        name: t("study-tool-settings_0131"),
+        desc: t("study-tool-settings_0132"),
+        placeholder: t("study-tool-settings_0058"),
         get: (plugin) => timeBlocks.normalizeTimeBlocks(plugin.settings.timeBlocks).backlogPath,
         set: async (plugin, v) => update(plugin, "timeBlocks", timeBlocks.normalizeTimeBlocks, { backlogPath: v }),
       },
       {
         type: "text",
-        name: "Routines file",
-        desc: "The Markdown file routines import from and write to.",
-        placeholder: "Routines.md",
+        name: t("study-tool-settings_0133"),
+        desc: t("study-tool-settings_0134"),
+        placeholder: t("study-tool-settings_0059"),
         get: (plugin) => timeBlocks.normalizeTimeBlocks(plugin.settings.timeBlocks).routinesPath,
         set: async (plugin, v) => update(plugin, "timeBlocks", timeBlocks.normalizeTimeBlocks, { routinesPath: v }),
       },
       {
         type: "text",
-        name: "Name for blocks made by a drag",
-        desc: "The title a new block starts with when you draw it on the Day timeline.",
-        placeholder: "New block",
+        name: t("study-tool-settings_0135"),
+        desc: t("study-tool-settings_0136"),
+        placeholder: t("study-tool-settings_0060"),
         get: (plugin) => timeBlocks.normalizeTimeBlocks(plugin.settings.timeBlocks).dropBlockTitle,
         set: async (plugin, v) => update(plugin, "timeBlocks", timeBlocks.normalizeTimeBlocks, { dropBlockTitle: v }),
       },
       {
         type: "toggle",
-        name: "Ask for a project when creating a block",
-        desc: "The add form can ask for an association instead of leaving it optional. The block is never blocked on an answer.",
+        name: t("study-tool-settings_0137"),
+        desc: t("study-tool-settings_0138"),
         get: (plugin) => timeBlocks.normalizeTimeBlocks(plugin.settings.timeBlocks).askAssocOnBlockCreate,
         set: async (plugin, v) => update(plugin, "timeBlocks", timeBlocks.normalizeTimeBlocks, { askAssocOnBlockCreate: v }),
       },
       {
         type: "toggle",
-        name: "Add routines to a new daily note",
-        desc: "Offer matching routines when a daily note is created by the sync command. Nothing is added silently.",
+        name: t("study-tool-settings_0139"),
+        desc: t("study-tool-settings_0140"),
         get: (plugin) => timeBlocks.normalizeTimeBlocks(plugin.settings.timeBlocks).autoApplyRoutines,
         set: async (plugin, v) => update(plugin, "timeBlocks", timeBlocks.normalizeTimeBlocks, { autoApplyRoutines: v }),
       },
       {
         type: "text",
-        name: "Day-note folder",
-        desc: "A day can be written as readable Markdown with a Schedule section. The planner itself stays local.",
-        placeholder: "Time blocks",
+        name: t("study-tool-settings_0141"),
+        desc: t("study-tool-settings_0142"),
+        placeholder: t("study-tool-settings_0061"),
         get: (plugin) => timeBlocks.normalizeTimeBlocks(plugin.settings.timeBlocks).notesFolder,
         set: async (plugin, v) => update(plugin, "timeBlocks", timeBlocks.normalizeTimeBlocks, { notesFolder: v }),
       },
       {
         type: "text",
-        name: "Daily-note folder",
-        desc: "Optional vault folder with YYYY-MM-DD.md notes. Time blocks can preview HH:MM lines and add them as blocks after confirmation; the daily note is never written.",
-        placeholder: "Daily notes",
+        name: t("study-tool-settings_0143"),
+        desc: t("study-tool-settings_0144"),
+        placeholder: t("study-tool-settings_0062"),
         get: (plugin) => timeBlocks.normalizeTimeBlocks(plugin.settings.timeBlocks).dailyNoteFolder,
         set: async (plugin, v) => update(plugin, "timeBlocks", timeBlocks.normalizeTimeBlocks, { dailyNoteFolder: v }),
       },
       {
         type: "toggle",
-        name: "Show calendar events",
-        desc: "Read-only classes and events from the current calendar; a block that shares their time is marked. Calendar entries are never edited or copied.",
+        name: t("study-tool-settings_0145"),
+        desc: t("study-tool-settings_0146"),
         get: (plugin) => timeBlocks.normalizeTimeBlocks(plugin.settings.timeBlocks).showCalendar,
         set: async (plugin, v) => update(plugin, "timeBlocks", timeBlocks.normalizeTimeBlocks, { showCalendar: v }),
       },
@@ -452,41 +453,41 @@ const PAGES = {
       const data = timeBlocks.normalizeTimeBlocks(plugin.settings.timeBlocks);
       return data.blocks.length + " block(s), " + data.projects.length + " project(s) and " + data.backlog.length + " backlog item(s).";
     },
-    open: { label: "Open Time blocks", run: (plugin) => plugin.activateStudyWorkspace("timeBlocks") },
+    open: { label: t("study-tool-settings_0063"), run: (plugin) => plugin.activateStudyWorkspace("timeBlocks") },
   },
   annotations: {
     title: "Annotations",
     description:
-      "Capture the active Markdown selection, your question and an answer into a local index, then navigate back to the source note. Read-only with respect to the source.",
+      t("study-tool-settings_0147"),
     enabledGetter: "annotationsEnabled",
     enable: (plugin, v) => update(plugin, "annotations", studyWorkspace.normalizeAnnotations, { enabled: v }),
     afterToggle: "onStudyWorkspaceToggled",
     status: (plugin) => `${studyWorkspace.normalizeAnnotations(plugin.settings.annotations).annotations.length} saved selection(s).`,
-    open: { label: "Open Annotations", run: (plugin) => plugin.activateStudyWorkspace("annotations") },
+    open: { label: t("study-tool-settings_0064"), run: (plugin) => plugin.activateStudyWorkspace("annotations") },
   },
   "deep-notes": {
-    title: "Deep Notes",
+    title: t("study-tool-settings_0148"),
     description:
-      "Five local Socratic prompts per session: claim, assumptions, evidence, counterexample and synthesis. Answers are saved locally; no model is called.",
+      t("study-tool-settings_0149"),
     enabledGetter: "deepNotesEnabled",
     enable: (plugin, v) => update(plugin, "deepNotes", studyWorkspace.normalizeDeepNotes, { enabled: v }),
     afterToggle: "onStudyWorkspaceToggled",
     status: (plugin) => `${studyWorkspace.normalizeDeepNotes(plugin.settings.deepNotes).sessions.length} session(s).`,
-    open: { label: "Open Deep Notes", run: (plugin) => plugin.activateStudyWorkspace("deepNotes") },
+    open: { label: t("study-tool-settings_0065"), run: (plugin) => plugin.activateStudyWorkspace("deepNotes") },
   },
   retention: {
     title: "Retention",
     description:
-      "A read-only 30-day card due forecast with overdue and new counts and the scheduler self-fitting card. It never changes a card schedule.",
+      t("study-tool-settings_0150"),
     enabledGetter: "retentionEnabled",
     enable: (plugin, v) => update(plugin, "retention", studyWorkspace.normalizeRetention, { enabled: v }),
     afterToggle: "onStudyWorkspaceToggled",
-    open: { label: "Open Retention", run: (plugin) => plugin.activateStudyWorkspace("retention") },
+    open: { label: t("study-tool-settings_0066"), run: (plugin) => plugin.activateStudyWorkspace("retention") },
   },
   vocabulary: {
     title: "Vocabulary",
     description:
-      "A local dictionary with bulk term|definition|example|media import, a due-date ladder and per-word correctness, streak, lapse and accuracy statistics.",
+      t("study-tool-settings_0151"),
     enabledGetter: "vocabularyEnabled",
     enable: (plugin, v) => update(plugin, "vocabulary", studyWorkspace.normalizeVocabulary, { enabled: v }),
     afterToggle: "onStudyWorkspaceToggled",
@@ -494,16 +495,16 @@ const PAGES = {
     fields: [
       {
         type: "toggle",
-        name: "WordNet offline dictionary",
-        desc: "Enables the full local WordNet lookup in Vocabulary. Import the four data.* files from that tab; nothing is bundled, downloaded or sent anywhere.",
+        name: t("study-tool-settings_0152"),
+        desc: t("study-tool-settings_0153"),
         get: (plugin) => wordnet.normalizeWordNetSettings(plugin.settings.wordNet).enabled,
         set: async (plugin, v) => update(plugin, "wordNet", wordnet.normalizeWordNetSettings, { enabled: v }),
       },
       {
         type: "text",
-        name: "WordNet data folder",
-        desc: "Vault folder that holds data.noun, data.verb, data.adj and data.adv.",
-        placeholder: "WordNet",
+        name: t("study-tool-settings_0154"),
+        desc: t("study-tool-settings_0155"),
+        placeholder: t("study-tool-settings_0067"),
         get: (plugin) => wordnet.normalizeWordNetSettings(plugin.settings.wordNet).folder,
         set: async (plugin, v) => {
           update(plugin, "wordNet", wordnet.normalizeWordNetSettings, { folder: v });
@@ -512,12 +513,12 @@ const PAGES = {
         },
       },
     ],
-    open: { label: "Open Vocabulary", run: (plugin) => plugin.activateStudyWorkspace("vocabulary") },
+    open: { label: t("study-tool-settings_0068"), run: (plugin) => plugin.activateStudyWorkspace("vocabulary") },
   },
   "advanced-tables": {
-    title: "Advanced Tables",
+    title: t("study-tool-settings_0156"),
     description:
-      "Edit rendered Markdown table cells in place, move between them with Tab, Shift+Tab, Enter, Shift+Enter or Alt+Arrow, format the selected cell and set its column alignment, evaluate TBLFM formulas, copy the table as CSV, sort body rows by a column, and use the toolbar to insert, delete or move rows and columns. Every table change rewrites the source table with padded columns, escaped pipes and a valid delimiter row. The palette's Tables: commands and the docked controls panel work on the table under the cursor in the editor, format one table or the whole note, add rows at the end, move the cursor out of the table and export CSV with or without the header row. Merged cells stay out of this slice.",
+      t("study-tool-settings_0157"),
     enabledGetter: "tableEditorEnabled",
     enable: (plugin, v) => update(plugin, "tableEditor", tableEditor.normalizeTableEditorSettings, { enabled: v }),
     afterToggle: "onTableEditorToggled",
@@ -525,29 +526,29 @@ const PAGES = {
     fields: [
       {
         type: "toggle",
-        name: "Bind Tab to cell navigation",
-        desc: "In an editable rendered table, Tab and Shift+Tab move between cells. Turn this off to leave the keys to the browser.",
+        name: t("study-tool-settings_0158"),
+        desc: t("study-tool-settings_0159"),
         get: (plugin) => tableEditor.normalizeTableEditorSettings(plugin.settings.tableEditor).bindTab,
         set: async (plugin, v) => update(plugin, "tableEditor", tableEditor.normalizeTableEditorSettings, { bindTab: v }),
       },
       {
         type: "toggle",
-        name: "Bind Enter to row navigation",
-        desc: "In an editable rendered table, Enter and Shift+Enter move down and up a row. Turn this off to leave the key to the browser.",
+        name: t("study-tool-settings_0160"),
+        desc: t("study-tool-settings_0161"),
         get: (plugin) => tableEditor.normalizeTableEditorSettings(plugin.settings.tableEditor).bindEnter,
         set: async (plugin, v) => update(plugin, "tableEditor", tableEditor.normalizeTableEditorSettings, { bindEnter: v }),
       },
       {
         type: "toggle",
-        name: "Pad cell width using spaces",
-        desc: "Pad every cell to the width of the longest value in its column. Off writes minimal cells that Obsidian still renders as a table.",
+        name: t("study-tool-settings_0162"),
+        desc: t("study-tool-settings_0163"),
         get: (plugin) => tableEditor.normalizeTableEditorSettings(plugin.settings.tableEditor).padCells,
         set: async (plugin, v) => update(plugin, "tableEditor", tableEditor.normalizeTableEditorSettings, { padCells: v }),
       },
       {
         type: "toggle",
-        name: "Show the table controls button",
-        desc: "Add a ribbon button that opens the docked table controls panel. The panel is also available from the command palette.",
+        name: t("study-tool-settings_0164"),
+        desc: t("study-tool-settings_0165"),
         get: (plugin) => tableEditor.normalizeTableEditorSettings(plugin.settings.tableEditor).showRibbon,
         set: async (plugin, v) => update(plugin, "tableEditor", tableEditor.normalizeTableEditorSettings, { showRibbon: v }),
         after: (plugin) => plugin.onTableEditorToggled(),
@@ -560,16 +561,16 @@ const PAGES = {
   citations: {
     title: "Citations",
     description:
-      "Import a BibTeX file from the vault into a local citation library, copy a formatted reference or create a citation note. No Zotero/ZotLit login, network request or automatic note write is added.",
+      t("study-tool-settings_0166"),
     enabledGetter: "citationsEnabled",
     enable: (plugin, v) => update(plugin, "citations", citations.normalizeCitationSettings, { enabled: v }),
     afterToggle: "onStudyWorkspaceToggled",
     fields: [
       {
         type: "text",
-        name: "Citation-note folder",
-        desc: "Where Create note writes a citation note. Existing files are never overwritten.",
-        placeholder: "Citations",
+        name: t("study-tool-settings_0167"),
+        desc: t("study-tool-settings_0168"),
+        placeholder: t("study-tool-settings_0069"),
         get: (plugin) => citations.normalizeCitationSettings(plugin.settings.citations).folder,
         set: async (plugin, v) => update(plugin, "citations", citations.normalizeCitationSettings, { folder: v }),
       },
@@ -578,20 +579,20 @@ const PAGES = {
       const data = citations.normalizeCitationSettings(plugin.settings.citations);
       return data.entries.length + " citation(s) in the local library.";
     },
-    open: { label: "Open Citations", run: (plugin) => plugin.activateStudyWorkspace("citations") },
+    open: { label: t("study-tool-settings_0070"), run: (plugin) => plugin.activateStudyWorkspace("citations") },
   },
   "reading-library": {
-    title: "Reading library",
+    title: t("study-tool-settings_0169"),
     description:
-      "A local bookshelf with want, reading and finished shelves, page progress, ratings and captured quotes. Adapted from Verso's library and quote idea; it reads no book text, calls no provider and writes no note.",
+      t("study-tool-settings_0170"),
     enabledGetter: "readingLibraryEnabled",
     enable: (plugin, v) => update(plugin, "readingLibrary", readingLibrary.normalizeLibrary, { enabled: v }),
     afterToggle: "onStudyWorkspaceToggled",
     fields: [
       {
         type: "toggle",
-        name: "Hide finished books on the All shelf",
-        desc: "Keep the main shelf focused on books you are reading or still plan to read. The Finished shelf still shows them.",
+        name: t("study-tool-settings_0171"),
+        desc: t("study-tool-settings_0172"),
         get: (plugin) => readingLibrary.normalizeLibrary(plugin.settings.readingLibrary).hideFinished,
         set: async (plugin, v) => update(plugin, "readingLibrary", readingLibrary.normalizeLibrary, { hideFinished: v }),
       },
@@ -600,28 +601,28 @@ const PAGES = {
       const summary = readingLibrary.librarySummary(readingLibrary.normalizeLibrary(plugin.settings.readingLibrary).books);
       return `${summary.total} book(s) · ${summary.reading} reading · ${summary.finished} finished · ${summary.quotes} quote(s).`;
     },
-    open: { label: "Open the bookshelf", run: (plugin) => plugin.activateStudyWorkspace("readingLibrary") },
+    open: { label: t("study-tool-settings_0071"), run: (plugin) => plugin.activateStudyWorkspace("readingLibrary") },
   },
   "quiz-index": {
-    title: "Quiz index",
+    title: t("study-tool-settings_0173"),
     description:
-      "A cross-vault index of inline quizzes and saved quizResults, with level/type counts, first-attempt accuracy, a folder topic index and a wrong-answer index.",
+      t("study-tool-settings_0174"),
     enabledGetter: "quizIndexEnabled",
     enable: (plugin, v) => update(plugin, "quizIndex", studyWorkspace.normalizeQuizIndex, { enabled: v }),
     afterToggle: "onStudyWorkspaceToggled",
     fields: [
       {
         type: "text",
-        name: "Folder filter",
-        desc: "Only index quizzes in this folder. Leave empty for the whole vault.",
-        placeholder: "Quizzes",
+        name: t("study-tool-settings_0175"),
+        desc: t("study-tool-settings_0176"),
+        placeholder: t("study-tool-settings_0072"),
         get: (plugin) => studyWorkspace.normalizeQuizIndex(plugin.settings.quizIndex).folder,
         set: async (plugin, v) => update(plugin, "quizIndex", studyWorkspace.normalizeQuizIndex, { folder: v }),
       },
       {
         type: "number",
-        name: "Index limit",
-        desc: "How many quiz notes the index may read (1-200).",
+        name: t("study-tool-settings_0177"),
+        desc: t("study-tool-settings_0178"),
         min: 1,
         max: 200,
         get: (plugin) => studyWorkspace.normalizeQuizIndex(plugin.settings.quizIndex).limit,
@@ -629,8 +630,8 @@ const PAGES = {
       },
       {
         type: "toggle",
-        name: "Record inline quiz attempts",
-        desc: "Store a compact per-question attempt when an identified mcq-quiz block is completed. The note itself is never changed.",
+        name: t("study-tool-settings_0179"),
+        desc: t("study-tool-settings_0180"),
         get: (plugin) => studyWorkspace.normalizeQuizIndex(plugin.settings.quizIndex).recordAttempts === true,
         set: async (plugin, v) => update(plugin, "quizIndex", studyWorkspace.normalizeQuizIndex, { recordAttempts: v }),
       },
@@ -639,12 +640,12 @@ const PAGES = {
       const attempts = studyWorkspace.normalizeQuizIndex(plugin.settings.quizIndex).attempts.length;
       return `${attempts} recorded attempt note group(s).`;
     },
-    open: { label: "Open Quiz index", run: (plugin) => plugin.activateStudyWorkspace("quizIndex") },
+    open: { label: t("study-tool-settings_0073"), run: (plugin) => plugin.activateStudyWorkspace("quizIndex") },
   },
   "quiz-maker": {
-    title: "Quiz Maker blocks",
+    title: t("study-tool-settings_0181"),
     description:
-      "Play named study packs in local quiz-maker blocks: assertion-and-reason, error-correction, evidence-selection and branching-scenario questions. Answers are not recorded.",
+      t("study-tool-settings_0182"),
     enabledGetter: "quizMakerEnabled",
     enable: (plugin, v) => {
       plugin.settings.quizMaker = { ...plugin.settings.quizMaker, enabled: v };
@@ -653,9 +654,9 @@ const PAGES = {
     note: "The block is read-only: it does not write attempts, history or a schedule.",
   },
   "sat-math": {
-    title: "SAT math solver",
+    title: t("study-tool-settings_0183"),
     description:
-      "Solve linear equations, inequalities, quadratics, 2x2 systems, percentages, ratios and two-point line equations with step-by-step local working in sat-math blocks. No scaled score is estimated without an official curve.",
+      t("study-tool-settings_0184"),
     enabledGetter: "satMathEnabled",
     enable: (plugin, v) => {
       plugin.settings.satMath = { ...plugin.settings.satMath, enabled: v };
@@ -663,9 +664,9 @@ const PAGES = {
     afterToggle: "refreshViews",
   },
   "cbt-exam": {
-    title: "CBT exam blocks",
+    title: t("study-tool-settings_0185"),
     description:
-      "Run a local exam navigator with answer flags, a submit score, per-topic breakdown, per-exam attempt history and a missed-first adaptive review pass in cbt-exam blocks. The note itself is never changed.",
+      t("study-tool-settings_0186"),
     enabledGetter: "cbtExamEnabled",
     enable: (plugin, v) => {
       plugin.settings.cbtExam = { ...plugin.settings.cbtExam, enabled: v };
@@ -674,9 +675,9 @@ const PAGES = {
     note: "Attempt history stays in plugin data. The binary .vce converter is not included.",
   },
   "sfc-cards": {
-    title: "SFC card blocks",
+    title: t("study-tool-settings_0187"),
     description:
-      "Study basic, reversed, cloze, essay, worked-solution, wrong-answer-sprint and source-marked cards in local sfc-cards blocks. Reveals and self-checks are local and are not recorded.",
+      t("study-tool-settings_0188"),
     enabledGetter: "sfcCardsEnabled",
     enable: (plugin, v) => {
       plugin.settings.sfcCards = { ...plugin.settings.sfcCards, enabled: v };
@@ -684,17 +685,17 @@ const PAGES = {
     afterToggle: "refreshViews",
   },
   "course-health": {
-    title: "Course health",
+    title: t("study-tool-settings_0189"),
     description:
-      "Offline checks for missing grades, low attendance, overdue course tasks and an exam close by with topic passes left. Canvas sync is not included.",
+      t("study-tool-settings_0190"),
     enabledGetter: "courseHealthEnabled",
     enable: (plugin, v) => update(plugin, "courseHealth", courseHealth.normalizeCourseHealthSettings, { enabled: v }),
     afterToggle: "onStudyWorkspaceToggled",
     fields: [
       {
         type: "number",
-        name: "Attendance threshold (%)",
-        desc: "A course below this share of attended lectures is flagged.",
+        name: t("study-tool-settings_0191"),
+        desc: t("study-tool-settings_0192"),
         min: 1,
         max: 100,
         get: (plugin) => courseHealth.normalizeCourseHealthSettings(plugin.settings.courseHealth).attendanceThreshold,
@@ -702,8 +703,8 @@ const PAGES = {
       },
       {
         type: "number",
-        name: "Exam window (days)",
-        desc: "How close an exam must be to count as a risk.",
+        name: t("study-tool-settings_0193"),
+        desc: t("study-tool-settings_0194"),
         min: 1,
         max: 120,
         get: (plugin) => courseHealth.normalizeCourseHealthSettings(plugin.settings.courseHealth).examWindowDays,
@@ -711,36 +712,36 @@ const PAGES = {
       },
       {
         type: "number",
-        name: "Minimum sessions",
-        desc: "Below this many logged sessions, attendance is reported as too thin to judge.",
+        name: t("study-tool-settings_0195"),
+        desc: t("study-tool-settings_0196"),
         min: 1,
         max: 50,
         get: (plugin) => courseHealth.normalizeCourseHealthSettings(plugin.settings.courseHealth).minSessions,
         set: async (plugin, v) => update(plugin, "courseHealth", courseHealth.normalizeCourseHealthSettings, { minSessions: v }),
       },
     ],
-    open: { label: "Run the health check", run: (plugin) => plugin.activateStudyWorkspace("health") },
+    open: { label: t("study-tool-settings_0074"), run: (plugin) => plugin.activateStudyWorkspace("health") },
   },
   "read-aloud": {
-    title: "Read aloud",
+    title: t("study-tool-settings_0197"),
     description:
-      "Speak the active note with the device speech voice, sentence by sentence. Full note, 90-second briefing and key-points styles are local; cached audio and provider voices are not part of this module.",
+      t("study-tool-settings_0198"),
     enabledGetter: "readAloudEnabled",
     enable: (plugin, v) => update(plugin, "readAloud", readAloud.normalizeReadAloudSettings, { enabled: v }),
     afterToggle: "onStudyWorkspaceToggled",
     fields: [
       {
         type: "dropdown",
-        name: "Reading style",
-        desc: "Briefing and key points speak a shorter extract; full note reads everything.",
+        name: t("study-tool-settings_0199"),
+        desc: t("study-tool-settings_0200"),
         options: readAloud.READ_ALOUD_STYLES.map((style) => ({ id: style.id, label: style.label })),
         get: (plugin) => readAloud.normalizeReadAloudSettings(plugin.settings.readAloud).style,
         set: async (plugin, v) => update(plugin, "readAloud", readAloud.normalizeReadAloudSettings, { style: v }),
       },
       {
         type: "number",
-        name: "Speech rate",
-        desc: "0.5 to 2. The device voice decides how this sounds.",
+        name: t("study-tool-settings_0201"),
+        desc: t("study-tool-settings_0202"),
         min: 0.5,
         max: 2,
         get: (plugin) => readAloud.normalizeReadAloudSettings(plugin.settings.readAloud).rate,
@@ -748,8 +749,8 @@ const PAGES = {
       },
       {
         type: "number",
-        name: "Speech pitch",
-        desc: "0 to 2.",
+        name: t("study-tool-settings_0203"),
+        desc: t("study-tool-settings_0204"),
         min: 0,
         max: 2,
         get: (plugin) => readAloud.normalizeReadAloudSettings(plugin.settings.readAloud).pitch,
@@ -757,203 +758,203 @@ const PAGES = {
       },
       {
         type: "text",
-        name: "Preferred voice",
-        desc: "Optional device voice name. Leave empty to use the system default.",
+        name: t("study-tool-settings_0205"),
+        desc: t("study-tool-settings_0206"),
         get: (plugin) => readAloud.normalizeReadAloudSettings(plugin.settings.readAloud).voice,
         set: async (plugin, v) => update(plugin, "readAloud", readAloud.normalizeReadAloudSettings, { voice: v }),
       },
       {
         type: "dropdown",
-        name: "Code blocks",
-        desc: "Skip fenced code while reading aloud, or read it as text.",
+        name: t("study-tool-settings_0207"),
+        desc: t("study-tool-settings_0208"),
         options: readAloud.CODE_BLOCK_MODES.map((mode) => ({ id: mode.id, label: mode.label })),
         get: (plugin) => readAloud.normalizeReadAloudSettings(plugin.settings.readAloud).codeBlocks,
         set: async (plugin, v) => update(plugin, "readAloud", readAloud.normalizeReadAloudSettings, { codeBlocks: v }),
       },
       {
         type: "toggle",
-        name: "Skip website URLs",
-        desc: "Drop bare http(s) and www addresses from the spoken text and keep link labels. Off by default.",
+        name: t("study-tool-settings_0209"),
+        desc: t("study-tool-settings_0210"),
         get: (plugin) => readAloud.normalizeReadAloudSettings(plugin.settings.readAloud).skipUrls,
         set: async (plugin, v) => update(plugin, "readAloud", readAloud.normalizeReadAloudSettings, { skipUrls: v }),
       },
       {
         type: "toggle",
-        name: "Spell out acronyms",
-        desc: "Read NASA as N A S A. Off by default.",
+        name: t("study-tool-settings_0211"),
+        desc: t("study-tool-settings_0212"),
         get: (plugin) => readAloud.normalizeReadAloudSettings(plugin.settings.readAloud).spellAcronyms,
         set: async (plugin, v) => update(plugin, "readAloud", readAloud.normalizeReadAloudSettings, { spellAcronyms: v }),
       },
       {
         type: "text",
-        name: "Voice memo folder",
-        desc: "Where a recorded memo is saved. Defaults to Recordings.",
+        name: t("study-tool-settings_0213"),
+        desc: t("study-tool-settings_0214"),
         get: (plugin) => voiceMemo.normalizeVoiceMemoSettings(plugin.settings.voiceMemo).folder,
         set: async (plugin, v) => update(plugin, "voiceMemo", voiceMemo.normalizeVoiceMemoSettings, { folder: v }),
       },
       {
         type: "text",
-        name: "Voice memo daily-note folder",
-        desc: "Optional. When set, stopping a recording also appends one timestamped line to YYYY-MM-DD.md in this folder; the note is created only if it is missing. Leave empty to save audio only.",
+        name: t("study-tool-settings_0215"),
+        desc: t("study-tool-settings_0216"),
         get: (plugin) => voiceMemo.normalizeVoiceMemoSettings(plugin.settings.voiceMemo).dailyNoteFolder,
         set: async (plugin, v) => update(plugin, "voiceMemo", voiceMemo.normalizeVoiceMemoSettings, { dailyNoteFolder: v }),
       },
       {
         type: "toggle",
-        name: "Local transcription (Whisper)",
-        desc: "Transcribe a recording on this computer with whisper.cpp. Off by default, desktop only, and no audio is uploaded. Run Audio: set up local transcription… to download the program and model.",
+        name: t("study-tool-settings_0217"),
+        desc: t("study-tool-settings_0218"),
         get: (plugin) => whisperRegistry.normalizeAudioTranscriptionSettings(plugin.settings.audioTranscription).enabled,
         set: async (plugin, v) => update(plugin, "audioTranscription", whisperRegistry.normalizeAudioTranscriptionSettings, { enabled: v }),
       },
       {
         type: "dropdown",
-        name: "Transcription model",
-        desc: "Base English is the recommended default. An English-only file is swapped for the multilingual file when the language is not English or is auto-detected.",
+        name: t("study-tool-settings_0219"),
+        desc: t("study-tool-settings_0220"),
         options: whisperRegistry.modelOptions(),
         get: (plugin) => whisperRegistry.normalizeAudioTranscriptionSettings(plugin.settings.audioTranscription).model,
         set: async (plugin, v) => update(plugin, "audioTranscription", whisperRegistry.normalizeAudioTranscriptionSettings, { model: v }),
       },
       {
         type: "text",
-        name: "Transcription language",
-        desc: "A two-letter code such as en, de or es, or auto to let whisper.cpp detect it.",
-        placeholder: "en",
+        name: t("study-tool-settings_0221"),
+        desc: t("study-tool-settings_0222"),
+        placeholder: t("study-tool-settings_0075"),
         get: (plugin) => whisperRegistry.normalizeAudioTranscriptionSettings(plugin.settings.audioTranscription).language,
         set: async (plugin, v) => update(plugin, "audioTranscription", whisperRegistry.normalizeAudioTranscriptionSettings, { language: v }),
       },
       {
         type: "toggle",
-        name: "Timestamped transcripts",
-        desc: "Write one [mm:ss] marker per spoken segment. Off writes plain paragraphs.",
+        name: t("study-tool-settings_0223"),
+        desc: t("study-tool-settings_0224"),
         get: (plugin) => whisperRegistry.normalizeAudioTranscriptionSettings(plugin.settings.audioTranscription).timestamps,
         set: async (plugin, v) => update(plugin, "audioTranscription", whisperRegistry.normalizeAudioTranscriptionSettings, { timestamps: v }),
       },
       {
         type: "text",
-        name: "Transcript folder",
-        desc: "Where transcript notes are saved. Defaults to Recordings/Transcripts.",
-        placeholder: "Recordings/Transcripts",
+        name: t("study-tool-settings_0225"),
+        desc: t("study-tool-settings_0226"),
+        placeholder: t("study-tool-settings_0076"),
         get: (plugin) => whisperRegistry.normalizeAudioTranscriptionSettings(plugin.settings.audioTranscription).folder,
         set: async (plugin, v) => update(plugin, "audioTranscription", whisperRegistry.normalizeAudioTranscriptionSettings, { folder: v }),
       },
       {
         type: "text",
-        name: "Local transcription program",
-        desc: "Optional path to your own whisper-cli, for example a Homebrew install. Leave empty to use the managed download.",
+        name: t("study-tool-settings_0227"),
+        desc: t("study-tool-settings_0228"),
         get: (plugin) => whisperRegistry.normalizeAudioTranscriptionSettings(plugin.settings.audioTranscription).binaryPath,
         set: async (plugin, v) => update(plugin, "audioTranscription", whisperRegistry.normalizeAudioTranscriptionSettings, { binaryPath: v }),
       },
     ],
     note: "Setup downloads whisper.cpp and its model into this plugin's own data folder after a confirmation, verifies their SHA-256 and records what was installed. Nothing is uploaded and no transcript is graded.",
-    open: { label: "Open Read aloud", run: (plugin) => plugin.activateStudyWorkspace("readAloud") },
+    open: { label: t("study-tool-settings_0077"), run: (plugin) => plugin.activateStudyWorkspace("readAloud") },
   },
   "lecture-notes": {
-    title: "Lecture notes",
+    title: t("study-tool-settings_0229"),
     description:
-      "Compiles the local lecture log into one note with an overview, key concepts, a Term: definition table and one section per lecture. It previews the note and never overwrites an existing file.",
+      t("study-tool-settings_0230"),
     enabledGetter: "lectureCompilerEnabled",
     enable: (plugin, v) => update(plugin, "lectureCompiler", lectureCompiler.normalizeLectureCompilerSettings, { enabled: v }),
     afterToggle: "onStudyWorkspaceToggled",
     fields: [
       {
         type: "text",
-        name: "Output folder",
-        desc: "Vault folder for compiled lecture notes. Leave empty for the vault root.",
-        placeholder: "Lecture notes",
+        name: t("study-tool-settings_0231"),
+        desc: t("study-tool-settings_0232"),
+        placeholder: t("study-tool-settings_0078"),
         get: (plugin) => lectureCompiler.normalizeLectureCompilerSettings(plugin.settings.lectureCompiler).folder,
         set: async (plugin, v) => update(plugin, "lectureCompiler", lectureCompiler.normalizeLectureCompilerSettings, { folder: v }),
       },
       {
         type: "toggle",
-        name: "Include an overview",
-        desc: "Add a short overview paragraph at the top of the note.",
+        name: t("study-tool-settings_0233"),
+        desc: t("study-tool-settings_0234"),
         get: (plugin) => lectureCompiler.normalizeLectureCompilerSettings(plugin.settings.lectureCompiler).includeOverview,
         set: async (plugin, v) => update(plugin, "lectureCompiler", lectureCompiler.normalizeLectureCompilerSettings, { includeOverview: v }),
       },
       {
         type: "toggle",
-        name: "Include key concepts",
-        desc: "Add a bullet list of the topics named in the log.",
+        name: t("study-tool-settings_0235"),
+        desc: t("study-tool-settings_0236"),
         get: (plugin) => lectureCompiler.normalizeLectureCompilerSettings(plugin.settings.lectureCompiler).includeConcepts,
         set: async (plugin, v) => update(plugin, "lectureCompiler", lectureCompiler.normalizeLectureCompilerSettings, { includeConcepts: v }),
       },
       {
         type: "toggle",
-        name: "Include a vocabulary table",
-        desc: "Add a Term: definition table built from the log.",
+        name: t("study-tool-settings_0237"),
+        desc: t("study-tool-settings_0238"),
         get: (plugin) => lectureCompiler.normalizeLectureCompilerSettings(plugin.settings.lectureCompiler).includeVocabulary,
         set: async (plugin, v) => update(plugin, "lectureCompiler", lectureCompiler.normalizeLectureCompilerSettings, { includeVocabulary: v }),
       },
       {
         type: "toggle",
-        name: "Include per-lecture sections",
-        desc: "Add one section per lecture with its topics.",
+        name: t("study-tool-settings_0239"),
+        desc: t("study-tool-settings_0240"),
         get: (plugin) => lectureCompiler.normalizeLectureCompilerSettings(plugin.settings.lectureCompiler).includeSections,
         set: async (plugin, v) => update(plugin, "lectureCompiler", lectureCompiler.normalizeLectureCompilerSettings, { includeSections: v }),
       },
     ],
-    open: { label: "Open Lecture notes", run: (plugin) => plugin.activateStudyWorkspace("lectures") },
+    open: { label: t("study-tool-settings_0079"), run: (plugin) => plugin.activateStudyWorkspace("lectures") },
   },
   "audio-bookmarks": {
-    title: "Audio bookmarks",
+    title: t("study-tool-settings_0241"),
     description:
-      "Timestamp bookmarks and chapters for an audio attachment, with a copyable Obsidian media link. Recording and playback stay out of scope.",
+      t("study-tool-settings_0242"),
     enabledGetter: "audioBookmarksEnabled",
     enable: (plugin, v) => update(plugin, "audioBookmarks", audioBookmarks.normalizeAudioBookmarkSettings, { enabled: v }),
     afterToggle: "onStudyWorkspaceToggled",
     status: (plugin) => `${audioBookmarks.normalizeAudioBookmarkSettings(plugin.settings.audioBookmarks).entries.length} bookmark(s).`,
-    open: { label: "Open Bookmarks", run: (plugin) => plugin.activateStudyWorkspace("bookmarks") },
+    open: { label: t("study-tool-settings_0080"), run: (plugin) => plugin.activateStudyWorkspace("bookmarks") },
   },
   "feynman-ai": {
-    title: "Feynman AI feedback",
+    title: t("study-tool-settings_0243"),
     description:
-      "Sends a saved four-step explanation to the AI provider already configured under MCQ Tracker, AI, only after you press the button. It scores clarity, accuracy and simplicity and stores the result beside the manual score.",
+      t("study-tool-settings_0244"),
     enabledGetter: "feynmanAiEnabled",
     enable: (plugin, v) => update(plugin, "feynmanAi", feynmanAi.normalizeFeynmanAiSettings, { enabled: v }),
     afterToggle: "onStudyWorkspaceToggled",
     note: "This module has no key of its own: it uses the existing AI settings and makes a request only on an explicit button press.",
-    open: { label: "Open AI feedback", run: (plugin) => plugin.activateStudyWorkspace("feynmanAi") },
+    open: { label: t("study-tool-settings_0081"), run: (plugin) => plugin.activateStudyWorkspace("feynmanAi") },
   },
   "pdf-annotations": {
-    title: "PDF annotations",
+    title: t("study-tool-settings_0245"),
     description:
-      "A read-only index of the .annotations.md sidecars already in the vault: PDF, page, type, colour and summary, with Open PDF and Open sidecar actions.",
+      t("study-tool-settings_0246"),
     enabledGetter: "pdfAnnotationIndexEnabled",
     enable: (plugin, v) => update(plugin, "pdfAnnotationIndex", pdfAnnotationIndex.normalizePdfAnnotationIndexSettings, { enabled: v }),
     afterToggle: "onStudyWorkspaceToggled",
     fields: [
       {
         type: "text",
-        name: "Folder filter",
-        desc: "Only index sidecars under this folder. Leave empty for the whole vault.",
-        placeholder: "PDFs",
+        name: t("study-tool-settings_0247"),
+        desc: t("study-tool-settings_0248"),
+        placeholder: t("study-tool-settings_0082"),
         get: (plugin) => pdfAnnotationIndex.normalizePdfAnnotationIndexSettings(plugin.settings.pdfAnnotationIndex).folder,
         set: async (plugin, v) => update(plugin, "pdfAnnotationIndex", pdfAnnotationIndex.normalizePdfAnnotationIndexSettings, { folder: v }),
       },
       {
         type: "number",
-        name: "File limit",
-        desc: "How many sidecars one scan may read (1-500).",
+        name: t("study-tool-settings_0249"),
+        desc: t("study-tool-settings_0250"),
         min: 1,
         max: 500,
         get: (plugin) => pdfAnnotationIndex.normalizePdfAnnotationIndexSettings(plugin.settings.pdfAnnotationIndex).limit,
         set: async (plugin, v) => update(plugin, "pdfAnnotationIndex", pdfAnnotationIndex.normalizePdfAnnotationIndexSettings, { limit: v }),
       },
     ],
-    open: { label: "Open PDF annotations", run: (plugin) => plugin.activateStudyWorkspace("pdfAnnotations") },
+    open: { label: t("study-tool-settings_0083"), run: (plugin) => plugin.activateStudyWorkspace("pdfAnnotations") },
   },
   "scheduler-fit": {
-    title: "Scheduler fitting",
+    title: t("study-tool-settings_0251"),
     description:
-      "Fits request_retention per deck from the review counters cards already keep. It suggests a bounded 0.85-0.95 target and only changes that deck's FSRS retention when you press Apply. The 21 FSRS weights stay fixed at the shipped defaults.",
+      t("study-tool-settings_0252"),
     enabledGetter: "schedulerFitEnabled",
     enable: (plugin, v) => update(plugin, "schedulerFit", schedulerFit.normalizeSchedulerFitSettings, { enabled: v }),
     afterToggle: "onStudyWorkspaceToggled",
     fields: [
       {
         type: "number",
-        name: "Minimum review samples",
-        desc: "How many card reviews must exist before a fit is offered (10-500).",
+        name: t("study-tool-settings_0253"),
+        desc: t("study-tool-settings_0254"),
         min: 10,
         max: 500,
         get: (plugin) => schedulerFit.normalizeSchedulerFitSettings(plugin.settings.schedulerFit).minSamples,
@@ -961,20 +962,20 @@ const PAGES = {
       },
     ],
     note: "Apply and Reset live in Settings -> MCQ Tracker -> Scheduler; the Retention tab links there. Weights are never trained.",
-    open: { label: "Open Scheduler settings", run: (plugin) => plugin.openSettings() },
+    open: { label: t("study-tool-settings_0084"), run: (plugin) => plugin.openSettings() },
   },
   "study-map": {
-    title: "Study map",
+    title: t("study-tool-settings_0255"),
     description:
-      "A study-map block that turns a note or an inline outline into a read-only tree with key terms and a summary, and links back to the source note. No model or network request is made.",
+      t("study-tool-settings_0256"),
     enabledGetter: "studyMapEnabled",
     enable: (plugin, v) => update(plugin, "studyMap", studyMap.normalizeStudyMapSettings, { enabled: v }),
     afterToggle: "onStudyWorkspaceToggled",
     fields: [
       {
         type: "number",
-        name: "Key terms",
-        desc: "How many repeated terms the map extracts (3-20).",
+        name: t("study-tool-settings_0257"),
+        desc: t("study-tool-settings_0258"),
         min: 3,
         max: 20,
         get: (plugin) => studyMap.normalizeStudyMapSettings(plugin.settings.studyMap).terms,
@@ -982,8 +983,8 @@ const PAGES = {
       },
       {
         type: "number",
-        name: "Outline depth",
-        desc: "How deep the outline tree may go (1-6).",
+        name: t("study-tool-settings_0259"),
+        desc: t("study-tool-settings_0260"),
         min: 1,
         max: 6,
         get: (plugin) => studyMap.normalizeStudyMapSettings(plugin.settings.studyMap).depth,
@@ -993,17 +994,17 @@ const PAGES = {
     note: "These options are the defaults for new study-map blocks; a block can override them with Terms: and Depth:.",
   },
   "vault-search": {
-    title: "Vault search",
+    title: t("study-tool-settings_0261"),
     description:
-      "A vault-search block that ranks Markdown notes with a local BM25-style index and shows a cited snippet plus an Open note action. No embeddings or remote model are used.",
+      t("study-tool-settings_0262"),
     enabledGetter: "vaultSearchEnabled",
     enable: (plugin, v) => update(plugin, "vaultSearch", vaultSearch.normalizeVaultSearchSettings, { enabled: v }),
     afterToggle: "onStudyWorkspaceToggled",
     fields: [
       {
         type: "number",
-        name: "Results per search",
-        desc: "How many cited results a block shows (1-20).",
+        name: t("study-tool-settings_0263"),
+        desc: t("study-tool-settings_0264"),
         min: 1,
         max: 20,
         get: (plugin) => vaultSearch.normalizeVaultSearchSettings(plugin.settings.vaultSearch).limit,
@@ -1013,18 +1014,18 @@ const PAGES = {
     note: "A vault-search block can override the count with Limit:.",
   },
   "card-archive": {
-    title: "Card archive",
+    title: t("study-tool-settings_0265"),
     description:
-      "Exports every card note's Markdown, deck and course into one versioned JSON file, and restores it with explicit skip or overwrite modes. Other notes are never deleted.",
+      t("study-tool-settings_0266"),
     enabledGetter: "cardArchiveEnabled",
     enable: (plugin, v) => update(plugin, "cardArchive", cardArchive.normalizeCardArchiveSettings, { enabled: v }),
     afterToggle: "onStudyWorkspaceToggled",
     fields: [
       {
         type: "text",
-        name: "Archive folder",
-        desc: "Vault folder for the exported JSON archive.",
-        placeholder: "Archive",
+        name: t("study-tool-settings_0267"),
+        desc: t("study-tool-settings_0268"),
+        placeholder: t("study-tool-settings_0085"),
         get: (plugin) => cardArchive.normalizeCardArchiveSettings(plugin.settings.cardArchive).folder,
         set: async (plugin, v) => update(plugin, "cardArchive", cardArchive.normalizeCardArchiveSettings, { folder: v }),
       },
@@ -1032,17 +1033,17 @@ const PAGES = {
     note: "Run Flashcards: export a portable archive and Flashcards: import a portable archive from the command palette.",
   },
   "study-nudge": {
-    title: "Study nudge",
+    title: t("study-tool-settings_0269"),
     description:
-      "One in-app Notice a day naming due questions, cards and tasks, plus an optional ribbon label. Off by default; no operating-system permission is requested here.",
+      t("study-tool-settings_0270"),
     enabledGetter: "studyNudgeEnabled",
     enable: (plugin, v) => update(plugin, "studyNudge", studyNudge.normalizeStudyNudgeSettings, { enabled: v }),
     afterToggle: ["onStudyWorkspaceToggled", "refreshStudyNudgeLabel"],
     fields: [
       {
         type: "number",
-        name: "Earliest hour",
-        desc: "Do not show the nudge before this hour (0-23).",
+        name: t("study-tool-settings_0271"),
+        desc: t("study-tool-settings_0272"),
         min: 0,
         max: 23,
         get: (plugin) => studyNudge.normalizeStudyNudgeSettings(plugin.settings.studyNudge).hour,
@@ -1050,8 +1051,8 @@ const PAGES = {
       },
       {
         type: "number",
-        name: "Quiet hours start",
-        desc: "Start of the quiet window (0-23).",
+        name: t("study-tool-settings_0273"),
+        desc: t("study-tool-settings_0274"),
         min: 0,
         max: 23,
         get: (plugin) => studyNudge.normalizeStudyNudgeSettings(plugin.settings.studyNudge).quietFrom,
@@ -1059,8 +1060,8 @@ const PAGES = {
       },
       {
         type: "number",
-        name: "Quiet hours end",
-        desc: "End of the quiet window (0-23).",
+        name: t("study-tool-settings_0275"),
+        desc: t("study-tool-settings_0276"),
         min: 0,
         max: 23,
         get: (plugin) => studyNudge.normalizeStudyNudgeSettings(plugin.settings.studyNudge).quietTo,
@@ -1068,34 +1069,34 @@ const PAGES = {
       },
       {
         type: "toggle",
-        name: "Name the counts in the ribbon label",
-        desc: "The Today ribbon label names due questions, cards and tasks while the nudge is on.",
+        name: t("study-tool-settings_0277"),
+        desc: t("study-tool-settings_0278"),
         get: (plugin) => studyNudge.normalizeStudyNudgeSettings(plugin.settings.studyNudge).ribbonLabel,
         set: async (plugin, v) => update(plugin, "studyNudge", studyNudge.normalizeStudyNudgeSettings, { ribbonLabel: v }),
       },
     ],
     note: "The reminder can also be delivered as a desktop notification under MCQ Tracker, Review.",
-    open: { label: "Open Today", run: (plugin) => plugin.activateToday() },
+    open: { label: t("study-tool-settings_0086"), run: (plugin) => plugin.activateToday() },
   },
   "course-templates": {
-    title: "Course templates",
+    title: t("study-tool-settings_0279"),
     description:
-      "Maps five note types (lecture, unit, review, assignment, syllabus) to editable local templates with {{course}}, {{title}}, {{date}} and {{type}} placeholders.",
+      t("study-tool-settings_0280"),
     enabledGetter: "courseTemplatesEnabled",
     enable: (plugin, v) => update(plugin, "courseTemplates", courseTemplates.normalizeCourseTemplates, { enabled: v }),
     afterToggle: "onStudyWorkspaceToggled",
     fields: [
       {
         type: "text",
-        name: "Course notes folder",
-        desc: "Vault folder for notes created from a template.",
-        placeholder: "Courses",
+        name: t("study-tool-settings_0281"),
+        desc: t("study-tool-settings_0282"),
+        placeholder: t("study-tool-settings_0087"),
         get: (plugin) => courseTemplates.normalizeCourseTemplates(plugin.settings.courseTemplates).folder,
         set: async (plugin, v) => update(plugin, "courseTemplates", courseTemplates.normalizeCourseTemplates, { folder: v }),
       },
     ],
     status: (plugin) => `${courseTemplates.normalizeCourseTemplates(plugin.settings.courseTemplates).templates.length} template(s) available.`,
-    open: { label: "Create a course note", run: (plugin) => plugin.openCourseNoteBuilder() },
+    open: { label: t("study-tool-settings_0088"), run: (plugin) => plugin.openCourseNoteBuilder() },
   },
 };
 
@@ -1115,8 +1116,8 @@ function renderStudyToolSettings(containerEl, plugin, redisplay, moduleId) {
   new Setting(containerEl)
     .setName(`Enable ${entry.label}`)
     .setDesc(page.toggleDesc || DISABLED_HINT)
-    .addToggle((t) =>
-      t.setValue(plugin[page.enabledGetter]()).onChange(async (v) => {
+    .addToggle((field) =>
+      field.setValue(plugin[page.enabledGetter]()).onChange(async (v) => {
         page.enable(plugin, v);
         await plugin.save();
         await refreshModule(plugin, page.afterToggle);
@@ -1130,7 +1131,7 @@ function renderStudyToolSettings(containerEl, plugin, redisplay, moduleId) {
     } catch (e) {
       status = "The data for this tool could not be read right now.";
     }
-    if (status) new Setting(containerEl).setName("Current data").setDesc(status);
+    if (status) new Setting(containerEl).setName(t("study-tool-settings_0001")).setDesc(status);
   }
   for (const field of page.fields || []) renderField(containerEl, field, plugin);
   if (page.note) {
@@ -1138,8 +1139,8 @@ function renderStudyToolSettings(containerEl, plugin, redisplay, moduleId) {
   }
   if (page.open) {
     new Setting(containerEl)
-      .setName("Open the tool")
-      .setDesc("The same view is available from its ribbon entry and command.")
+      .setName(t("study-tool-settings_0002"))
+      .setDesc(t("study-tool-settings_0003"))
       .addButton((b) => b.setButtonText(page.open.label).onClick(() => page.open.run(plugin)));
   }
 }

@@ -1,0 +1,44 @@
+{
+  "settings-backup_0001": {
+    "en": "That backup is not valid JSON.",
+    "es": "Esa copia no es un JSON válido.",
+    "ctx": "parseBackupText validation error",
+    "vars": []
+  },
+  "settings-backup_0002": {
+    "en": "That backup does not hold plugin settings.",
+    "es": "Esa copia no contiene ajustes del plugin.",
+    "ctx": "parseBackupText validation error",
+    "vars": []
+  },
+  "settings-backup_0003": {
+    "en": "The vault adapter is not available.",
+    "es": "El adaptador del vault no está disponible.",
+    "ctx": "thrown error",
+    "vars": []
+  },
+  "settings-backup_0004": {
+    "en": "The vault adapter cannot write here.",
+    "es": "El adaptador del vault no puede escribir aquí.",
+    "ctx": "thrown error",
+    "vars": []
+  },
+  "settings-backup_0005": {
+    "en": "The vault adapter cannot read here.",
+    "es": "El adaptador del vault no puede leer aquí.",
+    "ctx": "thrown error",
+    "vars": []
+  },
+  "settings-backup_0006": {
+    "en": "That is not a settings backup.",
+    "es": "Eso no es una copia de ajustes.",
+    "ctx": "thrown error",
+    "vars": []
+  },
+  "settings-backup_0007": {
+    "en": "Restore plugin settings from backup",
+    "es": "Restaurar los ajustes del plugin desde una copia",
+    "ctx": "QtFuzzySuggestModal qtDialogLabel",
+    "vars": []
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "cards_0001": {
+    "en": "Again",
+    "ctx": "prop label: @32",
+    "vars": []
+  },
+  "cards_0002": {
+    "en": "Hard",
+    "ctx": "prop label: @33",
+    "vars": []
+  },
+  "cards_0003": {
+    "en": "Good",
+    "ctx": "prop label: @34",
+    "vars": []
+  },
+  "cards_0004": {
+    "en": "Easy",
+    "ctx": "prop label: @35",
+    "vars": []
+  }
+}

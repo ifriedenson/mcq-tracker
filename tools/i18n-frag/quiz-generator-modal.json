@@ -1,0 +1,587 @@
+{
+  "quiz-generator-modal_0001": {
+    "en": "My notes",
+    "ctx": "prop label: @19",
+    "vars": [],
+    "es": "Mis notas"
+  },
+  "quiz-generator-modal_0002": {
+    "en": "My prompt (AI's own knowledge)",
+    "ctx": "prop label: @24",
+    "vars": [],
+    "es": "Mi instrucción (conocimiento propio de la IA)"
+  },
+  "quiz-generator-modal_0003": {
+    "en": "PDFs in my vault",
+    "ctx": "prop label: @29",
+    "vars": [],
+    "es": "PDF del vault"
+  },
+  "quiz-generator-modal_0004": {
+    "en": "Text I paste",
+    "ctx": "prop label: @34",
+    "vars": [],
+    "es": "Pegar texto"
+  },
+  "quiz-generator-modal_0005": {
+    "en": "Find or generate quiz questions",
+    "ctx": "prop text: @108",
+    "vars": [],
+    "es": "Buscar o generar preguntas de cuestionario"
+  },
+  "quiz-generator-modal_0006": {
+    "en": "Ask for the kind of question you want, use your own notes, or give it a PDF or pasted source. Drafts are shown here first; nothing is written until you confirm.",
+    "ctx": "prop text: @111",
+    "vars": [],
+    "es": "Pide el tipo de pregunta que quieras, usa tus notas o dale un PDF o un texto pegado. Los borradores se muestran aquí primero; no se escribe nada hasta que confirmes."
+  },
+  "quiz-generator-modal_0007": {
+    "en": "Turn on AI features and choose a provider under Settings → MCQ Tracker → AI first. Nothing is sent until you press Generate draft.",
+    "ctx": "prop text: @114",
+    "vars": [],
+    "es": "Activa las funciones de IA y elige un proveedor en Ajustes → MCQ Tracker → IA primero. No se envía nada hasta que pulses Generar borrador."
+  },
+  "quiz-generator-modal_0008": {
+    "en": "Where should the questions come from?",
+    "ctx": "prop text: @125",
+    "vars": [],
+    "es": "¿De dónde salen las preguntas?"
+  },
+  "quiz-generator-modal_0009": {
+    "en": "Question source",
+    "ctx": "prop \"aria-label\": @126",
+    "vars": [],
+    "es": "Fuente de las preguntas"
+  },
+  "quiz-generator-modal_0010": {
+    "en": "e.g. 10 SAT-style reading questions on social science, medium difficulty, four choices",
+    "ctx": "prop placeholder: @140",
+    "vars": [],
+    "es": "p. ej. 10 preguntas de comprensión lectora estilo SAT sobre ciencias sociales, dificultad media, cuatro opciones"
+  },
+  "quiz-generator-modal_0011": {
+    "en": "Question brief",
+    "ctx": "prop \"aria-label\": @141",
+    "vars": [],
+    "es": "Instrucción"
+  },
+  "quiz-generator-modal_0012": {
+    "en": "Name the subject, level, exam style, difficulty or source preference. Examples: “hard IB biology questions on membranes” or “US History questions in a document-based style”.",
+    "ctx": "prop text: @150",
+    "vars": [],
+    "es": "Nombra la asignatura, el nivel, el estilo de examen, la dificultad o la preferencia de fuente. Ejemplos: “preguntas difíciles de biología de 2.º de Bachillerato sobre membranas” o “preguntas de historia de EE. UU. con documentos”."
+  },
+  "quiz-generator-modal_0013": {
+    "en": "Source folders (comma-separated; blank means the whole vault)",
+    "ctx": "prop text: @155",
+    "vars": [],
+    "es": "Carpetas fuente (separadas por comas; en blanco significa todo el vault)"
+  },
+  "quiz-generator-modal_0014": {
+    "en": "Lectures, Notes/Bio",
+    "ctx": "prop placeholder: @156",
+    "vars": [],
+    "es": "Clases, Apuntes/Bio"
+  },
+  "quiz-generator-modal_0015": {
+    "en": "Source folders",
+    "ctx": "prop \"aria-label\": @156",
+    "vars": [],
+    "es": "Carpetas fuente"
+  },
+  "quiz-generator-modal_0016": {
+    "en": "How many?",
+    "ctx": "prop text: @166",
+    "vars": [],
+    "es": "¿Cuántas?"
+  },
+  "quiz-generator-modal_0017": {
+    "en": "{n} questions",
+    "ctx": "prop text: @169",
+    "vars": [
+      "n"
+    ],
+    "es": "{n} preguntas"
+  },
+  "quiz-generator-modal_0018": {
+    "en": "Output language",
+    "ctx": "prop text: @174",
+    "vars": [],
+    "es": "Idioma de salida"
+  },
+  "quiz-generator-modal_0019": {
+    "en": "Question types",
+    "ctx": "prop text: @182",
+    "vars": [],
+    "es": "Tipos de pregunta"
+  },
+  "quiz-generator-modal_0020": {
+    "en": "Questions are original and may be wrong. A blind answer check runs before you see the list, and you can untick anything before Create questions.",
+    "ctx": "prop text: @195",
+    "vars": [],
+    "es": "Las preguntas son originales y pueden estar mal. Antes de ver la lista se pasa una verificación ciega, y puedes desmarcar lo que sea antes de Crear preguntas."
+  },
+  "quiz-generator-modal_0021": {
+    "en": "Cancel",
+    "ctx": "prop text: @198",
+    "vars": [],
+    "es": "Cancelar"
+  },
+  "quiz-generator-modal_0022": {
+    "en": "Generate draft",
+    "ctx": "prop text: @199",
+    "vars": [],
+    "es": "Generar borrador"
+  },
+  "quiz-generator-modal_0023": {
+    "en": "Source PDFs (up to {MAX_PDF_SOURCES})",
+    "ctx": "prop text: @207",
+    "vars": [
+      "MAX_PDF_SOURCES"
+    ],
+    "es": "PDF fuente (hasta {MAX_PDF_SOURCES})"
+  },
+  "quiz-generator-modal_0024": {
+    "en": "Add a source PDF",
+    "ctx": "prop \"aria-label\": @208",
+    "vars": [],
+    "es": "Añadir un PDF fuente"
+  },
+  "quiz-generator-modal_0025": {
+    "en": "Remove",
+    "ctx": "prop text: @229",
+    "vars": [],
+    "es": "Quitar"
+  },
+  "quiz-generator-modal_0026": {
+    "en": "Remove {path}",
+    "ctx": "prop \"aria-label\": @229",
+    "vars": [
+      "path"
+    ],
+    "es": "Quitar {path}"
+  },
+  "quiz-generator-modal_0027": {
+    "en": "No PDF chosen yet. Add one, or choose another source above.",
+    "ctx": "prop text: @237",
+    "vars": [],
+    "es": "Aún no hay PDF elegido. Añade uno o elige otra fuente arriba."
+  },
+  "quiz-generator-modal_0028": {
+    "en": "Reads up to 40 pages from each PDF, locally. The text is sent only when you press Send request.",
+    "ctx": "prop text: @239",
+    "vars": [],
+    "es": "Lee hasta 40 páginas de cada PDF, en local. El texto solo se envía al pulsar Enviar solicitud."
+  },
+  "quiz-generator-modal_0029": {
+    "en": "Source text",
+    "ctx": "prop text: @244",
+    "vars": [],
+    "es": "Texto fuente"
+  },
+  "quiz-generator-modal_0030": {
+    "en": "Paste a textbook section, article, study guide or your own notes…",
+    "ctx": "prop placeholder: @247",
+    "vars": [],
+    "es": "Pega una sección del libro, un artículo, una guía de estudio o tus notas…"
+  },
+  "quiz-generator-modal_0031": {
+    "en": "Source text",
+    "ctx": "prop \"aria-label\": @248",
+    "vars": [],
+    "es": "Texto fuente"
+  },
+  "quiz-generator-modal_0032": {
+    "en": "Ready to send",
+    "ctx": "prop text: @261",
+    "vars": [],
+    "es": "Listo para enviar"
+  },
+  "quiz-generator-modal_0033": {
+    "en": "The estimate uses the prompt that will be sent and your local model prices. It is not an invoice.",
+    "ctx": "prop text: @285",
+    "vars": [],
+    "es": "La estimación usa la instrucción que se va a enviar y tus precios locales del modelo. No es una factura."
+  },
+  "quiz-generator-modal_0034": {
+    "en": "Back",
+    "ctx": "prop text: @288",
+    "vars": [],
+    "es": "Atrás"
+  },
+  "quiz-generator-modal_0035": {
+    "en": "Send request",
+    "ctx": "prop text: @292",
+    "vars": [],
+    "es": "Enviar solicitud"
+  },
+  "quiz-generator-modal_0036": {
+    "en": "Back",
+    "ctx": "prop text: @316",
+    "vars": [],
+    "es": "Atrás"
+  },
+  "quiz-generator-modal_0037": {
+    "en": "Create questions",
+    "ctx": "prop text: @321",
+    "vars": [],
+    "es": "Crear preguntas"
+  },
+  "quiz-generator-modal_hint_notes": {
+    "en": "Searches only the folders you choose. Relevant passages are selected locally and sent with the brief.",
+    "es": "Busca solo en las carpetas elegidas. Los pasajes relevantes se seleccionan en local y se envían con el resumen.",
+    "ctx": "source hint (ghost)",
+    "vars": []
+  },
+  "quiz-generator-modal_hint_prompt": {
+    "en": "Only your brief is sent. The AI writes original questions from its general knowledge; it does not browse the web.",
+    "es": "Solo se envía el resumen. La IA redacta preguntas originales a partir de su conocimiento general; no navega por la web.",
+    "ctx": "source hint (ghost)",
+    "vars": []
+  },
+  "quiz-generator-modal_hint_pdfs": {
+    "en": "Reads the PDF text locally, then sends it with the brief. PDFs with no readable text are skipped and reported instead of guessed at.",
+    "es": "Lee el texto de los PDF en local y lo envía con el resumen. Los PDF sin texto legible se omiten y se avisan en lugar de adivinarlos.",
+    "ctx": "source hint (ghost)",
+    "vars": []
+  },
+  "quiz-generator-modal_hint_paste": {
+    "en": "Only the text in the box is sent. It is not saved to settings.",
+    "es": "Solo se envía el texto del recuadro. No se guarda en los ajustes.",
+    "ctx": "source hint (ghost)",
+    "vars": []
+  },
+  "quiz-generator-modal_src_pdfs.one": {
+    "en": "{count} PDF ({pages}, {chars} characters)",
+    "es": "{count} PDF ({pages}, {chars} caracteres)",
+    "ctx": "pdf summary one (ghost)",
+    "vars": [
+      "count",
+      "pages",
+      "chars"
+    ]
+  },
+  "quiz-generator-modal_src_pdfs.other": {
+    "en": "{count} PDFs ({pages}, {chars} characters)",
+    "es": "{count} PDFs ({pages}, {chars} caracteres)",
+    "ctx": "pdf summary other (ghost)",
+    "vars": [
+      "count",
+      "pages",
+      "chars"
+    ]
+  },
+  "quiz-generator-modal_src_pages.one": {
+    "en": "{n} page",
+    "es": "{n} página",
+    "ctx": "page count one (ghost)",
+    "vars": [
+      "n"
+    ]
+  },
+  "quiz-generator-modal_src_pages.other": {
+    "en": "{n} pages",
+    "es": "{n} páginas",
+    "ctx": "page count other (ghost)",
+    "vars": [
+      "n"
+    ]
+  },
+  "quiz-generator-modal_src_skipped.one": {
+    "en": "{n} skipped PDF (no readable text)",
+    "es": "{n} PDF omitido (sin texto legible)",
+    "ctx": "skipped one (ghost)",
+    "vars": [
+      "n"
+    ]
+  },
+  "quiz-generator-modal_src_skipped.other": {
+    "en": "{n} skipped PDFs (no readable text)",
+    "es": "{n} PDFs omitidos (sin texto legible)",
+    "ctx": "skipped other (ghost)",
+    "vars": [
+      "n"
+    ]
+  },
+  "quiz-generator-modal_src_pasted": {
+    "en": "your pasted text ({chars} characters)",
+    "es": "el texto pegado ({chars} caracteres)",
+    "ctx": "pasted summary (ghost)",
+    "vars": [
+      "chars"
+    ]
+  },
+  "quiz-generator-modal_src_brief": {
+    "en": "your brief and the AI’s general knowledge (no source text)",
+    "es": "el resumen y el conocimiento general de la IA (sin texto fuente)",
+    "ctx": "brief summary (ghost)",
+    "vars": []
+  },
+  "quiz-generator-modal_src_notes.one": {
+    "en": "{count} note{from}",
+    "es": "{count} nota{from}",
+    "ctx": "notes summary one (ghost)",
+    "vars": [
+      "count",
+      "from"
+    ]
+  },
+  "quiz-generator-modal_src_notes.other": {
+    "en": "{count} notes{from}",
+    "es": "{count} notas{from}",
+    "ctx": "notes summary other (ghost)",
+    "vars": [
+      "count",
+      "from"
+    ]
+  },
+  "quiz-generator-modal_src_from.one": {
+    "en": " from {n} passage",
+    "es": " de {n} pasaje",
+    "ctx": "passages one (ghost)",
+    "vars": [
+      "n"
+    ]
+  },
+  "quiz-generator-modal_src_from.other": {
+    "en": " from {n} passages",
+    "es": " de {n} pasajes",
+    "ctx": "passages other (ghost)",
+    "vars": [
+      "n"
+    ]
+  },
+  "quiz-generator-modal_pdf_fallback": {
+    "en": "PDF",
+    "es": "PDF",
+    "ctx": "fallback name (ghost)",
+    "vars": []
+  },
+  "quiz-generator-modal_noread": {
+    "en": "no readable text",
+    "es": "sin texto legible",
+    "ctx": "fallback reason (ghost)",
+    "vars": []
+  },
+  "quiz-generator-modal_skipped.one": {
+    "en": "Skipped PDF: {details}",
+    "es": "PDF omitido: {details}",
+    "ctx": "skipped line one (ghost)",
+    "vars": [
+      "details"
+    ]
+  },
+  "quiz-generator-modal_skipped.other": {
+    "en": "Skipped PDFs: {details}",
+    "es": "PDFs omitidos: {details}",
+    "ctx": "skipped line other (ghost)",
+    "vars": [
+      "details"
+    ]
+  },
+  "quiz-generator-modal_ready.one": {
+    "en": "Ready to write {n} question",
+    "es": "Listo para redactar {n} pregunta",
+    "ctx": "ready h4 one (ghost)",
+    "vars": [
+      "n"
+    ]
+  },
+  "quiz-generator-modal_ready.other": {
+    "en": "Ready to write {n} questions",
+    "es": "Listo para redactar {n} preguntas",
+    "ctx": "ready h4 other (ghost)",
+    "vars": [
+      "n"
+    ]
+  },
+  "quiz-generator-modal_type_multi": {
+    "en": "select all",
+    "es": "marca todas",
+    "ctx": "qtype (ghost)",
+    "vars": []
+  },
+  "quiz-generator-modal_type_tf": {
+    "en": "true/false",
+    "es": "verdadero/falso",
+    "ctx": "qtype (ghost)",
+    "vars": []
+  },
+  "quiz-generator-modal_type_mcq": {
+    "en": "multiple choice",
+    "es": "opción múltiple",
+    "ctx": "qtype (ghost)",
+    "vars": []
+  },
+  "quiz-generator-modal_draft_item": {
+    "en": "{question} ({type}, answer {answer})",
+    "es": "{question} ({type}, respuesta {answer})",
+    "ctx": "draft row (ghost)",
+    "vars": [
+      "question",
+      "type",
+      "answer"
+    ]
+  },
+  "quiz-generator-modal_more": {
+    "en": "…and {rest} more.",
+    "es": "…y {rest} más.",
+    "ctx": "overflow row (ghost)",
+    "vars": [
+      "rest"
+    ]
+  },
+  "quiz-generator-modal_drafted": {
+    "en": "Drafted from {source} in {language}. Nothing was written yet.",
+    "es": "Borrador de {source} en {language}. Aún no se ha escrito nada.",
+    "ctx": "drafted hint (ghost)",
+    "vars": [
+      "source",
+      "language"
+    ]
+  },
+  "quiz-generator-modal_checks.one": {
+    "en": "{n} independent answer check ran",
+    "es": "{n} verificación independiente de respuestas",
+    "ctx": "checks one (ghost)",
+    "vars": [
+      "n"
+    ]
+  },
+  "quiz-generator-modal_checks.other": {
+    "en": "{n} independent answer checks ran",
+    "es": "{n} verificaciones independientes de respuestas",
+    "ctx": "checks other (ghost)",
+    "vars": [
+      "n"
+    ]
+  },
+  "quiz-generator-modal_disputed.one": {
+    "en": "{n} disagreed and is marked for review",
+    "es": "{n} no coincide y queda marcada para repaso",
+    "ctx": "disputed one (ghost)",
+    "vars": [
+      "n"
+    ]
+  },
+  "quiz-generator-modal_disputed.other": {
+    "en": "{n} disagreed and are marked for review",
+    "es": "{n} no coinciden y quedan marcadas para repaso",
+    "ctx": "disputed other (ghost)",
+    "vars": [
+      "n"
+    ]
+  },
+  "quiz-generator-modal_dropped.one": {
+    "en": "{n} dropped",
+    "es": "{n} descartada",
+    "ctx": "dropped one (ghost)",
+    "vars": [
+      "n"
+    ]
+  },
+  "quiz-generator-modal_dropped.other": {
+    "en": "{n} dropped",
+    "es": "{n} descartadas",
+    "ctx": "dropped other (ghost)",
+    "vars": [
+      "n"
+    ]
+  },
+  "quiz-generator-modal_0038": {
+    "en": "Output language",
+    "es": "Idioma de salida",
+    "ctx": "aria-label (ghost)",
+    "vars": []
+  },
+  "quiz-generator-modal_0039": {
+    "en": "Up to {max} characters. The text is not saved to settings.",
+    "es": "Hasta {max} caracteres. El texto no se guarda en los ajustes.",
+    "ctx": "paste hint (ghost)",
+    "vars": [
+      "max"
+    ]
+  },
+  "quiz-generator-modal_0040": {
+    "en": "Model: {model} · {source}. No request has been sent yet.",
+    "es": "Modelo: {model} · {source}. Aún no se ha enviado ninguna solicitud.",
+    "ctx": "model line (ghost)",
+    "vars": [
+      "model",
+      "source"
+    ]
+  },
+  "quiz-generator-modal_0041": {
+    "en": "not configured",
+    "es": "sin configurar",
+    "ctx": "model fallback (ghost)",
+    "vars": []
+  },
+  "quiz-generator-modal_0042": {
+    "en": "Estimated cost: {total} ({input} input + up to {output} reply at local prices; an estimate, not an invoice).",
+    "es": "Coste estimado: {total} ({input} de entrada + hasta {output} de respuesta a precios locales; una estimación, no una factura).",
+    "ctx": "cost line (ghost)",
+    "vars": [
+      "total",
+      "input",
+      "output"
+    ]
+  },
+  "quiz-generator-modal_0043": {
+    "en": "~{input} input tokens + up to {output} reply tokens.",
+    "es": "~{input} tokens de entrada + hasta {output} tokens de respuesta.",
+    "ctx": "token line (ghost)",
+    "vars": [
+      "input",
+      "output"
+    ]
+  },
+  "quiz-generator-modal_0044": {
+    "en": "No local price for {model}. Add one under Settings → AI to see a cost estimate before sending. This request is ~{input} input tokens plus up to {output} reply tokens.",
+    "es": "Sin precio local para {model}. Añade uno en Ajustes → IA para ver una estimación del coste antes de enviar. Esta solicitud son ~{input} tokens de entrada más hasta {output} tokens de respuesta.",
+    "ctx": "no-price line (ghost)",
+    "vars": [
+      "model",
+      "input",
+      "output"
+    ]
+  },
+  "quiz-generator-modal_0045": {
+    "en": "this model",
+    "es": "este modelo",
+    "ctx": "model fallback 2 (ghost)",
+    "vars": []
+  },
+  "quiz-generator-modal_0046": {
+    "en": "Write a question brief first, for example “10 SAT-style reading questions on social science”.",
+    "es": "Escribe primero la instrucción, por ejemplo “10 preguntas de comprensión lectora estilo SAT sobre ciencias sociales”.",
+    "ctx": "brief error (ghost)",
+    "vars": []
+  },
+  "quiz-generator-modal_0047": {
+    "en": "Choose at least one PDF, or switch to another source.",
+    "es": "Elige al menos un PDF o cambia a otra fuente.",
+    "ctx": "pdf error (ghost)",
+    "vars": []
+  },
+  "quiz-generator-modal_0048": {
+    "en": "Paste some source text first, or switch to another source.",
+    "es": "Pega primero un texto fuente o cambia a otra fuente.",
+    "ctx": "paste error (ghost)",
+    "vars": []
+  },
+  "quiz-generator-modal_0049": {
+    "en": "Preparing the request…",
+    "es": "Preparando la solicitud…",
+    "ctx": "busy (ghost)",
+    "vars": []
+  },
+  "quiz-generator-modal_0050": {
+    "en": "Drafting questions in {language}…",
+    "es": "Redactando preguntas en {language}…",
+    "ctx": "busy lang (ghost)",
+    "vars": [
+      "language"
+    ]
+  }
+}

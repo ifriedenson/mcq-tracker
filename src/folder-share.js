@@ -11,6 +11,7 @@
 const { str } = require("./util");
 const { folderLabel } = require("./filters");
 const { QtFuzzySuggestModal } = require("./a11y");
+const { t, tp } = require("./strings");
 
 /** Vault folder path with `/` separators; `""` is the vault root. */
 function cleanFolder(value) {
@@ -71,11 +72,11 @@ class ShareFolderPickerModal extends QtFuzzySuggestModal {
     super(app);
     this.choices = Array.isArray(choices) ? choices : [];
     this.onPick = onPick;
-    this.setPlaceholder("Choose a question folder to share");
+    this.setPlaceholder(t("folder-share_0001"));
   }
 
   qtDialogLabel() {
-    return "Share a question folder as a ZIP";
+    return t("folder-share_0003");
   }
 
   getItems() {
@@ -97,11 +98,11 @@ class SharedZipPickerModal extends QtFuzzySuggestModal {
     super(app);
     this.paths = Array.isArray(paths) ? paths : [];
     this.onPick = onPick;
-    this.setPlaceholder("Choose a questions ZIP to import");
+    this.setPlaceholder(t("folder-share_0002"));
   }
 
   qtDialogLabel() {
-    return "Import questions and flashcards from a ZIP";
+    return t("folder-share_0004");
   }
 
   getItems() {

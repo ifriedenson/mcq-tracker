@@ -2,6 +2,7 @@
 /* Exam-scoped study plans. The planner only reads existing question/card state. */
 
 const { str } = require("./util");
+const { t, tp } = require("./strings");
 
 function normalizeStudyPlanDays(value) {
   const n = Math.round(Number(value));
@@ -181,12 +182,12 @@ function buildStudyPlan(exam, questions, cards, options) {
   }
   const coverage = list.length ? attempted.length / list.length : null;
   const readinessEvidence = [
-    { id: "accuracy", label: "Accuracy", value: accuracyOf(list), detail: list.length ? `${attempted.length} attempted` : "No matching questions" },
-    { id: "coverage", label: "Question coverage", value: coverage, detail: `${attempted.length}/${list.length} questions practised` },
-    { id: "backlog", label: "Due backlog", value: list.length ? due : null, detail: `${due} due question${due === 1 ? "" : "s"}` },
+    { id: "accuracy", label: t("study-plan_0001"), value: accuracyOf(list), detail: list.length ? `${attempted.length} attempted` : "No matching questions" },
+    { id: "coverage", label: t("study-plan_0002"), value: coverage, detail: `${attempted.length}/${list.length} questions practised` },
+    { id: "backlog", label: t("study-plan_0003"), value: list.length ? due : null, detail: `${due} due question${due === 1 ? "" : "s"}` },
   ];
-  if (opts.totalTopics) readinessEvidence.push({ id: "topics", label: "Topic coverage", value: topicCoverage(list, opts.totalTopics)?.pct ?? null, detail: `${topicCoverage(list, opts.totalTopics)?.mastered || 0}/${opts.totalTopics} topics mastered` });
-  if (readings.length) readinessEvidence.push({ id: "readings", label: "Reading workload", value: readingBehind, detail: readingBehind ? `${readingBehind} pages behind` : `${readingPages} pages remaining` });
+  if (opts.totalTopics) readinessEvidence.push({ id: "topics", label: t("study-plan_0004"), value: topicCoverage(list, opts.totalTopics)?.pct ?? null, detail: `${topicCoverage(list, opts.totalTopics)?.mastered || 0}/${opts.totalTopics} topics mastered` });
+  if (readings.length) readinessEvidence.push({ id: "readings", label: t("study-plan_0005"), value: readingBehind, detail: readingBehind ? `${readingBehind} pages behind` : `${readingPages} pages remaining` });
   const readiness = list.length ? readinessScore(list, due, daysLeft) : null;
   return {
     exam,

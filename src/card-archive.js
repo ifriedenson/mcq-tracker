@@ -7,6 +7,7 @@
  * merge is explicit (skip existing notes or overwrite them).
  */
 const { localDate, str } = require("./util");
+const { t, tp } = require("./strings");
 
 const ARCHIVE_SCHEMA = 1;
 const MAX_CARDS = 5000;
@@ -128,18 +129,18 @@ class CardArchiveImportModal {
   draw() {
     const el = this.modal.contentEl;
     el.empty();
-    el.createEl("h3", { text: "Import a flashcard archive" });
+    el.createEl("h3", { text: t("card-archive_0001") });
     el.createDiv({
       cls: "qt-hint",
-      text: "Paste the JSON written by Flashcards: export a portable archive. Existing notes are skipped unless you choose overwrite. Nothing is deleted.",
+      text: t("card-archive_0002"),
     });
-    const box = el.createEl("textarea", { cls: "qt-input", attr: { "aria-label": "Card archive JSON" } });
+    const box = el.createEl("textarea", { cls: "qt-input", attr: { "aria-label": t("card-archive_0003") } });
     box.rows = 12;
     box.placeholder = '{ "schema": 1, "cards": [ { "path": "Cards/…md", "text": "…" } ] }';
     box.value = this.text;
     box.addEventListener("input", () => (this.text = box.value));
     const row = el.createDiv({ cls: "qt-row" });
-    const select = row.createEl("select", { cls: "dropdown", attr: { "aria-label": "Existing note handling" } });
+    const select = row.createEl("select", { cls: "dropdown", attr: { "aria-label": t("card-archive_0004") } });
     for (const [value, label] of [["skip", "Skip existing notes"], ["overwrite", "Overwrite existing notes"]]) {
       const option = select.createEl("option", { text: label, value });
       if (value === this.mode) option.selected = true;
@@ -150,7 +151,7 @@ class CardArchiveImportModal {
     const importButton = actions.createEl("button", { text: this.busy ? "Importing…" : "Import", cls: "mod-cta" });
     importButton.disabled = this.busy;
     importButton.addEventListener("click", () => this.run());
-    actions.createEl("button", { text: "Cancel" }).addEventListener("click", () => this.modal.close());
+    actions.createEl("button", { text: t("card-archive_0005") }).addEventListener("click", () => this.modal.close());
   }
 
   async run() {

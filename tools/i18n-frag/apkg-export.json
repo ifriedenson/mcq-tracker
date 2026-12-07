@@ -1,0 +1,12 @@
+{
+  "apkg-export_0001": {
+    "en": "No cards with front text can be exported to Anki.",
+    "ctx": "thrown error @219",
+    "vars": []
+  },
+  "apkg-export_0002": {
+    "en": "Anki package: save the .apkg and open it with File → Import in Anki. Basic, reversed, cloze and multiple-choice cards are written as normal notes; images and audio are not bundled. Anki will schedule the imported cards as new.",
+    "ctx": "returned text @257",
+    "vars": []
+  }
+}

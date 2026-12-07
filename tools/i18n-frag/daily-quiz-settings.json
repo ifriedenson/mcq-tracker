@@ -1,0 +1,194 @@
+{
+  "daily-quiz-settings_0001": {
+    "en": "Blank line",
+    "es": "Línea en blanco",
+    "ctx": "dropdown option @173",
+    "vars": []
+  },
+  "daily-quiz-settings_0002": {
+    "en": "Next unindented bullet",
+    "es": "Siguiente viñeta sin sangría",
+    "ctx": "dropdown option @174",
+    "vars": []
+  },
+  "daily-quiz-settings_0003": {
+    "en": "Daily quiz",
+    "es": "Cuestionario diario",
+    "ctx": ".setName @16",
+    "vars": []
+  },
+  "daily-quiz-settings_0004": {
+    "en": "Enable the daily quiz",
+    "es": "Activar el cuestionario diario",
+    "ctx": ".setName @23",
+    "vars": []
+  },
+  "daily-quiz-settings_0005": {
+    "en": "Adds a Daily quiz command, a card on Today, and a start button here.",
+    "es": "Añade un comando de cuestionario diario, una tarjeta en Hoy y un botón de inicio aquí.",
+    "ctx": ".setDesc @24",
+    "vars": []
+  },
+  "daily-quiz-settings_0006": {
+    "en": "Questions per day",
+    "es": "Preguntas al día",
+    "ctx": ".setName @35",
+    "vars": []
+  },
+  "daily-quiz-settings_0007": {
+    "en": "Between 1 and 50. If fewer questions match, the quiz uses what is available.",
+    "es": "Entre 1 y 50. Si hay menos preguntas coincidentes, el cuestionario usa las disponibles.",
+    "ctx": ".setDesc @36",
+    "vars": []
+  },
+  "daily-quiz-settings_0008": {
+    "en": "Adapt the daily count",
+    "es": "Adaptar el número diario",
+    "ctx": ".setName @53",
+    "vars": []
+  },
+  "daily-quiz-settings_0009": {
+    "en": "Streak freeze",
+    "es": "Protector de racha",
+    "ctx": ".setName @69",
+    "vars": []
+  },
+  "daily-quiz-settings_0010": {
+    "en": "Earn one freeze every few completed daily quizzes (maximum 3). A missed day is covered automatically when you finish the next quiz, so one gap does not erase the streak. Off by default.",
+    "es": "Se gana un protector cada pocos cuestionarios diarios completados (máximo 3). Un día perdido se cubre automáticamente al terminar el siguiente cuestionario, así que un hueco no borra la racha. Desactivado por defecto.",
+    "ctx": ".setDesc @70",
+    "vars": []
+  },
+  "daily-quiz-settings_0011": {
+    "en": "Completions per freeze",
+    "es": "Completados por protector",
+    "ctx": ".setName @81",
+    "vars": []
+  },
+  "daily-quiz-settings_0012": {
+    "en": "Between 2 and 50. One freeze is earned each time this many daily quizzes are completed.",
+    "es": "Entre 2 y 50. Se gana un protector cada vez que se completan este número de cuestionarios diarios.",
+    "ctx": ".setDesc @82",
+    "vars": []
+  },
+  "daily-quiz-settings_0013": {
+    "en": "Folders",
+    "es": "Carpetas",
+    "ctx": ".setName @97",
+    "vars": []
+  },
+  "daily-quiz-settings_0014": {
+    "en": "One folder path per line. Leave empty to draw from every question note. Subfolders are included.",
+    "es": "Una ruta de carpeta por línea. Vacío para usar todas las notas de preguntas. Incluye subcarpetas.",
+    "ctx": ".setDesc @98",
+    "vars": []
+  },
+  "daily-quiz-settings_0015": {
+    "en": "Questions/SAT\nQuestions/AP Biology",
+    "es": "Preguntas/SAT\nPreguntas/AP Biology",
+    "ctx": ".setPlaceholder @102",
+    "vars": []
+  },
+  "daily-quiz-settings_0016": {
+    "en": "Current streak",
+    "es": "Racha actual",
+    "ctx": ".setName @112",
+    "vars": []
+  },
+  "daily-quiz-settings_0017": {
+    "en": "Start today's quiz",
+    "es": "Empezar el cuestionario de hoy",
+    "ctx": ".setButtonText @114",
+    "vars": []
+  },
+  "daily-quiz-settings_0018": {
+    "en": "Reset the daily streak",
+    "es": "Restablecer la racha diaria",
+    "ctx": ".setTooltip @118",
+    "vars": []
+  },
+  "daily-quiz-settings_0019": {
+    "en": "Simple quiz blocks",
+    "es": "Bloques de cuestionario sencillo",
+    "ctx": ".setName @132",
+    "vars": []
+  },
+  "daily-quiz-settings_0020": {
+    "en": "Simple quiz stats",
+    "es": "Estadísticas de cuestionario sencillo",
+    "ctx": ".setName @140",
+    "vars": []
+  },
+  "daily-quiz-settings_0021": {
+    "en": "Reset stats",
+    "es": "Restablecer estadísticas",
+    "ctx": ".setButtonText @143",
+    "vars": []
+  },
+  "daily-quiz-settings_0022": {
+    "en": "Simple note quiz",
+    "es": "Cuestionario sencillo de nota",
+    "ctx": ".setName @151",
+    "vars": []
+  },
+  "daily-quiz-settings_0023": {
+    "en": "Question marker",
+    "es": "Marcador de pregunta",
+    "ctx": ".setName @158",
+    "vars": []
+  },
+  "daily-quiz-settings_0024": {
+    "en": "A non-empty line ending with this text becomes a question. Default: ?",
+    "es": "Una línea no vacía que termine con este texto se convierte en pregunta. Por defecto: ?",
+    "ctx": ".setDesc @159",
+    "vars": []
+  },
+  "daily-quiz-settings_0025": {
+    "en": "Answer separator",
+    "es": "Separador de respuestas",
+    "ctx": ".setName @169",
+    "vars": []
+  },
+  "daily-quiz-settings_0026": {
+    "en": "Blank line ends an answer, or start the next question with an unindented bullet.",
+    "es": "Una línea en blanco termina una respuesta, o empieza la siguiente pregunta con una viñeta sin sangría.",
+    "ctx": ".setDesc @170",
+    "vars": []
+  },
+  "daily-quiz-settings_0027": {
+    "en": "Shuffle note questions",
+    "es": "Mezclar las preguntas de la nota",
+    "ctx": ".setName @182",
+    "vars": []
+  },
+  "daily-quiz-settings_0028": {
+    "en": "Shuffle the questions chosen for each Simple note quiz session.",
+    "es": "Mezclar las preguntas elegidas para cada sesión de cuestionario sencillo de nota.",
+    "ctx": ".setDesc @183",
+    "vars": []
+  },
+  "daily-quiz-settings_0029": {
+    "en": "A small set of questions chosen once per day from the folders you pick. It is opt-in, stays local, and sends no notifications. Reviews use your normal scheduler and history.",
+    "es": "Un pequeño conjunto de preguntas elegidas una vez al día de las carpetas seleccionadas. Es opcional, funciona en local y no envía notificaciones. Los repasos usan el programa y el historial normales.",
+    "ctx": "prop text: @19",
+    "vars": []
+  },
+  "daily-quiz-settings_0030": {
+    "en": "The streak counts days on which you finish the whole daily set. It is separate from study-time and question streaks.",
+    "es": "La racha cuenta los días en los que se termina la serie diaria completa. Es independiente de las rachas de tiempo de estudio y de preguntas.",
+    "ctx": "prop text: @120",
+    "vars": []
+  },
+  "daily-quiz-settings_0031": {
+    "en": "Add a quiz block to a note to review cards loaded from quizjson blocks or a JSON card list. Legacy quizjs blocks are shown as disabled and never executed. quiztoday and quizcharts show its local streak and counts. This is separate from the question scheduler and the daily quiz.",
+    "es": "Añade un bloque de cuestionario a una nota para repasar tarjetas cargadas desde bloques quizjson o una lista de tarjetas JSON. Los bloques quizjs antiguos se muestran desactivados y nunca se ejecutan. quiztoday y quizcharts muestran su racha local y sus recuentos. Es independiente del programa de preguntas y del cuestionario diario.",
+    "ctx": "prop text: @129",
+    "vars": []
+  },
+  "daily-quiz-settings_0032": {
+    "en": "Run Simple note quiz: start on this note. Lines ending with your question marker become questions; the lines below them become answers. Known and missed marks stay in the note and do not change the question scheduler.",
+    "es": "Ejecutar el cuestionario sencillo de nota: empezar en esta nota. Las líneas que terminen con el marcador de pregunta se convierten en preguntas; las líneas de abajo se convierten en respuestas. Las marcas de sabida y fallada se quedan en la nota y no cambian el programa de preguntas.",
+    "ctx": "prop text: @147",
+    "vars": []
+  }
+}

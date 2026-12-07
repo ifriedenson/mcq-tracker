@@ -8,6 +8,7 @@ const {
   simpleNoteQuizCounts,
 } = require("./simple-note-quiz");
 const { str } = require("./util");
+const { t, tp } = require("./strings");
 
 const MODE_LABELS = { all: "All questions", unmarked: "Unmarked", unknown: "Missed" };
 
@@ -46,10 +47,10 @@ class SimpleNoteQuizModal extends QtModal {
 
   drawSetup(el) {
     const counts = simpleNoteQuizCounts(this.parsed.questions);
-    el.createEl("h3", { text: "Simple note quiz" });
+    el.createEl("h3", { text: t("simple-note-quiz-modal_0001") });
     el.createDiv({
       cls: "qt-hint",
-      text: "Questions are lines ending in your question marker. The lines below each question are its answer. Marks are saved back to this note only when you accept them.",
+      text: t("simple-note-quiz-modal_0002"),
     });
     el.createDiv({
       cls: "qt-simple-note-quiz-count",
@@ -58,7 +59,7 @@ class SimpleNoteQuizModal extends QtModal {
     if (this.error) el.createDiv({ cls: "qt-error", text: this.error });
 
     if (!counts.total) {
-      el.createDiv({ cls: "qt-hint", text: "No questions with answers were found in this note." });
+      el.createDiv({ cls: "qt-hint", text: t("simple-note-quiz-modal_0003") });
       this.addCloseButton(el);
     } else {
       const row = el.createDiv({ cls: "qt-row qt-simple-note-quiz-actions" });
@@ -66,7 +67,7 @@ class SimpleNoteQuizModal extends QtModal {
       this.addStartButton(row, "unmarked", `Review unmarked (${counts.unmarked})`, counts.unmarked);
       this.addStartButton(row, "unknown", `Review missed (${counts.unknown})`, counts.unknown);
       if (counts.known || counts.unknown) {
-        row.createEl("button", { text: "Clear marks", cls: "qt-link" }).addEventListener("click", () => this.clearMarks());
+        row.createEl("button", { text: t("simple-note-quiz-modal_0004"), cls: "qt-link" }).addEventListener("click", () => this.clearMarks());
       }
       this.addCloseButton(el);
     }
@@ -88,7 +89,7 @@ class SimpleNoteQuizModal extends QtModal {
 
   addCloseButton(el) {
     const row = el.createDiv({ cls: "qt-row" });
-    row.createEl("button", { text: "Close" }).addEventListener("click", () => this.close());
+    row.createEl("button", { text: t("simple-note-quiz-modal_0005") }).addEventListener("click", () => this.close());
   }
 
   start(mode) {
@@ -113,7 +114,7 @@ class SimpleNoteQuizModal extends QtModal {
       return;
     }
     const answer = this.phase === "answer";
-    el.createEl("h3", { text: "Simple note quiz" });
+    el.createEl("h3", { text: t("simple-note-quiz-modal_0006") });
     el.createDiv({
       cls: "qt-hint",
       text: `${MODE_LABELS[this.mode] || MODE_LABELS.all} · ${this.index + 1} of ${this.queue.length}`,
@@ -125,11 +126,11 @@ class SimpleNoteQuizModal extends QtModal {
 
     if (!answer) {
       const row = el.createDiv({ cls: "qt-row" });
-      row.createEl("button", { text: "Show answer", cls: "mod-cta" }).addEventListener("click", () => {
+      row.createEl("button", { text: t("simple-note-quiz-modal_0007"), cls: "mod-cta" }).addEventListener("click", () => {
         this.phase = "answer";
         this.draw();
       });
-      row.createEl("button", { text: "Exit" }).addEventListener("click", () => {
+      row.createEl("button", { text: t("simple-note-quiz-modal_0008") }).addEventListener("click", () => {
         this.phase = "setup";
         this.draw();
       });
@@ -139,9 +140,9 @@ class SimpleNoteQuizModal extends QtModal {
     const answerEl = el.createDiv({ cls: "qt-simple-note-quiz-answer" });
     renderMarkdownInto(this.app, item.answer, answerEl, this.file.path, this);
     const row = el.createDiv({ cls: "qt-row qt-simple-note-quiz-actions" });
-    row.createEl("button", { text: "Known", cls: "mod-cta" }).addEventListener("click", () => this.record("known"));
-    row.createEl("button", { text: "Still learning" }).addEventListener("click", () => this.record("unknown"));
-    row.createEl("button", { text: "Exit", cls: "qt-link" }).addEventListener("click", () => {
+    row.createEl("button", { text: t("simple-note-quiz-modal_0009"), cls: "mod-cta" }).addEventListener("click", () => this.record("known"));
+    row.createEl("button", { text: t("simple-note-quiz-modal_0010") }).addEventListener("click", () => this.record("unknown"));
+    row.createEl("button", { text: t("simple-note-quiz-modal_0011"), cls: "qt-link" }).addEventListener("click", () => {
       this.phase = "setup";
       this.draw();
     });
@@ -159,26 +160,26 @@ class SimpleNoteQuizModal extends QtModal {
   drawSummary(el) {
     const known = this.results.filter((result) => result.status === "known").length;
     const unknown = this.results.length - known;
-    el.createEl("h3", { text: "Quiz complete" });
+    el.createEl("h3", { text: t("simple-note-quiz-modal_0012") });
     el.createDiv({
       cls: "qt-simple-note-quiz-score",
       text: `Known ${known} of ${this.results.length}${unknown ? ` · ${unknown} still learning` : ""}.`,
     });
     el.createDiv({
       cls: "qt-hint",
-      text: "Save the marks to this note? You can clear them later from the quiz setup.",
+      text: t("simple-note-quiz-modal_0013"),
     });
     if (this.error) el.createDiv({ cls: "qt-error", text: this.error });
     const row = el.createDiv({ cls: "qt-row qt-simple-note-quiz-actions" });
     const save = row.createEl("button", { text: this.busy ? "Saving…" : "Save marks", cls: "mod-cta" });
     save.disabled = this.busy;
     save.addEventListener("click", () => this.saveMarks());
-    row.createEl("button", { text: "Start over" }).addEventListener("click", () => {
+    row.createEl("button", { text: t("simple-note-quiz-modal_0014") }).addEventListener("click", () => {
       this.phase = "setup";
       this.results = [];
       this.draw();
     });
-    row.createEl("button", { text: "Close", cls: "qt-link" }).addEventListener("click", () => this.close());
+    row.createEl("button", { text: t("simple-note-quiz-modal_0015"), cls: "qt-link" }).addEventListener("click", () => this.close());
   }
 
   async saveMarks() {

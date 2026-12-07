@@ -4,6 +4,7 @@ const { VIEW_TYPE_ASSIGNMENTS } = require("./constants");
 const { localDate } = require("./util");
 const { AssignmentModal } = require("./assignments-modal");
 const { assignmentTasks, dueState, formatEstimate } = require("./assignments");
+const { t, tp } = require("./strings");
 
 const numberText = (value) => (value === null || value === undefined ? "—" : `${Math.round(Number(value) * 10) / 10}%`);
 
@@ -49,9 +50,9 @@ class AssignmentsView extends ItemView {
 
     if (!p.assignmentsEnabled()) {
       const card = root.createDiv({ cls: "qt-assignment-empty" });
-      card.createEl("h3", { text: "Assignments are off" });
-      card.createDiv({ cls: "qt-today-meta", text: "Turn the Assignments module back on under Settings, Global, Modules." });
-      card.createEl("button", { text: "Open settings", cls: "mod-cta qt-primary" }).addEventListener("click", () => p.openSettings());
+      card.createEl("h3", { text: t("assignments-view_0001") });
+      card.createDiv({ cls: "qt-today-meta", text: t("assignments-view_0002") });
+      card.createEl("button", { text: t("assignments-view_0003"), cls: "mod-cta qt-primary" }).addEventListener("click", () => p.openSettings());
       return;
     }
 
@@ -60,10 +61,10 @@ class AssignmentsView extends ItemView {
     const summary = stats.summary;
     const empty = !summary.total && !stats.courses.length;
     const head = root.createDiv({ cls: "qt-screen-head" });
-    head.createDiv({ cls: "qt-today-kicker", text: "Gradebook" });
-    head.createEl("h2", { text: "Assignments & grades" });
+    head.createDiv({ cls: "qt-today-kicker", text: t("assignments-view_0004") });
+    head.createEl("h2", { text: t("assignments-view_0005") });
     if (empty) {
-      head.createDiv({ cls: "qt-screen-subtitle", text: "Add a deadline, a score and a course target; the gradebook does the rest." });
+      head.createDiv({ cls: "qt-screen-subtitle", text: t("assignments-view_0006") });
     } else {
       const line = head.createDiv({ cls: "qt-assignment-summary qt-screen-subtitle" });
       const counts = [];
@@ -84,8 +85,8 @@ class AssignmentsView extends ItemView {
       line.setAttr("aria-label", `Gradebook counts: ${counts.join(", ")}.`);
     }
     const actions = root.createDiv({ cls: "qt-row qt-assignment-actions" });
-    actions.createEl("button", { text: "Add assignment", cls: "mod-cta qt-primary" }).addEventListener("click", () => this.openNew());
-    actions.createEl("button", { text: "Assignment settings" }).addEventListener("click", () => p.openSettings());
+    actions.createEl("button", { text: t("assignments-view_0007"), cls: "mod-cta qt-primary" }).addEventListener("click", () => this.openNew());
+    actions.createEl("button", { text: t("assignments-view_0008") }).addEventListener("click", () => p.openSettings());
 
     if (empty) {
       this.renderOnboarding(root);
@@ -101,7 +102,7 @@ class AssignmentsView extends ItemView {
       let cards = 0;
       if (showWorkload) {
         const card = overview.createDiv({ cls: "qt-assignment-workload" });
-        card.createDiv({ cls: "qt-today-kicker", text: "Estimated workload" });
+        card.createDiv({ cls: "qt-today-kicker", text: t("assignments-view_0009") });
         const row = card.createDiv({ cls: "qt-assignment-workload-stats" });
         const stat = (label, value, alert) => {
           const box = row.createDiv({ cls: `qt-assignment-workload-stat${alert ? " is-alert" : ""}` });
@@ -115,7 +116,7 @@ class AssignmentsView extends ItemView {
       }
       if (showGpa) {
         const card = overview.createDiv({ cls: "qt-assignment-gpa" });
-        card.createDiv({ cls: "qt-today-kicker", text: "Credit-weighted GPA" });
+        card.createDiv({ cls: "qt-today-kicker", text: t("assignments-view_0010") });
         card.createDiv({ cls: "qt-assignment-gpa-value", text: stats.gpa === null ? "—" : String(stats.gpa.toFixed(2)) });
         const copy = card.createDiv({ cls: "qt-assignment-gpa-copy" });
         copy.createDiv({
@@ -130,17 +131,17 @@ class AssignmentsView extends ItemView {
       if (cards === 1) overview.addClass("is-single");
     }
 
-    root.createEl("h3", { cls: "qt-today-section", text: "Courses" });
+    root.createEl("h3", { cls: "qt-today-section", text: t("assignments-view_0011") });
     if (!stats.courses.length) {
       const card = root.createDiv({ cls: "qt-assignment-empty qt-assignment-courses-empty" });
-      card.createDiv({ cls: "qt-today-title", text: "Add your first assignment" });
-      card.createDiv({ cls: "qt-today-meta", text: "Assignments are ordinary notes with a due date, course, category weight and optional score. Use Add assignment above to start." });
+      card.createDiv({ cls: "qt-today-title", text: t("assignments-view_0012") });
+      card.createDiv({ cls: "qt-today-meta", text: t("assignments-view_0013") });
     } else {
       const grid = root.createDiv({ cls: "qt-assignment-courses" });
       for (const course of stats.courses) this.renderCourse(grid, course);
     }
 
-    root.createEl("h3", { cls: "qt-today-section", text: "Tasks" });
+    root.createEl("h3", { cls: "qt-today-section", text: t("assignments-view_0014") });
     this.renderFilters(root);
     this.renderTasks(root, today, (count) => this.announceFilter(count));
     el.scrollTop = top;
@@ -148,11 +149,11 @@ class AssignmentsView extends ItemView {
 
   renderOnboarding(root) {
     const card = root.createDiv({ cls: "qt-assignment-empty qt-assignment-courses-empty qt-assignment-onboarding" });
-    card.createDiv({ cls: "qt-today-kicker", text: "Start here" });
-    card.createEl("h3", { text: "One place for every deadline" });
+    card.createDiv({ cls: "qt-today-kicker", text: t("assignments-view_0015") });
+    card.createEl("h3", { text: t("assignments-view_0016") });
     card.createDiv({
       cls: "qt-today-meta",
-      text: "Add your first assignment above. Each one is an ordinary note, so it stays searchable and works with your other notes.",
+      text: t("assignments-view_0017"),
     });
     const steps = card.createDiv({ cls: "qt-assignment-onboarding-steps" });
     for (const [number, title, copy] of [
@@ -170,7 +171,7 @@ class AssignmentsView extends ItemView {
   renderFilters(root) {
     const row = root.createDiv({
       cls: "qt-row qt-small-row qt-assignment-filters qt-segmented",
-      attr: { role: "group", "aria-label": "Filter assignments" },
+      attr: { role: "group", "aria-label": t("assignments-view_0018") },
     });
     for (const [id, label] of [["open", "Open"], ["all", "All"], ["graded", "Graded"]]) {
       const button = row.createEl("button", { text: label, cls: this.filter === id ? "is-active" : "" });
@@ -216,9 +217,9 @@ class AssignmentsView extends ItemView {
 
     const actions = card.createDiv({ cls: "qt-row qt-small-row qt-assignment-course-actions" });
     if (p.mcqEnabled()) {
-      actions.createEl("button", { text: "Practice this course" }).addEventListener("click", () => p.practiceWith({ course: [course.course] }, "smart"));
+      actions.createEl("button", { text: t("assignments-view_0019") }).addEventListener("click", () => p.practiceWith({ course: [course.course] }, "smart"));
     }
-    actions.createEl("button", { text: "Add assignment", cls: "qt-link" }).addEventListener("click", () => this.openNew({ course: course.course }));
+    actions.createEl("button", { text: t("assignments-view_0020"), cls: "qt-link" }).addEventListener("click", () => this.openNew({ course: course.course }));
   }
 
   announceFilter(count) {
@@ -254,15 +255,15 @@ class AssignmentsView extends ItemView {
       main.createDiv({ cls: "qt-assignment-task-title", text: a.title });
       main.createDiv({
         cls: "qt-assignment-task-meta",
-        text: [a.course, a.typeLabel, a.due ? state.label : "No due date", a.estimate ? `~${formatEstimate(a.estimate)}` : "", a.percent === null ? "" : numberText(a.percent)].filter(Boolean).join(" · "),
+        text: [a.course, a.typeLabel, a.due ? state.label : t("assignments-view_0021"), a.estimate ? `~${formatEstimate(a.estimate)}` : "", a.percent === null ? "" : numberText(a.percent)].filter(Boolean).join(" · "),
       });
       row.createSpan({ cls: `qt-assignment-status is-${a.status}`, text: a.statusLabel });
       const buttons = row.createDiv({ cls: "qt-assignment-task-actions" });
-      const openButton = buttons.createEl("button", { text: "Open", cls: "qt-link" });
+      const openButton = buttons.createEl("button", { text: t("assignments-view_0022"), cls: "qt-link" });
       openButton.setAttr("aria-label", `Open assignment: ${a.title}`);
       openButton.addEventListener("click", () => p.openAssignmentNote(a));
       if (a.open) {
-        const doneButton = buttons.createEl("button", { text: "Mark done" });
+        const doneButton = buttons.createEl("button", { text: t("assignments-view_0023") });
         doneButton.setAttr("aria-label", `Mark done: ${a.title}`);
         doneButton.addEventListener("click", async () => {
           try {

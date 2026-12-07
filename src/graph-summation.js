@@ -1,4 +1,5 @@
 "use strict";
+const { t } = require("./strings");
 /*
  * Summation and product notation for graph expressions:
  *   sum(expression, variable, start, end)   e.g. sum(n^2, n, 1, 10)
@@ -24,7 +25,7 @@ function mentionsName(text, name) {
 }
 
 function kindLabel(kind) {
-  return kind === "prod" ? "Product" : "Summation";
+  return kind === "prod" ? t("graph-sum_kind_prod") : t("graph-sum_kind_sum");
 }
 
 /** Split on top-level commas only, respecting parentheses, braces and brackets. */
@@ -78,10 +79,10 @@ function notationAt(text, index) {
   const kind = match[1];
   const open = index + match[0].length - 1;
   const close = closeParenthesis(source, open);
-  if (close < 0) return refusal("syntax", `Close the ${kind}(...) with a closing parenthesis.`);
+  if (close < 0) return refusal("syntax", t("graph-sum_close", { kind }));
   const parts = splitArguments(source.slice(open + 1, close)).map((part) => part.trim());
   if (parts.length !== 4) {
-    return refusal("arguments", `${kindLabel(kind)} needs four arguments: ${kind}(expression, variable, start, end).`);
+    return refusal("arguments", t("graph-sum_four_args", { label: kindLabel(kind), kind }));
   }
   return {
     ok: true,
@@ -103,26 +104,26 @@ function validateParts(parts, options) {
   const variable = String((parts && parts.variable) || "").trim();
   const start = String((parts && parts.start) || "").trim();
   const end = String((parts && parts.end) || "").trim();
-  if (!variable) return refusal("variable", `${label} needs a loop variable, like ${kind}(n^2, n, 1, 10).`);
-  if (!IDENT.test(variable)) return refusal("variable", `Use a single name for the loop variable, like n or k.`);
+  if (!variable) return refusal("variable", t("graph-sum_need_var", { label, kind }));
+  if (!IDENT.test(variable)) return refusal("variable", t("graph-sum_single_name"));
   const reserved = RESERVED_VARIABLES.concat(Array.isArray(opts.reserved) ? opts.reserved : []);
-  if (reserved.indexOf(variable) >= 0) return refusal("variable", `Use a loop variable such as n or k, not ${variable}.`);
-  if (!expression) return refusal("expression", `${label} needs an expression, like ${kind}(n^2, n, 1, 10).`);
-  if (!start || !end) return refusal("bounds", `${label} needs whole-number start and end bounds.`);
-  if (!mentionsName(expression, variable)) return refusal("variable", `The expression does not use the loop variable ${variable}.`);
+  if (reserved.indexOf(variable) >= 0) return refusal("variable", t("graph-sum_such_as", { variable }));
+  if (!expression) return refusal("expression", t("graph-sum_need_expr", { label, kind }));
+  if (!start || !end) return refusal("bounds", t("graph-sum_need_bounds", { label }));
+  if (!mentionsName(expression, variable)) return refusal("variable", t("graph-sum_no_var_use", { variable }));
   if (mentionsName(start, variable) || mentionsName(end, variable)) {
-    return refusal("bounds", `The bounds cannot use the loop variable ${variable}.`);
+    return refusal("bounds", t("graph-sum_bounds_var", { variable }));
   }
   const literal = /^[+-]?\d+(?:\.\d+)?$/;
   for (const bound of [start, end]) {
-    if (literal.test(bound) && !Number.isInteger(Number(bound))) return refusal("bounds", `${label} bounds must be whole numbers.`);
+    if (literal.test(bound) && !Number.isInteger(Number(bound))) return refusal("bounds", t("graph-sum_bounds_whole", { label }));
   }
   if (literal.test(start) && literal.test(end)) {
     const first = Number(start);
     const last = Number(end);
-    if (first > last) return refusal("bounds", "The start bound must be at most the end bound.");
+    if (first > last) return refusal("bounds", t("graph-sum_start_end"));
     if (last - first + 1 > ITERATION_LIMIT) {
-      return refusal("limit", `That expression needs ${last - first + 1} steps; the limit is ${ITERATION_LIMIT}.`);
+      return refusal("limit", t("graph-sum_too_many", { count: last - first + 1, limit: ITERATION_LIMIT }));
     }
   }
   return { ok: true, kind, expression, variable, start, end };
@@ -147,7 +148,7 @@ function rewriteNotations(text, factory) {
     const after = source.slice(end).replace(/^\s+/, "");
     if ((name === "sum" || name === "prod") && !/[A-Za-z0-9_]/.test(before) && after.charAt(0) === "(") {
       const parsed = notationAt(source, i);
-      if (!parsed || !parsed.ok) throw new Error(parsed ? parsed.message : `Use ${name}(expression, variable, start, end).`);
+      if (!parsed || !parsed.ok) throw new Error(parsed ? parsed.message : t("graph-sum_use_sig", { name }));
       const check = validateParts(parsed);
       if (!check.ok) throw new Error(check.message);
       out += factory(parsed);
@@ -164,13 +165,13 @@ function rewriteNotations(text, factory) {
 function iterationRange(startValue, endValue, limit) {
   const start = Number(startValue);
   const end = Number(endValue);
-  if (!Number.isFinite(start) || !Number.isFinite(end)) return refusal("bounds", "The bounds must be finite numbers.");
-  if (!Number.isInteger(start)) return refusal("bounds", "The start bound must be a whole number.");
-  if (!Number.isInteger(end)) return refusal("bounds", "The end bound must be a whole number.");
-  if (start > end) return refusal("bounds", "The start bound must be at most the end bound.");
+  if (!Number.isFinite(start) || !Number.isFinite(end)) return refusal("bounds", t("graph-sum_finite"));
+  if (!Number.isInteger(start)) return refusal("bounds", t("graph-sum_start_whole"));
+  if (!Number.isInteger(end)) return refusal("bounds", t("graph-sum_end_whole"));
+  if (start > end) return refusal("bounds", t("graph-sum_start_end"));
   const cap = Number.isFinite(Number(limit)) && Number(limit) > 0 ? Math.floor(Number(limit)) : ITERATION_LIMIT;
   const count = end - start + 1;
-  if (count > cap) return refusal("limit", `That expression needs ${count} steps; the limit is ${cap}.`);
+  if (count > cap) return refusal("limit", t("graph-sum_too_many", { count, limit: cap }));
   return { ok: true, start, end, count };
 }
 
@@ -182,7 +183,7 @@ function applyNotation(kind, start, end, term, limit) {
   for (let i = range.start; i <= range.end; i++) {
     const termValue = term(i);
     if (!Number.isFinite(termValue)) {
-      return refusal("term", `The ${kind === "prod" ? "product" : "sum"} is not a finite number at ${i}.`);
+      return refusal("term", kind === "prod" ? t("graph-sum_term_prod", { at: i }) : t("graph-sum_term_sum", { at: i }));
     }
     value = kind === "prod" ? value * termValue : value + termValue;
   }

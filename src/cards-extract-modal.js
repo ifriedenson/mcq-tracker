@@ -2,6 +2,7 @@
 const { QtModal } = require("./a11y");
 const { Modal, Notice } = require("obsidian");
 const { str } = require("./util");
+const { t, tp } = require("./strings");
 
 /** Preview and write rule-based cards extracted from one Markdown note. */
 class CardExtractModal extends QtModal {
@@ -18,7 +19,7 @@ class CardExtractModal extends QtModal {
     const { contentEl } = this;
     const p = this.plugin;
     contentEl.empty();
-    contentEl.createEl("h3", { text: "Extract flashcards from this note" });
+    contentEl.createEl("h3", { text: t("cards-extract-modal_0002") });
 
     let preview;
     try {
@@ -31,7 +32,7 @@ class CardExtractModal extends QtModal {
     if (preview.blocked) {
       contentEl.createEl("p", { cls: "setting-item-description", text: preview.reason });
       const row = contentEl.createDiv({ cls: "qt-row" });
-      row.createEl("button", { text: "Close", cls: "qt-grow" }).addEventListener("click", () => this.close());
+      row.createEl("button", { text: t("cards-extract-modal_0003"), cls: "qt-grow" }).addEventListener("click", () => this.close());
       return;
     }
 
@@ -44,24 +45,24 @@ class CardExtractModal extends QtModal {
     }
 
     const deckWrap = contentEl.createDiv({ cls: "qt-field" });
-    deckWrap.createEl("label", { text: "Deck" });
-    const deck = deckWrap.createEl("input", { type: "text", attr: { placeholder: "e.g. Biology", "aria-label": "Deck" } });
+    deckWrap.createEl("label", { text: t("cards-extract-modal_0004") });
+    const deck = deckWrap.createEl("input", { type: "text", attr: { placeholder: t("cards-extract-modal_0005"), "aria-label": t("cards-extract-modal_0006") } });
     deck.value = preview.deck || "";
 
     const courseWrap = contentEl.createDiv({ cls: "qt-field" });
-    courseWrap.createEl("label", { text: "Course tag (optional)" });
-    const course = courseWrap.createEl("input", { type: "text", attr: { placeholder: "e.g. BIOL 201", "aria-label": "Course" } });
+    courseWrap.createEl("label", { text: t("cards-extract-modal_0007") });
+    const course = courseWrap.createEl("input", { type: "text", attr: { placeholder: t("cards-extract-modal_0008"), "aria-label": t("cards-extract-modal_0009") } });
     course.value = preview.course || "";
 
     const seedWrap = contentEl.createDiv({ cls: "qt-field" });
-    seedWrap.createEl("label", { text: "Order seed (optional)" });
+    seedWrap.createEl("label", { text: t("cards-extract-modal_0010") });
     const seedRow = seedWrap.createDiv({ cls: "qt-row" });
-    const seed = seedRow.createEl("input", { type: "text", attr: { placeholder: "e.g. midterm-1", "aria-label": "Import seed" } });
+    const seed = seedRow.createEl("input", { type: "text", attr: { placeholder: t("cards-extract-modal_0011"), "aria-label": t("cards-extract-modal_0012") } });
     seed.value = preview.seed || "";
-    const reorder = seedRow.createEl("button", { text: "Preview seed" });
+    const reorder = seedRow.createEl("button", { text: t("cards-extract-modal_0013") });
     seedWrap.createDiv({
       cls: "qt-hint",
-      text: "Same note and seed reproduce the same card order. Leave blank to keep the note's order.",
+      text: t("cards-extract-modal_0014"),
     });
     reorder.addEventListener("click", () => {
       this.close();
@@ -91,7 +92,7 @@ class CardExtractModal extends QtModal {
 
     const note = contentEl.createDiv({ cls: "qt-hint" });
     const row = contentEl.createDiv({ cls: "qt-row" });
-    const cancel = row.createEl("button", { text: "Cancel", cls: "qt-grow" });
+    const cancel = row.createEl("button", { text: t("cards-extract-modal_0015"), cls: "qt-grow" });
     const go = row.createEl("button", {
       text: `Extract ${preview.cards.length} card${preview.cards.length === 1 ? "" : "s"}`,
       cls: "mod-cta qt-grow",
@@ -100,7 +101,7 @@ class CardExtractModal extends QtModal {
     cancel.addEventListener("click", () => this.close());
     go.addEventListener("click", async () => {
       go.disabled = true;
-      note.setText("Writing cards…");
+      note.setText(t("cards-extract-modal_0001"));
       try {
         const result = await p.extractCardsFromNote(this.path, {
           deck: deck.value,

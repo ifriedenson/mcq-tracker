@@ -1,0 +1,148 @@
+{
+  "review-calendar-view_0001": {
+    "en": "Review calendar",
+    "ctx": "prop text: @158",
+    "vars": []
+  },
+  "review-calendar-view_0002": {
+    "en": "Due whole notes and cards from their own next_review properties. Separate from classes and exams.",
+    "ctx": "prop text: @159",
+    "vars": []
+  },
+  "review-calendar-view_0003": {
+    "en": "Add this note",
+    "ctx": "prop text: @178",
+    "vars": []
+  },
+  "review-calendar-view_0004": {
+    "en": "Add this folder",
+    "ctx": "prop text: @179",
+    "vars": []
+  },
+  "review-calendar-view_0005": {
+    "en": "Previous month",
+    "ctx": "prop text: @180",
+    "vars": []
+  },
+  "review-calendar-view_0006": {
+    "en": "Today",
+    "ctx": "prop text: @181",
+    "vars": []
+  },
+  "review-calendar-view_0007": {
+    "en": "Next month",
+    "ctx": "prop text: @182",
+    "vars": []
+  },
+  "review-calendar-view_0008": {
+    "en": "Review calendar is off",
+    "ctx": "prop text: @191",
+    "vars": []
+  },
+  "review-calendar-view_0009": {
+    "en": "Turn it on in Settings → Review calendar.",
+    "ctx": "prop text: @192",
+    "vars": []
+  },
+  "review-calendar-view_0010": {
+    "en": "Open settings",
+    "ctx": "prop text: @193",
+    "vars": []
+  },
+  "review-calendar-view_0011": {
+    "en": "Add note",
+    "ctx": "prop text: @199",
+    "vars": []
+  },
+  "review-calendar-view_0012": {
+    "en": "Add this note",
+    "ctx": "prop \"aria-label\": @199",
+    "vars": []
+  },
+  "review-calendar-view_0013": {
+    "en": "Add folder",
+    "ctx": "prop text: @200",
+    "vars": []
+  },
+  "review-calendar-view_0014": {
+    "en": "Add this folder",
+    "ctx": "prop \"aria-label\": @200",
+    "vars": []
+  },
+  "review-calendar-view_0015": {
+    "en": "Today",
+    "ctx": "prop text: @201",
+    "vars": []
+  },
+  "review-calendar-view_0016": {
+    "en": "Previous day",
+    "ctx": "prop text: @211",
+    "vars": []
+  },
+  "review-calendar-view_0017": {
+    "en": "Next day",
+    "ctx": "prop text: @219",
+    "vars": []
+  },
+  "review-calendar-view_0018": {
+    "en": "Next 7 days",
+    "ctx": "prop text: @253",
+    "vars": []
+  },
+  "review-calendar-view_0019": {
+    "en": "No notes or cards due on this day.",
+    "ctx": "prop text: @315",
+    "vars": []
+  },
+  "review-calendar-view_0020": {
+    "en": "{what} · {when} · {load}",
+    "es": "{what} · {when} · {load}",
+    "ctx": "row meta (rebuilt, human)",
+    "vars": [
+      "what",
+      "when",
+      "load"
+    ]
+  },
+  "review-calendar-view_0021": {
+    "en": "Open",
+    "ctx": "prop text: @330",
+    "vars": []
+  },
+  "review-calendar-view_0020-note": {
+    "en": "Note · {set}",
+    "es": "Nota · {set}",
+    "ctx": "row kind note (rebuilt, human)",
+    "vars": [
+      "set"
+    ]
+  },
+  "review-calendar-view_0020-card": {
+    "en": "Card · {deck}",
+    "es": "Tarjeta · {deck}",
+    "ctx": "row kind card (rebuilt, human)",
+    "vars": [
+      "deck"
+    ]
+  },
+  "review-calendar-view_0020-deck": {
+    "en": "Deck",
+    "es": "Mazo",
+    "ctx": "fallback deck name (rebuilt, human)",
+    "vars": []
+  },
+  "review-calendar-view_0020-new": {
+    "en": "new",
+    "es": "nuevo",
+    "ctx": "new row (rebuilt, human)",
+    "vars": []
+  },
+  "review-calendar-view_0020-due": {
+    "en": "due {due}",
+    "es": "vence {due}",
+    "ctx": "due row (rebuilt, human)",
+    "vars": [
+      "due"
+    ]
+  }
+}

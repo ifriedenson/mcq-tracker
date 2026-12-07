@@ -1,0 +1,82 @@
+{
+  "vector-panel_0001": {
+    "en": "A local 2D vector field. Enter P(x, y) and Q(x, y), then draw arrows, optional RK4 streamlines and magnitude-scaled vectors. Everything is evaluated by the restricted graph parser; there is no WebGL, network request or eval.",
+    "ctx": "prop text: @101",
+    "vars": []
+  },
+  "vector-panel_0002": {
+    "en": "Vector field",
+    "ctx": "prop text: @104",
+    "vars": []
+  },
+  "vector-panel_0003": {
+    "en": "colour",
+    "ctx": "prop text: @116",
+    "vars": []
+  },
+  "vector-panel_0004": {
+    "en": "Vector field colour",
+    "ctx": "prop \"aria-label\": @117",
+    "vars": []
+  },
+  "vector-panel_0005": {
+    "en": "density",
+    "ctx": "prop text: @131",
+    "vars": []
+  },
+  "vector-panel_0006": {
+    "en": "Vector field density",
+    "ctx": "prop \"aria-label\": @132",
+    "vars": []
+  },
+  "vector-panel_0007": {
+    "en": "arrow scale",
+    "ctx": "prop text: @136",
+    "vars": []
+  },
+  "vector-panel_0008": {
+    "en": "Vector field arrow scale",
+    "ctx": "prop \"aria-label\": @137",
+    "vars": []
+  },
+  "vector-panel_0009": {
+    "en": "streamline steps",
+    "ctx": "prop text: @141",
+    "vars": []
+  },
+  "vector-panel_0010": {
+    "en": "Vector field streamline steps",
+    "ctx": "prop \"aria-label\": @142",
+    "vars": []
+  },
+  "vector-panel_0011": {
+    "en": "Draw field",
+    "ctx": "prop text: @155",
+    "vars": []
+  },
+  "vector-panel_0012": {
+    "en": "Draw vector field",
+    "ctx": "prop \"aria-label\": @155",
+    "vars": []
+  },
+  "vector-panel_0013": {
+    "en": "Magnitude scaling keeps the arrow directions readable; turn normalize off to compare relative lengths.",
+    "ctx": "prop text: @157",
+    "vars": []
+  },
+  "vector-panel_0014": {
+    "en": "Vector field status",
+    "ctx": "prop \"aria-label\": @159",
+    "vars": []
+  },
+  "vector-panel_0015": {
+    "en": "Vector field error",
+    "ctx": "prop \"aria-label\": @160",
+    "vars": []
+  },
+  "vector-panel_0016": {
+    "en": "Vector field rendering. Change P, Q or the window to redraw it.",
+    "ctx": "prop \"aria-label\": @161",
+    "vars": []
+  }
+}

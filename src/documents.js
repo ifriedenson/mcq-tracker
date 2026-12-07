@@ -9,6 +9,7 @@
  */
 const { parsePageRange } = require("./pdf");
 const { str } = require("./util");
+const { t, tp } = require("./strings");
 
 const KINDS = {
   pdf: "PDF",

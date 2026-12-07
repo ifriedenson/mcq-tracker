@@ -1,0 +1,12 @@
+{
+  "sat-math_0001": {
+    "en": "SAT Math is off. Turn it on in Settings, Global, Modules.",
+    "ctx": "prop text: @363",
+    "vars": []
+  },
+  "sat-math_0002": {
+    "en": "SAT Math · step by step",
+    "ctx": "prop text: @368",
+    "vars": []
+  }
+}

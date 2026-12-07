@@ -11,6 +11,7 @@ const { PROVIDERS } = require("./opencode-manager");
 const { HEALTH_TIMEOUT_MS, friendlyError } = require("./opencode-client");
 const { storeApiKey } = require("./secret-keys");
 const { str } = require("./util");
+const { t, tp } = require("./strings");
 
 const RECOMMENDED_PROVIDER = "anthropic";
 
@@ -122,9 +123,9 @@ async function openCodeStatus(plugin) {
     }
     const running = `OpenCode is running${version ? " " + version : ""}`;
     if (providers && providers.length === 0) {
-      return { running: true, text: `${running}, but no AI provider is connected yet. Add a provider key in Settings > Study agent > AI, then import again.` };
+      return { running: true, text: t("ai-connection_0001", { running }) };
     }
-    return { running: true, text: `${running} and answering normally. Import the file again whenever you are ready.` };
+    return { running: true, text: t("ai-connection_0002", { running }) };
   } catch (e) {
     const why = openCodeProblem(e, plugin);
     const where = managed
@@ -132,7 +133,7 @@ async function openCodeStatus(plugin) {
       : "OpenCode is the program this plugin talks to, and it is not answering right now.";
     return {
       running: false,
-      text: `${where} ${why}`.trim(),
+      text: t("ai-connection_0003", { where, why }).trim(),
     };
   }
 }

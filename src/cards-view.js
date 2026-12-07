@@ -17,6 +17,7 @@ const { formatInterval, intervalPreviews } = require("./interval-preview");
 const { cramIntervalLabel, cramPreviews, motherCramStart, motherCramTurn } = require("./cram");
 const { buildRetention } = require("./analytics");
 const { triageCounts, triageIssues } = require("./card-triage");
+const { t, tp } = require("./strings");
 
 const REVIEW_KEYS = { "1": "again", "2": "hard", "3": "good", "4": "easy" };
 const GRADE_LABELS = { again: "Again", hard: "Hard", good: "Good", easy: "Easy" };
@@ -257,8 +258,8 @@ class CardView extends ItemView {
     if (!textarea || !button || !hint) return;
     if (this.speechListening) {
       this.stopDictation();
-      button.setText("Dictate again");
-      hint.setText("Dictation stopped. Edit the transcript, then check your answer.");
+      button.setText(t("cards-view_0001"));
+      hint.setText(t("cards-view_0002"));
       return;
     }
     const support = this.speechSupport();
@@ -273,12 +274,12 @@ class CardView extends ItemView {
       recognition = support.create();
     } catch (e) {
       button.disabled = true;
-      hint.setText("The microphone could not start. Type the answer instead.");
+      hint.setText(t("cards-view_0003"));
       return;
     }
     if (!recognition) {
       button.disabled = true;
-      hint.setText("The microphone could not start. Type the answer instead.");
+      hint.setText(t("cards-view_0004"));
       return;
     }
 
@@ -300,8 +301,8 @@ class CardView extends ItemView {
     if (language) recognition.lang = language;
     recognition.onstart = () => {
       this.speechListening = true;
-      button.setText("Stop dictation");
-      hint.setText("Listening… Speak your answer, then edit the transcript before checking.");
+      button.setText(t("cards-view_0005"));
+      hint.setText(t("cards-view_0006"));
     };
     recognition.onresult = (event) => {
       const results = event && event.results ? event.results : [];
@@ -323,7 +324,7 @@ class CardView extends ItemView {
       this.speechError = speechErrorMessage(event && event.error);
       this.speechListening = false;
       button.disabled = false;
-      button.setText("Try dictation again");
+      button.setText(t("cards-view_0007"));
       hint.setText(this.speechError);
     };
     recognition.onend = () => {
@@ -344,15 +345,15 @@ class CardView extends ItemView {
     this.speechError = "";
     this.speechRecognition = recognition;
     this.speechListening = true;
-    button.setText("Stop dictation");
-    hint.setText("Listening… Speak your answer, then edit the transcript before checking.");
+    button.setText(t("cards-view_0008"));
+    hint.setText(t("cards-view_0009"));
     try {
       recognition.start();
     } catch (e) {
       this.stopDictation();
       button.disabled = false;
-      button.setText("Dictate");
-      hint.setText("The microphone could not start. Type the answer instead.");
+      button.setText(t("cards-view_0010"));
+      hint.setText(t("cards-view_0011"));
     }
   }
 
@@ -419,12 +420,12 @@ class CardView extends ItemView {
 
   renderModuleOff(root) {
     const card = root.createDiv({ cls: "qt-onboard-card" });
-    card.createEl("h3", { text: "Flashcards are off" });
+    card.createEl("h3", { text: t("cards-view_0021") });
     card.createDiv({
       cls: "qt-onboard-text",
-      text: "Flashcards and vocabulary are a separate module. Your notes are untouched; turn it on under Settings, Global, Modules.",
+      text: t("cards-view_0022"),
     });
-    card.createEl("button", { text: "Open settings", cls: "mod-cta qt-primary" }).addEventListener("click", () =>
+    card.createEl("button", { text: t("cards-view_0023"), cls: "mod-cta qt-primary" }).addEventListener("click", () =>
       this.plugin.openSettings()
     );
   }
@@ -440,21 +441,21 @@ class CardView extends ItemView {
     const pendingByPath = pendingGradeCounts(pending);
 
     const head = root.createDiv({ cls: "qt-screen-head" });
-    head.createEl("h2", { text: "Flashcards" });
-    head.createDiv({ cls: "qt-screen-subtitle", text: "Build decks, clear what is due, and keep every flashcard tied to its source note." });
+    head.createEl("h2", { text: t("cards-view_0024") });
+    head.createDiv({ cls: "qt-screen-subtitle", text: t("cards-view_0025") });
 
     if (!all.length) {
       const empty = root.createDiv({ cls: "qt-onboard-card" });
-      empty.createEl("h3", { text: "No flashcards yet" });
+      empty.createEl("h3", { text: t("cards-view_0026") });
       empty.createDiv({
         cls: "qt-onboard-text",
-        text: "Create a flashcard or a vocabulary note, or import a deck you already have. Each flashcard is a Markdown note with its own deck, course tag and review history.",
+        text: t("cards-view_0027"),
       });
       const emptyActions = empty.createDiv({ cls: "qt-row" });
-      emptyActions.createEl("button", { text: "Create the first flashcard", cls: "mod-cta qt-primary" }).addEventListener("click", () =>
+      emptyActions.createEl("button", { text: t("cards-view_0028"), cls: "mod-cta qt-primary" }).addEventListener("click", () =>
         this.openCardModal()
       );
-      emptyActions.createEl("button", { text: "Import flashcards instead" }).addEventListener("click", () =>
+      emptyActions.createEl("button", { text: t("cards-view_0029") }).addEventListener("click", () =>
         p.openCardImport({ deck: this.deck, course: this.course }, () => this.render())
       );
       return;
@@ -486,41 +487,41 @@ class CardView extends ItemView {
     });
     start.disabled = !shown.length;
     start.addEventListener("click", () => this.startReview(dueHere ? "due" : "all"));
-    const cramStart = hero.createEl("button", { text: "Cram session", cls: "qt-cards-cram-start" });
+    const cramStart = hero.createEl("button", { text: t("cards-view_0030"), cls: "qt-cards-cram-start" });
     cramStart.disabled = !shown.length;
     cramStart.addEventListener("click", () => this.startReview("all", undefined, true));
-    const motherStart = hero.createEl("button", { text: "Cram", cls: "qt-cards-mother-start" });
+    const motherStart = hero.createEl("button", { text: t("cards-view_0031"), cls: "qt-cards-mother-start" });
     motherStart.disabled = !shown.length;
     motherStart.addEventListener("click", () => this.startReview("all", undefined, false, true));
     const cramHint = root.createDiv({
       cls: "qt-hint qt-cards-cram-hint",
       attr: { id: "qt-cards-cram-hint" },
-      text: "Cram session ratings: Again 3m · Hard 5m · Good 10m · Easy 1d.",
+      text: t("cards-view_0032"),
     });
     const motherHint = root.createDiv({
       cls: "qt-hint qt-cards-mother-hint",
       attr: { id: "qt-cards-mother-hint" },
-      text: "Cram loops every flashcard until you know it, with only Know and Do not know. It never changes due dates.",
+      text: t("cards-view_0033"),
     });
     cramStart.setAttr("aria-describedby", "qt-cards-cram-hint");
     motherStart.setAttr("aria-describedby", "qt-cards-mother-hint");
 
     const tools = root.createDiv({ cls: "qt-row qt-cards-tools qt-toolbar" });
-    const add = tools.createEl("button", { text: "New flashcard", cls: "mod-cta" });
+    const add = tools.createEl("button", { text: t("cards-view_0034"), cls: "mod-cta" });
     add.addEventListener("click", () => this.openCardModal());
-    const occlusion = tools.createEl("button", { text: "Image occlusion" });
+    const occlusion = tools.createEl("button", { text: t("cards-view_0035") });
     occlusion.addEventListener("click", () =>
       p.openImageOcclusion({ deck: this.deck, course: this.course }, () => this.render())
     );
-    const imp = tools.createEl("button", { text: "Import" });
+    const imp = tools.createEl("button", { text: t("cards-view_0036") });
     imp.addEventListener("click", () =>
       p.openCardImport({ deck: this.deck, course: this.course }, () => this.render())
     );
-    const exp = tools.createEl("button", { text: "Export" });
+    const exp = tools.createEl("button", { text: t("cards-view_0037") });
     exp.addEventListener("click", () =>
       p.openCardExport({ deck: this.deck, course: this.course })
     );
-    const sync = tools.createEl("button", { text: "Tag courses from folders" });
+    const sync = tools.createEl("button", { text: t("cards-view_0038") });
     sync.addEventListener("click", async () => {
       const n = await p.tagCardsByCourse();
       new Notice(n ? `Tagged ${n} flashcard${n === 1 ? "" : "s"} with a course.` : "Every flashcard already has a course tag.");
@@ -548,7 +549,7 @@ class CardView extends ItemView {
     this.ensureTriage(shown);
     const triageCount = triage.length;
     const triageBar = root.createDiv({ cls: "qt-cards-filter" });
-    triageBar.createSpan({ cls: "qt-cards-filter-label", text: "Quality" });
+    triageBar.createSpan({ cls: "qt-cards-filter-label", text: t("cards-view_0039") });
     const triageChips = triageBar.createDiv({ cls: "qt-chips" });
     const triageChip = triageChips.createEl("button", {
       text: triageCount ? `Needs review ${triageCount}` : "Needs review 0",
@@ -561,7 +562,7 @@ class CardView extends ItemView {
       this.selected.clear();
       this.render();
     });
-    if (!triageCount) triageChips.createSpan({ cls: "qt-hint", text: "No duplicates, long fronts, echoed answers or single-cloze cards." });
+    if (!triageCount) triageChips.createSpan({ cls: "qt-hint", text: t("cards-view_0040") });
 
     root.createEl("h3", { cls: "qt-cards-heading", text: this.triageOnly ? "Needs review" : "In this view" });
     if (this.triageOnly) {
@@ -571,7 +572,7 @@ class CardView extends ItemView {
       return;
     }
     if (!shown.length) {
-      root.createDiv({ cls: "qt-hint", text: "No flashcards match this deck and course. Pick another deck or clear the course filter." });
+      root.createDiv({ cls: "qt-hint", text: t("cards-view_0041") });
       this.renderCardRetention(root, shown, today);
       this.renderGraderAccuracy(root, shown, today);
       return;
@@ -615,13 +616,13 @@ class CardView extends ItemView {
       action.addEventListener("click", () =>
         queued ? this.reviewCard(card) : this.app.workspace.getLeaf("tab").openFile(card.file)
       );
-      const del = row.createEl("button", { text: "Delete", cls: "qt-link", attr: { title: `Delete ${card.file.path} and move it to trash. You can restore it from Obsidian's trash or sync history.`, "aria-label": `Delete flashcard ${str(card.fm.card_title || card.file.basename)}` } });
+      const del = row.createEl("button", { text: t("cards-view_0042"), cls: "qt-link", attr: { title: `Delete ${card.file.path} and move it to trash. You can restore it from Obsidian's trash or sync history.`, "aria-label": `Delete flashcard ${str(card.fm.card_title || card.file.basename)}` } });
       del.addEventListener("click", async () => {
         const ok = typeof confirm === "function" ? confirm(`Delete this flashcard?\n\n${card.file.path}\n\nThe note is moved to trash. Review history on other flashcards is kept.`) : true;
         if (!ok) return;
         try {
           await this.plugin.deleteCardNote(card.file);
-        } catch (e) { new Notice("Could not delete that flashcard.", 6000); return; }
+        } catch (e) { new Notice(t("cards-view_0012"), 6000); return; }
         this.render();
       });
     }
@@ -672,20 +673,20 @@ class CardView extends ItemView {
     const bar = root.createDiv({ cls: "qt-row qt-small-row qt-cards-bulk" });
     const count = this.selected.size;
     bar.createSpan({ cls: "qt-hint", text: count ? `${count} selected` : "Tick flashcards for a bulk action." });
-    const all = bar.createEl("button", { text: "Select all in view", cls: "qt-link" });
+    const all = bar.createEl("button", { text: t("cards-view_0043"), cls: "qt-link" });
     all.addEventListener("click", () => {
       this.selected = new Set(shown.map((card) => card.file.path));
       this.render();
     });
     if (!count) return;
-    const clear = bar.createEl("button", { text: "Clear", cls: "qt-link" });
+    const clear = bar.createEl("button", { text: t("cards-view_0044"), cls: "qt-link" });
     clear.addEventListener("click", () => {
       this.selected.clear();
       this.render();
     });
-    const tag = bar.createEl("button", { text: "Set course..." });
+    const tag = bar.createEl("button", { text: t("cards-view_0045") });
     tag.addEventListener("click", async () => {
-      const course = typeof prompt === "function" ? prompt("Course for the selected flashcards (leave blank to clear):", this.course || "") : null;
+      const course = typeof prompt === "function" ? prompt(t("cards-view_0013"), this.course || "") : null;
       if (course === null) return;
       const cards = shown.filter((card) => this.selected.has(card.file.path));
       const n = await this.plugin.setCardsCourse(cards, course);
@@ -693,7 +694,7 @@ class CardView extends ItemView {
       this.selected.clear();
       this.render();
     });
-    const del = bar.createEl("button", { text: `Delete ${count} selected`, cls: "mod-warning" });
+    const del = bar.createEl("button", { text: t("cards-view_0046", { count }), cls: "mod-warning" });
     del.addEventListener("click", async () => {
       const cards = shown.filter((card) => this.selected.has(card.file.path));
       if (!cards.length) return;
@@ -710,7 +711,7 @@ class CardView extends ItemView {
   /** The "Needs review" list: what is wrong with each flagged card, and one-tap fix. */
   renderTriageList(root, triage, shown) {
     if (!triage.length) {
-      root.createDiv({ cls: "qt-hint", text: "Nothing to fix in this view. Clear the filter to browse every flashcard." });
+      root.createDiv({ cls: "qt-hint", text: t("cards-view_0047") });
       return;
     }
     const counts = triageCounts(triage);
@@ -728,19 +729,19 @@ class CardView extends ItemView {
       main.createDiv({ cls: "qt-cards-row-title", text: row.title, attr: { title: row.title } });
       main.createDiv({ cls: "qt-cards-row-meta", text: row.reasons.map((reason) => reason.label).join(" · ") });
       if (!card) continue;
-      const fix = item.createEl("button", { text: "Fix", cls: "qt-link", attr: { "aria-label": `Fix ${row.title}` } });
+      const fix = item.createEl("button", { text: t("cards-view_0048"), cls: "qt-link", attr: { "aria-label": `Fix ${row.title}` } });
       fix.addEventListener("click", () => {
         if (typeof this.openCardModal === "function") this.openCardModal(card);
         else this.app.workspace.getLeaf("tab").openFile(card.file);
       });
-      const del = item.createEl("button", { text: "Delete", cls: "qt-link", attr: { "aria-label": `Delete ${row.title}` } });
+      const del = item.createEl("button", { text: t("cards-view_0049"), cls: "qt-link", attr: { "aria-label": `Delete ${row.title}` } });
       del.addEventListener("click", async () => {
         const ok = typeof confirm === "function" ? confirm(`Delete this flashcard?\n\n${card.file.path}`) : true;
         if (!ok) return;
         try {
           await this.plugin.deleteCardNote(card.file);
         } catch (e) {
-          new Notice("Could not delete that flashcard.", 6000);
+          new Notice(t("cards-view_0014"), 6000);
           return;
         }
         this.render();
@@ -752,11 +753,11 @@ class CardView extends ItemView {
   renderCardRetention(root, cards, today) {
     const retention = buildRetention(cards, today, 8);
     const box = root.createDiv({ cls: "qt-card-retention" });
-    box.createEl("h3", { cls: "qt-cards-heading", text: "Flashcard retention" });
+    box.createEl("h3", { cls: "qt-cards-heading", text: t("cards-view_0050") });
     if (!retention.attempts) {
       box.createDiv({
         cls: "qt-hint",
-        text: "Flashcard retention appears after a flashcard's second review. The first review of each flashcard is excluded.",
+        text: t("cards-view_0051"),
       });
       return;
     }
@@ -782,17 +783,17 @@ class CardView extends ItemView {
   renderGraderAccuracy(root, cards, today) {
     const data = buildGraderAccuracy(cards, { weeks: 8, today });
     const box = root.createDiv({ cls: "qt-card-grader" });
-    box.createEl("h3", { cls: "qt-cards-heading", text: "Grader accuracy" });
+    box.createEl("h3", { cls: "qt-cards-heading", text: t("cards-view_0052") });
     if (!data.totals.events) {
       box.createDiv({
         cls: "qt-hint",
-        text: "Appears after a typed or dictated answer is graded. Flip-only ratings carry no grader suggestion.",
+        text: t("cards-view_0053"),
       });
       return;
     }
     box.createDiv({
       cls: "qt-hint",
-      text: "Latest grade per card. Agreement means the rating you kept matched the AI or local grader; self-grades are counted separately.",
+      text: t("cards-view_0054"),
     });
     const stats = box.createDiv({ cls: "qt-dash-stats qt-grader-stats" });
     const stat = (value, label, hint) => {
@@ -807,7 +808,7 @@ class CardView extends ItemView {
     stat(data.totals.overrides, "Overrides", data.totals.graded ? `${this.percent(data.totals.agreement)} overall agreement` : "No grader suggestions");
 
     if (data.weeks.some((week) => week.graded)) {
-      box.createDiv({ cls: "qt-card-grader-trend-title", text: "Agreement over 8 weeks" });
+      box.createDiv({ cls: "qt-card-grader-trend-title", text: t("cards-view_0055") });
       const chart = box.createDiv({ cls: "qt-trend qt-grader-trend" });
       for (const week of data.weeks) {
         const column = chart.createDiv({ cls: "qt-trend-col" });
@@ -837,10 +838,10 @@ class CardView extends ItemView {
   renderDeckPicker(root, cards, today) {
     const decks = deckSummary(cards, this.plugin.settings, today, new Date());
     const wrap = root.createDiv({ cls: "qt-cards-filter" });
-    wrap.createSpan({ cls: "qt-cards-filter-label", text: "Deck" });
+    wrap.createSpan({ cls: "qt-cards-filter-label", text: t("cards-view_0056") });
     const chips = wrap.createDiv({ cls: "qt-chips" });
     const addChip = (label, value, count) => {
-      const b = chips.createEl("button", { text: count === undefined ? label : `${label} ${count}`, cls: "qt-chip" });
+      const b = chips.createEl("button", { text: count === undefined ? label : t("cards-view_0057", { label, count }), cls: "qt-chip" });
       const on = (this.deck || "") === value;
       if (on) b.addClass("is-selected");
       b.setAttr("aria-pressed", on ? "true" : "false");
@@ -851,14 +852,14 @@ class CardView extends ItemView {
     };
     addChip("All decks", "", undefined);
     for (const deck of decks) addChip(deck.name, deck.name, deck.total);
-    if (!decks.length) chips.createSpan({ cls: "qt-hint", text: "No decks yet" });
+    if (!decks.length) chips.createSpan({ cls: "qt-hint", text: t("cards-view_0058") });
   }
 
   renderCoursePicker(root, cards) {
     const courses = courseOptions(cards);
     if (!courses.length) return;
     const wrap = root.createDiv({ cls: "qt-cards-filter" });
-    wrap.createSpan({ cls: "qt-cards-filter-label", text: "Course" });
+    wrap.createSpan({ cls: "qt-cards-filter-label", text: t("cards-view_0059") });
     const chips = wrap.createDiv({ cls: "qt-chips" });
     const add = (label, value) => {
       const b = chips.createEl("button", { text: label, cls: "qt-chip" });
@@ -881,7 +882,7 @@ class CardView extends ItemView {
     panel.createDiv({ cls: "qt-cards-pending-title", text: pending.length === 1 ? "1 pending AI grade" : `${pending.length} pending AI grades` });
     panel.createDiv({
       cls: "qt-cards-pending-text",
-      text: "Typed answers waiting for the AI grader. They stay out of your review history and are not counted as incorrect.",
+      text: t("cards-view_0060"),
     });
     const list = panel.createDiv({ cls: "qt-pending-list" });
     const cards = this.plugin.getCards ? this.plugin.getCards() : [];
@@ -897,20 +898,20 @@ class CardView extends ItemView {
       row.createSpan({ cls: "qt-pending-name", text: entry.front || entry.path.split("/").pop().replace(/\.md$/, "") });
       const card = cards.find((c) => c.file.path === entry.path);
       if (card) {
-        const review = row.createEl("button", { text: "Review", cls: "qt-link" });
+        const review = row.createEl("button", { text: t("cards-view_0061"), cls: "qt-link" });
         review.addEventListener("click", () => this.reviewCard(card));
       } else {
-        const open = row.createEl("button", { text: "Open note", cls: "qt-link" });
+        const open = row.createEl("button", { text: t("cards-view_0062"), cls: "qt-link" });
         open.addEventListener("click", () => {
           const file = this.app.vault.getAbstractFileByPath(entry.path);
           if (file) this.app.workspace.getLeaf("tab").openFile(file);
         });
       }
       const pendingName = pendingGradeName(entry);
-      const discard = row.createEl("button", { text: "Discard", cls: "qt-link qt-pending-discard", attr: { "aria-label": `Discard the pending grade for ${pendingName}` } });
+      const discard = row.createEl("button", { text: t("cards-view_0063"), cls: "qt-link qt-pending-discard", attr: { "aria-label": t("cards-view_0064", { pendingName }) } });
       discard.addEventListener("click", () => {
         this.plugin.deleteWithUndo({
-          label: `the pending grade for ${pendingName}`,
+          label: t("cards-view_0065", { pendingName }),
           capture: () => this.plugin.readPendingCardGrades(),
           restore: (snapshot) => this.plugin.writePendingCardGrades(snapshot),
           remove: () => this.plugin.discardPendingCardGrade(entry.id),
@@ -920,7 +921,7 @@ class CardView extends ItemView {
     }
     if (pendingCards.length > 5) list.createDiv({ cls: "qt-pending-more", text: `+${pendingCards.length - 5} more` });
     const actions = panel.createDiv({ cls: "qt-row" });
-    const grade = actions.createEl("button", { text: "Grade now", cls: "mod-cta" });
+    const grade = actions.createEl("button", { text: t("cards-view_0066"), cls: "mod-cta" });
     grade.addEventListener("click", () => this.gradePending(grade));
   }
 
@@ -931,10 +932,10 @@ class CardView extends ItemView {
     try {
       const r = await p.flushPendingCardGrades();
       const flagged = r.stale ? `; ${r.stale} flagged because the card changed` : "";
-      if (r.disabled) new Notice("Turn on AI features and the Cards AI fallback first.", 6000);
+      if (r.disabled) new Notice(t("cards-view_0015"), 6000);
       else if (r.remaining) new Notice(`Graded ${r.graded}${flagged}; ${r.remaining} answer${r.remaining === 1 ? "" : "s"} still waiting.`, 6000);
       else if (r.graded) new Notice(`Graded ${r.graded} pending answer${r.graded === 1 ? "" : "s"}${flagged}.`, 5000);
-      else new Notice("No typed answers are waiting for an AI grade.");
+      else new Notice(t("cards-view_0016"));
     } catch (e) {
       new Notice((e && e.message) || "Could not grade pending answers.");
     } finally {
@@ -946,25 +947,25 @@ class CardView extends ItemView {
   renderPendingReview(root) {
     if (!this.pendingGrade) return;
     const panel = root.createDiv({ cls: "qt-cards-pending-panel qt-cards-pending-review" });
-    panel.createDiv({ cls: "qt-cards-pending-title", text: "Pending AI grade" });
+    panel.createDiv({ cls: "qt-cards-pending-title", text: t("cards-view_0067") });
     panel.createDiv({ cls: "qt-cards-pending-text", text: this.aiError || "An earlier answer on this card is waiting for the AI grader." });
-    panel.createDiv({ cls: "qt-hint", text: "It is not counted as incorrect. Grade it now, rate the card yourself, or discard it." });
+    panel.createDiv({ cls: "qt-hint", text: t("cards-view_0068") });
     if (this.verdict) {
       const local = this.verdict.verdict === "correct" ? "Correct" : this.verdict.verdict === "partial" ? "Partly correct" : "Not yet";
       panel.createDiv({ cls: "qt-hint", text: `Local check: ${local}. ${this.verdict.reason}` });
     }
     if (this.typedAnswer) panel.createDiv({ cls: "qt-cards-verdict-typed", text: `You wrote: ${this.typedAnswer}` });
     const actions = panel.createDiv({ cls: "qt-row" });
-    const grade = actions.createEl("button", { text: "Grade now", cls: "mod-cta" });
+    const grade = actions.createEl("button", { text: t("cards-view_0069"), cls: "mod-cta" });
     grade.addEventListener("click", () => this.gradePendingFromReview(grade));
-    const discard = actions.createEl("button", { text: "Discard pending", attr: { "aria-label": "Discard the pending grade for this card" } });
+    const discard = actions.createEl("button", { text: t("cards-view_0070"), attr: { "aria-label": t("cards-view_0071") } });
     discard.addEventListener("click", () => {
       const id = this.pendingGradeId;
       if (!id || !this.plugin || typeof this.plugin.deleteWithUndo !== "function") return this.discardPendingFromReview();
       const reviewEntry = (this.plugin.readPendingCardGrades ? this.plugin.readPendingCardGrades() : []).find((e) => e && e.id === id);
       const reviewName = pendingGradeName(reviewEntry) || (this.current && pendingGradeName({ path: this.current.file && this.current.file.path })) || "this card";
       this.plugin.deleteWithUndo({
-        label: `the pending grade for ${reviewName}`,
+        label: t("cards-view_0072", { reviewName }),
         capture: () => this.plugin.readPendingCardGrades(),
         restore: (snapshot) => this.plugin.writePendingCardGrades(snapshot),
         remove: () => this.plugin.discardPendingCardGrade(id),
@@ -982,7 +983,7 @@ class CardView extends ItemView {
     try {
       const r = await this.plugin.flushPendingCardGrades(id ? { id } : undefined);
       if (r.disabled) {
-        new Notice("Turn on AI features and the Cards AI fallback first.", 6000);
+        new Notice(t("cards-view_0017"), 6000);
         return;
       }
       const result = (r.results || []).find((item) => item.id === id) || (r.results || [])[0];
@@ -990,7 +991,7 @@ class CardView extends ItemView {
         this.session.reviewed++;
         this.session.grades[result.grade] = (this.session.grades[result.grade] || 0) + 1;
         if (result.grade !== "again") this.session.correct++;
-        if (result.stale) new Notice("Graded the stored answer. The card changed after it was queued, so the grade is flagged.", 7000);
+        if (result.stale) new Notice(t("cards-view_0018"), 7000);
         this.index++;
         if (this.index >= this.queue.length) return this.finish();
         await this.showCard();
@@ -1039,7 +1040,7 @@ class CardView extends ItemView {
       limit: Array.isArray(only) ? Math.max(1, only.length) : this.mother || this.cram ? pool.length : p.settings.cards.reviewLimit,
     });
     if (!queue.length) {
-      new Notice("Nothing to review in this deck. Try another deck or review all cards.");
+      new Notice(t("cards-view_0019"));
       return;
     }
     this.queue = this.mother ? motherCramStart(queue) : queue;
@@ -1225,7 +1226,7 @@ class CardView extends ItemView {
       const summary = await this.plugin.recordCardReview(card, grade, 0, extra);
       if (this.pendingGrade && this.pendingGradeId) this.plugin.discardPendingCardGrade(this.pendingGradeId);
       if (summary && summary.queued) {
-        new Notice("Saved offline. This card review will be written when the vault is available.", 6000);
+        new Notice(t("cards-view_0020"), 6000);
       }
       this.session.reviewed++;
       this.session.grades[grade] = (this.session.grades[grade] || 0) + 1;
@@ -1299,7 +1300,7 @@ class CardView extends ItemView {
   renderReview(root) {
     root.addClass("qt-cards-review");
     const top = root.createDiv({ cls: "qt-row qt-cards-top" });
-    const back = top.createEl("button", { text: "Decks" });
+    const back = top.createEl("button", { text: t("cards-view_0073") });
     back.addEventListener("click", () => {
       this.stopDictation();
       this.state = "browse";
@@ -1310,10 +1311,10 @@ class CardView extends ItemView {
       cls: "qt-cards-progress",
       text: this.mother ? `Known ${this.motherTotal - this.queue.length} / ${this.motherTotal}` : `${this.index + 1} / ${this.queue.length}`,
     });
-    if (this.mother) top.createDiv({ cls: "qt-cards-mother-mode", text: "Cram · Know / Do not know" });
-    else if (this.cram) top.createDiv({ cls: "qt-cards-cram-mode", text: "Cram · 3m / 5m / 10m / 1d" });
+    if (this.mother) top.createDiv({ cls: "qt-cards-mother-mode", text: t("cards-view_0074") });
+    else if (this.cram) top.createDiv({ cls: "qt-cards-cram-mode", text: t("cards-view_0075") });
     if (!this.current) {
-      root.createDiv({ cls: "qt-hint", text: "Loading card…" });
+      root.createDiv({ cls: "qt-hint", text: t("cards-view_0076") });
       return;
     }
     const card = this.current;
@@ -1322,9 +1323,9 @@ class CardView extends ItemView {
     const chips = head.createDiv({ cls: "qt-chips" });
     chips.createSpan({ cls: "qt-cards-deck", text: card.deck });
     if (card.course) chips.createSpan({ cls: "qt-cards-course", text: card.course });
-    if (card.body.kind === "vocab") chips.createSpan({ cls: "qt-cards-kind", text: "Vocabulary" });
+    if (card.body.kind === "vocab") chips.createSpan({ cls: "qt-cards-kind", text: t("cards-view_0077") });
     else if (card.body.cardType !== "basic") chips.createSpan({ cls: "qt-cards-kind", text: CARD_TYPE_LABELS[card.body.cardType] || card.body.cardType });
-    const open = head.createEl("button", { cls: "qt-icon-btn", attr: { "aria-label": "Open note", title: "Open note" } });
+    const open = head.createEl("button", { cls: "qt-icon-btn", attr: { "aria-label": t("cards-view_0078"), title: "Open note" } });
     setIcon(open, "file-text");
     open.addEventListener("click", () => this.app.workspace.getLeaf("tab").openFile(card.file));
 
@@ -1342,10 +1343,10 @@ class CardView extends ItemView {
     const mode = this.mother ? "flip" : this.answerModeFor(card);
     if (!this.revealed && mode !== "flip") {
       const typedWrap = root.createDiv({ cls: "qt-cards-typed-wrap" });
-      typedWrap.createEl("label", { text: "Your answer (type or dictate)", attr: { for: "qt-cards-typed" } });
+      typedWrap.createEl("label", { text: t("cards-view_0079"), attr: { for: "qt-cards-typed" } });
       const typed = typedWrap.createEl("textarea", {
         cls: "qt-cards-typed",
-        attr: { id: "qt-cards-typed", name: "card-answer", autocomplete: "off", rows: "3", placeholder: "Type your answer, or use the microphone to dictate it…" },
+        attr: { id: "qt-cards-typed", name: "card-answer", autocomplete: "off", rows: "3", placeholder: t("cards-view_0080") },
       });
       typed.value = this.typedAnswer || "";
       typed.addEventListener("input", () => (this.typedAnswer = typed.value));
@@ -1357,10 +1358,10 @@ class CardView extends ItemView {
       });
       const speech = this.speechSupport();
       const speechRow = typedWrap.createDiv({ cls: "qt-cards-typed-actions" });
-      const dictate = speechRow.createEl("button", { text: "Dictate", cls: "qt-cards-dictate" });
+      const dictate = speechRow.createEl("button", { text: t("cards-view_0081"), cls: "qt-cards-dictate" });
       dictate.disabled = !speech.available;
       if (!speech.available) {
-        dictate.setAttr("aria-label", "Dictation unavailable");
+        dictate.setAttr("aria-label", t("cards-view_0098"));
         dictate.setAttr("title", speech.reason);
       }
       const dictateHint = typedWrap.createDiv({ cls: "qt-hint qt-cards-dictate-hint" });
@@ -1370,22 +1371,22 @@ class CardView extends ItemView {
           : speech.reason
       );
       dictate.addEventListener("click", () => this.startDictation(typed, dictate, dictateHint));
-      const check = root.createEl("button", { text: "Check answer", cls: "mod-cta qt-primary qt-cards-show" });
+      const check = root.createEl("button", { text: t("cards-view_0082"), cls: "mod-cta qt-primary qt-cards-show" });
       check.addEventListener("click", () => this.checkTyped(typed.value));
       if (this.pendingGrade) {
-        const selfGrade = root.createEl("button", { text: "Show answer and self-grade", cls: "qt-link qt-cards-show" });
+        const selfGrade = root.createEl("button", { text: t("cards-view_0083"), cls: "qt-link qt-cards-show" });
         selfGrade.addEventListener("click", () => this.reveal());
       }
       root.createDiv({ cls: "qt-hint", text: this.aiGradingHint() });
       root.createDiv({
         cls: "qt-hint",
-        text: "Exact wording is not required at standard strictness; small typos and accepted variants count.",
+        text: t("cards-view_0084"),
       });
       return;
     }
 
     if (!this.revealed) {
-      const show = root.createEl("button", { text: "Show answer", cls: "mod-cta qt-primary qt-cards-show" });
+      const show = root.createEl("button", { text: t("cards-view_0085"), cls: "mod-cta qt-primary qt-cards-show" });
       show.addEventListener("click", () => this.reveal());
       root.createDiv({
         cls: "qt-hint",
@@ -1416,7 +1417,9 @@ class CardView extends ItemView {
         const confidence = Number(this.verdict.confidence);
         verdict.createDiv({
           cls: "qt-hint",
-          text: `Graded by AI${Number.isFinite(confidence) ? ` · ${Math.round(confidence * 100)}% confidence` : ""}.`,
+          text: t("cards-view_0086", {
+            detail: Number.isFinite(confidence) ? t("cards-view_0086-detail", { pct: Math.round(confidence * 100) }) : "",
+          }),
         });
       }
     }
@@ -1426,7 +1429,7 @@ class CardView extends ItemView {
     this.revealEffect = "";
     const answer = root.createDiv({
       cls: `qt-cards-box qt-cards-answer${effect ? ` ${effect}` : ""}`,
-      attr: { role: "status", "aria-live": "polite", "aria-label": "The card answer", tabindex: "-1" },
+      attr: { role: "status", "aria-live": "polite", "aria-label": t("cards-view_0087"), tabindex: "-1" },
     });
     this.claimFocus("focus:answer", answer);
     answer.createDiv({ cls: "qt-cards-answer-label", text: card.body.kind === "vocab" ? "Definition" : "Answer" });
@@ -1435,21 +1438,21 @@ class CardView extends ItemView {
     }
     this.md(card.body.back || "*This card has no answer.*", answer.createDiv({ cls: "qt-cards-back" }), card.file.path);
     if (card.body.example) {
-      answer.createDiv({ cls: "qt-cards-answer-label", text: "Example" });
+      answer.createDiv({ cls: "qt-cards-answer-label", text: t("cards-view_0088") });
       this.md(card.body.example, answer.createDiv({ cls: "qt-cards-example" }), card.file.path);
     }
 
     const source = this.plugin.sourceInfo ? this.plugin.sourceInfo(card.fm, card.file.path) : null;
     if (source && source.has) {
       const sourceRow = root.createDiv({ cls: "qt-source" });
-      sourceRow.createSpan({ cls: "qt-source-label", text: "Source" });
+      sourceRow.createSpan({ cls: "qt-source-label", text: t("cards-view_0089") });
       sourceRow.createSpan({ cls: "qt-source-name", text: source.detail });
       const openSource = sourceRow.createEl("button", { text: source.quote ? "Review in context" : "Reread source", cls: "qt-link" });
       openSource.addEventListener("click", () => this.plugin.openSource(card.fm, card.file.path, source.quote));
     }
     if (source && source.quote) {
       const passage = root.createDiv({ cls: "qt-cards-source-context" });
-      passage.createDiv({ cls: "qt-cards-source-context-label", text: "Source passage" });
+      passage.createDiv({ cls: "qt-cards-source-context-label", text: t("cards-view_0090") });
       const parts = splitSourceContext(source.context || source.quote, source.quote);
       const text = passage.createDiv({ cls: "qt-cards-source-context-text" });
       if (parts.match) {
@@ -1463,15 +1466,15 @@ class CardView extends ItemView {
 
     if (this.mother) {
       const ratings = root.createDiv({ cls: "qt-cards-ratings qt-cards-mother-ratings" });
-      const unknown = ratings.createEl("button", { text: "Do not know", cls: "qt-cards-rate qt-cards-rate-unknown" });
+      const unknown = ratings.createEl("button", { text: t("cards-view_0091"), cls: "qt-cards-rate qt-cards-rate-unknown" });
       unknown.createSpan({ cls: "qt-cards-rate-key", text: "1" });
       unknown.addEventListener("click", () => this.rateMother(false));
-      const know = ratings.createEl("button", { text: "Know", cls: "qt-cards-rate qt-cards-rate-know" });
+      const know = ratings.createEl("button", { text: t("cards-view_0092"), cls: "qt-cards-rate qt-cards-rate-know" });
       know.createSpan({ cls: "qt-cards-rate-key", text: "2" });
       know.addEventListener("click", () => this.rateMother(true));
       root.createDiv({
         cls: "qt-hint qt-cards-mother-hint",
-        text: "Do not know sends the card to the back of the loop. Practice only: this does not change due dates or review history.",
+        text: t("cards-view_0093"),
       });
       return;
     }
@@ -1497,11 +1500,11 @@ class CardView extends ItemView {
     const manage = root.createDiv({ cls: "qt-row qt-cards-manage" });
     const known = manage.createEl("button", { text: `Known ${this.plugin.knownDaysForFile(this.current.file)}d`, cls: "qt-link" });
     known.addEventListener("click", () => this.setCurrentStudyStatus("known"));
-    const bury = manage.createEl("button", { text: "Bury", cls: "qt-link" });
+    const bury = manage.createEl("button", { text: t("cards-view_0094"), cls: "qt-link" });
     bury.addEventListener("click", () => this.setCurrentStudyStatus("buried"));
-    const suspend = manage.createEl("button", { text: "Suspend", cls: "qt-link" });
+    const suspend = manage.createEl("button", { text: t("cards-view_0095"), cls: "qt-link" });
     suspend.addEventListener("click", () => this.setCurrentStudyStatus("suspended"));
-    const exclude = manage.createEl("button", { text: "Exclude", cls: "qt-link qt-status-exclude" });
+    const exclude = manage.createEl("button", { text: t("cards-view_0096"), cls: "qt-link qt-status-exclude" });
     exclude.addEventListener("click", () => this.setCurrentStudyStatus("excluded"));
     root.createDiv({
       cls: "qt-hint",
@@ -1542,7 +1545,7 @@ class CardView extends ItemView {
     });
     const again = box.createEl("button", { text: this.mother ? "Cram again" : this.cram ? "Cram again" : "Review again", cls: "mod-cta qt-primary" });
     again.addEventListener("click", () => this.startReview("all", undefined, this.cram, this.mother));
-    const back = box.createEl("button", { text: "Back to decks" });
+    const back = box.createEl("button", { text: t("cards-view_0097") });
     back.addEventListener("click", () => {
       this.state = "browse";
       this.render();

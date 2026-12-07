@@ -11,6 +11,7 @@ const { Modal, Notice } = require("obsidian");
 const { str } = require("./util");
 const { isDue } = require("./filters");
 const { isStudyable } = require("./study-status");
+const { t, tp } = require("./strings");
 
 function dueDateOf(fm) {
   return str(fm && fm.next_review).slice(0, 10);
@@ -115,7 +116,7 @@ class DueQueueModal extends QtModal {
     const { contentEl } = this;
     const p = this.plugin;
     contentEl.empty();
-    contentEl.createEl("h3", { text: "Due across modules" });
+    contentEl.createEl("h3", { text: t("due-queue_0001") });
     const queue = p.getDueQueue({ limit: 100 });
     const c = queue.shown;
     contentEl.createEl("p", {
@@ -124,7 +125,7 @@ class DueQueueModal extends QtModal {
     });
 
     if (!queue.items.length) {
-      contentEl.createDiv({ cls: "qt-hint", text: "Nothing is due across the enabled modules. New cards and questions will appear here." });
+      contentEl.createDiv({ cls: "qt-hint", text: t("due-queue_0002") });
       return;
     }
 
@@ -138,7 +139,7 @@ class DueQueueModal extends QtModal {
         cls: `qt-due-badge${item.isNew ? " is-new" : ""}`,
         text: item.isNew ? "New" : item.dueDate ? `Due ${item.dueDate}` : "Due",
       });
-      const open = row.createEl("button", { text: "Open", cls: "qt-link" });
+      const open = row.createEl("button", { text: t("due-queue_0003"), cls: "qt-link" });
       open.addEventListener("click", () => this.app.workspace.getLeaf("tab").openFile(item.file));
       const start = row.createEl("button", {
         text: item.type === "question" ? "Practice" : "Review",
@@ -161,7 +162,7 @@ class DueQueueModal extends QtModal {
       );
     }
     if (c.questions && c.cards + c.vocab) {
-      actions.createEl("button", { text: "Start mixed review", cls: "mod-cta" }).addEventListener("click", () => this.startMixed());
+      actions.createEl("button", { text: t("due-queue_0004"), cls: "mod-cta" }).addEventListener("click", () => this.startMixed());
     }
   }
 
@@ -175,7 +176,7 @@ class DueQueueModal extends QtModal {
     this.close();
     if (item.type === "question") {
       // The queue already chose due and new items; the "due" mode would drop the new ones.
-      await this.plugin.startQuickPractice({ minutes: 5, pool: [item.source], mode: "smart", label: "the due queue" });
+      await this.plugin.startQuickPractice({ minutes: 5, pool: [item.source], mode: "smart", label: t("due-queue_0005") });
     } else {
       await this.plugin.reviewCard(item.source);
     }
@@ -187,7 +188,7 @@ class DueQueueModal extends QtModal {
     if (!questions.length) return;
     this.close();
     // Same reason: never-attempted questions are in this queue but not "due" by date.
-    await this.plugin.startQuickPractice({ minutes: 5, pool: questions, mode: "smart", label: "the due queue" });
+    await this.plugin.startQuickPractice({ minutes: 5, pool: questions, mode: "smart", label: t("due-queue_0006") });
     this.onDone();
   }
 

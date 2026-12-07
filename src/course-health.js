@@ -7,6 +7,7 @@
 const { clampInt, str } = require("./util");
 const { dayValue, addDays } = require("./study-tools");
 const courseIdentity = require("./course-identity");
+const { t, tp } = require("./strings");
 
 const COURSE_HEALTH_LEVELS = ["ok", "warn"];
 
@@ -91,10 +92,10 @@ function courseHealthReport(input) {
     const attendance = Number.isFinite(Number(course && course.attendance)) ? Number(course.attendance) : null;
 
     if (!Number(course && course.graded)) {
-      checks.push({ id: "grades", level: "warn", text: "No grade items yet, so the course estimate is empty." });
+      checks.push({ id: "grades", level: "warn", text: t("course-health_0001") });
     }
     if (!attended && !absences) {
-      checks.push({ id: "lectures", level: "warn", text: "No lectures or absences logged for this course." });
+      checks.push({ id: "lectures", level: "warn", text: t("course-health_0002") });
     } else if (attendance !== null && attended + absences >= settings.minSessions && attendance < settings.attendanceThreshold) {
       checks.push({
         id: "attendance",
@@ -134,9 +135,9 @@ function courseHealthReport(input) {
       });
     }
     if (!str(course && course.folder).trim()) {
-      checks.push({ id: "folder", level: "ok", text: "No course folder set; notes are not grouped for this course." });
+      checks.push({ id: "folder", level: "ok", text: t("course-health_0003") });
     }
-    if (!checks.length) checks.push({ id: "clear", level: "ok", text: "No open issue found." });
+    if (!checks.length) checks.push({ id: "clear", level: "ok", text: t("course-health_0004") });
     const warnings = checks.filter((check) => check.level === "warn").length;
     const status = warnings === 0 ? "good" : warnings === 1 ? "watch" : "at-risk";
     return { name, status, warnings, attendance, lectures: attended, absences, checks };

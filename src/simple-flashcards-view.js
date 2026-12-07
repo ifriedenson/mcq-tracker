@@ -6,6 +6,7 @@
  */
 const { renderMarkdownInto } = require("./view-helpers");
 const { parseSimpleFlashcards } = require("./simple-flashcards");
+const { t, tp } = require("./strings");
 
 const LABELS = {
   basic: "Basic",
@@ -28,7 +29,7 @@ async function renderSimpleFlashcardsBlock(plugin, source, el, ctx) {
   const cards = parsed.cards;
   const path = ctx && ctx.sourcePath ? ctx.sourcePath : "";
   const box = el.createDiv({ cls: "qt-flashcards" });
-  box.createDiv({ cls: "qt-flashcards-title", text: "Simple flashcards" });
+  box.createDiv({ cls: "qt-flashcards-title", text: t("simple-flashcards-view_0001") });
   if (cards.length) {
     const decks = [...new Set(cards.map((card) => card.deck).filter(Boolean))];
     const summary = `${cards.length} card${cards.length === 1 ? "" : "s"}`;
@@ -53,7 +54,7 @@ async function renderSimpleFlashcardsBlock(plugin, source, el, ctx) {
     renderMarkdownInto(plugin.app, card.front, prompt, path, plugin);
 
     if (!revealed) {
-      const reveal = stage.createEl("button", { cls: "qt-flashcards-reveal", text: "Show answer" });
+      const reveal = stage.createEl("button", { cls: "qt-flashcards-reveal", text: t("simple-flashcards-view_0002") });
       reveal.addEventListener("click", () => {
         revealed = true;
         paint();

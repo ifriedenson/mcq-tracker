@@ -1,0 +1,239 @@
+{
+  "welcome-modal_0001": {
+    "en": "Opening...",
+    "ctx": ".setText @96",
+    "vars": []
+  },
+  "welcome-modal_0002": {
+    "en": "Adding...",
+    "ctx": ".setText @157",
+    "vars": []
+  },
+  "welcome-modal_0003": {
+    "en": "OpenCode is desktop-only. On mobile, add a Direct API provider key in Settings.",
+    "ctx": ".setText @202",
+    "vars": []
+  },
+  "welcome-modal_0004": {
+    "en": "Installing... (wait, do not close)",
+    "ctx": ".setText @226",
+    "vars": []
+  },
+  "welcome-modal_0005": {
+    "en": "Step 1 running: downloading OpenCode...",
+    "ctx": ".setText @227",
+    "vars": []
+  },
+  "welcome-modal_0006": {
+    "en": "Step 1 running: {message}",
+    "ctx": ".setText @229",
+    "vars": [
+      "message"
+    ]
+  },
+  "welcome-modal_0007": {
+    "en": "Installed",
+    "ctx": ".setText @236",
+    "vars": []
+  },
+  "welcome-modal_0008": {
+    "en": "Try again",
+    "ctx": ".setText @240",
+    "vars": []
+  },
+  "welcome-modal_0009": {
+    "en": "Your first five minutes",
+    "ctx": "prop text: @73",
+    "vars": []
+  },
+  "welcome-modal_0010": {
+    "en": "Start with one question",
+    "ctx": "prop text: @74",
+    "vars": []
+  },
+  "welcome-modal_0011": {
+    "en": "You do not need to know Obsidian to use this. Four words, one question, then you are done for today.",
+    "ctx": "prop text: @77",
+    "vars": []
+  },
+  "welcome-modal_0012": {
+    "en": "Answer this one for real",
+    "ctx": "prop text: @88",
+    "vars": []
+  },
+  "welcome-modal_0013": {
+    "en": "Answer this question",
+    "ctx": "prop text: @93",
+    "vars": []
+  },
+  "welcome-modal_0014": {
+    "en": "It writes one ordinary note to Questions and opens it in Practice. Choose an answer there and submit it.",
+    "ctx": "prop text: @108",
+    "vars": []
+  },
+  "welcome-modal_0015": {
+    "en": "Skip for now",
+    "ctx": "prop text: @114",
+    "vars": []
+  },
+  "welcome-modal_0016": {
+    "en": "Show me everything instead",
+    "ctx": "prop text: @120",
+    "vars": []
+  },
+  "welcome-modal_0017": {
+    "en": "Start here",
+    "ctx": "prop text: @129",
+    "vars": []
+  },
+  "welcome-modal_0018": {
+    "en": "Welcome to MCQ Tracker",
+    "ctx": "prop text: @130",
+    "vars": []
+  },
+  "welcome-modal_0019": {
+    "en": "Turn a question note into practice, and let the plugin schedule the next review. No setup is needed to try it. The Start here note has a five-minute Obsidian primer and separate AP, regular and power-user paths.",
+    "ctx": "prop text: @133",
+    "vars": []
+  },
+  "welcome-modal_0020": {
+    "en": "Example question",
+    "ctx": "prop text: @146",
+    "vars": []
+  },
+  "welcome-modal_0021": {
+    "en": "Try the example question",
+    "ctx": "prop text: @152",
+    "vars": []
+  },
+  "welcome-modal_0022": {
+    "en": "Adds one ordinary note to Questions and opens it in Practice. You can edit or delete it like any other note.",
+    "ctx": "prop text: @167",
+    "vars": []
+  },
+  "welcome-modal_0023": {
+    "en": "Open practice",
+    "ctx": "prop text: @173",
+    "vars": []
+  },
+  "welcome-modal_0024": {
+    "en": "Skip for now",
+    "ctx": "prop text: @177",
+    "vars": []
+  },
+  "welcome-modal_0025": {
+    "en": "Choose modules",
+    "ctx": "prop text: @180",
+    "vars": []
+  },
+  "welcome-modal_0026": {
+    "en": "More workflows",
+    "ctx": "prop text: @186",
+    "vars": []
+  },
+  "welcome-modal_0027": {
+    "en": "AI setup (optional, only for PDF import)",
+    "ctx": "prop text: @197",
+    "vars": []
+  },
+  "welcome-modal_0028": {
+    "en": "Step 1: press the button below and wait until it says Installed (about a minute). Step 2 happens later: the import window will ask you to press Test, then Continue to import. Do not close this window until it says Installed.",
+    "ctx": "prop text: @219",
+    "vars": []
+  },
+  "welcome-modal_0029": {
+    "en": "Install OpenCode",
+    "ctx": "prop text: @223",
+    "vars": []
+  },
+  "welcome-modal_0030": {
+    "en": "Use Direct API",
+    "ctx": "prop text: @243",
+    "vars": []
+  },
+  "welcome-modal_0031": {
+    "en": "Open settings",
+    "ctx": "prop text: @250",
+    "vars": []
+  },
+  "welcome-modal_0032": {
+    "en": "Use Direct API",
+    "ctx": "prop text: @253",
+    "vars": []
+  },
+  "welcome-modal_0033": {
+    "en": "Help and support",
+    "ctx": "prop text: @261",
+    "vars": []
+  },
+  "welcome-modal_0034": {
+    "en": "Support the plugin",
+    "ctx": "prop text: @263",
+    "vars": []
+  },
+  "welcome-modal_0035": {
+    "en": "Open Start here note",
+    "ctx": "prop text: @267",
+    "vars": []
+  },
+  "welcome-modal_0036": {
+    "en": "Read the quick start guide",
+    "ctx": "prop text: @273",
+    "vars": []
+  },
+  "welcome-modal_0037": {
+    "en": "Choose modules",
+    "ctx": "prop text: @278",
+    "vars": []
+  },
+  "welcome-modal_0038": {
+    "en": "This is optional. MCQ Tracker is on by default. Pick a starting point, then adjust any switch. Turning a module off hides its views and buttons, but never deletes notes, cards, schedules or settings.",
+    "ctx": "prop text: @281",
+    "vars": []
+  },
+  "welcome-modal_0039": {
+    "en": "Modules",
+    "ctx": "prop text: @292",
+    "vars": []
+  },
+  "welcome-modal_0040": {
+    "en": "Back",
+    "ctx": "prop text: @306",
+    "vars": []
+  },
+  "welcome-modal_0041": {
+    "en": "Continue",
+    "ctx": "prop text: @310",
+    "vars": []
+  },
+  "welcome-modal_0042": {
+    "en": "Open Settings, Global, Modules",
+    "ctx": "prop text: @315",
+    "vars": []
+  },
+  "welcome-modal_0043": {
+    "en": "More workflows",
+    "ctx": "prop text: @320",
+    "vars": []
+  },
+  "welcome-modal_0044": {
+    "en": "These workflows are optional. You can reopen this guide from the command palette or Settings, Global, About.",
+    "ctx": "prop text: @322",
+    "vars": []
+  },
+  "welcome-modal_0045": {
+    "en": "Back",
+    "ctx": "prop text: @337",
+    "vars": []
+  },
+  "welcome-modal_0046": {
+    "en": "Open practice",
+    "ctx": "prop text: @341",
+    "vars": []
+  },
+  "welcome-modal_0047": {
+    "en": "Back to quick start",
+    "ctx": "prop text: @345",
+    "vars": []
+  }
+}

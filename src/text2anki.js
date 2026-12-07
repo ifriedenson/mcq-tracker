@@ -8,6 +8,7 @@
  */
 const { str } = require("./util");
 const { autoAnkiSourceKey } = require("./auto-anki");
+const { t, tp } = require("./strings");
 
 const DEFAULT_TEXT2ANKI = {
   count: 5,
@@ -41,10 +42,10 @@ function stripText2AnkiDeck(text) {
 function chooseText2AnkiSource(context) {
   const ctx = context || {};
   const raw = str(ctx.selection).trim();
-  if (!raw) throw new Error("Select some text in the note first.");
+  if (!raw) throw new Error(t("text2anki_0001"));
   const deck = text2AnkiDeckDirective(raw) || text2AnkiDeckDirective(ctx.text);
   const text = stripText2AnkiDeck(raw);
-  if (!text) throw new Error("The selection has no text after the Deck line.");
+  if (!text) throw new Error(t("text2anki_0002"));
   return { kind: "selection", text, deck };
 }
 

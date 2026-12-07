@@ -2,6 +2,7 @@
 const { QtModal } = require("./a11y");
 const { Modal, Notice } = require("obsidian");
 const { errorDetail, str } = require("./util");
+const { t, tp } = require("./strings");
 
 class StudyStatusModal extends QtModal {
   constructor(app, plugin) {
@@ -17,17 +18,17 @@ class StudyStatusModal extends QtModal {
     const { contentEl } = this;
     contentEl.empty();
     contentEl.addClass("qt-status-modal");
-    contentEl.createEl("h3", { text: "Hidden study items" });
+    contentEl.createEl("h3", { text: t("study-status-modal_0001") });
     contentEl.createEl("p", {
       cls: "setting-item-description",
-      text: "Known items return when their snooze ends. Buried items return tomorrow. Suspended and excluded items stay in your vault but are skipped by every practice queue until you restore them.",
+      text: t("study-status-modal_0002"),
     });
 
     this.items = this.plugin.studyStatusItems();
     if (!this.items.length) {
       contentEl.createDiv({
         cls: "qt-hint",
-        text: "Nothing is hidden right now. Use Known, Bury, Suspend or Exclude on a practice or card review screen.",
+        text: t("study-status-modal_0003"),
       });
       this.addDone(contentEl);
       return;
@@ -37,8 +38,8 @@ class StudyStatusModal extends QtModal {
     const search = controls.createEl("input", {
       type: "search",
       cls: "qt-status-search",
-      placeholder: "Search title, course, deck or type",
-      "aria-label": "Search study status",
+      placeholder: t("study-status-modal_0004"),
+      "aria-label": t("study-status-modal_0005"),
     });
     search.value = this.query;
     search.addEventListener("input", () => {
@@ -52,7 +53,7 @@ class StudyStatusModal extends QtModal {
     if (courses.length > 1) {
       const select = controls.createEl("select", { cls: "dropdown qt-status-course" });
       select.setAttribute("aria-label", "Course filter");
-      const all = select.createEl("option", { text: "All courses" });
+      const all = select.createEl("option", { text: t("study-status-modal_0006") });
       all.value = "all";
       for (const course of courses) {
         const option = select.createEl("option", { text: course });
@@ -71,7 +72,7 @@ class StudyStatusModal extends QtModal {
   }
 
   addDone(container) {
-    const done = container.createEl("button", { text: "Done", cls: "qt-done" });
+    const done = container.createEl("button", { text: t("study-status-modal_0007"), cls: "qt-done" });
     done.addEventListener("click", () => this.close());
   }
 
@@ -89,7 +90,7 @@ class StudyStatusModal extends QtModal {
     });
 
     if (!visible.length) {
-      this.listEl.createDiv({ cls: "qt-hint", text: "No hidden items match that search or course." });
+      this.listEl.createDiv({ cls: "qt-hint", text: t("study-status-modal_0008") });
       return;
     }
 
@@ -110,10 +111,10 @@ class StudyStatusModal extends QtModal {
         const bits = [item.type, item.meta, item.summary].filter(Boolean);
         main.createDiv({ cls: "qt-status-meta", text: bits.join(" · ") });
 
-        const open = row.createEl("button", { text: "Open", cls: "qt-link" });
+        const open = row.createEl("button", { text: t("study-status-modal_0009"), cls: "qt-link" });
         open.addEventListener("click", () => this.app.workspace.getLeaf("tab").openFile(item.file));
 
-        const restore = row.createEl("button", { text: "Restore", cls: "mod-cta" });
+        const restore = row.createEl("button", { text: t("study-status-modal_0010"), cls: "mod-cta" });
         restore.addEventListener("click", () => this.restore(item, restore));
       }
     }

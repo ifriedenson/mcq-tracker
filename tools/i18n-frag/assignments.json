@@ -1,0 +1,124 @@
+{
+  "assignments_0001": {
+    "en": "Homework",
+    "ctx": "prop label: @15",
+    "vars": []
+  },
+  "assignments_0002": {
+    "en": "Quiz",
+    "ctx": "prop label: @16",
+    "vars": []
+  },
+  "assignments_0003": {
+    "en": "Test",
+    "ctx": "prop label: @17",
+    "vars": []
+  },
+  "assignments_0004": {
+    "en": "Exam",
+    "ctx": "prop label: @18",
+    "vars": []
+  },
+  "assignments_0005": {
+    "en": "Project or paper",
+    "ctx": "prop label: @19",
+    "vars": []
+  },
+  "assignments_0006": {
+    "en": "Other",
+    "ctx": "prop label: @20",
+    "vars": []
+  },
+  "assignments_0007": {
+    "en": "Homework",
+    "ctx": "prop label: @24",
+    "vars": []
+  },
+  "assignments_0008": {
+    "en": "Quizzes",
+    "ctx": "prop label: @25",
+    "vars": []
+  },
+  "assignments_0009": {
+    "en": "Tests",
+    "ctx": "prop label: @26",
+    "vars": []
+  },
+  "assignments_0010": {
+    "en": "Exams",
+    "ctx": "prop label: @27",
+    "vars": []
+  },
+  "assignments_0011": {
+    "en": "Projects and papers",
+    "ctx": "prop label: @28",
+    "vars": []
+  },
+  "assignments_0012": {
+    "en": "Other",
+    "ctx": "prop label: @29",
+    "vars": []
+  },
+  "assignments_0013": {
+    "en": "To do",
+    "ctx": "prop label: @33",
+    "vars": []
+  },
+  "assignments_0014": {
+    "en": "In progress",
+    "ctx": "prop label: @34",
+    "vars": []
+  },
+  "assignments_0015": {
+    "en": "Submitted",
+    "ctx": "prop label: @35",
+    "vars": []
+  },
+  "assignments_0016": {
+    "en": "Graded",
+    "ctx": "prop label: @36",
+    "vars": []
+  },
+  "assignments_0017": {
+    "en": "Missing",
+    "ctx": "prop label: @37",
+    "vars": []
+  },
+  "assignments_0018": {
+    "en": "Excused",
+    "ctx": "prop label: @38",
+    "vars": []
+  },
+  "assignments_0019": {
+    "en": "To do",
+    "ctx": "prop label : @143",
+    "vars": []
+  },
+  "assignments_0020": {
+    "en": "Assignment",
+    "ctx": "prop label : @163",
+    "vars": []
+  },
+  "assignments_0021": {
+    "en": "No date",
+    "ctx": "prop label: @570",
+    "vars": []
+  },
+  "assignments_0022": {
+    "en": "Due today",
+    "ctx": "prop label: @574",
+    "vars": []
+  },
+  "assignments_0023": {
+    "en": "Due tomorrow",
+    "ctx": "prop label: @575",
+    "vars": []
+  },
+  "assignments_0024": {
+    "en": "Due in {days} days",
+    "ctx": "prop label: @576",
+    "vars": [
+      "days"
+    ]
+  }
+}

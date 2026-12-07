@@ -26,9 +26,10 @@ function courseMatches(value, course) {
   return !!a && !!b && (a === b || a.includes(b) || b.includes(a));
 }
 
-const DEFAULT_CONFIDENCE_LABELS = ["Guessing", "Probably Right", "Confident"];
+const { t } = require("./strings");
 const BREAKDOWN_FIELDS = ["skill", "domain", "difficulty"];
-const FIELD_LABELS = { skill: "Weak spots", domain: "Domain breakdown", difficulty: "Difficulty breakdown" };
+/** Catalogue keys for the breakdown section names, resolved where they draw. */
+const FIELD_LABEL_KEYS = { skill: "analytics_field_skill", domain: "analytics_field_domain", difficulty: "analytics_field_difficulty" };
 
 function gradeLetter(accuracy) {
   if (accuracy === null || accuracy === undefined) return "-";
@@ -56,7 +57,15 @@ function buildGradeSnapshot(questions) {
 
 function confidenceLabelsOf(labels) {
   const source = Array.isArray(labels) ? labels : [];
-  return DEFAULT_CONFIDENCE_LABELS.map((fallback, index) => String(source[index] || fallback).trim() || fallback);
+  const fallbacks = [t("analytics_conf_1"), t("analytics_conf_2"), t("analytics_conf_3")];
+  return fallbacks.map((fallback, index) => String(source[index] || fallback).trim() || fallback);
+}
+
+/** The breakdown section name in the current language. */
+function fieldLabelFor(field) {
+  if (field === "domain") return t("analytics_field_domain");
+  if (field === "difficulty") return t("analytics_field_difficulty");
+  return t("analytics_field_skill");
 }
 
 /** Accuracy at each stated confidence level. Explicit 0 is unrated; blank confidence (timed tests) is ignored. */
@@ -282,7 +291,7 @@ function buildDashboard(options) {
     study,
     cardStats,
     field,
-    fieldLabel: FIELD_LABELS[field],
+    fieldLabel: fieldLabelFor(field),
     weak: weakestRow(stats),
     skills: stats.slice(0, 8),
     breakdown: stats.slice(0, 8),
@@ -298,7 +307,8 @@ function buildDashboard(options) {
 
 module.exports = {
   BREAKDOWN_FIELDS,
-  FIELD_LABELS,
+  FIELD_LABEL_KEYS,
+  fieldLabelFor,
   activityByDay,
   activityLevel,
   buildCalibration,

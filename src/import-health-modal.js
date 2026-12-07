@@ -1,6 +1,7 @@
 "use strict";
 const { QtModal } = require("./a11y");
 const { Notice, Setting } = require("obsidian");
+const { t, tp } = require("./strings");
 
 /*
  * Import health: a moved or deleted PDF leaves question notes pointing at a path
@@ -22,7 +23,7 @@ class ImportHealthModal extends QtModal {
   render() {
     const el = this.contentEl;
     el.empty();
-    el.createEl("h3", { text: "Import folder health" });
+    el.createEl("h3", { text: t("import-health-modal_0005") });
     const missing = Array.isArray(this.report.missing) ? this.report.missing : [];
     el.createEl("p", {
       cls: "qt-hint",
@@ -36,11 +37,11 @@ class ImportHealthModal extends QtModal {
       .map((file) => file.path)
       .sort();
     const picker = new Setting(el)
-      .setName("Re-link to")
+      .setName(t("import-health-modal_0002"))
       .setDesc(vaultFiles.length ? "Choose the file these notes should point at." : "No PDF, Word, PowerPoint or Markdown file is in this vault yet.");
     let target = vaultFiles[0] || "";
     picker.addDropdown((drop) => {
-      if (!vaultFiles.length) drop.addOption("", "No file available");
+      if (!vaultFiles.length) drop.addOption("", t("import-health-modal_0001"));
       for (const path of vaultFiles.slice(0, 500)) drop.addOption(path, path);
       drop.setValue(target).onChange((value) => {
         target = value;
@@ -52,9 +53,9 @@ class ImportHealthModal extends QtModal {
       box.createDiv({ cls: "qt-import-health-source", text: row.source });
       box.createDiv({
         cls: "qt-hint",
-        text: `${row.count} note${row.count === 1 ? " points" : "s point"} here`,
+        text: tp("import-health-modal_points_here", row.count),
       });
-      const relink = box.createEl("button", { text: "Re-link", cls: "qt-link" });
+      const relink = box.createEl("button", { text: t("import-health-modal_0006"), cls: "qt-link" });
       relink.disabled = !target;
       relink.addEventListener("click", () => this.relink(relink, row.source, target));
     }
@@ -66,7 +67,7 @@ class ImportHealthModal extends QtModal {
       });
     }
 
-    el.createEl("button", { text: "Close", cls: "mod-cta" }).addEventListener("click", () => this.close());
+    el.createEl("button", { text: t("import-health-modal_0007"), cls: "mod-cta" }).addEventListener("click", () => this.close());
   }
 
   async relink(button, source, target) {
@@ -74,7 +75,7 @@ class ImportHealthModal extends QtModal {
     this.busy = true;
     if (button) {
       button.disabled = true;
-      button.setText("Re-linking...");
+      button.setText(t("import-health-modal_0003"));
     }
     try {
       const n = await this.plugin.relinkImportSource(source, target);
@@ -84,9 +85,9 @@ class ImportHealthModal extends QtModal {
       this.busy = false;
       if (button) {
         button.disabled = false;
-        button.setText("Re-link");
+        button.setText(t("import-health-modal_0004"));
       }
-      new Notice(`Could not re-link: ${e && e.message ? e.message : e}`, 8000);
+      new Notice(t("import-health-modal_relink_failed", { detail: e && e.message ? e.message : e }), 8000);
     }
   }
 }

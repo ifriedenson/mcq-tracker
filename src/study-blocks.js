@@ -14,6 +14,7 @@ const { assignmentTasks } = require("./assignments");
 const mindmap = require("./mindmap");
 const { str } = require("./util");
 const { paintIcon } = require("./view-helpers");
+const { t, tp } = require("./strings");
 
 const DESMOS_COLORS = ["#2f6feb", "#d6336c", "#2b8a3e", "#e8590c", "#6741d9", "#0c8599", "#b8860b", "#495057"];
 const DESMOS_DEFAULTS = { xMin: -10, xMax: 10, yMin: -10, yMax: 10, width: 640, height: 360, grid: true };
@@ -318,7 +319,7 @@ function renderDesmosBlock(source, el) {
     width: "100%",
     height: String(height),
     role: "img",
-    "aria-label": "Embedded graph",
+    "aria-label": t("study-blocks_0001"),
     class: "qt-desmos-svg",
   });
   if (block.settings.grid) drawGrid(svg, graph, width, height);
@@ -329,13 +330,13 @@ function renderDesmosBlock(source, el) {
     const item = legend.createDiv({ cls: "qt-desmos-legend-row" });
     item.createSpan({ cls: "qt-desmos-swatch", attr: { style: `background:${row.color}` } });
     item.createSpan({ cls: "qt-desmos-expression", text: row.sourceText || row.text });
-    if (row.options && row.options.hidden) item.createSpan({ cls: "qt-desmos-note", text: "hidden" });
+    if (row.options && row.options.hidden) item.createSpan({ cls: "qt-desmos-note", text: t("study-blocks_0002") });
     if (row.error) item.createSpan({ cls: "qt-desmos-row-error", text: row.error });
   }
   if (graph.dataError) shell.createDiv({ cls: "qt-desmos-error", text: graph.dataError });
   shell.createDiv({
     cls: "qt-desmos-note",
-    text: "Drawn locally with the Reference Graph engine. Settings: left, right, bottom, top, width, height, grid. Row controls: color, style, width, hidden.",
+    text: t("study-blocks_0003"),
   });
   return { ok: true, block, graph };
 }
@@ -385,7 +386,7 @@ function renderMindmapNode(parent, node, depth) {
     const toggle = head.createEl("button", {
       cls: "qt-mindmap-toggle",
       text: "",
-      attr: { type: "button", "aria-label": "Collapse branch" },
+      attr: { type: "button", "aria-label": t("study-blocks_0004") },
     });
     const toggleIc = toggle.createSpan({ cls: "qt-ic" });
     const paintToggle = () => {
@@ -438,7 +439,7 @@ async function renderMindmapBlock(plugin, source, el, ctx) {
     }
   }
   if (!text) {
-    shell.createDiv({ cls: "qt-mindmap-error", text: "Add Markdown headings or a list, or set Source to a Markmind or Markdown note." });
+    shell.createDiv({ cls: "qt-mindmap-error", text: t("study-blocks_0005") });
     return { ok: false };
   }
   const root = mindmapTree(text, { title: block.settings.title });
@@ -447,7 +448,7 @@ async function renderMindmapBlock(plugin, source, el, ctx) {
   if (block.settings.source) header.createSpan({ cls: "qt-mindmap-note", text: block.settings.source });
   const tree = shell.createEl("ul", { cls: `qt-mindmap-tree is-${block.settings.layout}` });
   renderMindmapNode(tree, root, 0);
-  shell.createDiv({ cls: "qt-mindmap-note", text: "Visual tree from Markdown. Use the +/− buttons to fold branches; the note stays the source of truth." });
+  shell.createDiv({ cls: "qt-mindmap-note", text: t("study-blocks_0006") });
   return { ok: true, root };
 }
 
@@ -577,7 +578,7 @@ async function renderGrillBlock(plugin, source, el, ctx) {
   }
   const questions = grillQuestions(text, { count: block.settings.count });
   if (!questions.length) {
-    shell.createDiv({ cls: "qt-grill-error", text: "Could not find headings, definitions or bold terms to ask about. Add some structure to the note." });
+    shell.createDiv({ cls: "qt-grill-error", text: t("study-blocks_0007") });
     return { ok: false };
   }
   const title = shell.createDiv({ cls: "qt-grill-title", text: block.settings.title || "Grill session" });
@@ -594,8 +595,8 @@ async function renderGrillBlock(plugin, source, el, ctx) {
     if (index >= questions.length) {
       progress.setText(`${known} knew · ${missed} to review · ${questions.length} asked`);
       card.createDiv({ cls: "qt-grill-done", text: `Session complete — ${known} of ${questions.length} recalled.` });
-      card.createDiv({ cls: "qt-grill-note", text: "Nothing was written or sent. Run the block again for a fresh self-graded session." });
-      card.createEl("button", { cls: "mod-cta", text: "Start again" }).addEventListener("click", () => {
+      card.createDiv({ cls: "qt-grill-note", text: t("study-blocks_0008") });
+      card.createEl("button", { cls: "mod-cta", text: t("study-blocks_0009") }).addEventListener("click", () => {
         index = 0;
         known = 0;
         missed = 0;
@@ -610,7 +611,7 @@ async function renderGrillBlock(plugin, source, el, ctx) {
     card.createDiv({ cls: "qt-grill-question", text: q.question });
     card.createDiv({ cls: "qt-grill-kind", text: q.kind === "definition" ? "Definition" : q.kind === "heading" ? "Explain" : q.kind === "term" ? "Key term" : "Recall" });
     if (!revealed) {
-      card.createEl("button", { cls: "mod-cta qt-grill-reveal", text: "Show answer" }).addEventListener("click", () => {
+      card.createEl("button", { cls: "mod-cta qt-grill-reveal", text: t("study-blocks_0010") }).addEventListener("click", () => {
         revealed = true;
         draw();
       });
@@ -618,7 +619,7 @@ async function renderGrillBlock(plugin, source, el, ctx) {
     }
     card.createDiv({ cls: "qt-grill-answer", text: q.answer });
     if (answered) {
-      card.createEl("button", { cls: "mod-cta", text: "Next question" }).addEventListener("click", () => {
+      card.createEl("button", { cls: "mod-cta", text: t("study-blocks_0011") }).addEventListener("click", () => {
         index++;
         revealed = false;
         answered = false;
@@ -627,12 +628,12 @@ async function renderGrillBlock(plugin, source, el, ctx) {
       return;
     }
     const actions = card.createDiv({ cls: "qt-grill-actions" });
-    actions.createEl("button", { cls: "mod-cta", text: "I knew it" }).addEventListener("click", () => {
+    actions.createEl("button", { cls: "mod-cta", text: t("study-blocks_0012") }).addEventListener("click", () => {
       known++;
       answered = true;
       draw();
     });
-    actions.createEl("button", { text: "Review again" }).addEventListener("click", () => {
+    actions.createEl("button", { text: t("study-blocks_0013") }).addEventListener("click", () => {
       missed++;
       answered = true;
       draw();
@@ -684,10 +685,10 @@ function renderDeadlinesBlock(plugin, source, el, today) {
   const assignments = plugin && typeof plugin.getAssignments === "function" ? plugin.getAssignments() : [];
   const rows = deadlineRows(assignments, settings, today);
   const head = shell.createDiv({ cls: "qt-deadlines-head" });
-  head.createEl("strong", { text: "Upcoming deadlines" });
+  head.createEl("strong", { text: t("study-blocks_0014") });
   head.createSpan({ cls: "qt-deadlines-note", text: `next ${settings.days} day${settings.days === 1 ? "" : "s"}` });
   if (!rows.length) {
-    shell.createDiv({ cls: "qt-deadlines-empty", text: "No open assignments with a due date in this window. Add an assignment note with `assignment: true` and a due date." });
+    shell.createDiv({ cls: "qt-deadlines-empty", text: t("study-blocks_0015") });
     return { ok: true, rows: [] };
   }
   const list = shell.createDiv({ cls: "qt-deadlines-list" });

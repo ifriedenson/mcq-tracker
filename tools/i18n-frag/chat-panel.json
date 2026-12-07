@@ -1,0 +1,485 @@
+{
+  "chat-panel_0001": {
+    "en": "Queued. It will send after the current reply.",
+    "ctx": ".setText @567",
+    "vars": []
+  },
+  "chat-panel_0002": {
+    "en": "Removed the queued message.",
+    "ctx": ".setText @577",
+    "vars": []
+  },
+  "chat-panel_0003": {
+    "en": "PDF attachment is unavailable in this view. Nothing was attached.",
+    "ctx": ".setText @1125",
+    "vars": []
+  },
+  "chat-panel_0004": {
+    "en": "No PDFs found in this vault. Add one first, then attach it in the Study agent.",
+    "ctx": "new Notice @1134",
+    "vars": []
+  },
+  "chat-panel_0005": {
+    "en": "Removed the PDF attachment. Its text is no longer sent.",
+    "ctx": ".setText @1205",
+    "vars": []
+  },
+  "chat-panel_0006": {
+    "en": "Could not read the current note.",
+    "ctx": ".setText @1299",
+    "vars": []
+  },
+  "chat-panel_0007": {
+    "en": "Stopped.",
+    "ctx": ".setText @1384",
+    "vars": []
+  },
+  "chat-panel_0008": {
+    "en": "That conversation could not be exported.",
+    "ctx": ".setText @1627",
+    "vars": []
+  },
+  "chat-panel_0009": {
+    "en": "Open a conversation first.",
+    "ctx": ".setText @1692",
+    "vars": []
+  },
+  "chat-panel_0010": {
+    "en": "Copied to the clipboard.",
+    "ctx": ".setText @1713",
+    "vars": []
+  },
+  "chat-panel_0011": {
+    "en": "Could not copy to the clipboard. Select the text and copy it instead.",
+    "ctx": "new Notice @1715",
+    "vars": []
+  },
+  "chat-panel_0012": {
+    "en": "There is nothing to save yet.",
+    "ctx": ".setText @1750",
+    "vars": []
+  },
+  "chat-panel_0013": {
+    "en": "There is no question to regenerate yet.",
+    "ctx": ".setText @1766",
+    "vars": []
+  },
+  "chat-panel_0014": {
+    "en": "Open a note first.",
+    "ctx": ".setText @1815",
+    "vars": []
+  },
+  "chat-panel_0015": {
+    "en": "This conversation cannot be linked yet.",
+    "ctx": ".setText @1930",
+    "vars": []
+  },
+  "chat-panel_0016": {
+    "en": "Bookmark link copied. Paste it anywhere to jump back to this message.",
+    "ctx": ".setText @1934",
+    "vars": []
+  },
+  "chat-panel_0017": {
+    "en": "That message is no longer in this conversation.",
+    "ctx": ".setText @1942",
+    "vars": []
+  },
+  "chat-panel_0018": {
+    "en": "OpenCode is working...",
+    "ctx": ".setText @2042",
+    "vars": []
+  },
+  "chat-panel_0019": {
+    "en": "Could not verify protected review state after the agent reply.",
+    "ctx": "new Notice @2084",
+    "vars": []
+  },
+  "chat-panel_0020": {
+    "en": "Explain this note",
+    "ctx": "prop label: @30",
+    "vars": []
+  },
+  "chat-panel_0021": {
+    "en": "Quiz me on it",
+    "ctx": "prop label: @36",
+    "vars": []
+  },
+  "chat-panel_0022": {
+    "en": "Plan my next hour",
+    "ctx": "prop label: @42",
+    "vars": []
+  },
+  "chat-panel_0023": {
+    "en": "AI is turned off. Turn it on in Settings → Study agent → AI and the assistant.",
+    "ctx": "prop text: @254",
+    "vars": []
+  },
+  "chat-panel_0024": {
+    "en": "Open settings",
+    "ctx": "prop text: @257",
+    "vars": []
+  },
+  "chat-panel_0025": {
+    "en": "Study agent conversation",
+    "ctx": "prop \"aria-label\": @269",
+    "vars": []
+  },
+  "chat-panel_0026": {
+    "en": "Mode",
+    "ctx": "prop \"aria-label\": @283",
+    "vars": []
+  },
+  "chat-panel_0027": {
+    "en": "Tutor",
+    "ctx": "prop text: @285",
+    "vars": []
+  },
+  "chat-panel_0028": {
+    "en": "Agent",
+    "ctx": "prop text: @288",
+    "vars": []
+  },
+  "chat-panel_0029": {
+    "en": "Tutor role",
+    "ctx": "prop \"aria-label\": @299",
+    "vars": []
+  },
+  "chat-panel_0030": {
+    "en": "Conversation context usage",
+    "ctx": "prop \"aria-label\": @317",
+    "vars": []
+  },
+  "chat-panel_0031": {
+    "en": "How replies work",
+    "ctx": "prop text: @356",
+    "vars": []
+  },
+  "chat-panel_0032": {
+    "en": "Context is off by default. Note text, the selection and mentions are sent only while their chip is on. Agent proposals use the review window; nothing is saved without approval.",
+    "ctx": "prop text: @360",
+    "vars": []
+  },
+  "chat-panel_0033": {
+    "en": "Type a question · @ mentions · / commands",
+    "ctx": "prop placeholder: @375",
+    "vars": []
+  },
+  "chat-panel_0034": {
+    "en": "Message the Study agent",
+    "ctx": "prop \"aria-label\": @379",
+    "vars": []
+  },
+  "chat-panel_0035": {
+    "en": "Enter to send · Shift+Enter for a new line",
+    "ctx": "prop text: @386",
+    "vars": []
+  },
+  "chat-panel_0036": {
+    "en": "Add context",
+    "ctx": "prop text: @422",
+    "vars": []
+  },
+  "chat-panel_0037": {
+    "en": "Add context",
+    "ctx": "prop \"aria-label\": @423",
+    "vars": []
+  },
+  "chat-panel_0038": {
+    "en": "Attach PDF",
+    "ctx": "prop text: @433",
+    "vars": []
+  },
+  "chat-panel_0039": {
+    "en": "Attach a PDF",
+    "ctx": "prop \"aria-label\": @434",
+    "vars": []
+  },
+  "chat-panel_0040": {
+    "en": "Insert a tutor command",
+    "ctx": "prop \"aria-label\": @439",
+    "vars": []
+  },
+  "chat-panel_0041": {
+    "en": "Commands",
+    "ctx": "prop text: @441",
+    "vars": []
+  },
+  "chat-panel_0042": {
+    "en": "Insert a study command",
+    "ctx": "prop \"aria-label\": @455",
+    "vars": []
+  },
+  "chat-panel_0043": {
+    "en": "Study",
+    "ctx": "prop text: @457",
+    "vars": []
+  },
+  "chat-panel_0044": {
+    "en": "Chat model",
+    "ctx": "prop \"aria-label\": @470",
+    "vars": []
+  },
+  "chat-panel_0045": {
+    "en": "Stop",
+    "ctx": "prop text: @481",
+    "vars": []
+  },
+  "chat-panel_0046": {
+    "en": "Stop generating",
+    "ctx": "prop \"aria-label\": @483",
+    "vars": []
+  },
+  "chat-panel_0047": {
+    "en": "Send",
+    "ctx": "prop text: @487",
+    "vars": []
+  },
+  "chat-panel_0048": {
+    "en": "Send message",
+    "ctx": "prop \"aria-label\": @489",
+    "vars": []
+  },
+  "chat-panel_0049": {
+    "en": "Usage and context",
+    "ctx": "prop text: @494",
+    "vars": []
+  },
+  "chat-panel_0050": {
+    "en": "Cancel",
+    "ctx": "prop text: @546",
+    "vars": []
+  },
+  "chat-panel_0051": {
+    "en": "Context sent with the next message",
+    "ctx": "prop \"aria-label\": @650",
+    "vars": []
+  },
+  "chat-panel_0052": {
+    "en": "Choose a note or folder. Only the items you pick are attached; the Mentions switch stays visible above.",
+    "ctx": "prop text: @754",
+    "vars": []
+  },
+  "chat-panel_0053": {
+    "en": "No matching notes or folders. Keep typing after @ to narrow the list.",
+    "ctx": "prop text: @760",
+    "vars": []
+  },
+  "chat-panel_0054": {
+    "en": "Chat default",
+    "ctx": "prop text: @886",
+    "vars": []
+  },
+  "chat-panel_0055": {
+    "en": "message",
+    "ctx": "prop label: @904",
+    "vars": []
+  },
+  "chat-panel_0056": {
+    "en": "context",
+    "ctx": "prop label: @905",
+    "vars": []
+  },
+  "chat-panel_0057": {
+    "en": "history",
+    "ctx": "prop label: @906",
+    "vars": []
+  },
+  "chat-panel_0058": {
+    "en": "skills",
+    "ctx": "prop label: @907",
+    "vars": []
+  },
+  "chat-panel_0059": {
+    "en": "memory",
+    "ctx": "prop label: @908",
+    "vars": []
+  },
+  "chat-panel_0060": {
+    "en": "pdfs",
+    "ctx": "prop label: @910",
+    "vars": []
+  },
+  "chat-panel_0061": {
+    "en": "Manage",
+    "ctx": "prop text: @1036",
+    "vars": []
+  },
+  "chat-panel_0062": {
+    "en": "Not attached: {items}.",
+    "es": "Sin adjuntar: {items}.",
+    "ctx": "prop text (rebuilt, human)",
+    "vars": [
+      "items"
+    ]
+  },
+  "chat-panel_0063": {
+    "en": "Over the local chat budget. Remove an attachment or shorten the message; Send will be refused.",
+    "ctx": "prop text: @1052",
+    "vars": []
+  },
+  "chat-panel_0064": {
+    "en": "Approaching the local chat budget. The next long attachment may be refused.",
+    "ctx": "prop text: @1057",
+    "vars": []
+  },
+  "chat-panel_0065": {
+    "en": "Conversations (pinned first, then newest)",
+    "ctx": "prop text: @1425",
+    "vars": []
+  },
+  "chat-panel_0066": {
+    "en": "Search conversations",
+    "ctx": "prop \"aria-label\": @1428",
+    "vars": []
+  },
+  "chat-panel_0067": {
+    "en": "Search conversations",
+    "ctx": "prop placeholder: @1428",
+    "vars": []
+  },
+  "chat-panel_0068": {
+    "en": "Show archived",
+    "ctx": "prop text: @1438",
+    "vars": []
+  },
+  "chat-panel_0069": {
+    "en": "Project for this chat",
+    "ctx": "prop \"aria-label\": @1458",
+    "vars": []
+  },
+  "chat-panel_0070": {
+    "en": "Filter conversations by project",
+    "ctx": "prop \"aria-label\": @1466",
+    "vars": []
+  },
+  "chat-panel_0071": {
+    "en": "Remove project",
+    "ctx": "prop text: @1471",
+    "vars": []
+  },
+  "chat-panel_0072": {
+    "en": "Conversation title",
+    "ctx": "prop \"aria-label\": @1477",
+    "vars": []
+  },
+  "chat-panel_0073": {
+    "en": "Conversation title",
+    "ctx": "prop placeholder: @1478",
+    "vars": []
+  },
+  "chat-panel_0074": {
+    "en": "Rename",
+    "ctx": "prop text: @1482",
+    "vars": []
+  },
+  "chat-panel_0075": {
+    "en": "Delete",
+    "ctx": "prop text: @1486",
+    "vars": []
+  },
+  "chat-panel_0076": {
+    "en": "Export",
+    "ctx": "prop text: @1538",
+    "vars": []
+  },
+  "chat-panel_0077": {
+    "en": "Restore",
+    "ctx": "prop text: @1540",
+    "vars": []
+  },
+  "chat-panel_0078": {
+    "en": "Archive",
+    "ctx": "prop text: @1543",
+    "vars": []
+  },
+  "chat-panel_0079": {
+    "en": "Delete",
+    "ctx": "prop text: @1546",
+    "vars": []
+  },
+  "chat-panel_0080": {
+    "en": "Plan",
+    "ctx": "prop text: @2148",
+    "vars": []
+  },
+  "chat-panel_0081": {
+    "en": "Stop plan",
+    "ctx": "prop text: @2178",
+    "vars": []
+  },
+  "chat-panel_0082": {
+    "en": "Clear plan",
+    "ctx": "prop text: @2180",
+    "vars": []
+  },
+  "chat-panel_0083": {
+    "en": "Suggested action",
+    "ctx": "prop text: @2709",
+    "vars": []
+  },
+  "chat-panel_0084": {
+    "en": "How can I help you study?",
+    "ctx": "prop text: @2726",
+    "vars": []
+  },
+  "chat-panel_0085": {
+    "en": "Ask about the note you have open, generate practice from a course note, or plan a session. Nothing is sent until you choose a card.",
+    "ctx": "prop text: @2729",
+    "vars": []
+  },
+  "chat-panel_0086": {
+    "en": "Suggested study actions",
+    "ctx": "prop \"aria-label\": @2738",
+    "vars": []
+  },
+  "chat-panel_0087": {
+    "en": "Suggestion choices",
+    "ctx": "prop \"aria-label\": @2741",
+    "vars": []
+  },
+  "chat-panel_0088": {
+    "en": "Show in note",
+    "ctx": "prop text: @2832",
+    "vars": []
+  },
+  "chat-panel_0089": {
+    "en": "Thought for a while",
+    "ctx": "prop text: @2901",
+    "vars": []
+  },
+  "chat-panel_0090": {
+    "en": "The study agent is thinking",
+    "ctx": "prop \"aria-label\": @3044",
+    "vars": []
+  },
+  "chat-panel_0091": {
+    "en": "Thinking",
+    "ctx": "prop text: @3048",
+    "vars": []
+  },
+  "chat-panel_0092": {
+    "en": "Retry",
+    "ctx": "prop text: @3068",
+    "vars": []
+  },
+  "chat-panel_0093": {
+    "en": "Retry the last message",
+    "ctx": "prop \"aria-label\": @3069",
+    "vars": []
+  },
+  "chat-panel_0094": {
+    "en": "Open settings",
+    "ctx": "prop text: @3072",
+    "vars": []
+  },
+  "chat-panel_0095": {
+    "en": "Open AI settings",
+    "ctx": "prop \"aria-label\": @3074",
+    "vars": []
+  },
+  "chat-panel_0096": {
+    "en": "Wait for the reply to finish before deleting a conversation.",
+    "ctx": "setAttr @1546",
+    "vars": []
+  }
+}

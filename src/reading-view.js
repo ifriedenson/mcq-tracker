@@ -7,6 +7,7 @@
 const { localDate } = require("./util");
 const { Notice } = require("obsidian");
 const { MAX_PROGRESS_ENTRIES, formatDay, parseReadingPlan, planReading, readingProgress } = require("./reading");
+const { t, tp } = require("./strings");
 
 const STATUS_LABELS = {
   complete: "Complete",
@@ -84,7 +85,7 @@ async function renderReadingPlanBlock(plugin, source, el, ctx) {
 
     if (plan.schedule.length) {
       const details = box.createEl("details", { cls: "qt-reading-schedule" });
-      details.createEl("summary", { text: "Reading schedule" });
+      details.createEl("summary", { text: t("reading-view_0005") });
       const list = details.createDiv({ cls: "qt-reading-days" });
       for (const item of plan.schedule) {
         list.createDiv({ cls: "qt-reading-day", text: `${formatDay(item.date)} · ${pageLabel(item.pages)}` });
@@ -93,35 +94,35 @@ async function renderReadingPlanBlock(plugin, source, el, ctx) {
 
     if (plan.status !== "complete") {
       const log = box.createDiv({ cls: "qt-reading-log" });
-      const input = log.createEl("input", { cls: "qt-reading-pages", attr: { "aria-label": "Pages read" } });
+      const input = log.createEl("input", { cls: "qt-reading-pages", attr: { "aria-label": t("reading-view_0006") } });
       input.type = "number";
       input.min = "1";
       input.max = String(parsed.pages);
       input.placeholder = "Pages read";
-      const button = log.createEl("button", { cls: "qt-reading-log-button", text: "Log pages" });
+      const button = log.createEl("button", { cls: "qt-reading-log-button", text: t("reading-view_0007") });
       const message = log.createDiv({ cls: "qt-reading-message" });
       button.addEventListener("click", async () => {
         const amount = Math.round(Number(input.value));
         if (!Number.isFinite(amount) || amount <= 0) {
-          message.setText("Enter a whole number of pages greater than zero.");
+          message.setText(t("reading-view_0001"));
           return;
         }
         const next = Math.min(parsed.pages, plan.read + amount);
         if (next === plan.read) {
-          message.setText("That would not change the page count.");
+          message.setText(t("reading-view_0002"));
           return;
         }
         plugin.settings.reading = plugin.settings.reading || { progress: {} };
         plugin.settings.reading.progress = plugin.settings.reading.progress || {};
         if (!Object.prototype.hasOwnProperty.call(plugin.settings.reading.progress, parsed.id) && Object.keys(plugin.settings.reading.progress).length >= MAX_PROGRESS_ENTRIES) {
-          new Notice(`Reading progress keeps the newest ${MAX_PROGRESS_ENTRIES} plans. Remove an old plan before adding another.`, 7000);
+          new Notice(t("reading-view_0003", { MAX_PROGRESS_ENTRIES }), 7000);
           return;
         }
         plugin.settings.reading.progress[parsed.id] = next;
         try {
           await plugin.save();
         } catch (e) {
-          message.setText("Could not save reading progress. Try again.");
+          message.setText(t("reading-view_0004"));
           return;
         }
         paint();

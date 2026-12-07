@@ -1,0 +1,198 @@
+{
+  "graph-3d-panel_0001": {
+    "en": "This device did not provide a 2D canvas.",
+    "ctx": ".setText @331",
+    "vars": []
+  },
+  "graph-3d-panel_0002": {
+    "en": "Saved {path}.",
+    "ctx": "new Notice @399",
+    "vars": [
+      "path"
+    ]
+  },
+  "graph-3d-panel_0003": {
+    "en": "Audio trace stopped.",
+    "ctx": ".setText @459",
+    "vars": []
+  },
+  "graph-3d-panel_0004": {
+    "en": "A local software-rendered 3D surface. Choose an explicit surface z = f(x, y) or an implicit surface F(x, y, z) = 0, set the box and camera, and optionally add points as x, y, z. Both modes use the same bounded ray-marcher; there is no WebGL, mesh library, network request or eval.",
+    "ctx": "prop text: @191",
+    "vars": []
+  },
+  "graph-3d-panel_0005": {
+    "en": "Surface",
+    "ctx": "prop text: @194",
+    "vars": []
+  },
+  "graph-3d-panel_0006": {
+    "en": "Render surface",
+    "ctx": "prop text: @216",
+    "vars": []
+  },
+  "graph-3d-panel_0007": {
+    "en": "Render 3D surface",
+    "ctx": "prop \"aria-label\": @216",
+    "vars": []
+  },
+  "graph-3d-panel_0008": {
+    "en": "Detail",
+    "ctx": "prop text: @219",
+    "vars": []
+  },
+  "graph-3d-panel_0009": {
+    "en": "3D rendering detail",
+    "ctx": "prop \"aria-label\": @220",
+    "vars": []
+  },
+  "graph-3d-panel_0010": {
+    "en": "Bounding box",
+    "ctx": "prop text: @226",
+    "vars": []
+  },
+  "graph-3d-panel_0011": {
+    "en": "3D {label}",
+    "ctx": "prop \"aria-label\": @231",
+    "vars": [
+      "label"
+    ]
+  },
+  "graph-3d-panel_0012": {
+    "en": "Points",
+    "ctx": "prop text: @238",
+    "vars": []
+  },
+  "graph-3d-panel_0013": {
+    "en": "3D point list",
+    "ctx": "prop \"aria-label\": @243",
+    "vars": []
+  },
+  "graph-3d-panel_0014": {
+    "en": "Apply points",
+    "ctx": "prop text: @246",
+    "vars": []
+  },
+  "graph-3d-panel_0015": {
+    "en": "Apply 3D points",
+    "ctx": "prop \"aria-label\": @246",
+    "vars": []
+  },
+  "graph-3d-panel_0016": {
+    "en": "Separate points with semicolons or new lines. Each point needs three finite coordinates.",
+    "ctx": "prop text: @248",
+    "vars": []
+  },
+  "graph-3d-panel_0017": {
+    "en": "Camera",
+    "ctx": "prop text: @251",
+    "vars": []
+  },
+  "graph-3d-panel_0018": {
+    "en": "3D camera {label}",
+    "ctx": "prop \"aria-label\": @256",
+    "vars": [
+      "label"
+    ]
+  },
+  "graph-3d-panel_0019": {
+    "en": "Parametric curves",
+    "ctx": "prop text: @274",
+    "vars": []
+  },
+  "graph-3d-panel_0020": {
+    "en": "(cos(t), sin(t), t / 3)",
+    "ctx": "prop placeholder: @277",
+    "vars": []
+  },
+  "graph-3d-panel_0021": {
+    "en": "3D parametric curve",
+    "ctx": "prop \"aria-label\": @277",
+    "vars": []
+  },
+  "graph-3d-panel_0022": {
+    "en": "colour",
+    "ctx": "prop text: @290",
+    "vars": []
+  },
+  "graph-3d-panel_0023": {
+    "en": "3D curve colour",
+    "ctx": "prop \"aria-label\": @291",
+    "vars": []
+  },
+  "graph-3d-panel_0024": {
+    "en": "Add curve",
+    "ctx": "prop text: @293",
+    "vars": []
+  },
+  "graph-3d-panel_0025": {
+    "en": "Add 3D parametric curve",
+    "ctx": "prop \"aria-label\": @293",
+    "vars": []
+  },
+  "graph-3d-panel_0026": {
+    "en": "Export, print and audio",
+    "ctx": "prop text: @305",
+    "vars": []
+  },
+  "graph-3d-panel_0027": {
+    "en": "Save 3D PNG",
+    "ctx": "prop text: @307",
+    "vars": []
+  },
+  "graph-3d-panel_0028": {
+    "en": "Save 3D view as PNG",
+    "ctx": "prop \"aria-label\": @307",
+    "vars": []
+  },
+  "graph-3d-panel_0029": {
+    "en": "Print 3D view",
+    "ctx": "prop text: @308",
+    "vars": []
+  },
+  "graph-3d-panel_0030": {
+    "en": "Print 3D view",
+    "ctx": "prop \"aria-label\": @308",
+    "vars": []
+  },
+  "graph-3d-panel_0031": {
+    "en": "Play audio trace",
+    "ctx": "prop text: @309",
+    "vars": []
+  },
+  "graph-3d-panel_0032": {
+    "en": "Play 3D audio trace",
+    "ctx": "prop \"aria-label\": @309",
+    "vars": []
+  },
+  "graph-3d-panel_0033": {
+    "en": "Stop audio",
+    "ctx": "prop text: @310",
+    "vars": []
+  },
+  "graph-3d-panel_0034": {
+    "en": "Stop 3D audio trace",
+    "ctx": "prop \"aria-label\": @310",
+    "vars": []
+  },
+  "graph-3d-panel_0035": {
+    "en": "3D audio trace status",
+    "ctx": "prop \"aria-label\": @311",
+    "vars": []
+  },
+  "graph-3d-panel_0036": {
+    "en": "3D status",
+    "ctx": "prop \"aria-label\": @313",
+    "vars": []
+  },
+  "graph-3d-panel_0037": {
+    "en": "3D error",
+    "ctx": "prop \"aria-label\": @314",
+    "vars": []
+  },
+  "graph-3d-panel_0038": {
+    "en": "3D surface rendering. Change the expression, box or camera to redraw it.",
+    "ctx": "prop \"aria-label\": @317",
+    "vars": []
+  }
+}

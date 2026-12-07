@@ -4,6 +4,7 @@ const { Modal, Notice, Platform, Setting } = require("obsidian");
 const { QUICK_START_URL } = require("./empty-state");
 const { openExternal } = require("./settings-ui");
 const { supportLinks } = require("./support");
+const { t, tp } = require("./strings");
 const {
   FIRST_RUN_COME_BACK,
   FIRST_RUN_TERMS,
@@ -70,11 +71,11 @@ class WelcomeModal extends QtModal {
    * until that question has been answered, so nothing competes with it.
    */
   renderFirstRun(card) {
-    card.createDiv({ cls: "qt-welcome-kicker", text: "Your first five minutes" });
-    card.createEl("h2", { text: "Start with one question" });
+    card.createDiv({ cls: "qt-welcome-kicker", text: t("welcome-modal_0009") });
+    card.createEl("h2", { text: t("welcome-modal_0010") });
     card.createEl("p", {
       cls: "qt-welcome-lead",
-      text: "You do not need to know Obsidian to use this. Four words, one question, then you are done for today.",
+      text: t("welcome-modal_0011"),
     });
 
     const terms = card.createDiv({ cls: "qt-welcome-terms" });
@@ -85,15 +86,15 @@ class WelcomeModal extends QtModal {
     }
 
     const example = card.createDiv({ cls: "qt-welcome-example" });
-    example.createEl("h3", { text: "Answer this one for real" });
+    example.createEl("h3", { text: t("welcome-modal_0012") });
     example.createEl("p", { cls: "qt-welcome-example-question", text: WELCOME_EXAMPLE.question });
     const choices = example.createEl("ul", { cls: "qt-welcome-example-choices" });
     WELCOME_EXAMPLE.choices.forEach((choice, index) => choices.createEl("li", { text: `${"ABCD"[index]}. ${choice}` }));
     const actions = example.createDiv({ cls: "qt-welcome-actions" });
-    const start = actions.createEl("button", { text: "Answer this question", cls: "mod-cta qt-primary qt-first-run-start" });
+    const start = actions.createEl("button", { text: t("welcome-modal_0013"), cls: "mod-cta qt-primary qt-first-run-start" });
     start.addEventListener("click", async () => {
       start.disabled = true;
-      start.setText("Opening...");
+      start.setText(t("welcome-modal_0001"));
       markFirstRunAnswered(this.app);
       markFirstRunSeen(this.app);
       this.finish();
@@ -105,19 +106,19 @@ class WelcomeModal extends QtModal {
     });
     example.createDiv({
       cls: "qt-welcome-hint",
-      text: "It writes one ordinary note to Questions and opens it in Practice. Choose an answer there and submit it.",
+      text: t("welcome-modal_0014"),
     });
     example.createEl("p", { cls: "qt-welcome-come-back", text: FIRST_RUN_COME_BACK });
 
     const skip = card.createDiv({ cls: "qt-welcome-links" });
     skip
-      .createEl("button", { text: "Skip for now", cls: "qt-link" })
+      .createEl("button", { text: t("welcome-modal_0015"), cls: "qt-link" })
       .addEventListener("click", () => {
         markFirstRunSeen(this.app);
         this.finish();
       });
     skip
-      .createEl("button", { text: "Show me everything instead", cls: "qt-link" })
+      .createEl("button", { text: t("welcome-modal_0016"), cls: "qt-link" })
       .addEventListener("click", () => {
         markFirstRunSeen(this.app);
         this.firstRun = false;
@@ -126,11 +127,11 @@ class WelcomeModal extends QtModal {
   }
 
   renderQuickStart(card) {
-    card.createDiv({ cls: "qt-welcome-kicker", text: "Start here" });
-    card.createEl("h2", { text: "Welcome to MCQ Tracker" });
+    card.createDiv({ cls: "qt-welcome-kicker", text: t("welcome-modal_0017") });
+    card.createEl("h2", { text: t("welcome-modal_0018") });
     card.createEl("p", {
       cls: "qt-welcome-lead",
-      text: "Turn a question note into practice, and let the plugin schedule the next review. No setup is needed to try it. The Start here note has a five-minute Obsidian primer and separate AP, regular and power-user paths.",
+      text: t("welcome-modal_0019"),
     });
 
     const setup = card.createDiv({ cls: "qt-welcome-setup" });
@@ -143,18 +144,18 @@ class WelcomeModal extends QtModal {
     });
 
     const example = card.createDiv({ cls: "qt-welcome-example" });
-    example.createEl("h3", { text: "Example question" });
+    example.createEl("h3", { text: t("welcome-modal_0020") });
     example.createEl("p", { cls: "qt-welcome-example-question", text: WELCOME_EXAMPLE.question });
     const choices = example.createEl("ul", { cls: "qt-welcome-example-choices" });
     WELCOME_EXAMPLE.choices.forEach((choice, index) => choices.createEl("li", { text: `${"ABCD"[index]}. ${choice}` }));
     const exampleActions = example.createDiv({ cls: "qt-welcome-actions" });
     const exampleButton = exampleActions.createEl("button", {
-      text: "Try the example question",
+      text: t("welcome-modal_0021"),
       cls: "mod-cta qt-primary",
     });
     exampleButton.addEventListener("click", async () => {
       exampleButton.disabled = true;
-      exampleButton.setText("Adding...");
+      exampleButton.setText(t("welcome-modal_0002"));
       this.finish();
       try {
         await this.plugin.openWelcomeExample();
@@ -164,26 +165,26 @@ class WelcomeModal extends QtModal {
     });
     example.createDiv({
       cls: "qt-welcome-hint",
-      text: "Adds one ordinary note to Questions and opens it in Practice. You can edit or delete it like any other note.",
+      text: t("welcome-modal_0022"),
     });
 
     this.renderAi(card);
 
     const actions = card.createDiv({ cls: "qt-welcome-actions" });
-    actions.createEl("button", { text: "Open practice" }).addEventListener("click", () => {
+    actions.createEl("button", { text: t("welcome-modal_0023") }).addEventListener("click", () => {
       this.finish();
       this.plugin.activateView();
     });
-    actions.createEl("button", { text: "Skip for now" }).addEventListener("click", () => this.finish());
+    actions.createEl("button", { text: t("welcome-modal_0024") }).addEventListener("click", () => this.finish());
     const links = card.createDiv({ cls: "qt-welcome-links" });
     links
-      .createEl("button", { text: "Choose modules", cls: "qt-link" })
+      .createEl("button", { text: t("welcome-modal_0025"), cls: "qt-link" })
       .addEventListener("click", () => {
         this.step = 1;
         this.render();
       });
     links
-      .createEl("button", { text: "More workflows", cls: "qt-link" })
+      .createEl("button", { text: t("welcome-modal_0026"), cls: "qt-link" })
       .addEventListener("click", () => {
         this.step = 2;
         this.render();
@@ -194,12 +195,12 @@ class WelcomeModal extends QtModal {
 
   renderAi(card) {
     const section = card.createDiv({ cls: "qt-welcome-ai" });
-    section.createEl("h3", { text: "AI setup (optional, only for PDF import)" });
+    section.createEl("h3", { text: t("welcome-modal_0027") });
     const status = section.createDiv({ cls: "qt-welcome-ai-status" });
     status.setAttr("aria-live", "polite");
 
     if (!Platform.isDesktopApp) {
-      status.setText("OpenCode is desktop-only. On mobile, add a Direct API provider key in Settings.");
+      status.setText(t("welcome-modal_0003"));
       // A message that sends someone to Settings has to be able to open it.
       this.renderAiSettingsLink(section);
       return;
@@ -217,69 +218,69 @@ class WelcomeModal extends QtModal {
 
     section.createEl("p", {
       cls: "qt-welcome-hint",
-      text: "Step 1: press the button below and wait until it says Installed (about a minute). Step 2 happens later: the import window will ask you to press Test, then Continue to import. Do not close this window until it says Installed.",
+      text: t("welcome-modal_0028"),
     });
     const actions = section.createDiv({ cls: "qt-welcome-actions" });
-    const install = actions.createEl("button", { text: "Install OpenCode", cls: "mod-cta qt-primary" });
+    const install = actions.createEl("button", { text: t("welcome-modal_0029"), cls: "mod-cta qt-primary" });
     install.addEventListener("click", async () => {
       install.disabled = true;
-      install.setText("Installing... (wait, do not close)");
-      status.setText("Step 1 running: downloading OpenCode...");
+      install.setText(t("welcome-modal_0004"));
+      status.setText(t("welcome-modal_0005"));
       try {
-        const result = await this.plugin.installOpenCodeFromWelcome((message) => status.setText(`Step 1 running: ${message}`));
+        const result = await this.plugin.installOpenCodeFromWelcome((message) => status.setText(t("welcome-modal_0006", { message })));
         const version = result && result.version ? ` v${result.version}` : "";
         status.setText(
           result && result.already
             ? "Step 1 done: OpenCode is already installed. Step 2: open Import, then press Test OpenCode and Continue to import there (do not install again)."
             : `Step 1 done: OpenCode${version} installed. Step 2: open Import, then press Test OpenCode and Continue to import there (do not install again).`
         );
-        install.setText("Installed");
+        install.setText(t("welcome-modal_0007"));
       } catch (e) {
         status.setText(`OpenCode install failed: ${String((e && e.message) || e)}`);
         install.disabled = false;
-        install.setText("Try again");
+        install.setText(t("welcome-modal_0008"));
       }
     });
     actions
-      .createEl("button", { text: "Use Direct API", cls: "qt-link" })
+      .createEl("button", { text: t("welcome-modal_0030"), cls: "qt-link" })
       .addEventListener("click", () => this.plugin.openSettings());
   }
 
   renderAiSettingsLink(section) {
     const actions = section.createDiv({ cls: "qt-welcome-actions" });
     actions
-      .createEl("button", { text: "Open settings" })
+      .createEl("button", { text: t("welcome-modal_0031") })
       .addEventListener("click", () => this.plugin.openSettings());
     actions
-      .createEl("button", { text: "Use Direct API", cls: "qt-link" })
+      .createEl("button", { text: t("welcome-modal_0032"), cls: "qt-link" })
       .addEventListener("click", () => this.plugin.openSettings());
   }
 
   renderSupport(card) {
     const links = supportLinks(this.plugin.settings.support);
     const support = card.createDiv({ cls: "qt-welcome-support" });
-    support.createSpan({ cls: "qt-welcome-support-label", text: "Help and support" });
+    support.createSpan({ cls: "qt-welcome-support-label", text: t("welcome-modal_0033") });
     if (links.donation) {
       support
-        .createEl("button", { text: "Support the plugin", cls: "qt-link" })
+        .createEl("button", { text: t("welcome-modal_0034"), cls: "qt-link" })
         .addEventListener("click", () => openExternal(links.donation));
     }
     support
-      .createEl("button", { text: "Open Start here note", cls: "qt-link" })
+      .createEl("button", { text: t("welcome-modal_0035"), cls: "qt-link" })
       .addEventListener("click", () => {
         this.finish();
         this.plugin.openWelcomeNote().catch(() => this.plugin.openWelcome());
       });
     support
-      .createEl("button", { text: "Read the quick start guide", cls: "qt-link" })
+      .createEl("button", { text: t("welcome-modal_0036"), cls: "qt-link" })
       .addEventListener("click", () => openExternal(QUICK_START_URL));
   }
 
   renderModules(card) {
-    card.createEl("h2", { text: "Choose modules" });
+    card.createEl("h2", { text: t("welcome-modal_0037") });
     card.createEl("p", {
       cls: "qt-welcome-lead",
-      text: "This is optional. MCQ Tracker is on by default. Pick a starting point, then adjust any switch. Turning a module off hides its views and buttons, but never deletes notes, cards, schedules or settings.",
+      text: t("welcome-modal_0038"),
     });
     const presets = card.createDiv({ cls: "qt-welcome-presets" });
     for (const preset of WELCOME_PRESETS) {
@@ -292,7 +293,7 @@ class WelcomeModal extends QtModal {
       });
     }
 
-    card.createEl("h3", { text: "Modules" });
+    card.createEl("h3", { text: t("welcome-modal_0039") });
     for (const info of WELCOME_MODULE_INFO) {
       new Setting(card)
         .setName(info.label)
@@ -304,22 +305,22 @@ class WelcomeModal extends QtModal {
         );
     }
     const row = card.createDiv({ cls: "qt-welcome-actions" });
-    row.createEl("button", { text: "Back" }).addEventListener("click", () => {
+    row.createEl("button", { text: t("welcome-modal_0040") }).addEventListener("click", () => {
       this.step = 0;
       this.render();
     });
-    row.createEl("button", { text: "Continue", cls: "mod-cta qt-primary" }).addEventListener("click", () => {
+    row.createEl("button", { text: t("welcome-modal_0041"), cls: "mod-cta qt-primary" }).addEventListener("click", () => {
       this.step = 2;
       this.render();
     });
     card
-      .createEl("button", { text: "Open Settings, Global, Modules", cls: "qt-link" })
+      .createEl("button", { text: t("welcome-modal_0042"), cls: "qt-link" })
       .addEventListener("click", () => this.plugin.openSettings());
   }
 
   renderGuide(card) {
-    card.createEl("h2", { text: "More workflows" });
-    card.createEl("p", { cls: "qt-welcome-lead", text: "These workflows are optional. You can reopen this guide from the command palette or Settings, Global, About." });
+    card.createEl("h2", { text: t("welcome-modal_0043") });
+    card.createEl("p", { cls: "qt-welcome-lead", text: t("welcome-modal_0044") });
     const list = card.createDiv({ cls: "qt-welcome-steps" });
     for (const step of WELCOME_STEPS) {
       const item = list.createDiv({ cls: "qt-welcome-step" });
@@ -335,15 +336,15 @@ class WelcomeModal extends QtModal {
       });
     }
     const row = card.createDiv({ cls: "qt-welcome-actions" });
-    row.createEl("button", { text: "Back" }).addEventListener("click", () => {
+    row.createEl("button", { text: t("welcome-modal_0045") }).addEventListener("click", () => {
       this.step = 1;
       this.render();
     });
-    row.createEl("button", { text: "Open practice", cls: "mod-cta qt-primary" }).addEventListener("click", () => {
+    row.createEl("button", { text: t("welcome-modal_0046"), cls: "mod-cta qt-primary" }).addEventListener("click", () => {
       this.finish();
       this.plugin.activateView();
     });
-    row.createEl("button", { text: "Back to quick start", cls: "qt-link" }).addEventListener("click", () => {
+    row.createEl("button", { text: t("welcome-modal_0047"), cls: "qt-link" }).addEventListener("click", () => {
       this.step = 0;
       this.render();
     });

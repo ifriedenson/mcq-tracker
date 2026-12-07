@@ -1,0 +1,122 @@
+{
+  "capability-map_0001": {
+    "en": "Open the practice screen",
+    "ctx": "prop label: @18",
+    "vars": []
+  },
+  "capability-map_0002": {
+    "en": "Practise for five minutes",
+    "ctx": "prop label: @19",
+    "vars": []
+  },
+  "capability-map_0003": {
+    "en": "Take a timed test",
+    "ctx": "prop label: @20",
+    "vars": []
+  },
+  "capability-map_0004": {
+    "en": "See your weak spots",
+    "ctx": "prop label: @21",
+    "vars": []
+  },
+  "capability-map_0005": {
+    "en": "Read your error log",
+    "ctx": "prop label: @22",
+    "vars": []
+  },
+  "capability-map_0006": {
+    "en": "Paste questions as text",
+    "ctx": "prop label: @30",
+    "vars": []
+  },
+  "capability-map_0007": {
+    "en": "Turn a PDF, PowerPoint or Word file into questions",
+    "ctx": "prop label: @31",
+    "vars": []
+  },
+  "capability-map_0008": {
+    "en": "Import a quiz from the clipboard",
+    "ctx": "prop label: @32",
+    "vars": []
+  },
+  "capability-map_0009": {
+    "en": "Import flashcards from a file",
+    "ctx": "prop label: @33",
+    "vars": []
+  },
+  "capability-map_0010": {
+    "en": "Review flashcards",
+    "ctx": "prop label: @41",
+    "vars": []
+  },
+  "capability-map_0011": {
+    "en": "Mix questions and cards",
+    "ctx": "prop label: @42",
+    "vars": []
+  },
+  "capability-map_0012": {
+    "en": "Make one flashcard",
+    "ctx": "prop label: @43",
+    "vars": []
+  },
+  "capability-map_0013": {
+    "en": "Generate a quiz from a note",
+    "ctx": "prop label: @44",
+    "vars": []
+  },
+  "capability-map_0014": {
+    "en": "See today",
+    "ctx": "prop label: @52",
+    "vars": []
+  },
+  "capability-map_0015": {
+    "en": "Open the calendar",
+    "ctx": "prop label: @53",
+    "vars": []
+  },
+  "capability-map_0016": {
+    "en": "Open your task list",
+    "ctx": "prop label: @54",
+    "vars": []
+  },
+  "capability-map_0017": {
+    "en": "Plan study time",
+    "ctx": "prop label: @55",
+    "vars": []
+  },
+  "capability-map_0018": {
+    "en": "Open grades",
+    "ctx": "prop label: @63",
+    "vars": []
+  },
+  "capability-map_0019": {
+    "en": "Add one assignment",
+    "ctx": "prop label: @64",
+    "vars": []
+  },
+  "capability-map_0020": {
+    "en": "Open the reference tools",
+    "ctx": "prop label: @72",
+    "vars": []
+  },
+  "capability-map_0021": {
+    "en": "Open the AP resources",
+    "ctx": "prop label: @73",
+    "vars": []
+  },
+  "capability-map_0022": {
+    "en": "Open the welcome guide",
+    "ctx": "prop label: @81",
+    "vars": []
+  },
+  "capability-map_0023": {
+    "en": "Open the Start here note",
+    "ctx": "prop label: @82",
+    "vars": []
+  },
+  "capability-map_0024": {
+    "en": "Ask the tutor",
+    "ctx": "prop label: @83",
+    "vars": []
+  }
+}

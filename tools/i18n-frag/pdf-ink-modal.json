@@ -1,0 +1,229 @@
+{
+  "pdf-ink-modal_0001": {
+    "en": "Thin",
+    "ctx": "dropdown option @439",
+    "vars": []
+  },
+  "pdf-ink-modal_0002": {
+    "en": "Medium",
+    "ctx": "dropdown option @440",
+    "vars": []
+  },
+  "pdf-ink-modal_0003": {
+    "en": "Thick",
+    "ctx": "dropdown option @441",
+    "vars": []
+  },
+  "pdf-ink-modal_0004": {
+    "en": "Could not copy the link in this view.",
+    "ctx": ".setText @153",
+    "vars": []
+  },
+  "pdf-ink-modal_0005": {
+    "en": "Could not copy the selection link. Copy it from the reader toolbar instead.",
+    "ctx": "new Notice @154",
+    "vars": []
+  },
+  "pdf-ink-modal_0006": {
+    "en": "Could not copy the selected text in this view.",
+    "ctx": ".setText @170",
+    "vars": []
+  },
+  "pdf-ink-modal_0007": {
+    "en": "Could not copy the selected text. Select it again and use your system copy shortcut.",
+    "ctx": "new Notice @171",
+    "vars": []
+  },
+  "pdf-ink-modal_0008": {
+    "en": "PDF",
+    "ctx": ".setName @393",
+    "vars": []
+  },
+  "pdf-ink-modal_0009": {
+    "en": "Tool",
+    "ctx": ".setName @423",
+    "vars": []
+  },
+  "pdf-ink-modal_0010": {
+    "en": "Colour",
+    "ctx": ".setName @431",
+    "vars": []
+  },
+  "pdf-ink-modal_0011": {
+    "en": "Thickness",
+    "ctx": ".setName @438",
+    "vars": []
+  },
+  "pdf-ink-modal_0012": {
+    "en": "That page has no selectable text to ask about. Use a quote annotation or OCR first.",
+    "ctx": "new Notice @1141",
+    "vars": []
+  },
+  "pdf-ink-modal_0013": {
+    "en": "Text box",
+    "ctx": "prop text: @15",
+    "vars": []
+  },
+  "pdf-ink-modal_0014": {
+    "en": "This text is saved in the PDF's annotation sidecar at the place you clicked.",
+    "ctx": "prop text: @105",
+    "vars": []
+  },
+  "pdf-ink-modal_0015": {
+    "en": "Copy selected text",
+    "ctx": "prop text: @111",
+    "vars": []
+  },
+  "pdf-ink-modal_0016": {
+    "en": "Copy selection link",
+    "ctx": "prop text: @118",
+    "vars": []
+  },
+  "pdf-ink-modal_0017": {
+    "en": "Tags (optional, comma separated, up to 6, no hash needed).",
+    "ctx": "prop text: @128",
+    "vars": []
+  },
+  "pdf-ink-modal_0018": {
+    "en": "Save",
+    "ctx": "prop text: @135",
+    "vars": []
+  },
+  "pdf-ink-modal_0019": {
+    "en": "Cancel",
+    "ctx": "prop text: @137",
+    "vars": []
+  },
+  "pdf-ink-modal_0020": {
+    "en": "Draw on a PDF",
+    "ctx": "prop text: @370",
+    "vars": []
+  },
+  "pdf-ink-modal_0021": {
+    "en": "Pen, highlighter, text-box and highlight edits are saved in the PDF's annotation sidecar. Markdown links to this PDF are painted as colored highlight backlinks, and a text selection can be copied as one. Everything is stored as page coordinates, so it stays in place at any zoom or on another device.",
+    "ctx": "prop text: @375",
+    "vars": []
+  },
+  "pdf-ink-modal_0022": {
+    "en": "No PDFs are in this vault yet. Add one, then reopen this window.",
+    "ctx": "prop text: @380",
+    "vars": []
+  },
+  "pdf-ink-modal_0023": {
+    "en": "Previous",
+    "ctx": "prop text: @406",
+    "vars": []
+  },
+  "pdf-ink-modal_0024": {
+    "en": "Page",
+    "ctx": "prop text: @411",
+    "vars": []
+  },
+  "pdf-ink-modal_0025": {
+    "en": "of ?",
+    "ctx": "prop text: @418",
+    "vars": []
+  },
+  "pdf-ink-modal_0026": {
+    "en": "Next",
+    "ctx": "prop text: @419",
+    "vars": []
+  },
+  "pdf-ink-modal_0027": {
+    "en": "Undo",
+    "ctx": "prop text: @447",
+    "vars": []
+  },
+  "pdf-ink-modal_0028": {
+    "en": "Clear page",
+    "ctx": "prop text: @449",
+    "vars": []
+  },
+  "pdf-ink-modal_0029": {
+    "en": "Save",
+    "ctx": "prop text: @451",
+    "vars": []
+  },
+  "pdf-ink-modal_0030": {
+    "en": "Save & close",
+    "ctx": "prop text: @454",
+    "vars": []
+  },
+  "pdf-ink-modal_0031": {
+    "en": "Copy page link",
+    "ctx": "prop text: @456",
+    "vars": []
+  },
+  "pdf-ink-modal_0032": {
+    "en": "Copy selection link",
+    "ctx": "prop text: @458",
+    "vars": []
+  },
+  "pdf-ink-modal_0033": {
+    "en": "Export notes",
+    "ctx": "prop text: @460",
+    "vars": []
+  },
+  "pdf-ink-modal_0034": {
+    "en": "Ask AI about this page",
+    "ctx": "prop text: @462",
+    "vars": []
+  },
+  "pdf-ink-modal_0035": {
+    "en": "Edit pages and forms",
+    "ctx": "prop text: @464",
+    "vars": []
+  },
+  "pdf-ink-modal_0036": {
+    "en": "Annotations",
+    "ctx": "prop text: @467",
+    "vars": []
+  },
+  "pdf-ink-modal_0037": {
+    "en": "Page {n}",
+    "ctx": "prop text: @638",
+    "vars": [
+      "n"
+    ]
+  },
+  "pdf-ink-modal_0038": {
+    "en": "Clipboard unavailable",
+    "ctx": "thrown error @148",
+    "vars": []
+  },
+  "pdf-ink-modal_0039": {
+    "en": "Clipboard unavailable",
+    "ctx": "thrown error @165",
+    "vars": []
+  },
+  "pdf-ink-modal_0040": {
+    "en": "That PDF is no longer in the vault.",
+    "ctx": "thrown error @497",
+    "vars": []
+  },
+  "pdf-ink-modal_0041": {
+    "en": "That PDF could not be rendered.",
+    "ctx": "thrown error @502",
+    "vars": []
+  },
+  "pdf-ink-modal_0042": {
+    "en": "Clipboard unavailable",
+    "ctx": "thrown error @1007",
+    "vars": []
+  },
+  "pdf-ink-modal_0043": {
+    "en": "That PDF is no longer in the vault.",
+    "ctx": "thrown error @1022",
+    "vars": []
+  },
+  "pdf-ink-modal_0044": {
+    "en": "Clipboard unavailable",
+    "ctx": "thrown error @1057",
+    "vars": []
+  },
+  "pdf-ink-modal_0045": {
+    "en": "That PDF is no longer in the vault.",
+    "ctx": "thrown error @1365",
+    "vars": []
+  }
+}

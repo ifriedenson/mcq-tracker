@@ -14,6 +14,7 @@
  *   ```
  */
 const { str } = require("./util");
+const { t, tp } = require("./strings");
 
 const COMMAND = /^(Solve|Equation|Inequality|System|Quadratic|Percent|Ratio|Line)\s*:\s*(.*)$/i;
 const NUMBER = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/;
@@ -360,12 +361,12 @@ function normalizeSatMathSettings(value) {
 
 function renderSatMathBlock(plugin, source, el) {
   if (plugin && typeof plugin.satMathEnabled === "function" && !plugin.satMathEnabled()) {
-    el.createDiv({ cls: "qt-sat-math-issue", text: "SAT Math is off. Turn it on in Settings, Global, Modules." });
+    el.createDiv({ cls: "qt-sat-math-issue", text: t("sat-math_0001") });
     return null;
   }
   const parsed = parseSatMath(source);
   const box = el.createDiv({ cls: "qt-sat-math" });
-  box.createDiv({ cls: "qt-sat-math-title", text: "SAT Math · step by step" });
+  box.createDiv({ cls: "qt-sat-math-title", text: t("sat-math_0002") });
   box.createDiv({
     cls: "qt-sat-math-meta",
     text: `${parsed.problems.length} problem${parsed.problems.length === 1 ? "" : "s"} · local solver · no score estimate`,

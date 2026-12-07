@@ -1,0 +1,770 @@
+{
+  "reference-elements_0001": {
+    "en": "Alkali metal",
+    "ctx": "prop label: @141",
+    "vars": [],
+    "es": "Alcalinos"
+  },
+  "reference-elements_0002": {
+    "en": "Alkaline earth metal",
+    "ctx": "prop label: @142",
+    "vars": [],
+    "es": "Alcalinotérreos"
+  },
+  "reference-elements_0003": {
+    "en": "Transition metal",
+    "ctx": "prop label: @143",
+    "vars": [],
+    "es": "Metales de transición"
+  },
+  "reference-elements_0004": {
+    "en": "Post-transition metal",
+    "ctx": "prop label: @144",
+    "vars": [],
+    "es": "Metales postransicionales"
+  },
+  "reference-elements_0005": {
+    "en": "Metalloid",
+    "ctx": "prop label: @145",
+    "vars": [],
+    "es": "Metaloides"
+  },
+  "reference-elements_0006": {
+    "en": "Nonmetal",
+    "ctx": "prop label: @146",
+    "vars": [],
+    "es": "No metales"
+  },
+  "reference-elements_0007": {
+    "en": "Halogen",
+    "ctx": "prop label: @147",
+    "vars": [],
+    "es": "Halógenos"
+  },
+  "reference-elements_0008": {
+    "en": "Noble gas",
+    "ctx": "prop label: @148",
+    "vars": [],
+    "es": "Gases nobles"
+  },
+  "reference-elements_0009": {
+    "en": "Lanthanide",
+    "ctx": "prop label: @149",
+    "vars": [],
+    "es": "Lantánidos"
+  },
+  "reference-elements_0010": {
+    "en": "Actinide",
+    "ctx": "prop label: @150",
+    "vars": [],
+    "es": "Actínidos"
+  },
+  "reference-elements_el001": {
+    "en": "Hydrogen",
+    "es": "Hidrógeno",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el002": {
+    "en": "Helium",
+    "es": "Helio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el003": {
+    "en": "Lithium",
+    "es": "Litio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el004": {
+    "en": "Beryllium",
+    "es": "Berilio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el005": {
+    "en": "Boron",
+    "es": "Boro",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el006": {
+    "en": "Carbon",
+    "es": "Carbono",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el007": {
+    "en": "Nitrogen",
+    "es": "Nitrógeno",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el008": {
+    "en": "Oxygen",
+    "es": "Oxígeno",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el009": {
+    "en": "Fluorine",
+    "es": "Flúor",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el010": {
+    "en": "Neon",
+    "es": "Neón",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el011": {
+    "en": "Sodium",
+    "es": "Sodio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el012": {
+    "en": "Magnesium",
+    "es": "Magnesio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el013": {
+    "en": "Aluminium",
+    "es": "Aluminio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el014": {
+    "en": "Silicon",
+    "es": "Silicio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el015": {
+    "en": "Phosphorus",
+    "es": "Fósforo",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el016": {
+    "en": "Sulfur",
+    "es": "Azufre",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el017": {
+    "en": "Chlorine",
+    "es": "Cloro",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el018": {
+    "en": "Argon",
+    "es": "Argón",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el019": {
+    "en": "Potassium",
+    "es": "Potasio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el020": {
+    "en": "Calcium",
+    "es": "Calcio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el021": {
+    "en": "Scandium",
+    "es": "Escandio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el022": {
+    "en": "Titanium",
+    "es": "Titanio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el023": {
+    "en": "Vanadium",
+    "es": "Vanadio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el024": {
+    "en": "Chromium",
+    "es": "Cromo",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el025": {
+    "en": "Manganese",
+    "es": "Manganeso",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el026": {
+    "en": "Iron",
+    "es": "Hierro",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el027": {
+    "en": "Cobalt",
+    "es": "Cobalto",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el028": {
+    "en": "Nickel",
+    "es": "Níquel",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el029": {
+    "en": "Copper",
+    "es": "Cobre",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el030": {
+    "en": "Zinc",
+    "es": "Zinc",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el031": {
+    "en": "Gallium",
+    "es": "Galio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el032": {
+    "en": "Germanium",
+    "es": "Germanio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el033": {
+    "en": "Arsenic",
+    "es": "Arsénico",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el034": {
+    "en": "Selenium",
+    "es": "Selenio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el035": {
+    "en": "Bromine",
+    "es": "Bromo",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el036": {
+    "en": "Krypton",
+    "es": "Kriptón",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el037": {
+    "en": "Rubidium",
+    "es": "Rubidio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el038": {
+    "en": "Strontium",
+    "es": "Estroncio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el039": {
+    "en": "Yttrium",
+    "es": "Itrio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el040": {
+    "en": "Zirconium",
+    "es": "Circonio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el041": {
+    "en": "Niobium",
+    "es": "Niobio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el042": {
+    "en": "Molybdenum",
+    "es": "Molibdeno",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el043": {
+    "en": "Technetium",
+    "es": "Tecnecio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el044": {
+    "en": "Ruthenium",
+    "es": "Rutenio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el045": {
+    "en": "Rhodium",
+    "es": "Rodio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el046": {
+    "en": "Palladium",
+    "es": "Paladio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el047": {
+    "en": "Silver",
+    "es": "Plata",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el048": {
+    "en": "Cadmium",
+    "es": "Cadmio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el049": {
+    "en": "Indium",
+    "es": "Indio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el050": {
+    "en": "Tin",
+    "es": "Estaño",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el051": {
+    "en": "Antimony",
+    "es": "Antimonio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el052": {
+    "en": "Tellurium",
+    "es": "Telurio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el053": {
+    "en": "Iodine",
+    "es": "Yodo",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el054": {
+    "en": "Xenon",
+    "es": "Xenón",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el055": {
+    "en": "Caesium",
+    "es": "Cesio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el056": {
+    "en": "Barium",
+    "es": "Bario",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el057": {
+    "en": "Lanthanum",
+    "es": "Lantano",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el058": {
+    "en": "Cerium",
+    "es": "Cerio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el059": {
+    "en": "Praseodymium",
+    "es": "Praseodimio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el060": {
+    "en": "Neodymium",
+    "es": "Neodimio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el061": {
+    "en": "Promethium",
+    "es": "Prometio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el062": {
+    "en": "Samarium",
+    "es": "Samario",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el063": {
+    "en": "Europium",
+    "es": "Europio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el064": {
+    "en": "Gadolinium",
+    "es": "Gadolinio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el065": {
+    "en": "Terbium",
+    "es": "Terbio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el066": {
+    "en": "Dysprosium",
+    "es": "Disprosio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el067": {
+    "en": "Holmium",
+    "es": "Holmio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el068": {
+    "en": "Erbium",
+    "es": "Erbio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el069": {
+    "en": "Thulium",
+    "es": "Tulio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el070": {
+    "en": "Ytterbium",
+    "es": "Iterbio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el071": {
+    "en": "Lutetium",
+    "es": "Lutecio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el072": {
+    "en": "Hafnium",
+    "es": "Hafnio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el073": {
+    "en": "Tantalum",
+    "es": "Tántalo",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el074": {
+    "en": "Tungsten",
+    "es": "Wolframio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el075": {
+    "en": "Rhenium",
+    "es": "Renio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el076": {
+    "en": "Osmium",
+    "es": "Osmio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el077": {
+    "en": "Iridium",
+    "es": "Iridio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el078": {
+    "en": "Platinum",
+    "es": "Platino",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el079": {
+    "en": "Gold",
+    "es": "Oro",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el080": {
+    "en": "Mercury",
+    "es": "Mercurio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el081": {
+    "en": "Thallium",
+    "es": "Talio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el082": {
+    "en": "Lead",
+    "es": "Plomo",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el083": {
+    "en": "Bismuth",
+    "es": "Bismuto",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el084": {
+    "en": "Polonium",
+    "es": "Polonio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el085": {
+    "en": "Astatine",
+    "es": "Ástato",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el086": {
+    "en": "Radon",
+    "es": "Radón",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el087": {
+    "en": "Francium",
+    "es": "Francio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el088": {
+    "en": "Radium",
+    "es": "Radio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el089": {
+    "en": "Actinium",
+    "es": "Actinio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el090": {
+    "en": "Thorium",
+    "es": "Torio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el091": {
+    "en": "Protactinium",
+    "es": "Protactinio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el092": {
+    "en": "Uranium",
+    "es": "Uranio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el093": {
+    "en": "Neptunium",
+    "es": "Neptunio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el094": {
+    "en": "Plutonium",
+    "es": "Plutonio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el095": {
+    "en": "Americium",
+    "es": "Americio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el096": {
+    "en": "Curium",
+    "es": "Curio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el097": {
+    "en": "Berkelium",
+    "es": "Berkelio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el098": {
+    "en": "Californium",
+    "es": "Californio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el099": {
+    "en": "Einsteinium",
+    "es": "Einstenio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el100": {
+    "en": "Fermium",
+    "es": "Fermio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el101": {
+    "en": "Mendelevium",
+    "es": "Mendelevio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el102": {
+    "en": "Nobelium",
+    "es": "Nobelio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el103": {
+    "en": "Lawrencium",
+    "es": "Lawrencio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el104": {
+    "en": "Rutherfordium",
+    "es": "Rutherfordio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el105": {
+    "en": "Dubnium",
+    "es": "Dubnio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el106": {
+    "en": "Seaborgium",
+    "es": "Seaborgio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el107": {
+    "en": "Bohrium",
+    "es": "Bohrio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el108": {
+    "en": "Hassium",
+    "es": "Hassio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el109": {
+    "en": "Meitnerium",
+    "es": "Meitnerio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el110": {
+    "en": "Darmstadtium",
+    "es": "Darmstadtio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el111": {
+    "en": "Roentgenium",
+    "es": "Roentgenio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el112": {
+    "en": "Copernicium",
+    "es": "Copernicio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el113": {
+    "en": "Nihonium",
+    "es": "Nihonio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el114": {
+    "en": "Flerovium",
+    "es": "Flerovio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el115": {
+    "en": "Moscovium",
+    "es": "Moscovio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el116": {
+    "en": "Livermorium",
+    "es": "Livermorio",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el117": {
+    "en": "Tennessine",
+    "es": "Teneso",
+    "ctx": "element name",
+    "vars": []
+  },
+  "reference-elements_el118": {
+    "en": "Oganesson",
+    "es": "Oganesón",
+    "ctx": "element name",
+    "vars": []
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "study-status-modal_0001": {
+    "en": "Hidden study items",
+    "ctx": "prop text: @20",
+    "vars": []
+  },
+  "study-status-modal_0002": {
+    "en": "Known items return when their snooze ends. Buried items return tomorrow. Suspended and excluded items stay in your vault but are skipped by every practice queue until you restore them.",
+    "ctx": "prop text: @23",
+    "vars": []
+  },
+  "study-status-modal_0003": {
+    "en": "Nothing is hidden right now. Use Known, Bury, Suspend or Exclude on a practice or card review screen.",
+    "ctx": "prop text: @30",
+    "vars": []
+  },
+  "study-status-modal_0004": {
+    "en": "Search title, course, deck or type",
+    "ctx": "prop placeholder: @40",
+    "vars": []
+  },
+  "study-status-modal_0005": {
+    "en": "Search study status",
+    "ctx": "prop \"aria-label\": @41",
+    "vars": []
+  },
+  "study-status-modal_0006": {
+    "en": "All courses",
+    "ctx": "prop text: @55",
+    "vars": []
+  },
+  "study-status-modal_0007": {
+    "en": "Done",
+    "ctx": "prop text: @74",
+    "vars": []
+  },
+  "study-status-modal_0008": {
+    "en": "No hidden items match that search or course.",
+    "ctx": "prop text: @92",
+    "vars": []
+  },
+  "study-status-modal_0009": {
+    "en": "Open",
+    "ctx": "prop text: @113",
+    "vars": []
+  },
+  "study-status-modal_0010": {
+    "en": "Restore",
+    "ctx": "prop text: @116",
+    "vars": []
+  }
+}

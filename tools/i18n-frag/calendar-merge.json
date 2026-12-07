@@ -1,0 +1,27 @@
+{
+  "calendar-merge_0001": {
+    "en": "Classes",
+    "ctx": "prop label: @15",
+    "vars": []
+  },
+  "calendar-merge_0002": {
+    "en": "Planned",
+    "ctx": "prop label: @16",
+    "vars": []
+  },
+  "calendar-merge_0003": {
+    "en": "Events",
+    "ctx": "prop label: @17",
+    "vars": []
+  },
+  "calendar-merge_0004": {
+    "en": "Review",
+    "ctx": "prop label: @18",
+    "vars": []
+  },
+  "calendar-merge_0005": {
+    "en": "Tasks",
+    "ctx": "prop label: @19",
+    "vars": []
+  }
+}

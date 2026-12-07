@@ -9,11 +9,12 @@ const { openExternal, renderSettingsTabs } = require("./settings-ui");
 const { normalizeSupport, supportLinks } = require("./support");
 const { STUDY_TOOL_SETTINGS_BY_ID, STUDY_TOOL_SETTINGS_MODULES } = require("./study-tool-settings");
 const { simpleSettingsEnabled } = require("./settings-categories");
+const { t, tp } = require("./strings");
 
 const GLOBAL_TABS = [
-  { id: "modules", label: "Modules", icon: "toggle-left" },
-  { id: "general", label: "General", icon: "sliders-horizontal" },
-  { id: "about", label: "About", icon: "info" },
+  { id: "modules", label: t("settings-global_0067"), icon: "toggle-left" },
+  { id: "general", label: t("settings-global_0068"), icon: "sliders-horizontal" },
+  { id: "about", label: t("settings-global_0069"), icon: "info" },
 ];
 
 function renderGlobalSettings(containerEl, plugin, redisplay, activeTab, setTab, openModule) {
@@ -80,16 +81,16 @@ function renderStudyToolIndex(containerEl, plugin, openModule, rows) {
 function renderModules(containerEl, plugin, redisplay, openModule) {
   const simple = simpleSettingsEnabled(plugin);
   const mainModules = [
-    { label: "MCQ Tracker", enabled: plugin.mcqEnabled() },
-    { label: "Flashcards and vocabulary", enabled: plugin.cardsEnabled() },
-    { label: "Calendar", enabled: plugin.calendarEnabled() },
-    { label: "Assignments", enabled: plugin.assignmentsEnabled() },
+    { label: t("settings-global_0070"), enabled: plugin.mcqEnabled() },
+    { label: t("settings-global_0071"), enabled: plugin.cardsEnabled() },
+    { label: t("settings-global_0072"), enabled: plugin.calendarEnabled() },
+    { label: t("settings-global_0073"), enabled: plugin.assignmentsEnabled() },
   ];
-  if (!simple) mainModules.push({ label: "Reference", enabled: plugin.referenceEnabled() });
+  if (!simple) mainModules.push({ label: t("settings-global_0074"), enabled: plugin.referenceEnabled() });
 
   const overview = containerEl.createDiv({ cls: "qt-settings-overview" });
   const overviewCopy = overview.createDiv({ cls: "qt-settings-overview-copy" });
-  overviewCopy.createEl("h3", { text: "Start with the essentials" });
+  overviewCopy.createEl("h3", { text: t("settings-global_0075") });
   overviewCopy.createEl("p", {
     cls: "setting-item-description",
     text: simple
@@ -101,19 +102,19 @@ function renderModules(containerEl, plugin, redisplay, openModule) {
     cls: "qt-settings-overview-count",
     text: `${mainModules.filter((module) => module.enabled).length} of ${mainModules.length}`,
   });
-  overviewStatus.createSpan({ cls: "qt-settings-overview-caption", text: "main modules on" });
+  overviewStatus.createSpan({ cls: "qt-settings-overview-caption", text: t("settings-global_0076") });
 
-  new Setting(containerEl).setName("Main modules").setHeading();
+  new Setting(containerEl).setName(t("settings-global_0003")).setHeading();
   containerEl.createEl("p", {
     cls: "setting-item-description",
-    text: "Turn off only what you don't use. A module that is off keeps its settings and your notes; it just stops showing its views, ribbon button and commands.",
+    text: t("settings-global_0077"),
   });
 
   new Setting(containerEl)
-    .setName("MCQ Tracker")
-    .setDesc("Practice questions, review and the error log. On by default.")
-    .addToggle((t) =>
-      t.setValue(plugin.mcqEnabled()).onChange(async (v) => {
+    .setName(t("settings-global_0004"))
+    .setDesc(t("settings-global_0005"))
+    .addToggle((field) =>
+      field.setValue(plugin.mcqEnabled()).onChange(async (v) => {
         plugin.settings.mcqEnabled = v;
         await plugin.save();
         await plugin.onMcqToggled();
@@ -122,10 +123,10 @@ function renderModules(containerEl, plugin, redisplay, openModule) {
     );
 
   new Setting(containerEl)
-    .setName("Flashcards and vocabulary")
-    .setDesc("Flashcards, vocabulary and spaced review. On by default.")
-    .addToggle((t) =>
-      t.setValue(plugin.cardsEnabled()).onChange(async (v) => {
+    .setName(t("settings-global_0006"))
+    .setDesc(t("settings-global_0007"))
+    .addToggle((field) =>
+      field.setValue(plugin.cardsEnabled()).onChange(async (v) => {
         plugin.settings.cards.enabled = v;
         await plugin.save();
         await plugin.onCardsToggled();
@@ -134,10 +135,10 @@ function renderModules(containerEl, plugin, redisplay, openModule) {
     );
 
   new Setting(containerEl)
-    .setName("Calendar")
-    .setDesc("Class and exam schedules, with study time from free periods. On by default.")
-    .addToggle((t) =>
-      t.setValue(plugin.calendarEnabled()).onChange(async (v) => {
+    .setName(t("settings-global_0008"))
+    .setDesc(t("settings-global_0009"))
+    .addToggle((field) =>
+      field.setValue(plugin.calendarEnabled()).onChange(async (v) => {
         plugin.settings.calendar.enabled = v;
         await plugin.save();
         await plugin.onCalendarToggled();
@@ -146,10 +147,10 @@ function renderModules(containerEl, plugin, redisplay, openModule) {
     );
 
   new Setting(containerEl)
-    .setName("Assignments")
-    .setDesc("Grades, due dates and the final-score calculator. On by default.")
-    .addToggle((t) =>
-      t.setValue(plugin.assignmentsEnabled()).onChange(async (v) => {
+    .setName(t("settings-global_0010"))
+    .setDesc(t("settings-global_0011"))
+    .addToggle((field) =>
+      field.setValue(plugin.assignmentsEnabled()).onChange(async (v) => {
         plugin.settings.assignments.enabled = v;
         await plugin.save();
         await plugin.onAssignmentsToggled();
@@ -159,10 +160,10 @@ function renderModules(containerEl, plugin, redisplay, openModule) {
 
   if (!simple) {
     new Setting(containerEl)
-      .setName("Reference")
-      .setDesc("Formula sheet, constants and unit converter. On by default.")
-      .addToggle((t) =>
-        t.setValue(plugin.referenceEnabled()).onChange(async (v) => {
+      .setName(t("settings-global_0012"))
+      .setDesc(t("settings-global_0013"))
+      .addToggle((field) =>
+        field.setValue(plugin.referenceEnabled()).onChange(async (v) => {
           plugin.settings.reference.enabled = v;
           await plugin.save();
           await plugin.onReferenceToggled();
@@ -180,33 +181,33 @@ function renderModules(containerEl, plugin, redisplay, openModule) {
   } else {
     containerEl.createEl("p", {
       cls: "setting-item-description qt-settings-footnote",
-      text: "Optional study tools and advanced options are hidden in Simple settings. Turn on Show all settings above to see them.",
+      text: t("settings-global_0078"),
     });
   }
 }
 
 function renderGlobalAbout(containerEl, plugin, redisplay) {
-  new Setting(containerEl).setName("Getting started").setHeading();
+  new Setting(containerEl).setName(t("settings-global_0014")).setHeading();
   containerEl.createEl("p", {
     cls: "setting-item-description",
-    text: "The Start here note teaches Obsidian basics, AP setup, and the main workflows. The interactive guide offers a quick tour and module presets. Both can be reopened at any time.",
+    text: t("settings-global_0079"),
   });
   new Setting(containerEl)
-    .setName("Start here note")
-    .setDesc("Open the persistent guide with a five-minute Obsidian primer, an AP student path and power-user shortcuts. It is safe to edit.")
-    .addButton((b) => b.setButtonText("Open Start here note").onClick(() => plugin.openWelcomeNote().catch(() => plugin.openWelcome())));
+    .setName(t("settings-global_0015"))
+    .setDesc(t("settings-global_0016"))
+    .addButton((b) => b.setButtonText(t("settings-global_0017")).onClick(() => plugin.openWelcomeNote().catch(() => plugin.openWelcome())));
   new Setting(containerEl)
-    .setName("Welcome guide")
-    .setDesc("Open the interactive tour again. It never blocks startup and stores its progress only on this device.")
-    .addButton((b) => b.setButtonText("Open welcome guide").onClick(() => plugin.openWelcome()));
+    .setName(t("settings-global_0018"))
+    .setDesc(t("settings-global_0019"))
+    .addButton((b) => b.setButtonText(t("settings-global_0020")).onClick(() => plugin.openWelcome()));
   new Setting(containerEl)
-    .setName("What's new")
-    .setDesc("Review the changes in this version. After an update, the same note opens once on its own.")
-    .addButton((b) => b.setButtonText("Open What's new").onClick(() => plugin.openWhatsNew()));
+    .setName(t("settings-global_0021"))
+    .setDesc(t("settings-global_0022"))
+    .addButton((b) => b.setButtonText(t("settings-global_0023")).onClick(() => plugin.openWhatsNew()));
   new Setting(containerEl)
-    .setName("Quick start and documentation")
-    .setDesc("The README covers question-note formats, imports, cards, the calendar and reference tools.")
-    .addButton((b) => b.setButtonText("Open README").onClick(() => openExternal("https://github.com/ifriedenson/mcq-tracker#readme")));
+    .setName(t("settings-global_0024"))
+    .setDesc(t("settings-global_0025"))
+    .addButton((b) => b.setButtonText(t("settings-global_0026")).onClick(() => openExternal("https://github.com/ifriedenson/mcq-tracker#readme")));
 
   const feedback = renderDisclosure(containerEl, {
     title: "Feedback and support",
@@ -216,21 +217,21 @@ function renderGlobalAbout(containerEl, plugin, redisplay) {
   const st = plugin.settings;
   const support = normalizeSupport(st.support);
   new Setting(feedback)
-    .setName("Show feedback and donation links")
-    .setDesc("Show optional links in the welcome guide. The plugin stays MIT and fully usable either way.")
-    .addToggle((t) =>
-      t.setValue(support.showLinks).onChange(async (v) => {
+    .setName(t("settings-global_0027"))
+    .setDesc(t("settings-global_0028"))
+    .addToggle((field) =>
+      field.setValue(support.showLinks).onChange(async (v) => {
         st.support = normalizeSupport({ ...normalizeSupport(st.support), showLinks: v });
         await plugin.save();
         if (redisplay) redisplay();
       })
     );
   new Setting(feedback)
-    .setName("Feedback link")
-    .setDesc("Opens when the user chooses Send feedback. Defaults to the MCQ Tracker feedback form.")
-    .addText((t) =>
+    .setName(t("settings-global_0029"))
+    .setDesc(t("settings-global_0030"))
+    .addText((field) =>
       t
-        .setPlaceholder("https://…")
+        .setPlaceholder(t("settings-global_0031"))
         .setValue(support.feedbackUrl)
         .onChange(async (v) => {
           st.support = normalizeSupport({ ...normalizeSupport(st.support), feedbackUrl: v });
@@ -238,11 +239,11 @@ function renderGlobalAbout(containerEl, plugin, redisplay) {
         })
     );
   new Setting(feedback)
-    .setName("Donation link")
-    .setDesc("Optional funding page, for example GitHub Sponsors or Ko-fi. Blank hides the donation button.")
-    .addText((t) =>
+    .setName(t("settings-global_0032"))
+    .setDesc(t("settings-global_0033"))
+    .addText((field) =>
       t
-        .setPlaceholder("Leave blank to hide")
+        .setPlaceholder(t("settings-global_0034"))
         .setValue(support.donationUrl)
         .onChange(async (v) => {
           st.support = normalizeSupport({ ...normalizeSupport(st.support), donationUrl: v });
@@ -251,26 +252,25 @@ function renderGlobalAbout(containerEl, plugin, redisplay) {
     );
   const links = supportLinks(st.support);
   if (links.feedback || links.donation) {
-    const row = new Setting(feedback).setName("Preview links");
-    if (links.donation) row.addButton((b) => b.setButtonText("Open donation page").onClick(() => openExternal(links.donation)));
+    const row = new Setting(feedback).setName(t("settings-global_0035"));
+    if (links.donation) row.addButton((b) => b.setButtonText(t("settings-global_0036")).onClick(() => openExternal(links.donation)));
   }
-  new Setting(feedback).setName("Feedback").setHeading();
+  new Setting(feedback).setName(t("settings-global_0037")).setHeading();
   feedback.createEl("p", {
     cls: "setting-item-description",
-    text: "Opens the MCQ Tracker feedback form in your browser. Nothing is sent until you submit it there.",
+    text: t("settings-global_0080"),
   });
   new Setting(feedback)
-    .setName("Send feedback")
-    .setDesc("Tell us what works and what should change.")
-    .addButton((b) => b.setButtonText("Send feedback").onClick(() => openExternal(links.feedback)));
+    .setName(t("settings-global_0038"))
+    .setDesc(t("settings-global_0039"))
+    .addButton((b) => b.setButtonText(t("settings-global_0040")).onClick(() => openExternal(links.feedback)));
 
   const version = (plugin.manifest && plugin.manifest.version) || "";
-  new Setting(containerEl).setName("Version").setDesc(version ? `MCQ Tracker ${version}` : "MCQ Tracker");
+  new Setting(containerEl).setName(t("settings-global_0041")).setDesc(version ? `MCQ Tracker ${version}` : "MCQ Tracker");
 }
 
 function renderGeneral(containerEl, plugin, redisplay) {
   const st = plugin.settings;
-  const { t } = require("./strings");
 
   new Setting(containerEl).setName(t("language_section")).setHeading();
 
@@ -291,13 +291,13 @@ function renderGeneral(containerEl, plugin, redisplay) {
         })
     );
 
-  new Setting(containerEl).setName("Everyday").setHeading();
+  new Setting(containerEl).setName(t("settings-global_0042")).setHeading();
 
   new Setting(containerEl)
-    .setName("Show ribbon icons")
-    .setDesc("The plugin's buttons in the left ribbon, one for each module that is on.")
-    .addToggle((t) =>
-      t.setValue(st.showRibbonIcons !== false).onChange(async (v) => {
+    .setName(t("settings-global_0043"))
+    .setDesc(t("settings-global_0044"))
+    .addToggle((field) =>
+      field.setValue(st.showRibbonIcons !== false).onChange(async (v) => {
         st.showRibbonIcons = v;
         await plugin.save();
         plugin.onGlobalSettingsChanged();
@@ -306,12 +306,12 @@ function renderGeneral(containerEl, plugin, redisplay) {
     );
 
   new Setting(containerEl)
-    .setName("Ribbon layout")
-    .setDesc("Grouped puts Today, Plan and Study in one button each, with the views as tabs. One button per view restores the longer ribbon.")
+    .setName(t("settings-global_0045"))
+    .setDesc(t("settings-global_0046"))
     .addDropdown((d) =>
       d
-        .addOption("grouped", "Grouped: Today, Plan and Study hubs")
-        .addOption("classic", "One button per view")
+        .addOption("grouped", t("settings-global_0001"))
+        .addOption("classic", t("settings-global_0002"))
         .setValue(st.ribbonLayout === "classic" ? "classic" : "grouped")
         .onChange(async (v) => {
           st.ribbonLayout = v === "classic" ? "classic" : "grouped";
@@ -322,24 +322,24 @@ function renderGeneral(containerEl, plugin, redisplay) {
     );
 
   new Setting(containerEl)
-    .setName("Open the practice view when Obsidian starts")
-    .setDesc("Open practice as soon as the workspace is ready, so you can start with one tap. Needs the MCQ Tracker module.")
-    .addToggle((t) =>
-      t.setValue(st.openPracticeOnStartUp === true).onChange(async (v) => {
+    .setName(t("settings-global_0047"))
+    .setDesc(t("settings-global_0048"))
+    .addToggle((field) =>
+      field.setValue(st.openPracticeOnStartUp === true).onChange(async (v) => {
         st.openPracticeOnStartUp = v;
         await plugin.save();
       })
     );
 
-  new Setting(containerEl).setName("Study plan").setHeading();
+  new Setting(containerEl).setName(t("settings-global_0049")).setHeading();
 
   new Setting(containerEl)
-    .setName("Daily study goal")
-    .setDesc("Minutes of focus and manually logged study per day. Used by the Today focus card and its streak.")
-    .addText((t) => {
-      t.inputEl.type = "number";
-      t.setValue(String(st.studyLog.dailyGoalMinutes));
-      t.onChange(async (v) => {
+    .setName(t("settings-global_0050"))
+    .setDesc(t("settings-global_0051"))
+    .addText((field) => {
+      field.inputEl.type = "number";
+      field.setValue(String(st.studyLog.dailyGoalMinutes));
+      field.onChange(async (v) => {
         const n = Math.round(Number(v));
         st.studyLog.dailyGoalMinutes = Number.isFinite(n) ? Math.max(5, Math.min(480, n)) : 60;
         await plugin.save();
@@ -348,14 +348,14 @@ function renderGeneral(containerEl, plugin, redisplay) {
     });
 
   new Setting(containerEl)
-    .setName("Study-plan window")
-    .setDesc("How many days ahead the study plan looks for exams. Each exam in the window gets its own plan, soonest first. Default 30.")
-    .addText((t) => {
-      t.inputEl.type = "number";
-      t.inputEl.min = "1";
-      t.inputEl.max = "365";
-      t.setValue(String(st.studyPlanDays));
-      t.onChange(async (v) => {
+    .setName(t("settings-global_0052"))
+    .setDesc(t("settings-global_0053"))
+    .addText((field) => {
+      field.inputEl.type = "number";
+      field.inputEl.min = "1";
+      field.inputEl.max = "365";
+      field.setValue(String(st.studyPlanDays));
+      field.onChange(async (v) => {
         const n = Math.round(Number(v));
         st.studyPlanDays = Number.isFinite(n) ? Math.max(1, Math.min(365, n)) : 30;
         await plugin.save();
@@ -363,14 +363,14 @@ function renderGeneral(containerEl, plugin, redisplay) {
       });
     });
 
-  new Setting(containerEl).setName("Reminders").setHeading();
+  new Setting(containerEl).setName(t("settings-global_0054")).setHeading();
 
   const reminder = st.reminder || { enabled: false, hour: 9 };
   new Setting(containerEl)
-    .setName("Daily study reminder")
-    .setDesc("A quiet in-app nudge on Today and in the status bar, at most once a day. It sends nothing and is off by default.")
-    .addToggle((t) =>
-      t.setValue(reminder.enabled === true).onChange(async (v) => {
+    .setName(t("settings-global_0055"))
+    .setDesc(t("settings-global_0056"))
+    .addToggle((field) =>
+      field.setValue(reminder.enabled === true).onChange(async (v) => {
         st.reminder = { ...reminder, enabled: v };
         await plugin.save();
         plugin.refreshReminder();
@@ -384,14 +384,14 @@ function renderGeneral(containerEl, plugin, redisplay) {
     status: reminder.enabled === true ? "On" : "Off",
   });
   new Setting(details)
-    .setName("Reminder hour")
-    .setDesc("The local hour for the in-app nudge, from 0 to 23. Default 9.")
-    .addText((t) => {
-      t.inputEl.type = "number";
-      t.inputEl.min = "0";
-      t.inputEl.max = "23";
-      t.setValue(String(reminder.hour === undefined ? 9 : reminder.hour));
-      t.onChange(async (v) => {
+    .setName(t("settings-global_0057"))
+    .setDesc(t("settings-global_0058"))
+    .addText((field) => {
+      field.inputEl.type = "number";
+      field.inputEl.min = "0";
+      field.inputEl.max = "23";
+      field.setValue(String(reminder.hour === undefined ? 9 : reminder.hour));
+      field.onChange(async (v) => {
         const hour = Math.round(Number(v));
         if (Number.isFinite(hour)) {
           st.reminder = { ...reminder, hour: Math.max(0, Math.min(23, hour)) };
@@ -402,15 +402,15 @@ function renderGeneral(containerEl, plugin, redisplay) {
     });
 
   new Setting(details)
-    .setName("Today's reminder")
-    .setDesc("Hide today's nudge without changing the schedule.")
-    .addButton((b) => b.setButtonText("Dismiss today").onClick(() => plugin.dismissTodayReminder()));
+    .setName(t("settings-global_0059"))
+    .setDesc(t("settings-global_0060"))
+    .addButton((b) => b.setButtonText(t("settings-global_0061")).onClick(() => plugin.dismissTodayReminder()));
 
   new Setting(details)
-    .setName("Operating-system notifications")
-    .setDesc("Show the daily reminder as a desktop notification, at most once a day. Off by default; nothing is sent over the network, and the permission prompt appears only when you turn this on or press the button.")
-    .addToggle((t) =>
-      t.setValue(reminder.osNotifications === true).onChange(async (v) => {
+    .setName(t("settings-global_0062"))
+    .setDesc(t("settings-global_0063"))
+    .addToggle((field) =>
+      field.setValue(reminder.osNotifications === true).onChange(async (v) => {
         st.reminder = { ...reminder, osNotifications: v };
         if (v && plugin.requestOsNotifications) await plugin.requestOsNotifications();
         await plugin.save();
@@ -418,13 +418,13 @@ function renderGeneral(containerEl, plugin, redisplay) {
         redisplay();
       })
     )
-    .addButton((b) => b.setButtonText("Request permission").onClick(() => plugin.requestOsNotifications()));
+    .addButton((b) => b.setButtonText(t("settings-global_0064")).onClick(() => plugin.requestOsNotifications()));
 
   const version = (plugin.manifest && plugin.manifest.version) || "";
   new Setting(containerEl)
-    .setName("Version")
+    .setName(t("settings-global_0065"))
     .setDesc(version ? `MCQ Tracker ${version}` : "MCQ Tracker")
-    .addButton((b) => b.setButtonText("Open practice").onClick(() => plugin.activateView()));
+    .addButton((b) => b.setButtonText(t("settings-global_0066")).onClick(() => plugin.activateView()));
 }
 
 module.exports = {

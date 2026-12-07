@@ -1,0 +1,17 @@
+{
+  "task-chip-date-modal_0001": {
+    "en": "Task due date",
+    "ctx": "prop text: @20",
+    "vars": []
+  },
+  "task-chip-date-modal_0002": {
+    "en": "Clear",
+    "ctx": "prop text: @25",
+    "vars": []
+  },
+  "task-chip-date-modal_0003": {
+    "en": "Set date",
+    "ctx": "prop text: @30",
+    "vars": []
+  }
+}

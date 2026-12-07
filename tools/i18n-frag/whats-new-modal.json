@@ -1,0 +1,32 @@
+{
+  "whats-new-modal_0001": {
+    "en": "Got it",
+    "ctx": "prop text: @44",
+    "vars": []
+  },
+  "whats-new-modal_0002": {
+    "en": "Open practice",
+    "ctx": "prop text: @47",
+    "vars": []
+  },
+  "whats-new-modal_0003": {
+    "en": "Leave feedback",
+    "ctx": "prop text: @55",
+    "vars": []
+  },
+  "whats-new-modal_0004": {
+    "en": "Leave feedback (opens the feedback form in your browser)",
+    "ctx": "prop \"aria-label\": @62",
+    "vars": []
+  },
+  "whats-new-modal_0005": {
+    "en": "Opens the feedback form in your browser; nothing is sent unless you submit it.",
+    "ctx": "prop text: @73",
+    "vars": []
+  },
+  "whats-new-modal_0006": {
+    "en": "Reopen this from the command palette with Show what's new.",
+    "ctx": "prop text: @77",
+    "vars": []
+  }
+}

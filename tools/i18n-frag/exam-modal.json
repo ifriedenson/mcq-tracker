@@ -1,0 +1,118 @@
+{
+  "exam-modal_0001": {
+    "en": "Give the exam a title.",
+    "ctx": "new Notice @45",
+    "vars": [],
+    "es": "Pon un título al examen."
+  },
+  "exam-modal_0002": {
+    "en": "Add the course this exam belongs to.",
+    "ctx": "new Notice @49",
+    "vars": [],
+    "es": "Añade la asignatura a la que pertenece este examen."
+  },
+  "exam-modal_0003": {
+    "en": "Choose the exam date.",
+    "ctx": "new Notice @53",
+    "vars": [],
+    "es": "Elige la fecha del examen."
+  },
+  "exam-modal_0004": {
+    "en": "Add an exam",
+    "ctx": "prop text: @18",
+    "vars": [],
+    "es": "Añadir un examen"
+  },
+  "exam-modal_0005": {
+    "en": "This creates a normal assignment note with type Exam. It is included in review-date caps, the study plan, course health and the course overview.",
+    "ctx": "prop text: @21",
+    "vars": [],
+    "es": "Esto crea una nota de tarea normal con tipo Examen. Cuenta para los límites de fechas de repaso, el programa de estudio, la salud de la asignatura y el resumen de la asignatura."
+  },
+  "exam-modal_0006": {
+    "en": "Topics (comma or newline separated)",
+    "ctx": "prop text: @37",
+    "vars": [],
+    "es": "Temas (separados por comas o saltos de línea)"
+  },
+  "exam-modal_0007": {
+    "en": "Cells, Genetics, Respiration",
+    "ctx": "prop placeholder: @38",
+    "vars": [],
+    "es": "Células, Genética, Respiración"
+  },
+  "exam-modal_0008": {
+    "en": "Topics",
+    "ctx": "prop \"aria-label\": @38",
+    "vars": [],
+    "es": "Temas"
+  },
+  "exam-modal_0009": {
+    "en": "Cancel",
+    "ctx": "prop text: @41",
+    "vars": [],
+    "es": "Cancelar"
+  },
+  "exam-modal_0010": {
+    "en": "Create exam",
+    "ctx": "prop text: @42",
+    "vars": [],
+    "es": "Crear examen"
+  },
+  "exam-modal_0011": {
+    "en": "Exam title",
+    "es": "Título del examen",
+    "ctx": "field label",
+    "vars": []
+  },
+  "exam-modal_0012": {
+    "en": "e.g. Biology final",
+    "es": "p. ej., examen final de Biología",
+    "ctx": "field placeholder",
+    "vars": []
+  },
+  "exam-modal_0013": {
+    "en": "Course",
+    "es": "Asignatura",
+    "ctx": "field label",
+    "vars": []
+  },
+  "exam-modal_0014": {
+    "en": "e.g. Biology",
+    "es": "p. ej., Biología",
+    "ctx": "field placeholder",
+    "vars": []
+  },
+  "exam-modal_0015": {
+    "en": "Exam date",
+    "es": "Fecha del examen",
+    "ctx": "field label",
+    "vars": []
+  },
+  "exam-modal_0016": {
+    "en": "Start time (optional)",
+    "es": "Hora de inicio (opcional)",
+    "ctx": "field label",
+    "vars": []
+  },
+  "exam-modal_0017": {
+    "en": "Weight inside exams (optional)",
+    "es": "Peso dentro de los exámenes (opcional)",
+    "ctx": "field label",
+    "vars": []
+  },
+  "exam-modal_0018": {
+    "en": "e.g. 25",
+    "es": "p. ej., 25",
+    "ctx": "field placeholder",
+    "vars": []
+  },
+  "exam-modal_0019": {
+    "en": "Could not create the exam note: {error}. Your details are still on the form; fix anything it asks for, then try again.",
+    "es": "No se pudo crear la nota del examen: {error}. Los datos siguen en el formulario; revisa lo que se indica e inténtalo de nuevo.",
+    "ctx": "Notice",
+    "vars": [
+      "error"
+    ]
+  }
+}

@@ -8,6 +8,7 @@
  */
 const { QtFuzzySuggestModal } = require("./a11y");
 const note = require("./whisper-note");
+const { t, tp } = require("./strings");
 
 function audioFiles(files) {
   return (Array.isArray(files) ? files : [])
@@ -20,7 +21,7 @@ class AudioFilePickerModal extends QtFuzzySuggestModal {
   constructor(app, onPick) {
     super(app);
     this.onPick = onPick;
-    this.setPlaceholder("Choose a recording to transcribe");
+    this.setPlaceholder(t("whisper-picker_0001"));
   }
 
   getItems() {

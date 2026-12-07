@@ -19,6 +19,7 @@
  *   ```
  */
 const { str } = require("./util");
+const { t, tp } = require("./strings");
 
 const MAX_LINES = 400;
 const MAX_SOURCE = 20000;
@@ -178,7 +179,7 @@ function renderNodes(parent, nodes) {
  */
 async function renderStudyMapBlock(plugin, source, el) {
   if (plugin && typeof plugin.studyMapEnabled === "function" && !plugin.studyMapEnabled()) {
-    el.createDiv({ cls: "qt-study-map-issue", text: "Study map is off. Turn it on in Settings, Global, Modules." });
+    el.createDiv({ cls: "qt-study-map-issue", text: t("study-map_0001") });
     return null;
   }
   const parsed = parseStudyMapSource(source);
@@ -201,7 +202,7 @@ async function renderStudyMapBlock(plugin, source, el) {
     }
   }
   if (!text) {
-    el.createDiv({ cls: "qt-study-map-issue", text: "Add a Source: note path or an inline outline with headings or bullets." });
+    el.createDiv({ cls: "qt-study-map-issue", text: t("study-map_0002") });
     return null;
   }
   const map = buildStudyMap(text, { title: parsed.title || (parsed.path ? parsed.path.replace(/^.*\//, "").replace(/\.md$/i, "") : "Study map"), depth: parsed.depth, terms: parsed.terms });
@@ -216,7 +217,7 @@ async function renderStudyMapBlock(plugin, source, el) {
   renderNodes(box.createDiv({ cls: "qt-study-map-tree" }), map.nodes);
   if (sourcePath) {
     const row = box.createDiv({ cls: "qt-row" });
-    row.createEl("button", { text: "Open source" }).addEventListener("click", () => {
+    row.createEl("button", { text: t("study-map_0003") }).addEventListener("click", () => {
       if (plugin && typeof plugin.openStudyFlowSource === "function") plugin.openStudyFlowSource(sourcePath);
     });
   }

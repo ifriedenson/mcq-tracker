@@ -1,0 +1,15 @@
+{
+  "whisper-note_0001": {
+    "en": "{dir}/{title}.md",
+    "ctx": "returned text @49",
+    "vars": [
+      "dir",
+      "title"
+    ]
+  },
+  "whisper-note_0002": {
+    "en": "Transcript",
+    "ctx": "note heading @110",
+    "vars": []
+  }
+}

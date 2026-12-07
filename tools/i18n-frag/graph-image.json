@@ -1,0 +1,26 @@
+{
+  "graph-image_across": {
+    "en": "The two calibration points must differ in their image across positions.",
+    "es": "Los dos puntos de calibrado deben diferir en su posición horizontal de la imagen.",
+    "ctx": "refusal",
+    "vars": []
+  },
+  "graph-image_down": {
+    "en": "The two calibration points must differ in their image down positions.",
+    "es": "Los dos puntos de calibrado deben diferir en su posición vertical de la imagen.",
+    "ctx": "refusal",
+    "vars": []
+  },
+  "graph-image_scale": {
+    "en": "The calibration points do not define a usable image scale.",
+    "es": "Los puntos de calibrado no definen una escala de imagen utilizable.",
+    "ctx": "refusal",
+    "vars": []
+  },
+  "graph-image_place": {
+    "en": "The graph window cannot place the background image.",
+    "es": "La ventana del gráfico no puede colocar la imagen de fondo.",
+    "ctx": "refusal",
+    "vars": []
+  }
+}

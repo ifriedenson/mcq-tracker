@@ -11,6 +11,7 @@ const graph3d = require("./graph-3d");
 const graph3dExport = require("./graph-3d-export");
 const audioTrace = require("./audio-trace");
 const { canvasPngBytes, exportFileName } = require("./graph-export");
+const { t, tp } = require("./strings");
 
 function formatThreeDNumber(value) {
   const n = Number(value);
@@ -188,10 +189,10 @@ function resetThreeDView() {
 function renderThreeD(root) {
   root.createDiv({
     cls: "qt-ref-note",
-    text: "A local software-rendered 3D surface. Choose an explicit surface z = f(x, y) or an implicit surface F(x, y, z) = 0, set the box and camera, and optionally add points as x, y, z. Both modes use the same bounded ray-marcher; there is no WebGL, mesh library, network request or eval.",
+    text: t("graph-3d-panel_0004"),
   });
   const surfaceForm = root.createDiv({ cls: "qt-ref-geometry-form" });
-  surfaceForm.createDiv({ cls: "qt-ref-graph-data-head", text: "Surface" });
+  surfaceForm.createDiv({ cls: "qt-ref-graph-data-head", text: t("graph-3d-panel_0005") });
   const modes = surfaceForm.createDiv({ cls: "qt-row qt-ref-calculator-modes" });
   for (const [mode, label] of [["explicit", "Explicit"], ["implicit", "Implicit"]]) {
     const button = modes.createEl("button", { text: label, cls: "qt-ref-tab", attr: { type: "button", "aria-label": `3D ${label.toLowerCase()} surface mode` } });
@@ -213,47 +214,47 @@ function renderThreeD(root) {
       applySurface();
     }
   });
-  surfaceForm.createEl("button", { text: "Render surface", attr: { type: "button", "aria-label": "Render 3D surface" } })
+  surfaceForm.createEl("button", { text: t("graph-3d-panel_0006"), attr: { type: "button", "aria-label": t("graph-3d-panel_0007") } })
     .addEventListener("click", applySurface);
   const detailWrap = surfaceForm.createEl("label", { cls: "qt-ref-graph-bound" });
-  detailWrap.createSpan({ text: "Detail" });
-  const detail = detailWrap.createEl("select", { cls: "qt-ref-amount", attr: { "aria-label": "3D rendering detail" } });
+  detailWrap.createSpan({ text: t("graph-3d-panel_0008") });
+  const detail = detailWrap.createEl("select", { cls: "qt-ref-amount", attr: { "aria-label": t("graph-3d-panel_0009") } });
   for (const [value, label] of Object.entries(graph3d.LOD_LEVELS)) detail.createEl("option", { value, text: label.label });
   detail.value = this.threeDLod;
   detail.addEventListener("change", () => this.setThreeDLod(detail.value));
 
   const boxForm = root.createDiv({ cls: "qt-ref-geometry-form" });
-  boxForm.createDiv({ cls: "qt-ref-graph-data-head", text: "Bounding box" });
+  boxForm.createDiv({ cls: "qt-ref-graph-data-head", text: t("graph-3d-panel_0010") });
   const boxFields = boxForm.createDiv({ cls: "qt-row qt-ref-geometry-fields qt-ref-3d-fields" });
   const boundField = (key, label) => {
     const wrap = boxFields.createEl("label", { cls: "qt-ref-graph-bound" });
     wrap.createSpan({ text: label });
-    const input = wrap.createEl("input", { cls: "qt-ref-amount", attr: { type: "number", step: "any", "aria-label": `3D ${label}` } });
+    const input = wrap.createEl("input", { cls: "qt-ref-amount", attr: { type: "number", step: "any", "aria-label": t("graph-3d-panel_0011", { label }) } });
     input.value = formatThreeDNumber(this.threeDBounds[key]);
     input.addEventListener("change", () => this.setThreeDBound(key, input.value));
   };
   for (const [key, label] of [["xMin", "min x"], ["xMax", "max x"], ["yMin", "min y"], ["yMax", "max y"], ["zMin", "min z"], ["zMax", "max z"]]) boundField(key, label);
 
   const pointsForm = root.createDiv({ cls: "qt-ref-geometry-form" });
-  pointsForm.createDiv({ cls: "qt-ref-graph-data-head", text: "Points" });
+  pointsForm.createDiv({ cls: "qt-ref-graph-data-head", text: t("graph-3d-panel_0012") });
   const pointsWrap = pointsForm.createEl("label", { cls: "qt-ref-graph-bound qt-ref-3d-wide" });
   pointsWrap.createSpan({ text: "x, y, z; x, y, z" });
   const pointsInput = pointsWrap.createEl("input", {
     cls: "qt-ref-amount qt-ref-3d-expression",
-    attr: { type: "text", placeholder: "0, 0, 0; 1, 2, 3", "aria-label": "3D point list" },
+    attr: { type: "text", placeholder: "0, 0, 0; 1, 2, 3", "aria-label": t("graph-3d-panel_0013") },
   });
   pointsInput.value = this.threeDPointsText;
-  pointsForm.createEl("button", { text: "Apply points", attr: { type: "button", "aria-label": "Apply 3D points" } })
+  pointsForm.createEl("button", { text: t("graph-3d-panel_0014"), attr: { type: "button", "aria-label": t("graph-3d-panel_0015") } })
     .addEventListener("click", () => this.applyThreeDPoints(pointsInput.value));
-  pointsForm.createDiv({ cls: "qt-ref-matrix-hint", text: "Separate points with semicolons or new lines. Each point needs three finite coordinates." });
+  pointsForm.createDiv({ cls: "qt-ref-matrix-hint", text: t("graph-3d-panel_0016") });
 
   const cameraForm = root.createDiv({ cls: "qt-ref-geometry-form" });
-  cameraForm.createDiv({ cls: "qt-ref-graph-data-head", text: "Camera" });
+  cameraForm.createDiv({ cls: "qt-ref-graph-data-head", text: t("graph-3d-panel_0017") });
   const cameraFields = cameraForm.createDiv({ cls: "qt-row qt-ref-geometry-fields qt-ref-3d-fields" });
   const cameraField = (key, label) => {
     const wrap = cameraFields.createEl("label", { cls: "qt-ref-graph-bound" });
     wrap.createSpan({ text: label });
-    const input = wrap.createEl("input", { cls: "qt-ref-amount", attr: { type: "number", step: "any", "aria-label": `3D camera ${label}` } });
+    const input = wrap.createEl("input", { cls: "qt-ref-amount", attr: { type: "number", step: "any", "aria-label": t("graph-3d-panel_0018", { label }) } });
     input.value = formatThreeDNumber(this.threeDCamera[key]);
     input.addEventListener("change", () => this.setThreeDCamera(key, input.value));
   };
@@ -271,10 +272,10 @@ function renderThreeD(root) {
   orbitButton("Reset view", "Reset the 3D box and camera", () => this.resetThreeDView());
 
   const curveForm = root.createDiv({ cls: "qt-ref-geometry-form" });
-  curveForm.createDiv({ cls: "qt-ref-graph-data-head", text: "Parametric curves" });
+  curveForm.createDiv({ cls: "qt-ref-graph-data-head", text: t("graph-3d-panel_0019") });
   const curveWrap = curveForm.createEl("label", { cls: "qt-ref-graph-bound qt-ref-3d-wide" });
   curveWrap.createSpan({ text: "(x(t), y(t), z(t))" });
-  const curveInput = curveWrap.createEl("input", { cls: "qt-ref-amount qt-ref-3d-expression", attr: { type: "text", placeholder: "(cos(t), sin(t), t / 3)", "aria-label": "3D parametric curve" } });
+  const curveInput = curveWrap.createEl("input", { cls: "qt-ref-amount qt-ref-3d-expression", attr: { type: "text", placeholder: t("graph-3d-panel_0020"), "aria-label": t("graph-3d-panel_0021") } });
   curveInput.value = this.threeDCurveText;
   const curveFields = curveForm.createDiv({ cls: "qt-row qt-ref-geometry-fields" });
   const curveField = (label, aria, value) => {
@@ -287,10 +288,10 @@ function renderThreeD(root) {
   const curveMin = curveField("t from", "3D curve start", this.threeDCurveTMin);
   const curveMax = curveField("to", "3D curve end", this.threeDCurveTMax);
   const curveColor = curveFields.createEl("label", { cls: "qt-ref-graph-bound" });
-  curveColor.createSpan({ text: "colour" });
-  const curveColorInput = curveColor.createEl("input", { cls: "qt-ref-amount", attr: { type: "color", "aria-label": "3D curve colour" } });
+  curveColor.createSpan({ text: t("graph-3d-panel_0022") });
+  const curveColorInput = curveColor.createEl("input", { cls: "qt-ref-amount", attr: { type: "color", "aria-label": t("graph-3d-panel_0023") } });
   curveColorInput.value = this.threeDCurveColor;
-  curveForm.createEl("button", { text: "Add curve", attr: { type: "button", "aria-label": "Add 3D parametric curve" } })
+  curveForm.createEl("button", { text: t("graph-3d-panel_0024"), attr: { type: "button", "aria-label": t("graph-3d-panel_0025") } })
     .addEventListener("click", () => this.applyThreeDCurve(curveInput.value, curveMin.value, curveMax.value, curveColorInput.value));
   for (let index = 0; index < this.threeDCurves.length; index++) {
     const entry = this.threeDCurves[index];
@@ -302,19 +303,19 @@ function renderThreeD(root) {
   }
 
   const outputForm = root.createDiv({ cls: "qt-ref-geometry-form" });
-  outputForm.createDiv({ cls: "qt-ref-graph-data-head", text: "Export, print and audio" });
+  outputForm.createDiv({ cls: "qt-ref-graph-data-head", text: t("graph-3d-panel_0026") });
   const output = outputForm.createDiv({ cls: "qt-row qt-ref-graph-view" });
-  output.createEl("button", { text: "Save 3D PNG", attr: { type: "button", "aria-label": "Save 3D view as PNG" } }).addEventListener("click", () => this.saveThreeDImage());
-  output.createEl("button", { text: "Print 3D view", attr: { type: "button", "aria-label": "Print 3D view" } }).addEventListener("click", () => this.printThreeDView());
-  output.createEl("button", { text: "Play audio trace", attr: { type: "button", "aria-label": "Play 3D audio trace" } }).addEventListener("click", () => this.playThreeDAudio());
-  output.createEl("button", { text: "Stop audio", attr: { type: "button", "aria-label": "Stop 3D audio trace" } }).addEventListener("click", () => this.stopThreeDAudio());
-  this.threeDAudioStatusEl = outputForm.createDiv({ cls: "qt-ref-matrix-hint", attr: { "aria-live": "polite", "aria-label": "3D audio trace status" } });
+  output.createEl("button", { text: t("graph-3d-panel_0027"), attr: { type: "button", "aria-label": t("graph-3d-panel_0028") } }).addEventListener("click", () => this.saveThreeDImage());
+  output.createEl("button", { text: t("graph-3d-panel_0029"), attr: { type: "button", "aria-label": t("graph-3d-panel_0030") } }).addEventListener("click", () => this.printThreeDView());
+  output.createEl("button", { text: t("graph-3d-panel_0031"), attr: { type: "button", "aria-label": t("graph-3d-panel_0032") } }).addEventListener("click", () => this.playThreeDAudio());
+  output.createEl("button", { text: t("graph-3d-panel_0033"), attr: { type: "button", "aria-label": t("graph-3d-panel_0034") } }).addEventListener("click", () => this.stopThreeDAudio());
+  this.threeDAudioStatusEl = outputForm.createDiv({ cls: "qt-ref-matrix-hint", attr: { "aria-live": "polite", "aria-label": t("graph-3d-panel_0035") } });
 
-  this.threeDStatusEl = root.createDiv({ cls: "qt-ref-geometry-status", attr: { "aria-live": "polite", "aria-label": "3D status" } });
-  this.threeDErrorEl = root.createDiv({ cls: "qt-calc-error", attr: { "aria-live": "polite", "aria-label": "3D error" } });
+  this.threeDStatusEl = root.createDiv({ cls: "qt-ref-geometry-status", attr: { "aria-live": "polite", "aria-label": t("graph-3d-panel_0036") } });
+  this.threeDErrorEl = root.createDiv({ cls: "qt-calc-error", attr: { "aria-live": "polite", "aria-label": t("graph-3d-panel_0037") } });
   this.threeDCanvas = root.createEl("canvas", {
     cls: "qt-ref-canvas qt-ref-3d-canvas",
-    attr: { role: "img", "aria-label": "3D surface rendering. Change the expression, box or camera to redraw it." },
+    attr: { role: "img", "aria-label": t("graph-3d-panel_0038") },
   });
   this.drawThreeD();
 }
@@ -328,7 +329,7 @@ function drawThreeD() {
   canvas.height = height;
   const ctx = canvas.getContext ? canvas.getContext("2d") : null;
   if (!ctx) {
-    if (this.threeDErrorEl) this.threeDErrorEl.setText("This device did not provide a 2D canvas.");
+    if (this.threeDErrorEl) this.threeDErrorEl.setText(t("graph-3d-panel_0001"));
     return null;
   }
   ctx.clearRect(0, 0, width, height);
@@ -396,7 +397,7 @@ async function saveThreeDImage() {
     const path = `Exports/${exportFileName("3d", new Date(), "png")}`;
     await this.plugin.app.vault.createBinary(path, bytes);
     announceThreeD.call(this, `Saved ${path}.`);
-    new Notice(`Saved ${path}.`);
+    new Notice(t("graph-3d-panel_0002", { path }));
     return { ok: true, path };
   } catch (e) {
     return failThreeD.call(this, e);
@@ -456,7 +457,7 @@ function stopThreeDAudio() {
     try { this.threeDAudioContext.close(); } catch (e) { /* already closed */ }
   }
   this.threeDAudioContext = null;
-  if (this.threeDAudioStatusEl) this.threeDAudioStatusEl.setText("Audio trace stopped.");
+  if (this.threeDAudioStatusEl) this.threeDAudioStatusEl.setText(t("graph-3d-panel_0003"));
   return { ok: true };
 }
 

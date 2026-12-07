@@ -1,0 +1,134 @@
+{
+  "settings-categories_0001": {
+    "en": "Practice",
+    "es": "Práctica",
+    "ctx": "prop label: @24",
+    "vars": []
+  },
+  "settings-categories_0002": {
+    "en": "Practice session",
+    "es": "Sesión de práctica",
+    "ctx": "prop label: @28",
+    "vars": []
+  },
+  "settings-categories_0003": {
+    "en": "Review and scheduling",
+    "es": "Repaso y programación",
+    "ctx": "prop label: @29",
+    "vars": []
+  },
+  "settings-categories_0004": {
+    "en": "Daily quiz",
+    "es": "Cuestionario diario",
+    "ctx": "prop label: @30",
+    "vars": []
+  },
+  "settings-categories_0005": {
+    "en": "Note review",
+    "es": "Repaso de notas",
+    "ctx": "prop label: @31",
+    "vars": []
+  },
+  "settings-categories_0006": {
+    "en": "Review schedule",
+    "es": "Programa de repaso",
+    "ctx": "prop label: @32",
+    "vars": []
+  },
+  "settings-categories_0007": {
+    "en": "Review calendar",
+    "es": "Calendario de repaso",
+    "ctx": "prop label: @33",
+    "vars": []
+  },
+  "settings-categories_0008": {
+    "en": "Study statistics",
+    "es": "Estadísticas de estudio",
+    "ctx": "prop label: @34",
+    "vars": []
+  },
+  "settings-categories_0009": {
+    "en": "Practice tools and export",
+    "es": "Herramientas de práctica y exportación",
+    "ctx": "prop label: @35",
+    "vars": []
+  },
+  "settings-categories_0010": {
+    "en": "Flashcards & memory",
+    "es": "Tarjetas y memoria",
+    "ctx": "prop label: @40",
+    "vars": []
+  },
+  "settings-categories_0011": {
+    "en": "Flashcards and vocabulary",
+    "es": "Tarjetas y vocabulario",
+    "ctx": "prop label: @44",
+    "vars": []
+  },
+  "settings-categories_0012": {
+    "en": "Courses & planning",
+    "es": "Asignaturas y planificación",
+    "ctx": "prop label: @54",
+    "vars": []
+  },
+  "settings-categories_0013": {
+    "en": "Calendar",
+    "es": "Calendario",
+    "ctx": "prop label: @58",
+    "vars": []
+  },
+  "settings-categories_0014": {
+    "en": "Assignments",
+    "es": "Tareas",
+    "ctx": "prop label: @59",
+    "vars": []
+  },
+  "settings-categories_0015": {
+    "en": "Pomodoro",
+    "es": "Pomodoro",
+    "ctx": "prop label: @60",
+    "vars": []
+  },
+  "settings-categories_0016": {
+    "en": "Local events",
+    "es": "Eventos locales",
+    "ctx": "prop label: @61",
+    "vars": []
+  },
+  "settings-categories_0017": {
+    "en": "Notes & tools",
+    "es": "Notas y herramientas",
+    "ctx": "prop label: @76",
+    "vars": []
+  },
+  "settings-categories_0018": {
+    "en": "Reference",
+    "es": "Referencia",
+    "ctx": "prop label: @100",
+    "vars": []
+  },
+  "settings-categories_0019": {
+    "en": "Study agent",
+    "es": "Agente de estudio",
+    "ctx": "prop label: @105",
+    "vars": []
+  },
+  "settings-categories_0020": {
+    "en": "AI and the assistant",
+    "es": "IA y el asistente",
+    "ctx": "prop label: @108",
+    "vars": []
+  },
+  "settings-categories_0021": {
+    "en": "App & documents",
+    "es": "App y documentos",
+    "ctx": "prop label: @112",
+    "vars": []
+  },
+  "settings-categories_0022": {
+    "en": "Modules and global options",
+    "es": "Módulos y opciones generales",
+    "ctx": "prop label: @116",
+    "vars": []
+  }
+}

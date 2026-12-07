@@ -1,0 +1,32 @@
+{
+  "table-controls-view_0001": {
+    "en": "Align",
+    "ctx": "prop label: @26",
+    "vars": []
+  },
+  "table-controls-view_0002": {
+    "en": "Move",
+    "ctx": "prop label: @34",
+    "vars": []
+  },
+  "table-controls-view_0003": {
+    "en": "Edit",
+    "ctx": "prop label: @44",
+    "vars": []
+  },
+  "table-controls-view_0004": {
+    "en": "Sort and formulas",
+    "ctx": "prop label: @55",
+    "vars": []
+  },
+  "table-controls-view_0005": {
+    "en": "More",
+    "ctx": "prop label: @63",
+    "vars": []
+  },
+  "table-controls-view_0006": {
+    "en": "Advanced Tables",
+    "ctx": "prop text: @147",
+    "vars": []
+  }
+}

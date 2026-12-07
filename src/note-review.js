@@ -10,12 +10,13 @@
  */
 const { str } = require("./util");
 const { isStudyable } = require("./study-status");
+const { t, tp } = require("./strings");
 
 const PRIORITIES = ["high", "normal", "low"];
 
 function normalizePriority(value) {
   const text = str(value).trim().toLowerCase();
-  return PRIORITIES.includes(text) ? text : "normal";
+  return PRIORITIES.includes(text) ? text : t("note-review_0001");
 }
 
 /** One set per line: Name | folders | tags | priority. Blank fields mean "any". */

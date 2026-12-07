@@ -1,6 +1,7 @@
 "use strict";
 const { QtModal } = require("./a11y");
 const { Modal, Notice } = require("obsidian");
+const { t, tp } = require("./strings");
 
 const STATUS_LABELS = {
   match: "Agrees",
@@ -27,7 +28,7 @@ class CalculationPreviewModal extends QtModal {
     const { contentEl } = this;
     contentEl.empty();
     contentEl.addClass("qt-agent-review");
-    contentEl.createEl("h3", { text: "Review calculation checks" });
+    contentEl.createEl("h3", { text: t("calculation-preview-modal_0003") });
     contentEl.createEl("p", {
       cls: "setting-item-description",
       text:
@@ -65,9 +66,9 @@ class CalculationPreviewModal extends QtModal {
     }
 
     const row = contentEl.createDiv({ cls: "qt-row" });
-    const cancel = row.createEl("button", { text: "Cancel", cls: "qt-grow" });
+    const cancel = row.createEl("button", { text: t("calculation-preview-modal_0004"), cls: "qt-grow" });
     cancel.addEventListener("click", () => this.close());
-    const apply = row.createEl("button", { text: "Apply checked", cls: "mod-cta qt-grow" });
+    const apply = row.createEl("button", { text: t("calculation-preview-modal_0005"), cls: "mod-cta qt-grow" });
     apply.addEventListener("click", () => this.apply());
     this.applyButton = apply;
   }
@@ -88,7 +89,7 @@ class CalculationPreviewModal extends QtModal {
     this.applying = true;
     if (this.applyButton) {
       this.applyButton.disabled = true;
-      this.applyButton.setText("Applying...");
+      this.applyButton.setText(t("calculation-preview-modal_0001"));
     }
     try {
       const result = await this.plugin.applyCalculationPreview(this.preview.items, paths);
@@ -108,7 +109,7 @@ class CalculationPreviewModal extends QtModal {
     } catch (e) {
       if (this.applyButton) {
         this.applyButton.disabled = false;
-        this.applyButton.setText("Apply checked");
+        this.applyButton.setText(t("calculation-preview-modal_0002"));
       }
       new Notice(`Could not apply the calculation checks: ${e && e.message ? e.message : e}`, 10000);
     } finally {

@@ -13,6 +13,7 @@
 const { str } = require("./util");
 const { htmlToMarkdown } = require("./cards-import");
 const { parseCloze } = require("./cards");
+const { t, tp } = require("./strings");
 
 const ZIP_LOCAL = 0x04034b50;
 const ZIP_CENTRAL = 0x02014b50;
@@ -62,15 +63,15 @@ function inflateRaw(data) {
   try {
     zlib = require("zlib");
   } catch (e) {
-    fail("Reading ZIP archives (.apkg and zipped QTI) needs desktop Obsidian because it uses the local decompressor. On mobile, export the deck or quiz as text or XML first.");
+    fail(t("apkg_0001"));
   }
   if (!zlib || typeof zlib.inflateRawSync !== "function") {
-    fail("This Obsidian build cannot open .apkg files. Export the deck from Anki as Notes in Plain Text instead.");
+    fail(t("apkg_0002"));
   }
   try {
     return zlib.inflateRawSync(data);
   } catch (e) {
-    fail("That .apkg file is damaged: one of its ZIP entries could not be decompressed.");
+    fail(t("apkg_0003"));
   }
 }
 
@@ -78,8 +79,8 @@ function inflateRaw(data) {
 function readZipEntries(input, limits) {
   const lim = withZipLimits(limits);
   const buf = Buffer.isBuffer(input) ? input : Buffer.from(input || []);
-  if (buf.length > lim.maxBytes) fail(`That .apkg file is too large (over ${Math.round(lim.maxBytes / (1024 * 1024))} MB).`);
-  if (buf.length < 22) fail("That file is not a valid .apkg archive.");
+  if (buf.length > lim.maxBytes) fail(t("apkg_too_large_mb", { mb: Math.round(lim.maxBytes / (1024 * 1024)) }));
+  if (buf.length < 22) fail(t("apkg_0004"));
   let eocd = -1;
   const stop = Math.max(0, buf.length - 65557);
   for (let i = buf.length - 22; i >= stop; i--) {
@@ -88,17 +89,17 @@ function readZipEntries(input, limits) {
       break;
     }
   }
-  if (eocd < 0) fail("That file is not a valid .apkg archive: the ZIP directory is missing.");
+  if (eocd < 0) fail(t("apkg_0005"));
   const entries = new Map();
   const total = u16(buf, eocd + 10);
-  if (total > lim.maxEntries) fail(`That .apkg file has too many ZIP entries (over ${lim.maxEntries}).`);
+  if (total > lim.maxEntries) fail(t("apkg_too_many_entries", { max: lim.maxEntries }));
   const cdOffset = u32(buf, eocd + 16);
-  if (cdOffset === 0xffffffff || total === 0xffff) fail("ZIP64 .apkg files are not supported. Export the deck as Anki text instead.");
-  if (cdOffset >= buf.length) fail("That .apkg file is damaged: its ZIP directory is outside the file.");
+  if (cdOffset === 0xffffffff || total === 0xffff) fail(t("apkg_0006"));
+  if (cdOffset >= buf.length) fail(t("apkg_0007"));
   let p = cdOffset;
   let totalUncompressed = 0;
   for (let index = 0; index < total; index++) {
-    if (p + 46 > buf.length || u32(buf, p) !== ZIP_CENTRAL) fail("That .apkg file has a damaged ZIP directory.");
+    if (p + 46 > buf.length || u32(buf, p) !== ZIP_CENTRAL) fail(t("apkg_0008"));
     const flags = u16(buf, p + 8);
     const method = u16(buf, p + 10);
     const compressedSize = u32(buf, p + 20);
@@ -108,26 +109,26 @@ function readZipEntries(input, limits) {
     const commentLen = u16(buf, p + 32);
     const localOffset = u32(buf, p + 42);
     const nameEnd = p + 46 + nameLen;
-    if (nameEnd > buf.length) fail("That .apkg file has a damaged ZIP entry name.");
+    if (nameEnd > buf.length) fail(t("apkg_0009"));
     const name = buf.toString("utf8", p + 46, nameEnd);
-    if (flags & 0x1) fail(`The .apkg entry ${name} is encrypted and cannot be read.`);
-    if (compressedSize === 0xffffffff || uncompressedSize === 0xffffffff) fail("ZIP64 .apkg files are not supported. Export the deck as Anki text instead.");
-    if (uncompressedSize > lim.maxEntryBytes) fail(`The .apkg entry ${name} is too large (over ${Math.round(lim.maxEntryBytes / (1024 * 1024))} MB).`);
-    if (totalUncompressed + uncompressedSize > lim.maxTotalBytes) fail("That .apkg file expands to too much data.");
-    if (localOffset + 30 > buf.length || u32(buf, localOffset) !== ZIP_LOCAL) fail(`The .apkg entry ${name} has a damaged local header.`);
+    if (flags & 0x1) fail(t("apkg_0010", { name }));
+    if (compressedSize === 0xffffffff || uncompressedSize === 0xffffffff) fail(t("apkg_0011"));
+    if (uncompressedSize > lim.maxEntryBytes) fail(t("apkg_entry_too_large_mb", { name, mb: Math.round(lim.maxEntryBytes / (1024 * 1024)) }));
+    if (totalUncompressed + uncompressedSize > lim.maxTotalBytes) fail(t("apkg_0012"));
+    if (localOffset + 30 > buf.length || u32(buf, localOffset) !== ZIP_LOCAL) fail(t("apkg_0013", { name }));
     const localName = u16(buf, localOffset + 26);
     const localExtra = u16(buf, localOffset + 28);
     const dataStart = localOffset + 30 + localName + localExtra;
-    if (dataStart + compressedSize > buf.length) fail(`The .apkg entry ${name} is truncated.`);
+    if (dataStart + compressedSize > buf.length) fail(t("apkg_0014", { name }));
     let data;
     if (method === 0) {
       data = buf.subarray(dataStart, dataStart + compressedSize);
     } else if (method === 8) {
       data = inflateRaw(buf.subarray(dataStart, dataStart + compressedSize));
     } else {
-      fail(`The .apkg entry ${name} uses an unsupported ZIP compression method (${method}).`);
+      fail(t("apkg_0015", { name, method }));
     }
-    if (Number(uncompressedSize) !== data.length) fail(`The .apkg entry ${name} has the wrong size after decompression.`);
+    if (Number(uncompressedSize) !== data.length) fail(t("apkg_0016", { name }));
     totalUncompressed += data.length;
     entries.set(name.replace(/\\/g, "/"), data);
     p = nameEnd + extraLen + commentLen;
@@ -139,7 +140,7 @@ function sqliteVarint(buf, offset) {
   let value = 0;
   for (let i = 0; i < 9; i++) {
     const byte = buf[offset + i];
-    if (byte === undefined) fail("The Anki collection is truncated.");
+    if (byte === undefined) fail(t("apkg_0017"));
     if (i === 8) {
       value = value * 256 + byte;
       return { value, next: offset + 9 };
@@ -170,14 +171,14 @@ function decodeValue(buf, serial, offset) {
   if (serial === 10 || serial === 11) return null;
   const length = serial % 2 === 0 ? (serial - 12) / 2 : (serial - 13) / 2;
   const end = offset + length;
-  if (end > buf.length) fail("The Anki collection has a truncated record.");
+  if (end > buf.length) fail(t("apkg_0018"));
   return buf.toString("utf8", offset, end);
 }
 
 function decodeRecord(payload) {
   const header = sqliteVarint(payload, 0);
   const headerEnd = header.value;
-  if (headerEnd < header.next || headerEnd > payload.length) fail("The Anki collection has a damaged record header.");
+  if (headerEnd < header.next || headerEnd > payload.length) fail(t("apkg_0019"));
   const serials = [];
   let p = header.next;
   while (p < headerEnd) {
@@ -185,14 +186,14 @@ function decodeRecord(payload) {
     serials.push(serial.value);
     p = serial.next;
   }
-  if (p !== headerEnd) fail("The Anki collection has a damaged record header.");
+  if (p !== headerEnd) fail(t("apkg_0020"));
   const values = [];
   p = headerEnd;
   for (const serial of serials) {
     const length = serialLength(serial);
     values.push(decodeValue(payload, serial, p));
     p += length;
-    if (p > payload.length) fail("The Anki collection has a truncated record.");
+    if (p > payload.length) fail(t("apkg_0021"));
   }
   return values;
 }
@@ -214,24 +215,24 @@ class SqliteReader {
   constructor(buf) {
     this.buf = buf;
     if (buf.length < 100 || buf.toString("ascii", 0, 16) !== "SQLite format 3\u0000") {
-      fail("The Anki collection inside this .apkg is not a SQLite database.");
+      fail(t("apkg_0022"));
     }
     const rawPage = pageSizeOf(buf);
-    if (rawPage < 512 || rawPage > 65536 || (rawPage & (rawPage - 1)) !== 0) fail("The Anki collection has an invalid SQLite page size.");
+    if (rawPage < 512 || rawPage > 65536 || (rawPage & (rawPage - 1)) !== 0) fail(t("apkg_0023"));
     this.pageSize = rawPage;
     this.reserved = buf[20] || 0;
     this.usableSize = rawPage - this.reserved;
-    if (this.usableSize < 480) fail("The Anki collection has an invalid SQLite page layout.");
+    if (this.usableSize < 480) fail(t("apkg_0024"));
     this.pageCount = Math.floor(buf.length / rawPage);
     this.cache = new Map();
   }
 
   page(pageNumber) {
-    if (!Number.isInteger(pageNumber) || pageNumber < 1 || pageNumber > this.pageCount) fail("The Anki collection points to a missing SQLite page.");
+    if (!Number.isInteger(pageNumber) || pageNumber < 1 || pageNumber > this.pageCount) fail(t("apkg_0025"));
     if (this.cache.has(pageNumber)) return this.cache.get(pageNumber);
     const start = (pageNumber - 1) * this.pageSize;
     const end = start + this.pageSize;
-    if (end > this.buf.length) fail("The Anki collection is truncated.");
+    if (end > this.buf.length) fail(t("apkg_0026"));
     const view = { number: pageNumber, start, header: pageNumber === 1 ? 100 : 0 };
     this.cache.set(pageNumber, view);
     return view;
@@ -244,14 +245,14 @@ class SqliteReader {
     let next = payloadSize > localSize ? be32(this.buf, payloadOffset + localSize) : 0;
     let guard = 0;
     while (next && copied < payloadSize) {
-      if (++guard > this.pageCount + 1) fail("The Anki collection has a looping overflow page.");
+      if (++guard > this.pageCount + 1) fail(t("apkg_0027"));
       const page = this.page(next);
       const available = Math.min(this.usableSize - 4, payloadSize - copied);
       this.buf.copy(out, copied, page.start + 4, page.start + 4 + available);
       copied += available;
       next = be32(this.buf, page.start);
     }
-    if (copied !== payloadSize) fail("The Anki collection has a truncated overflow page.");
+    if (copied !== payloadSize) fail(t("apkg_0028"));
     return out;
   }
 
@@ -263,7 +264,7 @@ class SqliteReader {
   }
 
   walk(pageNumber, out, seen) {
-    if (seen.has(pageNumber)) fail("The Anki collection has a looping SQLite page.");
+    if (seen.has(pageNumber)) fail(t("apkg_0029"));
     seen.add(pageNumber);
     const page = this.page(pageNumber);
     const type = this.buf[page.start + page.header];
@@ -297,7 +298,7 @@ class SqliteReader {
       this.walk(be32(this.buf, page.start + page.header + 8), out, seen);
       return;
     }
-    fail("The Anki collection uses an unsupported SQLite b-tree page.");
+    fail(t("apkg_0030"));
   }
 }
 
@@ -421,13 +422,13 @@ function parseApkg(input, options) {
   const sqliteName = ["collection.anki21", "collection.anki2"].find((name) => entries.has(name));
   if (!sqliteName) {
     if (entries.has("collection.anki21b")) {
-      fail("This .apkg uses Anki's newer compressed collection format, which this plugin cannot read yet. Open it in Anki and export Notes in Plain Text.");
+      fail(t("apkg_0031"));
     }
-    fail("That .apkg has no Anki collection inside it. Export the deck again from Anki.");
+    fail(t("apkg_0032"));
   }
   const { db, tables } = parseCollection(entries.get(sqliteName));
   const notesTable = tables.get("notes");
-  if (!notesTable) fail("That .apkg has no notes table. It may be a media-only package.");
+  if (!notesTable) fail(t("apkg_0033"));
   const cardsTable = tables.get("cards");
   const collectionTable = tables.get("col");
   const noteRows = objectRows(notesTable, db.rows(notesTable.root));

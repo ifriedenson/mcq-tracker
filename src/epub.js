@@ -11,6 +11,7 @@
  */
 const { decodeXml, inflateRaw, zipEntries } = require("./documents");
 const { str } = require("./util");
+const { t, tp } = require("./strings");
 
 const MAX_CHAPTERS = 300;
 const MAX_CHAPTER_TEXT = 200000;
@@ -100,20 +101,20 @@ function chapterHeading(html) {
  */
 async function readEpub(input) {
   const bytes = toBytes(input);
-  if (!bytes.length) throw new Error("That EPUB is empty.");
+  if (!bytes.length) throw new Error(t("epub_0001"));
   let zip;
   try {
     zip = zipEntries(bytes);
   } catch (e) {
-    throw new Error("That file isn't an EPUB: its ZIP container can't be read.");
+    throw new Error(t("epub_0002"));
   }
   const container = await readEntry(zip, "META-INF/container.xml");
-  if (!container) throw new Error("That EPUB has no META-INF/container.xml, so its package cannot be found.");
+  if (!container) throw new Error(t("epub_0003"));
   const rootfile = /<rootfile\b[^>]*>/i.exec(container);
   const opfPath = rootfile ? attributes(rootfile[0])["full-path"] : "";
-  if (!opfPath) throw new Error("That EPUB's container does not name a package document.");
+  if (!opfPath) throw new Error(t("epub_0004"));
   const opf = await readEntry(zip, str(opfPath).replace(/^\/+/, ""));
-  if (!opf) throw new Error(`That EPUB is missing its package document (${opfPath}).`);
+  if (!opf) throw new Error(t("epub_0005", { opfPath }));
 
   const titleMatch = /<dc:title[^>]*>([\s\S]*?)<\/dc:title>/i.exec(opf);
   const title = titleMatch ? decodeXml(titleMatch[1].replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim().slice(0, 300) : "";
@@ -153,7 +154,7 @@ async function readEpub(input) {
       text,
     });
   }
-  if (!chapters.length) throw new Error("That EPUB has no readable chapters.");
+  if (!chapters.length) throw new Error(t("epub_0006"));
   return { ok: true, title: title || "EPUB", chapters, total: chapters.length, truncated };
 }
 

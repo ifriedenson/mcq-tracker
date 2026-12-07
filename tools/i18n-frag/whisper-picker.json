@@ -1,0 +1,7 @@
+{
+  "whisper-picker_0001": {
+    "en": "Choose a recording to transcribe",
+    "ctx": ".setPlaceholder @23",
+    "vars": []
+  }
+}

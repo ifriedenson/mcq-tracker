@@ -1,0 +1,39 @@
+{
+  "recent-files-view_0001": {
+    "en": "Could not find {path}.",
+    "ctx": "new Notice @170",
+    "vars": [
+      "path"
+    ]
+  },
+  "recent-files-view_0002": {
+    "en": "This Obsidian build cannot open that file from the recent list.",
+    "ctx": "new Notice @175",
+    "vars": []
+  },
+  "recent-files-view_0003": {
+    "en": "Recent files",
+    "ctx": "prop text: @93",
+    "vars": []
+  },
+  "recent-files-view_0004": {
+    "en": "Refresh",
+    "ctx": "prop text: @94",
+    "vars": []
+  },
+  "recent-files-view_0005": {
+    "en": "Filter recent files",
+    "ctx": "prop placeholder: @101",
+    "vars": []
+  },
+  "recent-files-view_0006": {
+    "en": "Filter recent files",
+    "ctx": "prop \"aria-label\": @102",
+    "vars": []
+  },
+  "recent-files-view_0007": {
+    "en": "Recent order comes from Obsidian. Pins and the search filter are local; no note is copied or modified.",
+    "ctx": "prop text: @132",
+    "vars": []
+  }
+}

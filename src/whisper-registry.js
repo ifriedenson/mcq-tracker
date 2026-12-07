@@ -13,6 +13,7 @@
  * Large File Storage object id Hugging Face publishes for it.
  */
 const { str } = require("./util");
+const { t, tp } = require("./strings");
 
 const REPO = "ggml-org/whisper.cpp";
 const TAG = "v1.8.6";
@@ -40,7 +41,7 @@ const MODELS = [
     language: "en",
     bytes: 59721011,
     sha256: "4baf70dd0d7c4247ba2b81fafd9c01005ac77c2f9ef064e00dcf195d0e2fdd2f",
-    label: "base.en-q5_1 · English · 57 MiB (recommended)",
+    label: t("whisper-registry_0001"),
   },
   {
     name: "tiny.en-q5_1",
@@ -48,7 +49,7 @@ const MODELS = [
     language: "en",
     bytes: 32166155,
     sha256: "c77c5766f1cef09b6b7d47f21b546cbddd4157886b3b5d6d4f709e91e66c7c2b",
-    label: "tiny.en-q5_1 · English · 31 MiB (low disk)",
+    label: t("whisper-registry_0002"),
   },
   {
     name: "base.en-q8_0",
@@ -56,7 +57,7 @@ const MODELS = [
     language: "en",
     bytes: 81781811,
     sha256: "a4d4a0768075e13cfd7e19df3ae2dbc4a68d37d36a7dad45e8410c9a34f8c87e",
-    label: "base.en-q8_0 · English · 78 MiB",
+    label: t("whisper-registry_0003"),
   },
   {
     name: "base.en",
@@ -64,7 +65,7 @@ const MODELS = [
     language: "en",
     bytes: 147964211,
     sha256: "a03779c86df3323075f5e796cb2ce5029f00ec8869eee3fdfb897afe36c6d002",
-    label: "base.en · English · 141 MiB",
+    label: t("whisper-registry_0004"),
   },
   {
     name: "small.en-q5_1",
@@ -72,7 +73,7 @@ const MODELS = [
     language: "en",
     bytes: 190098681,
     sha256: "bfdff4894dcb76bbf647d56263ea2a96645423f1669176f4844a1bf8e478ad30",
-    label: "small.en-q5_1 · English · 181 MiB (accents)",
+    label: t("whisper-registry_0005"),
   },
   {
     name: "small.en",
@@ -80,7 +81,7 @@ const MODELS = [
     language: "en",
     bytes: 487614201,
     sha256: "c6138d6d58ecc8322097e0f987c32f1be8bb0a18532a3f88f734d1bbf9c41e5d",
-    label: "small.en · English · 465 MiB",
+    label: t("whisper-registry_0006"),
   },
   {
     name: "tiny-q5_1",
@@ -88,7 +89,7 @@ const MODELS = [
     language: "any",
     bytes: 32152673,
     sha256: "818710568da3ca15689e31a743197b520007872ff9576237bda97bd1b469c3d7",
-    label: "tiny-q5_1 · multilingual · 31 MiB",
+    label: t("whisper-registry_0007"),
   },
   {
     name: "base-q5_1",
@@ -96,7 +97,7 @@ const MODELS = [
     language: "any",
     bytes: 59707625,
     sha256: "422f1ae452ade6f30a004d7e5c6a43195e4433bc370bf23fac9cc591f01a8898",
-    label: "base-q5_1 · multilingual · 57 MiB",
+    label: t("whisper-registry_0008"),
   },
   {
     name: "small-q5_1",
@@ -104,7 +105,7 @@ const MODELS = [
     language: "any",
     bytes: 190085487,
     sha256: "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb",
-    label: "small-q5_1 · multilingual · 181 MiB",
+    label: t("whisper-registry_0009"),
   },
   {
     name: "small",
@@ -112,7 +113,7 @@ const MODELS = [
     language: "any",
     bytes: 487601967,
     sha256: "1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b",
-    label: "small · multilingual · 465 MiB",
+    label: t("whisper-registry_0010"),
   },
 ];
 
@@ -174,7 +175,7 @@ function multilingualName(name) {
 function normalizeLanguage(value) {
   const text = str(value).trim().toLowerCase();
   if (text === "auto") return "auto";
-  return /^[a-z]{2,3}$/.test(text) ? text : "en";
+  return /^[a-z]{2,3}$/.test(text) ? text : t("whisper-registry_0011");
 }
 
 /**

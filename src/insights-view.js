@@ -14,6 +14,7 @@ const knowledgeRecord = require("./knowledge-record");
 const { renderBreakdown, renderCalibration, renderGrade, renderHeatmap, renderRetention, renderSkips } = require("./analytics-embed");
 const { MASTERY_POOL_NOTE, MASTERY_WINDOWS, bandQuestions, buildProgress, masteryScopes, masteryTrendText, masteryWindowDays, scopeQuestions: questionsInScope } = require("./progress");
 const { facetsOf, rankFacets } = require("./mastery-picker");
+const { t, tp } = require("./strings");
 
 /* ------------------------------------------- weak spots and error log */
 
@@ -220,15 +221,15 @@ class InsightsView extends ItemView {
     el.empty();
     const root = el.createDiv({ cls: "qt-wrap qt-ins qt-screen" });
     if (this.plugin.mcqEnabled && !this.plugin.mcqEnabled()) {
-      root.createDiv({ cls: "qt-hint", text: "The MCQ Tracker module is off. Turn it on in Settings, Global." });
+      root.createDiv({ cls: "qt-hint", text: t("insights-view_0002") });
       return;
     }
     const head = root.createDiv({ cls: "qt-screen-head" });
-    head.createEl("h2", { text: "Insights" });
-    head.createDiv({ cls: "qt-screen-subtitle", text: "Practice, courses, memory and the next step, calculated locally." });
+    head.createEl("h2", { text: t("insights-view_0003") });
+    head.createDiv({ cls: "qt-screen-subtitle", text: t("insights-view_0004") });
     const tabs = root.createDiv({
       cls: "qt-row qt-small-row qt-tabbar",
-      attr: { role: "tablist", "aria-label": "Insights sections" },
+      attr: { role: "tablist", "aria-label": t("insights-view_0005") },
     });
     for (const [id, label] of INSIGHTS_TABS) {
       const active = this.tab === id;
@@ -262,7 +263,7 @@ class InsightsView extends ItemView {
     }
     if (this.tab === "weak") {
       if (questions.length) this.renderWeak(panel, questions);
-      else panel.createDiv({ cls: "qt-empty", text: "No question notes found yet." });
+      else panel.createDiv({ cls: "qt-empty", text: t("insights-view_0006") });
       this.renderFrqWeak(panel);
       return;
     }
@@ -272,7 +273,7 @@ class InsightsView extends ItemView {
       return;
     }
     if (!questions.length) {
-      panel.createDiv({ cls: "qt-empty", text: "No question notes found yet." });
+      panel.createDiv({ cls: "qt-empty", text: t("insights-view_0007") });
       return;
     }
     this.renderErrors(panel, questions);
@@ -315,10 +316,10 @@ class InsightsView extends ItemView {
       return;
     }
 
-    root.createEl("h3", { cls: "qt-today-section", text: "At a glance" });
+    root.createEl("h3", { cls: "qt-today-section", text: t("insights-view_0008") });
     root.createDiv({
       cls: "qt-hint",
-      text: "Grades, course health, FSRS memory, the next seven days of reviews and exam readiness in one place.",
+      text: t("insights-view_0009"),
     });
     const glance = root.createDiv({ cls: "qt-dash-stats" });
     const summary = (label, value, hint) => {
@@ -367,9 +368,9 @@ class InsightsView extends ItemView {
       plan ? `${plan.course} · ${plan.daysLeft === 0 ? "exam today" : `${plan.daysLeft} day${plan.daysLeft === 1 ? "" : "s"} away`}` : "No exam in the plan window"
     );
 
-    root.createEl("h3", { cls: "qt-today-section", text: "Courses to watch" });
+    root.createEl("h3", { cls: "qt-today-section", text: t("insights-view_0010") });
     if (!health || !health.total) {
-      root.createDiv({ cls: "qt-hint qt-dash-watch-note", text: "Add a subject, a lecture or a grade item in Study Workspace to build course health." });
+      root.createDiv({ cls: "qt-hint qt-dash-watch-note", text: t("insights-view_0011") });
     } else if (!health.watch && !health.atRisk) {
       root.createDiv({
         cls: "qt-hint qt-dash-watch-note",
@@ -389,8 +390,8 @@ class InsightsView extends ItemView {
       }
     }
 
-    root.createEl("h3", { cls: "qt-today-section", text: "Study activity" });
-    root.createDiv({ cls: "qt-hint", text: "Practice volume, accuracy, focus time and review load from your notes." });
+    root.createEl("h3", { cls: "qt-today-section", text: t("insights-view_0012") });
+    root.createDiv({ cls: "qt-hint", text: t("insights-view_0013") });
     const tiles = root.createDiv({ cls: "qt-dash-stats qt-dash-activity" });
     const tile = (label, value, hint) => {
       const box = tiles.createDiv({ cls: "qt-dash-stat" });
@@ -408,7 +409,7 @@ class InsightsView extends ItemView {
     tile("Logged skips", String(o.skipped), o.skipped ? "Not counted as wrong" : "None logged");
     renderGrade(root, data);
 
-    root.createEl("h3", { cls: "qt-today-section", text: "Study heatmap" });
+    root.createEl("h3", { cls: "qt-today-section", text: t("insights-view_0014") });
     root.createDiv({
       cls: "qt-hint",
       text: `Last 12 weeks · ${activeDays} active day${activeDays === 1 ? "" : "s"} · ${studyMinutes} logged minute${studyMinutes === 1 ? "" : "s"}`,
@@ -423,14 +424,14 @@ class InsightsView extends ItemView {
       }
     }
     const legend = root.createDiv({ cls: "qt-dash-legend" });
-    legend.createSpan({ cls: "qt-hint", text: "Less" });
+    legend.createSpan({ cls: "qt-hint", text: t("insights-view_0015") });
     for (let i = 0; i < 5; i++) legend.createSpan({ cls: `qt-dash-day is-level-${i}` });
-    legend.createSpan({ cls: "qt-hint", text: "More" });
+    legend.createSpan({ cls: "qt-hint", text: t("insights-view_0016") });
 
     renderCalibration(root, data);
     renderRetention(root, data);
 
-    const chips = root.createDiv({ cls: "qt-chips", attr: { role: "group", "aria-label": "Break the overview down by" } });
+    const chips = root.createDiv({ cls: "qt-chips", attr: { role: "group", "aria-label": t("insights-view_0017") } });
     for (const [field, label] of [["skill", "Skill"], ["domain", "Domain"], ["difficulty", "Difficulty"]]) {
       const chip = chips.createEl("button", { text: label, cls: "qt-chip" });
       if (this.overviewField === field) chip.addClass("is-selected");
@@ -446,7 +447,7 @@ class InsightsView extends ItemView {
     renderSkips(root, data);
 
     if (data.byCourse.length) {
-      root.createEl("h3", { cls: "qt-today-section", text: "Study time by course" });
+      root.createEl("h3", { cls: "qt-today-section", text: t("insights-view_0018") });
       const list = root.createDiv({ cls: "qt-ins-list" });
       const max = Math.max(...data.byCourse.map(([, minutes]) => minutes), 1);
       for (const [course, minutes] of data.byCourse) {
@@ -457,33 +458,51 @@ class InsightsView extends ItemView {
         paintMeter(row, {
           pct: Math.round((minutes / max) * 100),
           band: "is-high",
-          label: `${course} study time`,
+          label: t("insights-view_0019", { course }),
           valueText: `${minutes} minute${minutes === 1 ? "" : "s"}`,
         });
       }
     }
 
     if (plan) {
-      root.createEl("h3", { cls: "qt-today-section", text: "Next exam" });
+      root.createEl("h3", { cls: "qt-today-section", text: t("insights-view_0020") });
       const box = root.createDiv({ cls: "qt-dash-exam" });
-      box.createDiv({ cls: "qt-today-kicker", text: plan.daysLeft === 0 ? "Exam today" : `${plan.daysLeft} day${plan.daysLeft === 1 ? "" : "s"} away` });
+      box.createDiv({
+        cls: "qt-today-kicker",
+        text: plan.daysLeft === 0 ? t("insights-view_0024") : tp("insights-view_0025", plan.daysLeft, { n: plan.daysLeft }),
+      });
       box.createDiv({ cls: "qt-today-title", text: plan.course });
-      box.createDiv({ cls: "qt-today-meta", text: `Readiness ${readiness === null ? "—" : `${Math.round(readiness)}%`} · ${plan.due} due · ${plan.fresh} new · ${plan.cardsDue} cards${plan.topics ? ` · ${plan.topics.mastered}/${plan.topics.declared} topics mastered (${plan.topics.pct}%)` : ""}` });
-      box.createEl("button", { text: "Start 10 min", cls: "mod-cta" }).addEventListener("click", () => p.startStudyPlan(plan, false));
+      box.createDiv({
+        cls: "qt-today-meta",
+        text: t("insights-view_0021", {
+          readiness: readiness === null ? "—" : t("insights-view_0021-pct", { pct: Math.round(readiness) }),
+          due: plan.due,
+          fresh: plan.fresh,
+          cards: plan.cardsDue,
+          topics: plan.topics
+            ? t("insights-view_0021-topics", {
+              m: plan.topics.mastered,
+              d: plan.topics.declared,
+              p: plan.topics.pct,
+            })
+            : "",
+        }),
+      });
+      box.createEl("button", { text: t("insights-view_0022"), cls: "mod-cta" }).addEventListener("click", () => p.startStudyPlan(plan, false));
     }
 
-    root.createDiv({ cls: "qt-hint qt-dash-privacy", text: "Everything on this dashboard is calculated locally; nothing is uploaded." });
+    root.createDiv({ cls: "qt-hint qt-dash-privacy", text: t("insights-view_0023") });
   }
 
   /** First run: explain what fills the dashboard and offer the smallest useful actions. */
   renderOverviewEmpty(root, { questions, data, gradebook }) {
     const p = this.plugin;
     const card = root.createDiv({ cls: "qt-dash-empty" });
-    card.createDiv({ cls: "qt-today-kicker", text: "Your study snapshot" });
-    card.createEl("h3", { text: "A few minutes of practice fills this in" });
+    card.createDiv({ cls: "qt-today-kicker", text: t("insights-view_0024") });
+    card.createEl("h3", { text: t("insights-view_0025") });
     card.createDiv({
       cls: "qt-hint qt-dash-empty-copy",
-      text: "Answer a question, review a card or log a focus session. Grades, memory and study trends appear here once there is something to measure.",
+      text: t("insights-view_0026"),
     });
     const facts = card.createDiv({ cls: "qt-dash-empty-facts" });
     let factCount = 0;
@@ -533,7 +552,7 @@ class InsightsView extends ItemView {
     if (!questions.length && !cards.length && !progress.study.weekMinutes && !progress.frq.attempts) {
       root.createDiv({
         cls: "qt-empty",
-        text: "Nothing to chart yet. Answer a question, review a card, save an FRQ attempt or log a focus session and this page fills in.",
+        text: t("insights-view_0027"),
       });
       return;
     }
@@ -547,28 +566,28 @@ class InsightsView extends ItemView {
     face.createDiv({ cls: "qt-progress-ring-value", text: String(progress.goal.minutes) });
     face.createDiv({ cls: "qt-progress-ring-label", text: `of ${progress.goal.goalMinutes} min` });
     const heroMain = hero.createDiv({ cls: "qt-progress-hero-main" });
-    heroMain.createDiv({ cls: "qt-today-kicker", text: "Today's study goal" });
+    heroMain.createDiv({ cls: "qt-today-kicker", text: t("insights-view_0028") });
     heroMain.createDiv({ cls: "qt-today-title", text: progress.goal.remaining ? `${progress.goal.remaining} min to go` : "Goal reached" });
     heroMain.createDiv({
       cls: "qt-today-meta",
       text: `${progress.goal.streak} day streak · ${progress.study.weekMinutes} min in the last 7 days · ${progress.goal.sessionsToday} session${progress.goal.sessionsToday === 1 ? "" : "s"} today`,
     });
     const heroRow = heroMain.createDiv({ cls: "qt-row qt-small-row" });
-    heroRow.createEl("button", { text: "Log study time" }).addEventListener("click", () => p.openFocusLog());
+    heroRow.createEl("button", { text: t("insights-view_0029") }).addEventListener("click", () => p.openFocusLog());
     heroRow
-      .createEl("button", { text: "Start 25-minute focus", cls: "mod-cta" })
+      .createEl("button", { text: t("insights-view_0030"), cls: "mod-cta" })
       .addEventListener("click", () => p.startFocusSession(25, p.settings.studyLog.lastCourse));
 
-    root.createEl("h3", { cls: "qt-today-section", text: "This week" });
-    root.createDiv({ cls: "qt-hint", text: "Monday to today, next to last week. Deltas compare the two." });
+    root.createEl("h3", { cls: "qt-today-section", text: t("insights-view_0031") });
+    root.createDiv({ cls: "qt-hint", text: t("insights-view_0032") });
     const momentum = progress.momentum;
     const tiles = root.createDiv({ cls: "qt-dash-stats" });
     const tile = (label, value, delta, unit, hint) => {
       const box = tiles.createDiv({ cls: "qt-dash-stat" });
       box.createDiv({ cls: "qt-dash-value", text: value });
       box.createDiv({ cls: "qt-dash-label", text: label });
-      if (delta === null || delta === undefined) box.createDiv({ cls: "qt-hint", text: "First week" });
-      else if (!delta) box.createDiv({ cls: "qt-progress-delta", text: "No change vs last week" });
+      if (delta === null || delta === undefined) box.createDiv({ cls: "qt-hint", text: t("insights-view_0033") });
+      else if (!delta) box.createDiv({ cls: "qt-progress-delta", text: t("insights-view_0034") });
       else box.createDiv({ cls: `qt-progress-delta ${delta > 0 ? "is-up" : "is-down"}`, text: `${delta > 0 ? "+" : ""}${delta}${unit} vs last week` });
       if (hint) box.createDiv({ cls: "qt-hint", text: hint });
     };
@@ -585,13 +604,13 @@ class InsightsView extends ItemView {
       `${progress.mastery.mastered} of ${progress.mastery.total} mastered${progress.masteryDays ? ` in the last ${progress.masteryDays} days` : ""}`
     );
 
-    root.createEl("h3", { cls: "qt-today-section", text: "Question mastery" });
+    root.createEl("h3", { cls: "qt-today-section", text: t("insights-view_0035") });
     const mastery = progress.mastery;
     if (progress.masteryScopes.length) {
       const scopeRow = root.createDiv({ cls: "qt-progress-scope" });
-      scopeRow.createSpan({ cls: "qt-hint", text: "Show mastery for" });
-      const picker = scopeRow.createEl("select", { cls: "qt-select", attr: { "aria-label": "Show mastery for" } });
-      picker.createEl("option", { value: "", text: "All questions" });
+      scopeRow.createSpan({ cls: "qt-hint", text: t("insights-view_0036") });
+      const picker = scopeRow.createEl("select", { cls: "qt-select", attr: { "aria-label": t("insights-view_0037") } });
+      picker.createEl("option", { value: "", text: t("insights-view_0038") });
       for (const scope of progress.masteryScopes) picker.createEl("option", { value: scope, text: scope });
       picker.value = progress.masteryScope;
       picker.addEventListener("change", () => {
@@ -629,7 +648,7 @@ class InsightsView extends ItemView {
           : "No question notes yet. Every question you try lands in a band here.",
     });
     if (!progress.masteryScopes.length) {
-      root.createDiv({ cls: "qt-hint", text: "Add a course property to question notes to compare mastery by subject." });
+      root.createDiv({ cls: "qt-hint", text: t("insights-view_0039") });
     }
     if (mastery.total) {
       const trend = progress.masteryTrend;
@@ -659,7 +678,7 @@ class InsightsView extends ItemView {
         line.createSpan({ cls: "qt-progress-legend-label", text: band.label });
         line.createSpan({ cls: "qt-progress-legend-count", text: `${band.count} · ${fmtPct(band.pct)}` });
         if (!band.count) continue;
-        const go = line.createEl("button", { text: "Practice", cls: "qt-link" });
+        const go = line.createEl("button", { text: t("insights-view_0040"), cls: "qt-link" });
         go.setAttr(
           "aria-label",
           `Practice ${band.count} ${band.label.toLowerCase()} question${band.count === 1 ? "" : "s"}${scopeLabel}${practiceWindow}`
@@ -677,7 +696,7 @@ class InsightsView extends ItemView {
 
     const range = root.createDiv({ cls: "qt-chips" });
     for (const weeks of [4, 8, 12]) {
-      const chip = range.createEl("button", { text: `${weeks} weeks`, cls: "qt-chip" });
+      const chip = range.createEl("button", { text: t("insights-view_0041", { weeks }), cls: "qt-chip" });
       if (this.progressWeeks === weeks) chip.addClass("is-selected");
       chip.setAttr("aria-pressed", this.progressWeeks === weeks ? "true" : "false");
       chip.addEventListener("click", () => {
@@ -688,8 +707,8 @@ class InsightsView extends ItemView {
     renderHeatmap(root, dash);
 
     if (progress.courses.length) {
-      root.createEl("h3", { cls: "qt-today-section", text: "Course progress" });
-      root.createDiv({ cls: "qt-hint", text: "Practice accuracy per course, with the study time you logged against it." });
+      root.createEl("h3", { cls: "qt-today-section", text: t("insights-view_0042") });
+      root.createDiv({ cls: "qt-hint", text: t("insights-view_0043") });
       const list = root.createDiv({ cls: "qt-ins-list" });
       for (const row of progress.courses) {
         const line = list.createDiv({ cls: "qt-ins-row qt-dash-course" });
@@ -710,13 +729,13 @@ class InsightsView extends ItemView {
           valueText: row.accuracy === null ? "not tried yet" : fmtPct(row.accuracy),
         });
         if (row.notes && row.course !== "No course") {
-          line.createEl("button", { text: "Practice" }).addEventListener("click", () => p.practiceWith({ course: [row.course] }, "smart"));
+          line.createEl("button", { text: t("insights-view_0044") }).addEventListener("click", () => p.practiceWith({ course: [row.course] }, "smart"));
         }
       }
     }
 
     if (progress.frq && progress.frq.attempts) {
-      root.createEl("h3", { cls: "qt-today-section", text: "Free-response practice" });
+      root.createEl("h3", { cls: "qt-today-section", text: t("insights-view_0045") });
       root.createDiv({
         cls: "qt-hint",
         text: `${progress.frq.attempts} saved FRQ attempt${progress.frq.attempts === 1 ? "" : "s"} averaging ${fmtPct(progress.frq.average / 100)}. This uses the same practice-accuracy scale as questions, not a predicted AP score.`,
@@ -738,7 +757,7 @@ class InsightsView extends ItemView {
       }
     }
 
-    root.createEl("h3", { cls: "qt-today-section", text: "Next up" });
+    root.createEl("h3", { cls: "qt-today-section", text: t("insights-view_0046") });
     const next = progress.next;
     const box = root.createDiv({ cls: "qt-progress-next" });
     if (next.weak) {
@@ -749,9 +768,9 @@ class InsightsView extends ItemView {
         cls: "qt-hint",
         text: `${fmtPct(next.weak.accuracy)} correct over ${next.weak.attempts} attempt${next.weak.attempts === 1 ? "" : "s"}`,
       });
-      line.createEl("button", { text: "Practice", cls: "mod-cta" }).addEventListener("click", () => p.practiceWith({ skill: [next.weak.value] }, "smart"));
+      line.createEl("button", { text: t("insights-view_0047"), cls: "mod-cta" }).addEventListener("click", () => p.practiceWith({ skill: [next.weak.value] }, "smart"));
     } else {
-      box.createDiv({ cls: "qt-hint", text: "Your weakest skill shows up once questions have a skill property and some attempts." });
+      box.createDiv({ cls: "qt-hint", text: t("insights-view_0048") });
     }
     box.createDiv({
       cls: "qt-hint",
@@ -762,7 +781,7 @@ class InsightsView extends ItemView {
     if (next.fresh) row.createEl("button", { text: `Practice ${next.fresh} new` }).addEventListener("click", () => p.practiceWith({}, "unseen"));
     if (cards.length) row.createEl("button", { text: next.dueCards ? "Review flashcards" : "Open flashcards" }).addEventListener("click", () => p.activateCards());
 
-    root.createDiv({ cls: "qt-hint qt-dash-privacy", text: "Everything on this page is calculated locally from your notes; nothing is uploaded." });
+    root.createDiv({ cls: "qt-hint qt-dash-privacy", text: t("insights-view_0049") });
   }
 
   /**
@@ -772,10 +791,10 @@ class InsightsView extends ItemView {
   renderAdaptiveFocus(root, questions, scope, registry) {
     const scoped = questionsInScope(questions, scope, registry);
     const rows = adaptiveFocusRows(questions, scoped, 6);
-    root.createEl("h3", { cls: "qt-today-section", text: "Adaptive focus" });
+    root.createEl("h3", { cls: "qt-today-section", text: t("insights-view_0050") });
     root.createDiv({
       cls: "qt-hint",
-      text: "The order Adaptive mastery would work through: credit-weighted accuracy per course, unit, skill, test or tag. Slower and skipped answers raise a row, and another course's results never count for it.",
+      text: t("insights-view_0051"),
     });
     if (!rows.length) {
       root.createDiv({
@@ -806,12 +825,12 @@ class InsightsView extends ItemView {
         valueText: fmtPct(row.effective),
       });
       if (!row.pool.length) continue;
-      const go = line.createEl("button", { text: "Practice" });
+      const go = line.createEl("button", { text: t("insights-view_0052") });
       const scope = row.scopeLabel || row.scope;
       go.setAttr("aria-label", `Practice ${row.label.toLowerCase()} ${row.value}${scope ? ` in ${scope}` : ""}`);
       go.addEventListener("click", () => this.plugin.practiceQuestionPool(row.pool, `Adaptive focus · ${adaptiveFacetName(row)}`));
     }
-    root.createDiv({ cls: "qt-hint", text: "Read-only: this is the selector's ranking. Review dates and the FSRS queue are untouched." });
+    root.createDiv({ cls: "qt-hint", text: t("insights-view_0053") });
   }
 
   renderWeak(root, questions) {
@@ -844,7 +863,7 @@ class InsightsView extends ItemView {
       });
     }
 
-    const chips = root.createDiv({ cls: "qt-chips", attr: { role: "group", "aria-label": "Break the list down by" } });
+    const chips = root.createDiv({ cls: "qt-chips", attr: { role: "group", "aria-label": t("insights-view_0054") } });
     for (const [key, label] of STAT_FIELDS) {
       const c = chips.createEl("button", { text: label, cls: "qt-chip" });
       if (this.field === key) c.addClass("is-selected");
@@ -857,7 +876,7 @@ class InsightsView extends ItemView {
 
     const rows = computeStats(questions, this.field);
     if (!rows.length) {
-      root.createDiv({ cls: "qt-hint", text: "None of your notes have a value for this yet." });
+      root.createDiv({ cls: "qt-hint", text: t("insights-view_0055") });
       return;
     }
     const trends = trendBy(questions, this.field, new Date());
@@ -879,11 +898,11 @@ class InsightsView extends ItemView {
       paintMeter(row, {
         pct: Math.round((r.accuracy || 0) * 100),
         band,
-        label: `${name} accuracy`,
+        label: t("insights-view_0056", { name }),
         text: fmtPct(r.accuracy),
         valueText: r.accuracy === null ? "not tried yet" : fmtPct(r.accuracy),
       });
-      const go = row.createEl("button", { text: "Practice" });
+      const go = row.createEl("button", { text: t("insights-view_0057") });
       go.addEventListener("click", () => p.practiceWith({ [this.field]: [r.value] }, "smart"));
     }
   }
@@ -896,15 +915,15 @@ class InsightsView extends ItemView {
     const plugin = this.plugin;
     if (!plugin.knowledgeRecordSettings) return;
     const cfg = plugin.knowledgeRecordSettings();
-    root.createEl("h3", { cls: "qt-today-section", text: "Knowledge record" });
+    root.createEl("h3", { cls: "qt-today-section", text: t("insights-view_0058") });
     root.createDiv({
       cls: "qt-hint",
-      text: "What your notes teach, linked to the practice you have done. Built locally from headings, terms and error tags; your notes remain the source of truth.",
+      text: t("insights-view_0059"),
     });
     if (!cfg.enabled) {
       const empty = root.createDiv({ cls: "qt-empty qt-knowledge-empty" });
-      empty.createDiv({ cls: "qt-hint", text: "Off by default. Building the record reads note structure on this device and writes a small JSON index. Nothing is sent anywhere." });
-      const button = empty.createEl("button", { cls: "mod-cta", text: "Build my knowledge record" });
+      empty.createDiv({ cls: "qt-hint", text: t("insights-view_0060") });
+      const button = empty.createEl("button", { cls: "mod-cta", text: t("insights-view_0061") });
       button.addEventListener("click", async () => {
         button.disabled = true;
         try {
@@ -923,8 +942,8 @@ class InsightsView extends ItemView {
     const summary = knowledgeRecord.recordSummary(record, new Date());
     if (!summary.concepts) {
       const empty = root.createDiv({ cls: "qt-empty qt-knowledge-empty" });
-      empty.createDiv({ cls: "qt-hint", text: "No concepts are indexed yet. Build the record to read headings and terms from your notes." });
-      const button = empty.createEl("button", { cls: "mod-cta", text: "Build now" });
+      empty.createDiv({ cls: "qt-hint", text: t("insights-view_0062") });
+      const button = empty.createEl("button", { cls: "mod-cta", text: t("insights-view_0063") });
       button.addEventListener("click", async () => {
         button.disabled = true;
         try {
@@ -956,7 +975,7 @@ class InsightsView extends ItemView {
       });
     }
     const actions = root.createDiv({ cls: "qt-knowledge-actions" });
-    const rebuild = actions.createEl("button", { text: "Rebuild record" });
+    const rebuild = actions.createEl("button", { text: t("insights-view_0064") });
     rebuild.addEventListener("click", async () => {
       rebuild.disabled = true;
       try {
@@ -967,12 +986,12 @@ class InsightsView extends ItemView {
         rebuild.disabled = false;
       }
     });
-    const copy = actions.createEl("button", { text: "Copy learner digest" });
+    const copy = actions.createEl("button", { text: t("insights-view_0065") });
     copy.addEventListener("click", () => plugin.copyLearnerDigest());
 
     const rows = knowledgeRecord.noteRows(record, new Date()).slice(0, 8);
     if (rows.length) {
-      root.createDiv({ cls: "qt-label", text: "Coverage by note" });
+      root.createDiv({ cls: "qt-label", text: t("insights-view_0066") });
       const list = root.createDiv({ cls: "qt-ins-list qt-knowledge-notes" });
       for (const row of rows) {
         const line = list.createDiv({ cls: `qt-ins-row qt-knowledge-note is-${row.band}` });
@@ -998,7 +1017,7 @@ class InsightsView extends ItemView {
 
     const misconceptions = knowledgeRecord.topMisconceptions(record, 6);
     if (misconceptions.length) {
-      root.createDiv({ cls: "qt-label", text: "Misconceptions" });
+      root.createDiv({ cls: "qt-label", text: t("insights-view_0067") });
       const list = root.createDiv({ cls: "qt-ins-list qt-knowledge-misconceptions" });
       for (const row of misconceptions) {
         const line = list.createDiv({ cls: `qt-ins-row qt-knowledge-misconception is-${row.open ? "open" : "fixed"}` });
@@ -1019,7 +1038,7 @@ class InsightsView extends ItemView {
       .sort((a, b) => b.incorrect - a.incorrect || b.partial - a.partial || a.label.localeCompare(b.label))
       .slice(0, 6);
     if (weak.length) {
-      root.createDiv({ cls: "qt-label", text: "Concepts to revisit" });
+      root.createDiv({ cls: "qt-label", text: t("insights-view_0068") });
       const list = root.createDiv({ cls: "qt-ins-list qt-knowledge-weak" });
       for (const concept of weak) {
         const line = list.createDiv({ cls: "qt-ins-row qt-knowledge-concept" });
@@ -1031,27 +1050,27 @@ class InsightsView extends ItemView {
         });
       }
     }
-    root.createDiv({ cls: "qt-hint", text: "The record is a local index, not a second schedule: a concept's due date is projected from the questions linked to its note. Edit a note and rebuild to refresh it." });
+    root.createDiv({ cls: "qt-hint", text: t("insights-view_0069") });
   }
 
   openKnowledgeNote(path) {
     const file = this.app.vault.getAbstractFileByPath(path) || (this.app.metadataCache.getFirstLinkpathDest ? this.app.metadataCache.getFirstLinkpathDest(path, "") : null);
     if (file) this.app.workspace.getLeaf("tab").openFile(file);
-    else new Notice(`That source note is no longer in the vault: ${path}`);
+    else new Notice(t("insights-view_0001", { path }));
   }
 
   /** Mastery per source note, weakest first. A local list, not an upload. */
   renderConcepts(root, questions) {
     const rows = conceptMasteryRows(questions);
-    root.createEl("h3", { cls: "qt-today-section", text: "Concept mastery" });
+    root.createEl("h3", { cls: "qt-today-section", text: t("insights-view_0070") });
     root.createDiv({
       cls: "qt-hint",
-      text: "One row per note that generated practice items, weakest first. The meter is practice accuracy on that note's linked questions; open a note to reread it.",
+      text: t("insights-view_0071"),
     });
     if (!rows.length) {
       root.createDiv({
         cls: "qt-empty",
-        text: "No linked practice yet. Generate practice from a course note, or write questions with source_note, and they are grouped here.",
+        text: t("insights-view_0072"),
       });
       return;
     }
@@ -1084,14 +1103,14 @@ class InsightsView extends ItemView {
         valueText: row.accuracy === null ? "not tried yet" : fmtPct(row.accuracy),
       });
     }
-    root.createDiv({ cls: "qt-hint", text: "Mastery is practice accuracy, not a grade. A note with no attempts stays visible but sits at the end." });
+    root.createDiv({ cls: "qt-hint", text: t("insights-view_0073") });
   }
 
   /** Accuracy for each of the last 8 weeks, as a small bar chart. */
   renderWeekly(root, questions) {
     const weeks = weeklyAccuracy(questions, new Date(), 8);
     if (weeks.filter((w) => w.attempts).length < 2) return; // one week isn't a trend
-    root.createDiv({ cls: "qt-label", text: "Accuracy by week" });
+    root.createDiv({ cls: "qt-label", text: t("insights-view_0074") });
     const chart = root.createDiv({ cls: "qt-trend" });
     for (const w of weeks) {
       const col = chart.createDiv({ cls: "qt-trend-col" });
@@ -1101,14 +1120,14 @@ class InsightsView extends ItemView {
       bar.createDiv({ cls: `qt-meter-fill ${band}` }).setCssProps({ "--qt-pct": `${Math.round((w.accuracy || 0) * 100)}%` });
       col.createDiv({ cls: "qt-hint qt-trend-lab", text: w.accuracy === null ? "" : fmtPct(w.accuracy) });
     }
-    root.createDiv({ cls: "qt-hint", text: "Each bar is one week, oldest on the left." });
+    root.createDiv({ cls: "qt-hint", text: t("insights-view_0075") });
   }
 
   /** Missed FRQ rubric criteria from saved attempts. Scheduler routing is still open. */
   async renderFrqWeak(root) {
     if (!this.plugin.getFrqWeakSpotRows) return;
     const box = root.createDiv({ cls: "qt-frq-weak" });
-    box.createEl("h3", { cls: "qt-today-section", text: "FRQ criteria to review" });
+    box.createEl("h3", { cls: "qt-today-section", text: t("insights-view_0076") });
     let rows = [];
     try {
       rows = await this.plugin.getFrqWeakSpotRows();
@@ -1116,12 +1135,12 @@ class InsightsView extends ItemView {
       rows = [];
     }
     if (!rows.length) {
-      box.createDiv({ cls: "qt-hint", text: "Saved FRQ attempts will show missed rubric criteria here." });
+      box.createDiv({ cls: "qt-hint", text: t("insights-view_0077") });
       return;
     }
     box.createDiv({
       cls: "qt-hint",
-      text: "Built from criteria marked short in your saved AP FRQ attempts. This is a practice signal, not a score prediction.",
+      text: t("insights-view_0078"),
     });
     for (const row of rows.slice(0, 6)) {
       const line = box.createDiv({ cls: "qt-ins-row" });
@@ -1131,10 +1150,10 @@ class InsightsView extends ItemView {
         cls: "qt-hint",
         text: `${row.course} · short in ${row.misses} of ${row.attempts} attempt${row.attempts === 1 ? "" : "s"}`,
       });
-      const go = line.createEl("button", { text: "Practice", cls: "qt-link" });
+      const go = line.createEl("button", { text: t("insights-view_0079"), cls: "qt-link" });
       go.addEventListener("click", () => this.plugin.openFrqGrader(row.path ? { path: row.path } : undefined));
     }
-    box.createEl("button", { cls: "mod-cta qt-primary", text: "Open AP FRQ practice" }).addEventListener("click", () => this.plugin.openFrqGrader());
+    box.createEl("button", { cls: "mod-cta qt-primary", text: t("insights-view_0080") }).addEventListener("click", () => this.plugin.openFrqGrader());
   }
 
   renderErrors(root, questions) {
@@ -1143,12 +1162,12 @@ class InsightsView extends ItemView {
     if (!groups.length) {
       root.createDiv({
         cls: "qt-hint",
-        text: "No missed questions yet. When you miss one, pick why on the result screen and it will be grouped here.",
+        text: t("insights-view_0081"),
       });
       return;
     }
-    root.createDiv({ cls: "qt-hint", text: "Questions whose latest attempt was a miss, grouped by the reason you gave." });
-    const exportSheet = root.createEl("button", { text: "Export due review sheet", cls: "qt-link" });
+    root.createDiv({ cls: "qt-hint", text: t("insights-view_0082") });
+    const exportSheet = root.createEl("button", { text: t("insights-view_0083"), cls: "qt-link" });
     exportSheet.addEventListener("click", () => p.exportReviewSheet());
     for (const g of groups) {
       const key = g.type || "(none)";

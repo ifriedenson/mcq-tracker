@@ -6,6 +6,7 @@ const { str } = require("./util");
 const { prepareMathMarkdown } = require("./math-rendering");
 const { normalizeFigureMarkers } = require("./figures");
 const parameterized = require("./parameterized");
+const { t, tp } = require("./strings");
 
 /* ----------------------------------------------------------------- plugin */
 
@@ -165,7 +166,7 @@ function renderMatchPicker(options) {
     const row = list.createDiv({ cls: "qt-match-row" });
     opts.renderLeft(pair.left, row.createDiv({ cls: "qt-match-left" }));
     const sel = row.createEl("select", { cls: "qt-select qt-match-select", attr: { "aria-label": `Match item ${i + 1}` } });
-    sel.createEl("option", { value: "", text: "Choose..." });
+    sel.createEl("option", { value: "", text: t("view-helpers_0001") });
     for (const idx of order) if (pairs[idx]) sel.createEl("option", { value: String(idx), text: str(pairs[idx].right) });
     sel.value = Number.isInteger(picks[i]) && picks[i] >= 0 ? String(picks[i]) : "";
     sel.addEventListener("change", () => opts.onChange(i, sel.value === "" ? -1 : Number(sel.value)));

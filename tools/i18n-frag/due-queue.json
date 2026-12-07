@@ -1,0 +1,32 @@
+{
+  "due-queue_0001": {
+    "en": "Due across modules",
+    "ctx": "prop text: @118",
+    "vars": []
+  },
+  "due-queue_0002": {
+    "en": "Nothing is due across the enabled modules. New cards and questions will appear here.",
+    "ctx": "prop text: @127",
+    "vars": []
+  },
+  "due-queue_0003": {
+    "en": "Open",
+    "ctx": "prop text: @141",
+    "vars": []
+  },
+  "due-queue_0004": {
+    "en": "Start mixed review",
+    "ctx": "prop text: @164",
+    "vars": []
+  },
+  "due-queue_0005": {
+    "en": "the due queue",
+    "ctx": "prop label: @178",
+    "vars": []
+  },
+  "due-queue_0006": {
+    "en": "the due queue",
+    "ctx": "prop label: @190",
+    "vars": []
+  }
+}

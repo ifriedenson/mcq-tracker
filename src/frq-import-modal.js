@@ -3,6 +3,7 @@ const { QtModal, QtFuzzySuggestModal } = require("./a11y");
 const { FuzzySuggestModal, Modal, Notice } = require("obsidian");
 const { FRQ_COURSES, buildFrqNote, parseRubric, presetsForCourse } = require("./frq");
 const { str } = require("./util");
+const { t, tp } = require("./strings");
 
 function criteriaText(criteria) {
   return (criteria || [])
@@ -53,18 +54,18 @@ class FrqImportPreviewModal extends QtModal {
   draw() {
     const root = this.contentEl;
     root.empty();
-    root.createEl("h2", { text: "Import free-response questions from a PDF" });
+    root.createEl("h2", { text: t("frq-import-modal_0002") });
     root.createDiv({
       cls: "qt-hint",
-      text: "Review the prompts and rubrics the PDF text layer produced. Edit anything the splitter got wrong, untick an item to discard it, then create the notes. Nothing is written before you press the create button.",
+      text: t("frq-import-modal_0003"),
     });
-    if (this.source) root.createDiv({ cls: "qt-hint", text: `Source: ${this.source}` });
+    if (this.source) root.createDiv({ cls: "qt-hint", text: t("frq-import-modal_0014", { source: this.source }) });
     for (const warning of this.warnings) root.createDiv({ cls: "qt-hint qt-frq-warning", text: warning });
 
     const courseRow = root.createDiv({ cls: "qt-row" });
-    courseRow.createEl("label", { text: "Course for this batch" });
+    courseRow.createEl("label", { text: t("frq-import-modal_0004") });
     const course = courseRow.createEl("select", { cls: "dropdown" });
-    course.setAttribute("aria-label", "Course for this batch");
+    course.setAttribute("aria-label", t("frq-import-modal_0015"));
     for (const item of FRQ_COURSES) course.createEl("option", { text: item.name, value: item.id });
     course.value = this.courseId;
     course.addEventListener("change", () => {
@@ -74,9 +75,9 @@ class FrqImportPreviewModal extends QtModal {
     });
 
     const kindRow = root.createDiv({ cls: "qt-row" });
-    kindRow.createEl("label", { text: "Question type" });
+    kindRow.createEl("label", { text: t("frq-import-modal_0005") });
     const kind = kindRow.createEl("select", { cls: "dropdown" });
-    kind.setAttribute("aria-label", "Question type");
+    kind.setAttribute("aria-label", t("frq-import-modal_0016"));
     for (const preset of presetsForCourse(this.courseId)) kind.createEl("option", { text: preset.label, value: preset.id });
     kind.value = this.kind;
     kind.addEventListener("change", () => {
@@ -85,14 +86,14 @@ class FrqImportPreviewModal extends QtModal {
 
     root.createDiv({
       cls: "qt-hint",
-      text: "Imported rubrics are saved as your own user-supplied scoring guide. The plugin does not verify them against an official rubric.",
+      text: t("frq-import-modal_0006"),
     });
-    root.createDiv({ cls: "qt-hint", text: `${this.selectedItems().length} of ${this.items.length} item${this.items.length === 1 ? "" : "s"} selected.` });
+    root.createDiv({ cls: "qt-hint", text: tp("frq-import-modal_selected", this.items.length, { selected: this.selectedItems().length }) });
 
     this.items.forEach((item, index) => {
       const card = root.createDiv({ cls: "qt-settings-card qt-frq-import-item" });
       const head = card.createDiv({ cls: "qt-row qt-frq-import-head" });
-      const include = head.createEl("input", { type: "checkbox", attr: { "aria-label": `Include ${itemTitle(item)}` } });
+      const include = head.createEl("input", { type: "checkbox", attr: { "aria-label": t("frq-import-modal_0017", { title: itemTitle(item) }) } });
       include.checked = item.include;
       include.addEventListener("change", () => {
         item.include = include.checked;
@@ -101,7 +102,7 @@ class FrqImportPreviewModal extends QtModal {
       head.createEl("strong", { text: itemTitle(item) });
       head.createDiv({ cls: "qt-hint", text: item.page ? `page ${item.page}` : "" });
 
-      card.createEl("label", { text: "Title" });
+      card.createEl("label", { text: t("frq-import-modal_0007") });
       const title = card.createEl("input", { type: "text", cls: "qt-modal-input" });
       title.setAttribute("aria-label", "Title");
       title.value = item.title;
@@ -109,7 +110,7 @@ class FrqImportPreviewModal extends QtModal {
         item.title = title.value;
       });
 
-      card.createEl("label", { text: "Prompt" });
+      card.createEl("label", { text: t("frq-import-modal_0008") });
       const prompt = card.createEl("textarea", { cls: "qt-frq-answer", attr: { rows: "5" } });
       prompt.setAttribute("aria-label", "Prompt");
       prompt.value = item.prompt;
@@ -117,28 +118,28 @@ class FrqImportPreviewModal extends QtModal {
         item.prompt = prompt.value;
       });
 
-      card.createEl("label", { text: "Rubric" });
+      card.createEl("label", { text: t("frq-import-modal_0009") });
       const rubric = card.createEl("textarea", { cls: "qt-frq-answer", attr: { rows: "6" } });
       rubric.setAttribute("aria-label", "Rubric");
       rubric.value = item.rubricText;
       rubric.addEventListener("input", () => {
         item.rubricText = rubric.value;
       });
-      card.createDiv({ cls: "qt-hint", text: "One criterion per line: - [points] Name: what earns the point. A Markdown table with a points column also works." });
+      card.createDiv({ cls: "qt-hint", text: t("frq-import-modal_0010") });
       for (const warning of item.warnings || []) card.createDiv({ cls: "qt-hint qt-frq-warning", text: warning });
 
       const controls = card.createDiv({ cls: "qt-row" });
-      controls.createEl("button", { text: "Discard", cls: "qt-link" }).addEventListener("click", () => {
+      controls.createEl("button", { text: t("frq-import-modal_0011"), cls: "qt-link" }).addEventListener("click", () => {
         item.include = false;
         this.draw();
       });
-      controls.createEl("span", { cls: "qt-hint", text: `Item ${index + 1}` });
+      controls.createEl("span", { cls: "qt-hint", text: t("frq-import-modal_0018", { n: index + 1 }) });
     });
 
     if (this.error) root.createDiv({ cls: "qt-hint qt-frq-warning", text: this.error });
 
     const actions = root.createDiv({ cls: "qt-row" });
-    actions.createEl("button", { text: "Cancel", cls: "qt-grow" }).addEventListener("click", () => this.close());
+    actions.createEl("button", { text: t("frq-import-modal_0012"), cls: "qt-grow" }).addEventListener("click", () => this.close());
     const count = this.selectedItems().length;
     const create = actions.createEl("button", {
       text: this.saving ? "Creating…" : `Create ${count} note${count === 1 ? "" : "s"}`,
@@ -146,7 +147,7 @@ class FrqImportPreviewModal extends QtModal {
     });
     create.disabled = this.saving || count === 0;
     create.addEventListener("click", () => this.confirm());
-    root.createDiv({ cls: "qt-hint", text: "The notes use the ordinary FRQ note format, so the existing grader, second pass and attempt history work unchanged." });
+    root.createDiv({ cls: "qt-hint", text: t("frq-import-modal_0013") });
   }
 
   /**
@@ -157,7 +158,7 @@ class FrqImportPreviewModal extends QtModal {
     if (this.saving) return false;
     const selected = this.selectedItems();
     if (!selected.length) {
-      this.error = "Select at least one item, or cancel.";
+      this.error = t("frq-import-modal_0019");
       this.draw();
       return false;
     }
@@ -197,7 +198,7 @@ class FrqImportPreviewModal extends QtModal {
     try {
       const created = [];
       for (const input of inputs) created.push(await this.plugin.createFrqNote(input));
-      new Notice(`Created ${created.length} FRQ note${created.length === 1 ? "" : "s"} from ${this.source || "the PDF"}.`);
+      new Notice(tp("frq-import-modal_created", created.length, { source: this.source || t("frq-import-modal_0020") }));
       this.close();
       if (typeof this.options.onDone === "function") this.options.onDone(created);
       return true;
@@ -212,14 +213,14 @@ class FrqImportPreviewModal extends QtModal {
 
 class FrqPdfPickerModal extends QtFuzzySuggestModal {
   qtDialogLabel() {
-    return "Choose a PDF";
+    return t("frq-import-modal_0021");
   }
 
   constructor(app, files, onChoose) {
     super(app);
     this.files = Array.isArray(files) ? files : [];
     this.onChoose = typeof onChoose === "function" ? onChoose : null;
-    this.setPlaceholder("Choose a PDF with free-response questions and a rubric");
+    this.setPlaceholder(t("frq-import-modal_0001"));
   }
 
   getItems() {

@@ -1,0 +1,42 @@
+{
+  "cornell-view_0001": {
+    "en": "Cornell notes are off. Turn on Cornell notes under Settings, Global, Modules.",
+    "ctx": "prop text: @34",
+    "vars": []
+  },
+  "cornell-view_0002": {
+    "en": "Start recall",
+    "ctx": "prop text: @44",
+    "vars": []
+  },
+  "cornell-view_0003": {
+    "en": "This Cornell note needs a small fix",
+    "ctx": "prop text: @49",
+    "vars": []
+  },
+  "cornell-view_0004": {
+    "en": "Cues",
+    "ctx": "prop text: @60",
+    "vars": []
+  },
+  "cornell-view_0005": {
+    "en": "Notes",
+    "ctx": "prop text: @61",
+    "vars": []
+  },
+  "cornell-view_0006": {
+    "en": "Margins",
+    "ctx": "prop text: @62",
+    "vars": []
+  },
+  "cornell-view_0007": {
+    "en": "Reveal",
+    "ctx": "prop text: @75",
+    "vars": []
+  },
+  "cornell-view_0008": {
+    "en": "Summary",
+    "ctx": "prop text: @101",
+    "vars": []
+  }
+}

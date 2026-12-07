@@ -1,0 +1,68 @@
+{
+  "focus-modal_0001": {
+    "en": "Date",
+    "ctx": ".setName @24",
+    "vars": [],
+    "es": "Fecha"
+  },
+  "focus-modal_0002": {
+    "en": "Minutes",
+    "ctx": ".setName @28",
+    "vars": [],
+    "es": "Minutos"
+  },
+  "focus-modal_0003": {
+    "en": "Course",
+    "ctx": ".setName @32",
+    "vars": [],
+    "es": "Asignatura"
+  },
+  "focus-modal_0004": {
+    "en": "Optional",
+    "ctx": ".setPlaceholder @33",
+    "vars": [],
+    "es": "Opcional"
+  },
+  "focus-modal_0005": {
+    "en": "Note",
+    "ctx": ".setName @35",
+    "vars": [],
+    "es": "Nota"
+  },
+  "focus-modal_0006": {
+    "en": "Optional",
+    "ctx": ".setPlaceholder @36",
+    "vars": [],
+    "es": "Opcional"
+  },
+  "focus-modal_0007": {
+    "en": "Enter the number of minutes you studied.",
+    "ctx": "new Notice @46",
+    "vars": [],
+    "es": "Escribe el número de minutos estudiados."
+  },
+  "focus-modal_0008": {
+    "en": "Log study time",
+    "ctx": "prop text: @19",
+    "vars": [],
+    "es": "Registrar tiempo de estudio"
+  },
+  "focus-modal_0009": {
+    "en": "Add time you studied offline. The focus timer logs itself when you finish a session.",
+    "ctx": "prop text: @22",
+    "vars": [],
+    "es": "Añade tiempo estudiado sin conexión. El temporizador de concentración se registra solo al terminar una sesión."
+  },
+  "focus-modal_0010": {
+    "en": "Save time",
+    "ctx": "prop text: @39",
+    "vars": [],
+    "es": "Guardar tiempo"
+  },
+  "focus-modal_0011": {
+    "en": "Cancel",
+    "ctx": "prop text: @40",
+    "vars": [],
+    "es": "Cancelar"
+  }
+}

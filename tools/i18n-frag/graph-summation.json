@@ -1,0 +1,152 @@
+{
+  "graph-sum_kind_prod": {
+    "en": "Product",
+    "es": "Producto",
+    "ctx": "kind label",
+    "vars": []
+  },
+  "graph-sum_kind_sum": {
+    "en": "Summation",
+    "es": "Sumatorio",
+    "ctx": "kind label",
+    "vars": []
+  },
+  "graph-sum_close": {
+    "en": "Close the {kind}(...) with a closing parenthesis.",
+    "es": "Cierra los {kind}(...) con un paréntesis de cierre.",
+    "ctx": "refusal",
+    "vars": [
+      "kind"
+    ]
+  },
+  "graph-sum_four_args": {
+    "en": "{label} needs four arguments: {kind}(expression, variable, start, end).",
+    "es": "{label} necesita cuatro argumentos: {kind}(expresión, variable, inicio, fin).",
+    "ctx": "refusal",
+    "vars": [
+      "label",
+      "kind"
+    ]
+  },
+  "graph-sum_need_var": {
+    "en": "{label} needs a loop variable, like {kind}(n^2, n, 1, 10).",
+    "es": "{label} necesita una variable de iteración, como {kind}(n^2, n, 1, 10).",
+    "ctx": "refusal",
+    "vars": [
+      "label",
+      "kind"
+    ]
+  },
+  "graph-sum_single_name": {
+    "en": "Use a single name for the loop variable, like n or k.",
+    "es": "Usa un solo nombre para la variable de iteración, como n o k.",
+    "ctx": "refusal",
+    "vars": []
+  },
+  "graph-sum_such_as": {
+    "en": "Use a loop variable such as n or k, not {variable}.",
+    "es": "Usa una variable de iteración como n o k, no {variable}.",
+    "ctx": "refusal",
+    "vars": [
+      "variable"
+    ]
+  },
+  "graph-sum_need_expr": {
+    "en": "{label} needs an expression, like {kind}(n^2, n, 1, 10).",
+    "es": "{label} necesita una expresión, como {kind}(n^2, n, 1, 10).",
+    "ctx": "refusal",
+    "vars": [
+      "label",
+      "kind"
+    ]
+  },
+  "graph-sum_need_bounds": {
+    "en": "{label} needs whole-number start and end bounds.",
+    "es": "{label} necesita límites de inicio y fin enteros.",
+    "ctx": "refusal",
+    "vars": [
+      "label"
+    ]
+  },
+  "graph-sum_no_var_use": {
+    "en": "The expression does not use the loop variable {variable}.",
+    "es": "La expresión no usa la variable de iteración {variable}.",
+    "ctx": "refusal",
+    "vars": [
+      "variable"
+    ]
+  },
+  "graph-sum_bounds_var": {
+    "en": "The bounds cannot use the loop variable {variable}.",
+    "es": "Los límites no pueden usar la variable de iteración {variable}.",
+    "ctx": "refusal",
+    "vars": [
+      "variable"
+    ]
+  },
+  "graph-sum_bounds_whole": {
+    "en": "{label} bounds must be whole numbers.",
+    "es": "{label}: los límites deben ser enteros.",
+    "ctx": "refusal",
+    "vars": [
+      "label"
+    ]
+  },
+  "graph-sum_use_sig": {
+    "en": "Use {name}(expression, variable, start, end).",
+    "es": "Usa {name}(expresión, variable, inicio, fin).",
+    "ctx": "throw site",
+    "vars": [
+      "name"
+    ]
+  },
+  "graph-sum_start_end": {
+    "en": "The start bound must be at most the end bound.",
+    "es": "El límite inicial debe ser como máximo el límite final.",
+    "ctx": "refusal",
+    "vars": []
+  },
+  "graph-sum_finite": {
+    "en": "The bounds must be finite numbers.",
+    "es": "Los límites deben ser números finitos.",
+    "ctx": "refusal",
+    "vars": []
+  },
+  "graph-sum_start_whole": {
+    "en": "The start bound must be a whole number.",
+    "es": "El límite inicial debe ser un número entero.",
+    "ctx": "refusal",
+    "vars": []
+  },
+  "graph-sum_end_whole": {
+    "en": "The end bound must be a whole number.",
+    "es": "El límite final debe ser un número entero.",
+    "ctx": "refusal",
+    "vars": []
+  },
+  "graph-sum_too_many": {
+    "en": "That expression needs {count} steps; the limit is {limit}.",
+    "es": "Esa expresión necesita {count} pasos; el límite es {limit}.",
+    "ctx": "refusal",
+    "vars": [
+      "count",
+      "limit"
+    ]
+  },
+  "graph-sum_term_prod": {
+    "en": "The product is not a finite number at {at}.",
+    "es": "El producto no es un número finito en {at}.",
+    "ctx": "refusal",
+    "vars": [
+      "at"
+    ]
+  },
+  "graph-sum_term_sum": {
+    "en": "The sum is not a finite number at {at}.",
+    "es": "La suma no es un número finito en {at}.",
+    "ctx": "refusal",
+    "vars": [
+      "at"
+    ]
+  }
+}

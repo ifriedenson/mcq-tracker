@@ -23,6 +23,7 @@
  *   ```
  */
 const { hashString, str } = require("./util");
+const { t, tp } = require("./strings");
 
 const MAX_QUESTIONS = 300;
 const MAX_HISTORY_KEYS = 200;
@@ -154,10 +155,10 @@ function parseCbtExamBlock(source) {
     if (!prompt && !choices.length) continue;
     const normalizedChoices = choices.filter((choice) => clean(choice.text));
     const issues = [];
-    if (!clean(prompt)) issues.push("Add a Q: line with the question.");
-    if (normalizedChoices.length < 2) issues.push("Add at least two lettered choices.");
+    if (!clean(prompt)) issues.push(t("cbt-exam_0018"));
+    if (normalizedChoices.length < 2) issues.push(t("cbt-exam_0019"));
     if (!answer || !normalizedChoices.some((choice) => choice.letter === answer)) {
-      issues.push("Add an Answer: letter that matches a listed choice.");
+      issues.push(t("cbt-exam_0020"));
       if (answer) answer = "";
     }
     questions.push({
@@ -173,9 +174,9 @@ function parseCbtExamBlock(source) {
     if (questions.length >= MAX_QUESTIONS) break;
   }
 
-  const blockIssues = questions.length ? [] : ["Add at least one question separated by ---."];
+  const blockIssues = questions.length ? [] : [t("cbt-exam_0021")];
   return {
-    title: title || "CBT exam",
+    title: title || t("cbt-exam_0022"),
     minutes,
     questions,
     issues: blockIssues.concat(questions.flatMap((question, index) => question.issues.map((issue) => `Question ${index + 1}: ${issue}`))),
@@ -255,24 +256,24 @@ function renderCbtExamBlock(plugin, source, el, ctx) {
   const box = el.createDiv({ cls: "qt-cbt-exam" });
   const draw = () => {
     box.empty();
-    box.createDiv({ cls: "qt-cbt-exam-title", text: `CBT Exam · ${exam.title}` });
+    box.createDiv({ cls: "qt-cbt-exam-title", text: t("cbt-exam_0009", { title: exam.title }) });
     box.createDiv({
       cls: "qt-cbt-exam-meta",
-      text: `${exam.questions.length} question${exam.questions.length === 1 ? "" : "s"}${exam.minutes ? ` · suggested ${exam.minutes} min` : ""} · local · no note changes`,
+      text: tp("cbt-exam_meta", exam.questions.length) + (exam.minutes ? t("cbt-exam_0010", { minutes: exam.minutes }) : ""),
     });
     for (const issue of exam.issues.slice(0, 8)) box.createDiv({ cls: "qt-cbt-exam-issue", text: issue });
     const questions = order.map((id) => exam.questions.find((question) => question.id === id)).filter(Boolean);
     if (!questions.length) return;
 
     const nav = box.createDiv({ cls: "qt-cbt-exam-nav" });
-    nav.createDiv({ cls: "qt-cbt-exam-nav-label", text: "Question navigator" });
+    nav.createDiv({ cls: "qt-cbt-exam-nav-label", text: t("cbt-exam_0001") });
     const grid = nav.createDiv({ cls: "qt-cbt-exam-grid" });
     for (const [position, question] of questions.entries()) {
       const original = exam.questions.indexOf(question) + 1;
       const button = grid.createEl("button", {
         cls: "qt-cbt-exam-cell",
         text: String(original),
-        attr: { "aria-label": `Question ${original}` },
+        attr: { "aria-label": t("cbt-exam_0002", { original }) },
       });
       button.toggleClass("is-answered", Object.prototype.hasOwnProperty.call(answers, question.id));
       button.toggleClass("is-flagged", flags.has(question.id));
@@ -284,12 +285,12 @@ function renderCbtExamBlock(plugin, source, el, ctx) {
     }
     nav.createDiv({
       cls: "qt-cbt-exam-counts",
-      text: `${Object.keys(answers).length} answered · ${flags.size} flagged${adaptive ? " · adaptive review" : ""}`,
+      text: t("cbt-exam_0011", { answered: Object.keys(answers).length, flagged: flags.size }) + (adaptive ? t("cbt-exam_0012") : ""),
     });
 
     const question = questions[Math.min(current, questions.length - 1)];
     const card = box.createDiv({ cls: "qt-cbt-exam-question" });
-    card.createDiv({ cls: "qt-cbt-exam-topic", text: `${current + 1} of ${questions.length} · ${question.topic}` });
+    card.createDiv({ cls: "qt-cbt-exam-topic", text: t("cbt-exam_0013", { position: current + 1, total: questions.length, topic: question.topic }) });
     card.createDiv({ cls: "qt-cbt-exam-prompt", text: question.prompt });
     const choices = card.createDiv({ cls: "qt-cbt-exam-choices" });
     for (const choice of question.choices) {
@@ -306,19 +307,19 @@ function renderCbtExamBlock(plugin, source, el, ctx) {
     }
 
     const controls = box.createDiv({ cls: "qt-cbt-exam-controls" });
-    const previous = controls.createEl("button", { text: "Previous" });
+    const previous = controls.createEl("button", { text: t("cbt-exam_0003") });
     previous.disabled = current === 0;
     previous.addEventListener("click", () => {
       current = Math.max(0, current - 1);
       draw();
     });
-    const flag = controls.createEl("button", { text: flags.has(question.id) ? "Unflag" : "Flag for review" });
+    const flag = controls.createEl("button", { text: flags.has(question.id) ? t("cbt-exam_0014") : t("cbt-exam_0015") });
     flag.addEventListener("click", () => {
       if (flags.has(question.id)) flags.delete(question.id);
       else flags.add(question.id);
       draw();
     });
-    const next = controls.createEl("button", { text: "Next" });
+    const next = controls.createEl("button", { text: t("cbt-exam_0004") });
     next.disabled = current >= questions.length - 1;
     next.addEventListener("click", () => {
       current = Math.min(questions.length - 1, current + 1);
@@ -326,7 +327,7 @@ function renderCbtExamBlock(plugin, source, el, ctx) {
     });
 
     if (!submitted) {
-      const submit = controls.createEl("button", { cls: "qt-cbt-exam-submit", text: "Submit exam" });
+      const submit = controls.createEl("button", { cls: "qt-cbt-exam-submit", text: t("cbt-exam_0005") });
       submit.addEventListener("click", () => {
         submitted = summarizeCbtAttempt(exam, answers, { now: Date.now(), durationMs: Date.now() - startedAt });
         if (plugin && plugin.settings && plugin.settings.cbtExam) {
@@ -353,8 +354,8 @@ function renderCbtExamBlock(plugin, source, el, ctx) {
         const missed = submitted.missed
           .map((id) => exam.questions.findIndex((entry) => entry.id === id) + 1)
           .filter((index) => index > 0);
-        result.createDiv({ cls: "qt-cbt-exam-missed", text: `Missed: ${missed.join(", ")}` });
-        const adaptiveButton = result.createEl("button", { cls: "qt-cbt-exam-adaptive", text: "Adaptive review (missed first)" });
+        result.createDiv({ cls: "qt-cbt-exam-missed", text: t("cbt-exam_0016", { list: missed.join(", ") }) });
+        const adaptiveButton = result.createEl("button", { cls: "qt-cbt-exam-adaptive", text: t("cbt-exam_0006") });
         adaptiveButton.addEventListener("click", () => {
           order = adaptiveCbtOrder(exam, submitted.missed);
           adaptive = true;
@@ -369,11 +370,11 @@ function renderCbtExamBlock(plugin, source, el, ctx) {
     }
 
     const historyCard = box.createDiv({ cls: "qt-cbt-exam-history" });
-    historyCard.createDiv({ cls: "qt-cbt-exam-history-label", text: "History on this device" });
+    historyCard.createDiv({ cls: "qt-cbt-exam-history-label", text: t("cbt-exam_0007") });
     const attempts = prior.slice(-5).reverse();
-    if (!attempts.length) historyCard.createDiv({ cls: "qt-cbt-exam-history-empty", text: "No submitted attempts for this exam yet." });
+    if (!attempts.length) historyCard.createDiv({ cls: "qt-cbt-exam-history-empty", text: t("cbt-exam_0008") });
     for (const attempt of attempts) {
-      const when = attempt.at ? new Date(attempt.at).toLocaleString() : "Unknown time";
+      const when = attempt.at ? new Date(attempt.at).toLocaleString() : t("cbt-exam_0017");
       historyCard.createDiv({ cls: "qt-cbt-exam-history-row", text: `${when} · ${attemptLabel(attempt)}` });
     }
   };

@@ -39,6 +39,8 @@ function parseLiteral(raw) {
     }
     let en = body;
     for (const v of vars) en = en.split(`\${${v}}`).join(`{${v}}`);
+    // A leftover ${ means nested/computed interpolation: not convertible.
+    if (en.includes("${")) return null;
     return { en, vars };
   }
   try {

@@ -5,6 +5,7 @@ const { QtModal } = require("./a11y");
  * canvas-query.js; this only draws the report it is given.
  */
 const { Modal } = require("obsidian");
+const { t, tp } = require("./strings");
 
 class QueryGroupsModal extends QtModal {
   constructor(app, report) {
@@ -16,10 +17,10 @@ class QueryGroupsModal extends QtModal {
     const { contentEl } = this;
     contentEl.empty();
     contentEl.addClass("qt-query-groups");
-    contentEl.createEl("h3", { text: "Query groups" });
+    contentEl.createEl("h3", { text: t("canvas-query-view_0001") });
     contentEl.createEl("p", { cls: "setting-item-description", text: this.report.summary });
     if (!this.report.groups.length) {
-      contentEl.createDiv({ cls: "qt-hint", text: "This board has no query group." });
+      contentEl.createDiv({ cls: "qt-hint", text: t("canvas-query-view_0002") });
     }
     for (const group of this.report.groups) {
       const section = contentEl.createDiv({ cls: "qt-query-group" });
@@ -40,7 +41,7 @@ class QueryGroupsModal extends QtModal {
         loose.createEl("h5", { text: "Inside but not matching (" + group.strayCount + ")" });
         const list = loose.createEl("ul", { cls: "qt-query-members" });
         for (const stray of group.strays) list.createEl("li", { text: stray });
-        loose.createDiv({ cls: "qt-hint", text: "These cards stay exactly where they are." });
+        loose.createDiv({ cls: "qt-hint", text: t("canvas-query-view_0003") });
       }
       if (group.fit) {
         section.createDiv({
@@ -51,10 +52,10 @@ class QueryGroupsModal extends QtModal {
     }
     const hint = contentEl.createDiv({
       cls: "qt-hint",
-      text: "Applying fits each group frame around its matches; no card is moved.",
+      text: t("canvas-query-view_0004"),
     });
     hint.addClass("qt-query-hint");
-    const done = contentEl.createEl("button", { text: "Done", cls: "qt-done" });
+    const done = contentEl.createEl("button", { text: t("canvas-query-view_0005"), cls: "qt-done" });
     done.addEventListener("click", () => this.close());
   }
 

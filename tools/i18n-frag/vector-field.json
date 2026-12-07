@@ -1,0 +1,10 @@
+{
+  "vector-field_0001": {
+    "en": "P = {pSource}, Q = {qSource}",
+    "ctx": "prop text: @67",
+    "vars": [
+      "pSource",
+      "qSource"
+    ]
+  }
+}

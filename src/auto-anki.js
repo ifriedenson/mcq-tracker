@@ -5,6 +5,7 @@
  * module only makes the generated batch and its cards deterministic.
  */
 const { hashString, localDate, str } = require("./util");
+const { t, tp } = require("./strings");
 
 const DEFAULT_AUTO_ANKI = {
   count: 8,
@@ -26,11 +27,11 @@ function chooseAutoAnkiSource(context, requested) {
   const note = str(ctx.text).trim();
   const source = requested === "selection" || requested === "note" ? requested : "auto";
   if (source === "selection") {
-    if (!selection) throw new Error("Select some text in the note first, or use the whole note.");
+    if (!selection) throw new Error(t("auto-anki_0001"));
     return { kind: "selection", text: selection };
   }
   if (source === "auto" && selection) return { kind: "selection", text: selection };
-  if (!note) throw new Error("That note has no readable text to turn into cards.");
+  if (!note) throw new Error(t("auto-anki_0002"));
   return { kind: "note", text: note };
 }
 

@@ -14,6 +14,7 @@ const { extractCardsFromMarkdown } = require("./cards-extract");
 const { readPdfPages } = require("./pdf");
 const { readDocumentPages, documentBaseName, documentKind } = require("./documents");
 const { buildCardGeneratorPrompt } = require("./card-generator");
+const { t, tp } = require("./strings");
 
 function pagesText(pages) {
   return (Array.isArray(pages) ? pages : [])
@@ -145,37 +146,37 @@ class DocumentCardsModal extends QtModal {
 
   onOpen() {
     this.contentEl.empty();
-    this.contentEl.createEl("h3", { text: "Extract cards from a PDF or Markdown file" });
+    this.contentEl.createEl("h3", { text: t("document-cards_0004") });
     this.contentEl.createEl("p", {
       cls: "setting-item-description",
-      text: "Local extraction is free and private. AI fallback is optional and sends the document text only when you enable it.",
+      text: t("document-cards_0005"),
     });
     const pathRow = this.contentEl.createDiv({ cls: "qt-field" });
-    pathRow.createEl("label", { text: "Vault file (PDF or .md)" });
-    this.pathInput = pathRow.createEl("input", { type: "text", attr: { placeholder: "e.g. Lecture 4.pdf", "aria-label": "Vault file" } });
+    pathRow.createEl("label", { text: t("document-cards_0006") });
+    this.pathInput = pathRow.createEl("input", { type: "text", attr: { placeholder: t("document-cards_0007"), "aria-label": t("document-cards_0008") } });
     this.pathInput.value = this.path;
     const deckRow = this.contentEl.createDiv({ cls: "qt-field" });
-    deckRow.createEl("label", { text: "Deck" });
-    this.deckInput = deckRow.createEl("input", { type: "text", attr: { placeholder: "Imported", "aria-label": "Deck" } });
+    deckRow.createEl("label", { text: t("document-cards_0009") });
+    this.deckInput = deckRow.createEl("input", { type: "text", attr: { placeholder: t("document-cards_0010"), "aria-label": t("document-cards_0011") } });
     this.deckInput.value = str(this.options.deck).trim() || str(this.plugin.settings.cards.defaultDeck).trim() || "Imported";
     const aiLabel = this.contentEl.createEl("label", { cls: "qt-row" });
-    this.aiInput = aiLabel.createEl("input", { type: "checkbox", attr: { "aria-label": "Use AI only if local extraction finds no cards" } });
+    this.aiInput = aiLabel.createEl("input", { type: "checkbox", attr: { "aria-label": t("document-cards_0012") } });
     aiLabel.appendText(" Use AI only if local extraction finds no cards");
-    const scan = this.contentEl.createEl("button", { text: "Preview cards", cls: "mod-cta" });
+    const scan = this.contentEl.createEl("button", { text: t("document-cards_0013"), cls: "mod-cta" });
     scan.addEventListener("click", () => this.scan());
     this.status = this.contentEl.createDiv({ cls: "qt-hint" });
     this.list = this.contentEl.createDiv({ cls: "qt-doc-card-list" });
     this.actions = this.contentEl.createDiv({ cls: "qt-row" });
-    this.actions.createEl("button", { text: "Cancel" }).addEventListener("click", () => this.close());
+    this.actions.createEl("button", { text: t("document-cards_0014") }).addEventListener("click", () => this.close());
   }
 
   async scan() {
     const path = str(this.pathInput.value).trim();
     if (!path) {
-      this.status.setText("Choose a PDF or Markdown file in your vault.");
+      this.status.setText(t("document-cards_0001"));
       return;
     }
-    this.status.setText("Reading the document...");
+    this.status.setText(t("document-cards_0002"));
     this.list.empty();
     this.actions.empty();
     try {
@@ -204,13 +205,13 @@ class DocumentCardsModal extends QtModal {
       const importBtn = this.actions.createEl("button", { text: `Import ${p.cards.length} cards`, cls: "mod-cta" });
       importBtn.addEventListener("click", () => this.importCards());
     }
-    this.actions.createEl("button", { text: "Cancel" }).addEventListener("click", () => this.close());
+    this.actions.createEl("button", { text: t("document-cards_0015") }).addEventListener("click", () => this.close());
   }
 
   async importCards() {
     if (!this.preview || !this.preview.cards.length) return;
     if (this.plugin.moduleOff("cards")) {
-      this.status.setText("Turn on Flashcards first.");
+      this.status.setText(t("document-cards_0003"));
       return;
     }
     try {

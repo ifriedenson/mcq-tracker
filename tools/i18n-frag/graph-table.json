@@ -1,0 +1,82 @@
+{
+  "graph-table_enter": {
+    "en": "Enter a column expression.",
+    "es": "Escribe una expresión de columna.",
+    "ctx": "refusal",
+    "vars": []
+  },
+  "graph-table_at_char": {
+    "en": " (at character {pos}).",
+    "es": " (en el carácter {pos}).",
+    "ctx": "error suffix",
+    "vars": [
+      "pos"
+    ]
+  },
+  "graph-table_comma": {
+    "en": "Expected a comma or closing parenthesis",
+    "es": "Se esperaba una coma o un paréntesis de cierre",
+    "ctx": "syntax error",
+    "vars": []
+  },
+  "graph-table_close": {
+    "en": "Expected a closing parenthesis",
+    "es": "Se esperaba un paréntesis de cierre",
+    "ctx": "syntax error",
+    "vars": []
+  },
+  "graph-table_bad_number": {
+    "en": "Bad number",
+    "es": "Número no válido",
+    "ctx": "syntax error",
+    "vars": []
+  },
+  "graph-table_unknown_fn": {
+    "en": "Unknown function \"{name}\"",
+    "es": "Función desconocida «{name}»",
+    "ctx": "syntax error",
+    "vars": [
+      "name"
+    ]
+  },
+  "graph-table_unknown_col": {
+    "en": "Unknown column \"{name}\"",
+    "es": "Columna desconocida «{name}»",
+    "ctx": "syntax error",
+    "vars": [
+      "name"
+    ]
+  },
+  "graph-table_expected": {
+    "en": "Expected a number, a column name or a parenthesis",
+    "es": "Se esperaba un número, un nombre de columna o un paréntesis",
+    "ctx": "syntax error",
+    "vars": []
+  },
+  "graph-table_unexpected": {
+    "en": "Unexpected input",
+    "es": "Entrada inesperada",
+    "ctx": "syntax error",
+    "vars": []
+  },
+  "graph-table_unreadable": {
+    "en": "That expression could not be read.",
+    "es": "Esa expresión no se pudo interpretar.",
+    "ctx": "refusal",
+    "vars": []
+  },
+  "graph-table_no_column": {
+    "en": "There is no table column named \"{name}\".",
+    "es": "No hay ninguna columna de la tabla llamada «{name}».",
+    "ctx": "refusal",
+    "vars": [
+      "name"
+    ]
+  },
+  "graph-table_choose_two": {
+    "en": "Choose two table columns for the regression.",
+    "es": "Elige dos columnas de la tabla para la regresión.",
+    "ctx": "refusal",
+    "vars": []
+  }
+}

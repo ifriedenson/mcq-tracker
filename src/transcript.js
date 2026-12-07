@@ -9,6 +9,7 @@
  */
 const { str } = require("./util");
 const { finalizeNote } = require("./importer");
+const { t, tp } = require("./strings");
 
 const TRANSCRIPT_FLAGS = [
   "transcript",
@@ -315,15 +316,15 @@ function questionNote(item, meta, qid, stamp) {
     "",
   ];
   if (str(data.stimulus).trim()) {
-    lines.push("## Stimulus", "");
+    lines.push("## " + t("transcript_0001"), "");
     for (const line of str(data.stimulus).split("\n")) lines.push(`> ${line}`);
     lines.push("");
   }
-  lines.push("## Question", "", str(data.question).trim(), "", "## Answer Choices", "");
+  lines.push("## " + t("transcript_0002"), "", str(data.question).trim(), "", "## " + t("transcript_0003"), "");
   choices.forEach((choice, index) => lines.push(`- ${letters[index]}. ${str(choice).trim()}`));
-  lines.push("", "## Answer", "", "> [!answer]- Reveal answer", `> **Correct Answer: ${answer}**`, ">");
+  lines.push("", "## " + t("transcript_0004"), "", "> [!answer]- Reveal answer", `> **Correct Answer: ${answer}**`, ">");
   for (const line of explanation.split("\n")) lines.push(`> ${line}`);
-  lines.push("", "## My Notes", "");
+  lines.push("", "## " + t("transcript_0005"), "");
   return finalizeNote(lines.join("\n"), m, qid, {
     ...(stamp || {}),
     sourcePath: stamp && stamp.sourcePath,

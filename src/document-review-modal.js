@@ -10,6 +10,7 @@ const { DOCUMENT_EXTENSIONS, documentBaseName, documentKind, documentLabel, exte
 const { readDocumentSource, readPagesForSource } = require("./document-source");
 const { DOCUMENT_TYPE_LABELS, DOCUMENT_TYPES, classifyDocument } = require("./document-classify");
 const { str } = require("./util");
+const { t, tp } = require("./strings");
 
 class DocumentReviewModal extends QtModal {
   constructor(app, plugin, options) {
@@ -31,13 +32,13 @@ class DocumentReviewModal extends QtModal {
   renderSetup() {
     const el = this.contentEl;
     el.empty();
-    el.createEl("h3", { text: "Review a document" });
+    el.createEl("h3", { text: t("document-review-modal_0007") });
     el.createEl("p", {
       cls: "setting-item-description",
-      text: "Reads the document's text locally, suggests whether it is multiple choice, free response, flashcards or course notes, and shows why. Nothing is sent anywhere and nothing is written until you choose an importer.",
+      text: t("document-review-modal_0008"),
     });
     const docs = this.app.vault.getFiles().filter((f) => documentKind(f.path || f.name));
-    const picked = new Setting(el).setName("File").setDesc(this.file ? this.file.name : this.vaultDoc || "No file chosen");
+    const picked = new Setting(el).setName(t("document-review-modal_0002")).setDesc(this.file ? this.file.name : this.vaultDoc || "No file chosen");
     const input = createEl("input", { type: "file", attr: { accept: DOCUMENT_EXTENSIONS.map((e) => `.${e}`).join(",") } });
     input.hidden = true;
     input.addEventListener("change", () => {
@@ -47,10 +48,10 @@ class DocumentReviewModal extends QtModal {
         picked.setDesc(this.file.name);
       }
     });
-    picked.addButton((b) => b.setButtonText("Choose file...").onClick(() => input.click()));
+    picked.addButton((b) => b.setButtonText(t("document-review-modal_0003")).onClick(() => input.click()));
     if (docs.length) {
-      new Setting(el).setName("...or a file in your vault").addDropdown((d) => {
-        d.addOption("", "Choose...");
+      new Setting(el).setName(t("document-review-modal_0004")).addDropdown((d) => {
+        d.addOption("", t("document-review-modal_0001"));
         for (const f of docs) d.addOption(f.path, f.path);
         d.setValue(this.vaultDoc).onChange((v) => {
           this.vaultDoc = v;
@@ -63,11 +64,11 @@ class DocumentReviewModal extends QtModal {
     }
     el.createEl("p", {
       cls: "qt-hint",
-      text: "Image-only scans need OCR before this step. If the PDF has no text layer, this will stop and say so instead of guessing.",
+      text: t("document-review-modal_0009"),
     });
     const row = el.createDiv({ cls: "qt-row" });
-    row.createEl("button", { text: "Cancel", cls: "qt-grow" }).addEventListener("click", () => this.close());
-    row.createEl("button", { text: "Analyze", cls: "mod-cta qt-grow" }).addEventListener("click", () => this.analyze());
+    row.createEl("button", { text: t("document-review-modal_0010"), cls: "qt-grow" }).addEventListener("click", () => this.close());
+    row.createEl("button", { text: t("document-review-modal_0011"), cls: "mod-cta qt-grow" }).addEventListener("click", () => this.analyze());
   }
 
   async readSource() {
@@ -77,8 +78,8 @@ class DocumentReviewModal extends QtModal {
   async analyze() {
     const el = this.contentEl;
     el.empty();
-    el.createEl("h3", { text: "Reading the document..." });
-    const status = el.createDiv({ cls: "qt-hint", text: "Starting..." });
+    el.createEl("h3", { text: t("document-review-modal_0012") });
+    const status = el.createDiv({ cls: "qt-hint", text: t("document-review-modal_0013") });
     try {
       const src = await this.readSource();
       if (!src.kind) throw new Error(`This plugin can't read .${src.ext || "that"} files.`);
@@ -93,11 +94,11 @@ class DocumentReviewModal extends QtModal {
       this.renderResult();
     } catch (e) {
       el.empty();
-      el.createEl("h3", { text: "This document was not classified" });
+      el.createEl("h3", { text: t("document-review-modal_0014") });
       el.createEl("p", { cls: "qt-error", text: str(e && e.message) || "The document could not be read." });
       const row = el.createDiv({ cls: "qt-row" });
-      row.createEl("button", { text: "Back", cls: "qt-grow" }).addEventListener("click", () => this.renderSetup());
-      row.createEl("button", { text: "Close", cls: "qt-grow" }).addEventListener("click", () => this.close());
+      row.createEl("button", { text: t("document-review-modal_0015"), cls: "qt-grow" }).addEventListener("click", () => this.renderSetup());
+      row.createEl("button", { text: t("document-review-modal_0016"), cls: "qt-grow" }).addEventListener("click", () => this.close());
     }
   }
 
@@ -116,15 +117,15 @@ class DocumentReviewModal extends QtModal {
       text: `${result.counts.pages} page${result.counts.pages === 1 ? "" : "s"} · ${result.counts.chars.toLocaleString()} characters · ${result.counts.choices} choice lines · ${result.counts.questions} numbered questions`,
     });
     if (result.reasons.length) {
-      el.createEl("p", { cls: "qt-hint", text: "Why:" });
+      el.createEl("p", { cls: "qt-hint", text: t("document-review-modal_0017") });
       const list = el.createEl("ul", { cls: "qt-doc-reasons" });
       for (const reason of result.reasons) list.createEl("li", { text: reason });
     }
     if (result.pageResults && result.pageResults.length > 1) {
       const table = el.createEl("table", { cls: "qt-doc-pages" });
       const head = table.createEl("tr");
-      head.createEl("th", { text: "Page" });
-      head.createEl("th", { text: "Looks like" });
+      head.createEl("th", { text: t("document-review-modal_0018") });
+      head.createEl("th", { text: t("document-review-modal_0019") });
       for (const page of result.pageResults) {
         const row = table.createEl("tr");
         row.createEl("td", { text: String(page.n) });
@@ -133,8 +134,8 @@ class DocumentReviewModal extends QtModal {
     }
 
     new Setting(el)
-      .setName("Use this type")
-      .setDesc("Auto-detect is shown first, but the final choice is yours.")
+      .setName(t("document-review-modal_0005"))
+      .setDesc(t("document-review-modal_0006"))
       .addDropdown((d) => {
         d.addOption("auto", `Auto-detect (${result.label})`);
         for (const type of DOCUMENT_TYPES) d.addOption(type, DOCUMENT_TYPE_LABELS[type]);
@@ -150,27 +151,27 @@ class DocumentReviewModal extends QtModal {
       if (!aiReady) {
         el.createEl("p", {
           cls: "qt-hint",
-          text: "The file is checked first. If it has readable text, the next step connects AI; you can still make course notes instead.",
+          text: t("document-review-modal_0020"),
         });
       } else if (this.plugin.moduleOff("mcq")) {
-        el.createEl("p", { cls: "qt-hint", text: "MCQ Tracker is off. Turn it on under Settings, Global, Modules to import questions." });
+        el.createEl("p", { cls: "qt-hint", text: t("document-review-modal_0021") });
       }
     }
     if (kind === "frq") {
-      el.createEl("p", { cls: "qt-hint", text: "FRQ question notes are still planned. For now this can become a course note with the prompt and rubric text." });
+      el.createEl("p", { cls: "qt-hint", text: t("document-review-modal_0022") });
     }
     if (kind === "cards") {
-      el.createEl("p", { cls: "qt-hint", text: "Direct card extraction from a document is not wired yet. Make a course note, then use Cards: extract cards from this note." });
+      el.createEl("p", { cls: "qt-hint", text: t("document-review-modal_0023") });
     }
 
     const actions = el.createDiv({ cls: "qt-row qt-doc-actions" });
-    actions.createEl("button", { text: "Back", cls: "qt-grow" }).addEventListener("click", () => this.renderSetup());
+    actions.createEl("button", { text: t("document-review-modal_0024"), cls: "qt-grow" }).addEventListener("click", () => this.renderSetup());
     if (kind === "mcq" || kind === "mixed") {
-      const q = actions.createEl("button", { text: "Import questions", cls: "qt-grow" });
+      const q = actions.createEl("button", { text: t("document-review-modal_0025"), cls: "qt-grow" });
       q.disabled = !canImportQuestions;
       q.addEventListener("click", () => this.route("questions"));
     }
-    const notes = actions.createEl("button", { text: "Import course notes", cls: "mod-cta qt-grow" });
+    const notes = actions.createEl("button", { text: t("document-review-modal_0026"), cls: "mod-cta qt-grow" });
     notes.addEventListener("click", () => this.route("notes"));
   }
 

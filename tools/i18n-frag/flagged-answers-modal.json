@@ -1,0 +1,202 @@
+{
+  "flagged-answers-modal_0001": {
+    "en": "The stored answer stands; the flag is cleared.",
+    "ctx": "new Notice @144",
+    "vars": [],
+    "es": "La respuesta guardada se mantiene; se quita la marca."
+  },
+  "flagged-answers-modal_0002": {
+    "en": "Moved the flagged note to the trash.",
+    "ctx": "new Notice @159",
+    "vars": [],
+    "es": "Nota marcada movida a la papelera."
+  },
+  "flagged-answers-modal_0003": {
+    "en": "Open note",
+    "ctx": "prop text: @60",
+    "vars": [],
+    "es": "Abrir nota"
+  },
+  "flagged-answers-modal_0004": {
+    "en": "Re-check",
+    "ctx": "prop text: @62",
+    "vars": [],
+    "es": "Volver a comprobar"
+  },
+  "flagged-answers-modal_0005": {
+    "en": "Accept stored",
+    "ctx": "prop text: @66",
+    "vars": [],
+    "es": "Aceptar guardada"
+  },
+  "flagged-answers-modal_0006": {
+    "en": "Drop",
+    "ctx": "prop text: @70",
+    "vars": [],
+    "es": "Descartar"
+  },
+  "flagged-answers-modal_0007": {
+    "en": "Nothing is flagged: every checked answer matched.",
+    "ctx": "prop text: @75",
+    "vars": [],
+    "es": "Nada marcado: todas las respuestas comprobadas coinciden."
+  },
+  "flagged-answers-modal_0008": {
+    "en": "Re-check all",
+    "ctx": "prop text: @77",
+    "vars": [],
+    "es": "Comprobar todo"
+  },
+  "flagged-answers-modal_0009": {
+    "en": "Close",
+    "ctx": "prop text: @82",
+    "vars": [],
+    "es": "Cerrar"
+  },
+  "flagged-answers-modal_0010": {
+    "en": "Flagged answers ({count})",
+    "es": "Respuestas marcadas ({count})",
+    "ctx": "heading",
+    "vars": [
+      "count"
+    ]
+  },
+  "flagged-answers-modal_pace.one": {
+    "en": "{count} unchecked note{eta}.",
+    "es": "{count} nota sin comprobar{eta}.",
+    "ctx": "pace line",
+    "vars": [
+      "count",
+      "eta"
+    ]
+  },
+  "flagged-answers-modal_pace.other": {
+    "en": "{count} unchecked notes{eta}.",
+    "es": "{count} notas sin comprobar{eta}.",
+    "ctx": "pace line",
+    "vars": [
+      "count",
+      "eta"
+    ]
+  },
+  "flagged-answers-modal_pace_eta": {
+    "en": " · {eta} at the last pace",
+    "es": " · {eta} al ritmo anterior",
+    "ctx": "pace eta",
+    "vars": [
+      "eta"
+    ]
+  },
+  "flagged-answers-modal_noeta.one": {
+    "en": "{count} unchecked note (no finished run to pace them yet).",
+    "es": "{count} nota sin comprobar (aún sin ritmo de referencia).",
+    "ctx": "pace line",
+    "vars": [
+      "count"
+    ]
+  },
+  "flagged-answers-modal_noeta.other": {
+    "en": "{count} unchecked notes (no finished run to pace them yet).",
+    "es": "{count} notas sin comprobar (aún sin ritmo de referencia).",
+    "ctx": "pace line",
+    "vars": [
+      "count"
+    ]
+  },
+  "flagged-answers-modal_0012": {
+    "en": "Every other note has its verdict.",
+    "es": "Todas las demás notas tienen su veredicto.",
+    "ctx": "pace line",
+    "vars": []
+  },
+  "flagged-answers-modal_0013": {
+    "en": "The note says {stored}, the check chose {answer}{extra}.",
+    "es": "La nota dice {stored}; la comprobación eligió {answer}{extra}.",
+    "ctx": "versus line",
+    "vars": [
+      "stored",
+      "answer",
+      "extra"
+    ]
+  },
+  "flagged-answers-modal_0014": {
+    "en": "Couldn't accept that answer: {error}",
+    "es": "No se pudo aceptar esa respuesta: {error}",
+    "ctx": "Notice",
+    "vars": [
+      "error"
+    ]
+  },
+  "flagged-answers-modal_0015": {
+    "en": "Couldn't drop that note: {error}",
+    "es": "No se pudo eliminar esa nota: {error}",
+    "ctx": "Notice",
+    "vars": [
+      "error"
+    ]
+  },
+  "flagged-answers-modal_0016": {
+    "en": "Couldn't re-check that note: {error}",
+    "es": "No se pudo volver a comprobar esa nota: {error}",
+    "ctx": "Notice",
+    "vars": [
+      "error"
+    ]
+  },
+  "flagged-answers-modal_0017": {
+    "en": "Couldn't re-check: {error}",
+    "es": "No se pudo volver a comprobar: {error}",
+    "ctx": "Notice",
+    "vars": [
+      "error"
+    ]
+  },
+  "flagged-answers-modal_0018": {
+    "en": "The checker agrees with the note now.",
+    "es": "La comprobación coincide con la nota ahora.",
+    "ctx": "Notice",
+    "vars": []
+  },
+  "flagged-answers-modal_0019": {
+    "en": "Still flagged: the checker disagrees.",
+    "es": "Sigue marcada: la comprobación no coincide.",
+    "ctx": "Notice",
+    "vars": []
+  },
+  "flagged-answers-modal_0020": {
+    "en": "Asking the checker again...",
+    "es": "Consultando la comprobación de nuevo…",
+    "ctx": "status",
+    "vars": []
+  },
+  "flagged-answers-modal_0021": {
+    "en": "Re-checking every flagged answer...",
+    "es": "Volviendo a comprobar todas las respuestas marcadas…",
+    "ctx": "status",
+    "vars": []
+  },
+  "flagged-answers-modal_0022": {
+    "en": "Re-checked {done} of {total}...",
+    "es": "Comprobadas {done} de {total}…",
+    "ctx": "status",
+    "vars": [
+      "done",
+      "total"
+    ]
+  },
+  "flagged-answers-modal_0023": {
+    "en": "{matched} now match, {left} still flagged.",
+    "es": "{matched} coinciden ahora, {left} siguen marcadas.",
+    "ctx": "Notice",
+    "vars": [
+      "matched",
+      "left"
+    ]
+  },
+  "flagged-answers-modal_0024": {
+    "en": "Every flagged answer matches now.",
+    "es": "Todas las respuestas marcadas coinciden ahora.",
+    "ctx": "Notice",
+    "vars": []
+  }
+}

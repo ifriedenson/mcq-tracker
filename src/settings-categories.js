@@ -8,6 +8,7 @@
  * so nothing is rendered twice and no settings store changes shape.
  */
 const { STUDY_TOOL_SETTINGS_MODULES } = require("./study-tool-settings");
+const { t, tp } = require("./strings");
 
 const STUDY_TOOL_BY_ID = Object.fromEntries(STUDY_TOOL_SETTINGS_MODULES.map((module) => [module.id, module]));
 
@@ -21,27 +22,27 @@ function toolPage(id) {
 const CATEGORIES = [
   {
     id: "practice",
-    label: "Practice",
+    label: t("settings-categories_0001"),
     icon: "list-checks",
     description: "Run questions, review what is due, and read how practice is going.",
     pages: [
-      { id: "mcq-practice", label: "Practice session", module: "mcq", tab: "practice", icon: "play" },
-      { id: "mcq-review", label: "Review and scheduling", module: "mcq", tab: "review", icon: "repeat" },
-      { id: "mcq-daily", label: "Daily quiz", module: "mcq", tab: "daily", icon: "sun" },
-      { id: "note-review", label: "Note review", module: "note-review", icon: "notebook" },
-      { id: "review-sidebar", label: "Review schedule", module: "review-sidebar", icon: "calendar-check" },
-      { id: "review-calendar", label: "Review calendar", module: "review-calendar", icon: "calendar-clock" },
-      { id: "study-stats", label: "Study statistics", module: "study-stats", icon: "bar-chart-3" },
-      { id: "mcq-about", label: "Practice tools and export", module: "mcq", tab: "about", icon: "download" },
+      { id: "mcq-practice", label: t("settings-categories_0002"), module: "mcq", tab: "practice", icon: "play" },
+      { id: "mcq-review", label: t("settings-categories_0003"), module: "mcq", tab: "review", icon: "repeat" },
+      { id: "mcq-daily", label: t("settings-categories_0004"), module: "mcq", tab: "daily", icon: "sun" },
+      { id: "note-review", label: t("settings-categories_0005"), module: "note-review", icon: "notebook" },
+      { id: "review-sidebar", label: t("settings-categories_0006"), module: "review-sidebar", icon: "calendar-check" },
+      { id: "review-calendar", label: t("settings-categories_0007"), module: "review-calendar", icon: "calendar-clock" },
+      { id: "study-stats", label: t("settings-categories_0008"), module: "study-stats", icon: "bar-chart-3" },
+      { id: "mcq-about", label: t("settings-categories_0009"), module: "mcq", tab: "about", icon: "download" },
     ],
   },
   {
     id: "memory",
-    label: "Flashcards & memory",
+    label: t("settings-categories_0010"),
     icon: "layers",
     description: "Flashcards, recall schedules and the pace of spaced review.",
     pages: [
-      { id: "cards", label: "Flashcards and vocabulary", module: "cards", icon: "layers" },
+      { id: "cards", label: t("settings-categories_0011"), module: "cards", icon: "layers" },
       toolPage("recall-scheduler"),
       toolPage("retention"),
       toolPage("scheduler-fit"),
@@ -51,14 +52,14 @@ const CATEGORIES = [
   },
   {
     id: "planning",
-    label: "Courses & planning",
+    label: t("settings-categories_0012"),
     icon: "graduation-cap",
     description: "Courses, calendar, assignments, time and the study plan for the week.",
     pages: [
-      { id: "calendar", label: "Calendar", module: "calendar", icon: "graduation-cap" },
-      { id: "assignments", label: "Assignments", module: "assignments", icon: "clipboard-list" },
-      { id: "pomodoro", label: "Pomodoro", module: "pomodoro", icon: "timer" },
-      { id: "local-events", label: "Local events", module: "local-events", icon: "calendar-plus" },
+      { id: "calendar", label: t("settings-categories_0013"), module: "calendar", icon: "graduation-cap" },
+      { id: "assignments", label: t("settings-categories_0014"), module: "assignments", icon: "clipboard-list" },
+      { id: "pomodoro", label: t("settings-categories_0015"), module: "pomodoro", icon: "timer" },
+      { id: "local-events", label: t("settings-categories_0016"), module: "local-events", icon: "calendar-plus" },
       toolPage("study-goals"),
       toolPage("topic-planner"),
       toolPage("study-flow"),
@@ -73,7 +74,7 @@ const CATEGORIES = [
   },
   {
     id: "notes",
-    label: "Notes & tools",
+    label: t("settings-categories_0017"),
     icon: "notebook-pen",
     description: "Writing, reading, documents and the study tools that read your notes.",
     pages: [
@@ -97,23 +98,23 @@ const CATEGORIES = [
       toolPage("sat-math"),
       toolPage("cbt-exam"),
       toolPage("sfc-cards"),
-      { id: "reference", label: "Reference", module: "reference", icon: "book-open" },
+      { id: "reference", label: t("settings-categories_0018"), module: "reference", icon: "book-open" },
     ],
   },
   {
     id: "agent",
-    label: "Study agent",
+    label: t("settings-categories_0019"),
     icon: "sparkles",
     description: "The assistant: backend, models, commands, memory and what it may see.",
-    pages: [{ id: "mcq-ai", label: "AI and the assistant", module: "mcq", tab: "ai", icon: "sparkles" }],
+    pages: [{ id: "mcq-ai", label: t("settings-categories_0020"), module: "mcq", tab: "ai", icon: "sparkles" }],
   },
   {
     id: "app",
-    label: "App & documents",
+    label: t("settings-categories_0021"),
     icon: "settings",
     description: "Plugin-wide switches and modules.",
     pages: [
-      { id: "global", label: "Modules and global options", module: "global", icon: "toggle-left" },
+      { id: "global", label: t("settings-categories_0022"), module: "global", icon: "toggle-left" },
     ],
   },
 ];

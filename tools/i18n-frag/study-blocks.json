@@ -1,0 +1,77 @@
+{
+  "study-blocks_0001": {
+    "en": "Embedded graph",
+    "ctx": "prop \"aria-label\": @321",
+    "vars": []
+  },
+  "study-blocks_0002": {
+    "en": "hidden",
+    "ctx": "prop text: @332",
+    "vars": []
+  },
+  "study-blocks_0003": {
+    "en": "Drawn locally with the Reference Graph engine. Settings: left, right, bottom, top, width, height, grid. Row controls: color, style, width, hidden.",
+    "ctx": "prop text: @338",
+    "vars": []
+  },
+  "study-blocks_0004": {
+    "en": "Collapse branch",
+    "ctx": "prop \"aria-label\": @388",
+    "vars": []
+  },
+  "study-blocks_0005": {
+    "en": "Add Markdown headings or a list, or set Source to a Markmind or Markdown note.",
+    "ctx": "prop text: @441",
+    "vars": []
+  },
+  "study-blocks_0006": {
+    "en": "Visual tree from Markdown. Use the +/− buttons to fold branches; the note stays the source of truth.",
+    "ctx": "prop text: @450",
+    "vars": []
+  },
+  "study-blocks_0007": {
+    "en": "Could not find headings, definitions or bold terms to ask about. Add some structure to the note.",
+    "ctx": "prop text: @580",
+    "vars": []
+  },
+  "study-blocks_0008": {
+    "en": "Nothing was written or sent. Run the block again for a fresh self-graded session.",
+    "ctx": "prop text: @597",
+    "vars": []
+  },
+  "study-blocks_0009": {
+    "en": "Start again",
+    "ctx": "prop text: @598",
+    "vars": []
+  },
+  "study-blocks_0010": {
+    "en": "Show answer",
+    "ctx": "prop text: @613",
+    "vars": []
+  },
+  "study-blocks_0011": {
+    "en": "Next question",
+    "ctx": "prop text: @621",
+    "vars": []
+  },
+  "study-blocks_0012": {
+    "en": "I knew it",
+    "ctx": "prop text: @630",
+    "vars": []
+  },
+  "study-blocks_0013": {
+    "en": "Review again",
+    "ctx": "prop text: @635",
+    "vars": []
+  },
+  "study-blocks_0014": {
+    "en": "Upcoming deadlines",
+    "ctx": "prop text: @687",
+    "vars": []
+  },
+  "study-blocks_0015": {
+    "en": "No open assignments with a due date in this window. Add an assignment note with `assignment: true` and a due date.",
+    "ctx": "prop text: @690",
+    "vars": []
+  }
+}

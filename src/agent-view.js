@@ -25,6 +25,7 @@ const chatPlan = require("./chat-plan");
 const chatPdf = require("./chat-pdf");
 const { readPdfPages } = require("./pdf");
 const { archiveSession, libraryRows, newChatId, normalizeSessions, removeSession, renameSession, setArchivedSession, setPinnedSession, titleFromMessages } = require("./chat-sessions");
+const { t, tp } = require("./strings");
 
 const MAX_TABS = 6;
 
@@ -102,7 +103,7 @@ class AgentView extends ItemView {
     // The Obsidian leaf already supplies the view title. Copilot's chat starts
     // with content, so do not draw a second branded heading above the pane.
     if (!this.plugin.settings.ai.enabled) {
-      root.createDiv({ cls: "qt-hint", text: "Turn on AI under Settings > Study agent > AI and the assistant to chat. Local vault search still works below." });
+      root.createDiv({ cls: "qt-hint", text: t("agent-view_0026") });
     }
 
     // The tab strip is the first thing in the chat surface. Local search and
@@ -130,15 +131,15 @@ class AgentView extends ItemView {
     const details = this.chatEl.createEl("details", { cls: "qt-agent-vault-search" });
     this.searchDetails = details;
     const summary = details.createEl("summary");
-    summary.createSpan({ cls: "qt-agent-search-label", text: "Search vault" });
-    summary.createSpan({ cls: "qt-agent-search-hint", text: "Local only" });
+    summary.createSpan({ cls: "qt-agent-search-label", text: t("agent-view_0027") });
+    summary.createSpan({ cls: "qt-agent-search-hint", text: t("agent-view_0028") });
     const body = details.createDiv({ cls: "qt-agent-search-body" });
     const searchRow = body.createDiv({ cls: "qt-agent-search-row" });
     this.searchInput = searchRow.createEl("input", {
       type: "text",
       attr: {
-        placeholder: "Search your vault…",
-        "aria-label": "Search your vault",
+        placeholder: t("agent-view_0029"),
+        "aria-label": t("agent-view_0030"),
         name: "vault-search",
         autocomplete: "off",
         spellcheck: "false",
@@ -147,16 +148,16 @@ class AgentView extends ItemView {
     this.searchInput.addEventListener("keydown", (event) => {
       if (event.key === "Enter") this.search();
     });
-    searchRow.createEl("button", { text: "Search" }).addEventListener("click", () => this.search());
+    searchRow.createEl("button", { text: t("agent-view_0031") }).addEventListener("click", () => this.search());
     const contextLabel = body.createEl("label", { cls: "qt-agent-search-toggle" });
-    this.vaultToggle = contextLabel.createEl("input", { type: "checkbox", attr: { "aria-label": "Include a full-vault file index in chat" } });
+    this.vaultToggle = contextLabel.createEl("input", { type: "checkbox", attr: { "aria-label": t("agent-view_0032") } });
     contextLabel.appendText(" Include a full-vault file index in chat (opt-in)");
     this.vaultToggle.addEventListener("change", () => {
       this.includeVaultIndex = this.vaultToggle.checked;
     });
     this.resultsEl = body.createDiv({
       cls: "qt-agent-results",
-      attr: { role: "region", "aria-label": "Vault search results", "aria-busy": "false" },
+      attr: { role: "region", "aria-label": t("agent-view_0033"), "aria-busy": "false" },
     });
     this.searchStatusEl = body.createDiv({ cls: "qt-sr-only", attr: { role: "status", "aria-live": "polite" } });
   }
@@ -290,17 +291,17 @@ class AgentView extends ItemView {
       onNewChat: () => this.startNewChat(),
       quick: [
         {
-          label: "Ask about this note",
+          label: t("agent-view_0034"),
           detail: "A plain-language walkthrough of the note you have open, with one worked example.",
           run: () => tab.panel.askAboutActiveNote(),
         },
         {
-          label: "Summarize my notes",
+          label: t("agent-view_0035"),
           detail: "The key ideas in your notes, with citations.",
           prompt: "Summarize the most important ideas in my notes and cite the notes you use.",
         },
         {
-          label: "Make flashcards",
+          label: t("agent-view_0036"),
           detail: "Turn the key ideas in your notes into flashcards for review.",
           prompt: "Turn the key ideas in my notes into flashcards. Propose them for my review.",
         },
@@ -356,7 +357,7 @@ class AgentView extends ItemView {
       if (!record) record = normalizeSessions(ai.chatSessions).find((session) => session.id === key) || null;
     }
     if (!record || !Array.isArray(record.messages) || !record.messages.length) {
-      new Notice("There is nothing to export yet.");
+      new Notice(t("agent-view_0001"));
       return null;
     }
     const title = str(record.title).trim() || titleFromMessages(record.messages);
@@ -383,8 +384,8 @@ class AgentView extends ItemView {
       path = `${folder}/${base.replace(/\.md$/, ` ${suffix}.md`)}`;
       suffix += 1;
     }
-    await vault.create(path, text.endsWith("\n") ? text : `${text}\n`);
-    new Notice(`Exported this conversation to ${path}.`);
+    await vault.create(path, text.endsWith("\n") ? text : t("agent-view_0037", { text }));
+    new Notice(t("agent-view_0002", { path }));
     return path;
   }
 
@@ -399,11 +400,11 @@ class AgentView extends ItemView {
     const ai = this.plugin && this.plugin.settings ? this.plugin.settings.ai : null;
     const tab = this.activeTab();
     if (!ai || !tab) {
-      new Notice("There is no conversation to rewind.");
+      new Notice(t("agent-view_0003"));
       return false;
     }
     if (!this.canBranch()) {
-      new Notice("Rewind works on this device's Direct API transcript. OpenCode keeps its conversation on its server.", 8000);
+      new Notice(t("agent-view_0004"), 8000);
       return false;
     }
     const index = chatBranches.indexForTurn(tab.messages, turnNumber);
@@ -416,7 +417,7 @@ class AgentView extends ItemView {
     this.saveTabHistory(tab, plan.messages);
     this.updateTab(tab, { bookmarks });
     if (tab.panel && typeof tab.panel.prefillComposer === "function") tab.panel.prefillComposer(plan.text);
-    new Notice("Rewound this conversation. That question is back in the box; the later turns were removed.", 7000);
+    new Notice(t("agent-view_0005"), 7000);
     return true;
   }
 
@@ -425,11 +426,11 @@ class AgentView extends ItemView {
     const ai = this.plugin && this.plugin.settings ? this.plugin.settings.ai : null;
     const tab = this.activeTab();
     if (!ai || !tab) {
-      new Notice("There is no conversation to fork.");
+      new Notice(t("agent-view_0006"));
       return false;
     }
     if (!this.canBranch()) {
-      new Notice("Fork works on this device's Direct API transcript. OpenCode keeps its conversation on its server.", 8000);
+      new Notice(t("agent-view_0007"), 8000);
       return false;
     }
     const index = chatBranches.indexForTurn(tab.messages, turnNumber);
@@ -439,7 +440,7 @@ class AgentView extends ItemView {
       return false;
     }
     if (this.chatTabs.length >= MAX_TABS) {
-      new Notice(`You can have at most ${MAX_TABS} conversation tabs open. Close one first.`, 6000);
+      new Notice(t("agent-view_0008", { MAX_TABS }), 6000);
       return false;
     }
     const source = { model: tab.model, project: tab.project };
@@ -462,7 +463,7 @@ class AgentView extends ItemView {
   rewindLastQuestion() {
     const tab = this.activeTab();
     if (!tab) {
-      new Notice("There is no conversation to rewind.");
+      new Notice(t("agent-view_0009"));
       return false;
     }
     return this.rewindTurn(chatBranches.lastTurnNumber(tab.messages));
@@ -472,7 +473,7 @@ class AgentView extends ItemView {
   forkLastQuestion() {
     const tab = this.activeTab();
     if (!tab) {
-      new Notice("There is no conversation to fork.");
+      new Notice(t("agent-view_0010"));
       return false;
     }
     return this.forkTurn(chatBranches.lastTurnNumber(tab.messages));
@@ -641,7 +642,7 @@ class AgentView extends ItemView {
     if (!this.tabBar) return;
     this.tabBar.empty();
     this.tabBar.setAttr("role", "tablist");
-    this.tabBar.setAttr("aria-label", "Conversation tabs");
+    this.tabBar.setAttr("aria-label", t("agent-view_0042"));
     for (const tab of this.chatTabs) {
       const wrap = this.tabBar.createDiv({
         cls: `qt-chat-tab${tab.id === this.activeTabId ? " is-active" : ""}`,
@@ -651,7 +652,7 @@ class AgentView extends ItemView {
         cls: "qt-chat-tab-open",
         text: `${label}${tab.panel && tab.panel.busy ? " · streaming" : ""}${tab.queue.length ? ` · ${tab.queue.length} queued` : ""}`,
         attr: {
-          "aria-label": `Switch to ${label}`,
+          "aria-label": t("agent-view_0038", { label }),
           role: "tab",
           "aria-selected": tab.id === this.activeTabId ? "true" : "false",
         },
@@ -660,7 +661,7 @@ class AgentView extends ItemView {
       const close = wrap.createEl("button", {
         cls: "qt-chat-tab-close",
         text: "",
-        attr: { "aria-label": `Close ${label}` },
+        attr: { "aria-label": t("agent-view_0039", { label }) },
       });
       setIcon(close.createSpan({ cls: "qt-ic" }), "x");
       close.addEventListener("click", () => this.closeTab(tab.id));
@@ -668,7 +669,7 @@ class AgentView extends ItemView {
     const add = this.tabBar.createEl("button", {
       cls: "qt-chat-tab-new",
       text: "",
-      attr: { "aria-label": "Open another conversation tab", title: "New conversation tab" },
+      attr: { "aria-label": t("agent-view_0040"), title: "New conversation tab" },
     });
     setIcon(add.createSpan({ cls: "qt-ic" }), "plus");
     add.disabled = this.chatTabs.length >= MAX_TABS;
@@ -817,7 +818,7 @@ class AgentView extends ItemView {
     const ai = this.plugin && this.plugin.settings ? this.plugin.settings.ai : null;
     if (!ai) return false;
     if (this.chatTabs.length >= MAX_TABS) {
-      new Notice(`You can have at most ${MAX_TABS} conversation tabs open. Close one first.`, 6000);
+      new Notice(t("agent-view_0011", { MAX_TABS }), 6000);
       return false;
     }
     const current = this.activeTab();
@@ -891,7 +892,7 @@ class AgentView extends ItemView {
     const wasActive = this.activeTabId === tab.id;
     tab.open = false;
     if (tab.queue.length && !tab.messages.length) {
-      new Notice("Closed the tab. Its queued messages could not be saved without a conversation.", 7000);
+      new Notice(t("agent-view_0012"), 7000);
     }
     if (tab.messages.length || tab.queue.length) this.saveTabRecord(tab, { open: false });
     else this.plugin.settings.ai.chatSessions = removeSession(this.plugin.settings.ai.chatSessions, tab.id);
@@ -930,7 +931,7 @@ class AgentView extends ItemView {
     const current = this.activeTab();
     if (current) {
       if (current.queue.length && !current.messages.length) {
-        new Notice("Started a new chat. The previous tab had queued messages but no conversation to save them with.", 7000);
+        new Notice(t("agent-view_0013"), 7000);
       }
       if (current.messages.length) this.saveTabRecord(current, { open: false });
       this.removeTabPanel(current);
@@ -1193,8 +1194,8 @@ class AgentView extends ItemView {
       path = `${folder}/${chatFileName().replace(/\.md$/, ` ${suffix}.md`)}`;
       suffix += 1;
     }
-    await vault.create(path, text.endsWith("\n") ? text : `${text}\n`);
-    new Notice(`Saved this chat to ${path}.`);
+    await vault.create(path, text.endsWith("\n") ? text : t("agent-view_0041", { text }));
+    new Notice(t("agent-view_0014", { path }));
     return path;
   }
 
@@ -1215,13 +1216,13 @@ class AgentView extends ItemView {
     if (!value) return false;
     const ai = this.plugin && this.plugin.settings ? this.plugin.settings.ai : null;
     if (!ai || ai.enabled !== true) {
-      new Notice("Turn on AI before using Quick Chat.");
+      new Notice(t("agent-view_0015"));
       return false;
     }
     if (!this.chatPanel) this.openEmptyTab();
     const panel = this.chatPanel;
     if (!panel || typeof panel.send !== "function") {
-      new Notice("The Study agent could not open. Nothing was sent.");
+      new Notice(t("agent-view_0016"));
       return false;
     }
     const pending = panel.send(value);
@@ -1239,7 +1240,7 @@ class AgentView extends ItemView {
   async openBookmarkLink(value) {
     const parsed = chatBookmarks.parseBookmarkLink(value);
     if (!parsed) {
-      new Notice("That chat link is not valid. Copy the link again from a bookmarked message.");
+      new Notice(t("agent-view_0017"));
       return false;
     }
     const ai = this.plugin && this.plugin.settings ? this.plugin.settings.ai : null;
@@ -1248,17 +1249,17 @@ class AgentView extends ItemView {
     if (!tab) {
       const saved = normalizeSessions(ai.chatSessions).find((session) => session.id === parsed.chatId);
       if (!saved) {
-        new Notice("That conversation no longer exists. It may have been deleted.", 7000);
+        new Notice(t("agent-view_0018"), 7000);
         return false;
       }
       if (!this.resumeChat(parsed.chatId)) {
-        new Notice("That conversation could not be opened. It may have been deleted.", 7000);
+        new Notice(t("agent-view_0019"), 7000);
         return false;
       }
       tab = this.tabById(parsed.chatId);
     }
     if (!tab) {
-      new Notice("That conversation is not available in this Study agent.", 7000);
+      new Notice(t("agent-view_0020"), 7000);
       return false;
     }
     if (this.activeTabId !== tab.id) this.switchTab(tab.id);
@@ -1268,8 +1269,8 @@ class AgentView extends ItemView {
     const history = tab.messages && tab.messages.length ? tab.messages : displayed;
     const found = chatBookmarks.resolveBookmark(history, parsed.bookmark);
     if (!found.ok) {
-      if (tab.panel && tab.panel.status) tab.panel.status.setText("That message is no longer in this conversation. It may have been deleted or compacted.");
-      new Notice("That message is no longer in this conversation. It may have been deleted or compacted.", 7000);
+      if (tab.panel && tab.panel.status) tab.panel.status.setText(t("agent-view_0021"));
+      new Notice(t("agent-view_0022"), 7000);
       return false;
     }
     if (tab.panel && typeof tab.panel.focusMessage === "function") tab.panel.focusMessage(found.index);
@@ -1319,7 +1320,7 @@ class AgentView extends ItemView {
       return;
     }
     if (!this.results.length) {
-      this.resultsEl.setText("No matching notes.");
+      this.resultsEl.setText(t("agent-view_0023"));
       this.announceResults("No matching notes.");
       return;
     }
@@ -1343,7 +1344,7 @@ class AgentView extends ItemView {
     const query = str(this.searchInput.value).trim();
     if (!query) return;
     if (this.searchDetails) this.searchDetails.open = true;
-    this.resultsEl.setText("Searching…");
+    this.resultsEl.setText(t("agent-view_0024"));
     this.resultsEl.setAttr("aria-busy", "true");
     this.announceResults("Searching…");
     try {
@@ -1354,7 +1355,7 @@ class AgentView extends ItemView {
       return;
     }
     this.paintResults();
-    if (this.results.length) new Notice("Citations added to the next chat question.");
+    if (this.results.length) new Notice(t("agent-view_0025"));
   }
 
   async insertReply(text) {

@@ -12,6 +12,7 @@
  * attachments this importer does not copy, and the refusal says so.
  */
 const { str } = require("./util");
+const { t, tp } = require("./strings");
 
 const SERVICES = {
   evernote: "Evernote",
@@ -493,32 +494,32 @@ function detectServiceExport(text, filename) {
       error: "Bear's .textbundle/.textpack bundles are not imported: they hold attachments and binary resources this importer does not copy. Export the notes as Markdown instead.",
     };
   }
-  if (/\.enex$/i.test(lower) || /<en-export[\s>]/i.test(source)) return { ok: true, kind: "evernote", service: "Evernote", label: "Evernote" };
-  if (/<div[^>]*class="[^"]*\bcontent\b/i.test(source) && /<html[\s>]/i.test(source)) return { ok: true, kind: "keep", service: "Google Keep", label: "Google Keep" };
+  if (/\.enex$/i.test(lower) || /<en-export[\s>]/i.test(source)) return { ok: true, kind: "evernote", service: "Evernote", label: t("service-import_0001") };
+  if (/<div[^>]*class="[^"]*\bcontent\b/i.test(source) && /<html[\s>]/i.test(source)) return { ok: true, kind: "keep", service: "Google Keep", label: t("service-import_0002") };
   if (/^[[{]/.test(source)) {
     try {
       const data = JSON.parse(source);
       const list = Array.isArray(data) ? data : null;
       if (list && list.some((entry) => entry && ("textContent" in entry || "listContent" in entry || "createdTimestampUsec" in entry))) {
-        return { ok: true, kind: "keep", service: "Google Keep", label: "Google Keep" };
+        return { ok: true, kind: "keep", service: "Google Keep", label: t("service-import_0003") };
       }
       if (list && list.some((entry) => entry && ("create-time" in entry || "children" in entry))) {
-        return { ok: true, kind: "roam", service: "Roam", label: "Roam" };
+        return { ok: true, kind: "roam", service: "Roam", label: t("service-import_0004") };
       }
-      if (data && Array.isArray(data.records)) return { ok: true, kind: "airtable", service: "Airtable", label: "Airtable" };
+      if (data && Array.isArray(data.records)) return { ok: true, kind: "airtable", service: "Airtable", label: t("service-import_0005") };
     } catch (e) {
       return { ok: false, error: "That file starts like JSON but cannot be read as JSON." };
     }
   }
   const sniff = source.replace(/\r\n?/g, "\n");
   if (/\.csv$/i.test(lower) || (/^[^,\n]+,[^\n]*\n/.test(sniff) && sniff.includes("\n") && !/^#/.test(sniff))) {
-    return { ok: true, kind: "database", service: "Airtable or Notion CSV", label: "Airtable or Notion CSV" };
+    return { ok: true, kind: "database", service: "Airtable or Notion CSV", label: t("service-import_0006") };
   }
   if (/\.md$/i.test(lower) || /^#{1,3}[ \t]+\S/m.test(source)) {
     if (/(^|\s)#[A-Za-z][A-Za-z0-9/_-]*/.test(source) && !/^[ \t]*tags?[ \t]*:/im.test(source)) {
-      return { ok: true, kind: "bear", service: "Bear", label: "Bear" };
+      return { ok: true, kind: "bear", service: "Bear", label: t("service-import_0007") };
     }
-    return { ok: true, kind: "notion", service: "Notion", label: "Notion" };
+    return { ok: true, kind: "notion", service: "Notion", label: t("service-import_0008") };
   }
   if (/<html[\s>]/i.test(source)) return { ok: false, error: "That HTML page is not a Google Keep Takeout note (no note content container)." };
   return { ok: false, error: "That export is not one of the supported formats (Evernote .enex, Google Keep JSON/HTML, Airtable JSON/CSV, Notion CSV/Markdown, Bear Markdown, Roam JSON)." };

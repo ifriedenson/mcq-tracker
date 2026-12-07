@@ -1,0 +1,432 @@
+{
+  "review-settings_0001": {
+    "en": "Auto by pane width",
+    "es": "Automático según el ancho del panel",
+    "ctx": "dropdown option @70",
+    "vars": []
+  },
+  "review-settings_0002": {
+    "en": "One row",
+    "es": "Una fila",
+    "ctx": "dropdown option @71",
+    "vars": []
+  },
+  "review-settings_0003": {
+    "en": "Stacked list",
+    "es": "Lista apilada",
+    "ctx": "dropdown option @72",
+    "vars": []
+  },
+  "review-settings_0004": {
+    "en": "Monday",
+    "es": "lunes",
+    "ctx": "dropdown option @308",
+    "vars": []
+  },
+  "review-settings_0005": {
+    "en": "Sunday",
+    "es": "domingo",
+    "ctx": "dropdown option @309",
+    "vars": []
+  },
+  "review-settings_0006": {
+    "en": "Enable the docked review bar",
+    "es": "Activar la barra de repaso acoplada",
+    "ctx": ".setName @23",
+    "vars": []
+  },
+  "review-settings_0007": {
+    "en": "Show Again/Hard/Good/Easy under a due note, with the exact next interval on each button.",
+    "es": "Mostrar Otra vez/Difícil/Bien/Fácil bajo una nota pendiente, con el intervalo exacto siguiente en cada botón.",
+    "ctx": ".setDesc @24",
+    "vars": []
+  },
+  "review-settings_0008": {
+    "en": "Keyboard grading",
+    "es": "Calificación por teclado",
+    "ctx": ".setName @34",
+    "vars": []
+  },
+  "review-settings_0009": {
+    "en": "Use 1–4 (or 0–5) to grade, n to skip, p to postpone one day and u to undo. Typing in a field is left alone.",
+    "es": "Usar 1–4 (o 0–5) para calificar, n para omitir, p para posponer un día y u para deshacer. Lo que se escriba en un campo no se toca.",
+    "ctx": ".setDesc @35",
+    "vars": []
+  },
+  "review-settings_0010": {
+    "en": "Requeue missed notes in this session",
+    "es": "Recuperar las notas falladas en esta sesión",
+    "ctx": ".setName @44",
+    "vars": []
+  },
+  "review-settings_0011": {
+    "en": "A missed note moves behind the notes still waiting and returns before the run ends. A limit prevents one impossible note from trapping the session.",
+    "es": "Una nota fallada pasa detrás de las notas que aún esperan y vuelve antes de que termine la serie. Un límite impide que una nota imposible bloquee la sesión.",
+    "ctx": ".setDesc @45",
+    "vars": []
+  },
+  "review-settings_0012": {
+    "en": "Requeue limit",
+    "es": "Límite de recuperación",
+    "ctx": ".setName @54",
+    "vars": []
+  },
+  "review-settings_0013": {
+    "en": "How many times one note may return in a single session.",
+    "es": "Cuántas veces puede volver una nota en una misma sesión.",
+    "ctx": ".setDesc @55",
+    "vars": []
+  },
+  "review-settings_0014": {
+    "en": "Grade layout",
+    "es": "Disposición de calificación",
+    "ctx": ".setName @67",
+    "vars": []
+  },
+  "review-settings_0015": {
+    "en": "How the four grading buttons are arranged under the note: one row, a stacked list, or auto by pane width.",
+    "es": "Cómo se colocan los cuatro botones de calificación bajo la nota: en una fila, en lista apilada o automático según el ancho del panel.",
+    "ctx": ".setDesc @68",
+    "vars": []
+  },
+  "review-settings_0016": {
+    "en": "Save a session report",
+    "es": "Guardar un informe de sesión",
+    "ctx": ".setName @80",
+    "vars": []
+  },
+  "review-settings_0017": {
+    "en": "When a docked review run ends, offer a Save session report button and add the same action as a command.",
+    "es": "Cuando termina una serie de repaso acoplada, ofrecer un botón de Guardar informe de sesión y añadir la misma acción como comando.",
+    "ctx": ".setDesc @81",
+    "vars": []
+  },
+  "review-settings_0018": {
+    "en": "Session report folder",
+    "es": "Carpeta de informes de sesión",
+    "ctx": ".setName @90",
+    "vars": []
+  },
+  "review-settings_0019": {
+    "en": "Vault folder for the report note. Leave empty to write it at the vault root.",
+    "es": "Carpeta del vault para la nota de informe. Vacío para escribirla en la raíz del vault.",
+    "ctx": ".setDesc @91",
+    "vars": []
+  },
+  "review-settings_0020": {
+    "en": "Review reports",
+    "es": "Informes de repaso",
+    "ctx": ".setPlaceholder @93",
+    "vars": []
+  },
+  "review-settings_0021": {
+    "en": "Lapse checkpoint",
+    "es": "Control de olvidos",
+    "ctx": ".setName @102",
+    "vars": []
+  },
+  "review-settings_0022": {
+    "en": "After this many Again ratings in a row, offer Reset, Rest for a week, Remove from review or Carry on.",
+    "es": "Tras esta cantidad de calificaciones Otra vez seguidas, ofrecer Restablecer, Descansar una semana, Quitar del repaso o Seguir.",
+    "ctx": ".setDesc @102",
+    "vars": []
+  },
+  "review-settings_0023": {
+    "en": "Due now",
+    "es": "Pendiente ahora",
+    "ctx": ".setName @116",
+    "vars": []
+  },
+  "review-settings_0024": {
+    "en": "Open next due note",
+    "es": "Abrir la siguiente nota pendiente",
+    "ctx": ".setButtonText @117",
+    "vars": []
+  },
+  "review-settings_0025": {
+    "en": "Whole-note queue settings",
+    "es": "Ajustes de la cola de notas completas",
+    "ctx": ".setName @119",
+    "vars": []
+  },
+  "review-settings_0026": {
+    "en": "Note sets, priorities and the review limit stay on the MCQ Tracker page, Review tab.",
+    "es": "Los conjuntos de notas, las prioridades y el límite de repaso están en la página de MCQ Tracker, pestaña Repaso.",
+    "ctx": ".setDesc @120",
+    "vars": []
+  },
+  "review-settings_0027": {
+    "en": "Open review settings",
+    "es": "Abrir los ajustes de repaso",
+    "ctx": ".setButtonText @121",
+    "vars": []
+  },
+  "review-settings_0028": {
+    "en": "Enable Review calendar",
+    "es": "Activar el calendario de repaso",
+    "ctx": ".setName @133",
+    "vars": []
+  },
+  "review-settings_0029": {
+    "en": "Adds its view, ribbon button and commands.",
+    "es": "Añade su vista, su botón en la cinta y sus comandos.",
+    "ctx": ".setDesc @134",
+    "vars": []
+  },
+  "review-settings_0030": {
+    "en": "Minutes per note review",
+    "es": "Minutos por repaso de nota",
+    "ctx": ".setName @144",
+    "vars": []
+  },
+  "review-settings_0031": {
+    "en": "Fallback estimate for notes with no recorded review time. Recorded average times are used when available.",
+    "es": "Estimación de reserva para notas sin tiempo de repaso registrado. Cuando hay tiempos medios registrados, se usan esos.",
+    "ctx": ".setDesc @145",
+    "vars": []
+  },
+  "review-settings_0032": {
+    "en": "Minutes per card review",
+    "es": "Minutos por repaso de tarjeta",
+    "ctx": ".setName @158",
+    "vars": []
+  },
+  "review-settings_0033": {
+    "en": "Fallback estimate for cards with no recorded review time.",
+    "es": "Estimación de reserva para tarjetas sin tiempo de repaso registrado.",
+    "ctx": ".setDesc @159",
+    "vars": []
+  },
+  "review-settings_0034": {
+    "en": "Include cards",
+    "es": "Incluir tarjetas",
+    "ctx": ".setName @173",
+    "vars": []
+  },
+  "review-settings_0035": {
+    "en": "Show card due dates beside whole-note due dates.",
+    "es": "Mostrar las fechas de vencimiento de tarjetas junto a las de notas completas.",
+    "ctx": ".setDesc @173",
+    "vars": []
+  },
+  "review-settings_0036": {
+    "en": "Detect a folder's main note",
+    "es": "Detectar la nota principal de una carpeta",
+    "ctx": ".setName @182",
+    "vars": []
+  },
+  "review-settings_0037": {
+    "en": "When adding a folder, offer the note with the most outgoing links as its main note.",
+    "es": "Al añadir una carpeta, ofrecer como nota principal la que tenga más enlaces salientes.",
+    "ctx": ".setDesc @183",
+    "vars": []
+  },
+  "review-settings_0038": {
+    "en": "Next 7 days",
+    "es": "Próximos 7 días",
+    "ctx": ".setName @193",
+    "vars": []
+  },
+  "review-settings_0039": {
+    "en": "Open review calendar",
+    "es": "Abrir el calendario de repaso",
+    "ctx": ".setButtonText @194",
+    "vars": []
+  },
+  "review-settings_0040": {
+    "en": "Add this note",
+    "es": "Añadir esta nota",
+    "ctx": ".setButtonText @195",
+    "vars": []
+  },
+  "review-settings_0041": {
+    "en": "Add this folder",
+    "es": "Añadir esta carpeta",
+    "ctx": ".setButtonText @196",
+    "vars": []
+  },
+  "review-settings_0042": {
+    "en": "Enable Study statistics",
+    "es": "Activar las Estadísticas de estudio",
+    "ctx": ".setName @208",
+    "vars": []
+  },
+  "review-settings_0043": {
+    "en": "Adds its view, ribbon button and command.",
+    "es": "Añade su vista, su botón en la cinta y su comando.",
+    "ctx": ".setDesc @209",
+    "vars": []
+  },
+  "review-settings_0044": {
+    "en": "Leech list threshold",
+    "es": "Umbral de la lista de tarjetas difíciles",
+    "ctx": ".setName @219",
+    "vars": []
+  },
+  "review-settings_0045": {
+    "en": "Show an item after this many lapses. It is only a report; no item is suspended here.",
+    "es": "Mostrar un elemento tras esta cantidad de olvidos. Es solo un informe; aquí no se suspende ningún elemento.",
+    "ctx": ".setDesc @220",
+    "vars": []
+  },
+  "review-settings_0046": {
+    "en": "Track two-day durable recall",
+    "es": "Registrar el recuerdo duradero de dos días",
+    "ctx": ".setName @233",
+    "vars": []
+  },
+  "review-settings_0047": {
+    "en": "A correct review counts as durable only after a correct recall on two distinct calendar days. A miss starts the run again; the review history itself is unchanged.",
+    "es": "Un repaso correcto solo cuenta como duradero tras un recuerdo correcto en dos días naturales distintos. Un fallo reinicia la serie; el historial de repaso no cambia.",
+    "ctx": ".setDesc @234",
+    "vars": []
+  },
+  "review-settings_0048": {
+    "en": "Durable recall days",
+    "es": "Días de recuerdo duradero",
+    "ctx": ".setName @244",
+    "vars": []
+  },
+  "review-settings_0049": {
+    "en": "Distinct days required before an item is reported as durable (2–10).",
+    "es": "Días distintos necesarios para considerar duradero un elemento (2–10).",
+    "ctx": ".setDesc @244",
+    "vars": []
+  },
+  "review-settings_0050": {
+    "en": "Heatmap weeks",
+    "es": "Semanas del mapa de calor",
+    "ctx": ".setName @258",
+    "vars": []
+  },
+  "review-settings_0051": {
+    "en": "How many weeks of permanent per-day counters to show.",
+    "es": "Cuántas semanas de contadores diarios permanentes mostrar.",
+    "ctx": ".setDesc @258",
+    "vars": []
+  },
+  "review-settings_0052": {
+    "en": "Open the dashboard",
+    "es": "Abrir el panel",
+    "ctx": ".setName @272",
+    "vars": []
+  },
+  "review-settings_0053": {
+    "en": "The dashboard is independent of the accuracy-by-skill charts on the Insights page.",
+    "es": "El panel es independiente de los gráficos de precisión por tema de la página de análisis.",
+    "ctx": ".setDesc @272",
+    "vars": []
+  },
+  "review-settings_0054": {
+    "en": "Open Study statistics",
+    "es": "Abrir las Estadísticas de estudio",
+    "ctx": ".setButtonText @273",
+    "vars": []
+  },
+  "review-settings_0055": {
+    "en": "Enable Local events",
+    "es": "Activar los eventos locales",
+    "ctx": ".setName @285",
+    "vars": []
+  },
+  "review-settings_0056": {
+    "en": "Adds its view, ribbon button and commands.",
+    "es": "Añade su vista, su botón en la cinta y sus comandos.",
+    "ctx": ".setDesc @285",
+    "vars": []
+  },
+  "review-settings_0057": {
+    "en": "Default category",
+    "es": "Categoría predeterminada",
+    "ctx": ".setName @296",
+    "vars": []
+  },
+  "review-settings_0058": {
+    "en": "The category selected for a new event.",
+    "es": "La categoría seleccionada para un evento nuevo.",
+    "ctx": ".setDesc @296",
+    "vars": []
+  },
+  "review-settings_0059": {
+    "en": "Week starts on",
+    "es": "La semana empieza en",
+    "ctx": ".setName @306",
+    "vars": []
+  },
+  "review-settings_0060": {
+    "en": "Used by the month grid.",
+    "es": "Lo usa la cuadrícula del mes.",
+    "ctx": ".setDesc @306",
+    "vars": []
+  },
+  "review-settings_0061": {
+    "en": "Events",
+    "es": "Eventos",
+    "ctx": ".setName @318",
+    "vars": []
+  },
+  "review-settings_0062": {
+    "en": "Open events",
+    "es": "Abrir los eventos",
+    "ctx": ".setButtonText @319",
+    "vars": []
+  },
+  "review-settings_0063": {
+    "en": "New event",
+    "es": "Evento nuevo",
+    "ctx": ".setButtonText @320",
+    "vars": []
+  },
+  "review-settings_0064.one": {
+    "en": "{due} note in the whole-note queue; {fresh} new.",
+    "es": "Cola de notas completas: {due}; nuevas: {fresh}.",
+    "ctx": "whole-note queue desc, plural one",
+    "vars": [
+      "due",
+      "fresh"
+    ]
+  },
+  "review-settings_0064.other": {
+    "en": "{due} notes in the whole-note queue; {fresh} new.",
+    "es": "Cola de notas completas: {due}; nuevas: {fresh}.",
+    "ctx": "whole-note queue desc, plural other",
+    "vars": [
+      "due",
+      "fresh"
+    ]
+  },
+  "review-settings_0065.one": {
+    "en": "{total} review · {workload} estimated.",
+    "es": "{total} repaso · {workload} estimados.",
+    "ctx": "7-day forecast desc, plural one",
+    "vars": [
+      "total",
+      "workload"
+    ]
+  },
+  "review-settings_0065.other": {
+    "en": "{total} reviews · {workload} estimated.",
+    "es": "{total} repasos · {workload} estimados.",
+    "ctx": "7-day forecast desc, plural other",
+    "vars": [
+      "total",
+      "workload"
+    ]
+  },
+  "review-settings_0066.one": {
+    "en": "{count} local event.",
+    "es": "{count} evento local.",
+    "ctx": "local events desc, plural one",
+    "vars": [
+      "count"
+    ]
+  },
+  "review-settings_0066.other": {
+    "en": "{count} local events.",
+    "es": "{count} eventos locales.",
+    "ctx": "local events desc, plural other",
+    "vars": [
+      "count"
+    ]
+  }
+}

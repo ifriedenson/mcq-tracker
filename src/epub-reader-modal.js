@@ -12,10 +12,11 @@ const { Modal, Notice, Setting } = require("obsidian");
 const epub = require("./epub");
 const epubAnnotations = require("./epub-annotations");
 const { errorDetail, str } = require("./util");
+const { t, tp } = require("./strings");
 
 class EpubReaderModal extends QtModal {
   qtDialogLabel() {
-    return "EPUB reader";
+    return t("epub-reader-modal_0007");
   }
 
   constructor(app, plugin, options) {
@@ -70,10 +71,10 @@ class EpubReaderModal extends QtModal {
     if (!this.book) return;
     const nav = el.createDiv({ cls: "qt-epub-nav" });
     nav.createDiv({ cls: "qt-epub-count", text: `Chapter ${this.chapter} of ${this.book.total}` });
-    const previous = nav.createEl("button", { text: "Previous" });
+    const previous = nav.createEl("button", { text: t("epub-reader-modal_0003") });
     previous.disabled = this.chapter <= 1;
     previous.onclick = () => this.goTo(this.chapter - 1);
-    const next = nav.createEl("button", { text: "Next" });
+    const next = nav.createEl("button", { text: t("epub-reader-modal_0004") });
     next.disabled = this.chapter >= this.book.total;
     next.onclick = () => this.goTo(this.chapter + 1);
     if (this.damaged.length) {
@@ -90,12 +91,12 @@ class EpubReaderModal extends QtModal {
       const mark = actions.createEl("button", { text: row.ids.length ? "Update highlight" : "Highlight" });
       mark.onclick = () => this.mark(row);
       for (const annotation of row.annotations) {
-        const remove = actions.createEl("button", { text: "Remove" });
+        const remove = actions.createEl("button", { text: t("epub-reader-modal_0005") });
         remove.onclick = () => this.remove(annotation.id);
       }
     }
     new Setting(el)
-      .setName("Colour")
+      .setName(t("epub-reader-modal_0001"))
       .addDropdown((dropdown) => {
         for (const color of epubAnnotations.COLORS) dropdown.addOption(color, color);
         dropdown.setValue(this.color);
@@ -125,10 +126,10 @@ class EpubReaderModal extends QtModal {
         color: this.color,
       });
       await this.load();
-      new Notice("Highlight saved beside the book.");
+      new Notice(t("epub-reader-modal_0002"));
       return true;
     } catch (e) {
-      new Notice(`Could not save the highlight beside the book: ${errorDetail(e)}. The book and its annotations are unchanged; try again.`, 9000);
+      new Notice(t("epub-reader-modal_no_save_highlight", { detail: errorDetail(e) }), 9000);
       return false;
     }
   }
@@ -147,7 +148,7 @@ class EpubReaderModal extends QtModal {
       await this.load();
       return true;
     } catch (e) {
-      new Notice(`Could not save the note beside the book: ${errorDetail(e)}. The book and its annotations are unchanged; try again.`, 9000);
+      new Notice(t("epub-reader-modal_no_save_note", { detail: errorDetail(e) }), 9000);
       return false;
     }
   }
@@ -157,22 +158,22 @@ class EpubReaderModal extends QtModal {
       if (typeof this.plugin.deleteWithUndo !== "function") {
         const removedDirectly = await this.plugin.deleteEpubAnnotation(this.path, id);
         await this.load();
-        if (!removedDirectly) new Notice(`There is no annotation ${str(id)} in this book.`);
+        if (!removedDirectly) new Notice(t("epub-reader-modal_no_annotation", { id: str(id) }));
         return removedDirectly;
       }
       const sidecar = epubAnnotations.sidecarPathFor(this.path);
       const file = this.plugin.app.vault.getAbstractFileByPath(sidecar);
       const removed = await this.plugin.deleteWithUndo({
-        label: "that highlight",
+        label: t("epub-reader-modal_0006"),
         capture: () => (file ? this.plugin.app.vault.cachedRead(file) : ""),
         restore: (text) => (file ? this.plugin.app.vault.modify(file, text) : Promise.resolve()),
         remove: () => this.plugin.deleteEpubAnnotation(this.path, id),
         onChange: () => this.load(),
       });
-      if (!removed) new Notice(`There is no annotation ${str(id)} in this book.`);
+      if (!removed) new Notice(t("epub-reader-modal_no_annotation", { id: str(id) }));
       return removed;
     } catch (e) {
-      new Notice(`Could not remove that annotation: ${errorDetail(e)}. Nothing was changed; try again.`, 9000);
+      new Notice(t("epub-reader-modal_no_remove", { detail: errorDetail(e) }), 9000);
       return false;
     }
   }

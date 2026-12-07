@@ -71,7 +71,7 @@ function normalizeAnnotation(input) {
   const boxes = type === "text" ? normalizeTextBoxes(src.boxes) : [];
   const areas = MARK_TYPES.includes(type) ? normalizeHighlightAreas(src.areas) : [];
   const tags = normalizeTags(src.tags);
-  if (!quote && !note && !text && !strokes.length && !boxes.length && !areas.length) throw new Error("Add a quote, note or text, or draw some ink, for the annotation.");
+  if (!quote && !note && !text && !strokes.length && !boxes.length && !areas.length) throw new Error(t("pdf-annotations_0001"));
   const out = {
     id: str(src.id).trim() || newAnnotationId(),
     page,
@@ -177,6 +177,7 @@ function removeAnnotation(text, id, meta) {
 }
 
 const { formatPdfDeepLink, unionRect } = require("./pdf-deep-link");
+const { t, tp } = require("./strings");
 
 /**
  * `[[file.pdf#page=3&annotation=ann-1&rect=…]]`, or "" when the path, page or id

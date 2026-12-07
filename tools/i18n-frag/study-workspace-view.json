@@ -1,0 +1,1917 @@
+{
+  "study-workspace-view_0001": {
+    "en": "No matching exam topics found. Add topics to the exam note or type them here.",
+    "ctx": "new Notice @686",
+    "vars": []
+  },
+  "study-workspace-view_0002": {
+    "en": "Feynman",
+    "ctx": "prop label: @50",
+    "vars": []
+  },
+  "study-workspace-view_0003": {
+    "en": "Recall",
+    "ctx": "prop label: @51",
+    "vars": []
+  },
+  "study-workspace-view_0004": {
+    "en": "Topic planner",
+    "ctx": "prop label: @52",
+    "vars": []
+  },
+  "study-workspace-view_0005": {
+    "en": "Study Flow",
+    "ctx": "prop label: @53",
+    "vars": []
+  },
+  "study-workspace-view_0006": {
+    "en": "Subjects",
+    "ctx": "prop label: @54",
+    "vars": []
+  },
+  "study-workspace-view_0007": {
+    "en": "Courses",
+    "ctx": "prop label: @55",
+    "vars": []
+  },
+  "study-workspace-view_0008": {
+    "en": "Tasks",
+    "ctx": "prop label: @56",
+    "vars": []
+  },
+  "study-workspace-view_0009": {
+    "en": "Time blocks",
+    "ctx": "prop label: @57",
+    "vars": []
+  },
+  "study-workspace-view_0010": {
+    "en": "Annotations",
+    "ctx": "prop label: @58",
+    "vars": []
+  },
+  "study-workspace-view_0011": {
+    "en": "Deep Notes",
+    "ctx": "prop label: @59",
+    "vars": []
+  },
+  "study-workspace-view_0012": {
+    "en": "Retention",
+    "ctx": "prop label: @60",
+    "vars": []
+  },
+  "study-workspace-view_0013": {
+    "en": "Vocabulary",
+    "ctx": "prop label: @61",
+    "vars": []
+  },
+  "study-workspace-view_0014": {
+    "en": "Reading library",
+    "ctx": "prop label: @62",
+    "vars": []
+  },
+  "study-workspace-view_0015": {
+    "en": "Citations",
+    "ctx": "prop label: @63",
+    "vars": []
+  },
+  "study-workspace-view_0016": {
+    "en": "Quiz index",
+    "ctx": "prop label: @64",
+    "vars": []
+  },
+  "study-workspace-view_0017": {
+    "en": "Course health",
+    "ctx": "prop label: @65",
+    "vars": []
+  },
+  "study-workspace-view_0018": {
+    "en": "Lecture notes",
+    "ctx": "prop label: @66",
+    "vars": []
+  },
+  "study-workspace-view_0019": {
+    "en": "Read aloud",
+    "ctx": "prop label: @67",
+    "vars": []
+  },
+  "study-workspace-view_0020": {
+    "en": "Bookmarks",
+    "ctx": "prop label: @68",
+    "vars": []
+  },
+  "study-workspace-view_0021": {
+    "en": "AI feedback",
+    "ctx": "prop label: @69",
+    "vars": []
+  },
+  "study-workspace-view_0022": {
+    "en": "PDF annotations",
+    "ctx": "prop label: @70",
+    "vars": []
+  },
+  "study-workspace-view_0023": {
+    "en": "Study Workspace",
+    "ctx": "prop text: @341",
+    "vars": []
+  },
+  "study-workspace-view_0024": {
+    "en": "Study Workspace",
+    "ctx": "prop text: @342",
+    "vars": []
+  },
+  "study-workspace-view_0025": {
+    "en": "Guided, local study workflows. Each tab has its own settings switch.",
+    "ctx": "prop text: @343",
+    "vars": []
+  },
+  "study-workspace-view_0026": {
+    "en": "Section",
+    "ctx": "prop text: @345",
+    "vars": []
+  },
+  "study-workspace-view_0027": {
+    "en": "Study Workspace sections",
+    "ctx": "prop \"aria-label\": @350",
+    "vars": []
+  },
+  "study-workspace-view_0028": {
+    "en": "Study Workspace is off",
+    "ctx": "prop text: @396",
+    "vars": []
+  },
+  "study-workspace-view_0029": {
+    "en": "Feynman Learning, Recall Scheduler, the topic planner, Study Flow, Subject Manager, Courses, Tasks, Time blocks, the citation library, Annotations, Deep Notes, Retention, Vocabulary, the Quiz index, Course health, the lecture-note compiler, Read aloud, audio Bookmarks, Feynman AI feedback, the PDF annotation index and the Reading library each have their own switch under Settings, Global, Modules.",
+    "ctx": "prop text: @399",
+    "vars": []
+  },
+  "study-workspace-view_0030": {
+    "en": "Open settings",
+    "ctx": "prop text: @401",
+    "vars": []
+  },
+  "study-workspace-view_0031": {
+    "en": "First run",
+    "ctx": "prop text: @441",
+    "vars": []
+  },
+  "study-workspace-view_0032": {
+    "en": "Start a Feynman cycle",
+    "ctx": "prop text: @455",
+    "vars": []
+  },
+  "study-workspace-view_0033": {
+    "en": "Explain a concept in four steps, then score your explanation. Nothing leaves this vault.",
+    "ctx": "prop text: @456",
+    "vars": []
+  },
+  "study-workspace-view_0034": {
+    "en": "Start cycle",
+    "ctx": "prop text: @461",
+    "vars": []
+  },
+  "study-workspace-view_0035": {
+    "en": "Saved cycles",
+    "ctx": "prop text: @484",
+    "vars": []
+  },
+  "study-workspace-view_0036": {
+    "en": "{course}{state}{score}",
+    "es": "{course}{state}{score}",
+    "ctx": "session meta (rebuilt, human)",
+    "vars": [
+      "course",
+      "state",
+      "score"
+    ]
+  },
+  "study-workspace-view_0037": {
+    "en": "Delete",
+    "ctx": "prop text: @501",
+    "vars": []
+  },
+  "study-workspace-view_0038": {
+    "en": "Open for editing",
+    "ctx": "prop text: @527",
+    "vars": []
+  },
+  "study-workspace-view_0039": {
+    "en": "Feynman explanation",
+    "ctx": "prop \"aria-label\": @537",
+    "vars": []
+  },
+  "study-workspace-view_0040": {
+    "en": "Back",
+    "ctx": "prop text: @543",
+    "vars": []
+  },
+  "study-workspace-view_0041": {
+    "en": "{value}/5",
+    "ctx": "prop text: @574",
+    "vars": [
+      "value"
+    ]
+  },
+  "study-workspace-view_0042": {
+    "en": "Build a recall queue",
+    "ctx": "prop text: @596",
+    "vars": []
+  },
+  "study-workspace-view_0043": {
+    "en": "Review headings or knowledge fragments from Markdown notes. Ratings are stored locally; note text is never rewritten.",
+    "ctx": "prop text: @597",
+    "vars": []
+  },
+  "study-workspace-view_0044": {
+    "en": "Headings",
+    "ctx": "prop label: @600",
+    "vars": []
+  },
+  "study-workspace-view_0045": {
+    "en": "Knowledge fragments",
+    "ctx": "prop label: @601",
+    "vars": []
+  },
+  "study-workspace-view_0046": {
+    "en": "Build queue",
+    "ctx": "prop text: @609",
+    "vars": []
+  },
+  "study-workspace-view_0047": {
+    "en": "Queue complete",
+    "ctx": "prop text: @629",
+    "vars": []
+  },
+  "study-workspace-view_0048": {
+    "en": "No more due units in this queue. Build another queue later or switch modes.",
+    "ctx": "prop text: @630",
+    "vars": []
+  },
+  "study-workspace-view_0049": {
+    "en": "Reveal",
+    "ctx": "prop text: @642",
+    "vars": []
+  },
+  "study-workspace-view_0050": {
+    "en": "New topic plan",
+    "ctx": "prop text: @667",
+    "vars": []
+  },
+  "study-workspace-view_0051": {
+    "en": "New topic plan",
+    "ctx": "prop text: @668",
+    "vars": []
+  },
+  "study-workspace-view_0052": {
+    "en": "Plan repeated passes over a course's topics. Buffer days stay free before the exam.",
+    "ctx": "prop text: @669",
+    "vars": []
+  },
+  "study-workspace-view_0053": {
+    "en": "Use exam topics",
+    "ctx": "prop text: @677",
+    "vars": []
+  },
+  "study-workspace-view_0054": {
+    "en": "Create plan",
+    "ctx": "prop text: @695",
+    "vars": []
+  },
+  "study-workspace-view_0055": {
+    "en": "Add a topic",
+    "ctx": "prop text: @740",
+    "vars": []
+  },
+  "study-workspace-view_0056": {
+    "en": "Add topic",
+    "ctx": "prop text: @744",
+    "vars": []
+  },
+  "study-workspace-view_0057": {
+    "en": "No topics yet. Add the first one above.",
+    "ctx": "prop text: @750",
+    "vars": []
+  },
+  "study-workspace-view_0058": {
+    "en": "+1 pass",
+    "ctx": "prop text: @759",
+    "vars": []
+  },
+  "study-workspace-view_0059": {
+    "en": "Remove",
+    "ctx": "prop text: @764",
+    "vars": []
+  },
+  "study-workspace-view_0060": {
+    "en": "Day-level allocation",
+    "ctx": "prop text: @771",
+    "vars": []
+  },
+  "study-workspace-view_0061": {
+    "en": "No study days fit before the buffer.",
+    "ctx": "prop text: @774",
+    "vars": []
+  },
+  "study-workspace-view_0062": {
+    "en": "Delete plan",
+    "ctx": "prop text: @785",
+    "vars": []
+  },
+  "study-workspace-view_0063": {
+    "en": "Delete plan {planName}",
+    "ctx": "prop \"aria-label\": @787",
+    "vars": [
+      "planName"
+    ]
+  },
+  "study-workspace-view_0064": {
+    "en": "Capture a source excerpt",
+    "ctx": "prop text: @816",
+    "vars": []
+  },
+  "study-workspace-view_0065": {
+    "en": "Capture a source excerpt",
+    "ctx": "prop text: @816",
+    "vars": []
+  },
+  "study-workspace-view_0066": {
+    "en": "Keep the source path, the passage, your explanation and a card draft together. The source note is not modified.",
+    "ctx": "prop text: @817",
+    "vars": []
+  },
+  "study-workspace-view_0067": {
+    "en": "Add to inbox",
+    "ctx": "prop text: @824",
+    "vars": []
+  },
+  "study-workspace-view_0068": {
+    "en": "Source review",
+    "ctx": "prop text: @856",
+    "vars": []
+  },
+  "study-workspace-view_0069": {
+    "en": "No excerpts match this filter. Choose All to see the rest.",
+    "ctx": "prop text: @862",
+    "vars": []
+  },
+  "study-workspace-view_0070": {
+    "en": "Understood",
+    "ctx": "prop text: @875",
+    "vars": []
+  },
+  "study-workspace-view_0071": {
+    "en": "Source",
+    "ctx": "prop text: @881",
+    "vars": []
+  },
+  "study-workspace-view_0072": {
+    "en": "Delete",
+    "ctx": "prop text: @883",
+    "vars": []
+  },
+  "study-workspace-view_0073": {
+    "en": "Writing session (read-only)",
+    "ctx": "prop text: @896",
+    "vars": []
+  },
+  "study-workspace-view_0074": {
+    "en": "Counts the words, sentences and reading time of the active note, plus the words added since you started. The note is only read: nothing is written to it and no background index runs. Only the session times are stored locally.",
+    "ctx": "prop text: @897",
+    "vars": []
+  },
+  "study-workspace-view_0075": {
+    "en": "Count words",
+    "ctx": "prop text: @904",
+    "vars": []
+  },
+  "study-workspace-view_0076": {
+    "en": "Finish session",
+    "ctx": "prop text: @918",
+    "vars": []
+  },
+  "study-workspace-view_0077": {
+    "en": "Cancel",
+    "ctx": "prop text: @924",
+    "vars": []
+  },
+  "study-workspace-view_0078": {
+    "en": "Start session",
+    "ctx": "prop text: @931",
+    "vars": []
+  },
+  "study-workspace-view_0079": {
+    "en": "Quiz index",
+    "ctx": "prop text: @961",
+    "vars": []
+  },
+  "study-workspace-view_0080": {
+    "en": "Scan inline quizzes across the vault. Counts and recorded results come from the existing quiz blocks and opt-in quizResults properties; scanning never creates attempts or changes a note.",
+    "ctx": "prop text: @963",
+    "vars": []
+  },
+  "study-workspace-view_0081": {
+    "en": "Scan vault",
+    "ctx": "prop text: @970",
+    "vars": []
+  },
+  "study-workspace-view_0082": {
+    "en": "Index",
+    "ctx": "prop text: @1005",
+    "vars": []
+  },
+  "study-workspace-view_0083": {
+    "en": "Levels: {levels}",
+    "es": "Niveles: {levels}",
+    "ctx": "levels meta (rebuilt, human)",
+    "vars": [
+      "levels"
+    ]
+  },
+  "study-workspace-view_0084": {
+    "en": "Types: {types}",
+    "es": "Tipos: {types}",
+    "ctx": "types meta (rebuilt, human)",
+    "vars": [
+      "types"
+    ]
+  },
+  "study-workspace-view_0085": {
+    "en": "Topic index",
+    "ctx": "prop text: @1011",
+    "vars": []
+  },
+  "study-workspace-view_0086": {
+    "en": "Wrong-answer index",
+    "ctx": "prop text: @1019",
+    "vars": []
+  },
+  "study-workspace-view_0087": {
+    "en": "No inline quizzes were found in that scope.",
+    "ctx": "prop text: @1025",
+    "vars": []
+  },
+  "study-workspace-view_0088": {
+    "en": "Open note",
+    "ctx": "prop text: @1048",
+    "vars": []
+  },
+  "study-workspace-view_0089": {
+    "en": "Add a course grade",
+    "ctx": "prop text: @1061",
+    "vars": []
+  },
+  "study-workspace-view_0090": {
+    "en": "Grade chips are local estimates from weighted entries. Subjects and lectures are read from their own modules; nothing is written back to those notes.",
+    "ctx": "prop text: @1062",
+    "vars": []
+  },
+  "study-workspace-view_0091": {
+    "en": "Add grade",
+    "ctx": "prop text: @1070",
+    "vars": []
+  },
+  "study-workspace-view_0092": {
+    "en": "Overview",
+    "ctx": "prop text: @1116",
+    "vars": []
+  },
+  "study-workspace-view_0093": {
+    "en": "Delete",
+    "ctx": "prop text: @1145",
+    "vars": []
+  },
+  "study-workspace-view_0094": {
+    "en": "Add a study task",
+    "ctx": "prop text: @1161",
+    "vars": []
+  },
+  "study-workspace-view_0095": {
+    "en": "Tasks are local. Remind shows due work inside Obsidian; it does not use OS notifications. Name a day (tomorrow, Tuesday), a time (at 3pm, in 2 hours) or a repeat (every Monday, daily) to schedule one.",
+    "ctx": "prop text: @1162",
+    "vars": []
+  },
+  "study-workspace-view_0096": {
+    "en": "Add task",
+    "ctx": "prop text: @1169",
+    "vars": []
+  },
+  "study-workspace-view_0097": {
+    "en": "Rename a task tag",
+    "ctx": "prop text: @1182",
+    "vars": []
+  },
+  "study-workspace-view_0098": {
+    "en": "Renames one tag on the local study tasks below. Notes, frontmatter and other plugins' tags are never read or changed.",
+    "ctx": "prop text: @1182",
+    "vars": []
+  },
+  "study-workspace-view_0099": {
+    "en": "Rename tag",
+    "ctx": "prop text: @1194",
+    "vars": []
+  },
+  "study-workspace-view_0100": {
+    "en": "Generate exam tasks",
+    "ctx": "prop text: @1202",
+    "vars": []
+  },
+  "study-workspace-view_0101": {
+    "en": "Spreads repeated topic passes over the days before the exam. Tasks are previews of work, not scheduled cards.",
+    "ctx": "prop text: @1202",
+    "vars": []
+  },
+  "study-workspace-view_0102": {
+    "en": "Generate tasks",
+    "ctx": "prop text: @1209",
+    "vars": []
+  },
+  "study-workspace-view_0103": {
+    "en": "Vault checklist (read-only)",
+    "ctx": "prop text: @1217",
+    "vars": []
+  },
+  "study-workspace-view_0104": {
+    "en": "Scan the Markdown notes in this vault for checkbox lines such as \"- [ ] read chapter 3\". The index only reads: no note is edited, reopened or rewritten, and another plugin's task syntax is not interpreted.",
+    "ctx": "prop text: @1217",
+    "vars": []
+  },
+  "study-workspace-view_0105": {
+    "en": "Scan vault",
+    "ctx": "prop text: @1219",
+    "vars": []
+  },
+  "study-workspace-view_0106": {
+    "en": "Only the first matches are listed; narrow the filter to see the rest.",
+    "ctx": "prop text: @1232",
+    "vars": []
+  },
+  "study-workspace-view_0107": {
+    "en": "No vault checkbox matches this filter.",
+    "ctx": "prop text: @1240",
+    "vars": []
+  },
+  "study-workspace-view_0108": {
+    "en": "Open note",
+    "ctx": "prop text: @1247",
+    "vars": []
+  },
+  "study-workspace-view_0109": {
+    "en": "Task queue",
+    "ctx": "prop text: @1257",
+    "vars": []
+  },
+  "study-workspace-view_0110": {
+    "en": "Remind",
+    "ctx": "prop text: @1260",
+    "vars": []
+  },
+  "study-workspace-view_0111": {
+    "en": "Mirror to note",
+    "ctx": "prop text: @1262",
+    "vars": []
+  },
+  "study-workspace-view_0112": {
+    "en": "{course}{due}{src}{rep}",
+    "es": "{course}{due}{src}{rep}",
+    "ctx": "task meta (rebuilt, human)",
+    "vars": [
+      "course",
+      "due",
+      "src",
+      "rep"
+    ]
+  },
+  "study-workspace-view_0113": {
+    "en": "Delete",
+    "ctx": "prop text: @1295",
+    "vars": []
+  },
+  "study-workspace-view_0114": {
+    "en": "Capture a selection",
+    "ctx": "prop text: @1308",
+    "vars": []
+  },
+  "study-workspace-view_0115": {
+    "en": "Keep a quote, a question and your answer together. The source note is never modified; Open source only navigates to it.",
+    "ctx": "prop text: @1309",
+    "vars": []
+  },
+  "study-workspace-view_0116": {
+    "en": "Use current selection",
+    "ctx": "prop text: @1316",
+    "vars": []
+  },
+  "study-workspace-view_0117": {
+    "en": "Add annotation",
+    "ctx": "prop text: @1332",
+    "vars": []
+  },
+  "study-workspace-view_0118": {
+    "en": "Annotation index",
+    "ctx": "prop text: @1348",
+    "vars": []
+  },
+  "study-workspace-view_0119": {
+    "en": "Search annotations",
+    "ctx": "prop \"aria-label\": @1350",
+    "vars": []
+  },
+  "study-workspace-view_0120": {
+    "en": "No annotation matches that search.",
+    "ctx": "prop text: @1362",
+    "vars": []
+  },
+  "study-workspace-view_0121": {
+    "en": "Open source",
+    "ctx": "prop text: @1374",
+    "vars": []
+  },
+  "study-workspace-view_0122": {
+    "en": "Delete",
+    "ctx": "prop text: @1374",
+    "vars": []
+  },
+  "study-workspace-view_0123": {
+    "en": "Start a guided Socratic session",
+    "ctx": "prop text: @1387",
+    "vars": []
+  },
+  "study-workspace-view_0124": {
+    "en": "Five local prompts move from a claim to assumptions, evidence, a counterexample and synthesis. No model is called.",
+    "ctx": "prop text: @1388",
+    "vars": []
+  },
+  "study-workspace-view_0125": {
+    "en": "Start session",
+    "ctx": "prop text: @1393",
+    "vars": []
+  },
+  "study-workspace-view_0126": {
+    "en": "Saved sessions",
+    "ctx": "prop text: @1415",
+    "vars": []
+  },
+  "study-workspace-view_0127": {
+    "en": "{course}{state}",
+    "es": "{course}{state}",
+    "ctx": "socratic meta (rebuilt, human)",
+    "vars": [
+      "course",
+      "state"
+    ]
+  },
+  "study-workspace-view_0128": {
+    "en": "Delete",
+    "ctx": "prop text: @1427",
+    "vars": []
+  },
+  "study-workspace-view_0129": {
+    "en": "You reached synthesis. Review the answers below or start another session.",
+    "ctx": "prop text: @1448",
+    "vars": []
+  },
+  "study-workspace-view_0130": {
+    "en": "Deep Notes answer",
+    "ctx": "prop \"aria-label\": @1461",
+    "vars": []
+  },
+  "study-workspace-view_0131": {
+    "en": "Back",
+    "ctx": "prop text: @1466",
+    "vars": []
+  },
+  "study-workspace-view_0132": {
+    "en": "Flashcard retention forecast",
+    "ctx": "prop text: @1493",
+    "vars": []
+  },
+  "study-workspace-view_0133": {
+    "en": "Read-only: this scans the cards you already have and projects their next due dates. It never changes a card schedule or moves review data out of a note.",
+    "ctx": "prop text: @1495",
+    "vars": []
+  },
+  "study-workspace-view_0134": {
+    "en": "Scan cards",
+    "ctx": "prop text: @1499",
+    "vars": []
+  },
+  "study-workspace-view_0135": {
+    "en": "Next 14 days",
+    "ctx": "prop text: @1525",
+    "vars": []
+  },
+  "study-workspace-view_0136": {
+    "en": "Due and future cards",
+    "ctx": "prop text: @1537",
+    "vars": []
+  },
+  "study-workspace-view_0137": {
+    "en": "No cards are available in this vault yet.",
+    "ctx": "prop text: @1540",
+    "vars": []
+  },
+  "study-workspace-view_0138": {
+    "en": "{course}{state}{reviews}",
+    "es": "{course}{state}{reviews}",
+    "ctx": "card meta (rebuilt, human)",
+    "vars": [
+      "course",
+      "state",
+      "reviews"
+    ]
+  },
+  "study-workspace-view_0139": {
+    "en": "Open",
+    "ctx": "prop text: @1548",
+    "vars": []
+  },
+  "study-workspace-view_0140": {
+    "en": "Per-deck retention fit",
+    "ctx": "prop text: @1556",
+    "vars": []
+  },
+  "study-workspace-view_0141": {
+    "en": "Fitted from each deck's own review counters. FSRS weights stay fixed at the shipped defaults, and no target changes until you press Apply.",
+    "ctx": "prop text: @1558",
+    "vars": []
+  },
+  "study-workspace-view_0142": {
+    "en": "Reset",
+    "ctx": "prop text: @1587",
+    "vars": []
+  },
+  "study-workspace-view_0143": {
+    "en": "Open Scheduler settings",
+    "ctx": "prop text: @1592",
+    "vars": []
+  },
+  "study-workspace-view_0144": {
+    "en": "Add a word",
+    "ctx": "prop text: @1603",
+    "vars": []
+  },
+  "study-workspace-view_0145": {
+    "en": "The dictionary is local. Review ratings move each word along a simple 1/3/7/21-day ladder; no note or card schedule is changed.",
+    "ctx": "prop text: @1604",
+    "vars": []
+  },
+  "study-workspace-view_0146": {
+    "en": "Add word",
+    "ctx": "prop text: @1612",
+    "vars": []
+  },
+  "study-workspace-view_0147": {
+    "en": "Bulk import a word list",
+    "ctx": "prop text: @1626",
+    "vars": []
+  },
+  "study-workspace-view_0148": {
+    "en": "One word per line: term | definition | optional example | optional media (a vault embed, link or file path).",
+    "ctx": "prop text: @1626",
+    "vars": []
+  },
+  "study-workspace-view_0149": {
+    "en": "Import words",
+    "ctx": "prop text: @1630",
+    "vars": []
+  },
+  "study-workspace-view_0150": {
+    "en": "Dictionary",
+    "ctx": "prop text: @1652",
+    "vars": []
+  },
+  "study-workspace-view_0151": {
+    "en": "Search vocabulary",
+    "ctx": "prop \"aria-label\": @1654",
+    "vars": []
+  },
+  "study-workspace-view_0152": {
+    "en": "{lang}{stats}",
+    "es": "{lang}{stats}",
+    "ctx": "word meta (rebuilt, human)",
+    "vars": [
+      "lang",
+      "stats"
+    ]
+  },
+  "study-workspace-view_0153": {
+    "en": "Delete",
+    "ctx": "prop text: @1690",
+    "vars": []
+  },
+  "study-workspace-view_0154": {
+    "en": "Glossary from your notes (read-only)",
+    "ctx": "prop text: @1703",
+    "vars": []
+  },
+  "study-workspace-view_0155": {
+    "en": "Reads \"Term: definition\" lines and two-column tables in this vault's Markdown notes. The index only reads: no note is edited or rewritten, and no word leaves your vault.",
+    "ctx": "prop text: @1704",
+    "vars": []
+  },
+  "study-workspace-view_0156": {
+    "en": "Build glossary",
+    "ctx": "prop text: @1708",
+    "vars": []
+  },
+  "study-workspace-view_0157": {
+    "en": "Open note",
+    "ctx": "prop text: @1747",
+    "vars": []
+  },
+  "study-workspace-view_0158": {
+    "en": "WordNet offline dictionary",
+    "ctx": "prop text: @1757",
+    "vars": []
+  },
+  "study-workspace-view_0159": {
+    "en": "Reads the four standard WordNet data files from a vault folder. Nothing is bundled, downloaded or sent anywhere; imported data stays in your vault.",
+    "ctx": "prop text: @1758",
+    "vars": []
+  },
+  "study-workspace-view_0160": {
+    "en": "Import WordNet files",
+    "ctx": "prop text: @1769",
+    "vars": []
+  },
+  "study-workspace-view_0161": {
+    "en": "WordNet import files",
+    "ctx": "prop \"aria-label\": @1770",
+    "vars": []
+  },
+  "study-workspace-view_0162": {
+    "en": "Load from folder",
+    "ctx": "prop text: @1788",
+    "vars": []
+  },
+  "study-workspace-view_0163": {
+    "en": "Type a word to see every sense, its gloss, synonyms and selected relations.",
+    "ctx": "prop text: @1804",
+    "vars": []
+  },
+  "study-workspace-view_0164": {
+    "en": "Add a subject",
+    "ctx": "prop text: @1843",
+    "vars": []
+  },
+  "study-workspace-view_0165": {
+    "en": "Add subject",
+    "ctx": "prop text: @1849",
+    "vars": []
+  },
+  "study-workspace-view_0166": {
+    "en": "Subjects",
+    "ctx": "prop text: @1864",
+    "vars": []
+  },
+  "study-workspace-view_0167": {
+    "en": "Search subjects",
+    "ctx": "prop \"aria-label\": @1866",
+    "vars": []
+  },
+  "study-workspace-view_0168": {
+    "en": "No subject matches that search.",
+    "ctx": "prop text: @1875",
+    "vars": []
+  },
+  "study-workspace-view_0169": {
+    "en": "Delete",
+    "ctx": "prop text: @1897",
+    "vars": []
+  },
+  "study-workspace-view_0170": {
+    "en": "Delete",
+    "ctx": "prop text: @1903",
+    "vars": []
+  },
+  "study-workspace-view_0171": {
+    "en": "Add a project",
+    "ctx": "prop text: @1911",
+    "vars": []
+  },
+  "study-workspace-view_0172": {
+    "en": "Add a subject before adding a project.",
+    "ctx": "prop text: @1914",
+    "vars": []
+  },
+  "study-workspace-view_0173": {
+    "en": "Projects are local to the subject and never create notes. Mark one done when it is submitted.",
+    "ctx": "prop text: @1915",
+    "vars": []
+  },
+  "study-workspace-view_0174": {
+    "en": "Add project",
+    "ctx": "prop text: @1926",
+    "vars": []
+  },
+  "study-workspace-view_0175": {
+    "en": "Log an absence",
+    "ctx": "prop text: @1938",
+    "vars": []
+  },
+  "study-workspace-view_0176": {
+    "en": "Add a subject before logging an absence.",
+    "ctx": "prop text: @1941",
+    "vars": []
+  },
+  "study-workspace-view_0177": {
+    "en": "Add absence",
+    "ctx": "prop text: @1953",
+    "vars": []
+  },
+  "study-workspace-view_0178": {
+    "en": "Delete",
+    "ctx": "prop text: @1970",
+    "vars": []
+  },
+  "study-workspace-view_0179": {
+    "en": "Feynman AI feedback",
+    "ctx": "prop text: @1985",
+    "vars": []
+  },
+  "study-workspace-view_0180": {
+    "en": "An optional second opinion on a saved explanation. Your own 1-5 score stays unchanged; this adds separate AI scores and two sentences of feedback.",
+    "ctx": "prop text: @1986",
+    "vars": []
+  },
+  "study-workspace-view_0181": {
+    "en": "AI features are off. Turn them on under Settings, MCQ Tracker, AI and choose a provider first.",
+    "ctx": "prop text: @2005",
+    "vars": []
+  },
+  "study-workspace-view_0182": {
+    "en": "Score with AI",
+    "ctx": "prop text: @2007",
+    "vars": []
+  },
+  "study-workspace-view_0183": {
+    "en": "Clear AI feedback",
+    "ctx": "prop text: @2021",
+    "vars": []
+  },
+  "study-workspace-view_0184": {
+    "en": "No AI feedback stored for this explanation yet.",
+    "ctx": "prop text: @2035",
+    "vars": []
+  },
+  "study-workspace-view_0185": {
+    "en": "No project or domain",
+    "ctx": "prop label: @2041",
+    "vars": []
+  },
+  "study-workspace-view_0186": {
+    "en": "Calendar",
+    "ctx": "prop text: @2075",
+    "vars": []
+  },
+  "study-workspace-view_0187": {
+    "en": "Read-only classes and events from the current calendar. A block that shares their time is marked here; calendar entries are never edited, moved or copied.",
+    "ctx": "prop text: @2076",
+    "vars": []
+  },
+  "study-workspace-view_0188": {
+    "en": "No calendar events on this day. The planner stays usable with the calendar module off.",
+    "ctx": "prop text: @2082",
+    "vars": []
+  },
+  "study-workspace-view_0189": {
+    "en": "Previous day",
+    "ctx": "prop text: @2100",
+    "vars": []
+  },
+  "study-workspace-view_0190": {
+    "en": "Previous day",
+    "ctx": "prop \"aria-label\": @2101",
+    "vars": []
+  },
+  "study-workspace-view_0191": {
+    "en": "Time-block day",
+    "ctx": "prop \"aria-label\": @2105",
+    "vars": []
+  },
+  "study-workspace-view_0192": {
+    "en": "Today",
+    "ctx": "prop text: @2109",
+    "vars": []
+  },
+  "study-workspace-view_0193": {
+    "en": "Next day",
+    "ctx": "prop text: @2113",
+    "vars": []
+  },
+  "study-workspace-view_0194": {
+    "en": "Next day",
+    "ctx": "prop \"aria-label\": @2115",
+    "vars": []
+  },
+  "study-workspace-view_0195": {
+    "en": "Time-block views",
+    "ctx": "prop \"aria-label\": @2134",
+    "vars": []
+  },
+  "study-workspace-view_0196": {
+    "en": "{topic} · {course}",
+    "es": "{topic} · {course}",
+    "ctx": "session option label (human)",
+    "vars": [
+      "topic",
+      "course"
+    ]
+  },
+  "study-workspace-view_0197": {
+    "en": "Give a course its own colour. A course colour tints that course's blocks in Day and Week; a block without one keeps its project colour. Colours are local to the planner and write no note.",
+    "ctx": "prop text: @2166",
+    "vars": []
+  },
+  "study-workspace-view_0198": {
+    "en": "Clear",
+    "ctx": "prop text: @2180",
+    "vars": []
+  },
+  "study-workspace-view_0199": {
+    "en": "Day timeline",
+    "ctx": "prop text: @2196",
+    "vars": []
+  },
+  "study-workspace-view_0200": {
+    "en": "Drag empty time to create · drag a block to move · drag its bottom edge to resize · or Tab to a block: arrow keys move it, Shift+arrows resize it, Enter opens Edit",
+    "ctx": "prop text: @2197",
+    "vars": []
+  },
+  "study-workspace-view_0201": {
+    "en": "Day timeline. Tab to a block to move it with the arrow keys, resize it with Shift and the arrow keys, or open its editor with Enter.",
+    "ctx": "prop \"aria-label\": @2203",
+    "vars": []
+  },
+  "study-workspace-view_0202": {
+    "en": "Day plan",
+    "ctx": "prop text: @2374",
+    "vars": []
+  },
+  "study-workspace-view_0203": {
+    "en": "Blocks own the time; tasks live inside them. Add an existing study task from the Backlog, or write a small task directly here.",
+    "ctx": "prop text: @2376",
+    "vars": []
+  },
+  "study-workspace-view_0204": {
+    "en": "Write day note",
+    "ctx": "prop text: @2380",
+    "vars": []
+  },
+  "study-workspace-view_0205": {
+    "en": "Preview daily note",
+    "ctx": "prop text: @2388",
+    "vars": []
+  },
+  "study-workspace-view_0206": {
+    "en": "Guided tour",
+    "ctx": "prop text: @2395",
+    "vars": []
+  },
+  "study-workspace-view_0207": {
+    "en": "Add a time block",
+    "ctx": "prop text: @2402",
+    "vars": []
+  },
+  "study-workspace-view_0208": {
+    "en": "Add block",
+    "ctx": "prop text: @2412",
+    "vars": []
+  },
+  "study-workspace-view_0209": {
+    "en": "Filter by tag",
+    "ctx": "prop placeholder: @2435",
+    "vars": []
+  },
+  "study-workspace-view_0210": {
+    "en": "Filter blocks by tag",
+    "ctx": "prop \"aria-label\": @2435",
+    "vars": []
+  },
+  "study-workspace-view_0211": {
+    "en": "Daily-note preview",
+    "ctx": "prop text: @2454",
+    "vars": []
+  },
+  "study-workspace-view_0212": {
+    "en": "No HH:MM lines found. Add a line such as 09:00 Cell biology, or 09:00 - 10:30 Problem set.",
+    "ctx": "prop text: @2465",
+    "vars": []
+  },
+  "study-workspace-view_0213": {
+    "en": "Already planned; it will be skipped.",
+    "ctx": "prop text: @2474",
+    "vars": []
+  },
+  "study-workspace-view_0214": {
+    "en": "Open daily note",
+    "ctx": "prop text: @2482",
+    "vars": []
+  },
+  "study-workspace-view_0215": {
+    "en": "Delete",
+    "ctx": "prop text: @2523",
+    "vars": []
+  },
+  "study-workspace-view_0216": {
+    "en": "Save block",
+    "ctx": "prop text: @2547",
+    "vars": []
+  },
+  "study-workspace-view_0217": {
+    "en": " half-done",
+    "ctx": "prop text: @2631",
+    "vars": []
+  },
+  "study-workspace-view_0218": {
+    "en": " cancelled",
+    "ctx": "prop text: @2632",
+    "vars": []
+  },
+  "study-workspace-view_0219": {
+    "en": " linked task",
+    "ctx": "prop text: @2633",
+    "vars": []
+  },
+  "study-workspace-view_0220": {
+    "en": "Remove",
+    "ctx": "prop text: @2645",
+    "vars": []
+  },
+  "study-workspace-view_0221": {
+    "en": "Save task",
+    "ctx": "prop text: @2656",
+    "vars": []
+  },
+  "study-workspace-view_0222": {
+    "en": "Add a task inside this block",
+    "ctx": "prop placeholder: @2675",
+    "vars": []
+  },
+  "study-workspace-view_0223": {
+    "en": "New task inside this block",
+    "ctx": "prop \"aria-label\": @2675",
+    "vars": []
+  },
+  "study-workspace-view_0224": {
+    "en": "Add task",
+    "ctx": "prop text: @2685",
+    "vars": []
+  },
+  "study-workspace-view_0225": {
+    "en": "Week",
+    "ctx": "prop text: @2706",
+    "vars": []
+  },
+  "study-workspace-view_0226": {
+    "en": "No blocks",
+    "ctx": "prop text: @2748",
+    "vars": []
+  },
+  "study-workspace-view_0227": {
+    "en": "Open day",
+    "ctx": "prop text: @2771",
+    "vars": []
+  },
+  "study-workspace-view_0228": {
+    "en": "Grid",
+    "ctx": "prop text: @2785",
+    "vars": []
+  },
+  "study-workspace-view_0229": {
+    "en": "One row per project or domain, one column per day. Minutes come from the blocks; click a cell to open that day.",
+    "ctx": "prop text: @2786",
+    "vars": []
+  },
+  "study-workspace-view_0230": {
+    "en": "Project",
+    "ctx": "prop text: @2794",
+    "vars": []
+  },
+  "study-workspace-view_0231": {
+    "en": "Backlog",
+    "ctx": "prop text: @2818",
+    "vars": []
+  },
+  "study-workspace-view_0232": {
+    "en": "Intentions that have not been placed yet. Existing open study tasks are included; scheduling one puts it in a block without creating a second task.",
+    "ctx": "prop text: @2819",
+    "vars": []
+  },
+  "study-workspace-view_0233": {
+    "en": "Add to backlog",
+    "ctx": "prop text: @2826",
+    "vars": []
+  },
+  "study-workspace-view_0234": {
+    "en": "Write Backlog.md",
+    "ctx": "prop text: @2835",
+    "vars": []
+  },
+  "study-workspace-view_0235": {
+    "en": "Place work",
+    "ctx": "prop text: @2842",
+    "vars": []
+  },
+  "study-workspace-view_0236": {
+    "en": "{course}{due}{over}",
+    "es": "{course}{due}{over}",
+    "ctx": "task row meta (rebuilt, human)",
+    "vars": [
+      "course",
+      "due",
+      "over"
+    ]
+  },
+  "study-workspace-view_0237": {
+    "en": "Schedule",
+    "ctx": "prop text: @2861",
+    "vars": []
+  },
+  "study-workspace-view_0238": {
+    "en": "Schedule",
+    "ctx": "prop text: @2873",
+    "vars": []
+  },
+  "study-workspace-view_0239": {
+    "en": "Delete",
+    "ctx": "prop text: @2878",
+    "vars": []
+  },
+  "study-workspace-view_0240": {
+    "en": "Routines",
+    "ctx": "prop text: @2888",
+    "vars": []
+  },
+  "study-workspace-view_0241": {
+    "en": "Add this day's routines",
+    "ctx": "prop text: @2891",
+    "vars": []
+  },
+  "study-workspace-view_0242": {
+    "en": "Write Routines.md",
+    "ctx": "prop text: @2895",
+    "vars": []
+  },
+  "study-workspace-view_0243": {
+    "en": "Add routine",
+    "ctx": "prop text: @2917",
+    "vars": []
+  },
+  "study-workspace-view_0244": {
+    "en": "Delete",
+    "ctx": "prop text: @2938",
+    "vars": []
+  },
+  "study-workspace-view_0245": {
+    "en": "Projects & domains",
+    "ctx": "prop text: @2946",
+    "vars": []
+  },
+  "study-workspace-view_0246": {
+    "en": "Projects group related work; domains are broader life areas. Both are optional lenses over the same blocks.",
+    "ctx": "prop text: @2947",
+    "vars": []
+  },
+  "study-workspace-view_0247": {
+    "en": "Project",
+    "ctx": "prop label: @2951",
+    "vars": []
+  },
+  "study-workspace-view_0248": {
+    "en": "Domain",
+    "ctx": "prop label: @2951",
+    "vars": []
+  },
+  "study-workspace-view_0249": {
+    "en": "Add project or domain",
+    "ctx": "prop text: @2954",
+    "vars": []
+  },
+  "study-workspace-view_0250": {
+    "en": "Intensity 0–5",
+    "ctx": "prop placeholder: @2988",
+    "vars": []
+  },
+  "study-workspace-view_0251": {
+    "en": "Set status",
+    "ctx": "prop text: @2989",
+    "vars": []
+  },
+  "study-workspace-view_0252": {
+    "en": "Delete",
+    "ctx": "prop text: @2993",
+    "vars": []
+  },
+  "study-workspace-view_0253": {
+    "en": "Timeline",
+    "ctx": "prop text: @3004",
+    "vars": []
+  },
+  "study-workspace-view_0254": {
+    "en": "The last 14 days of block time, grouped by project or domain. It is history, not a second calendar.",
+    "ctx": "prop text: @3005",
+    "vars": []
+  },
+  "study-workspace-view_0255": {
+    "en": "Planned intensity over the last 14 days",
+    "ctx": "prop \"aria-label\": @3009",
+    "vars": []
+  },
+  "study-workspace-view_0256": {
+    "en": "PDF annotations",
+    "ctx": "prop text: @3037",
+    "vars": []
+  },
+  "study-workspace-view_0257": {
+    "en": "Read-only index of the .annotations.md sidecars already in the vault. Nothing is created or edited. Each row can copy a [[file.pdf#page=N]] deep link or open the PDF at that page.",
+    "ctx": "prop text: @3038",
+    "vars": []
+  },
+  "study-workspace-view_0258": {
+    "en": "Scan annotations",
+    "ctx": "prop text: @3040",
+    "vars": []
+  },
+  "study-workspace-view_0259": {
+    "en": "Open annotator",
+    "ctx": "prop text: @3049",
+    "vars": []
+  },
+  "study-workspace-view_0260": {
+    "en": "Export Markdown",
+    "ctx": "prop text: @3060",
+    "vars": []
+  },
+  "study-workspace-view_0261": {
+    "en": "Warning: {issue}",
+    "ctx": "prop text: @3088",
+    "vars": [
+      "issue"
+    ]
+  },
+  "study-workspace-view_0262": {
+    "en": "Search quotes, notes and tags",
+    "ctx": "prop placeholder: @3094",
+    "vars": []
+  },
+  "study-workspace-view_0263": {
+    "en": "Search PDF annotations",
+    "ctx": "prop \"aria-label\": @3094",
+    "vars": []
+  },
+  "study-workspace-view_0264": {
+    "en": "All types",
+    "ctx": "prop label: @3098",
+    "vars": []
+  },
+  "study-workspace-view_0265": {
+    "en": "No annotation matches that filter.",
+    "ctx": "prop text: @3109",
+    "vars": []
+  },
+  "study-workspace-view_0266": {
+    "en": "#{tag}",
+    "ctx": "prop text: @3122",
+    "vars": [
+      "tag"
+    ]
+  },
+  "study-workspace-view_0267": {
+    "en": "Open PDF",
+    "ctx": "prop text: @3124",
+    "vars": []
+  },
+  "study-workspace-view_0268": {
+    "en": "Open sidecar",
+    "ctx": "prop text: @3125",
+    "vars": []
+  },
+  "study-workspace-view_0269": {
+    "en": "Copy annotation link",
+    "ctx": "prop text: @3128",
+    "vars": []
+  },
+  "study-workspace-view_0270": {
+    "en": "Copy page link",
+    "ctx": "prop text: @3143",
+    "vars": []
+  },
+  "study-workspace-view_0271": {
+    "en": "Citations",
+    "ctx": "prop text: @3163",
+    "vars": []
+  },
+  "study-workspace-view_0272": {
+    "en": "Import a .bib file from this vault, keep the parsed entries locally, copy a formatted reference or create a citation note. No reference-manager login, network request or automatic note write is involved.",
+    "ctx": "prop text: @3164",
+    "vars": []
+  },
+  "study-workspace-view_0273": {
+    "en": "Import .bib",
+    "ctx": "prop text: @3168",
+    "vars": []
+  },
+  "study-workspace-view_0274": {
+    "en": "Copy citation",
+    "ctx": "prop text: @3200",
+    "vars": []
+  },
+  "study-workspace-view_0275": {
+    "en": "Create note",
+    "ctx": "prop text: @3210",
+    "vars": []
+  },
+  "study-workspace-view_0276": {
+    "en": "Delete",
+    "ctx": "prop text: @3217",
+    "vars": []
+  },
+  "study-workspace-view_0277": {
+    "en": "Delete citation {citationName}",
+    "ctx": "prop \"aria-label\": @3218",
+    "vars": [
+      "citationName"
+    ]
+  },
+  "study-workspace-view_0278": {
+    "en": "Finished today",
+    "ctx": "prop text: @3242",
+    "vars": []
+  },
+  "study-workspace-view_0279": {
+    "en": "Add another book",
+    "ctx": "prop text: @3251",
+    "vars": []
+  },
+  "study-workspace-view_0280": {
+    "en": "Add a book",
+    "ctx": "prop text: @3251",
+    "vars": []
+  },
+  "study-workspace-view_0281": {
+    "en": "A local bookshelf with want, reading and finished shelves, page progress and quotes. Nothing leaves the vault.",
+    "ctx": "prop text: @3252",
+    "vars": []
+  },
+  "study-workspace-view_0282": {
+    "en": "Want to read",
+    "ctx": "prop label: @3260",
+    "vars": []
+  },
+  "study-workspace-view_0283": {
+    "en": "Reading",
+    "ctx": "prop label: @3261",
+    "vars": []
+  },
+  "study-workspace-view_0284": {
+    "en": "Finished",
+    "ctx": "prop label: @3262",
+    "vars": []
+  },
+  "study-workspace-view_0285": {
+    "en": "Add book",
+    "ctx": "prop text: @3265",
+    "vars": []
+  },
+  "study-workspace-view_0286": {
+    "en": "Bookshelf",
+    "ctx": "prop text: @3281",
+    "vars": []
+  },
+  "study-workspace-view_0287": {
+    "en": "All books",
+    "ctx": "prop label: @3284",
+    "vars": []
+  },
+  "study-workspace-view_0288": {
+    "en": "Reading",
+    "ctx": "prop label: @3285",
+    "vars": []
+  },
+  "study-workspace-view_0289": {
+    "en": "Want to read",
+    "ctx": "prop label: @3286",
+    "vars": []
+  },
+  "study-workspace-view_0290": {
+    "en": "Finished",
+    "ctx": "prop label: @3287",
+    "vars": []
+  },
+  "study-workspace-view_0291": {
+    "en": "Start",
+    "ctx": "prop text: @3315",
+    "vars": []
+  },
+  "study-workspace-view_0292": {
+    "en": "Finish",
+    "ctx": "prop text: @3321",
+    "vars": []
+  },
+  "study-workspace-view_0293": {
+    "en": "Reopen",
+    "ctx": "prop text: @3325",
+    "vars": []
+  },
+  "study-workspace-view_0294": {
+    "en": "Want",
+    "ctx": "prop text: @3332",
+    "vars": []
+  },
+  "study-workspace-view_0295": {
+    "en": "Delete",
+    "ctx": "prop text: @3336",
+    "vars": []
+  },
+  "study-workspace-view_0296": {
+    "en": "Update progress and quotes",
+    "ctx": "prop text: @3343",
+    "vars": []
+  },
+  "study-workspace-view_0297": {
+    "en": "Save page",
+    "ctx": "prop text: @3345",
+    "vars": []
+  },
+  "study-workspace-view_0298": {
+    "en": "No rating",
+    "ctx": "prop label: @3351",
+    "vars": []
+  },
+  "study-workspace-view_0299": {
+    "en": "Add quote",
+    "ctx": "prop text: @3366",
+    "vars": []
+  },
+  "study-workspace-view_0300": {
+    "en": "{page}{added}",
+    "es": "{page}{added}",
+    "ctx": "quote meta (rebuilt, human)",
+    "vars": [
+      "page",
+      "added"
+    ]
+  },
+  "study-workspace-view_0301": {
+    "en": "Remove",
+    "ctx": "prop text: @3378",
+    "vars": []
+  },
+  "study-workspace-view_0302": {
+    "en": "Course health",
+    "ctx": "prop text: @3407",
+    "vars": []
+  },
+  "study-workspace-view_0303": {
+    "en": "Local checks over the course dashboard, topic planner and tasks. No Canvas request, login or note write is made.",
+    "ctx": "prop text: @3408",
+    "vars": []
+  },
+  "study-workspace-view_0304": {
+    "en": "Overview",
+    "ctx": "prop text: @3427",
+    "vars": []
+  },
+  "study-workspace-view_0305": {
+    "en": "Compile one study note",
+    "ctx": "prop text: @3439",
+    "vars": []
+  },
+  "study-workspace-view_0306": {
+    "en": "Preview",
+    "ctx": "prop text: @3455",
+    "vars": []
+  },
+  "study-workspace-view_0307": {
+    "en": "Save study note",
+    "ctx": "prop text: @3473",
+    "vars": []
+  },
+  "study-workspace-view_0308": {
+    "en": "Read aloud",
+    "ctx": "prop text: @3642",
+    "vars": []
+  },
+  "study-workspace-view_0309": {
+    "en": "Speaks a note with the device voice and highlights the current sentence. Nothing is uploaded; the voice, rate and pitch stay on this device.",
+    "ctx": "prop text: @3643",
+    "vars": []
+  },
+  "study-workspace-view_0310": {
+    "en": "Read them",
+    "ctx": "prop label: @3664",
+    "vars": []
+  },
+  "study-workspace-view_0311": {
+    "en": "Skip them",
+    "ctx": "prop label: @3664",
+    "vars": []
+  },
+  "study-workspace-view_0312": {
+    "en": "Read naturally",
+    "ctx": "prop label: @3669",
+    "vars": []
+  },
+  "study-workspace-view_0313": {
+    "en": "Spell out",
+    "ctx": "prop label: @3669",
+    "vars": []
+  },
+  "study-workspace-view_0314": {
+    "en": "Voice memo",
+    "ctx": "prop text: @3674",
+    "vars": []
+  },
+  "study-workspace-view_0315": {
+    "en": "Stop and save",
+    "ctx": "prop text: @3683",
+    "vars": []
+  },
+  "study-workspace-view_0316": {
+    "en": "Record voice memo",
+    "ctx": "prop text: @3686",
+    "vars": []
+  },
+  "study-workspace-view_0317": {
+    "en": "Transcribe the last recording",
+    "ctx": "prop text: @3689",
+    "vars": []
+  },
+  "study-workspace-view_0318": {
+    "en": "Load the active note",
+    "ctx": "prop text: @3700",
+    "vars": []
+  },
+  "study-workspace-view_0319": {
+    "en": "Start",
+    "ctx": "prop text: @3719",
+    "vars": []
+  },
+  "study-workspace-view_0320": {
+    "en": "Pause",
+    "ctx": "prop text: @3747",
+    "vars": []
+  },
+  "study-workspace-view_0321": {
+    "en": "Resume",
+    "ctx": "prop text: @3751",
+    "vars": []
+  },
+  "study-workspace-view_0322": {
+    "en": "Stop",
+    "ctx": "prop text: @3755",
+    "vars": []
+  },
+  "study-workspace-view_0323": {
+    "en": "Add a timestamp bookmark",
+    "ctx": "prop text: @3787",
+    "vars": []
+  },
+  "study-workspace-view_0324": {
+    "en": "Stores a timestamp for an audio attachment and builds a copyable Obsidian link. The plugin does not record or upload audio.",
+    "ctx": "prop text: @3788",
+    "vars": []
+  },
+  "study-workspace-view_0325": {
+    "en": "Add bookmark",
+    "ctx": "prop text: @3797",
+    "vars": []
+  },
+  "study-workspace-view_0326": {
+    "en": "Chapters",
+    "ctx": "prop text: @3822",
+    "vars": []
+  },
+  "study-workspace-view_0327": {
+    "en": "Copy link",
+    "ctx": "prop text: @3833",
+    "vars": []
+  },
+  "study-workspace-view_0328": {
+    "en": "Delete",
+    "ctx": "prop text: @3842",
+    "vars": []
+  },
+  "study-workspace-view_0036-course": {
+    "en": "{course} · ",
+    "es": "{course} · ",
+    "ctx": "course prefix (rebuilt, human)",
+    "vars": [
+      "course"
+    ]
+  },
+  "study-workspace-view_0036-done": {
+    "en": "Complete",
+    "es": "Completo",
+    "ctx": "session done (rebuilt, human)",
+    "vars": []
+  },
+  "study-workspace-view_0036-step": {
+    "en": "Step {step} of {total}",
+    "es": "Paso {step} de {total}",
+    "ctx": "session step (rebuilt, human)",
+    "vars": [
+      "step",
+      "total"
+    ]
+  },
+  "study-workspace-view_0036-score": {
+    "en": " · {average}/5",
+    "es": " · {average}/5",
+    "ctx": "session score (rebuilt, human)",
+    "vars": [
+      "average"
+    ]
+  },
+  "study-workspace-view_0112-course": {
+    "en": "{course} · ",
+    "es": "{course} · ",
+    "ctx": "course prefix (rebuilt, human)",
+    "vars": [
+      "course"
+    ]
+  },
+  "study-workspace-view_0112-nodate": {
+    "en": "No due date",
+    "es": "Sin fecha de vencimiento",
+    "ctx": "no due date (rebuilt, human)",
+    "vars": []
+  },
+  "study-workspace-view_0112-exam": {
+    "en": " · exam plan",
+    "es": " · plan de examen",
+    "ctx": "exam source (rebuilt, human)",
+    "vars": []
+  },
+  "study-workspace-view_0112-repeat": {
+    "en": " · repeats",
+    "es": " · se repite",
+    "ctx": "repeat source (rebuilt, human)",
+    "vars": []
+  },
+  "study-workspace-view_0112-rep": {
+    "en": " {rep}",
+    "es": " {rep}",
+    "ctx": "repeat rule (rebuilt, human)",
+    "vars": [
+      "rep"
+    ]
+  },
+  "study-workspace-view_0112-weekdays": {
+    "en": "weekdays",
+    "es": "entre semana",
+    "ctx": "weekday rule (rebuilt, human)",
+    "vars": []
+  },
+  "study-workspace-view_0112-reopen": {
+    "en": "Reopen",
+    "es": "Volver a abrir",
+    "ctx": "task button (rebuilt, human)",
+    "vars": []
+  },
+  "study-workspace-view_0112-done": {
+    "en": "Done",
+    "es": "Hecho",
+    "ctx": "task button (rebuilt, human)",
+    "vars": []
+  },
+  "study-workspace-view_0127-course": {
+    "en": "{course} · ",
+    "es": "{course} · ",
+    "ctx": "course prefix (rebuilt, human)",
+    "vars": [
+      "course"
+    ]
+  },
+  "study-workspace-view_0127-done": {
+    "en": "Complete",
+    "es": "Completo",
+    "ctx": "session done (rebuilt, human)",
+    "vars": []
+  },
+  "study-workspace-view_0127-step": {
+    "en": "Step {step} of {total}",
+    "es": "Paso {step} de {total}",
+    "ctx": "session step (rebuilt, human)",
+    "vars": [
+      "step",
+      "total"
+    ]
+  },
+  "study-workspace-view_0138-course": {
+    "en": "{course} · ",
+    "es": "{course} · ",
+    "ctx": "course prefix (rebuilt, human)",
+    "vars": [
+      "course"
+    ]
+  },
+  "study-workspace-view_0138-new": {
+    "en": "New",
+    "es": "Nueva",
+    "ctx": "new card (rebuilt, human)",
+    "vars": []
+  },
+  "study-workspace-view_0138-scheduled": {
+    "en": "Scheduled",
+    "es": "Programada",
+    "ctx": "scheduled card (rebuilt, human)",
+    "vars": []
+  },
+  "study-workspace-view_0138-reviews.one": {
+    "en": " · {n} review",
+    "es": " · {n} repaso",
+    "ctx": "reviews plural one (rebuilt, human)",
+    "vars": [
+      "n"
+    ]
+  },
+  "study-workspace-view_0138-reviews.other": {
+    "en": " · {n} reviews",
+    "es": " · {n} repasos",
+    "ctx": "reviews plural other (rebuilt, human)",
+    "vars": [
+      "n"
+    ]
+  },
+  "study-workspace-view_0152-lang": {
+    "en": "{lang} · ",
+    "es": "{lang} · ",
+    "ctx": "language prefix (rebuilt, human)",
+    "vars": [
+      "lang"
+    ]
+  },
+  "study-workspace-view_0236-course": {
+    "en": "{course} · ",
+    "es": "{course} · ",
+    "ctx": "course prefix (rebuilt, human)",
+    "vars": [
+      "course"
+    ]
+  },
+  "study-workspace-view_0236-due": {
+    "en": "due {due}",
+    "es": "vence {due}",
+    "ctx": "due date (rebuilt, human)",
+    "vars": [
+      "due"
+    ]
+  },
+  "study-workspace-view_0236-nodate": {
+    "en": "no due date",
+    "es": "sin fecha de vencimiento",
+    "ctx": "no due date (rebuilt, human)",
+    "vars": []
+  },
+  "study-workspace-view_0236-overdue": {
+    "en": " · overdue",
+    "es": " · atrasada",
+    "ctx": "overdue flag (rebuilt, human)",
+    "vars": []
+  },
+  "study-workspace-view_0237.one": {
+    "en": "Wrote {n} item to {path}.",
+    "es": "{n} elemento escrito en {path}.",
+    "ctx": "backlog write plural one (rebuilt, human)",
+    "vars": [
+      "n",
+      "path"
+    ]
+  },
+  "study-workspace-view_0237.other": {
+    "en": "Wrote {n} items to {path}.",
+    "es": "{n} elementos escritos en {path}.",
+    "ctx": "backlog write plural other (rebuilt, human)",
+    "vars": [
+      "n",
+      "path"
+    ]
+  },
+  "study-workspace-view_0238.one": {
+    "en": "Wrote {n} routine to {path}.",
+    "es": "{n} rutina escrita en {path}.",
+    "ctx": "routine write plural one (rebuilt, human)",
+    "vars": [
+      "n",
+      "path"
+    ]
+  },
+  "study-workspace-view_0238.other": {
+    "en": "Wrote {n} routines to {path}.",
+    "es": "{n} rutinas escritas en {path}.",
+    "ctx": "routine write plural other (rebuilt, human)",
+    "vars": [
+      "n",
+      "path"
+    ]
+  },
+  "study-workspace-view_0300-page": {
+    "en": "page {page} · ",
+    "es": "página {page} · ",
+    "ctx": "page prefix (rebuilt, human)",
+    "vars": [
+      "page"
+    ]
+  }
+}

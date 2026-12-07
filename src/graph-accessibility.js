@@ -8,19 +8,25 @@
  * dependency here and no third-party code.
  */
 
-const KIND_LABELS = {
-  explicit: "curve",
-  regression: "fitted curve",
-  implicit: "implicit curve",
-  inequality: "inequality",
-  polar: "polar curve",
-  parametric: "parametric curve",
-  point: "point",
-  points: "point list",
-  definition: "definition",
-  parameter: "slider",
-  complex: "complex domain",
+const { t, tp } = require("./strings");
+const KIND_LABEL_KEYS = {
+  explicit: "graph-access_kind_curve",
+  regression: "graph-access_kind_fitted",
+  implicit: "graph-access_kind_implicit",
+  inequality: "graph-access_kind_inequality",
+  polar: "graph-access_kind_polar",
+  parametric: "graph-access_kind_parametric",
+  point: "graph-access_kind_point",
+  points: "graph-access_kind_points",
+  definition: "graph-access_kind_definition",
+  parameter: "graph-access_kind_slider",
+  complex: "graph-access_kind_complex",
 };
+/** The row-kind name in the current language. */
+function kindLabel(kind) {
+  const key = KIND_LABEL_KEYS[kind] || "graph-access_kind_row";
+  return t(key); // i18n-allow-dynamic: key recorded in KIND_LABEL_KEYS above
+}
 
 function formatValue(value) {
   if (value === null || value === undefined) return "—";
@@ -44,44 +50,44 @@ function interestCount(row) {
 
 /** One row's drawn state, without the row number or trailing punctuation. */
 function rowDetail(row) {
-  if (!row) return "nothing to draw";
+  if (!row) return t("graph-access_nothing");
   if (row.error) return String(row.error);
-  if (row.kind === "complex") return row.detail || "a complex domain coloring";
-  const kind = KIND_LABELS[row.kind] || "row";
+  if (row.kind === "complex") return row.detail || t("graph-access_complex_coloring");
+  const kind = KIND_LABEL_KEYS[row.kind] ? kindLabel(row.kind) : t("graph-access_kind_row");
   const points = finitePointCount(row);
   const markers = markerCount(row);
   let detail;
   switch (row.kind) {
     case "definition":
-      detail = "a definition, not drawn";
+      detail = t("graph-access_definition");
       break;
     case "parameter":
-      detail = `a slider with value ${formatValue(row.value)}`;
+      detail = t("graph-access_slider", { value: formatValue(row.value) });
       break;
     case "point":
     case "points":
-      detail = `${kind} with ${markers} marker${markers === 1 ? "" : "s"}`;
+      detail = t("graph-access_markers", { kind, markers: tp("graph-access_marker", markers) });
       break;
     case "inequality":
-      detail = row.region ? "a shaded inequality region" : "an inequality with no shaded region in this window";
+      detail = row.region ? t("graph-access_shaded_inequality") : t("graph-access_unshaded_inequality");
       break;
     default:
       if (row.points && Array.isArray(row.points) && row.points.length) {
         detail = points
-          ? `${kind} with ${points} sampled point${points === 1 ? "" : "s"}`
-          : `${kind} with no real values in this window`;
+          ? t("graph-access_sampled", { kind, points: tp("graph-access_sample", points) })
+          : t("graph-access_no_real", { kind });
       } else if (markers) {
-        detail = `${kind} with ${markers} marker${markers === 1 ? "" : "s"}`;
+        detail = t("graph-access_markers", { kind, markers: tp("graph-access_marker", markers) });
       } else if (row.region) {
-        detail = "a shaded region";
+        detail = t("graph-access_shaded_region");
       } else if (row.segments && Array.isArray(row.segments) && row.segments.length) {
-        detail = `${kind} with ${row.segments.length} segment${row.segments.length === 1 ? "" : "s"}`;
+        detail = t("graph-access_segments", { kind, segments: tp("graph-access_segment", row.segments.length) });
       } else {
-        detail = `${kind} with nothing drawn in this window`;
+        detail = t("graph-access_nothing_drawn", { kind });
       }
   }
   const interest = interestCount(row);
-  if (interest) detail += ` and ${interest} point${interest === 1 ? "" : "s"} of interest`;
+  if (interest) detail += t("graph-access_interest", { count: tp("graph-access_ipoi", interest) });
   return detail;
 }
 
@@ -89,7 +95,7 @@ function rowDetail(row) {
 function rowSummary(row, index) {
   const number = Number.isInteger(index) && index >= 0 ? index + 1 : 1;
   const text = row && typeof row.text === "string" ? row.text.trim() : "";
-  const head = text ? `Row ${number}, ${text}` : `Row ${number}`;
+  const head = text ? t("graph-access_row_with", { number, text }) : t("graph-access_row_bare", { number });
   const detail = rowDetail(row);
   return `${head}: ${/[.!?]$/.test(detail) ? detail : `${detail}.`}`;
 }
@@ -97,26 +103,34 @@ function rowSummary(row, index) {
 /** The whole graph: how many rows, the window, then each row. */
 function graphSummary(graph) {
   const rows = graph && Array.isArray(graph.rows) ? graph.rows : [];
-  if (!rows.length) return "The graph is empty. Add an expression to draw a graph.";
-  const windowText = `x from ${formatValue(graph.xMin)} to ${formatValue(graph.xMax)}, y from ${formatValue(graph.yMin)} to ${formatValue(graph.yMax)}.`;
-  return [`Graph with ${rows.length} row${rows.length === 1 ? "" : "s"}. Window ${windowText}`, ...rows.map((row, index) => rowSummary(row, index))].join(" ");
+  if (!rows.length) return t("graph-access_empty");
+  const windowText = t("graph-access_window", {
+    xMin: formatValue(graph.xMin),
+    xMax: formatValue(graph.xMax),
+    yMin: formatValue(graph.yMin),
+    yMax: formatValue(graph.yMax),
+  });
+  return [
+    t("graph-access_graph_head", { rows: tp("graph-access_graph_row", rows.length), window: windowText }),
+    ...rows.map((row, index) => rowSummary(row, index)),
+  ].join(" ");
 }
 
 /** Table data for the rows in drawn order; an empty graph is an honest refusal. */
 function graphTable(graph) {
   const rows = graph && Array.isArray(graph.rows) ? graph.rows : [];
-  if (!rows.length) return { ok: false, reason: "empty", message: "Draw a graph before opening the data table." };
+  if (!rows.length) return { ok: false, reason: "empty", message: t("graph-access_table_empty") };
   return {
     ok: true,
-    caption: "Graph data table",
-    headers: ["Row", "Expression", "Kind", "What is drawn"],
+    caption: t("graph-access_table_caption"),
+    headers: [t("graph-access_head_row"), t("graph-access_head_expression"), t("graph-access_head_kind"), t("graph-access_head_drawn")],
     rows: rows.map((row, index) => ({
       number: String(index + 1),
       expression: row && typeof row.text === "string" && row.text.trim() ? row.text.trim() : "—",
-      kind: KIND_LABELS[row && row.kind] || (row && row.kind) || "row",
+      kind: (row && KIND_LABEL_KEYS[row.kind]) ? kindLabel(row.kind) : (row && row.kind) || t("graph-access_kind_row"),
       detail: rowDetail(row),
     })),
   };
 }
 
-module.exports = { KIND_LABELS, rowDetail, rowSummary, graphSummary, graphTable };
+module.exports = { KIND_LABEL_KEYS, kindLabel, rowDetail, rowSummary, graphSummary, graphTable };

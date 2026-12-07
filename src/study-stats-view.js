@@ -7,6 +7,7 @@ const { counterDay } = require("./study-counters");
 const { workloadLabel } = require("./review-calendar");
 const { shortDay, str } = require("./util");
 const { makeKeyboardClickable } = require("./view-helpers");
+const { t, tp } = require("./strings");
 
 function pct(value) {
   return value === null || value === undefined ? "—" : `${Math.round(Number(value) * 100)}%`;
@@ -105,8 +106,8 @@ class StudyStatsView extends ItemView {
     }
     const data = this.plugin.studyStatsSnapshot();
     const head = root.createDiv({ cls: "qt-study-stats-head qt-screen-head" });
-    head.createEl("h2", { text: "Study statistics" });
-    head.createDiv({ cls: "qt-hint", text: "Read-only: true retention by maturity, memory-now, distributions, weekday rhythm, button mix, per-deck summaries, durable recall, a permanent heatmap and leeches." });
+    head.createEl("h2", { text: t("study-stats-view_0001") });
+    head.createDiv({ cls: "qt-hint", text: t("study-stats-view_0002") });
 
     const stats = root.createDiv({ cls: "qt-study-stats" });
     const stat = (value, label) => {
@@ -134,17 +135,17 @@ class StudyStatsView extends ItemView {
 
   renderOff(root) {
     const card = root.createDiv({ cls: "qt-onboard-card" });
-    card.createEl("h3", { text: "Study statistics is off" });
-    card.createDiv({ cls: "qt-onboard-text", text: "Turn it on in Settings → Study statistics." });
-    card.createEl("button", { text: "Open settings", cls: "mod-cta qt-primary" }).addEventListener("click", () => this.plugin.openSettings());
+    card.createEl("h3", { text: t("study-stats-view_0003") });
+    card.createDiv({ cls: "qt-onboard-text", text: t("study-stats-view_0004") });
+    card.createEl("button", { text: t("study-stats-view_0005"), cls: "mod-cta qt-primary" }).addEventListener("click", () => this.plugin.openSettings());
   }
 
   renderButtonMix(root, data) {
     const card = root.createDiv({ cls: "qt-study-card" });
-    card.createEl("h3", { text: "Answer button mix" });
+    card.createEl("h3", { text: t("study-stats-view_0006") });
     const mix = data.buttonMix;
     if (!mix || !mix.total) {
-      card.createDiv({ cls: "qt-study-empty", text: "No rated reviews yet. Grade a note, card or question to start the mix." });
+      card.createDiv({ cls: "qt-study-empty", text: t("study-stats-view_0007") });
       return;
     }
     const max = Math.max(...mix.buckets.map((bucket) => bucket.count), 1);
@@ -157,7 +158,7 @@ class StudyStatsView extends ItemView {
     card.createDiv({ cls: "qt-hint", text: `Again rate ${pct(mix.againRate)} across ${mix.total} rated review${mix.total === 1 ? "" : "s"}.` });
     const split = data.buttonMixByMaturity;
     if (split) {
-      card.createDiv({ cls: "qt-study-stats-dist-title", text: "Again rate by maturity" });
+      card.createDiv({ cls: "qt-study-stats-dist-title", text: t("study-stats-view_0008") });
       const table = statsTable(card, "Again rate by maturity");
       statsTableHead(table, ["Maturity", "Rated", "Again", "Again rate"]);
       for (const maturity of MATURITY_ORDER) {
@@ -173,10 +174,10 @@ class StudyStatsView extends ItemView {
 
   renderDurability(root, data) {
     const card = root.createDiv({ cls: "qt-study-card" });
-    card.createEl("h3", { text: "Two-day durable recall" });
+    card.createEl("h3", { text: t("study-stats-view_0009") });
     const summary = data.durability;
     if (!summary || !summary.total) {
-      card.createDiv({ cls: "qt-study-empty", text: "No item has recorded a recall day yet." });
+      card.createDiv({ cls: "qt-study-empty", text: t("study-stats-view_0010") });
       return;
     }
     card.createDiv({
@@ -197,7 +198,7 @@ class StudyStatsView extends ItemView {
 
   renderHeatmap(root, data) {
     const card = root.createDiv({ cls: "qt-study-card" });
-    card.createEl("h3", { text: "Study heatmap" });
+    card.createEl("h3", { text: t("study-stats-view_0011") });
     const map = data.heatmap;
     card.createDiv({
       cls: "qt-hint",
@@ -205,11 +206,11 @@ class StudyStatsView extends ItemView {
     });
     const grid = card.createDiv({ cls: "qt-study-stats-heatmap" });
     grid.setAttr("role", "grid");
-    grid.setAttr("aria-label", "Daily review heatmap");
+    grid.setAttr("aria-label", t("study-stats-view_0027"));
     // A grid wider than its card scrolls sideways; a keyboard user needs the
     // grid itself to be a stop and to hear that the strip scrolls.
     const hintId = "qt-heatmap-scroll-hint-" + (this.heatmapHintSeq = (this.heatmapHintSeq || 0) + 1);
-    const scrollHint = card.createDiv({ cls: "qt-study-stats-heatmap-head", text: "Scroll sideways to see earlier weeks." });
+    const scrollHint = card.createDiv({ cls: "qt-study-stats-heatmap-head", text: t("study-stats-view_0012") });
     scrollHint.setAttr("id", hintId);
     grid.setAttr("tabindex", "0");
     grid.setAttr("aria-describedby", hintId);
@@ -233,7 +234,7 @@ class StudyStatsView extends ItemView {
           /* A day that has not happened cannot be opened, so it is not a stop
              and it says what it is instead of reporting a zero. */
           cell.addClass("is-future");
-          cell.setAttr("aria-label", `${when}: future day, nothing recorded yet`);
+          cell.setAttr("aria-label", t("study-stats-view_0028", { when }));
           cell.setAttr("aria-disabled", "true");
           cell.setAttr("role", "gridcell");
           continue;
@@ -262,9 +263,9 @@ class StudyStatsView extends ItemView {
 
   renderDecks(root, data) {
     const card = root.createDiv({ cls: "qt-study-card" });
-    card.createEl("h3", { text: "Per-deck breakdown" });
+    card.createEl("h3", { text: t("study-stats-view_0013") });
     if (!data.decks.length) {
-      card.createDiv({ cls: "qt-study-empty", text: "No cards yet, so there is no deck to compare." });
+      card.createDiv({ cls: "qt-study-empty", text: t("study-stats-view_0014") });
       return;
     }
     const table = statsTable(card, "Per-deck breakdown");
@@ -285,7 +286,7 @@ class StudyStatsView extends ItemView {
 
   renderRetention(root, data) {
     const card = root.createDiv({ cls: "qt-study-card" });
-    card.createEl("h3", { text: "True retention by maturity" });
+    card.createEl("h3", { text: t("study-stats-view_0015") });
     const table = statsTable(card, "True retention by maturity");
     statsTableHead(table, ["Maturity", "Reviews", "Retention"]);
     for (const id of MATURITY_ORDER) {
@@ -305,9 +306,9 @@ class StudyStatsView extends ItemView {
 
   renderMemory(root, data) {
     const card = root.createDiv({ cls: "qt-study-card" });
-    card.createEl("h3", { text: "Memory now" });
+    card.createEl("h3", { text: t("study-stats-view_0016") });
     if (data.metrics.memoryNow === null) {
-      card.createDiv({ cls: "qt-study-empty", text: "No FSRS card state yet. Review a card with FSRS to estimate recall." });
+      card.createDiv({ cls: "qt-study-empty", text: t("study-stats-view_0017") });
       return;
     }
     const line = card.createDiv({ cls: "qt-study-stats-memory" });
@@ -318,7 +319,7 @@ class StudyStatsView extends ItemView {
 
   renderDistributions(root, data) {
     const card = root.createDiv({ cls: "qt-study-card" });
-    card.createEl("h3", { text: "Distributions" });
+    card.createEl("h3", { text: t("study-stats-view_0018") });
     const grid = card.createDiv({ cls: "qt-study-stats-grid" });
     for (const [key, label] of [
       ["seconds", "Answer time"],
@@ -331,7 +332,7 @@ class StudyStatsView extends ItemView {
       block.createDiv({ cls: "qt-study-stats-dist-title", text: label });
       const dist = key === "seconds" ? data.timing && data.timing.seconds : data.metrics[key];
       if (!dist || !dist.total) {
-        block.createDiv({ cls: "qt-study-empty", text: "No data yet." });
+        block.createDiv({ cls: "qt-study-empty", text: t("study-stats-view_0019") });
         continue;
       }
       if (dist.median !== null && dist.median !== undefined) {
@@ -361,13 +362,13 @@ class StudyStatsView extends ItemView {
         }
       }
     } else {
-      card.createDiv({ cls: "qt-hint", text: "Set target_seconds on a note to flag slow answers; timed reviews are counted even without a target." });
+      card.createDiv({ cls: "qt-hint", text: t("study-stats-view_0020") });
     }
   }
 
   renderWeekday(root, data) {
     const card = root.createDiv({ cls: "qt-study-card" });
-    card.createEl("h3", { text: "Weekday rhythm" });
+    card.createEl("h3", { text: t("study-stats-view_0021") });
     const max = Math.max(...data.weekday.map((day) => day.attempts), 1);
     const grid = card.createDiv({ cls: "qt-study-stats-weekday" });
     for (const day of data.weekday) {
@@ -383,9 +384,9 @@ class StudyStatsView extends ItemView {
 
   renderDays(root, data) {
     const card = root.createDiv({ cls: "qt-study-card" });
-    card.createEl("h3", { text: "Day detail" });
+    card.createEl("h3", { text: t("study-stats-view_0022") });
     if (!data.days.length) {
-      card.createDiv({ cls: "qt-study-empty", text: "No review history yet." });
+      card.createDiv({ cls: "qt-study-empty", text: t("study-stats-view_0023") });
       return;
     }
     const list = card.createDiv({ cls: "qt-study-list" });
@@ -416,9 +417,9 @@ class StudyStatsView extends ItemView {
 
   renderLeeches(root, data) {
     const card = root.createDiv({ cls: "qt-study-card" });
-    card.createEl("h3", { text: "Leeches worth refactoring" });
+    card.createEl("h3", { text: t("study-stats-view_0024") });
     if (!data.leeches.length) {
-      card.createDiv({ cls: "qt-study-empty", text: "No item has reached the leech threshold." });
+      card.createDiv({ cls: "qt-study-empty", text: t("study-stats-view_0025") });
       return;
     }
     const list = card.createDiv({ cls: "qt-study-list" });
@@ -428,7 +429,7 @@ class StudyStatsView extends ItemView {
       main.createDiv({ cls: "qt-study-row-title", text: row.title });
       main.createDiv({ cls: "qt-study-row-meta", text: `${row.kind} · ${row.lapses} lapse${row.lapses === 1 ? "" : "s"} · ${row.path}` });
       const buttons = line.createDiv({ cls: "qt-study-row-actions" });
-      buttons.createEl("button", { text: "Open" }).addEventListener("click", () => {
+      buttons.createEl("button", { text: t("study-stats-view_0026") }).addEventListener("click", () => {
         const file = this.plugin.app.vault.getAbstractFileByPath(row.path);
         if (file) this.plugin.app.workspace.getLeaf("tab").openFile(file);
       });

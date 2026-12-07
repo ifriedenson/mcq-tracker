@@ -1,0 +1,52 @@
+{
+  "pomodoro-view_0001": {
+    "en": "Pomodoro is off",
+    "ctx": "prop text: @95",
+    "vars": []
+  },
+  "pomodoro-view_0002": {
+    "en": "Turn it on in Settings → Pomodoro.",
+    "ctx": "prop text: @96",
+    "vars": []
+  },
+  "pomodoro-view_0003": {
+    "en": "Open settings",
+    "ctx": "prop text: @97",
+    "vars": []
+  },
+  "pomodoro-view_0004": {
+    "en": "Reset",
+    "ctx": "prop text: @124",
+    "vars": []
+  },
+  "pomodoro-view_0005": {
+    "en": "Skip phase",
+    "ctx": "prop text: @129",
+    "vars": []
+  },
+  "pomodoro-view_0006": {
+    "en": "Focus",
+    "ctx": "prop label: @159",
+    "vars": []
+  },
+  "pomodoro-view_0007": {
+    "en": "Short break",
+    "ctx": "prop label: @160",
+    "vars": []
+  },
+  "pomodoro-view_0008": {
+    "en": "Long break",
+    "ctx": "prop label: @161",
+    "vars": []
+  },
+  "pomodoro-view_0009": {
+    "en": "Save",
+    "ctx": "prop text: @187",
+    "vars": []
+  },
+  "pomodoro-view_0010": {
+    "en": "Cancel",
+    "ctx": "prop text: @204",
+    "vars": []
+  }
+}

@@ -6,44 +6,45 @@
  * this module is the shared policy layer around them.
  */
 const { str } = require("./util");
+const { t, tp } = require("./strings");
 
 const AI_USAGE_STORAGE_KEY = "question-tracker-ai-usage";
 
 const AI_FEATURES = [
   {
     id: "chat",
-    label: "Assistant chat",
+    label: t("ai-service_0001"),
     sends: "Your message, plus the current note or selection only while its switch is on for that chat.",
   },
   {
     id: "generation",
-    label: "Generate practice and import",
+    label: t("ai-service_0002"),
     sends: "The lecture, document text or source pages you choose, and the prompt.",
   },
   {
     id: "verification",
-    label: "Check AI-written answers",
+    label: t("ai-service_0003"),
     sends: "The question and choices; never the stored answer key.",
   },
   {
     id: "cardGrading",
-    label: "Grade typed flashcard answers",
+    label: t("ai-service_0004"),
     sends: "The card front, stored answer, your typed answer and the strictness.",
   },
   {
     id: "frqGrading",
-    label: "Grade free-response answers",
+    label: t("ai-service_0005"),
     sends: "The prompt, your rubric, the optional sample answer and your typed answer.",
   },
   {
     id: "ocr",
-    label: "Vision OCR",
+    label: t("ai-service_0006"),
     requires: "vision",
     sends: "The page images you choose.",
   },
   {
     id: "handwriting",
-    label: "Read handwritten answers",
+    label: t("ai-service_0007"),
     requires: "vision",
     sends: "The one answer photo you choose, only when you press the button.",
   },

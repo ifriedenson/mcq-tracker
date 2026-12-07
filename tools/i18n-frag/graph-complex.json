@@ -1,0 +1,22 @@
+{
+  "graph-complex_no_expression": {
+    "en": "Enter a complex expression in z.",
+    "es": "Escribe una expresión compleja en z.",
+    "ctx": "throw site",
+    "vars": []
+  },
+  "graph-complex_window_bounds": {
+    "en": "The complex graph window must have finite, increasing bounds.",
+    "es": "La ventana del gráfico complejo debe tener límites finitos y crecientes.",
+    "ctx": "throw site",
+    "vars": []
+  },
+  "graph-complex_too_large": {
+    "en": "That complex image is too large; the limit is {limit} pixels.",
+    "es": "Esa imagen compleja es demasiado grande; el límite es {limit} píxeles.",
+    "ctx": "throw site",
+    "vars": [
+      "limit"
+    ]
+  }
+}

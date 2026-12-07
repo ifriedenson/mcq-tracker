@@ -1,0 +1,256 @@
+{
+  "practice-tools_0001": {
+    "en": "Hide timer",
+    "ctx": "prop label: @24",
+    "vars": [],
+    "es": "Ocultar temporizador"
+  },
+  "practice-tools_0002": {
+    "en": "Option eliminator",
+    "ctx": "prop label: @31",
+    "vars": [],
+    "es": "Tachador de opciones"
+  },
+  "practice-tools_0003": {
+    "en": "Highlights & notes",
+    "ctx": "prop label: @38",
+    "vars": [],
+    "es": "Subrayados y notas"
+  },
+  "practice-tools_0004": {
+    "en": "Line reader",
+    "ctx": "prop label: @45",
+    "vars": [],
+    "es": "Lector de líneas"
+  },
+  "practice-tools_0005": {
+    "en": "Calculator",
+    "ctx": "prop label: @52",
+    "vars": [],
+    "es": "Calculadora"
+  },
+  "practice-tools_0006": {
+    "en": "Reference sheet",
+    "ctx": "prop label: @59",
+    "vars": [],
+    "es": "Hoja de referencia"
+  },
+  "practice-tools_0007": {
+    "en": "Mark for review",
+    "ctx": "prop label: @66",
+    "vars": [],
+    "es": "Marcar para repasar"
+  },
+  "practice-tools_0008": {
+    "en": "Question menu",
+    "ctx": "prop label: @73",
+    "vars": [],
+    "es": "Menú de preguntas"
+  },
+  "practice-tools_0009": {
+    "en": "Zoom",
+    "ctx": "prop label: @80",
+    "vars": [],
+    "es": "Zoom"
+  },
+  "practice-tools_0010": {
+    "en": "Color contrast",
+    "ctx": "prop label: @87",
+    "vars": [],
+    "es": "Contraste de color"
+  },
+  "practice-tools_0011": {
+    "en": "Expand passage",
+    "ctx": "prop label: @94",
+    "vars": [],
+    "es": "Ampliar texto"
+  },
+  "practice-tools_0012": {
+    "en": "Directions & help",
+    "ctx": "prop label: @101",
+    "vars": [],
+    "es": "Instrucciones y ayuda"
+  },
+  "practice-tools_0013": {
+    "en": "Open or close directions and help",
+    "ctx": "prop label: @114",
+    "vars": [],
+    "es": "Abrir o cerrar las instrucciones y la ayuda"
+  },
+  "practice-tools_0014": {
+    "en": "Open or close the calculator",
+    "ctx": "prop label: @115",
+    "vars": [],
+    "es": "Abrir o cerrar la calculadora"
+  },
+  "practice-tools_0015": {
+    "en": "Open or close the reference sheet",
+    "ctx": "prop label: @116",
+    "vars": [],
+    "es": "Abrir o cerrar la hoja de referencia"
+  },
+  "practice-tools_0016": {
+    "en": "Open or close the question menu",
+    "ctx": "prop label: @117",
+    "vars": [],
+    "es": "Abrir o cerrar el menú de preguntas"
+  },
+  "practice-tools_0017": {
+    "en": "Open or close directions",
+    "ctx": "prop label: @118",
+    "vars": [],
+    "es": "Abrir o cerrar las instrucciones"
+  },
+  "practice-tools_0018": {
+    "en": "Hide or show the timer",
+    "ctx": "prop label: @119",
+    "vars": [],
+    "es": "Ocultar o mostrar el temporizador"
+  },
+  "practice-tools_0019": {
+    "en": "Mark this question for review",
+    "ctx": "prop label: @120",
+    "vars": [],
+    "es": "Marcar esta pregunta para repasar"
+  },
+  "practice-tools_0020": {
+    "en": "Turn the option eliminator on or off",
+    "ctx": "prop label: @121",
+    "vars": [],
+    "es": "Activar o desactivar el tachador de opciones"
+  },
+  "practice-tools_0021": {
+    "en": "Turn the line reader on or off",
+    "ctx": "prop label: @122",
+    "vars": [],
+    "es": "Activar o desactivar el lector de líneas"
+  },
+  "practice-tools_0022": {
+    "en": "Open or close highlights and notes",
+    "ctx": "prop label: @123",
+    "vars": [],
+    "es": "Abrir o cerrar los subrayados y las notas"
+  },
+  "practice-tools_0023": {
+    "en": "Zoom in",
+    "ctx": "prop label: @124",
+    "vars": [],
+    "es": "Acercar"
+  },
+  "practice-tools_0024": {
+    "en": "Zoom out",
+    "ctx": "prop label: @125",
+    "vars": [],
+    "es": "Alejar"
+  },
+  "practice-tools_0025": {
+    "en": "Zoom back to 100%",
+    "ctx": "prop label: @126",
+    "vars": [],
+    "es": "Volver al 100 %"
+  },
+  "practice-tools_0026": {
+    "en": "Yellow",
+    "ctx": "prop label: @246",
+    "vars": [],
+    "es": "Amarillo"
+  },
+  "practice-tools_0027": {
+    "en": "Green",
+    "ctx": "prop label: @247",
+    "vars": [],
+    "es": "Verde"
+  },
+  "practice-tools_0028": {
+    "en": "Blue",
+    "ctx": "prop label: @248",
+    "vars": [],
+    "es": "Azul"
+  },
+  "practice-tools_0029": {
+    "en": "Pink",
+    "ctx": "prop label: @249",
+    "vars": [],
+    "es": "Rosa"
+  },
+  "practice-tools_0030": {
+    "en": "Question {number}",
+    "ctx": "prop label: @385",
+    "vars": [
+      "number"
+    ],
+    "es": "Pregunta {number}"
+  },
+  "practice-tools_desc_timer": {
+    "en": "Hide the timer while you work. It comes back with a five-minute warning.",
+    "es": "Ocultar el temporizador mientras se trabaja. Vuelve con el aviso de cinco minutos.",
+    "ctx": "tool tooltip",
+    "vars": []
+  },
+  "practice-tools_desc_eliminator": {
+    "en": "Cross out choices you think are wrong, and undo them if you change your mind.",
+    "es": "Tachar las opciones incorrectas y destacharlas si se cambia de idea.",
+    "ctx": "tool tooltip",
+    "vars": []
+  },
+  "practice-tools_desc_highlights": {
+    "en": "Highlight a selection, keep a note and see every highlight for this question.",
+    "es": "Subrayar una selección, guardar una nota y ver todos los subrayados de la pregunta.",
+    "ctx": "tool tooltip",
+    "vars": []
+  },
+  "practice-tools_desc_linereader": {
+    "en": "Shadow everything except the band under the pointer while you read.",
+    "es": "Oscurecer todo menos la franja bajo el puntero durante la lectura.",
+    "ctx": "tool tooltip",
+    "vars": []
+  },
+  "practice-tools_desc_calculator": {
+    "en": "A local basic or scientific calculator. It works offline and sends nothing.",
+    "es": "Una calculadora básica o científica local. Funciona sin conexión y no envía nada.",
+    "ctx": "tool tooltip",
+    "vars": []
+  },
+  "practice-tools_desc_reference": {
+    "en": "The standard SAT math reference formulas.",
+    "es": "Las fórmulas de referencia de matemáticas del SAT.",
+    "ctx": "tool tooltip",
+    "vars": []
+  },
+  "practice-tools_desc_flag": {
+    "en": "Flag this question so the question menu can bring you back.",
+    "es": "Marcar la pregunta para volver a ella desde el menú de preguntas.",
+    "ctx": "tool tooltip",
+    "vars": []
+  },
+  "practice-tools_desc_questions": {
+    "en": "See answered, skipped and flagged questions, then jump to any of them.",
+    "es": "Ver las preguntas respondidas, omitidas y marcadas, y saltar a cualquiera.",
+    "ctx": "tool tooltip",
+    "vars": []
+  },
+  "practice-tools_desc_zoom": {
+    "en": "Zoom the question in or out, or reset it to 100%.",
+    "es": "Ampliar o reducir la pregunta, o volver al 100 %.",
+    "ctx": "tool tooltip",
+    "vars": []
+  },
+  "practice-tools_desc_contrast": {
+    "en": "Switch the question to a high-contrast black-on-white surface.",
+    "es": "Cambiar la pregunta a negro sobre blanco de alto contraste.",
+    "ctx": "tool tooltip",
+    "vars": []
+  },
+  "practice-tools_desc_expand": {
+    "en": "Give the passage the whole pane while you read.",
+    "es": "Dar al texto todo el panel durante la lectura.",
+    "ctx": "tool tooltip",
+    "vars": []
+  },
+  "practice-tools_desc_help": {
+    "en": "How the tools work, with the keyboard shortcuts.",
+    "es": "Cómo funcionan las herramientas, con los atajos de teclado.",
+    "ctx": "tool tooltip",
+    "vars": []
+  }
+}

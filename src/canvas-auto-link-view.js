@@ -5,6 +5,7 @@ const { QtModal } = require("./a11y");
  * canvas-auto-link.js; this only draws the report it is given.
  */
 const { Modal } = require("obsidian");
+const { t, tp } = require("./strings");
 
 class LinkReportModal extends QtModal {
   constructor(app, report) {
@@ -16,7 +17,7 @@ class LinkReportModal extends QtModal {
     const wrap = parent.createDiv({ cls: "qt-link-section" });
     wrap.createEl("h4", { text: title + " (" + rows.length + ")" });
     if (!rows.length) {
-      wrap.createDiv({ cls: "qt-hint", text: "Nothing here." });
+      wrap.createDiv({ cls: "qt-hint", text: t("canvas-auto-link-view_0001") });
       return;
     }
     const list = wrap.createEl("ul", { cls: "qt-link-rows" });
@@ -28,7 +29,7 @@ class LinkReportModal extends QtModal {
     const skipped = this.report.skipped || { existing: [], self: [], ambiguous: [], unresolved: [] };
     contentEl.empty();
     contentEl.addClass("qt-link-modal");
-    contentEl.createEl("h3", { text: "Proposed canvas links" });
+    contentEl.createEl("h3", { text: t("canvas-auto-link-view_0002") });
     contentEl.createEl("p", { cls: "setting-item-description", text: this.report.summary });
 
     this.section(contentEl, "Proposed", this.report.proposals, (row) => row.fromLabel + " → " + row.toLabel + " (" + row.reason + ")");
@@ -40,9 +41,9 @@ class LinkReportModal extends QtModal {
     this.section(contentEl, "Linked to itself", skipped.self, (row) => row.fromLabel + " ([" + row.title + "])");
 
     if (!this.report.proposals.length) {
-      contentEl.createDiv({ cls: "qt-hint", text: "Apply the Canvas auto-link command to write the proposals that are listed." });
+      contentEl.createDiv({ cls: "qt-hint", text: t("canvas-auto-link-view_0003") });
     }
-    const done = contentEl.createEl("button", { text: "Done", cls: "qt-done" });
+    const done = contentEl.createEl("button", { text: t("canvas-auto-link-view_0004"), cls: "qt-done" });
     done.addEventListener("click", () => this.close());
   }
 

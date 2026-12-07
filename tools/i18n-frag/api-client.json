@@ -1,0 +1,57 @@
+{
+  "api-client_0001": {
+    "en": "Anthropic (Claude)",
+    "ctx": "prop label: @12",
+    "vars": []
+  },
+  "api-client_0002": {
+    "en": "OpenAI",
+    "ctx": "prop label: @13",
+    "vars": []
+  },
+  "api-client_0003": {
+    "en": "OpenRouter",
+    "ctx": "prop label: @14",
+    "vars": []
+  },
+  "api-client_0004": {
+    "en": "Together AI",
+    "ctx": "prop label: @15",
+    "vars": []
+  },
+  "api-client_0005": {
+    "en": "Google Gemini",
+    "ctx": "prop label: @16",
+    "vars": []
+  },
+  "api-client_0006": {
+    "en": "Qwen (DashScope)",
+    "ctx": "prop label: @17",
+    "vars": []
+  },
+  "api-client_0007": {
+    "en": "Ollama (local, offline)",
+    "ctx": "prop label: @18",
+    "vars": []
+  },
+  "api-client_0008": {
+    "en": "LM Studio (local, offline)",
+    "ctx": "prop label: @19",
+    "vars": []
+  },
+  "api-client_0009": {
+    "en": "llama.cpp server (local, offline)",
+    "ctx": "prop label: @20",
+    "vars": []
+  },
+  "api-client_0010": {
+    "en": "Jan (local, offline)",
+    "ctx": "prop label: @21",
+    "vars": []
+  },
+  "api-client_0011": {
+    "en": "Other OpenAI-compatible",
+    "ctx": "prop label: @22",
+    "vars": []
+  }
+}

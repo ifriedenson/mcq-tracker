@@ -11,8 +11,9 @@ const { renderSidebar, rowPage, selectionBounds, sidebarRows, tagInput } = requi
 const { pageTextFromItems } = require("./reading-companion");
 const { normalizeRect } = require("./pdf-deep-link");
 const { formFields, loadEditorDocument } = require("./pdf-editor");
+const { t, tp } = require("./strings");
 
-const TOOL_LABELS = { pen: "Pen", highlighter: "Highlighter", text: "Text box", highlight: "Highlight", underline: "Underline", strike: "Strike-through", box: "Box", select: "Select text", eraser: "Eraser" };
+const TOOL_LABELS = { pen: "Pen", highlighter: "Highlighter", text: t("pdf-ink-modal_0013"), highlight: "Highlight", underline: "Underline", strike: "Strike-through", box: "Box", select: "Select text", eraser: "Eraser" };
 const MARK_TOOLS = ["highlight", "underline", "strike", "box", "select"];
 const COLOR_LABELS = { yellow: "Yellow", green: "Green", blue: "Blue", red: "Red", purple: "Purple", gray: "Gray" };
 const SIZE_PRESETS = {
@@ -102,20 +103,20 @@ class TextBoxPromptModal extends QtModal {
     el.createEl("h3", { text: this.options.title || "Text box" });
     el.createEl("p", {
       cls: "setting-item-description",
-      text: "This text is saved in the PDF's annotation sidecar at the place you clicked.",
+      text: t("pdf-ink-modal_0014"),
     });
     if (this.options.hint) el.createDiv({ cls: "qt-hint qt-pdf-ink-quote-preview", text: `“${this.options.hint}”` });
     if (this.options.copyText) {
       const copyRow = el.createDiv({ cls: "qt-row qt-pdf-ink-actions" });
       copyRow
-        .createEl("button", { text: "Copy selected text", cls: "qt-grow" })
+        .createEl("button", { text: t("pdf-ink-modal_0015"), cls: "qt-grow" })
         .addEventListener("click", () => this.copySelectedText());
       this.copyStatusEl = el.createDiv({ cls: "qt-hint" });
     }
     if (this.options.linkToCopy) {
       const linkRow = el.createDiv({ cls: "qt-row qt-pdf-ink-actions" });
       linkRow
-        .createEl("button", { text: "Copy selection link", cls: "qt-grow" })
+        .createEl("button", { text: t("pdf-ink-modal_0016"), cls: "qt-grow" })
         .addEventListener("click", () => this.copyLink());
       this.linkStatusEl = el.createDiv({ cls: "qt-hint" });
     }
@@ -125,16 +126,16 @@ class TextBoxPromptModal extends QtModal {
     this.textEl.value = this.options.text || "";
     this.tagEl = null;
     if (Array.isArray(this.options.tags)) {
-      el.createDiv({ cls: "qt-hint", text: "Tags (optional, comma separated, up to 6, no hash needed)." });
+      el.createDiv({ cls: "qt-hint", text: t("pdf-ink-modal_0017") });
       this.tagEl = el.createEl("input", { cls: "qt-input", type: "text" });
       this.tagEl.setAttribute("aria-label", "Annotation tags");
       this.tagEl.placeholder = "e.g. exam, weak-spot";
       this.tagEl.value = this.options.tags.map((tag) => `#${tag}`).join(" ");
     }
     const row = el.createDiv({ cls: "qt-row qt-pdf-ink-actions" });
-    const save = row.createEl("button", { text: "Save", cls: "mod-cta qt-grow" });
+    const save = row.createEl("button", { text: t("pdf-ink-modal_0018"), cls: "mod-cta qt-grow" });
     save.addEventListener("click", () => this.commit());
-    const cancel = row.createEl("button", { text: "Cancel", cls: "qt-grow" });
+    const cancel = row.createEl("button", { text: t("pdf-ink-modal_0019"), cls: "qt-grow" });
     cancel.addEventListener("click", () => this.close());
     this.textEl.focus();
   }
@@ -144,14 +145,14 @@ class TextBoxPromptModal extends QtModal {
     if (!link) return false;
     try {
       if (typeof navigator === "undefined" || !navigator.clipboard || typeof navigator.clipboard.writeText !== "function") {
-        throw new Error("Clipboard unavailable");
+        throw new Error(t("pdf-ink-modal_0038"));
       }
       await navigator.clipboard.writeText(link);
       if (this.linkStatusEl) this.linkStatusEl.setText("Copied " + link);
       return true;
     } catch (error) {
-      if (this.linkStatusEl) this.linkStatusEl.setText("Could not copy the link in this view.");
-      new Notice("Could not copy the selection link. Copy it from the reader toolbar instead.");
+      if (this.linkStatusEl) this.linkStatusEl.setText(t("pdf-ink-modal_0004"));
+      new Notice(t("pdf-ink-modal_0005"));
       return false;
     }
   }
@@ -161,14 +162,14 @@ class TextBoxPromptModal extends QtModal {
     if (!text) return false;
     try {
       if (typeof navigator === "undefined" || !navigator.clipboard || typeof navigator.clipboard.writeText !== "function") {
-        throw new Error("Clipboard unavailable");
+        throw new Error(t("pdf-ink-modal_0039"));
       }
       await navigator.clipboard.writeText(text);
       if (this.copyStatusEl) this.copyStatusEl.setText(`Copied ${text.length} character${text.length === 1 ? "" : "s"}.`);
       return true;
     } catch (error) {
-      if (this.copyStatusEl) this.copyStatusEl.setText("Could not copy the selected text in this view.");
-      new Notice("Could not copy the selected text. Select it again and use your system copy shortcut.");
+      if (this.copyStatusEl) this.copyStatusEl.setText(t("pdf-ink-modal_0006"));
+      new Notice(t("pdf-ink-modal_0007"));
       return false;
     }
   }
@@ -374,15 +375,15 @@ class PdfInkModal extends QtModal {
   render() {
     const el = this.contentEl;
     el.empty();
-    el.createEl("h3", { text: "Draw on a PDF" });
+    el.createEl("h3", { text: t("pdf-ink-modal_0020") });
     el.createEl("p", {
       cls: "setting-item-description",
-      text: "Pen, highlighter, text-box and highlight edits are saved in the PDF's annotation sidecar. Markdown links to this PDF are painted as colored highlight backlinks, and a text selection can be copied as one. Everything is stored as page coordinates, so it stays in place at any zoom or on another device.",
+      text: t("pdf-ink-modal_0021"),
     });
 
     const files = this.pdfFiles();
     if (!files.length) {
-      el.createEl("p", { cls: "qt-hint", text: "No PDFs are in this vault yet. Add one, then reopen this window." });
+      el.createEl("p", { cls: "qt-hint", text: t("pdf-ink-modal_0022") });
       return;
     }
     if (!this.pdfPath || !files.some((f) => f.path === this.pdfPath)) {
@@ -390,7 +391,7 @@ class PdfInkModal extends QtModal {
       this.pdfPath = active && /\.pdf$/i.test(active.path) ? active.path : files[0].path;
     }
 
-    new Setting(el).setName("PDF").addDropdown((d) => {
+    new Setting(el).setName(t("pdf-ink-modal_0008")).addDropdown((d) => {
       for (const file of files) d.addOption(file.path, file.path);
       d.setValue(this.pdfPath).onChange(async (v) => {
         if (v === this.pdfPath) return;
@@ -408,19 +409,19 @@ class PdfInkModal extends QtModal {
     });
 
     const nav = el.createDiv({ cls: "qt-pdf-ink-nav" });
-    const prev = nav.createEl("button", { text: "Previous", cls: "qt-grow" });
+    const prev = nav.createEl("button", { text: t("pdf-ink-modal_0023"), cls: "qt-grow" });
     prev.addEventListener("click", () => this.stepPage(-1));
-    const pageLabel = nav.createEl("label", { cls: "qt-pdf-ink-page-label", text: "Page" });
+    const pageLabel = nav.createEl("label", { cls: "qt-pdf-ink-page-label", text: t("pdf-ink-modal_0024") });
     this.pageInputEl = pageLabel.createEl("input", { type: "number", cls: "qt-pdf-ink-page-input" });
     this.pageInputEl.setAttribute("aria-label", "Page number");
     this.pageInputEl.min = "1";
     this.pageInputEl.value = String(this.page);
     this.pageInputEl.addEventListener("change", () => this.goToPage(this.pageInputEl.value));
-    this.pageTotalEl = pageLabel.createEl("span", { cls: "qt-pdf-ink-page-total", text: "of ?" });
-    const next = nav.createEl("button", { text: "Next", cls: "qt-grow" });
+    this.pageTotalEl = pageLabel.createEl("span", { cls: "qt-pdf-ink-page-total", text: t("pdf-ink-modal_0025") });
+    const next = nav.createEl("button", { text: t("pdf-ink-modal_0026"), cls: "qt-grow" });
     next.addEventListener("click", () => this.stepPage(1));
 
-    new Setting(el).setName("Tool").addDropdown((d) => {
+    new Setting(el).setName(t("pdf-ink-modal_0009")).addDropdown((d) => {
       for (const tool of [...INK_TOOLS, "underline", "strike", "box", "select", "text", "highlight", "eraser"]) d.addOption(tool, TOOL_LABELS[tool]);
       d.setValue(this.tool).onChange((v) => {
         this.tool = INK_TOOLS.includes(v) || ["underline", "strike", "box", "select", "text", "highlight", "eraser"].includes(v) ? v : "pen";
@@ -428,43 +429,43 @@ class PdfInkModal extends QtModal {
       });
     });
 
-    new Setting(el).setName("Colour").addDropdown((d) => {
+    new Setting(el).setName(t("pdf-ink-modal_0010")).addDropdown((d) => {
       for (const color of INK_COLORS) d.addOption(color, COLOR_LABELS[color]);
       d.setValue(this.color).onChange((v) => {
         this.color = INK_COLORS.includes(v) ? v : "blue";
       });
     });
 
-    new Setting(el).setName("Thickness").addDropdown((d) => {
-      d.addOption("thin", "Thin");
-      d.addOption("medium", "Medium");
-      d.addOption("thick", "Thick");
+    new Setting(el).setName(t("pdf-ink-modal_0011")).addDropdown((d) => {
+      d.addOption("thin", t("pdf-ink-modal_0001"));
+      d.addOption("medium", t("pdf-ink-modal_0002"));
+      d.addOption("thick", t("pdf-ink-modal_0003"));
       d.setValue(this.size).onChange((v) => {
         this.size = Object.prototype.hasOwnProperty.call(SIZE_PRESETS, v) ? v : "medium";
       });
     });
 
     const actions = el.createDiv({ cls: "qt-row qt-pdf-ink-actions" });
-    const undo = actions.createEl("button", { text: "Undo", cls: "qt-grow" });
+    const undo = actions.createEl("button", { text: t("pdf-ink-modal_0027"), cls: "qt-grow" });
     undo.addEventListener("click", () => this.undo());
-    const clear = actions.createEl("button", { text: "Clear page", cls: "qt-grow" });
+    const clear = actions.createEl("button", { text: t("pdf-ink-modal_0028"), cls: "qt-grow" });
     clear.addEventListener("click", () => this.clear());
-    const save = actions.createEl("button", { text: "Save", cls: "qt-grow" });
+    const save = actions.createEl("button", { text: t("pdf-ink-modal_0029"), cls: "qt-grow" });
     save.addEventListener("click", () => this.save());
-    const saveClose = actions.createEl("button", { text: "Save & close", cls: "mod-cta qt-grow" });
+    const saveClose = actions.createEl("button", { text: t("pdf-ink-modal_0030"), cls: "mod-cta qt-grow" });
     saveClose.addEventListener("click", () => this.save({ close: true }));
-    const copyLink = actions.createEl("button", { text: "Copy page link", cls: "qt-grow" });
+    const copyLink = actions.createEl("button", { text: t("pdf-ink-modal_0031"), cls: "qt-grow" });
     copyLink.addEventListener("click", () => this.copyPageLink());
-    const copySelection = actions.createEl("button", { text: "Copy selection link", cls: "qt-grow" });
+    const copySelection = actions.createEl("button", { text: t("pdf-ink-modal_0032"), cls: "qt-grow" });
     copySelection.addEventListener("click", () => this.copySelectionLink());
-    const exportNotes = actions.createEl("button", { text: "Export notes", cls: "qt-grow" });
+    const exportNotes = actions.createEl("button", { text: t("pdf-ink-modal_0033"), cls: "qt-grow" });
     exportNotes.addEventListener("click", () => this.exportNotes());
-    const askPage = actions.createEl("button", { text: "Ask AI about this page", cls: "qt-grow" });
+    const askPage = actions.createEl("button", { text: t("pdf-ink-modal_0034"), cls: "qt-grow" });
     askPage.addEventListener("click", () => this.askPage());
-    const editPdf = actions.createEl("button", { text: "Edit pages and forms", cls: "qt-grow" });
+    const editPdf = actions.createEl("button", { text: t("pdf-ink-modal_0035"), cls: "qt-grow" });
     editPdf.addEventListener("click", () => this.openEditor());
 
-    this.toggleEl = actions.createEl("button", { text: "Annotations", cls: "qt-grow qt-pdf-ink-annotations-toggle" });
+    this.toggleEl = actions.createEl("button", { text: t("pdf-ink-modal_0036"), cls: "qt-grow qt-pdf-ink-annotations-toggle" });
     this.toggleEl.addEventListener("click", () => this.toggleSidebar());
 
     this.statusEl = el.createDiv({ cls: "qt-hint" });
@@ -493,12 +494,12 @@ class PdfInkModal extends QtModal {
     this.setStatus("Rendering all pages…");
     try {
       const file = this.app.vault.getAbstractFileByPath(this.pdfPath);
-      if (!file || !(file instanceof TFile)) throw new Error("That PDF is no longer in the vault.");
+      if (!file || !(file instanceof TFile)) throw new Error(t("pdf-ink-modal_0040"));
       const bytes = await this.app.vault.readBinary(file);
       const hash = hashBytes(bytes);
       const rendered = await renderPdfPagesAsPng(bytes, "", (message) => this.setStatus(message), 1.6);
       if (token !== this.loadToken) return;
-      if (!rendered.pages.length) throw new Error("That PDF could not be rendered.");
+      if (!rendered.pages.length) throw new Error(t("pdf-ink-modal_0041"));
       this.total = Math.max(Number(rendered.total) || 0, rendered.pages.length);
       this.currentHash = hash;
       this.formFields = [];
@@ -635,7 +636,7 @@ class PdfInkModal extends QtModal {
         wrap.setAttribute("data-page", String(n));
         wrap.setAttribute("aria-label", `Page ${n} of ${this.total || pages.length}`);
       }
-      this.stageEl.createDiv({ cls: "qt-pdf-ink-page-number", text: `Page ${n}` });
+      this.stageEl.createDiv({ cls: "qt-pdf-ink-page-number", text: t("pdf-ink-modal_0037", { n }) });
       const image = wrap.createEl("img", { cls: "qt-pdf-ink-page" });
       image.alt = `Page ${n}`;
       let url = "";
@@ -1003,7 +1004,7 @@ class PdfInkModal extends QtModal {
     }
     try {
       if (typeof navigator === "undefined" || !navigator.clipboard || typeof navigator.clipboard.writeText !== "function") {
-        throw new Error("Clipboard unavailable");
+        throw new Error(t("pdf-ink-modal_0042"));
       }
       await navigator.clipboard.writeText(link);
       this.setStatus("Copied " + link);
@@ -1018,7 +1019,7 @@ class PdfInkModal extends QtModal {
   async saveQuote(input) {
     try {
       const file = this.app.vault.getAbstractFileByPath(this.pdfPath);
-      if (!file || !(file instanceof TFile)) throw new Error("That PDF is no longer in the vault.");
+      if (!file || !(file instanceof TFile)) throw new Error(t("pdf-ink-modal_0043"));
       const bytes = await this.app.vault.readBinary(file);
       const hash = hashBytes(bytes);
       const path = sidecarPathFor(this.pdfPath);
@@ -1053,7 +1054,7 @@ class PdfInkModal extends QtModal {
     const rect = selected && rowPage(selected) === Number(this.page) ? selectionBounds(selected.areas) : this.focusRect;
     const link = annotationLink(this.pdfPath, this.page, selected ? selected.id : "", rect);
     try {
-      if (typeof navigator === "undefined" || !navigator.clipboard) throw new Error("Clipboard unavailable");
+      if (typeof navigator === "undefined" || !navigator.clipboard) throw new Error(t("pdf-ink-modal_0044"));
       await navigator.clipboard.writeText(link);
       this.setStatus(`Copied ${link}.`);
     } catch (e) {
@@ -1138,7 +1139,7 @@ class PdfInkModal extends QtModal {
     const quote = pageTextFromItems(this.textItems);
     if (!quote) {
       this.setStatus("That page has no selectable text. Use a quote annotation or OCR first.");
-      new Notice("That page has no selectable text to ask about. Use a quote annotation or OCR first.");
+      new Notice(t("pdf-ink-modal_0012"));
       return false;
     }
     const sent = await this.plugin.askPdfPassage(this.pdfPath, { page: this.page, type: "page", quote, note: "", tags: [], id: "" });
@@ -1361,7 +1362,7 @@ class PdfInkModal extends QtModal {
     this.setStatus("Saving…");
     try {
       const file = this.app.vault.getAbstractFileByPath(this.pdfPath);
-      if (!file || !(file instanceof TFile)) throw new Error("That PDF is no longer in the vault.");
+      if (!file || !(file instanceof TFile)) throw new Error(t("pdf-ink-modal_0045"));
       const bytes = await this.app.vault.readBinary(file);
       const hash = hashBytes(bytes);
       const path = sidecarPathFor(this.pdfPath);

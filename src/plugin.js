@@ -2,7 +2,7 @@
 const { QtModal } = require("./a11y");
 const { normalizeExamReadyPasses, renderMarkdownInto } = require("./view-helpers");
 const { Menu, Notice, Platform, Plugin, TFile, TFolder, requestUrl, stringifyYaml } = require("obsidian");
-const { languageForObsidianLocale, setLanguage, t } = require("./strings");
+const { languageForObsidianLocale, setLanguage, t, tp } = require("./strings");
 const { OpenCodeManager } = require("./opencode-manager");
 const { releaseCommandPaletteShortcut, releaseCoreShortcuts } = require("./hotkey-cleanup");
 const { DEFAULT_SETTINGS, FILTER_FIELDS, FOLDER_AUTO_MAX, VIEW_TYPE, VIEW_TYPE_TODAY, VIEW_TYPE_CALENDAR, VIEW_TYPE_CARDS, VIEW_TYPE_REFERENCE, VIEW_TYPE_ASSIGNMENTS, VIEW_TYPE_STUDY_TOOLS, VIEW_TYPE_STUDY_WORKSPACE, VIEW_TYPE_REVIEW_CALENDAR, VIEW_TYPE_REVIEW_SIDEBAR, VIEW_TYPE_STUDY_STATS, VIEW_TYPE_LOCAL_EVENTS, VIEW_TYPE_POMODORO, VIEW_TYPE_FOCUS_DAY, VIEW_TYPE_TASK_LIST, VIEW_TYPE_RECENT_FILES, VIEW_TYPE_CAPABILITY_MAP, VIEW_TYPE_AGENT, VIEW_TYPE_IMPORT_WINDOW,
@@ -140,11 +140,11 @@ class TimeBlocksTourModal extends QtModal {
     el.createEl("p", { text: step.body });
     el.createEl("div", { cls: "qt-hint", text: "Step " + (this.index + 1) + " of " + this.steps.length });
     const row = el.createDiv({ cls: "qt-row qt-study-actions" });
-    if (this.index > 0) row.createEl("button", { text: "Back" }).addEventListener("click", () => { this.index -= 1; this.renderStep(); });
+    if (this.index > 0) row.createEl("button", { text: t("plugin_0217") }).addEventListener("click", () => { this.index -= 1; this.renderStep(); });
     if (this.index < this.steps.length - 1) {
-      row.createEl("button", { text: "Next", cls: "mod-cta" }).addEventListener("click", () => { this.index += 1; this.renderStep(); });
+      row.createEl("button", { text: t("plugin_0218"), cls: "mod-cta" }).addEventListener("click", () => { this.index += 1; this.renderStep(); });
     } else {
-      row.createEl("button", { text: "Open Day view", cls: "mod-cta" }).addEventListener("click", () => { this.close(); if (this.onOpenDay) this.onOpenDay(); });
+      row.createEl("button", { text: t("plugin_0219"), cls: "mod-cta" }).addEventListener("click", () => { this.close(); if (this.onOpenDay) this.onOpenDay(); });
     }
   }
 }
@@ -423,6 +423,14 @@ function isConnectionFailure(error) {
   );
 }
 
+/** Display word for a quiz band code; the code itself stays data for styling and logic. */
+function quizBandLabel(band) {
+  if (band === "pass") return t("plugin_0663");
+  if (band === "fail") return t("plugin_0664");
+  if (band === "imprecise") return t("plugin_0665");
+  return String(band);
+}
+
 class QuestionTrackerPlugin extends Plugin {
   async onload() {
     // A previous plugin instance or a crash may have left the body class behind.
@@ -516,12 +524,12 @@ class QuestionTrackerPlugin extends Plugin {
       this.decorateFileExplorer();
       this.resumeUnfinishedOvernightRun().catch(() => {});
       this.flushPendingAttempts().then((r) => {
-        if (r.sent) new Notice(`Saved ${r.sent} practice result${r.sent === 1 ? "" : "s"} that were waiting offline.`, 5000);
+        if (r.sent) new Notice(tp("plugin_0456", r.sent, { sent: r.sent }), 5000);
       }).catch(() => {});
       if (this.readPendingCardGrades().length && (this.backend() === "api" || (this.manager && this.manager.conn))) {
         this.flushPendingCardGrades()
           .then((r) => {
-            if (r.graded) new Notice(`Graded ${r.graded} typed answer${r.graded === 1 ? "" : "s"} that were waiting for AI.`, 5000);
+            if (r.graded) new Notice(tp("plugin_0457", r.graded, { graded: r.graded }), 5000);
           })
           .catch(() => {});
       }
@@ -554,7 +562,8 @@ class QuestionTrackerPlugin extends Plugin {
     this.registerView(VIEW_TYPE_AGENT, (leaf) => new StudyAgentView(leaf, this));
     this.registerView(VIEW_TYPE_TABLE_CONTROLS, (leaf) => new TableControlsView(leaf, this));
     if (this.tableEditorSettings().enabled && this.tableEditorSettings().showRibbon) {
-      this._tableRibbon = this.addRibbonIcon("table", "Advanced Tables: controls", () => this.openTableControls());
+      this._tableRibbon = this.addRibbonIcon("table", t("plugin_0265"), () => this.openTableControls());
+      if (this._tableRibbon) this._keyedRibbons.push({ el: this._tableRibbon, key: "plugin_0265" });
     }
     this.noteReviewDock = new NoteReviewDock(this);
     this._quickChatModal = null;
@@ -564,7 +573,11 @@ class QuestionTrackerPlugin extends Plugin {
       this.registerObsidianProtocolHandler("mcq-tracker-chat", (params) => this.openChatBookmark(params));
       this.registerObsidianProtocolHandler("mcq-tracker-quick", (params) => {
         this.openQuickPracticeLink(params).catch((error) => {
-          new Notice(`Quick Practice link failed: ${error && error.message ? error.message : "unknown error"}.`);
+          new Notice(
+            t("plugin_0542", {
+              detail: error && error.message ? error.message : t("plugin_0543"),
+            })
+          );
         });
       });
     }
@@ -598,93 +611,93 @@ class QuestionTrackerPlugin extends Plugin {
     this.ribbonAdded = {};
     this.refreshRibbon();
 
-    this.addCommand({ id: "open-practice-view", name: "Open practice view", callback: () => this.activateView() });
-    this.addCommand({ id: "open-welcome", name: "Open welcome guide", callback: () => this.openWelcome() });
-    this.addCommand({ id: "open-welcome-note", name: "Open Start here note", callback: () => this.openWelcomeNote().catch(() => this.openWelcome()) });
-    this.addCommand({ id: "open-whats-new", name: "Show what's new", callback: () => this.openWhatsNew() });
-    this.addCommand({ id: "hotkey-audit", name: "Hotkey audit: find conflicts with Obsidian shortcuts", callback: () => this.runHotkeyAudit() });
-    this.addCommand({ id: "focus-start", name: "Focus: start a 25-minute session", callback: () => this.startFocusSession(25, this.settings.studyLog.lastCourse) });
-    this.addCommand({ id: "tag-timer-stop-all", name: "Tag Timer: stop all running timers", callback: () => this.stopAllTagTimers() });
-    this.addCommand({ id: "focus-log", name: "Focus: log study time", callback: () => this.openFocusLog() });
-    this.addCommand({ id: "study-plan", name: "Study plan: start for the next exam", callback: () => this.startNextExamPlan() });
-    this.addCommand({ id: "open-dashboard", name: "Open analytics dashboard", callback: () => this.activateInsights("overview") });
-    this.addCommand({ id: "open-progress", name: "Open progress dashboard", callback: () => this.activateInsights("progress") });
-    this.addCommand({ id: "export-results-csv", name: "Export practice results to CSV", callback: () => this.exportResultsCsv() });
-    this.addCommand({ id: "export-practice-sheet", name: "Export an answer-free practice sheet", callback: () => this.exportPracticeSheet() });
-    this.addCommand({ id: "export-review-sheet", name: "Export an error-log review sheet", callback: () => this.exportReviewSheet() });
-    this.addCommand({ id: "import-pdf", name: "Import questions from a file (PDF, PowerPoint, Word)", callback: () => this.openPdfImport() });
-    this.addCommand({ id: "import-overnight", name: "Import files overnight…", callback: () => this.openPdfImport() });
-    this.addCommand({ id: "stop-overnight-import", name: "Stop the overnight import", callback: () => this.stopOvernightImport() });
-    this.addCommand({ id: "resume-overnight-import", name: "Resume the overnight import", callback: () => this.resumeOvernightImport() });
-    this.addCommand({ id: "undo-overnight-import", name: "Undo the last overnight import", callback: () => this.undoOvernightImport() });
-    this.addCommand({ id: "cleanup-empty-import-folders", name: "Clean up empty import folders", callback: () => this.cleanupEmptyImportFolders() });
-    this.addCommand({ id: "flagged-answers", name: "Show flagged answers", callback: () => this.openFlaggedAnswers() });
-    this.addCommand({ id: "check-opencode", name: "Check that OpenCode is running", callback: () => this.checkOpenCodeServer() });
-    this.addCommand({ id: "import-service-export", name: "Import notes from an export (Airtable, Notion, Evernote, Keep, Bear, Roam)", callback: () => this.importActiveServiceExport() });
-    this.addCommand({ id: "import-service-clipboard", name: "Import notes from a pasted export", callback: () => this.importServiceClipboard() });
-    this.addCommand({ id: "quick-add", name: "Quick add questions from pasted text", callback: () => this.openQuickAdd() });
-    this.addCommand({ id: "import-quiz-clipboard", name: "Import a generated quiz from the clipboard", callback: () => this.openQuizClipboardImport() });
-    this.addCommand({ id: "export-study-bundle", name: "Export a study bundle (backup of questions and flashcards)", callback: () => this.exportStudyBundle() });
-    this.addCommand({ id: "export-question-folder-zip", name: "Export a question folder as a shareable ZIP", callback: () => this.exportQuestionFolderCommand() });
+    this.addCommand({ id: "open-practice-view", key: "cmd_open_practice_view", name: t("cmd_open_practice_view"), callback: () => this.activateView() });
+    this.addCommand({ id: "open-welcome", key: "cmd_open_welcome", name: t("cmd_open_welcome"), callback: () => this.openWelcome() });
+    this.addCommand({ id: "open-welcome-note", key: "cmd_open_welcome_note", name: t("cmd_open_welcome_note"), callback: () => this.openWelcomeNote().catch(() => this.openWelcome()) });
+    this.addCommand({ id: "open-whats-new", key: "cmd_open_whats_new", name: t("cmd_open_whats_new"), callback: () => this.openWhatsNew() });
+    this.addCommand({ id: "hotkey-audit", key: "cmd_hotkey_audit", name: t("cmd_hotkey_audit"), callback: () => this.runHotkeyAudit() });
+    this.addCommand({ id: "focus-start", key: "cmd_focus_start", name: t("cmd_focus_start"), callback: () => this.startFocusSession(25, this.settings.studyLog.lastCourse) });
+    this.addCommand({ id: "tag-timer-stop-all", key: "cmd_tag_timer_stop_all", name: t("cmd_tag_timer_stop_all"), callback: () => this.stopAllTagTimers() });
+    this.addCommand({ id: "focus-log", key: "cmd_focus_log", name: t("cmd_focus_log"), callback: () => this.openFocusLog() });
+    this.addCommand({ id: "study-plan", key: "cmd_study_plan", name: t("cmd_study_plan"), callback: () => this.startNextExamPlan() });
+    this.addCommand({ id: "open-dashboard", key: "cmd_open_dashboard", name: t("cmd_open_dashboard"), callback: () => this.activateInsights("overview") });
+    this.addCommand({ id: "open-progress", key: "cmd_open_progress", name: t("cmd_open_progress"), callback: () => this.activateInsights("progress") });
+    this.addCommand({ id: "export-results-csv", key: "cmd_export_results_csv", name: t("cmd_export_results_csv"), callback: () => this.exportResultsCsv() });
+    this.addCommand({ id: "export-practice-sheet", key: "cmd_export_practice_sheet", name: t("cmd_export_practice_sheet"), callback: () => this.exportPracticeSheet() });
+    this.addCommand({ id: "export-review-sheet", key: "cmd_export_review_sheet", name: t("cmd_export_review_sheet"), callback: () => this.exportReviewSheet() });
+    this.addCommand({ id: "import-pdf", key: "cmd_import_pdf", name: t("cmd_import_pdf"), callback: () => this.openPdfImport() });
+    this.addCommand({ id: "import-overnight", key: "cmd_import_overnight", name: t("cmd_import_overnight"), callback: () => this.openPdfImport() });
+    this.addCommand({ id: "stop-overnight-import", key: "cmd_stop_overnight_import", name: t("cmd_stop_overnight_import"), callback: () => this.stopOvernightImport() });
+    this.addCommand({ id: "resume-overnight-import", key: "cmd_resume_overnight_import", name: t("cmd_resume_overnight_import"), callback: () => this.resumeOvernightImport() });
+    this.addCommand({ id: "undo-overnight-import", key: "cmd_undo_overnight_import", name: t("cmd_undo_overnight_import"), callback: () => this.undoOvernightImport() });
+    this.addCommand({ id: "cleanup-empty-import-folders", key: "cmd_cleanup_empty_import_folders", name: t("cmd_cleanup_empty_import_folders"), callback: () => this.cleanupEmptyImportFolders() });
+    this.addCommand({ id: "flagged-answers", key: "cmd_flagged_answers", name: t("cmd_flagged_answers"), callback: () => this.openFlaggedAnswers() });
+    this.addCommand({ id: "check-opencode", key: "cmd_check_opencode", name: t("cmd_check_opencode"), callback: () => this.checkOpenCodeServer() });
+    this.addCommand({ id: "import-service-export", key: "cmd_import_service_export", name: t("cmd_import_service_export"), callback: () => this.importActiveServiceExport() });
+    this.addCommand({ id: "import-service-clipboard", key: "cmd_import_service_clipboard", name: t("cmd_import_service_clipboard"), callback: () => this.importServiceClipboard() });
+    this.addCommand({ id: "quick-add", key: "cmd_quick_add", name: t("cmd_quick_add"), callback: () => this.openQuickAdd() });
+    this.addCommand({ id: "import-quiz-clipboard", key: "cmd_import_quiz_clipboard", name: t("cmd_import_quiz_clipboard"), callback: () => this.openQuizClipboardImport() });
+    this.addCommand({ id: "export-study-bundle", key: "cmd_export_study_bundle", name: t("cmd_export_study_bundle"), callback: () => this.exportStudyBundle() });
+    this.addCommand({ id: "export-question-folder-zip", key: "cmd_export_question_folder_zip", name: t("cmd_export_question_folder_zip"), callback: () => this.exportQuestionFolderCommand() });
     this.addCommand({
       id: "import-study-bundle",
-      name: "Import a study bundle (restore questions and flashcards)",
+      key: "cmd_import_study_bundle", name: t("cmd_import_study_bundle"),
       callback: async () => {
         try {
           await this.importStudyBundleCommand();
         } catch (e) {
-          new Notice(`Study bundle import failed: ${str(e && e.message ? e.message : e)}`, 10000);
+          new Notice(t("plugin_0458", { detail: str(e && e.message ? e.message : e) }), 10000);
         }
       },
     });
-    this.addCommand({ id: "ai-undo-last-write", name: "AI: undo the last generated notes", callback: () => this.undoLastAiWriteCommand() });
-    this.addCommand({ id: 'backup-settings-now', name: 'Back up plugin settings now', callback: async () => {
-      try { await this.backupSettingsNow(); } catch (e) { new Notice('Settings backup failed: ' + str(e && e.message ? e.message : e), 10000); }
+    this.addCommand({ id: "ai-undo-last-write", key: "cmd_ai_undo_last_write", name: t("cmd_ai_undo_last_write"), callback: () => this.undoLastAiWriteCommand() });
+    this.addCommand({ id: 'backup-settings-now', key: "cmd_backup_settings_now", name: t("cmd_backup_settings_now"), callback: async () => {
+      try { await this.backupSettingsNow(); } catch (e) { new Notice(t("plugin_0532", { detail: str(e && e.message ? e.message : e) }), 10000); }
     } });
-    this.addCommand({ id: 'restore-settings-backup', name: 'Restore plugin settings from a backup', callback: async () => {
-      try { await this.restoreSettingsBackupCommand(); } catch (e) { new Notice('Settings restore failed: ' + str(e && e.message ? e.message : e), 10000); }
+    this.addCommand({ id: 'restore-settings-backup', key: "cmd_restore_settings_backup", name: t("cmd_restore_settings_backup"), callback: async () => {
+      try { await this.restoreSettingsBackupCommand(); } catch (e) { new Notice(t("plugin_0533", { detail: str(e && e.message ? e.message : e) }), 10000); }
     } });
-    this.addCommand({ id: "ai-undo-agent-edits", name: "AI: undo the last agent edits", callback: () => this.undoLastAgentEditCommand() });
-    this.addCommand({ id: "ai-review-agent-edits", name: "AI: review and undo agent edits", callback: () => this.openAgentEditHistory() });
-    this.addCommand({ id: "calendar-export-week", name: "Calendar: export the current week as a PNG image", callback: () => this.exportWeekImage() });
-    this.addCommand({ id: "agent-show-change", name: "Study agent: show the next proposed change in its note", callback: () => this.revealNextProposalChange() });
-    this.addCommand({ id: "course-notes-import", name: "Import course notes from a lecture or chapter", callback: () => this.openCourseNotesImport() });
-    this.addCommand({ id: "paper-scanner", name: "Paper scanner: photos to PDF", callback: () => this.openPaperScanner() });
-    this.addCommand({ id: "document-review", name: "Review a document for import", callback: () => this.openDocumentReview() });
-    this.addCommand({ id: "ocr-pdf", name: "OCR a scanned PDF", callback: () => this.openOcr() });
-    this.addCommand({ id: "pdf-annotate", name: "PDF: add an annotation", callback: () => this.openPdfAnnotation() });
-    this.addCommand({ id: "pdf-draw", name: "PDF: draw with pen or highlighter", callback: () => this.openPdfInk() });
-    this.addCommand({ id: "pdf-latex", name: "PDF: convert pages to a LaTeX note", callback: () => this.convertActivePdfLatex() });
-    this.addCommand({ id: "mindmap-add-child", name: "Mind map: add a child", callback: () => this.promptMindMap("add") });
-    this.addCommand({ id: "mindmap-rename", name: "Mind map: rename a node", callback: () => this.promptMindMap("rename") });
-    this.addCommand({ id: "mindmap-remove", name: "Mind map: remove a node", callback: () => this.promptMindMap("remove") });
-    this.addCommand({ id: "mindmap-move", name: "Mind map: move a node", callback: () => this.promptMindMap("move") });
-    this.addCommand({ id: "mindmap-from-note", name: "Mind map: make a Markmind map from this note", callback: () => this.mindMapFromNote() });
+    this.addCommand({ id: "ai-undo-agent-edits", key: "cmd_ai_undo_agent_edits", name: t("cmd_ai_undo_agent_edits"), callback: () => this.undoLastAgentEditCommand() });
+    this.addCommand({ id: "ai-review-agent-edits", key: "cmd_ai_review_agent_edits", name: t("cmd_ai_review_agent_edits"), callback: () => this.openAgentEditHistory() });
+    this.addCommand({ id: "calendar-export-week", key: "cmd_calendar_export_week", name: t("cmd_calendar_export_week"), callback: () => this.exportWeekImage() });
+    this.addCommand({ id: "agent-show-change", key: "cmd_agent_show_change", name: t("cmd_agent_show_change"), callback: () => this.revealNextProposalChange() });
+    this.addCommand({ id: "course-notes-import", key: "cmd_course_notes_import", name: t("cmd_course_notes_import"), callback: () => this.openCourseNotesImport() });
+    this.addCommand({ id: "paper-scanner", key: "cmd_paper_scanner", name: t("cmd_paper_scanner"), callback: () => this.openPaperScanner() });
+    this.addCommand({ id: "document-review", key: "cmd_document_review", name: t("cmd_document_review"), callback: () => this.openDocumentReview() });
+    this.addCommand({ id: "ocr-pdf", key: "cmd_ocr_pdf", name: t("cmd_ocr_pdf"), callback: () => this.openOcr() });
+    this.addCommand({ id: "pdf-annotate", key: "cmd_pdf_annotate", name: t("cmd_pdf_annotate"), callback: () => this.openPdfAnnotation() });
+    this.addCommand({ id: "pdf-draw", key: "cmd_pdf_draw", name: t("cmd_pdf_draw"), callback: () => this.openPdfInk() });
+    this.addCommand({ id: "pdf-latex", key: "cmd_pdf_latex", name: t("cmd_pdf_latex"), callback: () => this.convertActivePdfLatex() });
+    this.addCommand({ id: "mindmap-add-child", key: "cmd_mindmap_add_child", name: t("cmd_mindmap_add_child"), callback: () => this.promptMindMap("add") });
+    this.addCommand({ id: "mindmap-rename", key: "cmd_mindmap_rename", name: t("cmd_mindmap_rename"), callback: () => this.promptMindMap("rename") });
+    this.addCommand({ id: "mindmap-remove", key: "cmd_mindmap_remove", name: t("cmd_mindmap_remove"), callback: () => this.promptMindMap("remove") });
+    this.addCommand({ id: "mindmap-move", key: "cmd_mindmap_move", name: t("cmd_mindmap_move"), callback: () => this.promptMindMap("move") });
+    this.addCommand({ id: "mindmap-from-note", key: "cmd_mindmap_from_note", name: t("cmd_mindmap_from_note"), callback: () => this.mindMapFromNote() });
     this.addCommand({
       id: "pdf-open-link",
-      name: "PDF: open a copied deep link",
+      key: "cmd_pdf_open_link", name: t("cmd_pdf_open_link"),
       callback: async () => {
         let text = "";
         try {
           text = navigator.clipboard && navigator.clipboard.readText ? await navigator.clipboard.readText() : "";
         } catch (e) {
-          new Notice("Could not read a link from the clipboard. Copy a PDF deep link first.");
+          new Notice(t("plugin_0001"));
           return;
         }
         this.openPdfDeepLink(text);
       },
     });
-    this.addCommand({ id: "epub-read", name: "EPUB: open the reader", callback: () => this.openActiveEpubReader() });
-    this.addCommand({ id: "epub-annotations", name: "EPUB: open this book's annotations", callback: () => this.openEpubAnnotations() });
-    this.addCommand({ id: "pdf-edit", name: "PDF: open the editor (pages and forms)", callback: () => this.openActivePdfEditor() });
-    this.addCommand({ id: "pdf-export-notes", name: "PDF: export annotations to Markdown", callback: () => this.exportActivePdfAnnotations() });
-    this.addCommand({ id: "pdf-open-annotations", name: "PDF: open annotations", callback: () => this.openPdfAnnotations() });
+    this.addCommand({ id: "epub-read", key: "cmd_epub_read", name: t("cmd_epub_read"), callback: () => this.openActiveEpubReader() });
+    this.addCommand({ id: "epub-annotations", key: "cmd_epub_annotations", name: t("cmd_epub_annotations"), callback: () => this.openEpubAnnotations() });
+    this.addCommand({ id: "pdf-edit", key: "cmd_pdf_edit", name: t("cmd_pdf_edit"), callback: () => this.openActivePdfEditor() });
+    this.addCommand({ id: "pdf-export-notes", key: "cmd_pdf_export_notes", name: t("cmd_pdf_export_notes"), callback: () => this.exportActivePdfAnnotations() });
+    this.addCommand({ id: "pdf-open-annotations", key: "cmd_pdf_open_annotations", name: t("cmd_pdf_open_annotations"), callback: () => this.openPdfAnnotations() });
     this.addCommand({
       id: "practice-folder",
-      name: "Practice a folder...",
+      key: "cmd_practice_folder", name: t("cmd_practice_folder"),
       callback: () => {
         if (!this.getQuestions().length) {
-          new Notice("There are no question notes yet. Import questions from a file, or paste some with Quick add questions.");
+          new Notice(t("plugin_0002"));
           return;
         }
         new QuestionFolderModal(this.app, this, (f) => this.practiceFolder(f)).open();
@@ -692,7 +705,7 @@ class QuestionTrackerPlugin extends Plugin {
     });
     this.addCommand({
       id: "practice-current-folder",
-      name: "Practice the folder of this note",
+      key: "cmd_practice_current_folder", name: t("cmd_practice_current_folder"),
       checkCallback: (checking) => {
         const f = this.app.workspace.getActiveFile();
         const dir = f && f.parent ? f.parent.path : "";
@@ -701,54 +714,54 @@ class QuestionTrackerPlugin extends Plugin {
         return true;
       },
     });
-    this.addCommand({ id: "timed-test", name: "Start a timed test", callback: () => this.activateTest() });
-    this.addCommand({ id: "open-today", name: "Open Today", callback: () => this.activateToday() });
-    this.addCommand({ id: "quick-practice", name: "Quick Practice", callback: () => this.activateQuickPractice() });
-    this.addCommand({ id: "daily-quiz", name: "Daily quiz", callback: () => this.startDailyQuiz() });
-    this.addCommand({ id: "dismiss-reminder", name: "Dismiss today's study reminder", callback: () => this.dismissTodayReminder() });
-    this.addCommand({ id: "study-skin", name: "Open study flashcards", callback: () => this.openStudySkin() });
+    this.addCommand({ id: "timed-test", key: "cmd_timed_test", name: t("cmd_timed_test"), callback: () => this.activateTest() });
+    this.addCommand({ id: "open-today", key: "cmd_open_today", name: t("cmd_open_today"), callback: () => this.activateToday() });
+    this.addCommand({ id: "quick-practice", key: "cmd_quick_practice", name: t("cmd_quick_practice"), callback: () => this.activateQuickPractice() });
+    this.addCommand({ id: "daily-quiz", key: "cmd_daily_quiz", name: t("cmd_daily_quiz"), callback: () => this.startDailyQuiz() });
+    this.addCommand({ id: "dismiss-reminder", key: "cmd_dismiss_reminder", name: t("cmd_dismiss_reminder"), callback: () => this.dismissTodayReminder() });
+    this.addCommand({ id: "study-skin", key: "cmd_study_skin", name: t("cmd_study_skin"), callback: () => this.openStudySkin() });
     this.addCommand({
       id: "retry-pending-attempts",
-      name: "Retry saving offline practice results",
+      key: "cmd_retry_pending_attempts", name: t("cmd_retry_pending_attempts"),
       callback: async () => {
         const r = await this.flushPendingAttempts();
-        if (r.remaining) new Notice(`${r.remaining} result${r.remaining === 1 ? "" : "s"} still waiting for the vault to be writable.`, 6000);
-        else if (r.sent) new Notice(`Saved ${r.sent} offline result${r.sent === 1 ? "" : "s"}.`, 5000);
-        else new Notice("No offline practice results are waiting.");
+        if (r.remaining) new Notice(tp("plugin_0459", r.remaining, { remaining: r.remaining }), 6000);
+        else if (r.sent) new Notice(tp("plugin_0460", r.sent, { sent: r.sent }), 5000);
+        else new Notice(t("plugin_0003"));
       },
     });
-    this.addCommand({ id: "open-calendar", name: "Open calendar", callback: () => this.activateCalendar() });
-    this.addCommand({ id: "open-calendar-week", name: "Calendar: open the week timetable", callback: () => this.openMergedCalendar({ mode: "week" }) });
-    this.addCommand({ id: "semester-rollover", name: "Courses: start the next semester", callback: () => this.openSemesterRollover() });
-    this.addCommand({ id: "open-review-calendar", name: "Open review calendar", callback: () => this.activateReviewCalendar() });
-    this.addCommand({ id: "open-review-sidebar", name: "Open review sidebar", callback: () => this.activateReviewSidebar() });
-    this.addCommand({ id: "review-next-note", name: "Next review note", callback: () => this.openAdjacentReviewNote("next") });
-    this.addCommand({ id: "review-previous-note", name: "Previous review note", callback: () => this.openAdjacentReviewNote("previous") });
-    this.addCommand({ id: "review-current-note", name: "Review current note", callback: () => this.openNoteReviewForFile(this.app.workspace.getActiveFile()) });
-    this.addCommand({ id: "review-add-current-note", name: "Add current note to review schedule", callback: () => this.addActiveNoteToReview() });
-    this.addCommand({ id: "review-add-current-folder", name: "Add current note's folder to review schedule", callback: () => this.addActiveFolderToReview() });
-    this.addCommand({ id: "review-calendar-add-note", name: "Review calendar: add this note to review", callback: () => this.addActiveNoteToReview() });
-    this.addCommand({ id: "review-calendar-add-folder", name: "Review calendar: add this folder to review", callback: () => this.addActiveFolderToReview() });
-    this.addCommand({ id: "open-study-stats", name: "Open study statistics", callback: () => this.activateStudyStats() });
-    this.addCommand({ id: "open-local-events", name: "Open local events", callback: () => this.activateLocalEvents() });
-    this.addCommand({ id: "new-local-event", name: "Local events: create an event", callback: () => this.openNewLocalEvent() });
-    this.addCommand({ id: "open-next-due-note", name: "Note review: open the next due note", callback: () => this.openNextDueNote() });
-    this.addCommand({ id: "note-review-dock-toggle", name: "Note review: show or hide the review bar", callback: () => this.toggleNoteReviewDock() });
-    this.addCommand({ id: "save-review-session-report", name: "Note review: save a session report", callback: () => this.saveReviewSessionReport(this.noteReviewDock ? this.noteReviewDock.log : []) });
-    this.addCommand({ id: "open-pomodoro", name: "Open Pomodoro timer", callback: () => this.activatePomodoro() });
-    this.addCommand({ id: "pomodoro-start-pause", name: "Pomodoro: start or pause", callback: () => this.togglePomodoro() });
-    this.addCommand({ id: "pomodoro-reset", name: "Pomodoro: reset the current cycle", callback: () => this.resetPomodoro() });
-    this.addCommand({ id: "pomodoro-skip", name: "Pomodoro: skip the current phase", callback: () => this.skipPomodoro() });
-    this.addCommand({ id: "calendar-add-schedule", name: "Calendar: add an .ics schedule", callback: () => this.openCalendarImport() });
+    this.addCommand({ id: "open-calendar", key: "cmd_open_calendar", name: t("cmd_open_calendar"), callback: () => this.activateCalendar() });
+    this.addCommand({ id: "open-calendar-week", key: "cmd_open_calendar_week", name: t("cmd_open_calendar_week"), callback: () => this.openMergedCalendar({ mode: "week" }) });
+    this.addCommand({ id: "semester-rollover", key: "cmd_semester_rollover", name: t("cmd_semester_rollover"), callback: () => this.openSemesterRollover() });
+    this.addCommand({ id: "open-review-calendar", key: "cmd_open_review_calendar", name: t("cmd_open_review_calendar"), callback: () => this.activateReviewCalendar() });
+    this.addCommand({ id: "open-review-sidebar", key: "cmd_open_review_sidebar", name: t("cmd_open_review_sidebar"), callback: () => this.activateReviewSidebar() });
+    this.addCommand({ id: "review-next-note", key: "cmd_review_next_note", name: t("cmd_review_next_note"), callback: () => this.openAdjacentReviewNote("next") });
+    this.addCommand({ id: "review-previous-note", key: "cmd_review_previous_note", name: t("cmd_review_previous_note"), callback: () => this.openAdjacentReviewNote("previous") });
+    this.addCommand({ id: "review-current-note", key: "cmd_review_current_note", name: t("cmd_review_current_note"), callback: () => this.openNoteReviewForFile(this.app.workspace.getActiveFile()) });
+    this.addCommand({ id: "review-add-current-note", key: "cmd_review_add_current_note", name: t("cmd_review_add_current_note"), callback: () => this.addActiveNoteToReview() });
+    this.addCommand({ id: "review-add-current-folder", key: "cmd_review_add_current_folder", name: t("cmd_review_add_current_folder"), callback: () => this.addActiveFolderToReview() });
+    this.addCommand({ id: "review-calendar-add-note", key: "cmd_review_calendar_add_note", name: t("cmd_review_calendar_add_note"), callback: () => this.addActiveNoteToReview() });
+    this.addCommand({ id: "review-calendar-add-folder", key: "cmd_review_calendar_add_folder", name: t("cmd_review_calendar_add_folder"), callback: () => this.addActiveFolderToReview() });
+    this.addCommand({ id: "open-study-stats", key: "cmd_open_study_stats", name: t("cmd_open_study_stats"), callback: () => this.activateStudyStats() });
+    this.addCommand({ id: "open-local-events", key: "cmd_open_local_events", name: t("cmd_open_local_events"), callback: () => this.activateLocalEvents() });
+    this.addCommand({ id: "new-local-event", key: "cmd_new_local_event", name: t("cmd_new_local_event"), callback: () => this.openNewLocalEvent() });
+    this.addCommand({ id: "open-next-due-note", key: "cmd_open_next_due_note", name: t("cmd_open_next_due_note"), callback: () => this.openNextDueNote() });
+    this.addCommand({ id: "note-review-dock-toggle", key: "cmd_note_review_dock_toggle", name: t("cmd_note_review_dock_toggle"), callback: () => this.toggleNoteReviewDock() });
+    this.addCommand({ id: "save-review-session-report", key: "cmd_save_review_session_report", name: t("cmd_save_review_session_report"), callback: () => this.saveReviewSessionReport(this.noteReviewDock ? this.noteReviewDock.log : []) });
+    this.addCommand({ id: "open-pomodoro", key: "cmd_open_pomodoro", name: t("cmd_open_pomodoro"), callback: () => this.activatePomodoro() });
+    this.addCommand({ id: "pomodoro-start-pause", key: "cmd_pomodoro_start_pause", name: t("cmd_pomodoro_start_pause"), callback: () => this.togglePomodoro() });
+    this.addCommand({ id: "pomodoro-reset", key: "cmd_pomodoro_reset", name: t("cmd_pomodoro_reset"), callback: () => this.resetPomodoro() });
+    this.addCommand({ id: "pomodoro-skip", key: "cmd_pomodoro_skip", name: t("cmd_pomodoro_skip"), callback: () => this.skipPomodoro() });
+    this.addCommand({ id: "calendar-add-schedule", key: "cmd_calendar_add_schedule", name: t("cmd_calendar_add_schedule"), callback: () => this.openCalendarImport() });
     this.addCommand({
       id: "calendar-note-next-class",
-      name: "Calendar: create or open the note for the next class",
+      key: "cmd_calendar_note_next_class", name: t("cmd_calendar_note_next_class"),
       callback: () => this.openNextClassNote(),
     });
-    this.addCommand({ id: "calendar-export", name: "Calendar: export the visible schedule to .ics", callback: () => this.exportCalendarIcs() });
-    this.addCommand({ id: "open-cards", name: "Open flashcards", callback: () => this.activateCards() });
-    this.addCommand({ id: "check-import-health", name: "Check import folder health (missing source files)", callback: () => this.checkImportHealth() });
-    this.addCommand({ id: "review-card-quality", name: "Review flashcard quality", callback: () => this.activateCards({ triage: true }) });
+    this.addCommand({ id: "calendar-export", key: "cmd_calendar_export", name: t("cmd_calendar_export"), callback: () => this.exportCalendarIcs() });
+    this.addCommand({ id: "open-cards", key: "cmd_open_cards", name: t("cmd_open_cards"), callback: () => this.activateCards() });
+    this.addCommand({ id: "check-import-health", key: "cmd_check_import_health", name: t("cmd_check_import_health"), callback: () => this.checkImportHealth() });
+    this.addCommand({ id: "review-card-quality", key: "cmd_review_card_quality", name: t("cmd_review_card_quality"), callback: () => this.activateCards({ triage: true }) });
     const pluginPrefix = `${(this.manifest && this.manifest.id) || "mcq-tracker"}:`;
     const paletteGuardIds = ["open-cards", "open-practice-view", "open-today", "open-calendar", "open-assignments", "open-reference", "open-study-tools", "open-study-workspace", "open-task-list", "open-plan-hub", "quick-add", "import-pdf"];
     let freedPalette = false;
@@ -759,90 +772,90 @@ class QuestionTrackerPlugin extends Plugin {
       } catch (e) { /* keep the palette usable even if one id throws */ }
     }
     if (freedPalette) {
-      new Notice("Ctrl/Cmd+P now opens only Obsidian's command palette. Open flashcards is still in the palette.", 7000);
+      new Notice(t("plugin_0004"), 7000);
     }
-    this.addCommand({ id: "ankiweb-find-deck", name: "Flashcards: find a deck on AnkiWeb", callback: () => this.openAnkiWebSearch() });
-    this.addCommand({ id: "open-assignments", name: "Open assignments and grades", callback: () => this.activateAssignments() });
-    this.addCommand({ id: "open-study-tools", name: "Open Study Tools", callback: () => this.activateStudyTools() });
-    this.addCommand({ id: "new-cornell-note", name: "Cornell notes: create a note", callback: () => this.activateStudyTools("cornell") });
-    this.addCommand({ id: "open-study-workspace", name: "Open Study Workspace", callback: () => this.activateStudyWorkspace() });
-    this.addCommand({ id: "open-time-blocks", name: "Time blocks: open the planner", callback: () => this.activateStudyWorkspace("timeBlocks") });
-    this.addCommand({ id: "open-time-blocks-day", name: "Time blocks: open the day view", callback: () => this.activateTimeBlocksView("day") });
-    this.addCommand({ id: "open-time-blocks-week", name: "Time blocks: open the week view", callback: () => this.activateTimeBlocksView("week") });
-    this.addCommand({ id: "open-time-blocks-grid", name: "Time blocks: open the grid view", callback: () => this.activateTimeBlocksView("grid") });
-    this.addCommand({ id: "open-time-blocks-backlog", name: "Time blocks: open the backlog view", callback: () => this.activateTimeBlocksView("backlog") });
-    this.addCommand({ id: "open-time-blocks-routines", name: "Time blocks: open the routines view", callback: () => this.activateTimeBlocksView("routines") });
-    this.addCommand({ id: "open-time-blocks-projects", name: "Time blocks: open the projects and domains view", callback: () => this.activateTimeBlocksView("projects") });
-    this.addCommand({ id: "open-time-blocks-timeline", name: "Time blocks: open the timeline view", callback: () => this.activateTimeBlocksView("timeline") });
-    this.addCommand({ id: "time-blocks-carry-leftovers", name: "Time blocks: carry unfinished tasks to today", callback: () => this.carryTimeBlockLeftovers() });
-    this.addCommand({ id: "time-blocks-regenerate-routines", name: "Time blocks: regenerate today's routines", callback: () => this.regenerateTimeBlockRoutines() });
-    this.addCommand({ id: "time-blocks-sync-daily-note", name: "Time blocks: sync today's Schedule section with the daily note", callback: () => this.syncTimeBlockDailyNote() });
-    this.addCommand({ id: "time-blocks-import-routines", name: "Time blocks: import routines from Routines.md", callback: () => this.importTimeBlockRoutinesFile() });
-    this.addCommand({ id: "time-blocks-import-backlog", name: "Time blocks: import Backlog.md", callback: () => this.importTimeBlockBacklogFile() });
-    this.addCommand({ id: "time-blocks-tour", name: "Time blocks: open the guided tour", callback: () => this.openTimeBlocksTour() });
-    this.addCommand({ id: "time-blocks-write-routines", name: "Time blocks: write routines to Routines.md", callback: () => this.writeTimeBlockRoutinesFile() });
-    this.addCommand({ id: "time-blocks-write-backlog", name: "Time blocks: write the backlog to Backlog.md", callback: () => this.writeTimeBlockBacklogFile() });
-    this.addCommand({ id: "time-blocks-write-projects", name: "Time blocks: write project and domain files", callback: () => this.writeTimeBlockProjectFiles() });
-    this.addCommand({ id: "time-blocks-import-projects", name: "Time blocks: import project and domain files", callback: () => this.importTimeBlockProjectFiles() });
-    this.addCommand({ id: "time-blocks-import-kairos", name: "Time blocks: import Kairos settings", callback: () => this.importKairosSettings() });
-    this.addCommand({ id: "open-recent-files", name: "Recent files: open", callback: () => this.openRecentFiles() });
-    this.addCommand({ id: "open-capability-map", name: "Show what this plugin can do", callback: () => this.openCapabilityMap() });
-    this.addCommand({ id: "canvas-to-outline", name: "Canvas: export the active canvas to a Markdown outline", callback: () => this.exportCanvasToMarkdown() });
-    this.addCommand({ id: "canvas-from-outline", name: "Canvas: build a board from the active note outline", callback: () => this.boardFromActiveNote() });
-    this.addCommand({ id: "canvas-walk-parent", name: "Canvas: mind map, go to the parent card", callback: () => this.walkCanvas("parent") });
-    this.addCommand({ id: "canvas-walk-child", name: "Canvas: mind map, go to the first child card", callback: () => this.walkCanvas("child") });
-    this.addCommand({ id: "canvas-walk-next-sibling", name: "Canvas: mind map, go to the next sibling card", callback: () => this.walkCanvas("next") });
-    this.addCommand({ id: "canvas-walk-prev-sibling", name: "Canvas: mind map, go to the previous sibling card", callback: () => this.walkCanvas("prev") });
-    this.addCommand({ id: "canvas-layout", name: "Canvas: arrange the active board as a mind map", callback: () => this.layoutActiveCanvas() });
-    this.addCommand({ id: "canvas-kanban-report", name: "Canvas: report the active board's kanban columns", callback: () => this.reportCanvasKanban() });
-    this.addCommand({ id: "canvas-kanban-restack", name: "Canvas: re-stack the active board's kanban columns", callback: () => this.restackCanvasKanban() });
-    this.addCommand({ id: "canvas-auto-link-report", name: "Canvas: report the active board's proposed links", callback: () => this.reportCanvasLinks() });
-    this.addCommand({ id: "canvas-auto-link-apply", name: "Canvas: link the active board's matching cards", callback: () => this.applyCanvasLinks() });
-    this.addCommand({ id: "canvas-present-report", name: "Canvas: report the active board's presentation plan", callback: () => this.reportCanvasPresentation() });
-    this.addCommand({ id: "canvas-present", name: "Canvas: present the active board", callback: () => this.presentActiveCanvas() });
-    this.addCommand({ id: "canvas-query-report", name: "Canvas: report the active board's query groups", callback: () => this.reportCanvasQueryGroups() });
-    this.addCommand({ id: "canvas-query-apply", name: "Canvas: fit the active board's query groups around their matches", callback: () => this.applyCanvasQueryGroups() });
-    this.addCommand({ id: "open-task-list", name: "Open the task list", callback: () => this.activateTaskList() });
-    this.addCommand({ id: "mirror-study-tasks", name: "Tasks: mirror study tasks to a note", callback: () => this.mirrorStudyTasksCommand() });
-    this.addCommand({ id: "apply-mirror-edits", name: "Tasks: apply the mirror note's reschedules and cancellations", callback: () => this.applyMirrorNoteEditsCommand() });
+    this.addCommand({ id: "ankiweb-find-deck", key: "cmd_ankiweb_find_deck", name: t("cmd_ankiweb_find_deck"), callback: () => this.openAnkiWebSearch() });
+    this.addCommand({ id: "open-assignments", key: "cmd_open_assignments", name: t("cmd_open_assignments"), callback: () => this.activateAssignments() });
+    this.addCommand({ id: "open-study-tools", key: "cmd_open_study_tools", name: t("cmd_open_study_tools"), callback: () => this.activateStudyTools() });
+    this.addCommand({ id: "new-cornell-note", key: "cmd_new_cornell_note", name: t("cmd_new_cornell_note"), callback: () => this.activateStudyTools("cornell") });
+    this.addCommand({ id: "open-study-workspace", key: "cmd_open_study_workspace", name: t("cmd_open_study_workspace"), callback: () => this.activateStudyWorkspace() });
+    this.addCommand({ id: "open-time-blocks", key: "cmd_open_time_blocks", name: t("cmd_open_time_blocks"), callback: () => this.activateStudyWorkspace("timeBlocks") });
+    this.addCommand({ id: "open-time-blocks-day", key: "cmd_open_time_blocks_day", name: t("cmd_open_time_blocks_day"), callback: () => this.activateTimeBlocksView("day") });
+    this.addCommand({ id: "open-time-blocks-week", key: "cmd_open_time_blocks_week", name: t("cmd_open_time_blocks_week"), callback: () => this.activateTimeBlocksView("week") });
+    this.addCommand({ id: "open-time-blocks-grid", key: "cmd_open_time_blocks_grid", name: t("cmd_open_time_blocks_grid"), callback: () => this.activateTimeBlocksView("grid") });
+    this.addCommand({ id: "open-time-blocks-backlog", key: "cmd_open_time_blocks_backlog", name: t("cmd_open_time_blocks_backlog"), callback: () => this.activateTimeBlocksView("backlog") });
+    this.addCommand({ id: "open-time-blocks-routines", key: "cmd_open_time_blocks_routines", name: t("cmd_open_time_blocks_routines"), callback: () => this.activateTimeBlocksView("routines") });
+    this.addCommand({ id: "open-time-blocks-projects", key: "cmd_open_time_blocks_projects", name: t("cmd_open_time_blocks_projects"), callback: () => this.activateTimeBlocksView("projects") });
+    this.addCommand({ id: "open-time-blocks-timeline", key: "cmd_open_time_blocks_timeline", name: t("cmd_open_time_blocks_timeline"), callback: () => this.activateTimeBlocksView("timeline") });
+    this.addCommand({ id: "time-blocks-carry-leftovers", key: "cmd_time_blocks_carry_leftovers", name: t("cmd_time_blocks_carry_leftovers"), callback: () => this.carryTimeBlockLeftovers() });
+    this.addCommand({ id: "time-blocks-regenerate-routines", key: "cmd_time_blocks_regenerate_routines", name: t("cmd_time_blocks_regenerate_routines"), callback: () => this.regenerateTimeBlockRoutines() });
+    this.addCommand({ id: "time-blocks-sync-daily-note", key: "cmd_time_blocks_sync_daily_note", name: t("cmd_time_blocks_sync_daily_note"), callback: () => this.syncTimeBlockDailyNote() });
+    this.addCommand({ id: "time-blocks-import-routines", key: "cmd_time_blocks_import_routines", name: t("cmd_time_blocks_import_routines"), callback: () => this.importTimeBlockRoutinesFile() });
+    this.addCommand({ id: "time-blocks-import-backlog", key: "cmd_time_blocks_import_backlog", name: t("cmd_time_blocks_import_backlog"), callback: () => this.importTimeBlockBacklogFile() });
+    this.addCommand({ id: "time-blocks-tour", key: "cmd_time_blocks_tour", name: t("cmd_time_blocks_tour"), callback: () => this.openTimeBlocksTour() });
+    this.addCommand({ id: "time-blocks-write-routines", key: "cmd_time_blocks_write_routines", name: t("cmd_time_blocks_write_routines"), callback: () => this.writeTimeBlockRoutinesFile() });
+    this.addCommand({ id: "time-blocks-write-backlog", key: "cmd_time_blocks_write_backlog", name: t("cmd_time_blocks_write_backlog"), callback: () => this.writeTimeBlockBacklogFile() });
+    this.addCommand({ id: "time-blocks-write-projects", key: "cmd_time_blocks_write_projects", name: t("cmd_time_blocks_write_projects"), callback: () => this.writeTimeBlockProjectFiles() });
+    this.addCommand({ id: "time-blocks-import-projects", key: "cmd_time_blocks_import_projects", name: t("cmd_time_blocks_import_projects"), callback: () => this.importTimeBlockProjectFiles() });
+    this.addCommand({ id: "time-blocks-import-kairos", key: "cmd_time_blocks_import_kairos", name: t("cmd_time_blocks_import_kairos"), callback: () => this.importKairosSettings() });
+    this.addCommand({ id: "open-recent-files", key: "cmd_open_recent_files", name: t("cmd_open_recent_files"), callback: () => this.openRecentFiles() });
+    this.addCommand({ id: "open-capability-map", key: "cmd_open_capability_map", name: t("cmd_open_capability_map"), callback: () => this.openCapabilityMap() });
+    this.addCommand({ id: "canvas-to-outline", key: "cmd_canvas_to_outline", name: t("cmd_canvas_to_outline"), callback: () => this.exportCanvasToMarkdown() });
+    this.addCommand({ id: "canvas-from-outline", key: "cmd_canvas_from_outline", name: t("cmd_canvas_from_outline"), callback: () => this.boardFromActiveNote() });
+    this.addCommand({ id: "canvas-walk-parent", key: "cmd_canvas_walk_parent", name: t("cmd_canvas_walk_parent"), callback: () => this.walkCanvas("parent") });
+    this.addCommand({ id: "canvas-walk-child", key: "cmd_canvas_walk_child", name: t("cmd_canvas_walk_child"), callback: () => this.walkCanvas("child") });
+    this.addCommand({ id: "canvas-walk-next-sibling", key: "cmd_canvas_walk_next_sibling", name: t("cmd_canvas_walk_next_sibling"), callback: () => this.walkCanvas("next") });
+    this.addCommand({ id: "canvas-walk-prev-sibling", key: "cmd_canvas_walk_prev_sibling", name: t("cmd_canvas_walk_prev_sibling"), callback: () => this.walkCanvas("prev") });
+    this.addCommand({ id: "canvas-layout", key: "cmd_canvas_layout", name: t("cmd_canvas_layout"), callback: () => this.layoutActiveCanvas() });
+    this.addCommand({ id: "canvas-kanban-report", key: "cmd_canvas_kanban_report", name: t("cmd_canvas_kanban_report"), callback: () => this.reportCanvasKanban() });
+    this.addCommand({ id: "canvas-kanban-restack", key: "cmd_canvas_kanban_restack", name: t("cmd_canvas_kanban_restack"), callback: () => this.restackCanvasKanban() });
+    this.addCommand({ id: "canvas-auto-link-report", key: "cmd_canvas_auto_link_report", name: t("cmd_canvas_auto_link_report"), callback: () => this.reportCanvasLinks() });
+    this.addCommand({ id: "canvas-auto-link-apply", key: "cmd_canvas_auto_link_apply", name: t("cmd_canvas_auto_link_apply"), callback: () => this.applyCanvasLinks() });
+    this.addCommand({ id: "canvas-present-report", key: "cmd_canvas_present_report", name: t("cmd_canvas_present_report"), callback: () => this.reportCanvasPresentation() });
+    this.addCommand({ id: "canvas-present", key: "cmd_canvas_present", name: t("cmd_canvas_present"), callback: () => this.presentActiveCanvas() });
+    this.addCommand({ id: "canvas-query-report", key: "cmd_canvas_query_report", name: t("cmd_canvas_query_report"), callback: () => this.reportCanvasQueryGroups() });
+    this.addCommand({ id: "canvas-query-apply", key: "cmd_canvas_query_apply", name: t("cmd_canvas_query_apply"), callback: () => this.applyCanvasQueryGroups() });
+    this.addCommand({ id: "open-task-list", key: "cmd_open_task_list", name: t("cmd_open_task_list"), callback: () => this.activateTaskList() });
+    this.addCommand({ id: "mirror-study-tasks", key: "cmd_mirror_study_tasks", name: t("cmd_mirror_study_tasks"), callback: () => this.mirrorStudyTasksCommand() });
+    this.addCommand({ id: "apply-mirror-edits", key: "cmd_apply_mirror_edits", name: t("cmd_apply_mirror_edits"), callback: () => this.applyMirrorNoteEditsCommand() });
     if (this.app && this.app.vault && typeof this.app.vault.on === "function") {
       this.registerEvent(this.app.vault.on("modify", (file) => this.onMirrorNoteModified(file)));
     }
-    this.addCommand({ id: "open-focus-day", name: "Open Focus day", callback: () => this.activateFocusDay() });
-    this.addCommand({ id: "open-plan-hub", name: "Open Plan calendar", callback: () => this.activatePlanHub() });
-    this.addCommand({ id: "open-reading-library", name: "Reading library: open the bookshelf", callback: () => this.activateStudyWorkspace("readingLibrary") });
-    this.addCommand({ id: "new-feynman-cycle", name: "Feynman Learning: start a cycle", callback: () => this.activateStudyWorkspace("feynman") });
-    this.addCommand({ id: "build-recall-queue", name: "Recall Scheduler: build a queue", callback: () => this.activateStudyWorkspace("recall") });
-    this.addCommand({ id: "new-topic-plan", name: "Topic planner: create an exam plan", callback: () => this.activateStudyWorkspace("planner") });
-    this.addCommand({ id: "study-flow-capture", name: "Study Flow: capture a source excerpt", callback: () => this.activateStudyWorkspace("flow") });
-    this.addCommand({ id: "subject-manager", name: "Subject Manager: open subjects", callback: () => this.activateStudyWorkspace("subjects") });
-    this.addCommand({ id: "open-quiz-index", name: "Quiz index: scan quizzes and results", callback: () => this.activateStudyWorkspace("quizIndex") });
-    this.addCommand({ id: "read-aloud", name: "Read aloud: speak the active note", callback: () => this.activateStudyWorkspace("readAloud") });
-    this.addCommand({ id: "compile-lecture-notes", name: "Lecture notes: compile the log into one note", callback: () => this.activateStudyWorkspace("lectures") });
-    this.addCommand({ id: "course-health", name: "Course health: check the course list", callback: () => this.activateStudyWorkspace("health") });
-    this.addCommand({ id: "audio-bookmarks", name: "Audio bookmarks: timestamp an attachment", callback: () => this.activateStudyWorkspace("bookmarks") });
-    this.addCommand({ id: "audio-setup-transcription", name: "Audio: set up local transcription…", callback: () => this.setupLocalTranscription() });
-    this.addCommand({ id: "audio-transcribe-recording", name: "Audio: transcribe a recording…", callback: () => this.pickRecordingToTranscribe() });
-    this.addCommand({ id: "audio-remove-transcription", name: "Audio: remove local transcription files", callback: () => this.removeLocalTranscriptionFiles() });
-    this.addCommand({ id: "feynman-ai-feedback", name: "Feynman: get AI feedback on an explanation", callback: () => this.activateStudyWorkspace("feynmanAi") });
-    this.addCommand({ id: "pdf-annotation-index", name: "PDF annotations: index the vault sidecars", callback: () => this.activateStudyWorkspace("pdfAnnotations") });
-    this.addCommand({ id: "new-assignment", name: "Assignments: add an assignment", callback: () => this.openNewAssignment() });
-    this.addCommand({ id: "new-exam", name: "Exams: add an exam", callback: () => new ExamModal(this.app, this, {}, (result) => { if (result && result.path) new Notice(`Created ${result.path}.`); this.refreshViews(); }).open() });
-    this.addCommand({ id: "calendar-class-attended", name: "Calendar: mark this class note attended", checkCallback: (checking) => { if (!this.classNoteEvent()) return false; if (!checking) this.logClassNoteAttendance(null, true); return true; } });
-    this.addCommand({ id: "calendar-class-absent", name: "Calendar: mark this class note absent", checkCallback: (checking) => { if (!this.classNoteEvent()) return false; if (!checking) this.logClassNoteAttendance(null, false); return true; } });
-    this.addCommand({ id: "course-overview", name: "Courses: open the course overview", checkCallback: (checking) => { const course = this.settings.calendar && this.settings.calendar.courses && this.settings.calendar.courses[0]; if (!course) return false; if (!checking) this.openCourseOverview(course.id || course.name); return true; } });
-    this.addCommand({ id: "open-reference", name: "Open Reference", callback: () => this.activateReference() });
-    this.addCommand({ id: "open-ap-score", name: "Open AP score calculator", callback: () => this.openApScore() });
-    this.addCommand({ id: "open-ap-resources", name: "Open AP resources", callback: () => this.openApResources() });
-    this.addCommand({ id: "open-frq-grader", name: "AP: open free-response practice and grader", callback: () => this.openFrqGrader() });
-    this.addCommand({ id: "new-frq-note", name: "AP: create a free-response note", callback: () => this.openNewFrqNote() });
-    this.addCommand({ id: "import-frq-pdf", name: "AP: import free-response questions from a PDF", callback: () => this.openFrqPdfImport() });
-    this.addCommand({ id: "new-card", name: "Create a flashcard or vocabulary card", callback: () => this.openNewCard() });
-    this.addCommand({ id: "source-recall", name: "Create a source-anchored recall from selection", callback: () => this.openSourceRecall() });
-    this.addCommand({ id: "generate-cards", name: "Generate flashcards from this note or selection", callback: () => this.openCardGenerator() });
+    this.addCommand({ id: "open-focus-day", key: "cmd_open_focus_day", name: t("cmd_open_focus_day"), callback: () => this.activateFocusDay() });
+    this.addCommand({ id: "open-plan-hub", key: "cmd_open_plan_hub", name: t("cmd_open_plan_hub"), callback: () => this.activatePlanHub() });
+    this.addCommand({ id: "open-reading-library", key: "cmd_open_reading_library", name: t("cmd_open_reading_library"), callback: () => this.activateStudyWorkspace("readingLibrary") });
+    this.addCommand({ id: "new-feynman-cycle", key: "cmd_new_feynman_cycle", name: t("cmd_new_feynman_cycle"), callback: () => this.activateStudyWorkspace("feynman") });
+    this.addCommand({ id: "build-recall-queue", key: "cmd_build_recall_queue", name: t("cmd_build_recall_queue"), callback: () => this.activateStudyWorkspace("recall") });
+    this.addCommand({ id: "new-topic-plan", key: "cmd_new_topic_plan", name: t("cmd_new_topic_plan"), callback: () => this.activateStudyWorkspace("planner") });
+    this.addCommand({ id: "study-flow-capture", key: "cmd_study_flow_capture", name: t("cmd_study_flow_capture"), callback: () => this.activateStudyWorkspace("flow") });
+    this.addCommand({ id: "subject-manager", key: "cmd_subject_manager", name: t("cmd_subject_manager"), callback: () => this.activateStudyWorkspace("subjects") });
+    this.addCommand({ id: "open-quiz-index", key: "cmd_open_quiz_index", name: t("cmd_open_quiz_index"), callback: () => this.activateStudyWorkspace("quizIndex") });
+    this.addCommand({ id: "read-aloud", key: "cmd_read_aloud", name: t("cmd_read_aloud"), callback: () => this.activateStudyWorkspace("readAloud") });
+    this.addCommand({ id: "compile-lecture-notes", key: "cmd_compile_lecture_notes", name: t("cmd_compile_lecture_notes"), callback: () => this.activateStudyWorkspace("lectures") });
+    this.addCommand({ id: "course-health", key: "cmd_course_health", name: t("cmd_course_health"), callback: () => this.activateStudyWorkspace("health") });
+    this.addCommand({ id: "audio-bookmarks", key: "cmd_audio_bookmarks", name: t("cmd_audio_bookmarks"), callback: () => this.activateStudyWorkspace("bookmarks") });
+    this.addCommand({ id: "audio-setup-transcription", key: "cmd_audio_setup_transcription", name: t("cmd_audio_setup_transcription"), callback: () => this.setupLocalTranscription() });
+    this.addCommand({ id: "audio-transcribe-recording", key: "cmd_audio_transcribe_recording", name: t("cmd_audio_transcribe_recording"), callback: () => this.pickRecordingToTranscribe() });
+    this.addCommand({ id: "audio-remove-transcription", key: "cmd_audio_remove_transcription", name: t("cmd_audio_remove_transcription"), callback: () => this.removeLocalTranscriptionFiles() });
+    this.addCommand({ id: "feynman-ai-feedback", key: "cmd_feynman_ai_feedback", name: t("cmd_feynman_ai_feedback"), callback: () => this.activateStudyWorkspace("feynmanAi") });
+    this.addCommand({ id: "pdf-annotation-index", key: "cmd_pdf_annotation_index", name: t("cmd_pdf_annotation_index"), callback: () => this.activateStudyWorkspace("pdfAnnotations") });
+    this.addCommand({ id: "new-assignment", key: "cmd_new_assignment", name: t("cmd_new_assignment"), callback: () => this.openNewAssignment() });
+    this.addCommand({ id: "new-exam", key: "cmd_new_exam", name: t("cmd_new_exam"), callback: () => new ExamModal(this.app, this, {}, (result) => { if (result && result.path) new Notice(t("plugin_0461", { path: result.path })); this.refreshViews(); }).open() });
+    this.addCommand({ id: "calendar-class-attended", key: "cmd_calendar_class_attended", name: t("cmd_calendar_class_attended"), checkCallback: (checking) => { if (!this.classNoteEvent()) return false; if (!checking) this.logClassNoteAttendance(null, true); return true; } });
+    this.addCommand({ id: "calendar-class-absent", key: "cmd_calendar_class_absent", name: t("cmd_calendar_class_absent"), checkCallback: (checking) => { if (!this.classNoteEvent()) return false; if (!checking) this.logClassNoteAttendance(null, false); return true; } });
+    this.addCommand({ id: "course-overview", key: "cmd_course_overview", name: t("cmd_course_overview"), checkCallback: (checking) => { const course = this.settings.calendar && this.settings.calendar.courses && this.settings.calendar.courses[0]; if (!course) return false; if (!checking) this.openCourseOverview(course.id || course.name); return true; } });
+    this.addCommand({ id: "open-reference", key: "cmd_open_reference", name: t("cmd_open_reference"), callback: () => this.activateReference() });
+    this.addCommand({ id: "open-ap-score", key: "cmd_open_ap_score", name: t("cmd_open_ap_score"), callback: () => this.openApScore() });
+    this.addCommand({ id: "open-ap-resources", key: "cmd_open_ap_resources", name: t("cmd_open_ap_resources"), callback: () => this.openApResources() });
+    this.addCommand({ id: "open-frq-grader", key: "cmd_open_frq_grader", name: t("cmd_open_frq_grader"), callback: () => this.openFrqGrader() });
+    this.addCommand({ id: "new-frq-note", key: "cmd_new_frq_note", name: t("cmd_new_frq_note"), callback: () => this.openNewFrqNote() });
+    this.addCommand({ id: "import-frq-pdf", key: "cmd_import_frq_pdf", name: t("cmd_import_frq_pdf"), callback: () => this.openFrqPdfImport() });
+    this.addCommand({ id: "new-card", key: "cmd_new_card", name: t("cmd_new_card"), callback: () => this.openNewCard() });
+    this.addCommand({ id: "source-recall", key: "cmd_source_recall", name: t("cmd_source_recall"), callback: () => this.openSourceRecall() });
+    this.addCommand({ id: "generate-cards", key: "cmd_generate_cards", name: t("cmd_generate_cards"), callback: () => this.openCardGenerator() });
     this.addCommand({
       id: "generate-spaced-quiz",
-      name: "Spaced quiz: generate from this note",
+      key: "cmd_generate_spaced_quiz", name: t("cmd_generate_spaced_quiz"),
       checkCallback: (checking) => {
         if (this.moduleOff("cards")) return false;
         const file = this.app.workspace.getActiveFile();
@@ -853,7 +866,7 @@ class QuestionTrackerPlugin extends Plugin {
     });
     this.addCommand({
       id: "auto-anki-send",
-      name: "Auto Anki: send this note or selection",
+      key: "cmd_auto_anki_send", name: t("cmd_auto_anki_send"),
       checkCallback: (checking) => {
         if (this.moduleOff("cards")) return false;
         const file = this.app.workspace.getActiveFile();
@@ -862,11 +875,11 @@ class QuestionTrackerPlugin extends Plugin {
         return true;
       },
     });
-    this.addCommand({ id: "text2anki-send", name: "Text2Anki: send the selection to Anki", callback: () => this.runText2AnkiCommand() });
-    this.addCommand({ id: "new-image-occlusion", name: "Flashcards: create image occlusion flashcards", callback: () => this.openImageOcclusion() });
+    this.addCommand({ id: "text2anki-send", key: "cmd_text2anki_send", name: t("cmd_text2anki_send"), callback: () => this.runText2AnkiCommand() });
+    this.addCommand({ id: "new-image-occlusion", key: "cmd_new_image_occlusion", name: t("cmd_new_image_occlusion"), callback: () => this.openImageOcclusion() });
     this.addCommand({
       id: "practice-note",
-      name: "Practice this note only",
+      key: "cmd_practice_note", name: t("cmd_practice_note"),
       checkCallback: (checking) => {
         const file = this.app.workspace.getActiveFile();
         const fm = file && this.app.metadataCache.getFileCache(file)?.frontmatter;
@@ -877,7 +890,7 @@ class QuestionTrackerPlugin extends Plugin {
     });
     this.addCommand({
       id: "cards-extract-note",
-      name: "Flashcards: extract flashcards from this note",
+      key: "cmd_cards_extract_note", name: t("cmd_cards_extract_note"),
       checkCallback: (checking) => {
         const file = this.app.workspace.getActiveFile();
         if (!file || !/\.md$/i.test(file.path) || this.moduleOff("cards")) return false;
@@ -889,7 +902,7 @@ class QuestionTrackerPlugin extends Plugin {
     });
     this.addCommand({
       id: "lecture-practice",
-      name: "Generate practice from this lecture",
+      key: "cmd_lecture_practice", name: t("cmd_lecture_practice"),
       checkCallback: (checking) => {
         const file = this.app.workspace.getActiveFile();
         if (!file || !/\.md$/i.test(file.path)) return false;
@@ -904,7 +917,7 @@ class QuestionTrackerPlugin extends Plugin {
     });
     this.addCommand({
       id: "generate-from-note",
-      name: "AI: generate practice from this note",
+      key: "cmd_generate_from_note", name: t("cmd_generate_from_note"),
       checkCallback: (checking) => {
         const file = this.app.workspace.getActiveFile();
         if (!file || !/\.md$/i.test(file.path)) return false;
@@ -914,10 +927,10 @@ class QuestionTrackerPlugin extends Plugin {
         return true;
       },
     });
-    this.addCommand({ id: "weak-spot-generate", name: "AI: generate practice from a weak spot", callback: () => this.openWeakSpotGenerate() });
+    this.addCommand({ id: "weak-spot-generate", key: "cmd_weak_spot_generate", name: t("cmd_weak_spot_generate"), callback: () => this.openWeakSpotGenerate() });
     this.addCommand({
       id: "verify-answer-ai",
-      name: "AI: verify the answer for this note",
+      key: "cmd_verify_answer_ai", name: t("cmd_verify_answer_ai"),
       checkCallback: (checking) => {
         const file = this.app.workspace.getActiveFile();
         const fm = file && this.app.metadataCache.getFileCache(file)?.frontmatter;
@@ -925,9 +938,16 @@ class QuestionTrackerPlugin extends Plugin {
         if (!checking) {
           this.verifyAnswerWithAi(file.path)
             .then((result) => {
-              if (result) new Notice(result.match ? "The AI agrees with the stored answer." : `The AI chose ${result.answer}; the note says ${result.key}. Marked for review.`, 7000);
+              if (result) {
+                new Notice(
+                  result.match
+                    ? t("plugin_0552")
+                    : t("plugin_0553", { answer: result.answer, key: result.key }),
+                  7000
+                );
+              }
             })
-            .catch((e) => new Notice(str(e && e.message ? e.message : e) || "Could not verify that answer.", 7000));
+            .catch((e) => new Notice(str(e && e.message ? e.message : e) || t("plugin_0554"), 7000));
         }
         return true;
       },
@@ -935,7 +955,7 @@ class QuestionTrackerPlugin extends Plugin {
 
     this.addCommand({
       id: "verify-calculation-note",
-      name: "Verify this answer by calculation",
+      key: "cmd_verify_calculation_note", name: t("cmd_verify_calculation_note"),
       checkCallback: (checking) => {
         const file = this.app.workspace.getActiveFile();
         const fm = file && this.app.metadataCache.getFileCache(file)?.frontmatter;
@@ -946,141 +966,145 @@ class QuestionTrackerPlugin extends Plugin {
               if (result) {
                 new Notice(
                   result.match
-                    ? "The calculation agrees with the stored answer."
-                    : `The calculation gives ${result.answer}; the note says ${result.key}. Marked for review.`,
+                    ? t("plugin_0555")
+                    : t("plugin_0556", { answer: result.answer, key: result.key }),
                   7000
                 );
               }
             })
-            .catch((e) => new Notice(`Could not check that answer by calculation: ${errorDetail(e)}. The note was not changed; try again.`, 7000));
+            .catch((e) => new Notice(t("plugin_0462", { detail: errorDetail(e) }), 7000));
         }
         return true;
       },
     });
     this.addCommand({
       id: "verify-calculation-all",
-      name: "Verify numeric answers by calculation",
+      key: "cmd_verify_calculation_all", name: t("cmd_verify_calculation_all"),
       callback: () => this.verifyAllByCalculation(),
     });
-    this.addCommand({ id: "tag-card-courses", name: "Flashcards: tag flashcards with their folder's course", callback: () => this.tagCardsByCourse() });
+    this.addCommand({ id: "tag-card-courses", key: "cmd_tag_card_courses", name: t("cmd_tag_card_courses"), callback: () => this.tagCardsByCourse() });
     this.addCommand({
       id: "cards-grade-pending",
-      name: "Flashcards: grade pending typed answers",
+      key: "cmd_cards_grade_pending", name: t("cmd_cards_grade_pending"),
       callback: async () => {
         const r = await this.flushPendingCardGrades();
-        if (r.disabled) new Notice("Turn on AI features and the Cards AI fallback first.", 6000);
-        else if (r.remaining) new Notice(`Graded ${r.graded}; ${r.remaining} answer${r.remaining === 1 ? "" : "s"} still waiting.`, 6000);
-        else if (r.graded) new Notice(`Graded ${r.graded} pending answer${r.graded === 1 ? "" : "s"}.`, 5000);
-        else new Notice("No typed answers are waiting for an AI grade.");
+        if (r.disabled) new Notice(t("plugin_0005"), 6000);
+        else if (r.remaining) new Notice(tp("plugin_0463", r.remaining, { graded: r.graded, remaining: r.remaining }), 6000);
+        else if (r.graded) new Notice(tp("plugin_0464", r.graded, { graded: r.graded }), 5000);
+        else new Notice(t("plugin_0006"));
       },
     });
-    this.addCommand({ id: "import-cards", name: "Flashcards: import existing decks", callback: () => this.openCardImport() });
-    this.addCommand({ id: "cards-import-document", name: "Flashcards: extract flashcards from a PDF or Markdown file", callback: () => this.openDocumentCards() });
-    this.addCommand({ id: "open-study-agent", name: "Study agent: open the sidebar", callback: () => this.activateAgent() });
-    this.addCommand({ id: "ai-quick-ask", name: "AI: Quick Ask about the selection or note", callback: () => this.openQuickAsk() });
-    this.addCommand({ id: "study-agent-quick-chat", name: "Study agent: Quick Chat", callback: () => this.openQuickChat() });
+    this.addCommand({ id: "import-cards", key: "cmd_import_cards", name: t("cmd_import_cards"), callback: () => this.openCardImport() });
+    this.addCommand({ id: "cards-import-document", key: "cmd_cards_import_document", name: t("cmd_cards_import_document"), callback: () => this.openDocumentCards() });
+    this.addCommand({ id: "open-study-agent", key: "cmd_open_study_agent", name: t("cmd_open_study_agent"), callback: () => this.activateAgent() });
+    this.addCommand({ id: "ai-quick-ask", key: "cmd_ai_quick_ask", name: t("cmd_ai_quick_ask"), callback: () => this.openQuickAsk() });
+    this.addCommand({ id: "study-agent-quick-chat", key: "cmd_study_agent_quick_chat", name: t("cmd_study_agent_quick_chat"), callback: () => this.openQuickChat() });
     this.addCommand({
       id: "study-agent-skill",
-      name: "Study agent: create a skill note",
+      key: "cmd_study_agent_skill", name: t("cmd_study_agent_skill"),
       callback: () =>
         this.createSkillNote().catch((e) => {
           this.recordDiagnosticError("skill", e);
-          new Notice(`Could not create the skill note: ${String((e && e.message) || e)}`, 8000);
+          new Notice(t("plugin_0465", { detail: String((e && e.message) || e) }), 8000);
         }),
     });
     this.addCommand({
       id: "study-agent-project",
-      name: "Study agent: create a chat project",
+      key: "cmd_study_agent_project", name: t("cmd_study_agent_project"),
       callback: () =>
         this.promptChatProject().catch((e) => {
           this.recordDiagnosticError("chat project", e);
-          new Notice(`Could not create the project: ${String((e && e.message) || e)}`, 8000);
+          new Notice(t("plugin_0466", { detail: String((e && e.message) || e) }), 8000);
         }),
     });
     this.addCommand({
       id: "study-agent-cost",
-      name: "Study agent: show this chat's cost estimate",
+      key: "cmd_study_agent_cost", name: t("cmd_study_agent_cost"),
       callback: () => this.showChatCostEstimate(),
     });
     this.addCommand({
       id: "study-agent-memory",
-      name: "Study agent: manage saved memory",
+      key: "cmd_study_agent_memory", name: t("cmd_study_agent_memory"),
       callback: () => this.openMemoryModal(),
     });
     this.addCommand({
       id: "study-agent-export",
-      name: "Study agent: export a conversation as Markdown",
+      key: "cmd_study_agent_export", name: t("cmd_study_agent_export"),
       callback: () =>
         this.exportChatAsMarkdown().catch((e) => {
           this.recordDiagnosticError("chat export", e);
-          new Notice(`Could not export the conversation: ${String((e && e.message) || e)}`, 8000);
+          new Notice(t("plugin_0467", { detail: String((e && e.message) || e) }), 8000);
         }),
     });
     this.addCommand({
       id: "study-agent-rewind",
-      name: "Study agent: rewind to the last question",
+      key: "cmd_study_agent_rewind", name: t("cmd_study_agent_rewind"),
       callback: () =>
         this.rewindLastQuestion().catch((e) => {
           this.recordDiagnosticError("chat rewind", e);
-          new Notice(`Could not rewind the conversation: ${String((e && e.message) || e)}`, 8000);
+          new Notice(t("plugin_0468", { detail: String((e && e.message) || e) }), 8000);
         }),
     });
     this.addCommand({
       id: "study-agent-fork",
-      name: "Study agent: fork from the last question",
+      key: "cmd_study_agent_fork", name: t("cmd_study_agent_fork"),
       callback: () =>
         this.forkLastQuestion().catch((e) => {
           this.recordDiagnosticError("chat fork", e);
-          new Notice(`Could not fork the conversation: ${String((e && e.message) || e)}`, 8000);
+          new Notice(t("plugin_0469", { detail: String((e && e.message) || e) }), 8000);
         }),
     });
     this.addCommand({
       id: "study-agent-plan",
-      name: "Study agent: plan a multi-step task",
+      key: "cmd_study_agent_plan", name: t("cmd_study_agent_plan"),
       callback: () =>
         this.promptStudyPlan().catch((e) => {
           this.recordDiagnosticError("chat plan", e);
-          new Notice(`Could not start the plan: ${String((e && e.message) || e)}`, 8000);
+          new Notice(t("plugin_0470", { detail: String((e && e.message) || e) }), 8000);
         }),
     });
     this.addCommand({
       id: "study-agent-attach-pdf",
-      name: "Study agent: attach a PDF",
+      key: "cmd_study_agent_attach_pdf", name: t("cmd_study_agent_attach_pdf"),
       callback: () =>
         this.attachPdfToStudyAgent().catch((e) => {
           this.recordDiagnosticError("chat pdf", e);
-          new Notice(`Could not attach the PDF: ${String((e && e.message) || e)}`, 8000);
+          new Notice(t("plugin_0471", { detail: String((e && e.message) || e) }), 8000);
         }),
     });
     this.addCommand({
       id: "study-agent-diagnostics",
-      name: "Study agent: save diagnostics bundle",
+      key: "cmd_study_agent_diagnostics", name: t("cmd_study_agent_diagnostics"),
       callback: () =>
         this.saveDiagnosticsBundle().catch((e) => {
           this.recordDiagnosticError("diagnostics", e);
-          new Notice(`Could not save the diagnostics bundle: ${String((e && e.message) || e)}`, 8000);
+          new Notice(t("plugin_0472", { detail: String((e && e.message) || e) }), 8000);
         }),
     });
     this.addCommand({
       id: "cards-rescan-plain",
-      name: "Flashcards: rescan plain Markdown folder",
+      key: "cmd_cards_rescan_plain", name: t("cmd_cards_rescan_plain"),
       callback: async () => {
         if (this.moduleOff("cards")) return;
         const count = await this.refreshPlainCards({ refresh: true });
-        new Notice(count ? `Found ${count} plain Markdown card${count === 1 ? "" : "s"}.` : "No plain Markdown cards found in the configured folder.");
+        new Notice(
+          count
+            ? tp("plugin_0557", count)
+            : t("plugin_0558")
+        );
       },
     });
-    this.addCommand({ id: "export-cards", name: "Flashcards: export to Quizlet, Anki package, Anki text, Mochi, LearnKit, Kahoot, Blooket or Gimkit", callback: () => this.openCardExport() });
-    this.addCommand({ id: "push-cards-anki", name: "Flashcards: push to Anki (AnkiConnect)", callback: () => this.openAnkiConnectPush() });
-    this.addCommand({ id: "push-vault-anki", name: "Flashcards: push the whole vault to Anki (AnkiConnect)", callback: () => this.openAnkiConnectPush({ vaultWide: true }) });
-    this.addCommand({ id: "sync-cards-anki", name: "Flashcards: sync with Anki (AnkiConnect)", callback: () => this.openAnkiConnectPush({ sync: true }) });
-    this.addCommand({ id: "test-couchdb", name: "Flashcards: test CouchDB connection", callback: () => this.testCouchDbConnection() });
-    this.addCommand({ id: "sync-cards-couchdb", name: "Flashcards: sync review state with CouchDB", callback: () => this.syncCardsCouchDb() });
-    this.addCommand({ id: "open-due-queue", name: "Open today's due queue", callback: () => this.openDueQueue() });
-    this.addCommand({ id: "review-notes", name: "Review notes (whole-note queue)", callback: () => this.openNoteReview() });
+    this.addCommand({ id: "export-cards", key: "cmd_export_cards", name: t("cmd_export_cards"), callback: () => this.openCardExport() });
+    this.addCommand({ id: "push-cards-anki", key: "cmd_push_cards_anki", name: t("cmd_push_cards_anki"), callback: () => this.openAnkiConnectPush() });
+    this.addCommand({ id: "push-vault-anki", key: "cmd_push_vault_anki", name: t("cmd_push_vault_anki"), callback: () => this.openAnkiConnectPush({ vaultWide: true }) });
+    this.addCommand({ id: "sync-cards-anki", key: "cmd_sync_cards_anki", name: t("cmd_sync_cards_anki"), callback: () => this.openAnkiConnectPush({ sync: true }) });
+    this.addCommand({ id: "test-couchdb", key: "cmd_test_couchdb", name: t("cmd_test_couchdb"), callback: () => this.testCouchDbConnection() });
+    this.addCommand({ id: "sync-cards-couchdb", key: "cmd_sync_cards_couchdb", name: t("cmd_sync_cards_couchdb"), callback: () => this.syncCardsCouchDb() });
+    this.addCommand({ id: "open-due-queue", key: "cmd_open_due_queue", name: t("cmd_open_due_queue"), callback: () => this.openDueQueue() });
+    this.addCommand({ id: "review-notes", key: "cmd_review_notes", name: t("cmd_review_notes"), callback: () => this.openNoteReview() });
     this.addCommand({
       id: "spaced-everything-review",
-      name: "Spaced Everything: review due notes",
+      key: "cmd_spaced_everything_review", name: t("cmd_spaced_everything_review"),
       checkCallback: (checking) => {
         if (this.moduleOff("mcq") || !normalizeSpacedEverything(this.settings.spacedEverything).enabled) return false;
         if (!checking) this.openSpacedReview();
@@ -1089,7 +1113,7 @@ class QuestionTrackerPlugin extends Plugin {
     });
     this.addCommand({
       id: "spaced-everything-log",
-      name: "Spaced Everything: log review outcome for this note",
+      key: "cmd_spaced_everything_log", name: t("cmd_spaced_everything_log"),
       checkCallback: (checking) => {
         if (this.moduleOff("mcq") || !normalizeSpacedEverything(this.settings.spacedEverything).enabled) return false;
         const file = this.app.workspace.getActiveFile();
@@ -1098,29 +1122,29 @@ class QuestionTrackerPlugin extends Plugin {
         return true;
       },
     });
-    this.addCommand({ id: "spaced-everything-capture", name: "Spaced Everything: capture thought", checkCallback: (checking) => {
+    this.addCommand({ id: "spaced-everything-capture", key: "cmd_spaced_everything_capture", name: t("cmd_spaced_everything_capture"), checkCallback: (checking) => {
       if (this.moduleOff("mcq") || !normalizeSpacedEverything(this.settings.spacedEverything).enabled) return false;
       if (!checking) this.openSpacedCapture();
       return true;
     } });
     this.addCommand({
       id: "simple-note-quiz",
-      name: "Simple note quiz: start on this note",
+      key: "cmd_simple_note_quiz", name: t("cmd_simple_note_quiz"),
       checkCallback: (checking) => {
         if (this.moduleOff("mcq")) return false;
         const file = this.app.workspace.getActiveFile();
         if (!file || !/\.md$/i.test(file.path)) return false;
-        if (!checking) this.openSimpleNoteQuiz().catch((e) => new Notice(`Could not start the note quiz: ${errorDetail(e)}. Check the note has a quiz block, then try again.`, 7000));
+        if (!checking) this.openSimpleNoteQuiz().catch((e) => new Notice(t("plugin_0473", { detail: errorDetail(e) }), 7000));
         return true;
       },
     });
-    this.addCommand({ id: "generate-quiz", name: "Find or generate quiz questions", callback: () => this.openQuizGenerator() });
-    this.addCommand({ id: "cards-export-archive", name: "Flashcards: export a portable archive", callback: () => this.exportCardArchive().catch((e) => new Notice(`Could not export the archive: ${errorDetail(e)}. Check the destination folder is writable, then try again.`, 7000)) });
-    this.addCommand({ id: "cards-import-archive", name: "Flashcards: import a portable archive", callback: () => this.openCardArchiveImport() });
-    this.addCommand({ id: "study-nudge-show", name: "Show today's study nudge", callback: () => this.maybeShowStudyNudge(new Date()) });
-    this.addCommand({ id: "course-note-from-template", name: "Course notes: create a note from a template", callback: () => this.openCourseNoteBuilder() });
-    this.addCommand({ id: "mixed-review", name: "Start mixed review", callback: () => this.openMixedReview() });
-    this.addCommand({ id: "manage-study-status", name: "Manage hidden study items", callback: () => this.openStudyStatusManager() });
+    this.addCommand({ id: "generate-quiz", key: "cmd_generate_quiz", name: t("cmd_generate_quiz"), callback: () => this.openQuizGenerator() });
+    this.addCommand({ id: "cards-export-archive", key: "cmd_cards_export_archive", name: t("cmd_cards_export_archive"), callback: () => this.exportCardArchive().catch((e) => new Notice(t("plugin_0474", { detail: errorDetail(e) }), 7000)) });
+    this.addCommand({ id: "cards-import-archive", key: "cmd_cards_import_archive", name: t("cmd_cards_import_archive"), callback: () => this.openCardArchiveImport() });
+    this.addCommand({ id: "study-nudge-show", key: "cmd_study_nudge_show", name: t("cmd_study_nudge_show"), callback: () => this.maybeShowStudyNudge(new Date()) });
+    this.addCommand({ id: "course-note-from-template", key: "cmd_course_note_from_template", name: t("cmd_course_note_from_template"), callback: () => this.openCourseNoteBuilder() });
+    this.addCommand({ id: "mixed-review", key: "cmd_mixed_review", name: t("cmd_mixed_review"), callback: () => this.openMixedReview() });
+    this.addCommand({ id: "manage-study-status", key: "cmd_manage_study_status", name: t("cmd_manage_study_status"), callback: () => this.openStudyStatusManager() });
 
     // Embeds: `uni-schedule` and `uni-calendar` are the block names existing University
     // Schedule and Calendar notes use, so those keep working. If that plugin is enabled
@@ -1199,17 +1223,17 @@ class QuestionTrackerPlugin extends Plugin {
       }
       el.createDiv({ cls: "qt-stem-block" }).innerHTML = result.html;
     });
-    this.addCommand({ id: "weak-spots", name: "Show weak spots", callback: () => this.activateInsights("weak") });
-    this.addCommand({ id: "error-log", name: "Show error log", callback: () => this.activateInsights("errors") });
-    this.addCommand({ id: "knowledge-record", name: "Open the knowledge record", callback: () => this.activateInsights("concepts") });
-    this.addCommand({ id: "rebuild-knowledge-record", name: "Knowledge record: rebuild from notes", callback: () => this.rebuildKnowledgeRecord() });
-    this.addCommand({ id: "copy-learner-digest", name: "Knowledge record: copy learner digest", callback: () => this.copyLearnerDigest() });
+    this.addCommand({ id: "weak-spots", key: "cmd_weak_spots", name: t("cmd_weak_spots"), callback: () => this.activateInsights("weak") });
+    this.addCommand({ id: "error-log", key: "cmd_error_log", name: t("cmd_error_log"), callback: () => this.activateInsights("errors") });
+    this.addCommand({ id: "knowledge-record", key: "cmd_knowledge_record", name: t("cmd_knowledge_record"), callback: () => this.activateInsights("concepts") });
+    this.addCommand({ id: "rebuild-knowledge-record", key: "cmd_rebuild_knowledge_record", name: t("cmd_rebuild_knowledge_record"), callback: () => this.rebuildKnowledgeRecord() });
+    this.addCommand({ id: "copy-learner-digest", key: "cmd_copy_learner_digest", name: t("cmd_copy_learner_digest"), callback: () => this.copyLearnerDigest() });
     this.addCommand({
       id: "find-question",
-      name: "Find a question by ID",
+      key: "cmd_find_question", name: t("cmd_find_question"),
       callback: () => {
         if (!this.getQuestions().length) {
-          new Notice("There are no question notes to find yet. Import questions from a file, or paste some with Quick add questions.");
+          new Notice(t("plugin_0007"));
           return;
         }
         new FindQuestionModal(this.app, this).open();
@@ -1217,7 +1241,7 @@ class QuestionTrackerPlugin extends Plugin {
     });
     this.addCommand({
       id: "rename-source-id",
-      name: "Rename old source_question_id properties to official_question_id",
+      key: "cmd_rename_source_id", name: t("cmd_rename_source_id"),
       callback: () => this.migrateOfficialIds(),
     });
 
@@ -1320,7 +1344,7 @@ class QuestionTrackerPlugin extends Plugin {
     );
     this.addCommand({
       id: "open-ai-assistant",
-      name: "Open AI assistant (OpenCode)",
+      key: "cmd_open_ai_assistant", name: t("cmd_open_ai_assistant"),
       callback: async () => {
         const view = await this.activateView();
         if (view && view.render) {
@@ -1331,7 +1355,7 @@ class QuestionTrackerPlugin extends Plugin {
     });
     this.addCommand({
       id: "next-question",
-      name: "Next question (from current filters)",
+      key: "cmd_next_question", name: t("cmd_next_question"),
       callback: async () => {
         const view = await this.activateView();
         if (view && view.next) await view.next();
@@ -1339,7 +1363,7 @@ class QuestionTrackerPlugin extends Plugin {
     });
     this.addCommand({
       id: "toggle-flag",
-      name: "Toggle flag on this question",
+      key: "cmd_toggle_flag", name: t("cmd_toggle_flag"),
       checkCallback: (checking) => {
         const f = this.app.workspace.getActiveFile();
         const fm = f && this.app.metadataCache.getFileCache(f)?.frontmatter;
@@ -1350,7 +1374,7 @@ class QuestionTrackerPlugin extends Plugin {
     });
     this.addCommand({
       id: "mark-question-fixed",
-      name: "Mark this question fixed",
+      key: "cmd_mark_question_fixed", name: t("cmd_mark_question_fixed"),
       checkCallback: (checking) => {
         const f = this.app.workspace.getActiveFile();
         const fm = f && this.app.metadataCache.getFileCache(f)?.frontmatter;
@@ -1361,7 +1385,7 @@ class QuestionTrackerPlugin extends Plugin {
     });
     this.addCommand({
       id: "add-fields-this-note",
-      name: "Add missing tracking properties to this note",
+      key: "cmd_add_fields_this_note", name: t("cmd_add_fields_this_note"),
       checkCallback: (checking) => {
         const f = this.app.workspace.getActiveFile();
         if (!f) return false;
@@ -1371,12 +1395,12 @@ class QuestionTrackerPlugin extends Plugin {
     });
     this.addCommand({
       id: "add-fields-all",
-      name: "Add missing tracking properties to all question notes",
+      key: "cmd_add_fields_all", name: t("cmd_add_fields_all"),
       callback: () => this.addMissingFields(this.getQuestions().map((q) => q.file)),
     });
     this.addCommand({
       id: "repair-review-history",
-      name: "Repair review counters from history",
+      key: "cmd_repair_review_history", name: t("cmd_repair_review_history"),
       callback: () => this.repairReviewHistory(),
     });
 
@@ -1397,7 +1421,7 @@ class QuestionTrackerPlugin extends Plugin {
     }
     this.addCommand({
       id: "tables-format-all",
-      name: "Tables: format every table in this note",
+      key: "cmd_tables_format_all", name: t("cmd_tables_format_all"),
       checkCallback: (checking) => {
         const context = this.activeEditorContext();
         if (!context) return false;
@@ -1407,7 +1431,7 @@ class QuestionTrackerPlugin extends Plugin {
     });
     this.addCommand({
       id: "tables-open-controls",
-      name: "Tables: open the table controls panel",
+      key: "cmd_tables_open_controls", name: t("cmd_tables_open_controls"),
       callback: () => this.openTableControls(),
     });
     this.settingsTab = new QuestionTrackerSettingTab(this.app, this);
@@ -1742,7 +1766,7 @@ class QuestionTrackerPlugin extends Plugin {
         `OpenCode at ${str(this.conn().url).trim() || "the address in Settings"} isn't answering. Start it and import this file again, or switch the AI backend to Direct API in Settings.`
       );
     }
-    let note = this.manager.isRunning() ? null : new Notice("Setting up OpenCode...", 0);
+    let note = this.manager.isRunning() ? null : new Notice(t("plugin_0008"), 0);
     const say = (m) => {
       if (note) note.setMessage(m);
       else note = new Notice(m, 0);
@@ -1778,7 +1802,7 @@ class QuestionTrackerPlugin extends Plugin {
     await this.save();
     const view = await this.activateView();
     if (!view) {
-      new Notice("Could not open the Practice view. Check that MCQ Tracker is turned on under Settings, Global, Modules, then try again.");
+      new Notice(t("plugin_0009"));
       return;
     }
     view.filtersOpen = true;
@@ -1795,7 +1819,7 @@ class QuestionTrackerPlugin extends Plugin {
     };
     for (let i = 0; expected && i < 20 && inFolder() < expected; i++) await sleep(250);
     if (!inFolder()) {
-      new Notice("No question notes in that folder yet.");
+      new Notice(t("plugin_0010"));
       return;
     }
     await this.practiceWith({ folder: [folder] }, "smart"); // smart mix: every note is eligible, new ones come first
@@ -1805,7 +1829,7 @@ class QuestionTrackerPlugin extends Plugin {
   async practiceNote(path) {
     const note = this.getQuestions().find((q) => q.file.path === path);
     if (!note) {
-      new Notice("That note is not a practice question.");
+      new Notice(t("plugin_0011"));
       return;
     }
     await this.practiceWith({}, "smart", { practicePath: note.file.path });
@@ -1817,12 +1841,12 @@ class QuestionTrackerPlugin extends Plugin {
     const today = localDate();
     const list = (Array.isArray(pool) ? pool : []).filter((q) => q && q.file && isStudyable(q.fm, today));
     if (!list.length) {
-      new Notice("No questions are in that group right now.");
+      new Notice(t("plugin_0012"));
       return null;
     }
     const view = await this.activateView();
     if (!view || !view.startQuick) {
-      new Notice("Could not open the practice view.");
+      new Notice(t("plugin_0013"));
       return null;
     }
     await view.startQuick("count", list.length, { pool: list, label });
@@ -1850,7 +1874,7 @@ class QuestionTrackerPlugin extends Plugin {
     const quiet = !!(options && options.quiet);
     if (this._knowledgeRecordBuild) return this._knowledgeRecordBuild;
     if (!this.knowledgeRecordSettings().enabled) {
-      if (!quiet) new Notice("Turn on the knowledge record in Settings, AI, Knowledge record first.");
+      if (!quiet) new Notice(t("plugin_0014"));
       return null;
     }
     this._knowledgeRecordBuild = (async () => {
@@ -1942,9 +1966,9 @@ class QuestionTrackerPlugin extends Plugin {
       });
       await this.save();
       if (!quiet) {
-        new Notice(`Knowledge record: ${summary.concepts} concepts from ${summary.notes} notes (${summary.known} known, ${summary.due} due).`, 7000);
+        new Notice(t("plugin_0475", { concepts: summary.concepts, notes: summary.notes, known: summary.known, due: summary.due }), 7000);
       }
-      if (failed) new Notice(`${failed} note${failed === 1 ? "" : "s"} could not be read and were skipped. Open them once, then build the record again.`, 7000);
+      if (failed) new Notice(tp("plugin_0476", failed, { failed: failed }), 7000);
       this.refreshViews();
       return Object.assign({ read, failed }, summary);
     })();
@@ -2269,16 +2293,16 @@ class QuestionTrackerPlugin extends Plugin {
   async copyLearnerDigest() {
     const text = this.learnerDigest();
     if (!text) {
-      new Notice("Build the knowledge record first, then copy its digest.");
+      new Notice(t("plugin_0015"));
       return false;
     }
     try {
       if (typeof navigator === "undefined" || !navigator.clipboard || !navigator.clipboard.writeText) throw new Error("Clipboard unavailable.");
       await navigator.clipboard.writeText(text);
-      new Notice("Learner digest copied.");
+      new Notice(t("plugin_0016"));
       return true;
     } catch (e) {
-      new Notice("Could not reach the clipboard. The digest is in Insights, Concepts.");
+      new Notice(t("plugin_0017"));
       return false;
     }
   }
@@ -2320,7 +2344,7 @@ class QuestionTrackerPlugin extends Plugin {
   /** Opens the optional Quizlet-style skin over the same MCQ notes. */
   async openStudySkin(skin) {
     if (!studySkinEnabled(this.settings) && !skin) {
-      new Notice("Study cards are off. Turn them on under Settings, MCQ Tracker, Practice.");
+      new Notice(t("plugin_0018"));
       return null;
     }
     const view = await this.activateView();
@@ -2344,7 +2368,7 @@ class QuestionTrackerPlugin extends Plugin {
         n++;
       });
     }
-    new Notice(n ? `Renamed the property on ${n} note${n === 1 ? "" : "s"}.` : "No notes use source_question_id.");
+    new Notice(n ? tp("plugin_0560", n) : t("plugin_0559"));
   }
 
   /** Opens this plugin's page in Obsidian's settings (the settings window has no public API, so this is best effort). */
@@ -2359,7 +2383,7 @@ class QuestionTrackerPlugin extends Plugin {
         }
       }
     } else {
-      new Notice("Open Settings, then MCQ Tracker, to continue.");
+      new Notice(t("plugin_0019"));
     }
   }
 
@@ -2395,7 +2419,7 @@ class QuestionTrackerPlugin extends Plugin {
     const version = this.manifest && this.manifest.version;
     const release = releaseFor(version);
     if (!release) {
-      new Notice("No what's new notes are bundled for this version.", 6000);
+      new Notice(t("plugin_0020"), 6000);
       return null;
     }
     const modal = new WhatsNewModal(this.app, this, release, options);
@@ -2619,14 +2643,15 @@ class QuestionTrackerPlugin extends Plugin {
         storeOvernightRun(this.app, run);
       }
       this.forgetOvernightHandles(run);
-      new Notice("Overnight import: every file in this queue is already imported.");
+      new Notice(t("plugin_0021"));
       return run;
     }
     const budget = typeof this.aiBudget === "function" ? this.aiBudget() : null;
     const left = budget && budget.remaining;
     new Notice(
-      `Overnight import: ${count} file${count === 1 ? "" : "s"} queued · about ${count}+ answer checks after writing · ` +
-        (left == null ? "no request cap set." : `${left} AI requests left today — the queue pauses if they run out.`),
+      tp("plugin_0629", count) +
+        " " +
+        (left == null ? t("plugin_0630") : t("plugin_0631", { left })),
       10000
     );
     this.openPdfImport({ files: usePicked, vaultPaths: useVault, unattended: true, overnightRun: run });
@@ -2654,7 +2679,7 @@ class QuestionTrackerPlugin extends Plugin {
       modal.requestStop(this, "discard");
       return true;
     }
-    new Notice("No overnight import is running.");
+    new Notice(t("plugin_0022"));
     return false;
   }
 
@@ -2662,7 +2687,7 @@ class QuestionTrackerPlugin extends Plugin {
     // A stopped run only resumes when asked: the user stopped it on purpose.
     const run = unfinishedOvernightRun(this.app, true);
     if (!run) {
-      new Notice("No paused overnight import to resume.");
+      new Notice(t("plugin_0023"));
       return null;
     }
     const vaultPaths = [];
@@ -2678,12 +2703,12 @@ class QuestionTrackerPlugin extends Plugin {
     }
     storeOvernightRun(this.app, run);
     if (!vaultPaths.length && !pickedHandles.length && !this.overnightChecksPending(run)) {
-      new Notice("The paused run's files can't be re-read after a reload. Import them again by hand.", 10000);
+      new Notice(t("plugin_0024"), 10000);
       return null;
     }
     const uncheckedNotes = run.files.filter((entry) => entryNeedsChecks(entry)).length;
     const leftFiles = vaultPaths.length + pickedHandles.length;
-    new Notice(leftFiles ? `Resuming the overnight import: ${leftFiles} file${leftFiles === 1 ? "" : "s"} left.` : `Resuming the overnight import: checking ${uncheckedNotes} note${uncheckedNotes === 1 ? "" : "s"}.`, 8000);
+    new Notice(leftFiles ? tp("plugin_0564", leftFiles) : tp("plugin_0565", uncheckedNotes), 8000);
     return this.startOvernightImport([...pickedHandles, ...vaultPaths], { run });
   }
 
@@ -2708,11 +2733,11 @@ class QuestionTrackerPlugin extends Plugin {
     this._overnightResumed = true;
     const left = pendingRunFiles(run).length;
     const unchecked = run.files.filter((entry) => entryNeedsChecks(entry)).length;
-    new Notice(left ? `The overnight import paused with ${left} file${left === 1 ? "" : "s"} left — resuming now.` : `The overnight import paused during answer checks with ${unchecked} note${unchecked === 1 ? "" : "s"} still to check — resuming now.`, 12000);
+    new Notice(left ? tp("plugin_0562", left) : tp("plugin_0563", unchecked), 12000);
     try {
       return await this.resumeOvernightImport();
     } catch (e) {
-      new Notice("Couldn't resume the overnight import. Use “Resume the overnight import” when ready.", 10000);
+      new Notice(t("plugin_0025"), 10000);
       return null;
     }
   }
@@ -2742,10 +2767,10 @@ class QuestionTrackerPlugin extends Plugin {
       }
       checked = todo;
       if (todo.length) {
-        if (modal.headerEl) modal.headerEl.setText(`Checking answers (${todo.length} notes)`);
-        modal.progressLabel = "Checking answers";
-        if (modal.progress) modal.progress.update("Checking answers", "Starting...", 0);
-        new Notice(`Overnight import: checking ${todo.length} answer${todo.length === 1 ? "" : "s"}...`, 8000);
+        if (modal.headerEl) modal.headerEl.setText(tp("plugin_0610", todo.length));
+        modal.progressLabel = t("plugin_0611");
+        if (modal.progress) modal.progress.update(t("plugin_0611"), t("plugin_0612"), 0);
+        new Notice(tp("plugin_0477", todo.length, { length: todo.length }), 8000);
         const outcome = await runCheckQueue(this, todo.map((item) => item.path), {
           shouldStop: () => modal.stop || modal.closed,
           onProgress: (n, total) => {
@@ -2888,7 +2913,7 @@ class QuestionTrackerPlugin extends Plugin {
       else await this.app.vault.create(path, out);
       return path;
     } catch (e) {
-      new Notice("Overnight import: the log note couldn't be saved.", 8000);
+      new Notice(t("plugin_0026"), 8000);
       return "";
     }
   }
@@ -2901,7 +2926,7 @@ class QuestionTrackerPlugin extends Plugin {
     const runs = loadOvernightRuns(this.app);
     const run = (runId && runs.find((r) => r.id === runId)) || runs.find((r) => r.status === "finished") || null;
     if (!run) {
-      new Notice("No finished overnight import to undo.");
+      new Notice(t("plugin_0027"));
       return 0;
     }
     const adapter = this.app.vault && this.app.vault.adapter;
@@ -2933,7 +2958,7 @@ class QuestionTrackerPlugin extends Plugin {
     run.status = "undone";
     storeOvernightRun(this.app, run);
     this.forgetOvernightHandles(run);
-    new Notice(`Undid the overnight import: removed ${removed} file${removed === 1 ? "" : "s"}.`);
+    new Notice(tp("plugin_0478", removed, { removed: removed }));
     return removed;
   }
 
@@ -2950,7 +2975,7 @@ class QuestionTrackerPlugin extends Plugin {
     const session = this.importSession;
     const sessionModal = session && session.modal;
     if (sessionModal && sessionModal.unattended && !sessionModal.closed) {
-      new Notice("An import is running. Clean up its empty folders after it finishes.");
+      new Notice(t("plugin_0028"));
       return 0;
     }
     const workspace = this.app.workspace;
@@ -2959,18 +2984,18 @@ class QuestionTrackerPlugin extends Plugin {
     for (const leaf of leaves) {
       const modal = leaf && leaf.view && leaf.view.modal;
       if (modal && !modal.closed && (modal.running || modal.batchStarted)) {
-        new Notice("An import is running. Clean up its empty folders after it finishes.");
+        new Notice(t("plugin_0029"));
         return 0;
       }
     }
     const adapter = this.app.vault && this.app.vault.adapter;
     if (!adapter || typeof adapter.list !== "function" || typeof adapter.rmdir !== "function") {
-      new Notice("The vault can't list its folders right now. Try again.");
+      new Notice(t("plugin_0030"));
       return 0;
     }
     const root = normalizePath(str((this.settings && (this.settings.importFolder || this.settings.questionFolder)) || "Questions"));
     if (!root || !this.app.vault.getAbstractFileByPath(root)) {
-      new Notice(`No ${root || "Questions"} folder yet, so there is nothing to clean up.`);
+      new Notice(t("plugin_0544", { root: root || "Questions" }));
       return 0;
     }
     const found = [];
@@ -3016,8 +3041,8 @@ class QuestionTrackerPlugin extends Plugin {
         /* already gone */
       }
     }
-    if (!removed) new Notice(`No empty import folders under ${root}. Notes were not touched.`);
-    else new Notice(`Removed ${removed} empty folder${removed === 1 ? "" : "s"} under ${root}. Notes were not touched.`);
+    if (!removed) new Notice(t("plugin_0031", { root }));
+    else new Notice(tp("plugin_0479", removed, { removed: removed, root: root }));
     return removed;
   }
 
@@ -3067,12 +3092,12 @@ class QuestionTrackerPlugin extends Plugin {
       } catch (e) { /* keep the rest going */ }
     }
     const label = removed === 1 ? `Deleted 1 flashcard` : `Deleted ${removed} flashcards`;
-    const notice = new Notice(`${label}.`, 30000);
+    const notice = new Notice(t("plugin_0032", { label }), 30000);
     const doc = typeof document !== "undefined" && document ? document : null;
     if (!doc || !notice || !notice.messageEl) return removed;
     const undoBtn = doc.createElement("button");
     undoBtn.className = "qt-notice-undo";
-    undoBtn.textContent = "Undo";
+    undoBtn.textContent = t("plugin_0613");
     const restore = async () => {
       notice.hide();
       let back = 0;
@@ -3086,7 +3111,7 @@ class QuestionTrackerPlugin extends Plugin {
         } catch (e) { /* a conflicting path is left alone */ }
       }
       this._cardIndex = null;
-      new Notice(back ? `Restored ${back} flashcard${back === 1 ? "" : "s"}.` : "Those flashcards are already back.", 7000);
+      new Notice(back ? tp("plugin_0566", back) : t("plugin_0567"), 7000);
       if (typeof onChange === "function") onChange();
     };
     undoBtn.addEventListener("click", () => { undoBtn.disabled = true; restore(); });
@@ -3190,7 +3215,7 @@ class QuestionTrackerPlugin extends Plugin {
       });
     }
     this._cardIndex = null;
-    new Notice(changed ? `Re-linked ${changed} note${changed === 1 ? "" : "s"} to ${target}.` : "No note needed re-linking.", 8000);
+    new Notice(changed ? tp("plugin_0568", changed, { target }) : t("plugin_0569"), 8000);
     return changed;
   }
 
@@ -3210,7 +3235,7 @@ class QuestionTrackerPlugin extends Plugin {
     if (this.settings.assignments) this.settings.assignments.enabled = true;
     await this.save();
     this.refreshViews();
-    new Notice("Restored the recommended setup. Your notes and review history were not changed.", 8000);
+    new Notice(t("plugin_0033"), 8000);
     return true;
   }
 
@@ -3484,11 +3509,11 @@ class QuestionTrackerPlugin extends Plugin {
     if (this.moduleOff("mcq")) return null;
     const parsed = pdfDeepLink().parsePdfDeepLink(link);
     if (!parsed.valid) {
-      new Notice("That is not a PDF deep link. Copy one from an annotation or the reader.");
+      new Notice(t("plugin_0034"));
       return null;
     }
     if (!this.app.vault.getAbstractFileByPath(parsed.path)) {
-      new Notice(`There is no ${parsed.path} in this vault.`);
+      new Notice(t("plugin_0480", { path: parsed.path }));
       return null;
     }
     this.openPdfInk(parsed.path, { page: parsed.page, rect: parsed.rect, annotation: parsed.annotation });
@@ -3556,7 +3581,7 @@ class QuestionTrackerPlugin extends Plugin {
   openActiveEpubReader() {
     const active = this.app.workspace.getActiveFile();
     if (!active || !/\.epub$/i.test(active.path)) {
-      new Notice("Open an EPUB first, then run the reader again.");
+      new Notice(t("plugin_0035"));
       return;
     }
     this.openEpubReader(active.path);
@@ -3566,12 +3591,12 @@ class QuestionTrackerPlugin extends Plugin {
   openEpubAnnotations(path) {
     const target = str(path) || str((this.app.workspace.getActiveFile() || {}).path);
     if (!/\.epub$/i.test(target)) {
-      new Notice("Open an EPUB first.");
+      new Notice(t("plugin_0036"));
       return;
     }
     const sidecar = epubAnnotations.sidecarPathFor(target);
     if (!this.app.vault.getAbstractFileByPath(sidecar)) {
-      new Notice(`No EPUB annotations yet: ${sidecar} appears after the first highlight.`);
+      new Notice(t("plugin_0037", { sidecar }));
       return;
     }
     this.app.workspace.openLinkText(sidecar, "", false);
@@ -3587,7 +3612,7 @@ class QuestionTrackerPlugin extends Plugin {
   openActivePdfEditor() {
     const active = this.app.workspace.getActiveFile();
     if (!active || !/\.pdf$/i.test(active.path)) {
-      new Notice("Open a PDF first, then run the editor again.");
+      new Notice(t("plugin_0038"));
       return;
     }
     this.openPdfEditor(active.path);
@@ -3718,32 +3743,32 @@ class QuestionTrackerPlugin extends Plugin {
   async askPdfPassage(pdfPath, row, question) {
     const source = String(pdfPath || "").trim();
     if (!source || !/\.pdf$/i.test(source)) {
-      new Notice("Open a PDF first, then ask about a passage.");
+      new Notice(t("plugin_0039"));
       return false;
     }
     const ai = this.settings && this.settings.ai;
     if (!ai || ai.enabled !== true) {
-      new Notice("Turn on AI under Settings > Study agent > AI and the assistant to ask about a passage.");
+      new Notice(t("plugin_0040"));
       return false;
     }
     const prompt = readingCompanion().passagePrompt(source, row, question);
     if (!prompt) {
-      new Notice("That annotation has no quote or note to ask about.");
+      new Notice(t("plugin_0041"));
       return false;
     }
     try {
       const view = await this.activateAgent();
       if (!view || typeof view.askPassage !== "function") {
-        new Notice("The Study agent could not open.");
+        new Notice(t("plugin_0042"));
         return false;
       }
       if (!(await view.askPassage(prompt))) {
-        new Notice("The Study agent is busy or not ready. Nothing was sent.");
+        new Notice(t("plugin_0043"));
         return false;
       }
       return true;
     } catch (e) {
-      new Notice(`Could not ask the Study agent: ${String(e && e.message ? e.message : e)}`);
+      new Notice(t("plugin_0481", { detail: String(e && e.message ? e.message : e) }));
       return false;
     }
   }
@@ -3788,11 +3813,11 @@ class QuestionTrackerPlugin extends Plugin {
     const active = this.app.workspace.getActiveFile();
     const path = active && /\.pdf$/i.test(active.path) ? active.path : "";
     if (!path) {
-      new Notice("Open a PDF first.");
+      new Notice(t("plugin_0044"));
       return;
     }
     const written = await this.exportPdfAnnotations(path);
-    new Notice(written ? `Wrote ${written}.` : "No annotations to export yet.");
+    new Notice(written ? t("plugin_0570", { written }) : t("plugin_0571"));
   }
 
   async openPdfAnnotations(pdfPath) {
@@ -3800,13 +3825,13 @@ class QuestionTrackerPlugin extends Plugin {
     const active = this.app.workspace.getActiveFile();
     const source = pdfPath || (active && /\.pdf$/i.test(active.path) ? active.path : "");
     if (!source) {
-      new Notice("Open a PDF first, or run Add PDF annotation.");
+      new Notice(t("plugin_0045"));
       return;
     }
     const path = sidecarPathFor(source);
     const file = this.app.vault.getAbstractFileByPath(path);
     if (!file) {
-      new Notice("No annotations yet. Use Add PDF annotation to create the sidecar.");
+      new Notice(t("plugin_0046"));
       return;
     }
     await this.app.workspace.getLeaf("tab").openFile(file);
@@ -4193,7 +4218,7 @@ class QuestionTrackerPlugin extends Plugin {
   async exportCanvasToMarkdown() {
     const file = typeof this.app.workspace.getActiveFile === "function" ? this.app.workspace.getActiveFile() : null;
     if (!file || !/\.canvas$/i.test(file.path)) {
-      new Notice("Open a canvas first.");
+      new Notice(t("plugin_0047"));
       return { ok: false, reason: "file", message: "Open a canvas first." };
     }
     const parsed = canvasMarkdown.parseCanvas(await this.app.vault.read(file));
@@ -4204,7 +4229,7 @@ class QuestionTrackerPlugin extends Plugin {
     const converted = canvasMarkdown.canvasToOutline(parsed.canvas);
     const path = await this.uniqueVaultPath(file.path.replace(/\.canvas$/i, "") + " outline.md");
     await this.app.vault.create(path, converted.markdown);
-    new Notice(`Wrote ${path} from ${converted.stats.cards} cards.`);
+    new Notice(t("plugin_0482", { path: path, cards: converted.stats.cards }));
     return { ok: true, path, cards: converted.stats.cards };
   }
 
@@ -4212,7 +4237,7 @@ class QuestionTrackerPlugin extends Plugin {
   async boardFromActiveNote() {
     const file = typeof this.app.workspace.getActiveFile === "function" ? this.app.workspace.getActiveFile() : null;
     if (!file || !/\.md$/i.test(file.path)) {
-      new Notice("Open a Markdown note first.");
+      new Notice(t("plugin_0048"));
       return { ok: false, reason: "file", message: "Open a Markdown note first." };
     }
     const converted = canvasMarkdown.outlineToCanvas(await this.app.vault.read(file));
@@ -4222,7 +4247,7 @@ class QuestionTrackerPlugin extends Plugin {
     }
     const path = await this.uniqueVaultPath(file.path.replace(/\.md$/i, "") + ".canvas");
     await this.app.vault.create(path, canvasMarkdown.serializeCanvas(converted.canvas));
-    new Notice(`Wrote ${path} with ${converted.canvas.nodes.length} cards.`);
+    new Notice(t("plugin_0483", { path: path, length: converted.canvas.nodes.length }));
     return { ok: true, path, cards: converted.canvas.nodes.length };
   }
 
@@ -4236,7 +4261,7 @@ class QuestionTrackerPlugin extends Plugin {
   async walkCanvas(direction) {
     const file = typeof this.app.workspace.getActiveFile === "function" ? this.app.workspace.getActiveFile() : null;
     if (!file || !/\.canvas$/i.test(file.path)) {
-      new Notice("Open a canvas first.");
+      new Notice(t("plugin_0049"));
       return { ok: false, reason: "file", message: "Open a canvas first." };
     }
     const parsed = canvasMarkdown.parseCanvas(await this.app.vault.read(file));
@@ -4301,7 +4326,7 @@ class QuestionTrackerPlugin extends Plugin {
   async layoutActiveCanvas() {
     const file = typeof this.app.workspace.getActiveFile === "function" ? this.app.workspace.getActiveFile() : null;
     if (!file || !/\.canvas$/i.test(file.path)) {
-      new Notice("Open a canvas first.");
+      new Notice(t("plugin_0050"));
       return { ok: false, reason: "file", message: "Open a canvas first." };
     }
     const laid = canvasMap.layoutCanvas(await this.app.vault.read(file));
@@ -4325,7 +4350,7 @@ class QuestionTrackerPlugin extends Plugin {
   async reportCanvasKanban() {
     const file = typeof this.app.workspace.getActiveFile === "function" ? this.app.workspace.getActiveFile() : null;
     if (!file || !/\.canvas$/i.test(file.path)) {
-      new Notice("Open a canvas first.");
+      new Notice(t("plugin_0051"));
       return { ok: false, reason: "file", message: "Open a canvas first." };
     }
     const report = canvasKanban.kanbanReport(await this.app.vault.read(file));
@@ -4342,7 +4367,7 @@ class QuestionTrackerPlugin extends Plugin {
   async restackCanvasKanban() {
     const file = typeof this.app.workspace.getActiveFile === "function" ? this.app.workspace.getActiveFile() : null;
     if (!file || !/\.canvas$/i.test(file.path)) {
-      new Notice("Open a canvas first.");
+      new Notice(t("plugin_0052"));
       return { ok: false, reason: "file", message: "Open a canvas first." };
     }
     const stacked = canvasKanban.restackColumns(await this.app.vault.read(file));
@@ -4365,7 +4390,7 @@ class QuestionTrackerPlugin extends Plugin {
   async reportCanvasLinks() {
     const file = typeof this.app.workspace.getActiveFile === "function" ? this.app.workspace.getActiveFile() : null;
     if (!file || !/\.canvas$/i.test(file.path)) {
-      new Notice("Open a canvas first.");
+      new Notice(t("plugin_0053"));
       return { ok: false, reason: "file", message: "Open a canvas first." };
     }
     const report = canvasAutoLink.linkReport(await this.app.vault.read(file));
@@ -4382,7 +4407,7 @@ class QuestionTrackerPlugin extends Plugin {
   async applyCanvasLinks() {
     const file = typeof this.app.workspace.getActiveFile === "function" ? this.app.workspace.getActiveFile() : null;
     if (!file || !/\.canvas$/i.test(file.path)) {
-      new Notice("Open a canvas first.");
+      new Notice(t("plugin_0054"));
       return { ok: false, reason: "file", message: "Open a canvas first." };
     }
     const linked = canvasAutoLink.applyLinks(await this.app.vault.read(file));
@@ -4406,7 +4431,7 @@ class QuestionTrackerPlugin extends Plugin {
   async reportCanvasPresentation() {
     const file = typeof this.app.workspace.getActiveFile === "function" ? this.app.workspace.getActiveFile() : null;
     if (!file || !/\.canvas$/i.test(file.path)) {
-      new Notice("Open a canvas first.");
+      new Notice(t("plugin_0055"));
       return { ok: false, reason: "file", message: "Open a canvas first." };
     }
     const report = canvasPresentations.presentationReport(await this.app.vault.read(file));
@@ -4423,7 +4448,7 @@ class QuestionTrackerPlugin extends Plugin {
   async presentActiveCanvas() {
     const file = typeof this.app.workspace.getActiveFile === "function" ? this.app.workspace.getActiveFile() : null;
     if (!file || !/\.canvas$/i.test(file.path)) {
-      new Notice("Open a canvas first.");
+      new Notice(t("plugin_0056"));
       return { ok: false, reason: "file", message: "Open a canvas first." };
     }
     const plan = canvasPresentations.presentationPlan(await this.app.vault.read(file));
@@ -4445,7 +4470,7 @@ class QuestionTrackerPlugin extends Plugin {
   async reportCanvasQueryGroups() {
     const file = typeof this.app.workspace.getActiveFile === "function" ? this.app.workspace.getActiveFile() : null;
     if (!file || !/\.canvas$/i.test(file.path)) {
-      new Notice("Open a canvas first.");
+      new Notice(t("plugin_0057"));
       return { ok: false, reason: "file", message: "Open a canvas first." };
     }
     const report = canvasQuery.queryReport(await this.app.vault.read(file));
@@ -4462,7 +4487,7 @@ class QuestionTrackerPlugin extends Plugin {
   async applyCanvasQueryGroups() {
     const file = typeof this.app.workspace.getActiveFile === "function" ? this.app.workspace.getActiveFile() : null;
     if (!file || !/\.canvas$/i.test(file.path)) {
-      new Notice("Open a canvas first.");
+      new Notice(t("plugin_0058"));
       return { ok: false, reason: "file", message: "Open a canvas first." };
     }
     const fitted = canvasQuery.applyQueries(await this.app.vault.read(file));
@@ -4714,23 +4739,23 @@ class QuestionTrackerPlugin extends Plugin {
   /** Classic layout: one button for every module view. */
   ribbonClassicEntries() {
     return [
-      { id: "today", icon: "sun", title: "Open today", onClick: () => this.activateToday(), enabled: () => this.mcqEnabled() },
-      { id: "mcq", icon: "graduation-cap", title: "Open practice view", onClick: () => this.activateView(), enabled: () => this.mcqEnabled() },
-      { id: "cards", icon: "layers", title: "Open flashcards", onClick: () => this.activateCards(), enabled: () => this.cardsEnabled() },
-      { id: "calendar", icon: "calendar-days", title: "Open calendar", onClick: () => this.activateCalendar(), enabled: () => this.calendarEnabled() },
-      { id: "reference", icon: "book-open", title: "Open Reference", onClick: () => this.activateReference(), enabled: () => this.referenceEnabled() },
-      { id: "assignments", icon: "clipboard-list", title: "Open assignments and grades", onClick: () => this.activateAssignments(), enabled: () => this.assignmentsEnabled() },
-      { id: "study-tools", icon: "notebook-pen", title: "Open Study Tools", onClick: () => this.activateStudyTools(), enabled: () => this.studyToolsEnabled() },
-      { id: "study-workspace", icon: "workflow", title: "Open Study Workspace", onClick: () => this.activateStudyWorkspace(), enabled: () => this.studyWorkspaceEnabled() },
-      { id: "task-list", icon: "list-checks", title: "Open the task list", onClick: () => this.activateTaskList(), enabled: () => this.studyTasksEnabled() },
-      { id: "note-review", icon: "repeat", title: "Open the next due note", onClick: () => this.openNextDueNote(), enabled: () => this.noteReviewDockEnabled() },
-      { id: "review-calendar", icon: "calendar-clock", title: "Open review calendar", onClick: () => this.activateReviewCalendar(), enabled: () => this.reviewCalendarEnabled() },
-      { id: "review-sidebar", icon: "calendar-check", title: "Open review sidebar", onClick: () => this.activateReviewSidebar(), enabled: () => this.reviewSidebarEnabled() },
-      { id: "study-stats", icon: "bar-chart-3", title: "Open study statistics", onClick: () => this.activateStudyStats(), enabled: () => this.studyStatsEnabled() },
-      { id: "local-events", icon: "calendar-plus", title: "Open local events", onClick: () => this.activateLocalEvents(), enabled: () => this.localEventsEnabled() },
-      { id: "pomodoro", icon: "timer", title: "Open Pomodoro timer", onClick: () => this.activatePomodoro(), enabled: () => this.pomodoroEnabled() },
-      { id: "focus-day", icon: "calendar-days", title: "Open Focus day", onClick: () => this.activateFocusDay() },
-      { id: "agent", icon: "bot", title: "Open Study agent", onClick: () => this.activateAgent(), enabled: () => !!this.settings.ai.enabled },
+      { id: "today", icon: "sun", key: "ribbon_open_today", onClick: () => this.activateToday(), enabled: () => this.mcqEnabled() },
+      { id: "mcq", icon: "graduation-cap", key: "ribbon_open_practice", onClick: () => this.activateView(), enabled: () => this.mcqEnabled() },
+      { id: "cards", icon: "layers", key: "ribbon_open_flashcards", onClick: () => this.activateCards(), enabled: () => this.cardsEnabled() },
+      { id: "calendar", icon: "calendar-days", key: "ribbon_open_calendar", onClick: () => this.activateCalendar(), enabled: () => this.calendarEnabled() },
+      { id: "reference", icon: "book-open", key: "ribbon_open_reference", onClick: () => this.activateReference(), enabled: () => this.referenceEnabled() },
+      { id: "assignments", icon: "clipboard-list", key: "ribbon_open_assignments", onClick: () => this.activateAssignments(), enabled: () => this.assignmentsEnabled() },
+      { id: "study-tools", icon: "notebook-pen", key: "ribbon_open_study_tools", onClick: () => this.activateStudyTools(), enabled: () => this.studyToolsEnabled() },
+      { id: "study-workspace", icon: "workflow", key: "ribbon_open_workspace", onClick: () => this.activateStudyWorkspace(), enabled: () => this.studyWorkspaceEnabled() },
+      { id: "task-list", icon: "list-checks", key: "ribbon_open_task_list", onClick: () => this.activateTaskList(), enabled: () => this.studyTasksEnabled() },
+      { id: "note-review", icon: "repeat", key: "ribbon_open_next_due", onClick: () => this.openNextDueNote(), enabled: () => this.noteReviewDockEnabled() },
+      { id: "review-calendar", icon: "calendar-clock", key: "ribbon_open_review_calendar", onClick: () => this.activateReviewCalendar(), enabled: () => this.reviewCalendarEnabled() },
+      { id: "review-sidebar", icon: "calendar-check", key: "ribbon_open_review_sidebar", onClick: () => this.activateReviewSidebar(), enabled: () => this.reviewSidebarEnabled() },
+      { id: "study-stats", icon: "bar-chart-3", key: "ribbon_open_study_stats", onClick: () => this.activateStudyStats(), enabled: () => this.studyStatsEnabled() },
+      { id: "local-events", icon: "calendar-plus", key: "ribbon_open_local_events", onClick: () => this.activateLocalEvents(), enabled: () => this.localEventsEnabled() },
+      { id: "pomodoro", icon: "timer", key: "ribbon_open_pomodoro", onClick: () => this.activatePomodoro(), enabled: () => this.pomodoroEnabled() },
+      { id: "focus-day", icon: "calendar-days", key: "ribbon_open_focus_day", onClick: () => this.activateFocusDay() },
+      { id: "agent", icon: "bot", key: "ribbon_open_agent", onClick: () => this.activateAgent(), enabled: () => !!this.settings.ai.enabled },
     ];
   }
 
@@ -4738,17 +4763,17 @@ class QuestionTrackerPlugin extends Plugin {
   ribbonHubEntries() {
     const hubOn = (id) => hubs.enabledTabs(hubs.hubSpec(id), this).length > 0;
     return [
-      { id: "today", icon: "sun", title: "Open today", onClick: () => this.activateToday(), enabled: () => hubOn("today") },
-      { id: "mcq", icon: "graduation-cap", title: "Open practice view", onClick: () => this.activateView(), enabled: () => this.mcqEnabled() },
-      { id: "cards", icon: "layers", title: "Open flashcards", onClick: () => this.activateCards(), enabled: () => this.cardsEnabled() },
-      { id: "plan", icon: "calendar-days", title: "Open Plan", onClick: () => this.activatePlanHub(), enabled: () => hubOn("plan") },
-      { id: "reference", icon: "book-open", title: "Open Reference", onClick: () => this.activateReference(), enabled: () => this.referenceEnabled() },
-      { id: "assignments", icon: "clipboard-list", title: "Open assignments and grades", onClick: () => this.activateAssignments(), enabled: () => this.assignmentsEnabled() },
-      { id: "study", icon: "workflow", title: "Open Study Workspace", onClick: () => this.activateStudyWorkspace(), enabled: () => hubOn("study") },
-      { id: "task-list", icon: "list-checks", title: "Open the task list", onClick: () => this.activateTaskList(), enabled: () => this.studyTasksEnabled() },
-      { id: "note-review", icon: "repeat", title: "Open the next due note", onClick: () => this.openNextDueNote(), enabled: () => this.noteReviewDockEnabled() },
-      { id: "review-sidebar", icon: "calendar-check", title: "Open review sidebar", onClick: () => this.activateReviewSidebar(), enabled: () => this.reviewSidebarEnabled() },
-      { id: "agent", icon: "bot", title: "Open Study agent", onClick: () => this.activateAgent(), enabled: () => !!this.settings.ai.enabled },
+      { id: "today", icon: "sun", key: "ribbon_open_today", onClick: () => this.activateToday(), enabled: () => hubOn("today") },
+      { id: "mcq", icon: "graduation-cap", key: "ribbon_open_practice", onClick: () => this.activateView(), enabled: () => this.mcqEnabled() },
+      { id: "cards", icon: "layers", key: "ribbon_open_flashcards", onClick: () => this.activateCards(), enabled: () => this.cardsEnabled() },
+      { id: "plan", icon: "calendar-days", key: "ribbon_open_plan", onClick: () => this.activatePlanHub(), enabled: () => hubOn("plan") },
+      { id: "reference", icon: "book-open", key: "ribbon_open_reference", onClick: () => this.activateReference(), enabled: () => this.referenceEnabled() },
+      { id: "assignments", icon: "clipboard-list", key: "ribbon_open_assignments", onClick: () => this.activateAssignments(), enabled: () => this.assignmentsEnabled() },
+      { id: "study", icon: "workflow", key: "ribbon_open_workspace", onClick: () => this.activateStudyWorkspace(), enabled: () => hubOn("study") },
+      { id: "task-list", icon: "list-checks", key: "ribbon_open_task_list", onClick: () => this.activateTaskList(), enabled: () => this.studyTasksEnabled() },
+      { id: "note-review", icon: "repeat", key: "ribbon_open_next_due", onClick: () => this.openNextDueNote(), enabled: () => this.noteReviewDockEnabled() },
+      { id: "review-sidebar", icon: "calendar-check", key: "ribbon_open_review_sidebar", onClick: () => this.activateReviewSidebar(), enabled: () => this.reviewSidebarEnabled() },
+      { id: "agent", icon: "bot", key: "ribbon_open_agent", onClick: () => this.activateAgent(), enabled: () => !!this.settings.ai.enabled },
     ];
   }
 
@@ -4765,7 +4790,7 @@ class QuestionTrackerPlugin extends Plugin {
       }
       if (!on) continue;
       wanted.add(entry.id);
-      this.addModuleRibbon(entry.id, entry.icon, entry.title, entry.onClick);
+      this.addModuleRibbonKey(entry.id, entry.icon, entry.key, entry.onClick);
     }
     for (const id of Object.keys(this.ribbonAdded || {})) {
       if (!wanted.has(id)) this.removeModuleRibbon(id);
@@ -4779,7 +4804,7 @@ class QuestionTrackerPlugin extends Plugin {
     if (!spec) return null;
     const tabs = hubs.enabledTabs(spec, this);
     if (!tabs.length) {
-      new Notice(`${spec.title} has no sections turned on. Turn them on in Settings, Global, Modules.`);
+      new Notice(t("plugin_0484", { title: spec.title }));
       return null;
     }
     const want = tabId && tabs.some((tab) => tab.id === tabId) ? tabId : tabs[0].id;
@@ -4828,14 +4853,14 @@ class QuestionTrackerPlugin extends Plugin {
     if (on) return false;
     new Notice(
       id === "calendar"
-        ? "The calendar module is off. Turn it on in Settings, Global."
+        ? t("plugin_0632")
         : id === "cards"
-          ? "The Flashcards module is off. Turn it on in Settings, Global."
+          ? t("plugin_0633")
           : id === "assignments"
-            ? "The Assignments module is off. Turn it on in Settings, Global."
+            ? t("plugin_0634")
             : id === "reference"
-              ? "The Reference module is off. Turn it on in Settings, Global."
-              : "The MCQ Tracker module is off. Turn it on in Settings, Global."
+              ? t("plugin_0635")
+              : t("plugin_0636")
     );
     this.openSettings();
     return true;
@@ -5072,7 +5097,7 @@ class QuestionTrackerPlugin extends Plugin {
     this.invalidateCalendar();
     await this.save();
     this.refreshCalendarViews();
-    new Notice(`Added ${name}.`);
+    new Notice(t("plugin_0059", { name }));
   }
 
   /**
@@ -5117,7 +5142,7 @@ class QuestionTrackerPlugin extends Plugin {
     this.invalidateCalendar();
     await this.save();
     this.refreshCalendarViews();
-    new Notice(`Added ${name}.`);
+    new Notice(t("plugin_0060", { name }));
   }
 
   async syncCalendarSource(id) {
@@ -5186,7 +5211,7 @@ class QuestionTrackerPlugin extends Plugin {
 
   async activateStudyTools(tab) {
     if (!this.studyToolsEnabled()) {
-      new Notice("All Study Tools are off. Turn on Cornell notes, the lecture log or study goals in Settings, Global, Modules.");
+      new Notice(t("plugin_0061"));
       this.openSettings();
       return null;
     }
@@ -5206,7 +5231,7 @@ class QuestionTrackerPlugin extends Plugin {
 
   async activateStudyWorkspace(tab) {
     if (!this.studyWorkspaceEnabled()) {
-      new Notice("All study workflow modules are off. Turn them on in Settings, Global, Modules.");
+      new Notice(t("plugin_0062"));
       this.openSettings();
       return null;
     }
@@ -5277,7 +5302,7 @@ class QuestionTrackerPlugin extends Plugin {
   /** The compact task list lives in the right sidebar; phones fall back to a tab. */
   async activateTaskList() {
     if (!this.studyTasksEnabled()) {
-      new Notice("Turn on Tasks in Settings, Global, Modules to use the task list.");
+      new Notice(t("plugin_0063"));
       this.openSettings();
       return null;
     }
@@ -5305,7 +5330,7 @@ class QuestionTrackerPlugin extends Plugin {
   openNewAssignment(options, onDone) {
     if (this.moduleOff("assignments")) return;
     new AssignmentModal(this.app, this, options || {}, (result) => {
-      if (result && result.path) new Notice(`Created ${result.path}.`);
+      if (result && result.path) new Notice(t("plugin_0485", { path: result.path }));
       this.refreshViews();
       if (onDone) onDone(result);
     }).open();
@@ -5398,7 +5423,7 @@ class QuestionTrackerPlugin extends Plugin {
   async openSource(fm, notePath, quote) {
     const source = this.sourceInfo(fm, notePath);
     if (!source.has) {
-      new Notice("This note has no source link. Imported questions get one automatically.");
+      new Notice(t("plugin_0064"));
       return false;
     }
     const anchored = str(quote || source.quote).trim();
@@ -5423,27 +5448,27 @@ class QuestionTrackerPlugin extends Plugin {
       }
       return true;
     }
-    new Notice("The source is not in this vault.");
+    new Notice(t("plugin_0065"));
     return false;
   }
 
   /** Open the card dialog with the selected source passage as its anchor. */
   openSourceRecall() {
     if (this.moduleOff("cards")) {
-      new Notice("Turn on the Cards module under Settings, Global, Modules first.");
+      new Notice(t("plugin_0066"));
       return null;
     }
     const workspace = this.app.workspace || {};
     const file = typeof workspace.getActiveFile === "function" ? workspace.getActiveFile() : null;
     if (!file || !/\.md$/i.test(file.path)) {
-      new Notice("Open a Markdown note and select the source text for the recall.");
+      new Notice(t("plugin_0067"));
       return null;
     }
     const active = workspace.activeEditor;
     const editor = active && active.file && active.file.path === file.path ? active.editor : null;
     const selection = editor && typeof editor.getSelection === "function" ? editor.getSelection() : "";
     if (!str(selection).trim()) {
-      new Notice("Select the source text in the note first, then run the command again.");
+      new Notice(t("plugin_0068"));
       return null;
     }
     const from = editor && typeof editor.getCursor === "function" ? editor.getCursor("from") : null;
@@ -5468,7 +5493,7 @@ class QuestionTrackerPlugin extends Plugin {
         back: anchor.quote,
       },
       (result) => {
-        if (result && result.path) new Notice(`Created ${result.path}.`);
+        if (result && result.path) new Notice(t("plugin_0486", { path: result.path }));
         this.refreshViews();
       }
     );
@@ -5480,7 +5505,7 @@ class QuestionTrackerPlugin extends Plugin {
     if (!assignment) return;
     const file = assignment.file || this.app.vault.getAbstractFileByPath(assignment.path);
     if (!file) {
-      new Notice("That assignment note is no longer in the vault.");
+      new Notice(t("plugin_0069"));
       return;
     }
     await this.app.workspace.getLeaf("tab").openFile(file);
@@ -5618,11 +5643,11 @@ class QuestionTrackerPlugin extends Plugin {
   /** Opens the FRQ practice modal. Reference must be on; the grader is part of the AP tools. */
   openFrqGrader(options) {
     if (this.moduleOff("reference")) {
-      new Notice("Turn on the Reference module under Settings, Global, Modules to use AP free-response practice.");
+      new Notice(t("plugin_0070"));
       return null;
     }
     if (this.settings.reference.hideDuringTests !== false && this.timedTestRunning()) {
-      new Notice("AP tools are hidden while a timed test is running. Change this under Settings, Reference.");
+      new Notice(t("plugin_0071"));
       return null;
     }
     const modal = new FrqGraderModal(this.app, this, options);
@@ -5633,7 +5658,7 @@ class QuestionTrackerPlugin extends Plugin {
   /** Opens the note creator for a learner-supplied prompt and rubric. */
   openNewFrqNote(onDone) {
     if (this.moduleOff("reference")) {
-      new Notice("Turn on the Reference module under Settings, Global, Modules to create AP free-response notes.");
+      new Notice(t("plugin_0072"));
       return null;
     }
     const modal = new NewFrqNoteModal(this.app, this, onDone);
@@ -5648,18 +5673,18 @@ class QuestionTrackerPlugin extends Plugin {
    */
   openFrqPdfImport() {
     if (this.moduleOff("reference")) {
-      new Notice("Turn on the Reference module under Settings, Global, Modules to import AP free-response questions.");
+      new Notice(t("plugin_0073"));
       return null;
     }
     if (this.settings.reference.hideDuringTests !== false && this.timedTestRunning()) {
-      new Notice("AP tools are hidden while a timed test is running. Change this under Settings, Reference.");
+      new Notice(t("plugin_0074"));
       return null;
     }
     const files = (this.app.vault.getFiles ? this.app.vault.getFiles() : [])
       .filter((file) => /\.pdf$/i.test(str(file && (file.path || file.name))))
       .sort((a, b) => str(a.path).localeCompare(str(b.path)));
     if (!files.length) {
-      new Notice("No PDFs were found in this vault. Add the free-response PDF first.");
+      new Notice(t("plugin_0075"));
       return null;
     }
     if (files.length === 1) return this.importFrqPdf(files[0]);
@@ -5671,12 +5696,12 @@ class QuestionTrackerPlugin extends Plugin {
   async importFrqPdf(file, options) {
     const opts = options || {};
     if (this.moduleOff("reference")) {
-      new Notice("Turn on the Reference module under Settings, Global, Modules to import AP free-response questions.");
+      new Notice(t("plugin_0076"));
       return null;
     }
     const path = str(file && (file.path || file.name));
     if (!/\.pdf$/i.test(path)) {
-      new Notice("Choose a PDF file first.");
+      new Notice(t("plugin_0077"));
       return null;
     }
     try {
@@ -5697,7 +5722,7 @@ class QuestionTrackerPlugin extends Plugin {
       modal.open();
       return modal;
     } catch (error) {
-      new Notice(`I couldn't read that PDF: ${str(error && error.message ? error.message : error)}`);
+      new Notice(t("plugin_0487", { detail: str(error && error.message ? error.message : error) }));
       return null;
     }
   }
@@ -5843,7 +5868,7 @@ class QuestionTrackerPlugin extends Plugin {
   async activateReference() {
     if (this.moduleOff("reference")) return null;
     if (this.settings.reference.hideDuringTests !== false && this.timedTestRunning()) {
-      new Notice("The Reference panel is hidden while a timed test is running. Change this under Settings, Reference.");
+      new Notice(t("plugin_0078"));
       return null;
     }
     const ws = this.app.workspace;
@@ -5861,7 +5886,7 @@ class QuestionTrackerPlugin extends Plugin {
   openNewCard(options, onDone) {
     if (this.moduleOff("cards")) return;
     new CardModal(this.app, this, options || {}, (result) => {
-      if (result && result.path) new Notice(`Created ${result.path}.`);
+      if (result && result.path) new Notice(t("plugin_0488", { path: result.path }));
       this.refreshViews();
       if (onDone) onDone(result);
     }).open();
@@ -5871,7 +5896,7 @@ class QuestionTrackerPlugin extends Plugin {
     if (this.moduleOff("cards")) return;
     new ImageOcclusionModal(this.app, this, options || {}, (result) => {
       if (result && result.paths && result.paths.length) {
-        new Notice(`Created ${result.paths.length} image occlusion card${result.paths.length === 1 ? "" : "s"}.`);
+        new Notice(tp("plugin_0489", result.paths.length, { length: result.paths.length }));
       }
       this.refreshViews();
       if (onDone) onDone(result);
@@ -5893,7 +5918,7 @@ class QuestionTrackerPlugin extends Plugin {
 
   openDocumentCards(options, onDone) {
     if (this.moduleOff("cards")) {
-      new Notice("Turn on Flashcards under Settings, Global, Modules to extract flashcards.");
+      new Notice(t("plugin_0079"));
       return;
     }
     new DocumentCardsModal(this.app, this, options || {}, (result) => {
@@ -5906,7 +5931,7 @@ class QuestionTrackerPlugin extends Plugin {
   async openQuickAsk(options) {
     const ai = this.settings && this.settings.ai;
     if (!ai || ai.enabled !== true) {
-      new Notice("Turn on AI under Settings > Study agent > AI and the assistant to use Quick Ask.");
+      new Notice(t("plugin_0080"));
       return null;
     }
     const opts = options && typeof options === "object" ? options : {};
@@ -5943,9 +5968,9 @@ class QuestionTrackerPlugin extends Plugin {
         window.open(url, "_blank", "noopener,noreferrer");
         return true;
       }
-      new Notice(`Open ${url} in your browser to find shared decks.`);
+      new Notice(t("plugin_0081", { url }));
     } catch (e) {
-      new Notice(`Could not open AnkiWeb. Open ${url} in your browser.`);
+      new Notice(t("plugin_0082", { url }));
     }
     return false;
   }
@@ -5959,7 +5984,7 @@ class QuestionTrackerPlugin extends Plugin {
   openQuickChat(options) {
     const ai = this.settings && this.settings.ai;
     if (!ai || ai.enabled !== true) {
-      new Notice("Turn on AI under Settings > Study agent > AI and the assistant to use Quick Chat.");
+      new Notice(t("plugin_0083"));
       return null;
     }
     if (this._quickChatModal) {
@@ -5982,13 +6007,13 @@ class QuestionTrackerPlugin extends Plugin {
     try {
       const view = await this.activateAgent();
       if (!view || typeof view.quickChat !== "function") {
-        new Notice("The Study agent could not open. Nothing was sent.");
+        new Notice(t("plugin_0084"));
         return false;
       }
       return view.quickChat(value);
     } catch (e) {
       this.recordDiagnosticError("quick chat", e);
-      new Notice(`Quick Chat could not send: ${String(e && e.message ? e.message : e)}`, 8000);
+      new Notice(t("plugin_0490", { detail: String(e && e.message ? e.message : e) }), 8000);
       return false;
     }
   }
@@ -5998,13 +6023,13 @@ class QuestionTrackerPlugin extends Plugin {
     try {
       const view = await this.activateAgent();
       if (!view || typeof view.openBookmarkLink !== "function") {
-        new Notice("The Study agent could not open that chat link.");
+        new Notice(t("plugin_0085"));
         return false;
       }
       return await view.openBookmarkLink(params);
     } catch (e) {
       this.recordDiagnosticError("chat bookmark", e);
-      new Notice(`Could not open that chat link: ${String(e && e.message ? e.message : e)}`, 8000);
+      new Notice(t("plugin_0491", { detail: String(e && e.message ? e.message : e) }), 8000);
       return false;
     }
   }
@@ -6066,7 +6091,7 @@ class QuestionTrackerPlugin extends Plugin {
     await ensureFolder(this.app, folder);
     const path = await this.uniqueVaultPath(`${folder}/${diagnostics.bundleFileName(options && options.now)}`);
     await this.app.vault.create(path, bundle.markdown.endsWith("\n") ? bundle.markdown : `${bundle.markdown}\n`);
-    new Notice(`Saved the diagnostics bundle to ${path}.`, 8000);
+    new Notice(t("plugin_0086", { path }), 8000);
     return { path, ...bundle };
   }
 
@@ -6081,7 +6106,7 @@ class QuestionTrackerPlugin extends Plugin {
     await ensureFolder(this.app, folder);
     const path = await this.uniqueVaultPath(`${folder}/${chatSkills.skillFileName(value)}`);
     await this.app.vault.create(path, chatSkills.skillTemplate(value));
-    new Notice(`Created ${path}. Edit the note, then turn on Include skills in the Study agent.`, 9000);
+    new Notice(t("plugin_0087", { path }), 9000);
     try {
       await this.app.workspace.openLinkText(path, "", false);
     } catch (e) {
@@ -6094,7 +6119,7 @@ class QuestionTrackerPlugin extends Plugin {
   async promptChatProject() {
     const view = await this.activateAgent();
     if (!view || typeof view.promptNewProject !== "function") {
-      new Notice("The Study agent could not open. No project was created.");
+      new Notice(t("plugin_0088"));
       return null;
     }
     return view.promptNewProject();
@@ -6116,23 +6141,20 @@ class QuestionTrackerPlugin extends Plugin {
     if (!ai) return { ok: false, reason: "AI settings are not available" };
     const messages = Array.isArray(ai.studyChat) ? ai.studyChat : [];
     if (!messages.length) {
-      new Notice("Start a conversation before estimating its cost.", 5000);
+      new Notice(t("plugin_0089"), 5000);
       return { ok: false, reason: "no messages yet" };
     }
     const model = String(ai.studyChatModel || ai.api.model || "").trim();
     if (!chatPricing.findPricing(ai.pricing, model)) {
-      new Notice("Set local model prices in Settings → AI → Local model pricing to estimate this chat's cost.", 9000);
+      new Notice(t("plugin_0090"), 9000);
       return { ok: false, reason: "no pricing for this model" };
     }
     const cost = chatPricing.estimateConversationCost(ai.pricing, model, messages, {});
     if (!cost.ok) {
-      new Notice("This chat has no cost estimate yet.", 5000);
+      new Notice(t("plugin_0091"), 5000);
       return cost;
     }
-    new Notice(
-      `This chat is about ${chatPricing.formatUsd(cost.total)} at your local prices (${cost.turns} repl${cost.turns === 1 ? "y" : "ies"}; an estimate, not an invoice).`,
-      9000
-    );
+    new Notice(tp("plugin_0545", cost.turns, { cost: chatPricing.formatUsd(cost.total) }), 9000);
     return cost;
   }
 
@@ -6153,7 +6175,7 @@ class QuestionTrackerPlugin extends Plugin {
       ai.chatMemory = result.facts;
       this.save();
       this.refreshViews();
-      new Notice(`Saved a memory fact on this device: "${result.fact.text}"`, 7000);
+      new Notice(t("plugin_0492", { text: result.fact.text }), 7000);
     } else {
       new Notice(chatMemory.reasonText(result.reason), 6000);
     }
@@ -6168,7 +6190,7 @@ class QuestionTrackerPlugin extends Plugin {
       ai.chatMemory = result.facts;
       this.save();
       this.refreshViews();
-      new Notice("Updated a memory fact on this device.", 5000);
+      new Notice(t("plugin_0092"), 5000);
     } else {
       new Notice(chatMemory.reasonText(result.reason), 6000);
     }
@@ -6184,7 +6206,7 @@ class QuestionTrackerPlugin extends Plugin {
     this.save();
     this.refreshViews();
     const changed = next.length !== before.length;
-    if (changed) new Notice("Removed a memory fact.", 5000);
+    if (changed) new Notice(t("plugin_0093"), 5000);
     return changed;
   }
 
@@ -6192,7 +6214,7 @@ class QuestionTrackerPlugin extends Plugin {
   async exportChatAsMarkdown() {
     const view = await this.activateAgent();
     if (!view || typeof view.exportChat !== "function") {
-      new Notice("The Study agent could not open. Nothing was exported.");
+      new Notice(t("plugin_0094"));
       return null;
     }
     const tab = view.activeTab();
@@ -6203,7 +6225,7 @@ class QuestionTrackerPlugin extends Plugin {
   async rewindLastQuestion() {
     const view = await this.activateAgent();
     if (!view || typeof view.rewindLastQuestion !== "function") {
-      new Notice("The Study agent could not open. Nothing changed.");
+      new Notice(t("plugin_0095"));
       return false;
     }
     return view.rewindLastQuestion();
@@ -6213,7 +6235,7 @@ class QuestionTrackerPlugin extends Plugin {
   async forkLastQuestion() {
     const view = await this.activateAgent();
     if (!view || typeof view.forkLastQuestion !== "function") {
-      new Notice("The Study agent could not open. Nothing changed.");
+      new Notice(t("plugin_0096"));
       return false;
     }
     return view.forkLastQuestion();
@@ -6222,13 +6244,13 @@ class QuestionTrackerPlugin extends Plugin {
   /** Ask for a goal, then let the Study agent propose a numbered plan. Nothing runs yet. */
   async promptStudyPlan() {
     if (!(this.settings.ai && this.settings.ai.enabled)) {
-      new Notice("Turn on AI under Settings > Study agent > AI and the assistant to plan a task.");
+      new Notice(t("plugin_0097"));
       return false;
     }
     new NameModal(this.app, "Plan a multi-step task", "", (goal) => {
       this.startAgentPlan(goal).catch((e) => {
         this.recordDiagnosticError("chat plan", e);
-        new Notice(`Could not start the plan: ${String((e && e.message) || e)}`, 8000);
+        new Notice(t("plugin_0493", { detail: String((e && e.message) || e) }), 8000);
       });
     }).open();
     return true;
@@ -6238,7 +6260,7 @@ class QuestionTrackerPlugin extends Plugin {
   async startAgentPlan(goal) {
     const view = await this.activateAgent();
     if (!view || typeof view.startPlan !== "function") {
-      new Notice("The Study agent could not open. No plan was requested.");
+      new Notice(t("plugin_0098"));
       return false;
     }
     return view.startPlan(goal);
@@ -6247,12 +6269,12 @@ class QuestionTrackerPlugin extends Plugin {
   /** Open the Study agent and its vault PDF picker; nothing is sent or written. */
   async attachPdfToStudyAgent() {
     if (!(this.settings.ai && this.settings.ai.enabled)) {
-      new Notice("Turn on AI under Settings > Study agent > AI and the assistant to attach a PDF to the Study agent.");
+      new Notice(t("plugin_0099"));
       return false;
     }
     const view = await this.activateAgent();
     if (!view || typeof view.attachPdf !== "function") {
-      new Notice("The Study agent could not open. No PDF was attached.");
+      new Notice(t("plugin_0100"));
       return false;
     }
     return view.attachPdf();
@@ -6295,7 +6317,7 @@ class QuestionTrackerPlugin extends Plugin {
     if (this.moduleOff("cards")) return;
     const settings = normalizeAnkiConnect(this.settings.cards.ankiConnect);
     if (!settings.enabled) {
-      new Notice("Turn on AnkiConnect sync under Settings, Cards, Decks first.");
+      new Notice(t("plugin_0101"));
       return;
     }
     new AnkiConnectModal(
@@ -6944,7 +6966,7 @@ class QuestionTrackerPlugin extends Plugin {
     if (this.moduleOff("cards")) return;
     const target = path && path.path ? path.path : str(path).trim();
     if (!target) {
-      new Notice("Open a Markdown note first.");
+      new Notice(t("plugin_0102"));
       return;
     }
     new CardExtractModal(this.app, this, { ...(options || {}), path: target }, (result) => {
@@ -6955,12 +6977,12 @@ class QuestionTrackerPlugin extends Plugin {
 
   openTranscriptPractice(path, options) {
     if (this.moduleOff("mcq") && this.moduleOff("cards")) {
-      new Notice("Turn on MCQ Tracker or Cards before generating practice.");
+      new Notice(t("plugin_0103"));
       return;
     }
     const target = path && path.path ? path.path : str(path).trim();
     if (!target) {
-      new Notice("Open a Markdown note first.");
+      new Notice(t("plugin_0104"));
       return;
     }
     new TranscriptPracticeModal(this.app, this, { ...(options || {}), path: target }, () => this.refreshViews()).open();
@@ -6983,7 +7005,7 @@ class QuestionTrackerPlugin extends Plugin {
     const source = str(data.processedPath || data.notePath).trim();
     const file = source ? this.app.vault.getAbstractFileByPath(source) : null;
     if (!(file instanceof TFile)) {
-      new Notice("Attach a lecture note or compile the lecture log before generating practice.");
+      new Notice(t("plugin_0105"));
       return;
     }
     this.openTranscriptPractice(file.path, {
@@ -7001,7 +7023,7 @@ class QuestionTrackerPlugin extends Plugin {
 
   openWeakSpotGenerate(onDone) {
     if (!this.settings.ai.enabled) {
-      new Notice("Turn on AI features under Settings, Global, Modules, then choose a provider under MCQ Tracker, AI.");
+      new Notice(t("plugin_0106"));
       return null;
     }
     const modal = new WeakSpotModal(this.app, this, onDone);
@@ -7153,7 +7175,7 @@ class QuestionTrackerPlugin extends Plugin {
       this.recordAgentEdit(agentEditJournal().makeAgentEditRecord({
         id: `ae-${Date.now().toString(36)}`,
         date: localDate(),
-        label: "Agent review",
+        label: t("plugin_0220"),
         changes: this.agentEditUndo,
       }));
       this.refreshViews();
@@ -7169,7 +7191,7 @@ class QuestionTrackerPlugin extends Plugin {
 
   async revealChangeInNote(change, hunkIndex) {
     if (!change || !str(change.path).trim()) {
-      new Notice("No proposed change to show.");
+      new Notice(t("plugin_0107"));
       return false;
     }
     const path = str(change.path).trim();
@@ -7177,7 +7199,7 @@ class QuestionTrackerPlugin extends Plugin {
     const span = spans.length ? spans[Math.min(Math.max(0, Math.round(Number(hunkIndex) || 0)), spans.length - 1)] : null;
     const file = this.app.vault.getAbstractFileByPath(path);
     if (!(file instanceof TFile)) {
-      new Notice(`Could not find ${path}.`);
+      new Notice(t("plugin_0108", { path }));
       return false;
     }
     const active = this.app.workspace.getActiveFile ? this.app.workspace.getActiveFile() : null;
@@ -7190,7 +7212,7 @@ class QuestionTrackerPlugin extends Plugin {
       const editor = this.app.workspace.activeEditor && this.app.workspace.activeEditor.editor;
       if (span && editor && editorDiffNav().selectHunk(editor, span)) return true;
     }
-    new Notice(span ? `Opened ${path}; the change is listed in the proposal card.` : `Opened ${path}.`);
+    new Notice(span ? t("plugin_0572", { path }) : t("plugin_0573", { path }));
     return true;
   }
 
@@ -7198,7 +7220,7 @@ class QuestionTrackerPlugin extends Plugin {
   async revealNextProposalChange() {
     const groups = editorDiffNav().spansForChanges(this._proposalChanges);
     if (!groups.length) {
-      new Notice("No pending proposal changes to show. Apply or review an agent proposal first.");
+      new Notice(t("plugin_0109"));
       return false;
     }
     const sources = Array.isArray(this._proposalChanges) ? this._proposalChanges : [];
@@ -7279,10 +7301,10 @@ class QuestionTrackerPlugin extends Plugin {
   async undoLastAgentEditCommand() {
     const result = await this.undoLastAgentEdit();
     if (!result.restored) {
-      new Notice("No applied agent edits to undo.");
+      new Notice(t("plugin_0110"));
       return result;
     }
-    new Notice(`Undid agent edits in ${result.restored} note${result.restored === 1 ? "" : "s"}.`, 7000);
+    new Notice(tp("plugin_0494", result.restored, { restored: result.restored }), 7000);
     return result;
   }
 
@@ -7722,13 +7744,11 @@ class QuestionTrackerPlugin extends Plugin {
   async verifyAllByCalculation() {
     const preview = await this.previewCalculationVerification();
     if (!preview.items.length) {
-      new Notice(
-        `Calculation check: ${preview.checked} numeric answer${preview.checked === 1 ? "" : "s"} checked` +
-          `${preview.unchanged ? `; ${preview.unchanged} already up to date` : ""}` +
-          `${preview.mismatched ? `; ${preview.mismatched} disagree` : ""}` +
-          `${preview.errors ? `; ${preview.errors} could not be checked` : ""}.`,
-        8000
-      );
+      const calcNoticeParts = [tp("plugin_0623", preview.checked)];
+      if (preview.unchanged) calcNoticeParts.push(t("plugin_0624", { unchanged: preview.unchanged }));
+      if (preview.mismatched) calcNoticeParts.push(t("plugin_0625", { mismatched: preview.mismatched }));
+      if (preview.errors) calcNoticeParts.push(t("plugin_0626", { errors: preview.errors }));
+      new Notice(`${calcNoticeParts.join("")}.`, 8000);
       return preview;
     }
     new CalculationPreviewModal(this.app, this, preview).open();
@@ -7775,7 +7795,7 @@ class QuestionTrackerPlugin extends Plugin {
    * to know what a local server is or find a log to check it.
    */
   async checkOpenCodeServer() {
-    const note = new Notice("Checking whether OpenCode is running...", 0);
+    const note = new Notice(t("plugin_0111"), 0);
     let status;
     try {
       status = await aiConnection.openCodeStatus(this);
@@ -8124,13 +8144,13 @@ class QuestionTrackerPlugin extends Plugin {
       }
     }
     if (!questions.length && !cards.length) {
-      new Notice("There are no questions or cards to export.");
+      new Notice(t("plugin_0112"));
       return null;
     }
     const version = this.manifest && this.manifest.version ? this.manifest.version : "";
     const built = buildStudyBundle({ questions, cards, date: localDate(), version });
     const path = await this.writeStudyBundle(bundleFileName(localDate()), built);
-    new Notice(`Exported ${built.manifest.counts.questions} questions and ${built.manifest.counts.cards} cards to ${path}.`, 6000);
+    new Notice(t("plugin_0495", { questions: built.manifest.counts.questions, cards: built.manifest.counts.cards, path: path }), 6000);
     this.refreshViews();
     return { path, counts: built.manifest.counts, manifest: built.manifest };
   }
@@ -8166,14 +8186,14 @@ class QuestionTrackerPlugin extends Plugin {
       }
     }
     if (!questions.length) {
-      new Notice("There are no question notes in that folder to share.");
+      new Notice(t("plugin_0113"));
       return null;
     }
     const version = this.manifest && this.manifest.version ? this.manifest.version : "";
     const built = buildStudyBundle({ questions, cards: [], folder: scope, date: localDate(), version });
     const path = await this.writeStudyBundle(folderBundleFileName(scope, localDate()), built);
     const where = scope || "the whole vault";
-    new Notice(`Shared ${questions.length} question note${questions.length === 1 ? "" : "s"} from ${where} as ${path}.`, 8000);
+    new Notice(tp("plugin_0496", questions.length, { length: questions.length, where: where, path: path }), 8000);
     this.refreshViews();
     return { path, folder: scope, counts: built.manifest.counts, manifest: built.manifest };
   }
@@ -8182,12 +8202,12 @@ class QuestionTrackerPlugin extends Plugin {
   exportQuestionFolderCommand() {
     const choices = this.questionFolderChoices();
     if (!choices.length) {
-      new Notice("There are no question notes to share yet.");
+      new Notice(t("plugin_0114"));
       return Promise.resolve(null);
     }
     const run = (folder) =>
       this.exportQuestionFolder(folder).catch((e) => {
-        new Notice(`Folder export failed: ${str(e && e.message ? e.message : e)}`, 10000);
+        new Notice(t("plugin_0497", { detail: str(e && e.message ? e.message : e) }), 10000);
         return null;
       });
     if (choices.length === 1) return run(choices[0].folder);
@@ -8219,7 +8239,7 @@ class QuestionTrackerPlugin extends Plugin {
     const names = await backup.listBackupNames(adapter, dir);
     const { drop } = backup.pruneNames(names, backup.MAX_BACKUPS);
     for (const old of drop) await backup.removeBackup(adapter, dir, old);
-    new Notice(`Settings backed up as ${name} (${Math.min(names.length, backup.MAX_BACKUPS)} kept).`, 6000);
+    new Notice(t("plugin_0547", { name, kept: Math.min(names.length, backup.MAX_BACKUPS) }), 6000);
     return { name, dir, kept: Math.min(names.length, backup.MAX_BACKUPS) };
   }
 
@@ -8255,7 +8275,7 @@ class QuestionTrackerPlugin extends Plugin {
     await this.saveData(parsed.settings);
     await this.loadSettings();
     this.refreshViews();
-    new Notice(`Restored settings from ${target}.`, 6000);
+    new Notice(t("plugin_0115", { target }), 6000);
     return { name: target };
   }
 
@@ -8263,7 +8283,7 @@ class QuestionTrackerPlugin extends Plugin {
   async restoreSettingsBackupCommand() {
     const names = await this.listSettingsBackups();
     if (!names.length) {
-      new Notice("No settings backups yet. Back up the settings first.");
+      new Notice(t("plugin_0116"));
       return null;
     }
     if (names.length === 1) return this.restoreSettingsBackup(names[0]);
@@ -8273,7 +8293,7 @@ class QuestionTrackerPlugin extends Plugin {
         try {
           resolve(await this.restoreSettingsBackup(picked));
         } catch (e) {
-          new Notice(`Settings restore failed: ${str(e && e.message ? e.message : e)}`, 10000);
+          new Notice(t("plugin_0498", { detail: str(e && e.message ? e.message : e) }), 10000);
           resolve(null);
         }
       });
@@ -8302,7 +8322,7 @@ class QuestionTrackerPlugin extends Plugin {
   async importStudyBundleCommand() {
     const files = this.bundleZipFiles();
     if (!files.length) {
-      new Notice("No MCQ Tracker ZIP is in the vault. Copy the shared ZIP into the vault, then run the import again.", 10000);
+      new Notice(t("plugin_0117"), 10000);
       return null;
     }
     if (files.length === 1) return this.importStudyBundle(files[0].path);
@@ -8312,7 +8332,7 @@ class QuestionTrackerPlugin extends Plugin {
         this.importStudyBundle(path)
           .then(resolve)
           .catch((e) => {
-            new Notice(`Study bundle import failed: ${str(e && e.message ? e.message : e)}`, 10000);
+            new Notice(t("plugin_0499", { detail: str(e && e.message ? e.message : e) }), 10000);
             resolve(null);
           });
       });
@@ -8370,11 +8390,11 @@ class QuestionTrackerPlugin extends Plugin {
       cardsSkipped: plan.cardsSkipped,
       details: { ...plan, failed },
     };
-    const bits = [`Restored ${result.imported} note${result.imported === 1 ? "" : "s"}`];
-    if (result.identical) bits.push(`${result.identical} already there`);
-    if (result.conflicts) bits.push(`${result.conflicts} skipped (different note exists)`);
-    if (result.cardsSkipped) bits.push(`${result.cardsSkipped} card${result.cardsSkipped === 1 ? "" : "s"} skipped (Cards is off)`);
-    if (result.invalid) bits.push(`${result.invalid} invalid`);
+    const bits = [tp("plugin_0600", result.imported)];
+    if (result.identical) bits.push(t("plugin_0601", { identical: result.identical }));
+    if (result.conflicts) bits.push(t("plugin_0602", { conflicts: result.conflicts }));
+    if (result.cardsSkipped) bits.push(tp("plugin_0603", result.cardsSkipped));
+    if (result.invalid) bits.push(t("plugin_0604", { invalid: result.invalid }));
     new Notice(bits.join(" · "), 8000);
     return result;
   }
@@ -8439,12 +8459,14 @@ class QuestionTrackerPlugin extends Plugin {
   renderQuizDefinitionBlock(source, el, ctx) {
     const parsed = parseQuizBlock(source);
     const card = el.createDiv({ cls: "qt-quiz-definition" });
-    card.createDiv({ cls: "qt-quiz-definition-title", text: "Quiz definition" });
+    card.createDiv({ cls: "qt-quiz-definition-title", text: t("plugin_0221") });
     card.createDiv({
       cls: "qt-quiz-definition-meta",
-      text: `${parsed.id ? `ID: ${parsed.id} · ` : "No ID · "}${parsed.questions.length} question${parsed.questions.length === 1 ? "" : "s"}`,
+      text: parsed.id
+        ? tp("plugin_0535", parsed.questions.length, { id: parsed.id })
+        : tp("plugin_0536", parsed.questions.length),
     });
-    if (!parsed.id) card.createDiv({ cls: "qt-quiz-definition-hint", text: "Add an ID to this block so a playable-quiz block can find it." });
+    if (!parsed.id) card.createDiv({ cls: "qt-quiz-definition-hint", text: t("plugin_0223") });
     if (parsed.issues && parsed.issues.length) card.createDiv({ cls: "qt-quiz-definition-hint", text: parsed.issues.join(" ") });
   }
 
@@ -8452,7 +8474,7 @@ class QuestionTrackerPlugin extends Plugin {
   async renderPlayableQuizBlock(source, el, ctx) {
     const parsed = parseQuizBlock(source);
     if (!parsed.id) {
-      el.createDiv({ cls: "qt-quiz-definition-error", text: "playable-quiz needs an Id: line naming a quiz-definition block." });
+      el.createDiv({ cls: "qt-quiz-definition-error", text: t("plugin_0224") });
       return;
     }
     const target = await this.findQuizBlockSourceById(parsed.id, ctx && ctx.sourcePath, "quiz-definition");
@@ -8469,7 +8491,7 @@ class QuestionTrackerPlugin extends Plugin {
     const bindingId = str(parsed.bind || parsed.copy).trim();
     if (bindingId) {
       if (parsed.bind && parsed.copy) {
-        el.createDiv({ cls: "qt-quiz-empty", text: "Use either Bind: or Copy: on a mirror block, not both." });
+        el.createDiv({ cls: "qt-quiz-empty", text: t("plugin_0225") });
         return;
       }
       const readOnly = !!parsed.bind;
@@ -8483,11 +8505,11 @@ class QuestionTrackerPlugin extends Plugin {
       }
       const target = parseQuizBlock(targetSource);
       if (target.bind || target.copy) {
-        el.createDiv({ cls: "qt-quiz-empty", text: `The block with id "${bindingId}" is itself a mirror. Point it at a block that contains questions.` });
+        el.createDiv({ cls: "qt-quiz-empty", text: t("plugin_0226", { bindingId }) });
         return;
       }
       if (!target.questions.length) {
-        el.createDiv({ cls: "qt-quiz-empty", text: `The block with id "${bindingId}" has no questions to mirror.` });
+        el.createDiv({ cls: "qt-quiz-empty", text: t("plugin_0227", { bindingId }) });
         return;
       }
       if (readOnly) target.mode = "static";
@@ -8496,7 +8518,7 @@ class QuestionTrackerPlugin extends Plugin {
       parsed = target;
     }
     if (!parsed.questions.length) {
-      el.createDiv({ cls: "qt-quiz-empty", text: "This quiz block has no questions. Start a question with Q: and add choices with A., B., ..." });
+      el.createDiv({ cls: "qt-quiz-empty", text: t("plugin_0228") });
       return;
     }
     const staticMode = parsed.mode === "static";
@@ -8509,14 +8531,21 @@ class QuestionTrackerPlugin extends Plugin {
     const scoreNow = () => quizBlockScore(parsed.questions, selections, parsed);
     const paintSummary = () => {
       const score = scoreNow();
-      summary.setText(`Score: ${score.percent}% · ${score.band} · ${score.answered}/${score.total} answered`);
+      summary.setText(
+        t("plugin_0614", {
+          percent: score.percent,
+          band: score.band,
+          answered: score.answered,
+          total: score.total,
+        })
+      );
       summary.toggleClass("is-pass", score.band === "pass");
       summary.toggleClass("is-imprecise", score.band === "imprecise");
       summary.toggleClass("is-fail", score.band === "fail");
     };
     if (staticMode) {
       const count = parsed.questions.length;
-      summary.setText(`Answer key · ${count} question${count === 1 ? "" : "s"}`);
+      summary.setText(tp("plugin_0615", count));
     } else {
       paintSummary();
     }
@@ -8528,26 +8557,26 @@ class QuestionTrackerPlugin extends Plugin {
         result.options.forEach((option) => {
           const button = choices.createEl("button", {
             cls: `qt-quiz-choice is-static${option.correct ? " is-correct" : ""}`,
-            text: `${option.letter}. ${option.text}`,
+            text: t("plugin_0677", { letter: option.letter, text: option.text }),
           });
           button.disabled = true;
         });
-        card.createDiv({ cls: "qt-quiz-result is-correct", text: `Answer: ${question.answer}` });
+        card.createDiv({ cls: "qt-quiz-result is-correct", text: t("plugin_0655", { answer: question.answer }) });
         const feedback = card.createDiv({ cls: "qt-quiz-feedback" });
         result.options.forEach((option) => {
           if (!option.feedback) return;
           const line = feedback.createDiv({ cls: "qt-quiz-option-feedback" });
-          line.createSpan({ text: `${option.letter}. ${option.correct ? "Correct" : "Why"} ` });
+          line.createSpan({ text: t("plugin_0700", { letter: option.letter, verdict: option.correct ? t("plugin_0658") : t("plugin_0659") }) });
           line.createSpan({ text: option.feedback });
         });
         if (question.explanation) feedback.createDiv({ cls: "qt-quiz-explanation", text: question.explanation });
         return;
       }
-      card.createDiv({ cls: "qt-quiz-result is-correct", text: `Answer: ${question.answer}` });
+      card.createDiv({ cls: "qt-quiz-result is-correct", text: t("plugin_0655", { answer: question.answer }) });
       if ((question.type === "numeric" || question.type === "slider") && question.tolerance) {
-        card.createDiv({ cls: "qt-hint", text: `Tolerance ±${question.tolerance}` });
+        card.createDiv({ cls: "qt-hint", text: t("plugin_0669", { tolerance: question.tolerance }) });
       }
-      if (question.type === "text" && question.context) card.createDiv({ cls: "qt-hint", text: `Hint: ${question.context}` });
+      if (question.type === "text" && question.context) card.createDiv({ cls: "qt-hint", text: t("plugin_0675", { context: question.context }) });
       if (question.explanation) card.createDiv({ cls: "qt-quiz-explanation", text: question.explanation });
     };
 
@@ -8562,10 +8591,18 @@ class QuestionTrackerPlugin extends Plugin {
       if (question.type !== "choice") {
         feedback.createDiv({
           cls: `qt-quiz-score is-${result.band || (result.correct ? "pass" : "fail")}`,
-          text: `${result.score}% · ${result.band || (result.correct ? "pass" : "fail")}${result.mode === "text" ? " · AI/local check" : ""}`,
+          text: t("plugin_0661", {
+            score: result.score,
+            band: quizBandLabel(result.band || (result.correct ? "pass" : "fail")),
+            suffix: result.mode === "text" ? t("plugin_0662") : "",
+          }),
         });
       }
-      const label = result.correct ? "Correct" : result.band === "imprecise" ? "Imprecise" : "Not quite";
+      const label = result.correct
+        ? t("plugin_0666")
+        : result.band === "imprecise"
+          ? t("plugin_0667")
+          : t("plugin_0668");
       card.createDiv({ cls: result.correct ? "qt-quiz-result is-correct" : "qt-quiz-result is-wrong", text: label });
       cards.forEach((item, i) => item.toggleClass("qt-quiz-hidden", parsed.gated && i >= visibleQuizCount(parsed.questions.length, answered, true)));
       if (noteGate) noteGate.update(answered);
@@ -8573,21 +8610,21 @@ class QuestionTrackerPlugin extends Plugin {
       try {
         await this.recordQuizBlockAnswer(question, result, (Date.now() - started) / 1000);
       } catch (e) {
-        new Notice(`Could not record this inline answer: ${str(e && e.message ? e.message : e)}`);
+        new Notice(t("plugin_0500", { detail: str(e && e.message ? e.message : e) }));
       }
       const score = scoreNow();
       if (this.settings.inlineQuizResults === true && parsed.id && score.answered === score.total) {
         try {
           await this.exportInlineQuizResult(ctx && ctx.sourcePath, parsed.id, score);
         } catch (e) {
-          new Notice(`Could not export this quiz result: ${str(e && e.message ? e.message : e)}`, 8000);
+          new Notice(t("plugin_0501", { detail: str(e && e.message ? e.message : e) }), 8000);
         }
       }
       if (this.settings.quizIndex && this.settings.quizIndex.recordAttempts === true && parsed.id && score.answered === score.total) {
         try {
           await this.recordInlineQuizAttempt(ctx && ctx.sourcePath, parsed.id, parsed.questions, selections);
         } catch (e) {
-          new Notice(`Could not record this quiz attempt: ${str(e && e.message ? e.message : e)}`, 8000);
+          new Notice(t("plugin_0502", { detail: str(e && e.message ? e.message : e) }), 8000);
         }
       }
     };
@@ -8595,14 +8632,14 @@ class QuestionTrackerPlugin extends Plugin {
     parsed.questions.forEach((question, index) => {
       const card = box.createDiv({ cls: "qt-quiz-card" });
       if (question.sharedOptions && this.settings.inlineQuizSharedChoice !== true) {
-        if (parsed.keepStem !== false) card.createDiv({ cls: "qt-quiz-question", text: `${index + 1}. ${question.question}` });
-        card.createDiv({ cls: "qt-quiz-issue", text: "Shared-option questions are off. Turn on Shared-option quiz questions under Settings → MCQ Review." });
+        if (parsed.keepStem !== false) card.createDiv({ cls: "qt-quiz-question", text: t("plugin_0680", { position: index + 1, question: question.question }) });
+        card.createDiv({ cls: "qt-quiz-issue", text: t("plugin_0229") });
         return;
       }
       cards.push(card);
-      if (parsed.keepStem !== false) card.createDiv({ cls: "qt-quiz-question", text: `${index + 1}. ${question.question}` });
-      if (question.level) card.createDiv({ cls: "qt-quiz-level", text: `Level ${question.level}` });
-      if (question.weight !== 1) card.createDiv({ cls: "qt-quiz-weight", text: `Weight ${question.weight}` });
+      if (parsed.keepStem !== false) card.createDiv({ cls: "qt-quiz-question", text: t("plugin_0680", { position: index + 1, question: question.question }) });
+      if (question.level) card.createDiv({ cls: "qt-quiz-level", text: t("plugin_0682", { level: question.level }) });
+      if (question.weight !== 1) card.createDiv({ cls: "qt-quiz-weight", text: t("plugin_0683", { weight: question.weight }) });
       if (!question.valid) {
         card.createDiv({ cls: "qt-quiz-issue", text: question.issues.join(" ") });
         return;
@@ -8622,7 +8659,7 @@ class QuestionTrackerPlugin extends Plugin {
 
       if (question.type === "reorder") {
         if (this.settings.inlineQuizReorder !== true) {
-          card.createDiv({ cls: "qt-quiz-issue", text: "Reorder questions are off. Turn on Inline reorder questions under Settings → MCQ Review." });
+          card.createDiv({ cls: "qt-quiz-issue", text: t("plugin_0230") });
           return;
         }
         const wrap = card.createDiv({ cls: "qt-quiz-reorder" });
@@ -8632,15 +8669,26 @@ class QuestionTrackerPlugin extends Plugin {
           list.empty();
           order.forEach((itemIndex, position) => {
             const row = list.createDiv({ cls: "qt-quiz-reorder-row" });
-            row.createSpan({ cls: "qt-quiz-reorder-text", text: `${position + 1}. ${question.choices[itemIndex].text}` });
-            const up = row.createEl("button", { cls: "qt-quiz-reorder-move", text: "▲", attr: { "aria-label": `Move ${question.choices[itemIndex].text} up` } });
+            row.createSpan({
+              cls: "qt-quiz-reorder-text",
+              text: t("plugin_0639", { position: position + 1, choice: question.choices[itemIndex].text }),
+            });
+            const up = row.createEl("button", {
+              cls: "qt-quiz-reorder-move",
+              text: "▲",
+              attr: { "aria-label": t("plugin_0640", { choice: question.choices[itemIndex].text }) },
+            });
             up.disabled = position === 0;
             up.addEventListener("click", () => {
               if (position === 0 || done) return;
               [order[position - 1], order[position]] = [order[position], order[position - 1]];
               paint();
             });
-            const down = row.createEl("button", { cls: "qt-quiz-reorder-move", text: "▼", attr: { "aria-label": `Move ${question.choices[itemIndex].text} down` } });
+            const down = row.createEl("button", {
+              cls: "qt-quiz-reorder-move",
+              text: "▼",
+              attr: { "aria-label": t("plugin_0641", { choice: question.choices[itemIndex].text }) },
+            });
             down.disabled = position === order.length - 1;
             down.addEventListener("click", () => {
               if (position === order.length - 1 || done) return;
@@ -8650,32 +8698,35 @@ class QuestionTrackerPlugin extends Plugin {
           });
         };
         paint();
-        wrap.createEl("button", { cls: "qt-quiz-submit", text: "Check order" }).addEventListener("click", async () => {
+        wrap.createEl("button", { cls: "qt-quiz-submit", text: t("plugin_0231") }).addEventListener("click", async () => {
           if (done) return;
           const chosen = order.map((i) => question.choices[i].letter).join(", ");
           await finish(gradeReorderQuestion(question, chosen));
         });
-        card.createDiv({ cls: "qt-hint", text: "Use ▲ and ▼ to put the items in order, then check." });
+        card.createDiv({ cls: "qt-hint", text: t("plugin_0232") });
         return;
       }
 
       if (question.type === "numeric") {
         if (this.settings.inlineQuizNumeric !== true) {
-          card.createDiv({ cls: "qt-quiz-issue", text: "Numeric questions are off. Turn on Inline numeric questions under Settings → MCQ Review." });
+          card.createDiv({ cls: "qt-quiz-issue", text: t("plugin_0233") });
           return;
         }
         const wrap = card.createDiv({ cls: "qt-quiz-numeric" });
-        const attrs = { placeholder: "Your answer" };
+        const attrs = { placeholder: t("plugin_0234") };
         if (question.minSet) attrs.min = String(question.min);
         if (question.maxSet) attrs.max = String(question.max);
         const input = wrap.createEl("input", { type: "number", cls: "qt-spr", attr: { ...attrs, "aria-label": question.question } });
         if (question.step !== 1) input.setAttr("step", String(question.step));
-        wrap.createEl("button", { cls: "qt-quiz-submit", text: "Check answer" }).addEventListener("click", async () => {
+        wrap.createEl("button", { cls: "qt-quiz-submit", text: t("plugin_0235") }).addEventListener("click", async () => {
           if (done) return;
           await finish(gradeNumericQuestion(question, input.value));
         });
         const bounds = [question.minSet ? `min ${question.min}` : "", question.maxSet ? `max ${question.max}` : ""].filter(Boolean).join(" · ");
-        card.createDiv({ cls: "qt-hint", text: `Tolerance ±${question.tolerance}${bounds ? ` · ${bounds}` : ""}` });
+        card.createDiv({
+          cls: "qt-hint",
+          text: t("plugin_0669", { tolerance: question.tolerance }) + (bounds ? t("plugin_0670", { bounds }) : ""),
+        });
         return;
       }
 
@@ -8688,20 +8739,25 @@ class QuestionTrackerPlugin extends Plugin {
         });
         input.value = String(question.answer);
         input.addEventListener("input", () => value.setText(input.value));
-        wrap.createEl("button", { cls: "qt-quiz-submit", text: "Check" }).addEventListener("click", () => finish(gradeQuizQuestion(question, input.value)));
-        card.createDiv({ cls: "qt-hint", text: `Range ${question.min}–${question.max}${question.tolerance ? ` · ±${question.tolerance} accepted` : ""}` });
+        wrap.createEl("button", { cls: "qt-quiz-submit", text: t("plugin_0236") }).addEventListener("click", () => finish(gradeQuizQuestion(question, input.value)));
+        card.createDiv({
+          cls: "qt-hint",
+          text:
+            t("plugin_0673", { min: question.min, max: question.max }) +
+            (question.tolerance ? t("plugin_0674", { tolerance: question.tolerance }) : ""),
+        });
         return;
       }
 
       if (question.type === "text") {
         const wrap = card.createDiv({ cls: "qt-quiz-text" });
-        const input = wrap.createEl("input", { type: "text", cls: "qt-spr", attr: { placeholder: "Your answer", "aria-label": question.question } });
+        const input = wrap.createEl("input", { type: "text", cls: "qt-spr", attr: { placeholder: t("plugin_0237"), "aria-label": question.question } });
         input.addEventListener("input", () => {
           if (!done) card.toggleClass("qt-quiz-typed", !!input.value.trim());
         });
-        wrap.createEl("button", { cls: "qt-quiz-submit", text: "Check answer" }).addEventListener("click", () => finish(gradeQuizQuestion(question, input.value)));
+        wrap.createEl("button", { cls: "qt-quiz-submit", text: t("plugin_0238") }).addEventListener("click", () => finish(gradeQuizQuestion(question, input.value)));
         if (this.settings.ai.enabled) {
-          const ai = wrap.createEl("button", { cls: "qt-quiz-ai", text: "Evaluate with AI" });
+          const ai = wrap.createEl("button", { cls: "qt-quiz-ai", text: t("plugin_0239") });
           ai.addEventListener("click", async () => {
             if (done || !input.value.trim()) return;
             ai.disabled = true;
@@ -8716,14 +8772,17 @@ class QuestionTrackerPlugin extends Plugin {
             }
           });
         }
-        if (question.context) card.createDiv({ cls: "qt-hint", text: `Hint: ${question.context}` });
+        if (question.context) card.createDiv({ cls: "qt-hint", text: t("plugin_0676", { context: question.context }) });
         return;
       }
 
       const choices = card.createDiv({ cls: "qt-quiz-choices" });
       const buttons = [];
       question.choices.forEach((choice) => {
-        const button = choices.createEl("button", { cls: "qt-quiz-choice", text: `${choice.letter}. ${choice.text}` });
+        const button = choices.createEl("button", {
+          cls: "qt-quiz-choice",
+          text: t("plugin_0678", { letter: choice.letter, text: choice.text }),
+        });
         buttons.push(button);
         button.addEventListener("click", async () => {
           if (done) return;
@@ -8734,7 +8793,7 @@ class QuestionTrackerPlugin extends Plugin {
           });
           for (const option of result.options) {
             const line = feedback.createDiv({ cls: "qt-quiz-option-feedback" });
-            line.createSpan({ text: `${option.letter}. ${option.correct ? "Correct" : option.selected ? "Your choice" : ""} ` });
+            line.createSpan({ text: t("plugin_0684", { letter: option.letter, verdict: option.correct ? t("plugin_0658") : option.selected ? t("plugin_0660") : "" }) });
             if (option.feedback) line.createSpan({ text: option.feedback });
           }
           await finish(result);
@@ -8753,7 +8812,7 @@ class QuestionTrackerPlugin extends Plugin {
   renderExamAnalysis(card, parsed, ctx, hidden) {
     if (!parsed.analysis) return null;
     const details = card.createEl("details", { cls: "qt-exam-analysis" });
-    details.createEl("summary", { text: "Show analysis" });
+    details.createEl("summary", { text: t("plugin_0240") });
     const body = details.createDiv({ cls: "qt-exam-analysis-body" });
     this.renderExamMarkdown(body, parsed.analysis, ctx);
     if (hidden) details.addClass("qt-hidden");
@@ -8809,7 +8868,10 @@ class QuestionTrackerPlugin extends Plugin {
     };
     const multi = parsed.answers.length > 1;
     for (const option of parsed.options) {
-      const button = choices.createEl("button", { cls: "qt-exam-option", text: `${option.letter}. ${option.text}` });
+      const button = choices.createEl("button", {
+          cls: "qt-exam-option",
+          text: t("plugin_0679", { letter: option.letter, text: option.text }),
+        });
       buttons.push({ option, button });
       button.addEventListener("click", () => {
         if (graded) return;
@@ -8825,7 +8887,7 @@ class QuestionTrackerPlugin extends Plugin {
       });
     }
     if (multi) {
-      const submit = card.createEl("button", { cls: "qt-exam-submit", text: "Submit answer" });
+      const submit = card.createEl("button", { cls: "qt-exam-submit", text: t("plugin_0241") });
       submit.addEventListener("click", () => {
         if (!graded && picked.size) finish();
       });
@@ -8835,7 +8897,7 @@ class QuestionTrackerPlugin extends Plugin {
   /** Render a `quiz-maker` block with one of four local question formats. */
   async renderQuizMakerBlock(source, el, ctx) {
     if (!this.quizMakerEnabled()) {
-      el.createDiv({ cls: "qt-quiz-maker-issue", text: "Quiz Maker is off. Turn it on in Settings, Global, Modules." });
+      el.createDiv({ cls: "qt-quiz-maker-issue", text: t("plugin_0242") });
       return null;
     }
     return renderQuizMaker(this, source, el, ctx);
@@ -8844,7 +8906,7 @@ class QuestionTrackerPlugin extends Plugin {
   /** Render a `sat-math` block with local step-by-step solutions. */
   async renderSatMathBlock(source, el, ctx) {
     if (!this.satMathEnabled()) {
-      el.createDiv({ cls: "qt-sat-math-issue", text: "SAT Math is off. Turn it on in Settings, Global, Modules." });
+      el.createDiv({ cls: "qt-sat-math-issue", text: t("plugin_0243") });
       return null;
     }
     return renderSatMath(this, source, el, ctx);
@@ -8853,7 +8915,7 @@ class QuestionTrackerPlugin extends Plugin {
   /** Render an `sfc-cards` block with seven read-only card types. */
   async renderSfcCardsBlock(source, el, ctx) {
     if (!this.sfcCardsEnabled()) {
-      el.createDiv({ cls: "qt-sfc-cards-issue", text: "SFC Cards is off. Turn it on in Settings, Global, Modules." });
+      el.createDiv({ cls: "qt-sfc-cards-issue", text: t("plugin_0244") });
       return null;
     }
     return renderSfcCards(this, source, el, ctx);
@@ -8862,7 +8924,7 @@ class QuestionTrackerPlugin extends Plugin {
   /** Render a `cbt-exam` block with a navigator, sidecar history and adaptive review. */
   async renderCbtExamBlock(source, el, ctx) {
     if (!this.cbtExamEnabled()) {
-      el.createDiv({ cls: "qt-cbt-exam-issue", text: "CBT Exam is off. Turn it on in Settings, Global, Modules." });
+      el.createDiv({ cls: "qt-cbt-exam-issue", text: t("plugin_0245") });
       return null;
     }
     return renderCbtExam(this, source, el, ctx);
@@ -8871,7 +8933,7 @@ class QuestionTrackerPlugin extends Plugin {
   /** Render a `study-map` block: a read-only outline map with key terms. */
   async renderStudyMapBlock(source, el) {
     if (!this.studyMapEnabled()) {
-      el.createDiv({ cls: "qt-study-map-issue", text: "Study map is off. Turn it on in Settings, Global, Modules." });
+      el.createDiv({ cls: "qt-study-map-issue", text: t("plugin_0246") });
       return null;
     }
     return renderStudyMap(this, source, el);
@@ -8880,7 +8942,7 @@ class QuestionTrackerPlugin extends Plugin {
   /** Render a `vault-search` block with cited local results. */
   async renderVaultSearchBlock(source, el) {
     if (!this.vaultSearchEnabled()) {
-      el.createDiv({ cls: "qt-vault-search-issue", text: "Vault search is off. Turn it on in Settings, Global, Modules." });
+      el.createDiv({ cls: "qt-vault-search-issue", text: t("plugin_0247") });
       return null;
     }
     return renderVaultSearch(this, source, el);
@@ -8918,7 +8980,7 @@ class QuestionTrackerPlugin extends Plugin {
     if (result.count && typeof activeDocument !== "undefined" && typeof activeDocument.dispatchEvent === "function") {
       activeDocument.dispatchEvent(new Event("mcq-tag-timer-change"));
     }
-    new Notice(result.count ? `Stopped ${result.count} running tag timer${result.count === 1 ? "" : "s"}.` : "No tag timers are running.");
+    new Notice(result.count ? tp("plugin_0574", result.count) : t("plugin_0575"));
     return result.count;
   }
 
@@ -9035,18 +9097,18 @@ class QuestionTrackerPlugin extends Plugin {
       cards.sort((a, b) => hashString(seed + a.id) - hashString(seed + b.id));
     }
     const box = el.createDiv({ cls: `qt-simple-quiz${options.minify ? " is-minified" : ""}` });
-    if (!options.hideTitle) box.createDiv({ cls: "qt-simple-quiz-title", text: "Simple quiz" });
+    if (!options.hideTitle) box.createDiv({ cls: "qt-simple-quiz-title", text: t("plugin_0248") });
     const summary = box.createDiv({ cls: "qt-simple-quiz-summary" });
     const paintSummary = () => {
       const stats = simpleQuizDaySummary(this.settings.simpleQuiz, localDate());
-      summary.setText(`${stats.streak} day streak · ${stats.cards} cards today · ${stats.quizzes} quizzes today`);
+      summary.setText(tp("plugin_0616", stats.streak, { cards: stats.cards, quizzes: stats.quizzes }));
     };
     paintSummary();
     for (const issue of issues.slice(0, 8)) box.createDiv({ cls: "qt-simple-quiz-issue", text: issue });
     if (!cards.length) {
       box.createDiv({
         cls: "qt-simple-quiz-empty",
-        text: "No cards found. Add a quizjson block to this note, or set sources to a note or folder.",
+        text: t("plugin_0249"),
       });
       return;
     }
@@ -9057,7 +9119,7 @@ class QuestionTrackerPlugin extends Plugin {
     const renderStart = () => {
       stage.empty();
       stage.createDiv({ cls: "qt-simple-quiz-meta", text: `${cards.length} card${cards.length === 1 ? "" : "s"} ready` });
-      stage.createEl("button", { cls: "mod-cta", text: "Start simple quiz" }).addEventListener("click", () => {
+      stage.createEl("button", { cls: "mod-cta", text: t("plugin_0250") }).addEventListener("click", () => {
         index = 0;
         correct = 0;
         renderCard();
@@ -9076,14 +9138,13 @@ class QuestionTrackerPlugin extends Plugin {
       stage.createDiv({ cls: "qt-simple-quiz-result", text: `Quiz complete: ${correct}/${cards.length} correct (${score}%).` });
       const stats = simpleQuizDaySummary(this.settings.simpleQuiz, localDate());
       stage.createDiv({ cls: "qt-simple-quiz-meta", text: `${stats.streak} day streak · best ${stats.best}` });
-      stage.createEl("button", { text: "Start again" }).addEventListener("click", renderStart);
+      stage.createEl("button", { text: t("plugin_0251") }).addEventListener("click", renderStart);
     };
     const renderCard = () => {
       if (index >= cards.length) {
         finish().catch((e) => {
           console.error("MCQ Tracker: couldn't save the simple-quiz result", e);
-          new Notice(
-            `Could not save the simple-quiz result: ${errorDetail(e)}. Your score is still on screen; check that the plugin can write its settings, then try again.`,
+          new Notice(t("plugin_0503", { detail: errorDetail(e) }),
             9000
           );
         });
@@ -9097,17 +9158,17 @@ class QuestionTrackerPlugin extends Plugin {
       stage.createDiv({ cls: "qt-simple-quiz-progress", text: `${index + 1} / ${cards.length}` });
       const front = stage.createDiv({ cls: "qt-simple-quiz-side" });
       for (const line of left) front.createDiv({ cls: "qt-simple-quiz-line", text: line });
-      const reveal = stage.createEl("button", { cls: "mod-cta", text: "Show answer" });
+      const reveal = stage.createEl("button", { cls: "mod-cta", text: t("plugin_0252") });
       reveal.addEventListener("click", () => {
         reveal.disabled = true;
         const answer = stage.createDiv({ cls: "qt-simple-quiz-answer" });
         for (const line of right) answer.createDiv({ cls: "qt-simple-quiz-line", text: line });
         const actions = stage.createDiv({ cls: "qt-row" });
-        actions.createEl("button", { cls: "qt-simple-quiz-missed", text: "Missed" }).addEventListener("click", () => {
+        actions.createEl("button", { cls: "qt-simple-quiz-missed", text: t("plugin_0253") }).addEventListener("click", () => {
           index++;
           renderCard();
         });
-        actions.createEl("button", { cls: "mod-cta qt-simple-quiz-correct", text: "Got it" }).addEventListener("click", () => {
+        actions.createEl("button", { cls: "mod-cta qt-simple-quiz-correct", text: t("plugin_0254") }).addEventListener("click", () => {
           correct++;
           index++;
           renderCard();
@@ -9139,7 +9200,7 @@ class QuestionTrackerPlugin extends Plugin {
     const parsed = parseSimpleQuizOptions(source || "{}");
     const stats = simpleQuizDaySummary(this.settings.simpleQuiz, localDate());
     const box = el.createDiv({ cls: `qt-simple-quiz-today${parsed.options && parsed.options.minify ? " is-minified" : ""}` });
-    if (!parsed.options || !parsed.options.minify) box.createDiv({ cls: "qt-simple-quiz-title", text: "Simple quiz today" });
+    if (!parsed.options || !parsed.options.minify) box.createDiv({ cls: "qt-simple-quiz-title", text: t("plugin_0255") });
     if (!parsed.options || !parsed.options.hideCounters) {
       box.createDiv({ cls: "qt-simple-quiz-big", text: `${stats.streak} day streak` });
       box.createDiv({ cls: "qt-simple-quiz-meta", text: `${stats.cards} card${stats.cards === 1 ? "" : "s"} reviewed today · ${stats.quizzes} quiz${stats.quizzes === 1 ? "" : "zes"} today` });
@@ -9154,8 +9215,8 @@ class QuestionTrackerPlugin extends Plugin {
     const options = parsed.options || {};
     const series = simpleQuizChartSeries(this.settings.simpleQuiz, { days: 30 });
     const box = el.createDiv({ cls: `qt-simple-quiz-charts${options.minify ? " is-minified" : ""}` });
-    if (!options.minify) box.createDiv({ cls: "qt-simple-quiz-title", text: "Simple quiz charts" });
-    box.createDiv({ cls: "qt-simple-quiz-meta", text: "Last 30 days · cards reviewed and quizzes completed" });
+    if (!options.minify) box.createDiv({ cls: "qt-simple-quiz-title", text: t("plugin_0256") });
+    box.createDiv({ cls: "qt-simple-quiz-meta", text: t("plugin_0257") });
     const chart = box.createDiv({ cls: "qt-simple-quiz-chart" });
     const maxCards = Math.max(1, series.maxCards);
     for (const row of series.days) {
@@ -9321,7 +9382,7 @@ class QuestionTrackerPlugin extends Plugin {
 
   openQuizGenerator(onDone) {
     if (!this.settings.ai.enabled) {
-      new Notice("Turn on AI features under Settings, Global, Modules, then choose a provider under MCQ Tracker, AI.");
+      new Notice(t("plugin_0118"));
       return null;
     }
     if (this.moduleOff("mcq")) return null;
@@ -9481,11 +9542,11 @@ class QuestionTrackerPlugin extends Plugin {
 
   openCardGenerator(onDone, options) {
     if (!this.settings.ai.enabled) {
-      new Notice("Turn on AI features under Settings, Global, Modules, then choose a provider under MCQ Tracker, AI.");
+      new Notice(t("plugin_0119"));
       return null;
     }
     if (this.moduleOff("cards")) {
-      new Notice("Turn on Flashcards under Settings, Global, Modules to generate flashcards.");
+      new Notice(t("plugin_0120"));
       return null;
     }
     const modal = new (require("./card-generator-modal").CardGeneratorModal)(this.app, this, onDone || (() => this.refreshViews()), options);
@@ -9500,11 +9561,11 @@ class QuestionTrackerPlugin extends Plugin {
 
   openAutoAnki() {
     if (!this.settings.ai.enabled) {
-      new Notice("Turn on AI features under Settings, Global, Modules, then choose a provider under MCQ Tracker, AI.");
+      new Notice(t("plugin_0121"));
       return null;
     }
     if (this.moduleOff("cards")) {
-      new Notice("Turn on Flashcards under Settings, Global, Modules to use Auto Anki.");
+      new Notice(t("plugin_0122"));
       return null;
     }
     const modal = new AutoAnkiModal(this.app, this);
@@ -9665,8 +9726,8 @@ class QuestionTrackerPlugin extends Plugin {
     }
     const queue = this.getNoteQueue({ limit: 0 });
     this.noteReviewEl.toggleClass("qt-hidden", false);
-    this.noteReviewEl.setText(`Notes due: ${queue.counts.due}`);
-    this.noteReviewEl.setAttr("aria-label", `${queue.counts.due} whole note${queue.counts.due === 1 ? "" : "s"} due for review`);
+    this.noteReviewEl.setText(t("plugin_0617", { due: queue.counts.due }));
+    this.noteReviewEl.setAttr("aria-label", tp("plugin_0618", queue.counts.due));
   }
 
   getNoteCandidates() {
@@ -9689,7 +9750,7 @@ class QuestionTrackerPlugin extends Plugin {
   openNoteReview() {
     const config = normalizeNoteReview(this.settings.noteReview);
     if (!config.enabled) {
-      new Notice("Turn on whole-note review under Settings → MCQ Tracker → Review first.", 6000);
+      new Notice(t("plugin_0123"), 6000);
       return null;
     }
     const modal = new NoteReviewModal(this.app, this);
@@ -9700,17 +9761,17 @@ class QuestionTrackerPlugin extends Plugin {
   /** Review one note from the sidebar or the Review current note command. */
   openNoteReviewForFile(file) {
     if (!file || !/\.md$/i.test(file.path || "")) {
-      new Notice("Open a Markdown note first.");
+      new Notice(t("plugin_0124"));
       return null;
     }
     const config = normalizeNoteReview(this.settings.noteReview);
     if (!config.enabled) {
-      new Notice("Turn on whole-note review under Settings → Note review first.", 6000);
+      new Notice(t("plugin_0125"), 6000);
       return null;
     }
     const queue = this.getNoteQueue({ limit: 0 });
     if (!queue.all.some((row) => row.path === file.path)) {
-      new Notice("This note is not due in the whole-note review queue.");
+      new Notice(t("plugin_0126"));
       return null;
     }
     const modal = new NoteReviewModal(this.app, this, { file });
@@ -9734,7 +9795,7 @@ class QuestionTrackerPlugin extends Plugin {
   openSpacedReview() {
     const config = normalizeSpacedEverything(this.settings.spacedEverything);
     if (!config.enabled) {
-      new Notice("Turn on Spaced Everything under Settings → MCQ Tracker → Review first.", 6000);
+      new Notice(t("plugin_0127"), 6000);
       return null;
     }
     const modal = new NoteReviewModal(this.app, this, { mode: "spaced" });
@@ -9745,7 +9806,7 @@ class QuestionTrackerPlugin extends Plugin {
   openSpacedReviewForFile(file) {
     const config = normalizeSpacedEverything(this.settings.spacedEverything);
     if (!config.enabled) {
-      new Notice("Turn on Spaced Everything under Settings → MCQ Tracker → Review first.", 6000);
+      new Notice(t("plugin_0128"), 6000);
       return null;
     }
     const modal = new NoteReviewModal(this.app, this, { mode: "spaced", files: [file], includeUnonboarded: true });
@@ -9767,7 +9828,7 @@ class QuestionTrackerPlugin extends Plugin {
   openSpacedCapture() {
     const config = normalizeSpacedEverything(this.settings.spacedEverything);
     if (!config.enabled) {
-      new Notice("Turn on Spaced Everything under Settings → MCQ Tracker → Review first.", 6000);
+      new Notice(t("plugin_0129"), 6000);
       return null;
     }
     const modal = new SpacedEverythingCaptureModal(this.app, this);
@@ -9836,26 +9897,26 @@ ${body}
 
   async openSimpleNoteQuiz() {
     if (this.moduleOff("mcq")) {
-      new Notice("Turn on MCQ Tracker to use Simple Note Quiz.", 6000);
+      new Notice(t("plugin_0130"), 6000);
       return null;
     }
     const file = this.app.workspace.getActiveFile();
     if (!file) {
-      new Notice("Open a Markdown note first.", 5000);
+      new Notice(t("plugin_0131"), 5000);
       return null;
     }
     try {
       const parsed = await this.loadSimpleNoteQuiz(file);
       if (!parsed.questions.length) {
         const detail = parsed.issues && parsed.issues.length ? ` ${parsed.issues[0]}` : "";
-        new Notice(`No question/answer pairs found.${detail}`, 7000);
+        new Notice(t("plugin_0132", { detail }), 7000);
         return parsed;
       }
       const modal = new SimpleNoteQuizModal(this.app, this, file, parsed, parsed.options);
       modal.open();
       return modal;
     } catch (e) {
-      new Notice(`Could not read this note: ${str(e && e.message ? e.message : e)}`, 7000);
+      new Notice(t("plugin_0504", { detail: str(e && e.message ? e.message : e) }), 7000);
       return null;
     }
   }
@@ -9915,7 +9976,7 @@ ${body}
     const list = Array.isArray(items) ? items : [];
     const session = this.noteReviewDock && this.noteReviewDock.session;
     if (!list.length && !session) {
-      new Notice("Finish a docked review session first, then save its report.", 6000);
+      new Notice(t("plugin_0133"), 6000);
       return null;
     }
     const status = session ? reviewSession().sessionStatus(session) : { completed: list.length, missed: [], requeued: 0 };
@@ -9925,7 +9986,7 @@ ${body}
     const path = sessionReport.reportPath(config.reportFolder, date, existing);
     if (config.reportFolder) await ensureFolder(this.app, config.reportFolder);
     const file = await this.app.vault.create(path, markdown);
-    new Notice(`Saved the review session report to ${path}.`, 6000);
+    new Notice(t("plugin_0134", { path }), 6000);
     return { path, file, markdown };
   }
 
@@ -9963,7 +10024,7 @@ ${body}
   async removeNoteFromReview(file, options) {
     const changed = await this.setNoteReviewExcluded(file, true);
     if (!changed) return false;
-    if (!(options && options.silent)) new Notice(`${file.basename} is hidden from review. Its schedule and history are kept.`);
+    if (!(options && options.silent)) new Notice(t("plugin_0505", { basename: file.basename }));
     return true;
   }
 
@@ -9990,12 +10051,12 @@ ${body}
     const opts = options || {};
     const target = file || this.app.workspace.getActiveFile();
     if (!target || !/\.md$/i.test(target.path || "")) {
-      if (!opts.silent) new Notice("Open a Markdown note first.");
+      if (!opts.silent) new Notice(t("plugin_0135"));
       return null;
     }
     const fm = this.app.metadataCache.getFileCache(target)?.frontmatter || {};
     if (!isNoteCandidate({ file: target, fm })) {
-      if (!opts.silent) new Notice("Question and card notes are already reviewed by their own queues.");
+      if (!opts.silent) new Notice(t("plugin_0136"));
       return null;
     }
     await this.app.fileManager.processFrontMatter(target, (noteFm) => {
@@ -10008,7 +10069,7 @@ ${body}
     this.settings.noteReview = config;
     await this.save();
     if (!opts.skipRefresh) this.refreshViews();
-    if (!opts.silent) new Notice(`${target.basename} is now in whole-note review.`);
+    if (!opts.silent) new Notice(t("plugin_0506", { basename: target.basename }));
     return target.path;
   }
 
@@ -10053,7 +10114,7 @@ ${body}
     const opts = options || {};
     const root = linkHierarchy.cleanFolder(folder);
     if (!root) {
-      if (!opts.silent) new Notice("Open a note inside the folder first.");
+      if (!opts.silent) new Notice(t("plugin_0137"));
       return null;
     }
     const config = normalizeNoteReview(this.settings.noteReview);
@@ -10081,7 +10142,11 @@ ${body}
     this.refreshViews();
     if (!opts.silent) {
       const suffix = linked ? ` ${linked} linked note${linked === 1 ? "" : "s"} added in traversal order.` : "";
-      new Notice(result.added ? `Added ${root} to whole-note review.${suffix}` : `${root} is already in whole-note review.${suffix}`);
+      new Notice(
+        result.added
+          ? t("plugin_0627", { root, suffix })
+          : t("plugin_0628", { root, suffix })
+      );
     }
     return result.added ? root : null;
   }
@@ -10089,7 +10154,7 @@ ${body}
   async addActiveFolderToReview() {
     const file = this.app.workspace.getActiveFile();
     if (!file || !file.parent) {
-      new Notice("Open a note inside the folder first.");
+      new Notice(t("plugin_0138"));
       return null;
     }
     return this.addFolderToReview(file.parent.path);
@@ -10188,7 +10253,7 @@ ${body}
     const data = this.pomodoroSnapshot();
     this.pomodoroEl.toggleClass("qt-hidden", false);
     this.pomodoroEl.setText(`${data.label} ${data.display}`);
-    this.pomodoroEl.setAttr("aria-label", `${data.label} ${data.display}. Open Pomodoro.`);
+    this.pomodoroEl.setAttr("aria-label", t("plugin_0619", { label: data.label, display: data.display }));
   }
 
   pomodoroSnapshot() {
@@ -10296,7 +10361,7 @@ ${body}
 
   async activatePomodoro() {
     if (!this.pomodoroEnabled()) {
-      new Notice("Turn on Pomodoro in Settings → Pomodoro.");
+      new Notice(t("plugin_0139"));
       return null;
     }
     if (this.groupedRibbon()) return this.activateHubTab("today", "pomodoro");
@@ -10343,13 +10408,13 @@ ${body}
   async openDailyNote(dateKey) {
     const key = focusDay.validFocusDateKey(dateKey);
     if (!key) {
-      new Notice("Give a calendar date like 2026-11-15.");
+      new Notice(t("plugin_0140"));
       return null;
     }
     const folder = this.timeBlocksSettings().dailyNoteFolder;
     const path = focusDay.focusDailyNotePath(key, folder);
     if (!path) {
-      new Notice("That daily-note folder is not usable. Pick another in Settings, Time blocks.");
+      new Notice(t("plugin_0141"));
       return null;
     }
     let file = this.app.vault.getAbstractFileByPath(path);
@@ -10402,7 +10467,7 @@ ${body}
 
   openNewLocalEvent() {
     if (!this.localEventsEnabled()) {
-      new Notice("Turn on Local events in Settings → Local events.");
+      new Notice(t("plugin_0142"));
       return null;
     }
     const modal = new LocalEventModal(this.app, this, null);
@@ -10426,7 +10491,7 @@ ${body}
   async openAdjacentReviewNote(direction) {
     const queue = this.getNoteQueue({ limit: 0 });
     if (!queue.all.length) {
-      new Notice("No whole notes are due for review.");
+      new Notice(t("plugin_0143"));
       return null;
     }
     const active = this.app.workspace.getActiveFile();
@@ -10445,7 +10510,7 @@ ${body}
 
   async activateReviewSidebar() {
     if (!this.reviewSidebarEnabled()) {
-      new Notice("Turn on Review schedule in Settings → Review schedule.");
+      new Notice(t("plugin_0144"));
       return null;
     }
     const ws = this.app.workspace;
@@ -10463,7 +10528,7 @@ ${body}
 
   async activateReviewCalendar() {
     if (!this.reviewCalendarEnabled()) {
-      new Notice("Turn on Review calendar in Settings → Review calendar.");
+      new Notice(t("plugin_0145"));
       return null;
     }
     return this.openMergedCalendar({ mode: "month", layers: ["review"] });
@@ -10471,7 +10536,7 @@ ${body}
 
   async activateStudyStats() {
     if (!this.studyStatsEnabled()) {
-      new Notice("Turn on Study statistics in Settings → Study statistics.");
+      new Notice(t("plugin_0146"));
       return null;
     }
     if (this.groupedRibbon()) return this.activateHubTab("today", "stats");
@@ -10480,7 +10545,7 @@ ${body}
 
   async activateLocalEvents() {
     if (!this.localEventsEnabled()) {
-      new Notice("Turn on Local events in Settings → Local events.");
+      new Notice(t("plugin_0147"));
       return null;
     }
     return this.openMergedCalendar({ mode: "month", layers: ["events"] });
@@ -10670,7 +10735,7 @@ ${body}
     const label = str(opts.label).trim().slice(0, 60);
     const start = normalizeTermDate(opts.start);
     if (!start) {
-      new Notice("Pick the first day of the new semester.");
+      new Notice(t("plugin_0148"));
       return null;
     }
     const end = normalizeTermDate(opts.end);
@@ -10695,7 +10760,7 @@ ${body}
     el.empty();
     if (!this.calendarEnabled()) {
       const empty = el.createDiv({ cls: "uni-empty-schedule" });
-      empty.createDiv({ cls: "uni-empty-schedule-desc", text: "Calendar is off. Turn it on in Settings, Global." });
+      empty.createDiv({ cls: "uni-empty-schedule-desc", text: t("plugin_0258") });
       return;
     }
     const { dateKey: key } = parseScheduleBlock(source, new Date());
@@ -10708,7 +10773,7 @@ ${body}
   renderDashboardBlock(source, el) {
     el.empty();
     if (this.moduleOff("mcq")) {
-      el.createDiv({ cls: "qt-hint", text: "The MCQ Tracker module is off. Turn it on in Settings, Global." });
+      el.createDiv({ cls: "qt-hint", text: t("plugin_0259") });
       return;
     }
     const opts = parseDashboardBlock(source);
@@ -10747,8 +10812,8 @@ ${body}
         },
       });
       const footer = box.createDiv({ cls: "qt-row qt-small-row qt-dash-embed-footer" });
-      footer.createSpan({ cls: "qt-hint", text: "Calculated locally." });
-      footer.createEl("button", { text: "Refresh" }).addEventListener("click", draw);
+      footer.createSpan({ cls: "qt-hint", text: t("plugin_0260") });
+      footer.createEl("button", { text: t("plugin_0261") }).addEventListener("click", draw);
       if (opts.course) footer.createSpan({ cls: "qt-hint", text: `Course: ${opts.course}` });
     };
     draw();
@@ -10758,7 +10823,7 @@ ${body}
     if (this.moduleOff("calendar")) return;
     const status = nextClassStatus(this.calendarEvents(), new Date());
     if (!status.event) {
-      new Notice('No class on the calendar yet. Run "Open calendar" to add one, or "Calendar: add an .ics schedule" to import your timetable.', 8000);
+      new Notice(t("plugin_0149"), 8000);
       return;
     }
     await this.openClassNote(status.event, status.event.dateKey);
@@ -10768,7 +10833,7 @@ ${body}
     if (event && event.sourcePath) {
       const source = this.app.vault.getAbstractFileByPath(event.sourcePath);
       if (!(source instanceof TFile)) {
-        new Notice(`Could not find ${event.sourcePath}.`);
+        new Notice(t("plugin_0507", { sourcePath: event.sourcePath }));
         return null;
       }
       const leaf = this.app.workspace.getLeaf(false);
@@ -10789,7 +10854,7 @@ ${body}
       this.settings.calendar.subjectFolders[event.summary] = folder;
       await this.save();
     }
-    if (result.created) new Notice(`Created ${result.path}.`);
+    if (result.created) new Notice(t("plugin_0508", { path: result.path }));
     return result;
   }
 
@@ -10859,8 +10924,11 @@ ${body}
     const added = await addResourceLink(this.app, result.file, entry);
     new Notice(
       added.added
-        ? `Added ${entry.path.split("/").pop()?.replace(/\.md$/i, "") || "resource"} to ${result.path}.`
-        : "That resource is already linked in the class note.",
+        ? t("plugin_0579", {
+          entry: entry.path.split("/").pop()?.replace(/\.md$/i, "") || t("plugin_0580"),
+          path: result.path,
+        })
+        : t("plugin_0581"),
     );
     return { ...result, added: added.added };
   }
@@ -11014,11 +11082,15 @@ ${body}
   async logClassNoteAttendance(file, attended) {
     const event = this.classNoteEvent(file);
     if (!event) {
-      new Notice("This note is not linked to a calendar class.");
+      new Notice(t("plugin_0150"));
       return null;
     }
     const result = await this.logCalendarLecture(event, event.dateKey, attended);
-    new Notice(attended ? `Marked ${event.summary || "class"} attended.` : `Marked ${event.summary || "class"} absent.`);
+    new Notice(
+      attended
+        ? t("plugin_0576", { event: event.summary || t("plugin_0578") })
+        : t("plugin_0577", { event: event.summary || t("plugin_0578") })
+    );
     return result;
   }
 
@@ -11096,7 +11168,7 @@ ${body}
     if (!plan) return null;
     const pool = cram ? plan.cramPool : plan.pool;
     if (!pool || !pool.length) {
-      new Notice("There are no questions in this study plan yet.");
+      new Notice(t("plugin_0151"));
       return null;
     }
     return this.startQuickPractice({
@@ -11110,7 +11182,7 @@ ${body}
   async startNextExamPlan() {
     const plan = this.studyPlan();
     if (!plan) {
-      new Notice("Add a matching course exam and question notes to build a study plan.");
+      new Notice(t("plugin_0152"));
       return null;
     }
     return this.startStudyPlan(plan, false);
@@ -11121,7 +11193,7 @@ ${body}
     if (this.moduleOff("calendar")) return;
     const list = (Array.isArray(slots) ? slots : []).filter((slot) => slot && slot.minutes > 0);
     if (!list.length) {
-      new Notice("There is no free period long enough for a study session.");
+      new Notice(t("plugin_0153"));
       return;
     }
     new StudySlotModal(this.app, this, list).open();
@@ -11146,7 +11218,7 @@ ${body}
     const opts = options || {};
     const view = await this.activateView();
     if (!view || !view.startQuick) {
-      new Notice("Could not open the practice view.");
+      new Notice(t("plugin_0154"));
       return null;
     }
     const kind = opts.kind === "count" ? "count" : "time";
@@ -11166,12 +11238,12 @@ ${body}
    */
   async openQuickPracticeLink(params) {
     if (this.moduleOff("mcq")) {
-      new Notice("MCQ Tracker is turned off. Turn it on under Settings, Global, Modules.");
+      new Notice(t("plugin_0155"));
       return null;
     }
     const parsed = parseQuickPracticeUri(params);
     if (parsed.error) {
-      new Notice(`Quick Practice link: ${parsed.error}`, 6000);
+      new Notice(t("plugin_0509", { error: parsed.error }), 6000);
       return null;
     }
     const kind = parsed.kind === "count" ? "count" : "time";
@@ -11182,7 +11254,7 @@ ${body}
     if (parsed.course) {
       pool = this.quickPracticePool("course", parsed.course);
       if (!pool.length) {
-        new Notice(`No questions match course "${parsed.course}".`, 6000);
+        new Notice(t("plugin_0510", { course: parsed.course }), 6000);
         return null;
       }
     }
@@ -11235,13 +11307,13 @@ ${body}
     if (!this.reminderEl) return;
     const info = this.reminderInfo();
     if (!info.enabled || !info.text || info.dismissed) {
-      this.reminderEl.setText(info.enabled ? "MCQ" : "");
+      this.reminderEl.setText(info.enabled ? t("plugin_0620") : "");
       this.reminderEl.toggleClass("qt-hidden", !info.enabled);
       return;
     }
     this.reminderEl.toggleClass("qt-hidden", false);
-    this.reminderEl.setText(`MCQ: ${info.text}`);
-    this.reminderEl.setAttr("aria-label", `${info.text}. Open Today.`);
+    this.reminderEl.setText(t("plugin_0621", { text: info.text }));
+    this.reminderEl.setAttr("aria-label", t("plugin_0622", { text: info.text }));
     if (info.freshNudge) {
       if (this.settings.reminder && this.settings.reminder.osNotifications === true) {
         showReminderNotification({ window: activeWindow }, info);
@@ -11255,7 +11327,7 @@ ${body}
     this.settings.reminder = dismissReminder(this.settings.reminder);
     await this.save();
     this.refreshReminder();
-    new Notice("Reminder dismissed until tomorrow.");
+    new Notice(t("plugin_0156"));
   }
 
   /** Start the opt-in daily quiz, reusing today's saved set when it is still valid. */
@@ -11263,7 +11335,7 @@ ${body}
     if (this.moduleOff("mcq")) return null;
     const cfg = normalizeDailyQuiz(this.settings.dailyQuiz);
     if (!cfg.enabled) {
-      new Notice("Daily quiz is off. Turn it on in Settings, MCQ Tracker, Daily quiz.");
+      new Notice(t("plugin_0157"));
       return null;
     }
     const today = localDate();
@@ -11273,12 +11345,12 @@ ${body}
     this.settings.dailyQuiz = picked.state;
     await this.save();
     if (!picked.questions.length) {
-      new Notice("No questions match the daily quiz folders.");
+      new Notice(t("plugin_0158"));
       return null;
     }
     const view = await this.activateView();
     if (!view || !view.startDailySession) {
-      new Notice("Could not open the practice view.");
+      new Notice(t("plugin_0159"));
       return null;
     }
     await view.startDailySession(picked.questions.map((q) => q.file.path), today);
@@ -11300,13 +11372,13 @@ ${body}
     const includeMcq = !this.moduleOff("mcq");
     const includeCards = !this.moduleOff("cards");
     if (!includeMcq && !includeCards) {
-      new Notice("Turn on MCQ Tracker or Cards before exporting results.");
+      new Notice(t("plugin_0160"));
       return null;
     }
     const questions = includeMcq ? this.getQuestions() : [];
     const cards = includeCards ? this.getCards() : [];
     if (!questions.length && !cards.length) {
-      new Notice("There are no practice questions or cards to export yet.");
+      new Notice(t("plugin_0161"));
       return null;
     }
     const today = localDate();
@@ -11322,22 +11394,22 @@ ${body}
       await write(names.summary, summary.text);
       await write(names.attempts, attempts.text);
     } catch (e) {
-      new Notice(`Could not write the CSV files: ${str(e && e.message ? e.message : e)}`, 7000);
+      new Notice(t("plugin_0511", { detail: str(e && e.message ? e.message : e) }), 7000);
       return null;
     }
-    new Notice(`Exported ${summary.rows.length} notes and ${attempts.rows.length} attempts to ${names.summary} and ${names.attempts}.`, 7000);
+    new Notice(t("plugin_0512", { length: summary.rows.length, length2: attempts.rows.length, summary: names.summary, attempts: names.attempts }), 7000);
     return { paths: [names.summary, names.attempts], summary, attempts };
   }
 
   /** Write the current filter as a Markdown practice sheet with no answer key or rationale. */
   async exportPracticeSheet() {
     if (this.moduleOff("mcq")) {
-      new Notice("Turn on MCQ Tracker before exporting a practice sheet.");
+      new Notice(t("plugin_0162"));
       return null;
     }
     const questions = this.filtered(this.getQuestions());
     if (!questions.length) {
-      new Notice("No questions match the current filter.");
+      new Notice(t("plugin_0163"));
       return null;
     }
     const records = [];
@@ -11349,7 +11421,7 @@ ${body}
       }
     }
     if (!records.length) {
-      new Notice("Could not read any of the filtered questions. Check the notes still exist and are readable, then export again.", 8000);
+      new Notice(t("plugin_0164"), 8000);
       return null;
     }
     const today = localDate();
@@ -11360,23 +11432,23 @@ ${body}
     try {
       await this.app.vault.create(path, sheet.text);
     } catch (e) {
-      new Notice(`Could not write the practice sheet: ${str(e && e.message ? e.message : e)}`, 7000);
+      new Notice(t("plugin_0513", { detail: str(e && e.message ? e.message : e) }), 7000);
       return null;
     }
-    new Notice(`Exported ${sheet.count} question${sheet.count === 1 ? "" : "s"} to ${path}.`, 7000);
+    new Notice(tp("plugin_0514", sheet.count, { count: sheet.count, path: path }), 7000);
     return { path, count: sheet.count };
   }
 
   /** Write every question due today as a printable sheet with its last recorded mistake. */
   async exportReviewSheet() {
     if (this.moduleOff("mcq")) {
-      new Notice("Turn on MCQ Tracker before exporting a review sheet.");
+      new Notice(t("plugin_0165"));
       return null;
     }
     const today = localDate();
     const due = this.getQuestions().filter((question) => isDue(question.fm, today));
     if (!due.length) {
-      new Notice("No questions are due for review.");
+      new Notice(t("plugin_0166"));
       return null;
     }
     const records = [];
@@ -11388,7 +11460,7 @@ ${body}
       }
     }
     if (!records.length) {
-      new Notice("Could not read any of the due questions. Check the notes still exist and are readable, then export again.", 8000);
+      new Notice(t("plugin_0167"), 8000);
       return null;
     }
     const base = reviewSheetFileName(today);
@@ -11398,10 +11470,10 @@ ${body}
     try {
       await this.app.vault.create(path, sheet.text);
     } catch (e) {
-      new Notice(`Could not write the review sheet: ${str(e && e.message ? e.message : e)}`, 7000);
+      new Notice(t("plugin_0515", { detail: str(e && e.message ? e.message : e) }), 7000);
       return null;
     }
-    new Notice(`Exported ${sheet.count} due question${sheet.count === 1 ? "" : "s"} to ${path}.`, 7000);
+    new Notice(tp("plugin_0516", sheet.count, { count: sheet.count, path: path }), 7000);
     return { path, count: sheet.count };
   }
 
@@ -11445,7 +11517,7 @@ ${body}
   async exportWeekImage() {
     if (this.moduleOff("calendar")) return { exported: false };
     if (typeof document === "undefined" || typeof Image === "undefined") {
-      new Notice("Week image export needs the app window.");
+      new Notice(t("plugin_0168"));
       return { exported: false, reason: "no-window" };
     }
     const settings = this.calendarSettings();
@@ -11464,7 +11536,7 @@ ${body}
         probe.src = url;
       });
     } catch (error) {
-      new Notice("Could not render the week image.");
+      new Notice(t("plugin_0169"));
       return { exported: false, reason: "raster" };
     }
     const scale = 2;
@@ -11473,7 +11545,7 @@ ${body}
     canvas.height = drawn.height * scale;
     const ctx = canvas.getContext("2d");
     if (!ctx) {
-      new Notice("Could not render the week image.");
+      new Notice(t("plugin_0170"));
       return { exported: false, reason: "raster" };
     }
     ctx.scale(scale, scale);
@@ -11486,7 +11558,7 @@ ${body}
       }
     });
     if (!blob) {
-      new Notice("Could not render the week image.");
+      new Notice(t("plugin_0171"));
       return { exported: false, reason: "raster" };
     }
     const buffer = await blob.arrayBuffer();
@@ -11497,10 +11569,10 @@ ${body}
     } else if (typeof this.app.vault.createBinary === "function") {
       await this.app.vault.createBinary(target, buffer);
     } else {
-      new Notice("This Obsidian version cannot save images from the plugin.");
+      new Notice(t("plugin_0172"));
       return { exported: false, reason: "no-binary" };
     }
-    new Notice(`Exported the week as ${target}.`);
+    new Notice(t("plugin_0173", { target }));
     return { exported: true, path: target };
   }
 
@@ -11508,7 +11580,7 @@ ${body}
     if (this.moduleOff("calendar")) return;
     const events = this.calendarEvents(now).filter((event) => !event.termReadingWeek && !event.foreign);
     if (!events.length) {
-      new Notice("There are no visible classes or exams to export.");
+      new Notice(t("plugin_0174"));
       return;
     }
     const target = "schedule-export.ics";
@@ -11516,7 +11588,7 @@ ${body}
     const existing = this.app.vault.getAbstractFileByPath(target);
     if (existing instanceof TFile) await this.app.vault.modify(existing, text);
     else await this.app.vault.create(target, text);
-    new Notice(`Exported ${events.length} events to ${target}.`);
+    new Notice(t("plugin_0517", { length: events.length, target: target }));
   }
 
   /* ---- questions */
@@ -11754,13 +11826,13 @@ ${body}
     if (this.moduleOff("cards")) return { ok: false, error: "Turn on Flashcards first." };
     try {
       await this.couchDbClient().ensureDatabase();
-      new Notice("CouchDB connection works and the database is ready.");
+      new Notice(t("plugin_0175"));
       return { ok: true };
     } catch (e) {
       const message = couchErrorMessage(e);
       this.settings.cards.couchdb = { ...normalizeCouchDb(this.settings.cards.couchdb), lastError: message };
       await this.save();
-      new Notice(`CouchDB: ${message}`, 8000);
+      new Notice(t("plugin_0176", { message }), 8000);
       return { ok: false, error: message };
     }
   }
@@ -11773,7 +11845,7 @@ ${body}
     if (this.moduleOff("cards")) return { pulled: 0, pushed: 0, error: "Turn on Flashcards first." };
     let config = normalizeCouchDb(this.settings.cards.couchdb);
     if (!config.enabled) {
-      new Notice("Turn on CouchDB sync in Settings → Cards → Sync first.");
+      new Notice(t("plugin_0177"));
       return { pulled: 0, pushed: 0, error: "CouchDB sync is off." };
     }
     const client = this.couchDbClient();
@@ -11823,13 +11895,17 @@ ${body}
       this.settings.cards.couchdb = config;
       await this.save();
       this.refreshViews();
-      new Notice(`CouchDB sync: ${pulled} pulled, ${pushed} pushed${conflicts ? `, ${conflicts} conflict${conflicts === 1 ? "" : "s"} left for next sync` : ""}.`);
+      new Notice(
+        conflicts
+          ? tp("plugin_0537", conflicts, { pulled, pushed })
+          : t("plugin_0538", { pulled, pushed })
+      );
       return { pulled, pushed, conflicts, remoteOnly };
     } catch (e) {
       const message = couchErrorMessage(e);
       this.settings.cards.couchdb = { ...config, lastError: message };
       await this.save();
-      new Notice(`CouchDB sync failed: ${message}`, 9000);
+      new Notice(t("plugin_0179", { message }), 9000);
       return { pulled, pushed, conflicts, remoteOnly, error: message };
     }
   }
@@ -11908,7 +11984,7 @@ ${body}
     };
     this.writePendingCardGrades(enqueuePendingGrade(withoutSameCard, entry));
     if (dropped) {
-      new Notice("The pending AI grade queue was full, so the oldest answer was dropped. Grade or discard pending answers to keep room.", 8000);
+      new Notice(t("plugin_0180"), 8000);
     }
     return id;
   }
@@ -12027,7 +12103,7 @@ ${body}
   convertActivePdfLatex() {
     const active = this.app.workspace.getActiveFile();
     if (!active || !/\.pdf$/i.test(active.path)) {
-      new Notice("Open a PDF first.");
+      new Notice(t("plugin_0181"));
       return;
     }
     new NameModal(this.app, "Pages to convert (for example 1-3)", "1", async (spec) => {
@@ -12070,12 +12146,12 @@ ${body}
   promptMindMap(action) {
     const active = this.app.workspace.getActiveFile();
     if (!active || !/\.md$/i.test(active.path)) {
-      new Notice("Open a Markdown note first.");
+      new Notice(t("plugin_0182"));
       return;
     }
     const ask = (title, initial, cb) => new NameModal(this.app, title, initial, cb).open();
     const done = (args) => this.mindMapEdit(active.path, action, args)
-      .then(() => new Notice("Saved the mind map."))
+      .then(() => new Notice(t("plugin_0183")))
       .catch((e) => new Notice(e && e.message ? e.message : String(e)));
     if (action === "add") ask("Parent node", "", (parent) => ask("New child", "", (text) => done({ parent, text })));
     else if (action === "rename") ask("Node to rename", "", (from) => ask("New text", from, (to) => done({ from, to })));
@@ -12087,13 +12163,13 @@ ${body}
   async mindMapFromNote() {
     const active = this.app.workspace.getActiveFile();
     if (!active || !/\.md$/i.test(active.path)) {
-      new Notice("Open a Markdown note first.");
+      new Notice(t("plugin_0184"));
       return null;
     }
     const root = mindmap.mindmapFromMarkdown(await this.app.vault.cachedRead(active));
     const target = active.path.replace(/\.md$/i, "") + " (mind map).md";
     if (this.app.vault.getAbstractFileByPath(target)) {
-      new Notice(target + " already exists.");
+      new Notice(t("plugin_0534", { target }));
       return null;
     }
     await this.app.vault.create(target, mindmap.markmindMarkdown(root));
@@ -12247,7 +12323,7 @@ ${body}
 
   openDueQueue(onDone) {
     if (this.moduleOff("mcq") && this.moduleOff("cards")) {
-      new Notice("Turn on MCQ Tracker or Cards to use the due queue.");
+      new Notice(t("plugin_0185"));
       return;
     }
     new DueQueueModal(this.app, this, onDone).open();
@@ -12256,7 +12332,7 @@ ${body}
   /** Open one interleaved session across due questions, cards and vocabulary. */
   openMixedReview(onDone) {
     if (this.moduleOff("mcq") || this.moduleOff("cards")) {
-      new Notice("Mixed review needs both MCQ Tracker and Cards turned on. Use Quick Practice or Cards for a single-module session.");
+      new Notice(t("plugin_0186"));
       return null;
     }
     const dailyCap = normalizeDailyCap(this.settings && this.settings.dueQueue && this.settings.dueQueue.dailyCap);
@@ -12266,7 +12342,7 @@ ${body}
       dailyCap,
     });
     if (!queue.items.length) {
-      new Notice("Nothing is due across both modules yet.");
+      new Notice(t("plugin_0187"));
       return null;
     }
     const modal = new MixedReviewModal(this.app, this, { limit: this.settings.cards.reviewLimit || 20, dailyCap }, () => {
@@ -12409,12 +12485,12 @@ ${body}
       taken.add(notePath);
       written.push(notePath);
     }
-    new Notice(
-      `${detected.service} import: ${written.length} note(s) written to ${folder}${skipped ? `, ${skipped} already there` : ""}${
-        parsed.skipped ? `, ${parsed.skipped} empty or trashed skipped` : ""
-      }.`,
-      8000
-    );
+    const importNoticeParts = [
+      t("plugin_0539", { service: detected.service, length: written.length, folder }),
+    ];
+    if (skipped) importNoticeParts.push(t("plugin_0540", { skipped }));
+    if (parsed.skipped) importNoticeParts.push(t("plugin_0541", { skipped: parsed.skipped }));
+    new Notice(`${importNoticeParts.join("")}.`, 8000);
     return { service: detected.service, kind: detected.kind, folder, written, skipped, total: parsed.total };
   }
 
@@ -12422,13 +12498,13 @@ ${body}
   async importActiveServiceExport() {
     const active = this.app.workspace.getActiveFile();
     if (!active || !active.path) {
-      new Notice("Open an export file first (an .enex, .json, .csv or .md export).");
+      new Notice(t("plugin_0188"));
       return null;
     }
     try {
       return await this.importServiceExport({ path: active.path });
     } catch (e) {
-      new Notice(`Could not import that export: ${errorDetail(e)}. Check the open file is the export you meant, then try again.`, 10000);
+      new Notice(t("plugin_0519", { detail: errorDetail(e) }), 10000);
       return null;
     }
   }
@@ -12439,13 +12515,13 @@ ${body}
     try {
       text = await navigator.clipboard.readText();
     } catch (e) {
-      new Notice("Could not read the clipboard. Copy the export's text first.");
+      new Notice(t("plugin_0189"));
       return null;
     }
     try {
       return await this.importServiceExport({ text }, { folder: "" });
     } catch (e) {
-      new Notice(`Could not import the pasted export: ${errorDetail(e)}. Check the text is a complete export, then try again.`, 10000);
+      new Notice(t("plugin_0520", { detail: errorDetail(e) }), 10000);
       return null;
     }
   }
@@ -12840,7 +12916,7 @@ ${body}
       else await this.app.vault.create(path, binary);
     }
     const exported = kind === "mochi" ? mochiCount : records.length;
-    new Notice(`Exported ${exported} card${exported === 1 ? "" : "s"} to ${path}.`, 6000);
+    new Notice(tp("plugin_0521", exported, { exported: exported, path: path }), 6000);
     return { path, count: exported, format: kind, warnings };
   }
 
@@ -13128,7 +13204,7 @@ ${body}
   startFocusSession(minutes, course, task) {
     if (this.moduleOff("mcq")) return null;
     if (this.focus) {
-      new Notice("Finish or discard the current focus session first.");
+      new Notice(t("plugin_0190"));
       return null;
     }
     this.focus = startFocus({ minutes, course, task }, Date.now());
@@ -13154,7 +13230,7 @@ ${body}
   async finishFocusSession() {
     const session = finishFocus(this.focus, Date.now());
     if (!session) {
-      new Notice("That session was too short to log.");
+      new Notice(t("plugin_0191"));
       return null;
     }
     this.settings.studyLog = addStudySession(this.settings.studyLog, session);
@@ -13284,7 +13360,7 @@ ${body}
       files.push(item.file);
     }
     if (!files.length) {
-      new Notice("No question or card notes found.");
+      new Notice(t("plugin_0192"));
       return { changed: 0, scanned: 0 };
     }
     const ok = await this.askConfirm(
@@ -13307,7 +13383,7 @@ ${body}
       }
     }
     if (changed) this.refreshViews();
-    new Notice(`Checked ${files.length} note${files.length === 1 ? "" : "s"}; repaired ${changed}.`);
+    new Notice(tp("plugin_0522", files.length, { length: files.length, changed: changed }));
     return { changed, scanned: files.length };
   }
 
@@ -13385,7 +13461,7 @@ ${body}
       if (!preview) throw e;
       const list = enqueuePending(this.readPendingAttempts(), file.path, attempt);
       this.writePendingAttempts(list);
-      new Notice("Saved offline. This result will be added to the note when the vault is writable.", 7000);
+      new Notice(t("plugin_0193"), 7000);
       return { ...preview, queued: true, pending: list.length, attemptId: attempt.attemptId };
     }
 
@@ -13398,10 +13474,10 @@ ${body}
       /* counters are best-effort and must not lose a recorded attempt */
     }
     if (summary && summary.fsrsError) {
-      new Notice("FSRS couldn't schedule this question, so the simple ladder was used.");
+      new Notice(t("plugin_0194"));
     }
     if (summary && summary.sm2Error) {
-      new Notice("SM-2 couldn't schedule this item, so the simple ladder was used.");
+      new Notice(t("plugin_0195"));
     }
     this.refreshKnowledgeRecordFor(file).catch(() => {});
     // The due queue moved: keep the mirror note in step (best effort, never fatal).
@@ -13503,12 +13579,12 @@ ${body}
   }
 
   studyStatusNotice(summary) {
-    if (!summary) return "Study status updated.";
-    if (summary.status === "known") return `Known for ${summary.days} days (until ${summary.until}).`;
-    if (summary.status === "excluded") return "Excluded from practice. Restore it from Manage hidden study items.";
-    if (summary.status === "suspended") return "Suspended. Restore it from Manage hidden study items.";
-    if (summary.status === "buried") return `Buried for today. It returns tomorrow (${summary.until}).`;
-    return "Restored to practice.";
+    if (!summary) return t("plugin_0594");
+    if (summary.status === "known") return t("plugin_0595", { days: summary.days, until: summary.until });
+    if (summary.status === "excluded") return t("plugin_0596");
+    if (summary.status === "suspended") return t("plugin_0597");
+    if (summary.status === "buried") return t("plugin_0598", { until: summary.until });
+    return t("plugin_0599");
   }
 
   /** Put back the exact status properties captured before a Known or Exclude action. */
@@ -13590,17 +13666,17 @@ ${body}
   async undoLastAiWriteCommand() {
     const result = await this.undoLastAiWrite();
     if (!result.record) {
-      new Notice("No recent AI-generated practice notes to undo.");
+      new Notice(t("plugin_0196"));
       return result;
     }
     new Notice(
       result.removed
         ? result.record.kind === "summary"
-          ? `Removed the AI summary from ${result.removed} note${result.removed === 1 ? "" : "s"}.`
-          : `Removed ${result.removed} AI-generated note${result.removed === 1 ? "" : "s"}.`
+          ? tp("plugin_0582", result.removed)
+          : tp("plugin_0583", result.removed)
         : result.record.kind === "summary"
-          ? "That AI summary is already gone."
-          : "Those generated notes are already gone.",
+          ? t("plugin_0584")
+          : t("plugin_0585"),
       6000,
     );
     return result;
@@ -13610,14 +13686,14 @@ ${body}
   notifyStudyStatusChange(summary, file, previous) {
     const notice = new Notice(this.studyStatusNotice(summary), 7000);
     if (!file || !previous) return notice;
-    const undo = notice.noticeEl.createEl("button", { text: "Undo", cls: "qt-notice-undo" });
+    const undo = notice.noticeEl.createEl("button", { text: t("plugin_0262"), cls: "qt-notice-undo" });
     undo.addEventListener("click", async () => {
       undo.disabled = true;
       try {
         await this.restoreStudyStatusSnapshot(file, previous);
-        new Notice("Restored the previous study status.", 4000);
+        new Notice(t("plugin_0197"), 4000);
       } catch (e) {
-        new Notice(`Could not undo that change: ${errorDetail(e)}. Nothing was changed; try again.`, 7000);
+        new Notice(t("plugin_0523", { detail: errorDetail(e) }), 7000);
       } finally {
         notice.hide();
       }
@@ -13682,11 +13758,11 @@ ${body}
   async markQuestionFixed(file, now) {
     const cached = this.app.metadataCache.getFileCache(file)?.frontmatter || {};
     if (!cached.question_id) {
-      new Notice("This note is not a question.");
+      new Notice(t("plugin_0198"));
       return false;
     }
     if (cached.needs_fixing !== true) {
-      new Notice("This question is not marked needs fixing.");
+      new Notice(t("plugin_0199"));
       return false;
     }
     const days = Number(cached.needs_fixing_miss_days) || 0;
@@ -13704,7 +13780,7 @@ ${body}
     });
     if (cleared) {
       this.refreshViews();
-      new Notice("Marked fixed. Review history is unchanged.");
+      new Notice(t("plugin_0200"));
     }
     return cleared;
   }
@@ -13719,7 +13795,7 @@ ${body}
     const next = (Array.isArray(list) ? list : []).concat(additions);
     const dropped = Math.max(0, next.length - max);
     if (dropped) {
-      new Notice(`${label} keeps the newest ${max} records; removed ${dropped} older record${dropped === 1 ? "" : "s"}.`, 7000);
+      new Notice(tp("plugin_0524", dropped, { label: label, max: max, dropped: dropped }), 7000);
     }
     return next.slice(-max);
   }
@@ -13813,7 +13889,7 @@ ${body}
     if (this.app.vault.getAbstractFileByPath(path)) return null;
     await this.app.vault.create(path, source.markdown);
     await this.markLecturesProcessed(source.lectureIds, path);
-    new Notice(`Saved ${path}.`);
+    new Notice(t("plugin_0201", { path }));
     return path;
   }
 
@@ -13864,7 +13940,7 @@ ${body}
     await this.save();
     this.refreshViews();
     if (after && before.status !== "finished" && after.status === "finished") {
-      new Notice(`Finished "${after.title}". Add a quote while it is fresh.`);
+      new Notice(t("plugin_0525", { title: after.title }));
     }
     return after;
   }
@@ -14087,7 +14163,7 @@ ${body}
     if (!asset) lines.push("", whisperRegistry.unsupportedBinaryMessage(process.platform, process.arch));
     const ok = await this.askConfirm("Download local transcription files?", lines.join("\n"), "Download");
     if (!ok) return { ok: false, cancelled: true, message: "Setup cancelled. Nothing was downloaded." };
-    const notice = new Notice("Preparing local transcription...", 0);
+    const notice = new Notice(t("plugin_0202"), 0);
     const say = (message) => {
       try {
         notice.setMessage(message);
@@ -14145,8 +14221,8 @@ ${body}
       return { ok: false, message };
     }
     const message = result.removed.length
-      ? `Removed ${result.removed.length} local transcription file${result.removed.length === 1 ? "" : "s"}. Recordings and transcripts were left alone.`
-      : "There were no local transcription files to remove.";
+      ? tp("plugin_0586", result.removed.length)
+      : t("plugin_0587");
     new Notice(message);
     return { ok: true, ...result, message };
   }
@@ -14213,7 +14289,7 @@ ${body}
       return { ok: false, message: "The temporary audio file could not be written." };
     }
     const title = note.transcriptTitle(path);
-    const notice = new Notice(`Transcribing ${title}...`, 0);
+    const notice = new Notice(t("plugin_0203", { title }), 0);
     const job = run.startWhisper({
       command: state.binary,
       args: run.buildArgs({ modelPath: state.model, wavPath, outBase, language: settings.language }),
@@ -14228,7 +14304,7 @@ ${body}
     });
     try {
       if (notice.noticeEl && typeof notice.noticeEl.createEl === "function") {
-        notice.noticeEl.createEl("button", { text: "Cancel" }).addEventListener("click", () => job.cancel());
+        notice.noticeEl.createEl("button", { text: t("plugin_0263") }).addEventListener("click", () => job.cancel());
       }
     } catch (e) {
       /* no button on this Notice */
@@ -14453,7 +14529,7 @@ ${body}
         if (started.ok) {
           return this.writeTableResult({ ...editorContext, cursor }, started).then(() => {
             if (typeof editorContext.editor.setCursor === "function") editorContext.editor.setCursor({ line: started.rowLine, ch: started.ch });
-            if (id === "format") new Notice("Table formatted.");
+            if (id === "format") new Notice(t("plugin_0204"));
             return started;
           });
         }
@@ -14666,14 +14742,14 @@ ${body}
       return result;
     }
     if (!result.changed) {
-      new Notice("Every table is already formatted.");
+      new Notice(t("plugin_0205"));
       return result;
     }
     const editor = context.editor;
     if (editor && typeof editor.setValue === "function") editor.setValue(result.text);
     else if (context.file && this.app.vault && typeof this.app.vault.modify === "function") await this.app.vault.modify(context.file, result.text);
     else return { ok: false, reason: "write", message: "This note cannot be written." };
-    new Notice(`Formatted ${result.tables} ${result.tables === 1 ? "table" : "tables"}.`);
+    new Notice(tp("plugin_0548", result.tables));
     return result;
   }
 
@@ -14727,7 +14803,8 @@ ${body}
     const settings = this.tableEditorSettings();
     const wanted = settings.enabled && settings.showRibbon;
     if (wanted && !this._tableRibbon) {
-      this._tableRibbon = this.addRibbonIcon("table", "Advanced Tables: controls", () => this.openTableControls());
+      this._tableRibbon = this.addRibbonIcon("table", t("plugin_0266"), () => this.openTableControls());
+      if (this._tableRibbon) this._keyedRibbons.push({ el: this._tableRibbon, key: "plugin_0266" });
     } else if (!wanted && this._tableRibbon) {
       if (typeof this._tableRibbon.remove === "function") this._tableRibbon.remove();
       this._tableRibbon = null;
@@ -14820,7 +14897,7 @@ ${body}
     const current = taskChips().parseTaskLine(line).due;
     new (taskChipDateModal().TaskChipDateModal)(this.app, current, async (day) => {
       const changed = await this.applyTaskChipEdit(sourcePath, lineNo, { field: "due", value: day });
-      if (changed) new Notice(day ? `Due ${day}.` : "Due date cleared.");
+      if (changed) new Notice(day ? t("plugin_0588", { day }) : t("plugin_0589"));
     }).open();
   }
 
@@ -14911,7 +14988,14 @@ ${body}
       const label = table && Array.isArray(table.header) && table.header[column] !== undefined
         ? String(table.header[column]).trim() || `column ${column + 1}`
         : `column ${column + 1}`;
-      new Notice(result.changed ? `Sorted by ${label} ${direction === "asc" ? "ascending" : "descending"}.` : "The table is already sorted.");
+      new Notice(
+        result.changed
+          ? t("plugin_0590", {
+            label,
+            direction: direction === "asc" ? t("plugin_0591") : t("plugin_0592"),
+          })
+          : t("plugin_0593")
+      );
     }
     return result;
   }
@@ -14943,8 +15027,8 @@ ${body}
       tableEditor.updateTableCsvImport(current, startLine, expected, input, mode)
     );
     if (result && result.ok) {
-      if (!result.changed) new Notice("The pasted rows are already in the table.");
-      else new Notice(`Imported ${result.imported} ${result.imported === 1 ? "row" : "rows"} from the clipboard.`);
+      if (!result.changed) new Notice(t("plugin_0206"));
+      else new Notice(tp("plugin_0550", result.imported));
     }
     return result;
   }
@@ -14954,7 +15038,7 @@ ${body}
     const result = await this.updateTableBlock(sourcePath, sectionStart, table, (current, startLine, expected) =>
       tableEditor.updateTableTranspose(current, startLine, expected)
     );
-    if (result && result.ok) new Notice("Table transposed.");
+    if (result && result.ok) new Notice(t("plugin_0207"));
     return result;
   }
 
@@ -15012,7 +15096,7 @@ ${body}
       } catch (e) {
         return { ok: false, reason: "clipboard", message: `Could not copy the table as CSV: ${str(e && e.message ? e.message : e)}` };
       }
-      new Notice("Table copied as CSV.");
+      new Notice(t("plugin_0208"));
       return { ok: true, csv: result.csv };
     };
     const next = this._tableEditQueue.then(task, task);
@@ -15299,7 +15383,7 @@ ${body}
     if (!target) return;
     const file = this.app.vault.getAbstractFileByPath(target);
     if (!file) {
-      new Notice(`Source not found: ${target}`, 6000);
+      new Notice(t("plugin_0209", { target }), 6000);
       return;
     }
     this.app.workspace.openLinkText(file.path, "", false);
@@ -15397,7 +15481,7 @@ ${body}
     const body = JSON.stringify(archive, null, 2);
     if (existing) await this.app.vault.modify(existing, body);
     else await this.app.vault.create(path, body);
-    new Notice(`Exported ${archive.count} card${archive.count === 1 ? "" : "s"} to ${path}.`, 6000);
+    new Notice(tp("plugin_0526", archive.count, { count: archive.count, path: path }), 6000);
     return { path, count: archive.count, issues: archive.issues };
   }
 
@@ -15435,7 +15519,7 @@ ${body}
 
   openCardArchiveImport() {
     if (!this.cardArchiveEnabled()) {
-      new Notice("Card archive is off. Turn it on in Settings, Global, Modules.", 6000);
+      new Notice(t("plugin_0210"), 6000);
       this.openSettings();
       return null;
     }
@@ -15486,7 +15570,7 @@ ${body}
     const info = this.studyNudgeInfo(now);
     this.refreshStudyNudgeLabel();
     if (!info.visible) return null;
-    new Notice(`Study nudge: ${info.banner}`, 8000);
+    new Notice(t("plugin_0527", { banner: info.banner }), 8000);
     this.settings.studyNudge = markNudgeShown(this.settings.studyNudge, now || new Date());
     this.save();
     return info;
@@ -15518,7 +15602,7 @@ ${body}
 
   openCourseNoteBuilder() {
     if (!this.courseTemplatesEnabled()) {
-      new Notice("Course templates are off. Turn them on in Settings, Global, Modules.", 6000);
+      new Notice(t("plugin_0211"), 6000);
       this.openSettings();
       return null;
     }
@@ -15786,14 +15870,14 @@ ${body}
     const name = str(label).trim();
     const wording = str(text).trim() || `Deleted ${name ? `\u201c${name}\u201d` : "it"}.`;
     const notice = new Notice(wording, 8000);
-    const undo = notice.noticeEl.createEl("button", { text: "Undo", cls: "qt-notice-undo" });
+    const undo = notice.noticeEl.createEl("button", { text: t("plugin_0264"), cls: "qt-notice-undo" });
     undo.addEventListener("click", async () => {
       undo.disabled = true;
       try {
         if (taken) {
           const now = await settle(capture());
           if (JSON.stringify(now) !== JSON.stringify(after)) {
-            new Notice("That part changed since the delete, so it was left as it is.", 7000);
+            new Notice(t("plugin_0212"), 7000);
             return;
           }
           await restore(JSON.parse(JSON.stringify(before)));
@@ -15801,7 +15885,7 @@ ${body}
           const now = this.settings || {};
           const moved = changed.some((key) => JSON.stringify(now[key]) !== JSON.stringify(after[key]));
           if (moved) {
-            new Notice("That part changed since the delete, so it was left as it is.", 7000);
+            new Notice(t("plugin_0213"), 7000);
             return;
           }
           for (const key of changed) this.settings[key] = JSON.parse(JSON.stringify(before[key]));
@@ -15809,9 +15893,9 @@ ${body}
           this.refreshViews();
         }
         if (typeof onChange === "function") onChange();
-        new Notice("Restored.", 3000);
+        new Notice(t("plugin_0214"), 3000);
       } catch (error) {
-        new Notice("Could not restore that. Nothing was changed; try again.", 6000);
+        new Notice(t("plugin_0215"), 6000);
       } finally {
         notice.hide();
       }
@@ -15981,18 +16065,18 @@ ${body}
     try {
       const applied = await this.applyMirrorNoteEdits();
       if (!applied) {
-        new Notice("The mirror note holds no task edits to apply.");
+        new Notice(t("plugin_0216"));
         return null;
       }
       const bits = [];
-      if (applied.rescheduled) bits.push(`${applied.rescheduled} rescheduled`);
-      if (applied.completed) bits.push(`${applied.completed} completed`);
-      if (applied.reopened) bits.push(`${applied.reopened} reopened`);
-      if (applied.cancelled) bits.push(`${applied.cancelled} cancelled`);
-      new Notice(`Applied the mirror note: ${bits.join(", ")}.`);
+      if (applied.rescheduled) bits.push(t("plugin_0605", { rescheduled: applied.rescheduled }));
+      if (applied.completed) bits.push(t("plugin_0606", { completed: applied.completed }));
+      if (applied.reopened) bits.push(t("plugin_0607", { reopened: applied.reopened }));
+      if (applied.cancelled) bits.push(t("plugin_0608", { cancelled: applied.cancelled }));
+      new Notice(t("plugin_0609", { bits: bits.join(", ") }));
       return applied;
     } catch (error) {
-      new Notice(`Could not read the mirror note: ${errorDetail(error)}.`);
+      new Notice(t("plugin_0528", { detail: errorDetail(error) }));
       return null;
     }
   }
@@ -16001,9 +16085,9 @@ ${body}
     try {
       const result = await this.syncStudyTasksToNote();
       const due = result.due ? ` and ${result.due} due item${result.due === 1 ? "" : "s"}` : "";
-      new Notice(`Mirrored ${result.open} open task${result.open === 1 ? "" : "s"}${due} to ${result.path}.`);
+      new Notice(tp("plugin_0529", result.open, { open: result.open, due: due, path: result.path }));
     } catch (error) {
-      new Notice(`Could not mirror the tasks: ${errorDetail(error)}.`);
+      new Notice(t("plugin_0530", { detail: errorDetail(error) }));
     }
   }
 
@@ -16829,8 +16913,11 @@ ${body}
     const due = studyWorkspace.dueStudyTasks(current.tasks, localDate());
     new Notice(
       due.length
-        ? `${due.length} study task${due.length === 1 ? "" : "s"} due: ${due.slice(0, 4).map((task) => task.title).join("; ")}${due.length > 4 ? "; …" : ""}`
-        : "No study tasks are due today.",
+        ? tp("plugin_0637", due.length, {
+          titles: due.slice(0, 4).map((task) => task.title).join("; "),
+          more: due.length > 4 ? "; …" : "",
+        })
+        : t("plugin_0638"),
       6000
     );
     return due;
@@ -17098,7 +17185,7 @@ ${body}
       });
       if (n) touched++;
     }
-    new Notice(`Added missing properties to ${touched} note${touched === 1 ? "" : "s"}.`);
+    new Notice(tp("plugin_0531", touched, { touched: touched }));
   }
 }
 

@@ -1,0 +1,77 @@
+{
+  "document-cards_0001": {
+    "en": "Choose a PDF or Markdown file in your vault.",
+    "ctx": ".setText @175",
+    "vars": []
+  },
+  "document-cards_0002": {
+    "en": "Reading the document...",
+    "ctx": ".setText @178",
+    "vars": []
+  },
+  "document-cards_0003": {
+    "en": "Turn on Flashcards first.",
+    "ctx": ".setText @213",
+    "vars": []
+  },
+  "document-cards_0004": {
+    "en": "Extract cards from a PDF or Markdown file",
+    "ctx": "prop text: @148",
+    "vars": []
+  },
+  "document-cards_0005": {
+    "en": "Local extraction is free and private. AI fallback is optional and sends the document text only when you enable it.",
+    "ctx": "prop text: @151",
+    "vars": []
+  },
+  "document-cards_0006": {
+    "en": "Vault file (PDF or .md)",
+    "ctx": "prop text: @154",
+    "vars": []
+  },
+  "document-cards_0007": {
+    "en": "e.g. Lecture 4.pdf",
+    "ctx": "prop placeholder: @155",
+    "vars": []
+  },
+  "document-cards_0008": {
+    "en": "Vault file",
+    "ctx": "prop \"aria-label\": @155",
+    "vars": []
+  },
+  "document-cards_0009": {
+    "en": "Deck",
+    "ctx": "prop text: @158",
+    "vars": []
+  },
+  "document-cards_0010": {
+    "en": "Imported",
+    "ctx": "prop placeholder: @159",
+    "vars": []
+  },
+  "document-cards_0011": {
+    "en": "Deck",
+    "ctx": "prop \"aria-label\": @159",
+    "vars": []
+  },
+  "document-cards_0012": {
+    "en": "Use AI only if local extraction finds no cards",
+    "ctx": "prop \"aria-label\": @162",
+    "vars": []
+  },
+  "document-cards_0013": {
+    "en": "Preview cards",
+    "ctx": "prop text: @164",
+    "vars": []
+  },
+  "document-cards_0014": {
+    "en": "Cancel",
+    "ctx": "prop text: @169",
+    "vars": []
+  },
+  "document-cards_0015": {
+    "en": "Cancel",
+    "ctx": "prop text: @207",
+    "vars": []
+  }
+}

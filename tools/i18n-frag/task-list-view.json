@@ -1,0 +1,162 @@
+{
+  "task-list-view_0001": {
+    "en": "Could not mirror the tasks.",
+    "ctx": "new Notice @139",
+    "vars": []
+  },
+  "task-list-view_0002": {
+    "en": "Give the task a name first.",
+    "ctx": ".setText @188",
+    "vars": []
+  },
+  "task-list-view_0003": {
+    "en": "Tasks are off",
+    "ctx": "prop text: @92",
+    "vars": []
+  },
+  "task-list-view_0004": {
+    "en": "Turn on Tasks in Settings, Global, Modules to use the task list.",
+    "ctx": "prop text: @93",
+    "vars": []
+  },
+  "task-list-view_0005": {
+    "en": "Open settings",
+    "ctx": "prop text: @94",
+    "vars": []
+  },
+  "task-list-view_0006": {
+    "en": "Tasks",
+    "ctx": "prop text: @104",
+    "vars": []
+  },
+  "task-list-view_0007": {
+    "en": "Task list layout",
+    "ctx": "prop \"aria-label\": @109",
+    "vars": []
+  },
+  "task-list-view_0008": {
+    "en": "Workspace",
+    "ctx": "prop text: @130",
+    "vars": []
+  },
+  "task-list-view_0009": {
+    "en": "Mirror to note",
+    "ctx": "prop text: @133",
+    "vars": []
+  },
+  "task-list-view_0010": {
+    "en": "What needs doing?",
+    "ctx": "prop placeholder: @149",
+    "vars": []
+  },
+  "task-list-view_0011": {
+    "en": "New task",
+    "ctx": "prop \"aria-label\": @149",
+    "vars": []
+  },
+  "task-list-view_0012": {
+    "en": "Due date",
+    "ctx": "prop \"aria-label\": @155",
+    "vars": []
+  },
+  "task-list-view_0013": {
+    "en": "#tags",
+    "ctx": "prop placeholder: @160",
+    "vars": []
+  },
+  "task-list-view_0014": {
+    "en": "Tags",
+    "ctx": "prop \"aria-label\": @160",
+    "vars": []
+  },
+  "task-list-view_0015": {
+    "en": "Make the next task high priority",
+    "ctx": "prop \"aria-label\": @167",
+    "vars": []
+  },
+  "task-list-view_0016": {
+    "en": " High",
+    "ctx": "prop text: @175",
+    "vars": []
+  },
+  "task-list-view_0017": {
+    "en": "Add",
+    "ctx": "prop text: @203",
+    "vars": []
+  },
+  "task-list-view_0018": {
+    "en": "Name a day, time or repeat in the title — e.g. tomorrow, at 3pm, every Monday.",
+    "ctx": "prop text: @235",
+    "vars": []
+  },
+  "task-list-view_0019": {
+    "en": "#{tag}",
+    "ctx": "prop text: @257",
+    "vars": [
+      "tag"
+    ]
+  },
+  "task-list-view_0020": {
+    "en": "Clear",
+    "ctx": "prop text: @271",
+    "vars": []
+  },
+  "task-list-view_0021": {
+    "en": "No tasks yet. Add one above, or generate exam tasks in the Study Workspace.",
+    "ctx": "prop text: @280",
+    "vars": []
+  },
+  "task-list-view_0022": {
+    "en": "exam plan",
+    "ctx": "prop text: @327",
+    "vars": []
+  },
+  "task-list-view_0023": {
+    "en": "#{tag}",
+    "ctx": "prop text: @332",
+    "vars": [
+      "tag"
+    ]
+  },
+  "task-list-view_0024": {
+    "en": "Show tasks tagged #{tag}",
+    "ctx": "prop \"aria-label\": @334",
+    "vars": [
+      "tag"
+    ]
+  },
+  "task-list-view_0025": {
+    "en": " tag",
+    "ctx": "prop text: @345",
+    "vars": []
+  },
+  "task-list-view_0026": {
+    "en": "#math, exam",
+    "ctx": "prop placeholder: @357",
+    "vars": []
+  },
+  "task-list-view_0027": {
+    "en": " {repeatName2}",
+    "ctx": "prop text: @408",
+    "vars": [
+      "repeatName2"
+    ]
+  },
+  "task-list-view_0028": {
+    "en": "Nothing scheduled. Add a task above.",
+    "ctx": "prop text: @430",
+    "vars": []
+  },
+  "task-list-view_0029": {
+    "en": "Show tasks tagged #{tag}",
+    "ctx": "setAttr @338",
+    "vars": [
+      "tag"
+    ]
+  },
+  "task-list-view_0030": {
+    "en": "Edit tags",
+    "ctx": "setAttr @349",
+    "vars": []
+  }
+}

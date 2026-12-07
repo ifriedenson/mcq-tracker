@@ -1,5 +1,6 @@
 "use strict";
 const summation = require("./graph-summation");
+const { t, tp } = require("./strings");
 /*
  * A deliberately small expression parser for the Reference plotter.
  *
@@ -895,7 +896,7 @@ function parseGraphRow(text) {
   if (!lhs || !rhs) throw new Error('Both sides of "=" need an expression.');
   const definition = functionDefinition(lhs);
   if (definition) {
-    return { kind: "definition", text: raw, name: definition.name, params: definition.params, body: rhs, label: `${lhs} = ${rhs}`, condition };
+    return { kind: "definition", text: raw, name: definition.name, params: definition.params, body: rhs, label: t("reference-graph_0001", { lhs, rhs }), condition };
   }
   if (lhs === "r") {
     return { kind: "polar", text: raw, body: rhs, label: raw, condition };

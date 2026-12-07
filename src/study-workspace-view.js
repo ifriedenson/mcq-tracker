@@ -24,6 +24,7 @@ const { describeFsrsRetentionFit } = require("./fsrs-fit");
 const courseIdentity = require("./course-identity");
 const { bookmarkLink, bookmarkPaths, chaptersFor, formatTimestamp, parseTimestamp } = require("./audio-bookmarks");
 const { STATUS_LABELS: READING_LABELS, bookProgress, librarySummary, shelfBooks } = require("./reading-library");
+const { t, tp } = require("./strings");
 const {
   FEYNMAN_STEPS,
   SOCRATIC_STEPS,
@@ -47,27 +48,27 @@ const {
 } = require("./study-workspace");
 
 const TABS = [
-  { id: "feynman", label: "Feynman", module: "feynmanLearning" },
-  { id: "recall", label: "Recall", module: "recallScheduler" },
-  { id: "planner", label: "Topic planner", module: "lerntracker" },
-  { id: "flow", label: "Study Flow", module: "studyFlow" },
-  { id: "subjects", label: "Subjects", module: "subjectManager" },
-  { id: "courses", label: "Courses", module: "courseHub" },
-  { id: "tasks", label: "Tasks", module: "studyTasks" },
-  { id: "timeBlocks", label: "Time blocks", module: "timeBlocks" },
-  { id: "annotations", label: "Annotations", module: "annotations" },
-  { id: "deepNotes", label: "Deep Notes", module: "deepNotes" },
-  { id: "retention", label: "Retention", module: "retention" },
-  { id: "vocabulary", label: "Vocabulary", module: "vocabulary" },
-  { id: "readingLibrary", label: "Reading library", module: "readingLibrary" },
-  { id: "citations", label: "Citations", module: "citations" },
-  { id: "quizIndex", label: "Quiz index", module: "quizIndex" },
-  { id: "health", label: "Course health", module: "courseHealth" },
-  { id: "lectures", label: "Lecture notes", module: "lectureCompiler" },
-  { id: "readAloud", label: "Read aloud", module: "readAloud" },
-  { id: "bookmarks", label: "Bookmarks", module: "audioBookmarks" },
-  { id: "feynmanAi", label: "AI feedback", module: "feynmanAi" },
-  { id: "pdfAnnotations", label: "PDF annotations", module: "pdfAnnotationIndex" },
+  { id: "feynman", label: t("study-workspace-view_0002"), module: "feynmanLearning" },
+  { id: "recall", label: t("study-workspace-view_0003"), module: "recallScheduler" },
+  { id: "planner", label: t("study-workspace-view_0004"), module: "lerntracker" },
+  { id: "flow", label: t("study-workspace-view_0005"), module: "studyFlow" },
+  { id: "subjects", label: t("study-workspace-view_0006"), module: "subjectManager" },
+  { id: "courses", label: t("study-workspace-view_0007"), module: "courseHub" },
+  { id: "tasks", label: t("study-workspace-view_0008"), module: "studyTasks" },
+  { id: "timeBlocks", label: t("study-workspace-view_0009"), module: "timeBlocks" },
+  { id: "annotations", label: t("study-workspace-view_0010"), module: "annotations" },
+  { id: "deepNotes", label: t("study-workspace-view_0011"), module: "deepNotes" },
+  { id: "retention", label: t("study-workspace-view_0012"), module: "retention" },
+  { id: "vocabulary", label: t("study-workspace-view_0013"), module: "vocabulary" },
+  { id: "readingLibrary", label: t("study-workspace-view_0014"), module: "readingLibrary" },
+  { id: "citations", label: t("study-workspace-view_0015"), module: "citations" },
+  { id: "quizIndex", label: t("study-workspace-view_0016"), module: "quizIndex" },
+  { id: "health", label: t("study-workspace-view_0017"), module: "courseHealth" },
+  { id: "lectures", label: t("study-workspace-view_0018"), module: "lectureCompiler" },
+  { id: "readAloud", label: t("study-workspace-view_0019"), module: "readAloud" },
+  { id: "bookmarks", label: t("study-workspace-view_0020"), module: "audioBookmarks" },
+  { id: "feynmanAi", label: t("study-workspace-view_0021"), module: "feynmanAi" },
+  { id: "pdfAnnotations", label: t("study-workspace-view_0022"), module: "pdfAnnotationIndex" },
 ];
 
 const SCORE_LABELS = { clarity: "Clarity", accuracy: "Accuracy", simplicity: "Simplicity" };
@@ -338,16 +339,16 @@ class StudyWorkspaceView extends ItemView {
     if (!tabs.some((tab) => tab.id === this.tab)) this.tab = tabs[0] ? tabs[0].id : "feynman";
     const header = wrap.createDiv({ cls: "qt-study-header qt-screen-head" });
     const title = header.createDiv({ cls: "qt-study-heading" });
-    title.createEl("h1", { cls: "qt-sr-only", text: "Study Workspace" });
-    title.createEl("h2", { text: "Study Workspace" });
-    title.createDiv({ cls: "qt-hint", text: "Guided, local study workflows. Each tab has its own settings switch." });
+    title.createEl("h1", { cls: "qt-sr-only", text: t("study-workspace-view_0023") });
+    title.createEl("h2", { text: t("study-workspace-view_0024") });
+    title.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0025") });
     const picker = header.createDiv({ cls: "qt-workspace-picker" });
-    picker.createEl("label", { cls: "qt-workspace-picker-label", text: "Section", attr: { for: "qt-study-section-picker", id: "qt-study-section-picker-label" } });
+    picker.createEl("label", { cls: "qt-workspace-picker-label", text: t("study-workspace-view_0026"), attr: { for: "qt-study-section-picker", id: "qt-study-section-picker-label" } });
     const sectionPicker = picker.createEl("select", { cls: "dropdown", attr: { id: "qt-study-section-picker", "aria-labelledby": "qt-study-section-picker-label", "aria-controls": "qt-study-workspace-panel" } });
     for (const tab of tabs) sectionPicker.createEl("option", { value: tab.id, text: tab.label });
     sectionPicker.value = this.tab;
     sectionPicker.addEventListener("change", () => this.setTab(sectionPicker.value));
-    const nav = wrap.createDiv({ cls: "qt-study-tabs qt-workspace-tabs", attr: { role: "tablist", "aria-label": "Study Workspace sections" } });
+    const nav = wrap.createDiv({ cls: "qt-study-tabs qt-workspace-tabs", attr: { role: "tablist", "aria-label": t("study-workspace-view_0027") } });
     for (const tab of tabs) {
       const active = tab.id === this.tab;
       const button = nav.createEl("button", {
@@ -393,12 +394,12 @@ class StudyWorkspaceView extends ItemView {
 
   renderOff(root) {
     const card = root.createDiv({ cls: "qt-onboard-card" });
-    card.createEl("h3", { text: "Study Workspace is off" });
+    card.createEl("h3", { text: t("study-workspace-view_0028") });
     card.createDiv({
       cls: "qt-onboard-text",
-      text: "Feynman Learning, Recall Scheduler, the topic planner, Study Flow, Subject Manager, Courses, Tasks, Time blocks, the citation library, Annotations, Deep Notes, Retention, Vocabulary, the Quiz index, Course health, the lecture-note compiler, Read aloud, audio Bookmarks, Feynman AI feedback, the PDF annotation index and the Reading library each have their own switch under Settings, Global, Modules.",
+      text: t("study-workspace-view_0029"),
     });
-    card.createEl("button", { text: "Open settings", cls: "mod-cta qt-primary" }).addEventListener("click", () => this.plugin.openSettings());
+    card.createEl("button", { text: t("study-workspace-view_0030"), cls: "mod-cta qt-primary" }).addEventListener("click", () => this.plugin.openSettings());
   }
 
   renderField(form, label, type, placeholder, value) {
@@ -438,7 +439,7 @@ class StudyWorkspaceView extends ItemView {
   renderTabsEmpty(root, text) {
     const state = EMPTY_STATES[this.tab] || {};
     const panel = root.createDiv({ cls: "qt-workspace-empty-panel", attr: { "data-empty-state": this.tab } });
-    panel.createDiv({ cls: "qt-workspace-empty-kicker", text: "First run" });
+    panel.createDiv({ cls: "qt-workspace-empty-kicker", text: t("study-workspace-view_0031") });
     panel.createEl("h3", { text: state.title || "Start here" });
     panel.createDiv({ cls: "qt-workspace-empty-copy", text });
     const steps = Array.isArray(state.steps) ? state.steps : [];
@@ -452,13 +453,13 @@ class StudyWorkspaceView extends ItemView {
   renderFeynman(root) {
     const data = this.settings().feynmanLearning;
     const add = root.createDiv({ cls: "qt-study-card" });
-    add.createEl("h3", { text: "Start a Feynman cycle" });
-    add.createDiv({ cls: "qt-hint", text: "Explain a concept in four steps, then score your explanation. Nothing leaves this vault." });
+    add.createEl("h3", { text: t("study-workspace-view_0032") });
+    add.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0033") });
     const form = add.createDiv({ cls: "qt-study-form" });
     const topic = this.renderField(form, "Concept", "text", "Cellular respiration");
     const course = this.renderField(form, "Course", "text", "Biology");
     const actions = add.createDiv({ cls: "qt-row qt-study-actions" });
-    actions.createEl("button", { text: "Start cycle", cls: "mod-cta" }).addEventListener("click", async () => {
+    actions.createEl("button", { text: t("study-workspace-view_0034"), cls: "mod-cta" }).addEventListener("click", async () => {
       const session = await this.plugin.addFeynmanSession({ topic: topic.value, course: course.value });
       if (!session) {
         this.saveMessage("Add a concept first.");
@@ -481,7 +482,7 @@ class StudyWorkspaceView extends ItemView {
     const active = sessions.find((session) => session.id === this.feynmanId);
     if (active) this.renderFeynmanActive(root, active);
     const list = root.createDiv({ cls: "qt-study-card" });
-    list.createEl("h3", { text: "Saved cycles" });
+    list.createEl("h3", { text: t("study-workspace-view_0035") });
     const rows = list.createDiv({ cls: "qt-study-list" });
     for (const session of sessions) {
       const row = rows.createDiv({ cls: "qt-study-row" });
@@ -490,7 +491,13 @@ class StudyWorkspaceView extends ItemView {
       const average = feynmanAverage(session.scores);
       main.createDiv({
         cls: "qt-study-row-meta",
-        text: `${session.course ? `${session.course} · ` : ""}${session.completed ? "Complete" : `Step ${session.step + 1} of ${FEYNMAN_STEPS.length}`}${average ? ` · ${average}/5` : ""}`,
+        text: t("study-workspace-view_0036", {
+          course: session.course ? t("study-workspace-view_0036-course", { course: session.course }) : "",
+          state: session.completed
+            ? t("study-workspace-view_0036-done")
+            : t("study-workspace-view_0036-step", { step: session.step + 1, total: FEYNMAN_STEPS.length }),
+          score: average ? t("study-workspace-view_0036-score", { average }) : "",
+        }),
       });
       const buttons = row.createDiv({ cls: "qt-study-row-actions" });
       buttons.createEl("button", { text: session.id === this.feynmanId ? "Open" : "Review" }).addEventListener("click", () => {
@@ -498,7 +505,7 @@ class StudyWorkspaceView extends ItemView {
         this.render();
       });
       buttons
-        .createEl("button", { text: "Delete", cls: "qt-danger", attr: { "aria-label": `Delete explanation ${session.topic}` } })
+        .createEl("button", { text: t("study-workspace-view_0037"), cls: "qt-danger", attr: { "aria-label": `Delete explanation ${session.topic}` } })
         .addEventListener("click", async () => {
           await this.plugin.deleteWithUndo({
             label: session.topic,
@@ -524,7 +531,7 @@ class StudyWorkspaceView extends ItemView {
         cls: "qt-study-row-meta",
         text: weak.length ? `Review: ${weak.map((key) => SCORE_LABELS[key]).join(", ")}` : "No weak dimension recorded. Start another cycle for a new concept.",
       });
-      card.createEl("button", { text: "Open for editing" }).addEventListener("click", async () => {
+      card.createEl("button", { text: t("study-workspace-view_0038") }).addEventListener("click", async () => {
         await this.plugin.updateFeynmanSession(session.id, { completed: false, step: FEYNMAN_STEPS.length - 1 });
         this.render();
       });
@@ -534,13 +541,13 @@ class StudyWorkspaceView extends ItemView {
     const key = feynmanStepKey(step);
     card.createDiv({ cls: "qt-workspace-step-label", text: `Step ${step + 1}: ${FEYNMAN_STEPS[step]}` });
     card.createDiv({ cls: "qt-hint", text: feynmanPrompt(step) });
-    const textarea = card.createEl("textarea", { cls: "qt-study-bulk qt-workspace-answer", attr: { "aria-label": "Feynman explanation" } });
+    const textarea = card.createEl("textarea", { cls: "qt-study-bulk qt-workspace-answer", attr: { "aria-label": t("study-workspace-view_0039") } });
     textarea.rows = 7;
     textarea.value = session.answers[key] || "";
     textarea.placeholder = "Write your explanation in your own words.";
     const controls = card.createDiv({ cls: "qt-row qt-study-actions" });
     if (step > 0) {
-      controls.createEl("button", { text: "Back" }).addEventListener("click", async () => {
+      controls.createEl("button", { text: t("study-workspace-view_0040") }).addEventListener("click", async () => {
         await this.plugin.updateFeynmanSession(session.id, { step: step - 1, answers: { ...session.answers, [key]: textarea.value } });
         this.render();
       });
@@ -571,7 +578,7 @@ class StudyWorkspaceView extends ItemView {
         select.dataset.score = dimension;
         this.feynmanScoreSelects[dimension] = select;
         for (let value = 1; value <= 5; value++) {
-          const option = select.createEl("option", { text: `${value}/5`, value: String(value) });
+          const option = select.createEl("option", { text: t("study-workspace-view_0041", { value }), value: String(value) });
           if ((session.scores[dimension] || 3) === value) option.selected = true;
         }
       }
@@ -593,12 +600,12 @@ class StudyWorkspaceView extends ItemView {
     const data = this.settings().recallScheduler;
     const stats = recallStats(data.reviews, localDate());
     const controls = root.createDiv({ cls: "qt-study-card" });
-    controls.createEl("h3", { text: "Build a recall queue" });
-    controls.createDiv({ cls: "qt-hint", text: "Review headings or knowledge fragments from Markdown notes. Ratings are stored locally; note text is never rewritten." });
+    controls.createEl("h3", { text: t("study-workspace-view_0042") });
+    controls.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0043") });
     const form = controls.createDiv({ cls: "qt-study-form" });
     const mode = this.renderSelect(form, "Mode", [
-      { value: "headings", label: "Headings" },
-      { value: "fragments", label: "Knowledge fragments" },
+      { value: "headings", label: t("study-workspace-view_0044") },
+      { value: "fragments", label: t("study-workspace-view_0045") },
     ], this.recallMode || data.mode);
     const folder = this.renderField(form, "Folder (optional)", "text", "Biology", data.folder);
     const limit = this.renderField(form, "Limit", "number", "20", String(data.limit));
@@ -606,7 +613,7 @@ class StudyWorkspaceView extends ItemView {
       controls.createDiv({ cls: "qt-study-next-meta", text: `${stats.tracked} tracked · ${stats.due} due · ${stats.learned} reviewed` });
     }
     const actions = controls.createDiv({ cls: "qt-row qt-study-actions" });
-    actions.createEl("button", { text: "Build queue", cls: "mod-cta" }).addEventListener("click", async () => {
+    actions.createEl("button", { text: t("study-workspace-view_0046"), cls: "mod-cta" }).addEventListener("click", async () => {
       this.recallMode = mode.value;
       try {
         const result = await this.plugin.buildRecallQueue({ mode: mode.value, folder: folder.value, limit: limit.value });
@@ -626,8 +633,8 @@ class StudyWorkspaceView extends ItemView {
     }
     if (!this.recallQueue.length || this.recallIndex >= this.recallQueue.length) {
       const done = root.createDiv({ cls: "qt-study-card" });
-      done.createEl("h3", { text: "Queue complete" });
-      done.createDiv({ cls: "qt-study-empty", text: "No more due units in this queue. Build another queue later or switch modes." });
+      done.createEl("h3", { text: t("study-workspace-view_0047") });
+      done.createDiv({ cls: "qt-study-empty", text: t("study-workspace-view_0048") });
       return;
     }
     const unit = this.recallQueue[this.recallIndex];
@@ -639,7 +646,7 @@ class StudyWorkspaceView extends ItemView {
     body.createDiv({ cls: "qt-workspace-quote-text", text: unit.body });
     const actionsRow = card.createDiv({ cls: "qt-row qt-study-actions" });
     if (!this.recallRevealed) {
-      actionsRow.createEl("button", { text: "Reveal", cls: "mod-cta" }).addEventListener("click", () => {
+      actionsRow.createEl("button", { text: t("study-workspace-view_0049"), cls: "mod-cta" }).addEventListener("click", () => {
         this.recallRevealed = true;
         this.render();
       });
@@ -664,9 +671,9 @@ class StudyWorkspaceView extends ItemView {
     const add = hasPlans
       ? root.createEl("details", { cls: "qt-study-card qt-workspace-disclosure" })
       : root.createDiv({ cls: "qt-study-card" });
-    if (hasPlans) add.createEl("summary", { cls: "qt-workspace-disclosure-title", text: "New topic plan" });
-    else add.createEl("h3", { text: "New topic plan" });
-    add.createDiv({ cls: "qt-hint", text: "Plan repeated passes over a course's topics. Buffer days stay free before the exam." });
+    if (hasPlans) add.createEl("summary", { cls: "qt-workspace-disclosure-title", text: t("study-workspace-view_0050") });
+    else add.createEl("h3", { text: t("study-workspace-view_0051") });
+    add.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0052") });
     const form = add.createDiv({ cls: "qt-study-form" });
     const course = this.renderField(form, "Course", "text", "Biology");
     const exam = this.renderField(form, "Exam date", "date", "", "");
@@ -674,7 +681,7 @@ class StudyWorkspaceView extends ItemView {
     const target = this.renderField(form, "Passes per topic", "number", "3", "3");
     const topics = this.renderTextarea(form, "Topics (one per line)", "Cell structure\nRespiration\nPhotosynthesis", "", 4);
     const seed = add.createDiv({ cls: "qt-row qt-study-actions" });
-    seed.createEl("button", { text: "Use exam topics" }).addEventListener("click", () => {
+    seed.createEl("button", { text: t("study-workspace-view_0053") }).addEventListener("click", () => {
       const wantedCourse = str(course.value).trim();
       const found = this.plugin.getExams({ today: localDate(), horizonDays: 3650 }).find((entry) => {
         if (exam.value && entry.date !== exam.value) return false;
@@ -683,7 +690,7 @@ class StudyWorkspaceView extends ItemView {
       });
       if (!found || !Array.isArray(found.topics) || !found.topics.length) {
         this.saveMessage("No matching exam topics found. Add topics to the exam note or type them here.");
-        new Notice("No matching exam topics found. Add topics to the exam note or type them here.");
+        new Notice(t("study-workspace-view_0001"));
         return;
       }
       topics.value = found.topics.join("\n");
@@ -693,7 +700,7 @@ class StudyWorkspaceView extends ItemView {
       new Notice(`Loaded ${found.topics.length} topic${found.topics.length === 1 ? "" : "s"} from ${found.title || "the exam"}.`);
     });
     const actions = add.createDiv({ cls: "qt-row qt-study-actions" });
-    actions.createEl("button", { text: "Create plan", cls: "mod-cta" }).addEventListener("click", async () => {
+    actions.createEl("button", { text: t("study-workspace-view_0054"), cls: "mod-cta" }).addEventListener("click", async () => {
       const names = topics.value.split("\n").map((line) => line.trim()).filter(Boolean);
       const plan = await this.plugin.addPlannerPlan({
         course: course.value,
@@ -737,17 +744,17 @@ class StudyWorkspaceView extends ItemView {
     const topicTools = plan.topics.length
       ? card.createEl("details", { cls: "qt-workspace-disclosure qt-workspace-inline-disclosure" })
       : null;
-    if (topicTools) topicTools.createEl("summary", { cls: "qt-workspace-disclosure-title", text: "Add a topic" });
+    if (topicTools) topicTools.createEl("summary", { cls: "qt-workspace-disclosure-title", text: t("study-workspace-view_0055") });
     const addTopic = (topicTools || card).createDiv({ cls: "qt-study-form qt-workspace-inline-form" });
     const topicName = this.renderField(addTopic, "Add topic", "text", "Krebs cycle");
     const topicTarget = this.renderField(addTopic, "Target passes", "number", "3", String(plan.targetPasses));
     const topicActions = (topicTools || card).createDiv({ cls: "qt-row qt-study-actions" });
-    topicActions.createEl("button", { text: "Add topic" }).addEventListener("click", async () => {
+    topicActions.createEl("button", { text: t("study-workspace-view_0056") }).addEventListener("click", async () => {
       await this.plugin.addPlannerTopic(plan.id, { name: topicName.value, targetPasses: topicTarget.value });
       this.render();
     });
     const list = card.createDiv({ cls: "qt-study-list" });
-    if (!plan.topics.length) list.createDiv({ cls: "qt-study-empty", text: "No topics yet. Add the first one above." });
+    if (!plan.topics.length) list.createDiv({ cls: "qt-study-empty", text: t("study-workspace-view_0057") });
     for (const topic of plan.topics) {
       const row = list.createDiv({ cls: "qt-study-row" });
       const main = row.createDiv({ cls: "qt-study-row-main" });
@@ -757,21 +764,21 @@ class StudyWorkspaceView extends ItemView {
       topicBar.createDiv({ cls: "qt-study-bar-fill" }).style.width = `${Math.round((topic.passes / topic.targetPasses) * 100)}%`;
       const buttons = row.createDiv({ cls: "qt-study-row-actions" });
       if (topic.passes < topic.targetPasses) {
-        buttons.createEl("button", { text: "+1 pass" }).addEventListener("click", async () => {
+        buttons.createEl("button", { text: t("study-workspace-view_0058") }).addEventListener("click", async () => {
           await this.plugin.addPlannerPass(plan.id, topic.id);
           this.render();
         });
       }
       buttons
-        .createEl("button", { text: "Remove", cls: "qt-danger", attr: { "aria-label": `Remove topic ${topic.name}` } })
+        .createEl("button", { text: t("study-workspace-view_0059"), cls: "qt-danger", attr: { "aria-label": `Remove topic ${topic.name}` } })
         .addEventListener("click", async () => {
           await this.plugin.deleteWithUndo({ label: topic.name, remove: () => this.plugin.removePlannerTopic(plan.id, topic.id), onChange: () => this.render() });
         });
     }
     const daysCard = root.createDiv({ cls: "qt-study-card" });
-    daysCard.createEl("h3", { text: "Day-level allocation" });
+    daysCard.createEl("h3", { text: t("study-workspace-view_0060") });
     if (!summary.days.length) {
-      daysCard.createDiv({ cls: "qt-study-empty", text: "No study days fit before the buffer." });
+      daysCard.createDiv({ cls: "qt-study-empty", text: t("study-workspace-view_0061") });
     } else {
       const days = daysCard.createDiv({ cls: "qt-workspace-days" });
       for (const day of summary.days.slice(0, 14)) {
@@ -784,7 +791,7 @@ class StudyWorkspaceView extends ItemView {
     const planRow = root.createDiv({ cls: "qt-row qt-study-actions" });
     const planName = plan.course + (plan.examDate ? ` \u00b7 ${plan.examDate}` : "");
     planRow
-      .createEl("button", { text: "Delete plan", cls: "qt-danger", attr: { "aria-label": `Delete plan ${planName}` } })
+      .createEl("button", { text: t("study-workspace-view_0062"), cls: "qt-danger", attr: { "aria-label": t("study-workspace-view_0063", { planName }) } })
       .addEventListener("click", async () => {
         await this.plugin.deleteWithUndo({
           label: planName,
@@ -813,16 +820,16 @@ class StudyWorkspaceView extends ItemView {
     const add = hasExcerpts
       ? root.createEl("details", { cls: "qt-study-card qt-workspace-disclosure" })
       : root.createDiv({ cls: "qt-study-card" });
-    if (hasExcerpts) add.createEl("summary", { cls: "qt-workspace-disclosure-title", text: "Capture a source excerpt" });
-    else add.createEl("h3", { text: "Capture a source excerpt" });
-    add.createDiv({ cls: "qt-hint", text: "Keep the source path, the passage, your explanation and a card draft together. The source note is not modified." });
+    if (hasExcerpts) add.createEl("summary", { cls: "qt-workspace-disclosure-title", text: t("study-workspace-view_0064") });
+    else add.createEl("h3", { text: t("study-workspace-view_0065") });
+    add.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0066") });
     const form = add.createDiv({ cls: "qt-study-form" });
     const source = this.renderField(form, "Source path", "text", "Readings/biology.pdf");
     const quote = this.renderTextarea(form, "Excerpt", "Paste the passage or your raw notes", "", 4);
     const understanding = this.renderTextarea(form, "What it means", "Explain it in your own words", "", 3);
     const cardDraft = this.renderTextarea(form, "Card draft (optional)", "Question :: Answer", "", 2);
     const actions = add.createDiv({ cls: "qt-row qt-study-actions" });
-    actions.createEl("button", { text: "Add to inbox", cls: "mod-cta" }).addEventListener("click", async () => {
+    actions.createEl("button", { text: t("study-workspace-view_0067"), cls: "mod-cta" }).addEventListener("click", async () => {
       const excerpt = await this.plugin.addFlowExcerpt({
         sourcePath: source.value,
         quote: quote.value,
@@ -854,12 +861,12 @@ class StudyWorkspaceView extends ItemView {
       });
     }
     const listCard = root.createDiv({ cls: "qt-study-card" });
-    listCard.createEl("h3", { text: "Source review" });
+    listCard.createEl("h3", { text: t("study-workspace-view_0068") });
     const excerpts = data.excerpts
       .filter((entry) => this.flowFilter === "all" || entry.status === this.flowFilter)
       .sort((a, b) => b.createdAt - a.createdAt);
     if (!excerpts.length) {
-      listCard.createDiv({ cls: "qt-study-empty qt-workspace-filter-empty", text: "No excerpts match this filter. Choose All to see the rest." });
+      listCard.createDiv({ cls: "qt-study-empty qt-workspace-filter-empty", text: t("study-workspace-view_0069") });
       this.renderWritingSession(root);
       return;
     }
@@ -873,16 +880,16 @@ class StudyWorkspaceView extends ItemView {
       if (excerpt.card) main.createDiv({ cls: "qt-study-row-meta", text: `Card draft: ${excerpt.card}` });
       const buttons = row.createDiv({ cls: "qt-study-row-actions" });
       if (excerpt.status !== "understood") {
-        buttons.createEl("button", { text: "Understood" }).addEventListener("click", async () => {
+        buttons.createEl("button", { text: t("study-workspace-view_0070") }).addEventListener("click", async () => {
           await this.plugin.updateFlowExcerpt(excerpt.id, { status: "understood" });
           this.render();
         });
       }
       if (excerpt.sourcePath && this.plugin.openStudyFlowSource) {
-        buttons.createEl("button", { text: "Source" }).addEventListener("click", () => this.plugin.openStudyFlowSource(excerpt.sourcePath));
+        buttons.createEl("button", { text: t("study-workspace-view_0071") }).addEventListener("click", () => this.plugin.openStudyFlowSource(excerpt.sourcePath));
       }
       buttons
-        .createEl("button", { text: "Delete", cls: "qt-danger", attr: { "aria-label": `Delete excerpt from ${excerpt.sourcePath || "an unlinked source"}` } })
+        .createEl("button", { text: t("study-workspace-view_0072"), cls: "qt-danger", attr: { "aria-label": `Delete excerpt from ${excerpt.sourcePath || "an unlinked source"}` } })
         .addEventListener("click", async () => {
           await this.plugin.deleteWithUndo({ label: excerpt.quote, remove: () => this.plugin.removeFlowExcerpt(excerpt.id), onChange: () => this.render() });
         });
@@ -893,17 +900,17 @@ class StudyWorkspaceView extends ItemView {
   /** Read-only word count for the active note and one local session log. */
   renderWritingSession(root) {
     const card = root.createEl("details", { cls: "qt-study-card qt-workspace-disclosure", attr: this.writingReport ? { open: "" } : {} });
-    card.createEl("summary", { cls: "qt-workspace-disclosure-title", text: "Writing session (read-only)" });
+    card.createEl("summary", { cls: "qt-workspace-disclosure-title", text: t("study-workspace-view_0073") });
     card.createDiv({
       cls: "qt-hint",
-      text: "Counts the words, sentences and reading time of the active note, plus the words added since you started. The note is only read: nothing is written to it and no background index runs. Only the session times are stored locally.",
+      text: t("study-workspace-view_0074"),
     });
     const actions = card.createDiv({ cls: "qt-row qt-study-actions" });
     const refresh = async () => {
       this.writingReport = await this.plugin.writingSessionReport();
       this.render();
     };
-    actions.createEl("button", { text: "Count words" }).addEventListener("click", async () => {
+    actions.createEl("button", { text: t("study-workspace-view_0075") }).addEventListener("click", async () => {
       this.writingReport = await this.plugin.writingSessionReport();
       this.saveMessage(writingSessions.writingSummary(this.writingReport));
       this.render();
@@ -916,20 +923,20 @@ class StudyWorkspaceView extends ItemView {
       });
       card.createDiv({ cls: "qt-study-row-meta", text: writingSessions.writingSummary(report) });
       if (report.running) {
-        actions.createEl("button", { text: "Finish session", cls: "mod-cta" }).addEventListener("click", async () => {
+        actions.createEl("button", { text: t("study-workspace-view_0076"), cls: "mod-cta" }).addEventListener("click", async () => {
           const result = await this.plugin.finishWritingSession();
           await refresh();
           this.saveMessage(result.ok && result.session ? writingSessions.sessionLine(result.session) : str(result.message));
           this.render();
         });
-        actions.createEl("button", { text: "Cancel" }).addEventListener("click", async () => {
+        actions.createEl("button", { text: t("study-workspace-view_0077") }).addEventListener("click", async () => {
           await this.plugin.cancelWritingSession();
           await refresh();
           this.saveMessage("Writing session cancelled.");
           this.render();
         });
       } else {
-        actions.createEl("button", { text: "Start session", cls: "mod-cta" }).addEventListener("click", async () => {
+        actions.createEl("button", { text: t("study-workspace-view_0078"), cls: "mod-cta" }).addEventListener("click", async () => {
           const result = await this.plugin.startWritingSession();
           if (!result.ok) {
             this.saveMessage(str(result.message));
@@ -959,16 +966,16 @@ class StudyWorkspaceView extends ItemView {
   renderQuizIndex(root) {
     const data = this.settings().quizIndex;
     const controls = root.createDiv({ cls: "qt-study-card" });
-    controls.createEl("h3", { text: "Quiz index" });
+    controls.createEl("h3", { text: t("study-workspace-view_0079") });
     controls.createDiv({
       cls: "qt-hint",
-      text: "Scan inline quizzes across the vault. Counts and recorded results come from the existing quiz blocks and opt-in quizResults properties; scanning never creates attempts or changes a note.",
+      text: t("study-workspace-view_0080"),
     });
     const form = controls.createDiv({ cls: "qt-study-form" });
     const folder = this.renderField(form, "Folder (optional)", "text", "Quizzes", this.quizIndexFolder || data.folder);
     const limit = this.renderField(form, "Limit", "number", "50", this.quizIndexLimit || String(data.limit));
     const actions = controls.createDiv({ cls: "qt-row qt-study-actions" });
-    actions.createEl("button", { text: "Scan vault", cls: "mod-cta" }).addEventListener("click", async () => {
+    actions.createEl("button", { text: t("study-workspace-view_0081"), cls: "mod-cta" }).addEventListener("click", async () => {
       this.quizIndexFolder = str(folder.value).trim();
       this.quizIndexLimit = str(limit.value).trim() || "50";
       try {
@@ -1003,13 +1010,25 @@ class StudyWorkspaceView extends ItemView {
     const levels = Object.entries(stats.levels || {});
     const types = Object.entries(stats.types || {});
     const index = root.createDiv({ cls: "qt-study-card" });
-    index.createEl("h3", { text: "Index" });
-    if (levels.length) index.createDiv({ cls: "qt-study-row-meta", text: `Levels: ${levels.map(([key, count]) => `${key} ${count}`).join(" · ")}` });
-    if (types.length) index.createDiv({ cls: "qt-study-row-meta", text: `Types: ${types.map(([key, count]) => `${key} ${count}`).join(" · ")}` });
+    index.createEl("h3", { text: t("study-workspace-view_0082") });
+    if (levels.length)
+      index.createDiv({
+        cls: "qt-study-row-meta",
+        text: t("study-workspace-view_0083", {
+          levels: levels.map(([key, count]) => `${key} ${count}`).join(" · "),
+        }),
+      });
+    if (types.length)
+      index.createDiv({
+        cls: "qt-study-row-meta",
+        text: t("study-workspace-view_0084", {
+          types: types.map(([key, count]) => `${key} ${count}`).join(" · "),
+        }),
+      });
     const topics = stats.topics || [];
     if (topics.length) {
       const topicCard = root.createDiv({ cls: "qt-study-card" });
-      topicCard.createEl("h3", { text: "Topic index" });
+      topicCard.createEl("h3", { text: t("study-workspace-view_0085") });
       for (const topic of topics) {
         topicCard.createDiv({ cls: "qt-study-row-meta", text: `${topic.topic}: ${topic.correct}/${topic.total} · ${topic.percentage}%` });
       }
@@ -1017,13 +1036,13 @@ class StudyWorkspaceView extends ItemView {
     const wrongAnswers = stats.wrongAnswers || [];
     if (wrongAnswers.length) {
       const wrongCard = root.createDiv({ cls: "qt-study-card" });
-      wrongCard.createEl("h3", { text: "Wrong-answer index" });
+      wrongCard.createEl("h3", { text: t("study-workspace-view_0086") });
       for (const item of wrongAnswers) {
         wrongCard.createDiv({ cls: "qt-study-row-meta", text: `${item.count}× ${item.question}` });
       }
     }
     if (!this.quizIndexData.rows.length) {
-      index.createDiv({ cls: "qt-study-empty", text: "No inline quizzes were found in that scope." });
+      index.createDiv({ cls: "qt-study-empty", text: t("study-workspace-view_0087") });
       return;
     }
     const list = index.createDiv({ cls: "qt-study-list" });
@@ -1046,7 +1065,7 @@ class StudyWorkspaceView extends ItemView {
         });
       }
       const buttons = item.createDiv({ cls: "qt-study-row-actions" });
-      buttons.createEl("button", { text: "Open note" }).addEventListener("click", () => this.plugin.openStudyFlowSource(row.path));
+      buttons.createEl("button", { text: t("study-workspace-view_0088") }).addEventListener("click", () => this.plugin.openStudyFlowSource(row.path));
     }
   }
 
@@ -1059,8 +1078,8 @@ class StudyWorkspaceView extends ItemView {
     const lectures = this.plugin.studyToolsSettings ? this.plugin.studyToolsSettings().lectureLog.lectures : [];
     const dashboard = courseDashboard(subjects, lectures, absences, data.grades, { settings: this.plugin.calendarSettings() });
     const add = root.createDiv({ cls: "qt-study-card" });
-    add.createEl("h3", { text: "Add a course grade" });
-    add.createDiv({ cls: "qt-hint", text: "Grade chips are local estimates from weighted entries. Subjects and lectures are read from their own modules; nothing is written back to those notes." });
+    add.createEl("h3", { text: t("study-workspace-view_0089") });
+    add.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0090") });
     const form = add.createDiv({ cls: "qt-study-form" });
     const course = this.renderField(form, "Course", "text", "Biology");
     const title = this.renderField(form, "Grade item", "text", "Midterm");
@@ -1068,7 +1087,7 @@ class StudyWorkspaceView extends ItemView {
     const weight = this.renderField(form, "Weight", "number", "1");
     const date = this.renderField(form, "Date", "date", "", localDate());
     const actions = add.createDiv({ cls: "qt-row qt-study-actions" });
-    actions.createEl("button", { text: "Add grade", cls: "mod-cta" }).addEventListener("click", async () => {
+    actions.createEl("button", { text: t("study-workspace-view_0091"), cls: "mod-cta" }).addEventListener("click", async () => {
       const grade = await this.plugin.addCourseGrade({ course: course.value, title: title.value, score: score.value, weight: weight.value, date: date.value });
       if (!grade) {
         this.saveMessage("Add a course and a grade-item name first.");
@@ -1114,7 +1133,7 @@ class StudyWorkspaceView extends ItemView {
       heading.createSpan({ text: entry.name });
       const chip = head.createSpan({ cls: "qt-workspace-grade", text: entry.graded ? `${entry.letter} · ${entry.weighted}%` : "No grades" });
       if (entry.graded) chip.addClass(`is-${entry.letter.toLowerCase()}`);
-      head.createEl("button", { text: "Overview", cls: "qt-link" }).addEventListener("click", () => this.plugin.openCourseOverview(entry.courseId || entry.name));
+      head.createEl("button", { text: t("study-workspace-view_0092"), cls: "qt-link" }).addEventListener("click", () => this.plugin.openCourseOverview(entry.courseId || entry.name));
       card.createDiv({ cls: "qt-study-row-meta", text: `${entry.lectures} lecture${entry.lectures === 1 ? "" : "s"} · ${entry.absences} absence${entry.absences === 1 ? "" : "s"}${entry.folder ? ` · ${entry.folder}` : ""}` });
       const dots = dotsByCourse.get(str(entry.name).trim().toLowerCase().replace(/\s+/g, " "));
       if (dots && dots.dots.length) {
@@ -1144,7 +1163,7 @@ class StudyWorkspaceView extends ItemView {
           main.createDiv({ cls: "qt-study-row-title", text: `${grade.title} · ${grade.score}%` });
           main.createDiv({ cls: "qt-study-row-meta", text: `${grade.date || "No date"} · weight ${grade.weight}` });
           row
-            .createEl("button", { text: "Delete", cls: "qt-danger", attr: { "aria-label": `Delete grade ${grade.title}` } })
+            .createEl("button", { text: t("study-workspace-view_0093"), cls: "qt-danger", attr: { "aria-label": `Delete grade ${grade.title}` } })
             .addEventListener("click", async () => {
               await this.plugin.deleteWithUndo({ label: grade.title, remove: () => this.plugin.removeCourseGrade(grade.id), onChange: () => this.render() });
             });
@@ -1159,15 +1178,15 @@ class StudyWorkspaceView extends ItemView {
     const data = this.settings().studyTasks;
     const summary = taskSummary(data.tasks, localDate());
     const add = root.createDiv({ cls: "qt-study-card" });
-    add.createEl("h3", { text: "Add a study task" });
-    add.createDiv({ cls: "qt-hint", text: "Tasks are local. Remind shows due work inside Obsidian; it does not use OS notifications. Name a day (tomorrow, Tuesday), a time (at 3pm, in 2 hours) or a repeat (every Monday, daily) to schedule one." });
+    add.createEl("h3", { text: t("study-workspace-view_0094") });
+    add.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0095") });
     const form = add.createDiv({ cls: "qt-study-form" });
     const title = this.renderField(form, "Task", "text", "Review cell respiration");
     const course = this.renderField(form, "Course", "text", "Biology");
     const due = this.renderField(form, "Due", "date", "", localDate());
     const tagField = this.renderField(form, "Tags (optional)", "text", "#math, exam");
     const addActions = add.createDiv({ cls: "qt-row qt-study-actions" });
-    addActions.createEl("button", { text: "Add task", cls: "mod-cta" }).addEventListener("click", async () => {
+    addActions.createEl("button", { text: t("study-workspace-view_0096"), cls: "mod-cta" }).addEventListener("click", async () => {
       const task = await this.plugin.addStudyTask({ title: title.value, course: course.value, due: due.value, tags: tagField.value });
       if (!task) {
         this.saveMessage("Add a task name first.");
@@ -1179,8 +1198,8 @@ class StudyWorkspaceView extends ItemView {
     });
 
     const tagCard = root.createEl("details", { cls: "qt-study-card qt-workspace-disclosure" });
-    tagCard.createEl("summary", { cls: "qt-workspace-disclosure-title", text: "Rename a task tag" });
-    tagCard.createDiv({ cls: "qt-hint", text: "Renames one tag on the local study tasks below. Notes, frontmatter and other plugins' tags are never read or changed." });
+    tagCard.createEl("summary", { cls: "qt-workspace-disclosure-title", text: t("study-workspace-view_0097") });
+    tagCard.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0098") });
     const tagUsage = this.plugin.taskTagUsage();
     tagCard.createDiv({
       cls: "qt-study-row-meta",
@@ -1192,32 +1211,32 @@ class StudyWorkspaceView extends ItemView {
     const tagFrom = this.renderField(tagForm, "Tag to rename", "text", tagUsage.length ? `#${tagUsage[0].tag}` : "#math");
     const tagTo = this.renderField(tagForm, "New tag name", "text", "#maths");
     const tagActions = tagCard.createDiv({ cls: "qt-row qt-study-actions" });
-    tagActions.createEl("button", { text: "Rename tag" }).addEventListener("click", async () => {
+    tagActions.createEl("button", { text: t("study-workspace-view_0099") }).addEventListener("click", async () => {
       const result = await this.plugin.renameStudyTaskTag(tagFrom.value, tagTo.value);
       this.saveMessage(taskTags.renameSummary(result));
       this.render();
     });
 
     const generate = root.createEl("details", { cls: "qt-study-card qt-workspace-disclosure" });
-    generate.createEl("summary", { cls: "qt-workspace-disclosure-title", text: "Generate exam tasks" });
-    generate.createDiv({ cls: "qt-hint", text: "Spreads repeated topic passes over the days before the exam. Tasks are previews of work, not scheduled cards." });
+    generate.createEl("summary", { cls: "qt-workspace-disclosure-title", text: t("study-workspace-view_0100") });
+    generate.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0101") });
     const genForm = generate.createDiv({ cls: "qt-study-form" });
     const genCourse = this.renderField(genForm, "Course", "text", "Biology");
     const exam = this.renderField(genForm, "Exam date", "date", "", "");
     const topics = this.renderTextarea(genForm, "Topics (one per line)", "Cells\nRespiration\nPhotosynthesis", "", 4);
     const passes = this.renderField(genForm, "Passes", "number", "2", "2");
     const genActions = generate.createDiv({ cls: "qt-row qt-study-actions" });
-    genActions.createEl("button", { text: "Generate tasks" }).addEventListener("click", async () => {
+    genActions.createEl("button", { text: t("study-workspace-view_0102") }).addEventListener("click", async () => {
       const created = await this.plugin.generateStudyTasks({ course: genCourse.value, examDate: exam.value, topics: topics.value, passes: passes.value });
       this.saveMessage(created.length ? `Generated ${created.length} task${created.length === 1 ? "" : "s"}.` : "Add a course, a future exam date and at least one topic.");
       this.render();
     });
 
     const vault = root.createEl("details", { cls: "qt-study-card qt-workspace-disclosure", attr: this.vaultTaskData ? { open: "" } : {} });
-    vault.createEl("summary", { cls: "qt-workspace-disclosure-title", text: "Vault checklist (read-only)" });
-    vault.createDiv({ cls: "qt-hint", text: "Scan the Markdown notes in this vault for checkbox lines such as \"- [ ] read chapter 3\". The index only reads: no note is edited, reopened or rewritten, and another plugin's task syntax is not interpreted." });
+    vault.createEl("summary", { cls: "qt-workspace-disclosure-title", text: t("study-workspace-view_0103") });
+    vault.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0104") });
     const vaultActions = vault.createDiv({ cls: "qt-row qt-study-actions" });
-    vaultActions.createEl("button", { text: "Scan vault" }).addEventListener("click", async () => {
+    vaultActions.createEl("button", { text: t("study-workspace-view_0105") }).addEventListener("click", async () => {
       try {
         this.vaultTaskData = await this.plugin.scanVaultTasks();
         this.saveMessage(`Found ${this.vaultTaskData.stats.rows} checkbox line(s) in ${this.vaultTaskData.stats.files} note(s).`);
@@ -1229,7 +1248,7 @@ class StudyWorkspaceView extends ItemView {
     const vaultData = this.vaultTaskData;
     if (vaultData) {
       vault.createDiv({ cls: "qt-study-row-meta", text: `${vaultData.stats.rows} checkbox line(s) · ${vaultData.stats.open} open · ${vaultData.stats.done} done · ${vaultData.stats.files} note(s)` });
-      if (vaultData.truncated) vault.createDiv({ cls: "qt-study-row-meta", text: "Only the first matches are listed; narrow the filter to see the rest." });
+      if (vaultData.truncated) vault.createDiv({ cls: "qt-study-row-meta", text: t("study-workspace-view_0106") });
       const vaultFilter = this.renderField(vault, "Vault filter", "text", "Text, tag or note path", this.vaultTaskFilter);
       vaultFilter.addEventListener("input", () => {
         this.vaultTaskFilter = vaultFilter.value;
@@ -1237,7 +1256,7 @@ class StudyWorkspaceView extends ItemView {
       });
       this.claimFocus("focus:vault-filter", vaultFilter);
       const vaultTatch = vaultTaskIndex.filterVaultTasks(vaultData.rows, this.vaultTaskFilter);
-      if (!vaultTatch.length) vault.createDiv({ cls: "qt-study-row-meta", text: "No vault checkbox matches this filter." });
+      if (!vaultTatch.length) vault.createDiv({ cls: "qt-study-row-meta", text: t("study-workspace-view_0107") });
       const vaultList = vault.createDiv({ cls: "qt-study-list" });
       for (const row of vaultTatch) {
         const item = vaultList.createDiv({ cls: "qt-study-row" });
@@ -1245,7 +1264,7 @@ class StudyWorkspaceView extends ItemView {
         main.createDiv({ cls: "qt-study-row-title", text: (row.done ? "☑ " : "☐ ") + row.text });
         main.createDiv({ cls: "qt-study-row-meta", text: `${row.path}:${row.line}${row.tags.length ? " · " + row.tags.map((tag) => "#" + tag).join(" ") : ""}` });
         const buttons = item.createDiv({ cls: "qt-row qt-study-row-actions" });
-        buttons.createEl("button", { text: "Open note" }).addEventListener("click", () => this.app.workspace.openLinkText(row.path, "", false));
+        buttons.createEl("button", { text: t("study-workspace-view_0108") }).addEventListener("click", () => this.app.workspace.openLinkText(row.path, "", false));
       }
     }
 
@@ -1255,13 +1274,13 @@ class StudyWorkspaceView extends ItemView {
     }
     const summaryCard = root.createDiv({ cls: "qt-study-card" });
     const summaryHead = summaryCard.createDiv({ cls: "qt-workspace-head" });
-    summaryHead.createEl("h3", { text: "Task queue" });
+    summaryHead.createEl("h3", { text: t("study-workspace-view_0109") });
     summaryHead.createSpan({ cls: "qt-study-row-meta", text: `${summary.open} open · ${summary.overdue} overdue · ${summary.dueToday} due today · ${summary.done} done` });
     const summaryActions = summaryCard.createDiv({ cls: "qt-row qt-study-actions" });
-    summaryActions.createEl("button", { text: "Remind" }).addEventListener("click", async () => {
+    summaryActions.createEl("button", { text: t("study-workspace-view_0110") }).addEventListener("click", async () => {
       await this.plugin.remindStudyTasks();
     });
-    summaryActions.createEl("button", { text: "Mirror to note", attr: { title: "Copy the tasks into a note for search and other plugins" } }).addEventListener("click", async () => {
+    summaryActions.createEl("button", { text: t("study-workspace-view_0111"), attr: { title: "Copy the tasks into a note for search and other plugins" } }).addEventListener("click", async () => {
       try {
         const result = await this.plugin.syncStudyTasksToNote();
         this.saveMessage(`Mirrored ${result.open} open task${result.open === 1 ? "" : "s"} to ${result.path}.`);
@@ -1282,19 +1301,33 @@ class StudyWorkspaceView extends ItemView {
       titleEl.createSpan({ text: task.title });
       const metaEl = main.createDiv({ cls: "qt-study-row-meta" });
       metaEl.createSpan({
-        text: `${task.course ? `${task.course} · ` : ""}${task.due || "No due date"}${task.source === "exam" ? " · exam plan" : task.source === "repeat" ? " · repeats" : ""}${task.repeat ? " · " : ""}`,
+        text: t("study-workspace-view_0112", {
+          course: task.course ? t("study-workspace-view_0112-course", { course: task.course }) : "",
+          due: task.due || t("study-workspace-view_0112-nodate"),
+          src:
+            task.source === "exam"
+              ? t("study-workspace-view_0112-exam")
+              : task.source === "repeat"
+                ? t("study-workspace-view_0112-repeat")
+                : "",
+          rep: task.repeat ? " · " : "",
+        }),
       });
       if (task.repeat) {
         taskIcon(metaEl, "repeat", "qt-task-ic");
-        metaEl.createSpan({ text: ` ${task.repeat === "weekday" ? "weekdays" : task.repeat}` });
+        metaEl.createSpan({
+          text: t("study-workspace-view_0112-rep", {
+            rep: task.repeat === "weekday" ? t("study-workspace-view_0112-weekdays") : task.repeat,
+          }),
+        });
       }
       const buttons = row.createDiv({ cls: "qt-study-row-actions" });
-      buttons.createEl("button", { text: task.done ? "Reopen" : "Done" }).addEventListener("click", async () => {
+      buttons.createEl("button", { text: task.done ? t("study-workspace-view_0112-reopen") : t("study-workspace-view_0112-done") }).addEventListener("click", async () => {
         await this.plugin.updateStudyTask(task.id, { done: !task.done });
         this.render();
       });
       buttons
-        .createEl("button", { text: "Delete", cls: "qt-danger", attr: { "aria-label": `Delete ${task.title}` } })
+        .createEl("button", { text: t("study-workspace-view_0113"), cls: "qt-danger", attr: { "aria-label": `Delete ${task.title}` } })
         .addEventListener("click", async () => {
           await this.plugin.deleteStudyTaskWithUndo(task.id, () => this.render());
         });
@@ -1306,15 +1339,15 @@ class StudyWorkspaceView extends ItemView {
   renderAnnotations(root) {
     const data = this.settings().annotations;
     const add = root.createDiv({ cls: "qt-study-card" });
-    add.createEl("h3", { text: "Capture a selection" });
-    add.createDiv({ cls: "qt-hint", text: "Keep a quote, a question and your answer together. The source note is never modified; Open source only navigates to it." });
+    add.createEl("h3", { text: t("study-workspace-view_0114") });
+    add.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0115") });
     const form = add.createDiv({ cls: "qt-study-form" });
     const sourcePath = this.renderField(form, "Source path", "text", "Biology/Cells.md");
     const quote = this.renderTextarea(form, "Quote", "Paste a passage or use the current selection", "", 4);
     const question = this.renderTextarea(form, "Your question", "Why does this happen?", "", 2);
     const answer = this.renderTextarea(form, "Your answer", "Write the answer in your own words", "", 3);
     const actions = add.createDiv({ cls: "qt-row qt-study-actions" });
-    actions.createEl("button", { text: "Use current selection" }).addEventListener("click", () => {
+    actions.createEl("button", { text: t("study-workspace-view_0116") }).addEventListener("click", () => {
       const active = this.plugin.app.workspace.activeEditor;
       const editor = active && active.editor;
       if (!editor || typeof editor.getSelection !== "function") {
@@ -1331,7 +1364,7 @@ class StudyWorkspaceView extends ItemView {
       quote.value = picked;
       if (active.file && active.file.path) sourcePath.value = active.file.path;
     });
-    actions.createEl("button", { text: "Add annotation", cls: "mod-cta" }).addEventListener("click", async () => {
+    actions.createEl("button", { text: t("study-workspace-view_0117"), cls: "mod-cta" }).addEventListener("click", async () => {
       const annotation = await this.plugin.addAnnotation({ sourcePath: sourcePath.value, quote: quote.value, question: question.value, answer: answer.value });
       if (!annotation) {
         this.saveMessage("Add a quote first.");
@@ -1346,8 +1379,8 @@ class StudyWorkspaceView extends ItemView {
       return;
     }
     const search = root.createDiv({ cls: "qt-study-card" });
-    search.createEl("h3", { text: "Annotation index" });
-    const filter = search.createEl("input", { cls: "qt-input", type: "search", attr: { "aria-label": "Search annotations" } });
+    search.createEl("h3", { text: t("study-workspace-view_0118") });
+    const filter = search.createEl("input", { cls: "qt-input", type: "search", attr: { "aria-label": t("study-workspace-view_0119") } });
     filter.placeholder = "Search quotes, questions and sources";
     filter.value = this.annotationFilter;
     filter.addEventListener("input", () => {
@@ -1359,7 +1392,7 @@ class StudyWorkspaceView extends ItemView {
       .filter((entry) => !this.annotationFilter || `${entry.quote} ${entry.question} ${entry.answer} ${entry.sourcePath}`.toLowerCase().includes(this.annotationFilter))
       .sort((a, b) => b.createdAt - a.createdAt);
     if (!entries.length) {
-      search.createDiv({ cls: "qt-study-empty qt-workspace-filter-empty", text: "No annotation matches that search." });
+      search.createDiv({ cls: "qt-study-empty qt-workspace-filter-empty", text: t("study-workspace-view_0120") });
       return;
     }
     const list = search.createDiv({ cls: "qt-study-list" });
@@ -1371,9 +1404,9 @@ class StudyWorkspaceView extends ItemView {
       if (entry.question) main.createDiv({ cls: "qt-study-row-meta", text: `Q: ${entry.question}` });
       if (entry.answer) main.createDiv({ cls: "qt-study-row-meta", text: `A: ${entry.answer}` });
       const buttons = row.createDiv({ cls: "qt-study-row-actions" });
-      if (entry.sourcePath) buttons.createEl("button", { text: "Open source" }).addEventListener("click", () => this.plugin.openStudyFlowSource(entry.sourcePath));
+      if (entry.sourcePath) buttons.createEl("button", { text: t("study-workspace-view_0121") }).addEventListener("click", () => this.plugin.openStudyFlowSource(entry.sourcePath));
       buttons
-        .createEl("button", { text: "Delete", cls: "qt-danger", attr: { "aria-label": `Delete annotation from ${entry.sourcePath || "an unlinked source"}` } })
+        .createEl("button", { text: t("study-workspace-view_0122"), cls: "qt-danger", attr: { "aria-label": `Delete annotation from ${entry.sourcePath || "an unlinked source"}` } })
         .addEventListener("click", async () => {
           await this.plugin.deleteWithUndo({ label: entry.quote, remove: () => this.plugin.removeAnnotation(entry.id), onChange: () => this.render() });
         });
@@ -1385,13 +1418,13 @@ class StudyWorkspaceView extends ItemView {
   renderDeepNotes(root) {
     const data = this.settings().deepNotes;
     const add = root.createDiv({ cls: "qt-study-card" });
-    add.createEl("h3", { text: "Start a guided Socratic session" });
-    add.createDiv({ cls: "qt-hint", text: "Five local prompts move from a claim to assumptions, evidence, a counterexample and synthesis. No model is called." });
+    add.createEl("h3", { text: t("study-workspace-view_0123") });
+    add.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0124") });
     const form = add.createDiv({ cls: "qt-study-form" });
     const topic = this.renderField(form, "Topic", "text", "Natural selection");
     const course = this.renderField(form, "Course", "text", "Biology");
     const actions = add.createDiv({ cls: "qt-row qt-study-actions" });
-    actions.createEl("button", { text: "Start session", cls: "mod-cta" }).addEventListener("click", async () => {
+    actions.createEl("button", { text: t("study-workspace-view_0125"), cls: "mod-cta" }).addEventListener("click", async () => {
       const session = await this.plugin.addDeepNotesSession({ topic: topic.value, course: course.value });
       if (!session) {
         this.saveMessage("Add a topic first.");
@@ -1413,20 +1446,28 @@ class StudyWorkspaceView extends ItemView {
     const active = sessions.find((session) => session.id === this.deepNotesId);
     if (active) this.renderDeepNotesActive(root, active);
     const listCard = root.createDiv({ cls: "qt-study-card" });
-    listCard.createEl("h3", { text: "Saved sessions" });
+    listCard.createEl("h3", { text: t("study-workspace-view_0126") });
     const list = listCard.createDiv({ cls: "qt-study-list" });
     for (const session of sessions) {
       const row = list.createDiv({ cls: "qt-study-row" });
       const main = row.createDiv({ cls: "qt-study-row-main" });
       main.createDiv({ cls: "qt-study-row-title", text: session.topic });
-      main.createDiv({ cls: "qt-study-row-meta", text: `${session.course ? `${session.course} · ` : ""}${session.completed ? "Complete" : `Step ${session.step + 1} of ${SOCRATIC_STEPS.length}`}` });
+      main.createDiv({
+        cls: "qt-study-row-meta",
+        text: t("study-workspace-view_0127", {
+          course: session.course ? t("study-workspace-view_0127-course", { course: session.course }) : "",
+          state: session.completed
+            ? t("study-workspace-view_0127-done")
+            : t("study-workspace-view_0127-step", { step: session.step + 1, total: SOCRATIC_STEPS.length }),
+        }),
+      });
       const buttons = row.createDiv({ cls: "qt-study-row-actions" });
       buttons.createEl("button", { text: session.id === this.deepNotesId ? "Open" : "Review" }).addEventListener("click", () => {
         this.deepNotesId = session.id;
         this.render();
       });
       buttons
-        .createEl("button", { text: "Delete", cls: "qt-danger", attr: { "aria-label": `Delete deep notes ${session.topic}` } })
+        .createEl("button", { text: t("study-workspace-view_0128"), cls: "qt-danger", attr: { "aria-label": `Delete deep notes ${session.topic}` } })
         .addEventListener("click", async () => {
           await this.plugin.deleteWithUndo({
             label: session.topic,
@@ -1446,7 +1487,7 @@ class StudyWorkspaceView extends ItemView {
     head.createEl("h3", { text: session.topic });
     head.createSpan({ cls: "qt-study-row-meta", text: session.completed ? "Complete" : `Step ${session.step + 1} of ${SOCRATIC_STEPS.length}` });
     if (session.completed) {
-      card.createDiv({ cls: "qt-study-empty", text: "You reached synthesis. Review the answers below or start another session." });
+      card.createDiv({ cls: "qt-study-empty", text: t("study-workspace-view_0129") });
       for (const step of SOCRATIC_STEPS) {
         if (!session.answers[step.key]) continue;
         card.createDiv({ cls: "qt-workspace-step-label", text: step.title });
@@ -1458,13 +1499,13 @@ class StudyWorkspaceView extends ItemView {
     const current = SOCRATIC_STEPS[step];
     card.createDiv({ cls: "qt-workspace-step-label", text: `Step ${step + 1}: ${current.title}` });
     card.createDiv({ cls: "qt-hint", text: current.prompt });
-    const textarea = card.createEl("textarea", { cls: "qt-study-bulk qt-workspace-answer", attr: { "aria-label": "Deep Notes answer" } });
+    const textarea = card.createEl("textarea", { cls: "qt-study-bulk qt-workspace-answer", attr: { "aria-label": t("study-workspace-view_0130") } });
     textarea.rows = 7;
     textarea.value = session.answers[current.key] || "";
     textarea.placeholder = "Write your answer in your own words.";
     const controls = card.createDiv({ cls: "qt-row qt-study-actions" });
     if (step > 0) {
-      controls.createEl("button", { text: "Back" }).addEventListener("click", async () => {
+      controls.createEl("button", { text: t("study-workspace-view_0131") }).addEventListener("click", async () => {
         await this.plugin.updateDeepNotesSession(session.id, { step: step - 1, answers: { ...session.answers, [current.key]: textarea.value } });
         this.render();
       });
@@ -1491,13 +1532,13 @@ class StudyWorkspaceView extends ItemView {
 
   renderRetention(root) {
     const controls = root.createDiv({ cls: "qt-study-card" });
-    controls.createEl("h3", { text: "Flashcard retention forecast" });
+    controls.createEl("h3", { text: t("study-workspace-view_0132") });
     controls.createDiv({
       cls: "qt-hint",
-      text: "Read-only: this scans the cards you already have and projects their next due dates. It never changes a card schedule or moves review data out of a note.",
+      text: t("study-workspace-view_0133"),
     });
     const actions = controls.createDiv({ cls: "qt-row qt-study-actions" });
-    actions.createEl("button", { text: "Scan cards", cls: "mod-cta" }).addEventListener("click", () => {
+    actions.createEl("button", { text: t("study-workspace-view_0134"), cls: "mod-cta" }).addEventListener("click", () => {
       if (!this.plugin.cardsEnabled || !this.plugin.cardsEnabled()) {
                  this.saveMessage("Turn on Flashcards to forecast flashcard retention.");
         this.render();
@@ -1523,7 +1564,7 @@ class StudyWorkspaceView extends ItemView {
     stat(this.retentionData.fresh, "new");
     stat(this.retentionData.overdue, "overdue");
     const forecastCard = root.createDiv({ cls: "qt-study-card" });
-    forecastCard.createEl("h3", { text: "Next 14 days" });
+    forecastCard.createEl("h3", { text: t("study-workspace-view_0135") });
     const max = Math.max(1, ...this.retentionData.forecast.slice(0, 14).map((day) => day.count));
     const forecast = forecastCard.createDiv({ cls: "qt-study-list" });
     for (const day of this.retentionData.forecast.slice(0, 14)) {
@@ -1535,9 +1576,9 @@ class StudyWorkspaceView extends ItemView {
       row.createSpan({ cls: "qt-study-row-meta", text: `${day.count} due` });
     }
     const listCard = root.createDiv({ cls: "qt-study-card" });
-    listCard.createEl("h3", { text: "Due and future cards" });
+    listCard.createEl("h3", { text: t("study-workspace-view_0136") });
     if (!this.retentionData.rows.length) {
-      listCard.createDiv({ cls: "qt-study-empty", text: "No cards are available in this vault yet." });
+      listCard.createDiv({ cls: "qt-study-empty", text: t("study-workspace-view_0137") });
       return;
     }
     const list = listCard.createDiv({ cls: "qt-study-list" });
@@ -1545,8 +1586,15 @@ class StudyWorkspaceView extends ItemView {
       const row = list.createDiv({ cls: "qt-study-row" });
       const main = row.createDiv({ cls: "qt-study-row-main" });
       main.createDiv({ cls: "qt-study-row-title", text: card.deck || "Unsorted" });
-      main.createDiv({ cls: "qt-study-row-meta", text: `${card.course ? `${card.course} · ` : ""}${card.fresh ? "New" : card.due || "Scheduled"}${card.attempts ? ` · ${card.attempts} review${card.attempts === 1 ? "" : "s"}` : ""}` });
-      if (card.path) row.createEl("button", { text: "Open" }).addEventListener("click", () => this.plugin.openStudyFlowSource(card.path));
+      main.createDiv({
+        cls: "qt-study-row-meta",
+        text: t("study-workspace-view_0138", {
+          course: card.course ? t("study-workspace-view_0138-course", { course: card.course }) : "",
+          state: card.fresh ? t("study-workspace-view_0138-new") : card.due || t("study-workspace-view_0138-scheduled"),
+          reviews: card.attempts ? tp("study-workspace-view_0138-reviews", card.attempts, { n: card.attempts }) : "",
+        }),
+      });
+      if (card.path) row.createEl("button", { text: t("study-workspace-view_0139") }).addEventListener("click", () => this.plugin.openStudyFlowSource(card.path));
     }
   }
 
@@ -1554,10 +1602,10 @@ class StudyWorkspaceView extends ItemView {
     const reports = typeof this.plugin.fsrsRetentionReports === "function" ? this.plugin.fsrsRetentionReports() : [];
     if (!reports.length) return;
     const card = root.createDiv({ cls: "qt-study-card qt-scheduler-fit" });
-    card.createEl("h3", { text: "Per-deck retention fit" });
+    card.createEl("h3", { text: t("study-workspace-view_0140") });
     card.createDiv({
       cls: "qt-hint",
-      text: "Fitted from each deck's own review counters. FSRS weights stay fixed at the shipped defaults, and no target changes until you press Apply.",
+      text: t("study-workspace-view_0141"),
     });
     const ready = reports.filter((row) => row.ready);
     const suggestions = reports.filter((row) => row.accepted);
@@ -1585,14 +1633,14 @@ class StudyWorkspaceView extends ItemView {
         });
       }
       if (report.custom) {
-        buttons.createEl("button", { text: "Reset" }).addEventListener("click", async () => {
+        buttons.createEl("button", { text: t("study-workspace-view_0142") }).addEventListener("click", async () => {
           await this.plugin.resetFsrsRetention(report.deck);
           this.saveMessage(`${report.deck} now inherits the global target.`);
           this.render();
         });
       }
     }
-    card.createEl("button", { text: "Open Scheduler settings" }).addEventListener("click", () => this.plugin.openSettings());
+    card.createEl("button", { text: t("study-workspace-view_0143") }).addEventListener("click", () => this.plugin.openSettings());
   }
 
   /* ---- Vocabulary ------------------------------------------------------ */
@@ -1601,8 +1649,8 @@ class StudyWorkspaceView extends ItemView {
     const data = this.settings().vocabulary;
     const summary = vocabSummary(data.words, localDate());
     const add = root.createDiv({ cls: "qt-study-card" });
-    add.createEl("h3", { text: "Add a word" });
-    add.createDiv({ cls: "qt-hint", text: "The dictionary is local. Review ratings move each word along a simple 1/3/7/21-day ladder; no note or card schedule is changed." });
+    add.createEl("h3", { text: t("study-workspace-view_0144") });
+    add.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0145") });
     const form = add.createDiv({ cls: "qt-study-form" });
     const term = this.renderField(form, "Term", "text", "osmosis");
     const definition = this.renderTextarea(form, "Definition", "Movement of water across a membrane", "", 2);
@@ -1610,7 +1658,7 @@ class StudyWorkspaceView extends ItemView {
     const language = this.renderField(form, "Language (optional)", "text", "Biology");
     const media = this.renderField(form, "Media (optional)", "text", "![[diagram.png]]");
     const actions = add.createDiv({ cls: "qt-row qt-study-actions" });
-    actions.createEl("button", { text: "Add word", cls: "mod-cta" }).addEventListener("click", async () => {
+    actions.createEl("button", { text: t("study-workspace-view_0146"), cls: "mod-cta" }).addEventListener("click", async () => {
       const word = await this.plugin.addVocabWord({ term: term.value, definition: definition.value, example: example.value, language: language.value, media: media.value });
       if (!word) {
         this.saveMessage("Add a term first.");
@@ -1623,12 +1671,12 @@ class StudyWorkspaceView extends ItemView {
     const hasWords = data.words.length > 0;
     if (!hasWords) this.renderTabsEmpty(root, "No words yet. Add one above, or open the bulk list when you have several ready.");
     const bulk = root.createEl("details", { cls: "qt-study-card qt-workspace-disclosure" });
-    bulk.createEl("summary", { cls: "qt-workspace-disclosure-title", text: "Bulk import a word list" });
-    bulk.createDiv({ cls: "qt-hint", text: "One word per line: term | definition | optional example | optional media (a vault embed, link or file path)." });
+    bulk.createEl("summary", { cls: "qt-workspace-disclosure-title", text: t("study-workspace-view_0147") });
+    bulk.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0148") });
     const bulkForm = bulk.createDiv({ cls: "qt-study-form" });
     const lines = this.renderTextarea(bulkForm, "Words", "ATP | energy currency | ATP powers the cell.", "", 5);
     const bulkActions = bulk.createDiv({ cls: "qt-row qt-study-actions" });
-    bulkActions.createEl("button", { text: "Import words" }).addEventListener("click", async () => {
+    bulkActions.createEl("button", { text: t("study-workspace-view_0149") }).addEventListener("click", async () => {
       const result = await this.plugin.importVocabWords(lines.value);
       this.saveMessage(result.count ? `Imported ${result.count} word${result.count === 1 ? "" : "s"}.${result.issues.length ? ` ${result.issues[0]}` : ""}` : "No valid lines. Use term | definition.");
       this.render();
@@ -1650,8 +1698,8 @@ class StudyWorkspaceView extends ItemView {
     stat(summary.learned, "reviewed");
     stat(summary.accuracy ? `${summary.accuracy}%` : "—", "accuracy");
     const listCard = root.createDiv({ cls: "qt-study-card" });
-    listCard.createEl("h3", { text: "Dictionary" });
-    const filter = listCard.createEl("input", { cls: "qt-input", type: "search", attr: { "aria-label": "Search vocabulary" } });
+    listCard.createEl("h3", { text: t("study-workspace-view_0150") });
+    const filter = listCard.createEl("input", { cls: "qt-input", type: "search", attr: { "aria-label": t("study-workspace-view_0151") } });
     filter.placeholder = "Search terms, definitions and examples";
     filter.value = this.vocabFilter;
     filter.addEventListener("input", () => {
@@ -1679,7 +1727,13 @@ class StudyWorkspaceView extends ItemView {
       const statsText = word.reviews
         ? `${word.reviews} review${word.reviews === 1 ? "" : "s"} · ${word.correct || 0}/${word.reviews} correct · streak ${word.streak || 0}${word.lapses ? ` · ${word.lapses} lapse${word.lapses === 1 ? "" : "s"}` : ""} · due ${word.due || "now"}`
         : "New";
-      main.createDiv({ cls: "qt-study-row-meta", text: `${word.language ? `${word.language} · ` : ""}${statsText}` });
+      main.createDiv({
+        cls: "qt-study-row-meta",
+        text: t("study-workspace-view_0152", {
+          lang: word.language ? t("study-workspace-view_0152-lang", { lang: word.language }) : "",
+          stats: statsText,
+        }),
+      });
       const buttons = row.createDiv({ cls: "qt-study-row-actions" });
       for (const [grade, label] of [["again", "Again"], ["good", "Good"], ["easy", "Easy"]]) {
         buttons.createEl("button", { text: label }).addEventListener("click", async () => {
@@ -1689,7 +1743,7 @@ class StudyWorkspaceView extends ItemView {
         });
       }
       buttons
-        .createEl("button", { text: "Delete", cls: "qt-danger", attr: { "aria-label": `Delete word ${word.term}` } })
+        .createEl("button", { text: t("study-workspace-view_0153"), cls: "qt-danger", attr: { "aria-label": `Delete word ${word.term}` } })
         .addEventListener("click", async () => {
           await this.plugin.deleteWithUndo({ label: word.term, remove: () => this.plugin.removeVocabWord(word.id), onChange: () => this.render() });
         });
@@ -1700,13 +1754,13 @@ class StudyWorkspaceView extends ItemView {
   /** Read-only glossary from the vault's own `Term: definition` lines. */
   renderGlossary(root) {
     const card = root.createEl("details", { cls: "qt-study-card qt-workspace-disclosure", attr: this.glossaryData ? { open: "" } : {} });
-    card.createEl("summary", { cls: "qt-workspace-disclosure-title", text: "Glossary from your notes (read-only)" });
+    card.createEl("summary", { cls: "qt-workspace-disclosure-title", text: t("study-workspace-view_0154") });
     card.createDiv({
       cls: "qt-hint",
-      text: "Reads \"Term: definition\" lines and two-column tables in this vault's Markdown notes. The index only reads: no note is edited or rewritten, and no word leaves your vault.",
+      text: t("study-workspace-view_0155"),
     });
     const actions = card.createDiv({ cls: "qt-row qt-study-actions" });
-    actions.createEl("button", { text: "Build glossary" }).addEventListener("click", async () => {
+    actions.createEl("button", { text: t("study-workspace-view_0156") }).addEventListener("click", async () => {
       try {
         this.glossaryData = await this.plugin.scanGlossary();
         this.saveMessage(
@@ -1744,7 +1798,7 @@ class StudyWorkspaceView extends ItemView {
       main.createDiv({ cls: "qt-study-row-meta", text: row.definition });
       main.createDiv({ cls: "qt-study-row-meta", text: row.path ? `${row.path}:${row.line}` : "Vocabulary list" });
       const buttons = item.createDiv({ cls: "qt-row qt-study-row-actions" });
-      if (row.path) buttons.createEl("button", { text: "Open note" }).addEventListener("click", () => this.app.workspace.openLinkText(row.path, "", false));
+      if (row.path) buttons.createEl("button", { text: t("study-workspace-view_0157") }).addEventListener("click", () => this.app.workspace.openLinkText(row.path, "", false));
     }
     this.renderWordNet(root);
   }
@@ -1754,10 +1808,10 @@ class StudyWorkspaceView extends ItemView {
     const status = this.plugin.wordNetStatus();
     if (!status.enabled) return;
     const card = root.createEl("details", { cls: "qt-study-card qt-workspace-disclosure", attr: status.loaded ? { open: "" } : {} });
-    card.createEl("summary", { cls: "qt-workspace-disclosure-title", text: "WordNet offline dictionary" });
+    card.createEl("summary", { cls: "qt-workspace-disclosure-title", text: t("study-workspace-view_0158") });
     card.createDiv({
       cls: "qt-hint",
-      text: "Reads the four standard WordNet data files from a vault folder. Nothing is bundled, downloaded or sent anywhere; imported data stays in your vault.",
+      text: t("study-workspace-view_0159"),
     });
     card.createDiv({
       cls: "qt-study-row-meta",
@@ -1766,8 +1820,8 @@ class StudyWorkspaceView extends ItemView {
         : `Not loaded. Data folder: ${status.folder}`,
     });
     const actions = card.createDiv({ cls: "qt-row qt-study-actions" });
-    const importButton = actions.createEl("button", { text: "Import WordNet files", cls: "mod-cta" });
-    const input = card.createEl("input", { cls: "qt-hidden", attr: { type: "file", accept: ".noun,.verb,.adj,.adv", multiple: "", "aria-label": "WordNet import files" } });
+    const importButton = actions.createEl("button", { text: t("study-workspace-view_0160"), cls: "mod-cta" });
+    const input = card.createEl("input", { cls: "qt-hidden", attr: { type: "file", accept: ".noun,.verb,.adj,.adv", multiple: "", "aria-label": t("study-workspace-view_0161") } });
     input.style.display = "none";
     importButton.addEventListener("click", () => input.click());
     input.addEventListener("change", async () => {
@@ -1787,7 +1841,7 @@ class StudyWorkspaceView extends ItemView {
       this.saveMessage(result.ok ? `Imported ${result.stats.synsets} synsets from ${result.folder}.` : result.message || "Could not import WordNet.");
       this.render();
     });
-    actions.createEl("button", { text: "Load from folder" }).addEventListener("click", async () => {
+    actions.createEl("button", { text: t("study-workspace-view_0162") }).addEventListener("click", async () => {
       const result = await this.plugin.loadWordNet();
       this.saveMessage(result.ok ? `Loaded ${result.stats.words.toLocaleString()} words from ${result.folder}.` : result.message || "Could not load WordNet.");
       this.render();
@@ -1801,7 +1855,7 @@ class StudyWorkspaceView extends ItemView {
     this.claimFocus("focus:wordnet-filter", field);
     const query = str(this.wordNetFilter).trim();
     if (!query) {
-      card.createDiv({ cls: "qt-study-row-meta", text: "Type a word to see every sense, its gloss, synonyms and selected relations." });
+      card.createDiv({ cls: "qt-study-row-meta", text: t("study-workspace-view_0163") });
       return;
     }
     const result = this.plugin.wordNetLookup(query);
@@ -1841,13 +1895,13 @@ class StudyWorkspaceView extends ItemView {
     const summary = subjectSummary(data.subjects, data.absences, lectures, { settings: this.plugin.calendarSettings() });
     const filtered = summary.filter((subject) => !this.subjectFilter || `${subject.name} ${subject.folder} ${subject.notes} ${(subject.projects || []).map((project) => project.title).join(" ")}`.toLowerCase().includes(this.subjectFilter));
     const add = root.createDiv({ cls: "qt-study-card" });
-    add.createEl("h3", { text: "Add a subject" });
+    add.createEl("h3", { text: t("study-workspace-view_0164") });
     const form = add.createDiv({ cls: "qt-study-form" });
     const name = this.renderField(form, "Subject", "text", "Biology");
     const folder = this.renderField(form, "Folder", "text", "Courses/Biology");
     const color = this.renderField(form, "Color", "text", "#7c9cf5");
     const actions = add.createDiv({ cls: "qt-row qt-study-actions" });
-    actions.createEl("button", { text: "Add subject", cls: "mod-cta" }).addEventListener("click", async () => {
+    actions.createEl("button", { text: t("study-workspace-view_0165"), cls: "mod-cta" }).addEventListener("click", async () => {
       const subject = await this.plugin.addStudySubject({ name: name.value, folder: folder.value, color: color.value });
       if (!subject) {
         this.saveMessage("Add a subject name first.");
@@ -1862,8 +1916,8 @@ class StudyWorkspaceView extends ItemView {
       return;
     }
     const search = root.createDiv({ cls: "qt-study-card" });
-    search.createEl("h3", { text: "Subjects" });
-    const filter = search.createEl("input", { cls: "qt-input", type: "search", attr: { "aria-label": "Search subjects" } });
+    search.createEl("h3", { text: t("study-workspace-view_0166") });
+    const filter = search.createEl("input", { cls: "qt-input", type: "search", attr: { "aria-label": t("study-workspace-view_0167") } });
     filter.placeholder = "Search subjects";
     filter.value = this.subjectFilter;
     filter.addEventListener("input", () => {
@@ -1872,7 +1926,7 @@ class StudyWorkspaceView extends ItemView {
     });
     this.claimFocus("focus:subject-filter", filter);
     if (!filtered.length) {
-      search.createDiv({ cls: "qt-study-empty qt-workspace-filter-empty", text: "No subject matches that search." });
+      search.createDiv({ cls: "qt-study-empty qt-workspace-filter-empty", text: t("study-workspace-view_0168") });
     } else {
       const list = search.createDiv({ cls: "qt-study-list" });
       for (const subject of filtered) {
@@ -1895,25 +1949,25 @@ class StudyWorkspaceView extends ItemView {
             this.render();
           });
           projectRow
-            .createEl("button", { text: "Delete", cls: "qt-danger", attr: { "aria-label": `Delete project ${project.title}` } })
+            .createEl("button", { text: t("study-workspace-view_0169"), cls: "qt-danger", attr: { "aria-label": `Delete project ${project.title}` } })
             .addEventListener("click", async () => {
               await this.plugin.deleteWithUndo({ label: project.title, remove: () => this.plugin.removeStudyProject(subject.id, project.id), onChange: () => this.render() });
             });
         }
         const buttons = row.createDiv({ cls: "qt-study-row-actions" });
         buttons
-          .createEl("button", { text: "Delete", cls: "qt-danger", attr: { "aria-label": `Delete subject ${subject.name}` } })
+          .createEl("button", { text: t("study-workspace-view_0170"), cls: "qt-danger", attr: { "aria-label": `Delete subject ${subject.name}` } })
           .addEventListener("click", async () => {
             await this.plugin.deleteWithUndo({ label: subject.name, remove: () => this.plugin.removeStudySubject(subject.id), onChange: () => this.render() });
           });
       }
     }
     const projectCard = root.createDiv({ cls: "qt-study-card" });
-    projectCard.createEl("h3", { text: "Add a project" });
+    projectCard.createEl("h3", { text: t("study-workspace-view_0171") });
     if (!data.subjects.length) {
-      projectCard.createDiv({ cls: "qt-study-empty", text: "Add a subject before adding a project." });
+      projectCard.createDiv({ cls: "qt-study-empty", text: t("study-workspace-view_0172") });
     } else {
-      projectCard.createDiv({ cls: "qt-hint", text: "Projects are local to the subject and never create notes. Mark one done when it is submitted." });
+      projectCard.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0173") });
       const projectForm = projectCard.createDiv({ cls: "qt-study-form" });
       const projectSubject = this.renderSelect(
         projectForm,
@@ -1924,7 +1978,7 @@ class StudyWorkspaceView extends ItemView {
       const projectTitle = this.renderField(projectForm, "Project", "text", "Cell lab report");
       const projectDue = this.renderField(projectForm, "Due (optional)", "date", "", "");
       const projectActions = projectCard.createDiv({ cls: "qt-row qt-study-actions" });
-      projectActions.createEl("button", { text: "Add project", cls: "mod-cta" }).addEventListener("click", async () => {
+      projectActions.createEl("button", { text: t("study-workspace-view_0174"), cls: "mod-cta" }).addEventListener("click", async () => {
         const project = await this.plugin.addStudyProject({ subject: projectSubject.value, title: projectTitle.value, due: projectDue.value });
         if (!project) {
           this.saveMessage("Add a project title first.");
@@ -1936,9 +1990,9 @@ class StudyWorkspaceView extends ItemView {
       });
     }
     const absenceCard = root.createDiv({ cls: "qt-study-card" });
-    absenceCard.createEl("h3", { text: "Log an absence" });
+    absenceCard.createEl("h3", { text: t("study-workspace-view_0175") });
     if (!data.subjects.length) {
-      absenceCard.createDiv({ cls: "qt-study-empty", text: "Add a subject before logging an absence." });
+      absenceCard.createDiv({ cls: "qt-study-empty", text: t("study-workspace-view_0176") });
       return;
     }
     const absenceForm = absenceCard.createDiv({ cls: "qt-study-form" });
@@ -1951,7 +2005,7 @@ class StudyWorkspaceView extends ItemView {
     const date = this.renderField(absenceForm, "Date", "date", "", localDate());
     const reason = this.renderField(absenceForm, "Reason (optional)", "text", "Medical appointment");
     const absenceActions = absenceCard.createDiv({ cls: "qt-row qt-study-actions" });
-    absenceActions.createEl("button", { text: "Add absence" }).addEventListener("click", async () => {
+    absenceActions.createEl("button", { text: t("study-workspace-view_0177") }).addEventListener("click", async () => {
       const absence = await this.plugin.addStudyAbsence({ subject: subjectSelect.value, date: date.value, reason: reason.value });
       if (!absence) {
         this.saveMessage("Choose a subject and a real date.");
@@ -1969,7 +2023,7 @@ class StudyWorkspaceView extends ItemView {
       main.createDiv({ cls: "qt-study-row-title", text: `${absence.subject} · ${absence.date}` });
       if (absence.reason) main.createDiv({ cls: "qt-study-row-meta", text: absence.reason });
       row
-        .createEl("button", { text: "Delete", cls: "qt-danger", attr: { "aria-label": `Delete absence for ${absence.subject} on ${absence.date}` } })
+        .createEl("button", { text: t("study-workspace-view_0178"), cls: "qt-danger", attr: { "aria-label": `Delete absence for ${absence.subject} on ${absence.date}` } })
         .addEventListener("click", async () => {
           await this.plugin.deleteWithUndo({ label: `${absence.subject} on ${absence.date}`, remove: () => this.plugin.removeStudyAbsence(absence.id), onChange: () => this.render() });
         });
@@ -1983,8 +2037,8 @@ class StudyWorkspaceView extends ItemView {
     const feynman = this.settings().feynmanLearning;
     const sessions = feynman.sessions.filter((session) => session.completed || ["explain", "gaps", "simplify", "teach"].some((key) => session.answers && session.answers[key]));
     const card = root.createDiv({ cls: "qt-study-card" });
-    card.createEl("h3", { text: "Feynman AI feedback" });
-    card.createDiv({ cls: "qt-hint", text: "An optional second opinion on a saved explanation. Your own 1-5 score stays unchanged; this adds separate AI scores and two sentences of feedback." });
+    card.createEl("h3", { text: t("study-workspace-view_0179") });
+    card.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0180") });
     if (!sessions.length) {
       this.renderTabsEmpty(root, "No explanation has an answer yet. Complete a Feynman cycle first.");
       return;
@@ -1994,7 +2048,12 @@ class StudyWorkspaceView extends ItemView {
     const select = this.renderSelect(
       form,
       "Explanation",
-      sessions.map((session) => ({ value: session.id, label: `${session.topic}${session.course ? ` · ${session.course}` : ""}` })),
+      sessions.map((session) => ({
+        value: session.id,
+        label: session.course
+          ? t("study-workspace-view_0196", { topic: session.topic, course: session.course })
+          : session.topic,
+      })),
       this.feynmanAiId
     );
     select.addEventListener("change", () => {
@@ -2002,9 +2061,9 @@ class StudyWorkspaceView extends ItemView {
       this.render();
     });
     const active = sessions.find((session) => session.id === this.feynmanAiId) || sessions[0];
-    if (!aiOn) card.createDiv({ cls: "qt-study-row-meta", text: "AI features are off. Turn them on under Settings, MCQ Tracker, AI and choose a provider first." });
+    if (!aiOn) card.createDiv({ cls: "qt-study-row-meta", text: t("study-workspace-view_0181") });
     const actions = card.createDiv({ cls: "qt-row qt-study-actions" });
-    const scoreButton = actions.createEl("button", { text: "Score with AI", cls: "mod-cta" });
+    const scoreButton = actions.createEl("button", { text: t("study-workspace-view_0182"), cls: "mod-cta" });
     if (!aiOn) scoreButton.disabled = true;
     scoreButton.addEventListener("click", async () => {
       try {
@@ -2020,7 +2079,7 @@ class StudyWorkspaceView extends ItemView {
       card.createDiv({ cls: "qt-study-row-meta", text: `AI average ${active.aiAverage || 0}/5 · clarity ${scores.clarity} · accuracy ${scores.accuracy} · simplicity ${scores.simplicity}` });
       if (active.aiFeedback) card.createDiv({ cls: "qt-study-next-meta", text: active.aiFeedback });
       actions
-        .createEl("button", { text: "Clear AI feedback", cls: "qt-danger", attr: { "aria-label": `Clear AI feedback for ${active.topic}` } })
+        .createEl("button", { text: t("study-workspace-view_0183"), cls: "qt-danger", attr: { "aria-label": `Clear AI feedback for ${active.topic}` } })
         .addEventListener("click", async () => {
           await this.plugin.deleteWithUndo({
             label: `AI feedback for ${active.topic}`,
@@ -2032,7 +2091,7 @@ class StudyWorkspaceView extends ItemView {
           });
         });
     } else {
-      card.createDiv({ cls: "qt-study-row-meta", text: "No AI feedback stored for this explanation yet." });
+      card.createDiv({ cls: "qt-study-row-meta", text: t("study-workspace-view_0184") });
     }
   }
 
@@ -2040,7 +2099,7 @@ class StudyWorkspaceView extends ItemView {
 
   timeBlockProjectOptions(data) {
     return [
-      { value: "", label: "No project or domain" },
+      { value: "", label: t("study-workspace-view_0185") },
       ...data.projects.map((project) => ({ value: project.id, label: project.kind === "domain" ? "Domain · " + project.name : project.name })),
     ];
   }
@@ -2073,14 +2132,14 @@ class StudyWorkspaceView extends ItemView {
     if (!calendar || !calendar.enabled || data.showCalendar === false) return;
     const summary = timeBlocks.calendarDaySummary(calendar.events, date, data.blocks);
     const card = root.createDiv({ cls: "qt-study-card qt-time-blocks-calendar" });
-    card.createEl("h3", { text: "Calendar" });
-    card.createDiv({ cls: "qt-hint", text: "Read-only classes and events from the current calendar. A block that shares their time is marked here; calendar entries are never edited, moved or copied." });
+    card.createEl("h3", { text: t("study-workspace-view_0186") });
+    card.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0187") });
     card.createDiv({
       cls: "qt-study-row-meta",
       text: summary.events + " event" + (summary.events === 1 ? "" : "s") + " · " + timeBlocks.durationLabel(summary.busyMinutes) + " booked" + (summary.conflicts ? " · " + summary.conflicts + " block" + (summary.conflicts === 1 ? "" : "s") + " overlap" : ""),
     });
     if (!summary.rows.length) {
-      card.createDiv({ cls: "qt-hint", text: "No calendar events on this day. The planner stays usable with the calendar module off." });
+      card.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0188") });
       return;
     }
     const list = card.createDiv({ cls: "qt-study-list" });
@@ -2098,21 +2157,21 @@ class StudyWorkspaceView extends ItemView {
 
   timeBlockDateControls(root) {
     const controls = root.createDiv({ cls: "qt-row qt-time-blocks-date" });
-    controls.createEl("button", { text: "Previous day", attr: { "aria-label": "Previous day" } }).addEventListener("click", () => {
+    controls.createEl("button", { text: t("study-workspace-view_0189"), attr: { "aria-label": t("study-workspace-view_0190") } }).addEventListener("click", () => {
       this.timeBlockDate = timeBlocks.addDays(this.timeBlockDate, -1);
       this.render();
     });
-    const date = controls.createEl("input", { cls: "qt-input", type: "date", attr: { "aria-label": "Time-block day" } });
+    const date = controls.createEl("input", { cls: "qt-input", type: "date", attr: { "aria-label": t("study-workspace-view_0191") } });
     date.value = this.timeBlockDate;
     date.addEventListener("change", () => {
       this.timeBlockDate = timeBlocks.dayValue(date.value) || localDate();
       this.render();
     });
-    controls.createEl("button", { text: "Today" }).addEventListener("click", () => {
+    controls.createEl("button", { text: t("study-workspace-view_0192") }).addEventListener("click", () => {
       this.timeBlockDate = localDate();
       this.render();
     });
-    controls.createEl("button", { text: "Next day", attr: { "aria-label": "Next day" } }).addEventListener("click", () => {
+    controls.createEl("button", { text: t("study-workspace-view_0193"), attr: { "aria-label": t("study-workspace-view_0194") } }).addEventListener("click", () => {
       this.timeBlockDate = timeBlocks.addDays(this.timeBlockDate, 1);
       this.render();
     });
@@ -2131,7 +2190,7 @@ class StudyWorkspaceView extends ItemView {
       ["projects", "Projects & domains"],
       ["timeline", "Timeline"],
     ];
-    const nav = root.createDiv({ cls: "qt-time-blocks-nav", attr: { "aria-label": "Time-block views" } });
+    const nav = root.createDiv({ cls: "qt-time-blocks-nav", attr: { "aria-label": t("study-workspace-view_0195") } });
     for (const [id, label] of labels) {
       const button = nav.createEl("button", { text: label, cls: "qt-time-blocks-nav-button" });
       if (this.timeBlockView === id) button.addClass("is-active");
@@ -2163,8 +2222,8 @@ class StudyWorkspaceView extends ItemView {
     const rows = timeBlocks.subjectColorRows(data.blocks, data.subjectColors, data.projects);
     if (!rows.length) return;
     const card = root.createEl("details", { cls: "qt-study-card qt-workspace-disclosure" });
-    card.createEl("summary", { cls: "qt-workspace-disclosure-title", text: "Subject colours" });
-    card.createDiv({ cls: "qt-hint", text: "Give a course its own colour. A course colour tints that course's blocks in Day and Week; a block without one keeps its project colour. Colours are local to the planner and write no note." });
+    card.createEl("summary", { cls: "qt-workspace-disclosure-title", text: t("study-workspace-view_0196") });
+    card.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0197") });
     const list = card.createDiv({ cls: "qt-study-list" });
     for (const row of rows) {
       const item = list.createDiv({ cls: "qt-study-row qt-time-block-color-row" });
@@ -2179,7 +2238,7 @@ class StudyWorkspaceView extends ItemView {
         this.saveMessage("Colour saved for " + row.course + ".");
         this.render();
       });
-      field.createEl("button", { text: "Clear" }).addEventListener("click", async () => {
+      field.createEl("button", { text: t("study-workspace-view_0198") }).addEventListener("click", async () => {
         await this.plugin.setTimeBlockSubjectColor(row.course, "");
         this.saveMessage("Colour cleared for " + row.course + ".");
         this.render();
@@ -2194,15 +2253,15 @@ class StudyWorkspaceView extends ItemView {
     const pxPerMinute = 1.1;
     const card = root.createDiv({ cls: "qt-study-card qt-time-blocks-canvas-card" });
     const head = card.createDiv({ cls: "qt-workspace-head" });
-    head.createEl("h3", { text: "Day timeline" });
-    head.createSpan({ cls: "qt-study-row-meta", text: "Drag empty time to create · drag a block to move · drag its bottom edge to resize · or Tab to a block: arrow keys move it, Shift+arrows resize it, Enter opens Edit" });
+    head.createEl("h3", { text: t("study-workspace-view_0199") });
+    head.createSpan({ cls: "qt-study-row-meta", text: t("study-workspace-view_0200") });
     // The rail is pointer-first, but every action it offers is also on the
     // keyboard: Tab reaches the canvas, then each block; a block moves with the
     // arrow keys, resizes with Shift+arrows, and opens its editor with Enter.
     const canvas = card.createDiv({
       cls: "qt-time-blocks-canvas",
       attr: {
-        "aria-label": "Day timeline. Tab to a block to move it with the arrow keys, resize it with Shift and the arrow keys, or open its editor with Enter.",
+        "aria-label": t("study-workspace-view_0201"),
         role: "group",
         tabindex: "0",
       },
@@ -2372,13 +2431,13 @@ class StudyWorkspaceView extends ItemView {
   renderTimeBlockDay(root, data) {
     const dayControls = root.createDiv({ cls: "qt-study-card" });
     const head = dayControls.createDiv({ cls: "qt-workspace-head" });
-    head.createEl("h3", { text: "Day plan" });
+    head.createEl("h3", { text: t("study-workspace-view_0202") });
     this.timeBlockDateControls(head);
-    dayControls.createDiv({ cls: "qt-hint", text: "Blocks own the time; tasks live inside them. Add an existing study task from the Backlog, or write a small task directly here." });
+    dayControls.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0203") });
     this.renderTimeBlockCalendar(root, data, this.timeBlockDate, this.timeBlockCalendar());
     this.renderTimeBlockCanvas(root, data);
     const write = dayControls.createDiv({ cls: "qt-row qt-study-actions" });
-    write.createEl("button", { text: "Write day note" }).addEventListener("click", async () => {
+    write.createEl("button", { text: t("study-workspace-view_0204") }).addEventListener("click", async () => {
       try {
         const path = await this.plugin.writeTimeBlockDay(this.timeBlockDate);
         this.saveMessage("Saved " + path + ".");
@@ -2387,19 +2446,19 @@ class StudyWorkspaceView extends ItemView {
       }
       this.render();
     });
-    write.createEl("button", { text: "Preview daily note" }).addEventListener("click", async () => {
+    write.createEl("button", { text: t("study-workspace-view_0205") }).addEventListener("click", async () => {
       this.timeBlockDailyPreview = await this.plugin.previewTimeBlockDayNote(this.timeBlockDate);
       this.saveMessage(this.timeBlockDailyPreview.ok ? "Daily-note lines previewed." : this.timeBlockDailyPreview.message);
       this.render();
     });
     if (this.timeBlockDailyPreview && this.timeBlockDailyPreview.date === this.timeBlockDate) this.renderTimeBlockDailyNote(root);
-    write.createEl("button", { text: "Guided tour" }).addEventListener("click", () => {
+    write.createEl("button", { text: t("study-workspace-view_0206") }).addEventListener("click", () => {
       this.plugin.openTimeBlocksTour();
       this.saveMessage("Use Back and Next in the tour, then Open Day view.");
     });
     const projectOptions = this.timeBlockProjectOptions(data);
     const add = root.createEl("details", { cls: "qt-study-card qt-workspace-disclosure" });
-    add.createEl("summary", { cls: "qt-workspace-disclosure-title", text: "Add a time block" });
+    add.createEl("summary", { cls: "qt-workspace-disclosure-title", text: t("study-workspace-view_0207") });
     const form = add.createDiv({ cls: "qt-study-form" });
     const title = this.renderField(form, "Block", "text", "Deep work: cell respiration");
     const start = this.renderField(form, "Start", "time", "", data.dayStart);
@@ -2410,7 +2469,7 @@ class StudyWorkspaceView extends ItemView {
     const tags = this.renderField(form, "Tags (optional)", "text", "focus, exam");
     const notes = this.renderTextarea(form, "Notes (optional)", "What is this block for?", "", 2);
     const actions = add.createDiv({ cls: "qt-row qt-study-actions" });
-    actions.createEl("button", { text: "Add block", cls: "mod-cta" }).addEventListener("click", async () => {
+    actions.createEl("button", { text: t("study-workspace-view_0208"), cls: "mod-cta" }).addEventListener("click", async () => {
       const block = await this.plugin.addTimeBlock({
         date: this.timeBlockDate,
         start: start.value,
@@ -2432,7 +2491,7 @@ class StudyWorkspaceView extends ItemView {
     });
     let blocks = timeBlocks.blocksForDate(data.blocks, this.timeBlockDate);
     const filterRow = root.createDiv({ cls: "qt-row qt-time-block-tag-filter" });
-    const filter = filterRow.createEl("input", { cls: "qt-input", type: "text", attr: { placeholder: "Filter by tag", "aria-label": "Filter blocks by tag" } });
+    const filter = filterRow.createEl("input", { cls: "qt-input", type: "text", attr: { placeholder: t("study-workspace-view_0209"), "aria-label": t("study-workspace-view_0210") } });
     filter.value = this.timeBlockTagFilter || "";
     filter.addEventListener("change", () => {
       this.timeBlockTagFilter = str(filter.value).trim();
@@ -2452,7 +2511,7 @@ class StudyWorkspaceView extends ItemView {
   renderTimeBlockDailyNote(root) {
     const preview = this.timeBlockDailyPreview;
     const card = root.createDiv({ cls: "qt-study-card qt-time-blocks-daily" });
-    card.createEl("h3", { text: "Daily-note preview" });
+    card.createEl("h3", { text: t("study-workspace-view_0211") });
     if (!preview.ok) {
       card.createDiv({ cls: "qt-hint", text: preview.message + " The planner never writes to the daily note." });
       return;
@@ -2463,7 +2522,7 @@ class StudyWorkspaceView extends ItemView {
       text: preview.rows.length + " line" + (preview.rows.length === 1 ? "" : "s") + " · " + preview.newRows.length + " new · " + preview.duplicates + " already planned",
     });
     if (!preview.rows.length) {
-      card.createDiv({ cls: "qt-hint", text: "No HH:MM lines found. Add a line such as 09:00 Cell biology, or 09:00 - 10:30 Problem set." });
+      card.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0212") });
       return;
     }
     const list = card.createDiv({ cls: "qt-study-list" });
@@ -2471,7 +2530,7 @@ class StudyWorkspaceView extends ItemView {
       const item = list.createDiv({ cls: "qt-study-row qt-time-block-daily-row" + (row.duplicate ? " is-duplicate" : "") });
       const main = item.createDiv({ cls: "qt-study-row-main" });
       main.createDiv({ cls: "qt-study-row-title", text: row.start + " – " + row.end + " · " + row.title });
-      if (row.duplicate) main.createDiv({ cls: "qt-study-row-meta", text: "Already planned; it will be skipped." });
+      if (row.duplicate) main.createDiv({ cls: "qt-study-row-meta", text: t("study-workspace-view_0213") });
     }
     const actions = card.createDiv({ cls: "qt-row qt-study-actions" });
     actions.createEl("button", { text: preview.newRows.length ? "Add " + preview.newRows.length + " block" + (preview.newRows.length === 1 ? "" : "s") : "Nothing new to add", cls: "mod-cta" }).addEventListener("click", async () => {
@@ -2481,7 +2540,7 @@ class StudyWorkspaceView extends ItemView {
       this.saveMessage(result.added ? "Added " + result.added + " block" + (result.added === 1 ? "" : "s") + " from " + result.path + "." : "Nothing new to add.");
       this.render();
     });
-    actions.createEl("button", { text: "Open daily note" }).addEventListener("click", () => {
+    actions.createEl("button", { text: t("study-workspace-view_0214") }).addEventListener("click", () => {
       this.app.workspace.openLinkText(preview.path, "", false);
     });
   }
@@ -2522,7 +2581,7 @@ class StudyWorkspaceView extends ItemView {
         this.render();
       });
     actions
-      .createEl("button", { text: "Delete", cls: "qt-danger", attr: { "aria-label": `Delete block ${block.title}` } })
+      .createEl("button", { text: t("study-workspace-view_0215"), cls: "qt-danger", attr: { "aria-label": `Delete block ${block.title}` } })
       .addEventListener("click", async () => {
         await this.plugin.deleteWithUndo({
           label: block.title,
@@ -2545,7 +2604,7 @@ class StudyWorkspaceView extends ItemView {
       const course = this.renderField(form, "Course (optional)", "text", "", block.course);
       const tags = this.renderField(form, "Tags (optional)", "text", "", block.tags.join(", "));
       const notes = this.renderTextarea(form, "Notes (optional)", "", block.notes, 2);
-      form.createEl("button", { text: "Save block", cls: "mod-cta" }).addEventListener("click", async () => {
+      form.createEl("button", { text: t("study-workspace-view_0216"), cls: "mod-cta" }).addEventListener("click", async () => {
         const updated = await this.plugin.updateTimeBlock(block.id, {
           title: title.value,
           start: start.value,
@@ -2628,9 +2687,9 @@ class StudyWorkspaceView extends ItemView {
         this.render();
       });
       const label = row.createDiv({ cls: "qt-time-block-task-title" + (task.done ? " is-done" : ""), text: task.title });
-      if (task.status === "half") label.createSpan({ cls: "qt-study-row-meta", text: " half-done" });
-      else if (task.status === "cancelled") label.createSpan({ cls: "qt-study-row-meta", text: " cancelled" });
-      if (task.studyTaskId) label.createSpan({ cls: "qt-study-row-meta", text: " linked task" });
+      if (task.status === "half") label.createSpan({ cls: "qt-study-row-meta", text: t("study-workspace-view_0217") });
+      else if (task.status === "cancelled") label.createSpan({ cls: "qt-study-row-meta", text: t("study-workspace-view_0218") });
+      if (task.studyTaskId) label.createSpan({ cls: "qt-study-row-meta", text: t("study-workspace-view_0219") });
       const taskEditKey = block.id + ":" + task.id;
       const taskEditing = this.timeBlockTaskEditId === taskEditKey;
       row
@@ -2644,7 +2703,7 @@ class StudyWorkspaceView extends ItemView {
           this.render();
         });
       row
-        .createEl("button", { text: "Remove", cls: "qt-link qt-danger", attr: { "aria-label": `Remove task ${task.title}` } })
+        .createEl("button", { text: t("study-workspace-view_0220"), cls: "qt-link qt-danger", attr: { "aria-label": `Remove task ${task.title}` } })
         .addEventListener("click", async () => {
           await this.plugin.deleteWithUndo({ label: task.title, remove: () => this.plugin.removeTimeBlockTask(block.id, task.id), onChange: () => this.render() });
         });
@@ -2654,7 +2713,7 @@ class StudyWorkspaceView extends ItemView {
         const form = tasks.createDiv({ cls: "qt-study-form qt-time-block-task-edit" });
         const taskTitle = this.renderField(form, "Task", "text", "", task.title);
         const taskDate = this.renderField(form, "Day", "date", "", block.date);
-        form.createEl("button", { text: "Save task", cls: "mod-cta" }).addEventListener("click", async () => {
+        form.createEl("button", { text: t("study-workspace-view_0221"), cls: "mod-cta" }).addEventListener("click", async () => {
           const nextTitle = str(taskTitle.value).trim();
           if (!nextTitle) {
             this.saveMessage("Name the task first.");
@@ -2672,7 +2731,7 @@ class StudyWorkspaceView extends ItemView {
       }
     }
     const addTask = card.createDiv({ cls: "qt-row qt-time-block-task-add" });
-    const input = addTask.createEl("input", { cls: "qt-input", type: "text", attr: { placeholder: "Add a task inside this block", "aria-label": "New task inside this block" } });
+    const input = addTask.createEl("input", { cls: "qt-input", type: "text", attr: { placeholder: t("study-workspace-view_0222"), "aria-label": t("study-workspace-view_0223") } });
     const addBlockTask = async () => {
       if (!str(input.value).trim()) {
         this.saveMessage("Name the task first.");
@@ -2684,7 +2743,7 @@ class StudyWorkspaceView extends ItemView {
       this.focusBlockTaskAfterRender = block.id;
       this.render();
     };
-    addTask.createEl("button", { text: "Add task" }).addEventListener("click", addBlockTask);
+    addTask.createEl("button", { text: t("study-workspace-view_0224") }).addEventListener("click", addBlockTask);
     input.addEventListener("keydown", (event) => {
       if (!event || event.key !== "Enter") return;
       if (typeof event.preventDefault === "function") event.preventDefault();
@@ -2704,7 +2763,7 @@ class StudyWorkspaceView extends ItemView {
       : null;
     const card = root.createDiv({ cls: "qt-study-card" });
     const head = card.createDiv({ cls: "qt-workspace-head" });
-    head.createEl("h3", { text: "Week" });
+    head.createEl("h3", { text: t("study-workspace-view_0225") });
     this.timeBlockDateControls(head);
     card.createDiv({ cls: "qt-study-row-meta", text: week.blocks + " blocks · " + timeBlocks.durationLabel(week.minutes) + " planned · " + week.open + " open tasks" });
     const grid = card.createDiv({ cls: "qt-time-blocks-week" });
@@ -2745,7 +2804,7 @@ class StudyWorkspaceView extends ItemView {
         }
       }
       const blocks = timeBlocks.blocksForDate(data.blocks, day.date);
-      if (!blocks.length) column.createDiv({ cls: "qt-hint", text: "No blocks" });
+      if (!blocks.length) column.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0226") });
       for (const block of blocks) {
         const row = column.createDiv({ cls: "qt-time-blocks-week-block" + (conflictBlockIds.has(block.id) ? " is-conflict" : "") });
         const color = timeBlocks.subjectColorFor(block, data.subjectColors, data.projects);
@@ -2770,7 +2829,7 @@ class StudyWorkspaceView extends ItemView {
           { label: `${block.title} on ${day.date}` }
         );
       }
-      column.createEl("button", { text: "Open day", cls: "qt-link" }).addEventListener("click", () => {
+      column.createEl("button", { text: t("study-workspace-view_0227"), cls: "qt-link" }).addEventListener("click", () => {
         this.timeBlockDate = day.date;
         this.timeBlockView = "day";
         this.render();
@@ -2783,15 +2842,15 @@ class StudyWorkspaceView extends ItemView {
     const dates = week.days.map((day) => day.date);
     const timeline = timeBlocks.projectTimeline(data.blocks, data.projects, 7, dates[6]);
     const card = root.createDiv({ cls: "qt-study-card" });
-    card.createEl("h3", { text: "Grid" });
-    card.createDiv({ cls: "qt-hint", text: "One row per project or domain, one column per day. Minutes come from the blocks; click a cell to open that day." });
+    card.createEl("h3", { text: t("study-workspace-view_0228") });
+    card.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0229") });
     if (!timeline.rows.length) {
       this.renderTabsEmpty(root, "No projects or time blocks yet. Add a project or a block first.");
       return;
     }
     const table = card.createDiv({ cls: "qt-time-blocks-grid" });
     const header = table.createDiv({ cls: "qt-time-blocks-grid-row is-header" });
-    header.createDiv({ cls: "qt-time-blocks-grid-label", text: "Project" });
+    header.createDiv({ cls: "qt-time-blocks-grid-label", text: t("study-workspace-view_0230") });
     for (const date of dates) header.createDiv({ cls: "qt-time-blocks-grid-cell", text: timeBlocks.WEEKDAY_NAMES[timeBlocks.weekdayOf(date)] + " " + date.slice(5) });
     for (const row of timeline.rows) {
       const line = table.createDiv({ cls: "qt-time-blocks-grid-row" });
@@ -2816,15 +2875,15 @@ class StudyWorkspaceView extends ItemView {
     const studyTasks = this.settings().studyTasks.tasks;
     const tasks = timeBlocks.unscheduledStudyTasks(studyTasks, data.blocks, this.timeBlockDate);
     const add = root.createDiv({ cls: "qt-study-card" });
-    add.createEl("h3", { text: "Backlog" });
-    add.createDiv({ cls: "qt-hint", text: "Intentions that have not been placed yet. Existing open study tasks are included; scheduling one puts it in a block without creating a second task." });
+    add.createEl("h3", { text: t("study-workspace-view_0231") });
+    add.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0232") });
     const form = add.createDiv({ cls: "qt-study-form" });
     const intention = this.renderField(form, "New intention", "text", "Review the chapter 4 summary");
     const project = this.renderSelect(form, "Project or domain", this.timeBlockProjectOptions(data), "");
     const course = this.renderField(form, "Course (optional)", "text", "");
     const resurface = this.renderField(form, "Resurface on (optional)", "date", "");
     const addActions = add.createDiv({ cls: "qt-row qt-study-actions" });
-    addActions.createEl("button", { text: "Add to backlog", cls: "mod-cta" }).addEventListener("click", async () => {
+    addActions.createEl("button", { text: t("study-workspace-view_0233"), cls: "mod-cta" }).addEventListener("click", async () => {
       const item = await this.plugin.addTimeBlockBacklog({ title: intention.value, projectId: project.value, course: course.value, resurface: resurface.value });
       if (!item) {
         this.saveMessage("Name the intention first.");
@@ -2834,14 +2893,18 @@ class StudyWorkspaceView extends ItemView {
       this.saveMessage("Backlog intention added.");
       this.render();
     });
-    addActions.createEl("button", { text: "Write Backlog.md" }).addEventListener("click", async () => {
+    addActions.createEl("button", { text: t("study-workspace-view_0234") }).addEventListener("click", async () => {
       const result = await this.plugin.writeTimeBlockBacklogFile();
-      this.saveMessage(result.ok ? "Wrote " + result.items + " item(s) to " + result.path + "." : result.message);
+      this.saveMessage(
+        result.ok
+          ? tp("study-workspace-view_0237", result.items, { n: result.items, path: result.path })
+          : result.message
+      );
       this.render();
     });
     const schedule = root.createDiv({ cls: "qt-study-card" });
-    schedule.createEl("h3", { text: "Place work" });
-    schedule.createDiv({ cls: "qt-hint", text: "Choose where a backlog item should land, then schedule it." });
+    schedule.createEl("h3", { text: t("study-workspace-view_0235") });
+    schedule.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0236") });
     const scheduleForm = schedule.createDiv({ cls: "qt-study-form" });
     const date = this.renderField(scheduleForm, "Date", "date", "", this.timeBlockDate);
     const start = this.renderField(scheduleForm, "Start", "time", "", data.dayStart);
@@ -2857,9 +2920,16 @@ class StudyWorkspaceView extends ItemView {
       const row = list.createDiv({ cls: "qt-study-row" });
       const main = row.createDiv({ cls: "qt-study-row-main" });
       main.createDiv({ cls: "qt-study-row-title", text: task.title });
-      main.createDiv({ cls: "qt-study-row-meta", text: (task.course ? task.course + " · " : "") + (task.due ? "due " + task.due : "no due date") + (task.overdue ? " · overdue" : "") });
+      main.createDiv({
+        cls: "qt-study-row-meta",
+        text: t("study-workspace-view_0236", {
+          course: task.course ? t("study-workspace-view_0236-course", { course: task.course }) : "",
+          due: task.due ? t("study-workspace-view_0236-due", { due: task.due }) : t("study-workspace-view_0236-nodate"),
+          over: task.overdue ? t("study-workspace-view_0236-overdue") : "",
+        }),
+      });
       const buttons = row.createDiv({ cls: "qt-study-row-actions" });
-      buttons.createEl("button", { text: "Schedule", cls: "mod-cta" }).addEventListener("click", async () => {
+      buttons.createEl("button", { text: t("study-workspace-view_0237"), cls: "mod-cta" }).addEventListener("click", async () => {
         const block = await this.plugin.scheduleStudyTask(task.id, scheduleValues());
         this.saveMessage(block ? "Scheduled " + task.title + "." : "Use an end time after the start.");
         this.render();
@@ -2871,13 +2941,13 @@ class StudyWorkspaceView extends ItemView {
       main.createDiv({ cls: "qt-study-row-title", text: item.title });
       main.createDiv({ cls: "qt-study-row-meta", text: (item.projectId ? this.timeBlockProjectName(data, item.projectId) + " · " : "") + (item.resurface ? "resurface " + item.resurface : "unscheduled") });
       const buttons = row.createDiv({ cls: "qt-study-row-actions" });
-      buttons.createEl("button", { text: "Schedule", cls: "mod-cta" }).addEventListener("click", async () => {
+      buttons.createEl("button", { text: t("study-workspace-view_0238"), cls: "mod-cta" }).addEventListener("click", async () => {
         const block = await this.plugin.scheduleTimeBlockBacklog(item.id, scheduleValues());
         this.saveMessage(block ? "Scheduled " + item.title + "." : "Use an end time after the start.");
         this.render();
       });
       buttons
-        .createEl("button", { text: "Delete", cls: "qt-danger", attr: { "aria-label": `Delete backlog item ${item.title}` } })
+        .createEl("button", { text: t("study-workspace-view_0239"), cls: "qt-danger", attr: { "aria-label": `Delete backlog item ${item.title}` } })
         .addEventListener("click", async () => {
           await this.plugin.deleteWithUndo({ label: item.title, remove: () => this.plugin.removeTimeBlockBacklog(item.id), onChange: () => this.render() });
         });
@@ -2886,17 +2956,21 @@ class StudyWorkspaceView extends ItemView {
 
   renderTimeBlockRoutines(root, data) {
     const card = root.createDiv({ cls: "qt-study-card" });
-    card.createEl("h3", { text: "Routines" });
+    card.createEl("h3", { text: t("study-workspace-view_0240") });
     card.createDiv({ cls: "qt-hint", text: "Repeating blocks are offers, not automatic writes. Add the missing routines to " + this.timeBlockDate + " when you want them." });
     const actions = card.createDiv({ cls: "qt-row qt-study-actions" });
-    actions.createEl("button", { text: "Add this day's routines", cls: "mod-cta" }).addEventListener("click", async () => {
+    actions.createEl("button", { text: t("study-workspace-view_0241"), cls: "mod-cta" }).addEventListener("click", async () => {
       const created = await this.plugin.applyTimeBlockRoutines(this.timeBlockDate);
       this.saveMessage(created.length ? "Added " + created.length + " routine block" + (created.length === 1 ? "" : "s") + "." : "This day already has every matching routine.");
       this.render();
     });
-    actions.createEl("button", { text: "Write Routines.md" }).addEventListener("click", async () => {
+    actions.createEl("button", { text: t("study-workspace-view_0242") }).addEventListener("click", async () => {
       const result = await this.plugin.writeTimeBlockRoutinesFile();
-      this.saveMessage(result.ok ? "Wrote " + result.routines + " routine(s) to " + result.path + "." : result.message);
+      this.saveMessage(
+        result.ok
+          ? tp("study-workspace-view_0238", result.routines, { n: result.routines, path: result.path })
+          : result.message
+      );
       this.render();
     });
     const form = card.createDiv({ cls: "qt-study-form" });
@@ -2915,7 +2989,7 @@ class StudyWorkspaceView extends ItemView {
       label.createSpan({ text: timeBlocks.WEEKDAY_NAMES[index] });
     }
     const add = card.createDiv({ cls: "qt-row qt-study-actions" });
-    add.createEl("button", { text: "Add routine" }).addEventListener("click", async () => {
+    add.createEl("button", { text: t("study-workspace-view_0243") }).addEventListener("click", async () => {
       const days = Object.entries(boxes).filter(([, box]) => box.checked).map(([index]) => Number(index));
       const routine = await this.plugin.addTimeBlockRoutine({ title: title.value, start: start.value, end: end.value, type: type.value, projectId: project.value, days });
       if (!routine) {
@@ -2936,7 +3010,7 @@ class StudyWorkspaceView extends ItemView {
       const main = row.createDiv({ cls: "qt-study-row-main" });
       main.createDiv({ cls: "qt-study-row-title", text: routine.title });
       main.createDiv({ cls: "qt-study-row-meta", text: routine.start + "–" + routine.end + " · " + routine.days.map((day) => timeBlocks.WEEKDAY_NAMES[day]).join(", ") });
-      row.createEl("button", { text: "Delete", cls: "qt-danger", attr: { "aria-label": `Delete routine ${routine.title}` } }).addEventListener("click", async () => {
+      row.createEl("button", { text: t("study-workspace-view_0244"), cls: "qt-danger", attr: { "aria-label": `Delete routine ${routine.title}` } }).addEventListener("click", async () => {
         await this.plugin.deleteWithUndo({ label: routine.title, remove: () => this.plugin.removeTimeBlockRoutine(routine.id), onChange: () => this.render() });
       });
     }
@@ -2944,15 +3018,15 @@ class StudyWorkspaceView extends ItemView {
 
   renderTimeBlockProjects(root, data) {
     const card = root.createDiv({ cls: "qt-study-card" });
-    card.createEl("h3", { text: "Projects & domains" });
-    card.createDiv({ cls: "qt-hint", text: "Projects group related work; domains are broader life areas. Both are optional lenses over the same blocks." });
+    card.createEl("h3", { text: t("study-workspace-view_0245") });
+    card.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0246") });
     const form = card.createDiv({ cls: "qt-study-form" });
     const name = this.renderField(form, "Name", "text", "Biology");
-    const kind = this.renderSelect(form, "Kind", [{ value: "project", label: "Project" }, { value: "domain", label: "Domain" }], "project");
+    const kind = this.renderSelect(form, "Kind", [{ value: "project", label: t("study-workspace-view_0247") }, { value: "domain", label: t("study-workspace-view_0248") }], "project");
     const color = this.renderField(form, "Colour (optional)", "text", "#6f8ff5");
     const course = this.renderField(form, "Course (optional)", "text", "Biology");
     const actions = card.createDiv({ cls: "qt-row qt-study-actions" });
-    actions.createEl("button", { text: "Add project or domain", cls: "mod-cta" }).addEventListener("click", async () => {
+    actions.createEl("button", { text: t("study-workspace-view_0249"), cls: "mod-cta" }).addEventListener("click", async () => {
       const project = await this.plugin.addTimeBlockProject({ name: name.value, kind: kind.value, color: color.value, course: course.value });
       if (!project) {
         this.saveMessage("Name the project or domain first.");
@@ -2985,14 +3059,14 @@ class StudyWorkspaceView extends ItemView {
         option.value = status;
         if (status === record.status) option.selected = true;
       }
-      const intensity = history.createEl("input", { cls: "qt-input", type: "number", attr: { min: "0", max: "5", step: "1", placeholder: "Intensity 0–5", "aria-label": "Intensity for " + project.name } });
+      const intensity = history.createEl("input", { cls: "qt-input", type: "number", attr: { min: "0", max: "5", step: "1", placeholder: t("study-workspace-view_0250"), "aria-label": "Intensity for " + project.name } });
       if (record.intensity !== undefined) intensity.value = String(record.intensity);
-      history.createEl("button", { text: "Set status" }).addEventListener("click", async () => {
+      history.createEl("button", { text: t("study-workspace-view_0251") }).addEventListener("click", async () => {
         await this.plugin.setTimeBlockProjectStatus(project.id, state.value, intensity.value === "" ? undefined : intensity.value, "", this.timeBlockDate);
         this.saveMessage("Recorded " + state.value + " for " + project.name + " on " + this.timeBlockDate + ".");
         this.render();
       });
-      row.createEl("button", { text: "Delete", cls: "qt-danger", attr: { "aria-label": `Delete project ${project.name}` } }).addEventListener("click", async () => {
+      row.createEl("button", { text: t("study-workspace-view_0252"), cls: "qt-danger", attr: { "aria-label": `Delete project ${project.name}` } }).addEventListener("click", async () => {
         await this.plugin.deleteWithUndo({ label: project.name, remove: () => this.plugin.removeTimeBlockProject(project.id), onChange: () => this.render() });
       });
     }
@@ -3002,11 +3076,11 @@ class StudyWorkspaceView extends ItemView {
     const timeline = timeBlocks.projectTimeline(data.blocks, data.projects, 14, this.timeBlockDate);
     const totals = timeBlocks.normalizeTimeline(data.blocks);
     const card = root.createDiv({ cls: "qt-study-card" });
-    card.createEl("h3", { text: "Timeline" });
-    card.createDiv({ cls: "qt-hint", text: "The last 14 days of block time, grouped by project or domain. It is history, not a second calendar." });
+    card.createEl("h3", { text: t("study-workspace-view_0253") });
+    card.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0254") });
     card.createDiv({ cls: "qt-study-row-meta", text: totals.blocks + " blocks · " + timeBlocks.durationLabel(totals.totalMinutes) + " total · " + totals.tasks + " tasks" });
     const intensity = timeBlocks.intensityByDay(data.blocks, timeline.dates);
-    const strip = card.createDiv({ cls: "qt-time-blocks-intensity", attr: { "aria-label": "Planned intensity over the last 14 days" } });
+    const strip = card.createDiv({ cls: "qt-time-blocks-intensity", attr: { "aria-label": t("study-workspace-view_0255") } });
     for (const entry of intensity) {
       const bar = strip.createDiv({ cls: "qt-time-blocks-intensity-bar level-" + entry.level });
       bar.style.height = Math.max(6, Math.round((entry.level / 5) * 100)) + "%";
@@ -3035,10 +3109,10 @@ class StudyWorkspaceView extends ItemView {
 
   renderPdfAnnotations(root) {
     const card = root.createDiv({ cls: "qt-study-card" });
-    card.createEl("h3", { text: "PDF annotations" });
-    card.createDiv({ cls: "qt-hint", text: "Read-only index of the .annotations.md sidecars already in the vault. Nothing is created or edited. Each row can copy a [[file.pdf#page=N]] deep link or open the PDF at that page." });
+    card.createEl("h3", { text: t("study-workspace-view_0256") });
+    card.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0257") });
     const actions = card.createDiv({ cls: "qt-row qt-study-actions" });
-    actions.createEl("button", { text: "Scan annotations", cls: "mod-cta" }).addEventListener("click", async () => {
+    actions.createEl("button", { text: t("study-workspace-view_0258"), cls: "mod-cta" }).addEventListener("click", async () => {
       try {
         this.pdfAnnotationData = await this.plugin.getPdfAnnotationIndex();
         this.pdfAnnotationRevision = this.plugin.pdfAnnotationRevision || 0;
@@ -3048,7 +3122,7 @@ class StudyWorkspaceView extends ItemView {
       }
       this.render();
     });
-    actions.createEl("button", { text: "Open annotator" }).addEventListener("click", () => {
+    actions.createEl("button", { text: t("study-workspace-view_0259") }).addEventListener("click", () => {
       const active = this.app.workspace.getActiveFile();
       const rows = this.pdfAnnotationData ? this.pdfAnnotationData.rows : [];
       const pdfPath = active && /\.pdf$/i.test(active.path) ? active.path : rows[0] ? rows[0].pdfPath : "";
@@ -3059,7 +3133,7 @@ class StudyWorkspaceView extends ItemView {
       }
       this.plugin.openPdfInk(pdfPath);
     });
-    actions.createEl("button", { text: "Export Markdown" }).addEventListener("click", async () => {
+    actions.createEl("button", { text: t("study-workspace-view_0260") }).addEventListener("click", async () => {
       const rows = this.pdfAnnotationData ? this.pdfAnnotationData.rows : [];
       try {
         const path = await this.plugin.writePdfAnnotationDigest(rows, "PDF annotations");
@@ -3085,19 +3159,19 @@ class StudyWorkspaceView extends ItemView {
     card.createDiv({ cls: "qt-study-row-meta", text: `${stats.annotations} annotations · ${stats.pdfs} PDFs · ${stats.files} sidecars · ${stats.pages} annotated pages` });
     const typeText = Object.entries(stats.byType).map(([type, count]) => `${type} ${count}`).join(" · ");
     if (typeText) card.createDiv({ cls: "qt-study-row-meta", text: typeText });
-    for (const issue of data.issues.slice(0, 5)) card.createDiv({ cls: "qt-study-row-meta", text: `Warning: ${issue}` });
+    for (const issue of data.issues.slice(0, 5)) card.createDiv({ cls: "qt-study-row-meta", text: t("study-workspace-view_0261", { issue }) });
     if (!data.rows.length) {
       this.renderTabsEmpty(root, "No sidecar annotations found. Annotate a PDF first.");
       return;
     }
     const filters = card.createDiv({ cls: "qt-study-form" });
-    const search = filters.createEl("input", { cls: "qt-input", type: "search", placeholder: "Search quotes, notes and tags", attr: { "aria-label": "Search PDF annotations" } });
+    const search = filters.createEl("input", { cls: "qt-input", type: "search", placeholder: t("study-workspace-view_0262"), attr: { "aria-label": t("study-workspace-view_0263") } });
     search.value = this.pdfAnnotationFilter || "";
     search.addEventListener("input", () => {
       this.pdfAnnotationFilter = search.value;
       this.render();
     });
-    const typeOptions = [{ value: "", label: "All types" }];
+    const typeOptions = [{ value: "", label: t("study-workspace-view_0264") }];
     for (const type of Object.keys(stats.byType).sort()) typeOptions.push({ value: type, label: type });
     const typeSelect = this.renderSelect(filters, "Type", typeOptions, this.pdfAnnotationType || "");
     typeSelect.addEventListener("change", () => {
@@ -3107,7 +3181,7 @@ class StudyWorkspaceView extends ItemView {
     const shown = pdfAnnotations.filterAnnotations(data.rows, { query: this.pdfAnnotationFilter, type: this.pdfAnnotationType });
     card.createDiv({ cls: "qt-study-row-meta", text: `Showing ${shown.length} of ${data.rows.length} annotations` });
     if (!shown.length) {
-      card.createDiv({ cls: "qt-study-empty", text: "No annotation matches that filter." });
+      card.createDiv({ cls: "qt-study-empty", text: t("study-workspace-view_0265") });
       return;
     }
     const list = card.createDiv({ cls: "qt-study-list" });
@@ -3119,14 +3193,14 @@ class StudyWorkspaceView extends ItemView {
       if (row.note) main.createDiv({ cls: "qt-study-row-meta", text: `Note: ${row.note.slice(0, 160)}` });
       if (Array.isArray(row.tags) && row.tags.length) {
         const tags = main.createDiv({ cls: "qt-row qt-pdf-tags" });
-        for (const tag of row.tags) tags.createSpan({ cls: "qt-pdf-tag", text: `#${tag}` });
+        for (const tag of row.tags) tags.createSpan({ cls: "qt-pdf-tag", text: t("study-workspace-view_0266", { tag }) });
       }
       const buttons = item.createDiv({ cls: "qt-study-row-actions" });
-      buttons.createEl("button", { text: "Open PDF" }).addEventListener("click", () => this.app.workspace.openLinkText(row.pdfPath, "", false));
-      buttons.createEl("button", { text: "Open sidecar" }).addEventListener("click", () => this.app.workspace.openLinkText(row.sidecarPath, "", false));
+      buttons.createEl("button", { text: t("study-workspace-view_0267") }).addEventListener("click", () => this.app.workspace.openLinkText(row.pdfPath, "", false));
+      buttons.createEl("button", { text: t("study-workspace-view_0268") }).addEventListener("click", () => this.app.workspace.openLinkText(row.sidecarPath, "", false));
       const annotationHref = pdfAnnotations.annotationLink(row.pdfPath, row.page, row.id);
       if (annotationHref) {
-        buttons.createEl("button", { text: "Copy annotation link" }).addEventListener("click", async () => {
+        buttons.createEl("button", { text: t("study-workspace-view_0269") }).addEventListener("click", async () => {
           try {
             if (typeof navigator === "undefined" || !navigator.clipboard) throw new Error("Clipboard unavailable");
             await navigator.clipboard.writeText(annotationHref);
@@ -3141,7 +3215,7 @@ class StudyWorkspaceView extends ItemView {
       if (pageLink) {
         const subpath = pdfAnnotationIndex.pdfPageSubpath(row.pdfPath, row.page);
         buttons.createEl("button", { text: "Open at page " + row.page }).addEventListener("click", () => this.app.workspace.openLinkText(subpath, "", false));
-        buttons.createEl("button", { text: "Copy page link" }).addEventListener("click", async () => {
+        buttons.createEl("button", { text: t("study-workspace-view_0270") }).addEventListener("click", async () => {
           try {
             if (typeof navigator === "undefined" || !navigator.clipboard) throw new Error("Clipboard unavailable");
             await navigator.clipboard.writeText(pageLink);
@@ -3161,12 +3235,12 @@ class StudyWorkspaceView extends ItemView {
     const data = this.settings().citations;
     const stats = citations.citationStats(data.entries);
     const card = root.createDiv({ cls: "qt-study-card" });
-    card.createEl("h3", { text: "Citations" });
-    card.createDiv({ cls: "qt-hint", text: "Import a .bib file from this vault, keep the parsed entries locally, copy a formatted reference or create a citation note. No reference-manager login, network request or automatic note write is involved." });
+    card.createEl("h3", { text: t("study-workspace-view_0271") });
+    card.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0272") });
     const form = card.createDiv({ cls: "qt-study-form" });
     const path = this.renderField(form, "BibTeX file", "text", "References/library.bib");
     const actions = card.createDiv({ cls: "qt-row qt-study-actions" });
-    actions.createEl("button", { text: "Import .bib", cls: "mod-cta" }).addEventListener("click", async () => {
+    actions.createEl("button", { text: t("study-workspace-view_0273"), cls: "mod-cta" }).addEventListener("click", async () => {
       const result = await this.plugin.importCitationFile(path.value);
       this.saveMessage(result.ok ? "Imported " + result.added + " citation(s); skipped " + result.skipped + " duplicate(s)." : result.message);
       this.render();
@@ -3198,7 +3272,7 @@ class StudyWorkspaceView extends ItemView {
       main.createDiv({ cls: "qt-study-row-meta", text: citations.citationLabel(entry) + (entry.journal ? " · " + entry.journal : "") + (entry.doi ? " · DOI " + entry.doi : "") });
       main.createDiv({ cls: "qt-study-row-meta", text: entry.key + " · " + entry.type + (entry.url ? " · " + entry.url : "") });
       const buttons = item.createDiv({ cls: "qt-row qt-study-row-actions" });
-      buttons.createEl("button", { text: "Copy citation" }).addEventListener("click", async () => {
+      buttons.createEl("button", { text: t("study-workspace-view_0274") }).addEventListener("click", async () => {
         const text = citations.citationText(entry);
         try {
           if (typeof navigator === "undefined" || !navigator.clipboard) throw new Error("Clipboard unavailable");
@@ -3209,13 +3283,13 @@ class StudyWorkspaceView extends ItemView {
         }
         this.render();
       });
-      buttons.createEl("button", { text: "Create note", cls: "mod-cta" }).addEventListener("click", async () => {
+      buttons.createEl("button", { text: t("study-workspace-view_0275"), cls: "mod-cta" }).addEventListener("click", async () => {
         const result = await this.plugin.createCitationNote(entry.id);
         this.saveMessage(result.ok ? "Saved " + result.path + "." : result.message);
         this.render();
       });
       const citationName = entry.title || entry.url || "this citation";
-      buttons.createEl("button", { text: "Delete", cls: "qt-danger", attr: { "aria-label": `Delete citation ${citationName}` } }).addEventListener("click", async () => {
+      buttons.createEl("button", { text: t("study-workspace-view_0276"), cls: "qt-danger", attr: { "aria-label": t("study-workspace-view_0277", { citationName }) } }).addEventListener("click", async () => {
         await this.plugin.deleteWithUndo({ label: citationName, remove: () => this.plugin.removeCitation(entry.id), onChange: () => this.render() });
       });
     }
@@ -3240,7 +3314,7 @@ class StudyWorkspaceView extends ItemView {
       stat(summary.quotes, "quotes");
       if (summary.finishedToday) {
         const done = root.createDiv({ cls: "qt-study-card qt-reading-celebration" });
-        done.createEl("h3", { text: "Finished today" });
+        done.createEl("h3", { text: t("study-workspace-view_0278") });
         done.createDiv({ cls: "qt-hint", text: `${summary.finishedToday} book${summary.finishedToday === 1 ? "" : "s"} finished today. Add a quote while it is fresh.` });
       }
     }
@@ -3248,9 +3322,9 @@ class StudyWorkspaceView extends ItemView {
     const add = hasBooks
       ? root.createEl("details", { cls: "qt-study-card qt-workspace-disclosure" })
       : root.createDiv({ cls: "qt-study-card" });
-    if (hasBooks) add.createEl("summary", { cls: "qt-workspace-disclosure-title", text: "Add another book" });
-    else add.createEl("h3", { text: "Add a book" });
-    add.createDiv({ cls: "qt-hint", text: "A local bookshelf with want, reading and finished shelves, page progress and quotes. Nothing leaves the vault." });
+    if (hasBooks) add.createEl("summary", { cls: "qt-workspace-disclosure-title", text: t("study-workspace-view_0279") });
+    else add.createEl("h3", { text: t("study-workspace-view_0280") });
+    add.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0281") });
     const form = add.createDiv({ cls: "qt-study-form" });
     const title = this.renderField(form, "Title", "text", "Deep Work");
     const author = this.renderField(form, "Author (optional)", "text", "Cal Newport");
@@ -3258,12 +3332,12 @@ class StudyWorkspaceView extends ItemView {
     const bookDue = this.renderField(form, "Due (optional)", "date", "");
     const pages = this.renderField(form, "Pages (optional)", "number", "300");
     const status = this.renderSelect(form, "Shelf", [
-      { value: "want", label: "Want to read" },
-      { value: "reading", label: "Reading" },
-      { value: "finished", label: "Finished" },
+      { value: "want", label: t("study-workspace-view_0282") },
+      { value: "reading", label: t("study-workspace-view_0283") },
+      { value: "finished", label: t("study-workspace-view_0284") },
     ], "want");
     const addActions = add.createDiv({ cls: "qt-row qt-study-actions" });
-    addActions.createEl("button", { text: "Add book", cls: "mod-cta" }).addEventListener("click", async () => {
+    addActions.createEl("button", { text: t("study-workspace-view_0285"), cls: "mod-cta" }).addEventListener("click", async () => {
       const book = await this.plugin.addReadingBook({ title: title.value, author: author.value, course: bookCourse.value, due: bookDue.value, totalPages: pages.value, status: status.value });
       if (!book) {
         this.saveMessage("Add a title first, and avoid adding the same book twice.");
@@ -3279,13 +3353,13 @@ class StudyWorkspaceView extends ItemView {
       return;
     }
     const controls = root.createDiv({ cls: "qt-study-card" });
-    controls.createEl("h3", { text: "Bookshelf" });
+    controls.createEl("h3", { text: t("study-workspace-view_0286") });
     controls.createDiv({ cls: "qt-hint", text: data.hideFinished ? "Finished books are hidden from the All shelf. Choose Finished to see them." : "Use a shelf to narrow the list; page progress and ratings stay local." });
     const filter = this.renderSelect(controls, "Show", [
-      { value: "all", label: "All books" },
-      { value: "reading", label: "Reading" },
-      { value: "want", label: "Want to read" },
-      { value: "finished", label: "Finished" },
+      { value: "all", label: t("study-workspace-view_0287") },
+      { value: "reading", label: t("study-workspace-view_0288") },
+      { value: "want", label: t("study-workspace-view_0289") },
+      { value: "finished", label: t("study-workspace-view_0290") },
     ], this.readingFilter || "all");
     filter.addEventListener("change", () => {
       this.readingFilter = filter.value;
@@ -3313,43 +3387,43 @@ class StudyWorkspaceView extends ItemView {
     }
     const actions = item.createDiv({ cls: "qt-row qt-study-row-actions" });
     if (book.status !== "reading") {
-      actions.createEl("button", { text: "Start" }).addEventListener("click", async () => {
+      actions.createEl("button", { text: t("study-workspace-view_0291") }).addEventListener("click", async () => {
         await this.plugin.updateReadingBook(book.id, { status: "reading" });
         this.render();
       });
     }
     if (book.status !== "finished") {
-      actions.createEl("button", { text: "Finish", cls: "mod-cta" }).addEventListener("click", async () => {
+      actions.createEl("button", { text: t("study-workspace-view_0292"), cls: "mod-cta" }).addEventListener("click", async () => {
         await this.plugin.updateReadingBook(book.id, { status: "finished" });
         this.render();
       });
     } else {
-      actions.createEl("button", { text: "Reopen" }).addEventListener("click", async () => {
+      actions.createEl("button", { text: t("study-workspace-view_0293") }).addEventListener("click", async () => {
         await this.plugin.updateReadingBook(book.id, { status: "reading" });
         this.render();
       });
     }
     if (book.status !== "want") {
-      actions.createEl("button", { text: "Want" }).addEventListener("click", async () => {
+      actions.createEl("button", { text: t("study-workspace-view_0294") }).addEventListener("click", async () => {
         await this.plugin.updateReadingBook(book.id, { status: "want" });
         this.render();
       });
     }
-    actions.createEl("button", { text: "Delete", cls: "qt-danger", attr: { "aria-label": `Delete book ${book.title}` } }).addEventListener("click", async () => {
+    actions.createEl("button", { text: t("study-workspace-view_0295"), cls: "qt-danger", attr: { "aria-label": `Delete book ${book.title}` } }).addEventListener("click", async () => {
       await this.plugin.deleteWithUndo({ label: book.title, remove: () => this.plugin.removeReadingBook(book.id), onChange: () => this.render() });
     });
 
     const tools = item.createEl("details", { cls: "qt-reading-tools qt-workspace-disclosure" });
-    tools.createEl("summary", { cls: "qt-workspace-disclosure-title", text: "Update progress and quotes" });
+    tools.createEl("summary", { cls: "qt-workspace-disclosure-title", text: t("study-workspace-view_0296") });
     const progressForm = tools.createDiv({ cls: "qt-study-form" });
     const page = this.renderField(progressForm, "Current page", "number", "0", String(book.currentPage));
-    progressForm.createEl("button", { text: "Save page" }).addEventListener("click", async () => {
+    progressForm.createEl("button", { text: t("study-workspace-view_0297") }).addEventListener("click", async () => {
       const updated = await this.plugin.setReadingProgress(book.id, page.value);
       this.saveMessage(updated ? `Saved page ${updated.currentPage}.` : "That book is gone.");
       this.render();
     });
     const rating = this.renderSelect(progressForm, "Rating", [
-      { value: "0", label: "No rating" },
+      { value: "0", label: t("study-workspace-view_0298") },
       { value: "1", label: "1 / 5" },
       { value: "2", label: "2 / 5" },
       { value: "3", label: "3 / 5" },
@@ -3364,7 +3438,7 @@ class StudyWorkspaceView extends ItemView {
     const quoteForm = tools.createDiv({ cls: "qt-study-form" });
     const quoteText = this.renderTextarea(quoteForm, "Quote", "A sentence worth keeping", "", 2);
     const quotePage = this.renderField(quoteForm, "Quote page (optional)", "number", "0", "");
-    quoteForm.createEl("button", { text: "Add quote" }).addEventListener("click", async () => {
+    quoteForm.createEl("button", { text: t("study-workspace-view_0299") }).addEventListener("click", async () => {
       const quote = await this.plugin.addReadingQuote(book.id, { text: quoteText.value, page: quotePage.value });
       this.saveMessage(quote ? "Quote saved." : "Write a quote first.");
       this.render();
@@ -3375,8 +3449,14 @@ class StudyWorkspaceView extends ItemView {
         const row = quotes.createDiv({ cls: "qt-study-row" });
         const quoteMain = row.createDiv({ cls: "qt-study-row-main" });
         quoteMain.createDiv({ cls: "qt-study-row-title", text: `“${quote.text}”` });
-        quoteMain.createDiv({ cls: "qt-study-row-meta", text: `${quote.page ? `page ${quote.page} · ` : ""}${quote.addedOn || ""}` });
-        row.createEl("button", { text: "Remove" }).addEventListener("click", async () => {
+        quoteMain.createDiv({
+          cls: "qt-study-row-meta",
+          text: t("study-workspace-view_0300", {
+            page: quote.page ? t("study-workspace-view_0300-page", { page: quote.page }) : "",
+            added: quote.addedOn || "",
+          }),
+        });
+        row.createEl("button", { text: t("study-workspace-view_0301") }).addEventListener("click", async () => {
           await this.plugin.removeReadingQuote(book.id, quote.id);
           this.render();
         });
@@ -3405,8 +3485,8 @@ class StudyWorkspaceView extends ItemView {
       ...data.courseHealth,
     });
     const card = root.createDiv({ cls: "qt-study-card" });
-    card.createEl("h3", { text: "Course health" });
-    card.createDiv({ cls: "qt-hint", text: "Local checks over the course dashboard, topic planner and tasks. No Canvas request, login or note write is made." });
+    card.createEl("h3", { text: t("study-workspace-view_0302") });
+    card.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0303") });
     if (!report.rows.length) {
       this.renderTabsEmpty(root, "Add a subject, a lecture or a grade to build the course list. Every check below is local.");
       return;
@@ -3425,7 +3505,7 @@ class StudyWorkspaceView extends ItemView {
       if (warnings) main.createDiv({ cls: "qt-study-row-meta", text: `${warnings} warning${warnings === 1 ? "" : "s"} to clear` });
       if (typeof this.plugin.openCourseOverview === "function") {
         const buttons = item.createDiv({ cls: "qt-row qt-study-row-actions" });
-        buttons.createEl("button", { text: "Overview" }).addEventListener("click", () => this.plugin.openCourseOverview(row.courseId || row.name));
+        buttons.createEl("button", { text: t("study-workspace-view_0304") }).addEventListener("click", () => this.plugin.openCourseOverview(row.courseId || row.name));
       }
     }
   }
@@ -3437,7 +3517,7 @@ class StudyWorkspaceView extends ItemView {
     const lectures = this.plugin.studyToolsSettings ? this.plugin.studyToolsSettings().lectureLog.lectures : [];
     const transcripts = typeof this.plugin.transcriptionEnabled === "function" && this.plugin.transcriptionEnabled();
     const card = root.createDiv({ cls: "qt-study-card" });
-    card.createEl("h3", { text: "Compile one study note" });
+    card.createEl("h3", { text: t("study-workspace-view_0305") });
     card.createDiv({
       cls: "qt-hint",
       text: transcripts
@@ -3453,7 +3533,7 @@ class StudyWorkspaceView extends ItemView {
       text: `${lectures.length} lecture${lectures.length === 1 ? "" : "s"} in the log${transcripts ? " · transcript notes are included when they exist" : ""} · saves to ${data.folder}`,
     });
     const actions = card.createDiv({ cls: "qt-row qt-study-actions" });
-    actions.createEl("button", { text: "Preview", cls: "mod-cta" }).addEventListener("click", async () => {
+    actions.createEl("button", { text: t("study-workspace-view_0306"), cls: "mod-cta" }).addEventListener("click", async () => {
       const rows = typeof this.plugin.transcriptLectureRows === "function" ? await this.plugin.transcriptLectureRows() : [];
       const compiled = compileLectureNote([...lectures, ...rows], data);
       if (!compiled) {
@@ -3471,7 +3551,7 @@ class StudyWorkspaceView extends ItemView {
       this.render();
     });
     if (this.lecturePreview) {
-      actions.createEl("button", { text: "Save study note" }).addEventListener("click", async () => {
+      actions.createEl("button", { text: t("study-workspace-view_0307") }).addEventListener("click", async () => {
         const path = await this.plugin.saveCompiledLectureNote(this.lecturePreview);
         this.saveMessage(path ? `Saved ${path}.` : "Could not save the study note.");
         this.render();
@@ -3640,8 +3720,8 @@ class StudyWorkspaceView extends ItemView {
   renderReadAloud(root) {
     const data = this.settings().readAloud;
     const card = root.createDiv({ cls: "qt-study-card" });
-    card.createEl("h3", { text: "Read aloud" });
-    card.createDiv({ cls: "qt-hint", text: "Speaks a note with the device voice and highlights the current sentence. Nothing is uploaded; the voice, rate and pitch stay on this device." });
+    card.createEl("h3", { text: t("study-workspace-view_0308") });
+    card.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0309") });
     const form = card.createDiv({ cls: "qt-study-form" });
     const style = this.renderSelect(form, "Style", READ_ALOUD_STYLES.map((entry) => ({ value: entry.id, label: entry.label })), data.style);
     style.addEventListener("change", async () => {
@@ -3661,18 +3741,18 @@ class StudyWorkspaceView extends ItemView {
       await this.plugin.updateReadAloud({ codeBlocks: code.value });
       this.render();
     });
-    const urls = this.renderSelect(form, "Website addresses", [{ value: "keep", label: "Read them" }, { value: "skip", label: "Skip them" }], data.skipUrls ? "skip" : "keep");
+    const urls = this.renderSelect(form, "Website addresses", [{ value: "keep", label: t("study-workspace-view_0310") }, { value: "skip", label: t("study-workspace-view_0311") }], data.skipUrls ? "skip" : "keep");
     urls.addEventListener("change", async () => {
       await this.plugin.updateReadAloud({ skipUrls: urls.value === "skip" });
       this.render();
     });
-    const acronyms = this.renderSelect(form, "Acronyms", [{ value: "natural", label: "Read naturally" }, { value: "spell", label: "Spell out" }], data.spellAcronyms ? "spell" : "natural");
+    const acronyms = this.renderSelect(form, "Acronyms", [{ value: "natural", label: t("study-workspace-view_0312") }, { value: "spell", label: t("study-workspace-view_0313") }], data.spellAcronyms ? "spell" : "natural");
     acronyms.addEventListener("change", async () => {
       await this.plugin.updateReadAloud({ spellAcronyms: acronyms.value === "spell" });
       this.render();
     });
     const memoCard = root.createDiv({ cls: "qt-study-card" });
-    memoCard.createEl("h3", { text: "Voice memo" });
+    memoCard.createEl("h3", { text: t("study-workspace-view_0314") });
     const memoFolder = this.plugin.voiceMemoSettings();
     memoCard.createDiv({ cls: "qt-hint", text: "Record with this device's microphone. Stopping saves the audio to " + memoFolder.folder + (memoFolder.dailyNoteFolder ? " and appends one timestamped line to the day's note in " + memoFolder.dailyNoteFolder : "; set a daily-note folder in settings to also append a line to the day's note") + ". Nothing is uploaded or sent to a model; local transcription is opt-in." });
     const memoLabel = this.renderField(memoCard, "Memo label", "text", "Optional note to add with the recording", this.voiceMemoLabel);
@@ -3681,13 +3761,13 @@ class StudyWorkspaceView extends ItemView {
     });
     const memoActions = memoCard.createDiv({ cls: "qt-row qt-study-actions" });
     if (this.voiceMemoRecorder) {
-      memoActions.createEl("button", { text: "Stop and save", cls: "mod-cta" }).addEventListener("click", () => this.stopVoiceMemo());
+      memoActions.createEl("button", { text: t("study-workspace-view_0315"), cls: "mod-cta" }).addEventListener("click", () => this.stopVoiceMemo());
       memoCard.createDiv({ cls: "qt-study-row-meta", text: "Recording since " + voiceMemo.memoTime(this.voiceMemoStartedAt) + "." });
     } else {
-      memoActions.createEl("button", { text: "Record voice memo", cls: "mod-cta" }).addEventListener("click", () => this.startVoiceMemo());
+      memoActions.createEl("button", { text: t("study-workspace-view_0316"), cls: "mod-cta" }).addEventListener("click", () => this.startVoiceMemo());
       memoCard.createDiv({ cls: "qt-study-row-meta", text: "Audio files are saved as " + voiceMemo.memoPath(memoFolder.folder, new Date(), "audio/webm").replace(/^.*\//, "") + " (the name follows the recording time)." });
       if (this.lastVoiceMemoSaved && this.plugin.transcriptionEnabled()) {
-        memoActions.createEl("button", { text: "Transcribe the last recording" }).addEventListener("click", async () => {
+        memoActions.createEl("button", { text: t("study-workspace-view_0317") }).addEventListener("click", async () => {
           this.saveMessage("Transcribing " + this.lastVoiceMemoSaved + "...");
           this.render();
           const result = await this.plugin.transcribeRecording(this.lastVoiceMemoSaved);
@@ -3698,7 +3778,7 @@ class StudyWorkspaceView extends ItemView {
     }
 
     const load = card.createDiv({ cls: "qt-row qt-study-actions" });
-    load.createEl("button", { text: "Load the active note" }).addEventListener("click", async () => {
+    load.createEl("button", { text: t("study-workspace-view_0318") }).addEventListener("click", async () => {
       const file = this.app.workspace.getActiveFile();
       if (!file) {
         this.saveMessage("Open a note first.");
@@ -3717,7 +3797,7 @@ class StudyWorkspaceView extends ItemView {
     });
     const plan = this.readAloudPlan || buildReadAloudPlan(this.readAloudText, data);
     const actions = card.createDiv({ cls: "qt-row qt-study-actions" });
-    actions.createEl("button", { text: "Start", cls: "mod-cta" }).addEventListener("click", () => {
+    actions.createEl("button", { text: t("study-workspace-view_0319"), cls: "mod-cta" }).addEventListener("click", () => {
       const synth = this.speech();
       if (!synth) {
         this.saveMessage("This device has no speech synthesis available.");
@@ -3746,15 +3826,15 @@ class StudyWorkspaceView extends ItemView {
       this.renderTabsEmpty(root, "Load a note or paste text above to build a speaking plan. Nothing is uploaded and no voice settings leave this device.");
       return;
     }
-    actions.createEl("button", { text: "Pause" }).addEventListener("click", () => {
+    actions.createEl("button", { text: t("study-workspace-view_0320") }).addEventListener("click", () => {
       const synth = this.speech();
       if (synth && synth.pause) synth.pause();
     });
-    actions.createEl("button", { text: "Resume" }).addEventListener("click", () => {
+    actions.createEl("button", { text: t("study-workspace-view_0321") }).addEventListener("click", () => {
       const synth = this.speech();
       if (synth && synth.resume) synth.resume();
     });
-    actions.createEl("button", { text: "Stop" }).addEventListener("click", () => this.stopReadAloud(true));
+    actions.createEl("button", { text: t("study-workspace-view_0322") }).addEventListener("click", () => this.stopReadAloud(true));
     card.createDiv({ cls: "qt-study-row-meta", text: `${plan.sentences.length} sentences · about ${durationLabel(plan.estimatedSeconds)}${plan.truncated ? ` · shortened from ${plan.total}` : ""}` });
     const list = card.createDiv({ cls: "qt-study-list qt-read-aloud-list" });
     plan.sentences.forEach((sentence, index) => {
@@ -3785,8 +3865,8 @@ class StudyWorkspaceView extends ItemView {
   renderAudioBookmarks(root) {
     const data = this.settings().audioBookmarks;
     const card = root.createDiv({ cls: "qt-study-card" });
-    card.createEl("h3", { text: "Add a timestamp bookmark" });
-    card.createDiv({ cls: "qt-hint", text: "Stores a timestamp for an audio attachment and builds a copyable Obsidian link. The plugin does not record or upload audio." });
+    card.createEl("h3", { text: t("study-workspace-view_0323") });
+    card.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0324") });
     const form = card.createDiv({ cls: "qt-study-form" });
     const path = this.renderField(form, "Audio file", "text", "Recordings/lecture-01.mp3", this.bookmarkPath);
     path.addEventListener("input", () => (this.bookmarkPath = path.value));
@@ -3795,7 +3875,7 @@ class StudyWorkspaceView extends ItemView {
     const label = this.renderField(form, "Label (optional)", "text", "Cell respiration", this.bookmarkLabel);
     label.addEventListener("input", () => (this.bookmarkLabel = label.value));
     const actions = card.createDiv({ cls: "qt-row qt-study-actions" });
-    actions.createEl("button", { text: "Add bookmark", cls: "mod-cta" }).addEventListener("click", async () => {
+    actions.createEl("button", { text: t("study-workspace-view_0325"), cls: "mod-cta" }).addEventListener("click", async () => {
       const seconds = parseTimestamp(this.bookmarkAt || "0:00");
       if (seconds < 0) {
         this.saveMessage("Use a timestamp like 1:23 or 01:02:03.");
@@ -3820,7 +3900,7 @@ class StudyWorkspaceView extends ItemView {
       return;
     }
     const listCard = root.createDiv({ cls: "qt-study-card" });
-    listCard.createEl("h3", { text: "Chapters" });
+    listCard.createEl("h3", { text: t("study-workspace-view_0326") });
     const list = listCard.createDiv({ cls: "qt-study-list" });
     for (const audioPath of paths) {
       const chapters = chaptersFor(data.entries, audioPath);
@@ -3831,7 +3911,7 @@ class StudyWorkspaceView extends ItemView {
       for (const chapter of chapters) {
         const row = main.createDiv({ cls: "qt-study-row-meta qt-audio-chapter" });
         row.createSpan({ text: `${chapter.chapter}. ${chapter.atLabel} — ${chapter.label}` });
-        row.createEl("button", { text: "Copy link" }).addEventListener("click", async () => {
+        row.createEl("button", { text: t("study-workspace-view_0327") }).addEventListener("click", async () => {
           const link = bookmarkLink(chapter);
           try {
             await navigator.clipboard.writeText(link);
@@ -3841,7 +3921,7 @@ class StudyWorkspaceView extends ItemView {
           }
           this.render();
         });
-        row.createEl("button", { text: "Delete", cls: "qt-danger", attr: { "aria-label": `Delete bookmark ${chapter.title || chapter.label || "this chapter"}` } }).addEventListener("click", async () => {
+        row.createEl("button", { text: t("study-workspace-view_0328"), cls: "qt-danger", attr: { "aria-label": `Delete bookmark ${chapter.title || chapter.label || "this chapter"}` } }).addEventListener("click", async () => {
           await this.plugin.deleteWithUndo({ label: chapter.title || chapter.label || "the bookmark", remove: () => this.plugin.removeAudioBookmark(chapter.id), onChange: () => this.render() });
         });
       }

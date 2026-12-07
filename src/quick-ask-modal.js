@@ -19,6 +19,7 @@ const {
 } = require("./quick-ask");
 const { normalizeStudyCommands, applyStudyCommand } = require("./study-commands");
 const { insertReplyIntoNote } = require("./agent-note");
+const { t, tp } = require("./strings");
 
 class QuickAskModal extends QtModal {
   constructor(app, plugin, options) {
@@ -85,18 +86,18 @@ class QuickAskModal extends QtModal {
   render() {
     const root = this.contentEl;
     root.empty();
-    root.createEl("h3", { text: "Quick Ask" });
+    root.createEl("h3", { text: t("quick-ask-modal_0013") });
     const source = this.context.path
       ? `Asking beside ${this.context.title || this.context.path}.`
       : "Ask about your selection, a note, or anything study-related.";
     root.createDiv({
       cls: "qt-hint",
-      text: `${source} This uses the same AI provider, request cap and note-context rules as the Study agent.`,
+      text: t("quick-ask-modal_0014", { source }),
     });
 
     const top = root.createDiv({ cls: "qt-row qt-small-row" });
-    this.actionSelect = top.createEl("select", { cls: "qt-select", attr: { "aria-label": "Quick Ask action" } });
-    this.actionSelect.createEl("option", { value: "", text: "Custom question" });
+    this.actionSelect = top.createEl("select", { cls: "qt-select", attr: { "aria-label": t("quick-ask-modal_0015") } });
+    this.actionSelect.createEl("option", { value: "", text: t("quick-ask-modal_0016") });
     for (const action of QUICK_ACTIONS) this.actionSelect.createEl("option", { value: action.id, text: action.label });
     for (const command of this.commands) {
       this.actionSelect.createEl("option", { value: `command:${command.id}`, text: `/${command.id} — ${command.name}` });
@@ -113,7 +114,7 @@ class QuickAskModal extends QtModal {
 
     if (this.context.text) {
       const noteRow = root.createEl("label", { cls: "qt-row qt-small-row qt-quick-note" });
-      this.noteToggle = noteRow.createEl("input", { type: "checkbox", attr: { "aria-label": "Include the full note" } });
+      this.noteToggle = noteRow.createEl("input", { type: "checkbox", attr: { "aria-label": t("quick-ask-modal_0017") } });
       this.noteToggle.checked = this.includeNote;
       noteRow.appendText(" Include the full note (otherwise only the selection is sent)");
       this.noteToggle.addEventListener("change", () => {
@@ -132,7 +133,7 @@ class QuickAskModal extends QtModal {
 
     this.input = root.createEl("textarea", {
       cls: "qt-chat-input qt-quick-input",
-      attr: { rows: "3", placeholder: "Ask a question, or choose an action above...", "aria-label": "Quick Ask question" },
+      attr: { rows: "3", placeholder: t("quick-ask-modal_0018"), "aria-label": t("quick-ask-modal_0019") },
     });
     this.input.value = this.question || this.promptForAction();
     this.input.addEventListener("keydown", (event) => {
@@ -142,20 +143,20 @@ class QuickAskModal extends QtModal {
     });
 
     const sendRow = root.createDiv({ cls: "qt-row qt-small-row" });
-    this.askButton = sendRow.createEl("button", { text: "Ask", cls: "mod-cta" });
+    this.askButton = sendRow.createEl("button", { text: t("quick-ask-modal_0020"), cls: "mod-cta" });
     this.askButton.addEventListener("click", () => this.ask());
-    this.newButton = sendRow.createEl("button", { text: "New question" });
+    this.newButton = sendRow.createEl("button", { text: t("quick-ask-modal_0021") });
     this.newButton.addEventListener("click", () => this.newQuestion());
     this.status = sendRow.createDiv({ cls: "qt-hint qt-quick-status" });
 
     this.answerEl = root.createDiv({ cls: "qt-quick-answer" });
     this.actionsRow = root.createDiv({ cls: "qt-row qt-small-row qt-quick-actions" });
-    this.copyButton = this.actionsRow.createEl("button", { text: "Copy" });
+    this.copyButton = this.actionsRow.createEl("button", { text: t("quick-ask-modal_0022") });
     this.copyButton.addEventListener("click", () => this.copyAnswer());
-    this.insertButton = this.actionsRow.createEl("button", { text: "Insert at cursor" });
+    this.insertButton = this.actionsRow.createEl("button", { text: t("quick-ask-modal_0023") });
     this.insertButton.addEventListener("click", () => this.insertAnswer());
     if (this.originalSelection) {
-      this.replaceButton = this.actionsRow.createEl("button", { text: "Replace selection" });
+      this.replaceButton = this.actionsRow.createEl("button", { text: t("quick-ask-modal_0024") });
       this.replaceButton.addEventListener("click", () => this.replaceAnswer());
     }
     this.paintAnswer();
@@ -184,16 +185,16 @@ class QuickAskModal extends QtModal {
     if (this.busy) return;
     const text = quickAskQuestion(this.input ? this.input.value : "", this.action.startsWith("command:") ? "" : this.action);
     if (!text) {
-      if (this.status) this.status.setText("Type a question or choose an action first.");
+      if (this.status) this.status.setText(t("quick-ask-modal_0001"));
       return;
     }
     if (!this.plugin || !this.plugin.settings || this.plugin.settings.ai.enabled !== true) {
-      if (this.status) this.status.setText("Turn on AI features first (Settings, MCQ Tracker, AI).");
+      if (this.status) this.status.setText(t("quick-ask-modal_0002"));
       return;
     }
     this.busy = true;
     this.answer = "";
-    if (this.status) this.status.setText("Working...");
+    if (this.status) this.status.setText(t("quick-ask-modal_0003"));
     this.paintAnswer();
     try {
       const base = buildGeneralContext(
@@ -214,7 +215,7 @@ class QuickAskModal extends QtModal {
       this.answer = answer;
       this.history = messages.concat([{ role: "assistant", content: answer }]);
       if (this.input) this.input.value = "";
-      if (this.status) this.status.setText("Answer ready. Ask a follow-up, or copy or insert it.");
+      if (this.status) this.status.setText(t("quick-ask-modal_0004"));
     } catch (e) {
       if (this.status) this.status.setText(str(e && e.message ? e.message : e) || "Quick Ask failed.");
     } finally {
@@ -241,9 +242,9 @@ class QuickAskModal extends QtModal {
       const clipboard = typeof navigator !== "undefined" ? navigator.clipboard : null;
       if (!clipboard || typeof clipboard.writeText !== "function") throw new Error("Clipboard unavailable");
       await clipboard.writeText(this.answer);
-      if (this.status) this.status.setText("Copied to the clipboard.");
+      if (this.status) this.status.setText(t("quick-ask-modal_0005"));
     } catch (e) {
-      new Notice("Could not copy the answer. Select it and copy it instead.", 7000);
+      new Notice(t("quick-ask-modal_0006"), 7000);
     }
   }
 
@@ -253,12 +254,12 @@ class QuickAskModal extends QtModal {
       if (this.editor && typeof this.editor.replaceRange === "function" && typeof this.editor.getCursor === "function") {
         const cursor = this.editor.getCursor("to");
         this.editor.replaceRange(this.answer, cursor, cursor);
-        if (this.status) this.status.setText("Inserted at the cursor.");
+        if (this.status) this.status.setText(t("quick-ask-modal_0007"));
         return;
       }
       if (this.editor && typeof this.editor.replaceSelection === "function") {
         this.editor.replaceSelection(this.answer);
-        if (this.status) this.status.setText("Inserted at the cursor.");
+        if (this.status) this.status.setText(t("quick-ask-modal_0008"));
         return;
       }
       const result = await insertReplyIntoNote(this.app, this.answer);
@@ -271,19 +272,19 @@ class QuickAskModal extends QtModal {
   replaceAnswer() {
     if (!this.answer) return;
     if (!this.editor || !this.originalSelection) {
-      new Notice("There is no original selection to replace.");
+      new Notice(t("quick-ask-modal_0009"));
       return;
     }
     if (!canReplaceSelection(this.editor, this.originalSelection, { from: this.from, to: this.to })) {
-      new Notice("The selection changed after Quick Ask opened, so nothing was replaced. Select the text again and retry.", 8000);
+      new Notice(t("quick-ask-modal_0010"), 8000);
       return;
     }
     if (typeof this.editor.replaceSelection !== "function") {
-      new Notice("This editor cannot replace the selection.");
+      new Notice(t("quick-ask-modal_0011"));
       return;
     }
     this.editor.replaceSelection(this.answer);
-    if (this.status) this.status.setText("Replaced the original selection.");
+    if (this.status) this.status.setText(t("quick-ask-modal_0012"));
   }
 }
 

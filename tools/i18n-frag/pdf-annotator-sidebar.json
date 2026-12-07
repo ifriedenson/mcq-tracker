@@ -1,0 +1,59 @@
+{
+  "pdf-annotator-sidebar_0001": {
+    "en": "Annotations",
+    "ctx": "prop text: @92",
+    "vars": []
+  },
+  "pdf-annotator-sidebar_0002": {
+    "en": "Hide sidebar",
+    "ctx": "prop text: @95",
+    "vars": []
+  },
+  "pdf-annotator-sidebar_0003": {
+    "en": "Filter annotations by type",
+    "ctx": "prop \"aria-label\": @104",
+    "vars": []
+  },
+  "pdf-annotator-sidebar_0004": {
+    "en": "All types",
+    "ctx": "prop text: @105",
+    "vars": []
+  },
+  "pdf-annotator-sidebar_0005": {
+    "en": "Press A to toggle this sidebar.",
+    "ctx": "prop text: @110",
+    "vars": []
+  },
+  "pdf-annotator-sidebar_0006": {
+    "en": "#{tag}",
+    "ctx": "prop text: @150",
+    "vars": [
+      "tag"
+    ]
+  },
+  "pdf-annotator-sidebar_0007": {
+    "en": "Save note",
+    "ctx": "prop text: @170",
+    "vars": []
+  },
+  "pdf-annotator-sidebar_0008": {
+    "en": "Cancel",
+    "ctx": "prop text: @175",
+    "vars": []
+  },
+  "pdf-annotator-sidebar_0009": {
+    "en": "Up to 6 tags, comma separated, no hash needed.",
+    "ctx": "prop text: @185",
+    "vars": []
+  },
+  "pdf-annotator-sidebar_0010": {
+    "en": "Save tags",
+    "ctx": "prop text: @188",
+    "vars": []
+  },
+  "pdf-annotator-sidebar_0011": {
+    "en": "Cancel",
+    "ctx": "prop text: @193",
+    "vars": []
+  }
+}

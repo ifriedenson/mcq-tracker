@@ -1,0 +1,232 @@
+{
+  "frq_0001": {
+    "en": "Document-based question",
+    "ctx": "prop label: @37",
+    "vars": []
+  },
+  "frq_0002": {
+    "en": "Thesis",
+    "ctx": "prop label: @40",
+    "vars": []
+  },
+  "frq_0003": {
+    "en": "Context",
+    "ctx": "prop label: @41",
+    "vars": []
+  },
+  "frq_0004": {
+    "en": "Documents",
+    "ctx": "prop label: @42",
+    "vars": []
+  },
+  "frq_0005": {
+    "en": "Outside evidence",
+    "ctx": "prop label: @43",
+    "vars": []
+  },
+  "frq_0006": {
+    "en": "Sourcing",
+    "ctx": "prop label: @44",
+    "vars": []
+  },
+  "frq_0007": {
+    "en": "Complexity",
+    "ctx": "prop label: @45",
+    "vars": []
+  },
+  "frq_0008": {
+    "en": "Long essay",
+    "ctx": "prop label: @51",
+    "vars": []
+  },
+  "frq_0009": {
+    "en": "Thesis",
+    "ctx": "prop label: @54",
+    "vars": []
+  },
+  "frq_0010": {
+    "en": "Context",
+    "ctx": "prop label: @55",
+    "vars": []
+  },
+  "frq_0011": {
+    "en": "Evidence",
+    "ctx": "prop label: @56",
+    "vars": []
+  },
+  "frq_0012": {
+    "en": "Reasoning",
+    "ctx": "prop label: @57",
+    "vars": []
+  },
+  "frq_0013": {
+    "en": "Complexity",
+    "ctx": "prop label: @58",
+    "vars": []
+  },
+  "frq_0014": {
+    "en": "Short answer",
+    "ctx": "prop label: @64",
+    "vars": []
+  },
+  "frq_0015": {
+    "en": "Part A",
+    "ctx": "prop label: @67",
+    "vars": []
+  },
+  "frq_0016": {
+    "en": "Part B",
+    "ctx": "prop label: @68",
+    "vars": []
+  },
+  "frq_0017": {
+    "en": "Part C",
+    "ctx": "prop label: @69",
+    "vars": []
+  },
+  "frq_0018": {
+    "en": "Long free response",
+    "ctx": "prop label: @75",
+    "vars": []
+  },
+  "frq_0019": {
+    "en": "Chemical principles",
+    "ctx": "prop label: @78",
+    "vars": []
+  },
+  "frq_0020": {
+    "en": "Calculation",
+    "ctx": "prop label: @79",
+    "vars": []
+  },
+  "frq_0021": {
+    "en": "Explanation",
+    "ctx": "prop label: @80",
+    "vars": []
+  },
+  "frq_0022": {
+    "en": "Units and significant figures",
+    "ctx": "prop label: @81",
+    "vars": []
+  },
+  "frq_0023": {
+    "en": "Short free response",
+    "ctx": "prop label: @87",
+    "vars": []
+  },
+  "frq_0024": {
+    "en": "Setup",
+    "ctx": "prop label: @90",
+    "vars": []
+  },
+  "frq_0025": {
+    "en": "Answer",
+    "ctx": "prop label: @91",
+    "vars": []
+  },
+  "frq_0026": {
+    "en": "Units and significant figures",
+    "ctx": "prop label: @92",
+    "vars": []
+  },
+  "frq_0027": {
+    "en": "Free response",
+    "ctx": "prop label: @98",
+    "vars": []
+  },
+  "frq_0028": {
+    "en": "Setup",
+    "ctx": "prop label: @101",
+    "vars": []
+  },
+  "frq_0029": {
+    "en": "Supporting work",
+    "ctx": "prop label: @102",
+    "vars": []
+  },
+  "frq_0030": {
+    "en": "Answer",
+    "ctx": "prop label: @103",
+    "vars": []
+  },
+  "frq_0031": {
+    "en": "Units and interpretation",
+    "ctx": "prop label: @104",
+    "vars": []
+  },
+  "frq_0032": {
+    "en": "Free response",
+    "ctx": "prop label: @110",
+    "vars": []
+  },
+  "frq_0033": {
+    "en": "Method",
+    "ctx": "prop label: @113",
+    "vars": []
+  },
+  "frq_0034": {
+    "en": "Conditions",
+    "ctx": "prop label: @114",
+    "vars": []
+  },
+  "frq_0035": {
+    "en": "Calculation",
+    "ctx": "prop label: @115",
+    "vars": []
+  },
+  "frq_0036": {
+    "en": "Conclusion",
+    "ctx": "prop label: @116",
+    "vars": []
+  },
+  "frq_0037": {
+    "en": "Thesis or claim",
+    "ctx": "prop label: @132",
+    "vars": []
+  },
+  "frq_0038": {
+    "en": "Evidence",
+    "ctx": "prop label: @133",
+    "vars": []
+  },
+  "frq_0039": {
+    "en": "Reasoning",
+    "ctx": "prop label: @134",
+    "vars": []
+  },
+  "frq_0040": {
+    "en": "Calculation",
+    "ctx": "prop label: @135",
+    "vars": []
+  },
+  "frq_0041": {
+    "en": "Units and significant figures",
+    "ctx": "prop label: @136",
+    "vars": []
+  },
+  "frq_0042": {
+    "en": "Notation",
+    "ctx": "prop label: @137",
+    "vars": []
+  },
+  "frq_0043": {
+    "en": "Communication",
+    "ctx": "prop label: @138",
+    "vars": []
+  },
+  "frq_0044": {
+    "en": "Other",
+    "ctx": "prop label: @139",
+    "vars": []
+  },
+  "frq_0045": {
+    "en": "Other",
+    "ctx": "prop label : @189",
+    "vars": []
+  },
+  "frq_0046": {
+    "en": "Overall",
+    "ctx": "prop label: @379",
+    "vars": []
+  }
+}

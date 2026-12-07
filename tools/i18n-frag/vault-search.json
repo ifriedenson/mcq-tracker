@@ -1,0 +1,12 @@
+{
+  "vault-search_0001": {
+    "en": "Vault search is off. Turn it on in Settings, Global, Modules.",
+    "ctx": "prop text: @190",
+    "vars": []
+  },
+  "vault-search_0002": {
+    "en": "Open note",
+    "ctx": "prop text: @212",
+    "vars": []
+  }
+}

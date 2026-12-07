@@ -7,6 +7,7 @@
  */
 const { MarkdownRenderChild } = require("obsidian");
 const { localDate, str } = require("./util");
+const { t, tp } = require("./strings");
 const {
   formatTagDuration,
   mergeTagTimer,
@@ -138,9 +139,9 @@ class TagTimerBlock extends MarkdownRenderChild {
       text: state.state === "running" ? "Pause" : state.state === "stopped" ? "Start again" : "Start",
     });
     toggle.addEventListener("click", () => this.act(entry, "toggle").catch(() => {}));
-    const stop = actions.createEl("button", { cls: "qt-tag-timer-stop", text: "Stop" });
+    const stop = actions.createEl("button", { cls: "qt-tag-timer-stop", text: t("tag-timer-view_0001") });
     stop.addEventListener("click", () => this.act(entry, "stop").catch(() => {}));
-    const reset = actions.createEl("button", { cls: "qt-tag-timer-reset", text: "Reset" });
+    const reset = actions.createEl("button", { cls: "qt-tag-timer-reset", text: t("tag-timer-view_0002") });
     reset.addEventListener("click", () => this.act(entry, "reset").catch(() => {}));
 
     this.rows.set(key, { entry, state, timeEl: time, detailEl: detail, stateEl, fillEl: fill });
@@ -149,13 +150,13 @@ class TagTimerBlock extends MarkdownRenderChild {
   paintAnalytics(root) {
     const summary = tagTimerSummary(tagSettings(this.plugin), this.today);
     const details = root.createEl("details", { cls: "qt-tag-timer-analytics" });
-    details.createEl("summary", { text: "Per-tag analytics" });
+    details.createEl("summary", { text: t("tag-timer-view_0003") });
     details.createDiv({
       cls: "qt-tag-timer-totals",
       text: `Today ${formatTagDuration(summary.todayTotal)} · Last 7 days ${formatTagDuration(summary.weekTotal)}`,
     });
     if (!summary.rows.length) {
-      details.createDiv({ cls: "qt-tag-timer-empty", text: "No completed sessions yet. Stop a timer to record one." });
+      details.createDiv({ cls: "qt-tag-timer-empty", text: t("tag-timer-view_0004") });
       return;
     }
     for (const row of summary.rows) {
@@ -163,7 +164,13 @@ class TagTimerBlock extends MarkdownRenderChild {
       line.createSpan({ cls: "qt-tag-timer-analytics-tag", text: row.tag });
       line.createSpan({
         cls: "qt-tag-timer-analytics-time",
-        text: `${row.todaySeconds ? `${formatTagDuration(row.todaySeconds)} today · ` : ""}${formatTagDuration(row.totalSeconds)} total · ${row.sessions} session${row.sessions === 1 ? "" : "s"}`,
+        text: t("tag-timer-view_0005", {
+          today: row.todaySeconds
+            ? t("tag-timer-view_0005-today", { elapsed: formatTagDuration(row.todaySeconds) })
+            : "",
+          total: formatTagDuration(row.totalSeconds),
+          sessions: tp("tag-timer-view_0005-sessions", row.sessions, { n: row.sessions }),
+        }),
       });
     }
   }
@@ -173,10 +180,10 @@ class TagTimerBlock extends MarkdownRenderChild {
     this.stopTicker();
     this.containerEl.empty();
     const root = this.containerEl.createDiv({ cls: "qt-tag-timer" });
-    root.createDiv({ cls: "qt-tag-timer-title", text: "Tag timers" });
+    root.createDiv({ cls: "qt-tag-timer-title", text: t("tag-timer-view_0006") });
     for (const issue of this.parsed.issues.slice(0, 10)) root.createDiv({ cls: "qt-tag-timer-issue", text: issue });
     if (!this.parsed.entries.length) {
-      root.createDiv({ cls: "qt-tag-timer-empty", text: "Add a timer line such as #study/biology stopwatch or #study/chemistry countdown 25." });
+      root.createDiv({ cls: "qt-tag-timer-empty", text: t("tag-timer-view_0007") });
     }
     this.messageEl = root.createDiv({ cls: "qt-tag-timer-message", text: this.message });
     if (this.message) this.messageEl.setText(this.message);

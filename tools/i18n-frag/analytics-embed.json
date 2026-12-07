@@ -1,0 +1,687 @@
+{
+  "analytics-embed_0001": {
+    "en": "Less",
+    "ctx": "prop text: @124",
+    "vars": [],
+    "es": "Menos"
+  },
+  "analytics-embed_0002": {
+    "en": "More",
+    "ctx": "prop text: @126",
+    "vars": [],
+    "es": "Más"
+  },
+  "analytics-embed_0003": {
+    "en": "No confidence ratings yet. Rate how sure you are when you answer.",
+    "ctx": "prop text: @134",
+    "vars": [],
+    "es": "Aún no hay valoraciones de seguridad. Indica el nivel de seguridad al responder."
+  },
+  "analytics-embed_0004": {
+    "en": "Bars show how often you were right when you chose each confidence level.",
+    "ctx": "prop text: @153",
+    "vars": [],
+    "es": "Las barras muestran la frecuencia de acierto con cada nivel de seguridad."
+  },
+  "analytics-embed_0005": {
+    "en": "No repeat attempts yet. Retention shows up after you revisit a question.",
+    "ctx": "prop text: @167",
+    "vars": [],
+    "es": "Aún no hay preguntas repetidas. La retención aparece cuando se repasa una pregunta."
+  },
+  "analytics-embed_0006": {
+    "en": "No attempted {field} values yet.",
+    "ctx": "prop text: @193",
+    "vars": [
+      "field"
+    ],
+    "es": "Aún no hay {field} con intentos."
+  },
+  "analytics-embed_0007": {
+    "en": "Practice",
+    "ctx": "prop text: @211",
+    "vars": [],
+    "es": "Practicar"
+  },
+  "analytics-embed_0008": {
+    "en": "No logged skips yet. Use “Don’t know” in practice to record that a question is not in memory yet. It lowers the next review without counting as a wrong answer.",
+    "ctx": "prop text: @224",
+    "vars": [],
+    "es": "Aún no hay omisiones registradas. Usa «No lo sé» al practicar para indicar que aún no recuerdas una pregunta. Adelanta el próximo repaso sin contar como fallo."
+  },
+  "analytics-embed_0009": {
+    "en": "Skips are not wrong answers: accuracy and streaks stay untouched. The plain Skip button still records nothing.",
+    "ctx": "prop text: @236",
+    "vars": [],
+    "es": "Omitir no es fallar: la precisión y la racha no cambian. El botón Omitir no registra nada."
+  },
+  "analytics-embed_0010": {
+    "en": "No practice or assignment grade yet. Answer a question or add a graded assignment to start the snapshot.",
+    "ctx": "prop text: @244",
+    "vars": [],
+    "es": "Aún no hay notas de práctica ni de tareas. Responde una pregunta o añade una tarea calificada para empezar."
+  },
+  "analytics-embed_0011": {
+    "en": "Practice accuracy on questions, not the weighted assignment gradebook.",
+    "ctx": "prop text: @252",
+    "vars": [],
+    "es": "Precisión en preguntas de práctica, no la media ponderada de tareas."
+  },
+  "analytics-embed_0012": {
+    "en": "Assignment categories and weights, separate from practice accuracy.",
+    "ctx": "prop text: @265",
+    "vars": [],
+    "es": "Categorías y pesos de las tareas, aparte de la precisión en práctica."
+  },
+  "analytics-embed_0013": {
+    "en": "Two different measures: practice accuracy checks recall; the gradebook tracks graded coursework. Neither replaces the other.",
+    "ctx": "prop text: @273",
+    "vars": [],
+    "es": "Dos medidas distintas: la precisión en práctica mide el recuerdo; el registro de notas sigue las tareas calificadas. Ninguna sustituye a la otra."
+  },
+  "analytics-embed_0014": {
+    "en": "Log a focus session or some study time to see course totals.",
+    "ctx": "prop text: @279",
+    "vars": [],
+    "es": "Registra una sesión de concentración o tiempo de estudio para ver los totales por asignatura."
+  },
+  "analytics-embed_0015": {
+    "en": "{course} study time",
+    "ctx": "prop label: @292",
+    "vars": [
+      "course"
+    ],
+    "es": "Tiempo de estudio de {course}"
+  },
+  "analytics-embed_0016": {
+    "en": "No upcoming exam matches a course in this dashboard.",
+    "ctx": "prop text: @301",
+    "vars": [],
+    "es": "Ningún próximo examen coincide con una asignatura de este panel."
+  },
+  "analytics-embed_0017": {
+    "en": "Practice",
+    "ctx": "prop text: @370",
+    "vars": [],
+    "es": "Practicar"
+  },
+  "analytics-embed_section_overview": {
+    "en": "Study dashboard",
+    "es": "Panel de estudio",
+    "ctx": "section title",
+    "vars": []
+  },
+  "analytics-embed_section_stats": {
+    "en": "Study stats",
+    "es": "Estadísticas de estudio",
+    "ctx": "section title",
+    "vars": []
+  },
+  "analytics-embed_section_mastery": {
+    "en": "Question mastery",
+    "es": "Dominio de preguntas",
+    "ctx": "section title",
+    "vars": []
+  },
+  "analytics-embed_section_heatmap": {
+    "en": "Study heatmap",
+    "es": "Mapa de calor de estudio",
+    "ctx": "section title",
+    "vars": []
+  },
+  "analytics-embed_section_calibration": {
+    "en": "Confidence calibration",
+    "es": "Calibración de seguridad",
+    "ctx": "section title",
+    "vars": []
+  },
+  "analytics-embed_section_retention": {
+    "en": "Retention trend",
+    "es": "Tendencia de retención",
+    "ctx": "section title",
+    "vars": []
+  },
+  "analytics-embed_section_weak": {
+    "en": "Weak spots",
+    "es": "Puntos débiles",
+    "ctx": "section title",
+    "vars": []
+  },
+  "analytics-embed_section_skips": {
+    "en": "Logged skips",
+    "es": "Repasos omitidos",
+    "ctx": "section title",
+    "vars": []
+  },
+  "analytics-embed_section_grades": {
+    "en": "Grade snapshot",
+    "es": "Resumen de notas",
+    "ctx": "section title",
+    "vars": []
+  },
+  "analytics-embed_section_courses": {
+    "en": "Study time by course",
+    "es": "Tiempo de estudio por asignatura",
+    "ctx": "section title",
+    "vars": []
+  },
+  "analytics-embed_section_exam": {
+    "en": "Next exam",
+    "es": "Próximo examen",
+    "ctx": "section title",
+    "vars": []
+  },
+  "analytics-embed_heat_summary": {
+    "en": "Last {weeks} weeks · {days} · {minutes}",
+    "es": "Últimas {weeks} semanas · {days} · {minutes}",
+    "ctx": "heat summary",
+    "vars": [
+      "weeks",
+      "days",
+      "minutes"
+    ]
+  },
+  "analytics-embed_heat_day.one": {
+    "en": "{count} active day",
+    "es": "{count} día activo",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "analytics-embed_heat_day.other": {
+    "en": "{count} active days",
+    "es": "{count} días activos",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "analytics-embed_heat_minute.one": {
+    "en": "{count} logged minute",
+    "es": "{count} minuto registrado",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "analytics-embed_heat_minute.other": {
+    "en": "{count} logged minutes",
+    "es": "{count} minutos registrados",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "analytics-embed_heat_reading": {
+    "en": "Study heatmap, last {weeks} weeks: {days}, {minutes}.",
+    "es": "Mapa de calor de estudio, últimas {weeks} semanas: {days}, {minutes}.",
+    "ctx": "heat aria",
+    "vars": [
+      "weeks",
+      "days",
+      "minutes"
+    ]
+  },
+  "analytics-embed_day_min.one": {
+    "en": "{count} study min",
+    "es": "{count} min de estudio",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "analytics-embed_day_min.other": {
+    "en": "{count} study min",
+    "es": "{count} min de estudio",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "analytics-embed_day_minute.one": {
+    "en": "{count} study minute",
+    "es": "{count} minuto de estudio",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "analytics-embed_day_minute.other": {
+    "en": "{count} study minutes",
+    "es": "{count} minutos de estudio",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "analytics-embed_day_attempt.one": {
+    "en": "{count} attempt",
+    "es": "{count} intento",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "analytics-embed_day_attempt.other": {
+    "en": "{count} attempts",
+    "es": "{count} intentos",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "analytics-embed_attempt.one": {
+    "en": "{count} attempt",
+    "es": "{count} intento",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "analytics-embed_attempt.other": {
+    "en": "{count} attempts",
+    "es": "{count} intentos",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "analytics-embed_cal_bucket": {
+    "en": "{attempts} at this level",
+    "es": "{attempts} en este nivel",
+    "ctx": "calibration bucket",
+    "vars": [
+      "attempts"
+    ]
+  },
+  "analytics-embed_meter_accuracy": {
+    "en": "{label} accuracy",
+    "es": "Precisión de {label}",
+    "ctx": "meter label",
+    "vars": [
+      "label"
+    ]
+  },
+  "analytics-embed_cal_none": {
+    "en": "no attempts at this level",
+    "es": "sin intentos en este nivel",
+    "ctx": "calibration empty",
+    "vars": []
+  },
+  "analytics-embed_cal_unrated": {
+    "en": "{attempts} had no confidence rating ({pct} correct); unrated attempts are not a confidence level.",
+    "es": "{attempts} sin valoración de seguridad ({pct} correctas); los intentos sin valorar no son un nivel de seguridad.",
+    "ctx": "calibration unrated",
+    "vars": [
+      "attempts",
+      "pct"
+    ]
+  },
+  "analytics-embed_retention_line": {
+    "en": "{pct} over {attempts}. The first try on each question is excluded.",
+    "es": "{pct} en {attempts}. Se excluye el primer intento de cada pregunta.",
+    "ctx": "retention line",
+    "vars": [
+      "pct",
+      "attempts"
+    ]
+  },
+  "analytics-embed_retention_attempt.one": {
+    "en": "{count} review attempt",
+    "es": "{count} repaso",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "analytics-embed_retention_attempt.other": {
+    "en": "{count} review attempts",
+    "es": "{count} repasos",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "analytics-embed_trend_week": {
+    "en": "{day}: {pct} of {attempts}",
+    "es": "{day}: {pct} en {attempts}",
+    "ctx": "trend column",
+    "vars": [
+      "day",
+      "pct",
+      "attempts"
+    ]
+  },
+  "analytics-embed_trend_attempt.one": {
+    "en": "{count} review attempt",
+    "es": "{count} repaso",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "analytics-embed_trend_attempt.other": {
+    "en": "{count} review attempts",
+    "es": "{count} repasos",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "analytics-embed_trend_none": {
+    "en": "{day}: no review attempts",
+    "es": "{day}: sin repasos",
+    "ctx": "trend column empty",
+    "vars": [
+      "day"
+    ]
+  },
+  "analytics-embed_row_hint": {
+    "en": "{attempts} · {notes}{skipped}",
+    "es": "{notes} · {attempts}{skipped}",
+    "ctx": "breakdown row",
+    "vars": [
+      "attempts",
+      "notes",
+      "skipped"
+    ]
+  },
+  "analytics-embed_note.one": {
+    "en": "{count} note",
+    "es": "{count} nota",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "analytics-embed_note.other": {
+    "en": "{count} notes",
+    "es": "{count} notas",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "analytics-embed_skip.one": {
+    "en": "{count} logged skip",
+    "es": "{count} omisión registrada",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "analytics-embed_skip.other": {
+    "en": "{count} logged skips",
+    "es": "{count} omisiones registradas",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "analytics-embed_practice_row": {
+    "en": "Practice {field}: {value}",
+    "es": "Practicar {field}: {value}",
+    "ctx": "practice button aria",
+    "vars": [
+      "field",
+      "value"
+    ]
+  },
+  "analytics-embed_dim_skill": {
+    "en": "skill",
+    "es": "tema",
+    "ctx": "dimension name",
+    "vars": []
+  },
+  "analytics-embed_dim_domain": {
+    "en": "domain",
+    "es": "dominio",
+    "ctx": "dimension name",
+    "vars": []
+  },
+  "analytics-embed_dim_difficulty": {
+    "en": "difficulty",
+    "es": "dificultad",
+    "ctx": "dimension name",
+    "vars": []
+  },
+  "analytics-embed_grade_meta": {
+    "en": "{pct} practice accuracy · {attempts}",
+    "es": "{pct} de precisión en práctica · {attempts}",
+    "ctx": "grade meta",
+    "vars": [
+      "pct",
+      "attempts"
+    ]
+  },
+  "analytics-embed_gb_course.one": {
+    "en": "{count} weighted course",
+    "es": "{count} asignatura ponderada",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "analytics-embed_gb_course.other": {
+    "en": "{count} weighted courses",
+    "es": "{count} asignaturas ponderadas",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "analytics-embed_graded.one": {
+    "en": "{count} graded",
+    "es": "{count} calificada",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "analytics-embed_graded.other": {
+    "en": "{count} graded",
+    "es": "{count} calificadas",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "analytics-embed_readiness": {
+    "en": "Readiness {readiness}% · {due} due · {fresh} new · {cards} cards",
+    "es": "Preparación {readiness}% · {due} pendientes · {fresh} nuevas · {cards} tarjetas",
+    "ctx": "exam meta",
+    "vars": [
+      "readiness",
+      "due",
+      "fresh",
+      "cards"
+    ]
+  },
+  "analytics-embed_window_days": {
+    "en": "Last {days} days",
+    "es": "Últimos {days} días",
+    "ctx": "window label",
+    "vars": [
+      "days"
+    ]
+  },
+  "analytics-embed_window_all": {
+    "en": "All time",
+    "es": "Historial completo",
+    "ctx": "window label",
+    "vars": []
+  },
+  "analytics-embed_scope_in": {
+    "en": " in {scope}",
+    "es": " en {scope}",
+    "ctx": "scope part",
+    "vars": [
+      "scope"
+    ]
+  },
+  "analytics-embed_window_in_days": {
+    "en": " in the last {days} days",
+    "es": " en los últimos {days} días",
+    "ctx": "window part",
+    "vars": [
+      "days"
+    ]
+  },
+  "analytics-embed_window_from_days": {
+    "en": " from the last {days} days",
+    "es": " de los últimos {days} días",
+    "ctx": "window part",
+    "vars": [
+      "days"
+    ]
+  },
+  "analytics-embed_mastery_summary": {
+    "en": "{tried} of {questions}{scope} tried{window}.",
+    "es": "{tried} de {questions}{scope} intentadas{window}.",
+    "ctx": "mastery summary",
+    "vars": [
+      "tried",
+      "questions",
+      "scope",
+      "window"
+    ]
+  },
+  "analytics-embed_mastery_q.one": {
+    "en": "{count} question",
+    "es": "{count} pregunta",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "analytics-embed_mastery_q.other": {
+    "en": "{count} questions",
+    "es": "{count} preguntas",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "analytics-embed_mastery_none_scope": {
+    "en": "No questions in {scope} yet.",
+    "es": "Aún no hay preguntas en {scope}.",
+    "ctx": "mastery empty",
+    "vars": [
+      "scope"
+    ]
+  },
+  "analytics-embed_mastery_none": {
+    "en": "No question notes yet.",
+    "es": "Aún no hay notas de preguntas.",
+    "ctx": "mastery empty",
+    "vars": []
+  },
+  "analytics-embed_memory": {
+    "en": "{questions} use FSRS memory. Mastered needs 100% practice accuracy and at least 90% current recall; {scores}.",
+    "es": "{questions}. Para dominar se necesita un 100% de precisión en práctica y al menos un 90% de recuerdo actual; {scores}.",
+    "ctx": "memory line",
+    "vars": [
+      "questions",
+      "scores"
+    ]
+  },
+  "analytics-embed_memory_q.one": {
+    "en": "{count} question use FSRS memory",
+    "es": "{count} pregunta usa la memoria FSRS",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "analytics-embed_memory_q.other": {
+    "en": "{count} questions use FSRS memory",
+    "es": "{count} preguntas usan la memoria FSRS",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "analytics-embed_memory_s.one": {
+    "en": "{count} perfect score is held at {strong} by lower recall",
+    "es": "{count} puntuación perfecta se mantiene en {strong} gracias a un recuerdo menor",
+    "ctx": "plural",
+    "vars": [
+      "count",
+      "strong"
+    ]
+  },
+  "analytics-embed_memory_s.other": {
+    "en": "{count} perfect scores are held at {strong} by lower recall",
+    "es": "{count} puntuaciones perfectas se mantienen en {strong} gracias a un recuerdo menor",
+    "ctx": "plural",
+    "vars": [
+      "count",
+      "strong"
+    ]
+  },
+  "analytics-embed_band_strong": {
+    "en": "Strong",
+    "es": "Sólido",
+    "ctx": "band name, shared with progress.js MASTERY_BANDS",
+    "vars": []
+  },
+  "analytics-embed_band_count.one": {
+    "en": "{count} question",
+    "es": "{count} pregunta",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "analytics-embed_band_count.other": {
+    "en": "{count} questions",
+    "es": "{count} preguntas",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "analytics-embed_mastery_go": {
+    "en": "Practice {questions}{scope}{window}",
+    "es": "Practicar {questions}{scope}{window}",
+    "ctx": "mastery practice aria",
+    "vars": [
+      "questions",
+      "scope",
+      "window"
+    ]
+  },
+  "analytics-embed_go_q.one": {
+    "en": "{count} {label} question",
+    "es": "{count} pregunta del nivel {label}",
+    "ctx": "plural",
+    "vars": [
+      "count",
+      "label"
+    ]
+  },
+  "analytics-embed_go_q.other": {
+    "en": "{count} {label} questions",
+    "es": "{count} preguntas del nivel {label}",
+    "ctx": "plural",
+    "vars": [
+      "count",
+      "label"
+    ]
+  },
+  "analytics-embed_last_days": {
+    "en": " · last {days} days",
+    "es": " · últimos {days} días",
+    "ctx": "practice label",
+    "vars": [
+      "days"
+    ]
+  },
+  "analytics-embed_all_time": {
+    "en": " · all time",
+    "es": " · todo el historial",
+    "ctx": "practice label",
+    "vars": []
+  }
+}

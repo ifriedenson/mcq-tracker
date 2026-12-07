@@ -1,6 +1,7 @@
 "use strict";
 const { loadPdfJs } = require("obsidian");
 const { pad, str } = require("./util");
+const { t, tp } = require("./strings");
 
 /* ------------------------------------------------------------------- view */
 
@@ -12,12 +13,12 @@ function parsePageRange(spec, total) {
   const set = new Set();
   for (const part of s.split(",")) {
     const m = part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);
-    if (!m) throw new Error(`I couldn't read the page range "${s}". Use something like 1-10 or 2,4,6-8.`);
+    if (!m) throw new Error(t("pdf_0001", { s }));
     const a = Number(m[1]);
     const b = m[2] ? Number(m[2]) : a;
     for (let p = Math.min(a, b); p <= Math.max(a, b); p++) if (p >= 1 && p <= total) set.add(p);
   }
-  const out = [...set].sort((x, y) => x - y);    if (!out.length) throw new Error(`That page range has no pages (the document has ${total}).`);
+  const out = [...set].sort((x, y) => x - y);    if (!out.length) throw new Error(t("pdf_0002", { total }));
   return out;
 }
 
@@ -538,8 +539,8 @@ function cropToPng(canvas, box) {
  * and saved: cap = { prefix, scale, pages, save(name, arrayBuffer) -> vault path }.
  */
 async function readPdfPages(buf, spec, progress, cap, password) {
-  if (typeof loadPdfJs !== "function") throw new Error("This version of Obsidian can't read PDFs from plugins.");
-  if (!buf || !buf.byteLength) throw new Error("That PDF is empty. Choose a PDF with selectable text, or paste the questions instead.");
+  if (typeof loadPdfJs !== "function") throw new Error(t("pdf_0003"));
+  if (!buf || !buf.byteLength) throw new Error(t("pdf_0004"));
   const pdfjs = await loadPdfJs();
   let doc;
   try {
@@ -551,7 +552,7 @@ async function readPdfPages(buf, spec, progress, cap, password) {
       err.code = wrong ? "pdf-password-wrong" : "pdf-password-required";
       throw err;
     }
-    throw new Error("I couldn't open that PDF. It may be damaged or password-protected. Remove its password or export a new PDF with selectable text, then try again.");
+    throw new Error(t("pdf_0005"));
   }
   try {
     const wanted = parsePageRange(spec, doc.numPages);
@@ -660,13 +661,13 @@ function slugId(s) {
  * drag on the rendered page can be matched to the words under it. Scale-free.
  */
 async function readPdfPageText(buf, pageNumber) {
-  if (typeof loadPdfJs !== "function") throw new Error("This version of Obsidian can't read PDFs from plugins.");
+  if (typeof loadPdfJs !== "function") throw new Error(t("pdf_0006"));
   const pdfjs = await loadPdfJs();
   let doc;
   try {
     doc = await pdfjs.getDocument({ data: new Uint8Array(buf.slice(0)) }).promise;
   } catch (e) {
-    throw new Error("I couldn't open that PDF. It may be damaged or password protected.");
+    throw new Error(t("pdf_0007"));
   }
   try {
     const total = doc.numPages;
@@ -702,13 +703,13 @@ async function readPdfPageText(buf, pageNumber) {
 
 /** Renders selected PDF pages to PNG for an explicit OCR request. */
 async function renderPdfPagesAsPng(buf, spec, progress, scale) {
-  if (typeof loadPdfJs !== "function") throw new Error("This version of Obsidian can't read PDFs from plugins.");
+  if (typeof loadPdfJs !== "function") throw new Error(t("pdf_0008"));
   const pdfjs = await loadPdfJs();
   let doc;
   try {
     doc = await pdfjs.getDocument({ data: new Uint8Array(buf.slice(0)) }).promise;
   } catch (e) {
-    throw new Error("I couldn't open that PDF. It may be damaged or password protected.");
+    throw new Error(t("pdf_0009"));
   }
   try {
     const wanted = parsePageRange(spec, doc.numPages);

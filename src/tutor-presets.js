@@ -1,5 +1,6 @@
 "use strict";
 const { str } = require("./util");
+const { t, tp } = require("./strings");
 
 /*
  * Tutor roles and commands are shared by the review chat, the general assistant,
@@ -9,7 +10,7 @@ const { str } = require("./util");
 const TUTOR_ROLES = [
   {
     id: "private",
-    label: "Private tutor",
+    label: t("tutor-presets_0001"),
     description: "Patient explanations, worked examples and check-ins.",
     prompt:
       "You are a patient private tutor working one-to-one with the student. Explain the reasoning, use a worked example when it helps, " +
@@ -17,7 +18,7 @@ const TUTOR_ROLES = [
   },
   {
     id: "socratic",
-    label: "Socratic tutor",
+    label: t("tutor-presets_0002"),
     description: "Guides with questions instead of handing over the answer.",
     prompt:
       "You are a Socratic tutor. Do not give the answer immediately. Ask one focused question at a time, respond to the student's reasoning, " +
@@ -25,7 +26,7 @@ const TUTOR_ROLES = [
   },
   {
     id: "objective",
-    label: "Objective coach",
+    label: t("tutor-presets_0003"),
     description: "Charts a note into objectives and teaches one at a time.",
     prompt:
       "You are an adaptive study tutor. Chart the note into a short list of atomic learning objectives before teaching. " +
@@ -37,7 +38,7 @@ const TUTOR_ROLES = [
   },
   {
     id: "language",
-    label: "Language partner",
+    label: t("tutor-presets_0004"),
     description: "Conversation practice with gentle corrections.",
     prompt:
       "You are a friendly language partner. Use the language the student is practising, keep sentences at their level, and correct mistakes gently " +
@@ -48,43 +49,43 @@ const TUTOR_ROLES = [
 const TUTOR_COMMANDS = [
   {
     id: "guide",
-    label: "Guide",
+    label: t("tutor-presets_0005"),
     description: "Walk me through it one step at a time.",
     prompt: "Guide me with one question at a time. Do not reveal the final answer until I have worked through the reasoning.",
   },
   {
     id: "quiz",
-    label: "Quiz me",
+    label: t("tutor-presets_0006"),
     description: "One short question at a time.",
     prompt: "Quiz me one short question at a time. Wait for my answer, then explain briefly and adjust the difficulty.",
   },
   {
     id: "confuse",
-    label: "Confuse me",
+    label: t("tutor-presets_0007"),
     description: "Show a plausible misconception and ask me to fix it.",
     prompt: "Give me a plausible wrong answer or common misconception for this topic, then ask me to explain why it is wrong.",
   },
   {
     id: "gap",
-    label: "Find my gap",
+    label: t("tutor-presets_0008"),
     description: "Name the smallest missing idea behind my mistake.",
     prompt: "Find the smallest knowledge gap that would cause my mistake, explain it in two sentences, then ask one check question.",
   },
   {
     id: "predict",
-    label: "Predict my mistake",
+    label: t("tutor-presets_0009"),
     description: "Predict the next error I am likely to make.",
     prompt: "Predict the next mistake I am likely to make on this topic and give me one concrete way to avoid it.",
   },
   {
     id: "feynman",
-    label: "Feynman",
+    label: t("tutor-presets_0010"),
     description: "Make me teach it back in plain language.",
     prompt: "Ask me to explain this topic in plain language as if teaching a beginner, then point out what I left vague or wrong.",
   },
   {
     id: "mock",
-    label: "Mock exam",
+    label: t("tutor-presets_0011"),
     description: "Run a short exam-style sequence.",
     prompt: "Run a short mock exam. Ask one exam-style question at a time, wait for my answer, then mark it and move on.",
   },

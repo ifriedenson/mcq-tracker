@@ -10,13 +10,14 @@ const { dateKey } = require("./calendar-ics");
 const localEvents = require("./local-events");
 const studyWorkspace = require("./study-workspace");
 const timeBlocks = require("./time-blocks");
+const { t, tp } = require("./strings");
 
 const LAYERS = [
-  { id: "classes", label: "Classes", aria: "classes and exams" },
-  { id: "planned", label: "Planned", aria: "planned study blocks" },
-  { id: "events", label: "Events", aria: "local events" },
-  { id: "review", label: "Review", aria: "review due" },
-  { id: "tasks", label: "Tasks", aria: "study tasks" },
+  { id: "classes", label: t("calendar-merge_0001"), aria: "classes and exams" },
+  { id: "planned", label: t("calendar-merge_0002"), aria: "planned study blocks" },
+  { id: "events", label: t("calendar-merge_0003"), aria: "local events" },
+  { id: "review", label: t("calendar-merge_0004"), aria: "review due" },
+  { id: "tasks", label: t("calendar-merge_0005"), aria: "study tasks" },
 ];
 
 const LAYER_IDS = LAYERS.map((layer) => layer.id);

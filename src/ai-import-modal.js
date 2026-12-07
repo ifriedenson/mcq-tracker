@@ -5,6 +5,7 @@ const { API_PRESETS } = require("./api-client");
 const { resolveApiKey } = require("./secret-keys");
 const { openCodeInstalled } = require("./ai-connection");
 const { renderAiConnectionForm } = require("./ai-connection-form");
+const { t, tp } = require("./strings");
 
 /**
  * How ready the current settings are for the one AI-only import path.
@@ -53,7 +54,7 @@ class AiImportHelpModal extends QtModal {
     el.empty();
     if (typeof el.addClass === "function") el.addClass("qt-ai-import-help");
 
-    el.createEl("h3", { text: "Connect AI to import a file" });
+    el.createEl("h3", { text: t("ai-import-modal_0001") });
     el.createEl("p", {
       cls: "qt-hint",
       text:
@@ -92,7 +93,7 @@ class AiImportHelpModal extends QtModal {
         "There is no offline PDF-to-question converter. Paste questions instead — Quick add works offline — " +
         "or import ready-made flashcards (Quizlet, Kahoot, Moodle, QTI, GIFT, CSV or Markdown). Both stay local.",
     });
-    el.createEl("button", { text: "Close" }).addEventListener("click", () => this.close());
+    el.createEl("button", { text: t("ai-import-modal_0002") }).addEventListener("click", () => this.close());
   }
 }
 

@@ -11,6 +11,7 @@
 const { str } = require("./util");
 const { TRANSCRIPT_FOLDER } = require("./whisper-registry");
 const { clock } = require("./whisper-run");
+const { t, tp } = require("./strings");
 
 const AUDIO_EXTENSIONS = ["webm", "m4a", "mp3", "wav", "ogg", "opus", "aac", "flac"];
 
@@ -46,7 +47,7 @@ function transcriptNotePath(folder, audioPath) {
   const dir = safeFolder(folder || TRANSCRIPT_FOLDER);
   const title = transcriptTitle(audioPath);
   if (!dir || !title) return "";
-  return `${dir}/${title}.md`;
+  return t("whisper-note_0001", { dir, title });
 }
 
 /** A frontmatter scalar: bare when it is plainly safe, otherwise JSON-quoted. */
@@ -106,7 +107,7 @@ function buildTranscriptNote(input) {
   const day = dayKey(source.date);
   if (day) lines.push(`transcribed_on: ${day}`);
   if (course) lines.push(`course: ${yamlScalar(course)}`);
-  lines.push("---", "", "## Transcript", "");
+  lines.push("---", "", "## " + t("whisper-note_0002"), "");
   const body = timestamps
     ? segments.map((segment) => `**[${clock(segment.start)}]** ${segment.text}`)
     : segments.map((segment) => segment.text);

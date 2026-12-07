@@ -1,0 +1,132 @@
+{
+  "mixed-review_0001": {
+    "en": "Saved offline. This result will be written when the vault is available.",
+    "ctx": "new Notice @300",
+    "vars": []
+  },
+  "mixed-review_0002": {
+    "en": "Again",
+    "ctx": "prop label: @20",
+    "vars": []
+  },
+  "mixed-review_0003": {
+    "en": "Hard",
+    "ctx": "prop label: @21",
+    "vars": []
+  },
+  "mixed-review_0004": {
+    "en": "Good",
+    "ctx": "prop label: @22",
+    "vars": []
+  },
+  "mixed-review_0005": {
+    "en": "Easy",
+    "ctx": "prop label: @23",
+    "vars": []
+  },
+  "mixed-review_0006": {
+    "en": "Mixed review",
+    "ctx": "prop text: @165",
+    "vars": []
+  },
+  "mixed-review_0007": {
+    "en": "Loading the next item…",
+    "ctx": "prop text: @166",
+    "vars": []
+  },
+  "mixed-review_0008": {
+    "en": "Mixed review",
+    "ctx": "prop text: @174",
+    "vars": []
+  },
+  "mixed-review_0009": {
+    "en": "Nothing due across modules",
+    "ctx": "prop text: @176",
+    "vars": []
+  },
+  "mixed-review_0010": {
+    "en": "Turn on both MCQ Tracker and Flashcards, and add or review some questions and flashcards. Due work from both modules will be woven into one session.",
+    "ctx": "prop text: @179",
+    "vars": []
+  },
+  "mixed-review_0011": {
+    "en": "Open due queue",
+    "ctx": "prop text: @182",
+    "vars": []
+  },
+  "mixed-review_0012": {
+    "en": "Close",
+    "ctx": "prop text: @186",
+    "vars": []
+  },
+  "mixed-review_0013": {
+    "en": "Close",
+    "ctx": "prop text: @192",
+    "vars": []
+  },
+  "mixed-review_0014": {
+    "en": "Show answer",
+    "ctx": "prop text: @211",
+    "vars": []
+  },
+  "mixed-review_0015": {
+    "en": "Recall the answer first, then reveal it and rate how well you did.",
+    "ctx": "prop text: @213",
+    "vars": []
+  },
+  "mixed-review_0016": {
+    "en": "Open note",
+    "ctx": "prop text: @220",
+    "vars": []
+  },
+  "mixed-review_0017": {
+    "en": "Ratings save to the note and the shared scheduler immediately.",
+    "ctx": "prop text: @222",
+    "vars": []
+  },
+  "mixed-review_0018": {
+    "en": "Answer",
+    "ctx": "prop text: @243",
+    "vars": []
+  },
+  "mixed-review_0019": {
+    "en": "This note has no answer text to show.",
+    "ctx": "prop text: @247",
+    "vars": []
+  },
+  "mixed-review_0020": {
+    "en": "Open this card in Flashcards to see the diagram mask.",
+    "ctx": "prop text: @259",
+    "vars": []
+  },
+  "mixed-review_0021": {
+    "en": "Example",
+    "ctx": "prop text: @266",
+    "vars": []
+  },
+  "mixed-review_0022": {
+    "en": "Again means not recalled; Hard, Good and Easy mark it recalled and schedule it.",
+    "ctx": "prop text: @279",
+    "vars": []
+  },
+  "mixed-review_0023": {
+    "en": "Mixed review complete",
+    "ctx": "prop text: @324",
+    "vars": []
+  },
+  "mixed-review_0024": {
+    "en": "Review again",
+    "ctx": "prop text: @334",
+    "vars": []
+  },
+  "mixed-review_0025": {
+    "en": "Open due queue",
+    "ctx": "prop text: @335",
+    "vars": []
+  },
+  "mixed-review_0026": {
+    "en": "Close",
+    "ctx": "prop text: @338",
+    "vars": []
+  }
+}

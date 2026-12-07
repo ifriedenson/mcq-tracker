@@ -12,6 +12,7 @@ const { ensureFolder, localDate, str, uniquePath } = require("./util");
 const { renderPdfPagesAsPng } = require("./pdf");
 const { OCR_SYSTEM, buildOcrNote, cleanOcrText, ocrPrompt } = require("./ocr");
 const { readDocumentSource } = require("./document-source");
+const { t, tp } = require("./strings");
 
 function bytesToBase64(buf) {
   const bytes = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
@@ -53,17 +54,17 @@ class OcrModal extends QtModal {
   renderSetup() {
     const el = this.contentEl;
     el.empty();
-    el.createEl("h3", { text: "OCR a scanned PDF with AI vision" });
+    el.createEl("h3", { text: t("ocr-modal_0013") });
     el.createEl("p", {
       cls: "setting-item-description",
-      text: "Renders the selected PDF pages locally, sends each page image to your Direct AI provider, and returns editable text. This is opt-in and uses your provider key and credit. No OCR engine is bundled with the plugin.",
+      text: t("ocr-modal_0014"),
     });
     el.createEl("p", {
       cls: "qt-hint",
-      text: "Page images can contain names, handwriting or other personal information. Only the pages you choose are sent, and only after you confirm below. Nothing is uploaded automatically.",
+      text: t("ocr-modal_0015"),
     });
     const docs = this.app.vault.getFiles().filter((f) => /\.pdf$/i.test(f.path || f.name));
-    const picked = new Setting(el).setName("PDF").setDesc(this.file ? this.file.name : this.vaultDoc || "No file chosen");
+    const picked = new Setting(el).setName(t("ocr-modal_0002")).setDesc(this.file ? this.file.name : this.vaultDoc || "No file chosen");
     const input = createEl("input", { type: "file", attr: { accept: ".pdf,application/pdf" } });
     input.hidden = true;
     input.addEventListener("change", () => {
@@ -73,10 +74,10 @@ class OcrModal extends QtModal {
         picked.setDesc(this.file.name);
       }
     });
-    picked.addButton((b) => b.setButtonText("Choose PDF...").onClick(() => input.click()));
+    picked.addButton((b) => b.setButtonText(t("ocr-modal_0003")).onClick(() => input.click()));
     if (docs.length) {
-      new Setting(el).setName("...or a PDF in your vault").addDropdown((d) => {
-        d.addOption("", "Choose...");
+      new Setting(el).setName(t("ocr-modal_0004")).addDropdown((d) => {
+        d.addOption("", t("ocr-modal_0001"));
         for (const f of docs) d.addOption(f.path, f.path);
         d.setValue(this.vaultDoc).onChange((v) => {
           this.vaultDoc = v;
@@ -88,22 +89,22 @@ class OcrModal extends QtModal {
       });
     }
     new Setting(el)
-      .setName("Pages")
-      .setDesc("Blank means every page. Example: 1-3 or 2,4.")
-      .addText((t) => t.setPlaceholder("All").setValue(this.pages).onChange((v) => (this.pages = v)));
+      .setName(t("ocr-modal_0005"))
+      .setDesc(t("ocr-modal_0006"))
+      .addText((t) => t.setPlaceholder(t("ocr-modal_0007")).setValue(this.pages).onChange((v) => (this.pages = v)));
     new Setting(el)
-      .setName("Save the OCR note in")
-      .setDesc("The folder is created if it does not exist.")
+      .setName(t("ocr-modal_0008"))
+      .setDesc(t("ocr-modal_0009"))
       .addText((t) => {
         new FolderSuggest(this.app, t.inputEl);
         t.setValue(this.folder).onChange((v) => (this.folder = v));
       });
     new Setting(el)
-      .setName("Note title")
-      .setDesc("The date is already included in the default.")
+      .setName(t("ocr-modal_0010"))
+      .setDesc(t("ocr-modal_0011"))
       .addText((t) => t.setValue(this.title).onChange((v) => (this.title = v)));
     new Setting(el)
-      .setName("I understand page images are sent to my AI provider")
+      .setName(t("ocr-modal_0012"))
       .setDesc(this.canRun() ? `Provider: ${this.plugin.aiModelLabel("ocr")}.` : "Turn on AI features and use Direct AI to enable this.")
       .addToggle((t) =>
         t.setValue(this.consent).onChange((v) => {
@@ -112,14 +113,14 @@ class OcrModal extends QtModal {
         })
       );
     const row = el.createDiv({ cls: "qt-row" });
-    row.createEl("button", { text: "Cancel", cls: "qt-grow" }).addEventListener("click", () => this.close());
-    const run = row.createEl("button", { text: "Read pages", cls: "mod-cta qt-grow" });
+    row.createEl("button", { text: t("ocr-modal_0016"), cls: "qt-grow" }).addEventListener("click", () => this.close());
+    const run = row.createEl("button", { text: t("ocr-modal_0017"), cls: "mod-cta qt-grow" });
     run.disabled = !this.consent || !this.canRun();
     run.addEventListener("click", () => this.start());
     if (!this.canRun()) {
       el.createEl("p", {
         cls: "qt-hint",
-        text: "Vision OCR requires AI features on and the Direct AI backend. OpenCode cannot receive page images through this plugin.",
+        text: t("ocr-modal_0018"),
       });
     }
   }
@@ -146,8 +147,8 @@ class OcrModal extends QtModal {
     }
     const el = this.contentEl;
     el.empty();
-    el.createEl("h3", { text: "Reading the pages..." });
-    const status = el.createDiv({ cls: "qt-hint", text: "Starting..." });
+    el.createEl("h3", { text: t("ocr-modal_0019") });
+    const status = el.createDiv({ cls: "qt-hint", text: t("ocr-modal_0020") });
     try {
       const src = await this.readSource();
       const rendered = await renderPdfPagesAsPng(src.buf, this.pages, (message) => status.setText(message), 1.5);
@@ -171,22 +172,22 @@ class OcrModal extends QtModal {
   renderResults() {
     const el = this.contentEl;
     el.empty();
-    el.createEl("h3", { text: "Review the OCR text" });
+    el.createEl("h3", { text: t("ocr-modal_0021") });
     el.createEl("p", {
       cls: "setting-item-description",
-      text: "Edit anything that was misread. The saved note records the source PDF, method and date, and keeps the text as ordinary Markdown.",
+      text: t("ocr-modal_0022"),
     });
     this.results.forEach((page, index) => {
       el.createEl("h4", { text: `Page ${page.n}` });
-      const area = el.createEl("textarea", { cls: "qt-ocr-text", attr: { "aria-label": "OCR text" } });
+      const area = el.createEl("textarea", { cls: "qt-ocr-text", attr: { "aria-label": t("ocr-modal_0023") } });
       area.setAttribute("aria-label", `Page ${page.n} text`);
       area.value = page.text;
       area.rows = Math.max(6, Math.min(18, page.text.split("\n").length + 2));
       area.addEventListener("input", () => (this.results[index].text = area.value));
     });
     const row = el.createDiv({ cls: "qt-row qt-doc-actions" });
-    row.createEl("button", { text: "Back", cls: "qt-grow" }).addEventListener("click", () => this.renderSetup());
-    row.createEl("button", { text: "Save OCR note", cls: "mod-cta qt-grow" }).addEventListener("click", () => this.save());
+    row.createEl("button", { text: t("ocr-modal_0024"), cls: "qt-grow" }).addEventListener("click", () => this.renderSetup());
+    row.createEl("button", { text: t("ocr-modal_0025"), cls: "mod-cta qt-grow" }).addEventListener("click", () => this.save());
   }
 
   async save() {
@@ -197,7 +198,7 @@ class OcrModal extends QtModal {
     }
     const el = this.contentEl;
     el.empty();
-    el.createEl("h3", { text: "Saving the OCR note..." });
+    el.createEl("h3", { text: t("ocr-modal_0026") });
     try {
       const folder = normalizePath(str(this.folder).trim() || "OCR");
       await ensureFolder(this.app, folder);
@@ -222,22 +223,22 @@ class OcrModal extends QtModal {
   renderError(message) {
     const el = this.contentEl;
     el.empty();
-    el.createEl("h3", { text: "Vision OCR did not finish" });
+    el.createEl("h3", { text: t("ocr-modal_0027") });
     el.createEl("p", { cls: "qt-error", text: message });
     const row = el.createDiv({ cls: "qt-row" });
-    row.createEl("button", { text: "Back", cls: "qt-grow" }).addEventListener("click", () => this.renderSetup());
-    row.createEl("button", { text: "Close", cls: "qt-grow" }).addEventListener("click", () => this.close());
+    row.createEl("button", { text: t("ocr-modal_0028"), cls: "qt-grow" }).addEventListener("click", () => this.renderSetup());
+    row.createEl("button", { text: t("ocr-modal_0029"), cls: "qt-grow" }).addEventListener("click", () => this.close());
   }
 
   showDone(path, pages) {
     const el = this.contentEl;
     el.empty();
-    el.createEl("h3", { text: "OCR note created" });
+    el.createEl("h3", { text: t("ocr-modal_0030") });
     el.createEl("p", { text: `Saved ${pages} page${pages === 1 ? "" : "s"} in ${path}.` });
-    el.createEl("p", { cls: "qt-hint", text: "You can now review or import the OCR note with the normal document review and course-notes flows." });
+    el.createEl("p", { cls: "qt-hint", text: t("ocr-modal_0031") });
     const row = el.createDiv({ cls: "qt-row" });
-    row.createEl("button", { text: "Close", cls: "qt-grow" }).addEventListener("click", () => this.close());
-    row.createEl("button", { text: "Open note", cls: "mod-cta qt-grow" }).addEventListener("click", () => {
+    row.createEl("button", { text: t("ocr-modal_0032"), cls: "qt-grow" }).addEventListener("click", () => this.close());
+    row.createEl("button", { text: t("ocr-modal_0033"), cls: "mod-cta qt-grow" }).addEventListener("click", () => {
       const file = this.app.vault.getAbstractFileByPath(path);
       if (file instanceof TFile) this.app.workspace.getLeaf("tab").openFile(file);
       this.close();

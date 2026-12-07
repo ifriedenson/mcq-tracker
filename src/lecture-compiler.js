@@ -7,6 +7,7 @@
  */
 const { str } = require("./util");
 const { dayValue } = require("./study-tools");
+const { t, tp } = require("./strings");
 
 const MAX_LECTURES = 300;
 const MAX_CONCEPTS = 40;
@@ -126,7 +127,7 @@ function compileLectureNote(lectures, options) {
   }
 
   if (settings.includeConcepts && concepts.length) {
-    lines.push("## Key concepts", "");
+    lines.push("## " + t("lecture-compiler_0001"), "");
     for (const concept of concepts) {
       lines.push(concept.count > 1 ? `- **${concept.term}** — covered in ${concept.count} lectures` : `- ${concept.term}`);
     }

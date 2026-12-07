@@ -1,0 +1,22 @@
+{
+  "agent-note_0001": {
+    "en": "There is no reply to insert.",
+    "ctx": "thrown error @22",
+    "vars": []
+  },
+  "agent-note_0002": {
+    "en": "Open a note first, then insert the reply.",
+    "ctx": "thrown error @27",
+    "vars": []
+  },
+  "agent-note_0003": {
+    "en": "The active file is not a Markdown note.",
+    "ctx": "thrown error @28",
+    "vars": []
+  },
+  "agent-note_0004": {
+    "en": "Open the note in the editor so the reply can be inserted.",
+    "ctx": "thrown error @45",
+    "vars": []
+  }
+}

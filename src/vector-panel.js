@@ -5,6 +5,7 @@
  */
 const { Notice } = require("obsidian");
 const vectorField = require("./vector-field");
+const { t, tp } = require("./strings");
 
 function formatFieldNumber(value) {
   const number = Number(value);
@@ -98,10 +99,10 @@ function drawVectorField() {
 function renderVectorField(root) {
   root.createDiv({
     cls: "qt-ref-note",
-    text: "A local 2D vector field. Enter P(x, y) and Q(x, y), then draw arrows, optional RK4 streamlines and magnitude-scaled vectors. Everything is evaluated by the restricted graph parser; there is no WebGL, network request or eval.",
+    text: t("vector-panel_0001"),
   });
   const form = root.createDiv({ cls: "qt-ref-geometry-form" });
-  form.createDiv({ cls: "qt-ref-graph-data-head", text: "Vector field" });
+  form.createDiv({ cls: "qt-ref-graph-data-head", text: t("vector-panel_0002") });
   const fields = form.createDiv({ cls: "qt-row qt-ref-geometry-fields" });
   const textField = (label, aria, value) => {
     const wrap = fields.createEl("label", { cls: "qt-ref-graph-bound" });
@@ -113,8 +114,8 @@ function renderVectorField(root) {
   const pInput = textField("P(x, y)", "Vector field P", this.vectorFieldP);
   const qInput = textField("Q(x, y)", "Vector field Q", this.vectorFieldQ);
   const color = fields.createEl("label", { cls: "qt-ref-graph-bound" });
-  color.createSpan({ text: "colour" });
-  const colorInput = color.createEl("input", { cls: "qt-ref-amount", attr: { type: "color", "aria-label": "Vector field colour" } });
+  color.createSpan({ text: t("vector-panel_0003") });
+  const colorInput = color.createEl("input", { cls: "qt-ref-amount", attr: { type: "color", "aria-label": t("vector-panel_0004") } });
   colorInput.value = this.vectorFieldSettings.color;
   const bounds = form.createDiv({ cls: "qt-row qt-ref-geometry-fields qt-ref-3d-fields" });
   const numberField = (label, aria, value, key) => {
@@ -128,18 +129,18 @@ function renderVectorField(root) {
   for (const [key, label] of [["xMin", "min x"], ["xMax", "max x"], ["yMin", "min y"], ["yMax", "max y"]]) numberField(label, `Vector field ${label}`, this.vectorFieldSettings[key], key);
   const controls = form.createDiv({ cls: "qt-row qt-ref-geometry-fields" });
   const density = controls.createEl("label", { cls: "qt-ref-graph-bound" });
-  density.createSpan({ text: "density" });
-  const densityInput = density.createEl("input", { cls: "qt-ref-amount", attr: { type: "number", min: "3", max: "25", step: "1", "aria-label": "Vector field density" } });
+  density.createSpan({ text: t("vector-panel_0005") });
+  const densityInput = density.createEl("input", { cls: "qt-ref-amount", attr: { type: "number", min: "3", max: "25", step: "1", "aria-label": t("vector-panel_0006") } });
   densityInput.value = String(this.vectorFieldSettings.density);
   densityInput.addEventListener("change", () => this.setVectorFieldOption("density", densityInput.value));
   const scale = controls.createEl("label", { cls: "qt-ref-graph-bound" });
-  scale.createSpan({ text: "arrow scale" });
-  const scaleInput = scale.createEl("input", { cls: "qt-ref-amount", attr: { type: "number", min: "0.1", max: "3", step: "0.1", "aria-label": "Vector field arrow scale" } });
+  scale.createSpan({ text: t("vector-panel_0007") });
+  const scaleInput = scale.createEl("input", { cls: "qt-ref-amount", attr: { type: "number", min: "0.1", max: "3", step: "0.1", "aria-label": t("vector-panel_0008") } });
   scaleInput.value = formatFieldNumber(this.vectorFieldSettings.scale);
   scaleInput.addEventListener("change", () => this.setVectorFieldOption("scale", scaleInput.value));
   const length = controls.createEl("label", { cls: "qt-ref-graph-bound" });
-  length.createSpan({ text: "streamline steps" });
-  const lengthInput = length.createEl("input", { cls: "qt-ref-amount", attr: { type: "number", min: "12", max: "160", step: "1", "aria-label": "Vector field streamline steps" } });
+  length.createSpan({ text: t("vector-panel_0009") });
+  const lengthInput = length.createEl("input", { cls: "qt-ref-amount", attr: { type: "number", min: "12", max: "160", step: "1", "aria-label": t("vector-panel_0010") } });
   lengthInput.value = String(this.vectorFieldSettings.streamlineLength);
   lengthInput.addEventListener("change", () => this.setVectorFieldOption("streamlineLength", lengthInput.value));
   const checks = form.createDiv({ cls: "qt-row qt-ref-graph-view" });
@@ -152,13 +153,13 @@ function renderVectorField(root) {
   };
   check("Normalize magnitude", "Normalize vector field magnitude", "normalize");
   check("Show streamlines", "Show vector field streamlines", "streamlines");
-  form.createEl("button", { text: "Draw field", attr: { type: "button", "aria-label": "Draw vector field" } })
+  form.createEl("button", { text: t("vector-panel_0011"), attr: { type: "button", "aria-label": t("vector-panel_0012") } })
     .addEventListener("click", () => this.applyVectorField(pInput.value, qInput.value, { color: colorInput.value }));
-  form.createDiv({ cls: "qt-ref-matrix-hint", text: "Magnitude scaling keeps the arrow directions readable; turn normalize off to compare relative lengths." });
+  form.createDiv({ cls: "qt-ref-matrix-hint", text: t("vector-panel_0013") });
 
-  this.vectorFieldStatusEl = root.createDiv({ cls: "qt-ref-geometry-status", attr: { "aria-live": "polite", "aria-label": "Vector field status" } });
-  this.vectorFieldErrorEl = root.createDiv({ cls: "qt-calc-error", attr: { "aria-live": "polite", "aria-label": "Vector field error" } });
-  this.vectorFieldCanvas = root.createEl("canvas", { cls: "qt-ref-canvas qt-ref-vector-canvas", attr: { role: "img", "aria-label": "Vector field rendering. Change P, Q or the window to redraw it." } });
+  this.vectorFieldStatusEl = root.createDiv({ cls: "qt-ref-geometry-status", attr: { "aria-live": "polite", "aria-label": t("vector-panel_0014") } });
+  this.vectorFieldErrorEl = root.createDiv({ cls: "qt-calc-error", attr: { "aria-live": "polite", "aria-label": t("vector-panel_0015") } });
+  this.vectorFieldCanvas = root.createEl("canvas", { cls: "qt-ref-canvas qt-ref-vector-canvas", attr: { role: "img", "aria-label": t("vector-panel_0016") } });
   this.drawVectorField();
 }
 

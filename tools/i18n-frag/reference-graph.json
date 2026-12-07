@@ -1,0 +1,10 @@
+{
+  "reference-graph_0001": {
+    "en": "{lhs} = {rhs}",
+    "ctx": "prop label: @898",
+    "vars": [
+      "lhs",
+      "rhs"
+    ]
+  }
+}

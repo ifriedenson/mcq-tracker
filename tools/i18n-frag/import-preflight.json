@@ -1,0 +1,17 @@
+{
+  "import-preflight_0001": {
+    "en": "This PDF has almost no readable text, so it is probably scanned images. Scanned PDFs aren't supported yet. {OCR_HINT}",
+    "ctx": "returned text @30",
+    "vars": [
+      "OCR_HINT"
+    ]
+  },
+  "import-preflight_0002": {
+    "en": "Read {pageText} ({charText}). No numbered question starts spotted yet.",
+    "ctx": "returned text @68",
+    "vars": [
+      "pageText",
+      "charText"
+    ]
+  }
+}

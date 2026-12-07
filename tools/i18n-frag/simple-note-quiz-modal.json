@@ -1,0 +1,77 @@
+{
+  "simple-note-quiz-modal_0001": {
+    "en": "Simple note quiz",
+    "ctx": "prop text: @49",
+    "vars": []
+  },
+  "simple-note-quiz-modal_0002": {
+    "en": "Questions are lines ending in your question marker. The lines below each question are its answer. Marks are saved back to this note only when you accept them.",
+    "ctx": "prop text: @52",
+    "vars": []
+  },
+  "simple-note-quiz-modal_0003": {
+    "en": "No questions with answers were found in this note.",
+    "ctx": "prop text: @61",
+    "vars": []
+  },
+  "simple-note-quiz-modal_0004": {
+    "en": "Clear marks",
+    "ctx": "prop text: @69",
+    "vars": []
+  },
+  "simple-note-quiz-modal_0005": {
+    "en": "Close",
+    "ctx": "prop text: @91",
+    "vars": []
+  },
+  "simple-note-quiz-modal_0006": {
+    "en": "Simple note quiz",
+    "ctx": "prop text: @116",
+    "vars": []
+  },
+  "simple-note-quiz-modal_0007": {
+    "en": "Show answer",
+    "ctx": "prop text: @128",
+    "vars": []
+  },
+  "simple-note-quiz-modal_0008": {
+    "en": "Exit",
+    "ctx": "prop text: @132",
+    "vars": []
+  },
+  "simple-note-quiz-modal_0009": {
+    "en": "Known",
+    "ctx": "prop text: @142",
+    "vars": []
+  },
+  "simple-note-quiz-modal_0010": {
+    "en": "Still learning",
+    "ctx": "prop text: @143",
+    "vars": []
+  },
+  "simple-note-quiz-modal_0011": {
+    "en": "Exit",
+    "ctx": "prop text: @144",
+    "vars": []
+  },
+  "simple-note-quiz-modal_0012": {
+    "en": "Quiz complete",
+    "ctx": "prop text: @162",
+    "vars": []
+  },
+  "simple-note-quiz-modal_0013": {
+    "en": "Save the marks to this note? You can clear them later from the quiz setup.",
+    "ctx": "prop text: @169",
+    "vars": []
+  },
+  "simple-note-quiz-modal_0014": {
+    "en": "Start over",
+    "ctx": "prop text: @176",
+    "vars": []
+  },
+  "simple-note-quiz-modal_0015": {
+    "en": "Close",
+    "ctx": "prop text: @181",
+    "vars": []
+  }
+}

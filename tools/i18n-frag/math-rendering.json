@@ -1,0 +1,27 @@
+{
+  "math-rendering_0001": {
+    "en": "Fraction",
+    "ctx": "prop label: @14",
+    "vars": []
+  },
+  "math-rendering_0002": {
+    "en": "Matrix",
+    "ctx": "prop label: @15",
+    "vars": []
+  },
+  "math-rendering_0003": {
+    "en": "Integral",
+    "ctx": "prop label: @16",
+    "vars": []
+  },
+  "math-rendering_0004": {
+    "en": "Chemical formula",
+    "ctx": "prop label: @17",
+    "vars": []
+  },
+  "math-rendering_0005": {
+    "en": "Chemical equation",
+    "ctx": "prop label: @18",
+    "vars": []
+  }
+}

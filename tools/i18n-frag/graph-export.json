@@ -1,0 +1,11 @@
+{
+  "graph-export_0001": {
+    "en": "{prefix}-{stamp}.{extension}",
+    "ctx": "returned text @52",
+    "vars": [
+      "prefix",
+      "stamp",
+      "extension"
+    ]
+  }
+}

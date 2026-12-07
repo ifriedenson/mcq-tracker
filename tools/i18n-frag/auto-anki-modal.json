@@ -1,0 +1,89 @@
+{
+  "auto-anki-modal_0001": {
+    "en": "Auto Anki",
+    "ctx": "prop text: @33",
+    "vars": []
+  },
+  "auto-anki-modal_0002": {
+    "en": "Draft cards from the open note or selected text with AI, then send them to Anki. Existing cards generated from the same source are reused, not duplicated.",
+    "ctx": "prop text: @36",
+    "vars": []
+  },
+  "auto-anki-modal_0003": {
+    "en": "Open a Markdown note first.",
+    "ctx": "prop text: @39",
+    "vars": []
+  },
+  "auto-anki-modal_0004": {
+    "en": "Close",
+    "ctx": "prop text: @40",
+    "vars": []
+  },
+  "auto-anki-modal_0005": {
+    "en": "Turn on AI features under Settings → MCQ Tracker → AI first. Nothing is sent until you press Generate and send.",
+    "ctx": "prop text: @45",
+    "vars": []
+  },
+  "auto-anki-modal_0006": {
+    "en": "Turn on AnkiConnect under Settings → MCQ Tracker → Cards → Sync first.",
+    "ctx": "prop text: @48",
+    "vars": []
+  },
+  "auto-anki-modal_0007": {
+    "en": "Drafting and sending cards…",
+    "ctx": "prop text: @52",
+    "vars": []
+  },
+  "auto-anki-modal_0008": {
+    "en": "Source",
+    "ctx": "prop text: @57",
+    "vars": []
+  },
+  "auto-anki-modal_0009": {
+    "en": "Selected text",
+    "ctx": "prop text: @60",
+    "vars": []
+  },
+  "auto-anki-modal_0010": {
+    "en": "Whole note",
+    "ctx": "prop text: @61",
+    "vars": []
+  },
+  "auto-anki-modal_0011": {
+    "en": "How many cards?",
+    "ctx": "prop text: @73",
+    "vars": []
+  },
+  "auto-anki-modal_0012": {
+    "en": "{n} cards",
+    "ctx": "prop text: @76",
+    "vars": [
+      "n"
+    ]
+  },
+  "auto-anki-modal_0013": {
+    "en": "Deck for new cards",
+    "ctx": "prop text: @81",
+    "vars": []
+  },
+  "auto-anki-modal_0014": {
+    "en": "Deck for new cards",
+    "ctx": "prop \"aria-label\": @82",
+    "vars": []
+  },
+  "auto-anki-modal_0015": {
+    "en": "Cancel",
+    "ctx": "prop text: @87",
+    "vars": []
+  },
+  "auto-anki-modal_0016": {
+    "en": "Generate and send",
+    "ctx": "prop text: @88",
+    "vars": []
+  },
+  "auto-anki-modal_0017": {
+    "en": "Close",
+    "ctx": "prop text: @105",
+    "vars": []
+  }
+}

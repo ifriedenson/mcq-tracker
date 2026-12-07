@@ -3,6 +3,7 @@ const { QtModal, QtFuzzySuggestModal } = require("./a11y");
 const { AbstractInputSuggest, FuzzySuggestModal, Modal } = require("obsidian");
 const { str } = require("./util");
 const { filterOptionCounts, folderLabel, officialIdOf } = require("./filters");
+const { t, tp } = require("./strings");
 
 /* ------------------------------------------------------------------ modal */
 
@@ -28,7 +29,7 @@ class NameModal extends QtModal {
     input.addEventListener("keydown", (e) => {
       if (e.key === "Enter") go();
     });
-    const btn = contentEl.createEl("button", { text: "Save", cls: "mod-cta qt-modal-btn" });
+    const btn = contentEl.createEl("button", { text: t("modals_0003"), cls: "mod-cta qt-modal-btn" });
     btn.addEventListener("click", go);
     setTimeout(() => input.focus(), 50);
   }
@@ -102,7 +103,7 @@ class QuestionFolderModal extends QtFuzzySuggestModal {
     super(app);
     this.plugin = plugin;
     this.onPick = onPick;
-    this.setPlaceholder("Type a folder name...");
+    this.setPlaceholder(t("modals_0001"));
   }
   getItems() {
     return filterOptionCounts(this.plugin.getQuestions(), {}, "folder");
@@ -124,7 +125,7 @@ class FindQuestionModal extends QtFuzzySuggestModal {
   constructor(app, plugin) {
     super(app);
     this.plugin = plugin;
-    this.setPlaceholder("Type a question ID...");
+    this.setPlaceholder(t("modals_0002"));
   }
   getItems() {
     return this.plugin.getQuestions().map((q) => ({ file: q.file, official: officialIdOf(q.fm), qid: str(q.fm.question_id) }));

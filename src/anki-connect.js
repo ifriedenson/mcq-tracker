@@ -9,6 +9,7 @@ const { QtModal } = require("./a11y");
 const { Modal, Notice, requestUrl } = require("obsidian");
 const { deadlineLabel, hashString, str, withDeadline } = require("./util");
 const { isLoopbackHost } = require("./url-safety");
+const { t, tp } = require("./strings");
 
 const DEFAULT_ANKI_CONNECT = {
   enabled: false, // no request is made until this is explicit
@@ -444,7 +445,7 @@ function ankiExclusionReason(card, options) {
   const fm = (card && card.fm) || {};
   const tags = [...tagsFor(fm), ...parseTags(opts.vaultTags)].map(filterTag);
   const excludedTag = filterList(opts.excludeTags).map(filterTag).find((tag) => tag && tags.includes(tag));
-  if (excludedTag) return `tag #${excludedTag} is excluded`;
+  if (excludedTag) return t("anki-connect_0010", { excludedTag });
   const deck = ankiDeckName(card, opts).toLowerCase();
   const excludedDeck = filterList(opts.excludeDecks)
     .map((name) => name.toLowerCase())
@@ -644,13 +645,13 @@ class AnkiConnectClient {
     for (const deck of decks) await this.call("createDeck", { deck });
     if (!list.length) return { added: 0, duplicates: 0, failed: 0, decks, total: 0, ids: [], acceptedIndexes: [] };
     const allowed = await this.call("canAddNotes", { notes: list });
-    if (!Array.isArray(allowed)) throw new Error("AnkiConnect did not return a duplicate check.");
+    if (!Array.isArray(allowed)) throw new Error(t("anki-connect_0007"));
     const acceptedIndexes = list.map((_note, index) => (allowed[index] === true ? index : -1)).filter((index) => index >= 0);
     const accepted = acceptedIndexes.map((index) => list[index]);
     const duplicates = list.length - accepted.length;
     if (!accepted.length) return { added: 0, duplicates, failed: 0, decks, total: list.length, ids: [], acceptedIndexes: [] };
     const ids = await this.call("addNotes", { notes: accepted });
-    if (!Array.isArray(ids)) throw new Error("AnkiConnect did not return note IDs.");
+    if (!Array.isArray(ids)) throw new Error(t("anki-connect_0008"));
     const added = ids.filter((id) => id !== null && id !== undefined).length;
     return { added, duplicates, failed: accepted.length - added, decks, total: list.length, ids, acceptedIndexes };
   }
@@ -690,7 +691,7 @@ class AnkiConnectClient {
   /** Update the content, deck and tags of a note that already exists in Anki. */
   async updateNote(noteId, cardId, note) {
     const id = Number(noteId);
-    if (!Number.isFinite(id) || id <= 0) throw new Error("That card has no Anki note ID yet.");
+    if (!Number.isFinite(id) || id <= 0) throw new Error(t("anki-connect_0009"));
     await this.call("updateNoteFields", { note: { id, fields: note.fields || {} } });
     if (note.deckName && cardId) await this.call("changeDeck", { cards: [Number(cardId)], deck: note.deckName });
     if (Array.isArray(note.tags)) await this.call("updateNoteTags", { note: id, tags: note.tags.join(" ") });
@@ -711,7 +712,7 @@ class AnkiConnectModal extends QtModal {
     const p = this.plugin;
     const settings = normalizeAnkiConnect(p.settings.cards.ankiConnect);
     contentEl.empty();
-    contentEl.createEl("h3", { text: "Sync cards with Anki" });
+    contentEl.createEl("h3", { text: t("anki-connect_0002") });
     const count = p.filteredCards({ deck: this.options.deck, course: this.options.course }).length;
     contentEl.createEl("p", {
       cls: "setting-item-description",
@@ -720,23 +721,23 @@ class AnkiConnectModal extends QtModal {
     if (!settings.enabled) {
       contentEl.createEl("p", {
         cls: "setting-item-description",
-        text: "AnkiConnect sync is off. Turn it on under Settings, Cards, Decks first.",
+        text: t("anki-connect_0003"),
       });
     }
 
     const wrap = contentEl.createDiv({ cls: "qt-field" });
-    wrap.createEl("label", { text: "Target deck" });
+    wrap.createEl("label", { text: t("anki-connect_0004") });
     const target = wrap.createEl("input", { type: "text" });
-    target.setAttribute("aria-label", "Target deck");
-    target.placeholder = "Each card's own deck";
+    target.setAttribute("aria-label", t("anki-connect_target_deck"));
+    target.placeholder = t("anki-connect_target_placeholder");
     target.value = this.options.targetDeck || settings.deck || "";
 
     this.note = contentEl.createDiv({ cls: "qt-hint" });
-    this.note.setText(`AnkiConnect: ${settings.url}`);
+    this.note.setText(t("anki-connect_target_url", { url: settings.url }));
     const row = contentEl.createDiv({ cls: "qt-row" });
-    const cancel = row.createEl("button", { text: "Cancel", cls: "qt-grow" });
-    const go = row.createEl("button", { text: this.options.vaultWide ? "Preview vault push" : "Preview push", cls: "qt-grow" });
-    const sync = row.createEl("button", { text: "Preview sync", cls: "mod-cta qt-grow" });
+    const cancel = row.createEl("button", { text: t("anki-connect_0005"), cls: "qt-grow" });
+    const go = row.createEl("button", { text: this.options.vaultWide ? t("anki-connect_preview_vault") : t("anki-connect_preview_push"), cls: "qt-grow" });
+    const sync = row.createEl("button", { text: t("anki-connect_0006"), cls: "mod-cta qt-grow" });
     go.disabled = !settings.enabled;
     sync.disabled = !settings.enabled || this.options.vaultWide === true;
     if (this.options.vaultWide === true) sync.style.display = "none";
@@ -748,7 +749,7 @@ class AnkiConnectModal extends QtModal {
 
   async preview(pushOnly, targetDeck) {
     this.previewEl.empty();
-    this.note.setText("Reading Anki without changing anything…");
+    this.note.setText(t("anki-connect_0001"));
     try {
       const result = await this.plugin.previewAnkiSync({
         deck: this.options.deck,
@@ -758,9 +759,9 @@ class AnkiConnectModal extends QtModal {
         pushOnly,
       });
       this.renderPlan(result, pushOnly, targetDeck);
-      this.note.setText(`Preview ready: ${result.entries.length} change${result.entries.length === 1 ? "" : "s"}. Nothing has been written.`);
+      this.note.setText(tp("anki-connect_preview_ready", result.entries.length));
     } catch (e) {
-      this.note.setText(str(e && e.message) || "Could not preview Anki sync.");
+      this.note.setText(str(e && e.message) || t("anki-connect_preview_failed"));
     }
   }
 
@@ -802,21 +803,23 @@ class AnkiConnectModal extends QtModal {
       const scope = { deck: this.options.deck, course: this.options.course, vaultWide: this.options.vaultWide === true, targetDeck };
       const result = pushOnly ? await this.plugin.pushCardsToAnki(scope) : await this.plugin.syncCardsWithAnki(scope);
       const bits = pushOnly
-        ? [`Added ${result.added} card${result.added === 1 ? "" : "s"}`]
-        : [`Pushed ${result.pushed}`, `Pulled ${result.pulled}`];
-      if (result.deleted) bits.push(`Deleted ${result.deleted} from Anki`);
-      if (result.cleared) bits.push(`Cleared ${result.cleared} stale Anki link${result.cleared === 1 ? "" : "s"}`);
-      if (result.updated) bits.push(`Updated ${result.updated} in Anki`);
-      if (result.duplicates) bits.push(`${result.duplicates} already in Anki`);
-      if (result.conflicts) bits.push(`${result.conflicts} conflict${result.conflicts === 1 ? "" : "s"}`);
-      if (result.skipped) bits.push(`Skipped ${result.skipped}`);
-      if (result.errors && result.errors.length) bits.push(`${result.errors.length} failed`);
+        ? [tp("anki-connect_added", result.added)]
+        : [tp("anki-connect_pushed", result.pushed), tp("anki-connect_pulled", result.pulled)];
+      if (result.deleted) bits.push(tp("anki-connect_deleted", result.deleted));
+      if (result.cleared) bits.push(tp("anki-connect_cleared", result.cleared));
+      if (result.updated) bits.push(tp("anki-connect_updated", result.updated));
+      if (result.duplicates) bits.push(tp("anki-connect_duplicates", result.duplicates));
+      if (result.conflicts) bits.push(tp("anki-connect_conflicts", result.conflicts));
+      if (result.skipped) bits.push(tp("anki-connect_skipped", result.skipped));
+      if (result.errors && result.errors.length) bits.push(tp("anki-connect_failed", result.errors.length));
       this.note.setText(bits.join(" · "));
       new Notice(bits.join(" · "), 8000);
-      if (result.warnings && result.warnings.length) this.note.setText(`${bits.join(" · ")} · ${result.warnings[0]}`);
+      if (result.warnings && result.warnings.length) {
+        this.note.setText(t("anki-connect_with_warning", { summary: bits.join(" · "), warning: result.warnings[0] }));
+      }
       if (this.onDone) this.onDone(result);
     } catch (e) {
-      this.note.setText(str(e && e.message) || "Could not finish the Anki sync.");
+      this.note.setText(str(e && e.message) || t("anki-connect_sync_failed"));
       button.disabled = false;
     }
   }

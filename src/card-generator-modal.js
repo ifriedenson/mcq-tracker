@@ -5,6 +5,7 @@ const { str } = require("./util");
 const { readActiveNoteContext } = require("./note-context");
 const { CARD_GENERATOR_OUTPUTS, CARD_GENERATOR_SOURCES, CARD_GENERATOR_STYLES, normalizeCardGenerator } = require("./card-generator");
 const { spacedQuizNotice } = require("./spaced-quiz");
+const { t, tp } = require("./strings");
 
 /** Per-command settings and preview for custom-prompt flashcard generation. */
 class CardGeneratorModal extends QtModal {
@@ -38,24 +39,24 @@ class CardGeneratorModal extends QtModal {
   render() {
     const el = this.contentEl;
     el.empty();
-    el.createEl("h3", { text: "Generate flashcards from this note" });
+    el.createEl("h3", { text: t("card-generator-modal_0001") });
     if (!this.context) {
-      el.createEl("p", { cls: "qt-hint", text: "Open a Markdown note first. The generator reads only that note or the text you select." });
-      el.createEl("button", { text: "Close" }).addEventListener("click", () => this.close());
+      el.createEl("p", { cls: "qt-hint", text: t("card-generator-modal_0002") });
+      el.createEl("button", { text: t("card-generator-modal_0003") }).addEventListener("click", () => this.close());
       return;
     }
     if (!this.plugin.settings.ai.enabled) {
-      el.createEl("p", { cls: "qt-hint", text: "Turn on AI features and choose a provider under Settings → MCQ Tracker → AI first. Nothing is sent until you press Generate." });
+      el.createEl("p", { cls: "qt-hint", text: t("card-generator-modal_0004") });
     }
     if (this.error) el.createEl("p", { cls: "qt-error", text: this.error });
     if (this.generated && this.generated.items.length) return this.renderPreview(el);
     if (this.busy) {
-      el.createEl("p", { cls: "qt-hint", text: "Drafting flashcards…" });
+      el.createEl("p", { cls: "qt-hint", text: t("card-generator-modal_0005") });
       return;
     }
 
     const source = el.createDiv({ cls: "qt-field" });
-    source.createEl("label", { text: "Source" });
+    source.createEl("label", { text: t("card-generator-modal_0006") });
     const sourceSelect = source.createEl("select", { cls: "qt-select" });
     sourceSelect.setAttribute("aria-label", "Source");
     for (const item of CARD_GENERATOR_SOURCES) {
@@ -70,15 +71,15 @@ class CardGeneratorModal extends QtModal {
 
     const row = el.createDiv({ cls: "qt-row" });
     const countWrap = row.createDiv({ cls: "qt-field qt-grow" });
-    countWrap.createEl("label", { text: "How many cards?" });
+    countWrap.createEl("label", { text: t("card-generator-modal_0007") });
     const count = countWrap.createEl("select", { cls: "qt-select" });
     count.setAttribute("aria-label", "How many cards?");
-    for (const n of [3, 5, 8, 10, 12, 15, 20]) count.createEl("option", { value: String(n), text: `${n} cards` });
+    for (const n of [3, 5, 8, 10, 12, 15, 20]) count.createEl("option", { value: String(n), text: t("card-generator-modal_0008", { n }) });
     count.value = String(this.config.count);
     count.addEventListener("change", () => (this.config.count = Number(count.value)));
 
     const outputWrap = row.createDiv({ cls: "qt-field qt-grow" });
-    outputWrap.createEl("label", { text: "Output" });
+    outputWrap.createEl("label", { text: t("card-generator-modal_0009") });
     const output = outputWrap.createEl("select", { cls: "qt-select" });
     output.setAttribute("aria-label", "Output");
     for (const item of CARD_GENERATOR_OUTPUTS) output.createEl("option", { value: item.id, text: item.label });
@@ -91,14 +92,14 @@ class CardGeneratorModal extends QtModal {
     });
 
     const promptWrap = el.createDiv({ cls: "qt-field" });
-    promptWrap.createEl("label", { text: "Extra instruction (optional)" });
-    const prompt = promptWrap.createEl("textarea", { cls: "qt-prompt", attr: { placeholder: "Focus on definitions and examples; write one-line answers.", "aria-label": "Extra instruction" } });
+    promptWrap.createEl("label", { text: t("card-generator-modal_0010") });
+    const prompt = promptWrap.createEl("textarea", { cls: "qt-prompt", attr: { placeholder: t("card-generator-modal_0011"), "aria-label": t("card-generator-modal_0012") } });
     prompt.value = this.config.customPrompt;
     prompt.addEventListener("input", () => (this.config.customPrompt = prompt.value));
 
     if (this.config.output !== "spaced") {
       const styleWrap = el.createDiv({ cls: "qt-field" });
-      styleWrap.createEl("label", { text: "Card layout" });
+      styleWrap.createEl("label", { text: t("card-generator-modal_0013") });
       const style = styleWrap.createEl("select", { cls: "qt-select" });
       style.setAttribute("aria-label", "Card layout");
       for (const item of CARD_GENERATOR_STYLES) style.createEl("option", { value: item.id, text: item.label });
@@ -110,8 +111,8 @@ class CardGeneratorModal extends QtModal {
       });
 
       const sepWrap = el.createDiv({ cls: "qt-field" });
-      sepWrap.createEl("label", { text: "Separator" });
-      const separator = sepWrap.createEl("input", { type: "text", attr: { placeholder: "::", "aria-label": "Separator" } });
+      sepWrap.createEl("label", { text: t("card-generator-modal_0014") });
+      const separator = sepWrap.createEl("input", { type: "text", attr: { placeholder: "::", "aria-label": t("card-generator-modal_0015") } });
       separator.value = this.config.separator;
       separator.addEventListener("input", () => (this.config.separator = separator.value));
 
@@ -120,13 +121,13 @@ class CardGeneratorModal extends QtModal {
       hide.setAttribute("aria-label", "Hide the inserted block in reading view");
       hide.checked = this.config.hideInPreview;
       hide.addEventListener("change", () => (this.config.hideInPreview = hide.checked));
-      hideWrap.createSpan({ text: " Hide the inserted block in reading view (wraps it in %%)" });
+      hideWrap.createSpan({ text: t("card-generator-modal_0016") });
     }
 
     if (this.config.output === "notes" || this.config.output === "spaced") {
       const deckWrap = el.createDiv({ cls: "qt-field" });
-      deckWrap.createEl("label", { text: "Deck for the new cards" });
-      const deck = deckWrap.createEl("input", { type: "text", attr: { placeholder: "General", "aria-label": "Deck for the new cards" } });
+      deckWrap.createEl("label", { text: t("card-generator-modal_0017") });
+      const deck = deckWrap.createEl("input", { type: "text", attr: { placeholder: t("card-generator-modal_0018"), "aria-label": t("card-generator-modal_0019") } });
       deck.value = this.deck;
       deck.addEventListener("input", () => (this.deck = deck.value));
     }
@@ -140,8 +141,8 @@ class CardGeneratorModal extends QtModal {
           : "This creates ordinary card notes through the existing card importer, with deck, source and AI provenance. Nothing is written until you confirm.",
     });
     const actions = el.createDiv({ cls: "qt-row" });
-    actions.createEl("button", { text: "Cancel", cls: "qt-grow" }).addEventListener("click", () => this.close());
-    const go = actions.createEl("button", { text: "Generate draft", cls: "mod-cta qt-grow" });
+    actions.createEl("button", { text: t("card-generator-modal_0020"), cls: "qt-grow" }).addEventListener("click", () => this.close());
+    const go = actions.createEl("button", { text: t("card-generator-modal_0021"), cls: "mod-cta qt-grow" });
     go.disabled = !this.plugin.settings.ai.enabled;
     go.addEventListener("click", () => this.generate());
   }
@@ -156,7 +157,7 @@ class CardGeneratorModal extends QtModal {
     }
     if (g.items.length > 20) el.createEl("p", { cls: "qt-hint", text: `…and ${g.items.length - 20} more.` });
     if (this.config.hideInPreview && !this.reveal) {
-      el.createEl("button", { text: "Reveal answers" }).addEventListener("click", () => {
+      el.createEl("button", { text: t("card-generator-modal_0022") }).addEventListener("click", () => {
         this.reveal = true;
         this.render();
       });
@@ -170,7 +171,7 @@ class CardGeneratorModal extends QtModal {
           : `${g.sourceKind === "selection" ? "Selection" : "Note"}: ${g.sourcePath}. Deck: ${this.deck || "General"}.`,
     });
     const actions = el.createDiv({ cls: "qt-row" });
-    actions.createEl("button", { text: "Back", cls: "qt-grow" }).addEventListener("click", () => {
+    actions.createEl("button", { text: t("card-generator-modal_0023"), cls: "qt-grow" }).addEventListener("click", () => {
       this.generated = null;
       this.render();
     });

@@ -1,0 +1,51 @@
+{
+  "graph-folders_untitled": {
+    "en": "Untitled folder",
+    "es": "Carpeta sin título",
+    "ctx": "folder name",
+    "vars": []
+  },
+  "graph-folders_count.one": {
+    "en": "{count} expression",
+    "es": "{count} expresión",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "graph-folders_count.other": {
+    "en": "{count} expressions",
+    "es": "{count} expresiones",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "graph-folders_collapsed": {
+    "en": "collapsed",
+    "es": "contraída",
+    "ctx": "folder state",
+    "vars": []
+  },
+  "graph-folders_expanded": {
+    "en": "expanded",
+    "es": "extendida",
+    "ctx": "folder state",
+    "vars": []
+  },
+  "graph-folders_summary": {
+    "en": "Folders: {parts}.{hidden}",
+    "es": "Carpetas: {parts}.{hidden}",
+    "ctx": "folder summary",
+    "vars": [
+      "parts",
+      "hidden"
+    ]
+  },
+  "graph-folders_hidden": {
+    "en": " Collapsed folders are not drawn.",
+    "es": " Las carpetas contraídas no se dibujan.",
+    "ctx": "folder summary",
+    "vars": []
+  }
+}

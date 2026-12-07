@@ -1,0 +1,54 @@
+{
+  "calendar-model_0001": {
+    "en": "Lecture",
+    "ctx": "prop label: @44",
+    "vars": []
+  },
+  "calendar-model_0002": {
+    "en": "Exercises",
+    "ctx": "prop label: @45",
+    "vars": []
+  },
+  "calendar-model_0003": {
+    "en": "Lab",
+    "ctx": "prop label: @46",
+    "vars": []
+  },
+  "calendar-model_0004": {
+    "en": "Language",
+    "ctx": "prop label: @47",
+    "vars": []
+  },
+  "calendar-model_0005": {
+    "en": "Project",
+    "ctx": "prop label: @48",
+    "vars": []
+  },
+  "calendar-model_0006": {
+    "en": "Seminar",
+    "ctx": "prop label: @49",
+    "vars": []
+  },
+  "calendar-model_0007": {
+    "en": "Exam",
+    "ctx": "prop label: @50",
+    "vars": []
+  },
+  "calendar-model_0008": {
+    "en": "Other",
+    "ctx": "prop label: @51",
+    "vars": []
+  },
+  "calendar-model_0009": {
+    "en": "{text}\\n",
+    "ctx": "prop text : @416",
+    "vars": [
+      "text"
+    ]
+  },
+  "calendar-model_0010": {
+    "en": "Other",
+    "ctx": "prop label : @458",
+    "vars": []
+  }
+}

@@ -1,4 +1,5 @@
 "use strict";
+const { t } = require("./strings");
 /*
  * Graph-paper settings for the Reference graph: grid and axis visibility plus an
  * optional fixed grid step. The module only validates settings and computes line
@@ -21,10 +22,10 @@ function formatStep(value) {
 function parseGridStep(value) {
   if (value === undefined || value === null || String(value).trim() === "") return { ok: true, step: null };
   const number = Number(value);
-  if (!Number.isFinite(number)) return refusal("step", "Enter a grid step number, or leave it empty for automatic spacing.");
-  if (!(number > 0)) return refusal("step", "The grid step must be greater than 0.");
-  if (number < PAPER_LIMITS.minStep) return refusal("step", `The grid step must be at least ${PAPER_LIMITS.minStep}.`);
-  if (number > PAPER_LIMITS.maxStep) return refusal("step", `The grid step must be at most ${PAPER_LIMITS.maxStep}.`);
+  if (!Number.isFinite(number)) return refusal("step", t("graph-paper_enter_step"));
+  if (!(number > 0)) return refusal("step", t("graph-paper_positive"));
+  if (number < PAPER_LIMITS.minStep) return refusal("step", t("graph-paper_min", { min: PAPER_LIMITS.minStep }));
+  if (number > PAPER_LIMITS.maxStep) return refusal("step", t("graph-paper_max", { max: PAPER_LIMITS.maxStep }));
   return { ok: true, step: number };
 }
 
@@ -62,11 +63,11 @@ function paperTicks(paper, view) {
   const yMin = Number(view && view.yMin);
   const yMax = Number(view && view.yMax);
   if (![xMin, xMax, yMin, yMax].every(Number.isFinite) || !(xMax > xMin) || !(yMax > yMin)) {
-    return refusal("view", "The graph window cannot place a grid with that step.");
+    return refusal("view", t("graph-paper_place"));
   }
   const vertical = positions(xMin, xMax, value.step, PAPER_LIMITS.maxLines + 1);
   const horizontal = positions(yMin, yMax, value.step, PAPER_LIMITS.maxLines + 1);
-  if (!vertical.ok || !horizontal.ok) return refusal("step", "That grid step draws too many lines in this window; use a larger step.");
+  if (!vertical.ok || !horizontal.ok) return refusal("step", t("graph-paper_too_many"));
   const minorStep = value.step / 5;
   const minorVertical = positions(xMin, xMax, minorStep, PAPER_LIMITS.maxLines * 5 + 1);
   const minorHorizontal = positions(yMin, yMax, minorStep, PAPER_LIMITS.maxLines * 5 + 1);
@@ -83,10 +84,10 @@ function paperTicks(paper, view) {
 /** One sentence for the live region and the settings descriptions. */
 function paperSummary(paper) {
   const value = normalizePaper(paper);
-  const grid = value.grid ? "grid shown" : "grid hidden";
-  const axes = value.axes ? "axes shown" : "axes hidden";
-  const step = value.step === null ? "an automatic grid step" : `a grid step of ${formatStep(value.step)}`;
-  return `Graph paper with the ${grid}, ${axes} and ${step}.`;
+  const grid = value.grid ? t("graph-paper_grid_on") : t("graph-paper_grid_off");
+  const axes = value.axes ? t("graph-paper_axes_on") : t("graph-paper_axes_off");
+  const step = value.step === null ? t("graph-paper_step_auto") : t("graph-paper_step_fixed", { step: formatStep(value.step) });
+  return t("graph-paper_summary", { grid, axes, step });
 }
 
 module.exports = {

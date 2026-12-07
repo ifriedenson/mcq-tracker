@@ -7,20 +7,21 @@
  * note insertion always agree. Nothing here writes or sends by itself.
  */
 const { str } = require("./util");
+const { t, tp } = require("./strings");
 
 const CARD_GENERATOR_STYLES = [
-  { id: "inline", label: "Inline (front :: back)", separator: "::" },
-  { id: "multiline", label: "Multiline (separator on its own line)", separator: "---" },
+  { id: "inline", label: t("card-generator_0001"), separator: "::" },
+  { id: "multiline", label: t("card-generator_0002"), separator: "---" },
 ];
 const CARD_GENERATOR_OUTPUTS = [
-  { id: "notes", label: "Create tracked card notes" },
-  { id: "spaced", label: "Save as a Spaced Repetition quiz note" },
-  { id: "insert", label: "Insert into this note (not tracked)" },
+  { id: "notes", label: t("card-generator_0003") },
+  { id: "spaced", label: t("card-generator_0004") },
+  { id: "insert", label: t("card-generator_0005") },
 ];
 const CARD_GENERATOR_SOURCES = [
-  { id: "auto", label: "Selection if available, otherwise the whole note" },
-  { id: "note", label: "Whole note" },
-  { id: "selection", label: "Selection only" },
+  { id: "auto", label: t("card-generator_0006") },
+  { id: "note", label: t("card-generator_0007") },
+  { id: "selection", label: t("card-generator_0008") },
 ];
 
 function normalizeCardGenerator(value) {

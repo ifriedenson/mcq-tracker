@@ -1,6 +1,7 @@
 "use strict";
 const { QtModal } = require("./a11y");
 const { Modal, Notice, Setting, TFile, normalizePath } = require("obsidian");
+const { t, tp } = require("./strings");
 const {
   ANNOTATION_COLORS,
   ANNOTATION_TYPES,
@@ -44,15 +45,15 @@ class PdfAnnotationModal extends QtModal {
   render() {
     const el = this.contentEl;
     el.empty();
-    el.createEl("h3", { text: "Add a PDF annotation" });
+    el.createEl("h3", { text: t("pdf-annotation-modal_0017") });
     el.createEl("p", {
       cls: "setting-item-description",
-      text: "Annotations are saved in a Markdown sidecar next to the PDF, keyed by the PDF's content hash. Use Draw on this PDF for pen and highlighter strokes.",
+      text: t("pdf-annotation-modal_0018"),
     });
 
     const files = this.pdfFiles();
     if (!files.length) {
-      el.createEl("p", { cls: "qt-hint", text: "No PDFs are in this vault yet. Add one, then reopen this window." });
+      el.createEl("p", { cls: "qt-hint", text: t("pdf-annotation-modal_0019") });
       return;
     }
     if (!this.pdfPath || !files.some((f) => f.path === this.pdfPath)) {
@@ -60,28 +61,28 @@ class PdfAnnotationModal extends QtModal {
       this.pdfPath = active && /\.pdf$/i.test(active.path) ? active.path : files[0].path;
     }
 
-    new Setting(el).setName("PDF").addDropdown((d) => {
+    new Setting(el).setName(t("pdf-annotation-modal_0001")).addDropdown((d) => {
       for (const file of files) d.addOption(file.path, file.path);
       d.setValue(this.pdfPath).onChange((v) => {
         this.pdfPath = v;
       });
     });
 
-    new Setting(el).setName("Page").addText((t) => {
+    new Setting(el).setName(t("pdf-annotation-modal_0002")).addText((t) => {
       t.inputEl.type = "number";
       t.setValue(this.page).onChange((v) => {
         this.page = v;
       });
     });
 
-    new Setting(el).setName("Type").addDropdown((d) => {
+    new Setting(el).setName(t("pdf-annotation-modal_0003")).addDropdown((d) => {
       for (const type of ANNOTATION_TYPES) d.addOption(type, type[0].toUpperCase() + type.slice(1));
       d.setValue(this.type).onChange((v) => {
         this.type = v;
       });
     });
 
-    new Setting(el).setName("Colour").addDropdown((d) => {
+    new Setting(el).setName(t("pdf-annotation-modal_0004")).addDropdown((d) => {
       for (const color of ANNOTATION_COLORS) d.addOption(color, color[0].toUpperCase() + color.slice(1));
       d.setValue(this.color).onChange((v) => {
         this.color = v;
@@ -89,43 +90,43 @@ class PdfAnnotationModal extends QtModal {
     });
 
     new Setting(el)
-      .setName("Quoted text")
-      .setDesc("Optional: the sentence or phrase you highlighted.")
+      .setName(t("pdf-annotation-modal_0005"))
+      .setDesc(t("pdf-annotation-modal_0006"))
       .addTextArea((t) => {
-        t.setPlaceholder("Quoted text").setValue(this.quote).onChange((v) => {
+        t.setPlaceholder(t("pdf-annotation-modal_0007")).setValue(this.quote).onChange((v) => {
           this.quote = v;
         });
       });
 
     new Setting(el)
-      .setName("Text box")
-      .setDesc("Optional: text to place on the page.")
+      .setName(t("pdf-annotation-modal_0008"))
+      .setDesc(t("pdf-annotation-modal_0009"))
       .addTextArea((t) => {
-        t.setPlaceholder("Text box").setValue(this.text).onChange((v) => {
+        t.setPlaceholder(t("pdf-annotation-modal_0010")).setValue(this.text).onChange((v) => {
           this.text = v;
         });
       });
 
     new Setting(el)
-      .setName("Note")
-      .setDesc("Your own explanation, question or reminder.")
+      .setName(t("pdf-annotation-modal_0011"))
+      .setDesc(t("pdf-annotation-modal_0012"))
       .addTextArea((t) => {
-        t.setPlaceholder("Note").setValue(this.note).onChange((v) => {
+        t.setPlaceholder(t("pdf-annotation-modal_0013")).setValue(this.note).onChange((v) => {
           this.note = v;
         });
       });
 
     const row = el.createDiv({ cls: "qt-row qt-pdf-annotation-actions" });
-    const save = row.createEl("button", { text: "Save annotation", cls: "mod-cta qt-grow" });
+    const save = row.createEl("button", { text: t("pdf-annotation-modal_0020"), cls: "mod-cta qt-grow" });
     save.addEventListener("click", () => this.save());
-    const open = row.createEl("button", { text: "Open annotations", cls: "qt-grow" });
+    const open = row.createEl("button", { text: t("pdf-annotation-modal_0021"), cls: "qt-grow" });
     open.addEventListener("click", () => this.openAnnotations());
-    const draw = row.createEl("button", { text: "Draw on this PDF", cls: "qt-grow" });
+    const draw = row.createEl("button", { text: t("pdf-annotation-modal_0022"), cls: "qt-grow" });
     draw.addEventListener("click", () => {
       this.plugin.openPdfInk(this.pdfPath);
       this.close();
     });
-    const cancel = row.createEl("button", { text: "Cancel", cls: "qt-grow" });
+    const cancel = row.createEl("button", { text: t("pdf-annotation-modal_0023"), cls: "qt-grow" });
     cancel.addEventListener("click", () => this.close());
     this.statusEl = el.createDiv({ cls: "qt-hint" });
   }
@@ -135,7 +136,7 @@ class PdfAnnotationModal extends QtModal {
     this.busy = true;
     try {
       const file = this.app.vault.getAbstractFileByPath(this.pdfPath);
-      if (!file || !(file instanceof TFile)) throw new Error("That PDF is no longer in the vault.");
+      if (!file || !(file instanceof TFile)) throw new Error(t("pdf-annotation-modal_0024"));
       const bytes = await this.app.vault.readBinary(file);
       const hash = hashBytes(bytes);
       const path = normalizePath(sidecarPathFor(this.pdfPath));
@@ -144,7 +145,7 @@ class PdfAnnotationModal extends QtModal {
       if (oldText) {
         const parsed = parseAnnotationFile(oldText);
         if (parsed.pdfHash && parsed.pdfHash !== hash) {
-          new Notice("The PDF has changed since its annotations were written. The sidecar still records the old hash; review it before relying on page numbers.", 8000);
+          new Notice(t("pdf-annotation-modal_0014"), 8000);
         }
       }
       const result = upsertAnnotation(
@@ -161,7 +162,7 @@ class PdfAnnotationModal extends QtModal {
       );
       if (existing) await this.app.vault.modify(existing, result.text);
       else await this.app.vault.create(path, result.text);
-      new Notice(`Saved the annotation in ${path}.`);
+      new Notice(t("pdf-annotation-modal_0015", { path }));
       if (this.statusEl) this.statusEl.setText(`Saved page ${result.annotations[result.annotations.length - 1].page}.`);
       this.close();
     } catch (e) {
@@ -179,7 +180,7 @@ class PdfAnnotationModal extends QtModal {
       this.close();
       return;
     }
-    if (this.statusEl) this.statusEl.setText("No sidecar yet. Save an annotation first.");
+    if (this.statusEl) this.statusEl.setText(t("pdf-annotation-modal_0016"));
   }
 }
 

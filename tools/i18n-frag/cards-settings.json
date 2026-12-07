@@ -1,0 +1,1017 @@
+{
+  "cards-settings_0001": {
+    "en": "No default",
+    "ctx": "dropdown option @71",
+    "vars": []
+  },
+  "cards-settings_0002": {
+    "en": "Use global mode",
+    "ctx": "dropdown option @160",
+    "vars": []
+  },
+  "cards-settings_0003": {
+    "en": "Flip",
+    "ctx": "dropdown option @161",
+    "vars": []
+  },
+  "cards-settings_0004": {
+    "en": "Type",
+    "ctx": "dropdown option @162",
+    "vars": []
+  },
+  "cards-settings_0005": {
+    "en": "Speak",
+    "ctx": "dropdown option @163",
+    "vars": []
+  },
+  "cards-settings_0006": {
+    "en": "Auto",
+    "ctx": "dropdown option @164",
+    "vars": []
+  },
+  "cards-settings_0007": {
+    "en": "Use global strictness",
+    "ctx": "dropdown option @174",
+    "vars": []
+  },
+  "cards-settings_0008": {
+    "en": "Strict",
+    "ctx": "dropdown option @175",
+    "vars": []
+  },
+  "cards-settings_0009": {
+    "en": "Standard",
+    "ctx": "dropdown option @176",
+    "vars": []
+  },
+  "cards-settings_0010": {
+    "en": "Lenient",
+    "ctx": "dropdown option @177",
+    "vars": []
+  },
+  "cards-settings_0011": {
+    "en": "Use global scheduler",
+    "ctx": "dropdown option @187",
+    "vars": []
+  },
+  "cards-settings_0012": {
+    "en": "Simple ladder",
+    "ctx": "dropdown option @188",
+    "vars": []
+  },
+  "cards-settings_0013": {
+    "en": "SM-2",
+    "ctx": "dropdown option @189",
+    "vars": []
+  },
+  "cards-settings_0014": {
+    "en": "FSRS",
+    "ctx": "dropdown option @190",
+    "vars": []
+  },
+  "cards-settings_0015": {
+    "en": "Use global retention",
+    "ctx": "dropdown option @221",
+    "vars": []
+  },
+  "cards-settings_0016": {
+    "en": "Two-way (merge)",
+    "ctx": "dropdown option @461",
+    "vars": []
+  },
+  "cards-settings_0017": {
+    "en": "Obsidian owns content",
+    "ctx": "dropdown option @462",
+    "vars": []
+  },
+  "cards-settings_0018": {
+    "en": "Report and keep local",
+    "ctx": "dropdown option @474",
+    "vars": []
+  },
+  "cards-settings_0019": {
+    "en": "Use the local card",
+    "ctx": "dropdown option @475",
+    "vars": []
+  },
+  "cards-settings_0020": {
+    "en": "Use Anki's version",
+    "ctx": "dropdown option @476",
+    "vars": []
+  },
+  "cards-settings_0021": {
+    "en": "Due and new cards",
+    "ctx": "dropdown option @660",
+    "vars": []
+  },
+  "cards-settings_0022": {
+    "en": "All cards in the deck",
+    "ctx": "dropdown option @661",
+    "vars": []
+  },
+  "cards-settings_0023": {
+    "en": "Instant",
+    "ctx": "dropdown option @675",
+    "vars": []
+  },
+  "cards-settings_0024": {
+    "en": "Fade in",
+    "ctx": "dropdown option @676",
+    "vars": []
+  },
+  "cards-settings_0025": {
+    "en": "Flip",
+    "ctx": "dropdown option @677",
+    "vars": []
+  },
+  "cards-settings_0026": {
+    "en": "Flip and self-rate",
+    "ctx": "dropdown option @691",
+    "vars": []
+  },
+  "cards-settings_0027": {
+    "en": "Type or dictate the answer",
+    "ctx": "dropdown option @692",
+    "vars": []
+  },
+  "cards-settings_0028": {
+    "en": "Speak or type (microphone)",
+    "ctx": "dropdown option @693",
+    "vars": []
+  },
+  "cards-settings_0029": {
+    "en": "Auto (type on desktop, flip on mobile)",
+    "ctx": "dropdown option @694",
+    "vars": []
+  },
+  "cards-settings_0030": {
+    "en": "Strict",
+    "ctx": "dropdown option @708",
+    "vars": []
+  },
+  "cards-settings_0031": {
+    "en": "Standard",
+    "ctx": "dropdown option @709",
+    "vars": []
+  },
+  "cards-settings_0032": {
+    "en": "Lenient",
+    "ctx": "dropdown option @710",
+    "vars": []
+  },
+  "cards-settings_0033": {
+    "en": "Decks",
+    "ctx": ".setName @50",
+    "vars": []
+  },
+  "cards-settings_0034": {
+    "en": "Import existing decks",
+    "ctx": ".setName @57",
+    "vars": []
+  },
+  "cards-settings_0035": {
+    "en": "Bring in Spaced Repetition notes, an Anki package or text export, Quizlet, or a Kahoot, Blooket or Gimkit CSV. Duplicates are skipped by import key.",
+    "ctx": ".setDesc @58",
+    "vars": []
+  },
+  "cards-settings_0036": {
+    "en": "Import cards",
+    "ctx": ".setButtonText @59",
+    "vars": []
+  },
+  "cards-settings_0037": {
+    "en": "Export cards",
+    "ctx": ".setName @62",
+    "vars": []
+  },
+  "cards-settings_0038": {
+    "en": "Write the current deck as Quizlet text, Anki text, an Anki .apkg package, a Mochi .mochi file, a LearnKit note, or a Kahoot, Blooket or Gimkit CSV. Question-set choices and the correct answer stay with the card.",
+    "ctx": ".setDesc @63",
+    "vars": []
+  },
+  "cards-settings_0039": {
+    "en": "Export cards",
+    "ctx": ".setButtonText @64",
+    "vars": []
+  },
+  "cards-settings_0040": {
+    "en": "Default deck",
+    "ctx": ".setName @67",
+    "vars": []
+  },
+  "cards-settings_0041": {
+    "en": "Used when a new card does not choose a deck, and for cards without their own deck property or folder match.",
+    "ctx": ".setDesc @68",
+    "vars": []
+  },
+  "cards-settings_0042": {
+    "en": "New card folder",
+    "ctx": ".setName @81",
+    "vars": []
+  },
+  "cards-settings_0043": {
+    "en": "Where new cards go unless their deck has a folder. A deck without its own folder uses a subfolder here.",
+    "ctx": ".setDesc @82",
+    "vars": []
+  },
+  "cards-settings_0044": {
+    "en": "Cards",
+    "ctx": ".setPlaceholder @84",
+    "vars": []
+  },
+  "cards-settings_0045": {
+    "en": "Plain Markdown cards",
+    "ctx": ".setName @90",
+    "vars": []
+  },
+  "cards-settings_0046": {
+    "en": "Use plain Markdown notes as cards",
+    "ctx": ".setName @97",
+    "vars": []
+  },
+  "cards-settings_0047": {
+    "en": "Off by default. The folder is scanned locally; notes keep their plain Markdown and receive normal tracking properties only when reviewed.",
+    "ctx": ".setDesc @98",
+    "vars": []
+  },
+  "cards-settings_0048": {
+    "en": "Plain Markdown folder",
+    "ctx": ".setName @107",
+    "vars": []
+  },
+  "cards-settings_0049": {
+    "en": "The folder whose notes are read as cards. Leave blank to keep this feature idle. Rescan after adding or moving notes.",
+    "ctx": ".setDesc @108",
+    "vars": []
+  },
+  "cards-settings_0050": {
+    "en": "e.g. Flashcards",
+    "ctx": ".setPlaceholder @111",
+    "vars": []
+  },
+  "cards-settings_0051": {
+    "en": "Rescan",
+    "ctx": ".setButtonText @120",
+    "vars": []
+  },
+  "cards-settings_0052": {
+    "en": "Folder",
+    "ctx": ".setPlaceholder @140",
+    "vars": []
+  },
+  "cards-settings_0053": {
+    "en": "Course",
+    "ctx": ".setPlaceholder @150",
+    "vars": []
+  },
+  "cards-settings_0054": {
+    "en": "Days between reviews. Leave blank to use the global intervals.",
+    "ctx": ".setDesc @206",
+    "vars": []
+  },
+  "cards-settings_0055": {
+    "en": "Desired recall probability for this deck. Leave blank to use the global retention.",
+    "ctx": ".setDesc @221",
+    "vars": []
+  },
+  "cards-settings_0056": {
+    "en": "Starting ease, first Easy interval in days, Hard multiplier, Easy bonus. Leave blank for 2.5, 4, 1.2, 1.3.",
+    "ctx": ".setDesc @238",
+    "vars": []
+  },
+  "cards-settings_0057": {
+    "en": "Delete",
+    "ctx": ".setButtonText @253",
+    "vars": []
+  },
+  "cards-settings_0058": {
+    "en": "Save deck",
+    "ctx": ".setButtonText @270",
+    "vars": []
+  },
+  "cards-settings_0059": {
+    "en": "Add a deck",
+    "ctx": ".setName @276",
+    "vars": []
+  },
+  "cards-settings_0060": {
+    "en": "New deck",
+    "ctx": ".setName @277",
+    "vars": []
+  },
+  "cards-settings_0061": {
+    "en": "The folder is optional. Without one, cards for this deck go under the new card folder.",
+    "ctx": ".setDesc @278",
+    "vars": []
+  },
+  "cards-settings_0062": {
+    "en": "Deck name",
+    "ctx": ".setPlaceholder @279",
+    "vars": []
+  },
+  "cards-settings_0063": {
+    "en": "Folder",
+    "ctx": ".setPlaceholder @281",
+    "vars": []
+  },
+  "cards-settings_0064": {
+    "en": "Course",
+    "ctx": ".setPlaceholder @283",
+    "vars": []
+  },
+  "cards-settings_0065": {
+    "en": "Add",
+    "ctx": ".setButtonText @285",
+    "vars": []
+  },
+  "cards-settings_0066": {
+    "en": "Give the deck a name first.",
+    "ctx": "new Notice @286",
+    "vars": []
+  },
+  "cards-settings_0067": {
+    "en": "AnkiConnect",
+    "ctx": ".setName @298",
+    "vars": []
+  },
+  "cards-settings_0068": {
+    "en": "Find a deck on AnkiWeb",
+    "ctx": ".setName @302",
+    "vars": []
+  },
+  "cards-settings_0069": {
+    "en": "Opens AnkiWeb's shared-deck search in your browser. Download the .apkg there, then import it with Cards: import an Anki deck. Nothing is sent until you open the page.",
+    "ctx": ".setDesc @303",
+    "vars": []
+  },
+  "cards-settings_0070": {
+    "en": "Open AnkiWeb",
+    "ctx": ".setButtonText @306",
+    "vars": []
+  },
+  "cards-settings_0071": {
+    "en": "Enable AnkiConnect sync",
+    "ctx": ".setName @308",
+    "vars": []
+  },
+  "cards-settings_0072": {
+    "en": "Adds Sync and Push to Anki commands and buttons. Your notes stay in the vault either way.",
+    "ctx": ".setDesc @308",
+    "vars": []
+  },
+  "cards-settings_0073": {
+    "en": "AnkiConnect address",
+    "ctx": ".setName @318",
+    "vars": []
+  },
+  "cards-settings_0074": {
+    "en": "The local address AnkiConnect listens on. The default is 127.0.0.1:8765.",
+    "ctx": ".setDesc @319",
+    "vars": []
+  },
+  "cards-settings_0075": {
+    "en": "Target deck",
+    "ctx": ".setName @328",
+    "vars": []
+  },
+  "cards-settings_0076": {
+    "en": "Leave blank to keep each card's own deck. A name here sends every card in this filter to that one deck.",
+    "ctx": ".setDesc @328",
+    "vars": []
+  },
+  "cards-settings_0077": {
+    "en": "Each card's deck",
+    "ctx": ".setPlaceholder @334",
+    "vars": []
+  },
+  "cards-settings_0078": {
+    "en": "Extra Anki tags",
+    "ctx": ".setName @338",
+    "vars": []
+  },
+  "cards-settings_0079": {
+    "en": "Optional comma-separated tags added to every Anki note, alongside each note's own tags. Leave blank to use only per-note tags.",
+    "ctx": ".setDesc @340",
+    "vars": []
+  },
+  "cards-settings_0080": {
+    "en": "e.g. mcq-tracker",
+    "ctx": ".setPlaceholder @345",
+    "vars": []
+  },
+  "cards-settings_0081": {
+    "en": "Source backlink in Anki",
+    "ctx": ".setName @349",
+    "vars": []
+  },
+  "cards-settings_0082": {
+    "en": "Optional. Appends a link to the exact source note, PDF page or heading (or the card note when there is no source) to each pushed Anki card. Off by default.",
+    "ctx": ".setDesc @350",
+    "vars": []
+  },
+  "cards-settings_0083": {
+    "en": "Excluded tags",
+    "ctx": ".setName @358",
+    "vars": []
+  },
+  "cards-settings_0084": {
+    "en": "Optional comma-separated tags. Cards carrying any of them are left out of Anki previews and syncs. A leading # is optional; deck and tag settings still apply.",
+    "ctx": ".setDesc @359",
+    "vars": []
+  },
+  "cards-settings_0085": {
+    "en": "e.g. #hold, draft",
+    "ctx": ".setPlaceholder @365",
+    "vars": []
+  },
+  "cards-settings_0086": {
+    "en": "Excluded decks",
+    "ctx": ".setName @370",
+    "vars": []
+  },
+  "cards-settings_0087": {
+    "en": "Optional comma-separated decks. A deck and its subdecks are left out of Anki previews and syncs. For example, Biology also excludes Biology::Exam.",
+    "ctx": ".setDesc @372",
+    "vars": []
+  },
+  "cards-settings_0088": {
+    "en": "e.g. Archive, Biology::Drafts",
+    "ctx": ".setPlaceholder @377",
+    "vars": []
+  },
+  "cards-settings_0089": {
+    "en": "Excluded folders",
+    "ctx": ".setName @382",
+    "vars": []
+  },
+  "cards-settings_0090": {
+    "en": "Optional comma-separated vault folders. Cards inside them and their subfolders are left out of Anki previews and syncs. Paths are case-insensitive. For example, Cards/Archive also excludes Cards/Archive/Old.",
+    "ctx": ".setDesc @382",
+    "vars": []
+  },
+  "cards-settings_0091": {
+    "en": "e.g. Cards/Archive, Courses/Old",
+    "ctx": ".setPlaceholder @389",
+    "vars": []
+  },
+  "cards-settings_0092": {
+    "en": "Omit text with a regex",
+    "ctx": ".setName @394",
+    "vars": []
+  },
+  "cards-settings_0093": {
+    "en": "Optional global regular expression removed from the front and back before they are sent to Anki. The same text is removed from the local sync comparison, so it does not create a false conflict. An invalid expression is ignored with a warning.",
+    "ctx": ".setDesc @394",
+    "vars": []
+  },
+  "cards-settings_0094": {
+    "en": "Excalidraw support",
+    "ctx": ".setName @406",
+    "vars": []
+  },
+  "cards-settings_0095": {
+    "en": "Optional. Point .excalidraw embeds at the .excalidraw.svg files exported by the Excalidraw plugin, then upload them with the note. Turn on Excalidraw's automatic SVG export first. Off by default.",
+    "ctx": ".setDesc @406",
+    "vars": []
+  },
+  "cards-settings_0096": {
+    "en": "Excalidraw export folder",
+    "ctx": ".setName @418",
+    "vars": []
+  },
+  "cards-settings_0097": {
+    "en": "Folder where the Excalidraw plugin writes its automatic SVG exports. Leave blank when the SVG sits next to the drawing.",
+    "ctx": ".setDesc @420",
+    "vars": []
+  },
+  "cards-settings_0098": {
+    "en": "e.g. Drawings",
+    "ctx": ".setPlaceholder @423",
+    "vars": []
+  },
+  "cards-settings_0099": {
+    "en": "Clear links to deleted Anki notes",
+    "ctx": ".setName @430",
+    "vars": []
+  },
+  "cards-settings_0100": {
+    "en": "Opt-in. When Anki no longer has a linked note, remove its local anki_note_id, cards and scheduling metadata after the previewed sync is applied, so the card can be pushed again. Off by default.",
+    "ctx": ".setDesc @430",
+    "vars": []
+  },
+  "cards-settings_0101": {
+    "en": "Delete Anki notes for deleted local cards",
+    "ctx": ".setName @439",
+    "vars": []
+  },
+  "cards-settings_0102": {
+    "en": "Opt-in. The next preview shows linked Anki notes whose local note no longer exists, and applies the deletion only when you confirm. Off by default; moving a note out of the card folder can count as a deletion.",
+    "ctx": ".setDesc @439",
+    "vars": []
+  },
+  "cards-settings_0103": {
+    "en": "Folder-based decks",
+    "ctx": ".setName @448",
+    "vars": []
+  },
+  "cards-settings_0104": {
+    "en": "When a card has no deck property, use its first subfolder under the card folder as the Anki deck. Off by default; a configured deck folder or frontmatter still wins.",
+    "ctx": ".setDesc @449",
+    "vars": []
+  },
+  "cards-settings_0105": {
+    "en": "Card content authority",
+    "ctx": ".setName @458",
+    "vars": []
+  },
+  "cards-settings_0106": {
+    "en": "Two-way merges edits from both sides. Obsidian owns content keeps the card text, deck and tags authored here while Anki keeps its review scheduling; an Anki content edit is overwritten on the next sync. Two-way is the default.",
+    "ctx": ".setDesc @458",
+    "vars": []
+  },
+  "cards-settings_0107": {
+    "en": "Conflicting edits",
+    "ctx": ".setName @473",
+    "vars": []
+  },
+  "cards-settings_0108": {
+    "en": "When a linked card changed in both places, keep the local card and report it, push the local card, or pull Anki's version.",
+    "ctx": ".setDesc @474",
+    "vars": []
+  },
+  "cards-settings_0109": {
+    "en": "Sync the current filter with Anki",
+    "ctx": ".setName @486",
+    "vars": []
+  },
+  "cards-settings_0110": {
+    "en": "Pushes new cards and merges Anki edits into linked cards. Uses the deck and course filter from the Cards view.",
+    "ctx": ".setDesc @486",
+    "vars": []
+  },
+  "cards-settings_0111": {
+    "en": "Sync with Anki",
+    "ctx": ".setButtonText @488",
+    "vars": []
+  },
+  "cards-settings_0112": {
+    "en": "Push only",
+    "ctx": ".setButtonText @491",
+    "vars": []
+  },
+  "cards-settings_0113": {
+    "en": "Push whole vault",
+    "ctx": ".setButtonText @493",
+    "vars": []
+  },
+  "cards-settings_0114": {
+    "en": "CouchDB sync",
+    "ctx": ".setName @527",
+    "vars": []
+  },
+  "cards-settings_0115": {
+    "en": "Enable CouchDB sync",
+    "ctx": ".setName @533",
+    "vars": []
+  },
+  "cards-settings_0116": {
+    "en": "This is manual sync from Settings or the command palette; nothing runs in the background.",
+    "ctx": ".setDesc @534",
+    "vars": []
+  },
+  "cards-settings_0117": {
+    "en": "Server URL",
+    "ctx": ".setName @545",
+    "vars": []
+  },
+  "cards-settings_0118": {
+    "en": "HTTPS for a remote CouchDB. Plain HTTP is allowed only for localhost, 127.0.0.1 or ::1.",
+    "ctx": ".setDesc @546",
+    "vars": []
+  },
+  "cards-settings_0119": {
+    "en": "https://couch.example.com",
+    "ctx": ".setPlaceholder @548",
+    "vars": []
+  },
+  "cards-settings_0120": {
+    "en": "Database",
+    "ctx": ".setName @559",
+    "vars": []
+  },
+  "cards-settings_0121": {
+    "en": "Created automatically if it does not exist.",
+    "ctx": ".setDesc @560",
+    "vars": []
+  },
+  "cards-settings_0122": {
+    "en": "mcq-tracker",
+    "ctx": ".setPlaceholder @560",
+    "vars": []
+  },
+  "cards-settings_0123": {
+    "en": "Username",
+    "ctx": ".setName @571",
+    "vars": []
+  },
+  "cards-settings_0124": {
+    "en": "Leave blank for an unauthenticated local database.",
+    "ctx": ".setDesc @571",
+    "vars": []
+  },
+  "cards-settings_0125": {
+    "en": "Password",
+    "ctx": ".setName @583",
+    "vars": []
+  },
+  "cards-settings_0126": {
+    "en": "Stored in Obsidian Secret Storage, never in data.json. Select or create a secret. Secret Storage may be per device.",
+    "ctx": ".setDesc @584",
+    "vars": []
+  },
+  "cards-settings_0127": {
+    "en": "Password",
+    "ctx": ".setName @600",
+    "vars": []
+  },
+  "cards-settings_0128": {
+    "en": "Stored in Obsidian Secret Storage, never in data.json. Leave blank to keep the saved password.",
+    "ctx": ".setDesc @600",
+    "vars": []
+  },
+  "cards-settings_0129": {
+    "en": "Saved in Secret Storage",
+    "ctx": ".setPlaceholder @604",
+    "vars": []
+  },
+  "cards-settings_0130": {
+    "en": "Password",
+    "ctx": ".setName @613",
+    "vars": []
+  },
+  "cards-settings_0131": {
+    "en": "Secret Storage is not available in this Obsidian version. The password is stored as plain text in data.json and syncs with your vault; anyone with access to the vault can read it.",
+    "ctx": ".setDesc @614",
+    "vars": []
+  },
+  "cards-settings_0132": {
+    "en": "Connection and sync",
+    "ctx": ".setName @627",
+    "vars": []
+  },
+  "cards-settings_0133": {
+    "en": "Test connection",
+    "ctx": ".setButtonText @629",
+    "vars": []
+  },
+  "cards-settings_0134": {
+    "en": "Sync now",
+    "ctx": ".setButtonText @631",
+    "vars": []
+  },
+  "cards-settings_0135": {
+    "en": "Review",
+    "ctx": ".setName @643",
+    "vars": []
+  },
+  "cards-settings_0136": {
+    "en": "Cards per session",
+    "ctx": ".setName @646",
+    "vars": []
+  },
+  "cards-settings_0137": {
+    "en": "The most cards a review session will show.",
+    "ctx": ".setDesc @646",
+    "vars": []
+  },
+  "cards-settings_0138": {
+    "en": "What to review",
+    "ctx": ".setName @661",
+    "vars": []
+  },
+  "cards-settings_0139": {
+    "en": "Due and new is the default. Review all also includes cards scheduled for later.",
+    "ctx": ".setDesc @661",
+    "vars": []
+  },
+  "cards-settings_0140": {
+    "en": "Card reveal animation",
+    "ctx": ".setName @672",
+    "vars": []
+  },
+  "cards-settings_0141": {
+    "en": "Instant is the default. Fade and Flip add a short entrance to the answer when you reveal it. Reduced-motion settings always reveal instantly, and typing or rating is unchanged.",
+    "ctx": ".setDesc @673",
+    "vars": []
+  },
+  "cards-settings_0142": {
+    "en": "Answer mode",
+    "ctx": ".setName @688",
+    "vars": []
+  },
+  "cards-settings_0143": {
+    "en": "Flip is the classic reveal-and-rate review. Type adds a locally graded answer box; Speak adds the same box with a microphone that turns speech into editable text before grading. Auto types on desktop and flips on mobile. Audio is not recorded or uploaded by this plugin. A card's answer_mode or its deck's setting overrides this default.",
+    "ctx": ".setDesc @688",
+    "vars": []
+  },
+  "cards-settings_0144": {
+    "en": "Grading strictness",
+    "ctx": ".setName @706",
+    "vars": []
+  },
+  "cards-settings_0145": {
+    "en": "Strict requires the stored wording and accents. Standard ignores case, accents, articles, punctuation and small typos. Lenient also accepts partial keyword coverage.",
+    "ctx": ".setDesc @708",
+    "vars": []
+  },
+  "cards-settings_0146": {
+    "en": "AI fallback for typed or dictated answers",
+    "ctx": ".setName @721",
+    "vars": []
+  },
+  "cards-settings_0147": {
+    "en": "When the local check cannot decide, send only the card front, the stored answer and your answer to your AI provider for a second opinion. Needs AI features and a configured provider. Off by default; offline answers wait in a queue and are graded later. With AI off, checking still reveals the stored answer so you can self-check.",
+    "ctx": ".setDesc @721",
+    "vars": []
+  },
+  "cards-settings_0148": {
+    "en": "Turn on AI features under Settings, Global, Modules, then choose a provider under MCQ Tracker, AI.",
+    "ctx": "new Notice @733",
+    "vars": []
+  },
+  "cards-settings_0149": {
+    "en": "Same-day reviews",
+    "ctx": ".setName @735",
+    "vars": []
+  },
+  "cards-settings_0150": {
+    "en": "When a card is rated Again or Hard, keep it due today so another review session can pick it up. Good and Easy keep their next date. Off by default.",
+    "ctx": ".setDesc @736",
+    "vars": []
+  },
+  "cards-settings_0151": {
+    "en": "Adaptive card frequency",
+    "ctx": ".setName @746",
+    "vars": []
+  },
+  "cards-settings_0152": {
+    "en": "On the simple ladder, each further correct answer in a row adds 15% to the next interval, up to four steps. FSRS and SM-2 already adapt from their own memory state. Off by default.",
+    "ctx": ".setDesc @746",
+    "vars": []
+  },
+  "cards-settings_0153": {
+    "en": "Due markers in the file explorer",
+    "ctx": ".setName @757",
+    "vars": []
+  },
+  "cards-settings_0154": {
+    "en": "Off by default. Adds a small due or new marker to card files in Obsidian's file explorer. This uses Obsidian's internal file-explorer view and silently does nothing if that view is unavailable.",
+    "ctx": ".setDesc @757",
+    "vars": []
+  },
+  "cards-settings_0155": {
+    "en": "Scheduler",
+    "ctx": ".setName @767",
+    "vars": []
+  },
+  "cards-settings_0156": {
+    "en": "Cards use the scheduler chosen under MCQ Tracker, Review. A card can override it with its own scheduler property. A card reviewed with FSRS stores its memory state in the note, and switching back to the simple ladder is lossless.",
+    "ctx": ".setDesc @767",
+    "vars": []
+  },
+  "cards-settings_0157": {
+    "en": "Open Cards view",
+    "ctx": ".setButtonText @771",
+    "vars": []
+  },
+  "cards-settings_0158": {
+    "en": "Flashcard generator",
+    "ctx": ".setName @777",
+    "vars": []
+  },
+  "cards-settings_0159": {
+    "en": "Default card count",
+    "ctx": ".setName @791",
+    "vars": []
+  },
+  "cards-settings_0160": {
+    "en": "Between 1 and 20. The generator can change this for a single run.",
+    "ctx": ".setDesc @792",
+    "vars": []
+  },
+  "cards-settings_0161": {
+    "en": "Default card layout",
+    "ctx": ".setName @803",
+    "vars": []
+  },
+  "cards-settings_0162": {
+    "en": "Inline uses one line per card; multiline puts the separator on its own line. The separator is editable for each run.",
+    "ctx": ".setDesc @803",
+    "vars": []
+  },
+  "cards-settings_0163": {
+    "en": "Hide inserted cards in reading view",
+    "ctx": ".setName @814",
+    "vars": []
+  },
+  "cards-settings_0164": {
+    "en": "Wraps only the optional inserted block in Obsidian comment markers. Tracked card notes are never hidden or changed.",
+    "ctx": ".setDesc @816",
+    "vars": []
+  },
+  "cards-settings_0165": {
+    "en": "Generate from this note or selection",
+    "ctx": ".setName @824",
+    "vars": []
+  },
+  "cards-settings_0166": {
+    "en": "Open generator",
+    "ctx": ".setButtonText @824",
+    "vars": []
+  },
+  "cards-settings_0167": {
+    "en": "Auto Anki",
+    "ctx": ".setName @824",
+    "vars": []
+  },
+  "cards-settings_0168": {
+    "en": "Auto Anki card count",
+    "ctx": ".setName @839",
+    "vars": []
+  },
+  "cards-settings_0169": {
+    "en": "Between 1 and 20. The command can change this for one run.",
+    "ctx": ".setDesc @840",
+    "vars": []
+  },
+  "cards-settings_0170": {
+    "en": "Auto Anki deck",
+    "ctx": ".setName @848",
+    "vars": []
+  },
+  "cards-settings_0171": {
+    "en": "Deck for generated cards. Leave blank to use each card's deck or the configured default.",
+    "ctx": ".setDesc @851",
+    "vars": []
+  },
+  "cards-settings_0172": {
+    "en": "Send this note or selection",
+    "ctx": ".setName @857",
+    "vars": []
+  },
+  "cards-settings_0173": {
+    "en": "Open Auto Anki",
+    "ctx": ".setButtonText @857",
+    "vars": []
+  },
+  "cards-settings_0174": {
+    "en": "Text2Anki",
+    "ctx": ".setName @857",
+    "vars": []
+  },
+  "cards-settings_0175": {
+    "en": "Text2Anki card count",
+    "ctx": ".setName @872",
+    "vars": []
+  },
+  "cards-settings_0176": {
+    "en": "Between 1 and 20. The command always uses the selection.",
+    "ctx": ".setDesc @873",
+    "vars": []
+  },
+  "cards-settings_0177": {
+    "en": "Text2Anki deck",
+    "ctx": ".setName @880",
+    "vars": []
+  },
+  "cards-settings_0178": {
+    "en": "Default deck for the shortcut. A Deck: line in the note or selection overrides it; leave blank to use the configured default deck.",
+    "ctx": ".setDesc @881",
+    "vars": []
+  },
+  "cards-settings_0179": {
+    "en": "Text2Anki extra instruction",
+    "ctx": ".setName @888",
+    "vars": []
+  },
+  "cards-settings_0180": {
+    "en": "Optional guidance for the card generator, such as 'focus on definitions'. It cannot change the JSON shape or use outside facts.",
+    "ctx": ".setDesc @890",
+    "vars": []
+  },
+  "cards-settings_0181": {
+    "en": "Send the current selection",
+    "ctx": ".setName @897",
+    "vars": []
+  },
+  "cards-settings_0182": {
+    "en": "Send selection now",
+    "ctx": ".setButtonText @898",
+    "vars": []
+  },
+  "cards-settings_0183": {
+    "en": "Version",
+    "ctx": ".setName @923",
+    "vars": []
+  },
+  "cards-settings_0184": {
+    "en": "Open Cards",
+    "ctx": ".setButtonText @930",
+    "vars": []
+  },
+  "cards-settings_0185": {
+    "en": "Create a flashcard",
+    "ctx": ".setButtonText @930",
+    "vars": []
+  },
+  "cards-settings_0186": {
+    "en": "Decks",
+    "ctx": "prop label: @14",
+    "vars": []
+  },
+  "cards-settings_0187": {
+    "en": "Review",
+    "ctx": "prop label: @15",
+    "vars": []
+  },
+  "cards-settings_0188": {
+    "en": "Sync",
+    "ctx": "prop label: @16",
+    "vars": []
+  },
+  "cards-settings_0189": {
+    "en": "About",
+    "ctx": "prop label: @17",
+    "vars": []
+  },
+  "cards-settings_0190": {
+    "en": "The Flashcards module is off. Turn it on under Global, Modules; these settings are kept while it is off.",
+    "ctx": "prop text: @33",
+    "vars": []
+  },
+  "cards-settings_0191": {
+    "en": "A deck is a named group of cards. Give it a folder and a course, and every card in that folder inherits the course tag. Cards can also set deck and course themselves.",
+    "ctx": "prop text: @53",
+    "vars": []
+  },
+  "cards-settings_0192": {
+    "en": "Optional. Treat every note under one folder as a card without Anki markup. Split the front and back with ---, use two --- lines for reversed cards, or wrap text in ~~tildes~~ for a cloze. Subfolders become nested Anki decks with ::. Notes outside the folder and every existing card setting stay unchanged.",
+    "ctx": "prop text: @83",
+    "vars": []
+  },
+  "cards-settings_0193": {
+    "en": "No decks yet. Create one below, or use New card in the Cards view.",
+    "ctx": "prop text: @114",
+    "vars": []
+  },
+  "cards-settings_0194": {
+    "en": "Optional two-way sync with a running Anki desktop and the AnkiConnect add-on. New cards are pushed, linked cards pull Anki edits, and cards changed on both sides are reported instead of overwritten. Nothing is sent until this is on. AnkiConnect listens on your computer only; this does not use AnkiWeb.",
+    "ctx": "prop text: @285",
+    "vars": []
+  },
+  "cards-settings_0195": {
+    "en": "Optional two-way sync of card review state. Only scheduling properties and review history are sent; card text stays in your vault. The newest review wins the schedule, while both histories are kept.",
+    "ctx": "prop text: @458",
+    "vars": []
+  },
+  "cards-settings_0196": {
+    "en": "Cards that exist only in CouchDB are counted but not created locally, because the note text is not stored remotely.",
+    "ctx": "prop text: @558",
+    "vars": []
+  },
+  "cards-settings_0197": {
+    "en": "Ratings map to the scheduler as Again, Hard, Good and Easy. Typed answers are graded locally first; accepted_variants and grading_strictness on a card override the defaults. A card's history stays in the note next to its question history.",
+    "ctx": "prop text: @670",
+    "vars": []
+  },
+  "cards-settings_0198": {
+    "en": "Generate flashcards from the open note or its selection with an optional custom instruction. The command always opens these choices so you can change them for one run; the last choices are remembered here. Tracked flashcard notes are the default; inserting a formatted block into the note is optional and is not scheduled.",
+    "ctx": "prop text: @678",
+    "vars": []
+  },
+  "cards-settings_0199": {
+    "en": "One command drafts cards from the open note or selection and sends only those cards through the existing AnkiConnect bridge. Re-running on unchanged source text reuses the existing cards instead of generating duplicates.",
+    "ctx": "prop text: @721",
+    "vars": []
+  },
+  "cards-settings_0200": {
+    "en": "A one-shot shortcut for the selected text. It drafts cards, writes ordinary tracked card notes and sends only those cards to Anki without opening a confirmation window. Re-running on the same selection reuses the existing cards. Add a line like Deck: Computer Science::Python to the note or the selection to choose its Anki deck for that run.",
+    "ctx": "prop text: @755",
+    "vars": []
+  },
+  "cards-settings_0201": {
+    "en": "Flashcards and vocabulary",
+    "ctx": "prop text: @790",
+    "vars": []
+  },
+  "cards-settings_0202": {
+    "en": "One Markdown note per card. Deck and course are ordinary properties, so cards stay readable, searchable and portable.",
+    "ctx": "prop text: @792",
+    "vars": []
+  },
+  "cards-settings_0203": {
+    "en": "---\ncard_id: c-abc123\nitem_type: card        # card | vocab\ndeck: Spanish verbs\ncourse: SPAN 101\ncard_type: basic       # basic | reversed | cloze\n---\n\n## Front\nhablar\n\n## Back\nto speak",
+    "ctx": "prop text: @799",
+    "vars": []
+  }
+}

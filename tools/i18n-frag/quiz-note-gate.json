@@ -1,0 +1,32 @@
+{
+  "quiz-note-gate_0002": {
+    "en": "Finish the quiz to unlock this note",
+    "ctx": "prop text: @50",
+    "vars": [],
+    "es": "Terminar el cuestionario para desbloquear esta nota"
+  },
+  "quiz-note-gate_0004": {
+    "en": "Answer every question above; the rest of the note will appear.",
+    "ctx": "prop text: @52",
+    "vars": [],
+    "es": "Responder todas las preguntas de arriba; el resto de la nota aparecerá."
+  },
+  "quiz-note-gate_progress.one": {
+    "en": "{count} of {total} answered",
+    "es": "{count} de {total} respondida",
+    "ctx": "progress status",
+    "vars": [
+      "count",
+      "total"
+    ]
+  },
+  "quiz-note-gate_progress.other": {
+    "en": "{count} of {total} answered",
+    "es": "{count} de {total} respondidas",
+    "ctx": "progress status",
+    "vars": [
+      "count",
+      "total"
+    ]
+  }
+}

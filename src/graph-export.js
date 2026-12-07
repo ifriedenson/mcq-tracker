@@ -1,3 +1,4 @@
+const { t, tp } = require("./strings");
 "use strict";
 /*
  * Export helpers for the Reference graph.
@@ -49,7 +50,7 @@ function exportFileName(prefix, when, extension) {
   const date = when instanceof Date && Number.isFinite(when.getTime()) ? when : new Date();
   const pad = (value) => String(value).padStart(2, "0");
   const stamp = `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}-${pad(date.getHours())}${pad(date.getMinutes())}${pad(date.getSeconds())}`;
-  return `${prefix}-${stamp}.${extension}`;
+  return t("graph-export_0001", { prefix, stamp, extension });
 }
 
 /** Whether anything was actually drawn: samples, segments, markers, polygons, regions or data. */

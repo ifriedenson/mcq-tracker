@@ -10,6 +10,7 @@ const { verificationBanner, verificationFields } = require("./answer-verificatio
 const { computedVerification, mergeVerification } = require("./computed-verification");
 const { figureEmbeds } = require("./figures");
 const { formatChoiceSet, normalizeTrueFalse, parseChoiceSet } = require("./answer-types");
+const { t, tp } = require("./strings");
 
 /* ---- checking imported notes */
 
@@ -548,7 +549,7 @@ async function ensureProviders(oc) {
     return;
   }
   if (n === 0) {
-    throw new Error("OpenCode has no AI provider connected yet. Open Settings > Study agent > AI and the assistant, choose a provider and paste an API key.");
+    throw new Error(t("importer_0001"));
   }
 }
 

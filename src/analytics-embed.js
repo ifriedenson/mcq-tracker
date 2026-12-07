@@ -1,9 +1,10 @@
 "use strict";
 const { fmtPct } = require("./stats");
 const { fmtClock, shortDay } = require("./util");
-const { BREAKDOWN_FIELDS, FIELD_LABELS } = require("./analytics");
+const { BREAKDOWN_FIELDS, fieldLabelFor } = require("./analytics");
 const { MASTERY_POOL_NOTE, masteryTrendText } = require("./progress");
 const { paintMeter } = require("./meter");
+const { t, tp } = require("./strings");
 
 const DASHBOARD_METRICS = ["overview", "stats", "mastery", "heatmap", "calibration", "retention", "weak", "skips", "grades", "courses", "exam"];
 const ALIASES = {
@@ -33,19 +34,25 @@ const ALIASES = {
   exams: "exam",
 };
 
-const LABELS = {
-  overview: "Study dashboard",
-  stats: "Study stats",
-  mastery: "Question mastery",
-  heatmap: "Study heatmap",
-  calibration: "Confidence calibration",
-  retention: "Retention trend",
-  weak: "Weak spots",
-  skips: "Logged skips",
-  grades: "Grade snapshot",
-  courses: "Study time by course",
-  exam: "Next exam",
+const LABEL_KEYS = {
+  overview: "analytics-embed_section_overview",
+  stats: "analytics-embed_section_stats",
+  mastery: "analytics-embed_section_mastery",
+  heatmap: "analytics-embed_section_heatmap",
+  calibration: "analytics-embed_section_calibration",
+  retention: "analytics-embed_section_retention",
+  weak: "analytics-embed_section_weak",
+  skips: "analytics-embed_section_skips",
+  grades: "analytics-embed_section_grades",
+  courses: "analytics-embed_section_courses",
+  exam: "analytics-embed_section_exam",
 };
+
+/** A dashboard section name in the current language. */
+function labelForMetric(metric) {
+  const key = LABEL_KEYS[metric] || LABEL_KEYS.overview;
+  return t(key); // i18n-allow-dynamic: key recorded in LABEL_KEYS above
+}
 
 /** Read a `mcq-dashboard` block. Unknown metrics fall back to the overview. */
 function parseDashboardBlock(source) {
@@ -94,44 +101,55 @@ function renderHeatmap(container, data) {
   const days = data.heatmap.flatMap((week) => week.days);
   const active = days.filter((day) => !day.future && (day.minutes || day.attempts)).length;
   const minutes = days.reduce((n, day) => n + day.minutes, 0);
-  heading(container, "Study heatmap");
+  heading(container, labelForMetric("heatmap"));
   container.createDiv({
     cls: "qt-hint",
-    text: `Last ${data.heatmap.length} weeks · ${active} active day${active === 1 ? "" : "s"} · ${minutes} logged minute${minutes === 1 ? "" : "s"}`,
+    text: t("analytics-embed_heat_summary", {
+      weeks: data.heatmap.length,
+      days: tp("analytics-embed_heat_day", active),
+      minutes: tp("analytics-embed_heat_minute", minutes),
+    }),
   });
   const heat = container.createDiv({ cls: "qt-dash-heat" });
   // One grouped reading instead of 187 stops: a chart, not a keypad. The
   // summary is the same sentence the reader can see above it.
   heat.setAttr("role", "group");
   heat.setAttr("tabindex", "0");
-  heat.setAttr("aria-label", `Study heatmap, last ${data.heatmap.length} weeks: ${active} active day${active === 1 ? "" : "s"}, ${minutes} logged minute${minutes === 1 ? "" : "s"}.`);
+  heat.setAttr(
+    "aria-label",
+    t("analytics-embed_heat_reading", {
+      weeks: data.heatmap.length,
+      days: tp("analytics-embed_heat_day", active),
+      minutes: tp("analytics-embed_heat_minute", minutes),
+    })
+  );
   for (const week of data.heatmap) {
     const column = heat.createDiv({ cls: "qt-dash-week" });
     for (const day of week.days) {
       const cell = column.createDiv({ cls: `qt-dash-day is-level-${day.level}${day.future ? " is-future" : ""}` });
       const when = shortDay(day.date);
-      cell.setAttr("title", `${when}: ${day.minutes} study min · ${day.attempts} attempt${day.attempts === 1 ? "" : "s"}`);
+      cell.setAttr("title", `${when}: ${tp("analytics-embed_day_min", day.minutes)} · ${tp("analytics-embed_day_attempt", day.attempts)}`);
       if (day.future) {
         /* A day that has not happened yet is decoration, not a reading of zero. */
         cell.setAttr("aria-hidden", "true");
       } else {
         cell.setAttr("role", "img");
-        cell.setAttr("aria-label", `${when}: ${day.minutes} study minutes, ${day.attempts} attempts`);
+        cell.setAttr("aria-label", `${when}: ${tp("analytics-embed_day_minute", day.minutes)}, ${tp("analytics-embed_day_attempt", day.attempts)}`);
       }
     }
   }
   const legend = container.createDiv({ cls: "qt-dash-legend" });
-  legend.createSpan({ cls: "qt-hint", text: "Less" });
+  legend.createSpan({ cls: "qt-hint", text: t("analytics-embed_0001") });
   for (let i = 0; i < 5; i++) legend.createSpan({ cls: `qt-dash-day is-level-${i}`, attr: { "aria-hidden": "true" } });
-  legend.createSpan({ cls: "qt-hint", text: "More" });
+  legend.createSpan({ cls: "qt-hint", text: t("analytics-embed_0002") });
 }
 
 function renderCalibration(container, data) {
-  heading(container, "Confidence calibration");
+  heading(container, labelForMetric("calibration"));
   const calibration = data.calibration;
   const unrated = calibration && calibration.unrated ? calibration.unrated : { attempts: 0, accuracy: null };
   if (!calibration || (!calibration.total && !unrated.attempts)) {
-    container.createDiv({ cls: "qt-hint", text: "No confidence ratings yet. Rate how sure you are when you answer." });
+    container.createDiv({ cls: "qt-hint", text: t("analytics-embed_0003") });
     return;
   }
   if (calibration.total) {
@@ -140,37 +158,46 @@ function renderCalibration(container, data) {
       const line = list.createDiv({ cls: "qt-ins-row qt-cal-row" });
       const main = line.createDiv({ cls: "qt-ins-main" });
       main.createDiv({ cls: "qt-ins-name", text: bucket.label });
-      main.createDiv({ cls: "qt-hint", text: `${bucket.attempts} attempt${bucket.attempts === 1 ? "" : "s"} at this level` });
+      main.createDiv({ cls: "qt-hint", text: t("analytics-embed_cal_bucket", { attempts: tp("analytics-embed_attempt", bucket.attempts) }) });
       const band = bucket.accuracy === null ? "" : bucket.accuracy < 0.6 ? "is-low" : bucket.accuracy < 0.8 ? "is-mid" : "is-high";
       paintMeter(line, {
         pct: Math.round((bucket.accuracy || 0) * 100),
         band,
-        label: `${bucket.label} accuracy`,
+        label: t("analytics-embed_meter_accuracy", { label: bucket.label }),
         text: fmtPct(bucket.accuracy),
-        valueText: bucket.accuracy === null ? "no attempts at this level" : fmtPct(bucket.accuracy),
+        valueText: bucket.accuracy === null ? t("analytics-embed_cal_none") : fmtPct(bucket.accuracy),
       });
     }
-    container.createDiv({ cls: "qt-hint", text: "Bars show how often you were right when you chose each confidence level." });
+    container.createDiv({ cls: "qt-hint", text: t("analytics-embed_0004") });
   }
   if (unrated.attempts) {
     container.createDiv({
       cls: "qt-hint",
-      text: `${unrated.attempts} attempt${unrated.attempts === 1 ? "" : "s"} had no confidence rating (${fmtPct(unrated.accuracy)} correct); unrated attempts are not a confidence level.`,
+      text: t("analytics-embed_cal_unrated", {
+        attempts: tp("analytics-embed_attempt", unrated.attempts),
+        pct: fmtPct(unrated.accuracy),
+      }),
     });
   }
 }
 
 function renderRetention(container, data) {
-  heading(container, "Retention trend");
+  heading(container, labelForMetric("retention"));
   const retention = data.retention;
   if (!retention || !retention.attempts) {
-    container.createDiv({ cls: "qt-hint", text: "No repeat attempts yet. Retention shows up after you revisit a question." });
+    container.createDiv({ cls: "qt-hint", text: t("analytics-embed_0005") });
     return;
   }
   const chart = container.createDiv({ cls: "qt-trend" });
   for (const week of retention.weeks) {
     const column = chart.createDiv({ cls: "qt-trend-col" });
-    const label = week.attempts ? `${shortDay(week.start)}: ${fmtPct(week.accuracy)} of ${week.attempts} review attempts` : `${shortDay(week.start)}: no review attempts`;
+    const label = week.attempts
+      ? t("analytics-embed_trend_week", {
+        day: shortDay(week.start),
+        pct: fmtPct(week.accuracy),
+        attempts: tp("analytics-embed_trend_attempt", week.attempts),
+      })
+      : t("analytics-embed_trend_none", { day: shortDay(week.start) });
     column.setAttr("title", label);
     column.setAttr("role", "img");
     column.setAttr("aria-label", label);
@@ -181,16 +208,24 @@ function renderRetention(container, data) {
   }
   container.createDiv({
     cls: "qt-hint",
-    text: `${fmtPct(retention.accuracy)} over ${retention.attempts} review attempt${retention.attempts === 1 ? "" : "s"}. The first try on each question is excluded.`,
+    text: t("analytics-embed_retention_line", {
+      pct: fmtPct(retention.accuracy),
+      attempts: tp("analytics-embed_retention_attempt", retention.attempts),
+    }),
   });
 }
 
 function renderBreakdown(container, data, hooks) {
   const field = data.field || "skill";
-  heading(container, data.fieldLabel || FIELD_LABELS[field] || "Weak spots");
+  heading(container, data.fieldLabel || fieldLabelFor(field));
   const rows = (data.breakdown || data.skills || []).filter((row) => row.accuracy !== null).slice(0, 5);
   if (!rows.length) {
-    container.createDiv({ cls: "qt-hint", text: `No attempted ${field} values yet.` });
+    container.createDiv({
+      cls: "qt-hint",
+      text: t("analytics-embed_0006", {
+        field: field === "domain" ? t("analytics-embed_dim_domain") : field === "difficulty" ? t("analytics-embed_dim_difficulty") : t("analytics-embed_dim_skill"),
+      }),
+    });
     return;
   }
   const list = container.createDiv({ cls: "qt-ins-list" });
@@ -198,30 +233,43 @@ function renderBreakdown(container, data, hooks) {
     const line = list.createDiv({ cls: "qt-ins-row" });
     const main = line.createDiv({ cls: "qt-ins-main" });
     main.createDiv({ cls: "qt-ins-name", text: row.value });
-    main.createDiv({ cls: "qt-hint", text: `${row.attempts} attempt${row.attempts === 1 ? "" : "s"} · ${row.notes} note${row.notes === 1 ? "" : "s"}${row.skipped ? ` · ${row.skipped} logged skip${row.skipped === 1 ? "" : "s"}` : ""}` });
+    main.createDiv({
+      cls: "qt-hint",
+      text: t("analytics-embed_row_hint", {
+        attempts: tp("analytics-embed_attempt", row.attempts),
+        notes: tp("analytics-embed_note", row.notes),
+        skipped: row.skipped ? ` · ${tp("analytics-embed_skip", row.skipped)}` : "",
+      }),
+    });
     const band = row.accuracy < 0.6 ? "is-low" : row.accuracy < 0.8 ? "is-mid" : "is-high";
     paintMeter(line, {
       pct: Math.round(row.accuracy * 100),
       band,
-      label: `${row.value} accuracy`,
+      label: t("analytics-embed_meter_accuracy", { label: row.value }),
       text: fmtPct(row.accuracy),
       valueText: fmtPct(row.accuracy),
     });
     if (hooks && hooks.onPractice) {
-      const go = line.createEl("button", { text: "Practice" });
-      go.setAttr("aria-label", `Practice ${field}: ${row.value}`);
+      const go = line.createEl("button", { text: t("analytics-embed_0007") });
+      go.setAttr(
+        "aria-label",
+        t("analytics-embed_practice_row", {
+          field: field === "domain" ? t("analytics-embed_dim_domain") : field === "difficulty" ? t("analytics-embed_dim_difficulty") : t("analytics-embed_dim_skill"),
+          value: row.value,
+        })
+      );
       go.addEventListener("click", () => hooks.onPractice(field, row.value));
     }
   }
 }
 
 function renderSkips(container, data) {
-  heading(container, "Logged skips");
+  heading(container, labelForMetric("skips"));
   const rows = data.skippedRows || [];
   if (!rows.length) {
     container.createDiv({
       cls: "qt-hint",
-      text: "No logged skips yet. Use “Don’t know” in practice to record that a question is not in memory yet. It lowers the next review without counting as a wrong answer.",
+      text: t("analytics-embed_0008"),
     });
     return;
   }
@@ -233,27 +281,33 @@ function renderSkips(container, data) {
     main.createDiv({ cls: "qt-hint", text: `${row.skipped} logged skip${row.skipped === 1 ? "" : "s"} · ${fmtPct(row.accuracy)} accuracy on ${row.attempts} attempt${row.attempts === 1 ? "" : "s"}` });
     line.createSpan({ cls: "qt-ins-pct", text: `${Math.round(row.skipRate * 100)}% skipped` });
   }
-  container.createDiv({ cls: "qt-hint", text: "Skips are not wrong answers: accuracy and streaks stay untouched. The plain Skip button still records nothing." });
+  container.createDiv({ cls: "qt-hint", text: t("analytics-embed_0009") });
 }
 
 function renderGrade(container, data) {
-  heading(container, "Grade snapshot");
+  heading(container, labelForMetric("grades"));
   const grades = data.grades;
   const gradebook = data.gradebook && Array.isArray(data.gradebook.courses) ? data.gradebook.courses.filter((row) => row.current !== null) : [];
   if ((!grades || !grades.overall.attempts) && !gradebook.length) {
-    container.createDiv({ cls: "qt-hint", text: "No practice or assignment grade yet. Answer a question or add a graded assignment to start the snapshot." });
+    container.createDiv({ cls: "qt-hint", text: t("analytics-embed_0010") });
     return;
   }
   const pair = container.createDiv({ cls: "qt-dash-stats" });
   if (grades && grades.overall.attempts) {
     const box = pair.createDiv({ cls: "qt-dash-exam qt-grade-snapshot" });
     box.createDiv({ cls: "qt-dash-value", text: grades.overall.grade });
-    box.createDiv({ cls: "qt-today-meta", text: `${fmtPct(grades.overall.accuracy)} practice accuracy · ${grades.overall.attempts} attempts` });
-    box.createDiv({ cls: "qt-hint", text: "Practice accuracy on questions, not the weighted assignment gradebook." });
+    box.createDiv({
+      cls: "qt-today-meta",
+      text: t("analytics-embed_grade_meta", {
+        pct: fmtPct(grades.overall.accuracy),
+        attempts: tp("analytics-embed_attempt", grades.overall.attempts),
+      }),
+    });
+    box.createDiv({ cls: "qt-hint", text: t("analytics-embed_0011") });
     for (const row of grades.courses) {
       const line = box.createDiv({ cls: "qt-grade-row" });
       line.createSpan({ cls: "qt-ins-name", text: row.course });
-      line.createSpan({ cls: "qt-hint", text: `${fmtPct(row.accuracy)} · ${row.attempts} attempts` });
+      line.createSpan({ cls: "qt-hint", text: `${fmtPct(row.accuracy)} · ${tp("analytics-embed_attempt", row.attempts)}` });
       line.createSpan({ cls: "qt-dash-value", text: row.grade });
     }
   }
@@ -261,22 +315,22 @@ function renderGrade(container, data) {
     const box = pair.createDiv({ cls: "qt-dash-exam qt-grade-snapshot" });
     const gpa = data.gradebook.gpa === null || data.gradebook.gpa === undefined ? "" : ` · GPA ${data.gradebook.gpa}`;
     box.createDiv({ cls: "qt-dash-value", text: gradebook.slice(0, 3).map((row) => row.letter).join(" · ") });
-    box.createDiv({ cls: "qt-today-meta", text: `${gradebook.length} weighted course${gradebook.length === 1 ? "" : "s"}${gpa}` });
-    box.createDiv({ cls: "qt-hint", text: "Assignment categories and weights, separate from practice accuracy." });
+    box.createDiv({ cls: "qt-today-meta", text: `${tp("analytics-embed_gb_course", gradebook.length)}${gpa}` });
+    box.createDiv({ cls: "qt-hint", text: t("analytics-embed_0012") });
     for (const row of gradebook.slice(0, 6)) {
       const line = box.createDiv({ cls: "qt-grade-row" });
       line.createSpan({ cls: "qt-ins-name", text: row.course });
-      line.createSpan({ cls: "qt-hint", text: `${row.current}% · ${row.graded} graded` });
+      line.createSpan({ cls: "qt-hint", text: `${row.current}% · ${tp("analytics-embed_graded", row.graded)}` });
       line.createSpan({ cls: "qt-dash-value", text: row.letter });
     }
   }
-  container.createDiv({ cls: "qt-hint", text: "Two different measures: practice accuracy checks recall; the gradebook tracks graded coursework. Neither replaces the other." });
+  container.createDiv({ cls: "qt-hint", text: t("analytics-embed_0013") });
 }
 
 function renderCourses(container, data) {
-  heading(container, "Study time by course");
+  heading(container, labelForMetric("courses"));
   if (!data.byCourse.length) {
-    container.createDiv({ cls: "qt-hint", text: "Log a focus session or some study time to see course totals." });
+    container.createDiv({ cls: "qt-hint", text: t("analytics-embed_0014") });
     return;
   }
   const list = container.createDiv({ cls: "qt-ins-list" });
@@ -289,35 +343,43 @@ function renderCourses(container, data) {
     paintMeter(line, {
       pct: Math.round((minutes / max) * 100),
       band: "is-high",
-      label: `${course} study time`,
+      label: t("analytics-embed_0015", { course }),
       valueText: `${minutes} minute${minutes === 1 ? "" : "s"}`,
     });
   }
 }
 
 function renderExam(container, data) {
-  heading(container, "Next exam");
+  heading(container, labelForMetric("exam"));
   if (!data.plan) {
-    container.createDiv({ cls: "qt-hint", text: "No upcoming exam matches a course in this dashboard." });
+    container.createDiv({ cls: "qt-hint", text: t("analytics-embed_0016") });
     return;
   }
   const plan = data.plan;
   const box = container.createDiv({ cls: "qt-dash-exam" });
   box.createDiv({ cls: "qt-today-kicker", text: plan.daysLeft === 0 ? "Exam today" : `${plan.daysLeft} day${plan.daysLeft === 1 ? "" : "s"} away` });
   box.createDiv({ cls: "qt-today-title", text: plan.course });
-  box.createDiv({ cls: "qt-today-meta", text: `Readiness ${plan.readiness}% · ${plan.due} due · ${plan.fresh} new · ${plan.cardsDue} cards` });
+  box.createDiv({
+    cls: "qt-today-meta",
+    text: t("analytics-embed_readiness", {
+      readiness: plan.readiness,
+      due: plan.due,
+      fresh: plan.fresh,
+      cards: plan.cardsDue,
+    }),
+  });
 }
 
 /** A compact copy of the Progress tab's bands, using the saved scope and window. */
 function renderMastery(container, data, hooks, controls) {
   const mastery = data.mastery;
   if (!mastery) return;
-  const windowLabel = data.masteryDays ? `Last ${data.masteryDays} days` : "All time";
   const scope = String(data.masteryScope || "").trim();
-  const scopeLabel = scope ? ` in ${scope}` : "";
-  const windowText = data.masteryDays ? ` in the last ${data.masteryDays} days` : "";
-  const practiceWindow = data.masteryDays ? ` from the last ${data.masteryDays} days` : "";
-  const title = heading(container, `Question mastery · ${windowLabel}`);
+  const windowPart = data.masteryDays ? t("analytics-embed_window_days", { days: data.masteryDays }) : t("analytics-embed_window_all");
+  const scopePart = scope ? t("analytics-embed_scope_in", { scope }) : "";
+  const windowText = data.masteryDays ? t("analytics-embed_window_in_days", { days: data.masteryDays }) : "";
+  const practiceWindow = data.masteryDays ? t("analytics-embed_window_from_days", { days: data.masteryDays }) : "";
+  const title = heading(container, `${labelForMetric("mastery")} · ${windowPart}`);
   const trend = data.masteryTrend;
   if (trend && trend.hasComparison) {
     const arrow = trend.direction === "up" ? "↑" : trend.direction === "down" ? "↓" : "→";
@@ -330,15 +392,23 @@ function renderMastery(container, data, hooks, controls) {
   container.createDiv({
     cls: "qt-hint",
     text: mastery.total
-      ? `${mastery.tried} of ${mastery.total} question${mastery.total === 1 ? "" : "s"}${scopeLabel} tried${windowText}.`
+      ? t("analytics-embed_mastery_summary", {
+        tried: mastery.tried,
+        questions: tp("analytics-embed_mastery_q", mastery.total),
+        scope: scopePart,
+        window: windowText,
+      })
       : scope
-        ? `No questions in ${scope} yet.`
-        : "No question notes yet.",
+        ? t("analytics-embed_mastery_none_scope", { scope })
+        : t("analytics-embed_mastery_none"),
   });
   if (mastery.memoryAware) {
     container.createDiv({
       cls: "qt-hint",
-      text: `${mastery.memoryAware} question${mastery.memoryAware === 1 ? "" : "s"} use FSRS memory. Mastered needs 100% practice accuracy and at least 90% current recall; ${mastery.memoryHeld} perfect score${mastery.memoryHeld === 1 ? " is" : "s are"} held at Strong by lower recall.`,
+      text: t("analytics-embed_memory", {
+        questions: tp("analytics-embed_memory_q", mastery.memoryAware),
+        scores: tp("analytics-embed_memory_s", mastery.memoryHeld, { strong: t("analytics-embed_band_strong") }),
+      }),
     });
   }
   if (controls) controls(container);
@@ -349,14 +419,14 @@ function renderMastery(container, data, hooks, controls) {
     "aria-label",
     mastery.bands
       .filter((band) => band.count)
-      .map((band) => `${band.label}: ${band.count} question${band.count === 1 ? "" : "s"} (${fmtPct(band.pct)})`)
+      .map((band) => `${band.label}: ${tp("analytics-embed_band_count", band.count)} (${fmtPct(band.pct)})`)
       .join(" · ")
   );
   for (const band of mastery.bands) {
     if (!band.count) continue;
     const seg = stack.createDiv({ cls: `qt-progress-seg is-${band.id}` });
     seg.setCssProps({ "--qt-pct": `${band.pct * 100}%` });
-    seg.setAttr("title", `${band.label}: ${band.count} question${band.count === 1 ? "" : "s"} (${fmtPct(band.pct)})`);
+    seg.setAttr("title", `${band.label}: ${tp("analytics-embed_band_count", band.count)} (${fmtPct(band.pct)})`);
     /* The legend below is the readable copy of this bar. */
     seg.setAttr("aria-hidden", "true");
   }
@@ -367,9 +437,16 @@ function renderMastery(container, data, hooks, controls) {
     line.createSpan({ cls: "qt-progress-legend-label", text: band.label });
     line.createSpan({ cls: "qt-progress-legend-count", text: `${band.count} · ${fmtPct(band.pct)}` });
     if (!band.count || !(hooks && hooks.onMasteryPractice)) continue;
-    const go = line.createEl("button", { text: "Practice", cls: "qt-link" });
-    go.setAttr("aria-label", `Practice ${band.count} ${band.label.toLowerCase()} question${band.count === 1 ? "" : "s"}${scopeLabel}${practiceWindow}`);
-    const label = `${band.label}${scope ? ` · ${scope}` : ""}${data.masteryDays ? ` · last ${data.masteryDays} days` : " · all time"}`;
+    const go = line.createEl("button", { text: t("analytics-embed_0017"), cls: "qt-link" });
+    go.setAttr(
+      "aria-label",
+      t("analytics-embed_mastery_go", {
+        questions: tp("analytics-embed_go_q", band.count, { label: band.label.toLowerCase() }),
+        scope: scopePart,
+        window: practiceWindow,
+      })
+    );
+    const label = `${band.label}${scope ? ` · ${scope}` : ""}${data.masteryDays ? t("analytics-embed_last_days", { days: data.masteryDays }) : t("analytics-embed_all_time")}`;
     go.addEventListener("click", () => hooks.onMasteryPractice(band.id, label));
   }
   container.createDiv({
@@ -383,7 +460,9 @@ function renderDashboardEmbed(container, data, options, hooks) {
   const opts = options || {};
   const metric = DASHBOARD_METRICS.includes(opts.metric) ? opts.metric : "overview";
   const course = String(data.course || opts.course || "").trim();
-  const title = String(opts.title || "").trim() || `${LABELS[metric]}${course ? ` · ${course}` : ""}`;
+  const sectionName = labelForMetric(metric);
+  // The middle dot is punctuation, not a word: it needs no catalogue entry.
+  const title = String(opts.title || "").trim() || (course ? `${sectionName} · ${course}` : sectionName);
   container.createEl("h2", { cls: "qt-dash-embed-title", text: title });
 
   const days = data.heatmap.flatMap((week) => week.days);
@@ -413,7 +492,8 @@ function renderDashboardEmbed(container, data, options, hooks) {
 
 module.exports = {
   DASHBOARD_METRICS,
-  LABELS,
+  LABEL_KEYS,
+  labelForMetric,
   parseDashboardBlock,
   renderBreakdown,
   renderCalibration,

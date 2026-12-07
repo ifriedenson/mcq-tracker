@@ -1,0 +1,637 @@
+{
+  "calendar-settings_0001": {
+    "en": "About the project",
+    "ctx": ".setName @88",
+    "vars": []
+  },
+  "calendar-settings_0002": {
+    "en": "GitHub repository",
+    "ctx": ".setButtonText @91",
+    "vars": []
+  },
+  "calendar-settings_0003": {
+    "en": "Report bug or suggest feature",
+    "ctx": ".setButtonText @94",
+    "vars": []
+  },
+  "calendar-settings_0004": {
+    "en": "Open the calendar",
+    "ctx": ".setName @97",
+    "vars": []
+  },
+  "calendar-settings_0005": {
+    "en": "Browse the current month, classes, exams, and free periods.",
+    "ctx": ".setDesc @98",
+    "vars": []
+  },
+  "calendar-settings_0006": {
+    "en": "Open calendar",
+    "ctx": ".setButtonText @99",
+    "vars": []
+  },
+  "calendar-settings_0007": {
+    "en": "Module",
+    "ctx": ".setName @104",
+    "vars": []
+  },
+  "calendar-settings_0008": {
+    "en": "Enable the calendar module",
+    "ctx": ".setName @106",
+    "vars": []
+  },
+  "calendar-settings_0009": {
+    "en": "Adds a class and exam calendar: import an .ics schedule, open a note for a class in one click, see exam countdowns, and embed a day's classes in a note. Off by default.",
+    "ctx": ".setDesc @107",
+    "vars": []
+  },
+  "calendar-settings_0010": {
+    "en": "Sync URL feeds on startup",
+    "ctx": ".setName @118",
+    "vars": []
+  },
+  "calendar-settings_0011": {
+    "en": "Refresh subscribed feeds when Obsidian starts. Manual Sync still works either way.",
+    "ctx": ".setDesc @119",
+    "vars": []
+  },
+  "calendar-settings_0012": {
+    "en": "Schedules",
+    "ctx": ".setName @127",
+    "vars": []
+  },
+  "calendar-settings_0013": {
+    "en": "Sync",
+    "ctx": ".setButtonText @144",
+    "vars": []
+  },
+  "calendar-settings_0014": {
+    "en": "Schedule updated.",
+    "ctx": "new Notice @147",
+    "vars": []
+  },
+  "calendar-settings_0015": {
+    "en": "Remove",
+    "ctx": ".setButtonText @155",
+    "vars": []
+  },
+  "calendar-settings_0016": {
+    "en": "Add a schedule",
+    "ctx": ".setName @162",
+    "vars": []
+  },
+  "calendar-settings_0017": {
+    "en": "Import an .ics file from the vault, or paste a public calendar feed. Google share links are converted to their .ics address.",
+    "ctx": ".setDesc @163",
+    "vars": []
+  },
+  "calendar-settings_0018": {
+    "en": "Add",
+    "ctx": ".setButtonText @164",
+    "vars": []
+  },
+  "calendar-settings_0019": {
+    "en": "Term calendar",
+    "ctx": ".setName @166",
+    "vars": []
+  },
+  "calendar-settings_0020": {
+    "en": "Semester start",
+    "ctx": ".setName @177",
+    "vars": []
+  },
+  "calendar-settings_0021": {
+    "en": "The first day of teaching. Leave empty to keep term week numbers, semester limits and reading weeks off.",
+    "ctx": ".setDesc @178",
+    "vars": []
+  },
+  "calendar-settings_0022": {
+    "en": "Semester end must be on or after the start.",
+    "ctx": "new Notice @186",
+    "vars": []
+  },
+  "calendar-settings_0023": {
+    "en": "Semester end",
+    "ctx": ".setName @196",
+    "vars": []
+  },
+  "calendar-settings_0024": {
+    "en": "Optional last teaching day. Classes after it are not drawn; exams still are.",
+    "ctx": ".setDesc @197",
+    "vars": []
+  },
+  "calendar-settings_0025": {
+    "en": "Semester end must be on or after the start.",
+    "ctx": "new Notice @204",
+    "vars": []
+  },
+  "calendar-settings_0026": {
+    "en": "Reading weeks",
+    "ctx": ".setName @214",
+    "vars": []
+  },
+  "calendar-settings_0027": {
+    "en": "One date or inclusive range per line, with an optional label: 2026-10-19 ~ 2026-10-23 Reading week. These classes stay visible but are struck through and skipped by next-class actions.",
+    "ctx": ".setDesc @215",
+    "vars": []
+  },
+  "calendar-settings_0028": {
+    "en": "2026-10-19 ~ 2026-10-23 Reading week",
+    "ctx": ".setPlaceholder @218",
+    "vars": []
+  },
+  "calendar-settings_0029": {
+    "en": "Actions",
+    "ctx": ".setName @226",
+    "vars": []
+  },
+  "calendar-settings_0030": {
+    "en": "Export the visible schedule",
+    "ctx": ".setName @228",
+    "vars": []
+  },
+  "calendar-settings_0031": {
+    "en": "Writes schedule-export.ics to the vault root, with hidden sources, excluded subjects and reading-week classes left out.",
+    "ctx": ".setDesc @229",
+    "vars": []
+  },
+  "calendar-settings_0032": {
+    "en": "Export .ics",
+    "ctx": ".setButtonText @230",
+    "vars": []
+  },
+  "calendar-settings_0033": {
+    "en": "Class notes",
+    "ctx": ".setName @235",
+    "vars": []
+  },
+  "calendar-settings_0034": {
+    "en": "Note folder",
+    "ctx": ".setName @237",
+    "vars": []
+  },
+  "calendar-settings_0035": {
+    "en": "Where class notes go when no subject folder matches. Leave empty for the vault root.",
+    "ctx": ".setDesc @238",
+    "vars": []
+  },
+  "calendar-settings_0036": {
+    "en": "e.g. University",
+    "ctx": ".setPlaceholder @240",
+    "vars": []
+  },
+  "calendar-settings_0037": {
+    "en": "Full Calendar event folder",
+    "ctx": ".setName @246",
+    "vars": []
+  },
+  "calendar-settings_0038": {
+    "en": "Read-only: show events from Full Calendar notes in this folder, including subfolders. Leave empty to turn interop off.",
+    "ctx": ".setDesc @247",
+    "vars": []
+  },
+  "calendar-settings_0039": {
+    "en": "e.g. Calendar/Events",
+    "ctx": ".setPlaceholder @249",
+    "vars": []
+  },
+  "calendar-settings_0040": {
+    "en": "Note name format",
+    "ctx": ".setName @257",
+    "vars": []
+  },
+  "calendar-settings_0041": {
+    "en": "Variables: {date}, {subject}, {time}, {time_start}, {time_end}, {room}, {lecturer}, {type}.",
+    "ctx": ".setDesc @258",
+    "vars": []
+  },
+  "calendar-settings_0042": {
+    "en": "Note template",
+    "ctx": ".setName @266",
+    "vars": []
+  },
+  "calendar-settings_0043": {
+    "en": "Used for new class notes. {course} is the cleaned subject name, so questions filed in the same folder can be tagged with it.",
+    "ctx": ".setDesc @267",
+    "vars": []
+  },
+  "calendar-settings_0044": {
+    "en": "Subject folders",
+    "ctx": ".setName @277",
+    "vars": []
+  },
+  "calendar-settings_0045": {
+    "en": "Filled in when you create a class note: a subject always maps to the folder where its notes live.",
+    "ctx": ".setDesc @278",
+    "vars": []
+  },
+  "calendar-settings_0046": {
+    "en": "Remove",
+    "ctx": ".setButtonText @294",
+    "vars": []
+  },
+  "calendar-settings_0047": {
+    "en": "Actions",
+    "ctx": ".setName @302",
+    "vars": []
+  },
+  "calendar-settings_0048": {
+    "en": "Create or open the note for the next class",
+    "ctx": ".setName @304",
+    "vars": []
+  },
+  "calendar-settings_0049": {
+    "en": "Uses the note template above and the subject's folder.",
+    "ctx": ".setDesc @305",
+    "vars": []
+  },
+  "calendar-settings_0050": {
+    "en": "Open note",
+    "ctx": ".setButtonText @306",
+    "vars": []
+  },
+  "calendar-settings_0051": {
+    "en": "Course registry",
+    "ctx": ".setName @311",
+    "vars": []
+  },
+  "calendar-settings_0052": {
+    "en": "Remove",
+    "ctx": ".setButtonText @327",
+    "vars": []
+  },
+  "calendar-settings_0053": {
+    "en": "Name and code",
+    "ctx": ".setName @337",
+    "vars": []
+  },
+  "calendar-settings_0054": {
+    "en": "The name matches a class subject; the code also matches titles such as CHEM 101 - Lecture.",
+    "ctx": ".setDesc @338",
+    "vars": []
+  },
+  "calendar-settings_0055": {
+    "en": "Course name",
+    "ctx": ".setPlaceholder @340",
+    "vars": []
+  },
+  "calendar-settings_0056": {
+    "en": "Code",
+    "ctx": ".setPlaceholder @346",
+    "vars": []
+  },
+  "calendar-settings_0057": {
+    "en": "Folder",
+    "ctx": ".setName @353",
+    "vars": []
+  },
+  "calendar-settings_0058": {
+    "en": "New class notes for this course go here. Leave blank to use the normal subject matching.",
+    "ctx": ".setDesc @354",
+    "vars": []
+  },
+  "calendar-settings_0059": {
+    "en": "e.g. University/CHEM 101",
+    "ctx": ".setPlaceholder @356",
+    "vars": []
+  },
+  "calendar-settings_0060": {
+    "en": "Total topics",
+    "ctx": ".setName @363",
+    "vars": []
+  },
+  "calendar-settings_0061": {
+    "en": "How many topics the course covers. The study plan counts a topic as mastered only when every question in that skill is fully mastered. 0 hides the coverage figure.",
+    "ctx": ".setDesc @364",
+    "vars": []
+  },
+  "calendar-settings_0062": {
+    "en": "Semester and instructor",
+    "ctx": ".setName @379",
+    "vars": []
+  },
+  "calendar-settings_0063": {
+    "en": "Readable metadata for the course; it does not change scheduling.",
+    "ctx": ".setDesc @380",
+    "vars": []
+  },
+  "calendar-settings_0064": {
+    "en": "Semester",
+    "ctx": ".setPlaceholder @382",
+    "vars": []
+  },
+  "calendar-settings_0065": {
+    "en": "Instructor",
+    "ctx": ".setPlaceholder @388",
+    "vars": []
+  },
+  "calendar-settings_0066": {
+    "en": "Credit weight and color",
+    "ctx": ".setName @395",
+    "vars": []
+  },
+  "calendar-settings_0067": {
+    "en": "Credits feed the credit-weighted GPA when Assignments has no explicit credit setting for this course.",
+    "ctx": ".setDesc @396",
+    "vars": []
+  },
+  "calendar-settings_0068": {
+    "en": "credits",
+    "ctx": ".setPlaceholder @401",
+    "vars": []
+  },
+  "calendar-settings_0069": {
+    "en": "Clear color",
+    "ctx": ".setButtonText @418",
+    "vars": []
+  },
+  "calendar-settings_0070": {
+    "en": "Add a course",
+    "ctx": ".setName @429",
+    "vars": []
+  },
+  "calendar-settings_0071": {
+    "en": "The name is required. A code is optional but makes matching timetable titles easier.",
+    "ctx": ".setDesc @430",
+    "vars": []
+  },
+  "calendar-settings_0072": {
+    "en": "Course name",
+    "ctx": ".setPlaceholder @431",
+    "vars": []
+  },
+  "calendar-settings_0073": {
+    "en": "Code",
+    "ctx": ".setPlaceholder @432",
+    "vars": []
+  },
+  "calendar-settings_0074": {
+    "en": "Add",
+    "ctx": ".setButtonText @434",
+    "vars": []
+  },
+  "calendar-settings_0075": {
+    "en": "Visibility",
+    "ctx": ".setName @452",
+    "vars": []
+  },
+  "calendar-settings_0076": {
+    "en": "Excluded subjects",
+    "ctx": ".setName @454",
+    "vars": []
+  },
+  "calendar-settings_0077": {
+    "en": "Comma-separated. These never appear on the calendar, in countdowns, or in exports.",
+    "ctx": ".setDesc @455",
+    "vars": []
+  },
+  "calendar-settings_0078": {
+    "en": "Excluded keywords",
+    "ctx": ".setName @465",
+    "vars": []
+  },
+  "calendar-settings_0079": {
+    "en": "Comma-separated. Any event whose title, room or description contains one of these is hidden.",
+    "ctx": ".setDesc @466",
+    "vars": []
+  },
+  "calendar-settings_0080": {
+    "en": "Calendar size",
+    "ctx": ".setName @480",
+    "vars": []
+  },
+  "calendar-settings_0081": {
+    "en": "Maximum calendar width",
+    "ctx": ".setName @482",
+    "vars": []
+  },
+  "calendar-settings_0082": {
+    "en": "0 fills the pane. Set a value such as 720 to keep the calendar centered at a comfortable width. Applies to the calendar view and embedded schedules.",
+    "ctx": ".setDesc @483",
+    "vars": []
+  },
+  "calendar-settings_0083": {
+    "en": "Breaks between classes",
+    "ctx": ".setName @497",
+    "vars": []
+  },
+  "calendar-settings_0084": {
+    "en": "Show breaks between classes",
+    "ctx": ".setName @502",
+    "vars": []
+  },
+  "calendar-settings_0085": {
+    "en": "Marks free periods between consecutive classes on the day timeline. Off by default.",
+    "ctx": ".setDesc @503",
+    "vars": []
+  },
+  "calendar-settings_0086": {
+    "en": "Break style",
+    "ctx": ".setName @515",
+    "vars": []
+  },
+  "calendar-settings_0087": {
+    "en": "Break icon",
+    "ctx": ".setName @527",
+    "vars": []
+  },
+  "calendar-settings_0088": {
+    "en": "Minimum break length (minutes)",
+    "ctx": ".setName @539",
+    "vars": []
+  },
+  "calendar-settings_0089": {
+    "en": "Free periods shorter than this are not shown.",
+    "ctx": ".setDesc @540",
+    "vars": []
+  },
+  "calendar-settings_0090": {
+    "en": "Maximum break length (minutes)",
+    "ctx": ".setName @553",
+    "vars": []
+  },
+  "calendar-settings_0091": {
+    "en": "0 means no upper limit.",
+    "ctx": ".setDesc @554",
+    "vars": []
+  },
+  "calendar-settings_0092": {
+    "en": "Study from free time",
+    "ctx": ".setName @567",
+    "vars": []
+  },
+  "calendar-settings_0093": {
+    "en": "Keep free before the next class (minutes)",
+    "ctx": ".setName @569",
+    "vars": []
+  },
+  "calendar-settings_0094": {
+    "en": "When you start Quick Practice from a free period, stop this many minutes before the next class. 0 turns the buffer off.",
+    "ctx": ".setDesc @570",
+    "vars": []
+  },
+  "calendar-settings_0095": {
+    "en": "Class colors",
+    "ctx": ".setName @583",
+    "vars": []
+  },
+  "calendar-settings_0096": {
+    "en": "Language & Region",
+    "ctx": ".setName @597",
+    "vars": []
+  },
+  "calendar-settings_0097": {
+    "en": "First day of the week",
+    "ctx": ".setName @599",
+    "vars": []
+  },
+  "calendar-settings_0098": {
+    "en": "Time format",
+    "ctx": ".setName @611",
+    "vars": []
+  },
+  "calendar-settings_0099": {
+    "en": "Date format",
+    "ctx": ".setName @623",
+    "vars": []
+  },
+  "calendar-settings_0100": {
+    "en": "About",
+    "ctx": "prop label: @20",
+    "vars": []
+  },
+  "calendar-settings_0101": {
+    "en": "Schedules & Sync",
+    "ctx": "prop label: @21",
+    "vars": []
+  },
+  "calendar-settings_0102": {
+    "en": "Notes & Templates",
+    "ctx": "prop label: @22",
+    "vars": []
+  },
+  "calendar-settings_0103": {
+    "en": "Courses",
+    "ctx": "prop label: @23",
+    "vars": []
+  },
+  "calendar-settings_0104": {
+    "en": "Exclusions",
+    "ctx": "prop label: @24",
+    "vars": []
+  },
+  "calendar-settings_0105": {
+    "en": "Appearance & Colors",
+    "ctx": "prop label: @25",
+    "vars": []
+  },
+  "calendar-settings_0106": {
+    "en": "Language & Region",
+    "ctx": "prop label: @26",
+    "vars": []
+  },
+  "calendar-settings_0107": {
+    "en": "The calendar module is off. Turn it on under Schedules & Sync to show it in Obsidian.",
+    "ctx": "prop text: @48",
+    "vars": []
+  },
+  "calendar-settings_0108": {
+    "en": "Quick Start — How to Begin?",
+    "ctx": "prop text: @61",
+    "vars": []
+  },
+  "calendar-settings_0109": {
+    "en": "Add your schedule: ",
+    "ctx": "prop text: @64",
+    "vars": []
+  },
+  "calendar-settings_0110": {
+    "en": "In the “Schedules & Sync” tab, paste your university iCal/ICS subscription link (for example UOSweb, Moodle, or Google Calendar) or upload a downloaded .ics file.",
+    "ctx": "prop text: @65",
+    "vars": []
+  },
+  "calendar-settings_0111": {
+    "en": "Configure templates and folders: ",
+    "ctx": "prop text: @67",
+    "vars": []
+  },
+  "calendar-settings_0112": {
+    "en": "In the “Notes & Templates” tab, map subject folders and customize your note template.",
+    "ctx": "prop text: @68",
+    "vars": []
+  },
+  "calendar-settings_0113": {
+    "en": "Open the calendar: ",
+    "ctx": "prop text: @70",
+    "vars": []
+  },
+  "calendar-settings_0114": {
+    "en": "Click the graduation-cap icon in the ribbon, or run “Calendar: open calendar”, to browse classes and exams, watch the countdown, and create notes in one click.",
+    "ctx": "prop text: @71",
+    "vars": []
+  },
+  "calendar-settings_0115": {
+    "en": "How the Calendar Works & Best Practices",
+    "ctx": "prop text: @74",
+    "vars": []
+  },
+  "calendar-settings_0116": {
+    "en": "Direct integration with your university timetable. ",
+    "ctx": "prop text: @77",
+    "vars": []
+  },
+  "calendar-settings_0117": {
+    "en": "The plugin fetches and parses iCalendar feeds (iCal/ICS). It recognizes lectures, labs, classes, rooms, instructors, and counts down to upcoming events.",
+    "ctx": "prop text: @78",
+    "vars": []
+  },
+  "calendar-settings_0118": {
+    "en": "Core concept: Folder = Course, File = Class note. ",
+    "ctx": "prop text: @80",
+    "vars": []
+  },
+  "calendar-settings_0119": {
+    "en": "Clicking a class card instantly opens the existing note or creates one using your template with YAML frontmatter.",
+    "ctx": "prop text: @81",
+    "vars": []
+  },
+  "calendar-settings_0120": {
+    "en": "Best practice: full semester organization. ",
+    "ctx": "prop text: @83",
+    "vars": []
+  },
+  "calendar-settings_0121": {
+    "en": "Use dedicated folders per course, smart exclusions for groups or sections you do not attend, and break/free-period indicators with thresholds that fit your day.",
+    "ctx": "prop text: @84",
+    "vars": []
+  },
+  "calendar-settings_0122": {
+    "en": "No schedules yet. Add an .ics file from your vault, or a public feed URL.",
+    "ctx": "prop text: @124",
+    "vars": []
+  },
+  "calendar-settings_0123": {
+    "en": "Optional. Week 1 starts on the semester start date. Classes outside the semester are hidden, and reading weeks are labelled but skipped by next-class actions. Exams are never hidden.",
+    "ctx": "prop text: @164",
+    "vars": []
+  },
+  "calendar-settings_0124": {
+    "en": "No mappings yet. Create a note for a class and its folder is remembered here.",
+    "ctx": "prop text: @260",
+    "vars": []
+  },
+  "calendar-settings_0125": {
+    "en": "One row per course. A matching class uses the folder for new notes and the course color on the calendar. Credits are used by Assignments when that course has no explicit assignment credit setting.",
+    "ctx": "prop text: @289",
+    "vars": []
+  },
+  "calendar-settings_0126": {
+    "en": "No courses yet. Add one below, or let a class note create its subject folder mapping first.",
+    "ctx": "prop text: @302",
+    "vars": []
+  },
+  "calendar-settings_0127": {
+    "en": "Plain text",
+    "ctx": "prop text: @485",
+    "vars": []
+  }
+}

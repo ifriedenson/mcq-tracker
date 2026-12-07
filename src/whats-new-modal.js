@@ -4,6 +4,7 @@ const { Modal } = require("obsidian");
 const { markWhatsNewSeen } = require("./whats-new");
 const { DEFAULT_FEEDBACK_URL } = require("./support");
 const { openExternal } = require("./settings-ui");
+const { t, tp } = require("./strings");
 
 class WhatsNewModal extends QtModal {
   constructor(app, plugin, release, options) {
@@ -41,10 +42,10 @@ class WhatsNewModal extends QtModal {
     }
 
     const actions = card.createDiv({ cls: "qt-whats-new-actions" });
-    const done = actions.createEl("button", { text: "Got it", cls: "mod-cta" });
+    const done = actions.createEl("button", { text: t("whats-new-modal_0001"), cls: "mod-cta" });
     done.addEventListener("click", () => this.close());
     if (!this.plugin.mcqEnabled || this.plugin.mcqEnabled()) {
-      const practice = actions.createEl("button", { text: "Open practice" });
+      const practice = actions.createEl("button", { text: t("whats-new-modal_0002") });
       practice.addEventListener("click", () => {
         this.close();
         Promise.resolve(this.plugin.activateView()).catch(() => {});
@@ -52,14 +53,14 @@ class WhatsNewModal extends QtModal {
     }
     const feedback = card.createDiv({ cls: "qt-whats-new-feedback" });
     const link = feedback.createEl("a", {
-      text: "Leave feedback",
+      text: t("whats-new-modal_0003"),
       cls: "qt-whats-new-feedback-link",
       href: DEFAULT_FEEDBACK_URL,
       title: DEFAULT_FEEDBACK_URL,
       attr: {
         href: DEFAULT_FEEDBACK_URL,
         title: DEFAULT_FEEDBACK_URL,
-        "aria-label": "Leave feedback (opens the feedback form in your browser)",
+        "aria-label": t("whats-new-modal_0004"),
         target: "_blank",
         rel: "noopener noreferrer",
       },
@@ -70,11 +71,11 @@ class WhatsNewModal extends QtModal {
     });
     feedback.createSpan({
       cls: "qt-whats-new-feedback-note",
-      text: "Opens the feedback form in your browser; nothing is sent unless you submit it.",
+      text: t("whats-new-modal_0005"),
     });
     card.createDiv({
       cls: "qt-whats-new-foot",
-      text: "Reopen this from the command palette with Show what's new.",
+      text: t("whats-new-modal_0006"),
     });
   }
 }

@@ -3,6 +3,7 @@ const { QtModal } = require("./a11y");
 const { Modal, Notice } = require("obsidian");
 const { renderMarkdownInto } = require("./view-helpers");
 const { str } = require("./util");
+const { t, tp } = require("./strings");
 
 /** Review one whole note at a time, with the same four ratings as cards. */
 class NoteReviewModal extends QtModal {
@@ -37,7 +38,7 @@ class NoteReviewModal extends QtModal {
     }
     if (this.options.file) {
       this.queue = this.queue.filter((item) => item.path === this.options.file.path);
-      if (!this.queue.length) new Notice("This note is not in the due review queue.");
+      if (!this.queue.length) new Notice(t("note-review-modal_0001"));
     }
     this.index = 0;
     await this.render();
@@ -71,20 +72,36 @@ class NoteReviewModal extends QtModal {
     if (isSpaced) {
       head.createDiv({
         cls: "qt-hint",
-        text: `${item.onboarded ? `due ${item.dueDate}` : "not onboarded yet"} · interval ${item.interval}d · ease ${Number(item.easeFactor).toFixed(2)} · ${this.index + 1}/${this.queue.length}`,
+        text: item.onboarded
+          ? t("note-review-modal_0002", { due: item.dueDate, interval: item.interval, ease: Number(item.easeFactor).toFixed(2), pos: this.index + 1, total: this.queue.length })
+          : t("note-review-modal_0002_new", { interval: item.interval, ease: Number(item.easeFactor).toFixed(2), pos: this.index + 1, total: this.queue.length }),
       });
     } else {
+      const priorityLabel = {
+        high: t("note-review-modal_priority_high"),
+        normal: t("note-review-modal_priority_normal"),
+        low: t("note-review-modal_priority_low"),
+      };
+      const stateLabel = (it) => (it.isNew ? t("note-review-modal_state_new") : t("note-review-modal_state_due", { due: it.dueDate }));
+      const priorityDisplay = (value) =>
+        t("note-review-modal_priority_option", { priority: priorityLabel[value] || value });
       head.createDiv({
         cls: "qt-hint",
-        text: `${item.set} · ${item.priority} priority · ${item.isNew ? "new" : `due ${item.dueDate}`} · ${this.index + 1}/${this.queue.length}`,
+        text: t("note-review-modal_0007", {
+          set: item.set,
+          priority: priorityDisplay(item.priority),
+          state: stateLabel(item),
+          pos: this.index + 1,
+          total: this.queue.length,
+        }),
       });
       const grow = head.createEl("select", { cls: "qt-select" });
-      grow.setAttribute("aria-label", "Note priority");
-      for (const value of ["high", "normal", "low"]) grow.createEl("option", { value, text: `${value} priority` });
+      grow.setAttribute("aria-label", t("note-review-modal_0008"));
+      for (const value of ["high", "normal", "low"]) grow.createEl("option", { value, text: priorityDisplay(value) });
       grow.value = item.priority;
       grow.addEventListener("change", async () => {
         await this.plugin.setNotePriority(item.file, grow.value);
-        new Notice(`Priority set to ${grow.value}.`);
+        new Notice(t("note-review-modal_0009", { priority: priorityLabel[grow.value] || grow.value }));
       });
     }
 
@@ -93,7 +110,7 @@ class NoteReviewModal extends QtModal {
       const text = await this.app.vault.cachedRead(item.file);
       renderMarkdownInto(this.app, text, body, item.path, this);
     } catch (e) {
-      body.createDiv({ cls: "qt-error", text: "Could not read this note." });
+      body.createDiv({ cls: "qt-error", text: t("note-review-modal_0004") });
     }
 
     const actions = el.createDiv({ cls: "qt-row qt-note-review-actions" });
@@ -103,7 +120,7 @@ class NoteReviewModal extends QtModal {
     for (const [grade, label] of ratings) {
       actions.createEl("button", { text: label }).addEventListener("click", () => this.rate(grade));
     }
-    el.createEl("button", { text: "Open note", cls: "qt-link" }).addEventListener("click", () => {
+    el.createEl("button", { text: t("note-review-modal_0005"), cls: "qt-link" }).addEventListener("click", () => {
       this.app.workspace.getLeaf("tab").openFile(item.file);
     });
   }

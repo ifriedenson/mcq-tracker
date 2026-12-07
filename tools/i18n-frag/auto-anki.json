@@ -1,0 +1,12 @@
+{
+  "auto-anki_0001": {
+    "en": "Select some text in the note first, or use the whole note.",
+    "ctx": "thrown error @29",
+    "vars": []
+  },
+  "auto-anki_0002": {
+    "en": "That note has no readable text to turn into cards.",
+    "ctx": "thrown error @33",
+    "vars": []
+  }
+}

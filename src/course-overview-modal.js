@@ -2,6 +2,7 @@
 const { QtModal } = require("./a11y");
 const { Modal, Notice } = require("obsidian");
 const { str } = require("./util");
+const { t, tp } = require("./strings");
 
 class CourseOverviewModal extends QtModal {
   constructor(app, plugin, courseId) {
@@ -15,8 +16,8 @@ class CourseOverviewModal extends QtModal {
     const { contentEl } = this;
     contentEl.empty();
     if (!data) {
-      contentEl.createEl("h3", { text: "Course overview" });
-      contentEl.createDiv({ cls: "qt-hint", text: "That course is no longer in the registry or dashboard." });
+      contentEl.createEl("h3", { text: t("course-overview-modal_0001") });
+      contentEl.createDiv({ cls: "qt-hint", text: t("course-overview-modal_0002") });
       return;
     }
     const head = contentEl.createDiv({ cls: "qt-workspace-head" });
@@ -25,10 +26,10 @@ class CourseOverviewModal extends QtModal {
     dot.style.background = data.color || "#7c9cf5";
     title.createSpan({ text: data.name });
     head.createSpan({ cls: "qt-workspace-grade", text: data.grade && data.grade.letter ? `${data.grade.letter}${data.grade.weighted !== null ? ` · ${data.grade.weighted}%` : ""}` : "No grades" });
-    contentEl.createDiv({ cls: "qt-hint", text: "Everything here is derived from your notes and local settings. Open a row to jump to its source." });
+    contentEl.createDiv({ cls: "qt-hint", text: t("course-overview-modal_0003") });
 
     if (!data.sections.length) {
-      contentEl.createDiv({ cls: "qt-study-empty", text: "Nothing is scheduled or due for this course yet." });
+      contentEl.createDiv({ cls: "qt-study-empty", text: t("course-overview-modal_0004") });
       return;
     }
     for (const section of data.sections) {
@@ -48,7 +49,7 @@ class CourseOverviewModal extends QtModal {
           ["plan", "reading", "task", "assignment", "grade"].includes(row.source) ||
           (row.source === "exam" && row.exam && row.exam.calendarEvent)
         );
-        if (canOpen) item.createEl("button", { text: "Open" }).addEventListener("click", () => this.openRow(row));
+        if (canOpen) item.createEl("button", { text: t("course-overview-modal_0005") }).addEventListener("click", () => this.openRow(row));
       }
     }
   }

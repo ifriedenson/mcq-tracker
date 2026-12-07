@@ -9,41 +9,42 @@
  */
 const { str } = require("./util");
 const { buildCurrentNoteContext, normalizeNoteContext } = require("./note-context");
+const { t, tp } = require("./strings");
 
 const QUICK_ACTIONS = [
   {
     id: "explain",
-    label: "Explain",
+    label: t("quick-ask_0001"),
     prompt: "Explain the selected material in plain language. Give one concrete example and name one common misconception.",
   },
   {
     id: "simplify",
-    label: "Simplify",
+    label: t("quick-ask_0002"),
     prompt: "Rewrite the selected material more simply for a beginner. Keep the meaning, but shorten it and define any necessary term.",
   },
   {
     id: "quiz",
-    label: "Quiz me",
+    label: t("quick-ask_0003"),
     prompt: "Ask me three short questions, one at a time, about the selected material. Wait for each answer before moving on.",
   },
   {
     id: "gaps",
-    label: "Find gaps",
+    label: t("quick-ask_0004"),
     prompt: "Read the selected material and name the two ideas a learner is most likely to confuse. Give one short check question for each.",
   },
   {
     id: "rewrite",
-    label: "Rewrite clearly",
+    label: t("quick-ask_0005"),
     prompt: "Rewrite the selected material clearly and concisely for a learner. Keep the original meaning and do not add facts.",
   },
   {
     id: "cards",
-    label: "Make flashcards",
+    label: t("quick-ask_0006"),
     prompt: "Turn the selected material into five concise flashcards. Write Front and Back for each card.",
   },
   {
     id: "plan",
-    label: "Study plan",
+    label: t("quick-ask_0007"),
     prompt: "Turn the selected material into a focused 25-minute study plan with three steps and one way to check my understanding.",
   },
 ];

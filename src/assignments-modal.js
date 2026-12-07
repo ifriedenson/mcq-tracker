@@ -3,6 +3,7 @@ const { QtModal } = require("./a11y");
 const { Modal, Notice } = require("obsidian");
 const { errorDetail, localDate, str } = require("./util");
 const { ASSIGNMENT_STATUSES, ASSIGNMENT_TYPES, normalizeDate } = require("./assignments");
+const { t, tp } = require("./strings");
 
 /** Create or edit one assignment note. */
 class AssignmentModal extends QtModal {
@@ -36,20 +37,20 @@ class AssignmentModal extends QtModal {
     course.value = a ? a.course : str(this.options.course || "");
 
     const typeWrap = contentEl.createDiv({ cls: "qt-field" });
-    typeWrap.createEl("label", { text: "Type" });
+    typeWrap.createEl("label", { text: t("assignments-modal_0004") });
     const type = typeWrap.createEl("select", { cls: "dropdown" });
     type.setAttribute("aria-label", "Type");
     for (const t of ASSIGNMENT_TYPES) type.createEl("option", { text: t.label, value: t.id });
     type.value = a ? a.type : "homework";
 
     const dueWrap = contentEl.createDiv({ cls: "qt-field" });
-    dueWrap.createEl("label", { text: "Due date" });
+    dueWrap.createEl("label", { text: t("assignments-modal_0005") });
     const due = dueWrap.createEl("input", { type: "date" });
     due.setAttribute("aria-label", "Due date");
     due.value = a ? normalizeDate(a.due) : normalizeDate(this.options.due) || localDate();
 
     const statusWrap = contentEl.createDiv({ cls: "qt-field" });
-    statusWrap.createEl("label", { text: "Status" });
+    statusWrap.createEl("label", { text: t("assignments-modal_0006") });
     const status = statusWrap.createEl("select", { cls: "dropdown" });
     status.setAttribute("aria-label", "Status");
     for (const s of ASSIGNMENT_STATUSES) status.createEl("option", { text: s.label, value: s.id });
@@ -71,10 +72,10 @@ class AssignmentModal extends QtModal {
     estimate.type = "number";
     estimate.value = a && a.estimate ? String(a.estimate) : "";
     const hint = contentEl.createDiv({ cls: "qt-hint" });
-    hint.setText("Category weights (homework, quizzes, tests, exams) are under Settings, Assignments, Grading. Weight here only orders assignments within one category. A time estimate is optional; 0 or blank means no estimate.");
+    hint.setText(t("assignments-modal_0001"));
 
     const row = contentEl.createDiv({ cls: "qt-row" });
-    const cancel = row.createEl("button", { text: "Cancel", cls: "qt-grow" });
+    const cancel = row.createEl("button", { text: t("assignments-modal_0007"), cls: "qt-grow" });
     const save = row.createEl("button", { text: a ? "Save changes" : "Create assignment", cls: "mod-cta qt-grow" });
     cancel.addEventListener("click", () => this.close());
     save.addEventListener("click", async () => {
@@ -90,11 +91,11 @@ class AssignmentModal extends QtModal {
         estimate: str(estimate.value).trim(),
       };
       if (!data.title) {
-        new Notice("Give the assignment a title.");
+        new Notice(t("assignments-modal_0002"));
         return;
       }
       if (!data.course) {
-        new Notice("Add a course so the grade can be calculated.");
+        new Notice(t("assignments-modal_0003"));
         return;
       }
       save.disabled = true;

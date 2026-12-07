@@ -19,6 +19,7 @@ const { stringifyYaml } = require("obsidian");
 const { formatChoiceSet, parseChoiceSet } = require("./answer-types");
 const { verificationBanner, verificationFields } = require("./answer-verification");
 const { str } = require("./util");
+const { t, tp } = require("./strings");
 
 const LETTERS = "ABCDEFGH";
 const NAMED_FIELDS = {
@@ -251,27 +252,27 @@ function quickAddNote(item, qid) {
   if (banner) lines.push(banner, "");
   const stimulus = str(data.stimulus).trim();
   if (stimulus) {
-    lines.push("## Stimulus", "");
+    lines.push("## " + t("quick-add_0002"), "");
     for (const line of stimulus.split("\n")) lines.push(line ? `> ${line}` : ">");
     lines.push("");
   }
   const hint = str(data.hint).trim();
   if (hint) {
-    lines.push("## Hint", "");
+    lines.push("## " + t("quick-add_0003"), "");
     for (const line of hint.split("\n")) lines.push(line);
     lines.push("");
   }
-  lines.push("## Question", "", str(data.question).trim(), "");
+  lines.push("## " + t("quick-add_0004"), "", str(data.question).trim(), "");
   if (choices.length) {
-    lines.push("## Answer Choices", "");
+    lines.push("## " + t("quick-add_0001"), "");
     choices.forEach((choice, index) => lines.push(`- ${LETTERS[index]}. ${str(choice).trim()}`));
     lines.push("");
   }
-  lines.push("## Answer", "", "> [!answer]- Reveal answer");
+  lines.push("## " + t("quick-add_0005"), "", "> [!answer]- Reveal answer");
   lines.push(choices.length ? `> **Correct Answer: ${fm.answer}**` : `> **Answer: ${fm.answer}**`, ">");
   const explanation = str(data.explanation).trim();
   for (const line of explanation.split("\n")) lines.push(line ? `> ${line}` : ">");
-  lines.push("", "## My Notes", "");
+  lines.push("", "## " + t("quick-add_0006"), "");
   return lines.join("\n");
 }
 

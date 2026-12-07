@@ -1,0 +1,27 @@
+{
+  "canvas-kanban-view_0001": {
+    "en": "Kanban columns",
+    "ctx": "prop text: @19",
+    "vars": []
+  },
+  "canvas-kanban-view_0002": {
+    "en": "No columns were found on this board.",
+    "ctx": "prop text: @22",
+    "vars": []
+  },
+  "canvas-kanban-view_0003": {
+    "en": "No cards in this column.",
+    "ctx": "prop text: @28",
+    "vars": []
+  },
+  "canvas-kanban-view_0004": {
+    "en": "Re-stack the board with the Canvas command to line the columns up.",
+    "ctx": "prop text: @42",
+    "vars": []
+  },
+  "canvas-kanban-view_0005": {
+    "en": "Done",
+    "ctx": "prop text: @45",
+    "vars": []
+  }
+}

@@ -8,6 +8,7 @@ const { QtModal } = require("./a11y");
 const { Modal, Notice } = require("obsidian");
 const tableEditor = require("./table-editor");
 const { str } = require("./util");
+const { t, tp } = require("./strings");
 
 class TableCsvModal extends QtModal {
   constructor(app, table, onCopy) {
@@ -31,17 +32,17 @@ class TableCsvModal extends QtModal {
   onOpen() {
     const el = this.contentEl;
     el.empty();
-    el.createEl("h2", { text: "Export table as CSV" });
+    el.createEl("h2", { text: t("table-csv-modal_0003") });
     const label = el.createEl("label", { cls: "qt-table-csv-toggle" });
-    const checkbox = label.createEl("input", { attr: { "aria-label": "Include table headers" } });
+    const checkbox = label.createEl("input", { attr: { "aria-label": t("table-csv-modal_0004") } });
     checkbox.type = "checkbox";
     checkbox.checked = this.includeHeader;
-    label.createSpan({ text: "Include table headers" });
+    label.createSpan({ text: t("table-csv-modal_0005") });
     const tabLabel = el.createEl("label", { cls: "qt-table-csv-toggle" });
     const tabCheckbox = tabLabel.createEl("input");
     tabCheckbox.type = "checkbox";
     tabCheckbox.checked = this.useTabs;
-    tabLabel.createSpan({ text: "Separate with tabs" });
+    tabLabel.createSpan({ text: t("table-csv-modal_0006") });
     const area = el.createEl("textarea", { cls: "qt-table-csv-text" });
     area.setAttribute("aria-label", "CSV output");
     area.readOnly = true;
@@ -54,7 +55,7 @@ class TableCsvModal extends QtModal {
     if (typeof checkbox.addEventListener === "function") checkbox.addEventListener("change", render);
     if (typeof tabCheckbox.addEventListener === "function") tabCheckbox.addEventListener("change", render);
     const actions = el.createDiv({ cls: "qt-table-csv-actions" });
-    const copy = actions.createEl("button", { cls: "mod-cta", text: "Copy CSV" });
+    const copy = actions.createEl("button", { cls: "mod-cta", text: t("table-csv-modal_0007") });
     copy.setAttribute("type", "button");
     if (typeof copy.addEventListener === "function") copy.addEventListener("click", () => this.copy());
     this.area = area;
@@ -66,12 +67,12 @@ class TableCsvModal extends QtModal {
   async copy() {
     const csv = this.csv();
     if (!csv) {
-      new Notice("The table is no longer available.");
+      new Notice(t("table-csv-modal_0001"));
       return { ok: false, reason: "table" };
     }
     const clipboard = typeof navigator !== "undefined" ? navigator.clipboard : null;
     if (!clipboard || typeof clipboard.writeText !== "function") {
-      new Notice("Clipboard access is unavailable.");
+      new Notice(t("table-csv-modal_0002"));
       return { ok: false, reason: "clipboard", message: "Clipboard access is unavailable." };
     }
     try {

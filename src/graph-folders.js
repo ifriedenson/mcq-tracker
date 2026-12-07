@@ -1,4 +1,5 @@
 "use strict";
+const { t, tp } = require("./strings");
 /*
  * Folder groups for the Reference expression list, Desmos style.
  *
@@ -26,7 +27,7 @@ function normalizeFolderName(value) {
 /** The name shown to the user; an empty name is still an addressable folder. */
 function folderName(row) {
   const name = isFolderRow(row) ? normalizeFolderName(row.folder) : "";
-  return name || "Untitled folder";
+  return name || t("graph-folders_untitled");
 }
 
 /** Each folder header with its exclusive end index and how many expression rows it holds. */
@@ -69,11 +70,13 @@ function folderSummary(rows) {
   const groups = folderGroups(rows);
   if (!groups.length) return "";
   const parts = groups.map((group) => {
-    const count = `${group.count} expression${group.count === 1 ? "" : "s"}`;
-    return `${group.name} (${count}, ${group.collapsed ? "collapsed" : "expanded"})`;
+    const count = tp("graph-folders_count", group.count);
+    const state = group.collapsed ? t("graph-folders_collapsed") : t("graph-folders_expanded");
+    // Parentheses and commas are punctuation, not words: no catalogue entry.
+    return `${group.name} (${count}, ${state})`;
   });
   const hidden = groups.some((group) => group.collapsed);
-  return `Folders: ${parts.join(", ")}.${hidden ? " Collapsed folders are not drawn." : ""}`;
+  return t("graph-folders_summary", { parts: parts.join(", "), hidden: hidden ? t("graph-folders_hidden") : "" });
 }
 
 module.exports = {

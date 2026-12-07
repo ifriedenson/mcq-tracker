@@ -1,0 +1,1606 @@
+{
+  "study-tool-settings_0001": {
+    "en": "Current data",
+    "ctx": ".setName @1133",
+    "vars": []
+  },
+  "study-tool-settings_0002": {
+    "en": "Open the tool",
+    "ctx": ".setName @1141",
+    "vars": []
+  },
+  "study-tool-settings_0003": {
+    "en": "The same view is available from its ribbon entry and command.",
+    "ctx": ".setDesc @1142",
+    "vars": []
+  },
+  "study-tool-settings_0004": {
+    "en": "Cornell notes",
+    "ctx": "prop label: @35",
+    "vars": []
+  },
+  "study-tool-settings_0005": {
+    "en": "Lecture log",
+    "ctx": "prop label: @36",
+    "vars": []
+  },
+  "study-tool-settings_0006": {
+    "en": "Study goals",
+    "ctx": "prop label: @37",
+    "vars": []
+  },
+  "study-tool-settings_0007": {
+    "en": "Feynman Learning",
+    "ctx": "prop label: @38",
+    "vars": []
+  },
+  "study-tool-settings_0008": {
+    "en": "Recall Scheduler",
+    "ctx": "prop label: @39",
+    "vars": []
+  },
+  "study-tool-settings_0009": {
+    "en": "Topic planner",
+    "ctx": "prop label: @40",
+    "vars": []
+  },
+  "study-tool-settings_0010": {
+    "en": "Study Flow",
+    "ctx": "prop label: @41",
+    "vars": []
+  },
+  "study-tool-settings_0011": {
+    "en": "Subject Manager",
+    "ctx": "prop label: @42",
+    "vars": []
+  },
+  "study-tool-settings_0012": {
+    "en": "Courses",
+    "ctx": "prop label: @43",
+    "vars": []
+  },
+  "study-tool-settings_0013": {
+    "en": "Tasks",
+    "ctx": "prop label: @44",
+    "vars": []
+  },
+  "study-tool-settings_0014": {
+    "en": "Time blocks",
+    "ctx": "prop label: @45",
+    "vars": []
+  },
+  "study-tool-settings_0015": {
+    "en": "Annotations",
+    "ctx": "prop label: @46",
+    "vars": []
+  },
+  "study-tool-settings_0016": {
+    "en": "Deep Notes",
+    "ctx": "prop label: @47",
+    "vars": []
+  },
+  "study-tool-settings_0017": {
+    "en": "Retention",
+    "ctx": "prop label: @48",
+    "vars": []
+  },
+  "study-tool-settings_0018": {
+    "en": "Vocabulary",
+    "ctx": "prop label: @49",
+    "vars": []
+  },
+  "study-tool-settings_0019": {
+    "en": "Advanced Tables",
+    "ctx": "prop label: @50",
+    "vars": []
+  },
+  "study-tool-settings_0020": {
+    "en": "Reading library",
+    "ctx": "prop label: @51",
+    "vars": []
+  },
+  "study-tool-settings_0021": {
+    "en": "Citations",
+    "ctx": "prop label: @52",
+    "vars": []
+  },
+  "study-tool-settings_0022": {
+    "en": "Quiz index",
+    "ctx": "prop label: @53",
+    "vars": []
+  },
+  "study-tool-settings_0023": {
+    "en": "Quiz Maker blocks",
+    "ctx": "prop label: @54",
+    "vars": []
+  },
+  "study-tool-settings_0024": {
+    "en": "SAT math solver",
+    "ctx": "prop label: @55",
+    "vars": []
+  },
+  "study-tool-settings_0025": {
+    "en": "CBT exam blocks",
+    "ctx": "prop label: @56",
+    "vars": []
+  },
+  "study-tool-settings_0026": {
+    "en": "SFC card blocks",
+    "ctx": "prop label: @57",
+    "vars": []
+  },
+  "study-tool-settings_0027": {
+    "en": "Course health",
+    "ctx": "prop label: @58",
+    "vars": []
+  },
+  "study-tool-settings_0028": {
+    "en": "Read aloud",
+    "ctx": "prop label: @59",
+    "vars": []
+  },
+  "study-tool-settings_0029": {
+    "en": "Lecture notes",
+    "ctx": "prop label: @60",
+    "vars": []
+  },
+  "study-tool-settings_0030": {
+    "en": "Audio bookmarks",
+    "ctx": "prop label: @61",
+    "vars": []
+  },
+  "study-tool-settings_0031": {
+    "en": "Feynman AI feedback",
+    "ctx": "prop label: @62",
+    "vars": []
+  },
+  "study-tool-settings_0032": {
+    "en": "PDF annotations",
+    "ctx": "prop label: @63",
+    "vars": []
+  },
+  "study-tool-settings_0033": {
+    "en": "Scheduler fitting",
+    "ctx": "prop label: @64",
+    "vars": []
+  },
+  "study-tool-settings_0034": {
+    "en": "Study map",
+    "ctx": "prop label: @65",
+    "vars": []
+  },
+  "study-tool-settings_0035": {
+    "en": "Vault search",
+    "ctx": "prop label: @66",
+    "vars": []
+  },
+  "study-tool-settings_0036": {
+    "en": "Card archive",
+    "ctx": "prop label: @67",
+    "vars": []
+  },
+  "study-tool-settings_0037": {
+    "en": "Study nudge",
+    "ctx": "prop label: @68",
+    "vars": []
+  },
+  "study-tool-settings_0038": {
+    "en": "Course templates",
+    "ctx": "prop label: @69",
+    "vars": []
+  },
+  "study-tool-settings_0039": {
+    "en": "Open Study Tools",
+    "ctx": "prop label: @174",
+    "vars": []
+  },
+  "study-tool-settings_0040": {
+    "en": "Open Lecture log",
+    "ctx": "prop label: @197",
+    "vars": []
+  },
+  "study-tool-settings_0041": {
+    "en": "Open goals",
+    "ctx": "prop label: @210",
+    "vars": []
+  },
+  "study-tool-settings_0042": {
+    "en": "Open Feynman",
+    "ctx": "prop label: @220",
+    "vars": []
+  },
+  "study-tool-settings_0043": {
+    "en": "Headings",
+    "ctx": "prop label: @235",
+    "vars": []
+  },
+  "study-tool-settings_0044": {
+    "en": "Fragments",
+    "ctx": "prop label: @236",
+    "vars": []
+  },
+  "study-tool-settings_0045": {
+    "en": "Study/Biology",
+    "ctx": "prop placeholder: @245",
+    "vars": []
+  },
+  "study-tool-settings_0046": {
+    "en": "Open Recall",
+    "ctx": "prop label: @259",
+    "vars": []
+  },
+  "study-tool-settings_0047": {
+    "en": "Open Topic planner",
+    "ctx": "prop label: @269",
+    "vars": []
+  },
+  "study-tool-settings_0048": {
+    "en": "Open Study Flow",
+    "ctx": "prop label: @282",
+    "vars": []
+  },
+  "study-tool-settings_0049": {
+    "en": "Open Subjects",
+    "ctx": "prop label: @295",
+    "vars": []
+  },
+  "study-tool-settings_0050": {
+    "en": "Open Courses",
+    "ctx": "prop label: @305",
+    "vars": []
+  },
+  "study-tool-settings_0051": {
+    "en": "Open Tasks",
+    "ctx": "prop label: @318",
+    "vars": []
+  },
+  "study-tool-settings_0052": {
+    "en": "Study tasks.md",
+    "ctx": "prop placeholder: @324",
+    "vars": []
+  },
+  "study-tool-settings_0053": {
+    "en": "Monday",
+    "ctx": "prop label: @343",
+    "vars": []
+  },
+  "study-tool-settings_0054": {
+    "en": "Sunday",
+    "ctx": "prop label: @344",
+    "vars": []
+  },
+  "study-tool-settings_0055": {
+    "en": "## Schedule",
+    "ctx": "prop placeholder: @369",
+    "vars": []
+  },
+  "study-tool-settings_0056": {
+    "en": "Projects",
+    "ctx": "prop placeholder: @377",
+    "vars": []
+  },
+  "study-tool-settings_0057": {
+    "en": "Domains",
+    "ctx": "prop placeholder: @385",
+    "vars": []
+  },
+  "study-tool-settings_0058": {
+    "en": "Backlog.md",
+    "ctx": "prop placeholder: @393",
+    "vars": []
+  },
+  "study-tool-settings_0059": {
+    "en": "Routines.md",
+    "ctx": "prop placeholder: @401",
+    "vars": []
+  },
+  "study-tool-settings_0060": {
+    "en": "New block",
+    "ctx": "prop placeholder: @409",
+    "vars": []
+  },
+  "study-tool-settings_0061": {
+    "en": "Time blocks",
+    "ctx": "prop placeholder: @431",
+    "vars": []
+  },
+  "study-tool-settings_0062": {
+    "en": "Daily notes",
+    "ctx": "prop placeholder: @439",
+    "vars": []
+  },
+  "study-tool-settings_0063": {
+    "en": "Open Time blocks",
+    "ctx": "prop label: @455",
+    "vars": []
+  },
+  "study-tool-settings_0064": {
+    "en": "Open Annotations",
+    "ctx": "prop label: @465",
+    "vars": []
+  },
+  "study-tool-settings_0065": {
+    "en": "Open Deep Notes",
+    "ctx": "prop label: @475",
+    "vars": []
+  },
+  "study-tool-settings_0066": {
+    "en": "Open Retention",
+    "ctx": "prop label: @484",
+    "vars": []
+  },
+  "study-tool-settings_0067": {
+    "en": "WordNet",
+    "ctx": "prop placeholder: @506",
+    "vars": []
+  },
+  "study-tool-settings_0068": {
+    "en": "Open Vocabulary",
+    "ctx": "prop label: @515",
+    "vars": []
+  },
+  "study-tool-settings_0069": {
+    "en": "Citations",
+    "ctx": "prop placeholder: @572",
+    "vars": []
+  },
+  "study-tool-settings_0070": {
+    "en": "Open Citations",
+    "ctx": "prop label: @581",
+    "vars": []
+  },
+  "study-tool-settings_0071": {
+    "en": "Open the bookshelf",
+    "ctx": "prop label: @603",
+    "vars": []
+  },
+  "study-tool-settings_0072": {
+    "en": "Quizzes",
+    "ctx": "prop placeholder: @617",
+    "vars": []
+  },
+  "study-tool-settings_0073": {
+    "en": "Open Quiz index",
+    "ctx": "prop label: @642",
+    "vars": []
+  },
+  "study-tool-settings_0074": {
+    "en": "Run the health check",
+    "ctx": "prop label: @722",
+    "vars": []
+  },
+  "study-tool-settings_0075": {
+    "en": "en",
+    "ctx": "prop placeholder: @820",
+    "vars": []
+  },
+  "study-tool-settings_0076": {
+    "en": "Recordings/Transcripts",
+    "ctx": "prop placeholder: @835",
+    "vars": []
+  },
+  "study-tool-settings_0077": {
+    "en": "Open Read aloud",
+    "ctx": "prop label: @848",
+    "vars": []
+  },
+  "study-tool-settings_0078": {
+    "en": "Lecture notes",
+    "ctx": "prop placeholder: @862",
+    "vars": []
+  },
+  "study-tool-settings_0079": {
+    "en": "Open Lecture notes",
+    "ctx": "prop label: @895",
+    "vars": []
+  },
+  "study-tool-settings_0080": {
+    "en": "Open Bookmarks",
+    "ctx": "prop label: @905",
+    "vars": []
+  },
+  "study-tool-settings_0081": {
+    "en": "Open AI feedback",
+    "ctx": "prop label: @915",
+    "vars": []
+  },
+  "study-tool-settings_0082": {
+    "en": "PDFs",
+    "ctx": "prop placeholder: @929",
+    "vars": []
+  },
+  "study-tool-settings_0083": {
+    "en": "Open PDF annotations",
+    "ctx": "prop label: @943",
+    "vars": []
+  },
+  "study-tool-settings_0084": {
+    "en": "Open Scheduler settings",
+    "ctx": "prop label: @964",
+    "vars": []
+  },
+  "study-tool-settings_0085": {
+    "en": "Archive",
+    "ctx": "prop placeholder: @1027",
+    "vars": []
+  },
+  "study-tool-settings_0086": {
+    "en": "Open Today",
+    "ctx": "prop label: @1078",
+    "vars": []
+  },
+  "study-tool-settings_0087": {
+    "en": "Courses",
+    "ctx": "prop placeholder: @1092",
+    "vars": []
+  },
+  "study-tool-settings_0088": {
+    "en": "Create a course note",
+    "ctx": "prop label: @1098",
+    "vars": []
+  },
+  "study-tool-settings_0089": {
+    "en": "Cornell notes",
+    "es": "",
+    "ctx": "prop title: @165",
+    "vars": []
+  },
+  "study-tool-settings_0090": {
+    "en": "A read-only cornell-note block with cues, notes, margins, a summary and a recall mode, plus a note creator in Study Tools. Formatting only: it never writes questions, cards or schedules.",
+    "es": "",
+    "ctx": "prop description: @166",
+    "vars": []
+  },
+  "study-tool-settings_0091": {
+    "en": "Lecture log",
+    "es": "",
+    "ctx": "prop title: @178",
+    "vars": []
+  },
+  "study-tool-settings_0092": {
+    "en": "A local log of lectures by course, date and topic, with bulk paste and an upcoming-lecture card on Today. The optional after-class prompt asks you to mark attendance. No audio, transcript, account or network request is added.",
+    "es": "",
+    "ctx": "prop description: @179",
+    "vars": []
+  },
+  "study-tool-settings_0093": {
+    "en": "Prompt after class",
+    "es": "",
+    "ctx": "prop name: @187",
+    "vars": []
+  },
+  "study-tool-settings_0094": {
+    "en": "After a calendar class has ended, Today shows Mark attended / Mark absent until that class has a lecture or absence row. Off by default; no notification is sent.",
+    "es": "",
+    "ctx": "prop desc: @188",
+    "vars": []
+  },
+  "study-tool-settings_0095": {
+    "en": "Study goals",
+    "es": "",
+    "ctx": "prop title: @201",
+    "vars": []
+  },
+  "study-tool-settings_0096": {
+    "en": "Small local goals with minute progress, an optional due date and a next-exam shortcut. Goals live in plugin data and appear on Today while they are open.",
+    "es": "",
+    "ctx": "prop description: @202",
+    "vars": []
+  },
+  "study-tool-settings_0097": {
+    "en": "Feynman Learning",
+    "es": "",
+    "ctx": "prop title: @214",
+    "vars": []
+  },
+  "study-tool-settings_0098": {
+    "en": "A four-step explanation cycle with local self-scoring, a session browser and weak-dimension drills. Scoring is yours; AI feedback is a separate module.",
+    "es": "",
+    "ctx": "prop description: @215",
+    "vars": []
+  },
+  "study-tool-settings_0099": {
+    "en": "Recall Scheduler",
+    "es": "",
+    "ctx": "prop title: @224",
+    "vars": []
+  },
+  "study-tool-settings_0100": {
+    "en": "Heading and knowledge-fragment queues with due filtering, grading and interval tracking. It is separate from the card and whole-note schedulers.",
+    "es": "",
+    "ctx": "prop description: @225",
+    "vars": []
+  },
+  "study-tool-settings_0101": {
+    "en": "Queue source",
+    "es": "",
+    "ctx": "prop name: @233",
+    "vars": []
+  },
+  "study-tool-settings_0102": {
+    "en": "Headings carve a note at # headings; fragments use one recall unit per paragraph.",
+    "es": "",
+    "ctx": "prop desc: @234",
+    "vars": []
+  },
+  "study-tool-settings_0103": {
+    "en": "Folder filter",
+    "es": "",
+    "ctx": "prop name: @244",
+    "vars": []
+  },
+  "study-tool-settings_0104": {
+    "en": "Only scan notes in this folder. Leave empty for the whole vault.",
+    "es": "",
+    "ctx": "prop desc: @245",
+    "vars": []
+  },
+  "study-tool-settings_0105": {
+    "en": "Queue limit",
+    "es": "",
+    "ctx": "prop name: @252",
+    "vars": []
+  },
+  "study-tool-settings_0106": {
+    "en": "How many recall units one queue may hold (1-100).",
+    "es": "",
+    "ctx": "prop desc: @253",
+    "vars": []
+  },
+  "study-tool-settings_0107": {
+    "en": "Topic planner",
+    "es": "",
+    "ctx": "prop title: @263",
+    "vars": []
+  },
+  "study-tool-settings_0108": {
+    "en": "Multi-pass exam planning with exam dates, buffer days and a day-level allocation. It plans local topics; it does not create cards or move reviews.",
+    "es": "",
+    "ctx": "prop description: @264",
+    "vars": []
+  },
+  "study-tool-settings_0109": {
+    "en": "Study Flow",
+    "es": "",
+    "ctx": "prop title: @273",
+    "vars": []
+  },
+  "study-tool-settings_0110": {
+    "en": "A source excerpt inbox: capture an excerpt, write your understanding and a card draft, then mark it reviewed. PDF extraction stays in the existing PDF workflow.",
+    "es": "",
+    "ctx": "prop description: @274",
+    "vars": []
+  },
+  "study-tool-settings_0111": {
+    "en": "Subject Manager",
+    "es": "",
+    "ctx": "prop title: @286",
+    "vars": []
+  },
+  "study-tool-settings_0112": {
+    "en": "Subjects with local projects, due dates, done/reopen state, attendance from the lecture and absence logs, and search across subjects and projects.",
+    "es": "",
+    "ctx": "prop description: @287",
+    "vars": []
+  },
+  "study-tool-settings_0113": {
+    "en": "A course dashboard with weighted grade chips, lecture and absence counts, and the same local course registry used by Course health and Assignments.",
+    "es": "",
+    "ctx": "prop description: @300",
+    "vars": []
+  },
+  "study-tool-settings_0114": {
+    "en": "Manual tasks and generated exam study tasks with due dates, completion and local reminders. It reads the same course and planner data as Today.",
+    "es": "",
+    "ctx": "prop description: @310",
+    "vars": []
+  },
+  "study-tool-settings_0115": {
+    "en": "Mirror note",
+    "es": "",
+    "ctx": "prop name: @323",
+    "vars": []
+  },
+  "study-tool-settings_0116": {
+    "en": "One-way copy of the study loop into this note: study tasks, exam-plan tasks and today's due questions, cards and vocabulary as Tasks-compatible lines (with links, for search, backlinks and the graph). Edits in the note are overwritten; leave empty for Study tasks.md.",
+    "es": "",
+    "ctx": "prop desc: @324",
+    "vars": []
+  },
+  "study-tool-settings_0117": {
+    "en": "Time blocks",
+    "es": "",
+    "ctx": "prop title: @332",
+    "vars": []
+  },
+  "study-tool-settings_0118": {
+    "en": "A local day planner: blocks own a span of time, tasks live inside them, and projects or domains are optional lenses. It reuses study tasks and courses, offers routines for the selected day, and keeps a backlog for work that has not been placed yet. No calendar sync or provider is added.",
+    "es": "",
+    "ctx": "prop description: @333",
+    "vars": []
+  },
+  "study-tool-settings_0119": {
+    "en": "Week starts on",
+    "es": "",
+    "ctx": "prop name: @341",
+    "vars": []
+  },
+  "study-tool-settings_0120": {
+    "en": "Controls the Week and Grid columns.",
+    "es": "",
+    "ctx": "prop desc: @342",
+    "vars": []
+  },
+  "study-tool-settings_0121": {
+    "en": "Day starts at",
+    "es": "",
+    "ctx": "prop name: @352",
+    "vars": []
+  },
+  "study-tool-settings_0122": {
+    "en": "The first hour shown in the Day timeline.",
+    "es": "",
+    "ctx": "prop desc: @353",
+    "vars": []
+  },
+  "study-tool-settings_0123": {
+    "en": "Day ends at",
+    "es": "",
+    "ctx": "prop name: @360",
+    "vars": []
+  },
+  "study-tool-settings_0124": {
+    "en": "The last hour shown in the Day timeline.",
+    "es": "",
+    "ctx": "prop desc: @361",
+    "vars": []
+  },
+  "study-tool-settings_0125": {
+    "en": "Schedule heading",
+    "es": "",
+    "ctx": "prop name: @368",
+    "vars": []
+  },
+  "study-tool-settings_0126": {
+    "en": "The heading the planner reads and writes in a daily note. Canonical form is ## Schedule.",
+    "es": "",
+    "ctx": "prop desc: @369",
+    "vars": []
+  },
+  "study-tool-settings_0127": {
+    "en": "Projects folder",
+    "es": "",
+    "ctx": "prop name: @376",
+    "vars": []
+  },
+  "study-tool-settings_0128": {
+    "en": "Where project and domain Markdown files are written and imported from.",
+    "es": "",
+    "ctx": "prop desc: @377",
+    "vars": []
+  },
+  "study-tool-settings_0129": {
+    "en": "Domains folder",
+    "es": "",
+    "ctx": "prop name: @384",
+    "vars": []
+  },
+  "study-tool-settings_0130": {
+    "en": "Where domain files are written and imported from.",
+    "es": "",
+    "ctx": "prop desc: @385",
+    "vars": []
+  },
+  "study-tool-settings_0131": {
+    "en": "Backlog file",
+    "es": "",
+    "ctx": "prop name: @392",
+    "vars": []
+  },
+  "study-tool-settings_0132": {
+    "en": "The Markdown file the backlog imports from and writes to.",
+    "es": "",
+    "ctx": "prop desc: @393",
+    "vars": []
+  },
+  "study-tool-settings_0133": {
+    "en": "Routines file",
+    "es": "",
+    "ctx": "prop name: @400",
+    "vars": []
+  },
+  "study-tool-settings_0134": {
+    "en": "The Markdown file routines import from and write to.",
+    "es": "",
+    "ctx": "prop desc: @401",
+    "vars": []
+  },
+  "study-tool-settings_0135": {
+    "en": "Name for blocks made by a drag",
+    "es": "",
+    "ctx": "prop name: @408",
+    "vars": []
+  },
+  "study-tool-settings_0136": {
+    "en": "The title a new block starts with when you draw it on the Day timeline.",
+    "es": "",
+    "ctx": "prop desc: @409",
+    "vars": []
+  },
+  "study-tool-settings_0137": {
+    "en": "Ask for a project when creating a block",
+    "es": "",
+    "ctx": "prop name: @416",
+    "vars": []
+  },
+  "study-tool-settings_0138": {
+    "en": "The add form can ask for an association instead of leaving it optional. The block is never blocked on an answer.",
+    "es": "",
+    "ctx": "prop desc: @417",
+    "vars": []
+  },
+  "study-tool-settings_0139": {
+    "en": "Add routines to a new daily note",
+    "es": "",
+    "ctx": "prop name: @423",
+    "vars": []
+  },
+  "study-tool-settings_0140": {
+    "en": "Offer matching routines when a daily note is created by the sync command. Nothing is added silently.",
+    "es": "",
+    "ctx": "prop desc: @424",
+    "vars": []
+  },
+  "study-tool-settings_0141": {
+    "en": "Day-note folder",
+    "es": "",
+    "ctx": "prop name: @430",
+    "vars": []
+  },
+  "study-tool-settings_0142": {
+    "en": "A day can be written as readable Markdown with a Schedule section. The planner itself stays local.",
+    "es": "",
+    "ctx": "prop desc: @431",
+    "vars": []
+  },
+  "study-tool-settings_0143": {
+    "en": "Daily-note folder",
+    "es": "",
+    "ctx": "prop name: @438",
+    "vars": []
+  },
+  "study-tool-settings_0144": {
+    "en": "Optional vault folder with YYYY-MM-DD.md notes. Time blocks can preview HH:MM lines and add them as blocks after confirmation; the daily note is never written.",
+    "es": "",
+    "ctx": "prop desc: @439",
+    "vars": []
+  },
+  "study-tool-settings_0145": {
+    "en": "Show calendar events",
+    "es": "",
+    "ctx": "prop name: @446",
+    "vars": []
+  },
+  "study-tool-settings_0146": {
+    "en": "Read-only classes and events from the current calendar; a block that shares their time is marked. Calendar entries are never edited or copied.",
+    "es": "",
+    "ctx": "prop desc: @447",
+    "vars": []
+  },
+  "study-tool-settings_0147": {
+    "en": "Capture the active Markdown selection, your question and an answer into a local index, then navigate back to the source note. Read-only with respect to the source.",
+    "es": "",
+    "ctx": "prop description: @460",
+    "vars": []
+  },
+  "study-tool-settings_0148": {
+    "en": "Deep Notes",
+    "es": "",
+    "ctx": "prop title: @469",
+    "vars": []
+  },
+  "study-tool-settings_0149": {
+    "en": "Five local Socratic prompts per session: claim, assumptions, evidence, counterexample and synthesis. Answers are saved locally; no model is called.",
+    "es": "",
+    "ctx": "prop description: @470",
+    "vars": []
+  },
+  "study-tool-settings_0150": {
+    "en": "A read-only 30-day card due forecast with overdue and new counts and the scheduler self-fitting card. It never changes a card schedule.",
+    "es": "",
+    "ctx": "prop description: @480",
+    "vars": []
+  },
+  "study-tool-settings_0151": {
+    "en": "A local dictionary with bulk term|definition|example|media import, a due-date ladder and per-word correctness, streak, lapse and accuracy statistics.",
+    "es": "",
+    "ctx": "prop description: @489",
+    "vars": []
+  },
+  "study-tool-settings_0152": {
+    "en": "WordNet offline dictionary",
+    "es": "",
+    "ctx": "prop name: @498",
+    "vars": []
+  },
+  "study-tool-settings_0153": {
+    "en": "Enables the full local WordNet lookup in Vocabulary. Import the four data.* files from that tab; nothing is bundled, downloaded or sent anywhere.",
+    "es": "",
+    "ctx": "prop desc: @499",
+    "vars": []
+  },
+  "study-tool-settings_0154": {
+    "en": "WordNet data folder",
+    "es": "",
+    "ctx": "prop name: @505",
+    "vars": []
+  },
+  "study-tool-settings_0155": {
+    "en": "Vault folder that holds data.noun, data.verb, data.adj and data.adv.",
+    "es": "",
+    "ctx": "prop desc: @506",
+    "vars": []
+  },
+  "study-tool-settings_0156": {
+    "en": "Advanced Tables",
+    "es": "",
+    "ctx": "prop title: @519",
+    "vars": []
+  },
+  "study-tool-settings_0157": {
+    "en": "Edit rendered Markdown table cells in place, move between them with Tab, Shift+Tab, Enter, Shift+Enter or Alt+Arrow, format the selected cell and set its column alignment, evaluate TBLFM formulas, copy the table as CSV, sort body rows by a column, and use the toolbar to insert, delete or move rows and columns. Every table change rewrites the source table with padded columns, escaped pipes and a valid delimiter row. The palette's Tables: commands and the docked controls panel work on the table under the cursor in the editor, format one table or the whole note, add rows at the end, move the cursor out of the table and export CSV with or without the header row. Merged cells stay out of this slice.",
+    "es": "",
+    "ctx": "prop description: @520",
+    "vars": []
+  },
+  "study-tool-settings_0158": {
+    "en": "Bind Tab to cell navigation",
+    "es": "",
+    "ctx": "prop name: @529",
+    "vars": []
+  },
+  "study-tool-settings_0159": {
+    "en": "In an editable rendered table, Tab and Shift+Tab move between cells. Turn this off to leave the keys to the browser.",
+    "es": "",
+    "ctx": "prop desc: @530",
+    "vars": []
+  },
+  "study-tool-settings_0160": {
+    "en": "Bind Enter to row navigation",
+    "es": "",
+    "ctx": "prop name: @536",
+    "vars": []
+  },
+  "study-tool-settings_0161": {
+    "en": "In an editable rendered table, Enter and Shift+Enter move down and up a row. Turn this off to leave the key to the browser.",
+    "es": "",
+    "ctx": "prop desc: @537",
+    "vars": []
+  },
+  "study-tool-settings_0162": {
+    "en": "Pad cell width using spaces",
+    "es": "",
+    "ctx": "prop name: @543",
+    "vars": []
+  },
+  "study-tool-settings_0163": {
+    "en": "Pad every cell to the width of the longest value in its column. Off writes minimal cells that Obsidian still renders as a table.",
+    "es": "",
+    "ctx": "prop desc: @544",
+    "vars": []
+  },
+  "study-tool-settings_0164": {
+    "en": "Show the table controls button",
+    "es": "",
+    "ctx": "prop name: @550",
+    "vars": []
+  },
+  "study-tool-settings_0165": {
+    "en": "Add a ribbon button that opens the docked table controls panel. The panel is also available from the command palette.",
+    "es": "",
+    "ctx": "prop desc: @551",
+    "vars": []
+  },
+  "study-tool-settings_0166": {
+    "en": "Import a BibTeX file from the vault into a local citation library, copy a formatted reference or create a citation note. No Zotero/ZotLit login, network request or automatic note write is added.",
+    "es": "",
+    "ctx": "prop description: @563",
+    "vars": []
+  },
+  "study-tool-settings_0167": {
+    "en": "Citation-note folder",
+    "es": "",
+    "ctx": "prop name: @571",
+    "vars": []
+  },
+  "study-tool-settings_0168": {
+    "en": "Where Create note writes a citation note. Existing files are never overwritten.",
+    "es": "",
+    "ctx": "prop desc: @572",
+    "vars": []
+  },
+  "study-tool-settings_0169": {
+    "en": "Reading library",
+    "es": "",
+    "ctx": "prop title: @585",
+    "vars": []
+  },
+  "study-tool-settings_0170": {
+    "en": "A local bookshelf with want, reading and finished shelves, page progress, ratings and captured quotes. Adapted from Verso's library and quote idea; it reads no book text, calls no provider and writes no note.",
+    "es": "",
+    "ctx": "prop description: @586",
+    "vars": []
+  },
+  "study-tool-settings_0171": {
+    "en": "Hide finished books on the All shelf",
+    "es": "",
+    "ctx": "prop name: @594",
+    "vars": []
+  },
+  "study-tool-settings_0172": {
+    "en": "Keep the main shelf focused on books you are reading or still plan to read. The Finished shelf still shows them.",
+    "es": "",
+    "ctx": "prop desc: @595",
+    "vars": []
+  },
+  "study-tool-settings_0173": {
+    "en": "Quiz index",
+    "es": "",
+    "ctx": "prop title: @607",
+    "vars": []
+  },
+  "study-tool-settings_0174": {
+    "en": "A cross-vault index of inline quizzes and saved quizResults, with level/type counts, first-attempt accuracy, a folder topic index and a wrong-answer index.",
+    "es": "",
+    "ctx": "prop description: @608",
+    "vars": []
+  },
+  "study-tool-settings_0175": {
+    "en": "Folder filter",
+    "es": "",
+    "ctx": "prop name: @616",
+    "vars": []
+  },
+  "study-tool-settings_0176": {
+    "en": "Only index quizzes in this folder. Leave empty for the whole vault.",
+    "es": "",
+    "ctx": "prop desc: @617",
+    "vars": []
+  },
+  "study-tool-settings_0177": {
+    "en": "Index limit",
+    "es": "",
+    "ctx": "prop name: @624",
+    "vars": []
+  },
+  "study-tool-settings_0178": {
+    "en": "How many quiz notes the index may read (1-200).",
+    "es": "",
+    "ctx": "prop desc: @625",
+    "vars": []
+  },
+  "study-tool-settings_0179": {
+    "en": "Record inline quiz attempts",
+    "es": "",
+    "ctx": "prop name: @633",
+    "vars": []
+  },
+  "study-tool-settings_0180": {
+    "en": "Store a compact per-question attempt when an identified mcq-quiz block is completed. The note itself is never changed.",
+    "es": "",
+    "ctx": "prop desc: @634",
+    "vars": []
+  },
+  "study-tool-settings_0181": {
+    "en": "Quiz Maker blocks",
+    "es": "",
+    "ctx": "prop title: @646",
+    "vars": []
+  },
+  "study-tool-settings_0182": {
+    "en": "Play named study packs in local quiz-maker blocks: assertion-and-reason, error-correction, evidence-selection and branching-scenario questions. Answers are not recorded.",
+    "es": "",
+    "ctx": "prop description: @647",
+    "vars": []
+  },
+  "study-tool-settings_0183": {
+    "en": "SAT math solver",
+    "es": "",
+    "ctx": "prop title: @657",
+    "vars": []
+  },
+  "study-tool-settings_0184": {
+    "en": "Solve linear equations, inequalities, quadratics, 2x2 systems, percentages, ratios and two-point line equations with step-by-step local working in sat-math blocks. No scaled score is estimated without an official curve.",
+    "es": "",
+    "ctx": "prop description: @658",
+    "vars": []
+  },
+  "study-tool-settings_0185": {
+    "en": "CBT exam blocks",
+    "es": "",
+    "ctx": "prop title: @667",
+    "vars": []
+  },
+  "study-tool-settings_0186": {
+    "en": "Run a local exam navigator with answer flags, a submit score, per-topic breakdown, per-exam attempt history and a missed-first adaptive review pass in cbt-exam blocks. The note itself is never changed.",
+    "es": "",
+    "ctx": "prop description: @668",
+    "vars": []
+  },
+  "study-tool-settings_0187": {
+    "en": "SFC card blocks",
+    "es": "",
+    "ctx": "prop title: @678",
+    "vars": []
+  },
+  "study-tool-settings_0188": {
+    "en": "Study basic, reversed, cloze, essay, worked-solution, wrong-answer-sprint and source-marked cards in local sfc-cards blocks. Reveals and self-checks are local and are not recorded.",
+    "es": "",
+    "ctx": "prop description: @679",
+    "vars": []
+  },
+  "study-tool-settings_0189": {
+    "en": "Course health",
+    "es": "",
+    "ctx": "prop title: @688",
+    "vars": []
+  },
+  "study-tool-settings_0190": {
+    "en": "Offline checks for missing grades, low attendance, overdue course tasks and an exam close by with topic passes left. Canvas sync is not included.",
+    "es": "",
+    "ctx": "prop description: @689",
+    "vars": []
+  },
+  "study-tool-settings_0191": {
+    "en": "Attendance threshold (%)",
+    "es": "",
+    "ctx": "prop name: @697",
+    "vars": []
+  },
+  "study-tool-settings_0192": {
+    "en": "A course below this share of attended lectures is flagged.",
+    "es": "",
+    "ctx": "prop desc: @698",
+    "vars": []
+  },
+  "study-tool-settings_0193": {
+    "en": "Exam window (days)",
+    "es": "",
+    "ctx": "prop name: @706",
+    "vars": []
+  },
+  "study-tool-settings_0194": {
+    "en": "How close an exam must be to count as a risk.",
+    "es": "",
+    "ctx": "prop desc: @707",
+    "vars": []
+  },
+  "study-tool-settings_0195": {
+    "en": "Minimum sessions",
+    "es": "",
+    "ctx": "prop name: @715",
+    "vars": []
+  },
+  "study-tool-settings_0196": {
+    "en": "Below this many logged sessions, attendance is reported as too thin to judge.",
+    "es": "",
+    "ctx": "prop desc: @716",
+    "vars": []
+  },
+  "study-tool-settings_0197": {
+    "en": "Read aloud",
+    "es": "",
+    "ctx": "prop title: @726",
+    "vars": []
+  },
+  "study-tool-settings_0198": {
+    "en": "Speak the active note with the device speech voice, sentence by sentence. Full note, 90-second briefing and key-points styles are local; cached audio and provider voices are not part of this module.",
+    "es": "",
+    "ctx": "prop description: @727",
+    "vars": []
+  },
+  "study-tool-settings_0199": {
+    "en": "Reading style",
+    "es": "",
+    "ctx": "prop name: @735",
+    "vars": []
+  },
+  "study-tool-settings_0200": {
+    "en": "Briefing and key points speak a shorter extract; full note reads everything.",
+    "es": "",
+    "ctx": "prop desc: @736",
+    "vars": []
+  },
+  "study-tool-settings_0201": {
+    "en": "Speech rate",
+    "es": "",
+    "ctx": "prop name: @743",
+    "vars": []
+  },
+  "study-tool-settings_0202": {
+    "en": "0.5 to 2. The device voice decides how this sounds.",
+    "es": "",
+    "ctx": "prop desc: @744",
+    "vars": []
+  },
+  "study-tool-settings_0203": {
+    "en": "Speech pitch",
+    "es": "",
+    "ctx": "prop name: @752",
+    "vars": []
+  },
+  "study-tool-settings_0204": {
+    "en": "0 to 2.",
+    "es": "",
+    "ctx": "prop desc: @753",
+    "vars": []
+  },
+  "study-tool-settings_0205": {
+    "en": "Preferred voice",
+    "es": "",
+    "ctx": "prop name: @761",
+    "vars": []
+  },
+  "study-tool-settings_0206": {
+    "en": "Optional device voice name. Leave empty to use the system default.",
+    "es": "",
+    "ctx": "prop desc: @762",
+    "vars": []
+  },
+  "study-tool-settings_0207": {
+    "en": "Code blocks",
+    "es": "",
+    "ctx": "prop name: @768",
+    "vars": []
+  },
+  "study-tool-settings_0208": {
+    "en": "Skip fenced code while reading aloud, or read it as text.",
+    "es": "",
+    "ctx": "prop desc: @769",
+    "vars": []
+  },
+  "study-tool-settings_0209": {
+    "en": "Skip website URLs",
+    "es": "",
+    "ctx": "prop name: @776",
+    "vars": []
+  },
+  "study-tool-settings_0210": {
+    "en": "Drop bare http(s) and www addresses from the spoken text and keep link labels. Off by default.",
+    "es": "",
+    "ctx": "prop desc: @777",
+    "vars": []
+  },
+  "study-tool-settings_0211": {
+    "en": "Spell out acronyms",
+    "es": "",
+    "ctx": "prop name: @783",
+    "vars": []
+  },
+  "study-tool-settings_0212": {
+    "en": "Read NASA as N A S A. Off by default.",
+    "es": "",
+    "ctx": "prop desc: @784",
+    "vars": []
+  },
+  "study-tool-settings_0213": {
+    "en": "Voice memo folder",
+    "es": "",
+    "ctx": "prop name: @790",
+    "vars": []
+  },
+  "study-tool-settings_0214": {
+    "en": "Where a recorded memo is saved. Defaults to Recordings.",
+    "es": "",
+    "ctx": "prop desc: @791",
+    "vars": []
+  },
+  "study-tool-settings_0215": {
+    "en": "Voice memo daily-note folder",
+    "es": "",
+    "ctx": "prop name: @797",
+    "vars": []
+  },
+  "study-tool-settings_0216": {
+    "en": "Optional. When set, stopping a recording also appends one timestamped line to YYYY-MM-DD.md in this folder; the note is created only if it is missing. Leave empty to save audio only.",
+    "es": "",
+    "ctx": "prop desc: @798",
+    "vars": []
+  },
+  "study-tool-settings_0217": {
+    "en": "Local transcription (Whisper)",
+    "es": "",
+    "ctx": "prop name: @804",
+    "vars": []
+  },
+  "study-tool-settings_0218": {
+    "en": "Transcribe a recording on this computer with whisper.cpp. Off by default, desktop only, and no audio is uploaded. Run Audio: set up local transcription… to download the program and model.",
+    "es": "",
+    "ctx": "prop desc: @805",
+    "vars": []
+  },
+  "study-tool-settings_0219": {
+    "en": "Transcription model",
+    "es": "",
+    "ctx": "prop name: @811",
+    "vars": []
+  },
+  "study-tool-settings_0220": {
+    "en": "Base English is the recommended default. An English-only file is swapped for the multilingual file when the language is not English or is auto-detected.",
+    "es": "",
+    "ctx": "prop desc: @812",
+    "vars": []
+  },
+  "study-tool-settings_0221": {
+    "en": "Transcription language",
+    "es": "",
+    "ctx": "prop name: @819",
+    "vars": []
+  },
+  "study-tool-settings_0222": {
+    "en": "A two-letter code such as en, de or es, or auto to let whisper.cpp detect it.",
+    "es": "",
+    "ctx": "prop desc: @820",
+    "vars": []
+  },
+  "study-tool-settings_0223": {
+    "en": "Timestamped transcripts",
+    "es": "",
+    "ctx": "prop name: @827",
+    "vars": []
+  },
+  "study-tool-settings_0224": {
+    "en": "Write one [mm:ss] marker per spoken segment. Off writes plain paragraphs.",
+    "es": "",
+    "ctx": "prop desc: @828",
+    "vars": []
+  },
+  "study-tool-settings_0225": {
+    "en": "Transcript folder",
+    "es": "",
+    "ctx": "prop name: @834",
+    "vars": []
+  },
+  "study-tool-settings_0226": {
+    "en": "Where transcript notes are saved. Defaults to Recordings/Transcripts.",
+    "es": "",
+    "ctx": "prop desc: @835",
+    "vars": []
+  },
+  "study-tool-settings_0227": {
+    "en": "Local transcription program",
+    "es": "",
+    "ctx": "prop name: @842",
+    "vars": []
+  },
+  "study-tool-settings_0228": {
+    "en": "Optional path to your own whisper-cli, for example a Homebrew install. Leave empty to use the managed download.",
+    "es": "",
+    "ctx": "prop desc: @843",
+    "vars": []
+  },
+  "study-tool-settings_0229": {
+    "en": "Lecture notes",
+    "es": "",
+    "ctx": "prop title: @852",
+    "vars": []
+  },
+  "study-tool-settings_0230": {
+    "en": "Compiles the local lecture log into one note with an overview, key concepts, a Term: definition table and one section per lecture. It previews the note and never overwrites an existing file.",
+    "es": "",
+    "ctx": "prop description: @853",
+    "vars": []
+  },
+  "study-tool-settings_0231": {
+    "en": "Output folder",
+    "es": "",
+    "ctx": "prop name: @861",
+    "vars": []
+  },
+  "study-tool-settings_0232": {
+    "en": "Vault folder for compiled lecture notes. Leave empty for the vault root.",
+    "es": "",
+    "ctx": "prop desc: @862",
+    "vars": []
+  },
+  "study-tool-settings_0233": {
+    "en": "Include an overview",
+    "es": "",
+    "ctx": "prop name: @869",
+    "vars": []
+  },
+  "study-tool-settings_0234": {
+    "en": "Add a short overview paragraph at the top of the note.",
+    "es": "",
+    "ctx": "prop desc: @870",
+    "vars": []
+  },
+  "study-tool-settings_0235": {
+    "en": "Include key concepts",
+    "es": "",
+    "ctx": "prop name: @876",
+    "vars": []
+  },
+  "study-tool-settings_0236": {
+    "en": "Add a bullet list of the topics named in the log.",
+    "es": "",
+    "ctx": "prop desc: @877",
+    "vars": []
+  },
+  "study-tool-settings_0237": {
+    "en": "Include a vocabulary table",
+    "es": "",
+    "ctx": "prop name: @883",
+    "vars": []
+  },
+  "study-tool-settings_0238": {
+    "en": "Add a Term: definition table built from the log.",
+    "es": "",
+    "ctx": "prop desc: @884",
+    "vars": []
+  },
+  "study-tool-settings_0239": {
+    "en": "Include per-lecture sections",
+    "es": "",
+    "ctx": "prop name: @890",
+    "vars": []
+  },
+  "study-tool-settings_0240": {
+    "en": "Add one section per lecture with its topics.",
+    "es": "",
+    "ctx": "prop desc: @891",
+    "vars": []
+  },
+  "study-tool-settings_0241": {
+    "en": "Audio bookmarks",
+    "es": "",
+    "ctx": "prop title: @899",
+    "vars": []
+  },
+  "study-tool-settings_0242": {
+    "en": "Timestamp bookmarks and chapters for an audio attachment, with a copyable Obsidian media link. Recording and playback stay out of scope.",
+    "es": "",
+    "ctx": "prop description: @900",
+    "vars": []
+  },
+  "study-tool-settings_0243": {
+    "en": "Feynman AI feedback",
+    "es": "",
+    "ctx": "prop title: @909",
+    "vars": []
+  },
+  "study-tool-settings_0244": {
+    "en": "Sends a saved four-step explanation to the AI provider already configured under MCQ Tracker, AI, only after you press the button. It scores clarity, accuracy and simplicity and stores the result beside the manual score.",
+    "es": "",
+    "ctx": "prop description: @910",
+    "vars": []
+  },
+  "study-tool-settings_0245": {
+    "en": "PDF annotations",
+    "es": "",
+    "ctx": "prop title: @919",
+    "vars": []
+  },
+  "study-tool-settings_0246": {
+    "en": "A read-only index of the .annotations.md sidecars already in the vault: PDF, page, type, colour and summary, with Open PDF and Open sidecar actions.",
+    "es": "",
+    "ctx": "prop description: @920",
+    "vars": []
+  },
+  "study-tool-settings_0247": {
+    "en": "Folder filter",
+    "es": "",
+    "ctx": "prop name: @928",
+    "vars": []
+  },
+  "study-tool-settings_0248": {
+    "en": "Only index sidecars under this folder. Leave empty for the whole vault.",
+    "es": "",
+    "ctx": "prop desc: @929",
+    "vars": []
+  },
+  "study-tool-settings_0249": {
+    "en": "File limit",
+    "es": "",
+    "ctx": "prop name: @936",
+    "vars": []
+  },
+  "study-tool-settings_0250": {
+    "en": "How many sidecars one scan may read (1-500).",
+    "es": "",
+    "ctx": "prop desc: @937",
+    "vars": []
+  },
+  "study-tool-settings_0251": {
+    "en": "Scheduler fitting",
+    "es": "",
+    "ctx": "prop title: @947",
+    "vars": []
+  },
+  "study-tool-settings_0252": {
+    "en": "Fits request_retention per deck from the review counters cards already keep. It suggests a bounded 0.85-0.95 target and only changes that deck's FSRS retention when you press Apply. The 21 FSRS weights stay fixed at the shipped defaults.",
+    "es": "",
+    "ctx": "prop description: @948",
+    "vars": []
+  },
+  "study-tool-settings_0253": {
+    "en": "Minimum review samples",
+    "es": "",
+    "ctx": "prop name: @956",
+    "vars": []
+  },
+  "study-tool-settings_0254": {
+    "en": "How many card reviews must exist before a fit is offered (10-500).",
+    "es": "",
+    "ctx": "prop desc: @957",
+    "vars": []
+  },
+  "study-tool-settings_0255": {
+    "en": "Study map",
+    "es": "",
+    "ctx": "prop title: @968",
+    "vars": []
+  },
+  "study-tool-settings_0256": {
+    "en": "A study-map block that turns a note or an inline outline into a read-only tree with key terms and a summary, and links back to the source note. No model or network request is made.",
+    "es": "",
+    "ctx": "prop description: @969",
+    "vars": []
+  },
+  "study-tool-settings_0257": {
+    "en": "Key terms",
+    "es": "",
+    "ctx": "prop name: @977",
+    "vars": []
+  },
+  "study-tool-settings_0258": {
+    "en": "How many repeated terms the map extracts (3-20).",
+    "es": "",
+    "ctx": "prop desc: @978",
+    "vars": []
+  },
+  "study-tool-settings_0259": {
+    "en": "Outline depth",
+    "es": "",
+    "ctx": "prop name: @986",
+    "vars": []
+  },
+  "study-tool-settings_0260": {
+    "en": "How deep the outline tree may go (1-6).",
+    "es": "",
+    "ctx": "prop desc: @987",
+    "vars": []
+  },
+  "study-tool-settings_0261": {
+    "en": "Vault search",
+    "es": "",
+    "ctx": "prop title: @997",
+    "vars": []
+  },
+  "study-tool-settings_0262": {
+    "en": "A vault-search block that ranks Markdown notes with a local BM25-style index and shows a cited snippet plus an Open note action. No embeddings or remote model are used.",
+    "es": "",
+    "ctx": "prop description: @998",
+    "vars": []
+  },
+  "study-tool-settings_0263": {
+    "en": "Results per search",
+    "es": "",
+    "ctx": "prop name: @1006",
+    "vars": []
+  },
+  "study-tool-settings_0264": {
+    "en": "How many cited results a block shows (1-20).",
+    "es": "",
+    "ctx": "prop desc: @1007",
+    "vars": []
+  },
+  "study-tool-settings_0265": {
+    "en": "Card archive",
+    "es": "",
+    "ctx": "prop title: @1017",
+    "vars": []
+  },
+  "study-tool-settings_0266": {
+    "en": "Exports every card note's Markdown, deck and course into one versioned JSON file, and restores it with explicit skip or overwrite modes. Other notes are never deleted.",
+    "es": "",
+    "ctx": "prop description: @1018",
+    "vars": []
+  },
+  "study-tool-settings_0267": {
+    "en": "Archive folder",
+    "es": "",
+    "ctx": "prop name: @1026",
+    "vars": []
+  },
+  "study-tool-settings_0268": {
+    "en": "Vault folder for the exported JSON archive.",
+    "es": "",
+    "ctx": "prop desc: @1027",
+    "vars": []
+  },
+  "study-tool-settings_0269": {
+    "en": "Study nudge",
+    "es": "",
+    "ctx": "prop title: @1036",
+    "vars": []
+  },
+  "study-tool-settings_0270": {
+    "en": "One in-app Notice a day naming due questions, cards and tasks, plus an optional ribbon label. Off by default; no operating-system permission is requested here.",
+    "es": "",
+    "ctx": "prop description: @1037",
+    "vars": []
+  },
+  "study-tool-settings_0271": {
+    "en": "Earliest hour",
+    "es": "",
+    "ctx": "prop name: @1045",
+    "vars": []
+  },
+  "study-tool-settings_0272": {
+    "en": "Do not show the nudge before this hour (0-23).",
+    "es": "",
+    "ctx": "prop desc: @1046",
+    "vars": []
+  },
+  "study-tool-settings_0273": {
+    "en": "Quiet hours start",
+    "es": "",
+    "ctx": "prop name: @1054",
+    "vars": []
+  },
+  "study-tool-settings_0274": {
+    "en": "Start of the quiet window (0-23).",
+    "es": "",
+    "ctx": "prop desc: @1055",
+    "vars": []
+  },
+  "study-tool-settings_0275": {
+    "en": "Quiet hours end",
+    "es": "",
+    "ctx": "prop name: @1063",
+    "vars": []
+  },
+  "study-tool-settings_0276": {
+    "en": "End of the quiet window (0-23).",
+    "es": "",
+    "ctx": "prop desc: @1064",
+    "vars": []
+  },
+  "study-tool-settings_0277": {
+    "en": "Name the counts in the ribbon label",
+    "es": "",
+    "ctx": "prop name: @1072",
+    "vars": []
+  },
+  "study-tool-settings_0278": {
+    "en": "The Today ribbon label names due questions, cards and tasks while the nudge is on.",
+    "es": "",
+    "ctx": "prop desc: @1073",
+    "vars": []
+  },
+  "study-tool-settings_0279": {
+    "en": "Course templates",
+    "es": "",
+    "ctx": "prop title: @1082",
+    "vars": []
+  },
+  "study-tool-settings_0280": {
+    "en": "Maps five note types (lecture, unit, review, assignment, syllabus) to editable local templates with {{course}}, {{title}}, {{date}} and {{type}} placeholders.",
+    "es": "",
+    "ctx": "prop description: @1083",
+    "vars": []
+  },
+  "study-tool-settings_0281": {
+    "en": "Course notes folder",
+    "es": "",
+    "ctx": "prop name: @1091",
+    "vars": []
+  },
+  "study-tool-settings_0282": {
+    "en": "Vault folder for notes created from a template.",
+    "es": "",
+    "ctx": "prop desc: @1092",
+    "vars": []
+  }
+}

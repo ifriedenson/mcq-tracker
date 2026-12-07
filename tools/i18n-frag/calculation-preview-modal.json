@@ -1,0 +1,27 @@
+{
+  "calculation-preview-modal_0001": {
+    "en": "Applying...",
+    "ctx": ".setText @91",
+    "vars": []
+  },
+  "calculation-preview-modal_0002": {
+    "en": "Apply checked",
+    "ctx": ".setText @111",
+    "vars": []
+  },
+  "calculation-preview-modal_0003": {
+    "en": "Review calculation checks",
+    "ctx": "prop text: @30",
+    "vars": []
+  },
+  "calculation-preview-modal_0004": {
+    "en": "Cancel",
+    "ctx": "prop text: @68",
+    "vars": []
+  },
+  "calculation-preview-modal_0005": {
+    "en": "Apply checked",
+    "ctx": "prop text: @70",
+    "vars": []
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "review-sidebar-settings_0001": {
+    "en": "Due date",
+    "es": "Fecha de vencimiento",
+    "ctx": "dropdown option @31",
+    "vars": []
+  },
+  "review-sidebar-settings_0002": {
+    "en": "Title",
+    "es": "Título",
+    "ctx": "dropdown option @32",
+    "vars": []
+  },
+  "review-sidebar-settings_0003": {
+    "en": "Longest first",
+    "es": "Lo más largo primero",
+    "ctx": "dropdown option @33",
+    "vars": []
+  },
+  "review-sidebar-settings_0004": {
+    "en": "Priority",
+    "es": "Prioridad",
+    "ctx": "dropdown option @34",
+    "vars": []
+  },
+  "review-sidebar-settings_0005": {
+    "en": "Add",
+    "es": "Añadir",
+    "ctx": "dropdown option @93",
+    "vars": []
+  },
+  "review-sidebar-settings_0006": {
+    "en": "Replace",
+    "es": "Reemplazar",
+    "ctx": "dropdown option @94",
+    "vars": []
+  },
+  "review-sidebar-settings_0007": {
+    "en": "Enable the review sidebar",
+    "es": "Activar la barra lateral de repaso",
+    "ctx": ".setName @15",
+    "vars": []
+  },
+  "review-sidebar-settings_0008": {
+    "en": "Adds the Review schedule view, ribbon button and Open review sidebar command.",
+    "es": "Añade la vista del programa de repaso, el botón de la cinta y el comando para abrir la barra lateral de repaso.",
+    "ctx": ".setDesc @16",
+    "vars": []
+  },
+  "review-sidebar-settings_0009": {
+    "en": "Default sort",
+    "es": "Orden predeterminado",
+    "ctx": ".setName @28",
+    "vars": []
+  },
+  "review-sidebar-settings_0010": {
+    "en": "The order used when the sidebar opens.",
+    "es": "El orden que se usa al abrir la barra lateral.",
+    "ctx": ".setDesc @29",
+    "vars": []
+  },
+  "review-sidebar-settings_0011": {
+    "en": "Upcoming window",
+    "es": "Ventana próxima",
+    "ctx": ".setName @43",
+    "vars": []
+  },
+  "review-sidebar-settings_0012": {
+    "en": "How many days ahead the list shows. The full review calendar always keeps its own 400-day forecast.",
+    "es": "Cuántos días hacia adelante muestra la lista. El calendario de repaso completo conserva siempre su propia previsión de 400 días.",
+    "ctx": ".setDesc @43",
+    "vars": []
+  },
+  "review-sidebar-settings_0013": {
+    "en": "Show time estimates",
+    "es": "Mostrar estimaciones de tiempo",
+    "ctx": ".setName @57",
+    "vars": []
+  },
+  "review-sidebar-settings_0014": {
+    "en": "Use the recorded average review time, falling back to the review calendar's per-note estimate.",
+    "es": "Usar el tiempo medio de repaso registrado y, si no lo hay, la estimación por nota del calendario de repaso.",
+    "ctx": ".setDesc @57",
+    "vars": []
+  },
+  "review-sidebar-settings_0015": {
+    "en": "Manual time override",
+    "es": "Ajuste manual del tiempo",
+    "ctx": ".setName @67",
+    "vars": []
+  },
+  "review-sidebar-settings_0016": {
+    "en": "Add extra time to the estimate (a Buffer) or replace it with a target. This changes only the displayed target, never a due date.",
+    "es": "Añadir tiempo extra a la estimación (un Buffer) o sustituirla por un objetivo. Esto solo cambia el objetivo mostrado, nunca una fecha de vencimiento.",
+    "ctx": ".setDesc @67",
+    "vars": []
+  },
+  "review-sidebar-settings_0017": {
+    "en": "hours",
+    "es": "horas",
+    "ctx": ".setPlaceholder @74",
+    "vars": []
+  },
+  "review-sidebar-settings_0018": {
+    "en": "minutes",
+    "es": "minutos",
+    "ctx": ".setPlaceholder @85",
+    "vars": []
+  },
+  "review-sidebar-settings_0019": {
+    "en": "Show Pomodoro in the sidebar",
+    "es": "Mostrar el pomodoro en la barra lateral",
+    "ctx": ".setName @103",
+    "vars": []
+  },
+  "review-sidebar-settings_0020": {
+    "en": "Keep the current phase and countdown next to the due list. The timer state stays in plugin data.",
+    "es": "Mantener la fase actual y la cuenta atrás junto a la lista de pendientes. El estado del temporizador se guarda en los datos del plugin.",
+    "ctx": ".setDesc @105",
+    "vars": []
+  },
+  "review-sidebar-settings_0021": {
+    "en": "Due now",
+    "es": "Pendiente ahora",
+    "ctx": ".setName @114",
+    "vars": []
+  },
+  "review-sidebar-settings_0022": {
+    "en": "Open review sidebar",
+    "es": "Abrir la barra lateral de repaso",
+    "ctx": ".setButtonText @116",
+    "vars": []
+  },
+  "review-sidebar-settings_0023": {
+    "en": "Open review calendar",
+    "es": "Abrir el calendario de repaso",
+    "ctx": ".setButtonText @118",
+    "vars": []
+  },
+  "review-sidebar-settings_0024": {
+    "en": "Review schedule sidebar",
+    "es": "Barra lateral del programa de repaso",
+    "ctx": "prop text: @9",
+    "vars": []
+  },
+  "review-sidebar-settings_0025": {
+    "en": "A persistent sidebar with due whole notes, estimates, a manual time target, day filters and the Pomodoro timer. It reads the same queue and next_review properties as the dock and calendar; no second schedule is stored.",
+    "es": "Una barra lateral persistente con notas completas pendientes, estimaciones, un objetivo manual de tiempo, filtros por día y el temporizador pomodoro. Lee la misma cola y las mismas propiedades next_review que el panel y el calendario; no se guarda un segundo programa.",
+    "ctx": "prop text: @12",
+    "vars": []
+  },
+  "review-sidebar-settings_0026": {
+    "en": "Next review note and Previous review note are commands, so you can assign your own hotkeys in Obsidian → Hotkeys.",
+    "es": "«Nota de repaso siguiente» y «Nota de repaso anterior» son comandos, así que se les pueden asignar atajos propios en Obsidian → Atajos de teclado.",
+    "ctx": "prop text: @118",
+    "vars": []
+  }
+}

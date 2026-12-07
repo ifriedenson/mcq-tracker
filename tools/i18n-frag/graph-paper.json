@@ -1,0 +1,90 @@
+{
+  "graph-paper_enter_step": {
+    "en": "Enter a grid step number, or leave it empty for automatic spacing.",
+    "es": "Escribe un número de paso de cuadrícula, o déjalo vacío para el espaciado automático.",
+    "ctx": "refusal",
+    "vars": []
+  },
+  "graph-paper_positive": {
+    "en": "The grid step must be greater than 0.",
+    "es": "El paso de cuadrícula debe ser mayor que 0.",
+    "ctx": "refusal",
+    "vars": []
+  },
+  "graph-paper_min": {
+    "en": "The grid step must be at least {min}.",
+    "es": "El paso de cuadrícula debe ser como mínimo {min}.",
+    "ctx": "refusal",
+    "vars": [
+      "min"
+    ]
+  },
+  "graph-paper_max": {
+    "en": "The grid step must be at most {max}.",
+    "es": "El paso de cuadrícula debe ser como máximo {max}.",
+    "ctx": "refusal",
+    "vars": [
+      "max"
+    ]
+  },
+  "graph-paper_place": {
+    "en": "The graph window cannot place a grid with that step.",
+    "es": "La ventana del gráfico no puede dibujar una cuadrícula con ese paso.",
+    "ctx": "refusal",
+    "vars": []
+  },
+  "graph-paper_too_many": {
+    "en": "That grid step draws too many lines in this window; use a larger step.",
+    "es": "Ese paso dibuja demasiadas líneas en esta ventana; usa un paso mayor.",
+    "ctx": "refusal",
+    "vars": []
+  },
+  "graph-paper_grid_on": {
+    "en": "grid shown",
+    "es": "cuadrícula visible",
+    "ctx": "summary part",
+    "vars": []
+  },
+  "graph-paper_grid_off": {
+    "en": "grid hidden",
+    "es": "cuadrícula oculta",
+    "ctx": "summary part",
+    "vars": []
+  },
+  "graph-paper_axes_on": {
+    "en": "axes shown",
+    "es": "ejes visibles",
+    "ctx": "summary part",
+    "vars": []
+  },
+  "graph-paper_axes_off": {
+    "en": "axes hidden",
+    "es": "ejes ocultos",
+    "ctx": "summary part",
+    "vars": []
+  },
+  "graph-paper_step_auto": {
+    "en": "an automatic grid step",
+    "es": "un paso de cuadrícula automático",
+    "ctx": "summary part",
+    "vars": []
+  },
+  "graph-paper_step_fixed": {
+    "en": "a grid step of {step}",
+    "es": "un paso de cuadrícula de {step}",
+    "ctx": "summary part",
+    "vars": [
+      "step"
+    ]
+  },
+  "graph-paper_summary": {
+    "en": "Graph paper with the {grid}, {axes} and {step}.",
+    "es": "Papel milimetrado con {grid}, {axes} y {step}.",
+    "ctx": "summary",
+    "vars": [
+      "grid",
+      "axes",
+      "step"
+    ]
+  }
+}

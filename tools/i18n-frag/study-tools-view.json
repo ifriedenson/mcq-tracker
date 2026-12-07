@@ -1,0 +1,271 @@
+{
+  "study-tools-view_0001": {
+    "en": "Overview",
+    "ctx": "prop label: @23",
+    "vars": []
+  },
+  "study-tools-view_0002": {
+    "en": "Goals",
+    "ctx": "prop label: @24",
+    "vars": []
+  },
+  "study-tools-view_0003": {
+    "en": "Lectures",
+    "ctx": "prop label: @25",
+    "vars": []
+  },
+  "study-tools-view_0004": {
+    "en": "Cornell notes",
+    "ctx": "prop label: @26",
+    "vars": []
+  },
+  "study-tools-view_0005": {
+    "en": "Study Tools",
+    "ctx": "prop text: @118",
+    "vars": []
+  },
+  "study-tools-view_0006": {
+    "en": "Study Tools",
+    "ctx": "prop text: @127",
+    "vars": []
+  },
+  "study-tools-view_0007": {
+    "en": "Local study workflows that do not belong in Practice, Flashcards, Calendar or Assignments.",
+    "ctx": "prop text: @128",
+    "vars": []
+  },
+  "study-tools-view_0008": {
+    "en": "Study Tools sections",
+    "ctx": "prop \"aria-label\": @129",
+    "vars": []
+  },
+  "study-tools-view_0009": {
+    "en": "Study Tools are off",
+    "ctx": "prop text: @160",
+    "vars": []
+  },
+  "study-tools-view_0010": {
+    "en": "Cornell notes, the lecture log and study goals each have their own switch under Settings, Global, Modules. Your notes and saved data are untouched while they are off.",
+    "ctx": "prop text: @163",
+    "vars": []
+  },
+  "study-tools-view_0011": {
+    "en": "Open settings",
+    "ctx": "prop text: @165",
+    "vars": []
+  },
+  "study-tools-view_0012": {
+    "en": "Turn on at least one study tool in Settings.",
+    "ctx": "prop text: @184",
+    "vars": []
+  },
+  "study-tools-view_0013": {
+    "en": "Study goals",
+    "ctx": "prop text: @191",
+    "vars": []
+  },
+  "study-tools-view_0014": {
+    "en": "{course}{spent} of {target}{due}",
+    "es": "{course}{spent} de {target}{due}",
+    "ctx": "next goal meta (rebuilt, human)",
+    "vars": [
+      "course",
+      "spent",
+      "target",
+      "due"
+    ]
+  },
+  "study-tools-view_0015": {
+    "en": "No open goals yet. Set one to keep a small, concrete target in view.",
+    "ctx": "prop text: @202",
+    "vars": []
+  },
+  "study-tools-view_0016": {
+    "en": "Next lecture",
+    "ctx": "prop text: @208",
+    "vars": []
+  },
+  "study-tools-view_0017": {
+    "en": "No upcoming lecture is logged. Add one after class or paste a whole timetable line.",
+    "ctx": "prop text: @213",
+    "vars": []
+  },
+  "study-tools-view_0018": {
+    "en": "Open lecture log",
+    "ctx": "prop text: @215",
+    "vars": []
+  },
+  "study-tools-view_0019": {
+    "en": "Cornell notes",
+    "ctx": "prop text: @219",
+    "vars": []
+  },
+  "study-tools-view_0020": {
+    "en": "Create a cue-first note, then use Recall mode in the block to hide the notes until you answer each cue.",
+    "ctx": "prop text: @220",
+    "vars": []
+  },
+  "study-tools-view_0021": {
+    "en": "Create Cornell note",
+    "ctx": "prop text: @221",
+    "vars": []
+  },
+  "study-tools-view_0022": {
+    "en": "How the tools fit together",
+    "ctx": "prop text: @225",
+    "vars": []
+  },
+  "study-tools-view_0023": {
+    "en": "Add a study goal",
+    "ctx": "prop text: @263",
+    "vars": []
+  },
+  "study-tools-view_0024": {
+    "en": "Add goal",
+    "ctx": "prop text: @270",
+    "vars": []
+  },
+  "study-tools-view_0025": {
+    "en": "Use next exam",
+    "ctx": "prop text: @288",
+    "vars": []
+  },
+  "study-tools-view_0026": {
+    "en": "Goals",
+    "ctx": "prop text: @302",
+    "vars": []
+  },
+  "study-tools-view_0027": {
+    "en": "No goals yet. A goal can be one focused study block.",
+    "ctx": "prop text: @304",
+    "vars": []
+  },
+  "study-tools-view_0028": {
+    "en": "{course}{spent} / {target}{due}",
+    "es": "{course}{spent} / {target}{due}",
+    "ctx": "goal meta (rebuilt, human)",
+    "vars": [
+      "course",
+      "spent",
+      "target",
+      "due"
+    ]
+  },
+  "study-tools-view_0029": {
+    "en": "Done",
+    "ctx": "prop text: @336",
+    "vars": []
+  },
+  "study-tools-view_0030": {
+    "en": "Reopen",
+    "ctx": "prop text: @343",
+    "vars": []
+  },
+  "study-tools-view_0031": {
+    "en": "Delete",
+    "ctx": "prop text: @351",
+    "vars": []
+  },
+  "study-tools-view_0032": {
+    "en": "Log a lecture",
+    "ctx": "prop text: @361",
+    "vars": []
+  },
+  "study-tools-view_0033": {
+    "en": "Add lecture",
+    "ctx": "prop text: @368",
+    "vars": []
+  },
+  "study-tools-view_0034": {
+    "en": "Bulk add",
+    "ctx": "prop text: @387",
+    "vars": []
+  },
+  "study-tools-view_0035": {
+    "en": "One lecture per line: Course | YYYY-MM-DD | Lecture title | Optional topics",
+    "ctx": "prop text: @388",
+    "vars": []
+  },
+  "study-tools-view_0036": {
+    "en": "Pasted lectures",
+    "ctx": "prop \"aria-label\": @389",
+    "vars": []
+  },
+  "study-tools-view_0037": {
+    "en": "Add pasted lectures",
+    "ctx": "prop text: @393",
+    "vars": []
+  },
+  "study-tools-view_0038": {
+    "en": "Lecture log",
+    "ctx": "prop text: @416",
+    "vars": []
+  },
+  "study-tools-view_0039": {
+    "en": "No lectures logged yet.",
+    "ctx": "prop text: @419",
+    "vars": []
+  },
+  "study-tools-view_0040": {
+    "en": "Generate practice",
+    "ctx": "prop text: @440",
+    "vars": []
+  },
+  "study-tools-view_0041": {
+    "en": "Delete",
+    "ctx": "prop text: @443",
+    "vars": []
+  },
+  "study-tools-view_0042": {
+    "en": "Create a Cornell note",
+    "ctx": "prop text: @452",
+    "vars": []
+  },
+  "study-tools-view_0043": {
+    "en": "Create note",
+    "ctx": "prop text: @457",
+    "vars": []
+  },
+  "study-tools-view_0044": {
+    "en": "Block format",
+    "ctx": "prop text: @475",
+    "vars": []
+  },
+  "study-tools-view_0045": {
+    "en": "Write a fenced cornell-note block in any note. Use one Cue: and Note: pair for each idea, an optional Margin: for a key term or aside, then a Summary:.",
+    "ctx": "prop text: @476",
+    "vars": []
+  },
+  "study-tools-view_0014-course": {
+    "en": "{course} · ",
+    "es": "{course} · ",
+    "ctx": "course prefix (rebuilt, human)",
+    "vars": [
+      "course"
+    ]
+  },
+  "study-tools-view_0014-due": {
+    "en": " · due {when}",
+    "es": " · vence {when}",
+    "ctx": "due suffix (rebuilt, human)",
+    "vars": [
+      "when"
+    ]
+  },
+  "study-tools-view_0028-course": {
+    "en": "{course} · ",
+    "es": "{course} · ",
+    "ctx": "course prefix (rebuilt, human)",
+    "vars": [
+      "course"
+    ]
+  },
+  "study-tools-view_0028-due": {
+    "en": " · due {when}",
+    "es": " · vence {when}",
+    "ctx": "due suffix (rebuilt, human)",
+    "vars": [
+      "when"
+    ]
+  }
+}

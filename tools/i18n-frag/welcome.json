@@ -1,0 +1,67 @@
+{
+  "welcome_0001": {
+    "en": "MCQ Tracker",
+    "ctx": "prop label: @8",
+    "vars": []
+  },
+  "welcome_0002": {
+    "en": "Flashcards",
+    "ctx": "prop label: @9",
+    "vars": []
+  },
+  "welcome_0003": {
+    "en": "Calendar",
+    "ctx": "prop label: @10",
+    "vars": []
+  },
+  "welcome_0004": {
+    "en": "Assignments",
+    "ctx": "prop label: @11",
+    "vars": []
+  },
+  "welcome_0005": {
+    "en": "AI features",
+    "ctx": "prop label: @12",
+    "vars": []
+  },
+  "welcome_0006": {
+    "en": "Reference",
+    "ctx": "prop label: @13",
+    "vars": []
+  },
+  "welcome_0007": {
+    "en": "AP courses",
+    "ctx": "prop label: @19",
+    "vars": []
+  },
+  "welcome_0008": {
+    "en": "SAT prep",
+    "ctx": "prop label: @27",
+    "vars": []
+  },
+  "welcome_0009": {
+    "en": "University courses",
+    "ctx": "prop label: @34",
+    "vars": []
+  },
+  "welcome_0010": {
+    "en": "Language learning",
+    "ctx": "prop label: @42",
+    "vars": []
+  },
+  "welcome_0011": {
+    "en": "STEM problem sets",
+    "ctx": "prop label: @49",
+    "vars": []
+  },
+  "welcome_0012": {
+    "en": "Just flashcards",
+    "ctx": "prop label: @56",
+    "vars": []
+  },
+  "welcome_0013": {
+    "en": "Everything off",
+    "ctx": "prop label: @63",
+    "vars": []
+  }
+}

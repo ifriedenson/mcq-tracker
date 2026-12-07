@@ -45,29 +45,30 @@ function savedPanelSize(ai) {
 }
 const { SAME_DAY_NOTE } = require("./fsrs");
 const { hasSecretStorage, readSecretValue, selectApiSecret, selectPasswordSecret, storeSecretValue, OPENCODE_PASSWORD_SECRET } = require("./secret-keys");
+const { t, tp } = require("./strings");
 
 const SETTINGS_MODULES = [
-  { id: "global", label: "Global", icon: "settings" },
-  { id: "mcq", label: "MCQ Tracker", icon: "list-checks" },
-  { id: "cards", label: "Flashcards", icon: "layers" },
-  { id: "calendar", label: "Calendar", icon: "graduation-cap" },
+  { id: "global", label: t("settings-tab_0221"), icon: "settings" },
+  { id: "mcq", label: t("settings-tab_0222"), icon: "list-checks" },
+  { id: "cards", label: t("settings-tab_0223"), icon: "layers" },
+  { id: "calendar", label: t("settings-tab_0224"), icon: "graduation-cap" },
   ...STUDY_TOOL_SETTINGS_MODULES,
-  { id: "note-review", label: "Note review", icon: "repeat" },
-  { id: "review-sidebar", label: "Review schedule", icon: "calendar-check" },
-  { id: "review-calendar", label: "Review calendar", icon: "calendar-clock" },
-  { id: "study-stats", label: "Study statistics", icon: "bar-chart-3" },
-  { id: "local-events", label: "Local events", icon: "calendar-plus" },
-  { id: "pomodoro", label: "Pomodoro", icon: "timer" },
-  { id: "assignments", label: "Assignments", icon: "clipboard-list" },
-  { id: "reference", label: "Reference", icon: "book-open" },
+  { id: "note-review", label: t("settings-tab_0225"), icon: "repeat" },
+  { id: "review-sidebar", label: t("settings-tab_0226"), icon: "calendar-check" },
+  { id: "review-calendar", label: t("settings-tab_0227"), icon: "calendar-clock" },
+  { id: "study-stats", label: t("settings-tab_0228"), icon: "bar-chart-3" },
+  { id: "local-events", label: t("settings-tab_0229"), icon: "calendar-plus" },
+  { id: "pomodoro", label: t("settings-tab_0230"), icon: "timer" },
+  { id: "assignments", label: t("settings-tab_0231"), icon: "clipboard-list" },
+  { id: "reference", label: t("settings-tab_0232"), icon: "book-open" },
 ];
 
 const MCQ_TABS = [
-  { id: "practice", label: "Practice", icon: "play" },
-  { id: "review", label: "Review", icon: "repeat" },
-  { id: "daily", label: "Daily quiz", icon: "sun" },
-  { id: "ai", label: "AI", icon: "sparkles" },
-  { id: "about", label: "About", icon: "info" },
+  { id: "practice", label: t("settings-tab_0233"), icon: "play" },
+  { id: "review", label: t("settings-tab_0234"), icon: "repeat" },
+  { id: "daily", label: t("settings-tab_0235"), icon: "sun" },
+  { id: "ai", label: t("settings-tab_0236"), icon: "sparkles" },
+  { id: "about", label: t("settings-tab_0237"), icon: "info" },
 ];
 
 /* --------------------------------------------------------------- settings */
@@ -226,7 +227,7 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
     if (!this.plugin.mcqEnabled()) {
       containerEl.createEl("p", {
         cls: "setting-item-description",
-        text: "The MCQ Tracker module is off. Turn it on under Global, Modules.",
+        text: t("settings-tab_0238"),
       });
     }
     if (this.activeMcqTab === "about") {
@@ -242,32 +243,32 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
     if (this.activeMcqTab === "practice") {
 
     new Setting(containerEl)
-      .setName("Question folder")
-      .setDesc("Only notes in this folder count as questions. Leave empty to scan the whole vault.")
-      .addText((t) =>
-        t.setPlaceholder("e.g. Questions").setValue(st.questionFolder).onChange(async (v) => {
+      .setName(t("settings-tab_0014"))
+      .setDesc(t("settings-tab_0015"))
+      .addText((field) =>
+        field.setPlaceholder(t("settings-tab_0016")).setValue(st.questionFolder).onChange(async (v) => {
           st.questionFolder = v;
           await this.plugin.save();
         })
       );
 
     new Setting(containerEl)
-      .setName("Share question folders")
-      .setDesc("Send one folder of question notes as a ZIP, or import a ZIP someone shared. Notes restore at their original paths, and an existing note is never overwritten.")
-      .addButton((b) => b.setButtonText("Export a folder…").onClick(() => this.plugin.exportQuestionFolderCommand()))
+      .setName(t("settings-tab_0017"))
+      .setDesc(t("settings-tab_0018"))
+      .addButton((b) => b.setButtonText(t("settings-tab_0019")).onClick(() => this.plugin.exportQuestionFolderCommand()))
       .addButton((b) =>
-        b.setButtonText("Import a ZIP…").onClick(async () => {
+        b.setButtonText(t("settings-tab_0020")).onClick(async () => {
           try {
             await this.plugin.importStudyBundleCommand();
           } catch (e) {
-            new Notice(`Study bundle import failed: ${str(e && e.message ? e.message : e)}`, 10000);
+            new Notice(t("settings-tab_0261", { error: str(e && e.message ? e.message : e) }), 10000);
           }
         })
       );
 
     new Setting(containerEl)
-      .setName("Folder filter")
-      .setDesc(`How the Folder filter is shown in the practice view. Auto uses buttons for up to ${FOLDER_AUTO_MAX} folders and a search box for more.`)
+      .setName(t("settings-tab_0021"))
+      .setDesc(t("settings-tab_0022", { FOLDER_AUTO_MAX }))
       .addDropdown((d) =>
         d
           .addOptions({ auto: "Auto", buttons: "Buttons", search: "Search box" })
@@ -282,10 +283,10 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
 
     if (this.activeMcqTab === "review") {
     new Setting(containerEl)
-      .setName("Review intervals (days)")
-      .setDesc("Days until review after 1st, 2nd, 3rd... correct answer in a row. A miss always returns in 1 day.")
-      .addText((t) =>
-        t.setValue(st.intervals.join(", ")).onChange(async (v) => {
+      .setName(t("settings-tab_0023"))
+      .setDesc(t("settings-tab_0024"))
+      .addText((field) =>
+        field.setValue(st.intervals.join(", ")).onChange(async (v) => {
           const nums = v.split(",").map((x) => parseInt(x.trim(), 10)).filter((n) => n > 0);
           if (nums.length) {
             st.intervals = nums;
@@ -295,10 +296,10 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       );
 
     new Setting(containerEl)
-      .setName("Review history limit")
-      .setDesc("Keep this many newest history rows per note; older rows are trimmed. Default 500, which matches the scheduler replay window. Allowed: 100-5000.")
-      .addText((t) =>
-        t.setValue(String(st.historyLimit || 500)).onChange(async (v) => {
+      .setName(t("settings-tab_0025"))
+      .setDesc(t("settings-tab_0026"))
+      .addText((field) =>
+        field.setValue(String(st.historyLimit || 500)).onChange(async (v) => {
           const n = parseInt(v, 10);
           if (Number.isFinite(n)) {
             st.historyLimit = Math.max(100, Math.min(5000, n));
@@ -309,10 +310,10 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       );
 
     new Setting(containerEl)
-      .setName("Known snooze (days)")
-      .setDesc("How long the Known button hides a question or card before it returns as due. You can still use the note property for a different period.")
-      .addText((t) =>
-        t.setValue(String(st.knownDays || 14)).onChange(async (v) => {
+      .setName(t("settings-tab_0027"))
+      .setDesc(t("settings-tab_0028"))
+      .addText((field) =>
+        field.setValue(String(st.knownDays || 14)).onChange(async (v) => {
           const n = parseInt(v, 10);
           if (n > 0) {
             st.knownDays = n;
@@ -323,10 +324,10 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       );
 
     new Setting(containerEl)
-      .setName("Due queue daily cap")
-      .setDesc("Hold review overflow for another day when the merged due list is too long. 0 means no cap. Hidden overflow stays due; nothing is rescheduled or lost.")
-      .addText((t) =>
-        t.setValue(String((st.dueQueue && st.dueQueue.dailyCap) || 0)).onChange(async (v) => {
+      .setName(t("settings-tab_0029"))
+      .setDesc(t("settings-tab_0030"))
+      .addText((field) =>
+        field.setValue(String((st.dueQueue && st.dueQueue.dailyCap) || 0)).onChange(async (v) => {
           const n = Math.max(0, Math.min(500, parseInt(v, 10) || 0));
           st.dueQueue = { ...(st.dueQueue || {}), dailyCap: n };
           await this.plugin.save();
@@ -335,11 +336,11 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       );
 
     new Setting(containerEl)
-      .setName("Per-course Known snooze")
-      .setDesc("Course=days pairs such as BIO 101=7, CHEM 201=21. A matching course overrides the global snooze; unmatched items use the value above.")
-      .addText((t) =>
+      .setName(t("settings-tab_0031"))
+      .setDesc(t("settings-tab_0032"))
+      .addText((field) =>
         t
-          .setPlaceholder("BIO 101=7, CHEM 201=21")
+          .setPlaceholder(t("settings-tab_0033"))
           .setValue(formatCourseDays(st.knownDaysByCourse))
           .onChange(async (v) => {
             st.knownDaysByCourse = parseCourseDays(v);
@@ -349,10 +350,10 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       );
 
     new Setting(containerEl)
-      .setName("Leech threshold")
-      .setDesc("Consecutive misses that mark a question as a leech. 0 turns leech handling off; a correct answer clears the mark.")
-      .addText((t) =>
-        t.setValue(String(st.leechThreshold || 0)).onChange(async (v) => {
+      .setName(t("settings-tab_0034"))
+      .setDesc(t("settings-tab_0035"))
+      .addText((field) =>
+        field.setValue(String(st.leechThreshold || 0)).onChange(async (v) => {
           const n = parseInt(v, 10);
           if (Number.isFinite(n) && n >= 0) {
             st.leechThreshold = Math.min(50, n);
@@ -362,8 +363,8 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       );
 
     new Setting(containerEl)
-      .setName("When an item becomes a leech")
-      .setDesc("Flag keeps it in practice with a visible mark. Suspend also hides it until you restore it under Hidden study items.")
+      .setName(t("settings-tab_0036"))
+      .setDesc(t("settings-tab_0037"))
       .addDropdown((d) =>
         d
           .addOptions({ flag: "Flag only", suspend: "Flag and suspend" })
@@ -376,12 +377,11 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       );
 
     new Setting(containerEl)
-      .setName("Needs-fixing flag")
-      .setDesc(
-        "After misses on five different days, mark a question for repair and show a Mark fixed action. Off by default. Mark fixed clears the flag without deleting attempts or history."
+      .setName(t("settings-tab_0038"))
+      .setDesc(t("settings-tab_0039")
       )
-      .addToggle((t) =>
-        t.setValue(st.needsFixing === true).onChange(async (v) => {
+      .addToggle((field) =>
+        field.setValue(st.needsFixing === true).onChange(async (v) => {
           st.needsFixing = v === true;
           await this.plugin.save();
           this.plugin.refreshViews();
@@ -389,12 +389,12 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       );
 
     new Setting(containerEl)
-      .setName("Hidden study items")
-      .setDesc("Review and restore questions or cards that are hidden from practice.")
-      .addButton((b) => b.setButtonText("Manage").onClick(() => this.plugin.openStudyStatusManager()));
+      .setName(t("settings-tab_0040"))
+      .setDesc(t("settings-tab_0041"))
+      .addButton((b) => b.setButtonText(t("settings-tab_0042")).onClick(() => this.plugin.openStudyStatusManager()));
 
     new Setting(containerEl)
-      .setName("Scheduler")
+      .setName(t("settings-tab_0043"))
       .setDesc(
         "Simple ladder uses fixed intervals. FSRS schedules each question from an estimated memory state and your target recall. " +
           "FSRS is optional and off by default; switching it on never rewrites an existing next review date until that question is next reviewed. " + SAME_DAY_NOTE
@@ -424,8 +424,8 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
 
     if (st.scheduler === "fsrs") {
       new Setting(containerEl)
-        .setName("Desired retention")
-        .setDesc("The recall probability FSRS aims for. Higher retention means more reviews and shorter intervals. The default is 90%.")
+        .setName(t("settings-tab_0044"))
+        .setDesc(t("settings-tab_0045"))
         .addDropdown((d) =>
           d
             .addOptions({ "0.85": "85%", "0.9": "90%", "0.95": "95%" })
@@ -440,24 +440,24 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       const plugin = this.plugin;
       const drawRetentionFit = (reports) => {
         fitPanel.empty();
-        fitPanel.createEl("h3", { text: "Per-deck retention fit" });
+        fitPanel.createEl("h3", { text: t("settings-tab_0239") });
         fitPanel.createEl("p", {
           cls: "setting-item-description",
-          text: "Fits request_retention from each deck's own review history. The 21 FSRS weights stay fixed at the shipped defaults. Nothing changes until Apply; Reset clears that deck's target.",
+          text: t("settings-tab_0240"),
         });
         const rows = (Array.isArray(reports) ? reports : []).filter((row) => row && (row.reviews > 0 || row.custom));
         if (!rows.length) {
-          fitPanel.createEl("p", { cls: "setting-item-description", text: "No reviewed cards yet. Rate some cards, then fit the decks." });
+          fitPanel.createEl("p", { cls: "setting-item-description", text: t("settings-tab_0241") });
           return;
         }
         for (const report of rows) {
-          const label = `${report.reviews} reviews · ${report.cards} cards · current ${Number(report.current).toFixed(2)}`;
+          const label = t("settings-tab_0287", { reviews: report.reviews, cards: report.cards, current: Number(report.current).toFixed(2) });
           const setting = new Setting(fitPanel)
             .setName(report.deck)
-            .setDesc(report.accepted ? `${label} · suggested ${Number(report.recommended).toFixed(2)}` : `${label}${report.reason ? ` · ${report.reason}` : ""}`);
+            .setDesc(report.accepted ? t("settings-tab_0288", { label, suggested: Number(report.recommended).toFixed(2) }) : report.reason ? t("settings-tab_0289", { label, reason: report.reason }) : label);
           if (report.accepted) {
             setting.addButton((b) =>
-              b.setButtonText(`Apply ${Number(report.recommended).toFixed(2)}`).setCta().onClick(async () => {
+              b.setButtonText(t("settings-tab_0262", { value: Number(report.recommended).toFixed(2) })).setCta().onClick(async () => {
                 await plugin.applyFsrsRetention(report.deck, report.recommended);
                 drawRetentionFit(plugin.fsrsRetentionReports());
               })
@@ -465,7 +465,7 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
           }
           if (report.custom) {
             setting.addButton((b) =>
-              b.setButtonText("Reset").setWarning().onClick(async () => {
+              b.setButtonText(t("settings-tab_0046")).setWarning().onClick(async () => {
                 await plugin.resetFsrsRetention(report.deck);
                 drawRetentionFit(plugin.fsrsRetentionReports());
               })
@@ -474,21 +474,21 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
         }
       };
       new Setting(containerEl)
-        .setName("Fit retention per deck")
-        .setDesc("Read each deck's review counters and suggest a target between 85% and 95%. Weights are not trained.")
-        .addButton((b) => b.setButtonText("Fit decks").onClick(() => drawRetentionFit(plugin.fsrsRetentionReports())));
-      fitPanel.createEl("p", { cls: "setting-item-description", text: "Press Fit decks to read the current history. Weights remain fixed." });
+        .setName(t("settings-tab_0047"))
+        .setDesc(t("settings-tab_0048"))
+        .addButton((b) => b.setButtonText(t("settings-tab_0049")).onClick(() => drawRetentionFit(plugin.fsrsRetentionReports())));
+      fitPanel.createEl("p", { cls: "setting-item-description", text: t("settings-tab_0242") });
       containerEl.createEl("p", {
         cls: "setting-item-description",
-        text: "FSRS uses the MIT-licensed ts-fsrs 5.4.1 scheduler with its shipped weights. State is stored in the note's srs property; history remains the source of truth.",
+        text: t("settings-tab_0243"),
       });
     }
 
     new Setting(containerEl)
-      .setName("Error types")
-      .setDesc("Comma-separated. Shown after a wrong answer.")
-      .addText((t) =>
-        t.setValue(st.errorTypes.join(", ")).onChange(async (v) => {
+      .setName(t("settings-tab_0050"))
+      .setDesc(t("settings-tab_0051"))
+      .addText((field) =>
+        field.setValue(st.errorTypes.join(", ")).onChange(async (v) => {
           const list = v.split(",").map((x) => x.trim()).filter(Boolean);
           if (list.length) {
             st.errorTypes = list;
@@ -498,10 +498,10 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       );
 
     new Setting(containerEl)
-      .setName("Confidence labels")
-      .setDesc("Three comma-separated labels, lowest to highest.")
-      .addText((t) =>
-        t.setValue(st.confidenceLabels.join(", ")).onChange(async (v) => {
+      .setName(t("settings-tab_0052"))
+      .setDesc(t("settings-tab_0053"))
+      .addText((field) =>
+        field.setValue(st.confidenceLabels.join(", ")).onChange(async (v) => {
           const list = v.split(",").map((x) => x.trim()).filter(Boolean);
           if (list.length === 3) {
             st.confidenceLabels = list;
@@ -514,10 +514,10 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
     if (this.activeMcqTab === "practice") {
     const adaptive = normalizeQuickAdaptive(st.quickAdaptive);
     new Setting(containerEl)
-      .setName("Adaptive session length")
-      .setDesc("Quick Practice and the daily quiz can warm up or stretch a little based on recent accuracy, pace and logged skips. Off by default; the recommendation is always shown and can be overridden for a session.")
-      .addToggle((t) =>
-        t.setValue(adaptive.enabled).onChange(async (v) => {
+      .setName(t("settings-tab_0054"))
+      .setDesc(t("settings-tab_0055"))
+      .addToggle((field) =>
+        field.setValue(adaptive.enabled).onChange(async (v) => {
           st.quickAdaptive = { ...adaptive, enabled: v };
           await this.plugin.save();
           this.plugin.refreshViews();
@@ -526,40 +526,40 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       );
 
     new Setting(containerEl)
-      .setName("Adaptive hard caps")
-      .setDesc("Minutes: minimum and maximum. Questions: minimum and maximum. The planner never goes outside these values.")
-      .addText((t) => {
-        t.inputEl.type = "number";
-        t.setValue(String(adaptive.minMinutes)).onChange(async (v) => {
+      .setName(t("settings-tab_0056"))
+      .setDesc(t("settings-tab_0057"))
+      .addText((field) => {
+        field.inputEl.type = "number";
+        field.setValue(String(adaptive.minMinutes)).onChange(async (v) => {
           st.quickAdaptive = normalizeQuickAdaptive({ ...adaptive, minMinutes: v });
           await this.plugin.save();
         });
       })
-      .addText((t) => {
-        t.inputEl.type = "number";
-        t.setValue(String(adaptive.maxMinutes)).onChange(async (v) => {
+      .addText((field) => {
+        field.inputEl.type = "number";
+        field.setValue(String(adaptive.maxMinutes)).onChange(async (v) => {
           st.quickAdaptive = normalizeQuickAdaptive({ ...adaptive, maxMinutes: v });
           await this.plugin.save();
         });
       })
-      .addText((t) => {
-        t.inputEl.type = "number";
-        t.setValue(String(adaptive.minCount)).onChange(async (v) => {
+      .addText((field) => {
+        field.inputEl.type = "number";
+        field.setValue(String(adaptive.minCount)).onChange(async (v) => {
           st.quickAdaptive = normalizeQuickAdaptive({ ...adaptive, minCount: v });
           await this.plugin.save();
         });
       })
-      .addText((t) => {
-        t.inputEl.type = "number";
-        t.setValue(String(adaptive.maxCount)).onChange(async (v) => {
+      .addText((field) => {
+        field.inputEl.type = "number";
+        field.setValue(String(adaptive.maxCount)).onChange(async (v) => {
           st.quickAdaptive = normalizeQuickAdaptive({ ...adaptive, maxCount: v });
           await this.plugin.save();
         });
       });
 
     new Setting(containerEl)
-      .setName("Study cards skin")
-      .setDesc("An optional Quizlet-style view over the same question notes. Off by default. Flip cards show the question first; choice cards let you pick a choice and then reveal the answer. Reviews use the normal scheduler and history.")
+      .setName(t("settings-tab_0058"))
+      .setDesc(t("settings-tab_0059"))
       .addDropdown((d) => {
         for (const [id, label] of Object.entries(STUDY_SKIN_LABELS)) d.addOption(id, label);
         d.setValue(normalizeStudySkin(st.studySkin))
@@ -571,8 +571,8 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       });
 
     new Setting(containerEl)
-      .setName("Study cards mode")
-      .setDesc("Flashcards keeps the flip or choice review. Learn repeats a missed card once in the same session. Test hides the answer until the end, then lists every item with your answer and the key. Match pairs up to six prompts with their answers; a correct match records one review and a wrong tap records nothing.")
+      .setName(t("settings-tab_0060"))
+      .setDesc(t("settings-tab_0061"))
       .addDropdown((d) => {
         for (const [id, label] of Object.entries(STUDY_MODE_LABELS)) d.addOption(id, label);
         d.setValue(normalizeStudyMode(st.studyMode))
@@ -582,52 +582,52 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
           });
       });
 
-    new Setting(containerEl).setName("Whole-note review").setHeading();
+    new Setting(containerEl).setName(t("settings-tab_0062")).setHeading();
     const noteReview = normalizeNoteReview(st.noteReview);
     new Setting(containerEl)
-      .setName("Enable whole-note review")
-      .setDesc("Adds a Review notes command and a due count in the status bar. Notes are scheduled by the same ladder or FSRS as questions and cards; question and card notes are excluded.")
-      .addToggle((t) =>
-        t.setValue(noteReview.enabled).onChange(async (v) => {
+      .setName(t("settings-tab_0063"))
+      .setDesc(t("settings-tab_0064"))
+      .addToggle((field) =>
+        field.setValue(noteReview.enabled).onChange(async (v) => {
           st.noteReview = normalizeNoteReview({ ...noteReview, enabled: v });
           await this.plugin.save();
           this.plugin.refreshNoteReviewStatus();
         })
       );
     new Setting(containerEl)
-      .setName("Note sets")
-      .setDesc("One set per line: Name | folders | tags | priority. Folders include subfolders; blank folders or tags mean any. With no sets, only notes marked note_review: true are reviewed.")
-      .addTextArea((t) => {
-        t.setValue(formatNoteSets(noteReview.sets)).setPlaceholder("Class notes | Notes, Lectures | review | high");
-        t.inputEl.rows = 4;
-        t.onChange(async (v) => {
+      .setName(t("settings-tab_0065"))
+      .setDesc(t("settings-tab_0066"))
+      .addTextArea((field) => {
+        field.setValue(formatNoteSets(noteReview.sets)).setPlaceholder(t("settings-tab_0067"));
+        field.inputEl.rows = 4;
+        field.onChange(async (v) => {
           st.noteReview = normalizeNoteReview({ ...noteReview, sets: parseNoteSets(v) });
           await this.plugin.save();
           this.plugin.refreshNoteReviewStatus();
         });
       });
 
-    new Setting(containerEl).setName("Spaced Everything").setHeading();
+    new Setting(containerEl).setName(t("settings-tab_0068")).setHeading();
     const spaced = normalizeSpacedEverything(st.spacedEverything);
     containerEl.createEl("p", {
       cls: "setting-item-description",
-      text: "An optional SuperMemo 2 whole-note queue. Use Spaced Everything: log review outcome for this note to onboard and rate the open note, or review due notes. Notes store se-interval, se-ease and se-last-reviewed; question and card tracking is never changed. Capture thought templates support {{date}}, {{time}}, {{unixtime}} and {{thought}}.",
+      text: t("settings-tab_0244"),
     });
     new Setting(containerEl)
-      .setName("Enable Spaced Everything")
-      .setDesc("Adds Spaced Everything: review due notes, log review outcome and capture thought.")
-      .addToggle((t) =>
-        t.setValue(spaced.enabled).onChange(async (v) => {
+      .setName(t("settings-tab_0069"))
+      .setDesc(t("settings-tab_0070"))
+      .addToggle((field) =>
+        field.setValue(spaced.enabled).onChange(async (v) => {
           st.spacedEverything = normalizeSpacedEverything({ ...spaced, enabled: v });
           await this.plugin.save();
           this.plugin.refreshNoteReviewStatus();
         })
       );
     new Setting(containerEl)
-      .setName("Default interval")
-      .setDesc("Days before a newly onboarded note comes back for its first review.")
-      .addText((t) =>
-        t.setValue(String(spaced.defaultInterval)).onChange(async (v) => {
+      .setName(t("settings-tab_0071"))
+      .setDesc(t("settings-tab_0072"))
+      .addText((field) =>
+        field.setValue(String(spaced.defaultInterval)).onChange(async (v) => {
           const n = Number(v);
           if (!Number.isFinite(n)) return;
           st.spacedEverything = normalizeSpacedEverything({ ...spaced, defaultInterval: n });
@@ -635,10 +635,10 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
         })
       );
     new Setting(containerEl)
-      .setName("Default ease")
-      .setDesc("Starting ease factor for the SM-2 interval calculation. Minimum 1.3.")
-      .addText((t) =>
-        t.setValue(String(spaced.defaultEase)).onChange(async (v) => {
+      .setName(t("settings-tab_0073"))
+      .setDesc(t("settings-tab_0074"))
+      .addText((field) =>
+        field.setValue(String(spaced.defaultEase)).onChange(async (v) => {
           const n = Number(v);
           if (!Number.isFinite(n)) return;
           st.spacedEverything = normalizeSpacedEverything({ ...spaced, defaultEase: n });
@@ -646,43 +646,43 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
         })
       );
     new Setting(containerEl)
-      .setName("Capture folder")
-      .setDesc("Vault-relative folder for captured thoughts. Leave empty for the vault root.")
-      .addText((t) =>
-        t.setValue(spaced.captureFolder).setPlaceholder("Inbox").onChange(async (v) => {
+      .setName(t("settings-tab_0075"))
+      .setDesc(t("settings-tab_0076"))
+      .addText((field) =>
+        field.setValue(spaced.captureFolder).setPlaceholder(t("settings-tab_0077")).onChange(async (v) => {
           st.spacedEverything = normalizeSpacedEverything({ ...spaced, captureFolder: v });
           await this.plugin.save();
         })
       );
     new Setting(containerEl)
-      .setName("Capture title template")
-      .setDesc("Supports {{date}}, {{time}} and {{unixtime}}.")
-      .addText((t) =>
-        t.setValue(spaced.titleTemplate).onChange(async (v) => {
+      .setName(t("settings-tab_0078"))
+      .setDesc(t("settings-tab_0079"))
+      .addText((field) =>
+        field.setValue(spaced.titleTemplate).onChange(async (v) => {
           st.spacedEverything = normalizeSpacedEverything({ ...spaced, titleTemplate: v });
           await this.plugin.save();
         })
       );
     new Setting(containerEl)
-      .setName("Capture note template")
-      .setDesc("Body for a captured thought. {{thought}} is required; if missing, the thought is appended.")
-      .addTextArea((t) => {
-        t.setValue(spaced.noteTemplate).setPlaceholder("## Captured thought\n{{thought}}");
-        t.inputEl.rows = 4;
-        t.onChange(async (v) => {
+      .setName(t("settings-tab_0080"))
+      .setDesc(t("settings-tab_0081"))
+      .addTextArea((field) => {
+        field.setValue(spaced.noteTemplate).setPlaceholder(t("settings-tab_0082"));
+        field.inputEl.rows = 4;
+        field.onChange(async (v) => {
           st.spacedEverything = normalizeSpacedEverything({ ...spaced, noteTemplate: v });
           await this.plugin.save();
         });
       });
 
     new Setting(containerEl)
-      .setName("Explanation after answering")
-      .setDesc("Whether the explanation starts open or closed on the result screen. You can always show or hide it with the button.")
+      .setName(t("settings-tab_0083"))
+      .setDesc(t("settings-tab_0084"))
       .addDropdown((d) =>
         d
-          .addOption("wrong", "Show only when I miss it")
-          .addOption("show", "Always show")
-          .addOption("hide", "Always hide")
+          .addOption("wrong", t("settings-tab_0001"))
+          .addOption("show", t("settings-tab_0002"))
+          .addOption("hide", t("settings-tab_0003"))
           .setValue(st.explanationDefault)
           .onChange(async (v) => {
             st.explanationDefault = v;
@@ -691,12 +691,11 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       );
 
     new Setting(containerEl)
-      .setName("Closed-book practice")
-      .setDesc(
-        "Hide the Open note shortcut until you submit, so the answer cannot be peeked at during practice. Explanations and source links already appear only on the result screen. Off by default; attempts, history, streak and scheduling are unchanged."
+      .setName(t("settings-tab_0085"))
+      .setDesc(t("settings-tab_0086")
       )
-      .addToggle((t) =>
-        t.setValue(st.closedBook === true).onChange(async (v) => {
+      .addToggle((field) =>
+        field.setValue(st.closedBook === true).onChange(async (v) => {
           st.closedBook = v === true;
           await this.plugin.save();
           this.plugin.refreshViews();
@@ -704,12 +703,11 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       );
 
     new Setting(containerEl)
-      .setName("Distraction-free practice mode")
-      .setDesc(
-        "On phones and tablets, hide Obsidian's top view header and bottom navigation bar while a practice question or result is on screen. Both return when you leave practice, close the view, or turn this off. Desktop is unchanged; safe-area insets and the practice layout are untouched."
+      .setName(t("settings-tab_0087"))
+      .setDesc(t("settings-tab_0088")
       )
-      .addToggle((t) =>
-        t.setValue(st.distractionFreePractice !== false).onChange(async (v) => {
+      .addToggle((field) =>
+        field.setValue(st.distractionFreePractice !== false).onChange(async (v) => {
           st.distractionFreePractice = v === true;
           await this.plugin.save();
           this.plugin.syncPracticeFullscreen();
@@ -717,12 +715,11 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       );
 
     new Setting(containerEl)
-      .setName("Mobile practice view")
-      .setDesc(
-        "Keep the phone practice question screen on phones and tablets. Turn this off to use the computer question and review layout on an iPad or phone. Desktop always uses the computer layout; notes, attempts and scheduling are unchanged."
+      .setName(t("settings-tab_0089"))
+      .setDesc(t("settings-tab_0090")
       )
-      .addToggle((t) =>
-        t.setValue(st.mobilePracticeView !== false).onChange(async (v) => {
+      .addToggle((field) =>
+        field.setValue(st.mobilePracticeView !== false).onChange(async (v) => {
           st.mobilePracticeView = v === true;
           await this.plugin.save();
           this.plugin.refreshViews();
@@ -730,12 +727,11 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       );
 
     new Setting(containerEl)
-      .setName("Exam-ready badge")
-      .setDesc(
-        "After a question is answered, show Exam ready once it has N correct answers in a row. This reads the existing streak and changes no attempt, history, review date, Auto Anki, Text2Anki or Spaced Repetition output. Off by default."
+      .setName(t("settings-tab_0091"))
+      .setDesc(t("settings-tab_0092")
       )
-      .addToggle((t) =>
-        t.setValue(st.examReady === true).onChange(async (v) => {
+      .addToggle((field) =>
+        field.setValue(st.examReady === true).onChange(async (v) => {
           st.examReady = v === true;
           await this.plugin.save();
           this.plugin.refreshViews();
@@ -743,11 +739,11 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       );
 
     new Setting(containerEl)
-      .setName("Mastered passes")
-      .setDesc("Consecutive correct answers needed for the Exam-ready badge. The default is 2; values are kept between 1 and 10.")
-      .addText((t) => {
-        t.inputEl.type = "number";
-        t.setValue(String(st.examReadyPasses)).onChange(async (v) => {
+      .setName(t("settings-tab_0093"))
+      .setDesc(t("settings-tab_0094"))
+      .addText((field) => {
+        field.inputEl.type = "number";
+        field.setValue(String(st.examReadyPasses)).onChange(async (v) => {
           if (String(v).trim() === "") return;
           st.examReadyPasses = normalizeExamReadyPasses(v);
           await this.plugin.save();
@@ -756,12 +752,11 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       });
 
     new Setting(containerEl)
-      .setName("Per-question hints")
-      .setDesc(
-        "Show a Show hint button before you answer when a question has a hint property or a ## Hint section. Off by default, so existing notes look the same. Hints never change attempts, history, streak or scheduling; closed-book practice keeps them hidden."
+      .setName(t("settings-tab_0095"))
+      .setDesc(t("settings-tab_0096")
       )
-      .addToggle((t) =>
-        t.setValue(st.hints === true).onChange(async (v) => {
+      .addToggle((field) =>
+        field.setValue(st.hints === true).onChange(async (v) => {
           st.hints = v === true;
           await this.plugin.save();
           this.plugin.refreshViews();
@@ -769,12 +764,11 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       );
 
     new Setting(containerEl)
-      .setName("Export inline quiz results")
-      .setDesc(
-        "After every question in an mcq-quiz block with an id: line is answered, write score, totalPoints, percentage and passed under the note's quizResults property. Off by default. This is the only inline-quiz write to the note and never changes attempts, history, streak or scheduling."
+      .setName(t("settings-tab_0097"))
+      .setDesc(t("settings-tab_0098")
       )
-      .addToggle((t) =>
-        t.setValue(st.inlineQuizResults === true).onChange(async (v) => {
+      .addToggle((field) =>
+        field.setValue(st.inlineQuizResults === true).onChange(async (v) => {
           st.inlineQuizResults = v === true;
           await this.plugin.save();
           this.plugin.refreshViews();
@@ -782,12 +776,11 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       );
 
     new Setting(containerEl)
-      .setName("Inline reorder questions")
-      .setDesc(
-        "Enable Type: reorder in mcq-quiz blocks. Items use A./B./C. lines, Answer: lists every letter once in the correct order, and ▲/▼ buttons move them. Off by default; other quiz blocks are unchanged."
+      .setName(t("settings-tab_0099"))
+      .setDesc(t("settings-tab_0100")
       )
-      .addToggle((t) =>
-        t.setValue(st.inlineQuizReorder === true).onChange(async (v) => {
+      .addToggle((field) =>
+        field.setValue(st.inlineQuizReorder === true).onChange(async (v) => {
           st.inlineQuizReorder = v === true;
           await this.plugin.save();
           this.plugin.refreshViews();
@@ -795,12 +788,11 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       );
 
     new Setting(containerEl)
-      .setName("Inline numeric questions")
-      .setDesc(
-        "Enable Type: numeric in mcq-quiz blocks. Answer is a number, Tolerance is the allowed ± margin, and optional Min/Max bound the input. Off by default; other quiz blocks are unchanged."
+      .setName(t("settings-tab_0101"))
+      .setDesc(t("settings-tab_0102")
       )
-      .addToggle((t) =>
-        t.setValue(st.inlineQuizNumeric === true).onChange(async (v) => {
+      .addToggle((field) =>
+        field.setValue(st.inlineQuizNumeric === true).onChange(async (v) => {
           st.inlineQuizNumeric = v === true;
           await this.plugin.save();
           this.plugin.refreshViews();
@@ -808,12 +800,11 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       );
 
     new Setting(containerEl)
-      .setName("Shared-option quiz questions")
-      .setDesc(
-        "Use one A./B./C. option set for several mcq-quiz questions. Put the options before the first Q: line and give each question its own Answer. Off by default; blocks with per-question choices are unchanged."
+      .setName(t("settings-tab_0103"))
+      .setDesc(t("settings-tab_0104")
       )
-      .addToggle((t) =>
-        t.setValue(st.inlineQuizSharedChoice === true).onChange(async (v) => {
+      .addToggle((field) =>
+        field.setValue(st.inlineQuizSharedChoice === true).onChange(async (v) => {
           st.inlineQuizSharedChoice = v === true;
           await this.plugin.save();
           this.plugin.refreshViews();
@@ -821,8 +812,8 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       );
 
     new Setting(containerEl)
-      .setName("Exam block mode")
-      .setDesc("Choose Study to show the correct options and analysis immediately, or Answer to hide the key until the reader clicks a choice (multi-select needs Submit). The exam block is an fenced exam code block using num, source, stem, options, answer and analysis tags.")
+      .setName(t("settings-tab_0105"))
+      .setDesc(t("settings-tab_0106"))
       .addDropdown((d) =>
         d
           .addOptions({ study: "Study (show answers)", answer: "Answer (grade clicks)" })
@@ -835,10 +826,10 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       );
 
     new Setting(containerEl)
-      .setName("Pause timer when the app is backgrounded (mobile)")
-      .setDesc("Stops the clock if you switch apps or lock your phone.")
-      .addToggle((t) =>
-        t.setValue(st.autoPauseOnMobile).onChange(async (v) => {
+      .setName(t("settings-tab_0107"))
+      .setDesc(t("settings-tab_0108"))
+      .addToggle((field) =>
+        field.setValue(st.autoPauseOnMobile).onChange(async (v) => {
           st.autoPauseOnMobile = v;
           await this.plugin.save();
         })
@@ -856,18 +847,18 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
     };
     let section = card("Study agent", "Turn the assistant on, choose its default voice, and set the pace of a session.");
     new Setting(section)
-      .setName("Enable AI features")
-      .setDesc("Adds 'Ask AI' to the result screen and an AI assistant chat.")
-      .addToggle((t) =>
-        t.setValue(ai.enabled).onChange(async (v) => {
+      .setName(t("settings-tab_0109"))
+      .setDesc(t("settings-tab_0110"))
+      .addToggle((field) =>
+        field.setValue(ai.enabled).onChange(async (v) => {
           ai.enabled = v;
           await this.plugin.save();
           this.plugin.refreshViews();
         })
       );
     new Setting(section)
-      .setName("Tutor role")
-      .setDesc("The default voice for Ask AI and the assistant chat. You can also change it in a chat.")
+      .setName(t("settings-tab_0111"))
+      .setDesc(t("settings-tab_0112"))
       .addDropdown((d) => {
         for (const role of TUTOR_ROLES) d.addOption(role.id, role.label);
         d.setValue(normalizeTutorRole(ai.tutorRole)).onChange(async (v) => {
@@ -877,15 +868,15 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       });
     section.createEl("p", {
       cls: "setting-item-description",
-      text: `Tutor commands: ${TUTOR_COMMANDS.map((c) => `/${c.id}`).join(", ")}. Type one at the start of a chat message to steer the next reply.`,
+      text: t("settings-tab_0245", { commands: TUTOR_COMMANDS.map((c) => `/${c.id}`).join(", ") }),
     });
     section = card("Commands and skills", "Reusable prompts and optional instructions the Study agent can load. All of these stay off until you use them.");
     new Setting(section)
-      .setName("Study commands")
-      .setDesc("One command per line: Name | Prompt. Use {} or {selection} for selected text, {note} or {activeNote} for the full note, and {path} for its path. Commands use the chat's context switches, so they cannot read a note the chat is not allowed to send.")
-      .addTextArea((t) =>
+      .setName(t("settings-tab_0113"))
+      .setDesc(t("settings-tab_0114"))
+      .addTextArea((field) =>
         t
-          .setPlaceholder("Explain simply | Explain {} in plain language.")
+          .setPlaceholder(t("settings-tab_0115"))
           .setValue(studyCommandsText(ai.studyCommands))
           .onChange(async (v) => {
             ai.studyCommands = parseStudyCommandsText(v);
@@ -894,9 +885,9 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
           })
       );
     new Setting(section)
-      .setName("Skills folder")
-      .setDesc("Vault folder of user-authored Study agent skill notes. Each enabled Markdown note can add bounded instructions while Include skills is on. Nothing is read until that switch is on.")
-      .addText((t) =>
+      .setName(t("settings-tab_0116"))
+      .setDesc(t("settings-tab_0117"))
+      .addText((field) =>
         t
           .setPlaceholder(chatSkills.DEFAULT_SKILLS_FOLDER)
           .setValue(ai.skillsFolder || chatSkills.DEFAULT_SKILLS_FOLDER)
@@ -907,21 +898,21 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
           })
       );
     new Setting(section)
-      .setName("Starter study commands")
-      .setDesc("Replace the saved list with four examples you can edit. They cover explaining, quizzing, cards and common gaps.")
+      .setName(t("settings-tab_0118"))
+      .setDesc(t("settings-tab_0119"))
       .addButton((b) =>
-        b.setButtonText("Load starters").onClick(async () => {
+        b.setButtonText(t("settings-tab_0120")).onClick(async () => {
           ai.studyCommands = STARTER_STUDY_COMMANDS.map((command) => ({ ...command }));
           await this.plugin.save();
           this.display();
         })
       );
     new Setting(section)
-      .setName("Per-command model overrides")
-      .setDesc("Optional. One line per slash command: command-id | model. A chat's own model wins, then this command override, then the global chat model. A model that is not in the fetched provider list falls back visibly instead of failing the send.")
-      .addTextArea((t) =>
+      .setName(t("settings-tab_0121"))
+      .setDesc(t("settings-tab_0122"))
+      .addTextArea((field) =>
         t
-          .setPlaceholder("quiz | gpt-4o-mini\ngap | provider/model")
+          .setPlaceholder(t("settings-tab_0123"))
           .setValue(commandModelsText(ai.commandModels))
           .onChange(async (v) => {
             ai.commandModels = parseCommandModelsText(v);
@@ -931,18 +922,18 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       );
     section = card("Session pacing and checks", "Optional guardrails for how quickly a chat can send and how AI-written answers are checked.");
     new Setting(section)
-      .setName("Think-first timer")
-      .setDesc(`Blocks chat sends until a countdown ends, so the first reply is not a reflex. Off by default; ${DEFAULT_THINK_FIRST_SECONDS} seconds is the default. The countdown starts when a chat opens or you press New chat, and applies to both AI backends.`)
-      .addToggle((t) =>
-        t.setValue(ai.thinkFirst === true).onChange(async (v) => {
+      .setName(t("settings-tab_0124"))
+      .setDesc(t("settings-tab_0125", { DEFAULT_THINK_FIRST_SECONDS }))
+      .addToggle((field) =>
+        field.setValue(ai.thinkFirst === true).onChange(async (v) => {
           ai.thinkFirst = v;
           await this.plugin.save();
           this.plugin.refreshViews();
         })
       );
     new Setting(section)
-      .setName("Think-first delay (seconds)")
-      .setDesc(`Seconds to wait before chat sending is allowed (${MIN_THINK_FIRST_SECONDS}-${MAX_THINK_FIRST_SECONDS}). The next chat uses the new value.`)
+      .setName(t("settings-tab_0126"))
+      .setDesc(t("settings-tab_0127", { MIN_THINK_FIRST_SECONDS, MAX_THINK_FIRST_SECONDS }))
       .addSlider((s) =>
         s
           .setLimits(MIN_THINK_FIRST_SECONDS, MAX_THINK_FIRST_SECONDS, 1)
@@ -954,8 +945,8 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
           })
       );
     new Setting(section)
-      .setName("Simultaneous answer checks")
-      .setDesc("How many blind answer checks run at once when notes are verified (1-4). Two is the default: a second pass still finishes overnight, and the provider sees no more parallel load than a small batch.")
+      .setName(t("settings-tab_0128"))
+      .setDesc(t("settings-tab_0129"))
       .addSlider((s) =>
         s
           .setLimits(1, 4, 1)
@@ -967,12 +958,12 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
           })
       );
     new Setting(section)
-      .setName("Check AI-written answers")
-      .setDesc("AI-written multiple-choice answers are checked by a second independent call. Numeric answers with a calculation or answer formula are checked locally by arithmetic. Flag a disagreement for review, or drop a mismatched multiple-choice item.")
+      .setName(t("settings-tab_0130"))
+      .setDesc(t("settings-tab_0131"))
       .addDropdown((d) =>
         d
-          .addOption("mark", "Flag mismatches for review")
-          .addOption("drop", "Drop mismatched items")
+          .addOption("mark", t("settings-tab_0004"))
+          .addOption("drop", t("settings-tab_0005"))
           .setValue(normalizeVerificationMode(ai.verification))
           .onChange(async (v) => {
             ai.verification = normalizeVerificationMode(v);
@@ -980,15 +971,14 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
           })
       );
     new Setting(section)
-      .setName("Extra checks after a disagreement")
-      .setDesc(
-        "The first check runs once per AI-written multiple-choice answer. If it disagrees with the stored answer, two or three more independent blind checks look the question over and the answer counts as verified only when most passes agree with it; a panel that settles on one other answer is flagged with that answer named, and a split keeps the note flagged. Extra requests happen only for answers that disagree."
+      .setName(t("settings-tab_0132"))
+      .setDesc(t("settings-tab_0133")
       )
       .addDropdown((d) =>
         d
-          .addOption("off", "Off: flag the first disagreement")
-          .addOption("2", "Two more checks (three passes)")
-          .addOption("3", "Three more checks (four passes)")
+          .addOption("off", t("settings-tab_0006"))
+          .addOption("2", t("settings-tab_0007"))
+          .addOption("3", t("settings-tab_0008"))
           .setValue(ai.verifyPanel === false ? "off" : String(savedPanelSize(ai)))
           .onChange(async (v) => {
             if (v === "off") {
@@ -1019,32 +1009,32 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       const saved = panelSaved[index] || "";
       const typed = this.panelOtherModel === index || (!!saved && !panelChoices.includes(saved));
       const row = new Setting(section)
-        .setName(`Extra check model ${index + 1}`)
+        .setName(t("settings-tab_0263", { n: index + 1 }))
         .setDesc(
           index === 0
             ? "Optional. Pick from the models this device already knows so a name cannot be mistyped. The extra checks use these in order and repeat the list when there are more checks than models, so a disagreement is not settled by copies of one AI. Same as the first check keeps the model chosen for Check AI-written answers, which the first check always uses."
             : ""
         );
       if (typed) {
-        row.addText((t) =>
+        row.addText((field) =>
           t
-            .setPlaceholder("model name, exactly as the provider lists it")
+            .setPlaceholder(t("settings-tab_0134"))
             .setValue(saved)
             .onChange(async (v) => {
               await setPanelModel(index, v);
             })
         );
         row.addButton((b) =>
-          b.setButtonText("Use the list").onClick(() => {
+          b.setButtonText(t("settings-tab_0135")).onClick(() => {
             this.panelOtherModel = -1;
             this.display();
           })
         );
       } else {
         row.addDropdown((d) => {
-          d.addOption("", "Same as the first check");
+          d.addOption("", t("settings-tab_0009"));
           for (const id of panelChoices) d.addOption(id, id);
-          d.addOption("__other__", "Other model...");
+          d.addOption("__other__", t("settings-tab_0010"));
           d.setValue(saved);
           d.onChange(async (v) => {
             if (v === "__other__") {
@@ -1061,7 +1051,7 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
     section = card("Context and privacy", "Choose which aggregate study signals the assistant may see. Nothing here includes note text, question text or answers.");
     section.createEl("p", {
       cls: "setting-item-description",
-      text: "Optional aggregate context for the AI assistant: counts, accuracy, weakest skill and the next exam. No note text, question text or answers are included. Everything is off by default, and nothing is sent unless AI features are on and you send a message.",
+      text: t("settings-tab_0246"),
     });
     const aiContext = normalizeAiContext(ai.context);
     const contextOptions = [
@@ -1074,8 +1064,8 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       new Setting(section)
         .setName(item.name)
         .setDesc(item.desc)
-        .addToggle((t) =>
-          t.setValue(aiContext[item.key] === true).onChange(async (v) => {
+        .addToggle((field) =>
+          field.setValue(aiContext[item.key] === true).onChange(async (v) => {
             ai.context = normalizeAiContext(ai.context);
             ai.context[item.key] = v;
             await this.plugin.save();
@@ -1086,14 +1076,14 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
     section = card("Knowledge record", "Build the local concept index that connects your notes to the questions you practise.");
     section.createEl("p", {
       cls: "setting-item-description",
-      text: "An opt-in local index of the concepts your notes teach, built from headings, definitions, terms and formulas and linked to the questions you practise. It is saved as MCQ Tracker/knowledge-record.json, can be rebuilt at any time, and is never sent anywhere unless you turn on the Knowledge record study-context toggle above.",
+      text: t("settings-tab_0247"),
     });
     const recordCfg = this.plugin.knowledgeRecordSettings();
     new Setting(section)
-      .setName("Build a concept record from my notes")
-      .setDesc("Reads note structure on this device and writes the local index. Notes remain authoritative; deleting the index only loses the cached view, not any study data.")
-      .addToggle((t) =>
-        t.setValue(recordCfg.enabled).onChange(async (v) => {
+      .setName(t("settings-tab_0136"))
+      .setDesc(t("settings-tab_0137"))
+      .addToggle((field) =>
+        field.setValue(recordCfg.enabled).onChange(async (v) => {
           if (v) {
             await this.plugin.enableKnowledgeRecord();
           } else {
@@ -1105,20 +1095,20 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
         })
       );
     new Setting(section)
-      .setName("Rebuild the record")
-      .setDesc("Refresh concept extraction and the practice projected onto each concept. Useful after renaming headings or adding questions.")
+      .setName(t("settings-tab_0138"))
+      .setDesc(t("settings-tab_0139"))
       .addButton((b) =>
-        b.setButtonText("Rebuild now").onClick(async () => {
+        b.setButtonText(t("settings-tab_0140")).onClick(async () => {
           if (!this.plugin.knowledgeRecordSettings().enabled) {
-            new Notice("Turn on the knowledge record first.");
+            new Notice(t("settings-tab_0141"));
             return;
           }
-          b.setButtonText("Building…");
+          b.setButtonText(t("settings-tab_0142"));
           b.setDisabled(true);
           try {
             await this.plugin.rebuildKnowledgeRecord();
           } finally {
-            b.setButtonText("Rebuild now");
+            b.setButtonText(t("settings-tab_0143"));
             b.setDisabled(false);
             this.display();
           }
@@ -1127,12 +1117,12 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
     section = card("AI backend", "OpenCode is the default on desktop: it can edit notes and runs on this computer. Direct API is a plain chat that also works on phones.");
     if (Platform.isDesktopApp) {
       new Setting(section)
-        .setName("AI backend")
-        .setDesc("OpenCode is recommended on desktop: it can edit your notes and runs on this computer. Direct API is a plain chat that also works on your phone (your phone always uses it).")
+        .setName(t("settings-tab_0144"))
+        .setDesc(t("settings-tab_0145"))
         .addDropdown((d) =>
           d
-            .addOption("opencode", "OpenCode (recommended, this computer)")
-            .addOption("api", "Direct API")
+            .addOption("opencode", t("settings-tab_0011"))
+            .addOption("api", t("settings-tab_0012"))
             .setValue(ai.backend)
             .onChange(async (v) => {
               ai.backend = v;
@@ -1146,7 +1136,7 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
     const renderApi = () => {
       const api = ai.api;
       new Setting(section)
-        .setName("Provider")
+        .setName(t("settings-tab_0146"))
         .addDropdown((d) => {
           for (const [id, pr] of Object.entries(API_PRESETS)) d.addOption(id, pr.label);
           d.setValue(api.provider).onChange(async (v) => {
@@ -1160,14 +1150,14 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
         });
       const preset = API_PRESETS[api.provider] || API_PRESETS.custom;
       if (preset.local) {
-        new Setting(section).setName("Offline local model").setDesc(localModelGuide(api.provider).description);
+        new Setting(section).setName(t("settings-tab_0147")).setDesc(localModelGuide(api.provider).description);
       }
       if (preset.kind === "openai") {
         new Setting(section)
-          .setName("Base URL")
-          .setDesc("Leave empty to use the provider's standard address.")
-          .addText((t) =>
-            t.setPlaceholder(preset.base || "https://.../v1").setValue(api.baseUrl).onChange(async (v) => {
+          .setName(t("settings-tab_0148"))
+          .setDesc(t("settings-tab_0149"))
+          .addText((field) =>
+            field.setPlaceholder(preset.base || "https://.../v1").setValue(api.baseUrl).onChange(async (v) => {
               if (api.baseUrl !== v.trim()) api.models = [];
               api.baseUrl = v.trim();
               await this.plugin.save();
@@ -1175,12 +1165,11 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
           );
       }
       if (!preset.noKey) {
-        const keySetting = new Setting(section).setName("API key");
+        const keySetting = new Setting(section).setName(t("settings-tab_0150"));
         if (hasSecretStorage(this.app) && typeof SecretComponent === "function") {
           const current = (api.secrets || {})[api.provider] || "";
           keySetting
-            .setDesc(
-              "Stored in Obsidian's Secret Storage, outside data.json. Secret Storage may be per device, so select or create a secret on each device you use."
+            .setDesc(t("settings-tab_0151")
             )
             .addComponent((el) => {
               const comp = new SecretComponent(this.app, el);
@@ -1191,12 +1180,11 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
             });
         } else {
           keySetting
-            .setDesc(
-              "Secret Storage is not available in this Obsidian version, so the key is stored as plain text in data.json and syncs with your vault. Anyone with access to the vault can read it."
+            .setDesc(t("settings-tab_0152")
             )
-            .addText((t) => {
-              t.inputEl.type = "password";
-              t.setValue((api.keys || {})[api.provider] || "").onChange(async (v) => {
+            .addText((field) => {
+              field.inputEl.type = "password";
+              field.setValue((api.keys || {})[api.provider] || "").onChange(async (v) => {
                 api.keys = api.keys || {};
                 api.keys[api.provider] = v.trim();
                 await this.plugin.save();
@@ -1207,10 +1195,10 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       const discovered = Array.isArray(api.models) ? api.models : [];
       if (discovered.length) {
         new Setting(section)
-          .setName("Fetched models")
-          .setDesc("Choose a model, or type one below. This list came from your provider for the current address.")
+          .setName(t("settings-tab_0153"))
+          .setDesc(t("settings-tab_0154"))
           .addDropdown((d) => {
-            d.addOption("", "Choose a fetched model...");
+            d.addOption("", t("settings-tab_0013"));
             for (const id of discovered) d.addOption(id, id);
             d.setValue(discovered.includes(api.model) ? api.model : "").onChange(async (v) => {
               if (!v) return;
@@ -1220,48 +1208,48 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
           });
       }
       new Setting(section)
-        .setName("Model")
-        .setDesc("The model name exactly as your provider lists it.")
-        .addText((t) =>
-          t.setPlaceholder("model name").setValue(api.model).onChange(async (v) => {
+        .setName(t("settings-tab_0155"))
+        .setDesc(t("settings-tab_0156"))
+        .addText((field) =>
+          field.setPlaceholder(t("settings-tab_0157")).setValue(api.model).onChange(async (v) => {
             api.model = v.trim();
             await this.plugin.save();
           })
         );
       new Setting(section)
-        .setName("Fetch available models")
-        .setDesc("Ask the provider for its current chat models. Embedding, speech and image models are filtered out. This reads the list only and sends no prompt.")
+        .setName(t("settings-tab_0158"))
+        .setDesc(t("settings-tab_0159"))
         .addButton((b) =>
-          b.setButtonText("Fetch models").onClick(async () => {
+          b.setButtonText(t("settings-tab_0160")).onClick(async () => {
             b.setDisabled(true);
-            b.setButtonText("Fetching...");
+            b.setButtonText(t("settings-tab_0161"));
             try {
               const found = await this.plugin.refreshAiModels();
-              const skipped = found.skipped ? ` Skipped ${found.skipped} non-chat model${found.skipped === 1 ? "" : "s"}.` : "";
-              new Notice(`Found ${found.models.length} chat model${found.models.length === 1 ? "" : "s"}.${skipped}`, 8000);
+              const skipped = found.skipped ? tp("settings-tab_0264", found.skipped) : "";
+              new Notice(tp("settings-tab_0265", found.models.length, { skipped }), 8000);
               this.display();
             } catch (e) {
               b.setDisabled(false);
-              b.setButtonText("Fetch models");
+              b.setButtonText(t("settings-tab_0162"));
               new Notice(friendlyApiError(e), 10000);
             }
           })
         );
       new Setting(section)
-        .setName("Test connection")
-        .setDesc("Sends one short request to confirm the key and model work. It generates no questions.")
+        .setName(t("settings-tab_0163"))
+        .setDesc(t("settings-tab_0164"))
         .addButton((b) =>
-          b.setButtonText("Test").onClick(async () => {
+          b.setButtonText(t("settings-tab_0165")).onClick(async () => {
             b.setDisabled(true);
-            b.setButtonText("Testing...");
+            b.setButtonText(t("settings-tab_0166"));
             try {
               const reply = await this.plugin.testAiConnection();
-              new Notice(`Connected. Reply: ${reply.slice(0, 60)}`, 6000);
+              new Notice(t("settings-tab_0266", { reply: reply.slice(0, 60) }), 6000);
             } catch (e) {
               new Notice(connectionProblem(e, ai.api.provider), 10000);
             } finally {
               b.setDisabled(false);
-              b.setButtonText("Test");
+              b.setButtonText(t("settings-tab_0167"));
             }
           })
         );
@@ -1269,13 +1257,13 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
 
     const renderOpenCode = () => {
     new Setting(section)
-      .setName("Set up and run OpenCode for me")
+      .setName(t("settings-tab_0168"))
       .setDesc(
         "Desktop only. The plugin runs OpenCode in the background (reachable only from this computer) when you use the AI chat, and stops it when Obsidian closes. " +
           "The first time you use it, the plugin sets OpenCode up for you (you'll be asked to confirm the download). Turn off to connect to a server you run yourself."
       )
-      .addToggle((t) =>
-        t.setValue(ai.managed).onChange(async (v) => {
+      .addToggle((field) =>
+        field.setValue(ai.managed).onChange(async (v) => {
           ai.managed = v;
           await this.plugin.save();
           this.display();
@@ -1284,16 +1272,16 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
 
     if (ai.managed) {
       new Setting(section)
-        .setName("Start OpenCode when Obsidian opens")
-        .setDesc("Starts it quietly in the background so your first AI message doesn't wait. It stops when Obsidian closes. Off by default.")
-        .addToggle((t) =>
-          t.setValue(!!ai.preStart).onChange(async (v) => {
+        .setName(t("settings-tab_0169"))
+        .setDesc(t("settings-tab_0170"))
+        .addToggle((field) =>
+          field.setValue(!!ai.preStart).onChange(async (v) => {
             ai.preStart = v;
             await this.plugin.save();
           })
         );
       const mgr = this.plugin.manager;
-      const status = new Setting(section).setName("Status").setDesc("");
+      const status = new Setting(section).setName(t("settings-tab_0171")).setDesc("");
       // Built only from saved settings, so drawing this page never touches the disk or starts a program.
       const statusText = () => {
         if (mgr.isRunning()) return `Running on ${mgr.conn.url}${ai.installedVersion ? ` (v${ai.installedVersion})` : ""}.`;
@@ -1310,25 +1298,25 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       const showStatus = () => status.setDesc(statusText());
       showStatus();
       status.addButton((b) =>
-        b.setButtonText("Check again").onClick(() => {
-          status.setDesc("Checking...");
+        b.setButtonText(t("settings-tab_0172")).onClick(() => {
+          status.setDesc(t("settings-tab_0173"));
           mgr
             .describe()
             .then((d) => status.setDesc(d))
-            .catch((e) => status.setDesc(`Could not check OpenCode: ${errorDetail(e)}. Check the program path below, then press Check again.`));
+            .catch((e) => status.setDesc(t("settings-tab_0267", { error: errorDetail(e) })));
         })
       );
       const guarded = (fn) => async () => {
-        if (mgr.setupBusy) return new Notice("OpenCode is already being set up. Please wait.");
+        if (mgr.setupBusy) return new Notice(t("settings-tab_0174"));
         if (ai.autoDeclined) {
           ai.autoDeclined = false;
           await this.plugin.save();
         }
-        const note = new Notice("Working...", 0);
+        const note = new Notice(t("settings-tab_0175"), 0);
         try {
           await fn((m) => note.setMessage(m));
         } catch (e) {
-          new Notice(`OpenCode setup did not finish: ${errorDetail(e)}. Check the status below, then try again.`, 10000);
+                      new Notice(t("settings-tab_0268", { error: errorDetail(e) }), 10000);
         } finally {
           note.hide();
           this.display();
@@ -1351,11 +1339,11 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       }
       status
         .addButton((b) =>
-          b.setButtonText("Download and install").onClick(
+          b.setButtonText(t("settings-tab_0176")).onClick(
             guarded(async (say) => {
               mgr.stop();
               const r = await mgr.install(say);
-              new Notice(`Installed OpenCode v${r.version} (checksum verified).`, 8000);
+              new Notice(t("settings-tab_0269", { version: r.version }), 8000);
             })
           )
         )
@@ -1369,13 +1357,13 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
         );
       section.createEl("p", {
         cls: "setting-item-description",
-        text: `Download slow or stuck? You can skip it: download the Windows zip yourself from github.com/${OPENCODE_REPO}/releases (your browser is usually faster), unzip it, and enter the path to opencode.exe under "OpenCode program" below. Or use the Direct API backend, which needs no download at all.`,
+        text: t("settings-tab_0248", { OPENCODE_REPO }),
       });
 
       let providerId = PROVIDERS[0][0];
       let apiKey = "";
       new Setting(section)
-        .setName("Connect an AI provider")
+        .setName(t("settings-tab_0177"))
         .setDesc(
           "Paste an API key and it is saved into OpenCode's own auth.json (merged with anything already there), not into your vault. " +
             "Already connected through OpenCode itself? You can skip this."
@@ -1384,48 +1372,48 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
           for (const [id, label] of PROVIDERS) d.addOption(id, label);
           d.setValue(providerId).onChange((v) => (providerId = v));
         })
-        .addText((t) => {
-          t.inputEl.type = "password";
-          t.setPlaceholder("API key").onChange((v) => (apiKey = v));
+        .addText((field) => {
+          field.inputEl.type = "password";
+          field.setPlaceholder(t("settings-tab_0178")).onChange((v) => (apiKey = v));
         })
         .addButton((b) =>
-          b.setButtonText("Save key").onClick(() => {
-            if (!apiKey.trim()) return new Notice("Paste a key first.");
+          b.setButtonText(t("settings-tab_0179")).onClick(() => {
+            if (!apiKey.trim()) return new Notice(t("settings-tab_0180"));
             try {
               const file = mgr.saveProviderKey(providerId, apiKey);
-              new Notice(`Saved to ${file}. OpenCode restarts the next time you use the AI chat.`, 8000);
+              new Notice(t("settings-tab_0181", { file }), 8000);
               apiKey = "";
               this.display();
             } catch (e) {
-              new Notice(`Could not save that provider key: ${errorDetail(e)}. Check that OpenCode's config folder is writable, then try again.`, 10000);
+              new Notice(t("settings-tab_0270", { error: errorDetail(e) }), 10000);
             }
           })
         );
 
       new Setting(section)
-        .setName("OpenCode program (optional)")
-        .setDesc("Full path to an opencode program you installed yourself. Leave empty to use the downloaded one or the one on your PATH.")
-        .addText((t) =>
-          t.setValue(ai.binaryPath).onChange(async (v) => {
+        .setName(t("settings-tab_0182"))
+        .setDesc(t("settings-tab_0183"))
+        .addText((field) =>
+          field.setValue(ai.binaryPath).onChange(async (v) => {
             ai.binaryPath = v.trim();
             await this.plugin.save();
           })
         );
     } else {
       new Setting(section)
-        .setName("Server URL")
-        .setDesc("For a server you start yourself with `opencode serve`. Default is http://127.0.0.1:4096")
-        .addText((t) =>
-          t.setValue(ai.url).onChange(async (v) => {
+        .setName(t("settings-tab_0184"))
+        .setDesc(t("settings-tab_0185"))
+        .addText((field) =>
+          field.setValue(ai.url).onChange(async (v) => {
             ai.url = v.trim();
             await this.plugin.save();
           })
         );
       new Setting(section)
-        .setName("Username")
-        .setDesc("Only used if you set OPENCODE_SERVER_PASSWORD. Defaults to opencode.")
-        .addText((t) =>
-          t.setValue(ai.username).onChange(async (v) => {
+        .setName(t("settings-tab_0186"))
+        .setDesc(t("settings-tab_0187"))
+        .addText((field) =>
+          field.setValue(ai.username).onChange(async (v) => {
             ai.username = v.trim() || "opencode";
             await this.plugin.save();
           })
@@ -1434,9 +1422,8 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       const secretPicker = secretStorage && typeof SecretComponent === "function";
       if (secretPicker) {
         new Setting(section)
-          .setName("Password")
-          .setDesc(
-            "Stored in Obsidian's Secret Storage, outside data.json. Select or create a secret. Secret Storage may be per device."
+          .setName(t("settings-tab_0188"))
+          .setDesc(t("settings-tab_0189")
           )
           .setClass("qt-settings-secret-row")
           .addComponent((el) => {
@@ -1451,16 +1438,16 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       } else {
         const savedPassword = secretStorage && ai.passwordSecret ? readSecretValue(this.app, ai.passwordSecret) : str(ai.password);
         new Setting(section)
-          .setName("Password")
+          .setName(t("settings-tab_0190"))
           .setDesc(
             secretStorage
               ? "Stored in Obsidian's Secret Storage, outside data.json. Secret Storage may be per device."
               : "Secret Storage is not available in this Obsidian version. The password stays in memory for this session unless you explicitly allow saving it below."
           )
           .setClass("qt-settings-secret-row")
-          .addText((t) => {
-            t.inputEl.type = "password";
-            t.setValue(savedPassword || this.plugin.sessionOpenCodePassword || "").onChange(async (v) => {
+          .addText((field) => {
+            field.inputEl.type = "password";
+            field.setValue(savedPassword || this.plugin.sessionOpenCodePassword || "").onChange(async (v) => {
               this.plugin.sessionOpenCodePassword = v;
               if (secretStorage) {
                 if (v) {
@@ -1482,10 +1469,10 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
           });
         if (!secretStorage) {
           new Setting(section)
-            .setName("Remember OpenCode password")
-            .setDesc("Off by default. When on, the password is saved as plain text in data.json and syncs with the vault. Leave it off to enter the password again after restarting Obsidian.")
-            .addToggle((t) =>
-              t.setValue(ai.rememberPassword === true).onChange(async (v) => {
+            .setName(t("settings-tab_0191"))
+            .setDesc(t("settings-tab_0192"))
+            .addToggle((field) =>
+              field.setValue(ai.rememberPassword === true).onChange(async (v) => {
                 ai.rememberPassword = v;
                 ai.password = v ? this.plugin.sessionOpenCodePassword || "" : "";
                 await this.plugin.save();
@@ -1496,47 +1483,46 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
     }
 
     new Setting(section)
-      .setName("Model (optional)")
-      .setDesc("Format provider/model, for example anthropic/claude-sonnet-4-5. Leave empty to use OpenCode's default.")
-      .addText((t) =>
-        t.setValue(ai.model).onChange(async (v) => {
+      .setName(t("settings-tab_0193"))
+      .setDesc(t("settings-tab_0194"))
+      .addText((field) =>
+        field.setValue(ai.model).onChange(async (v) => {
           ai.model = v.trim();
           await this.plugin.save();
         })
       );
     new Setting(section)
-      .setName("Agent (optional)")
-      .setDesc("An OpenCode agent name. Leave empty for the default. Use Test connection to see the names available.")
-      .addText((t) =>
-        t.setValue(ai.agent).onChange(async (v) => {
+      .setName(t("settings-tab_0195"))
+      .setDesc(t("settings-tab_0196"))
+      .addText((field) =>
+        field.setValue(ai.agent).onChange(async (v) => {
           ai.agent = v.trim();
           await this.plugin.save();
         })
       );
     new Setting(section)
-      .setName("Review agent edits before applying")
-      .setDesc(
-        "Agent mode only. The plugin pauses edits to your question, card and deck notes plus the current note, shows a diff, and writes only the files you approve. Closing the review discards the agent's changes. This review does not cover other files or shell commands. On by default."
+      .setName(t("settings-tab_0197"))
+      .setDesc(t("settings-tab_0198")
       )
-      .addToggle((t) =>
-        t.setValue(ai.reviewAgentEdits !== false).onChange(async (v) => {
+      .addToggle((field) =>
+        field.setValue(ai.reviewAgentEdits !== false).onChange(async (v) => {
           ai.reviewAgentEdits = v;
           await this.plugin.save();
         })
       );
     new Setting(section)
-      .setName("Allow shell commands in Agent mode")
-      .setDesc("Off by default. When on, OpenCode may run shell commands on this computer in Agent mode. The Markdown edit review does not approve or undo those commands. Leave it off unless you deliberately need them.")
-      .addToggle((t) =>
-        t.setValue(ai.agentShell === true).onChange(async (v) => {
+      .setName(t("settings-tab_0199"))
+      .setDesc(t("settings-tab_0200"))
+      .addToggle((field) =>
+        field.setValue(ai.agentShell === true).onChange(async (v) => {
           ai.agentShell = v;
           await this.plugin.save();
         })
       );
-    new Setting(section).setName("Test connection").addButton((b) =>
-      b.setButtonText("Test").onClick(async () => {
+    new Setting(section).setName(t("settings-tab_0201")).addButton((b) =>
+      b.setButtonText(t("settings-tab_0202")).onClick(async () => {
         b.setDisabled(true);
-        b.setButtonText("Testing...");
+        b.setButtonText(t("settings-tab_0203"));
         let oc = null;
         try {
           // Start the managed server before opening the client. openCode()
@@ -1553,12 +1539,12 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
             /* agents list is optional */
           }
           const version = str(ai.installedVersion).trim();
-          new Notice(`Connected to OpenCode${version ? " " + version : ""}.${names ? " Agents: " + names : ""}`, 8000);
+          new Notice(t("settings-tab_0271", { version: version ? ` ${version}` : "", agents: names ? `, ${t("settings-tab_0272", { names })}` : "" }), 8000);
         } catch (e) {
           new Notice(oc ? openCodeProblem(e, this.plugin, oc.base()) : openCodeProblem(e, this.plugin), 10000);
         } finally {
           b.setDisabled(false);
-          b.setButtonText("Test");
+          b.setButtonText(t("settings-tab_0204"));
         }
       })
     );
@@ -1572,26 +1558,28 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
     const backend = this.plugin.backend();
     const caps = this.plugin.aiCapabilities();
     const capText = Object.entries(CAPABILITY_LABELS)
-      .map(([key, label]) => `${label}: ${caps[key] ? "yes" : "no"}`)
+      .map(([key, label]) => `${label}: ${caps[key] ? t("settings-tab_0273") : t("settings-tab_0274")}`)
       .join(" · ");
     section.createEl("p", {
       cls: "setting-item-description",
-      text: `This device uses ${backend === "opencode" ? "OpenCode" : "Direct AI"}. ${capText}. Features that need a capability this backend does not have say so instead of failing silently.`,
+      text: t("settings-tab_0275", { backend: backend === "opencode" ? "OpenCode" : t("settings-tab_0276"), capabilities: capText }),
     });
     const budget = this.plugin.aiBudget();
-    const countText = `${budget.used} request${budget.used === 1 ? "" : "s"} today (~${budget.tokens.toLocaleString()} tokens, estimated)`;
+    const countText = tp("settings-tab_0277", budget.used, { tokens: budget.tokens.toLocaleString() });
     section.createEl("p", {
       cls: "setting-item-description",
-      text: `${countText}. ${budget.cap ? `${Math.max(0, budget.cap - budget.used)} left under the daily cap.` : "No daily cap is set."} Counts are kept on this device only.`,
+      text: budget.cap
+        ? t("settings-tab_0249", { countText, remaining: Math.max(0, budget.cap - budget.used) })
+        : t("settings-tab_0278", { countText }),
     });
     ai.features = ai.features && typeof ai.features === "object" ? ai.features : {};
     ai.pricing = ai.pricing && typeof ai.pricing === "object" ? ai.pricing : {};
     new Setting(section)
-      .setName("Local model pricing")
-      .setDesc("Optional. One line per model: model | USD per 1M input tokens | USD per 1M output tokens. The footer uses this only for a local estimate; no price list is fetched and no request changes.")
-      .addTextArea((t) =>
+      .setName(t("settings-tab_0205"))
+      .setDesc(t("settings-tab_0206"))
+      .addTextArea((field) =>
         t
-          .setPlaceholder("gpt-4o-mini | 0.15 | 0.60\nclaude-sonnet | 3 | 15")
+          .setPlaceholder(t("settings-tab_0207"))
           .setValue(chatPricing.pricingText(ai.pricing))
           .onChange(async (v) => {
             ai.pricing = chatPricing.parsePricingText(v);
@@ -1604,14 +1592,14 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       const support = this.plugin.aiCapabilities();
       const unsupported = !!(feature.requires && !support[feature.requires]);
       new Setting(section)
-        .setName(`${feature.label} model`)
+        .setName(t("settings-tab_0279", { feature: feature.label }))
         .setDesc(
           unsupported
-            ? `${feature.label} needs ${CAPABILITY_LABELS[feature.requires] || feature.requires}, which this backend cannot receive. Use Direct AI for this feature.`
-            : `Leave empty to use the shared model (${this.plugin.aiModelFor(feature.id) || "provider default"}). Sends: ${feature.sends}`
+            ? t("settings-tab_0284", { feature: feature.label, capability: CAPABILITY_LABELS[feature.requires] || feature.requires, backend: t("settings-tab_0276") })
+            : t("settings-tab_0285", { model: this.plugin.aiModelFor(feature.id) || t("settings-tab_0286"), sends: feature.sends })
         )
-        .addText((t) => {
-          t.setPlaceholder(this.plugin.aiModelFor(feature.id) || "provider default")
+        .addText((field) => {
+          field.setPlaceholder(this.plugin.aiModelFor(feature.id) || "provider default")
             .setValue(saved.model || "")
             .setDisabled(unsupported)
             .onChange(async (v) => {
@@ -1624,9 +1612,9 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       new Setting(section)
         .setName(name)
         .setDesc(desc)
-        .addText((t) => {
-          t.inputEl.type = "number";
-          t.setValue(String(ai.limits[key]))
+        .addText((field) => {
+          field.inputEl.type = "number";
+          field.setValue(String(ai.limits[key]))
             .onChange(async (v) => {
               const n = Math.round(Number(v));
               ai.limits[key] = Number.isFinite(n) ? Math.max(min, Math.min(max, n)) : fallback;
@@ -1658,21 +1646,21 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
       1000,
       20
     );
-    section.createEl("p", { cls: "setting-item-description", text: "What each feature sends:" });
+    section.createEl("p", { cls: "setting-item-description", text: t("settings-tab_0250") });
     for (const feature of AI_FEATURES) {
-      section.createEl("p", { cls: "setting-item-description", text: `${feature.label}: ${feature.sends}` });
+      section.createEl("p", { cls: "setting-item-description", text: t("settings-tab_0280", { feature: feature.label, sends: feature.sends }) });
     }
     section.createEl("p", {
       cls: "setting-item-description",
-      text: "Everything here is off until Enable AI features is on. Notes, pages and learner answers are treated as untrusted data, and keys are never logged.",
+      text: t("settings-tab_0251"),
     });
     }
 
     if (this.activeMcqTab === "practice") {
-    new Setting(containerEl).setName("Presets").setHeading();
+    new Setting(containerEl).setName(t("settings-tab_0208")).setHeading();
     if (!st.presets.length) {
       containerEl.createEl("p", {
-        text: "No presets yet. Set filters in the practice view and tap 'Save as preset'.",
+        text: t("settings-tab_0252"),
         cls: "setting-item-description",
       });
     }
@@ -1688,9 +1676,9 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
           .join("  |OR|  ") || "no filters";
       new Setting(containerEl)
         .setName(pr.name)
-        .setDesc(`${desc} · ${pr.mode}`)
+        .setDesc(t("settings-tab_0281", { desc, mode: pr.mode }))
         .addButton((b) =>
-          b.setButtonText("Rename").onClick(() =>
+          b.setButtonText(t("settings-tab_0209")).onClick(() =>
             new NameModal(this.app, "Rename preset", pr.name, async (name) => {
               pr.name = name;
               await this.plugin.save();
@@ -1700,7 +1688,7 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
           )
         )
         .addButton((b) =>
-          b.setButtonText("Delete").setWarning().onClick(async () => {
+          b.setButtonText(t("settings-tab_0210")).setWarning().onClick(async () => {
             st.presets = st.presets.filter((x) => x.id !== pr.id);
             if (st.activePreset === pr.id) st.activePreset = "";
             await this.plugin.save();
@@ -1774,7 +1762,7 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
 
     const categories = layout.createDiv({ cls: "qt-settings-categories" });
     categories.setAttr("role", "tablist");
-    categories.setAttr("aria-label", "Settings category");
+    categories.setAttr("aria-label", t("settings-tab_0259"));
     for (const entry of settingsCategories) {
       const active = entry.id === category.id;
       const button = categories.createEl("button", { cls: `qt-settings-category${active ? " is-active" : ""}` });
@@ -1787,7 +1775,7 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
 
     const picker = layout.createEl("select", {
       cls: "qt-settings-module-picker qt-select",
-      attr: { "aria-label": "Settings page" },
+      attr: { "aria-label": t("settings-tab_0253") },
     });
     for (const entry of settingsCategories) {
       const group = picker.createEl("optgroup", { attr: { label: entry.label } });
@@ -1801,9 +1789,9 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
     const search = searchRow.createEl("input", {
       type: "text",
       cls: "qt-settings-search",
-      attr: { placeholder: "Search settings", "aria-label": "Search settings on this page" },
+      attr: { placeholder: t("settings-tab_0254"), "aria-label": t("settings-tab_0255") },
     });
-    const reset = searchRow.createEl("button", { text: "Reset to recommended", cls: "qt-settings-reset" });
+    const reset = searchRow.createEl("button", { text: t("settings-tab_0256"), cls: "qt-settings-reset" });
     const empty = layout.createDiv({ cls: "qt-settings-search-empty qt-hint" });
     const filterItems = () => {
       const query = search.value.trim().toLowerCase();
@@ -1818,7 +1806,7 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
     };
     search.addEventListener("input", filterItems);
     reset.addEventListener("click", async () => {
-      const ok = typeof confirm === "function" ? confirm("Restore the recommended setup?\n\nThis turns modules back on and resets module, scheduler and practice defaults. Your notes, cards and review history are not changed.") : true;
+      const ok = typeof confirm === "function" ? confirm(t("settings-tab_0211")) : true;
       if (!ok) return;
       await this.plugin.resetRecommendedSettings();
       this.display();
@@ -1827,7 +1815,7 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
     const grid = layout.createDiv({ cls: `qt-settings-grid${category.pages.length === 1 ? " is-single-page" : ""}` });
     const list = grid.createDiv({ cls: "qt-settings-pages" });
     list.setAttr("role", "tablist");
-    list.setAttr("aria-label", `${category.label} settings`);
+    list.setAttr("aria-label", t("settings-tab_0282", { category: category.label }));
     for (const entryPage of category.pages) {
       const active = entryPage.id === page.id;
       const button = list.createEl("button", { cls: `qt-settings-page${active ? " is-active" : ""}` });
@@ -1844,7 +1832,7 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
     }
 
     const section = grid.createDiv({ cls: "qt-settings-section" });
-    section.createEl("p", { cls: "qt-settings-breadcrumb", text: `${category.label} · ${page.label}` });
+    section.createEl("p", { cls: "qt-settings-breadcrumb", text: t("settings-tab_0283", { category: category.label, page: page.label }) });
     const body = section.createDiv({ cls: "qt-settings-body" });
     return { body };
   }
@@ -1852,24 +1840,24 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
   renderAbout(containerEl) {
     const version = (this.plugin.manifest && this.plugin.manifest.version) || "";
     const card = containerEl.createDiv({ cls: "qt-settings-card" });
-    card.createEl("h3", { text: "MCQ Tracker" });
+    card.createEl("h3", { text: t("settings-tab_0257") });
     card.createEl("p", {
       cls: "setting-item-description",
-      text: "Turn notes and PDFs into exam-style practice across seven question formats, with spaced review, timed tests and every attempt saved on its note.",
+      text: t("settings-tab_0258"),
     });
     new Setting(containerEl)
-      .setName("Practice view")
-      .setDesc("Open the practice view to start a session, choose filters, or continue where you left off.")
-      .addButton((b) => b.setButtonText("Open practice").onClick(() => this.plugin.activateView()));
+      .setName(t("settings-tab_0212"))
+      .setDesc(t("settings-tab_0213"))
+      .addButton((b) => b.setButtonText(t("settings-tab_0214")).onClick(() => this.plugin.activateView()));
     new Setting(containerEl)
-      .setName("Export practice results")
-      .setDesc("Write a summary CSV and an attempt-history CSV to the vault root for analysis outside Obsidian.")
-      .addButton((b) => b.setButtonText("Export CSV").onClick(() => this.plugin.exportResultsCsv()));
+      .setName(t("settings-tab_0215"))
+      .setDesc(t("settings-tab_0216"))
+      .addButton((b) => b.setButtonText(t("settings-tab_0217")).onClick(() => this.plugin.exportResultsCsv()));
     new Setting(containerEl)
-      .setName("About the project")
+      .setName(t("settings-tab_0218"))
       .setDesc(version ? `Version ${version}.` : "Source code and issue tracker.")
-      .addButton((b) => b.setButtonText("GitHub repository").onClick(() => openExternal("https://github.com/ifriedenson/mcq-tracker")))
-      .addButton((b) => b.setButtonText("Report bug").onClick(() => openExternal("https://github.com/ifriedenson/mcq-tracker/issues")));
+      .addButton((b) => b.setButtonText(t("settings-tab_0219")).onClick(() => openExternal("https://github.com/ifriedenson/mcq-tracker")))
+      .addButton((b) => b.setButtonText(t("settings-tab_0220")).onClick(() => openExternal("https://github.com/ifriedenson/mcq-tracker/issues")));
   }
 }
 

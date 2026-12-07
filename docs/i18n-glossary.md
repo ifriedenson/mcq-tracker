@@ -132,9 +132,13 @@ left word for the concept, the Spanish uses the right word — no synonyms.
 
 ## Tone rules
 
-- Neutral phrasing, no “tú” where it reads odd: prefer infinitive
-  (“Practicar”, “Importar”) or impersonal (“Se ha creado 1 nota” is stiff —
-  prefer “Nota creada”, “Importación completa”).
+- UI-conventional imperatives are fine (“Elige”, “Pulsa”, “Guarda”,
+  “Escribe”, “Añade”): standard es-ES software language, not odd tuteo.
+  Possessives (“tus notas”, “tu resumen”, “mis notas”) are natural too.
+  Forbidden: the explicit subject “tú”, object pronouns (“te”, “contigo”)
+  and intimate phrasing — prefer infinitive (“Practicar”, “Importar”) or
+  impersonal (“Nota creada”, “Importación completa”; never the stiff
+  “Se ha creado 1 nota”).
 - Success notices: short past participle (“Guardado”, “Importado”,
   “Nota creada”) instead of “Se ha …”.
 - Errors: “No se pudo …” is fine and natural (“No se pudo abrir la nota”).

@@ -1,0 +1,590 @@
+{
+  "import-modal_0001": {
+    "en": "Choose...",
+    "ctx": "dropdown option @745",
+    "vars": []
+  },
+  "import-modal_0002": {
+    "en": "OpenCode agent (writes the files itself)",
+    "ctx": "dropdown option @1082",
+    "vars": []
+  },
+  "import-modal_0003": {
+    "en": "Direct AI (you review first)",
+    "ctx": "dropdown option @1083",
+    "vars": []
+  },
+  "import-modal_0004": {
+    "en": "Preparing import...",
+    "ctx": "new Notice @186",
+    "vars": []
+  },
+  "import-modal_0005": {
+    "en": "Overnight import: no files to import.",
+    "ctx": "new Notice @395",
+    "vars": []
+  },
+  "import-modal_0006": {
+    "en": "Overnight import: turn on AI features first, then resume the queue.",
+    "ctx": "new Notice @401",
+    "vars": []
+  },
+  "import-modal_0007": {
+    "en": "Files from this device",
+    "ctx": ".setName @736",
+    "vars": []
+  },
+  "import-modal_0008": {
+    "en": "Choose files...",
+    "ctx": ".setButtonText @738",
+    "vars": []
+  },
+  "import-modal_0009": {
+    "en": "...or a file already in your vault",
+    "ctx": ".setName @744",
+    "vars": []
+  },
+  "import-modal_0010": {
+    "en": "Choose a file first.",
+    "ctx": ".setText @823",
+    "vars": []
+  },
+  "import-modal_0011": {
+    "en": "Enter the PDF password first.",
+    "ctx": ".setText @950",
+    "vars": []
+  },
+  "import-modal_0012": {
+    "en": "Example: Questions/SAT Practice Test 1",
+    "ctx": ".setPlaceholder @1066",
+    "vars": []
+  },
+  "import-modal_0013": {
+    "en": "Who writes the notes",
+    "ctx": ".setName @1079",
+    "vars": []
+  },
+  "import-modal_0014": {
+    "en": "Capture figures and pictures (PDF only)",
+    "ctx": ".setName @1087",
+    "vars": []
+  },
+  "import-modal_0015": {
+    "en": "Draws each PDF page, cuts out charts, diagrams and images, saves them in an images folder next to the notes, and shows them in the questions that use them. Other formats are imported as text.",
+    "ctx": ".setDesc @1088",
+    "vars": []
+  },
+  "import-modal_0016": {
+    "en": "Also save a picture of every page",
+    "ctx": ".setName @1091",
+    "vars": []
+  },
+  "import-modal_0017": {
+    "en": "A backup for when a figure isn't cut out cleanly. Uses more space.",
+    "ctx": ".setDesc @1092",
+    "vars": []
+  },
+  "import-modal_0018": {
+    "en": "Question id prefix",
+    "ctx": ".setName @1112",
+    "vars": []
+  },
+  "import-modal_0019": {
+    "en": "Ids look like PREFIX-Q01. Blank uses the file's name.",
+    "ctx": ".setDesc @1112",
+    "vars": []
+  },
+  "import-modal_0020": {
+    "en": "Pages or slides (optional)",
+    "ctx": ".setName @1113",
+    "vars": []
+  },
+  "import-modal_0021": {
+    "en": "Blank means every page or slide. Example: 1-12 or 2,4,6-8. Try a few first to check the result and the cost.",
+    "ctx": ".setDesc @1113",
+    "vars": []
+  },
+  "import-modal_0022": {
+    "en": "Choose files first.",
+    "ctx": "new Notice @1377",
+    "vars": []
+  },
+  "import-modal_0023": {
+    "en": "Choose a file first.",
+    "ctx": "new Notice @1586",
+    "vars": []
+  },
+  "import-modal_0024": {
+    "en": "Type a name for the new folder.",
+    "ctx": "new Notice @1591",
+    "vars": []
+  },
+  "import-modal_0025": {
+    "en": "Opening...",
+    "ctx": ".setText @2846",
+    "vars": []
+  },
+  "import-modal_0026": {
+    "en": "Delete this import?\\n\\n{folder}\\n\\nThis moves the source file copy, pictures and question notes to trash. This cannot be undone here (restore from Obsidian trash).",
+    "ctx": "confirm @2853",
+    "vars": [
+      "folder"
+    ]
+  },
+  "import-modal_0027": {
+    "en": "Deleting...",
+    "ctx": ".setText @2857",
+    "vars": []
+  },
+  "import-modal_0028": {
+    "en": "Delete this import",
+    "ctx": ".setText @2863",
+    "vars": []
+  },
+  "import-modal_0029": {
+    "en": "Import progress",
+    "ctx": "prop \"aria-label\": @195",
+    "vars": []
+  },
+  "import-modal_0030": {
+    "en": "Cancel",
+    "ctx": "prop text: @805",
+    "vars": []
+  },
+  "import-modal_0031": {
+    "en": "Paste questions instead (works offline)",
+    "ctx": "prop text: @809",
+    "vars": []
+  },
+  "import-modal_0032": {
+    "en": "This PDF needs a password",
+    "ctx": "prop text: @925",
+    "vars": []
+  },
+  "import-modal_0033": {
+    "en": "PDF password",
+    "ctx": "prop \"aria-label\": @933",
+    "vars": []
+  },
+  "import-modal_0034": {
+    "en": "Unlock PDF",
+    "ctx": "prop text: @952",
+    "vars": []
+  },
+  "import-modal_0035": {
+    "en": "Nothing has been written to your vault yet. The unreadable files will be skipped.",
+    "ctx": "prop text: @968",
+    "vars": []
+  },
+  "import-modal_0036": {
+    "en": "Choose other files",
+    "ctx": "prop text: @978",
+    "vars": []
+  },
+  "import-modal_0037": {
+    "en": "Continue to AI setup",
+    "ctx": "prop text: @979",
+    "vars": []
+  },
+  "import-modal_0038": {
+    "en": "This file is readable",
+    "ctx": "prop text: @984",
+    "vars": []
+  },
+  "import-modal_0039": {
+    "en": "No numbered question starts were spotted. The AI will do the real count on the next step.",
+    "ctx": "prop text: @989",
+    "vars": []
+  },
+  "import-modal_0040": {
+    "en": "Next, connect AI to turn this file into question notes. Nothing has been written to your vault yet.",
+    "ctx": "prop text: @992",
+    "vars": []
+  },
+  "import-modal_0041": {
+    "en": "Choose another file",
+    "ctx": "prop text: @999",
+    "vars": []
+  },
+  "import-modal_0042": {
+    "en": "Continue to AI setup",
+    "ctx": "prop text: @1000",
+    "vars": []
+  },
+  "import-modal_0043": {
+    "en": "This file can't be read",
+    "ctx": "prop text: @1006",
+    "vars": []
+  },
+  "import-modal_0044": {
+    "en": "Nothing was added to your vault. Try a file with selectable text, or paste questions instead.",
+    "ctx": "prop text: @1010",
+    "vars": []
+  },
+  "import-modal_0045": {
+    "en": "Choose another file",
+    "ctx": "prop text: @1012",
+    "vars": []
+  },
+  "import-modal_0046": {
+    "en": "Cancel",
+    "ctx": "prop text: @1013",
+    "vars": []
+  },
+  "import-modal_0047": {
+    "en": "Queued",
+    "ctx": "prop text: @1054",
+    "vars": []
+  },
+  "import-modal_0048": {
+    "en": "Properties added to every note (optional)",
+    "ctx": "prop text: @1105",
+    "vars": []
+  },
+  "import-modal_0049": {
+    "en": "AI fills these automatically; open to override",
+    "ctx": "prop text: @1106",
+    "vars": []
+  },
+  "import-modal_0050": {
+    "en": "You do not need to fill these in. By default, the AI reads each property from the file for every question and adds it automatically. To override that, type a value here: it is used for every note even when the file says something different. Leave a box blank to keep the AI's value.",
+    "ctx": "prop text: @1107",
+    "vars": []
+  },
+  "import-modal_0051": {
+    "en": "Where the file doesn't show an answer or explanation, the AI writes one and says so at the top of that note, with the model name and today's date. AI answers can be wrong, so check them. The file's text is sent to your AI provider, which may charge for long files. A copy of the original file is saved in the new folder with the notes.",
+    "ctx": "prop text: @1112",
+    "vars": []
+  },
+  "import-modal_0052": {
+    "en": "Cancel",
+    "ctx": "prop text: @1113",
+    "vars": []
+  },
+  "import-modal_0053": {
+    "en": "Overnight imports skip every review click and dialog: each file writes its notes, every note still gets its blind check, and a log note summarizes the run in the morning.",
+    "ctx": "prop text: @1118",
+    "vars": []
+  },
+  "import-modal_0054": {
+    "en": "Starting...",
+    "ctx": "prop text: @1612",
+    "vars": []
+  },
+  "import-modal_0055": {
+    "en": "Add more files...",
+    "ctx": "prop text: @1617",
+    "vars": []
+  },
+  "import-modal_0056": {
+    "en": "Add more files… joins another PDF, PowerPoint or Word file to the queue behind this one.",
+    "ctx": "prop text: @1619",
+    "vars": []
+  },
+  "import-modal_0057": {
+    "en": "Import progress",
+    "ctx": "prop \"aria-label\": @1622",
+    "vars": []
+  },
+  "import-modal_0058": {
+    "en": "Advanced import controls (Undo, stop options)",
+    "ctx": "prop text: @1629",
+    "vars": []
+  },
+  "import-modal_0059": {
+    "en": "Only open this if the import is stuck or you picked the wrong files. Most imports finish without touching these.",
+    "ctx": "prop text: @1633",
+    "vars": []
+  },
+  "import-modal_0060": {
+    "en": "Import progress",
+    "ctx": "prop \"aria-label\": @2337",
+    "vars": []
+  },
+  "import-modal_0061": {
+    "en": "Saved in {folder}, together with a copy of the original file.",
+    "ctx": "success line, no images",
+    "vars": [
+      "folder"
+    ],
+    "es": ""
+  },
+  "import-modal_0062": {
+    "en": "The notes they repeated were left alone, and the rest of this import was not touched.",
+    "ctx": "prop text: @2351",
+    "vars": []
+  },
+  "import-modal_0063": {
+    "en": "The copied source and any empty folders this attempt created were removed.",
+    "ctx": "prop text: @2356",
+    "vars": []
+  },
+  "import-modal_0064": {
+    "en": "Skipped {s}",
+    "ctx": "prop text: @2368",
+    "vars": [
+      "s"
+    ]
+  },
+  "import-modal_0065": {
+    "en": "If the agent was waiting to be allowed to create files, allow file edits for this vault in your OpenCode permissions and try again.",
+    "ctx": "prop text: @2368",
+    "vars": []
+  },
+  "import-modal_0066": {
+    "en": "Open AI settings",
+    "ctx": "prop text: @2371",
+    "vars": []
+  },
+  "import-modal_0067": {
+    "en": "These have the same question ID as a note you already have, so no new note was made.",
+    "ctx": "prop text: @2389",
+    "vars": []
+  },
+  "import-modal_0068": {
+    "en": "These new notes have the same question ID as another note. Keep them or move them to the trash.",
+    "ctx": "prop text: @2400",
+    "vars": []
+  },
+  "import-modal_0069": {
+    "en": "Save this list as a note",
+    "ctx": "prop text: @2450",
+    "vars": []
+  },
+  "import-modal_0070": {
+    "en": "Checking answers",
+    "ctx": "prop text: @2534",
+    "vars": []
+  },
+  "import-modal_0071": {
+    "en": "Starting...",
+    "ctx": "prop text: @2535",
+    "vars": []
+  },
+  "import-modal_0072": {
+    "en": "Stop",
+    "ctx": "prop text: @2537",
+    "vars": []
+  },
+  "import-modal_0073": {
+    "en": "The other files will continue.",
+    "ctx": "prop text: @2645",
+    "vars": []
+  },
+  "import-modal_0074": {
+    "en": "Couldn't import",
+    "ctx": "prop text: @2649",
+    "vars": []
+  },
+  "import-modal_0075": {
+    "en": "Back",
+    "ctx": "prop text: @2652",
+    "vars": []
+  },
+  "import-modal_0076": {
+    "en": "Close",
+    "ctx": "prop text: @2654",
+    "vars": []
+  },
+  "import-modal_0077": {
+    "en": "Try a smaller page range, or check that the file contains questions with readable text.",
+    "ctx": "prop text: @2672",
+    "vars": []
+  },
+  "import-modal_0078": {
+    "en": "Back",
+    "ctx": "prop text: @2673",
+    "vars": []
+  },
+  "import-modal_0079": {
+    "en": "Check these against the original file. Answers the AI wrote itself are marked, and will be labelled at the top of the note. Untick anything you don't want.",
+    "ctx": "prop text: @2678",
+    "vars": []
+  },
+  "import-modal_0080": {
+    "en": "Include this question",
+    "ctx": "prop \"aria-label\": @2695",
+    "vars": []
+  },
+  "import-modal_0081": {
+    "en": "Select all",
+    "ctx": "prop text: @2722",
+    "vars": []
+  },
+  "import-modal_0082": {
+    "en": "Select none",
+    "ctx": "prop text: @2723",
+    "vars": []
+  },
+  "import-modal_0083": {
+    "en": "Back",
+    "ctx": "prop text: @2725",
+    "vars": []
+  },
+  "import-modal_0084": {
+    "en": "Add more files...",
+    "ctx": "prop text: @2733",
+    "vars": []
+  },
+  "import-modal_0085": {
+    "en": "Creating notes",
+    "ctx": "prop text: @2739",
+    "vars": []
+  },
+  "import-modal_0086": {
+    "en": "Working...",
+    "ctx": "prop text: @2740",
+    "vars": []
+  },
+  "import-modal_0087": {
+    "en": "Close",
+    "ctx": "prop text: @2821",
+    "vars": []
+  },
+  "import-modal_0088": {
+    "en": "Practice now",
+    "ctx": "prop text: @2825",
+    "vars": []
+  },
+  "import-modal_0089": {
+    "en": "Delete this import",
+    "ctx": "prop text: @2838",
+    "vars": []
+  },
+  "import-modal_0090": {
+    "en": "No password was entered. Nothing was imported.",
+    "ctx": "thrown error @1683",
+    "vars": []
+  },
+  "import-modal_0091": {
+    "en": "OpenCode did not return a session id.",
+    "ctx": "thrown error @1796",
+    "vars": []
+  },
+  "import-modal_0092": {
+    "en": "OpenCode did not return a session id.",
+    "ctx": "thrown error @1842",
+    "vars": []
+  },
+  "import-modal_0093": {
+    "en": "OpenCode did not return a session id.",
+    "ctx": "thrown error @1858",
+    "vars": []
+  },
+  "import-modal_0094": {
+    "en": "less than 10 seconds left",
+    "ctx": "returned text @28",
+    "vars": []
+  },
+  "import-modal_0095": {
+    "en": "about {seconds} seconds left",
+    "ctx": "returned text @30",
+    "vars": [
+      "seconds"
+    ]
+  },
+  "import-modal_0096": {
+    "en": "OpenCode reported an error with no details.",
+    "ctx": "returned text @234",
+    "vars": []
+  },
+  "import-modal_0097": {
+    "en": "OpenCode could not write this file: {message}.{seen} {advice}",
+    "ctx": "returned text @245",
+    "vars": [
+      "message",
+      "seen",
+      "advice"
+    ]
+  },
+  "import-modal_0061_images.one": {
+    "en": "Saved in {folder}, together with a copy of the original file and {count} picture cut from it (in the images folder).",
+    "ctx": "success line, one image",
+    "vars": [
+      "folder",
+      "count"
+    ],
+    "es": ""
+  },
+  "import-modal_0061_images.other": {
+    "en": "Saved in {folder}, together with a copy of the original file and {count} pictures cut from it (in the images folder).",
+    "ctx": "success line, several images",
+    "vars": [
+      "folder",
+      "count"
+    ],
+    "es": ""
+  },
+  "import-modal_password_needed": {
+    "en": "\"{file}\" needs a password. Unlock it first, or import it by hand.",
+    "ctx": "import-modal manual",
+    "vars": [
+      "file"
+    ],
+    "es": "\"{file}\" necesita contraseña. Desbloquearlo primero o importarlo a mano."
+  },
+  "import-modal_this_file": {
+    "en": "This file",
+    "ctx": "import-modal manual",
+    "vars": [],
+    "es": "Este archivo"
+  },
+  "import-modal_moved_trash.one": {
+    "en": "Moved {count} note to the trash.",
+    "ctx": "import-modal manual",
+    "vars": [
+      "count"
+    ],
+    "es": "Movida {count} nota a la papelera."
+  },
+  "import-modal_moved_trash.other": {
+    "en": "Moved {count} notes to the trash.",
+    "ctx": "import-modal manual",
+    "vars": [
+      "count"
+    ],
+    "es": "Movidas {count} notas a la papelera."
+  },
+  "import-modal_save_list_failed": {
+    "en": "Couldn't save the list: {detail}.",
+    "ctx": "import-modal manual",
+    "vars": [
+      "detail"
+    ],
+    "es": "No se pudo guardar la lista: {detail}."
+  },
+  "import-modal_create_n.one": {
+    "en": "Create {count} note",
+    "ctx": "import-modal manual",
+    "vars": [
+      "count"
+    ],
+    "es": "Crear {count} nota"
+  },
+  "import-modal_create_n.other": {
+    "en": "Create {count} notes",
+    "ctx": "import-modal manual",
+    "vars": [
+      "count"
+    ],
+    "es": "Crear {count} notas"
+  },
+  "import-modal_add_of.one": {
+    "en": "Add {n} of {count} question.",
+    "ctx": "import-modal manual",
+    "vars": [
+      "n",
+      "count"
+    ],
+    "es": "Añadir {n} de {count} pregunta."
+  },
+  "import-modal_add_of.other": {
+    "en": "Add {n} of {count} questions.",
+    "ctx": "import-modal manual",
+    "vars": [
+      "n",
+      "count"
+    ],
+    "es": "Añadir {n} de {count} preguntas."
+  }
+}

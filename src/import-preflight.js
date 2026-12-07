@@ -1,3 +1,4 @@
+const { t, tp } = require("./strings");
 "use strict";
 /*
  * Local readability gate for the document-to-question import. It only looks at
@@ -27,7 +28,7 @@ function likelyQuestionCount(pages) {
 
 function unreadableMessage(kind, label) {
   if (kind === "pdf") {
-    return `This PDF has almost no readable text, so it is probably scanned images. Scanned PDFs aren't supported yet. ${OCR_HINT}`;
+    return t("import-preflight_0001", { OCR_HINT });
   }
   return `This ${label || "document"} file has almost no readable text. If it is a scanned document, ${OCR_HINT}`;
 }
@@ -65,7 +66,7 @@ function summaryText(check) {
   if (likely > 0) {
     return `Read ${pageText} (${charText}). About ${likely} question start${likely === 1 ? "" : "s"} spotted.`;
   }
-  return `Read ${pageText} (${charText}). No numbered question starts spotted yet.`;
+  return t("import-preflight_0002", { pageText, charText });
 }
 
 module.exports = {

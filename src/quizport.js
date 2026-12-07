@@ -4,7 +4,7 @@
  * quizport.io. A block can contain the JSON directly:
  *
  *   {
- *     "title": "Capitals",
+ *     "title": t("quizport_0001"),
  *     "questions": [
  *       {
  *         "question": "What is the capital of France?",
@@ -26,6 +26,7 @@
  * scheduler state.
  */
 const { str } = require("./util");
+const { t, tp } = require("./strings");
 
 const LETTERS = "ABCDEFGH";
 
@@ -136,11 +137,11 @@ function parseQuizPortData(data) {
     result.tags = Array.isArray(data.tags) ? data.tags.map(line).filter(Boolean) : [];
     result.shuffle = data.shuffle === true;
   } else {
-    result.issues.push("Add a QuizPort object with a questions array, or a question array.");
+    result.issues.push(t("quizport_issue_object"));
     return result;
   }
   if (!list.length) {
-    result.issues.push("This QuizPort quiz has no questions.");
+    result.issues.push(t("quizport_issue_empty"));
     return result;
   }
   list.forEach((raw, index) => {
@@ -154,7 +155,7 @@ function parseQuizPortBlock(source) {
   const raw = str(source).replace(/\r\n?/g, "\n").trim();
   const result = emptyResult();
   if (!raw) {
-    result.issues.push("Add QuizPort JSON or a file: path.");
+    result.issues.push(t("quizport_issue_file"));
     return result;
   }
   if (/^[\[{]/.test(raw)) {
@@ -164,7 +165,7 @@ function parseQuizPortBlock(source) {
       parsed.shuffle = parsed.shuffle || (data && data.shuffle === true);
       return parsed;
     } catch (e) {
-      result.issues.push("That quizport block is not valid JSON.");
+      result.issues.push(t("quizport_issue_json"));
       return result;
     }
   }
@@ -180,7 +181,7 @@ function parseQuizPortBlock(source) {
   }
   const jsonText = jsonLines.join("\n").trim();
   if (!jsonText) {
-    if (!result.file) result.issues.push("Add QuizPort JSON or a file: path.");
+    if (!result.file) result.issues.push(t("quizport_issue_file"));
     return result;
   }
   try {
@@ -188,7 +189,7 @@ function parseQuizPortBlock(source) {
     parsed.shuffle = result.shuffle || parsed.shuffle;
     return parsed;
   } catch (e) {
-    result.issues.push("That quizport block is not valid JSON.");
+    result.issues.push(t("quizport_issue_json"));
     return result;
   }
 }

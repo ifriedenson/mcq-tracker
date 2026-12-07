@@ -1,4 +1,5 @@
 "use strict";
+const { t, tp } = require("./strings");
 /*
  * Bounded undo/redo history for the Reference graph expression list.
  *
@@ -75,7 +76,7 @@ function canRedo(history) {
 /** Record the state before a mutation; a new edit always drops the redo stack. */
 function pushHistory(history, snapshot) {
   const value = normalizeHistory(history);
-  if (!Array.isArray(snapshot)) return Object.assign(refusal("snapshot", "The expression list snapshot is not a list."), { history: value });
+  if (!Array.isArray(snapshot)) return Object.assign(refusal("snapshot", t("graph-history_snapshot_list")), { history: value });
   const rows = snapshotRows(snapshot);
   const past = value.past.length && sameRows(value.past[value.past.length - 1], rows)
     ? value.past
@@ -85,7 +86,7 @@ function pushHistory(history, snapshot) {
 
 function undoHistory(history, current) {
   const value = normalizeHistory(history);
-  if (!value.past.length) return Object.assign(refusal("empty", "Nothing to undo."), { history: value });
+  if (!value.past.length) return Object.assign(refusal("empty", t("graph-history_nothing_undo")), { history: value });
   const snapshot = value.past[value.past.length - 1];
   return {
     ok: true,
@@ -100,7 +101,7 @@ function undoHistory(history, current) {
 
 function redoHistory(history, current) {
   const value = normalizeHistory(history);
-  if (!value.future.length) return Object.assign(refusal("empty", "Nothing to redo."), { history: value });
+  if (!value.future.length) return Object.assign(refusal("empty", t("graph-history_nothing_redo")), { history: value });
   const snapshot = value.future[value.future.length - 1];
   return {
     ok: true,
@@ -115,9 +116,9 @@ function redoHistory(history, current) {
 
 /** Copy one expression row and insert the copy directly below it. */
 function duplicateRows(rows, index) {
-  if (!Array.isArray(rows)) return refusal("rows", "The expression list is not a list.");
-  if (!Number.isInteger(index) || index < 0 || index >= rows.length) return refusal("index", "There is no expression at that position.");
-  if (rows[index] && typeof rows[index].folder === "string") return refusal("folder", "Folders cannot be duplicated.");
+  if (!Array.isArray(rows)) return refusal("rows", t("graph-history_rows_list"));
+  if (!Number.isInteger(index) || index < 0 || index >= rows.length) return refusal("index", t("graph-history_no_position"));
+  if (rows[index] && typeof rows[index].folder === "string") return refusal("folder", t("graph-history_no_dup_folder"));
   const copy = cloneRow(rows[index]);
   const next = snapshotRows(rows);
   next.splice(index + 1, 0, copy);
@@ -126,18 +127,18 @@ function duplicateRows(rows, index) {
 
 function listSummary(rows) {
   const count = Array.isArray(rows) ? rows.filter((row) => !(row && typeof row.folder === "string")).length : 0;
-  return count === 1 ? "The list has 1 expression." : `The list has ${count} expressions.`;
+  return tp("graph-history_list", count);
 }
 
 function historyMessage(action, rows, index) {
   const summary = listSummary(rows);
-  if (action === "undo") return `Undid the last expression change. ${summary}`;
-  if (action === "redo") return `Redid the expression change. ${summary}`;
-  if (action === "duplicate") return `Duplicated expression ${Number(index) + 1}. ${summary}`;
-  if (action === "add") return `Added an expression. ${summary}`;
-  if (action === "remove") return `Removed expression ${Number(index) + 1}. ${summary}`;
-  if (action === "folder") return `Changed the folders. ${summary}`;
-  return `Expression list changed. ${summary}`;
+  if (action === "undo") return t("graph-history_undid", { summary });
+  if (action === "redo") return t("graph-history_redid", { summary });
+  if (action === "duplicate") return t("graph-history_duplicated", { index: Number(index) + 1, summary });
+  if (action === "add") return t("graph-history_added", { summary });
+  if (action === "remove") return t("graph-history_removed", { index: Number(index) + 1, summary });
+  if (action === "folder") return t("graph-history_folders", { summary });
+  return t("graph-history_changed", { summary });
 }
 
 module.exports = {

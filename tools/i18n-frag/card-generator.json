@@ -1,0 +1,42 @@
+{
+  "card-generator_0001": {
+    "en": "Inline (front :: back)",
+    "ctx": "prop label: @12",
+    "vars": []
+  },
+  "card-generator_0002": {
+    "en": "Multiline (separator on its own line)",
+    "ctx": "prop label: @13",
+    "vars": []
+  },
+  "card-generator_0003": {
+    "en": "Create tracked card notes",
+    "ctx": "prop label: @16",
+    "vars": []
+  },
+  "card-generator_0004": {
+    "en": "Save as a Spaced Repetition quiz note",
+    "ctx": "prop label: @17",
+    "vars": []
+  },
+  "card-generator_0005": {
+    "en": "Insert into this note (not tracked)",
+    "ctx": "prop label: @18",
+    "vars": []
+  },
+  "card-generator_0006": {
+    "en": "Selection if available, otherwise the whole note",
+    "ctx": "prop label: @21",
+    "vars": []
+  },
+  "card-generator_0007": {
+    "en": "Whole note",
+    "ctx": "prop label: @22",
+    "vars": []
+  },
+  "card-generator_0008": {
+    "en": "Selection only",
+    "ctx": "prop label: @23",
+    "vars": []
+  }
+}

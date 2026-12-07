@@ -1,33 +1,34 @@
 "use strict";
 const { Setting } = require("obsidian");
 const { normalizePomodoroSettings } = require("./pomodoro");
+const { t, tp } = require("./strings");
 
 function numberSetting(container, name, description, value, min, max, onChange) {
   new Setting(container)
     .setName(name)
     .setDesc(description)
-    .addText((t) => {
-      t.inputEl.type = "number";
-      t.inputEl.min = String(min);
-      t.inputEl.max = String(max);
-      t.setValue(String(value));
-      t.onChange(onChange);
+    .addText((field) => {
+      field.inputEl.type = "number";
+      field.inputEl.min = String(min);
+      field.inputEl.max = String(max);
+      field.setValue(String(value));
+      field.onChange(onChange);
     });
 }
 
 function renderPomodoroSettings(containerEl, plugin, redisplay) {
   const st = plugin.settings;
   st.pomodoro = normalizePomodoroSettings(st.pomodoro);
-  containerEl.createEl("h2", { text: "Pomodoro" });
+  containerEl.createEl("h2", { text: t("pomodoro-settings_0012") });
   containerEl.createEl("p", {
     cls: "setting-item-description",
-    text: "A local focus timer with work, short-break and long-break phases. It is separate from the practice timer and stores only timer state in plugin data.",
+    text: t("pomodoro-settings_0013"),
   });
   new Setting(containerEl)
-    .setName("Enable Pomodoro")
-    .setDesc("Adds a timer view, ribbon button, status-bar clock and commands.")
-    .addToggle((t) =>
-      t.setValue(plugin.pomodoroEnabled()).onChange(async (v) => {
+    .setName(t("pomodoro-settings_0001"))
+    .setDesc(t("pomodoro-settings_0002"))
+    .addToggle((field) =>
+      field.setValue(plugin.pomodoroEnabled()).onChange(async (v) => {
         st.pomodoro.enabled = v;
         await plugin.save();
         plugin.onPomodoroToggled();
@@ -60,36 +61,36 @@ function renderPomodoroSettings(containerEl, plugin, redisplay) {
     plugin.refreshPomodoro();
   });
   new Setting(containerEl)
-    .setName("Start breaks automatically")
-    .setDesc("When a focus phase ends, start the break without pressing Start.")
-    .addToggle((t) =>
-      t.setValue(st.pomodoro.autoStartBreaks).onChange(async (v) => {
+    .setName(t("pomodoro-settings_0003"))
+    .setDesc(t("pomodoro-settings_0004"))
+    .addToggle((field) =>
+      field.setValue(st.pomodoro.autoStartBreaks).onChange(async (v) => {
         st.pomodoro.autoStartBreaks = v;
         await plugin.save();
       })
     );
   new Setting(containerEl)
-    .setName("Start focus automatically")
-    .setDesc("When a break ends, start the next focus phase automatically.")
-    .addToggle((t) =>
-      t.setValue(st.pomodoro.autoStartWork).onChange(async (v) => {
+    .setName(t("pomodoro-settings_0005"))
+    .setDesc(t("pomodoro-settings_0006"))
+    .addToggle((field) =>
+      field.setValue(st.pomodoro.autoStartWork).onChange(async (v) => {
         st.pomodoro.autoStartWork = v;
         await plugin.save();
       })
     );
   new Setting(containerEl)
-    .setName("Sound when a phase ends")
-    .setDesc("Play a short local chime when a focus or break phase completes. It uses the system audio output; no sound file is downloaded.")
-    .addToggle((t) =>
-      t.setValue(st.pomodoro.soundEnabled !== false).onChange(async (v) => {
+    .setName(t("pomodoro-settings_0007"))
+    .setDesc(t("pomodoro-settings_0008"))
+    .addToggle((field) =>
+      field.setValue(st.pomodoro.soundEnabled !== false).onChange(async (v) => {
         st.pomodoro.soundEnabled = v;
         await plugin.save();
       })
     );
   new Setting(containerEl)
-    .setName("Open the timer")
-    .setDesc("The status-bar clock and ribbon button open the same view.")
-    .addButton((b) => b.setButtonText("Open Pomodoro").onClick(() => plugin.activatePomodoro()));
+    .setName(t("pomodoro-settings_0009"))
+    .setDesc(t("pomodoro-settings_0010"))
+    .addButton((b) => b.setButtonText(t("pomodoro-settings_0011")).onClick(() => plugin.activatePomodoro()));
 }
 
 module.exports = { renderPomodoroSettings };

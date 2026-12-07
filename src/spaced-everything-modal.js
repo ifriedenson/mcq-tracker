@@ -2,6 +2,7 @@
 const { QtModal } = require("./a11y");
 const { Modal, Notice } = require("obsidian");
 const { str } = require("./util");
+const { t, tp } = require("./strings");
 
 /** Capture a thought into a new note that is already onboarded to Spaced Everything. */
 class SpacedEverythingCaptureModal extends QtModal {
@@ -22,14 +23,14 @@ class SpacedEverythingCaptureModal extends QtModal {
   draw() {
     const el = this.contentEl;
     el.empty();
-    el.createEl("h3", { text: "Capture thought" });
+    el.createEl("h3", { text: t("spaced-everything-modal_0001") });
     el.createDiv({
       cls: "qt-hint",
-      text: "Create an onboarded note from your thought. The title and note templates support {{date}}, {{time}}, {{unixtime}} and {{thought}}.",
+      text: t("spaced-everything-modal_0002"),
     });
     this.box = el.createEl("textarea", {
       cls: "qt-spaced-capture-text",
-      attr: { rows: "9", placeholder: "Write the thought you want to develop…", "aria-label": "Thought" },
+      attr: { rows: "9", placeholder: t("spaced-everything-modal_0003"), "aria-label": t("spaced-everything-modal_0004") },
     });
     this.box.value = this.text;
     this.box.addEventListener("input", () => (this.text = this.box.value));
@@ -38,7 +39,7 @@ class SpacedEverythingCaptureModal extends QtModal {
     const create = row.createEl("button", { text: this.busy ? "Creating…" : "Create thought", cls: "mod-cta" });
     create.disabled = this.busy;
     create.addEventListener("click", () => this.create());
-    row.createEl("button", { text: "Cancel" }).addEventListener("click", () => this.close());
+    row.createEl("button", { text: t("spaced-everything-modal_0005") }).addEventListener("click", () => this.close());
   }
 
   async create() {

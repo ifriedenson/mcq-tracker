@@ -1,0 +1,124 @@
+{
+  "quizport-view_0001": {
+    "en": "Hint",
+    "ctx": ".setText @109",
+    "vars": [],
+    "es": "Pista"
+  },
+  "quizport-view_0002": {
+    "en": "Restart quiz",
+    "ctx": "prop text: @95",
+    "vars": [],
+    "es": "Reiniciar cuestionario"
+  },
+  "quizport-view_0003": {
+    "en": "Show hint",
+    "ctx": "prop text: @106",
+    "vars": [],
+    "es": "Mostrar pista"
+  },
+  "quizport-view_0004": {
+    "en": "Submit answer",
+    "ctx": "prop text: @155",
+    "vars": [],
+    "es": "Enviar respuesta"
+  },
+  "quizport-view_0005": {
+    "en": "QuizPort file \"{file}\" was not found in the vault.",
+    "es": "No se encontró en el vault el archivo QuizPort «{file}».",
+    "ctx": "issue push",
+    "vars": [
+      "file"
+    ]
+  },
+  "quizport-view_0006": {
+    "en": "That QuizPort file is not valid JSON.",
+    "es": "Ese archivo QuizPort no es JSON válido.",
+    "ctx": "issue push",
+    "vars": []
+  },
+  "quizport-view_summary.one": {
+    "en": "{count} question · choose an answer",
+    "es": "{count} pregunta pendiente de respuesta",
+    "ctx": "summary status",
+    "vars": [
+      "count"
+    ]
+  },
+  "quizport-view_summary.other": {
+    "en": "{count} questions · choose an answer",
+    "es": "{count} preguntas pendientes de respuesta",
+    "ctx": "summary status",
+    "vars": [
+      "count"
+    ]
+  },
+  "quizport-view_0007": {
+    "en": "Score: {percent}% · {answered}/{total} answered",
+    "es": "Puntuación: {percent} % · {answered}/{total} respondidas",
+    "ctx": "summary status",
+    "vars": [
+      "percent",
+      "answered",
+      "total"
+    ]
+  },
+  "quizport-view_0008": {
+    "en": "{correct}/{total} correct · {percent}%",
+    "es": "{correct}/{total} correctas · {percent} %",
+    "ctx": "score line",
+    "vars": [
+      "correct",
+      "total",
+      "percent"
+    ]
+  },
+  "quizport-view_missed.one": {
+    "en": "Missed {count} question",
+    "es": "{count} pregunta fallada",
+    "ctx": "missed title",
+    "vars": [
+      "count"
+    ]
+  },
+  "quizport-view_missed.other": {
+    "en": "Missed {count} questions",
+    "es": "{count} preguntas falladas",
+    "ctx": "missed title",
+    "vars": [
+      "count"
+    ]
+  },
+  "quizport-view_0009": {
+    "en": "Retry {count} missed",
+    "es": "Reintentar las {count} falladas",
+    "ctx": "retry button",
+    "vars": [
+      "count"
+    ]
+  },
+  "quizport-view_0010": {
+    "en": "Correct",
+    "es": "Correcta",
+    "ctx": "result label",
+    "vars": []
+  },
+  "quizport-view_0011": {
+    "en": "Not quite",
+    "es": "Casi",
+    "ctx": "result label",
+    "vars": []
+  },
+  "quizport-view_0012": {
+    "en": "See results",
+    "es": "Ver resultados",
+    "ctx": "button",
+    "vars": []
+  },
+  "quizport-view_0013": {
+    "en": "Next question",
+    "es": "Siguiente pregunta",
+    "ctx": "button",
+    "vars": []
+  }
+}

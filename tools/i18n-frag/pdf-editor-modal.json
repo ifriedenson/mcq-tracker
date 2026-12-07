@@ -1,0 +1,441 @@
+{
+  "pdf-editor-modal_0001": {
+    "en": "Choose a PDF to add its pages",
+    "ctx": ".setPlaceholder @85",
+    "vars": []
+  },
+  "pdf-editor-modal_0002": {
+    "en": "Choose a PNG or JPEG from the vault",
+    "ctx": ".setPlaceholder @113",
+    "vars": []
+  },
+  "pdf-editor-modal_0003": {
+    "en": "Saved {path}.",
+    "ctx": "new Notice @1810",
+    "vars": [
+      "path"
+    ]
+  },
+  "pdf-editor-modal_0004": {
+    "en": "PDF editor",
+    "ctx": "prop text: @271",
+    "vars": []
+  },
+  "pdf-editor-modal_0005": {
+    "en": "Reorder, rotate, duplicate, delete and merge pages, and fill a PDF form. Saving always writes a new copy; the original PDF and its annotations are never changed.",
+    "ctx": "prop text: @273",
+    "vars": []
+  },
+  "pdf-editor-modal_0006": {
+    "en": "Add pages from a PDF…",
+    "ctx": "prop text: @279",
+    "vars": []
+  },
+  "pdf-editor-modal_0007": {
+    "en": "Add pages from another PDF in the vault",
+    "ctx": "prop \"aria-label\": @279",
+    "vars": []
+  },
+  "pdf-editor-modal_0008": {
+    "en": "Add blank page",
+    "ctx": "prop text: @281",
+    "vars": []
+  },
+  "pdf-editor-modal_0009": {
+    "en": "Append a blank page",
+    "ctx": "prop \"aria-label\": @281",
+    "vars": []
+  },
+  "pdf-editor-modal_0010": {
+    "en": "Insert at",
+    "ctx": "prop text: @284",
+    "vars": []
+  },
+  "pdf-editor-modal_0011": {
+    "en": "Insert blank page",
+    "ctx": "prop text: @292",
+    "vars": []
+  },
+  "pdf-editor-modal_0012": {
+    "en": "Insert a blank page at the chosen position",
+    "ctx": "prop \"aria-label\": @292",
+    "vars": []
+  },
+  "pdf-editor-modal_0013": {
+    "en": "Extract selected",
+    "ctx": "prop text: @294",
+    "vars": []
+  },
+  "pdf-editor-modal_0014": {
+    "en": "Save the selected pages as a new PDF",
+    "ctx": "prop \"aria-label\": @294",
+    "vars": []
+  },
+  "pdf-editor-modal_0015": {
+    "en": "Reset changes",
+    "ctx": "prop text: @296",
+    "vars": []
+  },
+  "pdf-editor-modal_0016": {
+    "en": "Discard every change and reload the original PDF",
+    "ctx": "prop \"aria-label\": @296",
+    "vars": []
+  },
+  "pdf-editor-modal_0017": {
+    "en": "Select",
+    "ctx": "prop text: @619",
+    "vars": []
+  },
+  "pdf-editor-modal_0018": {
+    "en": "This PDF has no fillable form fields. Scanned pages and XFA forms are not supported.",
+    "ctx": "prop text: @791",
+    "vars": []
+  },
+  "pdf-editor-modal_0019": {
+    "en": "Form fields",
+    "ctx": "prop text: @794",
+    "vars": []
+  },
+  "pdf-editor-modal_0020": {
+    "en": "Values are written into the copy you save. Nothing is sent anywhere.",
+    "ctx": "prop text: @795",
+    "vars": []
+  },
+  "pdf-editor-modal_0021": {
+    "en": "Choose…",
+    "ctx": "prop text: @813",
+    "vars": []
+  },
+  "pdf-editor-modal_0022": {
+    "en": "This field type cannot be filled here.",
+    "ctx": "prop text: @843",
+    "vars": []
+  },
+  "pdf-editor-modal_0023": {
+    "en": "Add content",
+    "ctx": "prop text: @870",
+    "vars": []
+  },
+  "pdf-editor-modal_0024": {
+    "en": "Typed text, images, page numbers and cropping are written into the copy when you save. The previews catch up after the next change.",
+    "ctx": "prop text: @872",
+    "vars": []
+  },
+  "pdf-editor-modal_0025": {
+    "en": "Add text",
+    "ctx": "prop text: @897",
+    "vars": []
+  },
+  "pdf-editor-modal_0026": {
+    "en": "Add image…",
+    "ctx": "prop text: @901",
+    "vars": []
+  },
+  "pdf-editor-modal_0027": {
+    "en": "Place image",
+    "ctx": "prop text: @908",
+    "vars": []
+  },
+  "pdf-editor-modal_0028": {
+    "en": "Crop all pages",
+    "ctx": "prop text: @918",
+    "vars": []
+  },
+  "pdf-editor-modal_0029": {
+    "en": "Add page numbers",
+    "ctx": "prop text: @928",
+    "vars": []
+  },
+  "pdf-editor-modal_0030": {
+    "en": "Add shape",
+    "ctx": "prop text: @951",
+    "vars": []
+  },
+  "pdf-editor-modal_0031": {
+    "en": "Resize pages",
+    "ctx": "prop text: @959",
+    "vars": []
+  },
+  "pdf-editor-modal_0032": {
+    "en": "Links",
+    "ctx": "prop text: @962",
+    "vars": []
+  },
+  "pdf-editor-modal_0033": {
+    "en": "Add link",
+    "ctx": "prop text: @986",
+    "vars": []
+  },
+  "pdf-editor-modal_0034": {
+    "en": "Remove link",
+    "ctx": "prop text: @993",
+    "vars": []
+  },
+  "pdf-editor-modal_0035": {
+    "en": "Remove all links",
+    "ctx": "prop text: @995",
+    "vars": []
+  },
+  "pdf-editor-modal_0036": {
+    "en": "Change link",
+    "ctx": "prop text: @1002",
+    "vars": []
+  },
+  "pdf-editor-modal_0037": {
+    "en": "Keeps the area; the address and jump above feed Change to Address and Change to Page.",
+    "ctx": "prop text: @1005",
+    "vars": []
+  },
+  "pdf-editor-modal_0038": {
+    "en": "Launch keeps /Launch and sets its file, Named keeps the destination name, Remote keeps /GoToR and sets its file and page or name instead of converting it.",
+    "ctx": "prop text: @1023",
+    "vars": []
+  },
+  "pdf-editor-modal_0039": {
+    "en": "Move link",
+    "ctx": "prop text: @1031",
+    "vars": []
+  },
+  "pdf-editor-modal_0040": {
+    "en": "All four move the box and keep the address.",
+    "ctx": "prop text: @1033",
+    "vars": []
+  },
+  "pdf-editor-modal_0041": {
+    "en": "Move to page",
+    "ctx": "prop text: @1039",
+    "vars": []
+  },
+  "pdf-editor-modal_0042": {
+    "en": "Moves the link at Change to that page; all four Area % set its box there.",
+    "ctx": "prop text: @1041",
+    "vars": []
+  },
+  "pdf-editor-modal_0043": {
+    "en": "Style link",
+    "ctx": "prop text: @1062",
+    "vars": []
+  },
+  "pdf-editor-modal_0044": {
+    "en": "Bookmarks",
+    "ctx": "prop text: @1066",
+    "vars": []
+  },
+  "pdf-editor-modal_0045": {
+    "en": "One per line as Title | page; indent two spaces to nest.",
+    "ctx": "prop text: @1076",
+    "vars": []
+  },
+  "pdf-editor-modal_0046": {
+    "en": "Empty zoom means the whole page.",
+    "ctx": "prop text: @1084",
+    "vars": []
+  },
+  "pdf-editor-modal_0047": {
+    "en": "Save bookmarks",
+    "ctx": "prop text: @1085",
+    "vars": []
+  },
+  "pdf-editor-modal_0048": {
+    "en": "Watermark and document",
+    "ctx": "prop text: @1088",
+    "vars": []
+  },
+  "pdf-editor-modal_0049": {
+    "en": "Add watermark",
+    "ctx": "prop text: @1110",
+    "vars": []
+  },
+  "pdf-editor-modal_0050": {
+    "en": "Save properties",
+    "ctx": "prop text: @1121",
+    "vars": []
+  },
+  "pdf-editor-modal_0051": {
+    "en": "Split every N pages",
+    "ctx": "prop text: @1128",
+    "vars": []
+  },
+  "pdf-editor-modal_0052": {
+    "en": "Burn annotations into the pages",
+    "ctx": "prop text: @1136",
+    "vars": []
+  },
+  "pdf-editor-modal_0053": {
+    "en": "New form field",
+    "ctx": "prop text: @1151",
+    "vars": []
+  },
+  "pdf-editor-modal_0054": {
+    "en": "Adds a fillable field to the copy. Position and size are PDF points measured from the page's bottom-left corner; the form stays fillable and is never flattened.",
+    "ctx": "prop text: @1153",
+    "vars": []
+  },
+  "pdf-editor-modal_0055": {
+    "en": "Starts checked",
+    "ctx": "prop text: @1201",
+    "vars": []
+  },
+  "pdf-editor-modal_0056": {
+    "en": "Add field",
+    "ctx": "prop text: @1211",
+    "vars": []
+  },
+  "pdf-editor-modal_0057": {
+    "en": "Change a form field",
+    "ctx": "prop text: @1215",
+    "vars": []
+  },
+  "pdf-editor-modal_0058": {
+    "en": "Rename or remove a flat field. Its value and widget stay where they are, so nothing moves on the page.",
+    "ctx": "prop text: @1217",
+    "vars": []
+  },
+  "pdf-editor-modal_0059": {
+    "en": "Rename field",
+    "ctx": "prop text: @1227",
+    "vars": []
+  },
+  "pdf-editor-modal_0060": {
+    "en": "Delete field",
+    "ctx": "prop text: @1229",
+    "vars": []
+  },
+  "pdf-editor-modal_0061": {
+    "en": "Page",
+    "ctx": "prop text: @1309",
+    "vars": []
+  },
+  "pdf-editor-modal_0062": {
+    "en": "All pages",
+    "ctx": "prop text: @1312",
+    "vars": []
+  },
+  "pdf-editor-modal_0063": {
+    "en": "Burn annotations into the copy",
+    "ctx": "prop \"aria-label\": @1735",
+    "vars": []
+  },
+  "pdf-editor-modal_0064": {
+    "en": "Flatten the form",
+    "ctx": "prop \"aria-label\": @1744",
+    "vars": []
+  },
+  "pdf-editor-modal_0065": {
+    "en": "Flatten the form so the values cannot be edited",
+    "ctx": "prop text: @1749",
+    "vars": []
+  },
+  "pdf-editor-modal_0066": {
+    "en": "Save a copy",
+    "ctx": "prop text: @1752",
+    "vars": []
+  },
+  "pdf-editor-modal_0067": {
+    "en": "Cancel",
+    "ctx": "prop text: @1754",
+    "vars": []
+  },
+  "pdf-editor-modal_0068": {
+    "en": "The copy is written beside the original with a new name.",
+    "ctx": "prop text: @1756",
+    "vars": []
+  },
+  "pdf-editor-modal_0069": {
+    "en": "That PDF is no longer in the vault.",
+    "ctx": "thrown error @510",
+    "vars": []
+  },
+  "pdf-editor-modal_0070": {
+    "en": "Choose a PDF to add pages",
+    "ctx": "returned text @79",
+    "vars": []
+  },
+  "pdf-editor-modal_0071": {
+    "en": "Choose an image",
+    "ctx": "returned text @108",
+    "vars": []
+  },
+  "pdf-editor-modal_0072": {
+    "en": "Border width, dash and highlight for the link at Change.",
+    "ctx": "returned text @1519",
+    "vars": []
+  },
+  "pdf-editor-modal_0073": {
+    "en": "No links yet.",
+    "ctx": "returned text @1521",
+    "vars": []
+  },
+  "pdf-editor-modal_0074": {
+    "en": "Link {index}: {border}{dash}, {highlight}. Keep leaves a choice as it is; Dash phase takes a number or none.",
+    "ctx": "returned text @1528",
+    "vars": [
+      "index",
+      "border",
+      "dash",
+      "highlight"
+    ]
+  },
+  "pdf-editor-modal_0075": {
+    "en": "No links yet.",
+    "ctx": "returned text @1592",
+    "vars": []
+  },
+  "pdf-editor-modal_0076": {
+    "en": "No links yet.",
+    "ctx": "returned text @1594",
+    "vars": []
+  },
+  "pdf-editor-modal_0077": {
+    "en": "an address",
+    "ctx": "returned text @1612",
+    "vars": []
+  },
+  "pdf-editor-modal_0078": {
+    "en": "a page jump",
+    "ctx": "returned text @1613",
+    "vars": []
+  },
+  "pdf-editor-modal_0079": {
+    "en": "a launch action",
+    "ctx": "returned text @1614",
+    "vars": []
+  },
+  "pdf-editor-modal_0080": {
+    "en": "a remote go-to",
+    "ctx": "returned text @1615",
+    "vars": []
+  },
+  "pdf-editor-modal_0081": {
+    "en": "a named destination",
+    "ctx": "returned text @1616",
+    "vars": []
+  },
+  "pdf-editor-modal_0082": {
+    "en": "another action",
+    "ctx": "returned text @1617",
+    "vars": []
+  },
+  "pdf-editor-modal_0083": {
+    "en": "no action",
+    "ctx": "returned text @1617",
+    "vars": []
+  },
+  "pdf-editor-modal_0084": {
+    "en": "What the link at Change opens.",
+    "ctx": "returned text @1623",
+    "vars": []
+  },
+  "pdf-editor-modal_0085": {
+    "en": "No links yet.",
+    "ctx": "returned text @1625",
+    "vars": []
+  },
+  "pdf-editor-modal_0086": {
+    "en": "Link {index} has no action yet.",
+    "ctx": "returned text @1634",
+    "vars": [
+      "index"
+    ]
+  }
+}

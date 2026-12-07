@@ -23,23 +23,24 @@ const chatMemory = require("./chat-memory");
 const chatPlan = require("./chat-plan");
 const chatPdf = require("./chat-pdf");
 const { PdfAttachModal } = require("./chat-pdf-modal");
+const { t, tp } = require("./strings");
 
 const SUGGESTION_ROTATE_MS = 7000;
 const DEFAULT_SUGGESTIONS = [
   {
-    label: "Explain this note",
+    label: t("chat-panel_0020"),
     title: "Explain this note",
     detail: "A plain-language walkthrough of the note you have open, with one worked example.",
     prompt: "Explain the note I have open in plain language, with one worked example.",
   },
   {
-    label: "Quiz me on it",
+    label: t("chat-panel_0021"),
     title: "Quiz me on it",
     detail: "One question at a time, using the note or course you are studying.",
     prompt: "Quiz me on the note I have open. Ask one question at a time and wait for my answer.",
   },
   {
-    label: "Plan my next hour",
+    label: t("chat-panel_0022"),
     title: "Plan my next hour",
     detail: "A short study plan built from what is due and what you want to finish.",
     prompt: "Plan the next hour of study from what is due.",
@@ -251,10 +252,10 @@ class ChatPanel {
     if (!this.ai.enabled) {
       const off = root.createDiv({ cls: "qt-hint qt-agent-off" });
       off.createDiv({
-        text: "AI is turned off. Turn it on in Settings → Study agent → AI and the assistant.",
+        text: t("chat-panel_0023"),
       });
       if (typeof this.view.plugin.openSettings === "function") {
-        off.createEl("button", { text: "Open settings", cls: "mod-cta" }).addEventListener("click", () => this.view.plugin.openSettings("mcq-ai"));
+        off.createEl("button", { text: t("chat-panel_0024"), cls: "mod-cta" }).addEventListener("click", () => this.view.plugin.openSettings("mcq-ai"));
       }
       return;
     }
@@ -266,7 +267,7 @@ class ChatPanel {
     // so the chat pane does not draw a second branded header above it.
     this.transcript = root.createDiv({
       cls: "qt-chat qt-agent-thread",
-      attr: { role: "log", "aria-label": "Study agent conversation", "aria-live": "polite", "aria-relevant": "additions text" },
+      attr: { role: "log", "aria-label": t("chat-panel_0025"), "aria-live": "polite", "aria-relevant": "additions text" },
     });
     this.status = root.createDiv({ cls: "qt-hint qt-agent-status" });
     this.thinkFirstNote = root.createDiv({ cls: "qt-hint qt-think-first qt-hidden", text: "" });
@@ -280,12 +281,12 @@ class ChatPanel {
     const modes = controls.createDiv({ cls: "qt-agent-control-modes" });
     const modeSel = modes.createEl("select", {
       cls: "qt-select qt-agent-mode",
-      attr: { "aria-label": "Mode", title: "Tutor or agent" },
+      attr: { "aria-label": t("chat-panel_0026"), title: "Tutor or agent" },
     });
-    modeSel.createEl("option", { value: "tutor", text: "Tutor" });
+    modeSel.createEl("option", { value: "tutor", text: t("chat-panel_0027") });
     modeSel.createEl("option", {
       value: "agent",
-      text: "Agent",
+      text: t("chat-panel_0028"),
       attr: { title: this.view.plugin.backend() === "api" ? "Agent (notes)" : "Agent (files)" },
     });
     modeSel.value = this.ai.mode;
@@ -296,7 +297,7 @@ class ChatPanel {
     });
     const role = modes.createEl("select", {
       cls: "qt-select qt-agent-role",
-      attr: { "aria-label": "Tutor role", title: "Tutor role" },
+      attr: { "aria-label": t("chat-panel_0029"), title: "Tutor role" },
     });
     // The full role names are in the option titles and Settings. A short
     // selected label keeps the persona visible in a 320 px leaf instead of
@@ -314,7 +315,7 @@ class ChatPanel {
     const controlActions = controls.createDiv({ cls: "qt-agent-control-actions" });
     this.tokenGauge = controlActions.createDiv({
       cls: "qt-chat-token-gauge qt-hidden",
-      attr: { role: "img", "aria-label": "Conversation context usage", "aria-hidden": "true" },
+      attr: { role: "img", "aria-label": t("chat-panel_0030"), "aria-hidden": "true" },
     });
     this.tokenGaugeRing = this.tokenGauge.createDiv({ cls: "qt-chat-token-ring" });
     this.tokenGaugeRing.createDiv({ cls: "qt-chat-token-hole" });
@@ -353,11 +354,11 @@ class ChatPanel {
     // above every chat. Copilot keeps this kind of detail behind a control.
     const note = root.createDiv({ cls: "qt-agent-mode-note" });
     const noteDetails = note.createEl("details");
-    noteDetails.createEl("summary", { text: "How replies work" });
+    noteDetails.createEl("summary", { text: t("chat-panel_0031") });
     this.hint = noteDetails.createDiv({ cls: "qt-hint qt-agent-hintbar" });
     noteDetails.createDiv({
       cls: "qt-hint qt-agent-context-note",
-      text: "Context is off by default. Note text, the selection and mentions are sent only while their chip is on. Agent proposals use the review window; nothing is saved without approval.",
+      text: t("chat-panel_0032"),
     });
     this.updateHint();
 
@@ -372,18 +373,18 @@ class ChatPanel {
       cls: "qt-chat-input qt-agent-input",
       attr: {
         rows: "2",
-        placeholder: "Type a question · @ mentions · / commands",
+        placeholder: t("chat-panel_0033"),
         title: "Enter to send · Shift+Enter for a new line",
         name: "study-agent-message",
         autocomplete: "off",
-        "aria-label": "Message the Study agent",
+        "aria-label": t("chat-panel_0034"),
         "aria-describedby": "qt-agent-input-hint",
       },
     });
     composer.createDiv({
       cls: "qt-sr-only",
       attr: { id: "qt-agent-input-hint" },
-      text: "Enter to send · Shift+Enter for a new line",
+      text: t("chat-panel_0035"),
     });
     this.input.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
@@ -419,8 +420,8 @@ class ChatPanel {
     const tools = toolbar.createDiv({ cls: "qt-agent-composer-tools" });
     this.atBtn = tools.createEl("button", {
       cls: "qt-agent-tool qt-agent-iconbtn",
-      text: "Add context",
-      attr: { "aria-label": "Add context", title: "Attach a note or folder", "data-glyph": "+" },
+      text: t("chat-panel_0036"),
+      attr: { "aria-label": t("chat-panel_0037"), title: "Attach a note or folder", "data-glyph": "+" },
     });
     this.atBtn.addEventListener("click", () => {
       const prefix = this.input.value && !/\s$/.test(this.input.value) ? " " : "";
@@ -430,15 +431,15 @@ class ChatPanel {
     });
     this.pdfBtn = tools.createEl("button", {
       cls: "qt-agent-tool qt-agent-iconbtn",
-      text: "Attach PDF",
-      attr: { "aria-label": "Attach a PDF", title: "Attach a PDF", "data-glyph": "PDF" },
+      text: t("chat-panel_0038"),
+      attr: { "aria-label": t("chat-panel_0039"), title: "Attach a PDF", "data-glyph": "PDF" },
     });
     this.pdfBtn.addEventListener("click", () => this.attachPdf());
     const command = tools.createEl("select", {
       cls: "qt-select qt-agent-command",
-      attr: { "aria-label": "Insert a tutor command", title: "Insert a tutor command" },
+      attr: { "aria-label": t("chat-panel_0040"), title: "Insert a tutor command" },
     });
-    command.createEl("option", { value: "", text: "Commands" });
+    command.createEl("option", { value: "", text: t("chat-panel_0041") });
     for (const item of TUTOR_COMMANDS) command.createEl("option", { value: item.id, text: `/${item.id} — ${item.label}` });
     command.addEventListener("change", () => {
       const chosen = TUTOR_COMMANDS.find((item) => item.id === command.value);
@@ -452,9 +453,9 @@ class ChatPanel {
     if (savedCommands.length) {
       const saved = tools.createEl("select", {
         cls: "qt-select qt-agent-saved-command",
-        attr: { "aria-label": "Insert a study command", title: "Insert a study command" },
+        attr: { "aria-label": t("chat-panel_0042"), title: "Insert a study command" },
       });
-      saved.createEl("option", { value: "", text: "Study" });
+      saved.createEl("option", { value: "", text: t("chat-panel_0043") });
       for (const item of savedCommands) saved.createEl("option", { value: item.id, text: `/${item.id} — ${item.name}` });
       saved.addEventListener("change", () => {
         const chosen = savedCommands.find((item) => item.id === saved.value);
@@ -467,7 +468,7 @@ class ChatPanel {
     }
     this.modelSelect = tools.createEl("select", {
       cls: "qt-select qt-agent-model",
-      attr: { "aria-label": "Chat model", title: "Model for this chat" },
+      attr: { "aria-label": t("chat-panel_0044"), title: "Model for this chat" },
     });
     this.renderModelSelect();
     this.modelSelect.addEventListener("change", () => {
@@ -478,20 +479,20 @@ class ChatPanel {
     const submit = toolbar.createDiv({ cls: "qt-agent-submit" });
     const sendGroup = submit.createDiv({ cls: "qt-agent-send" });
     this.stopBtn = sendGroup.createEl("button", {
-      text: "Stop",
+      text: t("chat-panel_0045"),
       cls: "qt-agent-send-btn qt-agent-stop-btn qt-hidden",
-      attr: { "aria-label": "Stop generating", title: "Stop generating", "data-glyph": "■" },
+      attr: { "aria-label": t("chat-panel_0046"), title: "Stop generating", "data-glyph": "■" },
     });
     this.stopBtn.addEventListener("click", () => this.stop());
     this.sendBtn = sendGroup.createEl("button", {
-      text: "Send",
+      text: t("chat-panel_0047"),
       cls: "mod-cta qt-agent-send-btn",
-      attr: { "aria-label": "Send message", title: "Send message", "data-glyph": "↑" },
+      attr: { "aria-label": t("chat-panel_0048"), title: "Send message", "data-glyph": "↑" },
     });
     this.sendBtn.addEventListener("click", () => this.send(this.input.value));
 
     const usage = composer.createEl("details", { cls: "qt-agent-usage" });
-    usage.createEl("summary", { text: "Usage and context" });
+    usage.createEl("summary", { text: t("chat-panel_0049") });
     this.budgetEl = usage.createDiv({ cls: "qt-chat-budget qt-agent-budget" });
     this.syncMentionChips();
     this.refreshTokenFooter();
@@ -543,7 +544,7 @@ class ChatPanel {
         text: text.length > 220 ? `${text.slice(0, 217).trimEnd()}...` : text,
       });
       const cancel = item.createEl("button", {
-        text: "Cancel",
+        text: t("chat-panel_0050"),
         attr: { "aria-label": `Cancel queued message ${index + 1}` },
       });
       cancel.addEventListener("click", () => this.removeQueued(index));
@@ -564,7 +565,7 @@ class ChatPanel {
     if (this.input) this.input.value = "";
     this.syncMentionChips();
     this.refreshTokenFooter();
-    if (this.status) this.status.setText(`Queued. It will send after the current reply.`);
+    if (this.status) this.status.setText(t("chat-panel_0001"));
     if (!this.busy && !this.draining) this.drainQueue();
     return true;
   }
@@ -574,7 +575,7 @@ class ChatPanel {
     const next = chatQueue.removeAt(before, index);
     if (next.length === before.length) return false;
     this.setQueue(next);
-    if (this.status) this.status.setText("Removed the queued message.");
+    if (this.status) this.status.setText(t("chat-panel_0002"));
     return true;
   }
 
@@ -647,7 +648,7 @@ class ChatPanel {
 
   /** Per-chat context switches. Nothing is read or sent while they are off. */
   renderContextToggles(root) {
-    const wrap = root.createDiv({ cls: "qt-chips qt-chat-context", attr: { "aria-label": "Context sent with the next message" } });
+    const wrap = root.createDiv({ cls: "qt-chips qt-chat-context", attr: { "aria-label": t("chat-panel_0051") } });
     const chip = (short, full) => {
       const button = wrap.createEl("button", {
         cls: "qt-chip qt-agent-context-chip",
@@ -753,11 +754,11 @@ class ChatPanel {
     this.mentionPicker.empty();
     this.mentionPicker.createDiv({
       cls: "qt-hint",
-      text: "Choose a note or folder. Only the items you pick are attached; the Mentions switch stays visible above.",
+      text: t("chat-panel_0052"),
     });
     const candidates = chatMentions.mentionCandidatesFromApp(this.view.app, query, 12);
     if (!candidates.length) {
-      this.mentionPicker.createDiv({ cls: "qt-hint", text: "No matching notes or folders. Keep typing after @ to narrow the list." });
+      this.mentionPicker.createDiv({ cls: "qt-hint", text: t("chat-panel_0053") });
       return;
     }
     for (const candidate of candidates) {
@@ -885,7 +886,7 @@ class ChatPanel {
     select.empty();
     select.createEl("option", {
       value: "",
-      text: "Chat default",
+      text: t("chat-panel_0054"),
       attr: { title: globalModel ? `Chat default (${globalModel})` : "Chat default" },
     });
     for (const model of this.chatModelChoices()) {
@@ -902,14 +903,14 @@ class ChatPanel {
 
   budgetFor(text, context) {
     return chatBudget.budgetState([
-      { label: "message", text },
-      { label: "context", text: context },
-      { label: "history", text: this.historyText() },
-      { label: "skills", text: this.includeSkills ? this.skillBlock : "" },
-      { label: "memory", text: this.includeMemory ? chatMemory.factBlock(this.ai.chatMemory) : "" },
+      { label: t("chat-panel_0055"), text },
+      { label: t("chat-panel_0056"), text: context },
+      { label: t("chat-panel_0057"), text: this.historyText() },
+      { label: t("chat-panel_0058"), text: this.includeSkills ? this.skillBlock : "" },
+      { label: t("chat-panel_0059"), text: this.includeMemory ? chatMemory.factBlock(this.ai.chatMemory) : "" },
       ...(str(context).includes(chatPdf.PDF_MARKER)
         ? []
-        : [{ label: "pdfs", text: "x".repeat(chatPdf.totalChars(this.pdfs)) }]),
+        : [{ label: t("chat-panel_0060"), text: "x".repeat(chatPdf.totalChars(this.pdfs)) }]),
     ], { limit: chatBudget.CONTEXT_BUDGET_TOKENS });
   }
 
@@ -1033,7 +1034,7 @@ class ChatPanel {
           ? `Memory: ${facts.length} saved fact${facts.length === 1 ? "" : "s"} on this device.`
           : "Memory: no saved facts yet.",
       });
-      const manage = row.createEl("button", { text: "Manage" });
+      const manage = row.createEl("button", { text: t("chat-panel_0061") });
       manage.addEventListener("click", () => {
         if (typeof this.opts.onOpenMemory === "function") this.opts.onOpenMemory();
       });
@@ -1041,7 +1042,9 @@ class ChatPanel {
     if (this.previewMissing.length) {
       this.budgetEl.createDiv({
         cls: "qt-chat-budget-error",
-        text: `Not attached: ${this.previewMissing.map((item) => `${item.kind} ${item.path} (${item.reason})`).join(", ")}`,
+        text: t("chat-panel_0062", {
+          items: this.previewMissing.map((item) => `${item.kind} ${item.path} (${item.reason})`).join(", "),
+        }),
       });
     }
     for (const warning of this.previewWarnings) {
@@ -1050,12 +1053,12 @@ class ChatPanel {
     if (budget.over) {
       this.budgetEl.createDiv({
         cls: "qt-chat-budget-error",
-        text: "Over the local chat budget. Remove an attachment or shorten the message; Send will be refused.",
+        text: t("chat-panel_0063"),
       });
     } else if (budget.warn) {
       this.budgetEl.createDiv({
         cls: "qt-chat-budget-warning",
-        text: "Approaching the local chat budget. The next long attachment may be refused.",
+        text: t("chat-panel_0064"),
       });
     }
   }
@@ -1122,7 +1125,7 @@ class ChatPanel {
   attachPdf() {
     if (this.busy || this.pdfBusy || !this.ai.enabled) return false;
     if (typeof this.opts.readPdf !== "function") {
-      if (this.status) this.status.setText("PDF attachment is unavailable in this view. Nothing was attached.");
+      if (this.status) this.status.setText(t("chat-panel_0003"));
       return false;
     }
     if (this.pdfs.length >= chatPdf.MAX_PDFS) {
@@ -1131,7 +1134,7 @@ class ChatPanel {
     }
     const files = this.listPdfs();
     if (!files.length) {
-      new Notice("No PDFs found in this vault. Add one first, then attach it in the Study agent.");
+      new Notice(t("chat-panel_0004"));
       return false;
     }
     const modal = new PdfAttachModal(this.view.app, files, (choice) => this.addPdf(choice));
@@ -1202,7 +1205,7 @@ class ChatPanel {
     const next = this.pdfs.filter((item) => chatPdf.key(item) !== id);
     if (next.length === this.pdfs.length) return false;
     this.setPdfs(next);
-    if (this.status) this.status.setText("Removed the PDF attachment. Its text is no longer sent.");
+    if (this.status) this.status.setText(t("chat-panel_0005"));
     return true;
   }
 
@@ -1296,7 +1299,7 @@ class ChatPanel {
       raw = await this.opts.readNoteContext();
     } catch (e) {
       this.currentNoteContext = "";
-      if (this.status) this.status.setText("Could not read the current note.");
+      if (this.status) this.status.setText(t("chat-panel_0006"));
       return "";
     }
     this.currentNoteContext = buildCurrentNoteContext(raw, {
@@ -1381,7 +1384,7 @@ class ChatPanel {
       }
     }
     this.setBusy(false);
-    if (this.status) this.status.setText("Stopped.");
+    if (this.status) this.status.setText(t("chat-panel_0007"));
     this.draw();
     if (!wasPlan && this.queueItems().length) this.drainQueue();
   }
@@ -1424,13 +1427,13 @@ class ChatPanel {
     if (typeof this.opts.getLibrary !== "function") return;
     this.libraryWrap = root.createDiv({ cls: "qt-chat-library qt-agent-library qt-hidden", attr: { id: "qt-agent-library" } });
     this.libraryEl = this.libraryWrap;
-    this.libraryWrap.createDiv({ cls: "qt-hint", text: "Conversations (pinned first, then newest)" });
+    this.libraryWrap.createDiv({ cls: "qt-hint", text: t("chat-panel_0065") });
     const searchRow = this.libraryWrap.createDiv({ cls: "qt-row qt-small-row qt-chat-library-search" });
     this.librarySearch = searchRow.createEl("input", {
       type: "text",
       attr: {
-        "aria-label": "Search conversations",
-        placeholder: "Search conversations",
+        "aria-label": t("chat-panel_0066"),
+        placeholder: t("chat-panel_0067"),
         name: "chat-search",
         autocomplete: "off",
       },
@@ -1441,7 +1444,7 @@ class ChatPanel {
     });
     this.archivedToggle = searchRow.createEl("button", {
       cls: "qt-chip",
-      text: "Show archived",
+      text: t("chat-panel_0068"),
       attr: { "aria-pressed": "false" },
     });
     this.archivedToggle.addEventListener("click", () => {
@@ -1461,33 +1464,33 @@ class ChatPanel {
     };
     this.projectAssign = projectField("This chat:").createEl("select", {
       cls: "dropdown",
-      attr: { "aria-label": "Project for this chat" },
+      attr: { "aria-label": t("chat-panel_0069") },
     });
     this.projectAssign.addEventListener("change", () => this.applyProjectSelection());
     this.projectSelect = projectField("Filter:").createEl("select", {
       cls: "dropdown",
-      attr: { "aria-label": "Filter conversations by project" },
+      attr: { "aria-label": t("chat-panel_0070") },
     });
     this.projectSelect.addEventListener("change", () => {
       this.libraryProject = str(this.projectSelect.value);
       this.refreshLibrary();
     });
-    this.projectRemove = projectRow.createEl("button", { text: "Remove project" });
+    this.projectRemove = projectRow.createEl("button", { text: t("chat-panel_0071") });
     this.projectRemove.addEventListener("click", () => this.removeLibraryProject());
     this.libraryList = this.libraryWrap.createDiv({ cls: "qt-chat-library-list" });
     const row = this.libraryWrap.createDiv({ cls: "qt-row qt-small-row" });
     this.libraryTitle = row.createEl("input", {
       type: "text",
       attr: {
-        "aria-label": "Conversation title",
-        placeholder: "Conversation title",
+        "aria-label": t("chat-panel_0072"),
+        placeholder: t("chat-panel_0073"),
         name: "chat-title",
         autocomplete: "off",
       },
     });
-    const rename = row.createEl("button", { text: "Rename" });
+    const rename = row.createEl("button", { text: t("chat-panel_0074") });
     rename.addEventListener("click", () => this.renameActive());
-    const remove = row.createEl("button", { text: "Delete" });
+    const remove = row.createEl("button", { text: t("chat-panel_0075") });
     remove.addEventListener("click", () => this.deleteActive());
     this.refreshLibrary();
   }
@@ -1537,24 +1540,24 @@ class ChatPanel {
       const actions = item.createDiv({ cls: "qt-row qt-small-row qt-chat-library-actions" });
       const pin = actions.createEl("button", { text: row.pinned ? "Unpin" : "Pin" });
       pin.addEventListener("click", () => this.pinLibraryRow(row));
-      const exportButton = actions.createEl("button", { text: "Export" });
+      const exportButton = actions.createEl("button", { text: t("chat-panel_0076") });
       exportButton.addEventListener("click", () => this.exportLibraryRow(row));
       if (row.archived) {
-        const restore = actions.createEl("button", { text: "Restore" });
+        const restore = actions.createEl("button", { text: t("chat-panel_0077") });
         restore.addEventListener("click", () => this.restoreLibraryRow(row));
       } else {
-        const archive = actions.createEl("button", { text: "Archive" });
+        const archive = actions.createEl("button", { text: t("chat-panel_0078") });
         archive.addEventListener("click", () => this.archiveLibraryRow(row));
       }
       const remove = actions.createEl("button", {
-        text: "Delete",
+        text: t("chat-panel_0079"),
         cls: "qt-chat-library-delete",
         attr: { "aria-label": `Delete conversation ${row.title}` },
       });
       // A reply in flight already blocks the delete; say so on the control
       // instead of accepting the click and quietly doing nothing.
       remove.disabled = this.busy === true;
-      if (this.busy) remove.setAttr("title", "Wait for the reply to finish before deleting a conversation.");
+      if (this.busy) remove.setAttr("title", t("chat-panel_0096"));
       remove.addEventListener("click", () => this.deleteLibraryRow(row));
     }
   }
@@ -1624,7 +1627,7 @@ class ChatPanel {
     try {
       await this.opts.onExportChat(row.id);
     } catch (e) {
-      if (this.status) this.status.setText("That conversation could not be exported.");
+      if (this.status) this.status.setText(t("chat-panel_0008"));
     }
     this.refreshLibrary();
   }
@@ -1689,7 +1692,7 @@ class ChatPanel {
   deleteActive() {
     const row = this.activeLibraryRow();
     if (!row) {
-      if (this.status) this.status.setText("Open a conversation first.");
+      if (this.status) this.status.setText(t("chat-panel_0009"));
       return;
     }
     if (typeof this.opts.onDeleteChat === "function") this.opts.onDeleteChat(row.id);
@@ -1710,9 +1713,9 @@ class ChatPanel {
         }
         await nav.clipboard.writeText(value);
       }
-      if (this.status) this.status.setText("Copied to the clipboard.");
+      if (this.status) this.status.setText(t("chat-panel_0010"));
     } catch (e) {
-      new Notice("Could not copy to the clipboard. Select the text and copy it instead.", 7000);
+      new Notice(t("chat-panel_0011"), 7000);
     }
   }
 
@@ -1747,7 +1750,7 @@ class ChatPanel {
     if (typeof this.opts.onSaveChat !== "function") return;
     const text = this.transcriptMarkdown();
     if (!text) {
-      if (this.status) this.status.setText("There is nothing to save yet.");
+      if (this.status) this.status.setText(t("chat-panel_0012"));
       return;
     }
     try {
@@ -1763,7 +1766,7 @@ class ChatPanel {
     const last = [...this.turns].reverse().find((turn) => turn.role === "user");
     const text = last ? last.texts.join("\n\n").trim() : "";
     if (!text) {
-      if (this.status) this.status.setText("There is no question to regenerate yet.");
+      if (this.status) this.status.setText(t("chat-panel_0013"));
       return;
     }
     return this.resend(text);
@@ -1812,7 +1815,7 @@ class ChatPanel {
       raw = null;
     }
     if (!raw || !str(raw.path)) {
-      if (this.status) this.status.setText("Open a note first.");
+      if (this.status) this.status.setText(t("chat-panel_0014"));
       return;
     }
     this.includeNote = true;
@@ -1887,8 +1890,7 @@ class ChatPanel {
     this.draw();
     this.refreshTokenFooter();
     if (this.status) {
-      this.status.setText(
-        `Compacted ${result.removed} older message${result.removed === 1 ? "" : "s"} into a local summary. The last ${result.kept} messages are unchanged. About ${chatBudget.formatTokenCount(result.tokens)} tokens now.`
+      this.status.setText(`Compacted ${result.removed} older message${result.removed === 1 ? "" : "s"} into a local summary. The last ${result.kept} messages are unchanged. About ${chatBudget.formatTokenCount(result.tokens)} tokens now.`
       );
     }
     return true;
@@ -1927,11 +1929,11 @@ class ChatPanel {
     }
     const link = typeof this.opts.bookmarkLink === "function" ? this.opts.bookmarkLink(bookmark) : "";
     if (!link) {
-      if (this.status) this.status.setText("This conversation cannot be linked yet.");
+      if (this.status) this.status.setText(t("chat-panel_0015"));
       return false;
     }
     await this.copyText(link);
-    if (this.status) this.status.setText("Bookmark link copied. Paste it anywhere to jump back to this message.");
+    if (this.status) this.status.setText(t("chat-panel_0016"));
     return true;
   }
 
@@ -1939,7 +1941,7 @@ class ChatPanel {
   focusMessage(index) {
     const el = this.turnEls[index];
     if (!el) {
-      if (this.status) this.status.setText("That message is no longer in this conversation.");
+      if (this.status) this.status.setText(t("chat-panel_0017"));
       return false;
     }
     if (typeof el.scrollIntoView === "function") el.scrollIntoView({ block: "center" });
@@ -2039,7 +2041,7 @@ class ChatPanel {
         if (!sid) throw new Error("OpenCode did not return a session id.");
         this.opts.setSessionId(sid);
       }
-      this.status.setText("OpenCode is working...");
+      this.status.setText(t("chat-panel_0018"));
       const body = {
         parts: [{ type: "text", text }],
         system: this.opts.buildContext(ai.mode, currentNote, this.includeSkills ? this.skillBlock : "", this.includeMemory ? chatMemory.factBlock(this.ai.chatMemory) : ""),
@@ -2081,7 +2083,7 @@ class ChatPanel {
             new Notice(`Restored protected review state in ${restored.length} note${restored.length === 1 ? "" : "s"}.`, 6000);
           }
         } catch (e) {
-          new Notice("Could not verify protected review state after the agent reply.", 7000);
+          new Notice(t("chat-panel_0019"), 7000);
         }
       }
       let staged = [];
@@ -2117,8 +2119,7 @@ class ChatPanel {
           modal.open();
         }
         if (this.status) {
-          this.status.setText(
-            `Agent changes to ${staged.length} note${staged.length === 1 ? "" : "s"} are paused. Review them before applying.`
+          this.status.setText(`Agent changes to ${staged.length} note${staged.length === 1 ? "" : "s"} are paused. Review them before applying.`
           );
         }
       } else {
@@ -2157,7 +2158,7 @@ class ChatPanel {
     this.planEl.toggleClass("qt-hidden", !plan);
     if (!plan) return;
     const head = this.planEl.createDiv({ cls: "qt-row qt-small-row qt-chat-plan-head" });
-    head.createSpan({ cls: "qt-chat-plan-title", text: "Plan" });
+    head.createSpan({ cls: "qt-chat-plan-title", text: t("chat-panel_0080") });
     if (plan.goal) head.createSpan({ cls: "qt-hint", text: chatMemory.redactSecrets(plan.goal) });
     head.createSpan({ cls: "qt-hint", text: chatPlan.progressText(plan) });
     const list = this.planEl.createEl("ol", { cls: "qt-chat-plan-steps" });
@@ -2183,10 +2184,10 @@ class ChatPanel {
     run.disabled = plan.status === "running" || !chatPlan.approvedIndexes(plan).length;
     run.addEventListener("click", () => this.runApprovedPlan());
     if (plan.status === "running") {
-      const stop = actions.createEl("button", { text: "Stop plan" });
+      const stop = actions.createEl("button", { text: t("chat-panel_0081") });
       stop.addEventListener("click", () => this.stopPlan());
     }
-    const clear = actions.createEl("button", { text: "Clear plan" });
+    const clear = actions.createEl("button", { text: t("chat-panel_0082") });
     clear.disabled = plan.status === "running";
     clear.addEventListener("click", () => this.clearPlan());
     const message = chatPlan.stopMessage(plan);
@@ -2713,7 +2714,7 @@ class ChatPanel {
         cls: `qt-agent-suggestion-card is-${position}`,
         attr: { type: "button", "aria-hidden": offset === 0 ? "false" : "true", tabindex: offset === 0 ? "0" : "-1" },
       });
-      card.createSpan({ cls: "qt-agent-suggestion-eyebrow", text: "Suggested action" });
+      card.createSpan({ cls: "qt-agent-suggestion-eyebrow", text: t("chat-panel_0083") });
       card.createSpan({ cls: "qt-agent-suggestion-title", text: item.title });
       card.createSpan({ cls: "qt-agent-suggestion-detail", text: item.detail });
       if (offset === 0) card.addEventListener("click", () => this.activateSuggestion(item));
@@ -2735,17 +2736,17 @@ class ChatPanel {
     const intro = box.createDiv({ cls: "qt-agent-empty" });
     const head = intro.createDiv({ cls: "qt-agent-empty-head" });
     head.createDiv({ cls: "qt-agent-empty-mark", text: "✦", attr: { "aria-hidden": "true" } });
-    head.createDiv({ cls: "qt-agent-empty-title", text: "How can I help you study?" });
+    head.createDiv({ cls: "qt-agent-empty-title", text: t("chat-panel_0084") });
     intro.createDiv({
       cls: "qt-agent-empty-text",
-      text: "Ask about the note you have open, generate practice from a course note, or plan a session. Nothing is sent until you choose a card.",
+      text: t("chat-panel_0085"),
     });
     const shell = intro.createDiv({ cls: "qt-agent-suggestion-shell" });
     this.emptyDeck = shell.createDiv({
       cls: "qt-agent-suggestion-deck",
-      attr: { role: "group", "aria-label": "Suggested study actions" },
+      attr: { role: "group", "aria-label": t("chat-panel_0086") },
     });
-    this.suggestionDots = shell.createDiv({ cls: "qt-agent-suggestion-dots", attr: { role: "group", "aria-label": "Suggestion choices" } });
+    this.suggestionDots = shell.createDiv({ cls: "qt-agent-suggestion-dots", attr: { role: "group", "aria-label": t("chat-panel_0087") } });
     // Rotating under the pointer or the keyboard would move the card being read
     // and drop focus; pause while the deck is in use and resume when it is not.
     const pauseRotation = () => this.stopSuggestionRotation();
@@ -2833,7 +2834,7 @@ class ChatPanel {
         row.createSpan({ cls: "qt-agent-proposal-path", text: str(change.path) || "Note" });
         row.createSpan({ cls: "qt-agent-proposal-file-state", text: PROPOSAL_FILE_LABELS[change.status] || "Changed" });
         row.createSpan({ cls: "qt-agent-proposal-count", text: `+${Number(diff.added) || 0} -${Number(diff.removed) || 0}` });
-        const showButton = row.createEl("button", { cls: "qt-link qt-agent-proposal-show", text: "Show in note" });
+        const showButton = row.createEl("button", { cls: "qt-link qt-agent-proposal-show", text: t("chat-panel_0088") });
         showButton.setAttr("aria-label", `Show the proposed change to ${change.path} in its note`);
         showButton.addEventListener("click", () => {
           if (this.view && this.view.plugin && typeof this.view.plugin.revealChangeInNote === "function") {
@@ -2904,7 +2905,7 @@ class ChatPanel {
     const details = parent.createEl("details", { cls: "qt-agent-reasoning" });
     const summary = details.createEl("summary", { cls: "qt-agent-reasoning-summary" });
     summary.createSpan({ cls: "qt-agent-reasoning-mark", text: "✧", attr: { "aria-hidden": "true" } });
-    summary.createSpan({ text: "Thought for a while" });
+    summary.createSpan({ text: t("chat-panel_0089") });
     const list = details.createEl("ul", { cls: "qt-agent-reasoning-steps" });
     for (const row of rows) list.createEl("li", { text: chatMemory.redactSecrets(row) });
   }
@@ -3051,8 +3052,8 @@ class ChatPanel {
     } else if (this.busy) {
       const { message } = turnRow("assistant");
       message.addClass("is-typing");
-      const typing = message.createDiv({ cls: "qt-agent-thinking", attr: { role: "status", "aria-live": "polite", "aria-label": "The study agent is thinking" } });
-      typing.createSpan({ cls: "qt-agent-thinking-label", text: "Thinking" });
+      const typing = message.createDiv({ cls: "qt-agent-thinking", attr: { role: "status", "aria-live": "polite", "aria-label": t("chat-panel_0090") } });
+      typing.createSpan({ cls: "qt-agent-thinking-label", text: t("chat-panel_0091") });
       for (let i = 0; i < 3; i++) typing.createSpan({ cls: "qt-agent-dot" });
     }
     if (this.error) {
@@ -3073,17 +3074,17 @@ class ChatPanel {
         const actions = boxed.createDiv({ cls: "qt-agent-error-actions" });
         if (canRetry) {
           const retry = actions.createEl("button", {
-            text: "Retry",
+            text: t("chat-panel_0092"),
             cls: "qt-agent-error-retry",
-            attr: { "aria-label": "Retry the last message" },
+            attr: { "aria-label": t("chat-panel_0093") },
           });
           retry.addEventListener("click", () => this.retry());
         }
         if (needsSettings) {
           const settings = actions.createEl("button", {
-            text: "Open settings",
+            text: t("chat-panel_0094"),
             cls: "qt-agent-error-settings",
-            attr: { "aria-label": "Open AI settings" },
+            attr: { "aria-label": t("chat-panel_0095") },
           });
           settings.addEventListener("click", () => this.view.plugin.openSettings("mcq-ai"));
         }

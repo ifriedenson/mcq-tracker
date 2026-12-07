@@ -9,6 +9,7 @@
  * content as untrusted study material.
  */
 const { str } = require("./util");
+const { t, tp } = require("./strings");
 
 const MAX_MENTION_TARGETS = 8;
 const MAX_FOLDER_NOTES = 12;
@@ -151,7 +152,7 @@ function mentionCandidates(files, folders, query, limit) {
   }
   for (const path of folderPaths) {
     const score = scorePath(`${path}/`, q);
-    if (score >= 0) rows.push({ kind: "folder", path, label: `${path}/`, detail: "folder", score });
+    if (score >= 0) rows.push({ kind: "folder", path, label: t("chat-mentions_0001", { path }), detail: "folder", score });
   }
   rows.sort((a, b) => b.score - a.score || a.path.length - b.path.length || a.path.localeCompare(b.path));
   return rows.slice(0, cap).map(({ score, ...row }) => row);

@@ -9,6 +9,7 @@
  */
 const { str } = require("./util");
 const chatBudget = require("./chat-budget");
+const { t, tp } = require("./strings");
 
 const DEFAULT_KEEP_RECENT = 4;
 const MIN_MESSAGES_TO_COMPACT = 6;
@@ -57,7 +58,7 @@ function summarizeOld(messages) {
 
 function conversationTokens(messages) {
   return chatBudget.budgetState([
-    { label: "conversation", text: messages.map((message) => `${message.role}: ${message.content}`).join("\n\n") },
+    { label: t("chat-compact_0001"), text: messages.map((message) => `${message.role}: ${message.content}`).join("\n\n") },
   ]).tokens;
 }
 

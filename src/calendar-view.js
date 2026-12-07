@@ -38,6 +38,7 @@ const calendarPlanner = require("./calendar-planner");
 const timeBlocks = require("./time-blocks");
 const calendarMerge = require("./calendar-merge");
 const calendarWeek = require("./calendar-week");
+const { t, tp } = require("./strings");
 
 
 function detailsOf(event) {
@@ -94,7 +95,7 @@ function renderGapMarker(timeline, gap, settings, onStudy) {
     if (!onStudy) return;
     el.setAttr("role", "button");
     el.setAttr("tabindex", "0");
-    el.setAttr("aria-label", `Study during the free period, ${timeRange}`);
+    el.setAttr("aria-label", t("calendar-view_0057", { timeRange }));
     el.addEventListener("click", () => onStudy(gap));
     el.addEventListener("keydown", (e) => {
       if (e.key !== "Enter" && e.key !== " ") return;
@@ -114,7 +115,7 @@ function renderGapMarker(timeline, gap, settings, onStudy) {
     header.createSpan({ cls: "uni-event-time", text: timeRange });
     header.createSpan({ cls: "uni-break-card-duration-badge", text: label });
     const titleRow = card.createDiv({ cls: "uni-event-title-row uni-break-event-title-row" });
-    titleRow.createSpan({ cls: "uni-event-title uni-break-event-title", text: "Free period / Break" });
+    titleRow.createSpan({ cls: "uni-event-title uni-break-event-title", text: t("calendar-view_0018") });
     return;
   }
 
@@ -132,7 +133,7 @@ function renderGapMarker(timeline, gap, settings, onStudy) {
   activate(gapRow, `Free period: ${timeRange}. Click to study.`);
   const pill = gapRow.createSpan({ cls: "uni-timeline-gap-pill" });
   renderBreakIcon(pill, icon);
-  pill.createSpan({ text: ` ${label}` });
+  pill.createSpan({ text: t("calendar-view_0019", { label }) });
 }
 
 /**
@@ -249,19 +250,19 @@ function renderEventCard(plugin, timeline, event, key, options) {
   badge.createSpan({ text: foreign ? "Event note" : exists ? "Note exists" : "Missing note" });
 
   if (!foreign && !details.isExam && plugin.logCalendarLecture) {
-    const attend = left.createEl("button", { text: "Attended", cls: "qt-link" });
+    const attend = left.createEl("button", { text: t("calendar-view_0020"), cls: "qt-link" });
     attend.addEventListener("click", async (e) => {
       if (e && e.stopPropagation) e.stopPropagation();
       await plugin.logCalendarLecture(event, key, true);
     });
-    const absent = left.createEl("button", { text: "Absent", cls: "qt-link" });
+    const absent = left.createEl("button", { text: t("calendar-view_0021"), cls: "qt-link" });
     absent.addEventListener("click", async (e) => {
       if (e && e.stopPropagation) e.stopPropagation();
       await plugin.logCalendarLecture(event, key, false);
     });
   }
   if (!foreign && details.isExam && plugin.setExamOverride) {
-    left.createEl("button", { text: "Not an exam", cls: "qt-link" }).addEventListener("click", async (e) => {
+    left.createEl("button", { text: t("calendar-view_0022"), cls: "qt-link" }).addEventListener("click", async (e) => {
       if (e && e.stopPropagation) e.stopPropagation();
       await plugin.setExamOverride(event, false);
     });
@@ -296,7 +297,7 @@ function renderDayPlanner(plugin, section, key, plan) {
   if (!plan) return null;
   const card = section.createDiv({ cls: "uni-planner-card" });
   const header = card.createDiv({ cls: "uni-planner-header" });
-  header.createDiv({ cls: "uni-planner-title", text: "Study plan" });
+  header.createDiv({ cls: "uni-planner-title", text: t("calendar-view_0023") });
   header.createDiv({ cls: "uni-planner-summary", text: calendarPlanner.planSummaryLine(plan.summary) });
   card.createDiv({
     cls: "uni-planner-hint",
@@ -311,18 +312,18 @@ function renderDayPlanner(plugin, section, key, plan) {
       row.createSpan({ cls: "uni-planner-block-title", text: block.title });
       const meta = [block.course, timeBlocks.durationLabel(block.minutes), block.overlap ? "overlaps a class" : ""].filter(Boolean).join(" · ");
       if (meta) row.createSpan({ cls: "uni-planner-meta", text: meta });
-      const remove = row.createEl("button", { cls: "qt-link", text: "Remove", attr: { "aria-label": `Remove planned block ${block.title}` } });
+      const remove = row.createEl("button", { cls: "qt-link", text: t("calendar-view_0024"), attr: { "aria-label": `Remove planned block ${block.title}` } });
       remove.addEventListener("click", async (e) => {
         if (e && e.stopPropagation) e.stopPropagation();
         await plugin.deleteWithUndo({ label: block.title, remove: () => plugin.removeTimeBlock(block.id), onChange: () => plugin.refreshCalendarViews() });
       });
     }
   } else {
-    card.createDiv({ cls: "uni-planner-empty", text: "No blocks planned for this day yet." });
+    card.createDiv({ cls: "uni-planner-empty", text: t("calendar-view_0025") });
   }
 
   const slots = card.createDiv({ cls: "uni-planner-slots" });
-  slots.createDiv({ cls: "uni-planner-slots-title", text: "Free slots" });
+  slots.createDiv({ cls: "uni-planner-slots-title", text: t("calendar-view_0026") });
   if (plan.slots.length) {
     for (const slot of plan.slots) {
       const chip = slots.createEl("button", { cls: "uni-planner-slot" });
@@ -342,18 +343,18 @@ function renderDayPlanner(plugin, section, key, plan) {
       });
     }
   } else {
-    slots.createDiv({ cls: "uni-planner-empty", text: "No free slot of 30 minutes or more is left in the planning window." });
+    slots.createDiv({ cls: "uni-planner-empty", text: t("calendar-view_0027") });
   }
 
   const classes = plan.classes.filter((row) => !row.allDay);
   if (classes.length) {
     const after = card.createDiv({ cls: "uni-planner-slots" });
-    after.createDiv({ cls: "uni-planner-slots-title", text: "After a class" });
+    after.createDiv({ cls: "uni-planner-slots-title", text: t("calendar-view_0028") });
     for (const item of classes) {
       const chip = after.createEl("button", { cls: "uni-planner-slot" });
       chip.setAttr("title", `Plan a review block after ${item.title}`);
       chip.createSpan({ text: `${item.end} · ${item.title}` });
-      chip.createSpan({ cls: "uni-planner-slot-meta", text: "Plan a review block" });
+      chip.createSpan({ cls: "uni-planner-slot-meta", text: t("calendar-view_0029") });
       chip.addEventListener("click", async () => {
         const result = await plugin.planBlockAfterClass(key, item);
         if (!result.ok) {
@@ -366,7 +367,7 @@ function renderDayPlanner(plugin, section, key, plan) {
   }
 
   const actions = card.createDiv({ cls: "uni-planner-actions" });
-  actions.createEl("button", { text: "Open Time blocks" }).addEventListener("click", () => plugin.activateStudyWorkspace("timeBlocks"));
+  actions.createEl("button", { text: t("calendar-view_0030") }).addEventListener("click", () => plugin.activateStudyWorkspace("timeBlocks"));
   return card;
 }
 
@@ -392,7 +393,7 @@ function renderDaySection(plugin, container, key, options) {
   if (freeMinutes > 0) {
     const free = badges.createEl("button", { cls: "uni-schedule-badge-free", text: `${gapLabel(freeMinutes)} free` });
     free.setAttr("type", "button");
-    free.setAttr("title", "Free time between the first and last class. Click to study.");
+    free.setAttr("title", t("calendar-view_0058"));
     free.addEventListener("click", () => plugin.openStudySlot(slots));
   }
 
@@ -461,7 +462,7 @@ function renderMergedRows(container, rows, options) {
 function renderLayerChips(plugin, container, layers) {
   const bar = container.createDiv({ cls: "uni-layer-bar" });
   bar.setAttr("role", "group");
-  bar.setAttr("aria-label", "Calendar layers");
+  bar.setAttr("aria-label", t("calendar-view_0059"));
   for (const layer of calendarMerge.LAYERS) {
     const on = layers[layer.id] !== false;
     const chip = bar.createEl("button", { cls: `uni-layer-chip${on ? " is-active" : ""}`, text: layer.label });
@@ -842,12 +843,12 @@ class CalendarView extends ItemView {
     if (!exams.length) return;
     const settings = this.plugin.calendarSettings();
     const panel = container.createDiv({ cls: "uni-exam-panel" });
-    panel.createDiv({ cls: "uni-exam-panel-title", text: "Upcoming exams" });
+    panel.createDiv({ cls: "uni-exam-panel-title", text: t("calendar-view_0031") });
     for (const exam of exams) {
       const item = panel.createDiv({ cls: "uni-exam-item" });
       const row = item.createEl("button", { cls: "uni-exam-row" });
       const name = str(exam.summary) || "Exam";
-      row.setAttr("aria-label", `Open note for ${name}`);
+      row.setAttr("aria-label", t("calendar-view_0060", { name }));
       row.createDiv({ cls: "uni-exam-name", text: name });
       row.createDiv({
         cls: "uni-exam-when",
@@ -863,11 +864,11 @@ class CalendarView extends ItemView {
       if (!resource) continue;
       const resourceRow = item.createDiv({ cls: "uni-exam-resource" });
       resourceRow.createSpan({ cls: "uni-exam-resource-name", text: `Attached: ${resourceTitle(resource)}` });
-      const open = resourceRow.createEl("button", { cls: "uni-exam-resource-open", text: "Open" });
-      open.setAttr("aria-label", `Open the resource attached to ${name}`);
+      const open = resourceRow.createEl("button", { cls: "uni-exam-resource-open", text: t("calendar-view_0032") });
+      open.setAttr("aria-label", t("calendar-view_0061", { name }));
       open.addEventListener("click", () => this.openResource(resource));
-      const add = resourceRow.createEl("button", { cls: "uni-exam-resource-open", text: "Add to note" });
-      add.setAttr("aria-label", `Add the attached resource to the class note for ${name}`);
+      const add = resourceRow.createEl("button", { cls: "uni-exam-resource-open", text: t("calendar-view_0033") });
+      add.setAttr("aria-label", t("calendar-view_0062", { name }));
       add.addEventListener("click", () =>
         this.plugin
           .addApResourceToClassNote(exam, exam.dateKey, resource)
@@ -932,8 +933,8 @@ class CalendarView extends ItemView {
   }
 
   todayButton(controls) {
-    const button = controls.createEl("button", { cls: "uni-nav-btn uni-today-btn", text: "Today" });
-    button.setAttr("title", "Today");
+    const button = controls.createEl("button", { cls: "uni-nav-btn uni-today-btn", text: t("calendar-view_0034") });
+    button.setAttr("title", t("calendar-view_0063"));
     button.addEventListener("click", () => this.goToday());
     return button;
   }
@@ -979,7 +980,7 @@ class CalendarView extends ItemView {
         }
       }
       this.plugin.invalidateCalendar();
-      if (!failures.length) new Notice("Schedule updated.");
+      if (!failures.length) new Notice(t("calendar-view_0001"));
       else {
         const head = failures.length === attempted ? "Could not refresh any calendar feed." : `Schedule updated, but ${failures.length} of ${attempted} feeds could not refresh.`;
         new Notice(`${head} ${failures[0].name}: ${failures[0].message}`, 9000);
@@ -1174,7 +1175,7 @@ class StudySlotModal extends QtModal {
   onOpen() {
     const { contentEl } = this;
     contentEl.empty();
-    contentEl.createEl("h2", { cls: "uni-modal-title", text: "Study in your free time" });
+    contentEl.createEl("h2", { cls: "uni-modal-title", text: t("calendar-view_0035") });
     const settings = this.plugin.calendarSettings();
     const buffer = Math.max(0, Math.min(60, Math.round(Number(settings.studySlotBufferMinutes) || 0)));
     const slots = this.slots
@@ -1184,9 +1185,9 @@ class StudySlotModal extends QtModal {
     if (!slots.length) {
       contentEl.createEl("p", {
         cls: "setting-item-description",
-        text: `No free period has at least 5 minutes after the ${buffer}-minute buffer before the next class.`,
+        text: t("calendar-view_0036", { buffer }),
       });
-      contentEl.createEl("button", { text: "Close" }).addEventListener("click", () => this.close());
+      contentEl.createEl("button", { text: t("calendar-view_0037") }).addEventListener("click", () => this.close());
       return;
     }
 
@@ -1200,7 +1201,7 @@ class StudySlotModal extends QtModal {
     const draw = () => {
       body.empty();
       if (slots.length > 1) {
-        body.createDiv({ cls: "uni-study-slot-label", text: "Free period" });
+        body.createDiv({ cls: "uni-study-slot-label", text: t("calendar-view_0038") });
         const pick = body.createEl("select", { cls: "dropdown" });
         pick.setAttribute("aria-label", "Free period");
         slots.forEach((candidate, index) => {
@@ -1221,10 +1222,10 @@ class StudySlotModal extends QtModal {
         });
       }
 
-      body.createDiv({ cls: "uni-study-slot-label", text: "Session length" });
+      body.createDiv({ cls: "uni-study-slot-label", text: t("calendar-view_0039") });
       const durations = [5, 10, 20].filter((minutes) => minutes <= slot.usable);
       if (!durations.length) {
-        body.createDiv({ cls: "uni-study-slot-empty", text: "This free period is too short for a 5-minute session after the buffer." });
+        body.createDiv({ cls: "uni-study-slot-empty", text: t("calendar-view_0040") });
         return;
       }
       const quickDefaults = this.plugin.settings.quickDefaults || { minutes: 5 };
@@ -1232,19 +1233,19 @@ class StudySlotModal extends QtModal {
       const durationRow = body.createDiv({ cls: "uni-study-slot-durations" });
       const buttons = [];
       for (const value of durations) {
-        const button = durationRow.createEl("button", { text: `${value} min`, cls: value === minutes ? "is-selected" : "" });
+        const button = durationRow.createEl("button", { text: t("calendar-view_0041", { value }), cls: value === minutes ? "is-selected" : "" });
         button.addEventListener("click", () => {
           minutes = value;
           for (const b of buttons) b.toggleClass("is-selected", b === button);
-          start.setText(`Start ${minutes} minutes`);
+          start.setText(t("calendar-view_0002", { minutes }));
         });
         buttons.push(button);
       }
 
-      body.createDiv({ cls: "uni-study-slot-label", text: "Questions" });
+      body.createDiv({ cls: "uni-study-slot-label", text: t("calendar-view_0042") });
       const choices = [
-        { id: "current", label: "My current filters" },
-        { id: "due", label: "Due for review" },
+        { id: "current", label: t("calendar-view_0043") },
+        { id: "due", label: t("calendar-view_0044") },
       ];
       if (slot.subject) choices.push({ id: "course", label: `Next class: ${slot.subject}` });
       let filter = "current";
@@ -1260,7 +1261,7 @@ class StudySlotModal extends QtModal {
 
       let pool = this.plugin.quickPracticePool(filter, slot.subject);
       const hint = body.createDiv({ cls: "uni-study-slot-count", text: `${pool.length} question${pool.length === 1 ? "" : "s"} available` });
-      const start = body.createEl("button", { text: `Start ${minutes} minutes`, cls: "mod-cta" });
+      const start = body.createEl("button", { text: t("calendar-view_0045", { minutes }), cls: "mod-cta" });
       const refresh = () => {
         pool = this.plugin.quickPracticePool(filter, slot.subject);
         hint.setText(`${pool.length} question${pool.length === 1 ? "" : "s"} available`);
@@ -1273,7 +1274,7 @@ class StudySlotModal extends QtModal {
       start.disabled = !pool.length;
       start.addEventListener("click", async () => {
         if (!pool.length) {
-          new Notice("No questions match this filter.");
+          new Notice(t("calendar-view_0003"));
           return;
         }
         this.close();
@@ -1284,7 +1285,7 @@ class StudySlotModal extends QtModal {
           label: filter === "course" ? slot.subject : filter === "due" ? "due review" : "your filters",
         });
       });
-      const cancel = body.createEl("button", { text: "Cancel" });
+      const cancel = body.createEl("button", { text: t("calendar-view_0046") });
       cancel.addEventListener("click", () => this.close());
     };
 
@@ -1299,24 +1300,24 @@ class StudySlotModal extends QtModal {
     const resource = recommendStudyResource(slot, entries);
     if (!resource) return;
     const attached = isAttachedToStudySlot(resource, slot);
-    body.createDiv({ cls: "uni-study-slot-label", text: "Resource" });
+    body.createDiv({ cls: "uni-study-slot-label", text: t("calendar-view_0047") });
     const row = body.createDiv({ cls: "uni-study-slot-resource" });
     row.createDiv({
       cls: "uni-study-slot-resource-name",
       text: `${attached ? "Attached" : "Suggested"}: ${resourceTitle(resource)}${resource.stale ? " (stale)" : ""}`,
     });
     if (!attached) {
-      row.createEl("button", { text: "Attach to this block", cls: "qt-link" }).addEventListener("click", async () => {
+      row.createEl("button", { text: t("calendar-view_0048"), cls: "qt-link" }).addEventListener("click", async () => {
         if (p.attachApResourceToStudySlot) await p.attachApResourceToStudySlot(resource.path, slot);
         redraw();
       });
     } else {
-      row.createEl("button", { text: "Detach", cls: "qt-link" }).addEventListener("click", async () => {
+      row.createEl("button", { text: t("calendar-view_0049"), cls: "qt-link" }).addEventListener("click", async () => {
         if (p.detachApResourceFromStudySlot) await p.detachApResourceFromStudySlot(resource.path);
         redraw();
       });
     }
-    row.createEl("button", { text: "Open", cls: "qt-link" }).addEventListener("click", () => {
+    row.createEl("button", { text: t("calendar-view_0050"), cls: "qt-link" }).addEventListener("click", () => {
       const app = this.plugin.app;
       const file = app.vault.getAbstractFileByPath(resource.path);
       if (file) app.workspace.getLeaf("tab").openFile(file);
@@ -1340,16 +1341,16 @@ class CalendarImportModal extends QtModal {
   onOpen() {
     const { contentEl } = this;
     contentEl.empty();
-    contentEl.createEl("h2", { cls: "uni-modal-title", text: "Add a schedule" });
+    contentEl.createEl("h2", { cls: "uni-modal-title", text: t("calendar-view_0051") });
     contentEl.createEl("p", {
       cls: "setting-item-description",
-      text: "Import a .ics file that is already in your vault, or paste a public calendar feed. For a Google Calendar, use Settings, Integrate calendar, Secret address in iCal format (private), or the public calendar address.",
+      text: t("calendar-view_0052"),
     });
 
     const vault = this.app.vault;
     const icsFiles = (typeof vault.getFiles === "function" ? vault.getFiles() : []).filter((f) => /\.ics$/i.test(f.path || f.name || ""));
     let pick = icsFiles.length ? icsFiles[0].path : "";
-    const fileSetting = new Setting(contentEl).setName("Schedule file").setDesc(icsFiles.length ? "Choose an .ics file from your vault." : "No .ics files in the vault yet. Drop one into any folder first.");
+    const fileSetting = new Setting(contentEl).setName(t("calendar-view_0004")).setDesc(icsFiles.length ? "Choose an .ics file from your vault." : "No .ics files in the vault yet. Drop one into any folder first.");
     if (icsFiles.length) {
       fileSetting.addDropdown((d) => {
         for (const f of icsFiles) d.addOption(f.path, f.path);
@@ -1357,8 +1358,8 @@ class CalendarImportModal extends QtModal {
       });
     }
     fileSetting.addButton((b) =>
-      b.setButtonText("Add file").onClick(async () => {
-        if (!pick) return new Notice("Add an .ics file to your vault first.");
+      b.setButtonText(t("calendar-view_0005")).onClick(async () => {
+        if (!pick) return new Notice(t("calendar-view_0006"));
         try {
           await this.plugin.addCalendarFileSource(pick);
           this.close();
@@ -1371,12 +1372,12 @@ class CalendarImportModal extends QtModal {
 
     let url = "";
     new Setting(contentEl)
-      .setName("Calendar feed URL")
-      .setDesc("A public https:// or webcal:// link that returns an .ics file. Google share links are converted for you.")
-      .addText((t) => t.setPlaceholder("https://.../basic.ics").onChange((v) => (url = v)))
+      .setName(t("calendar-view_0007"))
+      .setDesc(t("calendar-view_0008"))
+      .addText((t) => t.setPlaceholder(t("calendar-view_0009")).onChange((v) => (url = v)))
       .addButton((b) =>
-        b.setButtonText("Add feed").onClick(async () => {
-          if (!url.trim()) return new Notice("Paste a calendar URL first.");
+        b.setButtonText(t("calendar-view_0010")).onClick(async () => {
+          if (!url.trim()) return new Notice(t("calendar-view_0011"));
           try {
             await this.plugin.addCalendarUrlSource(url);
             this.close();
@@ -1409,24 +1410,24 @@ class SemesterRolloverModal extends QtModal {
   onOpen() {
     const { contentEl } = this;
     contentEl.empty();
-    contentEl.createEl("h2", { cls: "uni-modal-title", text: "Start the next semester" });
+    contentEl.createEl("h2", { cls: "uni-modal-title", text: t("calendar-view_0053") });
     contentEl.createEl("p", {
       cls: "setting-item-description",
-      text: "Courses without a semester get the label you type. The calendar then starts on the new date; notes, lecture history and imported events are left exactly where they are.",
+      text: t("calendar-view_0054"),
     });
     const now = new Date();
     const season = now.getMonth() <= 4 ? "Spring" : now.getMonth() <= 7 ? "Summer" : "Fall";
     const draft = { label: `${season} ${now.getFullYear()}`, start: "", end: "" };
 
     new Setting(contentEl)
-      .setName("Semester label for courses that have none")
-      .setDesc("Existing labels are kept; this only fills in the blank ones.")
+      .setName(t("calendar-view_0012"))
+      .setDesc(t("calendar-view_0013"))
       .addText((text) => text.setValue(draft.label).onChange((value) => {
         draft.label = value;
       }));
     new Setting(contentEl)
-      .setName("New semester starts")
-      .setDesc("Week 1 counts from this date, and classes before it are hidden until they are in term again.")
+      .setName(t("calendar-view_0014"))
+      .setDesc(t("calendar-view_0015"))
       .addText((text) => {
         text.inputEl.type = "date";
         text.setValue(draft.start).onChange((value) => {
@@ -1434,8 +1435,8 @@ class SemesterRolloverModal extends QtModal {
         });
       });
     new Setting(contentEl)
-      .setName("New semester ends")
-      .setDesc("Optional. Exams are never hidden.")
+      .setName(t("calendar-view_0016"))
+      .setDesc(t("calendar-view_0017"))
       .addText((text) => {
         text.inputEl.type = "date";
         text.setValue(draft.end).onChange((value) => {
@@ -1444,9 +1445,9 @@ class SemesterRolloverModal extends QtModal {
       });
 
     const actions = contentEl.createDiv({ cls: "modal-button-container" });
-    actions.createEl("button", { text: "Cancel" }).addEventListener("click", () => this.close());
+    actions.createEl("button", { text: t("calendar-view_0055") }).addEventListener("click", () => this.close());
     actions
-      .createEl("button", { cls: "mod-cta", text: "Start the next semester" })
+      .createEl("button", { cls: "mod-cta", text: t("calendar-view_0056") })
       .addEventListener("click", async () => {
         const result = await this.plugin.rolloverSemester(draft);
         if (!result) return;

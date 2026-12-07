@@ -15,6 +15,7 @@ const { findAnswerKey } = require("./notes");
 const { checkDocumentText, summaryText } = require("./import-preflight");
 const { ImportCompleteModal } = require("./import-complete-modal");
 const { isCapMessage } = require("./overnight-checks");
+const { t, tp } = require("./strings");
 
 /** Human-readable time left from observed progress; empty until there is a sample. */
 function estimateRemainingText(startedAt, done, total, now) {
@@ -24,9 +25,9 @@ function estimateRemainingText(startedAt, done, total, now) {
   const elapsed = Math.max(0, (now === undefined ? Date.now() : now) - startedAt);
   const remaining = (elapsed / finished) * (all - finished);
   if (!Number.isFinite(remaining) || remaining < 0) return "";
-  if (remaining < 10000) return "less than 10 seconds left";
+  if (remaining < 10000) return t("import-modal_0094");
   const seconds = Math.ceil(remaining / 1000);
-  if (seconds < 60) return `about ${seconds} seconds left`;
+  if (seconds < 60) return t("import-modal_0095", { seconds });
   const minutes = Math.ceil(seconds / 60);
   return `about ${minutes} minute${minutes === 1 ? "" : "s"} left`;
 }
@@ -183,7 +184,7 @@ class ImportProgressNotice {
     this.total = total;
     this.doc = importNoticeDocument(app);
     this.win = importHostWindow(app);
-    this.notice = new Notice("Preparing import...", 0);
+    this.notice = new Notice(t("import-modal_0004"), 0);
     moveNoticeToMain(this.notice, this.doc);
     this.fill = null;
     const el = this.notice && this.notice.noticeEl;
@@ -192,7 +193,7 @@ class ImportProgressNotice {
       if (typeof el.createDiv === "function") {
         const track = el.createDiv({
           cls: "qt-import-progress-track",
-          attr: { role: "progressbar", "aria-label": "Import progress", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": "0" },
+          attr: { role: "progressbar", "aria-label": t("import-modal_0029"), "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": "0" },
         });
         // The fill is the visible part of the same reading, not a second one.
         this.fill = track.createDiv({ cls: "qt-import-progress-fill", attr: { "aria-hidden": "true" } });
@@ -230,7 +231,7 @@ function assistantErrorText(info) {
   if (!error) return "";
   const data = error.data && typeof error.data === "object" ? error.data : {};
   const text = str(data.message || error.message || data.error || error.name || "").trim();
-  if (!text) return "OpenCode reported an error with no details.";
+  if (!text) return t("import-modal_0096");
   return /^(APIError|UnknownError|ProviderError)$/i.test(text) ? "OpenCode reported a provider error." : text.slice(0, 300);
 }
 
@@ -241,7 +242,7 @@ function agentFailureText(message, lastLines) {
   const advice = rate
     ? "That is a rate or usage limit, so waiting a few minutes and importing this file again usually works. Files already imported are kept."
     : "Check the AI setup in Settings, Study agent, AI (backend, model and key), then import this file again. Files already imported are kept.";
-  return `OpenCode could not write this file: ${message}.${seen} ${advice}`;
+  return t("import-modal_0097", { message, seen, advice });
 }
 
 class PdfImportModal extends QtModal {
@@ -392,13 +393,13 @@ class PdfImportModal extends QtModal {
     this.unattended = true;
     if (!this.files.length) {
       if (run && this.plugin.overnightChecksPending(run)) return this.startUnattendedChecks();
-      new Notice("Overnight import: no files to import.");
+      new Notice(t("import-modal_0005"));
       if (run) this.plugin.storeOvernightRunState(run, "error");
       this.close();
       return;
     }
     if (importAiState(this.plugin) !== "ready") {
-      new Notice("Overnight import: turn on AI features first, then resume the queue.", 10000);
+      new Notice(t("import-modal_0006"), 10000);
       if (run) this.plugin.storeOvernightRunState(run, "paused");
       this.close();
       return;
@@ -733,16 +734,16 @@ class PdfImportModal extends QtModal {
 
   renderSourcePicker(el, onChange) {
     const docs = this.app.vault.getFiles().filter((f) => documentKind(f.path || f.name));
-    const picked = new Setting(el).setName("Files from this device").setDesc(this.fileSummary());
+    const picked = new Setting(el).setName(t("import-modal_0007")).setDesc(this.fileSummary());
     picked.addButton((b) =>
-      b.setButtonText("Choose files...").onClick(() =>
+      b.setButtonText(t("import-modal_0008")).onClick(() =>
         // b.buttonEl is the element in this window; the chooser is created from it.
         this.openFileChooser(b.buttonEl, (chosen) => this.acceptChosenFiles(chosen, picked, onChange))
       )
     );
     if (docs.length) {
-      new Setting(el).setName("...or a file already in your vault").addDropdown((d) => {
-        d.addOption("", "Choose...");
+      new Setting(el).setName(t("import-modal_0009")).addDropdown((d) => {
+        d.addOption("", t("import-modal_0001"));
         for (const f of docs) d.addOption(f.path, f.path);
         d.setValue(this.vaultDoc).onChange((v) => {
           this.vaultDoc = v;
@@ -803,14 +804,14 @@ class PdfImportModal extends QtModal {
       text: this.files.length > 1 ? "Ready to check " + this.files.length + " files." : this.file || this.vaultDoc ? "Ready to check this file." : "Choose a file to check.",
     });
     const row = el.createDiv({ cls: "qt-row" });
-    row.createEl("button", { text: "Cancel", cls: "qt-grow" }).addEventListener("click", () => this.close());
+    row.createEl("button", { text: t("import-modal_0030"), cls: "qt-grow" }).addEventListener("click", () => this.close());
     const check = row.createEl("button", { text: multiple ? "Check " + this.files.length + " files" : "Check this file", cls: "mod-cta qt-grow" });
     check.addEventListener("click", () => this.runPreflight(check));
     this.renderOfflineButton(el);
   }
 
   renderOfflineButton(el) {
-    el.createEl("button", { text: "Paste questions instead (works offline)" }).addEventListener("click", () => {
+    el.createEl("button", { text: t("import-modal_0031") }).addEventListener("click", () => {
       this.close();
       this.plugin.openQuickAdd();
     });
@@ -820,7 +821,7 @@ class PdfImportModal extends QtModal {
     if (this.files.length > 1) return this.runBatchPreflight(button);
     if (this.preflightBusy) return;
     if (!this.file && !this.vaultDoc) {
-      if (this.preflightStatus) this.preflightStatus.setText("Choose a file first.");
+      if (this.preflightStatus) this.preflightStatus.setText(t("import-modal_0010"));
       return;
     }
     this.preflightBusy = true;
@@ -924,14 +925,14 @@ class PdfImportModal extends QtModal {
     return new Promise((resolve) => {
       const el = this.contentEl;
       el.empty();
-      el.createEl("h3", { text: "This PDF needs a password" });
+      el.createEl("h3", { text: t("import-modal_0032") });
       el.createDiv({ cls: "qt-error", text: error && error.message ? error.message : "This PDF is password-protected." });
       el.createEl("p", {
         cls: "qt-hint",
         text: `Enter the password for ${file && file.name ? file.name : "this PDF"}. It is used only while this import is open and is not saved.`,
       });
       const input = el.createEl("input", {
-        attr: { type: "password", "aria-label": "PDF password", autocomplete: "off", spellcheck: "false" },
+        attr: { type: "password", "aria-label": t("import-modal_0033"), autocomplete: "off", spellcheck: "false" },
       });
       input.type = "password";
       const hint = el.createDiv({ cls: "qt-hint" });
@@ -947,12 +948,12 @@ class PdfImportModal extends QtModal {
       const submit = () => {
         const password = String(input.value || "");
         if (!password) {
-          hint.setText("Enter the PDF password first.");
+          hint.setText(t("import-modal_0011"));
           return;
         }
         finish(password);
       };
-      row.createEl("button", { text: "Unlock PDF", cls: "mod-cta" }).addEventListener("click", submit);
+      row.createEl("button", { text: t("import-modal_0034"), cls: "mod-cta" }).addEventListener("click", submit);
       row.createEl("button", { text: this.batchMode ? "Skip this file" : "Cancel", cls: "qt-grow" }).addEventListener("click", () => finish(null));
       input.addEventListener("keydown", (event) => {
         if (event && event.key === "Enter") submit();
@@ -966,7 +967,7 @@ class PdfImportModal extends QtModal {
     const el = this.contentEl;
     el.empty();
     el.createEl("h3", { text: good.length + " of " + results.length + " files are readable" });
-    el.createEl("p", { cls: "qt-hint", text: "Nothing has been written to your vault yet. The unreadable files will be skipped." });
+    el.createEl("p", { cls: "qt-hint", text: t("import-modal_0035") });
     const list = el.createDiv({ cls: "qt-import-file-list" });
     for (const entry of results) {
       const row = list.createDiv({ cls: "qt-import-file-row" });
@@ -976,29 +977,29 @@ class PdfImportModal extends QtModal {
       body.createDiv({ cls: "qt-import-file-detail", text: entry.ok ? summaryText(entry.preflight) : entry.message });
     }
     const row = el.createDiv({ cls: "qt-row" });
-    row.createEl("button", { text: "Choose other files", cls: "qt-grow" }).addEventListener("click", () => this.showPreflight());
-    row.createEl("button", { text: "Continue to AI setup", cls: "mod-cta qt-grow" }).addEventListener("click", () => this.beginAiSetup());
+    row.createEl("button", { text: t("import-modal_0036"), cls: "qt-grow" }).addEventListener("click", () => this.showPreflight());
+    row.createEl("button", { text: t("import-modal_0037"), cls: "mod-cta qt-grow" }).addEventListener("click", () => this.beginAiSetup());
     this.renderOfflineButton(el);
   }
 
   showPreflightReady() {
     const el = this.contentEl;
     el.empty();
-    el.createEl("h3", { text: "This file is readable" });
+    el.createEl("h3", { text: t("import-modal_0038") });
     el.createEl("p", { cls: "qt-hint", text: summaryText(this.preflight) });
     if (!this.preflight.likelyQuestions) {
       el.createEl("p", {
         cls: "qt-hint",
-        text: "No numbered question starts were spotted. The AI will do the real count on the next step.",
+        text: t("import-modal_0039"),
       });
     }
     el.createEl("p", {
       cls: "qt-hint",
-      text: "Next, connect AI to turn this file into question notes. Nothing has been written to your vault yet.",
+      text: t("import-modal_0040"),
     });
     const row = el.createDiv({ cls: "qt-row" });
-    row.createEl("button", { text: "Choose another file", cls: "qt-grow" }).addEventListener("click", () => this.showPreflight());
-    const next = row.createEl("button", { text: "Continue to AI setup", cls: "mod-cta qt-grow" });
+    row.createEl("button", { text: t("import-modal_0041"), cls: "qt-grow" }).addEventListener("click", () => this.showPreflight());
+    const next = row.createEl("button", { text: t("import-modal_0042"), cls: "mod-cta qt-grow" });
     next.addEventListener("click", () => this.beginAiSetup());
     this.renderOfflineButton(el);
   }
@@ -1006,12 +1007,12 @@ class PdfImportModal extends QtModal {
   showPreflightError(message) {
     const el = this.contentEl;
     el.empty();
-    el.createEl("h3", { text: "This file can't be read" });
+    el.createEl("h3", { text: t("import-modal_0043") });
     el.createDiv({ cls: "qt-error", text: message });
-    el.createEl("p", { cls: "qt-hint", text: "Nothing was added to your vault. Try a file with selectable text, or paste questions instead." });
+    el.createEl("p", { cls: "qt-hint", text: t("import-modal_0044") });
     const row = el.createDiv({ cls: "qt-row" });
-    row.createEl("button", { text: "Choose another file", cls: "qt-grow" }).addEventListener("click", () => this.showPreflight());
-    row.createEl("button", { text: "Cancel", cls: "qt-grow" }).addEventListener("click", () => this.close());
+    row.createEl("button", { text: t("import-modal_0045"), cls: "qt-grow" }).addEventListener("click", () => this.showPreflight());
+    row.createEl("button", { text: t("import-modal_0046"), cls: "qt-grow" }).addEventListener("click", () => this.close());
     this.renderOfflineButton(el);
   }
 
@@ -1052,7 +1053,7 @@ class PdfImportModal extends QtModal {
       const list = el.createDiv({ cls: "qt-import-file-list" });
       for (const file of this.files) {
         const row = list.createDiv({ cls: "qt-import-file-row" });
-        row.createSpan({ cls: "qt-import-file-state is-ready", text: "Queued" });
+        row.createSpan({ cls: "qt-import-file-state is-ready", text: t("import-modal_0047") });
         row.createDiv({ cls: "qt-import-file-body" }).createDiv({ cls: "qt-import-file-name", text: file.name });
       }
     }
@@ -1063,7 +1064,7 @@ class PdfImportModal extends QtModal {
       .addText((t) => {
         this.folderText = t;
         new FolderSuggest(this.app, t.inputEl);
-        t.setPlaceholder("Example: Questions/SAT Practice Test 1").setValue(this.folder).onChange((v) => {
+        t.setPlaceholder(t("import-modal_0012")).setValue(this.folder).onChange((v) => {
           this.folder = v;
           this.folderTouched = true;
         });
@@ -1076,21 +1077,21 @@ class PdfImportModal extends QtModal {
 
     const agentOk = this.agentAvailable();
     new Setting(el)
-      .setName("Who writes the notes")
+      .setName(t("import-modal_0013"))
       .setDesc(agentOk ? "The OpenCode agent reads the file and writes the note files itself. Direct AI sends the text to your provider and the plugin writes the files after you review them." : "Direct AI sends the file's text to your provider, and the plugin writes the files after you review them. To let the OpenCode agent write the files itself, switch the AI backend to OpenCode in settings (desktop only).")
       .addDropdown((d) => {
-        if (agentOk) d.addOption("agent", "OpenCode agent (writes the files itself)");
-        d.addOption("api", "Direct AI (you review first)");
+        if (agentOk) d.addOption("agent", t("import-modal_0002"));
+        d.addOption("api", t("import-modal_0003"));
         d.setValue(this.method).onChange((v) => (this.method = v));
       });
 
     new Setting(el)
-      .setName("Capture figures and pictures (PDF only)")
-      .setDesc("Draws each PDF page, cuts out charts, diagrams and images, saves them in an images folder next to the notes, and shows them in the questions that use them. Other formats are imported as text.")
+      .setName(t("import-modal_0014"))
+      .setDesc(t("import-modal_0015"))
       .addToggle((t) => t.setValue(this.opts.capture).onChange((v) => (this.opts.capture = v)));
     new Setting(el)
-      .setName("Also save a picture of every page")
-      .setDesc("A backup for when a figure isn't cut out cleanly. Uses more space.")
+      .setName(t("import-modal_0016"))
+      .setDesc(t("import-modal_0017"))
       .addToggle((t) => t.setValue(this.opts.pagePics).onChange((v) => (this.opts.pagePics = v)));
 
     const fields = [
@@ -1105,24 +1106,24 @@ class PdfImportModal extends QtModal {
     const hasPropertyOverrides = fields.some(([key]) => str(this.meta[key]).trim());
     const propertyDetails = el.createEl("details", { cls: "qt-import-properties", attr: hasPropertyOverrides ? { open: "" } : {} });
     const propertySummary = propertyDetails.createEl("summary", { cls: "qt-import-properties-summary" });
-    propertySummary.createSpan({ cls: "qt-import-properties-title", text: "Properties added to every note (optional)" });
-    propertySummary.createSpan({ cls: "qt-import-properties-state", text: "AI fills these automatically; open to override" });
-    propertyDetails.createEl("p", { cls: "qt-hint", text: "You do not need to fill these in. By default, the AI reads each property from the file for every question and adds it automatically. To override that, type a value here: it is used for every note even when the file says something different. Leave a box blank to keep the AI's value." });
+    propertySummary.createSpan({ cls: "qt-import-properties-title", text: t("import-modal_0048") });
+    propertySummary.createSpan({ cls: "qt-import-properties-state", text: t("import-modal_0049") });
+    propertyDetails.createEl("p", { cls: "qt-hint", text: t("import-modal_0050") });
     for (const [key, label, ph] of fields) new Setting(propertyDetails).setName(label).addText((t) => t.setPlaceholder(ph).setValue(this.meta[key]).onChange((v) => (this.meta[key] = v.trim())));
-    new Setting(el).setName("Question id prefix").setDesc("Ids look like PREFIX-Q01. Blank uses the file's name.").addText((t) => t.setValue(this.meta.prefix).onChange((v) => (this.meta.prefix = v.trim())));
-    new Setting(el).setName("Pages or slides (optional)").setDesc("Blank means every page or slide. Example: 1-12 or 2,4,6-8. Try a few first to check the result and the cost.").addText((t) => t.setValue(this.meta.pages).onChange((v) => (this.meta.pages = v.trim())));
+    new Setting(el).setName(t("import-modal_0018")).setDesc(t("import-modal_0019")).addText((t) => t.setValue(this.meta.prefix).onChange((v) => (this.meta.prefix = v.trim())));
+    new Setting(el).setName(t("import-modal_0020")).setDesc(t("import-modal_0021")).addText((t) => t.setValue(this.meta.pages).onChange((v) => (this.meta.pages = v.trim())));
 
-    el.createEl("p", { cls: "qt-hint", text: "Where the file doesn't show an answer or explanation, the AI writes one and says so at the top of that note, with the model name and today's date. AI answers can be wrong, so check them. The file's text is sent to your AI provider, which may charge for long files. A copy of the original file is saved in the new folder with the notes." });
+    el.createEl("p", { cls: "qt-hint", text: t("import-modal_0051") });
 
     const row = el.createDiv({ cls: "qt-row" });
-    row.createEl("button", { text: "Cancel", cls: "qt-grow" }).addEventListener("click", () => this.close());
+    row.createEl("button", { text: t("import-modal_0052"), cls: "qt-grow" }).addEventListener("click", () => this.close());
     const start = row.createEl("button", { text: multiple ? "Import " + this.files.length + " files" : "Start import", cls: "mod-cta qt-grow" });
     start.addEventListener("click", () => { if (this.files.length > 1) this.startBatch(); else this.start(); });
     if (this.files.length) {
       // The overnight button's meaning is on the screen, not only in a tooltip.
       el.createEl("p", {
         cls: "qt-hint qt-import-overnight-hint",
-        text: "Overnight imports skip every review click and dialog: each file writes its notes, every note still gets its blind check, and a log note summarizes the run in the morning.",
+        text: t("import-modal_0053"),
       });
       const night = row.createEl("button", {
         text: multiple ? `Start ${this.files.length} files overnight` : "Start overnight",
@@ -1374,7 +1375,7 @@ class PdfImportModal extends QtModal {
   async startBatch() {
     if (this.batchStarted) return;
     if (importAiState(this.plugin) !== "ready") { this.showPreflight(); return; }
-    if (!this.files.length) { new Notice("Choose files first."); return; }
+    if (!this.files.length) { new Notice(t("import-modal_0022")); return; }
     const parent = normalizePath(str(this.folder).trim() || this.parent);
     this.batchParent = parent;
     this.batchStarted = true;
@@ -1584,12 +1585,12 @@ class PdfImportModal extends QtModal {
       return;
     }
     if (!this.file && !this.vaultDoc) {
-      new Notice("Choose a file first.");
+      new Notice(t("import-modal_0023"));
       return;
     }
     const folderPath = normalizePath(str(this.folder).trim());
     if (!folderPath || folderPath === "/") {
-      new Notice("Type a name for the new folder.");
+      new Notice(t("import-modal_0024"));
       return;
     }
     if (!this.unattended && this.folderHasFiles(folderPath)) {
@@ -1617,20 +1618,20 @@ class PdfImportModal extends QtModal {
     this.headerEl = el.createEl("h3", { text: this.batchMode ? "Importing " + (this.batchIndex + 1) + " of " + this.batchJobs.length + ": " + this.currentFileName() : "Importing" });
     // The bar is the import's one progress reading; the line above it says which
     // step is running, and the bar carries that sentence as its value text.
-    this.statusEl = el.createDiv({ cls: "qt-hint", text: "Starting..." });
+    this.statusEl = el.createDiv({ cls: "qt-hint", text: t("import-modal_0054") });
     this.activityEl = el.createDiv({ cls: "qt-tool" });
     const actions = el.createDiv({ cls: "qt-row qt-small-row" });
     const addMore = actions.createEl("button", {
-      text: "Add more files...",
+      text: t("import-modal_0055"),
       cls: "qt-modal-btn",
     });
     addMore.addEventListener("click", () => this.chooseMoreFiles(addMore));
-    el.createEl("p", { cls: "qt-hint qt-import-addmore-hint", text: "Add more files… joins another PDF, PowerPoint or Word file to the queue behind this one." });
+    el.createEl("p", { cls: "qt-hint qt-import-addmore-hint", text: t("import-modal_0056") });
     this.barWrap = el.createDiv({
       cls: "qt-import-bar-wrap",
       attr: {
         role: "progressbar",
-        "aria-label": "Import progress",
+        "aria-label": t("import-modal_0057"),
         "aria-valuemin": "0",
         "aria-valuemax": "100",
         "aria-valuenow": "0",
@@ -1639,8 +1640,8 @@ class PdfImportModal extends QtModal {
     });
     this.barFill = this.barWrap.createDiv({ cls: "qt-import-bar-fill", attr: { "aria-hidden": "true" } });
     const stopDetails = el.createEl("details", { cls: "qt-import-advanced" });
-    stopDetails.createEl("summary", { text: "Advanced import controls (Undo, stop options)" });
-    stopDetails.createDiv({ cls: "qt-hint", text: "Only open this if the import is stuck or you picked the wrong files. Most imports finish without touching these." });
+    stopDetails.createEl("summary", { text: t("import-modal_0058") });
+    stopDetails.createDiv({ cls: "qt-hint", text: t("import-modal_0059") });
     const stopActions = stopDetails.createDiv({ cls: "qt-row qt-small-row" });
     this.stopBtns = [];
     const addStop = (text, mode, title) => {
@@ -1676,10 +1677,10 @@ class PdfImportModal extends QtModal {
           break;
         } catch (e) {
           if (!this.isPdfPasswordError(e)) throw e;
-          if (this.unattended) throw new Error(`"${this.file ? this.file.name : "This file"}" needs a password. Unlock it first, or import it by hand.`);
+          if (this.unattended) throw new Error(t("import-modal_password_needed", { file: this.file ? this.file.name : t("import-modal_this_file") }));
           const password = await this.askPdfPassword(e, this.pdfFile);
           if (this.closed) return;
-          if (password === null) throw new Error("No password was entered. Nothing was imported.");
+          if (password === null) throw new Error(t("import-modal_0090"));
           this.pdfPassword = password;
           this.pdfPasswords.set(this.pdfFile, password);
         }
@@ -1792,7 +1793,7 @@ class PdfImportModal extends QtModal {
     await this.awaitCancellable(ensureProviders(oc));
     const s = await this.awaitCancellable(oc.createSession(`Import ${sourceName}`));
     this.sid = s && s.id;
-    if (!this.sid) throw new Error("OpenCode did not return a session id.");
+    if (!this.sid) throw new Error(t("import-modal_0091"));
     const ai = p.settings.ai;
     // A server the user runs can start in any directory, and the agent
     // resolves note paths against its own working directory: vault-relative
@@ -1838,7 +1839,7 @@ class PdfImportModal extends QtModal {
           const fresh = await this.awaitCancellable(client.createSession(`Import ${sourceName}`));
           mySid = fresh && fresh.id;
           this.sid = mySid;
-          if (!mySid) throw new Error("OpenCode did not return a session id.");
+          if (!mySid) throw new Error(t("import-modal_0092"));
           body.model = modelFromString(this.importModel);
           continue;
         }
@@ -1854,7 +1855,7 @@ class PdfImportModal extends QtModal {
             const fresh = await this.awaitCancellable(client.createSession(`Import ${sourceName}`));
             mySid = fresh && fresh.id;
             this.sid = mySid;
-            if (!mySid) throw new Error("OpenCode did not return a session id.");
+            if (!mySid) throw new Error(t("import-modal_0093"));
             continue;
           }
         }
@@ -2346,7 +2347,7 @@ class PdfImportModal extends QtModal {
         cls: "qt-import-bar-wrap",
         attr: {
           role: "progressbar",
-          "aria-label": "Import progress",
+          "aria-label": t("import-modal_0060"),
           "aria-valuemin": "0",
           "aria-valuemax": "100",
           "aria-valuenow": "100",
@@ -2356,11 +2357,11 @@ class PdfImportModal extends QtModal {
       doneWrap.createDiv({ cls: "qt-import-bar-fill", attr: { "aria-hidden": "true" } });
     }
     if (r.made) {
-      el.createEl("p", { text: `Saved in ${folder}, together with a copy of the original file${r.images ? ` and ${r.images} picture${r.images === 1 ? "" : "s"} cut from it (in the images folder)` : ""}.` });
+      el.createEl("p", { text: r.images ? tp("import-modal_0061_images", r.images, { folder }) : t("import-modal_0061", { folder }) });
     } else if (r.trashedRepeats) {
-      el.createEl("p", { cls: "qt-hint", text: "The notes they repeated were left alone, and the rest of this import was not touched." });
+      el.createEl("p", { cls: "qt-hint", text: t("import-modal_0062") });
     } else {
-      el.createEl("p", { cls: "qt-hint", text: "The copied source and any empty folders this attempt created were removed." });
+      el.createEl("p", { cls: "qt-hint", text: t("import-modal_0063") });
     }
     if (r.ai) {
       el.createEl("p", {
@@ -2369,15 +2370,15 @@ class PdfImportModal extends QtModal {
       });
     }
     if (r.noAnswer) el.createEl("p", { cls: "qt-hint", text: `${r.noAnswer} ${r.noAnswer === 1 ? "has" : "have"} no answer, so you'll grade ${r.noAnswer === 1 ? "it" : "those"} yourself.` });
-    for (const s of r.skipped) el.createDiv({ cls: "qt-error", text: `Skipped ${s}` });
+    for (const s of r.skipped) el.createDiv({ cls: "qt-error", text: t("import-modal_0064", { s }) });
     this.renderDupes(el, r, folder);
     this.renderIssues(el, r, folder);
     if (!r.made && !(r.dupes && r.dupes.length)) {
       el.createEl("p", {
         cls: "qt-hint",
-        text: "If the agent was waiting to be allowed to create files, allow file edits for this vault in your OpenCode permissions and try again.",
+        text: t("import-modal_0065"),
       });
-      el.createEl("button", { text: "Open AI settings" }).addEventListener("click", () => {
+      el.createEl("button", { text: t("import-modal_0066") }).addEventListener("click", () => {
         this.close();
         this.plugin.openSettings("mcq-ai");
       });
@@ -2397,7 +2398,7 @@ class PdfImportModal extends QtModal {
     };
     if (skipped.length) {
       el.createEl("h4", { text: `Skipped ${skipped.length} already in your vault` });
-      el.createDiv({ cls: "qt-hint", text: "These have the same question ID as a note you already have, so no new note was made." });
+      el.createDiv({ cls: "qt-hint", text: t("import-modal_0067") });
       for (const d of skipped.slice(0, 20)) {
         const row = el.createDiv({ cls: "qt-issue" });
         row.createSpan({ text: `${d.id} is already in ` });
@@ -2406,7 +2407,7 @@ class PdfImportModal extends QtModal {
     }
     if (made.length) {
       el.createEl("h4", { text: `${made.length} repeat${made.length === 1 ? "s" : ""} a question you already have` });
-      el.createDiv({ cls: "qt-hint", text: "These new notes have the same question ID as another note. Keep them or move them to the trash." });
+      el.createDiv({ cls: "qt-hint", text: t("import-modal_0068") });
       for (const d of made.slice(0, 20)) {
         const row = el.createDiv({ cls: "qt-issue" });
         row.createEl("a", { text: d.path.replace(/^.*\//, ""), cls: "qt-link" }).addEventListener("click", () => open(d.path));
@@ -2432,7 +2433,7 @@ class PdfImportModal extends QtModal {
         r.trashedRepeats = (r.trashedRepeats || 0) + gone;
         r.dupes = dupes.filter((d) => !goneSet.has(d.path));
         r.issues = (r.issues || []).filter((i) => !goneSet.has(i.path));
-        new Notice(`Moved ${gone} note${gone === 1 ? "" : "s"} to the trash.`);
+        new Notice(tp("import-modal_moved_trash", gone));
         this.showAgentDone(r, folder);
       });
     }
@@ -2456,7 +2457,7 @@ class PdfImportModal extends QtModal {
       }
       if (paths.length > 30) list.createSpan({ cls: "qt-hint", text: `and ${paths.length - 30} more (see the saved list)` });
     }
-    const save = el.createEl("button", { text: "Save this list as a note" });
+    const save = el.createEl("button", { text: t("import-modal_0069") });
     save.addEventListener("click", async () => {
       const path = normalizePath(`${folder}/_import-report.md`);
       const md = buildReportMarkdown(folder, issues, (r.dupes || []).filter((d) => !d.skipped), localDate());
@@ -2469,7 +2470,7 @@ class PdfImportModal extends QtModal {
         } else f = await this.app.vault.create(path, md);
         this.app.workspace.getLeaf("tab").openFile(f);
       } catch (e) {
-        new Notice(`Couldn't save the list: ${e && e.message ? e.message : e}`);
+        new Notice(t("import-modal_save_list_failed", { detail: e && e.message ? e.message : e }));
       }
     });
   }
@@ -2544,10 +2545,10 @@ class PdfImportModal extends QtModal {
   startUnattendedChecks() {
     const el = this.contentEl;
     el.empty();
-    this.headerEl = el.createEl("h3", { text: "Checking answers" });
-    this.statusEl = el.createDiv({ cls: "qt-hint", text: "Starting..." });
+    this.headerEl = el.createEl("h3", { text: t("import-modal_0070") });
+    this.statusEl = el.createDiv({ cls: "qt-hint", text: t("import-modal_0071") });
     this.lastStatus = "Starting...";
-    const stop = el.createEl("button", { text: "Stop", cls: "qt-modal-btn" });
+    const stop = el.createEl("button", { text: t("import-modal_0072"), cls: "qt-modal-btn" });
     stop.addEventListener("click", () => this.requestStop(this.plugin, "discard"));
     this.stopBtns = [stop];
     return this.plugin.finishUnattended(this, "resumed");
@@ -2649,7 +2650,7 @@ class PdfImportModal extends QtModal {
       const failedName = (this.file && this.file.name) || (failedJob.file && failedJob.file.name) || this.vaultDoc || "this file";
       el.createEl("h3", { text: "Couldn't import " + failedName });
       el.createDiv({ cls: "qt-error", attr: { role: "alert" }, text: text });
-      el.createEl("p", { cls: "qt-hint", text: "The other files will continue." });
+      el.createEl("p", { cls: "qt-hint", text: t("import-modal_0073") });
       if (this.batchStopped) this.finishBatch("stopped");
       else if (this.batchIndex + 1 < this.batchJobs.length) this.scheduleNextBatch();
       else this.finishBatch();
@@ -2657,11 +2658,11 @@ class PdfImportModal extends QtModal {
     }
     const el = this.contentEl;
     el.empty();
-    el.createEl("h3", { text: "Couldn't import" });
+    el.createEl("h3", { text: t("import-modal_0074") });
     el.createDiv({ cls: "qt-error", attr: { role: "alert" }, text: text });
     const row = el.createDiv({ cls: "qt-row" });
-    row.createEl("button", { text: "Back", cls: "qt-grow" }).addEventListener("click", () => this.showSetup());
-    row.createEl("button", { text: "Close", cls: "qt-grow" }).addEventListener("click", () => this.close());
+    row.createEl("button", { text: t("import-modal_0075"), cls: "qt-grow" }).addEventListener("click", () => this.showSetup());
+    row.createEl("button", { text: t("import-modal_0076"), cls: "qt-grow" }).addEventListener("click", () => this.close());
   }
 
   showReview() {
@@ -2675,8 +2676,8 @@ class PdfImportModal extends QtModal {
     el.createEl("h3", { text: items.length ? `Found ${items.length} question${items.length === 1 ? "" : "s"}` : "No questions found" });
     for (const w of this.warnings) el.createDiv({ cls: "qt-error", text: w });
     if (!items.length) {
-      el.createEl("p", { cls: "qt-hint", text: "Try a smaller page range, or check that the file contains questions with readable text." });
-      el.createEl("button", { text: "Back", cls: "qt-modal-btn" }).addEventListener("click", () => this.showSetup());
+      el.createEl("p", { cls: "qt-hint", text: t("import-modal_0077") });
+      el.createEl("button", { text: t("import-modal_0078"), cls: "qt-modal-btn" }).addEventListener("click", () => this.showSetup());
       if (this.batchMode) {
         this.recordBatchResult({ made: 0, skipped: ["No questions found"] }, this.target);
         if (this.batchStopped) this.finishBatch("stopped");
@@ -2687,7 +2688,7 @@ class PdfImportModal extends QtModal {
     }
     el.createEl("p", {
       cls: "qt-hint",
-      text: "Check these against the original file. Answers the AI wrote itself are marked, and will be labelled at the top of the note. Untick anything you don't want.",
+      text: t("import-modal_0079"),
     });
     const selection = el.createEl("p", { cls: "qt-hint qt-import-selection", attr: { role: "status", "aria-live": "polite" } });
     const tools = el.createDiv({ cls: "qt-row qt-small-row" });
@@ -2696,13 +2697,13 @@ class PdfImportModal extends QtModal {
     const checks = [];
     const count = () => {
       const n = items.filter((q) => q.include).length;
-      create.setText(`Create ${n} note${n === 1 ? "" : "s"}`);
+      create.setText(tp("import-modal_create_n", n));
       create.disabled = n === 0;
-      selection.setText(`Add ${n} of ${items.length} question${items.length === 1 ? "" : "s"}.`);
+      selection.setText(tp("import-modal_add_of", items.length, { n }));
     };
     items.forEach((q) => {
       const row = list.createDiv({ cls: "qt-imp-row" });
-      const cb = row.createEl("input", { type: "checkbox", attr: { "aria-label": "Include this question" } });
+      const cb = row.createEl("input", { type: "checkbox", attr: { "aria-label": t("import-modal_0080") } });
       cb.checked = q.include;
       cb.addEventListener("change", () => {
         q.include = cb.checked;
@@ -2730,15 +2731,15 @@ class PdfImportModal extends QtModal {
       checks.forEach((c) => (c.checked = v));
       count();
     };
-    tools.createEl("button", { text: "Select all" }).addEventListener("click", () => setAll(true));
-    tools.createEl("button", { text: "Select none" }).addEventListener("click", () => setAll(false));
-    tools.createEl("button", { text: "Back" }).addEventListener("click", async () => {
+    tools.createEl("button", { text: t("import-modal_0081") }).addEventListener("click", () => setAll(true));
+    tools.createEl("button", { text: t("import-modal_0082") }).addEventListener("click", () => setAll(false));
+    tools.createEl("button", { text: t("import-modal_0083") }).addEventListener("click", async () => {
       await this.cleanupArtifacts();
       this.showSetup();
     });
     // A single import can become a batch here too: the file under review is
     // written first, and the added files follow it.
-    const addMore = tools.createEl("button", { text: "Add more files..." });
+    const addMore = tools.createEl("button", { text: t("import-modal_0084") });
     addMore.addEventListener("click", () => this.chooseMoreFiles(addMore));
     count();
     create.addEventListener("click", () => this.createNotes());
@@ -2749,8 +2750,8 @@ class PdfImportModal extends QtModal {
     this.reviewing = false;
     const chosen = this.items.filter((q) => q.include);
     el.empty();
-    el.createEl("h3", { text: "Creating notes" });
-    this.statusEl = el.createDiv({ cls: "qt-hint", text: "Working..." });
+    el.createEl("h3", { text: t("import-modal_0085") });
+    this.statusEl = el.createDiv({ cls: "qt-hint", text: t("import-modal_0086") });
     this.running = true;
     const createStartedAt = Date.now();
     try {
@@ -2833,9 +2834,9 @@ class PdfImportModal extends QtModal {
 
   doneButtons(el, folder, made) {
     const row = el.createDiv({ cls: "qt-row" });
-    row.createEl("button", { text: "Close", cls: "qt-grow" }).addEventListener("click", () => this.close());
+    row.createEl("button", { text: t("import-modal_0087"), cls: "qt-grow" }).addEventListener("click", () => this.close());
     if (!folder || !made) {
-      row.createEl("button", { text: "Practice now", cls: "mod-cta qt-grow" }).addEventListener("click", () => {
+      row.createEl("button", { text: t("import-modal_0088"), cls: "mod-cta qt-grow" }).addEventListener("click", () => {
         this.close();
         this.plugin.activateView();
       });
@@ -2844,24 +2845,24 @@ class PdfImportModal extends QtModal {
     const btn = row.createEl("button", { text: `Practice all ${made} note${made === 1 ? "" : "s"} in this folder`, cls: "mod-cta qt-grow" });
     btn.addEventListener("click", async () => {
       btn.disabled = true;
-      btn.setText("Opening...");
+      btn.setText(t("import-modal_0025"));
       await this.plugin.practiceFolder(folder, made);
       this.close();
     });
-    const del = row.createEl("button", { text: "Delete this import", cls: "qt-grow" });
+    const del = row.createEl("button", { text: t("import-modal_0089"), cls: "qt-grow" });
     del.addEventListener("click", async () => {
       const ok = typeof confirm === "function"
-        ? confirm(`Delete this import?\n\n${folder}\n\nThis moves the source file copy, pictures and question notes to trash. This cannot be undone here (restore from Obsidian trash).`)
+        ? confirm(t("import-modal_0026", { folder }))
         : true;
       if (!ok) return;
       del.disabled = true;
-      del.setText("Deleting...");
+      del.setText(t("import-modal_0027"));
       try {
         await this.plugin.deleteImportFolder(folder);
       } catch (e) {
         new Notice("Could not delete that import. " + (e && e.message ? e.message : e), 7000);
         del.disabled = false;
-        del.setText("Delete this import");
+        del.setText(t("import-modal_0028"));
         return;
       }
       this.close();

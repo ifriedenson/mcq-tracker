@@ -2,18 +2,19 @@
 const { Setting } = require("obsidian");
 const { normalizeReviewSidebarSettings } = require("./review-sidebar-model");
 const { workloadLabel } = require("./review-calendar");
+const { t, tp } = require("./strings");
 
 function renderReviewSidebarSettings(containerEl, plugin, redisplay) {
   const st = plugin.settings;
   st.reviewSidebar = normalizeReviewSidebarSettings(st.reviewSidebar);
-  containerEl.createEl("h2", { text: "Review schedule sidebar" });
+  containerEl.createEl("h2", { text: t("review-sidebar-settings_0024") });
   containerEl.createEl("p", {
     cls: "setting-item-description",
-    text: "A persistent sidebar with due whole notes, estimates, a manual time target, day filters and the Pomodoro timer. It reads the same queue and next_review properties as the dock and calendar; no second schedule is stored.",
+    text: t("review-sidebar-settings_0025"),
   });
   new Setting(containerEl)
-    .setName("Enable the review sidebar")
-    .setDesc("Adds the Review schedule view, ribbon button and Open review sidebar command.")
+    .setName(t("review-sidebar-settings_0007"))
+    .setDesc(t("review-sidebar-settings_0008"))
     .addToggle((toggle) =>
       toggle.setValue(plugin.reviewSidebarEnabled()).onChange(async (value) => {
         st.reviewSidebar = normalizeReviewSidebarSettings({ ...st.reviewSidebar, enabled: value });
@@ -25,13 +26,13 @@ function renderReviewSidebarSettings(containerEl, plugin, redisplay) {
       })
     );
   new Setting(containerEl)
-    .setName("Default sort")
-    .setDesc("The order used when the sidebar opens.")
+    .setName(t("review-sidebar-settings_0009"))
+    .setDesc(t("review-sidebar-settings_0010"))
     .addDropdown((dropdown) => {
-      dropdown.addOption("due", "Due date");
-      dropdown.addOption("title", "Title");
-      dropdown.addOption("time", "Longest first");
-      dropdown.addOption("priority", "Priority");
+      dropdown.addOption("due", t("review-sidebar-settings_0001"));
+      dropdown.addOption("title", t("review-sidebar-settings_0002"));
+      dropdown.addOption("time", t("review-sidebar-settings_0003"));
+      dropdown.addOption("priority", t("review-sidebar-settings_0004"));
       dropdown.setValue(st.reviewSidebar.sort).onChange(async (value) => {
         st.reviewSidebar = normalizeReviewSidebarSettings({ ...st.reviewSidebar, sort: value });
         await plugin.save();
@@ -39,8 +40,8 @@ function renderReviewSidebarSettings(containerEl, plugin, redisplay) {
       });
     });
   new Setting(containerEl)
-    .setName("Upcoming window")
-    .setDesc("How many days ahead the list shows. The full review calendar always keeps its own 400-day forecast.")
+    .setName(t("review-sidebar-settings_0011"))
+    .setDesc(t("review-sidebar-settings_0012"))
     .addText((text) => {
       text.inputEl.type = "number";
       text.inputEl.min = "1";
@@ -53,8 +54,8 @@ function renderReviewSidebarSettings(containerEl, plugin, redisplay) {
       });
     });
   new Setting(containerEl)
-    .setName("Show time estimates")
-    .setDesc("Use the recorded average review time, falling back to the review calendar's per-note estimate.")
+    .setName(t("review-sidebar-settings_0013"))
+    .setDesc(t("review-sidebar-settings_0014"))
     .addToggle((toggle) =>
       toggle.setValue(st.reviewSidebar.showEstimates).onChange(async (value) => {
         st.reviewSidebar = normalizeReviewSidebarSettings({ ...st.reviewSidebar, showEstimates: value });
@@ -63,13 +64,13 @@ function renderReviewSidebarSettings(containerEl, plugin, redisplay) {
       })
     );
   new Setting(containerEl)
-    .setName("Manual time override")
-    .setDesc("Add extra time to the estimate (a Buffer) or replace it with a target. This changes only the displayed target, never a due date.")
+    .setName(t("review-sidebar-settings_0015"))
+    .setDesc(t("review-sidebar-settings_0016"))
     .addText((hours) => {
       hours.inputEl.type = "number";
       hours.inputEl.min = "0";
       hours.inputEl.max = "24";
-      hours.setPlaceholder("hours");
+      hours.setPlaceholder(t("review-sidebar-settings_0017"));
       hours.setValue(String(st.reviewSidebar.overrideHours));
       hours.onChange(async (value) => {
         st.reviewSidebar = normalizeReviewSidebarSettings({ ...st.reviewSidebar, overrideHours: value });
@@ -81,7 +82,7 @@ function renderReviewSidebarSettings(containerEl, plugin, redisplay) {
       minutes.inputEl.type = "number";
       minutes.inputEl.min = "0";
       minutes.inputEl.max = "59";
-      minutes.setPlaceholder("minutes");
+      minutes.setPlaceholder(t("review-sidebar-settings_0018"));
       minutes.setValue(String(st.reviewSidebar.overrideMinutes));
       minutes.onChange(async (value) => {
         st.reviewSidebar = normalizeReviewSidebarSettings({ ...st.reviewSidebar, overrideMinutes: value });
@@ -90,8 +91,8 @@ function renderReviewSidebarSettings(containerEl, plugin, redisplay) {
       });
     })
     .addDropdown((dropdown) => {
-      dropdown.addOption("add", "Add");
-      dropdown.addOption("replace", "Replace");
+      dropdown.addOption("add", t("review-sidebar-settings_0005"));
+      dropdown.addOption("replace", t("review-sidebar-settings_0006"));
       dropdown.setValue(st.reviewSidebar.overrideMode).onChange(async (value) => {
         st.reviewSidebar = normalizeReviewSidebarSettings({ ...st.reviewSidebar, overrideMode: value });
         await plugin.save();
@@ -99,8 +100,8 @@ function renderReviewSidebarSettings(containerEl, plugin, redisplay) {
       });
     });
   new Setting(containerEl)
-    .setName("Show Pomodoro in the sidebar")
-    .setDesc("Keep the current phase and countdown next to the due list. The timer state stays in plugin data.")
+    .setName(t("review-sidebar-settings_0019"))
+    .setDesc(t("review-sidebar-settings_0020"))
     .addToggle((toggle) =>
       toggle.setValue(st.reviewSidebar.showPomodoro).onChange(async (value) => {
         st.reviewSidebar = normalizeReviewSidebarSettings({ ...st.reviewSidebar, showPomodoro: value });
@@ -110,13 +111,13 @@ function renderReviewSidebarSettings(containerEl, plugin, redisplay) {
     );
   const queue = plugin.getNoteQueue({ limit: 0 });
   new Setting(containerEl)
-    .setName("Due now")
+    .setName(t("review-sidebar-settings_0021"))
     .setDesc(`${queue.counts.due} note${queue.counts.due === 1 ? "" : "s"} · ${workloadLabel(plugin.reviewCalendarSnapshot({ days: 7 }).next7.minutes)} in the next 7 days.`)
-    .addButton((button) => button.setButtonText("Open review sidebar").onClick(() => plugin.activateReviewSidebar()))
-    .addButton((button) => button.setButtonText("Open review calendar").onClick(() => plugin.activateReviewCalendar()));
+    .addButton((button) => button.setButtonText(t("review-sidebar-settings_0022")).onClick(() => plugin.activateReviewSidebar()))
+    .addButton((button) => button.setButtonText(t("review-sidebar-settings_0023")).onClick(() => plugin.activateReviewCalendar()));
   containerEl.createEl("p", {
     cls: "setting-item-description",
-    text: "Next review note and Previous review note are commands, so you can assign your own hotkeys in Obsidian → Hotkeys.",
+    text: t("review-sidebar-settings_0026"),
   });
 }
 

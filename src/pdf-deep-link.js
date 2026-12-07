@@ -12,6 +12,7 @@
  * how to draw a rectangle; this module only validates, builds and parses links.
  */
 const { str } = require("./util");
+const { t, tp } = require("./strings");
 
 const MAX_PAGE = 100000;
 const RECT_PARAM = "rect";
@@ -37,7 +38,7 @@ function normalizeSelection(value) {
   const endOffset = Number(match[4]);
   if (beginIndex > endIndex) return "";
   if (beginIndex === endIndex && beginOffset > endOffset) return "";
-  return `${beginIndex},${beginOffset},${endIndex},${endOffset}`;
+  return t("pdf-deep-link_0001", { beginIndex, beginOffset, endIndex, endOffset });
 }
 
 /** A safe PDF highlight colour name, lower-cased, or "". */
@@ -135,7 +136,7 @@ function parsePdfDeepLink(link) {
 /** A sentence a reader or sidebar can show for a parsed link. */
 function describePdfDeepLink(parsed) {
   const link = parsed && parsed.valid ? parsed : parsePdfDeepLink(parsed);
-  if (!link.valid) return "That is not a PDF deep link.";
+  if (!link.valid) return t("pdf-deep-link_0002");
   const name = link.path.split("/").pop();
   const area = link.rect
     ? `, selection ${Math.round(link.rect.width * 100)}% × ${Math.round(link.rect.height * 100)}% at ${Math.round(link.rect.x * 100)}%, ${Math.round(link.rect.y * 100)}%`

@@ -1,0 +1,514 @@
+{
+  "cards-view_0001": {
+    "en": "Dictate again",
+    "ctx": ".setText @260",
+    "vars": []
+  },
+  "cards-view_0002": {
+    "en": "Dictation stopped. Edit the transcript, then check your answer.",
+    "ctx": ".setText @261",
+    "vars": []
+  },
+  "cards-view_0003": {
+    "en": "The microphone could not start. Type the answer instead.",
+    "ctx": ".setText @276",
+    "vars": []
+  },
+  "cards-view_0004": {
+    "en": "The microphone could not start. Type the answer instead.",
+    "ctx": ".setText @281",
+    "vars": []
+  },
+  "cards-view_0005": {
+    "en": "Stop dictation",
+    "ctx": ".setText @303",
+    "vars": []
+  },
+  "cards-view_0006": {
+    "en": "Listening… Speak your answer, then edit the transcript before checking.",
+    "ctx": ".setText @304",
+    "vars": []
+  },
+  "cards-view_0007": {
+    "en": "Try dictation again",
+    "ctx": ".setText @326",
+    "vars": []
+  },
+  "cards-view_0008": {
+    "en": "Stop dictation",
+    "ctx": ".setText @347",
+    "vars": []
+  },
+  "cards-view_0009": {
+    "en": "Listening… Speak your answer, then edit the transcript before checking.",
+    "ctx": ".setText @348",
+    "vars": []
+  },
+  "cards-view_0010": {
+    "en": "Dictate",
+    "ctx": ".setText @354",
+    "vars": []
+  },
+  "cards-view_0011": {
+    "en": "The microphone could not start. Type the answer instead.",
+    "ctx": ".setText @355",
+    "vars": []
+  },
+  "cards-view_0012": {
+    "en": "Could not delete that flashcard.",
+    "ctx": "new Notice @624",
+    "vars": []
+  },
+  "cards-view_0013": {
+    "en": "Course for the selected flashcards (leave blank to clear):",
+    "ctx": "prompt @688",
+    "vars": []
+  },
+  "cards-view_0014": {
+    "en": "Could not delete that flashcard.",
+    "ctx": "new Notice @743",
+    "vars": []
+  },
+  "cards-view_0015": {
+    "en": "Turn on AI features and the Cards AI fallback first.",
+    "ctx": "new Notice @934",
+    "vars": []
+  },
+  "cards-view_0016": {
+    "en": "No typed answers are waiting for an AI grade.",
+    "ctx": "new Notice @937",
+    "vars": []
+  },
+  "cards-view_0017": {
+    "en": "Turn on AI features and the Cards AI fallback first.",
+    "ctx": "new Notice @985",
+    "vars": []
+  },
+  "cards-view_0018": {
+    "en": "Graded the stored answer. The card changed after it was queued, so the grade is flagged.",
+    "ctx": "new Notice @993",
+    "vars": []
+  },
+  "cards-view_0019": {
+    "en": "Nothing to review in this deck. Try another deck or review all cards.",
+    "ctx": "new Notice @1042",
+    "vars": []
+  },
+  "cards-view_0020": {
+    "en": "Saved offline. This card review will be written when the vault is available.",
+    "ctx": "new Notice @1228",
+    "vars": []
+  },
+  "cards-view_0021": {
+    "en": "Flashcards are off",
+    "ctx": "prop text: @415",
+    "vars": []
+  },
+  "cards-view_0022": {
+    "en": "Flashcards and vocabulary are a separate module. Your notes are untouched; turn it on under Settings, Global, Modules.",
+    "ctx": "prop text: @416",
+    "vars": []
+  },
+  "cards-view_0023": {
+    "en": "Open settings",
+    "ctx": "prop text: @422",
+    "vars": []
+  },
+  "cards-view_0024": {
+    "en": "Flashcards",
+    "ctx": "prop text: @438",
+    "vars": []
+  },
+  "cards-view_0025": {
+    "en": "Build decks, clear what is due, and keep every flashcard tied to its source note.",
+    "ctx": "prop text: @439",
+    "vars": []
+  },
+  "cards-view_0026": {
+    "en": "No flashcards yet",
+    "ctx": "prop text: @444",
+    "vars": []
+  },
+  "cards-view_0027": {
+    "en": "Create a flashcard or a vocabulary note, or import a deck you already have. Each flashcard is a Markdown note with its own deck, course tag and review history.",
+    "ctx": "prop text: @444",
+    "vars": []
+  },
+  "cards-view_0028": {
+    "en": "Create the first flashcard",
+    "ctx": "prop text: @451",
+    "vars": []
+  },
+  "cards-view_0029": {
+    "en": "Import flashcards instead",
+    "ctx": "prop text: @453",
+    "vars": []
+  },
+  "cards-view_0030": {
+    "en": "Cram session",
+    "ctx": "prop text: @484",
+    "vars": []
+  },
+  "cards-view_0031": {
+    "en": "Cram",
+    "ctx": "prop text: @489",
+    "vars": []
+  },
+  "cards-view_0032": {
+    "en": "Cram session ratings: Again 3m · Hard 5m · Good 10m · Easy 1d.",
+    "ctx": "prop text: @493",
+    "vars": []
+  },
+  "cards-view_0033": {
+    "en": "Cram loops every flashcard until you know it, with only Know and Do not know. It never changes due dates.",
+    "ctx": "prop text: @497",
+    "vars": []
+  },
+  "cards-view_0034": {
+    "en": "New flashcard",
+    "ctx": "prop text: @505",
+    "vars": []
+  },
+  "cards-view_0035": {
+    "en": "Image occlusion",
+    "ctx": "prop text: @508",
+    "vars": []
+  },
+  "cards-view_0036": {
+    "en": "Import",
+    "ctx": "prop text: @511",
+    "vars": []
+  },
+  "cards-view_0037": {
+    "en": "Export",
+    "ctx": "prop text: @514",
+    "vars": []
+  },
+  "cards-view_0038": {
+    "en": "Tag courses from folders",
+    "ctx": "prop text: @517",
+    "vars": []
+  },
+  "cards-view_0039": {
+    "en": "Quality",
+    "ctx": "prop text: @547",
+    "vars": []
+  },
+  "cards-view_0040": {
+    "en": "No duplicates, long fronts, echoed answers or single-cloze cards.",
+    "ctx": "prop text: @558",
+    "vars": []
+  },
+  "cards-view_0041": {
+    "en": "No flashcards match this deck and course. Pick another deck or clear the course filter.",
+    "ctx": "prop text: @567",
+    "vars": []
+  },
+  "cards-view_0042": {
+    "en": "Delete",
+    "ctx": "prop text: @614",
+    "vars": []
+  },
+  "cards-view_0043": {
+    "en": "Select all in view",
+    "ctx": "prop text: @672",
+    "vars": []
+  },
+  "cards-view_0044": {
+    "en": "Clear",
+    "ctx": "prop text: @675",
+    "vars": []
+  },
+  "cards-view_0045": {
+    "en": "Set course...",
+    "ctx": "prop text: @678",
+    "vars": []
+  },
+  "cards-view_0046": {
+    "en": "Delete {count} selected",
+    "ctx": "prop text: @690",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-view_0047": {
+    "en": "Nothing to fix in this view. Clear the filter to browse every flashcard.",
+    "ctx": "prop text: @705",
+    "vars": []
+  },
+  "cards-view_0048": {
+    "en": "Fix",
+    "ctx": "prop text: @727",
+    "vars": []
+  },
+  "cards-view_0049": {
+    "en": "Delete",
+    "ctx": "prop text: @731",
+    "vars": []
+  },
+  "cards-view_0050": {
+    "en": "Flashcard retention",
+    "ctx": "prop text: @747",
+    "vars": []
+  },
+  "cards-view_0051": {
+    "en": "Flashcard retention appears after a flashcard's second review. The first review of each flashcard is excluded.",
+    "ctx": "prop text: @752",
+    "vars": []
+  },
+  "cards-view_0052": {
+    "en": "Grader accuracy",
+    "ctx": "prop text: @777",
+    "vars": []
+  },
+  "cards-view_0053": {
+    "en": "Appears after a typed or dictated answer is graded. Flip-only ratings carry no grader suggestion.",
+    "ctx": "prop text: @782",
+    "vars": []
+  },
+  "cards-view_0054": {
+    "en": "Latest grade per card. Agreement means the rating you kept matched the AI or local grader; self-grades are counted separately.",
+    "ctx": "prop text: @785",
+    "vars": []
+  },
+  "cards-view_0055": {
+    "en": "Agreement over 8 weeks",
+    "ctx": "prop text: @806",
+    "vars": []
+  },
+  "cards-view_0056": {
+    "en": "Deck",
+    "ctx": "prop text: @834",
+    "vars": []
+  },
+  "cards-view_0057": {
+    "en": "{label} {count}",
+    "ctx": "prop label : @838",
+    "vars": [
+      "label",
+      "count"
+    ]
+  },
+  "cards-view_0058": {
+    "en": "No decks yet",
+    "ctx": "prop text: @846",
+    "vars": []
+  },
+  "cards-view_0059": {
+    "en": "Course",
+    "ctx": "prop text: @854",
+    "vars": []
+  },
+  "cards-view_0060": {
+    "en": "Typed answers waiting for the AI grader. They stay out of your review history and are not counted as incorrect.",
+    "ctx": "prop text: @879",
+    "vars": []
+  },
+  "cards-view_0061": {
+    "en": "Review",
+    "ctx": "prop text: @896",
+    "vars": []
+  },
+  "cards-view_0062": {
+    "en": "Open note",
+    "ctx": "prop text: @897",
+    "vars": []
+  },
+  "cards-view_0063": {
+    "en": "Discard",
+    "ctx": "prop text: @903",
+    "vars": []
+  },
+  "cards-view_0064": {
+    "en": "Discard the pending grade for {pendingName}",
+    "ctx": "prop \"aria-label\": @905",
+    "vars": [
+      "pendingName"
+    ]
+  },
+  "cards-view_0065": {
+    "en": "the pending grade for {pendingName}",
+    "ctx": "prop label: @909",
+    "vars": [
+      "pendingName"
+    ]
+  },
+  "cards-view_0066": {
+    "en": "Grade now",
+    "ctx": "prop text: @916",
+    "vars": []
+  },
+  "cards-view_0067": {
+    "en": "Pending AI grade",
+    "ctx": "prop text: @939",
+    "vars": []
+  },
+  "cards-view_0068": {
+    "en": "It is not counted as incorrect. Grade it now, rate the card yourself, or discard it.",
+    "ctx": "prop text: @947",
+    "vars": []
+  },
+  "cards-view_0069": {
+    "en": "Grade now",
+    "ctx": "prop text: @953",
+    "vars": []
+  },
+  "cards-view_0070": {
+    "en": "Discard pending",
+    "ctx": "prop text: @956",
+    "vars": []
+  },
+  "cards-view_0071": {
+    "en": "Discard the pending grade for this card",
+    "ctx": "prop \"aria-label\": @956",
+    "vars": []
+  },
+  "cards-view_0072": {
+    "en": "the pending grade for {reviewName}",
+    "ctx": "prop label: @963",
+    "vars": [
+      "reviewName"
+    ]
+  },
+  "cards-view_0073": {
+    "en": "Decks",
+    "ctx": "prop text: @1281",
+    "vars": []
+  },
+  "cards-view_0074": {
+    "en": "Cram · Know / Do not know",
+    "ctx": "prop text: @1300",
+    "vars": []
+  },
+  "cards-view_0075": {
+    "en": "Cram · 3m / 5m / 10m / 1d",
+    "ctx": "prop text: @1302",
+    "vars": []
+  },
+  "cards-view_0076": {
+    "en": "Loading card…",
+    "ctx": "prop text: @1304",
+    "vars": []
+  },
+  "cards-view_0077": {
+    "en": "Vocabulary",
+    "ctx": "prop text: @1314",
+    "vars": []
+  },
+  "cards-view_0078": {
+    "en": "Open note",
+    "ctx": "prop \"aria-label\": @1321",
+    "vars": []
+  },
+  "cards-view_0079": {
+    "en": "Your answer (type or dictate)",
+    "ctx": "prop text: @1335",
+    "vars": []
+  },
+  "cards-view_0080": {
+    "en": "Type your answer, or use the microphone to dictate it…",
+    "ctx": "prop placeholder: @1339",
+    "vars": []
+  },
+  "cards-view_0081": {
+    "en": "Dictate",
+    "ctx": "prop text: @1348",
+    "vars": []
+  },
+  "cards-view_0082": {
+    "en": "Check answer",
+    "ctx": "prop text: @1362",
+    "vars": []
+  },
+  "cards-view_0083": {
+    "en": "Show answer and self-grade",
+    "ctx": "prop text: @1366",
+    "vars": []
+  },
+  "cards-view_0084": {
+    "en": "Exact wording is not required at standard strictness; small typos and accepted variants count.",
+    "ctx": "prop text: @1372",
+    "vars": []
+  },
+  "cards-view_0085": {
+    "en": "Show answer",
+    "ctx": "prop text: @1374",
+    "vars": []
+  },
+  "cards-view_0086": {
+    "en": "Graded by AI{detail}.",
+    "es": "Calificado por IA{detail}.",
+    "ctx": "prop text (rebuilt, human)",
+    "vars": [
+      "detail"
+    ]
+  },
+  "cards-view_0087": {
+    "en": "The card answer",
+    "ctx": "prop \"aria-label\": @1416",
+    "vars": []
+  },
+  "cards-view_0088": {
+    "en": "Example",
+    "ctx": "prop text: @1429",
+    "vars": []
+  },
+  "cards-view_0089": {
+    "en": "Source",
+    "ctx": "prop text: @1434",
+    "vars": []
+  },
+  "cards-view_0090": {
+    "en": "Source passage",
+    "ctx": "prop text: @1444",
+    "vars": []
+  },
+  "cards-view_0091": {
+    "en": "Do not know",
+    "ctx": "prop text: @1453",
+    "vars": []
+  },
+  "cards-view_0092": {
+    "en": "Know",
+    "ctx": "prop text: @1457",
+    "vars": []
+  },
+  "cards-view_0093": {
+    "en": "Do not know sends the card to the back of the loop. Practice only: this does not change due dates or review history.",
+    "ctx": "prop text: @1465",
+    "vars": []
+  },
+  "cards-view_0094": {
+    "en": "Bury",
+    "ctx": "prop text: @1492",
+    "vars": []
+  },
+  "cards-view_0095": {
+    "en": "Suspend",
+    "ctx": "prop text: @1493",
+    "vars": []
+  },
+  "cards-view_0096": {
+    "en": "Exclude",
+    "ctx": "prop text: @1498",
+    "vars": []
+  },
+  "cards-view_0097": {
+    "en": "Back to decks",
+    "ctx": "prop text: @1536",
+    "vars": []
+  },
+  "cards-view_0098": {
+    "en": "Dictation unavailable",
+    "ctx": "setAttr @1336",
+    "vars": []
+  },
+  "cards-view_0086-detail": {
+    "en": " · {pct}% confidence",
+    "es": " · {pct} % de seguridad",
+    "ctx": "confidence detail (rebuilt, human)",
+    "vars": [
+      "pct"
+    ]
+  }
+}

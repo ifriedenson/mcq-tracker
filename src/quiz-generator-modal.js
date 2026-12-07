@@ -4,6 +4,7 @@ const { Modal, Notice } = require("obsidian");
 const { str } = require("./util");
 const chatBudget = require("./chat-budget");
 const chatPricing = require("./chat-pricing");
+const { t, tp } = require("./strings");
 const {
   QUIZ_LANGUAGES,
   QUIZ_TYPES,
@@ -16,23 +17,23 @@ const {
 const SOURCE_OPTIONS = [
   {
     id: "notes",
-    label: "My notes",
-    hint: "Searches only the folders you choose. Relevant passages are selected locally and sent with the brief.",
+    label: t("quiz-generator-modal_0001"),
+    hint: t("quiz-generator-modal_hint_notes"),
   },
   {
     id: "prompt",
-    label: "My prompt (AI's own knowledge)",
-    hint: "Only your brief is sent. The AI writes original questions from its general knowledge; it does not browse the web.",
+    label: t("quiz-generator-modal_0002"),
+    hint: t("quiz-generator-modal_hint_prompt"),
   },
   {
     id: "pdfs",
-    label: "PDFs in my vault",
-    hint: "Reads the PDF text locally, then sends it with the brief. PDFs with no readable text are skipped and reported instead of guessed at.",
+    label: t("quiz-generator-modal_0003"),
+    hint: t("quiz-generator-modal_hint_pdfs"),
   },
   {
     id: "paste",
-    label: "Text I paste",
-    hint: "Only the text in the box is sent. It is not saved to settings.",
+    label: t("quiz-generator-modal_0004"),
+    hint: t("quiz-generator-modal_hint_paste"),
   },
 ];
 
@@ -53,26 +54,26 @@ function sourceSummary(source) {
   const retrieval = s.retrieval || {};
   if (retrieval.mode === "pdf-pages") {
     const pages = Number(retrieval.pages) || 0;
-    const base = `${s.count || 0} PDF${s.count === 1 ? "" : "s"} (${pages} page${pages === 1 ? "" : "s"}, ${Number(s.chars || 0).toLocaleString()} characters)`;
+    const base = tp("quiz-generator-modal_src_pdfs", Number(s.count) || 0, { pages: tp("quiz-generator-modal_src_pages", pages, { n: pages }), chars: Number(s.chars || 0).toLocaleString() });
     const skipped = Array.isArray(s.skipped) ? s.skipped.length : 0;
-    return skipped ? `${base}; ${skipped} skipped PDF${skipped === 1 ? "" : "s"} (no readable text)` : base;
+    return skipped ? `${base}; ${tp("quiz-generator-modal_src_skipped", skipped, { n: skipped })}` : base;
   }
   if (retrieval.mode === "pasted-text") {
-    return `your pasted text (${Number(s.chars || 0).toLocaleString()} characters)`;
+    return t("quiz-generator-modal_src_pasted", { chars: Number(s.chars || 0).toLocaleString() });
   }
   if (retrieval.mode === "model-knowledge") {
-    return "your brief and the AI's general knowledge (no source text)";
+    return t("quiz-generator-modal_src_brief");
   }
   const passages = Number(retrieval.passages) || 0;
-  return `${s.count || 0} note${s.count === 1 ? "" : "s"}${passages ? ` from ${passages} passage${passages === 1 ? "" : "s"}` : ""}`;
+  return tp("quiz-generator-modal_src_notes", Number(s.count) || 0, { from: passages ? tp("quiz-generator-modal_src_from", passages, { n: passages }) : "" });
 }
 
 /** The exact PDFs that were left out, with the readable reason, for the preview. */
 function skippedPdfDetail(source) {
   const skipped = Array.isArray(source && source.skipped) ? source.skipped : [];
   if (!skipped.length) return "";
-  const details = skipped.map((item) => `${str(item.path) || "PDF"}: ${str(item.reason) || "no readable text"}`).join("; ");
-  return `Skipped ${skipped.length === 1 ? "PDF" : "PDFs"}: ${details}`;
+  const details = skipped.map((item) => `${str(item.path) || t("quiz-generator-modal_pdf_fallback")}: ${str(item.reason) || t("quiz-generator-modal_noread")}`).join("; ");
+  return tp("quiz-generator-modal_skipped", skipped.length, { details });
 }
 
 /** Choose a source, ask for a kind of question, preview, then write. */
@@ -105,25 +106,25 @@ class QuizGeneratorModal extends QtModal {
   render() {
     const el = this.contentEl;
     el.empty();
-    el.createEl("h3", { text: "Find or generate quiz questions" });
+    el.createEl("h3", { text: t("quiz-generator-modal_0005") });
     el.createEl("p", {
       cls: "qt-hint",
-      text: "Ask for the kind of question you want, use your own notes, or give it a PDF or pasted source. Drafts are shown here first; nothing is written until you confirm.",
+      text: t("quiz-generator-modal_0006"),
     });
     if (!this.plugin.settings.ai.enabled) {
-      el.createEl("p", { cls: "qt-hint", text: "Turn on AI features and choose a provider under Settings → MCQ Tracker → AI first. Nothing is sent until you press Generate draft." });
+      el.createEl("p", { cls: "qt-hint", text: t("quiz-generator-modal_0007") });
     }
     if (this.error) el.createEl("p", { cls: "qt-error", text: this.error });
     if (this.generated && this.generated.items.length) return this.renderPreview(el);
     if (this.busy) {
-      el.createEl("p", { cls: "qt-hint", text: this.busyLabel || `Drafting questions in ${this.language}…` });
+      el.createEl("p", { cls: "qt-hint", text: this.busyLabel || t("quiz-generator-modal_0050", { language: this.language }) });
       return;
     }
     if (this.prepared) return this.renderEstimate(el);
 
     const sourceField = el.createDiv({ cls: "qt-field" });
-    sourceField.createEl("label", { text: "Where should the questions come from?" });
-    const source = sourceField.createEl("select", { cls: "qt-select", attr: { "aria-label": "Question source" } });
+    sourceField.createEl("label", { text: t("quiz-generator-modal_0008") });
+    const source = sourceField.createEl("select", { cls: "qt-select", attr: { "aria-label": t("quiz-generator-modal_0009") } });
     for (const option of SOURCE_OPTIONS) source.createEl("option", { value: option.id, text: option.label });
     source.value = this.sourceMode;
     source.addEventListener("change", () => {
@@ -137,8 +138,8 @@ class QuizGeneratorModal extends QtModal {
     briefField.createEl("label", { text: this.sourceMode === "prompt" ? "Question brief (required)" : "Question brief (optional)" });
     const brief = briefField.createEl("textarea", {
       attr: {
-        placeholder: "e.g. 10 SAT-style reading questions on social science, medium difficulty, four choices",
-        "aria-label": "Question brief",
+        placeholder: t("quiz-generator-modal_0010"),
+        "aria-label": t("quiz-generator-modal_0011"),
         rows: "2",
         maxlength: String(MAX_BRIEF_CHARS),
       },
@@ -147,13 +148,13 @@ class QuizGeneratorModal extends QtModal {
     brief.addEventListener("input", () => (this.brief = brief.value));
     briefField.createDiv({
       cls: "qt-hint",
-      text: "Name the subject, level, exam style, difficulty or source preference. Examples: “hard IB biology questions on membranes” or “US History questions in a document-based style”.",
+      text: t("quiz-generator-modal_0012"),
     });
 
     if (this.sourceMode === "notes") {
       const folders = el.createDiv({ cls: "qt-field" });
-      folders.createEl("label", { text: "Source folders (comma-separated; blank means the whole vault)" });
-      const folderInput = folders.createEl("input", { type: "text", attr: { placeholder: "Lectures, Notes/Bio", "aria-label": "Source folders" } });
+      folders.createEl("label", { text: t("quiz-generator-modal_0013") });
+      const folderInput = folders.createEl("input", { type: "text", attr: { placeholder: t("quiz-generator-modal_0014"), "aria-label": t("quiz-generator-modal_0015") } });
       folderInput.value = this.folderText;
       folderInput.addEventListener("input", () => (this.folderText = folderInput.value));
     }
@@ -163,23 +164,23 @@ class QuizGeneratorModal extends QtModal {
 
     const row = el.createDiv({ cls: "qt-row" });
     const countWrap = row.createDiv({ cls: "qt-field qt-grow" });
-    countWrap.createEl("label", { text: "How many?" });
+    countWrap.createEl("label", { text: t("quiz-generator-modal_0016") });
     const count = countWrap.createEl("select", { cls: "qt-select" });
     count.setAttribute("aria-label", "How many questions?");
-    for (const n of [5, 8, 10, 12, 15, 20]) count.createEl("option", { value: String(n), text: `${n} questions` });
+    for (const n of [5, 8, 10, 12, 15, 20]) count.createEl("option", { value: String(n), text: t("quiz-generator-modal_0017", { n }) });
     count.value = String(this.count);
     count.addEventListener("change", () => (this.count = Number(count.value)));
 
     const languageWrap = row.createDiv({ cls: "qt-field qt-grow" });
-    languageWrap.createEl("label", { text: "Output language" });
+    languageWrap.createEl("label", { text: t("quiz-generator-modal_0018") });
     const language = languageWrap.createEl("select", { cls: "qt-select" });
-    language.setAttribute("aria-label", "Output language");
+    language.setAttribute("aria-label", t("quiz-generator-modal_0038"));
     for (const name of QUIZ_LANGUAGES) language.createEl("option", { value: name, text: name });
     language.value = this.language;
     language.addEventListener("change", () => (this.language = language.value));
 
     const types = el.createDiv({ cls: "qt-field" });
-    types.createEl("label", { text: "Question types" });
+    types.createEl("label", { text: t("quiz-generator-modal_0019") });
     for (const type of QUIZ_TYPES) {
       const label = types.createEl("label", { cls: "qt-check" });
       const box = label.createEl("input", { type: "checkbox", attr: { "aria-label": type.label } });
@@ -192,11 +193,11 @@ class QuizGeneratorModal extends QtModal {
 
     el.createDiv({
       cls: "qt-hint",
-      text: "Questions are original and may be wrong. A blind answer check runs before you see the list, and you can untick anything before Create questions.",
+      text: t("quiz-generator-modal_0020"),
     });
     const actions = el.createDiv({ cls: "qt-row" });
-    actions.createEl("button", { text: "Cancel", cls: "qt-grow" }).addEventListener("click", () => this.close());
-    const go = actions.createEl("button", { text: "Generate draft", cls: "mod-cta qt-grow" });
+    actions.createEl("button", { text: t("quiz-generator-modal_0021"), cls: "qt-grow" }).addEventListener("click", () => this.close());
+    const go = actions.createEl("button", { text: t("quiz-generator-modal_0022"), cls: "mod-cta qt-grow" });
     go.disabled = !this.plugin.settings.ai.enabled;
     go.addEventListener("click", () => this.prepare());
   }
@@ -204,8 +205,8 @@ class QuizGeneratorModal extends QtModal {
   renderPdfPicker(el) {
     const pdfs = this.app.vault.getFiles().filter((file) => /\.pdf$/i.test(file.path || file.name || ""));
     const field = el.createDiv({ cls: "qt-field" });
-    field.createEl("label", { text: `Source PDFs (up to ${MAX_PDF_SOURCES})` });
-    const select = field.createEl("select", { cls: "qt-select", attr: { "aria-label": "Add a source PDF" } });
+    field.createEl("label", { text: t("quiz-generator-modal_0023", { MAX_PDF_SOURCES }) });
+    const select = field.createEl("select", { cls: "qt-select", attr: { "aria-label": t("quiz-generator-modal_0024") } });
     select.createEl("option", { value: "", text: pdfs.length ? "Choose a PDF…" : "No PDFs in this vault" });
     for (const file of pdfs.slice(0, 100)) select.createEl("option", { value: file.path, text: file.path });
     select.addEventListener("change", () => {
@@ -226,7 +227,7 @@ class QuizGeneratorModal extends QtModal {
       for (const path of this.pdfPaths) {
         const row = list.createDiv({ cls: "qt-row" });
         row.createSpan({ cls: "qt-grow", text: path });
-        const remove = row.createEl("button", { text: "Remove", attr: { "aria-label": `Remove ${path}` } });
+        const remove = row.createEl("button", { text: t("quiz-generator-modal_0025"), attr: { "aria-label": t("quiz-generator-modal_0026", { path }) } });
         remove.addEventListener("click", () => {
           this.pdfPaths = this.pdfPaths.filter((item) => item !== path);
           this.error = "";
@@ -234,113 +235,114 @@ class QuizGeneratorModal extends QtModal {
         });
       }
     } else {
-      field.createDiv({ cls: "qt-hint", text: "No PDF chosen yet. Add one, or choose another source above." });
+      field.createDiv({ cls: "qt-hint", text: t("quiz-generator-modal_0027") });
     }
-    field.createDiv({ cls: "qt-hint", text: "Reads up to 40 pages from each PDF, locally. The text is sent only when you press Send request." });
+    field.createDiv({ cls: "qt-hint", text: t("quiz-generator-modal_0028") });
   }
 
   renderPasteBox(el) {
     const field = el.createDiv({ cls: "qt-field" });
-    field.createEl("label", { text: "Source text" });
+    field.createEl("label", { text: t("quiz-generator-modal_0029") });
     const box = field.createEl("textarea", {
       attr: {
-        placeholder: "Paste a textbook section, article, study guide or your own notes…",
-        "aria-label": "Source text",
+        placeholder: t("quiz-generator-modal_0030"),
+        "aria-label": t("quiz-generator-modal_0031"),
         rows: "7",
         maxlength: String(MAX_PASTE_CHARS),
       },
     });
     box.value = this.pasteText;
     box.addEventListener("input", () => (this.pasteText = box.value));
-    field.createDiv({ cls: "qt-hint", text: `Up to ${MAX_PASTE_CHARS.toLocaleString()} characters. The text is not saved to settings.` });
+    field.createDiv({ cls: "qt-hint", text: t("quiz-generator-modal_0039", { max: MAX_PASTE_CHARS.toLocaleString() }) });
   }
 
   renderEstimate(el) {
     const p = this.prepared;
     const est = p.estimate || {};
-    el.createEl("h4", { text: "Ready to send" });
+    el.createEl("h4", { text: t("quiz-generator-modal_0032") });
     el.createDiv({
       cls: "qt-hint",
-      text: `Model: ${p.model || "not configured"} · ${sourceSummary(p.source)}. No request has been sent yet.`,
+      text: t("quiz-generator-modal_0040", { model: p.model || t("quiz-generator-modal_0041"), source: sourceSummary(p.source) }),
     });
     const skipped = skippedPdfDetail(p.source);
     if (skipped) el.createDiv({ cls: "qt-hint", text: skipped });
     if (est.ok) {
       el.createDiv({
         cls: "qt-hint qt-chat-cost-line",
-        text: `Estimated cost: ${chatPricing.formatUsd(est.total)} (${chatPricing.formatUsd(est.inputCost)} input + up to ${chatPricing.formatUsd(est.outputCost)} reply at local prices; an estimate, not an invoice).`,
+        text: t("quiz-generator-modal_0042", { total: chatPricing.formatUsd(est.total), input: chatPricing.formatUsd(est.inputCost), output: chatPricing.formatUsd(est.outputCost) }),
       });
       el.createDiv({
         cls: "qt-hint",
-        text: `~${chatBudget.formatTokenCount(est.inputTokens)} input tokens + up to ${chatBudget.formatTokenCount(est.outputTokens)} reply tokens.`,
+        text: t("quiz-generator-modal_0043", { input: chatBudget.formatTokenCount(est.inputTokens), output: chatBudget.formatTokenCount(est.outputTokens) }),
       });
     } else {
       el.createDiv({
         cls: "qt-hint",
-        text: `No local price for ${p.model || "this model"}. Add one under Settings → AI to see a cost estimate before sending. This request is ~${chatBudget.formatTokenCount(est.inputTokens || 0)} input tokens plus up to ${chatBudget.formatTokenCount(est.outputTokens || 0)} reply tokens.`,
+        text: t("quiz-generator-modal_0044", { model: p.model || t("quiz-generator-modal_0045"), input: chatBudget.formatTokenCount(est.inputTokens || 0), output: chatBudget.formatTokenCount(est.outputTokens || 0) }),
       });
     }
     el.createDiv({
       cls: "qt-hint",
-      text: "The estimate uses the prompt that will be sent and your local model prices. It is not an invoice.",
+      text: t("quiz-generator-modal_0033"),
     });
     const actions = el.createDiv({ cls: "qt-row" });
-    actions.createEl("button", { text: "Back", cls: "qt-grow" }).addEventListener("click", () => {
+    actions.createEl("button", { text: t("quiz-generator-modal_0034"), cls: "qt-grow" }).addEventListener("click", () => {
       this.prepared = null;
       this.render();
     });
-    actions.createEl("button", { text: "Send request", cls: "mod-cta qt-grow" }).addEventListener("click", () => this.send());
+    actions.createEl("button", { text: t("quiz-generator-modal_0035"), cls: "mod-cta qt-grow" }).addEventListener("click", () => this.send());
   }
 
   renderPreview(el) {
     const g = this.generated;
-    el.createEl("h4", { text: `Ready to write ${g.items.length} question${g.items.length === 1 ? "" : "s"}` });
+    el.createEl("h4", { text: tp("quiz-generator-modal_ready", g.items.length, { n: g.items.length }) });
     const list = el.createEl("ul", { cls: "qt-extract-preview" });
     for (const item of g.items.slice(0, 20)) {
-      const type = item.questionType === "multi" ? "select all" : item.questionType === "true_false" ? "true/false" : "multiple choice";
-      list.createEl("li", { text: `${item.question} (${type}, answer ${item.answer})` });
+      const type = item.questionType === "multi" ? t("quiz-generator-modal_type_multi") : item.questionType === "true_false" ? t("quiz-generator-modal_type_tf") : t("quiz-generator-modal_type_mcq");
+      list.createEl("li", { text: t("quiz-generator-modal_draft_item", { question: item.question, type, answer: item.answer }) });
     }
-    if (g.items.length > 20) el.createEl("p", { cls: "qt-hint", text: `…and ${g.items.length - 20} more.` });
-    el.createDiv({ cls: "qt-hint", text: `Drafted from ${sourceSummary(g.source)} in ${g.language}. Nothing was written yet.` });
+    if (g.items.length > 20) el.createEl("p", { cls: "qt-hint", text: t("quiz-generator-modal_more", { rest: g.items.length - 20 }) });
+    el.createDiv({ cls: "qt-hint", text: t("quiz-generator-modal_drafted", { source: sourceSummary(g.source), language: g.language }) });
     const check = g.verification || {};
     if (Number(check.checked) > 0) {
-      const parts = [`${Number(check.checked)} independent answer check${Number(check.checked) === 1 ? "" : "s"} ran`];
+      const parts = [tp("quiz-generator-modal_checks", Number(check.checked), { n: Number(check.checked) })];
       const review = disputedDrafts(g.items);
-      if (review > 0) parts.push(`${review} disagreed and ${review === 1 ? "is" : "are"} marked for review`);
-      if (Number(check.dropped) > 0) parts.push(`${Number(check.dropped)} dropped`);
+      if (review > 0) parts.push(tp("quiz-generator-modal_disputed", review, { n: review }));
+      if (Number(check.dropped) > 0)
+        parts.push(tp("quiz-generator-modal_dropped", Number(check.dropped), { n: Number(check.dropped) }));
       el.createDiv({ cls: "qt-hint", text: parts.join(" · ") + "." });
     }
     const skipped = skippedPdfDetail(g.source);
     if (skipped) el.createDiv({ cls: "qt-hint", text: skipped });
     const actions = el.createDiv({ cls: "qt-row" });
-    actions.createEl("button", { text: "Back", cls: "qt-grow" }).addEventListener("click", () => {
+    actions.createEl("button", { text: t("quiz-generator-modal_0036"), cls: "qt-grow" }).addEventListener("click", () => {
       this.generated = null;
       this.prepared = null;
       this.render();
     });
-    actions.createEl("button", { text: "Create questions", cls: "mod-cta qt-grow" }).addEventListener("click", () => this.write());
+    actions.createEl("button", { text: t("quiz-generator-modal_0037"), cls: "mod-cta qt-grow" }).addEventListener("click", () => this.write());
   }
 
   async prepare() {
     if (this.busy) return;
     this.error = "";
     if (this.sourceMode === "prompt" && !str(this.brief).trim()) {
-      this.error = "Write a question brief first, for example “10 SAT-style reading questions on social science”.";
+      this.error = t("quiz-generator-modal_0046");
       this.render();
       return;
     }
     if (this.sourceMode === "pdfs" && !this.pdfPaths.length) {
-      this.error = `Choose at least one PDF, or switch to another source.`;
+      this.error = t("quiz-generator-modal_0047");
       this.render();
       return;
     }
     if (this.sourceMode === "paste" && !str(this.pasteText).trim()) {
-      this.error = "Paste some source text first, or switch to another source.";
+      this.error = t("quiz-generator-modal_0048");
       this.render();
       return;
     }
     this.busy = true;
-    this.busyLabel = "Preparing the request…";
+    this.busyLabel = t("quiz-generator-modal_0049");
     this.prepared = null;
     this.render();
     try {
@@ -367,7 +369,7 @@ class QuizGeneratorModal extends QtModal {
   async send() {
     if (this.busy || !this.prepared) return;
     this.busy = true;
-    this.busyLabel = `Drafting questions in ${this.language}…`;
+    this.busyLabel = t("quiz-generator-modal_0050", { language: this.language });
     this.error = "";
     this.render();
     try {

@@ -1,0 +1,255 @@
+{
+  "focus-day-view_0001": {
+    "en": "Update MCQ Tracker to open daily notes from here.",
+    "ctx": "new Notice @139",
+    "vars": [],
+    "es": "Actualiza MCQ Tracker para abrir aquí las notas diarias."
+  },
+  "focus-day-view_0002": {
+    "en": "Focus day",
+    "ctx": "prop text: @81",
+    "vars": [],
+    "es": "Día de concentración"
+  },
+  "focus-day-view_0003": {
+    "en": "Calendar",
+    "ctx": "prop text: @96",
+    "vars": [],
+    "es": "Calendario"
+  },
+  "focus-day-view_0004": {
+    "en": "Prev",
+    "ctx": "prop text: @98",
+    "vars": [],
+    "es": "Anterior"
+  },
+  "focus-day-view_0005": {
+    "en": "Prev, previous month",
+    "ctx": "prop \"aria-label\": @98",
+    "vars": [],
+    "es": "Anterior, mes pasado"
+  },
+  "focus-day-view_0006": {
+    "en": "Next",
+    "ctx": "prop text: @106",
+    "vars": [],
+    "es": "Siguiente"
+  },
+  "focus-day-view_0007": {
+    "en": "Next month",
+    "ctx": "prop \"aria-label\": @106",
+    "vars": [],
+    "es": "Mes siguiente"
+  },
+  "focus-day-view_0008": {
+    "en": "Pomodoro",
+    "ctx": "prop text: @168",
+    "vars": [],
+    "es": "Pomodoro"
+  },
+  "focus-day-view_0009": {
+    "en": "Turn on Pomodoro in Settings → Pomodoro.",
+    "ctx": "prop text: @171",
+    "vars": [],
+    "es": "Activa el Pomodoro en Ajustes → Pomodoro."
+  },
+  "focus-day-view_0010": {
+    "en": "Open settings",
+    "ctx": "prop text: @172",
+    "vars": [],
+    "es": "Abrir ajustes"
+  },
+  "focus-day-view_0011": {
+    "en": "Reset",
+    "ctx": "prop text: @210",
+    "vars": [],
+    "es": "Restablecer"
+  },
+  "focus-day-view_0012": {
+    "en": "Skip phase",
+    "ctx": "prop text: @215",
+    "vars": [],
+    "es": "Omitir fase"
+  },
+  "focus-day-view_0013": {
+    "en": "Focus",
+    "ctx": "prop label: @278",
+    "vars": [],
+    "es": "Concentración"
+  },
+  "focus-day-view_0014": {
+    "en": "Short break",
+    "ctx": "prop label: @280",
+    "vars": [],
+    "es": "Descanso corto"
+  },
+  "focus-day-view_0015": {
+    "en": "Long break",
+    "ctx": "prop label: @280",
+    "vars": [],
+    "es": "Descanso largo"
+  },
+  "focus-day-view_0016": {
+    "en": "Save",
+    "ctx": "prop text: @296",
+    "vars": [],
+    "es": "Guardar"
+  },
+  "focus-day-view_0017": {
+    "en": "Cancel",
+    "ctx": "prop text: @303",
+    "vars": [],
+    "es": "Cancelar"
+  },
+  "focus-day-view_0018": {
+    "en": "Quick tasks",
+    "ctx": "prop text: @311",
+    "vars": [],
+    "es": "Tareas rápidas"
+  },
+  "focus-day-view_0019": {
+    "en": "A session scratchpad — tasks vanish when the view closes and never touch a note. Name a day (“tomorrow”, “Tuesday”) or a time (“at 3pm”, “in 2 hours”) to schedule one.",
+    "ctx": "prop text: @313",
+    "vars": [],
+    "es": "Un bloc de sesión: las tareas desaparecen al cerrar la vista y nunca tocan una nota. Nombra un día («mañana», «martes») o una hora («a las 3», «en 2 horas») para programar una."
+  },
+  "focus-day-view_0020": {
+    "en": "Add a task…",
+    "ctx": "prop placeholder: @317",
+    "vars": [],
+    "es": "Añadir una tarea…"
+  },
+  "focus-day-view_0021": {
+    "en": "New quick task",
+    "ctx": "prop \"aria-label\": @318",
+    "vars": [],
+    "es": "Nueva tarea rápida"
+  },
+  "focus-day-view_0022": {
+    "en": "Add",
+    "ctx": "prop text: @328",
+    "vars": [],
+    "es": "Añadir"
+  },
+  "focus-day-view_0023": {
+    "en": "No tasks yet. Add your first one above.",
+    "ctx": "prop text: @338",
+    "vars": [],
+    "es": "Aún no hay tareas. Añade la primera arriba."
+  },
+  "focus-day-view_0024": {
+    "en": "Delete",
+    "ctx": "prop text: @359",
+    "vars": [],
+    "es": "Eliminar"
+  },
+  "focus-day-view_0025": {
+    "en": "{label} progress",
+    "es": "progreso: {label}",
+    "ctx": "aria",
+    "vars": [
+      "label"
+    ]
+  },
+  "focus-day-view_0026": {
+    "en": "{display} remaining",
+    "es": "quedan {display}",
+    "ctx": "aria",
+    "vars": [
+      "display"
+    ]
+  },
+  "focus-day-view_status.one": {
+    "en": "{completed} completed · {count} work session · {state}",
+    "es": "{completed} completadas · {count} sesión de trabajo · {state}",
+    "ctx": "status",
+    "vars": [
+      "completed",
+      "count",
+      "state"
+    ]
+  },
+  "focus-day-view_status.other": {
+    "en": "{completed} completed · {count} work sessions · {state}",
+    "es": "{completed} completadas · {count} sesiones de trabajo · {state}",
+    "ctx": "status",
+    "vars": [
+      "completed",
+      "count",
+      "state"
+    ]
+  },
+  "focus-day-view_running": {
+    "en": "running",
+    "es": "en curso",
+    "ctx": "state word",
+    "vars": []
+  },
+  "focus-day-view_paused": {
+    "en": "paused",
+    "es": "en pausa",
+    "ctx": "state word",
+    "vars": []
+  },
+  "focus-day-view_0027": {
+    "en": "Pause",
+    "es": "Pausar",
+    "ctx": "button",
+    "vars": []
+  },
+  "focus-day-view_0028": {
+    "en": "Resume",
+    "es": "Continuar",
+    "ctx": "button",
+    "vars": []
+  },
+  "focus-day-view_0029": {
+    "en": "Start",
+    "es": "Empezar",
+    "ctx": "button",
+    "vars": []
+  },
+  "focus-day-view_0030": {
+    "en": "Focus {work} min · short {short} min · long {long} min every {every} sessions",
+    "es": "Concentración {work} min · descanso corto {short} min · descanso largo {long} min cada {every} sesiones",
+    "ctx": "settings hint",
+    "vars": [
+      "work",
+      "short",
+      "long",
+      "every"
+    ]
+  },
+  "focus-day-view_0031": {
+    "en": "{phase} started.",
+    "es": "Ha comenzado: {phase}.",
+    "ctx": "announcement",
+    "vars": [
+      "phase"
+    ]
+  },
+  "focus-day-view_0032": {
+    "en": "{label} (min)",
+    "es": "{label} (min)",
+    "ctx": "field label",
+    "vars": [
+      "label"
+    ]
+  },
+  "focus-day-view_0033": {
+    "en": "{label} minutes",
+    "es": "{label}, en minutos",
+    "ctx": "aria",
+    "vars": [
+      "label"
+    ]
+  },
+  "focus-day-view_0034": {
+    "en": "Delete {task}",
+    "es": "Eliminar {task}",
+    "ctx": "aria",
+    "vars": [
+      "task"
+    ]
+  }
+}

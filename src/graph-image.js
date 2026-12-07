@@ -10,6 +10,7 @@
  */
 
 const { textValue } = require("./util");
+const { t } = require("./strings");
 
 const IMAGE_LIMITS = {
   minOpacity: 0,
@@ -73,11 +74,11 @@ function imagePlacement(state) {
   const acrossGraph = value.pointB.graphX - value.pointA.graphX;
   const downImage = value.pointB.imageY - value.pointA.imageY;
   const downGraph = value.pointB.graphY - value.pointA.graphY;
-  if (Math.abs(acrossImage) < 1e-9) return refusal("The two calibration points must differ in their image across positions.");
-  if (Math.abs(downImage) < 1e-9) return refusal("The two calibration points must differ in their image down positions.");
+  if (Math.abs(acrossImage) < 1e-9) return refusal(t("graph-image_across"));
+  if (Math.abs(downImage) < 1e-9) return refusal(t("graph-image_down"));
   const scaleX = acrossGraph / acrossImage;
   const scaleY = downGraph / downImage;
-  if (!Number.isFinite(scaleX) || !Number.isFinite(scaleY)) return refusal("The calibration points do not define a usable image scale.");
+  if (!Number.isFinite(scaleX) || !Number.isFinite(scaleY)) return refusal(t("graph-image_scale"));
   const x0 = value.pointA.graphX - value.pointA.imageX * scaleX;
   const y0 = value.pointA.graphY - value.pointA.imageY * scaleY;
   return {
@@ -102,7 +103,7 @@ function imageRectPixels(state, view, width, height) {
   const w = Number(width);
   const h = Number(height);
   if (![xMin, xMax, yMin, yMax, w, h].every(Number.isFinite) || !(xMax > xMin) || !(yMax > yMin) || !(w > 0) || !(h > 0)) {
-    return refusal("The graph window cannot place the background image.");
+    return refusal(t("graph-image_place"));
   }
   const px = (x) => ((x - xMin) / (xMax - xMin)) * w;
   const py = (y) => h - ((y - yMin) / (yMax - yMin)) * h;

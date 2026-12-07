@@ -1,0 +1,17 @@
+{
+  "study-map_0001": {
+    "en": "Study map is off. Turn it on in Settings, Global, Modules.",
+    "ctx": "prop text: @181",
+    "vars": []
+  },
+  "study-map_0002": {
+    "en": "Add a Source: note path or an inline outline with headings or bullets.",
+    "ctx": "prop text: @204",
+    "vars": []
+  },
+  "study-map_0003": {
+    "en": "Open source",
+    "ctx": "prop text: @219",
+    "vars": []
+  }
+}

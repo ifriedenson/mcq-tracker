@@ -1,0 +1,37 @@
+{
+  "geometry-panel_0001": {
+    "en": "Transform an object",
+    "ctx": "prop text: @52",
+    "vars": []
+  },
+  "geometry-panel_0002": {
+    "en": "source",
+    "ctx": "prop text: @54",
+    "vars": []
+  },
+  "geometry-panel_0003": {
+    "en": "Transformation source",
+    "ctx": "prop \"aria-label\": @55",
+    "vars": []
+  },
+  "geometry-panel_0004": {
+    "en": "kind",
+    "ctx": "prop text: @58",
+    "vars": []
+  },
+  "geometry-panel_0005": {
+    "en": "Transformation kind",
+    "ctx": "prop \"aria-label\": @59",
+    "vars": []
+  },
+  "geometry-panel_0006": {
+    "en": "Add transform",
+    "ctx": "prop text: @73",
+    "vars": []
+  },
+  "geometry-panel_0007": {
+    "en": "Add geometry transformation",
+    "ctx": "prop \"aria-label\": @73",
+    "vars": []
+  }
+}

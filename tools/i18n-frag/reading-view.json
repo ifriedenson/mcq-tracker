@@ -1,0 +1,39 @@
+{
+  "reading-view_0001": {
+    "en": "Enter a whole number of pages greater than zero.",
+    "ctx": ".setText @106",
+    "vars": []
+  },
+  "reading-view_0002": {
+    "en": "That would not change the page count.",
+    "ctx": ".setText @111",
+    "vars": []
+  },
+  "reading-view_0003": {
+    "en": "Reading progress keeps the newest {MAX_PROGRESS_ENTRIES} plans. Remove an old plan before adding another.",
+    "ctx": "new Notice @117",
+    "vars": [
+      "MAX_PROGRESS_ENTRIES"
+    ]
+  },
+  "reading-view_0004": {
+    "en": "Could not save reading progress. Try again.",
+    "ctx": ".setText @124",
+    "vars": []
+  },
+  "reading-view_0005": {
+    "en": "Reading schedule",
+    "ctx": "prop text: @87",
+    "vars": []
+  },
+  "reading-view_0006": {
+    "en": "Pages read",
+    "ctx": "prop \"aria-label\": @96",
+    "vars": []
+  },
+  "reading-view_0007": {
+    "en": "Log pages",
+    "ctx": "prop text: @101",
+    "vars": []
+  }
+}

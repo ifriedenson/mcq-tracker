@@ -6,6 +6,7 @@ const { VIEW_TYPE_LOCAL_EVENTS } = require("./constants");
 const { LOCAL_EVENT_CATEGORIES, addDaysKey, eventsInRange, eventsOnDate, monthCells, todayKey } = require("./local-events");
 const { errorDetail, str } = require("./util");
 const { makeKeyboardClickable, focusFingerprint, focusMatches } = require("./view-helpers");
+const { t, tp } = require("./strings");
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -67,18 +68,18 @@ class LocalEventModal extends QtModal {
     const end = field("End time", "time", current.endTime);
     const location = field("Location", "text", current.location, "Library room 2");
     const categoryRow = form.createDiv({ cls: "qt-study-field" });
-    categoryRow.createEl("label", { text: "Category" });
-    const category = categoryRow.createEl("select", { cls: "dropdown", attr: { "aria-label": "Category" } });
+    categoryRow.createEl("label", { text: t("local-events-view_0001") });
+    const category = categoryRow.createEl("select", { cls: "dropdown", attr: { "aria-label": t("local-events-view_0002") } });
     for (const item of LOCAL_EVENT_CATEGORIES) category.createEl("option", { value: item.id, text: item.label });
     category.value = current.category || this.plugin.settings.localEvents.defaultCategory || "study";
     const colorRow = form.createDiv({ cls: "qt-study-field" });
-    colorRow.createEl("label", { text: "Colour" });
-    const color = colorRow.createEl("input", { cls: "qt-input", attr: { "aria-label": "Colour" } });
+    colorRow.createEl("label", { text: t("local-events-view_0003") });
+    const color = colorRow.createEl("input", { cls: "qt-input", attr: { "aria-label": t("local-events-view_0004") } });
     color.type = "color";
     color.value = current.color || "#4f9d69";
     const repeatRow = form.createDiv({ cls: "qt-study-field" });
-    repeatRow.createEl("label", { text: "Repeat" });
-    const repeat = repeatRow.createEl("select", { cls: "dropdown", attr: { "aria-label": "Repeat" } });
+    repeatRow.createEl("label", { text: t("local-events-view_0005") });
+    const repeat = repeatRow.createEl("select", { cls: "dropdown", attr: { "aria-label": t("local-events-view_0006") } });
     for (const [value, label] of [["none", "Does not repeat"], ["daily", "Daily"], ["weekly", "Weekly"], ["monthly", "Monthly"], ["yearly", "Yearly"]]) {
       repeat.createEl("option", { value, text: label });
     }
@@ -88,13 +89,13 @@ class LocalEventModal extends QtModal {
     every.max = "365";
     const until = field("Repeat until", "date", current.repeatUntil);
     const notesRow = form.createDiv({ cls: "qt-study-field qt-study-field-wide" });
-    notesRow.createEl("label", { text: "Description" });
-    const notes = notesRow.createEl("textarea", { cls: "qt-study-bulk", attr: { "aria-label": "Description" } });
+    notesRow.createEl("label", { text: t("local-events-view_0007") });
+    const notes = notesRow.createEl("textarea", { cls: "qt-study-bulk", attr: { "aria-label": t("local-events-view_0008") } });
     notes.rows = 3;
     notes.value = current.notes || "";
     const actions = el.createDiv({ cls: "qt-row qt-study-actions" });
-    actions.createEl("button", { text: "Cancel" }).addEventListener("click", () => this.close());
-    actions.createEl("button", { text: "Save", cls: "mod-cta" }).addEventListener("click", async () => {
+    actions.createEl("button", { text: t("local-events-view_0009") }).addEventListener("click", () => this.close());
+    actions.createEl("button", { text: t("local-events-view_0010"), cls: "mod-cta" }).addEventListener("click", async () => {
       const value = {
         id: current.id,
         title: title.value,
@@ -235,27 +236,27 @@ class LocalEventsView extends ItemView {
     const root = el.createDiv({ cls: "qt-wrap qt-local-events qt-screen" });
     if (!this.plugin.localEventsEnabled()) {
       const card = root.createDiv({ cls: "qt-onboard-card" });
-      card.createEl("h3", { text: "Local events is off" });
-      card.createDiv({ cls: "qt-onboard-text", text: "Turn it on in Settings → Local events." });
-      card.createEl("button", { text: "Open settings", cls: "mod-cta qt-primary" }).addEventListener("click", () => this.plugin.openSettings());
+      card.createEl("h3", { text: t("local-events-view_0011") });
+      card.createDiv({ cls: "qt-onboard-text", text: t("local-events-view_0012") });
+      card.createEl("button", { text: t("local-events-view_0013"), cls: "mod-cta qt-primary" }).addEventListener("click", () => this.plugin.openSettings());
       return;
     }
     const settings = this.plugin.settings.localEvents;
     const head = root.createDiv({ cls: "qt-local-events-head qt-screen-head" });
-    head.createEl("h2", { text: "Local events" });
-    head.createDiv({ cls: "qt-hint", text: "Stored in plugin data and separate from imported .ics feeds and Full Calendar notes. Recurrence is expanded locally." });
+    head.createEl("h2", { text: t("local-events-view_0014") });
+    head.createDiv({ cls: "qt-hint", text: t("local-events-view_0015") });
     const mobile = this.isMobileAgenda();
     const actions = root.createDiv({ cls: `qt-row qt-local-events-actions${mobile ? " qt-day-agenda-actions" : " qt-toolbar"}` });
-    actions.createEl("button", { text: "New event", cls: "mod-cta" }).addEventListener("click", () => this.openNew());
+    actions.createEl("button", { text: t("local-events-view_0016"), cls: "mod-cta" }).addEventListener("click", () => this.openNew());
     if (mobile) {
-      actions.createEl("button", { text: "Today" }).addEventListener("click", () => this.goToday());
+      actions.createEl("button", { text: t("local-events-view_0017") }).addEventListener("click", () => this.goToday());
     } else {
-      actions.createEl("button", { text: "Previous month" }).addEventListener("click", () => this.shiftMonth(-1));
-      actions.createEl("button", { text: "Today" }).addEventListener("click", () => this.goToday());
-      actions.createEl("button", { text: "Next month" }).addEventListener("click", () => this.shiftMonth(1));
+      actions.createEl("button", { text: t("local-events-view_0018") }).addEventListener("click", () => this.shiftMonth(-1));
+      actions.createEl("button", { text: t("local-events-view_0019") }).addEventListener("click", () => this.goToday());
+      actions.createEl("button", { text: t("local-events-view_0020") }).addEventListener("click", () => this.shiftMonth(1));
     }
 
-    const tabs = root.createDiv({ cls: "qt-local-events-tabs", attr: { role: "group", "aria-label": "Event category" } });
+    const tabs = root.createDiv({ cls: "qt-local-events-tabs", attr: { role: "group", "aria-label": t("local-events-view_0021") } });
     for (const [id, label] of [["all", "All"], ...LOCAL_EVENT_CATEGORIES.map((item) => [item.id, item.label])]) {
       const button = tabs.createEl("button", { cls: "qt-local-events-tab", text: label });
       if (this.filter === id) button.addClass("is-active");
@@ -319,7 +320,7 @@ class LocalEventsView extends ItemView {
     listCard.createEl("h3", { text: dayLabel(this.selected) });
     const selectedEvents = (byDay.get(this.selected) || []).slice();
     if (!selectedEvents.length) {
-      listCard.createDiv({ cls: "qt-study-empty", text: "No events on this day." });
+      listCard.createDiv({ cls: "qt-study-empty", text: t("local-events-view_0022") });
       return;
     }
     const list = listCard.createDiv({ cls: "qt-study-list" });
@@ -331,9 +332,9 @@ class LocalEventsView extends ItemView {
       main.createDiv({ cls: "qt-study-row-meta", text: eventMeta(event) });
       if (event.notes) main.createDiv({ cls: "qt-study-row-meta", text: event.notes });
       const buttons = row.createDiv({ cls: "qt-study-row-actions" });
-      buttons.createEl("button", { text: "Edit" }).addEventListener("click", () => this.openEdit(event.id));
+      buttons.createEl("button", { text: t("local-events-view_0023") }).addEventListener("click", () => this.openEdit(event.id));
       buttons
-        .createEl("button", { text: "Delete", cls: "qt-danger", attr: { "aria-label": `Delete event ${event.title}` } })
+        .createEl("button", { text: t("local-events-view_0024"), cls: "qt-danger", attr: { "aria-label": `Delete event ${event.title}` } })
         .addEventListener("click", async () => {
           await this.plugin.deleteWithUndo({ label: event.title, remove: () => this.plugin.deleteLocalEvent(event.id), onChange: () => this.render() });
         });
@@ -349,14 +350,14 @@ class LocalEventsView extends ItemView {
     const selectedEvents = eventsOnDate(events, this.selected);
     const agenda = root.createDiv({ cls: "qt-day-agenda qt-local-events-agenda" });
     const nav = agenda.createDiv({ cls: "qt-day-agenda-nav" });
-    nav.createEl("button", { cls: "qt-day-agenda-step", text: "Previous day" }).addEventListener("click", () => this.shiftDay(-1));
+    nav.createEl("button", { cls: "qt-day-agenda-step", text: t("local-events-view_0025") }).addEventListener("click", () => this.shiftDay(-1));
     const title = nav.createDiv({ cls: "qt-day-agenda-title" });
     title.createDiv({ cls: "qt-day-agenda-date", text: dayLabel(this.selected) });
     title.createDiv({
       cls: "qt-day-agenda-sub",
       text: selectedEvents.length ? `${selectedEvents.length} event${selectedEvents.length === 1 ? "" : "s"}` : "No events",
     });
-    nav.createEl("button", { cls: "qt-day-agenda-step", text: "Next day" }).addEventListener("click", () => this.shiftDay(1));
+    nav.createEl("button", { cls: "qt-day-agenda-step", text: t("local-events-view_0026") }).addEventListener("click", () => this.shiftDay(1));
 
     const labels = weekLabels(settings.weekStartsOn);
     const week = agenda.createDiv({ cls: "qt-day-agenda-week" });
@@ -375,9 +376,9 @@ class LocalEventsView extends ItemView {
 
     const listCard = agenda.createDiv({ cls: "qt-study-card qt-day-agenda-list" });
     if (!selectedEvents.length) listCard.addClass("is-empty");
-    listCard.createEl("h3", { text: "Events this day" });
+    listCard.createEl("h3", { text: t("local-events-view_0027") });
     if (!selectedEvents.length) {
-      listCard.createDiv({ cls: "qt-study-empty", text: "No events on this day." });
+      listCard.createDiv({ cls: "qt-study-empty", text: t("local-events-view_0028") });
       return;
     }
     const list = listCard.createDiv({ cls: "qt-study-list" });
@@ -394,9 +395,9 @@ class LocalEventsView extends ItemView {
       main.createDiv({ cls: "qt-study-row-meta", text: eventMeta(event) });
       if (event.notes) main.createDiv({ cls: "qt-study-row-meta", text: event.notes });
       const buttons = row.createDiv({ cls: "qt-study-row-actions" });
-      buttons.createEl("button", { text: "Edit" }).addEventListener("click", () => this.openEdit(event.id));
+      buttons.createEl("button", { text: t("local-events-view_0029") }).addEventListener("click", () => this.openEdit(event.id));
       buttons
-        .createEl("button", { text: "Delete", cls: "qt-danger", attr: { "aria-label": `Delete event ${event.title}` } })
+        .createEl("button", { text: t("local-events-view_0030"), cls: "qt-danger", attr: { "aria-label": `Delete event ${event.title}` } })
         .addEventListener("click", async () => {
           await this.plugin.deleteWithUndo({ label: event.title, remove: () => this.plugin.deleteLocalEvent(event.id), onChange: () => this.render() });
         });

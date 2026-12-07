@@ -9,6 +9,7 @@
  * "tonight" is the one anchored word and always means this evening.
  */
 const { localDate, str } = require("./util");
+const { t, tp } = require("./strings");
 
 const WEEKDAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
 
@@ -306,7 +307,7 @@ function ruleInHours(text, now) {
 }
 
 /**
- * The first time of day in the text: "3pm", "3:30 pm", "15:00", "at 9",
+ * The first time of day in the text: t("task-dates_0001"), "3:30 pm", "15:00", "at 9",
  * "3p" and the named hours. Returns the HH:MM, the words matched and, for a
  * named word, which one.
  */

@@ -1,0 +1,340 @@
+{
+  "exam-view_0001": {
+    "en": "Your test's time ran out while Obsidian was closed. Here are your results.",
+    "ctx": "new Notice @264",
+    "vars": []
+  },
+  "exam-view_0002": {
+    "en": "Picked your timed test back up.",
+    "ctx": "new Notice @266",
+    "vars": []
+  },
+  "exam-view_0003": {
+    "en": "No FRQ prompts matched the course filter. Add a note under AP FRQs or set Written responses to 0.",
+    "ctx": "new Notice @664",
+    "vars": []
+  },
+  "exam-view_0004": {
+    "en": "Making flashcards...",
+    "ctx": ".setText @1040",
+    "vars": []
+  },
+  "exam-view_0005": {
+    "en": "Make flashcards from misses",
+    "ctx": ".setText @1050",
+    "vars": []
+  },
+  "exam-view_0006": {
+    "en": "Make flashcards from misses",
+    "ctx": ".setText @1056",
+    "vars": []
+  },
+  "exam-view_0007": {
+    "en": "The MCQ Tracker module is off. Turn it on in Settings, Global.",
+    "ctx": "prop text: @369",
+    "vars": []
+  },
+  "exam-view_0008": {
+    "en": "Timed test",
+    "ctx": "prop text: @381",
+    "vars": []
+  },
+  "exam-view_0009": {
+    "en": "Start over",
+    "ctx": "prop text: @384",
+    "vars": []
+  },
+  "exam-view_0010": {
+    "en": "Timed test",
+    "ctx": "prop text: @402",
+    "vars": []
+  },
+  "exam-view_0011": {
+    "en": "Explanations stay hidden until you finish. You can move between questions and change answers. Questions you answer are logged like normal attempts; ones you leave blank are not.",
+    "ctx": "prop text: @409",
+    "vars": []
+  },
+  "exam-view_0012": {
+    "en": "Sections",
+    "ctx": "prop text: @419",
+    "vars": []
+  },
+  "exam-view_0013": {
+    "en": "Each section has its own timer. Questions are picked once for the whole test, then split in this order.",
+    "ctx": "prop text: @420",
+    "vars": []
+  },
+  "exam-view_0014": {
+    "en": "Sections",
+    "ctx": "prop \"aria-label\": @422",
+    "vars": []
+  },
+  "exam-view_0015": {
+    "en": "Remove",
+    "ctx": "prop text: @447",
+    "vars": []
+  },
+  "exam-view_0016": {
+    "en": "Add section",
+    "ctx": "prop text: @462",
+    "vars": []
+  },
+  "exam-view_0017": {
+    "en": "Question range (optional)",
+    "ctx": "prop text: @466",
+    "vars": []
+  },
+  "exam-view_0018": {
+    "en": "Question range",
+    "ctx": "prop \"aria-label\": @471",
+    "vars": []
+  },
+  "exam-view_0019": {
+    "en": "From",
+    "ctx": "prop placeholder: @472",
+    "vars": []
+  },
+  "exam-view_0020": {
+    "en": "First question",
+    "ctx": "prop \"aria-label\": @472",
+    "vars": []
+  },
+  "exam-view_0021": {
+    "en": "To (last)",
+    "ctx": "prop placeholder: @474",
+    "vars": []
+  },
+  "exam-view_0022": {
+    "en": "Last question",
+    "ctx": "prop \"aria-label\": @474",
+    "vars": []
+  },
+  "exam-view_0023": {
+    "en": "Use a range for Bluebook-style section practice, for example 1 to 20. Leave To empty to use the last question.",
+    "ctx": "prop text: @475",
+    "vars": []
+  },
+  "exam-view_0024": {
+    "en": "Test options",
+    "ctx": "prop text: @476",
+    "vars": []
+  },
+  "exam-view_0025": {
+    "en": "Test options",
+    "ctx": "prop \"aria-label\": @479",
+    "vars": []
+  },
+  "exam-view_0026": {
+    "en": "Shuffle answer choices",
+    "ctx": "prop \"aria-label\": @481",
+    "vars": []
+  },
+  "exam-view_0027": {
+    "en": " Shuffle answer choices",
+    "ctx": "prop text: @482",
+    "vars": []
+  },
+  "exam-view_0028": {
+    "en": "Pass score % ",
+    "ctx": "prop text: @485",
+    "vars": []
+  },
+  "exam-view_0029": {
+    "en": "None",
+    "ctx": "prop placeholder: @487",
+    "vars": []
+  },
+  "exam-view_0030": {
+    "en": "Pass score percentage",
+    "ctx": "prop \"aria-label\": @487",
+    "vars": []
+  },
+  "exam-view_0031": {
+    "en": "Shuffle changes the order of each multiple-choice question's choices; saved letters still match the note. A pass mark applies to objective questions; 0 or blank means none.",
+    "ctx": "prop text: @490",
+    "vars": []
+  },
+  "exam-view_0032": {
+    "en": "Pick questions",
+    "ctx": "prop text: @491",
+    "vars": []
+  },
+  "exam-view_0033": {
+    "en": "Pick questions",
+    "ctx": "prop \"aria-label\": @492",
+    "vars": []
+  },
+  "exam-view_0034": {
+    "en": "Written responses (FRQ)",
+    "ctx": "prop text: @494",
+    "vars": []
+  },
+  "exam-view_0035": {
+    "en": "Written responses",
+    "ctx": "prop \"aria-label\": @498",
+    "vars": []
+  },
+  "exam-view_0036": {
+    "en": "Written response count",
+    "ctx": "prop \"aria-label\": @499",
+    "vars": []
+  },
+  "exam-view_0037": {
+    "en": "FRQ prompts count toward the section totals. Type each response during the test, then grade it against your rubric afterwards. 0 keeps the test multiple choice and short answer only.",
+    "ctx": "prop text: @502",
+    "vars": []
+  },
+  "exam-view_0038": {
+    "en": "Saved blueprint",
+    "ctx": "prop text: @506",
+    "vars": []
+  },
+  "exam-view_0039": {
+    "en": "Saved blueprint",
+    "ctx": "prop \"aria-label\": @508",
+    "vars": []
+  },
+  "exam-view_0040": {
+    "en": "Choose a blueprint",
+    "ctx": "prop text: @508",
+    "vars": []
+  },
+  "exam-view_0041": {
+    "en": "Save blueprint",
+    "ctx": "prop text: @524",
+    "vars": []
+  },
+  "exam-view_0042": {
+    "en": "Start the test",
+    "ctx": "prop text: @550",
+    "vars": []
+  },
+  "exam-view_0043": {
+    "en": "Finish test",
+    "ctx": "prop text: @736",
+    "vars": []
+  },
+  "exam-view_0044": {
+    "en": "Select all that apply.",
+    "ctx": "prop text: @797",
+    "vars": []
+  },
+  "exam-view_0045": {
+    "en": "Type your free-response answer. OS voice dictation works here.",
+    "ctx": "prop placeholder: @841",
+    "vars": []
+  },
+  "exam-view_0046": {
+    "en": "Your free-response answer",
+    "ctx": "prop \"aria-label\": @845",
+    "vars": []
+  },
+  "exam-view_0047": {
+    "en": "This response is graded after the test against the rubric in its note. It is not scored automatically.",
+    "ctx": "prop text: @851",
+    "vars": []
+  },
+  "exam-view_0048": {
+    "en": "Your answer",
+    "ctx": "prop placeholder: @855",
+    "vars": []
+  },
+  "exam-view_0049": {
+    "en": "Your answer",
+    "ctx": "prop \"aria-label\": @855",
+    "vars": []
+  },
+  "exam-view_0050": {
+    "en": "How sure are you?",
+    "ctx": "prop text: @863",
+    "vars": []
+  },
+  "exam-view_0051": {
+    "en": "Previous",
+    "ctx": "prop text: @904",
+    "vars": []
+  },
+  "exam-view_0052": {
+    "en": "Confidence calibration",
+    "ctx": "prop text: @1082",
+    "vars": []
+  },
+  "exam-view_0053": {
+    "en": "By section",
+    "ctx": "prop text: @1099",
+    "vars": []
+  },
+  "exam-view_0054": {
+    "en": "By skill",
+    "ctx": "prop text: @1119",
+    "vars": []
+  },
+  "exam-view_0055": {
+    "en": "New test",
+    "ctx": "prop text: @1128",
+    "vars": []
+  },
+  "exam-view_0056": {
+    "en": "Back to practice",
+    "ctx": "prop text: @1133",
+    "vars": []
+  },
+  "exam-view_0057": {
+    "en": "Your response",
+    "ctx": "prop text: @1210",
+    "vars": []
+  },
+  "exam-view_0058": {
+    "en": "No response was written for this prompt.",
+    "ctx": "prop text: @1213",
+    "vars": []
+  },
+  "exam-view_0059": {
+    "en": "Rubric",
+    "ctx": "prop text: @1214",
+    "vars": []
+  },
+  "exam-view_0060": {
+    "en": "Grade this response",
+    "ctx": "prop text: @1222",
+    "vars": []
+  },
+  "exam-view_0061": {
+    "en": "Open prompt note",
+    "ctx": "prop text: @1226",
+    "vars": []
+  },
+  "exam-view_0062": {
+    "en": "Correct answers: {keyText} · Your answer: {mineText}",
+    "ctx": "prop text: @1270",
+    "vars": [
+      "keyText",
+      "mineText"
+    ]
+  },
+  "exam-view_0063": {
+    "en": "Explanation",
+    "ctx": "prop text: @1281",
+    "vars": []
+  },
+  "exam-view_0064": {
+    "en": "This note has no explanation.",
+    "ctx": "prop text: @1285",
+    "vars": []
+  },
+  "exam-view_0065": {
+    "en": "Why did you miss it?",
+    "ctx": "prop text: @1286",
+    "vars": []
+  },
+  "exam-view_0066": {
+    "en": "Open note",
+    "ctx": "prop text: @1301",
+    "vars": []
+  },
+  "exam-view_0067": {
+    "en": "A test needs at least one section",
+    "ctx": "setAttr @444",
+    "vars": []
+  }
+}

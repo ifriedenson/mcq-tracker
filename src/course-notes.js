@@ -11,6 +11,7 @@ const { Modal, Notice, Setting, TFile, normalizePath } = require("obsidian");
 const { ensureFolder, localDate, str } = require("./util");
 const { documentBaseName, documentKind, documentLabel, extensionOf } = require("./documents");
 const { readDocumentSource, readPagesForSource } = require("./document-source");
+const { t, tp } = require("./strings");
 
 const DEFAULT_COURSE_NOTES_FOLDER = "Course notes";
 
@@ -196,14 +197,14 @@ class CourseNotesModal extends QtModal {
     this.modalEl.addClass("qt-import-modal");
     const el = this.contentEl;
     el.empty();
-    el.createEl("h3", { text: "Import course notes" });
+    el.createEl("h3", { text: t("course-notes_0023") });
     el.createEl("p", {
       cls: "setting-item-description",
-      text: "Turn a lecture deck, textbook chapter or document into one readable study note. Text extraction and source links work locally. An AI summary is optional and off by default; nothing is sent to a provider unless you turn it on.",
+      text: t("course-notes_0024"),
     });
 
     const docs = this.app.vault.getFiles().filter((f) => documentKind(f.path || f.name));
-    const picked = new Setting(el).setName("File").setDesc(this.file ? this.file.name : this.vaultDoc || "No file chosen");
+    const picked = new Setting(el).setName(t("course-notes_0002")).setDesc(this.file ? this.file.name : this.vaultDoc || "No file chosen");
     const setName = (name) => {
       if (!this.title && name) this.title = documentBaseName(name);
     };
@@ -217,16 +218,16 @@ class CourseNotesModal extends QtModal {
         setName(this.file.name);
       }
     });
-    picked.addButton((b) => b.setButtonText("Choose file...").onClick(() => input.click()));
+    picked.addButton((b) => b.setButtonText(t("course-notes_0003")).onClick(() => input.click()));
     if (docs.length) {
-      new Setting(el).setName("...or a file in your vault").addDropdown((d) => {
-        d.addOption("", "Choose...");
+      new Setting(el).setName(t("course-notes_0004")).addDropdown((d) => {
+        d.addOption("", t("course-notes_0001"));
         for (const f of docs) d.addOption(f.path, f.path);
         d.setValue(this.vaultDoc).onChange((v) => {
           this.vaultDoc = v;
           if (v) {
             this.file = null;
-            picked.setDesc("No file chosen");
+            picked.setDesc(t("course-notes_0005"));
             setName(v);
           }
         });
@@ -234,37 +235,37 @@ class CourseNotesModal extends QtModal {
     }
 
     new Setting(el)
-      .setName("Save notes in")
-      .setDesc("The folder is created if it does not exist.")
+      .setName(t("course-notes_0006"))
+      .setDesc(t("course-notes_0007"))
       .addText((t) => t.setPlaceholder(DEFAULT_COURSE_NOTES_FOLDER).setValue(this.folder).onChange((v) => (this.folder = v)));
     new Setting(el)
-      .setName("Title")
-      .setDesc("Blank uses the file name or the first slide/page heading.")
-      .addText((t) => t.setPlaceholder("Example: Lecture 3 — Cell division").setValue(this.title).onChange((v) => (this.title = v)));
+      .setName(t("course-notes_0008"))
+      .setDesc(t("course-notes_0009"))
+      .addText((t) => t.setPlaceholder(t("course-notes_0010")).setValue(this.title).onChange((v) => (this.title = v)));
     new Setting(el)
-      .setName("Course")
-      .setDesc("Optional course property and tag on the note.")
-      .addText((t) => t.setPlaceholder("Example: BIOL 201").setValue(this.course).onChange((v) => (this.course = v)));
+      .setName(t("course-notes_0011"))
+      .setDesc(t("course-notes_0012"))
+      .addText((t) => t.setPlaceholder(t("course-notes_0013")).setValue(this.course).onChange((v) => (this.course = v)));
     new Setting(el)
-      .setName("Pages or slides")
-      .setDesc("Blank means all. Example: 1-12 or 2,4,6-8.")
-      .addText((t) => t.setPlaceholder("All").setValue(this.pages).onChange((v) => (this.pages = v)));
+      .setName(t("course-notes_0014"))
+      .setDesc(t("course-notes_0015"))
+      .addText((t) => t.setPlaceholder(t("course-notes_0016")).setValue(this.pages).onChange((v) => (this.pages = v)));
     new Setting(el)
-      .setName("Copy figures from PDF pages")
-      .setDesc("Saves diagrams and pictures beside the note and embeds them where they appeared. Only PDFs are rendered; other formats stay text-only.")
+      .setName(t("course-notes_0017"))
+      .setDesc(t("course-notes_0018"))
       .addToggle((t) => t.setValue(this.capture).onChange((v) => (this.capture = v)));
     new Setting(el)
-      .setName("Add an AI summary and key terms")
-      .setDesc("Optional. Sends the selected document text to your configured AI provider and marks the note with the model. Off by default; the note is still created without it.")
+      .setName(t("course-notes_0019"))
+      .setDesc(t("course-notes_0020"))
       .addToggle((t) => t.setValue(this.summary).onChange((v) => (this.summary = v)));
 
     el.createEl("p", {
       cls: "qt-hint",
-      text: "Scanned PDFs need text recognition (OCR) first. This importer keeps the text and page boundaries; it can copy figures from PDFs, but does not write an AI summary.",
+      text: t("course-notes_0025"),
     });
     const row = el.createDiv({ cls: "qt-row" });
-    row.createEl("button", { text: "Cancel", cls: "qt-grow" }).addEventListener("click", () => this.close());
-    row.createEl("button", { text: "Import notes", cls: "mod-cta qt-grow" }).addEventListener("click", () => this.start());
+    row.createEl("button", { text: t("course-notes_0026"), cls: "qt-grow" }).addEventListener("click", () => this.close());
+    row.createEl("button", { text: t("course-notes_0027"), cls: "mod-cta qt-grow" }).addEventListener("click", () => this.start());
   }
 
   async readSource() {
@@ -274,16 +275,16 @@ class CourseNotesModal extends QtModal {
   async start() {
     const el = this.contentEl;
     if (!this.file && !this.vaultDoc) {
-      new Notice("Choose a file first.");
+      new Notice(t("course-notes_0021"));
       return;
     }
     const folder = normalizePath(str(this.folder).trim() || DEFAULT_COURSE_NOTES_FOLDER);
     el.empty();
-    el.createEl("h3", { text: "Reading the document..." });
-    const status = el.createDiv({ cls: "qt-hint", text: "Starting..." });
+    el.createEl("h3", { text: t("course-notes_0028") });
+    const status = el.createDiv({ cls: "qt-hint", text: t("course-notes_0029") });
     try {
       const src = await this.readSource();
-      if (!src.kind) throw new Error(`This plugin can't read .${src.ext || "that"} files.`);
+      if (!src.kind) throw new Error(t("course-notes_bad_kind", { ext: src.ext || t("course-notes_that_kind") }));
       await ensureFolder(this.app, folder);
       const imagesFolder = `${folder}/images`;
       const figurePrefix = `${safeName(src.name, "course")}-${Date.now().toString(36)}`;
@@ -300,11 +301,11 @@ class CourseNotesModal extends QtModal {
             },
           }
         : null;
-      status.setText(`Reading ${documentLabel(`${src.name}.${src.ext}`)}...`);
+      status.setText(t("course-notes_reading", { doc: documentLabel(`${src.name}.${src.ext}`) }));
       const read = await readPagesForSource(src, this.pages, (m) => status.setText(m), capture);
       const pages = (read.pages || []).filter((page) => str(page.text).trim());
-      if (!pages.length) throw new Error("No readable text was found in that file. Scanned pages need OCR first.");
-      if (capture && read.figCount) status.setText(`Copied ${read.figCount} figure${read.figCount === 1 ? "" : "s"}.`);
+      if (!pages.length) throw new Error(t("course-notes_0036"));
+      if (capture && read.figCount) status.setText(tp("course-notes_copied_figs", read.figCount));
       let summary = "";
       let summaryModel = "";
       this.summaryError = "";
@@ -312,12 +313,12 @@ class CourseNotesModal extends QtModal {
         if (!this.plugin.settings.ai.enabled) {
           this.summaryError = "AI features are off, so the note was written without a summary.";
         } else {
-          status.setText("Writing the AI summary...");
+          status.setText(t("course-notes_0022"));
           try {
             const prompt = buildCourseSummaryPrompt({ title: this.title || src.name, course: this.course, pages });
             const reply = await this.plugin.aiComplete(prompt.system, prompt.user, { feature: "generation", maxTokens: 1400 });
             summary = parseCourseSummary(reply);
-            if (!summary) throw new Error("The AI returned no usable summary.");
+            if (!summary) throw new Error(t("course-notes_0037"));
             summaryModel = this.plugin.aiModelLabel("generation");
           } catch (e) {
             this.summaryError = str(e && e.message) || "The AI summary failed; the note was written without it.";
@@ -352,22 +353,22 @@ class CourseNotesModal extends QtModal {
       if (this.onDone) this.onDone({ path, pages: pages.length, title: note.title });
     } catch (e) {
       el.empty();
-      el.createEl("h3", { text: "Course notes were not created" });
+      el.createEl("h3", { text: t("course-notes_0030") });
       el.createEl("p", { cls: "qt-error", text: str(e && e.message) || "The document could not be read." });
       const row = el.createDiv({ cls: "qt-row" });
-      row.createEl("button", { text: "Close", cls: "qt-grow" }).addEventListener("click", () => this.close());
+      row.createEl("button", { text: t("course-notes_0031"), cls: "qt-grow" }).addEventListener("click", () => this.close());
     }
   }
 
   showDone(el, path, pages, sourceLink, summaryError) {
     el.empty();
-    el.createEl("h3", { text: "Course note created" });
+    el.createEl("h3", { text: t("course-notes_0032") });
     el.createEl("p", { text: `Saved ${pages} page${pages === 1 ? "" : "s"} in ${path}.` });
-    if (sourceLink) el.createEl("p", { cls: "qt-hint", text: `Source: ${sourceLink}` });
+    if (sourceLink) el.createEl("p", { cls: "qt-hint", text: t("course-notes_0033", { sourceLink }) });
     if (summaryError) el.createEl("p", { cls: "qt-error", text: summaryError });
     const row = el.createDiv({ cls: "qt-row" });
-    row.createEl("button", { text: "Close", cls: "qt-grow" }).addEventListener("click", () => this.close());
-    row.createEl("button", { text: "Open note", cls: "mod-cta qt-grow" }).addEventListener("click", () => {
+    row.createEl("button", { text: t("course-notes_0034"), cls: "qt-grow" }).addEventListener("click", () => this.close());
+    row.createEl("button", { text: t("course-notes_0035"), cls: "mod-cta qt-grow" }).addEventListener("click", () => {
       const f = this.app.vault.getAbstractFileByPath(path);
       if (f instanceof TFile) this.app.workspace.getLeaf("tab").openFile(f);
       this.close();

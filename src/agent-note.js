@@ -8,6 +8,7 @@
  * selection). Otherwise the reply is appended to the active Markdown file.
  */
 const { str } = require("./util");
+const { t, tp } = require("./strings");
 
 function appendReply(current, reply) {
   const body = str(current);
@@ -19,13 +20,13 @@ function appendReply(current, reply) {
 
 async function insertReplyIntoNote(app, text) {
   const reply = str(text).trim();
-  if (!reply) throw new Error("There is no reply to insert.");
+  if (!reply) throw new Error(t("agent-note_0001"));
 
   const workspace = app && app.workspace;
   const file =
     workspace && typeof workspace.getActiveFile === "function" ? workspace.getActiveFile() : null;
-  if (!file || !str(file.path)) throw new Error("Open a note first, then insert the reply.");
-  if (!/\.md$/i.test(str(file.path))) throw new Error("The active file is not a Markdown note.");
+  if (!file || !str(file.path)) throw new Error(t("agent-note_0002"));
+  if (!/\.md$/i.test(str(file.path))) throw new Error(t("agent-note_0003"));
 
   const active = workspace.activeEditor;
   if (active && active.file && active.file.path === file.path && active.editor) {
@@ -42,7 +43,7 @@ async function insertReplyIntoNote(app, text) {
 
   const vault = app.vault;
   if (!vault || typeof vault.read !== "function" || typeof vault.modify !== "function") {
-    throw new Error("Open the note in the editor so the reply can be inserted.");
+    throw new Error(t("agent-note_0004"));
   }
   const current = await vault.read(file);
   await vault.modify(file, appendReply(current, reply));

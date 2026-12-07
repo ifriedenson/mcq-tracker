@@ -15,92 +15,93 @@
  */
 
 const { str } = require("./util");
+const { t, tp } = require("./strings");
 
 /* ---------------------------------------------------------------- catalogue */
 
 const BLUEBOOK_TOOLS = [
   {
     id: "timer",
-    label: "Hide timer",
+    label: t("practice-tools_0001"),
     short: "Timer",
-    description: "Hide the timer while you work. It comes back with a five-minute warning.",
+    description: t("practice-tools_desc_timer"),
     icon: "timer",
   },
   {
     id: "eliminator",
-    label: "Option eliminator",
+    label: t("practice-tools_0002"),
     short: "Cross out",
-    description: "Cross out choices you think are wrong, and undo them if you change your mind.",
+    description: t("practice-tools_desc_eliminator"),
     icon: "strikethrough",
   },
   {
     id: "highlights",
-    label: "Highlights & notes",
+    label: t("practice-tools_0003"),
     short: "Highlight",
-    description: "Highlight a selection, keep a note and see every highlight for this question.",
+    description: t("practice-tools_desc_highlights"),
     icon: "highlighter",
   },
   {
     id: "lineReader",
-    label: "Line reader",
+    label: t("practice-tools_0004"),
     short: "Line reader",
-    description: "Shadow everything except the band under the pointer while you read.",
+    description: t("practice-tools_desc_linereader"),
     icon: "scan-line",
   },
   {
     id: "calculator",
-    label: "Calculator",
+    label: t("practice-tools_0005"),
     short: "Calculator",
-    description: "A local basic or scientific calculator. It works offline and sends nothing.",
+    description: t("practice-tools_desc_calculator"),
     icon: "calculator",
   },
   {
     id: "reference",
-    label: "Reference sheet",
+    label: t("practice-tools_0006"),
     short: "Reference",
-    description: "The standard SAT math reference formulas.",
+    description: t("practice-tools_desc_reference"),
     icon: "book-open",
   },
   {
     id: "review",
-    label: "Mark for review",
+    label: t("practice-tools_0007"),
     short: "Flag",
-    description: "Flag this question so the question menu can bring you back.",
+    description: t("practice-tools_desc_flag"),
     icon: "bookmark",
   },
   {
     id: "navigator",
-    label: "Question menu",
+    label: t("practice-tools_0008"),
     short: "Questions",
-    description: "See answered, skipped and flagged questions, then jump to any of them.",
+    description: t("practice-tools_desc_questions"),
     icon: "list",
   },
   {
     id: "zoom",
-    label: "Zoom",
+    label: t("practice-tools_0009"),
     short: "Zoom",
-    description: "Zoom the question in or out, or reset it to 100%.",
+    description: t("practice-tools_desc_zoom"),
     icon: "zoom-in",
   },
   {
     id: "contrast",
-    label: "Color contrast",
+    label: t("practice-tools_0010"),
     short: "Contrast",
-    description: "Switch the question to a high-contrast black-on-white surface.",
+    description: t("practice-tools_desc_contrast"),
     icon: "contrast",
   },
   {
     id: "expand",
-    label: "Expand passage",
+    label: t("practice-tools_0011"),
     short: "Expand",
-    description: "Give the passage the whole pane while you read.",
+    description: t("practice-tools_desc_expand"),
     icon: "maximize-2",
   },
   {
     id: "help",
-    label: "Directions & help",
+    label: t("practice-tools_0012"),
     short: "Help",
-    description: "How the tools work, with the keyboard shortcuts.",
+    description: t("practice-tools_desc_help"),
     icon: "help-circle",
   },
 ];
@@ -111,19 +112,19 @@ const TOOL_IDS = BLUEBOOK_TOOLS.map((tool) => tool.id).concat(["shortcuts", "ass
 
 /** Keycaps as they read in the help panel; `practiceToolShortcut` matches them. */
 const TOOL_SHORTCUTS = [
-  { keys: "F1", action: "help", label: "Open or close directions and help" },
-  { keys: "Ctrl/⌘ + Alt + C", action: "calculator", label: "Open or close the calculator" },
-  { keys: "Ctrl/⌘ + Alt + R", action: "reference", label: "Open or close the reference sheet" },
-  { keys: "Ctrl/⌘ + Alt + G", action: "navigator", label: "Open or close the question menu" },
-  { keys: "Ctrl/⌘ + Alt + Shift + D", action: "help", label: "Open or close directions" },
-  { keys: "Ctrl/⌘ + Alt + T", action: "timer", label: "Hide or show the timer" },
-  { keys: "Ctrl/⌘ + Alt + V", action: "review", label: "Mark this question for review" },
-  { keys: "Ctrl/⌘ + Alt + O", action: "eliminator", label: "Turn the option eliminator on or off" },
-  { keys: "Ctrl/⌘ + L", action: "line-reader", label: "Turn the line reader on or off" },
-  { keys: "Ctrl/⌘ + H", action: "highlights", label: "Open or close highlights and notes" },
-  { keys: "Ctrl/⌘ + Plus", action: "zoom-in", label: "Zoom in" },
-  { keys: "Ctrl/⌘ + Minus", action: "zoom-out", label: "Zoom out" },
-  { keys: "Ctrl/⌘ + 0", action: "zoom-reset", label: "Zoom back to 100%" },
+  { keys: "F1", action: "help", label: t("practice-tools_0013") },
+  { keys: "Ctrl/⌘ + Alt + C", action: "calculator", label: t("practice-tools_0014") },
+  { keys: "Ctrl/⌘ + Alt + R", action: "reference", label: t("practice-tools_0015") },
+  { keys: "Ctrl/⌘ + Alt + G", action: "navigator", label: t("practice-tools_0016") },
+  { keys: "Ctrl/⌘ + Alt + Shift + D", action: "help", label: t("practice-tools_0017") },
+  { keys: "Ctrl/⌘ + Alt + T", action: "timer", label: t("practice-tools_0018") },
+  { keys: "Ctrl/⌘ + Alt + V", action: "review", label: t("practice-tools_0019") },
+  { keys: "Ctrl/⌘ + Alt + O", action: "eliminator", label: t("practice-tools_0020") },
+  { keys: "Ctrl/⌘ + L", action: "line-reader", label: t("practice-tools_0021") },
+  { keys: "Ctrl/⌘ + H", action: "highlights", label: t("practice-tools_0022") },
+  { keys: "Ctrl/⌘ + Plus", action: "zoom-in", label: t("practice-tools_0023") },
+  { keys: "Ctrl/⌘ + Minus", action: "zoom-out", label: t("practice-tools_0024") },
+  { keys: "Ctrl/⌘ + 0", action: "zoom-reset", label: t("practice-tools_0025") },
 ];
 
 /** Modifier-free keys that belong to the question itself, never to a tool. */
@@ -243,10 +244,10 @@ function eliminatedLetters(letters) {
 /* --------------------------------------------------------------- highlights */
 
 const HIGHLIGHT_COLORS = [
-  { id: "yellow", label: "Yellow", value: "#f6df6b" },
-  { id: "green", label: "Green", value: "#8fe3a6" },
-  { id: "blue", label: "Blue", value: "#9fd2ff" },
-  { id: "pink", label: "Pink", value: "#f7b2cf" },
+  { id: "yellow", label: t("practice-tools_0026"), value: "#f6df6b" },
+  { id: "green", label: t("practice-tools_0027"), value: "#8fe3a6" },
+  { id: "blue", label: t("practice-tools_0028"), value: "#9fd2ff" },
+  { id: "pink", label: t("practice-tools_0029"), value: "#f7b2cf" },
 ];
 
 const HIGHLIGHT_STYLES = ["highlight", "underline"];
@@ -382,7 +383,7 @@ function navigatorRows(items) {
       flagged,
       current,
       status,
-      label: `Question ${number}`,
+      label: t("practice-tools_0030", { number }),
     };
   });
 }

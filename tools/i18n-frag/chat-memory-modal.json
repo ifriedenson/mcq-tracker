@@ -1,0 +1,47 @@
+{
+  "chat-memory-modal_0001": {
+    "en": "Study agent memory",
+    "ctx": "prop text: @24",
+    "vars": []
+  },
+  "chat-memory-modal_0002": {
+    "en": "Short facts saved on this device. Key-like text is redacted before saving. Facts are added to a chat only while Include memory is on.",
+    "ctx": "prop text: @27",
+    "vars": []
+  },
+  "chat-memory-modal_0003": {
+    "en": "No saved facts yet.",
+    "ctx": "prop text: @30",
+    "vars": []
+  },
+  "chat-memory-modal_0004": {
+    "en": "Saved fact",
+    "ctx": "prop \"aria-label\": @33",
+    "vars": []
+  },
+  "chat-memory-modal_0005": {
+    "en": "Save",
+    "ctx": "prop text: @35",
+    "vars": []
+  },
+  "chat-memory-modal_0006": {
+    "en": "Remove",
+    "ctx": "prop text: @40",
+    "vars": []
+  },
+  "chat-memory-modal_0007": {
+    "en": "Add a short fact, for example: my exams start in May",
+    "ctx": "prop placeholder: @48",
+    "vars": []
+  },
+  "chat-memory-modal_0008": {
+    "en": "New saved fact",
+    "ctx": "prop \"aria-label\": @48",
+    "vars": []
+  },
+  "chat-memory-modal_0009": {
+    "en": "Add",
+    "ctx": "prop text: @50",
+    "vars": []
+  }
+}

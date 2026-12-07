@@ -7,125 +7,65 @@
  * flow or network request is involved.
  */
 const { localDate, str } = require("./util");
+const { t, tp } = require("./strings");
 
 const MAX_TEMPLATES = 20;
 const MAX_BODY = 20000;
 const DEFAULT_FOLDER = "Courses";
 const NOTE_TYPES = ["lecture", "unit", "review", "assignment", "syllabus"];
 
+const DEFAULT_NAME_KEYS = {
+  lecture: "course-templates_name_lecture",
+  unit: "course-templates_name_unit",
+  review: "course-templates_name_review",
+  assignment: "course-templates_name_assignment",
+  syllabus: "course-templates_name_syllabus",
+};
+
+const DEFAULT_TYPE_KEYS = {
+  lecture: "course-templates_type_lecture",
+  unit: "course-templates_type_unit",
+  review: "course-templates_type_review",
+  assignment: "course-templates_type_assignment",
+  syllabus: "course-templates_type_syllabus",
+};
+
+const DEFAULT_HEADING_KEYS = {
+  lecture: ["course-templates_h_overview", "course-templates_h_key_concepts", "course-templates_h_worked_examples", "course-templates_h_follow_up"],
+  unit: ["course-templates_h_objectives", "course-templates_h_topics", "course-templates_h_readings", "course-templates_h_practice"],
+  review: ["course-templates_h_exam_covers", "course-templates_h_weak_spots", "course-templates_h_practice_plan", "course-templates_h_formula_sheet"],
+  assignment: ["course-templates_h_task", "course-templates_h_requirements", "course-templates_h_sources", "course-templates_h_checklist"],
+  syllabus: ["course-templates_h_description", "course-templates_h_grading", "course-templates_h_schedule", "course-templates_h_policies"],
+};
+
+/** The default template name and body, resolved in the current language. */
+function defaultTemplateName(type) {
+  return t(DEFAULT_NAME_KEYS[type] || DEFAULT_NAME_KEYS.lecture); // i18n-allow-dynamic: key comes from DEFAULT_NAME_KEYS above
+}
+
+function defaultTemplateBody(type) {
+  const keys = DEFAULT_HEADING_KEYS[type] || DEFAULT_HEADING_KEYS.lecture;
+  return keys.map((key) => `## ${t(key)}`).join("\n\n"); // i18n-allow-dynamic: key comes from DEFAULT_HEADING_KEYS above
+}
+
+/** The translated note-type label for dropdowns and titles. */
+function courseTemplateTypeLabel(type) {
+  return t(DEFAULT_TYPE_KEYS[type] || DEFAULT_TYPE_KEYS.lecture); // i18n-allow-dynamic: key comes from DEFAULT_TYPE_KEYS above
+}
+
 const DEFAULT_TEMPLATES = [
-  {
-    id: "lecture",
-    name: "Lecture notes",
-    type: "lecture",
-    body: "## Overview\n\n## Key concepts\n\n## Worked examples\n\n## Questions to follow up\n",
-  },
-  {
-    id: "unit",
-    name: "Unit plan",
-    type: "unit",
-    body: "## Learning objectives\n\n## Topics\n\n## Readings\n\n## Practice\n",
-  },
-  {
-    id: "review",
-    name: "Exam review",
-    type: "review",
-    body: "## What the exam covers\n\n## Weak spots\n\n## Practice plan\n\n## Formula and definition sheet\n",
-  },
-  {
-    id: "assignment",
-    name: "Assignment brief",
-    type: "assignment",
-    body: "## Task\n\n## Requirements\n\n## Sources\n\n## Checklist\n",
-  },
-  {
-    id: "syllabus",
-    name: "Course syllabus",
-    type: "syllabus",
-    body: "## Course description\n\n## Grading breakdown\n\n## Schedule\n\n## Policies\n",
-  },
+  { id: "lecture", type: "lecture" },
+  { id: "unit", type: "unit" },
+  { id: "review", type: "review" },
+  { id: "assignment", type: "assignment" },
+  { id: "syllabus", type: "syllabus" },
 ];
 
-function slug(value, fallback) {
-  const clean = str(value)
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 40);
-  return clean || fallback;
-}
-
-function normalizeTemplate(value, index) {
-  const source = value && typeof value === "object" && !Array.isArray(value) ? value : {};
-  const type = NOTE_TYPES.includes(str(source.type).toLowerCase()) ? str(source.type).toLowerCase() : "lecture";
-  const name = str(source.name).replace(/\s+/g, " ").trim().slice(0, 120) || `${type[0].toUpperCase()}${type.slice(1)} notes`;
-  const body = str(source.body).slice(0, MAX_BODY) || DEFAULT_TEMPLATES.find((entry) => entry.type === type).body;
-  return { id: slug(source.id || name, `template-${index + 1}`), name, type, body };
-}
-
-function normalizeCourseTemplates(value) {
-  const source = value && typeof value === "object" && !Array.isArray(value) ? value : {};
-  const folder = str(source.folder).trim().replace(/^\/+|\/+$/g, "");
-  const raw = Array.isArray(source.templates) ? source.templates : DEFAULT_TEMPLATES;
-  const templates = [];
-  const seen = new Set();
-  for (const entry of raw) {
-    const template = normalizeTemplate(entry, templates.length);
-    if (seen.has(template.id)) continue;
-    seen.add(template.id);
-    templates.push(template);
-    if (templates.length >= MAX_TEMPLATES) break;
-  }
-  return {
-    enabled: !(value === false || source.enabled === false),
-    folder: folder && !/\.\./.test(folder) ? folder.slice(0, 160) : DEFAULT_FOLDER,
-    templates: templates.length ? templates : DEFAULT_TEMPLATES.map((entry, index) => normalizeTemplate(entry, index)),
-  };
-}
-
-function templateVariables(input) {
-  const source = input && typeof input === "object" ? input : {};
-  return {
-    course: str(source.course).trim().slice(0, 120),
-    title: str(source.title).trim().slice(0, 160),
-    date: /^\d{4}-\d{2}-\d{2}$/.test(str(source.date)) ? str(source.date) : localDate(),
-    type: str(source.type).trim().toLowerCase() || "lecture",
-  };
-}
-
-function fillTemplate(body, variables) {
-  const vars = templateVariables(variables);
-  return str(body).replace(/\{\{\s*(course|title|date|type)\s*\}\}/gi, (_match, key) => vars[key.toLowerCase()] || "");
-}
-
-function findTemplate(settings, typeOrId) {
-  const wanted = str(typeOrId).trim().toLowerCase();
-  return (
-    settings.templates.find((template) => template.id === wanted) ||
-    settings.templates.find((template) => template.type === wanted) ||
-    settings.templates[0]
-  );
-}
-
-function safeFileName(value) {
-  return (
-    str(value)
-      .replace(/[\\/:*?"<>|#^[\]]+/g, "-")
-      .replace(/\s+/g, " ")
-      .trim()
-      .slice(0, 90) || "Course note"
-  );
-}
-
-/**
- * Render one course note. `template` may be an id or a note type; an unknown
- * value falls back to the first template so a note is still produced.
- */
 function renderCourseNote(input, settingsValue) {
   const settings = normalizeCourseTemplates(settingsValue);
   const vars = templateVariables(input);
   const template = findTemplate(settings, input && (input.template || input.type));
-  const title = vars.title || `${vars.course || "Course"} ${template.name}`;
+  const title = vars.title || `${vars.course || t("course-templates_untitled_course")} ${template.name}`;
   const fileName = safeFileName(title);
   const lines = [
     "---",
@@ -133,7 +73,7 @@ function renderCourseNote(input, settingsValue) {
   ];
   if (vars.course) lines.push(`course: ${JSON.stringify(vars.course)}`);
   lines.push(`course_note_type: ${template.type}`, `created: ${vars.date}`, "---", "", `# ${title}`, "");
-  if (vars.course) lines.push(`**Course:** ${vars.course}`, "");
+  if (vars.course) lines.push(t("course-templates_course_line", { course: vars.course }), "");
   lines.push(fillTemplate(template.body, { ...vars, title }).trim(), "");
   return {
     title,
@@ -147,7 +87,10 @@ function renderCourseNote(input, settingsValue) {
 }
 
 function templateChoices(settingsValue) {
-  return normalizeCourseTemplates(settingsValue).templates.map((template) => ({ value: template.id, label: `${template.name} (${template.type})` }));
+  return normalizeCourseTemplates(settingsValue).templates.map((template) => ({
+    value: template.id,
+    label: t("course-templates_choice", { name: template.name, type: courseTemplateTypeLabel(template.type) }),
+  }));
 }
 
 class CourseTemplateModal {
@@ -182,14 +125,14 @@ class CourseTemplateModal {
   draw() {
     const el = this.modal.contentEl;
     el.empty();
-    el.createEl("h3", { text: "Create a course note" });
-    el.createDiv({ cls: "qt-hint", text: "Choose a note type and fill the fields. The template body is editable in Settings, Global, Modules." });
+    el.createEl("h3", { text: t("course-templates_0001") });
+    el.createDiv({ cls: "qt-hint", text: t("course-templates_0002") });
     this.field(el, "Course", "text", "Biology", "course");
     this.field(el, "Title", "text", "Unit 3 — Cell respiration", "title");
     this.field(el, "Date", "date", "", "date");
     const wrap = el.createDiv({ cls: "qt-field" });
-    wrap.createEl("label", { text: "Note type" });
-    const select = wrap.createEl("select", { cls: "dropdown", attr: { "aria-label": "Note type" } });
+    wrap.createEl("label", { text: t("course-templates_0003") });
+    const select = wrap.createEl("select", { cls: "dropdown", attr: { "aria-label": t("course-templates_0004") } });
     for (const choice of templateChoices(this.plugin.settings.courseTemplates)) {
       const option = select.createEl("option", { text: choice.label, value: choice.value });
       if (choice.value === this.values.template) option.selected = true;
@@ -200,7 +143,7 @@ class CourseTemplateModal {
     const create = row.createEl("button", { text: this.busy ? "Creating…" : "Create note", cls: "mod-cta" });
     create.disabled = this.busy;
     create.addEventListener("click", () => this.create());
-    row.createEl("button", { text: "Cancel" }).addEventListener("click", () => this.modal.close());
+    row.createEl("button", { text: t("course-templates_0005") }).addEventListener("click", () => this.modal.close());
   }
 
   async create() {
@@ -211,7 +154,7 @@ class CourseTemplateModal {
     try {
       const result = await this.plugin.createCourseNote(this.values);
       const { Notice } = require("obsidian");
-      new Notice(`Course note created: ${result.path}`, 5000);
+      new Notice(t("course-templates_note_created", { path: result.path }), 5000);
       this.modal.close();
     } catch (e) {
       this.busy = false;

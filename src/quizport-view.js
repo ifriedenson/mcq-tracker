@@ -8,6 +8,7 @@
 const { TFile } = require("obsidian");
 const { str } = require("./util");
 const { LETTERS, parseQuizPortBlock, parseQuizPortData, quizPortResult, scoreQuizPortAnswer, shuffleQuizPortQuestions } = require("./quizport");
+const { t, tp } = require("./strings");
 
 /** Resolve a QuizPort `file:` against the vault and the containing note's folder. */
 function resolveQuizPortFile(plugin, path, sourcePath) {
@@ -31,7 +32,7 @@ async function renderQuizPortBlock(plugin, source, el, ctx) {
   if (meta.file) {
     const file = resolveQuizPortFile(plugin, meta.file, ctx && ctx.sourcePath);
     if (!file) {
-      issues.push(`QuizPort file "${meta.file}" was not found in the vault.`);
+      issues.push(t("quizport-view_0005", { file: meta.file }));
     } else {
       try {
         const loaded = parseQuizPortData(JSON.parse(await plugin.app.vault.cachedRead(file)));
@@ -39,7 +40,7 @@ async function renderQuizPortBlock(plugin, source, el, ctx) {
         questions = loaded.questions;
         issues.push(...loaded.issues);
       } catch (e) {
-        issues.push("That QuizPort file is not valid JSON.");
+        issues.push(t("quizport-view_0006"));
       }
     }
   }
@@ -61,10 +62,10 @@ async function renderQuizPortBlock(plugin, source, el, ctx) {
   const paintSummary = () => {
     const result = quizPortResult(active, records);
     if (!result.answered) {
-      summary.setText(`${active.length} question${active.length === 1 ? "" : "s"} · choose an answer`);
+      summary.setText(tp("quizport-view_summary", active.length));
       return;
     }
-    summary.setText(`Score: ${result.percent}% · ${result.answered}/${result.total} answered`);
+    summary.setText(t("quizport-view_0007", { percent: result.percent, answered: result.answered, total: result.total }));
   };
   const restart = () => {
     active = questions.slice();
@@ -78,13 +79,13 @@ async function renderQuizPortBlock(plugin, source, el, ctx) {
     const result = quizPortResult(active, records);
     stage.createDiv({
       cls: result.percent >= 80 ? "qt-quiz-score is-pass" : result.percent >= 60 ? "qt-quiz-score is-imprecise" : "qt-quiz-score is-fail",
-      text: `${result.correct}/${result.total} correct · ${result.percent}%`,
+      text: t("quizport-view_0008", { correct: result.correct, total: result.total, percent: result.percent }),
     });
     if (result.missed.length) {
       const missed = stage.createDiv({ cls: "qt-quizport-missed" });
-      missed.createDiv({ cls: "qt-quizport-missed-title", text: `Missed ${result.missed.length} question${result.missed.length === 1 ? "" : "s"}` });
+      missed.createDiv({ cls: "qt-quizport-missed-title", text: tp("quizport-view_missed", result.missed.length) });
       for (const at of result.missed) missed.createDiv({ cls: "qt-quizport-missed-item", text: `${at + 1}. ${active[at].prompt}` });
-      stage.createEl("button", { cls: "qt-quiz-submit", text: `Retry ${result.missed.length} missed` }).addEventListener("click", () => {
+      stage.createEl("button", { cls: "qt-quiz-submit", text: t("quizport-view_0009", { count: result.missed.length }) }).addEventListener("click", () => {
         active = result.missed.map((at) => active[at]);
         records = [];
         index = 0;
@@ -92,7 +93,7 @@ async function renderQuizPortBlock(plugin, source, el, ctx) {
         renderQuestion();
       });
     }
-    stage.createEl("button", { cls: "qt-quiz-submit", text: "Restart quiz" }).addEventListener("click", restart);
+    stage.createEl("button", { cls: "qt-quiz-submit", text: t("quizport-view_0002") }).addEventListener("click", restart);
   };
   const renderQuestion = () => {
     stage.empty();
@@ -103,10 +104,10 @@ async function renderQuizPortBlock(plugin, source, el, ctx) {
     const question = active[index];
     stage.createDiv({ cls: "qt-quiz-question", text: `${index + 1}. ${question.prompt}` });
     if (question.hint) {
-      const hint = stage.createEl("button", { cls: "qt-quiz-submit qt-quizport-hint", text: "Show hint" });
+      const hint = stage.createEl("button", { cls: "qt-quiz-submit qt-quizport-hint", text: t("quizport-view_0003") });
       hint.addEventListener("click", () => {
         hint.disabled = true;
-        hint.setText("Hint");
+        hint.setText(t("quizport-view_0001"));
         stage.createDiv({ cls: "qt-hint", text: question.hint });
       });
     }
@@ -128,10 +129,10 @@ async function renderQuizPortBlock(plugin, source, el, ctx) {
       paintSummary();
       stage.createDiv({
         cls: result.correct ? "qt-quiz-result is-correct" : "qt-quiz-result is-wrong",
-        text: result.correct ? "Correct" : "Not quite",
+        text: result.correct ? t("quizport-view_0010") : t("quizport-view_0011"),
       });
       if (question.explanation) stage.createDiv({ cls: "qt-quiz-explanation", text: question.explanation });
-      stage.createEl("button", { cls: "qt-quiz-submit", text: index === active.length - 1 ? "See results" : "Next question" }).addEventListener("click", () => {
+      stage.createEl("button", { cls: "qt-quiz-submit", text: index === active.length - 1 ? t("quizport-view_0012") : t("quizport-view_0013") }).addEventListener("click", () => {
         index++;
         renderQuestion();
       });
@@ -152,7 +153,7 @@ async function renderQuizPortBlock(plugin, source, el, ctx) {
       return button;
     });
     if (question.multi) {
-      submit = stage.createEl("button", { cls: "qt-quiz-submit", text: "Submit answer" });
+      submit = stage.createEl("button", { cls: "qt-quiz-submit", text: t("quizport-view_0004") });
       submit.disabled = true;
       submit.addEventListener("click", () => {
         if (picked.size) grade([...picked]);

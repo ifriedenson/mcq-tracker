@@ -1,0 +1,27 @@
+{
+  "read-aloud_0001": {
+    "en": "Skip code blocks",
+    "ctx": "prop label: @16",
+    "vars": []
+  },
+  "read-aloud_0002": {
+    "en": "Read code blocks",
+    "ctx": "prop label: @17",
+    "vars": []
+  },
+  "read-aloud_0003": {
+    "en": "Full note",
+    "ctx": "prop label: @22",
+    "vars": []
+  },
+  "read-aloud_0004": {
+    "en": "90-second briefing",
+    "ctx": "prop label: @23",
+    "vars": []
+  },
+  "read-aloud_0005": {
+    "en": "Key points",
+    "ctx": "prop label: @24",
+    "vars": []
+  }
+}

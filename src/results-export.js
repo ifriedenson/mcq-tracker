@@ -11,6 +11,7 @@ const { parseHistory } = require("./stats");
 const { isDue } = require("./filters");
 const { sourceOf } = require("./provenance");
 const { parseSections } = require("./notes");
+const { t, tp } = require("./strings");
 
 const SUMMARY_COLUMNS = [
   "kind",
@@ -253,7 +254,7 @@ function buildPracticeSheet(records, options) {
     }
     lines.push("**Your answer:** ______________________________", "", "---", "");
   });
-  lines.push("## Answer sheet", "");
+  lines.push("## " + t("results-export_0001"), "");
   if (!items.length) lines.push(review ? "_No questions are due for review._" : "_No questions matched the current filter._", "");
   items.forEach((item, index) => {
     const fm = (item && item.fm) || {};

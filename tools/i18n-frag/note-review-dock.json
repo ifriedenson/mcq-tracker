@@ -1,0 +1,47 @@
+{
+  "note-review-dock_0001": {
+    "en": "Whole-note review",
+    "ctx": "prop text: @261",
+    "vars": []
+  },
+  "note-review-dock_0002": {
+    "en": "Review session finished.",
+    "ctx": "prop text: @272",
+    "vars": []
+  },
+  "note-review-dock_0003": {
+    "en": "Save session report",
+    "ctx": "prop text: @275",
+    "vars": []
+  },
+  "note-review-dock_0004": {
+    "en": "Close",
+    "ctx": "prop text: @277",
+    "vars": []
+  },
+  "note-review-dock_0005": {
+    "en": "Skip",
+    "ctx": "prop text: @314",
+    "vars": []
+  },
+  "note-review-dock_0006": {
+    "en": "Postpone 1 day",
+    "ctx": "prop text: @315",
+    "vars": []
+  },
+  "note-review-dock_0007": {
+    "en": "Undo",
+    "ctx": "prop text: @316",
+    "vars": []
+  },
+  "note-review-dock_0008": {
+    "en": "Open next",
+    "ctx": "prop text: @319",
+    "vars": []
+  },
+  "note-review-dock_0009": {
+    "en": "Hide the review bar",
+    "ctx": "setAttr @265",
+    "vars": []
+  }
+}

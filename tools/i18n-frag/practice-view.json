@@ -1,0 +1,978 @@
+{
+  "practice-view_0001": {
+    "en": "Five minutes remaining in Quick Practice.",
+    "ctx": "new Notice @151",
+    "vars": []
+  },
+  "practice-view_0002": {
+    "en": "Your Quick Practice time ran out while Obsidian was closed.",
+    "ctx": "new Notice @171",
+    "vars": []
+  },
+  "practice-view_0003": {
+    "en": "Picked Quick Practice back up.",
+    "ctx": "new Notice @179",
+    "vars": []
+  },
+  "practice-view_0004": {
+    "en": "No questions match these filters.",
+    "ctx": "new Notice @230",
+    "vars": []
+  },
+  "practice-view_0005": {
+    "en": "No questions match these filters.",
+    "ctx": "new Notice @241",
+    "vars": []
+  },
+  "practice-view_0006": {
+    "en": "No questions match these filters.",
+    "ctx": "new Notice @278",
+    "vars": []
+  },
+  "practice-view_0007": {
+    "en": "Study cards are off. Turn them on under Settings, MCQ Tracker, Practice.",
+    "ctx": "new Notice @298",
+    "vars": []
+  },
+  "practice-view_0008": {
+    "en": "No questions match your current filters.",
+    "ctx": "new Notice @309",
+    "vars": []
+  },
+  "practice-view_0009": {
+    "en": "Choose an answer first.",
+    "ctx": "new Notice @376",
+    "vars": []
+  },
+  "practice-view_0010": {
+    "en": "Match needs at least two questions with a prompt and an answer key.",
+    "ctx": "new Notice @449",
+    "vars": []
+  },
+  "practice-view_0011": {
+    "en": "Today's daily quiz questions are no longer available — they may have been edited or deleted. Open Today and start the quiz again.",
+    "ctx": "new Notice @483",
+    "vars": []
+  },
+  "practice-view_0012": {
+    "en": "Saved offline. This result will be added to the note when the vault is writable.",
+    "ctx": "new Notice @659",
+    "vars": []
+  },
+  "practice-view_0013": {
+    "en": "This option is crossed out. Bring it back to choose it.",
+    "ctx": "new Notice @1719",
+    "vars": []
+  },
+  "practice-view_0014": {
+    "en": "Select text in the passage or question first.",
+    "ctx": "new Notice @2411",
+    "vars": []
+  },
+  "practice-view_0015": {
+    "en": "Select text in the passage or question first.",
+    "ctx": "new Notice @2619",
+    "vars": []
+  },
+  "practice-view_0016": {
+    "en": "That question is no longer available.",
+    "ctx": "new Notice @2885",
+    "vars": []
+  },
+  "practice-view_0017": {
+    "en": "Select text in the passage or question first.",
+    "ctx": "new Notice @2944",
+    "vars": []
+  },
+  "practice-view_0018": {
+    "en": "Next quick question",
+    "ctx": ".setText @3219",
+    "vars": []
+  },
+  "practice-view_0019": {
+    "en": "Added to Notes",
+    "ctx": "new Notice @3445",
+    "vars": []
+  },
+  "practice-view_0020": {
+    "en": "Open note",
+    "ctx": "prop text: @738",
+    "vars": []
+  },
+  "practice-view_0021": {
+    "en": "Practice all notes",
+    "ctx": "prop text: @747",
+    "vars": []
+  },
+  "practice-view_0022": {
+    "en": "Import questions (needs AI)",
+    "ctx": "prop text: @753",
+    "vars": []
+  },
+  "practice-view_0023": {
+    "en": "Paste questions (offline)",
+    "ctx": "prop text: @755",
+    "vars": []
+  },
+  "practice-view_0024": {
+    "en": "Share a folder (ZIP)",
+    "ctx": "prop text: @760",
+    "vars": []
+  },
+  "practice-view_0025": {
+    "en": "AI assistant",
+    "ctx": "prop text: @762",
+    "vars": []
+  },
+  "practice-view_0026": {
+    "en": "Filter preset",
+    "ctx": "prop \"aria-label\": @764",
+    "vars": []
+  },
+  "practice-view_0027": {
+    "en": "- Custom -",
+    "ctx": "prop text: @765",
+    "vars": []
+  },
+  "practice-view_0028": {
+    "en": "Save as preset",
+    "ctx": "prop text: @775",
+    "vars": []
+  },
+  "practice-view_0029": {
+    "en": "Update",
+    "ctx": "prop text: @779",
+    "vars": []
+  },
+  "practice-view_0030": {
+    "en": "Delete",
+    "ctx": "prop text: @785",
+    "vars": []
+  },
+  "practice-view_0031": {
+    "en": "Delete the saved filter preset",
+    "ctx": "prop \"aria-label\": @786",
+    "vars": []
+  },
+  "practice-view_0032": {
+    "en": "Preset has unsaved changes.",
+    "ctx": "prop text: @797",
+    "vars": []
+  },
+  "practice-view_0033": {
+    "en": "Filters{sel}",
+    "es": "Filtros{sel}",
+    "ctx": "filters summary (rebuilt, human)",
+    "vars": [
+      "sel"
+    ]
+  },
+  "practice-view_0034": {
+    "en": "Tap several values to allow any of them. Different fields must all match. Question folder is where the note is saved (not a tag); the other filters read the note's properties.",
+    "ctx": "prop text: @808",
+    "vars": []
+  },
+  "practice-view_0035": {
+    "en": "OR",
+    "ctx": "prop text: @813",
+    "vars": []
+  },
+  "practice-view_0036": {
+    "en": "Remove set",
+    "ctx": "prop text: @817",
+    "vars": []
+  },
+  "practice-view_0037": {
+    "en": "Clear",
+    "ctx": "prop text: @860",
+    "vars": []
+  },
+  "practice-view_0038": {
+    "en": "Search folders…",
+    "ctx": "prop placeholder: @869",
+    "vars": []
+  },
+  "practice-view_0039": {
+    "en": "Search folders",
+    "ctx": "prop \"aria-label\": @869",
+    "vars": []
+  },
+  "practice-view_0040": {
+    "en": "+ Add another set (OR)",
+    "ctx": "prop text: @892",
+    "vars": []
+  },
+  "practice-view_0041": {
+    "en": "Pick questions",
+    "ctx": "prop text: @898",
+    "vars": []
+  },
+  "practice-view_0042": {
+    "en": "Adaptive mastery targets a weak course, unit, skill, test or tag from your history, then picks a different question that shares another property. A missed question returns once its weak area reaches 75% mastery. FSRS due review is unchanged.",
+    "ctx": "prop text: @924",
+    "vars": []
+  },
+  "practice-view_0043": {
+    "en": "Start",
+    "ctx": "prop text: @931",
+    "vars": []
+  },
+  "practice-view_0044": {
+    "en": "Today",
+    "ctx": "prop text: @934",
+    "vars": []
+  },
+  "practice-view_0045": {
+    "en": "Quick Practice",
+    "ctx": "prop text: @938",
+    "vars": []
+  },
+  "practice-view_0046": {
+    "en": "Study cards",
+    "ctx": "prop text: @940",
+    "vars": []
+  },
+  "practice-view_0047": {
+    "en": "Timed test",
+    "ctx": "prop text: @942",
+    "vars": []
+  },
+  "practice-view_0048": {
+    "en": "Weak spots & errors",
+    "ctx": "prop text: @943",
+    "vars": []
+  },
+  "practice-view_0049": {
+    "en": "MCQ Tracker is off",
+    "ctx": "prop text: @947",
+    "vars": []
+  },
+  "practice-view_0050": {
+    "en": "The MCQ Tracker module is turned off, so practice, weak spots and timed tests are hidden. Your notes and settings are fine. Turn it back on under Settings, Global, Modules.",
+    "ctx": "prop text: @950",
+    "vars": []
+  },
+  "practice-view_0051": {
+    "en": "Open settings",
+    "ctx": "prop text: @958",
+    "vars": []
+  },
+  "practice-view_0052": {
+    "en": "No questions yet",
+    "ctx": "prop text: @962",
+    "vars": []
+  },
+  "practice-view_0053": {
+    "en": "Practice, cards and timed tests work offline. Turning a PDF, PowerPoint or Word file into question notes needs AI. Pick a file first; if it has readable text, you'll connect a provider on the next screen.",
+    "ctx": "prop text: @964",
+    "vars": []
+  },
+  "practice-view_0054": {
+    "en": "Import files (needs AI)",
+    "ctx": "prop text: @972",
+    "vars": []
+  },
+  "practice-view_0055": {
+    "en": "Paste questions instead (works offline)",
+    "ctx": "prop text: @976",
+    "vars": []
+  },
+  "practice-view_0056": {
+    "en": "Open Start here note",
+    "ctx": "prop text: @976",
+    "vars": []
+  },
+  "practice-view_0057": {
+    "en": "Quick-start guide",
+    "ctx": "prop text: @978",
+    "vars": []
+  },
+  "practice-view_0058": {
+    "en": "New to Obsidian? The Start here note teaches the basics and has a step-by-step AP path.",
+    "ctx": "prop text: @979",
+    "vars": []
+  },
+  "practice-view_0059": {
+    "en": "See what's wrong",
+    "ctx": "prop text: @986",
+    "vars": []
+  },
+  "practice-view_0060": {
+    "en": "Open note",
+    "ctx": "prop text: @1021",
+    "vars": []
+  },
+  "practice-view_0061": {
+    "en": "End",
+    "ctx": "prop text: @1023",
+    "vars": []
+  },
+  "practice-view_0062": {
+    "en": "This study session has no cards left.",
+    "ctx": "prop text: @1025",
+    "vars": []
+  },
+  "practice-view_0063": {
+    "en": "Skip",
+    "ctx": "prop text: @1080",
+    "vars": []
+  },
+  "practice-view_0064": {
+    "en": "This note has no answer key or explanation.",
+    "ctx": "prop text: @1087",
+    "vars": []
+  },
+  "practice-view_0065": {
+    "en": "Next card",
+    "ctx": "prop text: @1097",
+    "vars": []
+  },
+  "practice-view_0066": {
+    "en": "Still learning",
+    "ctx": "prop text: @1102",
+    "vars": []
+  },
+  "practice-view_0067": {
+    "en": "Known",
+    "ctx": "prop text: @1105",
+    "vars": []
+  },
+  "practice-view_0068": {
+    "en": "{recalled} of {reviewed} recalled${mode === \"test\" && reviewed ? ",
+    "ctx": "prop text: @1113",
+    "vars": [
+      "recalled",
+      "reviewed"
+    ]
+  },
+  "practice-view_0069": {
+    "en": "This session used the same review history and scheduler as normal practice.",
+    "ctx": "prop text: @1120",
+    "vars": []
+  },
+  "practice-view_0070": {
+    "en": "Back to practice",
+    "ctx": "prop text: @1132",
+    "vars": []
+  },
+  "practice-view_0071": {
+    "en": "Study again",
+    "ctx": "prop text: @1133",
+    "vars": []
+  },
+  "practice-view_0072": {
+    "en": "Quick Practice",
+    "ctx": "prop text: @1148",
+    "vars": []
+  },
+  "practice-view_0073": {
+    "en": "A short, one-handed session using your current filters and pick mode. Your progress is saved if Obsidian closes.",
+    "ctx": "prop text: @1149",
+    "vars": []
+  },
+  "practice-view_0074": {
+    "en": "Session length",
+    "ctx": "prop text: @1152",
+    "vars": []
+  },
+  "practice-view_0075": {
+    "en": "Session length",
+    "ctx": "prop \"aria-label\": @1153",
+    "vars": []
+  },
+  "practice-view_0076": {
+    "en": "By time",
+    "ctx": "prop text: @1153",
+    "vars": []
+  },
+  "practice-view_0077": {
+    "en": "By question count",
+    "ctx": "prop text: @1154",
+    "vars": []
+  },
+  "practice-view_0078": {
+    "en": "Session length value",
+    "ctx": "prop \"aria-label\": @1155",
+    "vars": []
+  },
+  "practice-view_0079": {
+    "en": "Use the recommended length",
+    "ctx": "prop \"aria-label\": @1179",
+    "vars": []
+  },
+  "practice-view_0080": {
+    "en": " Use the recommended length",
+    "ctx": "prop text: @1183",
+    "vars": []
+  },
+  "practice-view_0081": {
+    "en": "Start Quick Practice",
+    "ctx": "prop text: @1187",
+    "vars": []
+  },
+  "practice-view_0082": {
+    "en": "Back",
+    "ctx": "prop text: @1201",
+    "vars": []
+  },
+  "practice-view_0083": {
+    "en": "Variant error. ",
+    "ctx": "prop text: @1221",
+    "vars": []
+  },
+  "practice-view_0084": {
+    "en": "Directions",
+    "ctx": "prop \"aria-label\": @1272",
+    "vars": []
+  },
+  "practice-view_0085": {
+    "en": "Directions",
+    "ctx": "prop text: @1275",
+    "vars": []
+  },
+  "practice-view_0086": {
+    "en": "Time on this question",
+    "ctx": "prop \"aria-label\": @1281",
+    "vars": []
+  },
+  "practice-view_0087": {
+    "en": "Open note",
+    "ctx": "prop \"aria-label\": @1333",
+    "vars": []
+  },
+  "practice-view_0088": {
+    "en": "More actions",
+    "ctx": "prop \"aria-label\": @1365",
+    "vars": []
+  },
+  "practice-view_0089": {
+    "en": "More actions",
+    "ctx": "prop text: @1478",
+    "vars": []
+  },
+  "practice-view_0090": {
+    "en": "More question actions",
+    "ctx": "prop \"aria-label\": @1486",
+    "vars": []
+  },
+  "practice-view_0091": {
+    "en": "Question menu",
+    "ctx": "prop \"aria-label\": @1529",
+    "vars": []
+  },
+  "practice-view_0092": {
+    "en": "Back",
+    "ctx": "prop text: @1546",
+    "vars": []
+  },
+  "practice-view_0093": {
+    "en": "Question actions",
+    "ctx": "prop \"aria-label\": @1550",
+    "vars": []
+  },
+  "practice-view_0094": {
+    "en": "Question actions",
+    "ctx": "prop text: @1559",
+    "vars": []
+  },
+  "practice-view_0095": {
+    "en": "Close",
+    "ctx": "prop text: @1579",
+    "vars": []
+  },
+  "practice-view_0096": {
+    "en": "Timer paused. Tap play to continue.",
+    "ctx": "prop text: @1586",
+    "vars": []
+  },
+  "practice-view_0097": {
+    "en": "Highlights and notes",
+    "ctx": "prop \"aria-label\": @1614",
+    "vars": []
+  },
+  "practice-view_0098": {
+    "en": "Closed book: the source, answer note and explanation unlock after you submit.",
+    "ctx": "prop text: @1621",
+    "vars": []
+  },
+  "practice-view_0099": {
+    "en": "Select all that apply.",
+    "ctx": "prop text: @1765",
+    "vars": []
+  },
+  "practice-view_0100": {
+    "en": "No answer key found in this note. Grade yourself after you've worked it out.",
+    "ctx": "prop text: @1820",
+    "vars": []
+  },
+  "practice-view_0101": {
+    "en": "Submit",
+    "ctx": "prop text: @1854",
+    "vars": []
+  },
+  "practice-view_0102": {
+    "en": "Close the question menu",
+    "ctx": "prop \"aria-label\": @2004",
+    "vars": []
+  },
+  "practice-view_0103": {
+    "en": "Go to Review Page",
+    "ctx": "prop text: @2040",
+    "vars": []
+  },
+  "practice-view_0104": {
+    "en": "Directions",
+    "ctx": "prop \"aria-label\": @2073",
+    "vars": []
+  },
+  "practice-view_0105": {
+    "en": "Directions",
+    "ctx": "prop text: @2073",
+    "vars": []
+  },
+  "practice-view_0106": {
+    "en": "Time on this question",
+    "ctx": "prop \"aria-label\": @2080",
+    "vars": []
+  },
+  "practice-view_0107": {
+    "en": "Check Your Work",
+    "ctx": "prop text: @2083",
+    "vars": []
+  },
+  "practice-view_0108": {
+    "en": "On test day, you won't be able to move on to the next module until time expires.",
+    "ctx": "prop text: @2084",
+    "vars": []
+  },
+  "practice-view_0109": {
+    "en": "For these practice questions, you can move on when you're ready.",
+    "ctx": "prop text: @2087",
+    "vars": []
+  },
+  "practice-view_0110": {
+    "en": "Back",
+    "ctx": "prop text: @2113",
+    "vars": []
+  },
+  "practice-view_0111": {
+    "en": "Done",
+    "ctx": "prop text: @2121",
+    "vars": []
+  },
+  "practice-view_0112": {
+    "en": "This Module Is Over",
+    "ctx": "prop text: @2130",
+    "vars": []
+  },
+  "practice-view_0113": {
+    "en": "All your work has been saved.",
+    "ctx": "prop text: @2134",
+    "vars": []
+  },
+  "practice-view_0114": {
+    "en": "Continue when you're ready.",
+    "ctx": "prop text: @2139",
+    "vars": []
+  },
+  "practice-view_0115": {
+    "en": "Do not close this tab or quit the app.",
+    "ctx": "prop text: @2141",
+    "vars": []
+  },
+  "practice-view_0116": {
+    "en": "Continue",
+    "ctx": "prop text: @2144",
+    "vars": []
+  },
+  "practice-view_0117": {
+    "en": "Resize the passage",
+    "ctx": "prop \"aria-label\": @2156",
+    "vars": []
+  },
+  "practice-view_0118": {
+    "en": "These shortcuts work while a question is open.",
+    "ctx": "prop text: @2207",
+    "vars": []
+  },
+  "practice-view_0119": {
+    "en": "These change the question's display only. Device-wide accessibility settings stay where you set them.",
+    "ctx": "prop text: @2218",
+    "vars": []
+  },
+  "practice-view_0120": {
+    "en": "An unscheduled break stops this practice timer. On test day the section clock keeps running, so keep it short.",
+    "ctx": "prop text: @2239",
+    "vars": []
+  },
+  "practice-view_0121": {
+    "en": "Start an unscheduled break",
+    "ctx": "prop text: @2242",
+    "vars": []
+  },
+  "practice-view_0122": {
+    "en": "Back to the question",
+    "ctx": "prop text: @2252",
+    "vars": []
+  },
+  "practice-view_0123": {
+    "en": "Graph of the expression",
+    "ctx": "prop \"aria-label\": @2270",
+    "vars": []
+  },
+  "practice-view_0124": {
+    "en": "Testing tools",
+    "ctx": "prop text: @2436",
+    "vars": []
+  },
+  "practice-view_0125": {
+    "en": "Close",
+    "ctx": "prop text: @2436",
+    "vars": []
+  },
+  "practice-view_0126": {
+    "en": "Pick a tool above. Mark for review also sits beside the question number.",
+    "ctx": "prop text: @2476",
+    "vars": []
+  },
+  "practice-view_0127": {
+    "en": "Calculator expression",
+    "ctx": "prop \"aria-label\": @2507",
+    "vars": []
+  },
+  "practice-view_0128": {
+    "en": "Zoom out",
+    "ctx": "prop \"aria-label\": @2549",
+    "vars": []
+  },
+  "practice-view_0129": {
+    "en": "Zoom in",
+    "ctx": "prop \"aria-label\": @2563",
+    "vars": []
+  },
+  "practice-view_0130": {
+    "en": "Reset to 100%",
+    "ctx": "prop text: @2567",
+    "vars": []
+  },
+  "practice-view_0131": {
+    "en": "Zoom applies to the passage and question panes. Ctrl/⌘ with Plus, Minus or 0 does the same.",
+    "ctx": "prop text: @2569",
+    "vars": []
+  },
+  "practice-view_0132": {
+    "en": "Standard SAT math reference formulas, available offline. The Reference module has longer sheets.",
+    "ctx": "prop text: @2572",
+    "vars": []
+  },
+  "practice-view_0133": {
+    "en": "Highlighter",
+    "ctx": "prop \"aria-label\": @2661",
+    "vars": []
+  },
+  "practice-view_0134": {
+    "en": "Remove highlight",
+    "ctx": "prop \"aria-label\": @2687",
+    "vars": []
+  },
+  "practice-view_0135": {
+    "en": "Highlight note",
+    "ctx": "prop \"aria-label\": @2694",
+    "vars": []
+  },
+  "practice-view_0136": {
+    "en": "Note",
+    "ctx": "prop placeholder: @2704",
+    "vars": []
+  },
+  "practice-view_0137": {
+    "en": "Highlight note",
+    "ctx": "prop \"aria-label\": @2704",
+    "vars": []
+  },
+  "practice-view_0138": {
+    "en": "Highlight selection",
+    "ctx": "prop text: @2767",
+    "vars": []
+  },
+  "practice-view_0139": {
+    "en": "No highlights for this question yet.",
+    "ctx": "prop text: @2773",
+    "vars": []
+  },
+  "practice-view_0140": {
+    "en": "Note",
+    "ctx": "prop placeholder: @2783",
+    "vars": []
+  },
+  "practice-view_0141": {
+    "en": "Highlight note",
+    "ctx": "prop \"aria-label\": @2784",
+    "vars": []
+  },
+  "practice-view_0142": {
+    "en": "Remove",
+    "ctx": "prop text: @2810",
+    "vars": []
+  },
+  "practice-view_0143": {
+    "en": "These tools work offline and are modelled on the Bluebook app. They are not the official test application.",
+    "ctx": "prop text: @2839",
+    "vars": []
+  },
+  "practice-view_0144": {
+    "en": "Keyboard shortcuts",
+    "ctx": "prop text: @2845",
+    "vars": []
+  },
+  "practice-view_0145": {
+    "en": "Back",
+    "ctx": "prop text: @3017",
+    "vars": []
+  },
+  "practice-view_0146": {
+    "en": "AI assistant",
+    "ctx": "prop text: @3019",
+    "vars": []
+  },
+  "practice-view_0147": {
+    "en": "Direct API chat has no file access. Tutor mode answers from this question; Agent mode can propose new questions, cards and one safe body-section edit, and you review every action before it is written.",
+    "ctx": "prop text: @3023",
+    "vars": []
+  },
+  "practice-view_0148": {
+    "en": "What should I study now?",
+    "ctx": "prop label: @3051",
+    "vars": []
+  },
+  "practice-view_0149": {
+    "en": "Plan my week",
+    "ctx": "prop label: @3058",
+    "vars": []
+  },
+  "practice-view_0150": {
+    "en": "Turn mistakes into a study guide",
+    "ctx": "prop label: @3066",
+    "vars": []
+  },
+  "practice-view_0151": {
+    "en": "Notes missing answers",
+    "ctx": "prop label: @3072",
+    "vars": []
+  },
+  "practice-view_0152": {
+    "en": "Weakest skills",
+    "ctx": "prop label: @3075",
+    "vars": []
+  },
+  "practice-view_0153": {
+    "en": "Create a question note",
+    "ctx": "prop label: @3077",
+    "vars": []
+  },
+  "practice-view_0154": {
+    "en": "Session complete",
+    "ctx": "prop text: @3092",
+    "vars": []
+  },
+  "practice-view_0155": {
+    "en": "Missed this session",
+    "ctx": "prop text: @3105",
+    "vars": []
+  },
+  "practice-view_0156": {
+    "en": "Open note",
+    "ctx": "prop text: @3119",
+    "vars": []
+  },
+  "practice-view_0157": {
+    "en": "Every question in this session was correct.",
+    "ctx": "prop text: @3124",
+    "vars": []
+  },
+  "practice-view_0158": {
+    "en": "Practice missed",
+    "ctx": "prop text: @3127",
+    "vars": []
+  },
+  "practice-view_0159": {
+    "en": "Back to filters",
+    "ctx": "prop text: @3131",
+    "vars": []
+  },
+  "practice-view_0160": {
+    "en": "Open note",
+    "ctx": "prop text: @3192",
+    "vars": []
+  },
+  "practice-view_0161": {
+    "en": "Exclude",
+    "ctx": "prop text: @3205",
+    "vars": []
+  },
+  "practice-view_0162": {
+    "en": "Next question",
+    "ctx": "prop text: @3209",
+    "vars": []
+  },
+  "practice-view_0163": {
+    "en": "Saved offline. This result will be added to the note when the vault is writable.",
+    "ctx": "prop text: @3232",
+    "vars": []
+  },
+  "practice-view_0164": {
+    "en": "Mark fixed",
+    "ctx": "prop text: @3259",
+    "vars": []
+  },
+  "practice-view_0165": {
+    "en": "Source",
+    "ctx": "prop text: @3272",
+    "vars": []
+  },
+  "practice-view_0166": {
+    "en": "Reread this",
+    "ctx": "prop text: @3276",
+    "vars": []
+  },
+  "practice-view_0167": {
+    "en": "Correct answers: {keyText} · Your answer: {mineText}",
+    "ctx": "prop text: @3332",
+    "vars": [
+      "keyText",
+      "mineText"
+    ]
+  },
+  "practice-view_0168": {
+    "en": "Why did you miss it?",
+    "ctx": "prop text: @3347",
+    "vars": []
+  },
+  "practice-view_0169": {
+    "en": "Notes",
+    "ctx": "prop text: @3369",
+    "vars": []
+  },
+  "practice-view_0170": {
+    "en": "Saved to your individual question's file. Write why you missed it, the rule to remember, anything to review later…",
+    "ctx": "prop placeholder: @3371",
+    "vars": []
+  },
+  "practice-view_0171": {
+    "en": "Notes for this question",
+    "ctx": "prop \"aria-label\": @3373",
+    "vars": []
+  },
+  "practice-view_0172": {
+    "en": "Show or hide the explanation",
+    "ctx": "prop \"aria-label\": @3388",
+    "vars": []
+  },
+  "practice-view_0173": {
+    "en": "Show or hide the AI answer",
+    "ctx": "prop \"aria-label\": @3393",
+    "vars": []
+  },
+  "practice-view_0174": {
+    "en": "This note has no explanation.",
+    "ctx": "prop text: @3397",
+    "vars": []
+  },
+  "practice-view_0175": {
+    "en": "Why is the answer right?",
+    "ctx": "prop label: @3408",
+    "vars": []
+  },
+  "practice-view_0176": {
+    "en": "Why did I miss this?",
+    "ctx": "prop label: @3415",
+    "vars": []
+  },
+  "practice-view_0177": {
+    "en": "Explain simply",
+    "ctx": "prop label: @3422",
+    "vars": []
+  },
+  "practice-view_0178": {
+    "en": "Similar question",
+    "ctx": "prop label: @3424",
+    "vars": []
+  },
+  "practice-view_0179": {
+    "en": "Quiz me",
+    "ctx": "prop label: @3428",
+    "vars": []
+  },
+  "practice-view_0180": {
+    "en": "One-line rule",
+    "ctx": "prop label: @3430",
+    "vars": []
+  },
+  "practice-view_0181": {
+    "en": "Done (back to filters)",
+    "ctx": "prop text: @3452",
+    "vars": []
+  },
+  "practice-view_0182": {
+    "en": "More actions",
+    "ctx": "prop \"aria-label\": @3509",
+    "vars": []
+  },
+  "practice-view_0183": {
+    "en": "Review actions",
+    "ctx": "prop \"aria-label\": @3579",
+    "vars": []
+  },
+  "practice-view_0184": {
+    "en": "Review actions",
+    "ctx": "prop text: @3593",
+    "vars": []
+  },
+  "practice-view_0185": {
+    "en": "Close",
+    "ctx": "prop text: @3599",
+    "vars": []
+  },
+  "practice-view_0186": {
+    "en": "Done",
+    "ctx": "prop text: @3608",
+    "vars": []
+  },
+  "practice-view_0187": {
+    "en": "No notes match this any more (was the folder renamed or emptied?)",
+    "ctx": "setAttr @888",
+    "vars": []
+  },
+  "practice-view_0188": {
+    "en": "Passage and question",
+    "ctx": "setAttr @1392",
+    "vars": []
+  },
+  "practice-view_0189": {
+    "en": "Review and passage",
+    "ctx": "setAttr @3500",
+    "vars": []
+  },
+  "practice-view_0033-none": {
+    "en": "Filters",
+    "es": "Filtros",
+    "ctx": "filters summary empty (rebuilt, human)",
+    "vars": []
+  },
+  "practice-view_0033-sel.one": {
+    "en": " ({n} set active)",
+    "es": " (1 conjunto activo)",
+    "ctx": "filters plural one (rebuilt, human)",
+    "vars": [
+      "n"
+    ]
+  },
+  "practice-view_0033-sel.other": {
+    "en": " ({n} sets, any of them active)",
+    "es": " ({n} conjuntos activos, cualquiera)",
+    "ctx": "filters plural other (rebuilt, human)",
+    "vars": [
+      "n"
+    ]
+  }
+}

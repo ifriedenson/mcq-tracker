@@ -1,0 +1,122 @@
+{
+  "graph-print_expr.one": {
+    "en": "{count} expression",
+    "es": "{count} expresión",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "graph-print_expr.other": {
+    "en": "{count} expressions",
+    "es": "{count} expresiones",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "graph-print_no_expr": {
+    "en": "no expressions",
+    "es": "sin expresiones",
+    "ctx": "summary part",
+    "vars": []
+  },
+  "graph-print_table_part": {
+    "en": " and a {cols}-column table with {rows}",
+    "es": " y una tabla de {cols} columnas con {rows}",
+    "ctx": "summary part",
+    "vars": [
+      "cols",
+      "rows"
+    ]
+  },
+  "graph-print_row.one": {
+    "en": "{count} row",
+    "es": "{count} fila",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "graph-print_row.other": {
+    "en": "{count} rows",
+    "es": "{count} filas",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "graph-print_summary": {
+    "en": "Print sheet with the graph image, {expressions}{table}.",
+    "es": "Hoja de impresión con la imagen del gráfico, {expressions}{table}.",
+    "ctx": "summary",
+    "vars": [
+      "expressions",
+      "table"
+    ]
+  },
+  "graph-print_add": {
+    "en": "Add an expression before printing the graph.",
+    "es": "Añade una expresión antes de imprimir el gráfico.",
+    "ctx": "refusal",
+    "vars": []
+  },
+  "graph-print_canvas": {
+    "en": "The graph image could not be prepared for printing.",
+    "es": "La imagen del gráfico no se pudo preparar para imprimir.",
+    "ctx": "refusal",
+    "vars": []
+  },
+  "graph-print_doc_title": {
+    "en": "Graph",
+    "es": "Gráfico",
+    "ctx": "document title",
+    "vars": []
+  },
+  "graph-print_bounds": {
+    "en": "x from {xMin} to {xMax}, y from {yMin} to {yMax}.",
+    "es": "x de {xMin} a {xMax}, y de {yMin} a {yMax}.",
+    "ctx": "bounds",
+    "vars": [
+      "xMin",
+      "xMax",
+      "yMin",
+      "yMax"
+    ]
+  },
+  "graph-print_reg_pair": {
+    "en": " Regression uses {x} and {y}.",
+    "es": " La regresión usa {x} y {y}.",
+    "ctx": "summary part",
+    "vars": [
+      "x",
+      "y"
+    ]
+  },
+  "graph-print_table_heading": {
+    "en": "Data table",
+    "es": "Tabla de datos",
+    "ctx": "print heading",
+    "vars": []
+  },
+  "graph-print_expr_heading": {
+    "en": "Expressions",
+    "es": "Expresiones",
+    "ctx": "print heading",
+    "vars": []
+  },
+  "graph-print_footer": {
+    "en": "Exported from MCQ Tracker. Everything in this sheet was drawn and computed locally.",
+    "es": "Exportado desde MCQ Tracker. Todo lo de esta hoja se dibujó y calculó localmente.",
+    "ctx": "print footer",
+    "vars": []
+  },
+  "graph-print_window_meta": {
+    "en": "Window: {bounds}",
+    "es": "Ventana: {bounds}",
+    "ctx": "print meta",
+    "vars": [
+      "bounds"
+    ]
+  }
+}

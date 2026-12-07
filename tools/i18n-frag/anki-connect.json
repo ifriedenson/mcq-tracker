@@ -1,0 +1,283 @@
+{
+  "anki-connect_0001": {
+    "en": "Reading Anki without changing anything…",
+    "ctx": ".setText @751",
+    "vars": []
+  },
+  "anki-connect_0002": {
+    "en": "Sync cards with Anki",
+    "ctx": "prop text: @714",
+    "vars": []
+  },
+  "anki-connect_0003": {
+    "en": "AnkiConnect sync is off. Turn it on under Settings, Cards, Decks first.",
+    "ctx": "prop text: @723",
+    "vars": []
+  },
+  "anki-connect_0004": {
+    "en": "Target deck",
+    "ctx": "prop text: @728",
+    "vars": []
+  },
+  "anki-connect_0005": {
+    "en": "Cancel",
+    "ctx": "prop text: @737",
+    "vars": []
+  },
+  "anki-connect_0006": {
+    "en": "Preview sync",
+    "ctx": "prop text: @739",
+    "vars": []
+  },
+  "anki-connect_0007": {
+    "en": "AnkiConnect did not return a duplicate check.",
+    "ctx": "thrown error @648",
+    "vars": []
+  },
+  "anki-connect_0008": {
+    "en": "AnkiConnect did not return note IDs.",
+    "ctx": "thrown error @654",
+    "vars": []
+  },
+  "anki-connect_0009": {
+    "en": "That card has no Anki note ID yet.",
+    "ctx": "thrown error @694",
+    "vars": []
+  },
+  "anki-connect_0010": {
+    "en": "tag #{excludedTag} is excluded",
+    "ctx": "returned text @448",
+    "vars": [
+      "excludedTag"
+    ]
+  },
+  "anki-connect_target_url": {
+    "en": "AnkiConnect: {url}",
+    "ctx": "anki-connect manual",
+    "vars": [
+      "url"
+    ],
+    "es": "AnkiConnect: {url}"
+  },
+  "anki-connect_preview_vault": {
+    "en": "Preview vault push",
+    "ctx": "anki-connect manual",
+    "vars": [],
+    "es": "Vista previa del envío del vault"
+  },
+  "anki-connect_preview_push": {
+    "en": "Preview push",
+    "ctx": "anki-connect manual",
+    "vars": [],
+    "es": "Vista previa del envío"
+  },
+  "anki-connect_preview_ready.one": {
+    "en": "Preview ready: {count} change. Nothing has been written.",
+    "ctx": "anki-connect manual",
+    "vars": [
+      "count"
+    ],
+    "es": "Vista previa lista: {count} cambio. No se ha escrito nada."
+  },
+  "anki-connect_preview_ready.other": {
+    "en": "Preview ready: {count} changes. Nothing has been written.",
+    "ctx": "anki-connect manual",
+    "vars": [
+      "count"
+    ],
+    "es": "Vista previa lista: {count} cambios. No se ha escrito nada."
+  },
+  "anki-connect_preview_failed": {
+    "en": "Could not preview Anki sync.",
+    "ctx": "anki-connect manual",
+    "vars": [],
+    "es": "No se pudo obtener la vista previa de la sincronización con Anki."
+  },
+  "anki-connect_sync_failed": {
+    "en": "Could not finish the Anki sync.",
+    "ctx": "anki-connect manual",
+    "vars": [],
+    "es": "No se pudo completar la sincronización con Anki."
+  },
+  "anki-connect_added.one": {
+    "en": "Added {count} card",
+    "ctx": "anki-connect manual",
+    "vars": [
+      "count"
+    ],
+    "es": "Añadida {count} tarjeta"
+  },
+  "anki-connect_added.other": {
+    "en": "Added {count} cards",
+    "ctx": "anki-connect manual",
+    "vars": [
+      "count"
+    ],
+    "es": "Añadidas {count} tarjetas"
+  },
+  "anki-connect_pushed.one": {
+    "en": "Pushed {count}",
+    "ctx": "anki-connect manual",
+    "vars": [
+      "count"
+    ],
+    "es": "Enviada {count}"
+  },
+  "anki-connect_pushed.other": {
+    "en": "Pushed {count}",
+    "ctx": "anki-connect manual",
+    "vars": [
+      "count"
+    ],
+    "es": "Enviadas {count}"
+  },
+  "anki-connect_pulled.one": {
+    "en": "Pulled {count}",
+    "ctx": "anki-connect manual",
+    "vars": [
+      "count"
+    ],
+    "es": "Recibida {count}"
+  },
+  "anki-connect_pulled.other": {
+    "en": "Pulled {count}",
+    "ctx": "anki-connect manual",
+    "vars": [
+      "count"
+    ],
+    "es": "Recibidas {count}"
+  },
+  "anki-connect_deleted.one": {
+    "en": "Deleted {count} from Anki",
+    "ctx": "anki-connect manual",
+    "vars": [
+      "count"
+    ],
+    "es": "Eliminada {count} de Anki"
+  },
+  "anki-connect_deleted.other": {
+    "en": "Deleted {count} from Anki",
+    "ctx": "anki-connect manual",
+    "vars": [
+      "count"
+    ],
+    "es": "Eliminadas {count} de Anki"
+  },
+  "anki-connect_cleared.one": {
+    "en": "Cleared {count} stale Anki link",
+    "ctx": "anki-connect manual",
+    "vars": [
+      "count"
+    ],
+    "es": "Eliminado {count} enlace de Anki obsoleto"
+  },
+  "anki-connect_cleared.other": {
+    "en": "Cleared {count} stale Anki links",
+    "ctx": "anki-connect manual",
+    "vars": [
+      "count"
+    ],
+    "es": "Eliminados {count} enlaces de Anki obsoletos"
+  },
+  "anki-connect_updated.one": {
+    "en": "Updated {count} in Anki",
+    "ctx": "anki-connect manual",
+    "vars": [
+      "count"
+    ],
+    "es": "Actualizada {count} en Anki"
+  },
+  "anki-connect_updated.other": {
+    "en": "Updated {count} in Anki",
+    "ctx": "anki-connect manual",
+    "vars": [
+      "count"
+    ],
+    "es": "Actualizadas {count} en Anki"
+  },
+  "anki-connect_duplicates.one": {
+    "en": "{count} already in Anki",
+    "ctx": "anki-connect manual",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} ya está en Anki"
+  },
+  "anki-connect_duplicates.other": {
+    "en": "{count} already in Anki",
+    "ctx": "anki-connect manual",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} ya están en Anki"
+  },
+  "anki-connect_conflicts.one": {
+    "en": "{count} conflict",
+    "ctx": "anki-connect manual",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} conflicto"
+  },
+  "anki-connect_conflicts.other": {
+    "en": "{count} conflicts",
+    "ctx": "anki-connect manual",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} conflictos"
+  },
+  "anki-connect_skipped.one": {
+    "en": "Skipped {count}",
+    "ctx": "anki-connect manual",
+    "vars": [
+      "count"
+    ],
+    "es": "Omitida {count}"
+  },
+  "anki-connect_skipped.other": {
+    "en": "Skipped {count}",
+    "ctx": "anki-connect manual",
+    "vars": [
+      "count"
+    ],
+    "es": "Omitidas {count}"
+  },
+  "anki-connect_failed.one": {
+    "en": "{count} failed",
+    "ctx": "anki-connect manual",
+    "vars": [
+      "count"
+    ],
+    "es": "falló {count}"
+  },
+  "anki-connect_failed.other": {
+    "en": "{count} failed",
+    "ctx": "anki-connect manual",
+    "vars": [
+      "count"
+    ],
+    "es": "fallaron {count}"
+  },
+  "anki-connect_with_warning": {
+    "en": "{summary} · {warning}",
+    "ctx": "anki-connect manual",
+    "vars": [
+      "summary",
+      "warning"
+    ],
+    "es": "{summary} · {warning}"
+  },
+  "anki-connect_target_deck": {
+    "en": "Target deck",
+    "ctx": "anki-connect manual",
+    "vars": [],
+    "es": "Mazo de destino"
+  },
+  "anki-connect_target_placeholder": {
+    "en": "Each card's own deck",
+    "ctx": "anki-connect manual",
+    "vars": [],
+    "es": "El mazo propio de cada tarjeta"
+  }
+}

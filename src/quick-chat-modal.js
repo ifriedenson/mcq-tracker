@@ -8,6 +8,7 @@ const { QtModal } = require("./a11y");
  */
 const { Modal, Notice } = require("obsidian");
 const { str } = require("./util");
+const { t, tp } = require("./strings");
 
 class QuickChatModal extends QtModal {
   constructor(app, plugin, options) {
@@ -28,14 +29,14 @@ class QuickChatModal extends QtModal {
   render() {
     const root = this.contentEl;
     root.empty();
-    root.createEl("h3", { text: "Quick Chat" });
+    root.createEl("h3", { text: t("quick-chat-modal_0003") });
     root.createDiv({
       cls: "qt-hint",
-      text: "Sends through the active Study agent conversation: same model, mentions, context switches, token budget, streaming and Stop.",
+      text: t("quick-chat-modal_0004"),
     });
     this.input = root.createEl("textarea", {
       cls: "qt-chat-input qt-quick-chat-input",
-      attr: { rows: "3", placeholder: "Ask a quick question...", "aria-label": "Quick Chat question" },
+      attr: { rows: "3", placeholder: t("quick-chat-modal_0005"), "aria-label": t("quick-chat-modal_0006") },
     });
     this.input.value = this.initialPrompt;
     this.input.addEventListener("keydown", (event) => {
@@ -44,9 +45,9 @@ class QuickChatModal extends QtModal {
       this.submit();
     });
     const row = root.createDiv({ cls: "qt-row qt-small-row" });
-    this.sendBtn = row.createEl("button", { text: "Send to Study agent", cls: "mod-cta" });
+    this.sendBtn = row.createEl("button", { text: t("quick-chat-modal_0007"), cls: "mod-cta" });
     this.sendBtn.addEventListener("click", () => this.submit());
-    const close = row.createEl("button", { text: "Close" });
+    const close = row.createEl("button", { text: t("quick-chat-modal_0008") });
     close.addEventListener("click", () => this.close());
     this.status = row.createDiv({ cls: "qt-hint qt-quick-chat-status" });
     if (this.statusText) this.status.setText(this.statusText);
@@ -62,12 +63,12 @@ class QuickChatModal extends QtModal {
     if (this.submitted) return false;
     const text = str(this.input ? this.input.value : "").trim();
     if (!text) {
-      if (this.status) this.status.setText("Type a question first.");
+      if (this.status) this.status.setText(t("quick-chat-modal_0001"));
       return false;
     }
     this.submitted = true;
     if (this.sendBtn) this.sendBtn.disabled = true;
-    if (this.status) this.status.setText("Sending to the Study agent...");
+    if (this.status) this.status.setText(t("quick-chat-modal_0002"));
     try {
       const pending = this.plugin.quickChat(text);
       if (pending && typeof pending.catch === "function") {

@@ -1,0 +1,1586 @@
+{
+  "reference-data_0001": {
+    "en": "All",
+    "ctx": "prop label: @22",
+    "vars": [],
+    "es": "Todo"
+  },
+  "reference-data_0002": {
+    "en": "Math",
+    "ctx": "prop label: @23",
+    "vars": [],
+    "es": "Matemáticas"
+  },
+  "reference-data_0003": {
+    "en": "Physics",
+    "ctx": "prop label: @24",
+    "vars": [],
+    "es": "Física"
+  },
+  "reference-data_0004": {
+    "en": "Chemistry",
+    "ctx": "prop label: @25",
+    "vars": [],
+    "es": "Química"
+  },
+  "reference-data_0005": {
+    "en": "Biology",
+    "ctx": "prop label: @26",
+    "vars": [],
+    "es": "Biología"
+  },
+  "reference-data_0006": {
+    "en": "Length",
+    "ctx": "prop label: @654",
+    "vars": [],
+    "es": "Longitud"
+  },
+  "reference-data_0007": {
+    "en": "millimetres (mm)",
+    "ctx": "prop label: @656",
+    "vars": [],
+    "es": "milímetros (mm)"
+  },
+  "reference-data_0008": {
+    "en": "centimetres (cm)",
+    "ctx": "prop label: @657",
+    "vars": [],
+    "es": "centímetros (cm)"
+  },
+  "reference-data_0009": {
+    "en": "metres (m)",
+    "ctx": "prop label: @658",
+    "vars": [],
+    "es": "metros (m)"
+  },
+  "reference-data_0010": {
+    "en": "kilometres (km)",
+    "ctx": "prop label: @659",
+    "vars": [],
+    "es": "kilómetros (km)"
+  },
+  "reference-data_0011": {
+    "en": "inches (in)",
+    "ctx": "prop label: @660",
+    "vars": [],
+    "es": "pulgadas (in)"
+  },
+  "reference-data_0012": {
+    "en": "feet (ft)",
+    "ctx": "prop label: @661",
+    "vars": [],
+    "es": "pies (ft)"
+  },
+  "reference-data_0013": {
+    "en": "yards (yd)",
+    "ctx": "prop label: @662",
+    "vars": [],
+    "es": "yardas (yd)"
+  },
+  "reference-data_0014": {
+    "en": "miles (mi)",
+    "ctx": "prop label: @663",
+    "vars": [],
+    "es": "millas (mi)"
+  },
+  "reference-data_0015": {
+    "en": "Mass",
+    "ctx": "prop label: @668",
+    "vars": [],
+    "es": "Masa"
+  },
+  "reference-data_0016": {
+    "en": "milligrams (mg)",
+    "ctx": "prop label: @670",
+    "vars": [],
+    "es": "miligramos (mg)"
+  },
+  "reference-data_0017": {
+    "en": "grams (g)",
+    "ctx": "prop label: @671",
+    "vars": [],
+    "es": "gramos (g)"
+  },
+  "reference-data_0018": {
+    "en": "kilograms (kg)",
+    "ctx": "prop label: @672",
+    "vars": [],
+    "es": "kilogramos (kg)"
+  },
+  "reference-data_0019": {
+    "en": "ounces (oz)",
+    "ctx": "prop label: @673",
+    "vars": [],
+    "es": "onzas (oz)"
+  },
+  "reference-data_0020": {
+    "en": "pounds (lb)",
+    "ctx": "prop label: @674",
+    "vars": [],
+    "es": "libras (lb)"
+  },
+  "reference-data_0021": {
+    "en": "metric tonnes (t)",
+    "ctx": "prop label: @675",
+    "vars": [],
+    "es": "toneladas métricas (t)"
+  },
+  "reference-data_0022": {
+    "en": "Volume",
+    "ctx": "prop label: @680",
+    "vars": [],
+    "es": "Volumen"
+  },
+  "reference-data_0023": {
+    "en": "millilitres (mL)",
+    "ctx": "prop label: @682",
+    "vars": [],
+    "es": "mililitros (mL)"
+  },
+  "reference-data_0024": {
+    "en": "litres (L)",
+    "ctx": "prop label: @683",
+    "vars": [],
+    "es": "litros (L)"
+  },
+  "reference-data_0025": {
+    "en": "cubic metres (m^3)",
+    "ctx": "prop label: @684",
+    "vars": [],
+    "es": "metros cúbicos (m^3)"
+  },
+  "reference-data_0026": {
+    "en": "teaspoons (US)",
+    "ctx": "prop label: @685",
+    "vars": [],
+    "es": "cucharaditas (EE. UU.)"
+  },
+  "reference-data_0027": {
+    "en": "tablespoons (US)",
+    "ctx": "prop label: @686",
+    "vars": [],
+    "es": "cucharadas (EE. UU.)"
+  },
+  "reference-data_0028": {
+    "en": "fluid ounces (US)",
+    "ctx": "prop label: @687",
+    "vars": [],
+    "es": "onzas líquidas (EE. UU.)"
+  },
+  "reference-data_0029": {
+    "en": "cups (US)",
+    "ctx": "prop label: @688",
+    "vars": [],
+    "es": "tazas (EE. UU.)"
+  },
+  "reference-data_0030": {
+    "en": "pints (US)",
+    "ctx": "prop label: @689",
+    "vars": [],
+    "es": "pintas (EE. UU.)"
+  },
+  "reference-data_0031": {
+    "en": "quarts (US)",
+    "ctx": "prop label: @690",
+    "vars": [],
+    "es": "cuartos de galón (EE. UU.)"
+  },
+  "reference-data_0032": {
+    "en": "gallons (US)",
+    "ctx": "prop label: @691",
+    "vars": [],
+    "es": "galones (EE. UU.)"
+  },
+  "reference-data_0033": {
+    "en": "Temperature",
+    "ctx": "prop label: @696",
+    "vars": [],
+    "es": "Temperatura"
+  },
+  "reference-data_0034": {
+    "en": "Celsius (C)",
+    "ctx": "prop label: @698",
+    "vars": [],
+    "es": "Grados Celsius (°C)"
+  },
+  "reference-data_0035": {
+    "en": "Fahrenheit (F)",
+    "ctx": "prop label: @699",
+    "vars": [],
+    "es": "Grados Fahrenheit (°F)"
+  },
+  "reference-data_0036": {
+    "en": "kelvin (K)",
+    "ctx": "prop label: @700",
+    "vars": [],
+    "es": "Kelvin (K)"
+  },
+  "reference-data_0037": {
+    "en": "Time",
+    "ctx": "prop label: @705",
+    "vars": [],
+    "es": "Tiempo"
+  },
+  "reference-data_0038": {
+    "en": "milliseconds (ms)",
+    "ctx": "prop label: @707",
+    "vars": [],
+    "es": "milisegundos (ms)"
+  },
+  "reference-data_0039": {
+    "en": "seconds (s)",
+    "ctx": "prop label: @708",
+    "vars": [],
+    "es": "segundos (s)"
+  },
+  "reference-data_0040": {
+    "en": "minutes (min)",
+    "ctx": "prop label: @709",
+    "vars": [],
+    "es": "minutos (min)"
+  },
+  "reference-data_0041": {
+    "en": "hours (h)",
+    "ctx": "prop label: @710",
+    "vars": [],
+    "es": "horas (h)"
+  },
+  "reference-data_0042": {
+    "en": "days",
+    "ctx": "prop label: @711",
+    "vars": [],
+    "es": "días"
+  },
+  "reference-data_0043": {
+    "en": "Speed",
+    "ctx": "prop label: @716",
+    "vars": [],
+    "es": "Velocidad"
+  },
+  "reference-data_0044": {
+    "en": "metres/second (m/s)",
+    "ctx": "prop label: @718",
+    "vars": [],
+    "es": "metros/segundo (m/s)"
+  },
+  "reference-data_0045": {
+    "en": "kilometres/hour (km/h)",
+    "ctx": "prop label: @719",
+    "vars": [],
+    "es": "kilómetros/hora (km/h)"
+  },
+  "reference-data_0046": {
+    "en": "miles/hour (mph)",
+    "ctx": "prop label: @720",
+    "vars": [],
+    "es": "millas/hora (mph)"
+  },
+  "reference-data_0047": {
+    "en": "knots",
+    "ctx": "prop label: @721",
+    "vars": [],
+    "es": "nudos"
+  },
+  "reference-data_0048": {
+    "en": "Energy",
+    "ctx": "prop label: @726",
+    "vars": [],
+    "es": "Energía"
+  },
+  "reference-data_0049": {
+    "en": "joules (J)",
+    "ctx": "prop label: @728",
+    "vars": [],
+    "es": "julios (J)"
+  },
+  "reference-data_0050": {
+    "en": "kilojoules (kJ)",
+    "ctx": "prop label: @729",
+    "vars": [],
+    "es": "kilojulios (kJ)"
+  },
+  "reference-data_0051": {
+    "en": "calories (cal)",
+    "ctx": "prop label: @730",
+    "vars": [],
+    "es": "calorías (cal)"
+  },
+  "reference-data_0052": {
+    "en": "kilocalories (kcal)",
+    "ctx": "prop label: @731",
+    "vars": [],
+    "es": "kilocalorías (kcal)"
+  },
+  "reference-data_0053": {
+    "en": "watt-hours (Wh)",
+    "ctx": "prop label: @732",
+    "vars": [],
+    "es": "vatios-hora (Wh)"
+  },
+  "reference-data_0054": {
+    "en": "kilowatt-hours (kWh)",
+    "ctx": "prop label: @733",
+    "vars": [],
+    "es": "kilovatios-hora (kWh)"
+  },
+  "reference-data_0055": {
+    "en": "Pressure",
+    "ctx": "prop label: @738",
+    "vars": [],
+    "es": "Presión"
+  },
+  "reference-data_0056": {
+    "en": "pascals (Pa)",
+    "ctx": "prop label: @740",
+    "vars": [],
+    "es": "pascales (Pa)"
+  },
+  "reference-data_0057": {
+    "en": "kilopascals (kPa)",
+    "ctx": "prop label: @741",
+    "vars": [],
+    "es": "kilopascales (kPa)"
+  },
+  "reference-data_0058": {
+    "en": "bar",
+    "ctx": "prop label: @742",
+    "vars": [],
+    "es": "bar"
+  },
+  "reference-data_0059": {
+    "en": "atmospheres (atm)",
+    "ctx": "prop label: @743",
+    "vars": [],
+    "es": "atmósferas (atm)"
+  },
+  "reference-data_0060": {
+    "en": "pounds/square inch (psi)",
+    "ctx": "prop label: @744",
+    "vars": [],
+    "es": "libras/pulgada cuadrada (psi)"
+  },
+  "reference-data_0061": {
+    "en": "millimetres of mercury (mm Hg)",
+    "ctx": "prop label: @745",
+    "vars": [],
+    "es": "milímetros de mercurio (mm Hg)"
+  },
+  "reference-data_0062": {
+    "en": "torr",
+    "ctx": "prop label: @746",
+    "vars": [],
+    "es": "torr"
+  },
+  "reference-data_0063": {
+    "en": "Angle",
+    "ctx": "prop label: @751",
+    "vars": [],
+    "es": "Ángulo"
+  },
+  "reference-data_0064": {
+    "en": "degrees",
+    "ctx": "prop label: @753",
+    "vars": [],
+    "es": "grados"
+  },
+  "reference-data_0065": {
+    "en": "radians",
+    "ctx": "prop label: @754",
+    "vars": [],
+    "es": "radianes"
+  },
+  "reference-data_0066": {
+    "en": "gradians",
+    "ctx": "prop label: @755",
+    "vars": [],
+    "es": "gradianes"
+  },
+  "reference-data_0067": {
+    "en": "turns",
+    "ctx": "prop label: @756",
+    "vars": [],
+    "es": "vueltas"
+  },
+  "reference-data_0068": {
+    "en": "Digital data",
+    "ctx": "prop label: @761",
+    "vars": [],
+    "es": "Datos digitales"
+  },
+  "reference-data_0069": {
+    "en": "bytes (B)",
+    "ctx": "prop label: @763",
+    "vars": [],
+    "es": "octetos (B)"
+  },
+  "reference-data_0070": {
+    "en": "kilobytes (KB, 1000 B)",
+    "ctx": "prop label: @764",
+    "vars": [],
+    "es": "kilobytes (KB, 1000 B)"
+  },
+  "reference-data_0071": {
+    "en": "kibibytes (KiB, 1024 B)",
+    "ctx": "prop label: @765",
+    "vars": [],
+    "es": "kibibytes (KiB, 1024 B)"
+  },
+  "reference-data_0072": {
+    "en": "megabytes (MB, 10^6 B)",
+    "ctx": "prop label: @766",
+    "vars": [],
+    "es": "megabytes (MB, 10^6 B)"
+  },
+  "reference-data_0073": {
+    "en": "mebibytes (MiB, 2^20 B)",
+    "ctx": "prop label: @767",
+    "vars": [],
+    "es": "mebibytes (MiB, 2^20 B)"
+  },
+  "reference-data_0074": {
+    "en": "gigabytes (GB, 10^9 B)",
+    "ctx": "prop label: @768",
+    "vars": [],
+    "es": "gigabytes (GB, 10^9 B)"
+  },
+  "reference-data_0075": {
+    "en": "gibibytes (GiB, 2^30 B)",
+    "ctx": "prop label: @769",
+    "vars": [],
+    "es": "gibibytes (GiB, 2^30 B)"
+  },
+  "reference-data_formula_001": {
+    "en": "Quadratic formula",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Fórmula cuadrática"
+  },
+  "reference-data_fnote_001": {
+    "en": "For ax^2 + bx + c = 0, with a != 0.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "Para ax^2 + bx + c = 0, con a != 0."
+  },
+  "reference-data_formula_002": {
+    "en": "Slope",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Pendiente"
+  },
+  "reference-data_fnote_002": {
+    "en": "Rise over run for the line through two points.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "El cociente entre lo que sube y lo que avanza la recta entre dos puntos."
+  },
+  "reference-data_formula_003": {
+    "en": "Distance between points",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Distancia entre dos puntos"
+  },
+  "reference-data_fnote_003": {
+    "en": "The length of the segment joining two points.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "La longitud del segmento que une dos puntos."
+  },
+  "reference-data_formula_004": {
+    "en": "Midpoint",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Punto medio"
+  },
+  "reference-data_fnote_004": {
+    "en": "The point halfway between two points.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "El punto medio entre dos puntos."
+  },
+  "reference-data_formula_005": {
+    "en": "Area of a circle",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Área de un círculo"
+  },
+  "reference-data_fnote_005": {
+    "en": "r is the radius.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "r es el radio."
+  },
+  "reference-data_formula_006": {
+    "en": "Circumference of a circle",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Circunferencia de un círculo"
+  },
+  "reference-data_fnote_006": {
+    "en": "r is the radius; C = pi d for diameter d.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "r es el radio; C = pi d para un diámetro d."
+  },
+  "reference-data_formula_007": {
+    "en": "Pythagorean theorem",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Teorema de Pitágoras"
+  },
+  "reference-data_fnote_007": {
+    "en": "For a right triangle, c is the hypotenuse.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "Para un triángulo rectángulo, c es la hipotenusa."
+  },
+  "reference-data_formula_008": {
+    "en": "Arithmetic sequence",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Progresión aritmética"
+  },
+  "reference-data_fnote_008": {
+    "en": "d is the common difference.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "d es la diferencia común."
+  },
+  "reference-data_formula_009": {
+    "en": "Geometric sequence",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Progresión geométrica"
+  },
+  "reference-data_fnote_009": {
+    "en": "r is the common ratio.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "r es la razón común."
+  },
+  "reference-data_formula_010": {
+    "en": "Compound interest",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Interés compuesto"
+  },
+  "reference-data_fnote_010": {
+    "en": "P principal, r annual rate as a decimal, n compounds per year.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "P es el capital inicial, r el tipo anual en tanto por uno y n el número de capitalizaciones al año."
+  },
+  "reference-data_formula_011": {
+    "en": "Exponential growth or decay",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Crecimiento o decrecimiento exponencial"
+  },
+  "reference-data_fnote_011": {
+    "en": "r is the growth rate; use a negative r for decay.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "r es la tasa de crecimiento; r negativa para el decrecimiento."
+  },
+  "reference-data_formula_012": {
+    "en": "Logarithm product rule",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Regla del producto de logaritmos"
+  },
+  "reference-data_fnote_012": {
+    "en": "Also log_b(x/y) = log_b(x) - log_b(y).",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "También log_b(x/y) = log_b(x) - log_b(y)."
+  },
+  "reference-data_formula_013": {
+    "en": "Change of base",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Cambio de base"
+  },
+  "reference-data_fnote_013": {
+    "en": "Useful when a calculator only has ln or log base 10.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "Útil cuando la calculadora solo tiene ln o logaritmo en base 10."
+  },
+  "reference-data_formula_014": {
+    "en": "Complement rule",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Regla del complementario"
+  },
+  "reference-data_fnote_014": {
+    "en": "The probability that A does not happen.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "La probabilidad de que A no ocurra."
+  },
+  "reference-data_formula_015": {
+    "en": "Conditional probability",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Probabilidad condicionada"
+  },
+  "reference-data_fnote_015": {
+    "en": "Requires P(B) > 0.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "Requiere P(B) > 0."
+  },
+  "reference-data_formula_016": {
+    "en": "Binomial probability",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Probabilidad binomial"
+  },
+  "reference-data_fnote_016": {
+    "en": "C(n, k) is the number of ways to choose k successes from n trials.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "C(n, k) es el número de formas de elegir k éxitos en n ensayos."
+  },
+  "reference-data_formula_017": {
+    "en": "Standard deviation of a sample",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Desviación típica de una muestra"
+  },
+  "reference-data_fnote_017": {
+    "en": "Use n in the denominator for a population standard deviation.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "Con n en el denominador para la desviación típica de una población."
+  },
+  "reference-data_formula_018": {
+    "en": "z-score",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Puntuación z"
+  },
+  "reference-data_fnote_018": {
+    "en": "How many standard deviations a value lies from the mean.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "A cuántas desviaciones típicas de la media está un valor."
+  },
+  "reference-data_formula_019": {
+    "en": "Velocity with constant acceleration",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Velocidad con aceleración constante"
+  },
+  "reference-data_fnote_019": {
+    "en": "v0 is the initial velocity.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "v0 es la velocidad inicial."
+  },
+  "reference-data_formula_020": {
+    "en": "Displacement with constant acceleration",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Desplazamiento con aceleración constante"
+  },
+  "reference-data_fnote_020": {
+    "en": "dx is the change in position.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "dx es el cambio de posición."
+  },
+  "reference-data_formula_021": {
+    "en": "Velocity and displacement",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Velocidad y desplazamiento"
+  },
+  "reference-data_fnote_021": {
+    "en": "Useful when time is not known.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "Útil cuando no se conoce el tiempo."
+  },
+  "reference-data_formula_022": {
+    "en": "Newton's second law",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Segunda ley de Newton"
+  },
+  "reference-data_fnote_022": {
+    "en": "Force is in newtons when mass is in kg and acceleration in m/s^2.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "La fuerza sale en newtons cuando la masa está en kg y la aceleración en m/s^2."
+  },
+  "reference-data_formula_023": {
+    "en": "Weight",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Peso"
+  },
+  "reference-data_fnote_023": {
+    "en": "Near Earth, g is about 9.8 m/s^2.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "Cerca de la Tierra, g vale unos 9,8 m/s^2."
+  },
+  "reference-data_formula_024": {
+    "en": "Work",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Trabajo"
+  },
+  "reference-data_fnote_024": {
+    "en": "Only the force component along the displacement does work.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "Solo la componente de la fuerza en la dirección del desplazamiento realiza trabajo."
+  },
+  "reference-data_formula_025": {
+    "en": "Power",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Potencia"
+  },
+  "reference-data_fnote_025": {
+    "en": "The rate at which work is done.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "El ritmo al que se realiza trabajo."
+  },
+  "reference-data_formula_026": {
+    "en": "Kinetic energy",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Energía cinética"
+  },
+  "reference-data_fnote_026": {
+    "en": "Energy of motion, in joules.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "Energía de movimiento, en julios."
+  },
+  "reference-data_formula_027": {
+    "en": "Gravitational potential energy",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Energía potencial gravitatoria"
+  },
+  "reference-data_fnote_027": {
+    "en": "h is the height above the reference level.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "h es la altura sobre el nivel de referencia."
+  },
+  "reference-data_formula_028": {
+    "en": "Momentum",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Momento lineal"
+  },
+  "reference-data_fnote_028": {
+    "en": "A vector with the same direction as velocity.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "Un vector con la misma dirección que la velocidad."
+  },
+  "reference-data_formula_029": {
+    "en": "Impulse",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Impulso"
+  },
+  "reference-data_fnote_029": {
+    "en": "Impulse equals the change in momentum.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "El impulso es igual a la variación del momento lineal."
+  },
+  "reference-data_formula_030": {
+    "en": "Ohm's law",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Ley de Ohm"
+  },
+  "reference-data_fnote_030": {
+    "en": "V in volts, I in amperes, R in ohms.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "V en voltios, I en amperios, R en ohmios."
+  },
+  "reference-data_formula_031": {
+    "en": "Electrical power",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Potencia eléctrica"
+  },
+  "reference-data_fnote_031": {
+    "en": "The second form uses Ohm's law to replace I.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "La segunda forma usa la ley de Ohm para sustituir I."
+  },
+  "reference-data_formula_032": {
+    "en": "Wave speed",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Velocidad de una onda"
+  },
+  "reference-data_fnote_032": {
+    "en": "f is frequency and lambda is wavelength.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "f es la frecuencia y lambda la longitud de onda."
+  },
+  "reference-data_formula_033": {
+    "en": "Period and frequency",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Periodo y frecuencia"
+  },
+  "reference-data_fnote_033": {
+    "en": "Period is seconds per cycle; frequency is cycles per second.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "El periodo son segundos por ciclo; la frecuencia son ciclos por segundo."
+  },
+  "reference-data_formula_034": {
+    "en": "Thin lens equation",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Ecuación de las lentes delgadas"
+  },
+  "reference-data_fnote_034": {
+    "en": "do is object distance and di is image distance.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "do es la distancia al objeto y di la distancia a la imagen."
+  },
+  "reference-data_formula_035": {
+    "en": "Heat energy",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Energía calorífica"
+  },
+  "reference-data_fnote_035": {
+    "en": "c is specific heat capacity and dT is the temperature change.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "c es el calor específico y dT el cambio de temperatura."
+  },
+  "reference-data_formula_036": {
+    "en": "Hertz",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Hercio"
+  },
+  "reference-data_fnote_036": {
+    "en": "AP Chemistry unit conversion: frequency is per second.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "Conversión de unidades de Química AP: la frecuencia es por segundo."
+  },
+  "reference-data_formula_037": {
+    "en": "Pressure conversion",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Conversión de presión"
+  },
+  "reference-data_fnote_037": {
+    "en": "AP Chemistry unit conversion for pressure.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "Conversión de unidades de Química AP para la presión."
+  },
+  "reference-data_formula_038": {
+    "en": "Kelvin from Celsius",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Kelvin a partir de Celsius"
+  },
+  "reference-data_fnote_038": {
+    "en": "AP Chemistry unit conversion for temperature.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "Conversión de unidades de Química AP para la temperatura."
+  },
+  "reference-data_formula_039": {
+    "en": "Volt",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Voltio"
+  },
+  "reference-data_fnote_039": {
+    "en": "AP Chemistry unit conversion for electric potential.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "Conversión de unidades de Química AP para el potencial eléctrico."
+  },
+  "reference-data_formula_040": {
+    "en": "Ampere",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Amperio"
+  },
+  "reference-data_fnote_040": {
+    "en": "AP Chemistry unit conversion for current.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "Conversión de unidades de Química AP para la intensidad de corriente."
+  },
+  "reference-data_formula_041": {
+    "en": "Energy of a photon",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Energía de un fotón"
+  },
+  "reference-data_fnote_041": {
+    "en": "h is Planck's constant; nu is frequency.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "h es la constante de Planck; nu es la frecuencia."
+  },
+  "reference-data_formula_042": {
+    "en": "Speed of light",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Velocidad de la luz"
+  },
+  "reference-data_fnote_042": {
+    "en": "c is the speed of light; lambda is wavelength and nu is frequency.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "c es la velocidad de la luz; lambda es la longitud de onda y nu la frecuencia."
+  },
+  "reference-data_formula_043": {
+    "en": "Coulombic force",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Fuerza de Coulomb"
+  },
+  "reference-data_fnote_043": {
+    "en": "Proportional to the product of the charges and inversely proportional to the square of their separation.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "Proporcional al producto de las cargas e inversamente proporcional al cuadrado de su separación."
+  },
+  "reference-data_formula_044": {
+    "en": "Combined gas law",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Ley combinada de los gases"
+  },
+  "reference-data_fnote_044": {
+    "en": "For a fixed amount of gas.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "Para una cantidad fija de gas."
+  },
+  "reference-data_formula_045": {
+    "en": "Ideal gas law",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Ley de los gases ideales"
+  },
+  "reference-data_fnote_045": {
+    "en": "Use R = 8.314 J/(mol K) or 0.08206 L atm/(mol K); T is kelvin.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "Con R = 8,314 J/(mol K) o 0,08206 L atm/(mol K); T es kelvin."
+  },
+  "reference-data_formula_046": {
+    "en": "Mole fraction and partial pressure",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Fracción molar y presión parcial"
+  },
+  "reference-data_fnote_046": {
+    "en": "X_A = moles A / total moles.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "X_A = moles de A / moles totales."
+  },
+  "reference-data_formula_047": {
+    "en": "Dalton's law of partial pressures",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Ley de Dalton de las presiones parciales"
+  },
+  "reference-data_fnote_047": {
+    "en": "For a mixture of nonreacting gases.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "Para una mezcla de gases que no reaccionan."
+  },
+  "reference-data_formula_048": {
+    "en": "Moles from mass",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Moles a partir de la masa"
+  },
+  "reference-data_fnote_048": {
+    "en": "m is mass in grams and M is molar mass in g/mol.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "m es la masa en gramos y M la masa molar en g/mol."
+  },
+  "reference-data_formula_049": {
+    "en": "Density",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Densidad"
+  },
+  "reference-data_fnote_049": {
+    "en": "Common units are g/mL or g/cm^3 for liquids and solids.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "Las unidades habituales son g/mL o g/cm^3 para líquidos y sólidos."
+  },
+  "reference-data_formula_050": {
+    "en": "Kinetic energy",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Energía cinética"
+  },
+  "reference-data_fnote_050": {
+    "en": "For a particle of mass m moving at speed v.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "Para una partícula de masa m que se mueve a velocidad v."
+  },
+  "reference-data_formula_051": {
+    "en": "Molarity",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Molaridad"
+  },
+  "reference-data_fnote_051": {
+    "en": "Moles of solute per litre of solution.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "Moles de soluto por litro de disolución."
+  },
+  "reference-data_formula_052": {
+    "en": "Beer-Lambert law",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Ley de Beer-Lambert"
+  },
+  "reference-data_fnote_052": {
+    "en": "epsilon is molar absorptivity, b is path length and c is concentration.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "epsilon es la absortividad molar, b el paso óptico y c la concentración."
+  },
+  "reference-data_formula_053": {
+    "en": "Zero-order integrated rate law",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Ley de velocidad integrada de orden cero"
+  },
+  "reference-data_fnote_053": {
+    "en": "k is the rate constant and t is time.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "k es la constante de velocidad y t el tiempo."
+  },
+  "reference-data_formula_054": {
+    "en": "First-order integrated rate law",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Ley de velocidad integrada de primer orden"
+  },
+  "reference-data_fnote_054": {
+    "en": "A plot of ln[A] against time is linear with slope -k.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "La gráfica de ln[A] frente al tiempo es una recta de pendiente -k."
+  },
+  "reference-data_formula_055": {
+    "en": "Second-order integrated rate law",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Ley de velocidad integrada de segundo orden"
+  },
+  "reference-data_fnote_055": {
+    "en": "A plot of 1/[A] against time is linear with slope k.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "La gráfica de 1/[A] frente al tiempo es una recta de pendiente k."
+  },
+  "reference-data_formula_056": {
+    "en": "First-order half-life",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Semivida de primer orden"
+  },
+  "reference-data_fnote_056": {
+    "en": "The half-life of a first-order reaction is independent of concentration.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "La semivida de una reacción de primer orden no depende de la concentración."
+  },
+  "reference-data_formula_057": {
+    "en": "Equilibrium constant Kc",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Constante de equilibrio Kc"
+  },
+  "reference-data_fnote_057": {
+    "en": "For a A + b B <-> c C + d D, using molar concentrations.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "Para a A + b B <-> c C + d D, con concentraciones molares."
+  },
+  "reference-data_formula_058": {
+    "en": "Equilibrium constant Kp",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Constante de equilibrio Kp"
+  },
+  "reference-data_fnote_058": {
+    "en": "The same reaction written with gas partial pressures.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "La misma reacción escrita con presiones parciales de gases."
+  },
+  "reference-data_formula_059": {
+    "en": "Ion-product constant for water",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Constante del producto iónico del agua"
+  },
+  "reference-data_fnote_059": {
+    "en": "At 25 °C, K_w is 1.0 x 10^-14.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "A 25 °C, K_w es 1,0 x 10^-14."
+  },
+  "reference-data_formula_060": {
+    "en": "pKw and pH plus pOH",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "pKw y pH más pOH"
+  },
+  "reference-data_fnote_060": {
+    "en": "At 25 °C, pH + pOH = 14.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "A 25 °C, pH + pOH = 14."
+  },
+  "reference-data_formula_061": {
+    "en": "pH",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "pH"
+  },
+  "reference-data_fnote_061": {
+    "en": "At 25 °C, pH + pOH = 14.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "A 25 °C, pH + pOH = 14."
+  },
+  "reference-data_formula_062": {
+    "en": "pOH",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "pOH"
+  },
+  "reference-data_fnote_062": {
+    "en": "At 25 °C, pH + pOH = 14.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "A 25 °C, pH + pOH = 14."
+  },
+  "reference-data_formula_063": {
+    "en": "Acid dissociation constant",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Constante de disociación ácida"
+  },
+  "reference-data_fnote_063": {
+    "en": "For the dissociation of a weak acid HA.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "Para la disociación de un ácido débil HA."
+  },
+  "reference-data_formula_064": {
+    "en": "Base dissociation constant",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Constante de disociación básica"
+  },
+  "reference-data_fnote_064": {
+    "en": "For the reaction of a weak base B with water.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "Para la reacción de una base débil B con agua."
+  },
+  "reference-data_formula_065": {
+    "en": "pKa and pKb",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "pKa y pKb"
+  },
+  "reference-data_fnote_065": {
+    "en": "The negative logarithm of the acid or base dissociation constant.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "El logaritmo negativo de la constante de disociación ácida o básica."
+  },
+  "reference-data_formula_066": {
+    "en": "Ka, Kb and Kw",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Ka, Kb y Kw"
+  },
+  "reference-data_fnote_066": {
+    "en": "For a conjugate acid-base pair at the same temperature.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "Para un par conjugado ácido-base a la misma temperatura."
+  },
+  "reference-data_formula_067": {
+    "en": "Henderson-Hasselbalch",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Ecuación de Henderson-Hasselbalch"
+  },
+  "reference-data_fnote_067": {
+    "en": "For a buffer made from a weak acid and its conjugate base.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "Para una disolución reguladora hecha con un ácido débil y su base conjugada."
+  },
+  "reference-data_formula_068": {
+    "en": "Heat transferred",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Calor transferido"
+  },
+  "reference-data_fnote_068": {
+    "en": "c is specific heat capacity and deltaT is the temperature change.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "c es el calor específico y deltaT el cambio de temperatura."
+  },
+  "reference-data_formula_069": {
+    "en": "Standard enthalpy of reaction",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Entalpía estándar de reacción"
+  },
+  "reference-data_fnote_069": {
+    "en": "Use standard enthalpies of formation.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "Con entalpías estándar de formación."
+  },
+  "reference-data_formula_070": {
+    "en": "Standard entropy of reaction",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Entropía estándar de reacción"
+  },
+  "reference-data_fnote_070": {
+    "en": "Use standard entropies.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "Con entropías estándar."
+  },
+  "reference-data_formula_071": {
+    "en": "Standard Gibbs free energy of reaction",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Energía libre de Gibbs estándar de reacción"
+  },
+  "reference-data_fnote_071": {
+    "en": "Use standard Gibbs free energies of formation.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "Con energías libres de Gibbs estándar de formación."
+  },
+  "reference-data_formula_072": {
+    "en": "Gibbs free energy and temperature",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Energía libre de Gibbs y temperatura"
+  },
+  "reference-data_fnote_072": {
+    "en": "T is the temperature in kelvin.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "T es la temperatura en kelvin."
+  },
+  "reference-data_formula_073": {
+    "en": "Gibbs free energy and K",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Energía libre de Gibbs y K"
+  },
+  "reference-data_fnote_073": {
+    "en": "R is the gas constant and K is the equilibrium constant.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "R es la constante de los gases y K la constante de equilibrio."
+  },
+  "reference-data_formula_074": {
+    "en": "Gibbs free energy and cell potential",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Energía libre de Gibbs y potencial de celda"
+  },
+  "reference-data_fnote_074": {
+    "en": "n is moles of electrons, F is Faraday's constant and E° is standard potential.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "n son moles de electrones, F la constante de Faraday y E° el potencial estándar."
+  },
+  "reference-data_formula_075": {
+    "en": "Current",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Intensidad de corriente"
+  },
+  "reference-data_fnote_075": {
+    "en": "Current in amperes, charge in coulombs and time in seconds.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "Corriente en amperios, carga en culombios y tiempo en segundos."
+  },
+  "reference-data_formula_076": {
+    "en": "Nernst equation",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Ecuación de Nernst"
+  },
+  "reference-data_fnote_076": {
+    "en": "Q is the reaction quotient.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "Q es el cociente de reacción."
+  },
+  "reference-data_formula_077": {
+    "en": "Percent yield",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Rendimiento porcentual"
+  },
+  "reference-data_fnote_077": {
+    "en": "Both masses must be in the same unit.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "Ambas masas deben estar en la misma unidad."
+  },
+  "reference-data_formula_078": {
+    "en": "Percent composition",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Composición porcentual"
+  },
+  "reference-data_fnote_078": {
+    "en": "The mass of the element is taken from one mole of the compound.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "La masa del elemento se toma de un mol del compuesto."
+  },
+  "reference-data_formula_079": {
+    "en": "Dilution",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Dilución"
+  },
+  "reference-data_fnote_079": {
+    "en": "Moles of solute stay the same when a solution is diluted.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "Los moles de soluto no cambian al diluir una disolución."
+  },
+  "reference-data_formula_080": {
+    "en": "Hardy-Weinberg equilibrium",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Equilibrio de Hardy-Weinberg"
+  },
+  "reference-data_fnote_080": {
+    "en": "p + q = 1; p^2 and q^2 are homozygote frequencies.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "p + q = 1; p^2 y q^2 son frecuencias de homocigotos."
+  },
+  "reference-data_formula_081": {
+    "en": "Magnification",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Aumento"
+  },
+  "reference-data_fnote_081": {
+    "en": "Keep image and actual size in the same unit.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "Usar la misma unidad para la imagen y el tamaño real."
+  },
+  "reference-data_formula_082": {
+    "en": "Surface area to volume ratio",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Relación superficie-volumen"
+  },
+  "reference-data_fnote_082": {
+    "en": "Smaller cells generally have a larger ratio.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "Las células más pequeñas suelen tener una relación mayor."
+  },
+  "reference-data_formula_083": {
+    "en": "Cardiac output",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Gasto cardíaco"
+  },
+  "reference-data_fnote_083": {
+    "en": "Heart rate in beats per minute and stroke volume in litres per beat.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "Frecuencia cardíaca en latidos por minuto y volumen sistólico en litros por latido."
+  },
+  "reference-data_formula_084": {
+    "en": "Water potential",
+    "ctx": "formula name",
+    "vars": [],
+    "es": "Potencial hídrico"
+  },
+  "reference-data_fnote_084": {
+    "en": "psi_s is solute potential and psi_p is pressure potential.",
+    "ctx": "formula note",
+    "vars": [],
+    "es": "psi_s es el potencial de soluto y psi_p el potencial de presión."
+  },
+  "reference-data_constant_01": {
+    "en": "Speed of light in vacuum",
+    "ctx": "constant name",
+    "vars": [],
+    "es": "Velocidad de la luz en el vacío"
+  },
+  "reference-data_constant_02": {
+    "en": "Standard gravity",
+    "ctx": "constant name",
+    "vars": [],
+    "es": "Gravedad estándar"
+  },
+  "reference-data_constant_03": {
+    "en": "Gravitational constant",
+    "ctx": "constant name",
+    "vars": [],
+    "es": "Constante de gravitación universal"
+  },
+  "reference-data_constant_04": {
+    "en": "Planck constant",
+    "ctx": "constant name",
+    "vars": [],
+    "es": "Constante de Planck"
+  },
+  "reference-data_constant_05": {
+    "en": "Avogadro constant",
+    "ctx": "constant name",
+    "vars": [],
+    "es": "Constante de Avogadro"
+  },
+  "reference-data_constant_06": {
+    "en": "Ideal gas constant",
+    "ctx": "constant name",
+    "vars": [],
+    "es": "Constante de los gases ideales"
+  },
+  "reference-data_constant_07": {
+    "en": "Ideal gas constant (L atm)",
+    "ctx": "constant name",
+    "vars": [],
+    "es": "Constante de los gases ideales (L atm)"
+  },
+  "reference-data_constant_08": {
+    "en": "Boltzmann constant",
+    "ctx": "constant name",
+    "vars": [],
+    "es": "Constante de Boltzmann"
+  },
+  "reference-data_constant_09": {
+    "en": "Elementary charge",
+    "ctx": "constant name",
+    "vars": [],
+    "es": "Carga elemental"
+  },
+  "reference-data_constant_10": {
+    "en": "Electron mass",
+    "ctx": "constant name",
+    "vars": [],
+    "es": "Masa del electrón"
+  },
+  "reference-data_constant_11": {
+    "en": "Proton mass",
+    "ctx": "constant name",
+    "vars": [],
+    "es": "Masa del protón"
+  },
+  "reference-data_constant_12": {
+    "en": "Standard atmosphere",
+    "ctx": "constant name",
+    "vars": [],
+    "es": "Atmósfera estándar"
+  },
+  "reference-data_constant_13": {
+    "en": "Celsius zero in kelvin",
+    "ctx": "constant name",
+    "vars": [],
+    "es": "Cero Celsius en kelvin"
+  },
+  "reference-data_constant_14": {
+    "en": "Faraday's constant",
+    "ctx": "constant name",
+    "vars": [],
+    "es": "Constante de Faraday"
+  },
+  "reference-data_constant_15": {
+    "en": "Molar volume of an ideal gas at STP",
+    "ctx": "constant name",
+    "vars": [],
+    "es": "Volumen molar de un gas ideal en condiciones normales"
+  },
+  "reference-data_constant_16": {
+    "en": "Ion-product constant for water",
+    "ctx": "constant name",
+    "vars": [],
+    "es": "Constante del producto iónico del agua"
+  },
+  "reference-data_constant_17": {
+    "en": "Standard temperature",
+    "ctx": "constant name",
+    "vars": [],
+    "es": "Temperatura estándar"
+  },
+  "reference-data_constant_18": {
+    "en": "Standard pressure",
+    "ctx": "constant name",
+    "vars": [],
+    "es": "Presión estándar"
+  },
+  "reference-data_constant_19": {
+    "en": "Earth mass",
+    "ctx": "constant name",
+    "vars": [],
+    "es": "Masa de la Tierra"
+  },
+  "reference-data_constant_20": {
+    "en": "Earth mean radius",
+    "ctx": "constant name",
+    "vars": [],
+    "es": "Radio medio de la Tierra"
+  },
+  "reference-data_constant_unit_temp": {
+    "en": "at 25 °C",
+    "ctx": "constant unit",
+    "vars": [],
+    "es": "a 25 °C"
+  }
+}

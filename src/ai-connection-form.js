@@ -27,6 +27,7 @@ const {
   testOpenCode,
 } = require("./ai-connection");
 const { str } = require("./util");
+const { t, tp } = require("./strings");
 
 function renderAiConnectionForm(container, options) {
   const opts = options || {};
@@ -126,8 +127,8 @@ function renderAiConnectionForm(container, options) {
     const provider = api.provider;
     const kind = preset();
 
-    body.createDiv({ cls: "qt-label", text: "AI provider" });
-    const providerSelect = body.createEl("select", { cls: "qt-select", attr: { "aria-label": "AI provider" } });
+    body.createDiv({ cls: "qt-label", text: t("ai-connection-form_0002") });
+    const providerSelect = body.createEl("select", { cls: "qt-select", attr: { "aria-label": t("ai-connection-form_0003") } });
     for (const [id, item] of Object.entries(API_PRESETS)) {
       const recommended = isRecommendedProvider(id) ? " — recommended" : "";
       providerSelect.createEl("option", { value: id, text: `${item.label}${recommended}` });
@@ -156,21 +157,21 @@ function renderAiConnectionForm(container, options) {
     const keyUrl = keyPageUrl(provider);
     if (keyUrl) {
       const host = keyPageHost(provider);
-      const create = body.createEl("button", { text: "Create a key ↗", cls: "qt-ai-connect-create" });
-      create.setAttr("aria-label", "Create an API key in your browser");
+      const create = body.createEl("button", { text: t("ai-connection-form_0004"), cls: "qt-ai-connect-create" });
+      create.setAttr("aria-label", t("ai-connection-form_0037"));
       create.addEventListener("click", () => openExternal(keyUrl));
       body.createDiv({
         cls: "qt-hint",
-        text: `Opens ${host} in your browser. Sign in, create a key, copy it, then paste it below. This page stays in Obsidian.`,
+        text: t("ai-connection-form_0005", { host }),
       });
     }
 
     if (kind.kind === "openai" && !kind.base) {
-      body.createDiv({ cls: "qt-label", text: "Server address" });
+      body.createDiv({ cls: "qt-label", text: t("ai-connection-form_0006") });
       const url = body.createEl("input", {
         type: "text",
         cls: "qt-fsearch",
-        attr: { placeholder: "https://.../v1", "aria-label": "Server address" },
+        attr: { placeholder: t("ai-connection-form_0007"), "aria-label": t("ai-connection-form_0008") },
       });
       url.value = api.baseUrl || "";
       url.disabled = busy;
@@ -184,13 +185,13 @@ function renderAiConnectionForm(container, options) {
     }
 
     if (!local()) {
-      body.createDiv({ cls: "qt-label", text: "API key" });
+      body.createDiv({ cls: "qt-label", text: t("ai-connection-form_0009") });
       const keyInput = body.createEl("input", {
         type: "password",
         cls: "qt-fsearch",
         attr: {
           placeholder: savedKey() ? "Using a saved key — paste a new one to replace it" : "Paste your key",
-          "aria-label": "API key",
+          "aria-label": t("ai-connection-form_0010"),
         },
       });
       keyInput.value = pendingKey;
@@ -210,16 +211,16 @@ function renderAiConnectionForm(container, options) {
           : "Saved as plain text in this plugin's data.json, which syncs with your vault.",
       });
     } else {
-      body.createDiv({ cls: "qt-hint", text: "No key needed. Start the local server first, then fetch its models." });
+      body.createDiv({ cls: "qt-hint", text: t("ai-connection-form_0011") });
     }
 
     const actions = body.createDiv({ cls: "qt-ai-connect-actions" });
-    const fetchBtn = actions.createEl("button", { text: "Fetch models" });
+    const fetchBtn = actions.createEl("button", { text: t("ai-connection-form_0012") });
     fetchBtn.disabled = busy;
     fetchBtn.addEventListener("click", async () => {
       await runFetch();
     });
-    const testBtn = actions.createEl("button", { text: "Test connection", cls: "mod-cta" });
+    const testBtn = actions.createEl("button", { text: t("ai-connection-form_0013"), cls: "mod-cta" });
     testBtn.disabled = busy;
     testBtn.addEventListener("click", async () => {
       await runTest();
@@ -230,8 +231,8 @@ function renderAiConnectionForm(container, options) {
       text: statusText(),
     });
 
-    body.createDiv({ cls: "qt-label", text: "Model" });
-    const modelSelect = body.createEl("select", { cls: "qt-select", attr: { "aria-label": "Model" } });
+    body.createDiv({ cls: "qt-label", text: t("ai-connection-form_0014") });
+    const modelSelect = body.createEl("select", { cls: "qt-select", attr: { "aria-label": t("ai-connection-form_0015") } });
     const ids = [];
     const add = (id) => {
       const value = str(id).trim();
@@ -245,7 +246,7 @@ function renderAiConnectionForm(container, options) {
       text: currentModel() || ids.length ? "Choose a model" : "No model yet — press Fetch models",
     });
     for (const id of ids) modelSelect.createEl("option", { value: id, text: id });
-    modelSelect.createEl("option", { value: "__other__", text: "Other model…" });
+    modelSelect.createEl("option", { value: "__other__", text: t("ai-connection-form_0016") });
     modelSelect.value = otherVisible ? "__other__" : currentModel() && ids.includes(currentModel()) ? currentModel() : currentModel() ? "__other__" : "";
     modelSelect.disabled = busy;
     modelSelect.addEventListener("change", () => {
@@ -272,11 +273,11 @@ function renderAiConnectionForm(container, options) {
     });
 
     if (otherVisible) {
-      body.createDiv({ cls: "qt-label", text: "Model name" });
+      body.createDiv({ cls: "qt-label", text: t("ai-connection-form_0017") });
       const other = body.createEl("input", {
         type: "text",
         cls: "qt-fsearch",
-        attr: { placeholder: "exact model id", "aria-label": "Model name" },
+        attr: { placeholder: t("ai-connection-form_0018"), "aria-label": t("ai-connection-form_0019") },
       });
       other.value = currentModel();
       other.disabled = busy;
@@ -290,7 +291,7 @@ function renderAiConnectionForm(container, options) {
       });
     }
 
-    continueBtn = body.createEl("button", { text: "Continue to import", cls: "mod-cta qt-primary" });
+    continueBtn = body.createEl("button", { text: t("ai-connection-form_0020"), cls: "mod-cta qt-primary" });
     continueBtn.disabled = !canContinue();
     continueBtn.addEventListener("click", async () => {
       await finish();
@@ -301,29 +302,29 @@ function renderAiConnectionForm(container, options) {
     const manual = ai.managed === false;
     const installed = openCodeInstalled(plugin);
 
-    body.createDiv({ cls: "qt-label", text: "OpenCode agent" });
+    body.createDiv({ cls: "qt-label", text: t("ai-connection-form_0021") });
     body.createDiv({
       cls: "qt-hint",
       text:
-        "OpenCode is the recommended desktop setup. It runs on this computer, can read notes and use tools, and keeps its provider login in OpenCode's own config.",
+        t("ai-connection-form_0022"),
     });
 
     if (!installed) {
       body.createDiv({
         cls: "qt-hint",
         text:
-          "The installer downloads the supported OpenCode 1.x build from GitHub, checks its SHA-256, and keeps it outside your vault. It only runs while Obsidian is open.",
+          t("ai-connection-form_0023"),
       });
       body.createDiv({
         cls: "qt-hint",
-        text: "Step 1: press Install OpenCode once and wait until it finishes. Do not press it twice and do not close this window.",
+        text: t("ai-connection-form_0024"),
       });
-      const install = body.createEl("button", { text: "Install OpenCode", cls: "mod-cta qt-primary" });
+      const install = body.createEl("button", { text: t("ai-connection-form_0025"), cls: "mod-cta qt-primary" });
       install.disabled = busy;
       install.addEventListener("click", async () => {
         if (install.disabled) return;
         install.disabled = true;
-        install.setText("Installing... (wait, do not close)");
+        install.setText(t("ai-connection-form_0001"));
         await installOpenCode();
       });
     } else {
@@ -334,8 +335,8 @@ function renderAiConnectionForm(container, options) {
           : `OpenCode is installed${ai.installedVersion ? ` (v${ai.installedVersion})` : ""}.`,
       });
 
-      body.createDiv({ cls: "qt-label", text: "OpenCode provider" });
-      const providerSelect = body.createEl("select", { cls: "qt-select", attr: { "aria-label": "OpenCode provider" } });
+      body.createDiv({ cls: "qt-label", text: t("ai-connection-form_0026") });
+      const providerSelect = body.createEl("select", { cls: "qt-select", attr: { "aria-label": t("ai-connection-form_0027") } });
       for (const [id, label] of PROVIDERS) providerSelect.createEl("option", { value: id, text: label });
       providerSelect.value = ocProvider;
       providerSelect.disabled = busy;
@@ -343,18 +344,18 @@ function renderAiConnectionForm(container, options) {
         ocProvider = providerSelect.value;
       });
 
-      body.createDiv({ cls: "qt-hint", text: "Paste a provider key, or skip this if OpenCode is already signed in." });
+      body.createDiv({ cls: "qt-hint", text: t("ai-connection-form_0028") });
       const keyInput = body.createEl("input", {
         type: "password",
         cls: "qt-fsearch",
-        attr: { placeholder: "Paste provider key (optional)", "aria-label": "OpenCode provider key" },
+        attr: { placeholder: t("ai-connection-form_0029"), "aria-label": t("ai-connection-form_0030") },
       });
       keyInput.value = ocKey;
       keyInput.disabled = busy;
       keyInput.addEventListener("input", () => {
         ocKey = keyInput.value;
       });
-      const save = body.createEl("button", { text: "Save provider key" });
+      const save = body.createEl("button", { text: t("ai-connection-form_0031") });
       save.disabled = busy || !ocKey.trim();
       keyInput.addEventListener("input", () => {
         save.disabled = busy || !ocKey.trim();
@@ -375,12 +376,12 @@ function renderAiConnectionForm(container, options) {
       });
 
       const actions = body.createDiv({ cls: "qt-ai-connect-actions" });
-      const test = actions.createEl("button", { text: "Test OpenCode", cls: "mod-cta" });
+      const test = actions.createEl("button", { text: t("ai-connection-form_0032"), cls: "mod-cta" });
       test.disabled = busy;
       test.addEventListener("click", async () => {
         await runOpenCodeTest();
       });
-      const settings = actions.createEl("button", { text: "More AI settings" });
+      const settings = actions.createEl("button", { text: t("ai-connection-form_0033") });
       settings.disabled = busy;
       settings.addEventListener("click", () => plugin.openSettings());
     }
@@ -390,7 +391,7 @@ function renderAiConnectionForm(container, options) {
       text: statusText(),
     });
 
-    continueBtn = body.createEl("button", { text: "Continue to import", cls: "mod-cta qt-primary" });
+    continueBtn = body.createEl("button", { text: t("ai-connection-form_0034"), cls: "mod-cta qt-primary" });
     continueBtn.disabled = !canContinue();
     continueBtn.addEventListener("click", async () => {
       await finish();
@@ -399,7 +400,7 @@ function renderAiConnectionForm(container, options) {
 
   function drawOffline(body) {
     body
-      .createEl("button", { text: "Paste questions instead (works offline)", cls: "qt-ai-connect-offline" })
+      .createEl("button", { text: t("ai-connection-form_0035"), cls: "qt-ai-connect-offline" })
       .addEventListener("click", () => {
         if (typeof opts.onOffline === "function") opts.onOffline();
         plugin.openQuickAdd();
@@ -545,7 +546,7 @@ function renderAiConnectionForm(container, options) {
 /* Kept local so the provider label lookup stays with the form's imports. */
 function providerLabelFor(id) {
   const preset = API_PRESETS[id];
-  return preset ? preset.label : "This provider";
+  return preset ? preset.label : t("ai-connection-form_0036");
 }
 
 module.exports = { renderAiConnectionForm };

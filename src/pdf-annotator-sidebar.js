@@ -6,6 +6,7 @@
  */
 const { str } = require("./util");
 const { filterAnnotations, normalizeTags } = require("./pdf-annotations");
+const { t, tp } = require("./strings");
 
 const MAX_ROWS = 500;
 
@@ -89,10 +90,10 @@ function renderSidebar(container, model, handlers) {
   el.empty();
   const wrap = el.createDiv({ cls: "qt-pdf-sidebar" });
   const head = wrap.createDiv({ cls: "qt-pdf-sidebar-head" });
-  head.createEl("h4", { text: "Annotations" });
+  head.createEl("h4", { text: t("pdf-annotator-sidebar_0001") });
   head.createSpan({ cls: "qt-pdf-sidebar-count", text: `${data.rows.length} of ${data.total || 0}` });
   head
-    .createEl("button", { text: "Hide sidebar", cls: "qt-pdf-sidebar-hide" })
+    .createEl("button", { text: t("pdf-annotator-sidebar_0002"), cls: "qt-pdf-sidebar-hide" })
     .addEventListener("click", () => h.onToggle && h.onToggle(false));
 
   const filters = wrap.createDiv({ cls: "qt-pdf-sidebar-filters" });
@@ -101,13 +102,13 @@ function renderSidebar(container, model, handlers) {
   search.placeholder = "Search notes, quotes and tags";
   search.value = str(data.query);
   search.addEventListener("input", () => h.onQuery && h.onQuery(search.value));
-  const select = filters.createEl("select", { cls: "dropdown", attr: { "aria-label": "Filter annotations by type" } });
-  select.createEl("option", { value: "", text: "All types" });
+  const select = filters.createEl("select", { cls: "dropdown", attr: { "aria-label": t("pdf-annotator-sidebar_0003") } });
+  select.createEl("option", { value: "", text: t("pdf-annotator-sidebar_0004") });
   for (const type of Array.isArray(data.types) ? data.types : []) select.createEl("option", { value: type, text: type });
   select.value = str(data.type);
   select.addEventListener("change", () => h.onType && h.onType(select.value));
 
-  const shortcut = wrap.createDiv({ cls: "qt-pdf-sidebar-shortcut", text: "Press A to toggle this sidebar." });
+  const shortcut = wrap.createDiv({ cls: "qt-pdf-sidebar-shortcut", text: t("pdf-annotator-sidebar_0005") });
   shortcut.setAttr("aria-hidden", "true");
 
   if (!data.rows.length) {
@@ -147,7 +148,7 @@ function renderSidebar(container, model, handlers) {
     if (row.note) item.createDiv({ cls: "qt-pdf-sidebar-note", text: row.note }).addEventListener("click", jump);
     if (row.tags.length) {
       const tags = item.createDiv({ cls: "qt-row qt-pdf-tags" });
-      for (const tag of row.tags) tags.createSpan({ cls: "qt-pdf-tag", text: `#${tag}` });
+      for (const tag of row.tags) tags.createSpan({ cls: "qt-pdf-tag", text: t("pdf-annotator-sidebar_0006", { tag }) });
     }
     const actions = item.createDiv({ cls: "qt-pdf-sidebar-actions" });
     const action = (label, cls, handler) =>
@@ -167,12 +168,12 @@ function renderSidebar(container, model, handlers) {
       area.value = row.note;
       const buttons = editor.createDiv({ cls: "qt-row qt-pdf-sidebar-actions" });
       buttons
-        .createEl("button", { text: "Save note", cls: "mod-cta" })
+        .createEl("button", { text: t("pdf-annotator-sidebar_0007"), cls: "mod-cta" })
         .addEventListener("click", (event) => {
           if (event && event.stopPropagation) event.stopPropagation();
           if (h.onSaveNote) h.onSaveNote(row.id, area.value);
         });
-      buttons.createEl("button", { text: "Cancel" }).addEventListener("click", (event) => {
+      buttons.createEl("button", { text: t("pdf-annotator-sidebar_0008") }).addEventListener("click", (event) => {
         if (event && event.stopPropagation) event.stopPropagation();
         if (h.onCancelEdit) h.onCancelEdit();
       });
@@ -182,15 +183,15 @@ function renderSidebar(container, model, handlers) {
       const input = editor.createEl("input", { cls: "qt-input", type: "text" });
       input.setAttribute("aria-label", "Annotation tags");
       input.value = row.tags.map((tag) => `#${tag}`).join(" ");
-      editor.createDiv({ cls: "qt-hint", text: "Up to 6 tags, comma separated, no hash needed." });
+      editor.createDiv({ cls: "qt-hint", text: t("pdf-annotator-sidebar_0009") });
       const buttons = editor.createDiv({ cls: "qt-row qt-pdf-sidebar-actions" });
       buttons
-        .createEl("button", { text: "Save tags", cls: "mod-cta" })
+        .createEl("button", { text: t("pdf-annotator-sidebar_0010"), cls: "mod-cta" })
         .addEventListener("click", (event) => {
           if (event && event.stopPropagation) event.stopPropagation();
           if (h.onSaveTags) h.onSaveTags(row.id, input.value);
         });
-      buttons.createEl("button", { text: "Cancel" }).addEventListener("click", (event) => {
+      buttons.createEl("button", { text: t("pdf-annotator-sidebar_0011") }).addEventListener("click", (event) => {
         if (event && event.stopPropagation) event.stopPropagation();
         if (h.onCancelEdit) h.onCancelEdit();
       });

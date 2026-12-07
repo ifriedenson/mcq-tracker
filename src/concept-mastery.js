@@ -1,15 +1,16 @@
 "use strict";
 const { str } = require("./util");
 const { creditSummary } = require("./stats");
+const { t, tp } = require("./strings");
 
 /* Mastery per source note. Questions and cards written from a note carry
  * `source_note`, so practice accuracy can be grouped back to the note that
  * taught the idea. Nothing leaves the vault and no note content is read. */
 
 const MASTERY_BANDS = [
-  { id: "weak", label: "Needs work" },
-  { id: "developing", label: "Developing" },
-  { id: "strong", label: "Strong" },
+  { id: "weak", label: t("concept-mastery_0001") },
+  { id: "developing", label: t("concept-mastery_0002") },
+  { id: "strong", label: t("concept-mastery_0003") },
 ];
 
 function masteryBand(accuracy) {

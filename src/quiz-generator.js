@@ -10,6 +10,7 @@
 const { str } = require("./util");
 const { formatChoiceSet, normalizeTrueFalse, parseChoiceSet } = require("./answer-types");
 const { retrievePassages } = require("./context-retrieval");
+const { t, tp } = require("./strings");
 
 const QUIZ_LANGUAGES = [
   "English",
@@ -37,9 +38,9 @@ const QUIZ_LANGUAGES = [
 ];
 
 const QUIZ_TYPES = [
-  { id: "mcq", label: "Multiple choice (one answer)", instruction: "one correct answer, four choices" },
-  { id: "multi", label: "Select all that apply", instruction: "two or three correct choices, answer as a comma-separated letter set" },
-  { id: "true_false", label: "True / false", instruction: 'choices exactly ["True","False"], answer "True" or "False"' },
+  { id: "mcq", label: t("quiz-generator_0001"), instruction: "one correct answer, four choices" },
+  { id: "multi", label: t("quiz-generator_0002"), instruction: "two or three correct choices, answer as a comma-separated letter set" },
+  { id: "true_false", label: t("quiz-generator_0003"), instruction: 'choices exactly ["True","False"], answer "True" or "False"' },
 ];
 
 const QUIZ_TYPE_IDS = QUIZ_TYPES.map((type) => type.id);
@@ -55,7 +56,7 @@ const QUIZ_SOURCE_MODES = ["notes", "prompt", "pdfs", "paste"];
 
 function normalizeSourceMode(value) {
   const text = str(value).trim().toLowerCase();
-  return QUIZ_SOURCE_MODES.includes(text) ? text : "notes";
+  return QUIZ_SOURCE_MODES.includes(text) ? text : t("quiz-generator_0004");
 }
 
 /** Up to three unique vault PDF paths. The plugin checks the files themselves. */
@@ -78,7 +79,7 @@ function normalizeTypes(value) {
 
 function normalizeLanguage(value) {
   const text = str(value).trim();
-  return QUIZ_LANGUAGES.includes(text) ? text : "English";
+  return QUIZ_LANGUAGES.includes(text) ? text : t("quiz-generator_0005");
 }
 
 function normalizeQuizGenerator(value) {

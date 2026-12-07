@@ -2,6 +2,7 @@
 const { QtModal } = require("./a11y");
 const { Modal, Notice } = require("obsidian");
 const { summarize } = require("./agent-edit-review");
+const { t, tp } = require("./strings");
 
 const STATUS_LABELS = {
   added: "New note",
@@ -23,7 +24,7 @@ class AgentEditReviewModal extends QtModal {
     const { contentEl } = this;
     contentEl.empty();
     contentEl.addClass("qt-agent-review");
-    contentEl.createEl("h3", { text: "Review agent edits" });
+    contentEl.createEl("h3", { text: t("agent-edit-review-modal_0003") });
     contentEl.createEl("p", {
       cls: "setting-item-description",
       text:
@@ -49,7 +50,7 @@ class AgentEditReviewModal extends QtModal {
       const counts = change.diff.added || change.diff.removed ? ` +${change.diff.added} -${change.diff.removed}` : "";
       if (counts) head.createSpan({ cls: "qt-agent-count", text: counts.trim() });
       const show = head.createEl("button", {
-        text: "Show in note",
+        text: t("agent-edit-review-modal_0004"),
         cls: "qt-link",
         attr: { "aria-label": `Show the proposed change to ${change.path} in its note` },
       });
@@ -70,9 +71,9 @@ class AgentEditReviewModal extends QtModal {
     }
 
     const row = contentEl.createDiv({ cls: "qt-row" });
-    const discard = row.createEl("button", { text: "Discard all", cls: "qt-grow" });
+    const discard = row.createEl("button", { text: t("agent-edit-review-modal_0005"), cls: "qt-grow" });
     discard.addEventListener("click", () => this.close());
-    const apply = row.createEl("button", { text: "Apply selected", cls: "mod-cta qt-grow" });
+    const apply = row.createEl("button", { text: t("agent-edit-review-modal_0006"), cls: "mod-cta qt-grow" });
     apply.addEventListener("click", () => this.apply());
     this.applyButton = apply;
   }
@@ -93,21 +94,19 @@ class AgentEditReviewModal extends QtModal {
     this.applying = true;
     if (this.applyButton) {
       this.applyButton.disabled = true;
-      this.applyButton.setText("Applying...");
+      this.applyButton.setText(t("agent-edit-review-modal_0001"));
     }
     try {
       const result = await this.plugin.applyAgentEdits(this.changes, paths);
       const applied = (result && result.applied) || [];
       const conflicts = (result && result.conflicts) || [];
       if (applied.length) {
-        new Notice(
-          `Applied agent edits to ${applied.length} note${applied.length === 1 ? "" : "s"}. Use "AI: undo the last agent edits" to reverse them.`,
+        new Notice(`Applied agent edits to ${applied.length} note${applied.length === 1 ? "" : "s"}. Use "AI: undo the last agent edits" to reverse them.`,
           8000
         );
       }
       if (conflicts.length) {
-        new Notice(
-          `Skipped ${conflicts.length} note${conflicts.length === 1 ? "" : "s"} because they changed after the agent finished. Apply them again if you still want them.`,
+        new Notice(`Skipped ${conflicts.length} note${conflicts.length === 1 ? "" : "s"} because they changed after the agent finished. Apply them again if you still want them.`,
           10000
         );
       }
@@ -117,7 +116,7 @@ class AgentEditReviewModal extends QtModal {
     } catch (e) {
       if (this.applyButton) {
         this.applyButton.disabled = false;
-        this.applyButton.setText("Apply selected");
+        this.applyButton.setText(t("agent-edit-review-modal_0002"));
       }
       new Notice(`Could not apply the agent edits: ${e && e.message ? e.message : e}`, 10000);
     } finally {

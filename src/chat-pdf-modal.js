@@ -3,6 +3,7 @@ const { QtModal } = require("./a11y");
 const { Modal } = require("obsidian");
 const chatPdf = require("./chat-pdf");
 const { str } = require("./util");
+const { t, tp } = require("./strings");
 
 /**
  * Choices for attaching a vault PDF. The modal only returns a path and page
@@ -11,7 +12,7 @@ const { str } = require("./util");
  */
 class PdfAttachModal extends QtModal {
   qtDialogLabel() {
-    return "Attach a PDF";
+    return t("chat-pdf-modal_0013");
   }
 
   constructor(app, pdfs, onSubmit) {
@@ -25,28 +26,28 @@ class PdfAttachModal extends QtModal {
     const { contentEl } = this;
     contentEl.empty();
     if (this.titleEl && typeof this.titleEl.setText === "function") {
-      this.titleEl.setText("Attach a PDF");
+      this.titleEl.setText(t("chat-pdf-modal_0001"));
     }
     contentEl.createDiv({
       cls: "qt-hint",
-      text: "The PDF's text layer is read on this device. Nothing is sent until you press Send in the Study agent, and the text counts against the same chat budget.",
+      text: t("chat-pdf-modal_0004"),
     });
     const searchRow = contentEl.createDiv({ cls: "qt-row qt-small-row" });
     this.search = searchRow.createEl("input", {
       type: "text",
-      attr: { placeholder: "Search PDFs in the vault", "aria-label": "Search PDFs" },
+      attr: { placeholder: t("chat-pdf-modal_0005"), "aria-label": t("chat-pdf-modal_0006") },
     });
     this.search.addEventListener("input", () => this.refresh());
 
     const pdfRow = contentEl.createDiv({ cls: "qt-row qt-small-row" });
-    pdfRow.createSpan({ text: "PDF" });
-    this.select = pdfRow.createEl("select", { cls: "dropdown", attr: { "aria-label": "PDF to attach" } });
+    pdfRow.createSpan({ text: t("chat-pdf-modal_0007") });
+    this.select = pdfRow.createEl("select", { cls: "dropdown", attr: { "aria-label": t("chat-pdf-modal_0008") } });
 
     const pageRow = contentEl.createDiv({ cls: "qt-row qt-small-row" });
-    pageRow.createSpan({ text: "Pages" });
+    pageRow.createSpan({ text: t("chat-pdf-modal_0009") });
     this.pagesInput = pageRow.createEl("input", {
       type: "text",
-      attr: { placeholder: chatPdf.DEFAULT_PAGES, "aria-label": "Pages to attach" },
+      attr: { placeholder: chatPdf.DEFAULT_PAGES, "aria-label": t("chat-pdf-modal_0010") },
     });
     this.pagesInput.value = chatPdf.DEFAULT_PAGES;
     contentEl.createDiv({
@@ -56,9 +57,9 @@ class PdfAttachModal extends QtModal {
     this.statusEl = contentEl.createDiv({ cls: "qt-hint" });
 
     const actions = contentEl.createDiv({ cls: "qt-row qt-small-row" });
-    this.attachBtn = actions.createEl("button", { text: "Attach", cls: "mod-cta" });
+    this.attachBtn = actions.createEl("button", { text: t("chat-pdf-modal_0011"), cls: "mod-cta" });
     this.attachBtn.addEventListener("click", () => this.submit());
-    const cancel = actions.createEl("button", { text: "Cancel" });
+    const cancel = actions.createEl("button", { text: t("chat-pdf-modal_0012") });
     cancel.addEventListener("click", () => this.close());
     this.refresh();
   }
@@ -92,7 +93,7 @@ class PdfAttachModal extends QtModal {
     const path = str(this.select && this.select.value).trim();
     const pages = str(this.pagesInput && this.pagesInput.value).trim();
     if (!path) {
-      if (this.statusEl) this.statusEl.setText("Choose a PDF first.");
+      if (this.statusEl) this.statusEl.setText(t("chat-pdf-modal_0002"));
       return false;
     }
     const specError = chatPdf.pageSpecError(pages);
@@ -106,7 +107,7 @@ class PdfAttachModal extends QtModal {
     }
     this.busy = true;
     if (this.attachBtn) this.attachBtn.disabled = true;
-    if (this.statusEl) this.statusEl.setText("Reading the PDF text on this device...");
+    if (this.statusEl) this.statusEl.setText(t("chat-pdf-modal_0003"));
     let result;
     try {
       result = await this.onSubmit({ path, pages });

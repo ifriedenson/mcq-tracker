@@ -1,6 +1,7 @@
 "use strict";
 const { QtModal } = require("./a11y");
 const { Modal } = require("obsidian");
+const { t, tp } = require("./strings");
 
 class HotkeyAuditModal extends QtModal {
   constructor(app, report) {
@@ -20,7 +21,7 @@ class HotkeyAuditModal extends QtModal {
   render() {
     const el = this.contentEl;
     el.empty();
-    el.createEl("h2", { text: "Hotkey audit" });
+    el.createEl("h2", { text: t("hotkey-audit-modal_0001") });
     const report = this.report;
 
     if (!report.available) {
@@ -34,7 +35,7 @@ class HotkeyAuditModal extends QtModal {
 
     el.createEl("p", {
       cls: "setting-item-description",
-      text: "A read-only check of MCQ Tracker's assigned shortcuts against Obsidian's own commands. Nothing is changed.",
+      text: t("hotkey-audit-modal_0002"),
     });
     el.createDiv({
       cls: "qt-hotkey-audit-counts",
@@ -43,7 +44,7 @@ class HotkeyAuditModal extends QtModal {
 
     if (!report.conflicts.length) {
       const clear = el.createDiv({ cls: "qt-hotkey-audit-clear" });
-      clear.createEl("strong", { text: "No collisions found." });
+      clear.createEl("strong", { text: t("hotkey-audit-modal_0003") });
       clear.createEl("p", {
         text:
           report.pluginBindingCount === 0
@@ -65,7 +66,7 @@ class HotkeyAuditModal extends QtModal {
       const body = row.createDiv({ cls: "qt-hotkey-audit-body" });
       body.createEl("strong", { text: conflict.command.name });
       body.createDiv({ cls: "qt-hotkey-audit-command", text: conflict.command.id });
-      body.createDiv({ cls: "qt-hotkey-audit-core-label", text: "Obsidian core:" });
+      body.createDiv({ cls: "qt-hotkey-audit-core-label", text: t("hotkey-audit-modal_0004") });
       for (const core of conflict.core) {
         body.createDiv({
           cls: "qt-hotkey-audit-core",
@@ -78,7 +79,7 @@ class HotkeyAuditModal extends QtModal {
 
   renderActions(el) {
     const actions = el.createDiv({ cls: "qt-hotkey-audit-actions" });
-    actions.createEl("button", { text: "Close", cls: "mod-cta" }).addEventListener("click", () => this.close());
+    actions.createEl("button", { text: t("hotkey-audit-modal_0005"), cls: "mod-cta" }).addEventListener("click", () => this.close());
   }
 }
 

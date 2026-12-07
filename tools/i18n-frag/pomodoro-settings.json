@@ -1,0 +1,80 @@
+{
+  "pomodoro-settings_0001": {
+    "en": "Enable Pomodoro",
+    "es": "Activar el pomodoro",
+    "ctx": ".setName @27",
+    "vars": []
+  },
+  "pomodoro-settings_0002": {
+    "en": "Adds a timer view, ribbon button, status-bar clock and commands.",
+    "es": "Añade una vista de temporizador, un botón en la cinta, un reloj en la barra de estado y comandos.",
+    "ctx": ".setDesc @28",
+    "vars": []
+  },
+  "pomodoro-settings_0003": {
+    "en": "Start breaks automatically",
+    "es": "Empezar los descansos automáticamente",
+    "ctx": ".setName @63",
+    "vars": []
+  },
+  "pomodoro-settings_0004": {
+    "en": "When a focus phase ends, start the break without pressing Start.",
+    "es": "Cuando termina una fase de concentración, empezar el descanso sin pulsar Empezar.",
+    "ctx": ".setDesc @64",
+    "vars": []
+  },
+  "pomodoro-settings_0005": {
+    "en": "Start focus automatically",
+    "es": "Empezar la concentración automáticamente",
+    "ctx": ".setName @72",
+    "vars": []
+  },
+  "pomodoro-settings_0006": {
+    "en": "When a break ends, start the next focus phase automatically.",
+    "es": "Cuando termina un descanso, empezar la siguiente fase de concentración automáticamente.",
+    "ctx": ".setDesc @73",
+    "vars": []
+  },
+  "pomodoro-settings_0007": {
+    "en": "Sound when a phase ends",
+    "es": "Sonido al terminar una fase",
+    "ctx": ".setName @81",
+    "vars": []
+  },
+  "pomodoro-settings_0008": {
+    "en": "Play a short local chime when a focus or break phase completes. It uses the system audio output; no sound file is downloaded.",
+    "es": "Reproduce un breve aviso al completar una fase de concentración o de descanso. Usa la salida de audio del sistema; no se descarga ningún archivo de sonido.",
+    "ctx": ".setDesc @82",
+    "vars": []
+  },
+  "pomodoro-settings_0009": {
+    "en": "Open the timer",
+    "es": "Abrir el temporizador",
+    "ctx": ".setName @90",
+    "vars": []
+  },
+  "pomodoro-settings_0010": {
+    "en": "The status-bar clock and ribbon button open the same view.",
+    "es": "El reloj de la barra de estado y el botón de la cinta abren la misma vista.",
+    "ctx": ".setDesc @91",
+    "vars": []
+  },
+  "pomodoro-settings_0011": {
+    "en": "Open Pomodoro",
+    "es": "Abrir el pomodoro",
+    "ctx": ".setButtonText @92",
+    "vars": []
+  },
+  "pomodoro-settings_0012": {
+    "en": "Pomodoro",
+    "es": "Pomodoro",
+    "ctx": "prop text: @21",
+    "vars": []
+  },
+  "pomodoro-settings_0013": {
+    "en": "A local focus timer with work, short-break and long-break phases. It is separate from the practice timer and stores only timer state in plugin data.",
+    "es": "Un temporizador de concentración local con fases de trabajo, descansos cortos y descansos largos. Es independiente del temporizador de práctica y solo guarda el estado del temporizador en los datos del plugin.",
+    "ctx": "prop text: @24",
+    "vars": []
+  }
+}

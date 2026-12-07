@@ -8,6 +8,7 @@ const { ItemView, Notice } = require("obsidian");
 const { VIEW_TYPE_TABLE_CONTROLS } = require("./constants");
 const { errorDetail, str } = require("./util");
 const { focusFingerprint, focusMatches } = require("./view-helpers");
+const { t, tp } = require("./strings");
 
 /** Spoken names for the labels that carry an arrow or a symbol. */
 const SPOKEN_LABELS = {
@@ -23,7 +24,7 @@ const SPOKEN_LABELS = {
 /** Button groups, in the upstream order (Align, Move, Edit, Sort, More). */
 const TABLE_CONTROL_GROUPS = [
   {
-    label: "Align",
+    label: t("table-controls-view_0001"),
     actions: [
       ["tables-align-left", "Left"],
       ["tables-align-center", "Center"],
@@ -31,7 +32,7 @@ const TABLE_CONTROL_GROUPS = [
     ],
   },
   {
-    label: "Move",
+    label: t("table-controls-view_0002"),
     actions: [
       ["tables-move-row-down", "Row ↓"],
       ["tables-move-row-up", "Row ↑"],
@@ -41,7 +42,7 @@ const TABLE_CONTROL_GROUPS = [
     ],
   },
   {
-    label: "Edit",
+    label: t("table-controls-view_0003"),
     actions: [
       ["tables-insert-row-above", "Row above"],
       ["tables-insert-row-below", "Row below"],
@@ -52,7 +53,7 @@ const TABLE_CONTROL_GROUPS = [
     ],
   },
   {
-    label: "Sort and formulas",
+    label: t("table-controls-view_0004"),
     actions: [
       ["tables-sort-asc", "Sort ↑"],
       ["tables-sort-desc", "Sort ↓"],
@@ -60,7 +61,7 @@ const TABLE_CONTROL_GROUPS = [
     ],
   },
   {
-    label: "More",
+    label: t("table-controls-view_0005"),
     actions: [
       ["tables-format", "Format table"],
       ["tables-export-csv", "CSV"],
@@ -144,7 +145,7 @@ class TableControlsView extends ItemView {
   paint(container) {
     container.empty();
     const root = container.createDiv({ cls: "qt-table-controls" });
-    root.createEl("h3", { cls: "qt-table-controls-title", text: "Advanced Tables" });
+    root.createEl("h3", { cls: "qt-table-controls-title", text: t("table-controls-view_0006") });
     const context = this.plugin && typeof this.plugin.activeTableContext === "function" ? this.plugin.activeTableContext() : null;
     const status = root.createEl("p", { cls: "qt-table-controls-status", attr: { role: "status", "aria-live": "polite" } });
     status.setText(

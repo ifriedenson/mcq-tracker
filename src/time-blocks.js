@@ -6,6 +6,7 @@
  * second task system.
  */
 const { boundedText, hashString, str } = require("./util");
+const { t, tp } = require("./strings");
 
 const MAX_BLOCKS = 2000;
 const MAX_PROJECTS = 100;
@@ -1093,13 +1094,13 @@ function parseRoutineRule(value) {
   const raw = str(value).toLowerCase().replace(/^every\s+/, "").replace(/[.!]+$/, "").trim();
   if (!raw) return null;
   const all = [0, 1, 2, 3, 4, 5, 6];
-  if (/^(daily|day|each day)$/.test(raw)) return { days: all, monthlyDay: 0, label: "Daily" };
-  if (/^weekdays?$/.test(raw) || /^monday\s*(?:to|[-–—])\s*friday$/.test(raw)) return { days: [1, 2, 3, 4, 5], monthlyDay: 0, label: "Weekdays" };
-  if (/^weekends?$/.test(raw)) return { days: [0, 6], monthlyDay: 0, label: "Weekends" };
+  if (/^(daily|day|each day)$/.test(raw)) return { days: all, monthlyDay: 0, label: t("time-blocks_0001") };
+  if (/^weekdays?$/.test(raw) || /^monday\s*(?:to|[-–—])\s*friday$/.test(raw)) return { days: [1, 2, 3, 4, 5], monthlyDay: 0, label: t("time-blocks_0002") };
+  if (/^weekends?$/.test(raw)) return { days: [0, 6], monthlyDay: 0, label: t("time-blocks_0003") };
   const monthly = /^(?:monthly|month|every month)\s+on\s+(?:the\s+)?(\d{1,2})(?:st|nd|rd|th)?$/.exec(raw);
   if (monthly) {
     const day = Number(monthly[1]);
-    if (day >= 1 && day <= 31) return { days: [], monthlyDay: day, label: `Monthly on ${day}` };
+    if (day >= 1 && day <= 31) return { days: [], monthlyDay: day, label: t("time-blocks_0004", { day }) };
     return null;
   }
   const parts = raw.replace(/\band\b/g, ",").split(/[,/&]+/).map((part) => part.trim()).filter(Boolean);

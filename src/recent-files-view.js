@@ -2,6 +2,7 @@
 const { ItemView, Notice } = require("obsidian");
 const { VIEW_TYPE_RECENT_FILES } = require("./constants");
 const recentFiles = require("./recent-files");
+const { t, tp } = require("./strings");
 
 /*
  * Recent Files view. Obsidian already knows the last opened files, so this
@@ -90,16 +91,16 @@ class RecentFilesView extends ItemView {
     this.contentEl.empty();
     this.contentEl.addClass("qt-recent");
     const head = this.contentEl.createDiv({ cls: "qt-recent-head" });
-    head.createEl("h3", { text: "Recent files" });
-    head.createEl("button", { text: "Refresh", cls: "qt-recent-refresh" }).addEventListener("click", () => this.render());
+    head.createEl("h3", { text: t("recent-files-view_0003") });
+    head.createEl("button", { text: t("recent-files-view_0004"), cls: "qt-recent-refresh" }).addEventListener("click", () => this.render());
 
     const controls = this.contentEl.createDiv({ cls: "qt-recent-controls" });
     const search = controls.createEl("input", {
       cls: "qt-recent-search",
       attr: {
         type: "search",
-        placeholder: "Filter recent files",
-        "aria-label": "Filter recent files",
+        placeholder: t("recent-files-view_0005"),
+        "aria-label": t("recent-files-view_0006"),
         name: "qt-recent-filter",
         autocomplete: "off",
       },
@@ -129,7 +130,7 @@ class RecentFilesView extends ItemView {
     this.renderRows(list, rows);
     this.contentEl.createDiv({
       cls: "qt-recent-note",
-      text: "Recent order comes from Obsidian. Pins and the search filter are local; no note is copied or modified.",
+      text: t("recent-files-view_0007"),
     });
   }
 
@@ -167,12 +168,12 @@ class RecentFilesView extends ItemView {
     const app = this.app || {};
     const file = app.vault && typeof app.vault.getAbstractFileByPath === "function" ? app.vault.getAbstractFileByPath(path) : null;
     if (!file) {
-      new Notice(`Could not find ${path}.`);
+      new Notice(t("recent-files-view_0001", { path }));
       return;
     }
     const leaf = app.workspace && typeof app.workspace.getLeaf === "function" ? app.workspace.getLeaf("tab") : null;
     if (!leaf || typeof leaf.openFile !== "function") {
-      new Notice("This Obsidian build cannot open that file from the recent list.");
+      new Notice(t("recent-files-view_0002"));
       return;
     }
     leaf.openFile(file);

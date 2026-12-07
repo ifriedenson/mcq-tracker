@@ -1,0 +1,10 @@
+{
+  "mochi-export_0001": {
+    "en": "{:version {MOCHI_VERSION}, :decks [{body}]}\\n",
+    "ctx": "returned text @59",
+    "vars": [
+      "MOCHI_VERSION",
+      "body"
+    ]
+  }
+}

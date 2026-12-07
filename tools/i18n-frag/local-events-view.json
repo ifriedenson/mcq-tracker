@@ -1,0 +1,152 @@
+{
+  "local-events-view_0001": {
+    "en": "Category",
+    "ctx": "prop text: @70",
+    "vars": []
+  },
+  "local-events-view_0002": {
+    "en": "Category",
+    "ctx": "prop \"aria-label\": @71",
+    "vars": []
+  },
+  "local-events-view_0003": {
+    "en": "Colour",
+    "ctx": "prop text: @75",
+    "vars": []
+  },
+  "local-events-view_0004": {
+    "en": "Colour",
+    "ctx": "prop \"aria-label\": @76",
+    "vars": []
+  },
+  "local-events-view_0005": {
+    "en": "Repeat",
+    "ctx": "prop text: @80",
+    "vars": []
+  },
+  "local-events-view_0006": {
+    "en": "Repeat",
+    "ctx": "prop \"aria-label\": @81",
+    "vars": []
+  },
+  "local-events-view_0007": {
+    "en": "Description",
+    "ctx": "prop text: @91",
+    "vars": []
+  },
+  "local-events-view_0008": {
+    "en": "Description",
+    "ctx": "prop \"aria-label\": @92",
+    "vars": []
+  },
+  "local-events-view_0009": {
+    "en": "Cancel",
+    "ctx": "prop text: @96",
+    "vars": []
+  },
+  "local-events-view_0010": {
+    "en": "Save",
+    "ctx": "prop text: @97",
+    "vars": []
+  },
+  "local-events-view_0011": {
+    "en": "Local events is off",
+    "ctx": "prop text: @238",
+    "vars": []
+  },
+  "local-events-view_0012": {
+    "en": "Turn it on in Settings → Local events.",
+    "ctx": "prop text: @239",
+    "vars": []
+  },
+  "local-events-view_0013": {
+    "en": "Open settings",
+    "ctx": "prop text: @240",
+    "vars": []
+  },
+  "local-events-view_0014": {
+    "en": "Local events",
+    "ctx": "prop text: @245",
+    "vars": []
+  },
+  "local-events-view_0015": {
+    "en": "Stored in plugin data and separate from imported .ics feeds and Full Calendar notes. Recurrence is expanded locally.",
+    "ctx": "prop text: @246",
+    "vars": []
+  },
+  "local-events-view_0016": {
+    "en": "New event",
+    "ctx": "prop text: @249",
+    "vars": []
+  },
+  "local-events-view_0017": {
+    "en": "Today",
+    "ctx": "prop text: @251",
+    "vars": []
+  },
+  "local-events-view_0018": {
+    "en": "Previous month",
+    "ctx": "prop text: @253",
+    "vars": []
+  },
+  "local-events-view_0019": {
+    "en": "Today",
+    "ctx": "prop text: @254",
+    "vars": []
+  },
+  "local-events-view_0020": {
+    "en": "Next month",
+    "ctx": "prop text: @255",
+    "vars": []
+  },
+  "local-events-view_0021": {
+    "en": "Event category",
+    "ctx": "prop \"aria-label\": @258",
+    "vars": []
+  },
+  "local-events-view_0022": {
+    "en": "No events on this day.",
+    "ctx": "prop text: @322",
+    "vars": []
+  },
+  "local-events-view_0023": {
+    "en": "Edit",
+    "ctx": "prop text: @334",
+    "vars": []
+  },
+  "local-events-view_0024": {
+    "en": "Delete",
+    "ctx": "prop text: @336",
+    "vars": []
+  },
+  "local-events-view_0025": {
+    "en": "Previous day",
+    "ctx": "prop text: @352",
+    "vars": []
+  },
+  "local-events-view_0026": {
+    "en": "Next day",
+    "ctx": "prop text: @359",
+    "vars": []
+  },
+  "local-events-view_0027": {
+    "en": "Events this day",
+    "ctx": "prop text: @378",
+    "vars": []
+  },
+  "local-events-view_0028": {
+    "en": "No events on this day.",
+    "ctx": "prop text: @380",
+    "vars": []
+  },
+  "local-events-view_0029": {
+    "en": "Edit",
+    "ctx": "prop text: @397",
+    "vars": []
+  },
+  "local-events-view_0030": {
+    "en": "Delete",
+    "ctx": "prop text: @399",
+    "vars": []
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "assignments-view_0001": {
+    "en": "Assignments are off",
+    "ctx": "prop text: @52",
+    "vars": []
+  },
+  "assignments-view_0002": {
+    "en": "Turn the Assignments module back on under Settings, Global, Modules.",
+    "ctx": "prop text: @53",
+    "vars": []
+  },
+  "assignments-view_0003": {
+    "en": "Open settings",
+    "ctx": "prop text: @54",
+    "vars": []
+  },
+  "assignments-view_0004": {
+    "en": "Gradebook",
+    "ctx": "prop text: @63",
+    "vars": []
+  },
+  "assignments-view_0005": {
+    "en": "Assignments & grades",
+    "ctx": "prop text: @64",
+    "vars": []
+  },
+  "assignments-view_0006": {
+    "en": "Add a deadline, a score and a course target; the gradebook does the rest.",
+    "ctx": "prop text: @66",
+    "vars": []
+  },
+  "assignments-view_0007": {
+    "en": "Add assignment",
+    "ctx": "prop text: @87",
+    "vars": []
+  },
+  "assignments-view_0008": {
+    "en": "Assignment settings",
+    "ctx": "prop text: @88",
+    "vars": []
+  },
+  "assignments-view_0009": {
+    "en": "Estimated workload",
+    "ctx": "prop text: @104",
+    "vars": []
+  },
+  "assignments-view_0010": {
+    "en": "Credit-weighted GPA",
+    "ctx": "prop text: @118",
+    "vars": []
+  },
+  "assignments-view_0011": {
+    "en": "Courses",
+    "ctx": "prop text: @133",
+    "vars": []
+  },
+  "assignments-view_0012": {
+    "en": "Add your first assignment",
+    "ctx": "prop text: @136",
+    "vars": []
+  },
+  "assignments-view_0013": {
+    "en": "Assignments are ordinary notes with a due date, course, category weight and optional score. Use Add assignment above to start.",
+    "ctx": "prop text: @137",
+    "vars": []
+  },
+  "assignments-view_0014": {
+    "en": "Tasks",
+    "ctx": "prop text: @143",
+    "vars": []
+  },
+  "assignments-view_0015": {
+    "en": "Start here",
+    "ctx": "prop text: @151",
+    "vars": []
+  },
+  "assignments-view_0016": {
+    "en": "One place for every deadline",
+    "ctx": "prop text: @152",
+    "vars": []
+  },
+  "assignments-view_0017": {
+    "en": "Add your first assignment above. Each one is an ordinary note, so it stays searchable and works with your other notes.",
+    "ctx": "prop text: @155",
+    "vars": []
+  },
+  "assignments-view_0018": {
+    "en": "Filter assignments",
+    "ctx": "prop \"aria-label\": @173",
+    "vars": []
+  },
+  "assignments-view_0019": {
+    "en": "Practice this course",
+    "ctx": "prop text: @219",
+    "vars": []
+  },
+  "assignments-view_0020": {
+    "en": "Add assignment",
+    "ctx": "prop text: @221",
+    "vars": []
+  },
+  "assignments-view_0021": {
+    "en": "No due date",
+    "ctx": "prop label : @257",
+    "vars": []
+  },
+  "assignments-view_0022": {
+    "en": "Open",
+    "ctx": "prop text: @261",
+    "vars": []
+  },
+  "assignments-view_0023": {
+    "en": "Mark done",
+    "ctx": "prop text: @265",
+    "vars": []
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "pdf_0001": {
+    "en": "I couldn't read the page range \"{s}\". Use something like 1-10 or 2,4,6-8.",
+    "ctx": "thrown error @15",
+    "vars": [
+      "s"
+    ]
+  },
+  "pdf_0002": {
+    "en": "That page range has no pages (the document has {total}).",
+    "ctx": "thrown error @20",
+    "vars": [
+      "total"
+    ]
+  },
+  "pdf_0003": {
+    "en": "This version of Obsidian can't read PDFs from plugins.",
+    "ctx": "thrown error @541",
+    "vars": []
+  },
+  "pdf_0004": {
+    "en": "That PDF is empty. Choose a PDF with selectable text, or paste the questions instead.",
+    "ctx": "thrown error @542",
+    "vars": []
+  },
+  "pdf_0005": {
+    "en": "I couldn't open that PDF. It may be damaged or password-protected. Remove its password or export a new PDF with selectable text, then try again.",
+    "ctx": "thrown error @554",
+    "vars": []
+  },
+  "pdf_0006": {
+    "en": "This version of Obsidian can't read PDFs from plugins.",
+    "ctx": "thrown error @663",
+    "vars": []
+  },
+  "pdf_0007": {
+    "en": "I couldn't open that PDF. It may be damaged or password protected.",
+    "ctx": "thrown error @669",
+    "vars": []
+  },
+  "pdf_0008": {
+    "en": "This version of Obsidian can't read PDFs from plugins.",
+    "ctx": "thrown error @705",
+    "vars": []
+  },
+  "pdf_0009": {
+    "en": "I couldn't open that PDF. It may be damaged or password protected.",
+    "ctx": "thrown error @711",
+    "vars": []
+  }
+}

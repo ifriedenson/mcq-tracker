@@ -9,6 +9,7 @@
 const { ItemView } = require("obsidian");
 const { VIEW_TYPE_CAPABILITY_MAP } = require("./constants");
 const { CAPABILITY_GROUPS, capabilityAiItems } = require("./capability-map");
+const { t, tp } = require("./strings");
 
 class CapabilityMapView extends ItemView {
   constructor(leaf, plugin) {
@@ -21,7 +22,7 @@ class CapabilityMapView extends ItemView {
   }
 
   getDisplayText() {
-    return "What this can do";
+    return t("capability-map-view_0001");
   }
 
   getIcon() {
@@ -46,10 +47,10 @@ class CapabilityMapView extends ItemView {
     const root = el.createDiv({ cls: "qt-wrap qt-capability-map" });
 
     const header = root.createDiv({ cls: "qt-capability-header" });
-    header.createEl("h2", { text: "What this can do" });
+    header.createEl("h2", { text: t("capability-map-view_0001") });
     header.createDiv({
       cls: "qt-capability-lead",
-      text: "Every row starts the thing it describes. Rows marked Needs AI only work after you turn AI on and add a provider, or run the OpenCode agent on a computer.",
+      text: t("capability-map-view_0002"),
     });
 
     for (const group of CAPABILITY_GROUPS) {
@@ -63,7 +64,7 @@ class CapabilityMapView extends ItemView {
         const button = row.createEl("button", { cls: "qt-capability-item", text: label, attr: { type: "button" } });
         button.addEventListener("click", () => this.runItem(item));
         row.createDiv({ cls: "qt-capability-plain", text: item.plain });
-        if (item.needsAi) row.createSpan({ cls: "qt-capability-ai", text: "Needs AI" });
+        if (item.needsAi) row.createSpan({ cls: "qt-capability-ai", text: t("capability-map-view_0003") });
       }
     }
 
@@ -71,7 +72,7 @@ class CapabilityMapView extends ItemView {
     if (ai.length) {
       root.createEl("p", {
         cls: "qt-capability-foot",
-        text: `${ai.length} of these rows need AI: ${ai.map((item) => item.label).join(", ")}. Everything else works with AI turned off.`,
+        text: t("capability-map-view_0004", { count: ai.length, names: ai.map((item) => item.label).join(", ") }),
       });
     }
   }

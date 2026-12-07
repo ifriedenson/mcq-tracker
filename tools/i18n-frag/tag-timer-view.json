@@ -1,0 +1,66 @@
+{
+  "tag-timer-view_0001": {
+    "en": "Stop",
+    "ctx": "prop text: @141",
+    "vars": []
+  },
+  "tag-timer-view_0002": {
+    "en": "Reset",
+    "ctx": "prop text: @143",
+    "vars": []
+  },
+  "tag-timer-view_0003": {
+    "en": "Per-tag analytics",
+    "ctx": "prop text: @152",
+    "vars": []
+  },
+  "tag-timer-view_0004": {
+    "en": "No completed sessions yet. Stop a timer to record one.",
+    "ctx": "prop text: @158",
+    "vars": []
+  },
+  "tag-timer-view_0005": {
+    "en": "{today}{total} total · {sessions}",
+    "es": "{today}{total} en total · {sessions}",
+    "ctx": "analytics row (rebuilt, human)",
+    "vars": [
+      "today",
+      "total",
+      "sessions"
+    ]
+  },
+  "tag-timer-view_0006": {
+    "en": "Tag timers",
+    "ctx": "prop text: @176",
+    "vars": []
+  },
+  "tag-timer-view_0007": {
+    "en": "Add a timer line such as #study/biology stopwatch or #study/chemistry countdown 25.",
+    "ctx": "prop text: @179",
+    "vars": []
+  },
+  "tag-timer-view_0005-today": {
+    "en": "{elapsed} today · ",
+    "es": "{elapsed} hoy · ",
+    "ctx": "today prefix (rebuilt, human)",
+    "vars": [
+      "elapsed"
+    ]
+  },
+  "tag-timer-view_0005-sessions.one": {
+    "en": "{n} session",
+    "es": "{n} sesión",
+    "ctx": "sessions plural one (rebuilt, human)",
+    "vars": [
+      "n"
+    ]
+  },
+  "tag-timer-view_0005-sessions.other": {
+    "en": "{n} sessions",
+    "es": "{n} sesiones",
+    "ctx": "sessions plural other (rebuilt, human)",
+    "vars": [
+      "n"
+    ]
+  }
+}

@@ -10,32 +10,33 @@
 const { addDays, clamp, fmtDate, localDate, str } = require("./util");
 const { stringifyYaml } = require("obsidian");
 const courseIdentity = require("./course-identity");
+const { t, tp } = require("./strings");
 
 const ASSIGNMENT_TYPES = [
-  { id: "homework", label: "Homework", category: "homework" },
-  { id: "quiz", label: "Quiz", category: "quiz" },
-  { id: "test", label: "Test", category: "test" },
-  { id: "exam", label: "Exam", category: "exam" },
-  { id: "project", label: "Project or paper", category: "project" },
-  { id: "other", label: "Other", category: "other" },
+  { id: "homework", label: t("assignments_0001"), category: "homework" },
+  { id: "quiz", label: t("assignments_0002"), category: "quiz" },
+  { id: "test", label: t("assignments_0003"), category: "test" },
+  { id: "exam", label: t("assignments_0004"), category: "exam" },
+  { id: "project", label: t("assignments_0005"), category: "project" },
+  { id: "other", label: t("assignments_0006"), category: "other" },
 ];
 
 const ASSIGNMENT_CATEGORIES = [
-  { id: "homework", label: "Homework", weight: 25 },
-  { id: "quiz", label: "Quizzes", weight: 20 },
-  { id: "test", label: "Tests", weight: 25 },
-  { id: "exam", label: "Exams", weight: 20 },
-  { id: "project", label: "Projects and papers", weight: 10 },
-  { id: "other", label: "Other", weight: 0 },
+  { id: "homework", label: t("assignments_0007"), weight: 25 },
+  { id: "quiz", label: t("assignments_0008"), weight: 20 },
+  { id: "test", label: t("assignments_0009"), weight: 25 },
+  { id: "exam", label: t("assignments_0010"), weight: 20 },
+  { id: "project", label: t("assignments_0011"), weight: 10 },
+  { id: "other", label: t("assignments_0012"), weight: 0 },
 ];
 
 const ASSIGNMENT_STATUSES = [
-  { id: "todo", label: "To do" },
-  { id: "in-progress", label: "In progress" },
-  { id: "submitted", label: "Submitted" },
-  { id: "graded", label: "Graded" },
-  { id: "missing", label: "Missing" },
-  { id: "excused", label: "Excused" },
+  { id: "todo", label: t("assignments_0013") },
+  { id: "in-progress", label: t("assignments_0014") },
+  { id: "submitted", label: t("assignments_0015") },
+  { id: "graded", label: t("assignments_0016") },
+  { id: "missing", label: t("assignments_0017") },
+  { id: "excused", label: t("assignments_0018") },
 ];
 
 const DEFAULT_ASSIGNMENT_SETTINGS = {
@@ -140,7 +141,7 @@ function normalizeStatus(value, checked) {
 
 function statusLabel(status) {
   const row = ASSIGNMENT_STATUSES.find((s) => s.id === status);
-  return row ? row.label : "To do";
+  return row ? row.label : t("assignments_0019");
 }
 
 function isDone(status) {
@@ -160,7 +161,7 @@ function typeId(value) {
 
 function typeLabel(type) {
   const row = ASSIGNMENT_TYPES.find((t) => t.id === type);
-  return row ? row.label : "Assignment";
+  return row ? row.label : t("assignments_0020");
 }
 
 function categoryFor(type, explicit) {
@@ -567,13 +568,13 @@ function assignmentStats(assignments, settings, options) {
 }
 
 function dueState(assignment, today) {
-  if (!assignment || !assignment.due) return { id: "no-date", label: "No date", days: null };
+  if (!assignment || !assignment.due) return { id: "no-date", label: t("assignments_0021"), days: null };
   const days = dayDiff(today, assignment.due);
   if (days === null) return { id: "no-date", label: assignment.due, days: null };
   if (days < 0) return { id: "overdue", label: `${Math.abs(days)} day${Math.abs(days) === 1 ? "" : "s"} overdue`, days };
-  if (days === 0) return { id: "today", label: "Due today", days };
-  if (days === 1) return { id: "soon", label: "Due tomorrow", days };
-  if (days <= 7) return { id: "soon", label: `Due in ${days} days`, days };
+  if (days === 0) return { id: "today", label: t("assignments_0022"), days };
+  if (days === 1) return { id: "soon", label: t("assignments_0023"), days };
+  if (days <= 7) return { id: "soon", label: t("assignments_0024", { days }), days };
   return { id: "upcoming", label: assignment.due, days };
 }
 

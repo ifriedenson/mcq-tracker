@@ -14,13 +14,14 @@ const { extractRationale } = require("./notes");
 const { parseCardBody } = require("./cards");
 const { buildDueQueue } = require("./due-queue");
 const { loadQuestionData, renderMarkdownInto } = require("./view-helpers");
+const { t, tp } = require("./strings");
 
 const MIXED_LIMIT = 20;
 const MIXED_GRADES = {
-  again: { label: "Again", key: "1", correct: false, conf: 0, rating: 1 },
-  hard: { label: "Hard", key: "2", correct: true, conf: 1, rating: 2 },
-  good: { label: "Good", key: "3", correct: true, conf: 2, rating: 3 },
-  easy: { label: "Easy", key: "4", correct: true, conf: 3, rating: 4 },
+  again: { label: t("mixed-review_0002"), key: "1", correct: false, conf: 0, rating: 1 },
+  hard: { label: t("mixed-review_0003"), key: "2", correct: true, conf: 1, rating: 2 },
+  good: { label: t("mixed-review_0004"), key: "3", correct: true, conf: 2, rating: 3 },
+  easy: { label: t("mixed-review_0005"), key: "4", correct: true, conf: 3, rating: 4 },
 };
 
 function gradeKey(value) {
@@ -162,8 +163,8 @@ class MixedReviewModal extends QtModal {
     if (this.state === "summary") return this.renderSummary(root);
     if (!this.queue.length) return this.renderEmpty(root);
     if (this.loading || !this.current) {
-      root.createEl("h2", { text: "Mixed review" });
-      root.createDiv({ cls: "qt-hint", text: "Loading the next item…" });
+      root.createEl("h2", { text: t("mixed-review_0006") });
+      root.createDiv({ cls: "qt-hint", text: t("mixed-review_0007") });
       return;
     }
     this.renderReview(root);
@@ -171,25 +172,25 @@ class MixedReviewModal extends QtModal {
 
   renderEmpty(root) {
     const wrap = root || this.contentEl.createDiv({ cls: "qt-wrap qt-mixed" });
-    wrap.createEl("h2", { text: "Mixed review" });
+    wrap.createEl("h2", { text: t("mixed-review_0008") });
     const card = wrap.createDiv({ cls: "qt-onboard-card" });
-    card.createEl("h3", { text: "Nothing due across modules" });
+    card.createEl("h3", { text: t("mixed-review_0009") });
     card.createDiv({
       cls: "qt-onboard-text",
-      text: "Turn on both MCQ Tracker and Flashcards, and add or review some questions and flashcards. Due work from both modules will be woven into one session.",
+      text: t("mixed-review_0010"),
     });
     const row = card.createDiv({ cls: "qt-row" });
-    row.createEl("button", { text: "Open due queue", cls: "mod-cta" }).addEventListener("click", () => {
+    row.createEl("button", { text: t("mixed-review_0011"), cls: "mod-cta" }).addEventListener("click", () => {
       this.plugin.openDueQueue();
       this.close();
     });
-    row.createEl("button", { text: "Close" }).addEventListener("click", () => this.close());
+    row.createEl("button", { text: t("mixed-review_0012") }).addEventListener("click", () => this.close());
   }
 
   renderReview(root) {
     const row = this.current.row;
     const top = root.createDiv({ cls: "qt-row qt-mixed-top" });
-    const close = top.createEl("button", { text: "Close", cls: "qt-link" });
+    const close = top.createEl("button", { text: t("mixed-review_0013"), cls: "qt-link" });
     close.addEventListener("click", () => this.close());
     top.createDiv({
       cls: "qt-mixed-progress",
@@ -208,18 +209,18 @@ class MixedReviewModal extends QtModal {
     else this.renderCard(box);
 
     if (!this.revealed) {
-      const show = root.createEl("button", { text: "Show answer", cls: "mod-cta qt-primary qt-cards-show" });
+      const show = root.createEl("button", { text: t("mixed-review_0014"), cls: "mod-cta qt-primary qt-cards-show" });
       show.addEventListener("click", () => this.reveal());
-      root.createDiv({ cls: "qt-hint", text: "Recall the answer first, then reveal it and rate how well you did." });
+      root.createDiv({ cls: "qt-hint", text: t("mixed-review_0015") });
       return;
     }
 
     this.renderRatings(root);
 
     const foot = root.createDiv({ cls: "qt-mixed-foot" });
-    const open = foot.createEl("button", { text: "Open note", cls: "qt-link" });
+    const open = foot.createEl("button", { text: t("mixed-review_0016"), cls: "qt-link" });
     open.addEventListener("click", () => this.app.workspace.getLeaf("tab").openFile(row.source.file));
-    foot.createDiv({ cls: "qt-hint", text: "Ratings save to the note and the shared scheduler immediately." });
+    foot.createDiv({ cls: "qt-hint", text: t("mixed-review_0017") });
   }
 
   renderQuestion(box) {
@@ -240,11 +241,11 @@ class MixedReviewModal extends QtModal {
 
     if (!this.revealed) return;
     const answer = box.createDiv({ cls: "qt-cards-box qt-cards-answer qt-mixed-answer" });
-    answer.createDiv({ cls: "qt-cards-answer-label", text: "Answer" });
+    answer.createDiv({ cls: "qt-cards-answer-label", text: t("mixed-review_0018") });
     if (data.key) answer.createDiv({ cls: "qt-mixed-key", text: `Correct answer: ${data.key}` });
     const rationale = extractRationale(sections.answer) || sections.answer;
     if (rationale) this.md(rationale, answer.createDiv({ cls: "qt-cards-back" }), this.current.row.path);
-    else answer.createDiv({ cls: "qt-hint", text: "This note has no answer text to show." });
+    else answer.createDiv({ cls: "qt-hint", text: t("mixed-review_0019") });
   }
 
   renderCard(box) {
@@ -256,14 +257,14 @@ class MixedReviewModal extends QtModal {
     const front = box.createDiv({ cls: "qt-cards-front" });
     this.md(body.front || "*This card has no front.*", front.createDiv({ cls: "qt-cards-term" }), this.current.row.path);
     if (body.cardType === "image-occlusion") {
-      box.createDiv({ cls: "qt-hint", text: "Open this card in Flashcards to see the diagram mask." });
+      box.createDiv({ cls: "qt-hint", text: t("mixed-review_0020") });
     }
     if (!this.revealed) return;
     const answer = box.createDiv({ cls: "qt-cards-box qt-cards-answer qt-mixed-answer" });
     answer.createDiv({ cls: "qt-cards-answer-label", text: body.kind === "vocab" ? "Definition" : "Answer" });
     this.md(body.back || "*This card has no answer.*", answer.createDiv({ cls: "qt-cards-back" }), this.current.row.path);
     if (body.example) {
-      answer.createDiv({ cls: "qt-cards-answer-label", text: "Example" });
+      answer.createDiv({ cls: "qt-cards-answer-label", text: t("mixed-review_0021") });
       this.md(body.example, answer.createDiv({ cls: "qt-cards-example" }), this.current.row.path);
     }
   }
@@ -276,7 +277,7 @@ class MixedReviewModal extends QtModal {
       if (this.busy) button.disabled = true;
       button.addEventListener("click", () => this.rate(grade));
     }
-    root.createDiv({ cls: "qt-hint", text: "Again means not recalled; Hard, Good and Easy mark it recalled and schedule it." });
+    root.createDiv({ cls: "qt-hint", text: t("mixed-review_0022") });
   }
 
   reveal() {
@@ -297,7 +298,7 @@ class MixedReviewModal extends QtModal {
           ? await this.plugin.recordAttempt(row.source.file, mixedQuestionAttempt(key, seconds))
           : await this.plugin.recordCardReview(row.source, key, seconds);
       if (summary && summary.queued) {
-        new Notice("Saved offline. This result will be written when the vault is available.", 6000);
+        new Notice(t("mixed-review_0001"), 6000);
       }
       this.session.reviewed++;
       if (key !== "again") this.session.correct++;
@@ -322,7 +323,7 @@ class MixedReviewModal extends QtModal {
   renderSummary(root) {
     const s = this.session;
     const card = root.createDiv({ cls: "qt-onboard-card" });
-    card.createEl("h3", { text: "Mixed review complete" });
+    card.createEl("h3", { text: t("mixed-review_0023") });
     card.createDiv({
       cls: "qt-onboard-text",
       text: `${s.reviewed} item${s.reviewed === 1 ? "" : "s"} reviewed · ${s.correct} recalled.`,
@@ -332,12 +333,12 @@ class MixedReviewModal extends QtModal {
       text: `Again ${s.grades.again} · Hard ${s.grades.hard} · Good ${s.grades.good} · Easy ${s.grades.easy}`,
     });
     const row = card.createDiv({ cls: "qt-row" });
-    row.createEl("button", { text: "Review again", cls: "mod-cta qt-primary" }).addEventListener("click", () => this.rebuild());
-    row.createEl("button", { text: "Open due queue" }).addEventListener("click", () => {
+    row.createEl("button", { text: t("mixed-review_0024"), cls: "mod-cta qt-primary" }).addEventListener("click", () => this.rebuild());
+    row.createEl("button", { text: t("mixed-review_0025") }).addEventListener("click", () => {
       this.plugin.openDueQueue();
       this.close();
     });
-    row.createEl("button", { text: "Close" }).addEventListener("click", () => this.close());
+    row.createEl("button", { text: t("mixed-review_0026") }).addEventListener("click", () => this.close());
   }
 
   onClose() {

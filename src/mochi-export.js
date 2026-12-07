@@ -13,6 +13,7 @@
  */
 const { str } = require("./util");
 const { zipStore } = require("./zip-write");
+const { t, tp } = require("./strings");
 
 const MOCHI_VERSION = 2;
 
@@ -56,7 +57,7 @@ function cardsToMochiEdn(records) {
       return `{:name ${ednString(deck.name)}, :cards [${cards.join(", ")}]}`;
     })
     .join(", ");
-  return `{:version ${MOCHI_VERSION}, :decks [${body}]}\n`;
+  return t("mochi-export_0001", { MOCHI_VERSION, body });
 }
 
 /** The complete .mochi archive: one stored `data.edn` entry. */

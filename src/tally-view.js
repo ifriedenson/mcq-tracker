@@ -5,6 +5,7 @@
  * scratchpad for self-marking a practice run.
  */
 const { MarkdownRenderChild } = require("obsidian");
+const { t, tp } = require("./strings");
 const {
   formatTallyClock,
   normalizeTallyState,
@@ -114,15 +115,15 @@ class TallyBlock extends MarkdownRenderChild {
     this.statsEl.setAttr("aria-live", "polite");
 
     const stepRow = root.createDiv({ cls: "qt-tally-steps" });
-    stepRow.createSpan({ cls: "qt-tally-step-label", text: "Step" });
+    stepRow.createSpan({ cls: "qt-tally-step-label", text: t("tally-view_0001") });
     this.stepButtons = [];
     for (const step of this.parsed.steps) {
-      const el = stepRow.createEl("button", { cls: "qt-tally-step", text: `×${step}` });
-      el.setAttr("aria-label", `Count ${step} at a time`);
+      const el = stepRow.createEl("button", { cls: "qt-tally-step", text: t("tally-view_0002", { step }) });
+      el.setAttr("aria-label", t("tally-view_0004", { step }));
       el.addEventListener("click", () => this.chooseStep(step).catch(() => {}));
       this.stepButtons.push({ el, step });
     }
-    const reset = stepRow.createEl("button", { cls: "qt-tally-reset", text: "Reset" });
+    const reset = stepRow.createEl("button", { cls: "qt-tally-reset", text: t("tally-view_0003") });
     reset.addEventListener("click", () => this.act("reset").catch(() => {}));
 
     this.messageEl = root.createDiv({ cls: "qt-tally-message", text: this.message });

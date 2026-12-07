@@ -8,6 +8,7 @@
  */
 
 const tableFormulas = require("./table-formulas");
+const { t, tp } = require("./strings");
 
 const MAX_TABLE_ROWS = 500;
 const MAX_TABLE_COLUMNS = 40;
@@ -16,51 +17,51 @@ const MAX_CELL_LENGTH = 4000;
 
 /** Structural actions exposed by the table toolbar. */
 const TABLE_STRUCTURE_ACTIONS = [
-  { id: "row-insert-below", kind: "structure", short: "+ Row", label: "Insert row below" },
-  { id: "row-insert-above", kind: "structure", short: "R↑", label: "Insert row above" },
-  { id: "row-delete", kind: "structure", short: "− Row", label: "Delete row" },
-  { id: "row-move-up", kind: "structure", short: "↑ Row", label: "Move row up" },
-  { id: "row-move-down", kind: "structure", short: "↓ Row", label: "Move row down" },
-  { id: "column-insert-right", kind: "structure", short: "+ Col", label: "Insert column right" },
-  { id: "column-insert-left", kind: "structure", short: "C←", label: "Insert column left" },
-  { id: "column-delete", kind: "structure", short: "− Col", label: "Delete column" },
-  { id: "column-move-left", kind: "structure", short: "← Col", label: "Move column left" },
-  { id: "column-move-right", kind: "structure", short: "→ Col", label: "Move column right" },
+  { id: "row-insert-below", kind: "structure", short: "+ Row", label: t("table-editor_0001") },
+  { id: "row-insert-above", kind: "structure", short: "R↑", label: t("table-editor_0002") },
+  { id: "row-delete", kind: "structure", short: "− Row", label: t("table-editor_0003") },
+  { id: "row-move-up", kind: "structure", short: "↑ Row", label: t("table-editor_0004") },
+  { id: "row-move-down", kind: "structure", short: "↓ Row", label: t("table-editor_0005") },
+  { id: "column-insert-right", kind: "structure", short: "+ Col", label: t("table-editor_0006") },
+  { id: "column-insert-left", kind: "structure", short: "C←", label: t("table-editor_0007") },
+  { id: "column-delete", kind: "structure", short: "− Col", label: t("table-editor_0008") },
+  { id: "column-move-left", kind: "structure", short: "← Col", label: t("table-editor_0009") },
+  { id: "column-move-right", kind: "structure", short: "→ Col", label: t("table-editor_0010") },
 ];
 
 /** Formatting and column-alignment actions exposed beside the structural ones. */
 const TABLE_FORMAT_ACTIONS = [
-  { id: "cell-bold", kind: "format", format: "bold", short: "B", label: "Bold cell text" },
-  { id: "cell-italic", kind: "format", format: "italic", short: "I", label: "Italic cell text" },
-  { id: "cell-code", kind: "format", format: "code", short: "Code", label: "Inline code" },
-  { id: "cell-strikethrough", kind: "format", format: "strikethrough", short: "S", label: "Strikethrough cell text" },
-  { id: "column-align-left", kind: "align", align: "left", short: "L", label: "Align column left" },
-  { id: "column-align-center", kind: "align", align: "center", short: "C", label: "Align column center" },
-  { id: "column-align-right", kind: "align", align: "right", short: "R", label: "Align column right" },
-  { id: "column-align-default", kind: "align", align: "none", short: "Def", label: "Default column alignment" },
+  { id: "cell-bold", kind: "format", format: "bold", short: "B", label: t("table-editor_0011") },
+  { id: "cell-italic", kind: "format", format: "italic", short: "I", label: t("table-editor_0012") },
+  { id: "cell-code", kind: "format", format: "code", short: "Code", label: t("table-editor_0013") },
+  { id: "cell-strikethrough", kind: "format", format: "strikethrough", short: "S", label: t("table-editor_0014") },
+  { id: "column-align-left", kind: "align", align: "left", short: "L", label: t("table-editor_0015") },
+  { id: "column-align-center", kind: "align", align: "center", short: "C", label: t("table-editor_0016") },
+  { id: "column-align-right", kind: "align", align: "right", short: "R", label: t("table-editor_0017") },
+  { id: "column-align-default", kind: "align", align: "none", short: "Def", label: t("table-editor_0018") },
 ];
 
 const TABLE_SORT_ACTIONS = [
-  { id: "table-sort-asc", kind: "sort", direction: "asc", short: "↑", label: "Sort rows ascending by this column" },
-  { id: "table-sort-desc", kind: "sort", direction: "desc", short: "↓", label: "Sort rows descending by this column" },
+  { id: "table-sort-asc", kind: "sort", direction: "asc", short: "↑", label: t("table-editor_0019") },
+  { id: "table-sort-desc", kind: "sort", direction: "desc", short: "↓", label: t("table-editor_0020") },
 ];
 
 const TABLE_FORMULA_ACTIONS = [
-  { id: "table-formulas", kind: "formula", short: "Σ", label: "Evaluate table formulas" },
-  { id: "table-csv", kind: "export", short: "CSV", label: "Copy table as CSV" },
+  { id: "table-formulas", kind: "formula", short: "Σ", label: t("table-editor_0021") },
+  { id: "table-csv", kind: "export", short: "CSV", label: t("table-editor_0022") },
 ];
 
 /** CSV/TSV import: adding pasted rows, or replacing the whole body with them. */
 const TABLE_IMPORT_ACTIONS = [
-  { id: "table-import-append", kind: "import", mode: "append", short: "Paste", label: "Import CSV or TSV below this table" },
-  { id: "table-import-replace", kind: "import", mode: "replace", short: "Replace", label: "Replace the table rows with CSV or TSV" },
+  { id: "table-import-append", kind: "import", mode: "append", short: "Paste", label: t("table-editor_0023") },
+  { id: "table-import-replace", kind: "import", mode: "replace", short: "Replace", label: t("table-editor_0024") },
 ];
 
 /** Whole-table actions: transpose, the header row, and the size readout. */
 const TABLE_DATA_ACTIONS = [
-  { id: "table-transpose", kind: "transpose", short: "T↔", label: "Transpose rows and columns" },
-  { id: "table-header", kind: "header", short: "H", label: "Toggle the header row" },
-  { id: "table-counts", kind: "count", short: "N×M", label: "Show the row and column count" },
+  { id: "table-transpose", kind: "transpose", short: "T↔", label: t("table-editor_0025") },
+  { id: "table-header", kind: "header", short: "H", label: t("table-editor_0026") },
+  { id: "table-counts", kind: "count", short: "N×M", label: t("table-editor_0027") },
 ];
 
 const TABLE_TOOLBAR_ACTIONS = TABLE_STRUCTURE_ACTIONS.concat(

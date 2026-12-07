@@ -2,6 +2,7 @@
 const { ItemView } = require("obsidian");
 const { VIEW_TYPE_POMODORO } = require("./constants");
 const { phaseLabel } = require("./pomodoro");
+const { t, tp } = require("./strings");
 
 class PomodoroView extends ItemView {
   constructor(leaf, plugin) {
@@ -76,8 +77,7 @@ class PomodoroView extends ItemView {
     } else {
       refs.fill.style.animationDelay = "";
     }
-    refs.status.setText(
-      `${data.completed} completed · ${data.workSessions} work session${data.workSessions === 1 ? "" : "s"} · ${data.running ? "running" : "paused"}`
+    refs.status.setText(`${data.completed} completed · ${data.workSessions} work session${data.workSessions === 1 ? "" : "s"} · ${data.running ? "running" : "paused"}`
     );
     refs.primary.setText(data.running ? "Pause" : data.remaining < data.phaseSeconds ? "Resume" : "Start");
     if (this.lastPhase && data.phase !== this.lastPhase) refs.announce.setText(`${phaseLabel(data.phase)} started.`);
@@ -92,9 +92,9 @@ class PomodoroView extends ItemView {
     const root = el.createDiv({ cls: "qt-wrap qt-pomodoro-view qt-screen" });
     if (!this.plugin.pomodoroEnabled()) {
       const card = root.createDiv({ cls: "qt-onboard-card" });
-      card.createEl("h3", { text: "Pomodoro is off" });
-      card.createDiv({ cls: "qt-onboard-text", text: "Turn it on in Settings → Pomodoro." });
-      const settings = card.createEl("button", { text: "Open settings", cls: "mod-cta qt-primary" });
+      card.createEl("h3", { text: t("pomodoro-view_0001") });
+      card.createDiv({ cls: "qt-onboard-text", text: t("pomodoro-view_0002") });
+      const settings = card.createEl("button", { text: t("pomodoro-view_0003"), cls: "mod-cta qt-primary" });
       settings.addEventListener("click", () => this.plugin.openSettings());
       this.claimFocus("focus:settings", settings);
       return;
@@ -121,12 +121,12 @@ class PomodoroView extends ItemView {
       this.plugin.togglePomodoro().catch(() => {});
       this.render("focus:primary");
     });
-    const reset = actions.createEl("button", { text: "Reset", cls: "qt-pomodoro-secondary" });
+    const reset = actions.createEl("button", { text: t("pomodoro-view_0004"), cls: "qt-pomodoro-secondary" });
     reset.addEventListener("click", () => {
       this.plugin.resetPomodoro().catch(() => {});
       this.render("focus:reset");
     });
-    const skip = actions.createEl("button", { text: "Skip phase", cls: "qt-pomodoro-secondary" });
+    const skip = actions.createEl("button", { text: t("pomodoro-view_0005"), cls: "qt-pomodoro-secondary" });
     skip.addEventListener("click", () => {
       this.plugin.skipPomodoro().catch(() => {});
       this.render("focus:skip");
@@ -156,9 +156,9 @@ class PomodoroView extends ItemView {
   renderAdjust(card, settings) {
     const form = card.createDiv({ cls: "qt-pomodoro-adjust" });
     const fields = [
-      { key: "workMinutes", label: "Focus", value: settings.workMinutes },
-      { key: "shortBreakMinutes", label: "Short break", value: settings.shortBreakMinutes },
-      { key: "longBreakMinutes", label: "Long break", value: settings.longBreakMinutes },
+      { key: "workMinutes", label: t("pomodoro-view_0006"), value: settings.workMinutes },
+      { key: "shortBreakMinutes", label: t("pomodoro-view_0007"), value: settings.shortBreakMinutes },
+      { key: "longBreakMinutes", label: t("pomodoro-view_0008"), value: settings.longBreakMinutes },
     ];
     const inputs = {};
     for (const field of fields) {
@@ -184,7 +184,7 @@ class PomodoroView extends ItemView {
     }
     const message = form.createDiv({ cls: "qt-hint", attr: { role: "status" } });
     const buttons = form.createDiv({ cls: "qt-row qt-pomodoro-actions" });
-    const save = buttons.createEl("button", { text: "Save", cls: "mod-cta" });
+    const save = buttons.createEl("button", { text: t("pomodoro-view_0009"), cls: "mod-cta" });
     save.addEventListener("click", async () => {
       const durations = {};
       for (const field of fields) durations[field.key] = Number(inputs[field.key].value);
@@ -201,7 +201,7 @@ class PomodoroView extends ItemView {
       this.adjusting = false;
       this.render("focus:adjust");
     });
-    const cancel = buttons.createEl("button", { text: "Cancel", cls: "qt-pomodoro-secondary" });
+    const cancel = buttons.createEl("button", { text: t("pomodoro-view_0010"), cls: "qt-pomodoro-secondary" });
     cancel.addEventListener("click", () => {
       this.adjusting = false;
       this.render("focus:adjust");

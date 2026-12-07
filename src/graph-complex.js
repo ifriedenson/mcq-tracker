@@ -8,6 +8,7 @@
  * Obsidian, network or third-party code here.
  */
 const complex = require("./complex");
+const { t } = require("./strings");
 
 const MAX_PIXELS = 160000;
 
@@ -52,17 +53,17 @@ function formatWindow(options) {
 function renderDomain(expression, options) {
   const opts = options || {};
   const text = String(expression || "").trim();
-  if (!text) throw new Error("Enter a complex expression in z.");
+  if (!text) throw new Error(t("graph-complex_no_expression"));
   const xMin = Number(opts.xMin);
   const xMax = Number(opts.xMax);
   const yMin = Number(opts.yMin);
   const yMax = Number(opts.yMax);
   if (![xMin, xMax, yMin, yMax].every(Number.isFinite) || !(xMax > xMin) || !(yMax > yMin)) {
-    throw new Error("The complex graph window must have finite, increasing bounds.");
+    throw new Error(t("graph-complex_window_bounds"));
   }
   const width = Math.max(16, Math.min(640, Math.round(Number(opts.width) || 320)));
   const height = Math.max(16, Math.min(400, Math.round(Number(opts.height) || 160)));
-  if (width * height > MAX_PIXELS) throw new Error(`That complex image is too large; the limit is ${MAX_PIXELS} pixels.`);
+  if (width * height > MAX_PIXELS) throw new Error(t("graph-complex_too_large", { limit: MAX_PIXELS }));
   const fn = complex.compileComplex(text, { variables: ["z", "x", "y"] });
   const pixels = new Uint8ClampedArray(width * height * 4);
   const xSpan = xMax - xMin;

@@ -1,3 +1,4 @@
+const { t, tp } = require("./strings");
 "use strict";
 /*
  * Math and chemistry rendering helpers.
@@ -11,11 +12,11 @@
  */
 
 const MATH_SAMPLES = [
-  { label: "Fraction", markdown: "$\\frac{3}{4}x^2 - \\frac{1}{2}$" },
-  { label: "Matrix", markdown: "$$\\begin{bmatrix}1 & 2\\\\3 & 4\\end{bmatrix}$$" },
-  { label: "Integral", markdown: "$\\int_0^1 x^2\\,dx = \\frac{1}{3}$" },
-  { label: "Chemical formula", markdown: "$\\ce{Ca(OH)2}$" },
-  { label: "Chemical equation", markdown: "$\\ce{2H2 + O2 -> 2H2O}$" },
+  { label: t("math-rendering_0001"), markdown: "$\\frac{3}{4}x^2 - \\frac{1}{2}$" },
+  { label: t("math-rendering_0002"), markdown: "$$\\begin{bmatrix}1 & 2\\\\3 & 4\\end{bmatrix}$$" },
+  { label: t("math-rendering_0003"), markdown: "$\\int_0^1 x^2\\,dx = \\frac{1}{3}$" },
+  { label: t("math-rendering_0004"), markdown: "$\\ce{Ca(OH)2}$" },
+  { label: t("math-rendering_0005"), markdown: "$\\ce{2H2 + O2 -> 2H2O}$" },
 ];
 
 const ARROWS = {

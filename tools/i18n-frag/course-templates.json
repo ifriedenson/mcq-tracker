@@ -1,0 +1,244 @@
+{
+  "course-templates_0001": {
+    "en": "Create a course note",
+    "ctx": "prop text: @185",
+    "vars": []
+  },
+  "course-templates_0002": {
+    "en": "Choose a note type and fill the fields. The template body is editable in Settings, Global, Modules.",
+    "ctx": "prop text: @186",
+    "vars": []
+  },
+  "course-templates_0003": {
+    "en": "Note type",
+    "ctx": "prop text: @191",
+    "vars": []
+  },
+  "course-templates_0004": {
+    "en": "Note type",
+    "ctx": "prop \"aria-label\": @192",
+    "vars": []
+  },
+  "course-templates_0005": {
+    "en": "Cancel",
+    "ctx": "prop text: @203",
+    "vars": []
+  },
+  "course-templates_note_created": {
+    "en": "Course note created: {path}",
+    "ctx": "course-templates manual",
+    "vars": [
+      "path"
+    ],
+    "es": "Nota de asignatura creada: {path}"
+  },
+  "course-templates_name_lecture": {
+    "en": "Lecture notes",
+    "ctx": "course-templates manual",
+    "vars": [],
+    "es": "Apuntes de clase"
+  },
+  "course-templates_name_unit": {
+    "en": "Unit plan",
+    "ctx": "course-templates manual",
+    "vars": [],
+    "es": "Plan de unidad"
+  },
+  "course-templates_name_review": {
+    "en": "Exam review",
+    "ctx": "course-templates manual",
+    "vars": [],
+    "es": "Repaso de examen"
+  },
+  "course-templates_name_assignment": {
+    "en": "Assignment brief",
+    "ctx": "course-templates manual",
+    "vars": [],
+    "es": "Descripción de la tarea"
+  },
+  "course-templates_name_syllabus": {
+    "en": "Course syllabus",
+    "ctx": "course-templates manual",
+    "vars": [],
+    "es": "Programa de la asignatura"
+  },
+  "course-templates_type_lecture": {
+    "en": "lecture",
+    "ctx": "course-templates manual",
+    "vars": [],
+    "es": "clase"
+  },
+  "course-templates_type_unit": {
+    "en": "unit",
+    "ctx": "course-templates manual",
+    "vars": [],
+    "es": "unidad"
+  },
+  "course-templates_type_review": {
+    "en": "review",
+    "ctx": "course-templates manual",
+    "vars": [],
+    "es": "repaso"
+  },
+  "course-templates_type_assignment": {
+    "en": "assignment",
+    "ctx": "course-templates manual",
+    "vars": [],
+    "es": "tarea"
+  },
+  "course-templates_type_syllabus": {
+    "en": "syllabus",
+    "ctx": "course-templates manual",
+    "vars": [],
+    "es": "programa"
+  },
+  "course-templates_h_overview": {
+    "en": "Overview",
+    "ctx": "course-templates manual",
+    "vars": [],
+    "es": "Resumen"
+  },
+  "course-templates_h_key_concepts": {
+    "en": "Key concepts",
+    "ctx": "course-templates manual",
+    "vars": [],
+    "es": "Conceptos clave"
+  },
+  "course-templates_h_worked_examples": {
+    "en": "Worked examples",
+    "ctx": "course-templates manual",
+    "vars": [],
+    "es": "Ejemplos resueltos"
+  },
+  "course-templates_h_follow_up": {
+    "en": "Questions to follow up",
+    "ctx": "course-templates manual",
+    "vars": [],
+    "es": "Preguntas pendientes"
+  },
+  "course-templates_h_objectives": {
+    "en": "Learning objectives",
+    "ctx": "course-templates manual",
+    "vars": [],
+    "es": "Objetivos de aprendizaje"
+  },
+  "course-templates_h_topics": {
+    "en": "Topics",
+    "ctx": "course-templates manual",
+    "vars": [],
+    "es": "Temas"
+  },
+  "course-templates_h_readings": {
+    "en": "Readings",
+    "ctx": "course-templates manual",
+    "vars": [],
+    "es": "Lecturas"
+  },
+  "course-templates_h_practice": {
+    "en": "Practice",
+    "ctx": "course-templates manual",
+    "vars": [],
+    "es": "Práctica"
+  },
+  "course-templates_h_exam_covers": {
+    "en": "What the exam covers",
+    "ctx": "course-templates manual",
+    "vars": [],
+    "es": "Qué entra en el examen"
+  },
+  "course-templates_h_weak_spots": {
+    "en": "Weak spots",
+    "ctx": "course-templates manual",
+    "vars": [],
+    "es": "Puntos débiles"
+  },
+  "course-templates_h_practice_plan": {
+    "en": "Practice plan",
+    "ctx": "course-templates manual",
+    "vars": [],
+    "es": "Plan de práctica"
+  },
+  "course-templates_h_formula_sheet": {
+    "en": "Formula and definition sheet",
+    "ctx": "course-templates manual",
+    "vars": [],
+    "es": "Hoja de fórmulas y definiciones"
+  },
+  "course-templates_h_task": {
+    "en": "Task",
+    "ctx": "course-templates manual",
+    "vars": [],
+    "es": "Tarea"
+  },
+  "course-templates_h_requirements": {
+    "en": "Requirements",
+    "ctx": "course-templates manual",
+    "vars": [],
+    "es": "Requisitos"
+  },
+  "course-templates_h_sources": {
+    "en": "Sources",
+    "ctx": "course-templates manual",
+    "vars": [],
+    "es": "Fuentes"
+  },
+  "course-templates_h_checklist": {
+    "en": "Checklist",
+    "ctx": "course-templates manual",
+    "vars": [],
+    "es": "Lista de comprobación"
+  },
+  "course-templates_h_description": {
+    "en": "Course description",
+    "ctx": "course-templates manual",
+    "vars": [],
+    "es": "Descripción de la asignatura"
+  },
+  "course-templates_h_grading": {
+    "en": "Grading breakdown",
+    "ctx": "course-templates manual",
+    "vars": [],
+    "es": "Desglose de la calificación"
+  },
+  "course-templates_h_schedule": {
+    "en": "Schedule",
+    "ctx": "course-templates manual",
+    "vars": [],
+    "es": "Calendario"
+  },
+  "course-templates_h_policies": {
+    "en": "Policies",
+    "ctx": "course-templates manual",
+    "vars": [],
+    "es": "Normas"
+  },
+  "course-templates_choice": {
+    "en": "{name} ({type})",
+    "ctx": "course-templates manual",
+    "vars": [
+      "name",
+      "type"
+    ],
+    "es": "{name} ({type})"
+  },
+  "course-templates_untitled_course": {
+    "en": "Course",
+    "ctx": "course-templates manual",
+    "vars": [],
+    "es": "Asignatura"
+  },
+  "course-templates_course_line": {
+    "en": "**Course:** {course}",
+    "ctx": "course-templates manual",
+    "vars": [
+      "course"
+    ],
+    "es": "**Asignatura:** {course}"
+  },
+  "course-templates_safe_name": {
+    "en": "Course note",
+    "ctx": "course-templates manual",
+    "vars": [],
+    "es": "Nota de asignatura"
+  }
+}

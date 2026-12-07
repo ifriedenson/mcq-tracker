@@ -1,0 +1,17 @@
+{
+  "pdf-deep-link_0001": {
+    "en": "{beginIndex},{beginOffset},{endIndex},{endOffset}",
+    "ctx": "returned text @40",
+    "vars": [
+      "beginIndex",
+      "beginOffset",
+      "endIndex",
+      "endOffset"
+    ]
+  },
+  "pdf-deep-link_0002": {
+    "en": "That is not a PDF deep link.",
+    "ctx": "returned text @138",
+    "vars": []
+  }
+}

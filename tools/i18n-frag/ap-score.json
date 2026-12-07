@@ -1,0 +1,326 @@
+{
+  "ap-score_0001": {
+    "en": "Multiple choice",
+    "ctx": "prop label: @20",
+    "vars": [],
+    "es": "Opción múltiple"
+  },
+  "ap-score_0002": {
+    "en": "Free response",
+    "ctx": "prop label: @23",
+    "vars": [],
+    "es": "Respuesta libre"
+  },
+  "ap-score_0003": {
+    "en": "Long question 1",
+    "ctx": "prop label: @26",
+    "vars": [],
+    "es": "Pregunta larga 1"
+  },
+  "ap-score_0004": {
+    "en": "Long question 2",
+    "ctx": "prop label: @27",
+    "vars": [],
+    "es": "Pregunta larga 2"
+  },
+  "ap-score_0005": {
+    "en": "Short question 1",
+    "ctx": "prop label: @28",
+    "vars": [],
+    "es": "Pregunta corta 1"
+  },
+  "ap-score_0006": {
+    "en": "Short question 2",
+    "ctx": "prop label: @29",
+    "vars": [],
+    "es": "Pregunta corta 2"
+  },
+  "ap-score_0007": {
+    "en": "Short question 3",
+    "ctx": "prop label: @30",
+    "vars": [],
+    "es": "Pregunta corta 3"
+  },
+  "ap-score_0008": {
+    "en": "Short question 4",
+    "ctx": "prop label: @31",
+    "vars": [],
+    "es": "Pregunta corta 4"
+  },
+  "ap-score_0009": {
+    "en": "Multiple choice",
+    "ctx": "prop label: @42",
+    "vars": [],
+    "es": "Opción múltiple"
+  },
+  "ap-score_0010": {
+    "en": "Free response",
+    "ctx": "prop label: @45",
+    "vars": [],
+    "es": "Respuesta libre"
+  },
+  "ap-score_0011": {
+    "en": "Question {n}",
+    "ctx": "prop label: @47",
+    "vars": [
+      "n"
+    ],
+    "es": "Pregunta {n}"
+  },
+  "ap-score_0012": {
+    "en": "Multiple choice",
+    "ctx": "prop label: @57",
+    "vars": [],
+    "es": "Opción múltiple"
+  },
+  "ap-score_0013": {
+    "en": "Free response",
+    "ctx": "prop label: @60",
+    "vars": [],
+    "es": "Respuesta libre"
+  },
+  "ap-score_0014": {
+    "en": "Synthesis essay",
+    "ctx": "prop label: @63",
+    "vars": [],
+    "es": "Redacción de síntesis"
+  },
+  "ap-score_0015": {
+    "en": "Rhetorical analysis",
+    "ctx": "prop label: @64",
+    "vars": [],
+    "es": "Análisis retórico"
+  },
+  "ap-score_0016": {
+    "en": "Argument essay",
+    "ctx": "prop label: @65",
+    "vars": [],
+    "es": "Redacción argumentativa"
+  },
+  "ap-score_0017": {
+    "en": "Multiple choice",
+    "ctx": "prop label: @76",
+    "vars": [],
+    "es": "Opción múltiple"
+  },
+  "ap-score_0018": {
+    "en": "Short answer",
+    "ctx": "prop label: @79",
+    "vars": [],
+    "es": "Respuesta corta"
+  },
+  "ap-score_0019": {
+    "en": "Short answer 1",
+    "ctx": "prop label: @82",
+    "vars": [],
+    "es": "Respuesta corta 1"
+  },
+  "ap-score_0020": {
+    "en": "Short answer 2",
+    "ctx": "prop label: @83",
+    "vars": [],
+    "es": "Respuesta corta 2"
+  },
+  "ap-score_0021": {
+    "en": "Short answer 3",
+    "ctx": "prop label: @84",
+    "vars": [],
+    "es": "Respuesta corta 3"
+  },
+  "ap-score_0022": {
+    "en": "Document-based question",
+    "ctx": "prop label: @87",
+    "vars": [],
+    "es": "Pregunta basada en documentos"
+  },
+  "ap-score_0023": {
+    "en": "Long essay",
+    "ctx": "prop label: @88",
+    "vars": [],
+    "es": "Redacción larga"
+  },
+  "ap-score_0024": {
+    "en": "Multiple choice",
+    "ctx": "prop label: @97",
+    "vars": [],
+    "es": "Opción múltiple"
+  },
+  "ap-score_0025": {
+    "en": "Short answer",
+    "ctx": "prop label: @100",
+    "vars": [],
+    "es": "Respuesta corta"
+  },
+  "ap-score_0026": {
+    "en": "Short answer 1",
+    "ctx": "prop label: @103",
+    "vars": [],
+    "es": "Respuesta corta 1"
+  },
+  "ap-score_0027": {
+    "en": "Short answer 2",
+    "ctx": "prop label: @104",
+    "vars": [],
+    "es": "Respuesta corta 2"
+  },
+  "ap-score_0028": {
+    "en": "Short answer 3",
+    "ctx": "prop label: @105",
+    "vars": [],
+    "es": "Respuesta corta 3"
+  },
+  "ap-score_0029": {
+    "en": "Document-based question",
+    "ctx": "prop label: @108",
+    "vars": [],
+    "es": "Pregunta basada en documentos"
+  },
+  "ap-score_0030": {
+    "en": "Long essay",
+    "ctx": "prop label: @109",
+    "vars": [],
+    "es": "Redacción larga"
+  },
+  "ap-score_0031": {
+    "en": "Multiple choice",
+    "ctx": "prop label: @118",
+    "vars": [],
+    "es": "Opción múltiple"
+  },
+  "ap-score_0032": {
+    "en": "Free response",
+    "ctx": "prop label: @121",
+    "vars": [],
+    "es": "Respuesta libre"
+  },
+  "ap-score_0033": {
+    "en": "Long question 1",
+    "ctx": "prop label: @124",
+    "vars": [],
+    "es": "Pregunta larga 1"
+  },
+  "ap-score_0034": {
+    "en": "Long question 2",
+    "ctx": "prop label: @125",
+    "vars": [],
+    "es": "Pregunta larga 2"
+  },
+  "ap-score_0035": {
+    "en": "Long question 3",
+    "ctx": "prop label: @126",
+    "vars": [],
+    "es": "Pregunta larga 3"
+  },
+  "ap-score_0036": {
+    "en": "Short question 1",
+    "ctx": "prop label: @127",
+    "vars": [],
+    "es": "Pregunta corta 1"
+  },
+  "ap-score_0037": {
+    "en": "Short question 2",
+    "ctx": "prop label: @128",
+    "vars": [],
+    "es": "Pregunta corta 2"
+  },
+  "ap-score_0038": {
+    "en": "Short question 3",
+    "ctx": "prop label: @129",
+    "vars": [],
+    "es": "Pregunta corta 3"
+  },
+  "ap-score_0039": {
+    "en": "Short question 4",
+    "ctx": "prop label: @130",
+    "vars": [],
+    "es": "Pregunta corta 4"
+  },
+  "ap-score_0040": {
+    "en": "Multiple choice",
+    "ctx": "prop label: @141",
+    "vars": [],
+    "es": "Opción múltiple"
+  },
+  "ap-score_0041": {
+    "en": "Free response",
+    "ctx": "prop label: @144",
+    "vars": [],
+    "es": "Respuesta libre"
+  },
+  "ap-score_0042": {
+    "en": "Question {n}",
+    "ctx": "prop label: @146",
+    "vars": [
+      "n"
+    ],
+    "es": "Pregunta {n}"
+  },
+  "ap-score_0043": {
+    "en": "Multiple choice",
+    "ctx": "prop label: @156",
+    "vars": [],
+    "es": "Opción múltiple"
+  },
+  "ap-score_0044": {
+    "en": "Free response",
+    "ctx": "prop label: @159",
+    "vars": [],
+    "es": "Respuesta libre"
+  },
+  "ap-score_0045": {
+    "en": "Question {n}",
+    "ctx": "prop label: @161",
+    "vars": [
+      "n"
+    ],
+    "es": "Pregunta {n}"
+  },
+  "ap-score_name_biology": {
+    "en": "AP Biology",
+    "es": "Biología AP",
+    "ctx": "AP profile name",
+    "vars": []
+  },
+  "ap-score_name_calcab": {
+    "en": "AP Calculus AB",
+    "es": "Cálculo AB",
+    "ctx": "AP profile name",
+    "vars": []
+  },
+  "ap-score_name_english": {
+    "en": "AP English Language and Composition",
+    "es": "Lengua inglesa y composición (AP)",
+    "ctx": "AP profile name",
+    "vars": []
+  },
+  "ap-score_name_ushistory": {
+    "en": "AP United States History",
+    "es": "Historia de Estados Unidos (AP)",
+    "ctx": "AP profile name",
+    "vars": []
+  },
+  "ap-score_name_worldhistory": {
+    "en": "AP World History: Modern",
+    "es": "Historia universal moderna (AP)",
+    "ctx": "AP profile name",
+    "vars": []
+  },
+  "ap-score_name_chemistry": {
+    "en": "AP Chemistry",
+    "es": "Química AP",
+    "ctx": "AP profile name",
+    "vars": []
+  },
+  "ap-score_name_calcbc": {
+    "en": "AP Calculus BC",
+    "es": "Cálculo BC",
+    "ctx": "AP profile name",
+    "vars": []
+  },
+  "ap-score_name_statistics": {
+    "en": "AP Statistics",
+    "es": "Estadística AP",
+    "ctx": "AP profile name",
+    "vars": []
+  }
+}

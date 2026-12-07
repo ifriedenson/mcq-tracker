@@ -9,6 +9,7 @@
  * private format, no binary payload and no Obsidian API live here.
  */
 const { str } = require("./util");
+const { t, tp } = require("./strings");
 
 const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/;
 const LIST_LINE = /^([ \t]*)(?:[-*+]|\d+[.)])\s+(.*)$/;
@@ -59,7 +60,7 @@ function renderNodes(node, depth, lines) {
  */
 function mindmapFromMarkdown(text) {
   const source = splitNote(text).body;
-  const root = { text: "Mind map", children: [] };
+  const root = { text: t("mindmap_0001"), children: [] };
   const stack = [{ node: root, level: 0, indent: -1 }];
   let sawHeading = false;
   for (const line of source.split("\n")) {
@@ -88,7 +89,7 @@ function mindmapFromMarkdown(text) {
 
 /** Write a tree back as a Markmind note. */
 function markmindMarkdown(root) {
-  const tree = root && typeof root === "object" ? root : { text: "Mind map", children: [] };
+  const tree = root && typeof root === "object" ? root : { text: t("mindmap_0002"), children: [] };
   const lines = ["---", `${PLUGIN_KEY}: basic`, "---", ""];
   if (str(tree.text).trim()) lines.push(`# ${str(tree.text).trim()}`, "");
   renderNodes(tree, 0, lines);

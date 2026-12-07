@@ -19,6 +19,7 @@
 const { str } = require("./util");
 const { readZipEntries } = require("./apkg");
 const { BUNDLE_SCHEMA } = require("./study-bundle");
+const { t, tp } = require("./strings");
 
 const MAX_NOTES = 20000;
 
@@ -52,24 +53,24 @@ function restorePath(note, folder) {
 function parseStudyBundle(input) {
   const entries = readZipEntries(input);
   const manifestEntry = entries.get("manifest.json");
-  if (!manifestEntry) throw new Error("That ZIP is not an MCQ Tracker study bundle: manifest.json is missing.");
+  if (!manifestEntry) throw new Error(t("study-bundle-import_0001"));
   let manifest;
   try {
     manifest = JSON.parse(manifestEntry.toString("utf8"));
   } catch (e) {
-    throw new Error("That study bundle's manifest.json is not valid JSON.");
+    throw new Error(t("study-bundle-import_0002"));
   }
-  if (!manifest || typeof manifest !== "object") throw new Error("That study bundle's manifest.json is not an object.");
+  if (!manifest || typeof manifest !== "object") throw new Error(t("study-bundle-import_0003"));
   if (Number(manifest.schema) !== BUNDLE_SCHEMA) {
     throw new Error(`This study bundle uses schema ${str(manifest.schema) || "(missing)"}; this plugin reads schema ${BUNDLE_SCHEMA}.`);
   }
-  if (str(manifest.plugin) !== "mcq-tracker") throw new Error("That ZIP is not an MCQ Tracker study bundle.");
+  if (str(manifest.plugin) !== "mcq-tracker") throw new Error(t("study-bundle-import_0004"));
   const notes = manifest.notes;
   if (!notes || typeof notes !== "object" || !Array.isArray(notes.questions) || !Array.isArray(notes.cards)) {
-    throw new Error("That study bundle's manifest has no note list.");
+    throw new Error(t("study-bundle-import_0005"));
   }
   if (notes.questions.length + notes.cards.length > MAX_NOTES) {
-    throw new Error("That study bundle has too many notes to import in one go.");
+    throw new Error(t("study-bundle-import_0006"));
   }
 
   const read = (kind, list) => {

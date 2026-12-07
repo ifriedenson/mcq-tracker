@@ -9,6 +9,7 @@
 const { fmtDate, str } = require("./util");
 const { isNoteCandidate } = require("./note-review");
 const { isStudyable } = require("./study-status");
+const { t, tp } = require("./strings");
 
 const DEFAULT_SPACED_EVERYTHING = {
   enabled: false,
@@ -20,9 +21,9 @@ const DEFAULT_SPACED_EVERYTHING = {
 };
 
 const SPACED_RATINGS = [
-  { id: "fruitful", label: "Fruitful", score: 1, description: "Good progress; bring it back soon." },
-  { id: "unfruitful", label: "Unfruitful", score: 5, description: "Limited progress; space it out further." },
-  { id: "ignore", label: "Ignore", score: 3, description: "A normal review; keep the current pace." },
+  { id: "fruitful", label: t("spaced-everything_0001"), score: 1, description: "Good progress; bring it back soon." },
+  { id: "unfruitful", label: t("spaced-everything_0002"), score: 5, description: "Limited progress; space it out further." },
+  { id: "ignore", label: t("spaced-everything_0003"), score: 3, description: "A normal review; keep the current pace." },
 ];
 
 const DAY_MS = 24 * 60 * 60 * 1000;

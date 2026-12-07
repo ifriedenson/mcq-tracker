@@ -1,0 +1,196 @@
+{
+  "reference-settings_0001": {
+    "en": "Enable Reference",
+    "es": "Activar la referencia",
+    "ctx": ".setName @42",
+    "vars": []
+  },
+  "reference-settings_0002": {
+    "en": "Adds the Reference view, its ribbon button and its command. The module is off by default.",
+    "es": "Añade la vista de referencia, su botón en la cinta y su comando. El módulo viene desactivado por defecto.",
+    "ctx": ".setDesc @43",
+    "vars": []
+  },
+  "reference-settings_0003": {
+    "en": "Hide while a timed test is running",
+    "es": "Ocultar durante una prueba cronometrada",
+    "ctx": ".setName @54",
+    "vars": []
+  },
+  "reference-settings_0004": {
+    "en": "Keeps the formula sheet out of a timed test so the panel matches a no-reference section. Turn this off only when your test allows reference material.",
+    "es": "Mantiene la hoja de fórmulas fuera de la prueba cronometrada para que el panel coincida con una sección sin material de referencia. Desactívalo solo cuando tu examen permita material de referencia.",
+    "ctx": ".setDesc @55",
+    "vars": []
+  },
+  "reference-settings_0005": {
+    "en": "Calculator panel",
+    "es": "Panel de calculadora",
+    "ctx": ".setName @64",
+    "vars": []
+  },
+  "reference-settings_0006": {
+    "en": "Adds a local Basic and Scientific calculator tab. It uses the restricted arithmetic evaluator and never calls a model or a website.",
+    "es": "Añade una pestaña local de calculadora básica y científica. Usa el evaluador aritmético restringido y nunca llama a un modelo ni a un sitio web.",
+    "ctx": ".setDesc @65",
+    "vars": []
+  },
+  "reference-settings_0007": {
+    "en": "Hide calculator during timed tests",
+    "es": "Ocultar la calculadora durante las pruebas cronometradas",
+    "ctx": ".setName @74",
+    "vars": []
+  },
+  "reference-settings_0008": {
+    "en": "Keeps the calculator out of a timed test even when you allow the rest of the Reference panel. Turn this off only for practice sections that permit a calculator.",
+    "es": "Mantiene la calculadora fuera de la prueba cronometrada aunque se permita el resto del panel de referencia. Desactívalo solo para secciones de práctica que permitan calculadora.",
+    "ctx": ".setDesc @75",
+    "vars": []
+  },
+  "reference-settings_0009": {
+    "en": "Default subject",
+    "es": "Asignatura predeterminada",
+    "ctx": ".setName @84",
+    "vars": []
+  },
+  "reference-settings_0010": {
+    "en": "Which subject the formula sheet opens on.",
+    "es": "La asignatura con la que se abre la hoja de fórmulas.",
+    "ctx": ".setDesc @85",
+    "vars": []
+  },
+  "reference-settings_0011": {
+    "en": "Open the reference panel",
+    "es": "Abrir el panel de referencia",
+    "ctx": ".setName @95",
+    "vars": []
+  },
+  "reference-settings_0012": {
+    "en": "The formula sheet, unit converter and constants are all in one view.",
+    "es": "La hoja de fórmulas, el conversor de unidades y las constantes están en una sola vista.",
+    "ctx": ".setDesc @96",
+    "vars": []
+  },
+  "reference-settings_0013": {
+    "en": "Open Reference",
+    "es": "Abrir la referencia",
+    "ctx": ".setButtonText @97",
+    "vars": []
+  },
+  "reference-settings_0014": {
+    "en": "AP score calculator",
+    "es": "Calculadora de nota AP",
+    "ctx": ".setName @100",
+    "vars": []
+  },
+  "reference-settings_0015": {
+    "en": "An unofficial practice estimate for AP Biology, Calculus AB, English Language and U.S. History, with editable cut scores and a reverse what-do-I-need calculation.",
+    "es": "Una estimación de práctica no oficial para AP Biology, Calculus AB, English Language y U.S. History, con notas de corte editables y un cálculo inverso de la nota necesaria para aprobar.",
+    "ctx": ".setDesc @101",
+    "vars": []
+  },
+  "reference-settings_0016": {
+    "en": "Open AP score",
+    "es": "Abrir la nota AP",
+    "ctx": ".setButtonText @102",
+    "vars": []
+  },
+  "reference-settings_0017": {
+    "en": "AP resources",
+    "es": "Recursos AP",
+    "ctx": ".setName @105",
+    "vars": []
+  },
+  "reference-settings_0018": {
+    "en": "Official AP Central, AP Students and AP Classroom links for each supported course, including released free-response questions, scoring guidelines, exam format and dates.",
+    "es": "Enlaces oficiales de AP Central, AP Students y AP Classroom para cada asignatura compatible, con preguntas de respuesta libre publicadas, criterios de corrección, formato del examen y fechas.",
+    "ctx": ".setDesc @106",
+    "vars": []
+  },
+  "reference-settings_0019": {
+    "en": "Open AP resources",
+    "es": "Abrir los recursos AP",
+    "ctx": ".setButtonText @107",
+    "vars": []
+  },
+  "reference-settings_0020": {
+    "en": "License",
+    "es": "Licencia",
+    "ctx": ".setName @134",
+    "vars": []
+  },
+  "reference-settings_0021": {
+    "en": "MCQ Tracker is MIT licensed. No external Reference dataset or calculator library is bundled.",
+    "es": "MCQ Tracker tiene licencia MIT. No incluye ningún conjunto de datos de referencia externo ni ninguna biblioteca de calculadora.",
+    "ctx": ".setDesc @135",
+    "vars": []
+  },
+  "reference-settings_0022": {
+    "en": "Third-party notices",
+    "es": "Avisos de terceros",
+    "ctx": ".setButtonText @136",
+    "vars": []
+  },
+  "reference-settings_0023": {
+    "en": "Version",
+    "es": "Versión",
+    "ctx": ".setName @137",
+    "vars": []
+  },
+  "reference-settings_0024": {
+    "en": "MCQ Tracker {version}",
+    "es": "MCQ Tracker, versión {version}",
+    "ctx": ".setDesc @137",
+    "vars": [
+      "version"
+    ]
+  },
+  "reference-settings_0025": {
+    "en": "Tools",
+    "es": "Herramientas",
+    "ctx": "prop label: @14",
+    "vars": []
+  },
+  "reference-settings_0026": {
+    "en": "About",
+    "es": "Acerca de",
+    "ctx": "prop label: @15",
+    "vars": []
+  },
+  "reference-settings_0027": {
+    "en": "A local formula sheet, constants list, unit converter, calculator and AP score estimator. No network request is made while it is open.",
+    "es": "Hoja de fórmulas local, lista de constantes, conversor de unidades, calculadora y estimador de nota AP. No se hace ninguna petición de red mientras está abierto.",
+    "ctx": "prop text: @38",
+    "vars": []
+  },
+  "reference-settings_0028": {
+    "en": "Bundled content",
+    "es": "Contenido incluido",
+    "ctx": "prop text: @101",
+    "vars": []
+  },
+  "reference-settings_0029": {
+    "en": "Formula sheets differ by course and exam year. Check the sheet supplied with your exam; these are study aids, not official College Board material.",
+    "es": "Las hojas de fórmulas varían según la asignatura y el año del examen. Consulta la hoja que te den en tu examen; son materiales de estudio, no material oficial de College Board.",
+    "ctx": "prop text: @106",
+    "vars": []
+  },
+  "reference-settings_0030": {
+    "en": "Reference",
+    "es": "Referencia",
+    "ctx": "prop text: @112",
+    "vars": []
+  },
+  "reference-settings_0031": {
+    "en": "The Reference module is an offline study aid. It does not call a model, fetch a formula sheet, or read your notes.",
+    "es": "El módulo de referencia es una ayuda de estudio sin conexión. No llama a ningún modelo, no descarga ninguna hoja de fórmulas ni lee tus notas.",
+    "ctx": "prop text: @113",
+    "vars": []
+  },
+  "reference-settings_0032": {
+    "en": "The formulas and constants are written for this plugin rather than copied from a third-party dataset. Units, constants and formulas were checked against standard definitions; a particular course may round constants or use a different convention.",
+    "es": "Las fórmulas y constantes están escritas para este plugin y no copiadas de un conjunto de datos de terceros. Las unidades, constantes y fórmulas se contrastaron con definiciones estándar; una asignatura concreta puede redondear las constantes o usar otro criterio.",
+    "ctx": "prop text: @116",
+    "vars": []
+  }
+}

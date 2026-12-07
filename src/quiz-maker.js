@@ -29,14 +29,15 @@
  *   ```
  */
 const { str } = require("./util");
+const { t, tp } = require("./strings");
 
 const TYPES = ["assertion", "correction", "evidence", "branch"];
 const ASSERTION_ANSWERS = [
-  { value: "explains", label: "Both are true; the reason explains the assertion." },
-  { value: "true-no-explain", label: "Both are true; the reason does not explain the assertion." },
-  { value: "assertion-only", label: "The assertion is true; the reason is false." },
-  { value: "reason-only", label: "The assertion is false; the reason is true." },
-  { value: "both-false", label: "Both are false." },
+  { value: "explains", label: t("quiz-maker_0001") },
+  { value: "true-no-explain", label: t("quiz-maker_0002") },
+  { value: "assertion-only", label: t("quiz-maker_0003") },
+  { value: "reason-only", label: t("quiz-maker_0004") },
+  { value: "both-false", label: t("quiz-maker_0005") },
 ];
 const TYPE_LABELS = {
   assertion: "Assertion and reason",
@@ -293,8 +294,8 @@ function renderQuizMakerBlock(plugin, source, el, ctx) {
       }
     } else if (question.type === "correction") {
       const row = card.createDiv({ cls: "qt-quiz-maker-input" });
-      const input = row.createEl("input", { type: "text", attr: { placeholder: "Type the correction", "aria-label": "Your correction" } });
-      row.createEl("button", { text: "Check" }).addEventListener("click", () => show(gradeQuizMakerQuestion(question, input.value)));
+      const input = row.createEl("input", { type: "text", attr: { placeholder: t("quiz-maker_0006"), "aria-label": t("quiz-maker_0007") } });
+      row.createEl("button", { text: t("quiz-maker_0008") }).addEventListener("click", () => show(gradeQuizMakerQuestion(question, input.value)));
     } else {
       const choices = card.createDiv({ cls: "qt-quiz-maker-choices" });
       const buttons = [];

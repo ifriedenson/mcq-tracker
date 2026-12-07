@@ -41,6 +41,8 @@ const SAME_OK = new Set([
   "Canvas",
   "Pomodoro",
   "Markdown",
+  // Brand-plus-value templates that must stay identical.
+  "AnkiConnect: {url}",
 ]);
 
 const enKeys = Object.keys(en).sort();
@@ -63,7 +65,9 @@ for (const key of esKeys) {
 for (const key of enKeys) {
   if (!Object.prototype.hasOwnProperty.call(es, key)) continue;
   if (typeof en[key] !== "string" || !en[key]) fail(`English value for key "${key}" is empty`);
-  if (en[key] === es[key] && /[A-Za-z]{3,}.*\s/.test(en[key]) && en[key].length >= 8 && !SAME_OK.has(en[key])) {
+  // A template whose only words live inside {placeholders} cannot be translated.
+  const bare = en[key].replace(/\{[A-Za-z_][A-Za-z0-9_]*\}/g, "").trim();
+  if (en[key] === es[key] && /[A-Za-z]{3,}.*\s/.test(bare) && bare.length >= 8 && !SAME_OK.has(en[key])) {
     fail(`key "${key}" ships the English sentence as its Spanish value: ${JSON.stringify(en[key]).slice(0, 80)}`);
   }
   if (/\{[A-Za-z_][A-Za-z0-9_]*\}/.test(en[key])) {

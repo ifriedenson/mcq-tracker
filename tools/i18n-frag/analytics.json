@@ -1,0 +1,44 @@
+{
+  "analytics_conf_1": {
+    "en": "Guessing",
+    "es": "Adivinando",
+    "ctx": "confidence fallback",
+    "vars": []
+  },
+  "analytics_conf_2": {
+    "en": "Probably Right",
+    "es": "Probablemente bien",
+    "ctx": "confidence fallback",
+    "vars": []
+  },
+  "analytics_conf_3": {
+    "en": "Confident",
+    "es": "Seguro",
+    "ctx": "confidence fallback",
+    "vars": []
+  },
+  "analytics_field_skill": {
+    "en": "Weak spots",
+    "es": "Puntos débiles",
+    "ctx": "breakdown section",
+    "vars": []
+  },
+  "analytics_field_domain": {
+    "en": "Domain breakdown",
+    "es": "Desglose por dominio",
+    "ctx": "breakdown section",
+    "vars": []
+  },
+  "analytics_field_difficulty": {
+    "en": "Difficulty breakdown",
+    "es": "Desglose por dificultad",
+    "ctx": "breakdown section",
+    "vars": []
+  },
+  "analytics_field_weak": {
+    "en": "Weak spots",
+    "es": "Puntos débiles",
+    "ctx": "breakdown fallback",
+    "vars": []
+  }
+}

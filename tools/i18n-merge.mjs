@@ -25,7 +25,7 @@ const problems = [];
 for (const f of files) {
   const frag = JSON.parse(fs.readFileSync(path.join(fragDir, f), "utf8"));
   for (const [key, entry] of Object.entries(frag)) {
-    if (!/^[a-z0-9_]+(\.one|\.other)?$/.test(key)) {
+    if (!/^[a-z0-9_-]+(\.one|\.other)?$/.test(key)) {
       problems.push(`${f}: bad key shape "${key}"`);
       continue;
     }

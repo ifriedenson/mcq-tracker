@@ -1,0 +1,29 @@
+{
+  "capability-map-view_0001": {
+    "en": "What this can do",
+    "ctx": "prop text: @49",
+    "vars": [],
+    "es": "Qué puede hacer"
+  },
+  "capability-map-view_0002": {
+    "en": "Every row starts the thing it describes. Rows marked Needs AI only work after you turn AI on and add a provider, or run the OpenCode agent on a computer.",
+    "ctx": "prop text: @52",
+    "vars": [],
+    "es": "Cada fila inicia lo que describe. Las filas marcadas como Necesita IA solo funcionan después de activar la IA y añadir un proveedor, o de ejecutar el agente OpenCode en un ordenador."
+  },
+  "capability-map-view_0003": {
+    "en": "Needs AI",
+    "ctx": "prop text: @66",
+    "vars": [],
+    "es": "Necesita IA"
+  },
+  "capability-map-view_0004": {
+    "en": "{count} of these rows need AI: {names}. Everything else works with AI turned off.",
+    "es": "{count} de estas filas necesitan IA: {names}. Todo lo demás funciona con la IA desactivada.",
+    "ctx": "footer line",
+    "vars": [
+      "count",
+      "names"
+    ]
+  }
+}

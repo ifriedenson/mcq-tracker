@@ -10,6 +10,7 @@
  */
 const { clamp } = require("./util");
 const { compileScoped } = require("./reference-graph");
+const { t, tp } = require("./strings");
 
 const MAX_PIXELS = 80000;
 const DEFAULT_BOUNDS = { xMin: -5, xMax: 5, yMin: -5, yMax: 5, zMin: -5, zMax: 5 };
@@ -53,10 +54,10 @@ function normalizeCamera(camera) {
 /** Compile `z = f(x,y)` or an implicit `F(x,y,z) = 0` into one residual function. */
 function compileSurface(text, mode) {
   const source = String(text || "").trim();
-  if (!source) throw new Error("Enter a 3D expression.");
+  if (!source) throw new Error(t("graph-3d_no_expression"));
   if (mode === "implicit") {
     const parts = source.split("=");
-    if (parts.length !== 2) throw new Error("An implicit 3D surface needs one equals sign, like x^2 + y^2 + z^2 = 9.");
+    if (parts.length !== 2) throw new Error(t("graph-3d_implicit_equals"));
     const left = compileScoped(parts[0].trim(), ["x", "y", "z"], {});
     const right = compileScoped(parts[1].trim(), ["x", "y", "z"], {});
     return { mode: "implicit", text: source, fn: (point) => left(point) - right(point) };
@@ -233,9 +234,9 @@ function parsePoints(text) {
 }
 
 const LOD_LEVELS = {
-  draft: { label: "Draft", steps: 36, samples: 60 },
-  balanced: { label: "Balanced", steps: 64, samples: 160 },
-  high: { label: "High", steps: 120, samples: 300 },
+  draft: { label: t("graph-3d_0001"), steps: 36, samples: 60 },
+  balanced: { label: t("graph-3d_0002"), steps: 64, samples: 160 },
+  high: { label: t("graph-3d_0003"), steps: 120, samples: 300 },
 };
 const MAX_CURVES = 8;
 const MAX_CURVE_SAMPLES = 400;
@@ -274,15 +275,15 @@ function splitTopLevel(text) {
 /** Compile `(x(t), y(t), z(t))`, accepting optional x/y/z labels. */
 function compileCurve(text) {
   const source = String(text || "").trim();
-  if (!source) throw new Error("Enter a 3D curve, like (cos(t), sin(t), t / 3).");
+  if (!source) throw new Error(t("graph-3d_no_curve"));
   let body = source;
   if (body.startsWith("(") && body.endsWith(")")) body = body.slice(1, -1);
   const parts = splitTopLevel(body);
-  if (parts.length !== 3) throw new Error("A 3D curve needs three comma-separated expressions in t, like (cos(t), sin(t), t / 3).");
+  if (parts.length !== 3) throw new Error(t("graph-3d_curve_parts"));
   const labels = ["x", "y", "z"];
   const compiled = parts.map((part, index) => {
     const cleaned = part.replace(new RegExp(`^${labels[index]}\\s*=\\s*`, "i"), "").trim();
-    if (!cleaned) throw new Error(`The ${labels[index]} component of the 3D curve is empty.`);
+    if (!cleaned) throw new Error(t("graph-3d_curve_empty", { component: labels[index] }));
     return compileScoped(cleaned, ["t", "theta"], {});
   });
   return {
@@ -300,7 +301,7 @@ function sampleCurve(curve, options) {
   const samples = clamp(Math.round(Number(opts.samples) || 160), 8, MAX_CURVE_SAMPLES);
   const tMin = Number(opts.tMin);
   const tMax = Number(opts.tMax);
-  if (!Number.isFinite(tMin) || !Number.isFinite(tMax) || !(tMax > tMin)) throw new Error("A 3D curve needs a finite start below its end.");
+  if (!Number.isFinite(tMin) || !Number.isFinite(tMax) || !(tMax > tMin)) throw new Error(t("graph-3d_curve_range"));
   const points = [];
   for (let index = 0; index <= samples; index++) {
     const t = tMin + ((tMax - tMin) * index) / samples;

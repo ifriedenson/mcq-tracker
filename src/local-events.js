@@ -10,15 +10,16 @@
  * drifting forward one month at a time.
  */
 const { hashString, str } = require("./util");
+const { t, tp } = require("./strings");
 
 const LOCAL_EVENT_CATEGORIES = [
-  { id: "work", label: "Work", color: "#5b8def" },
-  { id: "personal", label: "Personal", color: "#d97757" },
-  { id: "study", label: "Study", color: "#4f9d69" },
-  { id: "meeting", label: "Meeting", color: "#8b6fd6" },
-  { id: "health", label: "Health", color: "#d65b8f" },
-  { id: "social", label: "Social", color: "#d9a441" },
-  { id: "other", label: "Other", color: "#7a8494" },
+  { id: "work", label: t("local-events_0001"), color: "#5b8def" },
+  { id: "personal", label: t("local-events_0002"), color: "#d97757" },
+  { id: "study", label: t("local-events_0003"), color: "#4f9d69" },
+  { id: "meeting", label: t("local-events_0004"), color: "#8b6fd6" },
+  { id: "health", label: t("local-events_0005"), color: "#d65b8f" },
+  { id: "social", label: t("local-events_0006"), color: "#d9a441" },
+  { id: "other", label: t("local-events_0007"), color: "#7a8494" },
 ];
 
 const REPEAT_KINDS = ["none", "daily", "weekly", "monthly", "yearly"];
@@ -98,7 +99,7 @@ function normalizeColor(value, category) {
 
 function normalizeRepeat(value) {
   const text = str(value).trim().toLowerCase();
-  return REPEAT_KINDS.includes(text) ? text : "none";
+  return REPEAT_KINDS.includes(text) ? text : t("local-events_0008");
 }
 
 function normalizeTime(value) {

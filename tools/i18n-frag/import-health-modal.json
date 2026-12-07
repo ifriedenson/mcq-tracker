@@ -1,0 +1,61 @@
+{
+  "import-health-modal_0001": {
+    "en": "No file available",
+    "ctx": "dropdown option @43",
+    "vars": []
+  },
+  "import-health-modal_0002": {
+    "en": "Re-link to",
+    "ctx": ".setName @39",
+    "vars": []
+  },
+  "import-health-modal_0003": {
+    "en": "Re-linking...",
+    "ctx": ".setText @77",
+    "vars": []
+  },
+  "import-health-modal_0004": {
+    "en": "Re-link",
+    "ctx": ".setText @87",
+    "vars": []
+  },
+  "import-health-modal_0005": {
+    "en": "Import folder health",
+    "ctx": "prop text: @25",
+    "vars": []
+  },
+  "import-health-modal_0006": {
+    "en": "Re-link",
+    "ctx": "prop text: @57",
+    "vars": []
+  },
+  "import-health-modal_0007": {
+    "en": "Close",
+    "ctx": "prop text: @69",
+    "vars": []
+  },
+  "import-health-modal_points_here.one": {
+    "en": "{count} note points here",
+    "ctx": "manual",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} nota apunta aquí"
+  },
+  "import-health-modal_points_here.other": {
+    "en": "{count} notes point here",
+    "ctx": "manual",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} notas apuntan aquí"
+  },
+  "import-health-modal_relink_failed": {
+    "en": "Could not re-link: {detail}.",
+    "ctx": "manual",
+    "vars": [
+      "detail"
+    ],
+    "es": "No se pudo volver a enlazar: {detail}."
+  }
+}

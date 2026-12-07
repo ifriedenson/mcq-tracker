@@ -2,6 +2,7 @@
 const { QtModal } = require("./a11y");
 const { Notice } = require("obsidian");
 const { str } = require("./util");
+const { t, tp } = require("./strings");
 
 /*
  * Review and undo agent edits: every applied OpenCode review is journalled
@@ -27,10 +28,10 @@ class AgentEditHistoryModal extends QtModal {
     const { contentEl } = this;
     contentEl.empty();
     contentEl.addClass("qt-agent-review");
-    contentEl.createEl("h3", { text: "Agent edit history" });
+    contentEl.createEl("h3", { text: t("agent-edit-history-modal_0002") });
     contentEl.createDiv({
       cls: "setting-item-description",
-      text: "Each entry is one applied review. Undo restores the notes to how they were before that review; notes you edited since are left alone and listed as skipped.",
+      text: t("agent-edit-history-modal_0003"),
     });
     this.list(contentEl);
   }
@@ -39,7 +40,7 @@ class AgentEditHistoryModal extends QtModal {
     const host = contentEl.createDiv({ cls: "qt-agent-history" });
     const records = this.records();
     if (!records.length) {
-      host.createDiv({ cls: "qt-hint", text: "No applied agent edits yet. Apply an OpenCode review to start a history." });
+      host.createDiv({ cls: "qt-hint", text: t("agent-edit-history-modal_0004") });
       return;
     }
     for (const record of records) {
@@ -47,11 +48,11 @@ class AgentEditHistoryModal extends QtModal {
       const head = row.createDiv({ cls: "qt-agent-file-head" });
       head.createSpan({ cls: "qt-agent-file-name", text: `${record.date} · ${record.changes.length} note${record.changes.length === 1 ? "" : "s"}` });
       if (str(record.label).trim()) head.createSpan({ cls: "qt-agent-count", text: str(record.label).trim() });
-      const undo = head.createEl("button", { text: "Undo", cls: "qt-link" });
+      const undo = head.createEl("button", { text: t("agent-edit-history-modal_0005"), cls: "qt-link" });
       undo.setAttribute("aria-label", `Undo the agent edits from ${record.date}`);
       undo.addEventListener("click", async () => {
         undo.disabled = true;
-        undo.setText("Undoing…");
+        undo.setText(t("agent-edit-history-modal_0001"));
         try {
           const result = await this.plugin.undoAgentEdit(record.id);
           new Notice(

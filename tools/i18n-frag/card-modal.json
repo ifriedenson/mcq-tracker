@@ -1,0 +1,237 @@
+{
+  "card-modal_0001": {
+    "en": "A card needs both sides filled in.",
+    "ctx": "new Notice @182",
+    "vars": []
+  },
+  "card-modal_0002": {
+    "en": "Type",
+    "ctx": "prop text: @34",
+    "vars": []
+  },
+  "card-modal_0003": {
+    "en": "Flashcard",
+    "ctx": "prop text: @37",
+    "vars": []
+  },
+  "card-modal_0004": {
+    "en": "Vocabulary",
+    "ctx": "prop text: @38",
+    "vars": []
+  },
+  "card-modal_0005": {
+    "en": "Card style",
+    "ctx": "prop text: @42",
+    "vars": []
+  },
+  "card-modal_0006": {
+    "en": "Deck",
+    "ctx": "prop text: @54",
+    "vars": []
+  },
+  "card-modal_0007": {
+    "en": "New deck…",
+    "ctx": "prop text: @62",
+    "vars": []
+  },
+  "card-modal_0008": {
+    "en": "New deck name",
+    "ctx": "prop text: @66",
+    "vars": []
+  },
+  "card-modal_0009": {
+    "en": "e.g. Spanish verbs",
+    "ctx": "prop placeholder: @67",
+    "vars": []
+  },
+  "card-modal_0010": {
+    "en": "New deck name",
+    "ctx": "prop \"aria-label\": @67",
+    "vars": []
+  },
+  "card-modal_0011": {
+    "en": "Deck folder (optional)",
+    "ctx": "prop text: @68",
+    "vars": []
+  },
+  "card-modal_0012": {
+    "en": "Defaults to Cards/<deck name>",
+    "ctx": "prop placeholder: @71",
+    "vars": []
+  },
+  "card-modal_0013": {
+    "en": "Deck folder",
+    "ctx": "prop \"aria-label\": @71",
+    "vars": []
+  },
+  "card-modal_0014": {
+    "en": "Deck course (optional)",
+    "ctx": "prop text: @73",
+    "vars": []
+  },
+  "card-modal_0015": {
+    "en": "e.g. BIOL 201",
+    "ctx": "prop placeholder: @76",
+    "vars": []
+  },
+  "card-modal_0016": {
+    "en": "Deck course",
+    "ctx": "prop \"aria-label\": @76",
+    "vars": []
+  },
+  "card-modal_0017": {
+    "en": "The deck and its folder/course settings are saved automatically with the first card.",
+    "ctx": "prop text: @80",
+    "vars": []
+  },
+  "card-modal_0018": {
+    "en": "Course (optional)",
+    "ctx": "prop text: @84",
+    "vars": []
+  },
+  "card-modal_0019": {
+    "en": "e.g. BIOL 201",
+    "ctx": "prop placeholder: @85",
+    "vars": []
+  },
+  "card-modal_0020": {
+    "en": "Course",
+    "ctx": "prop \"aria-label\": @85",
+    "vars": []
+  },
+  "card-modal_0021": {
+    "en": "Scheduler (optional)",
+    "ctx": "prop text: @89",
+    "vars": []
+  },
+  "card-modal_0022": {
+    "en": "Use deck or global scheduler",
+    "ctx": "prop text: @92",
+    "vars": []
+  },
+  "card-modal_0023": {
+    "en": "Simple ladder (Leitner)",
+    "ctx": "prop text: @93",
+    "vars": []
+  },
+  "card-modal_0024": {
+    "en": "SM-2",
+    "ctx": "prop text: @94",
+    "vars": []
+  },
+  "card-modal_0025": {
+    "en": "FSRS",
+    "ctx": "prop text: @95",
+    "vars": []
+  },
+  "card-modal_0026": {
+    "en": "Source anchor",
+    "ctx": "prop text: @99",
+    "vars": []
+  },
+  "card-modal_0027": {
+    "en": "The selected passage is stored as the anchor and prefilled as the answer. Edit either side before saving.",
+    "ctx": "prop text: @105",
+    "vars": []
+  },
+  "card-modal_0028": {
+    "en": "Front",
+    "ctx": "prop text: @110",
+    "vars": []
+  },
+  "card-modal_0029": {
+    "en": "What should the card ask?",
+    "ctx": "prop placeholder: @111",
+    "vars": []
+  },
+  "card-modal_0030": {
+    "en": "Card front",
+    "ctx": "prop \"aria-label\": @111",
+    "vars": []
+  },
+  "card-modal_0031": {
+    "en": "Back",
+    "ctx": "prop text: @115",
+    "vars": []
+  },
+  "card-modal_0032": {
+    "en": "The answer",
+    "ctx": "prop placeholder: @116",
+    "vars": []
+  },
+  "card-modal_0033": {
+    "en": "Card back",
+    "ctx": "prop \"aria-label\": @116",
+    "vars": []
+  },
+  "card-modal_0034": {
+    "en": "What each side expects (optional)",
+    "ctx": "prop text: @120",
+    "vars": []
+  },
+  "card-modal_0035": {
+    "en": "Front expectation, e.g. capital city",
+    "ctx": "prop placeholder: @124",
+    "vars": []
+  },
+  "card-modal_0036": {
+    "en": "Front expectation",
+    "ctx": "prop \"aria-label\": @124",
+    "vars": []
+  },
+  "card-modal_0037": {
+    "en": "Back expectation, e.g. country",
+    "ctx": "prop placeholder: @128",
+    "vars": []
+  },
+  "card-modal_0038": {
+    "en": "Back expectation",
+    "ctx": "prop \"aria-label\": @128",
+    "vars": []
+  },
+  "card-modal_0039": {
+    "en": "Live preview",
+    "ctx": "prop text: @132",
+    "vars": []
+  },
+  "card-modal_0040": {
+    "en": "Example sentence (optional)",
+    "ctx": "prop text: @139",
+    "vars": []
+  },
+  "card-modal_0041": {
+    "en": "Part of speech and language (optional)",
+    "ctx": "prop text: @144",
+    "vars": []
+  },
+  "card-modal_0042": {
+    "en": "noun",
+    "ctx": "prop placeholder: @146",
+    "vars": []
+  },
+  "card-modal_0043": {
+    "en": "Part of speech",
+    "ctx": "prop \"aria-label\": @146",
+    "vars": []
+  },
+  "card-modal_0044": {
+    "en": "Spanish",
+    "ctx": "prop placeholder: @147",
+    "vars": []
+  },
+  "card-modal_0045": {
+    "en": "Language",
+    "ctx": "prop \"aria-label\": @147",
+    "vars": []
+  },
+  "card-modal_0046": {
+    "en": "Cancel",
+    "ctx": "prop text: @177",
+    "vars": []
+  },
+  "card-modal_0047": {
+    "en": "Create card",
+    "ctx": "prop text: @178",
+    "vars": []
+  }
+}

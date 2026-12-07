@@ -1,0 +1,119 @@
+{
+  "card-generator-modal_0001": {
+    "en": "Generate flashcards from this note",
+    "ctx": "prop text: @41",
+    "vars": []
+  },
+  "card-generator-modal_0002": {
+    "en": "Open a Markdown note first. The generator reads only that note or the text you select.",
+    "ctx": "prop text: @43",
+    "vars": []
+  },
+  "card-generator-modal_0003": {
+    "en": "Close",
+    "ctx": "prop text: @44",
+    "vars": []
+  },
+  "card-generator-modal_0004": {
+    "en": "Turn on AI features and choose a provider under Settings → MCQ Tracker → AI first. Nothing is sent until you press Generate.",
+    "ctx": "prop text: @48",
+    "vars": []
+  },
+  "card-generator-modal_0005": {
+    "en": "Drafting flashcards…",
+    "ctx": "prop text: @53",
+    "vars": []
+  },
+  "card-generator-modal_0006": {
+    "en": "Source",
+    "ctx": "prop text: @58",
+    "vars": []
+  },
+  "card-generator-modal_0007": {
+    "en": "How many cards?",
+    "ctx": "prop text: @73",
+    "vars": []
+  },
+  "card-generator-modal_0008": {
+    "en": "{n} cards",
+    "ctx": "prop text: @76",
+    "vars": [
+      "n"
+    ]
+  },
+  "card-generator-modal_0009": {
+    "en": "Output",
+    "ctx": "prop text: @81",
+    "vars": []
+  },
+  "card-generator-modal_0010": {
+    "en": "Extra instruction (optional)",
+    "ctx": "prop text: @94",
+    "vars": []
+  },
+  "card-generator-modal_0011": {
+    "en": "Focus on definitions and examples; write one-line answers.",
+    "ctx": "prop placeholder: @95",
+    "vars": []
+  },
+  "card-generator-modal_0012": {
+    "en": "Extra instruction",
+    "ctx": "prop \"aria-label\": @95",
+    "vars": []
+  },
+  "card-generator-modal_0013": {
+    "en": "Card layout",
+    "ctx": "prop text: @101",
+    "vars": []
+  },
+  "card-generator-modal_0014": {
+    "en": "Separator",
+    "ctx": "prop text: @113",
+    "vars": []
+  },
+  "card-generator-modal_0015": {
+    "en": "Separator",
+    "ctx": "prop \"aria-label\": @114",
+    "vars": []
+  },
+  "card-generator-modal_0016": {
+    "en": " Hide the inserted block in reading view (wraps it in %%)",
+    "ctx": "prop text: @123",
+    "vars": []
+  },
+  "card-generator-modal_0017": {
+    "en": "Deck for the new cards",
+    "ctx": "prop text: @128",
+    "vars": []
+  },
+  "card-generator-modal_0018": {
+    "en": "General",
+    "ctx": "prop placeholder: @129",
+    "vars": []
+  },
+  "card-generator-modal_0019": {
+    "en": "Deck for the new cards",
+    "ctx": "prop \"aria-label\": @129",
+    "vars": []
+  },
+  "card-generator-modal_0020": {
+    "en": "Cancel",
+    "ctx": "prop text: @143",
+    "vars": []
+  },
+  "card-generator-modal_0021": {
+    "en": "Generate draft",
+    "ctx": "prop text: @144",
+    "vars": []
+  },
+  "card-generator-modal_0022": {
+    "en": "Reveal answers",
+    "ctx": "prop text: @159",
+    "vars": []
+  },
+  "card-generator-modal_0023": {
+    "en": "Back",
+    "ctx": "prop text: @173",
+    "vars": []
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "pdf-annotation-modal_0001": {
+    "en": "PDF",
+    "ctx": ".setName @63",
+    "vars": []
+  },
+  "pdf-annotation-modal_0002": {
+    "en": "Page",
+    "ctx": ".setName @70",
+    "vars": []
+  },
+  "pdf-annotation-modal_0003": {
+    "en": "Type",
+    "ctx": ".setName @77",
+    "vars": []
+  },
+  "pdf-annotation-modal_0004": {
+    "en": "Colour",
+    "ctx": ".setName @84",
+    "vars": []
+  },
+  "pdf-annotation-modal_0005": {
+    "en": "Quoted text",
+    "ctx": ".setName @92",
+    "vars": []
+  },
+  "pdf-annotation-modal_0006": {
+    "en": "Optional: the sentence or phrase you highlighted.",
+    "ctx": ".setDesc @93",
+    "vars": []
+  },
+  "pdf-annotation-modal_0007": {
+    "en": "Quoted text",
+    "ctx": ".setPlaceholder @95",
+    "vars": []
+  },
+  "pdf-annotation-modal_0008": {
+    "en": "Text box",
+    "ctx": ".setName @101",
+    "vars": []
+  },
+  "pdf-annotation-modal_0009": {
+    "en": "Optional: text to place on the page.",
+    "ctx": ".setDesc @102",
+    "vars": []
+  },
+  "pdf-annotation-modal_0010": {
+    "en": "Text box",
+    "ctx": ".setPlaceholder @104",
+    "vars": []
+  },
+  "pdf-annotation-modal_0011": {
+    "en": "Note",
+    "ctx": ".setName @110",
+    "vars": []
+  },
+  "pdf-annotation-modal_0012": {
+    "en": "Your own explanation, question or reminder.",
+    "ctx": ".setDesc @111",
+    "vars": []
+  },
+  "pdf-annotation-modal_0013": {
+    "en": "Note",
+    "ctx": ".setPlaceholder @113",
+    "vars": []
+  },
+  "pdf-annotation-modal_0014": {
+    "en": "The PDF has changed since its annotations were written. The sidecar still records the old hash; review it before relying on page numbers.",
+    "ctx": "new Notice @147",
+    "vars": []
+  },
+  "pdf-annotation-modal_0015": {
+    "en": "Saved the annotation in {path}.",
+    "ctx": "new Notice @164",
+    "vars": [
+      "path"
+    ]
+  },
+  "pdf-annotation-modal_0016": {
+    "en": "No sidecar yet. Save an annotation first.",
+    "ctx": ".setText @182",
+    "vars": []
+  },
+  "pdf-annotation-modal_0017": {
+    "en": "Add a PDF annotation",
+    "ctx": "prop text: @47",
+    "vars": []
+  },
+  "pdf-annotation-modal_0018": {
+    "en": "Annotations are saved in a Markdown sidecar next to the PDF, keyed by the PDF's content hash. Use Draw on this PDF for pen and highlighter strokes.",
+    "ctx": "prop text: @50",
+    "vars": []
+  },
+  "pdf-annotation-modal_0019": {
+    "en": "No PDFs are in this vault yet. Add one, then reopen this window.",
+    "ctx": "prop text: @55",
+    "vars": []
+  },
+  "pdf-annotation-modal_0020": {
+    "en": "Save annotation",
+    "ctx": "prop text: @121",
+    "vars": []
+  },
+  "pdf-annotation-modal_0021": {
+    "en": "Open annotations",
+    "ctx": "prop text: @123",
+    "vars": []
+  },
+  "pdf-annotation-modal_0022": {
+    "en": "Draw on this PDF",
+    "ctx": "prop text: @128",
+    "vars": []
+  },
+  "pdf-annotation-modal_0023": {
+    "en": "Cancel",
+    "ctx": "prop text: @134",
+    "vars": []
+  },
+  "pdf-annotation-modal_0024": {
+    "en": "That PDF is no longer in the vault.",
+    "ctx": "thrown error @139",
+    "vars": []
+  }
+}

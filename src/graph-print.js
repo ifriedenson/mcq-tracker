@@ -9,6 +9,7 @@
  */
 
 const { escapeHtml, textValue } = require("./util");
+const { currentLanguage, t, tp } = require("./strings");
 
 const MAX_EXPRESSIONS = 200;
 const MAX_TABLE_ROWS = 500;
@@ -87,11 +88,11 @@ function cleanTable(table) {
 function printSummary(expressions, table) {
   const count = cleanExpressions(expressions).length;
   const clean = cleanTable(table);
-  const expressionText = count ? `${count} expression${count === 1 ? "" : "s"}` : "no expressions";
+  const expressionText = count ? tp("graph-print_expr", count) : t("graph-print_no_expr");
   const tableText = clean.headers.length
-    ? ` and a ${clean.headers.length}-column table with ${clean.rows.length} row${clean.rows.length === 1 ? "" : "s"}`
+    ? t("graph-print_table_part", { cols: clean.headers.length, rows: tp("graph-print_row", clean.rows.length) })
     : "";
-  return `Print sheet with the graph image, ${expressionText}${tableText}.`;
+  return t("graph-print_summary", { expressions: expressionText, table: tableText });
 }
 
 /**
@@ -102,27 +103,32 @@ function printDocument(input) {
   const source = input && typeof input === "object" ? input : {};
   const expressions = cleanExpressions(source.expressions);
   if (!expressions.length) {
-    return { ok: false, reason: "empty", message: "Add an expression before printing the graph." };
+    return { ok: false, reason: "empty", message: t("graph-print_add") };
   }
   const imageDataUrl = textValue(source.imageDataUrl).trim();
   if (!/^data:image\/(?:png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(imageDataUrl)) {
-    return { ok: false, reason: "canvas", message: "The graph image could not be prepared for printing." };
+    return { ok: false, reason: "canvas", message: t("graph-print_canvas") };
   }
   const clean = cleanTable(source.table);
-  const title = cleanTitle(source.title) || "Graph";
+  const title = cleanTitle(source.title) || t("graph-print_doc_title");
   const window = source.window && typeof source.window === "object" ? source.window : {};
-  const bounds = `x from ${formatBound(window.xMin)} to ${formatBound(window.xMax)}, y from ${formatBound(window.yMin)} to ${formatBound(window.yMax)}.`;
+  const bounds = t("graph-print_bounds", {
+    xMin: formatBound(window.xMin),
+    xMax: formatBound(window.xMax),
+    yMin: formatBound(window.yMin),
+    yMax: formatBound(window.yMax),
+  });
   const pair = source.regression && source.regression.x && source.regression.y
-    ? ` Regression uses ${escapeHtml(source.regression.x)} and ${escapeHtml(source.regression.y)}.`
+    ? t("graph-print_reg_pair", { x: escapeHtml(source.regression.x), y: escapeHtml(source.regression.y) })
     : "";
   const expressionItems = expressions.map((expression) => `<li>${escapeHtml(expression)}</li>`).join("\n        ");
   const tableHtml = clean.headers.length
-    ? `\n      <h2>Data table</h2>\n      <table>\n        <thead><tr>${clean.headers.map((header) => `<th>${escapeHtml(header)}</th>`).join("")}</tr></thead>\n        <tbody>\n${clean.rows
+    ? `\n      <h2>${escapeHtml(t("graph-print_table_heading"))}</h2>\n      <table>\n        <thead><tr>${clean.headers.map((header) => `<th>${escapeHtml(header)}</th>`).join("")}</tr></thead>\n        <tbody>\n${clean.rows
       .map((row) => `          <tr>${clean.headers.map((header) => `<td>${escapeHtml(row[header])}</td>`).join("")}</tr>`)
       .join("\n")}\n        </tbody>\n      </table>`
     : "";
   const html = `<!doctype html>
-<html lang="en">
+<html lang="${currentLanguage()}">
 <head>
 <meta charset="utf-8">
 <title>${escapeHtml(title)}</title>
@@ -131,18 +137,18 @@ function printDocument(input) {
 <body>
   <header>
     <h1>${escapeHtml(title)}</h1>
-    <p class="meta">Window: ${escapeHtml(bounds)}</p>
+    <p class="meta">${escapeHtml(t("graph-print_window_meta", { bounds }))}</p>
     <p class="meta">${escapeHtml(printSummary(expressions, clean))}${pair}</p>
   </header>
   <figure>
-    <img src="${escapeHtml(imageDataUrl)}" alt="${escapeHtml(`Graph of ${expressions.length} expression${expressions.length === 1 ? "" : "s"}`)}">
+    <img src="${escapeHtml(imageDataUrl)}" alt="${escapeHtml(expressions.length ? tp("graph-print_expr", expressions.length) : t("graph-print_no_expr"))}">
     <figcaption>${escapeHtml(bounds)}</figcaption>
   </figure>
-  <h2>Expressions</h2>
+  <h2>${escapeHtml(t("graph-print_expr_heading"))}</h2>
   <ol>
         ${expressionItems}
   </ol>${tableHtml}
-  <footer>Exported from MCQ Tracker. Everything in this sheet was drawn and computed locally.</footer>
+  <footer>${escapeHtml(t("graph-print_footer"))}</footer>
 </body>
 </html>`;
   return {

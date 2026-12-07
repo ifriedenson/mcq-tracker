@@ -1,0 +1,165 @@
+{
+  "cbt-exam_0001": {
+    "en": "Question navigator",
+    "ctx": "prop text: @268",
+    "vars": [],
+    "es": "Navegador de preguntas"
+  },
+  "cbt-exam_0002": {
+    "en": "Question {original}",
+    "ctx": "prop \"aria-label\": @275",
+    "vars": [
+      "original"
+    ],
+    "es": "Pregunta {original}"
+  },
+  "cbt-exam_0003": {
+    "en": "Previous",
+    "ctx": "prop text: @309",
+    "vars": [],
+    "es": "Anterior"
+  },
+  "cbt-exam_0004": {
+    "en": "Next",
+    "ctx": "prop text: @321",
+    "vars": [],
+    "es": "Siguiente"
+  },
+  "cbt-exam_0005": {
+    "en": "Submit exam",
+    "ctx": "prop text: @329",
+    "vars": [],
+    "es": "Entregar examen"
+  },
+  "cbt-exam_0006": {
+    "en": "Adaptive review (missed first)",
+    "ctx": "prop text: @357",
+    "vars": [],
+    "es": "Repaso adaptativo (falladas primero)"
+  },
+  "cbt-exam_0007": {
+    "en": "History on this device",
+    "ctx": "prop text: @372",
+    "vars": [],
+    "es": "Historial en este dispositivo"
+  },
+  "cbt-exam_0008": {
+    "en": "No submitted attempts for this exam yet.",
+    "ctx": "prop text: @374",
+    "vars": [],
+    "es": "Aún no hay intentos entregados de este examen."
+  },
+  "cbt-exam_0009": {
+    "en": "CBT Exam · {title}",
+    "es": "Examen CBT · {title}",
+    "ctx": "block title",
+    "vars": [
+      "title"
+    ]
+  },
+  "cbt-exam_meta.one": {
+    "en": "{count} question · local · no note changes",
+    "es": "{count} pregunta · local · sin cambios en las notas",
+    "ctx": "meta line",
+    "vars": [
+      "count"
+    ]
+  },
+  "cbt-exam_meta.other": {
+    "en": "{count} questions · local · no note changes",
+    "es": "{count} preguntas · local · sin cambios en las notas",
+    "ctx": "meta line",
+    "vars": [
+      "count"
+    ]
+  },
+  "cbt-exam_0010": {
+    "en": " · suggested {minutes} min",
+    "es": " · {minutes} min sugeridos",
+    "ctx": "meta minutes",
+    "vars": [
+      "minutes"
+    ]
+  },
+  "cbt-exam_0011": {
+    "en": "{answered} answered · {flagged} flagged",
+    "es": "{answered} respondidas · {flagged} marcadas",
+    "ctx": "counts",
+    "vars": [
+      "answered",
+      "flagged"
+    ]
+  },
+  "cbt-exam_0012": {
+    "en": " · adaptive review",
+    "es": " · repaso adaptativo",
+    "ctx": "counts suffix",
+    "vars": []
+  },
+  "cbt-exam_0013": {
+    "en": "{position} of {total} · {topic}",
+    "es": "{position} de {total} · {topic}",
+    "ctx": "question position",
+    "vars": [
+      "position",
+      "total",
+      "topic"
+    ]
+  },
+  "cbt-exam_0014": {
+    "en": "Unflag",
+    "es": "Quitar marca",
+    "ctx": "flag toggle",
+    "vars": []
+  },
+  "cbt-exam_0015": {
+    "en": "Flag for review",
+    "es": "Marcar para repasar",
+    "ctx": "flag toggle",
+    "vars": []
+  },
+  "cbt-exam_0016": {
+    "en": "Missed: {list}",
+    "es": "Falladas: {list}",
+    "ctx": "missed numbers",
+    "vars": [
+      "list"
+    ]
+  },
+  "cbt-exam_0017": {
+    "en": "Unknown time",
+    "es": "Fecha desconocida",
+    "ctx": "history row",
+    "vars": []
+  },
+  "cbt-exam_0018": {
+    "en": "Add a Q: line with the question.",
+    "es": "Añadir una línea Q: con la pregunta.",
+    "ctx": "authoring help",
+    "vars": []
+  },
+  "cbt-exam_0019": {
+    "en": "Add at least two lettered choices.",
+    "es": "Añadir al menos dos opciones con letra.",
+    "ctx": "authoring help",
+    "vars": []
+  },
+  "cbt-exam_0020": {
+    "en": "Add an Answer: letter that matches a listed choice.",
+    "es": "Añadir una letra de Answer: que coincida con una opción de la lista.",
+    "ctx": "authoring help",
+    "vars": []
+  },
+  "cbt-exam_0021": {
+    "en": "Add at least one question separated by ---.",
+    "es": "Añadir al menos una pregunta separada por ---.",
+    "ctx": "authoring help",
+    "vars": []
+  },
+  "cbt-exam_0022": {
+    "en": "CBT exam",
+    "es": "Examen CBT",
+    "ctx": "default title",
+    "vars": []
+  }
+}

@@ -31,9 +31,14 @@ test("the Spanish catalogue covers the whole English catalogue", () => {
 });
 
 test("no Spanish sentence is an untranslated copy of the English", () => {
+  // Brand-plus-value templates that must stay identical in both languages.
+  const sameOk = new Set(["AnkiConnect: {url}"]);
   const copies = Object.keys(en).filter((k) => {
     if (es[k] !== en[k]) return false;
-    return /[A-Za-z]{3,}.*\s/.test(en[k]) && en[k].length >= 8;
+    if (sameOk.has(en[k])) return false;
+    // A template whose only words live inside {placeholders} cannot be translated.
+    const bare = en[k].replace(/\{[A-Za-z_][A-Za-z0-9_]*\}/g, "").trim();
+    return /[A-Za-z]{3,}.*\s/.test(bare) && bare.length >= 8;
   });
   assert.deepEqual(copies, [], `untranslated sentences: ${copies.slice(0, 5).join(", ")}`);
 });

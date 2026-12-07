@@ -5,6 +5,7 @@ const { VIEW_TYPE_REVIEW_CALENDAR } = require("./constants");
 const { addDays, calendarCells, workloadLabel } = require("./review-calendar");
 const { localDate, str } = require("./util");
 const { makeKeyboardClickable, focusFingerprint, focusMatches } = require("./view-helpers");
+const { t, tp } = require("./strings");
 
 const WEEK_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -155,8 +156,8 @@ class ReviewCalendarView extends ItemView {
     const today = snapshot.today;
     if (!this.selected || !/^\d{4}-\d{2}-\d{2}$/.test(this.selected)) this.selected = today;
     const head = root.createDiv({ cls: "qt-review-calendar-head qt-screen-head" });
-    head.createEl("h2", { text: "Review calendar" });
-    head.createDiv({ cls: "qt-hint", text: "Due whole notes and cards from their own next_review properties. Separate from classes and exams." });
+    head.createEl("h2", { text: t("review-calendar-view_0001") });
+    head.createDiv({ cls: "qt-hint", text: t("review-calendar-view_0002") });
 
     const stats = root.createDiv({ cls: "qt-review-calendar-stats qt-summary-strip" });
     const stat = (value, label) => {
@@ -175,11 +176,11 @@ class ReviewCalendarView extends ItemView {
     }
 
     const actions = root.createDiv({ cls: "qt-row qt-review-calendar-actions qt-toolbar" });
-    actions.createEl("button", { text: "Add this note", cls: "mod-cta" }).addEventListener("click", () => this.addNote());
-    actions.createEl("button", { text: "Add this folder" }).addEventListener("click", () => this.addFolder());
-    actions.createEl("button", { text: "Previous month" }).addEventListener("click", () => this.shiftMonth(-1));
-    actions.createEl("button", { text: "Today" }).addEventListener("click", () => this.goToday());
-    actions.createEl("button", { text: "Next month" }).addEventListener("click", () => this.shiftMonth(1));
+    actions.createEl("button", { text: t("review-calendar-view_0003"), cls: "mod-cta" }).addEventListener("click", () => this.addNote());
+    actions.createEl("button", { text: t("review-calendar-view_0004") }).addEventListener("click", () => this.addFolder());
+    actions.createEl("button", { text: t("review-calendar-view_0005") }).addEventListener("click", () => this.shiftMonth(-1));
+    actions.createEl("button", { text: t("review-calendar-view_0006") }).addEventListener("click", () => this.goToday());
+    actions.createEl("button", { text: t("review-calendar-view_0007") }).addEventListener("click", () => this.shiftMonth(1));
 
     this.renderWorkload(root, snapshot);
     this.renderMonth(root, snapshot);
@@ -188,17 +189,17 @@ class ReviewCalendarView extends ItemView {
 
   renderOff(root) {
     const card = root.createDiv({ cls: "qt-onboard-card" });
-    card.createEl("h3", { text: "Review calendar is off" });
-    card.createDiv({ cls: "qt-onboard-text", text: "Turn it on in Settings → Review calendar." });
-    card.createEl("button", { text: "Open settings", cls: "mod-cta qt-primary" }).addEventListener("click", () => this.plugin.openSettings());
+    card.createEl("h3", { text: t("review-calendar-view_0008") });
+    card.createDiv({ cls: "qt-onboard-text", text: t("review-calendar-view_0009") });
+    card.createEl("button", { text: t("review-calendar-view_0010"), cls: "mod-cta qt-primary" }).addEventListener("click", () => this.plugin.openSettings());
   }
 
   renderMobile(root, snapshot) {
     root.addClass("qt-day-agenda-phone");
     const actions = root.createDiv({ cls: "qt-row qt-review-calendar-actions qt-day-agenda-actions" });
-    actions.createEl("button", { text: "Add note", cls: "mod-cta", attr: { "aria-label": "Add this note" } }).addEventListener("click", () => this.addNote());
-    actions.createEl("button", { text: "Add folder", attr: { "aria-label": "Add this folder" } }).addEventListener("click", () => this.addFolder());
-    actions.createEl("button", { text: "Today" }).addEventListener("click", () => this.goToday());
+    actions.createEl("button", { text: t("review-calendar-view_0011"), cls: "mod-cta", attr: { "aria-label": t("review-calendar-view_0012") } }).addEventListener("click", () => this.addNote());
+    actions.createEl("button", { text: t("review-calendar-view_0013"), attr: { "aria-label": t("review-calendar-view_0014") } }).addEventListener("click", () => this.addFolder());
+    actions.createEl("button", { text: t("review-calendar-view_0015") }).addEventListener("click", () => this.goToday());
 
     const agenda = root.createDiv({ cls: "qt-day-agenda qt-review-agenda" });
     this.renderDayNav(agenda, snapshot);
@@ -208,7 +209,7 @@ class ReviewCalendarView extends ItemView {
 
   renderDayNav(root, snapshot) {
     const nav = root.createDiv({ cls: "qt-day-agenda-nav" });
-    nav.createEl("button", { cls: "qt-day-agenda-step", text: "Previous day" }).addEventListener("click", () => this.shiftDay(-1));
+    nav.createEl("button", { cls: "qt-day-agenda-step", text: t("review-calendar-view_0016") }).addEventListener("click", () => this.shiftDay(-1));
     const title = nav.createDiv({ cls: "qt-day-agenda-title" });
     title.createDiv({ cls: "qt-day-agenda-date", text: dayLabel(this.selected) });
     const day = (snapshot.days || []).find((item) => item.date === this.selected);
@@ -216,7 +217,7 @@ class ReviewCalendarView extends ItemView {
       cls: "qt-day-agenda-sub",
       text: day && day.total ? `${day.total} item${day.total === 1 ? "" : "s"} · ${workloadLabel(day.minutes)}` : "No work due",
     });
-    nav.createEl("button", { cls: "qt-day-agenda-step", text: "Next day" }).addEventListener("click", () => this.shiftDay(1));
+    nav.createEl("button", { cls: "qt-day-agenda-step", text: t("review-calendar-view_0017") }).addEventListener("click", () => this.shiftDay(1));
   }
 
   renderDayWeek(root, snapshot) {
@@ -250,7 +251,7 @@ class ReviewCalendarView extends ItemView {
 
   renderWorkload(root, snapshot) {
     const card = root.createDiv({ cls: "qt-study-card" });
-    card.createEl("h3", { text: "Next 7 days" });
+    card.createEl("h3", { text: t("review-calendar-view_0018") });
     const row = card.createDiv({ cls: "qt-review-calendar-week" });
     const keys = snapshot.next7.days.map((day) => day.date);
     const tabKey = this.stripTabKey(keys);
@@ -312,7 +313,7 @@ class ReviewCalendarView extends ItemView {
     const day = (snapshot.days || []).find((item) => item.date === this.selected);
     if (!day || !day.total) {
       card.addClass("is-empty");
-      card.createDiv({ cls: "qt-study-empty", text: "No notes or cards due on this day." });
+      card.createDiv({ cls: "qt-study-empty", text: t("review-calendar-view_0019") });
       this.announceDay(dayLabel(this.selected), 0);
       return;
     }
@@ -324,10 +325,17 @@ class ReviewCalendarView extends ItemView {
       main.createDiv({ cls: "qt-study-row-title", text: row.title });
       main.createDiv({
         cls: "qt-study-row-meta",
-        text: `${row.kind === "note" ? `Note · ${row.set}` : `Card · ${row.deck || "Deck"}`} · ${row.isNew ? "new" : `due ${row.due}`} · ${workloadLabel(row.minutes)}`,
+        text: t("review-calendar-view_0020", {
+          what:
+            row.kind === "note"
+              ? t("review-calendar-view_0020-note", { set: row.set })
+              : t("review-calendar-view_0020-card", { deck: row.deck || t("review-calendar-view_0020-deck") }),
+          when: row.isNew ? t("review-calendar-view_0020-new") : t("review-calendar-view_0020-due", { due: row.due }),
+          load: workloadLabel(row.minutes),
+        }),
       });
       const buttons = item.createDiv({ cls: "qt-study-row-actions" });
-      buttons.createEl("button", { text: "Open" }).addEventListener("click", () => this.openPath(row.path));
+      buttons.createEl("button", { text: t("review-calendar-view_0021") }).addEventListener("click", () => this.openPath(row.path));
     }
   }
 

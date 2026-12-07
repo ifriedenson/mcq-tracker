@@ -1,0 +1,27 @@
+{
+  "card-archive_0001": {
+    "en": "Import a flashcard archive",
+    "ctx": "prop text: @131",
+    "vars": []
+  },
+  "card-archive_0002": {
+    "en": "Paste the JSON written by Flashcards: export a portable archive. Existing notes are skipped unless you choose overwrite. Nothing is deleted.",
+    "ctx": "prop text: @134",
+    "vars": []
+  },
+  "card-archive_0003": {
+    "en": "Card archive JSON",
+    "ctx": "prop \"aria-label\": @136",
+    "vars": []
+  },
+  "card-archive_0004": {
+    "en": "Existing note handling",
+    "ctx": "prop \"aria-label\": @142",
+    "vars": []
+  },
+  "card-archive_0005": {
+    "en": "Cancel",
+    "ctx": "prop text: @153",
+    "vars": []
+  }
+}

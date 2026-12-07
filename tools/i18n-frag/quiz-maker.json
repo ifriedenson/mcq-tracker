@@ -1,0 +1,42 @@
+{
+  "quiz-maker_0001": {
+    "en": "Both are true; the reason explains the assertion.",
+    "ctx": "prop label: @35",
+    "vars": []
+  },
+  "quiz-maker_0002": {
+    "en": "Both are true; the reason does not explain the assertion.",
+    "ctx": "prop label: @36",
+    "vars": []
+  },
+  "quiz-maker_0003": {
+    "en": "The assertion is true; the reason is false.",
+    "ctx": "prop label: @37",
+    "vars": []
+  },
+  "quiz-maker_0004": {
+    "en": "The assertion is false; the reason is true.",
+    "ctx": "prop label: @38",
+    "vars": []
+  },
+  "quiz-maker_0005": {
+    "en": "Both are false.",
+    "ctx": "prop label: @39",
+    "vars": []
+  },
+  "quiz-maker_0006": {
+    "en": "Type the correction",
+    "ctx": "prop placeholder: @296",
+    "vars": []
+  },
+  "quiz-maker_0007": {
+    "en": "Your correction",
+    "ctx": "prop \"aria-label\": @296",
+    "vars": []
+  },
+  "quiz-maker_0008": {
+    "en": "Check",
+    "ctx": "prop text: @297",
+    "vars": []
+  }
+}

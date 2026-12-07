@@ -3,15 +3,16 @@ const { Setting } = require("obsidian");
 const { renderSettingsTabs, openExternal } = require("./settings-ui");
 const { str } = require("./util");
 const { ASSIGNMENT_CATEGORIES, courseConfig } = require("./assignments");
+const { t, tp } = require("./strings");
 
 const ASSIGNMENTS_TABS = [
-  { id: "grading", label: "Grading", icon: "percent" },
-  { id: "courses", label: "Courses", icon: "school" },
-  { id: "about", label: "About", icon: "info" },
+  { id: "grading", label: t("assignments-settings_0029"), icon: "percent" },
+  { id: "courses", label: t("assignments-settings_0030"), icon: "school" },
+  { id: "about", label: t("assignments-settings_0031"), icon: "info" },
 ];
 
 function renderAssignmentsSettings(containerEl, plugin, redisplay, activeTab, setTab) {
-  const current = ASSIGNMENTS_TABS.some((t) => t.id === activeTab) ? activeTab : "grading";
+  const current = ASSIGNMENTS_TABS.some((field) => field.id === activeTab) ? activeTab : "grading";
   renderSettingsTabs(
     containerEl,
     ASSIGNMENTS_TABS,
@@ -23,7 +24,7 @@ function renderAssignmentsSettings(containerEl, plugin, redisplay, activeTab, se
   if (!plugin.assignmentsEnabled()) {
     section.createEl("p", {
       cls: "setting-item-description",
-      text: "The Assignments module is off. Turn it on under Global, Modules; its notes and settings are kept.",
+      text: t("assignments-settings_0032"),
     });
   }
   if (current === "courses") return renderCourses(section, plugin, redisplay);
@@ -35,11 +36,11 @@ function numberSetting(containerEl, name, desc, value, opts, onSave) {
   new Setting(containerEl)
     .setName(name)
     .setDesc(desc)
-    .addText((t) => {
-      t.inputEl.type = "number";
-      if (opts && opts.min !== undefined) t.inputEl.min = String(opts.min);
-      if (opts && opts.max !== undefined) t.inputEl.max = String(opts.max);
-      t.setValue(String(value)).onChange((raw) => {
+    .addText((field) => {
+      field.inputEl.type = "number";
+      if (opts && opts.min !== undefined) field.inputEl.min = String(opts.min);
+      if (opts && opts.max !== undefined) field.inputEl.max = String(opts.max);
+      field.setValue(String(value)).onChange((raw) => {
         const n = Number(raw);
         if (!Number.isFinite(n)) return;
         onSave(Math.max(opts && opts.min !== undefined ? opts.min : -Infinity, Math.min(opts && opts.max !== undefined ? opts.max : Infinity, n)));
@@ -52,16 +53,16 @@ function renderGrading(containerEl, plugin, redisplay) {
 
   containerEl.createEl("p", {
     cls: "setting-item-description",
-    text: "Assignments are ordinary notes. The grade is calculated locally from scores, category weights and course targets; nothing is uploaded.",
+    text: t("assignments-settings_0033"),
   });
 
-  new Setting(containerEl).setName("Assignments and grades").setHeading();
+  new Setting(containerEl).setName(t("assignments-settings_0001")).setHeading();
 
   new Setting(containerEl)
-    .setName("Enable Assignments")
-    .setDesc("Adds the gradebook and task view, its ribbon button and commands.")
-    .addToggle((t) =>
-      t.setValue(plugin.assignmentsEnabled()).onChange(async (v) => {
+    .setName(t("assignments-settings_0002"))
+    .setDesc(t("assignments-settings_0003"))
+    .addToggle((field) =>
+      field.setValue(plugin.assignmentsEnabled()).onChange(async (v) => {
         st.enabled = v;
         await plugin.save();
         await plugin.onAssignmentsToggled();
@@ -70,10 +71,10 @@ function renderGrading(containerEl, plugin, redisplay) {
     );
 
   new Setting(containerEl)
-    .setName("Assignments folder")
-    .setDesc("New assignment notes go here unless you choose another folder. Existing assignment notes are found anywhere in the vault.")
-    .addText((t) =>
-      t.setPlaceholder("Assignments").setValue(st.folder).onChange(async (v) => {
+    .setName(t("assignments-settings_0004"))
+    .setDesc(t("assignments-settings_0005"))
+    .addText((field) =>
+      field.setPlaceholder(t("assignments-settings_0006")).setValue(st.folder).onChange(async (v) => {
         st.folder = str(v).trim().replace(/^\/+|\/+$/g, "") || "Assignments";
         await plugin.save();
       })
@@ -105,10 +106,10 @@ function renderGrading(containerEl, plugin, redisplay) {
     }
   );
 
-  new Setting(containerEl).setName("Category weights").setHeading();
+  new Setting(containerEl).setName(t("assignments-settings_0007")).setHeading();
   containerEl.createEl("p", {
     cls: "setting-item-description",
-    text: "Categories are weighted across the course. Inside a category, each assignment's own weight orders it; a missing assignment counts as zero and ungraded work is left out until it has a score.",
+    text: t("assignments-settings_0034"),
   });
   for (const category of st.categories) {
     numberSetting(
@@ -126,13 +127,13 @@ function renderGrading(containerEl, plugin, redisplay) {
   }
 
   new Setting(containerEl)
-    .setName("Add an assignment")
-    .setDesc("Create a note in the assignments folder with a Tasks-compatible due date.")
-    .addButton((b) => b.setButtonText("Add assignment").onClick(() => plugin.openNewAssignment()));
+    .setName(t("assignments-settings_0008"))
+    .setDesc(t("assignments-settings_0009"))
+    .addButton((b) => b.setButtonText(t("assignments-settings_0010")).onClick(() => plugin.openNewAssignment()));
   new Setting(containerEl)
-    .setName("Open the gradebook")
-    .setDesc("Courses, weighted grades, the GPA and the task list.")
-    .addButton((b) => b.setButtonText("Open Assignments").onClick(() => plugin.activateAssignments()));
+    .setName(t("assignments-settings_0011"))
+    .setDesc(t("assignments-settings_0012"))
+    .addButton((b) => b.setButtonText(t("assignments-settings_0013")).onClick(() => plugin.activateAssignments()));
 }
 
 function ensureCourse(plugin, name) {
@@ -160,11 +161,11 @@ function renderCourses(containerEl, plugin, redisplay) {
 
   containerEl.createEl("p", {
     cls: "setting-item-description",
-    text: "Credits make the GPA credit-weighted. A target and final weight here override the defaults for that course. A blank target or final weight uses the Grading tab value.",
+    text: t("assignments-settings_0035"),
   });
 
   if (!names.length) {
-    containerEl.createEl("p", { cls: "setting-item-description", text: "No courses yet. Add one below, or create an assignment with a course name." });
+    containerEl.createEl("p", { cls: "setting-item-description", text: t("assignments-settings_0036") });
   }
 
   for (const name of names) {
@@ -172,37 +173,37 @@ function renderCourses(containerEl, plugin, redisplay) {
     const row = cfg || { name, credits: 3, target: null, finalWeight: null };
     new Setting(containerEl)
       .setName(name)
-      .setDesc("Credits, target grade and final weight for this course.")
-      .addText((t) => {
-        t.inputEl.type = "number";
-        t.inputEl.min = "0";
-        t.inputEl.max = "30";
-        t.setPlaceholder("credits");
-        t.setValue(String(row.credits)).onChange(async (v) => {
+      .setDesc(t("assignments-settings_0014"))
+      .addText((field) => {
+        field.inputEl.type = "number";
+        field.inputEl.min = "0";
+        field.inputEl.max = "30";
+        field.setPlaceholder(t("assignments-settings_0015"));
+        field.setValue(String(row.credits)).onChange(async (v) => {
           const c = ensureCourse(plugin, name);
           c.credits = Math.max(0, Math.min(30, Number(v) || 0));
           await plugin.save();
           plugin.refreshViews();
         });
       })
-      .addText((t) => {
-        t.inputEl.type = "number";
-        t.inputEl.min = "0";
-        t.inputEl.max = "100";
-        t.setPlaceholder("target %");
-        t.setValue(row.target === null ? "" : String(row.target)).onChange(async (v) => {
+      .addText((field) => {
+        field.inputEl.type = "number";
+        field.inputEl.min = "0";
+        field.inputEl.max = "100";
+        field.setPlaceholder(t("assignments-settings_0016"));
+        field.setValue(row.target === null ? "" : String(row.target)).onChange(async (v) => {
           const c = ensureCourse(plugin, name);
           c.target = str(v).trim() === "" ? null : Math.max(0, Math.min(100, Number(v) || 0));
           await plugin.save();
           plugin.refreshViews();
         });
       })
-      .addText((t) => {
-        t.inputEl.type = "number";
-        t.inputEl.min = "0";
-        t.inputEl.max = "100";
-        t.setPlaceholder("final %");
-        t.setValue(row.finalWeight === null ? "" : String(row.finalWeight)).onChange(async (v) => {
+      .addText((field) => {
+        field.inputEl.type = "number";
+        field.inputEl.min = "0";
+        field.inputEl.max = "100";
+        field.setPlaceholder(t("assignments-settings_0017"));
+        field.setValue(row.finalWeight === null ? "" : String(row.finalWeight)).onChange(async (v) => {
           const c = ensureCourse(plugin, name);
           c.finalWeight = str(v).trim() === "" ? null : Math.max(0, Math.min(100, Number(v) || 0));
           await plugin.save();
@@ -212,11 +213,11 @@ function renderCourses(containerEl, plugin, redisplay) {
   }
 
   new Setting(containerEl)
-    .setName("Add a course")
-    .setDesc("Then set its credits and target. Course names match the assignment's course property, ignoring case.")
-    .addText((t) => t.setPlaceholder("e.g. CHEM 101").setValue(plugin.settings.assignments._newCourse || "").onChange((v) => (plugin.settings.assignments._newCourse = v)))
+    .setName(t("assignments-settings_0018"))
+    .setDesc(t("assignments-settings_0019"))
+    .addText((field) => field.setPlaceholder(t("assignments-settings_0020")).setValue(plugin.settings.assignments._newCourse || "").onChange((v) => (plugin.settings.assignments._newCourse = v)))
     .addButton((b) =>
-      b.setButtonText("Add").onClick(async () => {
+      b.setButtonText(t("assignments-settings_0021")).onClick(async () => {
         const name = str(plugin.settings.assignments._newCourse).trim();
         if (!name) return;
         ensureCourse(plugin, name);
@@ -229,24 +230,24 @@ function renderCourses(containerEl, plugin, redisplay) {
 }
 
 function renderAssignmentsAbout(containerEl, plugin) {
-  new Setting(containerEl).setName("How grades are calculated").setHeading();
+  new Setting(containerEl).setName(t("assignments-settings_0022")).setHeading();
   const card = containerEl.createDiv({ cls: "qt-settings-card" });
   card.createEl("p", {
     cls: "setting-item-description",
-    text: "Within a category, graded assignments are averaged using their weight. Categories are then averaged using the category weights on the Grading tab. Missing work counts as zero; submitted but ungraded work is left out. A course with no grades yet shows no grade instead of zero.",
+    text: t("assignments-settings_0037"),
   });
   card.createEl("p", {
     cls: "setting-item-description",
-    text: "The final calculation assumes your current grade carries through the rest of the non-final work. It is an estimate, not a promise from your school's gradebook.",
+    text: t("assignments-settings_0038"),
   });
   new Setting(containerEl)
-    .setName("Assignments are Tasks-compatible")
-    .setDesc("Each new assignment includes a checkbox line with its due date (📅) so Tasks, Dataview and similar plugins can query it.")
-    .addButton((b) => b.setButtonText("Open the assignment note format").onClick(() => openExternal("https://github.com/ifriedenson/mcq-tracker#assignments-tasks-and-grades")));
+    .setName(t("assignments-settings_0023"))
+    .setDesc(t("assignments-settings_0024"))
+    .addButton((b) => b.setButtonText(t("assignments-settings_0025")).onClick(() => openExternal("https://github.com/ifriedenson/mcq-tracker#assignments-tasks-and-grades")));
   new Setting(containerEl)
-    .setName("Local only")
-    .setDesc("No third-party gradebook, analytics service or network request is used. The calculation runs in the plugin.")
-    .addButton((b) => b.setButtonText("Open Assignments").onClick(() => plugin.activateAssignments()));
+    .setName(t("assignments-settings_0026"))
+    .setDesc(t("assignments-settings_0027"))
+    .addButton((b) => b.setButtonText(t("assignments-settings_0028")).onClick(() => plugin.activateAssignments()));
 }
 
 module.exports = {

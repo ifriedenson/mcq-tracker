@@ -8,6 +8,7 @@ const { QtModal } = require("./a11y");
 const { Modal } = require("obsidian");
 const { str } = require("./util");
 const { shufflePairs } = require("./study-skin");
+const { t, tp } = require("./strings");
 
 class StudyMatchModal extends QtModal {
   constructor(app, plugin, pairs, options) {
@@ -38,10 +39,10 @@ class StudyMatchModal extends QtModal {
   draw() {
     const el = this.contentEl;
     el.empty();
-    el.createEl("h3", { text: "Match cards" });
+    el.createEl("h3", { text: t("study-match-modal_0001") });
     el.createDiv({
       cls: "qt-hint",
-      text: "Pick a question on the left, then its answer on the right. A correct match records one review in the normal scheduler; a wrong tap records nothing.",
+      text: t("study-match-modal_0002"),
     });
     el.createDiv({
       cls: "qt-count",
@@ -50,7 +51,7 @@ class StudyMatchModal extends QtModal {
     if (this.message) el.createDiv({ cls: "qt-hint qt-match-message", text: this.message });
 
     if (!this.pairs.length) {
-      el.createDiv({ cls: "qt-hint", text: "No question has both a prompt and an answer to match." });
+      el.createDiv({ cls: "qt-hint", text: t("study-match-modal_0003") });
       this.addDone(el);
       return;
     }
@@ -63,7 +64,7 @@ class StudyMatchModal extends QtModal {
 
     const board = el.createDiv({ cls: "qt-match-board" });
     const left = board.createDiv({ cls: "qt-match-column" });
-    left.createEl("h4", { text: "Questions" });
+    left.createEl("h4", { text: t("study-match-modal_0004") });
     for (const pair of this.pairs) {
       if (this.isMatched(pair.id)) continue;
       const btn = left.createEl("button", { cls: "qt-match-card", text: pair.front });
@@ -78,7 +79,7 @@ class StudyMatchModal extends QtModal {
     }
 
     const right = board.createDiv({ cls: "qt-match-column" });
-    right.createEl("h4", { text: "Answers" });
+    right.createEl("h4", { text: t("study-match-modal_0005") });
     for (const pair of this.backs) {
       if (this.isMatched(pair.id)) continue;
       const btn = right.createEl("button", { cls: "qt-match-card qt-match-answer", text: pair.back });
@@ -86,7 +87,7 @@ class StudyMatchModal extends QtModal {
       btn.addEventListener("click", () => this.pick(pair.id));
     }
 
-    if (!this.selected) el.createDiv({ cls: "qt-hint", text: "Choose a question first." });
+    if (!this.selected) el.createDiv({ cls: "qt-hint", text: t("study-match-modal_0006") });
     this.addDone(el);
   }
 
@@ -128,7 +129,7 @@ class StudyMatchModal extends QtModal {
 
   addDone(el) {
     const row = el.createDiv({ cls: "qt-row" });
-    const done = row.createEl("button", { text: "Done", cls: "mod-cta qt-grow" });
+    const done = row.createEl("button", { text: t("study-match-modal_0007"), cls: "mod-cta qt-grow" });
     done.addEventListener("click", () => this.close());
   }
 

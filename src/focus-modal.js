@@ -2,6 +2,7 @@
 const { QtModal } = require("./a11y");
 const { Modal, Notice, Setting } = require("obsidian");
 const { localDate } = require("./util");
+const { t, tp } = require("./strings");
 
 class FocusLogModal extends QtModal {
   constructor(app, plugin, options) {
@@ -16,34 +17,34 @@ class FocusLogModal extends QtModal {
   onOpen() {
     this.modalEl.addClass("qt-focus-modal");
     const el = this.contentEl;
-    el.createEl("h3", { text: "Log study time" });
+    el.createEl("h3", { text: t("focus-modal_0008") });
     el.createEl("p", {
       cls: "setting-item-description",
-      text: "Add time you studied offline. The focus timer logs itself when you finish a session.",
+      text: t("focus-modal_0009"),
     });
-    new Setting(el).setName("Date").addText((t) => {
+    new Setting(el).setName(t("focus-modal_0001")).addText((t) => {
       t.inputEl.type = "date";
       t.setValue(this.date).onChange((v) => (this.date = v));
     });
-    new Setting(el).setName("Minutes").addText((t) => {
+    new Setting(el).setName(t("focus-modal_0002")).addText((t) => {
       t.inputEl.type = "number";
       t.setValue(this.minutes).onChange((v) => (this.minutes = v));
     });
-    new Setting(el).setName("Course").addText((t) =>
-      t.setPlaceholder("Optional").setValue(this.course).onChange((v) => (this.course = v))
+    new Setting(el).setName(t("focus-modal_0003")).addText((t) =>
+      t.setPlaceholder(t("focus-modal_0004")).setValue(this.course).onChange((v) => (this.course = v))
     );
-    new Setting(el).setName("Note").addText((t) =>
-      t.setPlaceholder("Optional").setValue(this.note).onChange((v) => (this.note = v))
+    new Setting(el).setName(t("focus-modal_0005")).addText((t) =>
+      t.setPlaceholder(t("focus-modal_0006")).setValue(this.note).onChange((v) => (this.note = v))
     );
     const row = el.createDiv({ cls: "qt-row qt-focus-actions" });
-    row.createEl("button", { text: "Save time", cls: "mod-cta qt-grow" }).addEventListener("click", () => this.save());
-    row.createEl("button", { text: "Cancel", cls: "qt-grow" }).addEventListener("click", () => this.close());
+    row.createEl("button", { text: t("focus-modal_0010"), cls: "mod-cta qt-grow" }).addEventListener("click", () => this.save());
+    row.createEl("button", { text: t("focus-modal_0011"), cls: "qt-grow" }).addEventListener("click", () => this.close());
   }
 
   async save() {
     const minutes = Number(this.minutes);
     if (!Number.isFinite(minutes) || minutes <= 0) {
-      new Notice("Enter the number of minutes you studied.");
+      new Notice(t("focus-modal_0007"));
       return;
     }
     await this.plugin.logStudySession({

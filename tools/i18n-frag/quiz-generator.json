@@ -1,0 +1,27 @@
+{
+  "quiz-generator_0001": {
+    "en": "Multiple choice (one answer)",
+    "ctx": "prop label: @40",
+    "vars": []
+  },
+  "quiz-generator_0002": {
+    "en": "Select all that apply",
+    "ctx": "prop label: @41",
+    "vars": []
+  },
+  "quiz-generator_0003": {
+    "en": "True / false",
+    "ctx": "prop label: @42",
+    "vars": []
+  },
+  "quiz-generator_0004": {
+    "en": "notes",
+    "ctx": "prop text : @58",
+    "vars": []
+  },
+  "quiz-generator_0005": {
+    "en": "English",
+    "ctx": "prop text : @81",
+    "vars": []
+  }
+}

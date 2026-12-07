@@ -9,6 +9,7 @@
  */
 const { localDate, str, AI_REPLY_CUT_OFF_HINT } = require("./util");
 const { AP_PROFILES, profileById } = require("./ap-score");
+const { t, tp } = require("./strings");
 
 const FRQ_NOTE_TYPE = "ap_frq";
 const FRQ_ATTEMPT_TYPE = "ap_frq_attempt";
@@ -34,86 +35,86 @@ const FRQ_COURSES = [
 
 const HISTORY_DBQ = {
   id: "dbq",
-  label: "Document-based question",
+  label: t("frq_0001"),
   max: 7,
   criteria: [
-    { label: "Thesis", points: 1, description: "States a defensible thesis that answers the prompt." },
-    { label: "Context", points: 1, description: "Places the argument in a broader historical context." },
-    { label: "Documents", points: 2, description: "Uses at least four documents to support the argument; two or three documents earn one point." },
-    { label: "Outside evidence", points: 1, description: "Adds specific evidence from outside the document set." },
-    { label: "Sourcing", points: 1, description: "Explains the point of view, purpose, situation or audience of at least two documents." },
-    { label: "Complexity", points: 1, description: "Explains a nuance, contradiction or limitation in the argument." },
+    { label: t("frq_0002"), points: 1, description: "States a defensible thesis that answers the prompt." },
+    { label: t("frq_0003"), points: 1, description: "Places the argument in a broader historical context." },
+    { label: t("frq_0004"), points: 2, description: "Uses at least four documents to support the argument; two or three documents earn one point." },
+    { label: t("frq_0005"), points: 1, description: "Adds specific evidence from outside the document set." },
+    { label: t("frq_0006"), points: 1, description: "Explains the point of view, purpose, situation or audience of at least two documents." },
+    { label: t("frq_0007"), points: 1, description: "Explains a nuance, contradiction or limitation in the argument." },
   ],
 };
 
 const HISTORY_LEQ = {
   id: "leq",
-  label: "Long essay",
+  label: t("frq_0008"),
   max: 6,
   criteria: [
-    { label: "Thesis", points: 1, description: "States a defensible thesis that answers the prompt." },
-    { label: "Context", points: 1, description: "Places the argument in a broader historical context." },
-    { label: "Evidence", points: 2, description: "Supports the argument with specific, relevant examples." },
-    { label: "Reasoning", points: 1, description: "Uses the required historical reasoning skill consistently." },
-    { label: "Complexity", points: 1, description: "Explains a nuance, contradiction or limitation in the argument." },
+    { label: t("frq_0009"), points: 1, description: "States a defensible thesis that answers the prompt." },
+    { label: t("frq_0010"), points: 1, description: "Places the argument in a broader historical context." },
+    { label: t("frq_0011"), points: 2, description: "Supports the argument with specific, relevant examples." },
+    { label: t("frq_0012"), points: 1, description: "Uses the required historical reasoning skill consistently." },
+    { label: t("frq_0013"), points: 1, description: "Explains a nuance, contradiction or limitation in the argument." },
   ],
 };
 
 const HISTORY_SAQ = {
   id: "saq",
-  label: "Short answer",
+  label: t("frq_0014"),
   max: 3,
   criteria: [
-    { label: "Part A", points: 1, description: "Answers part A accurately and specifically." },
-    { label: "Part B", points: 1, description: "Answers part B accurately and specifically." },
-    { label: "Part C", points: 1, description: "Answers part C accurately and specifically." },
+    { label: t("frq_0015"), points: 1, description: "Answers part A accurately and specifically." },
+    { label: t("frq_0016"), points: 1, description: "Answers part B accurately and specifically." },
+    { label: t("frq_0017"), points: 1, description: "Answers part C accurately and specifically." },
   ],
 };
 
 const CHEMISTRY_LONG = {
   id: "long",
-  label: "Long free response",
+  label: t("frq_0018"),
   max: 10,
   criteria: [
-    { label: "Chemical principles", points: 3, description: "Identifies the correct principle, equation or model and sets the problem up correctly." },
-    { label: "Calculation", points: 4, description: "Carries out the numerical work correctly and consistently with the setup." },
-    { label: "Explanation", points: 2, description: "Explains why the result follows, using the evidence, data or model." },
-    { label: "Units and significant figures", points: 1, description: "Reports units and significant figures correctly." },
+    { label: t("frq_0019"), points: 3, description: "Identifies the correct principle, equation or model and sets the problem up correctly." },
+    { label: t("frq_0020"), points: 4, description: "Carries out the numerical work correctly and consistently with the setup." },
+    { label: t("frq_0021"), points: 2, description: "Explains why the result follows, using the evidence, data or model." },
+    { label: t("frq_0022"), points: 1, description: "Reports units and significant figures correctly." },
   ],
 };
 
 const CHEMISTRY_SHORT = {
   id: "short",
-  label: "Short free response",
+  label: t("frq_0023"),
   max: 4,
   criteria: [
-    { label: "Setup", points: 1, description: "Chooses the correct relationship or setup." },
-    { label: "Answer", points: 2, description: "Gives the correct numerical or chemical answer." },
-    { label: "Units and significant figures", points: 1, description: "Reports units and significant figures correctly." },
+    { label: t("frq_0024"), points: 1, description: "Chooses the correct relationship or setup." },
+    { label: t("frq_0025"), points: 2, description: "Gives the correct numerical or chemical answer." },
+    { label: t("frq_0026"), points: 1, description: "Reports units and significant figures correctly." },
   ],
 };
 
 const CALCULUS_FRQ = {
   id: "frq",
-  label: "Free response",
+  label: t("frq_0027"),
   max: 9,
   criteria: [
-    { label: "Setup", points: 2, description: "Sets up the derivative, integral, limit or model correctly." },
-    { label: "Supporting work", points: 4, description: "Shows correct work and the justification the question requires." },
-    { label: "Answer", points: 2, description: "States the final answer with correct notation." },
-    { label: "Units and interpretation", points: 1, description: "Includes units or interprets the answer when the context requires it." },
+    { label: t("frq_0028"), points: 2, description: "Sets up the derivative, integral, limit or model correctly." },
+    { label: t("frq_0029"), points: 4, description: "Shows correct work and the justification the question requires." },
+    { label: t("frq_0030"), points: 2, description: "States the final answer with correct notation." },
+    { label: t("frq_0031"), points: 1, description: "Includes units or interprets the answer when the context requires it." },
   ],
 };
 
 const STATISTICS_FRQ = {
   id: "frq",
-  label: "Free response",
+  label: t("frq_0032"),
   max: 10,
   criteria: [
-    { label: "Method", points: 3, description: "Names and sets up the correct procedure or model." },
-    { label: "Conditions", points: 2, description: "Checks the conditions or assumptions the procedure requires." },
-    { label: "Calculation", points: 3, description: "Carries out the computation correctly." },
-    { label: "Conclusion", points: 2, description: "States the conclusion in context, supported by the result." },
+    { label: t("frq_0033"), points: 3, description: "Names and sets up the correct procedure or model." },
+    { label: t("frq_0034"), points: 2, description: "Checks the conditions or assumptions the procedure requires." },
+    { label: t("frq_0035"), points: 3, description: "Carries out the computation correctly." },
+    { label: t("frq_0036"), points: 2, description: "States the conclusion in context, supported by the result." },
   ],
 };
 
@@ -129,14 +130,14 @@ const FRQ_PRESETS = {
 const GRADED_BY = ["self", "ai", "ai-edited"];
 
 const RUBRIC_CATEGORIES = [
-  { id: "thesis", label: "Thesis or claim" },
-  { id: "evidence", label: "Evidence" },
-  { id: "reasoning", label: "Reasoning" },
-  { id: "calculation", label: "Calculation" },
-  { id: "units", label: "Units and significant figures" },
-  { id: "notation", label: "Notation" },
-  { id: "communication", label: "Communication" },
-  { id: "other", label: "Other" },
+  { id: "thesis", label: t("frq_0037") },
+  { id: "evidence", label: t("frq_0038") },
+  { id: "reasoning", label: t("frq_0039") },
+  { id: "calculation", label: t("frq_0040") },
+  { id: "units", label: t("frq_0041") },
+  { id: "notation", label: t("frq_0042") },
+  { id: "communication", label: t("frq_0043") },
+  { id: "other", label: t("frq_0044") },
 ];
 const RUBRIC_CATEGORY_IDS = RUBRIC_CATEGORIES.map((category) => category.id);
 
@@ -186,7 +187,7 @@ function normalizeRubricCategory(value, label, description) {
 
 function rubricCategoryLabel(id) {
   const found = RUBRIC_CATEGORIES.find((category) => category.id === id);
-  return found ? found.label : "Other";
+  return found ? found.label : t("frq_0045");
 }
 
 function clampPoints(value, max) {
@@ -376,7 +377,7 @@ function parseFrqNote(text, fm, path) {
   const warnings = parsed.warnings.slice();
   if (!criteria.length) {
     const max = Number(frontmatter.max_points);
-    criteria = [{ id: "overall", label: "Overall", points: Number.isFinite(max) && max > 0 ? max : 0, description: "Add a ## Rubric section to score criterion by criterion.", category: "other" }];
+    criteria = [{ id: "overall", label: t("frq_0046"), points: Number.isFinite(max) && max > 0 ? max : 0, description: "Add a ## Rubric section to score criterion by criterion.", category: "other" }];
     if (!(Number.isFinite(max) && max > 0)) warnings.push("No rubric and no max_points property: add a rubric before grading.");
   }
   const courseId = str(frontmatter.ap_course).trim() || FRQ_COURSES[0].id;

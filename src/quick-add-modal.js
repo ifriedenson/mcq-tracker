@@ -3,6 +3,7 @@ const { QtModal } = require("./a11y");
 const { Modal, Notice } = require("obsidian");
 const { parseQuickAdd } = require("./quick-add");
 const { str } = require("./util");
+const { t, tp } = require("./strings");
 
 const EXAMPLE = `Q: Which gas do plants take in during photosynthesis?
 A. Oxygen
@@ -39,17 +40,17 @@ class QuickAddModal extends QtModal {
     this.modalEl.addClass("qt-transcript-modal");
     const el = this.contentEl;
     el.empty();
-    el.createEl("h3", { text: "Quick add questions" });
+    el.createEl("h3", { text: t("quick-add-modal_0002") });
     el.createEl("p", {
       cls: "setting-item-description",
-      text: "Paste one or more questions. Each one starts with \"Q:\", its choices go on lines like \"A.\", and the key goes on \"Answer:\". Nothing is written until you press Create.",
+      text: t("quick-add-modal_0003"),
     });
     if (this.note) el.createEl("p", { cls: "qt-hint", text: this.note });
     el.createEl("pre", { cls: "qt-quick-add-example", text: EXAMPLE });
 
     this.box = el.createEl("textarea", {
       cls: "qt-quick-add",
-      attr: { rows: "14", placeholder: "Paste your questions here…", spellcheck: "false", "aria-label": "Pasted questions" },
+      attr: { rows: "14", placeholder: t("quick-add-modal_0004"), spellcheck: "false", "aria-label": t("quick-add-modal_0005") },
     });
     this.box.value = this.text;
     this.box.addEventListener("input", () => {
@@ -59,13 +60,13 @@ class QuickAddModal extends QtModal {
 
     const row = el.createDiv({ cls: "qt-row" });
     const folderWrap = row.createDiv({ cls: "qt-field qt-grow" });
-    folderWrap.createEl("label", { text: "Folder" });
-    this.folderInput = folderWrap.createEl("input", { type: "text", attr: { placeholder: "Questions", "aria-label": "Folder" } });
+    folderWrap.createEl("label", { text: t("quick-add-modal_0006") });
+    this.folderInput = folderWrap.createEl("input", { type: "text", attr: { placeholder: t("quick-add-modal_0007"), "aria-label": t("quick-add-modal_0008") } });
     this.folderInput.value = this.folder;
     this.folderInput.addEventListener("input", () => (this.folder = this.folderInput.value));
     const courseWrap = row.createDiv({ cls: "qt-field qt-grow" });
-    courseWrap.createEl("label", { text: "Course (optional)" });
-    this.courseInput = courseWrap.createEl("input", { type: "text", attr: { placeholder: "e.g. AP Biology", "aria-label": "Course" } });
+    courseWrap.createEl("label", { text: t("quick-add-modal_0009") });
+    this.courseInput = courseWrap.createEl("input", { type: "text", attr: { placeholder: t("quick-add-modal_0010"), "aria-label": t("quick-add-modal_0011") } });
     this.courseInput.value = this.course;
     this.courseInput.addEventListener("input", () => {
       this.course = this.courseInput.value;
@@ -75,8 +76,8 @@ class QuickAddModal extends QtModal {
     this.previewEl = el.createDiv({ cls: "qt-quick-add-preview" });
     this.statusEl = el.createDiv({ cls: "qt-hint" });
     this.footer = el.createDiv({ cls: "qt-row" });
-    this.footer.createEl("button", { text: "Cancel", cls: "qt-grow" }).addEventListener("click", () => this.close());
-    this.createBtn = this.footer.createEl("button", { text: "Create questions", cls: "mod-cta qt-grow" });
+    this.footer.createEl("button", { text: t("quick-add-modal_0012"), cls: "qt-grow" }).addEventListener("click", () => this.close());
+    this.createBtn = this.footer.createEl("button", { text: t("quick-add-modal_0013"), cls: "mod-cta qt-grow" });
     this.createBtn.addEventListener("click", () => this.write());
     this.refresh();
   }
@@ -94,7 +95,7 @@ class QuickAddModal extends QtModal {
 
     if (this.error) this.statusEl.createEl("p", { cls: "qt-error", text: this.error });
     if (!str(this.text).trim()) {
-      this.statusEl.createEl("p", { cls: "qt-hint", text: "Paste questions above to see the preview." });
+      this.statusEl.createEl("p", { cls: "qt-hint", text: t("quick-add-modal_0014") });
       return;
     }
     const ready = this.items.length;
@@ -128,7 +129,7 @@ class QuickAddModal extends QtModal {
     this.busy = true;
     this.error = "";
     this.refresh();
-    this.createBtn.setText("Writing…");
+    this.createBtn.setText(t("quick-add-modal_0001"));
     try {
       const result = await this.plugin.createQuickAddQuestions(this.items, {
         folder: this.folder,

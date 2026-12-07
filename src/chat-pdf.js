@@ -10,6 +10,7 @@
  */
 const { str } = require("./util");
 const chatMemory = require("./chat-memory");
+const { t, tp } = require("./strings");
 
 const MAX_PDFS = 3;
 const MAX_PAGES = 40;
@@ -50,9 +51,9 @@ function cleanPath(value) {
 function pageSpecError(value) {
   const spec = str(value).replace(/\s+/g, "");
   if (!spec) return "";
-  if (spec.length > MAX_SPEC) return `Keep the page list under ${MAX_SPEC} characters.`;
+  if (spec.length > MAX_SPEC) return t("chat-pdf_0001", { MAX_SPEC });
   if (!/^\d+(?:-\d+)?(?:,\d+(?:-\d+)?)*$/.test(spec)) {
-    return "Use page numbers like 1-20 or 2,4,6-8.";
+    return t("chat-pdf_0002");
   }
   const seen = new Set();
   for (const part of spec.split(",")) {
@@ -60,13 +61,13 @@ function pageSpecError(value) {
     const first = Number(bits[0]);
     const second = bits.length > 1 ? Number(bits[1]) : first;
     if (!Number.isSafeInteger(first) || !Number.isSafeInteger(second) || first < 1 || second < 1) {
-      return "Page numbers start at 1.";
+      return t("chat-pdf_0003");
     }
     if (Math.abs(second - first) + 1 > MAX_PAGES) {
-      return `Choose at most ${MAX_PAGES} pages per PDF.`;
+      return t("chat-pdf_0004", { MAX_PAGES });
     }
     for (let page = Math.min(first, second); page <= Math.max(first, second); page += 1) seen.add(page);
-    if (seen.size > MAX_PAGES) return `Choose at most ${MAX_PAGES} pages per PDF.`;
+    if (seen.size > MAX_PAGES) return t("chat-pdf_0005", { MAX_PAGES });
   }
   return "";
 }

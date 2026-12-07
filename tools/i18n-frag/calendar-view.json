@@ -1,0 +1,335 @@
+{
+  "calendar-view_0001": {
+    "en": "Schedule updated.",
+    "ctx": "new Notice @982",
+    "vars": []
+  },
+  "calendar-view_0002": {
+    "en": "Start {minutes} minutes",
+    "ctx": ".setText @1239",
+    "vars": [
+      "minutes"
+    ]
+  },
+  "calendar-view_0003": {
+    "en": "No questions match this filter.",
+    "ctx": "new Notice @1276",
+    "vars": []
+  },
+  "calendar-view_0004": {
+    "en": "Schedule file",
+    "ctx": ".setName @1352",
+    "vars": []
+  },
+  "calendar-view_0005": {
+    "en": "Add file",
+    "ctx": ".setButtonText @1360",
+    "vars": []
+  },
+  "calendar-view_0006": {
+    "en": "Add an .ics file to your vault first.",
+    "ctx": "new Notice @1361",
+    "vars": []
+  },
+  "calendar-view_0007": {
+    "en": "Calendar feed URL",
+    "ctx": ".setName @1374",
+    "vars": []
+  },
+  "calendar-view_0008": {
+    "en": "A public https:// or webcal:// link that returns an .ics file. Google share links are converted for you.",
+    "ctx": ".setDesc @1375",
+    "vars": []
+  },
+  "calendar-view_0009": {
+    "en": "https://.../basic.ics",
+    "ctx": ".setPlaceholder @1376",
+    "vars": []
+  },
+  "calendar-view_0010": {
+    "en": "Add feed",
+    "ctx": ".setButtonText @1378",
+    "vars": []
+  },
+  "calendar-view_0011": {
+    "en": "Paste a calendar URL first.",
+    "ctx": "new Notice @1379",
+    "vars": []
+  },
+  "calendar-view_0012": {
+    "en": "Semester label for courses that have none",
+    "ctx": ".setName @1422",
+    "vars": []
+  },
+  "calendar-view_0013": {
+    "en": "Existing labels are kept; this only fills in the blank ones.",
+    "ctx": ".setDesc @1423",
+    "vars": []
+  },
+  "calendar-view_0014": {
+    "en": "New semester starts",
+    "ctx": ".setName @1428",
+    "vars": []
+  },
+  "calendar-view_0015": {
+    "en": "Week 1 counts from this date, and classes before it are hidden until they are in term again.",
+    "ctx": ".setDesc @1429",
+    "vars": []
+  },
+  "calendar-view_0016": {
+    "en": "New semester ends",
+    "ctx": ".setName @1437",
+    "vars": []
+  },
+  "calendar-view_0017": {
+    "en": "Optional. Exams are never hidden.",
+    "ctx": ".setDesc @1438",
+    "vars": []
+  },
+  "calendar-view_0018": {
+    "en": "Free period / Break",
+    "ctx": "prop text: @117",
+    "vars": []
+  },
+  "calendar-view_0019": {
+    "en": " {label}",
+    "ctx": "prop text: @135",
+    "vars": [
+      "label"
+    ]
+  },
+  "calendar-view_0020": {
+    "en": "Attended",
+    "ctx": "prop text: @252",
+    "vars": []
+  },
+  "calendar-view_0021": {
+    "en": "Absent",
+    "ctx": "prop text: @257",
+    "vars": []
+  },
+  "calendar-view_0022": {
+    "en": "Not an exam",
+    "ctx": "prop text: @264",
+    "vars": []
+  },
+  "calendar-view_0023": {
+    "en": "Study plan",
+    "ctx": "prop text: @299",
+    "vars": []
+  },
+  "calendar-view_0024": {
+    "en": "Remove",
+    "ctx": "prop text: @314",
+    "vars": []
+  },
+  "calendar-view_0025": {
+    "en": "No blocks planned for this day yet.",
+    "ctx": "prop text: @321",
+    "vars": []
+  },
+  "calendar-view_0026": {
+    "en": "Free slots",
+    "ctx": "prop text: @325",
+    "vars": []
+  },
+  "calendar-view_0027": {
+    "en": "No free slot of 30 minutes or more is left in the planning window.",
+    "ctx": "prop text: @345",
+    "vars": []
+  },
+  "calendar-view_0028": {
+    "en": "After a class",
+    "ctx": "prop text: @351",
+    "vars": []
+  },
+  "calendar-view_0029": {
+    "en": "Plan a review block",
+    "ctx": "prop text: @356",
+    "vars": []
+  },
+  "calendar-view_0030": {
+    "en": "Open Time blocks",
+    "ctx": "prop text: @369",
+    "vars": []
+  },
+  "calendar-view_0031": {
+    "en": "Upcoming exams",
+    "ctx": "prop text: @845",
+    "vars": []
+  },
+  "calendar-view_0032": {
+    "en": "Open",
+    "ctx": "prop text: @866",
+    "vars": []
+  },
+  "calendar-view_0033": {
+    "en": "Add to note",
+    "ctx": "prop text: @869",
+    "vars": []
+  },
+  "calendar-view_0034": {
+    "en": "Today",
+    "ctx": "prop text: @935",
+    "vars": []
+  },
+  "calendar-view_0035": {
+    "en": "Study in your free time",
+    "ctx": "prop text: @1177",
+    "vars": []
+  },
+  "calendar-view_0036": {
+    "en": "No free period has at least 5 minutes after the {buffer}-minute buffer before the next class.",
+    "ctx": "prop text: @1187",
+    "vars": [
+      "buffer"
+    ]
+  },
+  "calendar-view_0037": {
+    "en": "Close",
+    "ctx": "prop text: @1189",
+    "vars": []
+  },
+  "calendar-view_0038": {
+    "en": "Free period",
+    "ctx": "prop text: @1203",
+    "vars": []
+  },
+  "calendar-view_0039": {
+    "en": "Session length",
+    "ctx": "prop text: @1224",
+    "vars": []
+  },
+  "calendar-view_0040": {
+    "en": "This free period is too short for a 5-minute session after the buffer.",
+    "ctx": "prop text: @1227",
+    "vars": []
+  },
+  "calendar-view_0041": {
+    "en": "{value} min",
+    "ctx": "prop text: @1235",
+    "vars": [
+      "value"
+    ]
+  },
+  "calendar-view_0042": {
+    "en": "Questions",
+    "ctx": "prop text: @1244",
+    "vars": []
+  },
+  "calendar-view_0043": {
+    "en": "My current filters",
+    "ctx": "prop label: @1246",
+    "vars": []
+  },
+  "calendar-view_0044": {
+    "en": "Due for review",
+    "ctx": "prop label: @1247",
+    "vars": []
+  },
+  "calendar-view_0045": {
+    "en": "Start {minutes} minutes",
+    "ctx": "prop text: @1263",
+    "vars": [
+      "minutes"
+    ]
+  },
+  "calendar-view_0046": {
+    "en": "Cancel",
+    "ctx": "prop text: @1287",
+    "vars": []
+  },
+  "calendar-view_0047": {
+    "en": "Resource",
+    "ctx": "prop text: @1302",
+    "vars": []
+  },
+  "calendar-view_0048": {
+    "en": "Attach to this block",
+    "ctx": "prop text: @1309",
+    "vars": []
+  },
+  "calendar-view_0049": {
+    "en": "Detach",
+    "ctx": "prop text: @1314",
+    "vars": []
+  },
+  "calendar-view_0050": {
+    "en": "Open",
+    "ctx": "prop text: @1319",
+    "vars": []
+  },
+  "calendar-view_0051": {
+    "en": "Add a schedule",
+    "ctx": "prop text: @1343",
+    "vars": []
+  },
+  "calendar-view_0052": {
+    "en": "Import a .ics file that is already in your vault, or paste a public calendar feed. For a Google Calendar, use Settings, Integrate calendar, Secret address in iCal format (private), or the public calendar address.",
+    "ctx": "prop text: @1346",
+    "vars": []
+  },
+  "calendar-view_0053": {
+    "en": "Start the next semester",
+    "ctx": "prop text: @1411",
+    "vars": []
+  },
+  "calendar-view_0054": {
+    "en": "Courses without a semester get the label you type. The calendar then starts on the new date; notes, lecture history and imported events are left exactly where they are.",
+    "ctx": "prop text: @1413",
+    "vars": []
+  },
+  "calendar-view_0055": {
+    "en": "Cancel",
+    "ctx": "prop text: @1441",
+    "vars": []
+  },
+  "calendar-view_0056": {
+    "en": "Start the next semester",
+    "ctx": "prop text: @1446",
+    "vars": []
+  },
+  "calendar-view_0057": {
+    "en": "Study during the free period, {timeRange}",
+    "ctx": "setAttr @97",
+    "vars": [
+      "timeRange"
+    ]
+  },
+  "calendar-view_0058": {
+    "en": "Free time between the first and last class. Click to study.",
+    "ctx": "setAttr @395",
+    "vars": []
+  },
+  "calendar-view_0059": {
+    "en": "Calendar layers",
+    "ctx": "setAttr @465",
+    "vars": []
+  },
+  "calendar-view_0060": {
+    "en": "Open note for {name}",
+    "ctx": "setAttr @851",
+    "vars": [
+      "name"
+    ]
+  },
+  "calendar-view_0061": {
+    "en": "Open the resource attached to {name}",
+    "ctx": "setAttr @868",
+    "vars": [
+      "name"
+    ]
+  },
+  "calendar-view_0062": {
+    "en": "Add the attached resource to the class note for {name}",
+    "ctx": "setAttr @871",
+    "vars": [
+      "name"
+    ]
+  },
+  "calendar-view_0063": {
+    "en": "Today",
+    "ctx": "setAttr @938",
+    "vars": []
+  }
+}

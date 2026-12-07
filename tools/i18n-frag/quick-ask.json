@@ -1,0 +1,37 @@
+{
+  "quick-ask_0001": {
+    "en": "Explain",
+    "ctx": "prop label: @16",
+    "vars": []
+  },
+  "quick-ask_0002": {
+    "en": "Simplify",
+    "ctx": "prop label: @21",
+    "vars": []
+  },
+  "quick-ask_0003": {
+    "en": "Quiz me",
+    "ctx": "prop label: @26",
+    "vars": []
+  },
+  "quick-ask_0004": {
+    "en": "Find gaps",
+    "ctx": "prop label: @31",
+    "vars": []
+  },
+  "quick-ask_0005": {
+    "en": "Rewrite clearly",
+    "ctx": "prop label: @36",
+    "vars": []
+  },
+  "quick-ask_0006": {
+    "en": "Make flashcards",
+    "ctx": "prop label: @41",
+    "vars": []
+  },
+  "quick-ask_0007": {
+    "en": "Study plan",
+    "ctx": "prop label: @46",
+    "vars": []
+  }
+}

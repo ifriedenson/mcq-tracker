@@ -1,0 +1,67 @@
+{
+  "chat-pdf-modal_0001": {
+    "en": "Attach a PDF",
+    "ctx": ".setText @28",
+    "vars": []
+  },
+  "chat-pdf-modal_0002": {
+    "en": "Choose a PDF first.",
+    "ctx": ".setText @95",
+    "vars": []
+  },
+  "chat-pdf-modal_0003": {
+    "en": "Reading the PDF text on this device...",
+    "ctx": ".setText @109",
+    "vars": []
+  },
+  "chat-pdf-modal_0004": {
+    "en": "The PDF's text layer is read on this device. Nothing is sent until you press Send in the Study agent, and the text counts against the same chat budget.",
+    "ctx": "prop text: @32",
+    "vars": []
+  },
+  "chat-pdf-modal_0005": {
+    "en": "Search PDFs in the vault",
+    "ctx": "prop placeholder: @37",
+    "vars": []
+  },
+  "chat-pdf-modal_0006": {
+    "en": "Search PDFs",
+    "ctx": "prop \"aria-label\": @37",
+    "vars": []
+  },
+  "chat-pdf-modal_0007": {
+    "en": "PDF",
+    "ctx": "prop text: @42",
+    "vars": []
+  },
+  "chat-pdf-modal_0008": {
+    "en": "PDF to attach",
+    "ctx": "prop \"aria-label\": @43",
+    "vars": []
+  },
+  "chat-pdf-modal_0009": {
+    "en": "Pages",
+    "ctx": "prop text: @46",
+    "vars": []
+  },
+  "chat-pdf-modal_0010": {
+    "en": "Pages to attach",
+    "ctx": "prop \"aria-label\": @49",
+    "vars": []
+  },
+  "chat-pdf-modal_0011": {
+    "en": "Attach",
+    "ctx": "prop text: @59",
+    "vars": []
+  },
+  "chat-pdf-modal_0012": {
+    "en": "Cancel",
+    "ctx": "prop text: @61",
+    "vars": []
+  },
+  "chat-pdf-modal_0013": {
+    "en": "Attach a PDF",
+    "ctx": "returned text @15",
+    "vars": []
+  }
+}

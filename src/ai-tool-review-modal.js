@@ -2,6 +2,7 @@
 const { QtModal } = require("./a11y");
 const { Modal, Notice } = require("obsidian");
 const { proposalPreview } = require("./ai-tools");
+const { t, tp } = require("./strings");
 
 const TOOL_LABELS = {
   create_question: "New practice question",
@@ -31,10 +32,10 @@ class AiToolReviewModal extends QtModal {
     const el = this.contentEl;
     el.empty();
     el.addClass("qt-agent-review");
-    el.createEl("h3", { text: "Review Direct AI actions" });
+    el.createEl("h3", { text: t("ai-tool-review-modal_0003") });
     el.createEl("p", {
       cls: "setting-item-description",
-      text: "The Direct AI cannot touch your files. These are allow-listed proposals: a new question, a new flashcard or one safe body section. Nothing is written until you press Apply selected.",
+      text: t("ai-tool-review-modal_0004"),
     });
     for (const proposal of this.proposals) {
       const box = el.createDiv({ cls: "qt-agent-file" });
@@ -45,12 +46,12 @@ class AiToolReviewModal extends QtModal {
       head.createSpan({ cls: "qt-agent-file-name", text: TOOL_LABELS[proposal.tool] || proposal.tool });
       if (proposal.tool === "update_section") head.createSpan({ cls: "qt-hint", text: proposal.path });
       const details = box.createEl("details", { cls: "qt-agent-details", open: "" });
-      details.createEl("summary", { text: "Show preview" });
+      details.createEl("summary", { text: t("ai-tool-review-modal_0005") });
       details.createEl("pre", { cls: "qt-agent-diff", text: proposalPreview(proposal) });
     }
     const row = el.createDiv({ cls: "qt-row" });
-    row.createEl("button", { text: "Discard all", cls: "qt-grow" }).addEventListener("click", () => this.close());
-    this.applyButton = row.createEl("button", { text: "Apply selected", cls: "mod-cta qt-grow" });
+    row.createEl("button", { text: t("ai-tool-review-modal_0006"), cls: "qt-grow" }).addEventListener("click", () => this.close());
+    this.applyButton = row.createEl("button", { text: t("ai-tool-review-modal_0007"), cls: "mod-cta qt-grow" });
     this.applyButton.addEventListener("click", () => this.apply());
     this.statusEl = el.createDiv({ cls: "qt-hint" });
   }
@@ -65,7 +66,7 @@ class AiToolReviewModal extends QtModal {
     }
     this.applying = true;
     this.applyButton.disabled = true;
-    this.applyButton.setText("Applying...");
+    this.applyButton.setText(t("ai-tool-review-modal_0001"));
     try {
       const result = await this.plugin.applyByokToolProposals(selected);
       if (result.created || result.updated) {
@@ -84,7 +85,7 @@ class AiToolReviewModal extends QtModal {
       this.close();
     } catch (e) {
       this.applyButton.disabled = false;
-      this.applyButton.setText("Apply selected");
+      this.applyButton.setText(t("ai-tool-review-modal_0002"));
       if (this.statusEl) this.statusEl.setText(e && e.message ? e.message : String(e));
     } finally {
       this.applying = false;

@@ -15,6 +15,7 @@ const { DEFAULT_PLAIN_CARDS, inferPlainCard, normalizePlainCards, plainDeckName 
 const { DEFAULT_SM2, normalizeSm2 } = require("./sm2");
 const { adaptiveIntervalDays } = require("./card-learning");
 const { DEFAULT_COUCHDB, normalizeCouchDb } = require("./couchdb-sync");
+const { t, tp } = require("./strings");
 
 const CARD_TYPES = ["basic", "reversed", "cloze", "image-occlusion"];
 const CARD_TYPE_LABELS = {
@@ -29,10 +30,10 @@ const CARD_SCHEDULERS = ["ladder", "sm2", "fsrs"];
 const REVEAL_ANIMATIONS = ["instant", "fade", "flip"];
 
 const GRADE_INFO = {
-  again: { label: "Again", correct: false, conf: 0, rating: 1 },
-  hard: { label: "Hard", correct: true, conf: 1, rating: 2 },
-  good: { label: "Good", correct: true, conf: 2, rating: 3 },
-  easy: { label: "Easy", correct: true, conf: 3, rating: 4 },
+  again: { label: t("cards_0001"), correct: false, conf: 0, rating: 1 },
+  hard: { label: t("cards_0002"), correct: true, conf: 1, rating: 2 },
+  good: { label: t("cards_0003"), correct: true, conf: 2, rating: 3 },
+  easy: { label: t("cards_0004"), correct: true, conf: 3, rating: 4 },
 };
 
 const normalizeFolder = (p) => str(p).trim().replace(/^\/+|\/+$/g, "");

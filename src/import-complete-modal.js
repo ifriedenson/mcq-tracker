@@ -1,6 +1,7 @@
 "use strict";
 const { QtModal } = require("./a11y");
 const { Notice } = require("obsidian");
+const { t, tp } = require("./strings");
 
 /** The larger end-of-batch summary: every file, every skipped note, and one practice action. */
 class ImportCompleteModal extends QtModal {
@@ -50,13 +51,13 @@ class ImportCompleteModal extends QtModal {
     if (skippedRows.length || noQuestions || failed) {
       root.createEl("p", {
         cls: "qt-hint",
-        text: "Each file below keeps its own reason. A scanned PDF without a text layer, a file with no numbered questions, and a refused provider request all look different here.",
+        text: t("import-complete-modal_0013"),
       });
     }
     if (this.opts.stoppedAfterCurrent) {
-      root.createEl("p", { cls: "qt-hint", text: "The current file finished. The remaining files were not started." });
+      root.createEl("p", { cls: "qt-hint", text: t("import-complete-modal_0014") });
     }
-    if (folder && !undo) root.createEl("p", { cls: "qt-hint", text: `Saved under ${folder}.` });
+    if (folder && !undo) root.createEl("p", { cls: "qt-hint", text: t("import-complete-modal_0015", { folder }) });
 
     if (results.length) {
       const list = root.createDiv({ cls: "qt-import-complete-list" });
@@ -89,18 +90,18 @@ class ImportCompleteModal extends QtModal {
     const openCodeTrouble = results.some((row) => /OpenCode/i.test(String(row.error || "")));
     this.checkEl = null;
     if (openCodeTrouble) {
-      const check = root.createEl("button", { text: "Check OpenCode", cls: "qt-grow" });
+      const check = root.createEl("button", { text: t("import-complete-modal_0016"), cls: "qt-grow" });
       check.addEventListener("click", () => this.checkOpenCode(check));
       this.checkEl = root.createDiv({ cls: "qt-hint" });
     }
 
     const row = root.createDiv({ cls: "qt-row qt-import-complete-actions" });
     if (made > 0 && folder && !undo) {
-      const practice = row.createEl("button", { text: "Practice these questions", cls: "mod-cta qt-grow" });
+      const practice = row.createEl("button", { text: t("import-complete-modal_0017"), cls: "mod-cta qt-grow" });
       practice.addEventListener("click", () => this.practice(practice, folder, made));
     }
     if (folder && !undo && made > 0) {
-      const del = row.createEl("button", { text: "Delete this import (PDF + questions)", cls: "qt-grow", attr: { title: "Delete the source PDF copy, pictures and question notes saved under this import folder." } });
+      const del = row.createEl("button", { text: t("import-complete-modal_0018"), cls: "qt-grow", attr: { title: "Delete the source PDF copy, pictures and question notes saved under this import folder." } });
       del.addEventListener("click", () => this.deleteImport(del, folder));
     }
     const retryable = results.filter((row) => !row.error ? !Number(row.made) : true);
@@ -108,7 +109,7 @@ class ImportCompleteModal extends QtModal {
       const retry = row.createEl("button", { text: `Retry skipped (${retryable.length})`, cls: "qt-grow" });
       retry.addEventListener("click", () => this.retrySkipped(retry, retryable));
     }
-    row.createEl("button", { text: "Close", cls: "qt-grow" }).addEventListener("click", () => this.close());
+    row.createEl("button", { text: t("import-complete-modal_0019"), cls: "qt-grow" }).addEventListener("click", () => this.close());
   }
 
   /** Re-open the importer with the files that produced nothing, when the window still holds them. */
@@ -117,12 +118,12 @@ class ImportCompleteModal extends QtModal {
     const files = rows.map((row) => row.file).filter(Boolean);
     const vaultPaths = rows.map((row) => row.vaultPath).filter(Boolean);
     if (!files.length && !vaultPaths.length) {
-      new Notice("Those files are no longer held by this window. Pick them again in the import window.", 9000);
+      new Notice(t("import-complete-modal_0001"), 9000);
       this.plugin.openPdfImport();
       return;
     }
     this.busy = true;
-    if (button) { button.disabled = true; button.setText("Re-opening..."); }
+    if (button) { button.disabled = true; button.setText(t("import-complete-modal_0002")); }
     this.close();
     this.plugin.openPdfImport({ files, vaultPaths });
   }
@@ -130,21 +131,21 @@ class ImportCompleteModal extends QtModal {
   async checkOpenCode(button) {
     if (this.busy) return;
     if (!this.plugin || typeof this.plugin.checkOpenCodeServer !== "function") {
-      new Notice("OpenCode cannot be checked from this window. Run the command Check that OpenCode is running.", 10000);
+      new Notice(t("import-complete-modal_0003"), 10000);
       return;
     }
     this.busy = true;
     if (button) {
       button.disabled = true;
-      button.setText("Checking...");
+      button.setText(t("import-complete-modal_0004"));
     }
-    if (this.checkEl) this.checkEl.setText("Checking whether OpenCode is running...");
+    if (this.checkEl) this.checkEl.setText(t("import-complete-modal_0005"));
     try {
       const status = await this.plugin.checkOpenCodeServer();
-      if (this.checkEl) this.checkEl.setText(String(status && status.text ? status.text : "OpenCode did not answer the check."));
-      if (button) button.setText(status && status.running ? "OpenCode is running" : "Check OpenCode again");
+      if (this.checkEl) this.checkEl.setText(String(status && status.text ? status.text : t("import-complete-modal_0020")));
+      if (button) button.setText(status && status.running ? t("import-complete-modal_opencode_running") : t("import-complete-modal_opencode_retry"));
     } catch (e) {
-      if (this.checkEl) this.checkEl.setText(`OpenCode could not be checked: ${String(e && e.message ? e.message : e)}`);
+      if (this.checkEl) this.checkEl.setText(t("import-complete-modal_opencode_failed", { detail: String(e && e.message ? e.message : e) }));
     } finally {
       this.busy = false;
       if (button) button.disabled = false;
@@ -154,34 +155,34 @@ class ImportCompleteModal extends QtModal {
   async deleteImport(button, folder) {
     if (this.busy) return;
     if (!this.plugin || typeof this.plugin.deleteImportFolder !== "function") {
-      new Notice("Delete is not available right now.", 7000);
+      new Notice(t("import-complete-modal_0006"), 7000);
       return;
     }
-    const ok = typeof confirm === "function" ? confirm(`Delete this import?\n\n${folder}\n\nThis moves the source PDF copy, pictures and question notes to trash. This cannot be undone here (restore from Obsidian trash).`) : true;
+    const ok = typeof confirm === "function" ? confirm(t("import-complete-modal_0007", { folder })) : true;
     if (!ok) return;
     this.busy = true;
-    if (button) { button.disabled = true; button.setText("Deleting..."); }
+    if (button) { button.disabled = true; button.setText(t("import-complete-modal_0008")); }
     try {
       const n = await this.plugin.deleteImportFolder(folder);
       new Notice(n ? `Deleted ${n} file${n === 1 ? "" : "s"} under ${folder}.` : `Deleted ${folder}.`, 8000);
       this.close();
     } catch (e) {
       this.busy = false;
-      if (button) { button.disabled = false; button.setText("Delete this import (PDF + questions)"); }
-      new Notice(`Could not delete: ${e && e.message ? e.message : e}`, 8000);
+      if (button) { button.disabled = false; button.setText(t("import-complete-modal_0009")); }
+      new Notice(t("import-complete-modal_delete_failed", { detail: e && e.message ? e.message : e }), 8000);
     }
   }
 
   async practice(button, folder, made) {
     if (this.busy) return;
     if (!this.plugin || typeof this.plugin.practiceFolder !== "function") {
-      new Notice("Practice is not available right now.", 7000);
+      new Notice(t("import-complete-modal_0010"), 7000);
       return;
     }
     this.busy = true;
     if (button) {
       button.disabled = true;
-      button.setText("Opening practice...");
+      button.setText(t("import-complete-modal_0011"));
     }
     try {
       await this.plugin.practiceFolder(folder, made);
@@ -190,7 +191,7 @@ class ImportCompleteModal extends QtModal {
       this.busy = false;
       if (button) {
         button.disabled = false;
-        button.setText("Practice these questions");
+        button.setText(t("import-complete-modal_0012"));
       }
       new Notice(`Could not start practice: ${e && e.message ? e.message : e}`, 8000);
     }

@@ -9,6 +9,7 @@ const { ItemView, Notice } = require("obsidian");
 const { VIEW_TYPE_FOCUS_DAY } = require("./constants");
 const { dueChipLabel, extractTaskWhen } = require("./task-dates");
 const { phaseLabel } = require("./pomodoro");
+const { t, tp } = require("./strings");
 const {
   addFocusTask,
   deleteFocusTask,
@@ -52,7 +53,7 @@ class FocusDayView extends ItemView {
   }
 
   getDisplayText() {
-    return "Focus day";
+    return t("focus-day-view_0002");
   }
 
   getIcon() {
@@ -78,7 +79,7 @@ class FocusDayView extends ItemView {
     const root = el.createDiv({ cls: "qt-wrap qt-focus-day qt-screen" });
     // The pane's own heading is for assistive technology: the leaf title is a
     // div, and the three cards below keep their h2 headings.
-    root.createEl("h1", { cls: "qt-sr-only", text: "Focus day" });
+    root.createEl("h1", { cls: "qt-sr-only", text: t("focus-day-view_0002") });
     this.renderCalendar(root);
     this.renderTimer(root);
     this.renderTasks(root);
@@ -93,9 +94,9 @@ class FocusDayView extends ItemView {
 
   renderCalendar(root) {
     const card = root.createDiv({ cls: "qt-focus-card qt-focus-calendar" });
-    card.createEl("h2", { text: "Calendar", cls: "qt-focus-title" });
+    card.createEl("h2", { text: t("focus-day-view_0003"), cls: "qt-focus-title" });
     const nav = card.createDiv({ cls: "qt-focus-nav" });
-    const prev = nav.createEl("button", { text: "Prev", attr: { "aria-label": "Prev, previous month" } });
+    const prev = nav.createEl("button", { text: t("focus-day-view_0004"), attr: { "aria-label": t("focus-day-view_0005") } });
     prev.addEventListener("click", () => {
       const earlier = shiftFocusMonth(this.year, this.month, -1);
       this.year = earlier.year;
@@ -103,7 +104,7 @@ class FocusDayView extends ItemView {
       this.render("focus:month-prev");
     });
     nav.createDiv({ cls: "qt-focus-month", text: focusMonthLabel(this.year, this.month) });
-    const next = nav.createEl("button", { text: "Next", attr: { "aria-label": "Next month" } });
+    const next = nav.createEl("button", { text: t("focus-day-view_0006"), attr: { "aria-label": t("focus-day-view_0007") } });
     next.addEventListener("click", () => {
       const later = shiftFocusMonth(this.year, this.month, 1);
       this.year = later.year;
@@ -136,7 +137,7 @@ class FocusDayView extends ItemView {
 
   async openDay(dateKey) {
     if (!this.plugin || typeof this.plugin.openDailyNote !== "function") {
-      new Notice("Update MCQ Tracker to open daily notes from here.");
+      new Notice(t("focus-day-view_0001"));
       return null;
     }
     try {
@@ -166,10 +167,10 @@ class FocusDayView extends ItemView {
 
   renderTimer(root) {
     const card = root.createDiv({ cls: "qt-focus-card qt-focus-timer" });
-    card.createEl("h2", { text: "Pomodoro", cls: "qt-focus-title" });
+    card.createEl("h2", { text: t("focus-day-view_0008"), cls: "qt-focus-title" });
     if (!this.plugin.pomodoroEnabled()) {
-      card.createDiv({ cls: "qt-hint", text: "Turn on Pomodoro in Settings → Pomodoro." });
-      card.createEl("button", { text: "Open settings" }).addEventListener("click", () => this.plugin.openSettings());
+      card.createDiv({ cls: "qt-hint", text: t("focus-day-view_0009") });
+      card.createEl("button", { text: t("focus-day-view_0010") }).addEventListener("click", () => this.plugin.openSettings());
       return;
     }
     const data = this.plugin.pomodoroSnapshot();
@@ -179,11 +180,11 @@ class FocusDayView extends ItemView {
       cls: "qt-meter-track qt-focus-progress",
       attr: {
         role: "progressbar",
-        "aria-label": `${data.label} progress`,
+        "aria-label": t("focus-day-view_0025", { label: data.label }),
         "aria-valuemin": "0",
         "aria-valuemax": String(data.phaseSeconds),
         "aria-valuenow": String(Math.min(data.phaseSeconds, Math.max(0, data.phaseSeconds - data.remaining))),
-        "aria-valuetext": `${data.display} remaining`,
+        "aria-valuetext": t("focus-day-view_0026", { display: data.display }),
       },
     });
     const elapsed = Math.min(data.phaseSeconds, Math.max(0, data.phaseSeconds - data.remaining));
@@ -192,11 +193,11 @@ class FocusDayView extends ItemView {
     fill.style.width = `${percent}%`;
     const statusEl = card.createDiv({
       cls: "qt-hint",
-      text: `${data.completed} completed · ${data.workSessions} work session${data.workSessions === 1 ? "" : "s"} · ${data.running ? "running" : "paused"}`,
+      text: tp("focus-day-view_status", data.workSessions, { completed: data.completed, state: data.running ? t("focus-day-view_running") : t("focus-day-view_paused") }),
     });
     const actions = card.createDiv({ cls: "qt-row qt-focus-actions" });
     const primary = actions.createEl("button", {
-      text: data.running ? "Pause" : data.remaining < data.phaseSeconds ? "Resume" : "Start",
+      text: data.running ? t("focus-day-view_0027") : data.remaining < data.phaseSeconds ? t("focus-day-view_0028") : t("focus-day-view_0029"),
       cls: "mod-cta",
     });
     primary.addEventListener("click", async () => {
@@ -207,12 +208,12 @@ class FocusDayView extends ItemView {
     this.timerRefs = { phaseEl, clockEl, progress, fill, statusEl };
     this.timerRunning = data.running;
     this.lastPhase = data.phase;
-    const reset = actions.createEl("button", { text: "Reset" });
+    const reset = actions.createEl("button", { text: t("focus-day-view_0011") });
     reset.addEventListener("click", async () => {
       await this.plugin.resetPomodoro();
       this.render("focus:reset");
     });
-    const skip = actions.createEl("button", { text: "Skip phase" });
+    const skip = actions.createEl("button", { text: t("focus-day-view_0012") });
     skip.addEventListener("click", async () => {
       await this.plugin.skipPomodoro();
       this.render("focus:skip");
@@ -230,7 +231,7 @@ class FocusDayView extends ItemView {
     else {
       card.createDiv({
         cls: "qt-hint",
-        text: `Focus ${data.settings.workMinutes} min · short ${data.settings.shortBreakMinutes} min · long ${data.settings.longBreakMinutes} min every ${data.settings.longBreakEvery} sessions`,
+        text: t("focus-day-view_0030", { work: data.settings.workMinutes, short: data.settings.shortBreakMinutes, long: data.settings.longBreakMinutes, every: data.settings.longBreakEvery }),
       });
     }
   }
@@ -265,43 +266,42 @@ class FocusDayView extends ItemView {
       else if (typeof refs.progress.setAttribute === "function") refs.progress.setAttribute(name, value);
     };
     set("aria-valuenow", String(elapsed));
-    set("aria-valuetext", `${data.display} remaining`);
-    refs.statusEl.setText(
-      `${data.completed} completed · ${data.workSessions} work session${data.workSessions === 1 ? "" : "s"} · ${data.running ? "running" : "paused"}`,
+    set("aria-valuetext", t("focus-day-view_0026", { display: data.display }));
+    refs.statusEl.setText(tp("focus-day-view_status", data.workSessions, { completed: data.completed, state: data.running ? t("focus-day-view_running") : t("focus-day-view_paused") }),
     );
-    if (this.lastPhase && data.phase !== this.lastPhase) this.say(`${phaseLabel(data.phase)} started.`);
+    if (this.lastPhase && data.phase !== this.lastPhase) this.say(t("focus-day-view_0031", { phase: phaseLabel(data.phase) }));
     this.lastPhase = data.phase;
   }
 
   renderAdjust(card, settings) {
     const form = card.createDiv({ cls: "qt-focus-adjust" });
     const fields = [
-      { key: "workMinutes", label: "Focus", value: settings.workMinutes },
-      { key: "shortBreakMinutes", label: "Short break", value: settings.shortBreakMinutes },
-      { key: "longBreakMinutes", label: "Long break", value: settings.longBreakMinutes },
+      { key: "workMinutes", label: t("focus-day-view_0013"), value: settings.workMinutes },
+      { key: "shortBreakMinutes", label: t("focus-day-view_0014"), value: settings.shortBreakMinutes },
+      { key: "longBreakMinutes", label: t("focus-day-view_0015"), value: settings.longBreakMinutes },
     ];
     const inputs = {};
     for (const field of fields) {
       const row = form.createDiv({ cls: "qt-focus-adjust-row" });
       // The label wraps the control, so clicking "Focus (min)" focuses the field.
       const fieldLabel = row.createEl("label", { cls: "qt-focus-adjust-field" });
-      fieldLabel.createSpan({ text: `${field.label} (min)` });
+      fieldLabel.createSpan({ text: t("focus-day-view_0032", { label: field.label }) });
       inputs[field.key] = fieldLabel.createEl("input", {
         type: "number",
         cls: "qt-input",
-        attr: { "aria-label": `${field.label} minutes`, min: "1", max: "180", name: field.key, autocomplete: "off" },
+        attr: { "aria-label": t("focus-day-view_0033", { label: field.label }), min: "1", max: "180", name: field.key, autocomplete: "off" },
       });
       inputs[field.key].value = String(field.value);
     }
     const buttons = form.createDiv({ cls: "qt-row qt-focus-actions" });
-    buttons.createEl("button", { text: "Save", cls: "mod-cta" }).addEventListener("click", async () => {
+    buttons.createEl("button", { text: t("focus-day-view_0016"), cls: "mod-cta" }).addEventListener("click", async () => {
       const durations = {};
       for (const field of fields) durations[field.key] = Number(inputs[field.key].value);
       await this.plugin.setPomodoroDurations(durations);
       this.adjusting = false;
       this.render("focus:adjust");
     });
-    buttons.createEl("button", { text: "Cancel" }).addEventListener("click", () => {
+    buttons.createEl("button", { text: t("focus-day-view_0017") }).addEventListener("click", () => {
       this.adjusting = false;
       this.render("focus:adjust");
     });
@@ -309,13 +309,13 @@ class FocusDayView extends ItemView {
 
   renderTasks(root) {
     const card = root.createDiv({ cls: "qt-focus-card qt-focus-tasks" });
-    card.createEl("h2", { text: "Quick tasks", cls: "qt-focus-title" });
-    card.createDiv({ cls: "qt-hint", text: "A session scratchpad — tasks vanish when the view closes and never touch a note. Name a day (“tomorrow”, “Tuesday”) or a time (“at 3pm”, “in 2 hours”) to schedule one." });
+    card.createEl("h2", { text: t("focus-day-view_0018"), cls: "qt-focus-title" });
+    card.createDiv({ cls: "qt-hint", text: t("focus-day-view_0019") });
     const form = card.createDiv({ cls: "qt-focus-add" });
     const input = form.createEl("input", {
       type: "text",
       cls: "qt-input",
-      attr: { placeholder: "Add a task…", "aria-label": "New quick task", name: "qt-focus-task", autocomplete: "off" },
+      attr: { placeholder: t("focus-day-view_0020"), "aria-label": t("focus-day-view_0021"), name: "qt-focus-task", autocomplete: "off" },
     });
     const add = () => {
       const text = input.value;
@@ -326,7 +326,7 @@ class FocusDayView extends ItemView {
       // Keep the cursor in the box so the next task needs no mouse, like Deadline.
       this.render("focus:add");
     };
-    form.createEl("button", { text: "Add", cls: "mod-cta" }).addEventListener("click", add);
+    form.createEl("button", { text: t("focus-day-view_0022"), cls: "mod-cta" }).addEventListener("click", add);
     this.claimFocus("focus:add", input);
     input.addEventListener("keydown", (event) => {
       if (!event || event.key !== "Enter") return;
@@ -335,7 +335,7 @@ class FocusDayView extends ItemView {
     });
     this.tasks = normalizeFocusTasks(this.tasks);
     if (!this.tasks.length) {
-      card.createDiv({ cls: "qt-focus-empty", text: "No tasks yet. Add your first one above." });
+      card.createDiv({ cls: "qt-focus-empty", text: t("focus-day-view_0023") });
       return;
     }
     const list = card.createDiv({ cls: "qt-focus-list" });
@@ -357,7 +357,7 @@ class FocusDayView extends ItemView {
       // shared notice's Undo puts it back, like every other delete in the
       // plugin. This list is a session scratchpad, so the snapshot is the
       // view's own list rather than settings.
-      row.createEl("button", { text: "Delete", attr: { "aria-label": `Delete ${task.text}` } }).addEventListener("click", () =>
+      row.createEl("button", { text: t("focus-day-view_0024"), attr: { "aria-label": t("focus-day-view_0034", { task: task.text }) } }).addEventListener("click", () =>
         this.plugin.deleteWithUndo({
           label: task.text,
           capture: () => this.tasks,

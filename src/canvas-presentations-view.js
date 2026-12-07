@@ -7,6 +7,7 @@ const { QtModal } = require("./a11y");
  */
 const { Modal } = require("obsidian");
 const presentations = require("./canvas-presentations");
+const { t, tp } = require("./strings");
 
 class PresentationPlanModal extends QtModal {
   constructor(app, report) {
@@ -18,16 +19,16 @@ class PresentationPlanModal extends QtModal {
     const { contentEl } = this;
     contentEl.empty();
     contentEl.addClass("qt-presentation-plan");
-    contentEl.createEl("h3", { text: "Presentation plan" });
+    contentEl.createEl("h3", { text: t("canvas-presentations-view_0001") });
     contentEl.createEl("p", { cls: "setting-item-description", text: this.report.summary });
     if (!this.report.slides.length) {
-      contentEl.createDiv({ cls: "qt-hint", text: "This board has no slides." });
+      contentEl.createDiv({ cls: "qt-hint", text: t("canvas-presentations-view_0002") });
     }
     for (const slide of this.report.slides) {
       const section = contentEl.createDiv({ cls: "qt-presentation-step" });
       section.createEl("h4", { text: slide.number + ". " + slide.title + " (" + slide.kind + ")" });
       if (!slide.members.length) {
-        section.createDiv({ cls: "qt-hint", text: "This step has no cards." });
+        section.createDiv({ cls: "qt-hint", text: t("canvas-presentations-view_0003") });
       } else {
         const list = section.createEl("ul", { cls: "qt-presentation-cards" });
         for (const member of slide.members) list.createEl("li", { text: member });
@@ -52,7 +53,7 @@ class PresentationPlanModal extends QtModal {
       const list = loose.createEl("ul", { cls: "qt-presentation-cards" });
       for (const card of this.report.unplaced) list.createEl("li", { text: card.label });
     }
-    const done = contentEl.createEl("button", { text: "Done", cls: "qt-done" });
+    const done = contentEl.createEl("button", { text: t("canvas-presentations-view_0004"), cls: "qt-done" });
     done.addEventListener("click", () => this.close());
   }
 
@@ -84,7 +85,7 @@ class PresentationModal extends QtModal {
     contentEl.empty();
     const slide = this.slide();
     if (!slide) {
-      contentEl.createDiv({ cls: "qt-hint", text: "That presentation has no slides." });
+      contentEl.createDiv({ cls: "qt-hint", text: t("canvas-presentations-view_0005") });
       return;
     }
     contentEl.createEl("h3", { text: slide.title });
@@ -107,13 +108,13 @@ class PresentationModal extends QtModal {
       for (const link of slide.links) list.createEl("li", { text: link.label });
     }
     const row = contentEl.createDiv({ cls: "qt-presentation-controls" });
-    const back = row.createEl("button", { text: "Previous", cls: "qt-presentation-previous" });
+    const back = row.createEl("button", { text: t("canvas-presentations-view_0006"), cls: "qt-presentation-previous" });
     back.disabled = this.index === 0;
     back.addEventListener("click", () => this.previous());
-    const next = row.createEl("button", { text: "Next", cls: "qt-presentation-next" });
+    const next = row.createEl("button", { text: t("canvas-presentations-view_0007"), cls: "qt-presentation-next" });
     next.disabled = this.index >= this.plan.slides.length - 1;
     next.addEventListener("click", () => this.next());
-    const exit = row.createEl("button", { text: "Exit", cls: "qt-presentation-exit" });
+    const exit = row.createEl("button", { text: t("canvas-presentations-view_0008"), cls: "qt-presentation-exit" });
     exit.addEventListener("click", () => this.close());
     this.bindKeys();
   }

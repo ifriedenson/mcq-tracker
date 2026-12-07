@@ -1,0 +1,24 @@
+{
+  "sfc-cards_0001": {
+    "en": "• {criterion}",
+    "ctx": "prop text: @377",
+    "vars": [
+      "criterion"
+    ]
+  },
+  "sfc-cards_0002": {
+    "en": "Covered it",
+    "ctx": "prop text: @380",
+    "vars": []
+  },
+  "sfc-cards_0003": {
+    "en": "Needs work",
+    "ctx": "prop text: @381",
+    "vars": []
+  },
+  "sfc-cards_0004": {
+    "en": "Show next step",
+    "ctx": "prop text: @385",
+    "vars": []
+  }
+}

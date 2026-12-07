@@ -1,0 +1,228 @@
+{
+  "agent-view_0001": {
+    "en": "There is nothing to export yet.",
+    "ctx": "new Notice @359",
+    "vars": []
+  },
+  "agent-view_0002": {
+    "en": "Exported this conversation to {path}.",
+    "ctx": "new Notice @387",
+    "vars": [
+      "path"
+    ]
+  },
+  "agent-view_0003": {
+    "en": "There is no conversation to rewind.",
+    "ctx": "new Notice @402",
+    "vars": []
+  },
+  "agent-view_0004": {
+    "en": "Rewind works on this device's Direct API transcript. OpenCode keeps its conversation on its server.",
+    "ctx": "new Notice @406",
+    "vars": []
+  },
+  "agent-view_0005": {
+    "en": "Rewound this conversation. That question is back in the box; the later turns were removed.",
+    "ctx": "new Notice @419",
+    "vars": []
+  },
+  "agent-view_0006": {
+    "en": "There is no conversation to fork.",
+    "ctx": "new Notice @428",
+    "vars": []
+  },
+  "agent-view_0007": {
+    "en": "Fork works on this device's Direct API transcript. OpenCode keeps its conversation on its server.",
+    "ctx": "new Notice @432",
+    "vars": []
+  },
+  "agent-view_0008": {
+    "en": "You can have at most {MAX_TABS} conversation tabs open. Close one first.",
+    "ctx": "new Notice @442",
+    "vars": [
+      "MAX_TABS"
+    ]
+  },
+  "agent-view_0009": {
+    "en": "There is no conversation to rewind.",
+    "ctx": "new Notice @465",
+    "vars": []
+  },
+  "agent-view_0010": {
+    "en": "There is no conversation to fork.",
+    "ctx": "new Notice @475",
+    "vars": []
+  },
+  "agent-view_0011": {
+    "en": "You can have at most {MAX_TABS} conversation tabs open. Close one first.",
+    "ctx": "new Notice @820",
+    "vars": [
+      "MAX_TABS"
+    ]
+  },
+  "agent-view_0012": {
+    "en": "Closed the tab. Its queued messages could not be saved without a conversation.",
+    "ctx": "new Notice @894",
+    "vars": []
+  },
+  "agent-view_0013": {
+    "en": "Started a new chat. The previous tab had queued messages but no conversation to save them with.",
+    "ctx": "new Notice @933",
+    "vars": []
+  },
+  "agent-view_0014": {
+    "en": "Saved this chat to {path}.",
+    "ctx": "new Notice @1197",
+    "vars": [
+      "path"
+    ]
+  },
+  "agent-view_0015": {
+    "en": "Turn on AI before using Quick Chat.",
+    "ctx": "new Notice @1218",
+    "vars": []
+  },
+  "agent-view_0016": {
+    "en": "The Study agent could not open. Nothing was sent.",
+    "ctx": "new Notice @1224",
+    "vars": []
+  },
+  "agent-view_0017": {
+    "en": "That chat link is not valid. Copy the link again from a bookmarked message.",
+    "ctx": "new Notice @1242",
+    "vars": []
+  },
+  "agent-view_0018": {
+    "en": "That conversation no longer exists. It may have been deleted.",
+    "ctx": "new Notice @1251",
+    "vars": []
+  },
+  "agent-view_0019": {
+    "en": "That conversation could not be opened. It may have been deleted.",
+    "ctx": "new Notice @1255",
+    "vars": []
+  },
+  "agent-view_0020": {
+    "en": "That conversation is not available in this Study agent.",
+    "ctx": "new Notice @1261",
+    "vars": []
+  },
+  "agent-view_0021": {
+    "en": "That message is no longer in this conversation. It may have been deleted or compacted.",
+    "ctx": ".setText @1271",
+    "vars": []
+  },
+  "agent-view_0022": {
+    "en": "That message is no longer in this conversation. It may have been deleted or compacted.",
+    "ctx": "new Notice @1272",
+    "vars": []
+  },
+  "agent-view_0023": {
+    "en": "No matching notes.",
+    "ctx": ".setText @1322",
+    "vars": []
+  },
+  "agent-view_0024": {
+    "en": "Searching…",
+    "ctx": ".setText @1346",
+    "vars": []
+  },
+  "agent-view_0025": {
+    "en": "Citations added to the next chat question.",
+    "ctx": "new Notice @1357",
+    "vars": []
+  },
+  "agent-view_0026": {
+    "en": "Turn on AI under Settings > Study agent > AI and the assistant to chat. Local vault search still works below.",
+    "ctx": "prop text: @105",
+    "vars": []
+  },
+  "agent-view_0027": {
+    "en": "Search vault",
+    "ctx": "prop text: @133",
+    "vars": []
+  },
+  "agent-view_0028": {
+    "en": "Local only",
+    "ctx": "prop text: @134",
+    "vars": []
+  },
+  "agent-view_0029": {
+    "en": "Search your vault…",
+    "ctx": "prop placeholder: @140",
+    "vars": []
+  },
+  "agent-view_0030": {
+    "en": "Search your vault",
+    "ctx": "prop \"aria-label\": @141",
+    "vars": []
+  },
+  "agent-view_0031": {
+    "en": "Search",
+    "ctx": "prop text: @150",
+    "vars": []
+  },
+  "agent-view_0032": {
+    "en": "Include a full-vault file index in chat",
+    "ctx": "prop \"aria-label\": @152",
+    "vars": []
+  },
+  "agent-view_0033": {
+    "en": "Vault search results",
+    "ctx": "prop \"aria-label\": @159",
+    "vars": []
+  },
+  "agent-view_0034": {
+    "en": "Ask about this note",
+    "ctx": "prop label: @293",
+    "vars": []
+  },
+  "agent-view_0035": {
+    "en": "Summarize my notes",
+    "ctx": "prop label: @298",
+    "vars": []
+  },
+  "agent-view_0036": {
+    "en": "Make flashcards",
+    "ctx": "prop label: @303",
+    "vars": []
+  },
+  "agent-view_0037": {
+    "en": "{text}\\n",
+    "ctx": "prop text : @386",
+    "vars": [
+      "text"
+    ]
+  },
+  "agent-view_0038": {
+    "en": "Switch to {label}",
+    "ctx": "prop \"aria-label\": @647",
+    "vars": [
+      "label"
+    ]
+  },
+  "agent-view_0039": {
+    "en": "Close {label}",
+    "ctx": "prop \"aria-label\": @653",
+    "vars": [
+      "label"
+    ]
+  },
+  "agent-view_0040": {
+    "en": "Open another conversation tab",
+    "ctx": "prop \"aria-label\": @660",
+    "vars": []
+  },
+  "agent-view_0041": {
+    "en": "{text}\\n",
+    "ctx": "prop text : @1182",
+    "vars": [
+      "text"
+    ]
+  },
+  "agent-view_0042": {
+    "en": "Conversation tabs",
+    "ctx": "setAttr @628",
+    "vars": []
+  }
+}

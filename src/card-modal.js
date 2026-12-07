@@ -3,6 +3,7 @@ const { QtModal } = require("./a11y");
 const { Modal, Notice } = require("obsidian");
 const { errorDetail, str } = require("./util");
 const { CARD_TYPES } = require("./cards");
+const { t, tp } = require("./strings");
 
 /** Create a basic, reversed, cloze, or vocabulary note in a chosen deck. */
 class CardModal extends QtModal {
@@ -31,15 +32,15 @@ class CardModal extends QtModal {
     contentEl.createEl("h3", { text: this.sourceQuote ? "New source-anchored recall" : "New card" });
 
     const kindWrap = contentEl.createDiv({ cls: "qt-field" });
-    kindWrap.createEl("label", { text: "Type" });
+    kindWrap.createEl("label", { text: t("card-modal_0002") });
     const kind = kindWrap.createEl("select", { cls: "dropdown" });
     kind.setAttribute("aria-label", "Type");
-    kind.createEl("option", { text: "Flashcard", value: "card" });
-    kind.createEl("option", { text: "Vocabulary", value: "vocab" });
+    kind.createEl("option", { text: t("card-modal_0003"), value: "card" });
+    kind.createEl("option", { text: t("card-modal_0004"), value: "vocab" });
     kind.value = this.kind;
 
     const typeWrap = contentEl.createDiv({ cls: "qt-field" });
-    typeWrap.createEl("label", { text: "Card style" });
+    typeWrap.createEl("label", { text: t("card-modal_0005") });
     const typeSel = typeWrap.createEl("select", { cls: "dropdown" });
     typeSel.setAttribute("aria-label", "Card style");
     cardTypeOptions(typeSel);
@@ -51,7 +52,7 @@ class CardModal extends QtModal {
     });
 
     const deckWrap = contentEl.createDiv({ cls: "qt-field" });
-    deckWrap.createEl("label", { text: "Deck" });
+    deckWrap.createEl("label", { text: t("card-modal_0006") });
     const deck = deckWrap.createEl("select", { cls: "dropdown" });
     deck.setAttribute("aria-label", "Deck");
     const decks = p.cardDecks().map((d) => d.name);
@@ -59,92 +60,92 @@ class CardModal extends QtModal {
     // a saved deck entry.
     if (this.deck && !decks.includes(this.deck)) decks.unshift(this.deck);
     for (const name of decks) deck.createEl("option", { text: name, value: name });
-    deck.createEl("option", { text: "New deck…", value: "__new" });
+    deck.createEl("option", { text: t("card-modal_0007"), value: "__new" });
     if (decks.includes(this.deck)) deck.value = this.deck;
 
     const newDeckWrap = contentEl.createDiv({ cls: "qt-field qt-hidden" });
-    newDeckWrap.createEl("label", { text: "New deck name" });
-    const newDeck = newDeckWrap.createEl("input", { type: "text", attr: { placeholder: "e.g. Spanish verbs", "aria-label": "New deck name" } });
-    newDeckWrap.createEl("label", { text: "Deck folder (optional)" });
+    newDeckWrap.createEl("label", { text: t("card-modal_0008") });
+    const newDeck = newDeckWrap.createEl("input", { type: "text", attr: { placeholder: t("card-modal_0009"), "aria-label": t("card-modal_0010") } });
+    newDeckWrap.createEl("label", { text: t("card-modal_0011") });
     const newDeckFolder = newDeckWrap.createEl("input", {
       type: "text",
-      attr: { placeholder: "Defaults to Cards/<deck name>", "aria-label": "Deck folder" },
+      attr: { placeholder: t("card-modal_0012"), "aria-label": t("card-modal_0013") },
     });
-    newDeckWrap.createEl("label", { text: "Deck course (optional)" });
+    newDeckWrap.createEl("label", { text: t("card-modal_0014") });
     const newDeckCourse = newDeckWrap.createEl("input", {
       type: "text",
-      attr: { placeholder: "e.g. BIOL 201", "aria-label": "Deck course" },
+      attr: { placeholder: t("card-modal_0015"), "aria-label": t("card-modal_0016") },
     });
     newDeckWrap.createDiv({
       cls: "qt-hint",
-      text: "The deck and its folder/course settings are saved automatically with the first card.",
+      text: t("card-modal_0017"),
     });
 
     const courseWrap = contentEl.createDiv({ cls: "qt-field" });
-    courseWrap.createEl("label", { text: "Course (optional)" });
-    const course = courseWrap.createEl("input", { type: "text", attr: { placeholder: "e.g. BIOL 201", "aria-label": "Course" } });
+    courseWrap.createEl("label", { text: t("card-modal_0018") });
+    const course = courseWrap.createEl("input", { type: "text", attr: { placeholder: t("card-modal_0019"), "aria-label": t("card-modal_0020") } });
     course.value = this.course;
 
     const schedulerWrap = contentEl.createDiv({ cls: "qt-field" });
-    schedulerWrap.createEl("label", { text: "Scheduler (optional)" });
+    schedulerWrap.createEl("label", { text: t("card-modal_0021") });
     const scheduler = schedulerWrap.createEl("select", { cls: "dropdown" });
     scheduler.setAttribute("aria-label", "Scheduler");
-    scheduler.createEl("option", { text: "Use deck or global scheduler", value: "" });
-    scheduler.createEl("option", { text: "Simple ladder (Leitner)", value: "ladder" });
-    scheduler.createEl("option", { text: "SM-2", value: "sm2" });
-    scheduler.createEl("option", { text: "FSRS", value: "fsrs" });
+    scheduler.createEl("option", { text: t("card-modal_0022"), value: "" });
+    scheduler.createEl("option", { text: t("card-modal_0023"), value: "ladder" });
+    scheduler.createEl("option", { text: t("card-modal_0024"), value: "sm2" });
+    scheduler.createEl("option", { text: t("card-modal_0025"), value: "fsrs" });
 
     if (this.sourceQuote) {
       const anchor = contentEl.createDiv({ cls: "qt-source-anchor" });
-      anchor.createDiv({ cls: "qt-source-anchor-label", text: "Source anchor" });
+      anchor.createDiv({ cls: "qt-source-anchor-label", text: t("card-modal_0026") });
       anchor.createEl("blockquote", { cls: "qt-source-anchor-quote", text: this.sourceQuote });
       const where = [this.sourceNote, this.sourceHeading].filter(Boolean).join(" · ");
       if (where) anchor.createDiv({ cls: "qt-hint", text: where });
       anchor.createDiv({
         cls: "qt-hint",
-        text: "The selected passage is stored as the anchor and prefilled as the answer. Edit either side before saving.",
+        text: t("card-modal_0027"),
       });
     }
 
     const frontWrap = contentEl.createDiv({ cls: "qt-field" });
-    const frontLabel = frontWrap.createEl("label", { text: "Front" });
-    const front = frontWrap.createEl("textarea", { attr: { rows: "3", placeholder: "What should the card ask?", "aria-label": "Card front" } });
+    const frontLabel = frontWrap.createEl("label", { text: t("card-modal_0028") });
+    const front = frontWrap.createEl("textarea", { attr: { rows: "3", placeholder: t("card-modal_0029"), "aria-label": t("card-modal_0030") } });
     front.value = this.initialFront;
 
     const backWrap = contentEl.createDiv({ cls: "qt-field" });
-    const backLabel = backWrap.createEl("label", { text: "Back" });
-    const back = backWrap.createEl("textarea", { attr: { rows: "3", placeholder: "The answer", "aria-label": "Card back" } });
+    const backLabel = backWrap.createEl("label", { text: t("card-modal_0031") });
+    const back = backWrap.createEl("textarea", { attr: { rows: "3", placeholder: t("card-modal_0032"), "aria-label": t("card-modal_0033") } });
     back.value = this.initialBack;
 
     const expectationWrap = contentEl.createDiv({ cls: "qt-field" });
-    expectationWrap.createEl("label", { text: "What each side expects (optional)" });
+    expectationWrap.createEl("label", { text: t("card-modal_0034") });
     const expectations = expectationWrap.createDiv({ cls: "qt-row" });
     const frontExpectation = expectations.createEl("input", {
       type: "text",
-      attr: { placeholder: "Front expectation, e.g. capital city", "aria-label": "Front expectation" },
+      attr: { placeholder: t("card-modal_0035"), "aria-label": t("card-modal_0036") },
     });
     const backExpectation = expectations.createEl("input", {
       type: "text",
-      attr: { placeholder: "Back expectation, e.g. country", "aria-label": "Back expectation" },
+      attr: { placeholder: t("card-modal_0037"), "aria-label": t("card-modal_0038") },
     });
 
     const previewWrap = contentEl.createDiv({ cls: "qt-field" });
-    previewWrap.createEl("label", { text: "Live preview" });
+    previewWrap.createEl("label", { text: t("card-modal_0039") });
     const preview = previewWrap.createEl("pre", { cls: "qt-card-preview" });
     const updatePreview = () => {
       preview.setText(cardPreview({ front: front.value, back: back.value, cardType: this.cardType, kind: this.kind }));
     };
 
     const exampleWrap = contentEl.createDiv({ cls: "qt-field qt-hidden" });
-    exampleWrap.createEl("label", { text: "Example sentence (optional)" });
+    exampleWrap.createEl("label", { text: t("card-modal_0040") });
     const example = exampleWrap.createEl("textarea", { attr: { rows: "2" } });
     example.setAttribute("aria-label", "Example sentence");
 
     const metaWrap = contentDiv(contentEl, "qt-field qt-hidden");
-    metaWrap.createEl("label", { text: "Part of speech and language (optional)" });
+    metaWrap.createEl("label", { text: t("card-modal_0041") });
     const meta = metaWrap.createDiv({ cls: "qt-row" });
-    const pos = meta.createEl("input", { type: "text", attr: { placeholder: "noun", "aria-label": "Part of speech" } });
-    const language = meta.createEl("input", { type: "text", attr: { placeholder: "Spanish", "aria-label": "Language" } });
+    const pos = meta.createEl("input", { type: "text", attr: { placeholder: t("card-modal_0042"), "aria-label": t("card-modal_0043") } });
+    const language = meta.createEl("input", { type: "text", attr: { placeholder: t("card-modal_0044"), "aria-label": t("card-modal_0045") } });
 
     const applyKind = () => {
       const vocab = this.kind === "vocab";
@@ -174,12 +175,12 @@ class CardModal extends QtModal {
     updatePreview();
 
     const row = contentEl.createDiv({ cls: "qt-row" });
-    const cancel = row.createEl("button", { text: "Cancel", cls: "qt-grow" });
-    const save = row.createEl("button", { text: "Create card", cls: "mod-cta qt-grow" });
+    const cancel = row.createEl("button", { text: t("card-modal_0046"), cls: "qt-grow" });
+    const save = row.createEl("button", { text: t("card-modal_0047"), cls: "mod-cta qt-grow" });
     cancel.addEventListener("click", () => this.close());
     save.addEventListener("click", async () => {
       if (!str(front.value).trim() || !str(back.value).trim()) {
-        new Notice("A card needs both sides filled in.");
+        new Notice(t("card-modal_0001"));
         return;
       }
       let deckName = deck.value;

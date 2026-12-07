@@ -12,6 +12,7 @@
 const { clamp, str } = require("./util");
 const { PDFDocument, PDFName, PDFArray, PDFDict, PDFHexString, PDFNumber, PDFNull, PDFRef, PDFTextField, PDFCheckBox, PDFRadioGroup, PDFDropdown, PDFOptionList, StandardFonts, degrees, rgb } = require("../vendor/pdf-lib.js");
 const { INK_COLOR_HEX, MARK_STYLES, normalizeHighlightAreas, normalizeInkStrokes, normalizeTextBoxes } = require("./pdf-ink");
+const { t, tp } = require("./strings");
 
 const MAX_BYTES = 80 * 1024 * 1024;
 const MAX_PAGES = 2000;
@@ -61,8 +62,8 @@ const MIN_SHAPE_POINTS = 4;
 const MAX_SHAPE_POINTS = 2000;
 const PAGE_SIZES = [
   { id: "a4", label: "A4", width: 595.28, height: 841.89 },
-  { id: "letter", label: "Letter", width: 612, height: 792 },
-  { id: "legal", label: "Legal", width: 612, height: 1008 },
+  { id: "letter", label: t("pdf-editor_0001"), width: 612, height: 792 },
+  { id: "legal", label: t("pdf-editor_0002"), width: 612, height: 1008 },
 ];
 const MIN_PAGE_POINTS = 36;
 const MAX_PAGE_POINTS = 5000;
@@ -83,7 +84,7 @@ function toBytes(value) {
 /** A short, readable reason for a pdf-lib failure, never a stack trace. */
 function pdfError(error) {
   const raw = str(error && error.message ? error.message : error).replace(/\s+/g, " ").trim();
-  if (!raw) return "The PDF engine reported an unknown problem.";
+  if (!raw) return t("pdf-editor_0004");
   return raw.length > 200 ? `${raw.slice(0, 197)}...` : raw;
 }
 
@@ -392,7 +393,7 @@ function cloneMergedField(doc, copiedWidgetRef, pageRef, name) {
     return copiedWidgetRef;
   }
   const parent = context.lookup(parentRef);
-  if (!parent || typeof parent.clone !== "function") throw new Error("the copied field's parent is not a field dictionary");
+  if (!parent || typeof parent.clone !== "function") throw new Error(t("pdf-editor_0003"));
   const fieldRef = context.register(parent.clone(context));
   const dict = context.lookup(fieldRef);
   dict.set(PDFName.of("T"), PDFHexString.fromText(name));

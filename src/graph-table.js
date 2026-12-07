@@ -9,6 +9,7 @@
  */
 
 const { textValue } = require("./util");
+const { t, tp } = require("./strings");
 
 const MIN_COLUMNS = 2;
 const MAX_COLUMNS = 8;
@@ -116,7 +117,7 @@ function normalizeRegressionPair(pair, columns) {
  */
 function compileTableExpression(value, names) {
   const source = normalizeExpression(value);
-  if (!source) return { ok: false, reason: "empty", message: "Enter a column expression." };
+  if (!source) return { ok: false, reason: "empty", message: t("graph-table_enter") };
   const allowed = new Set((Array.isArray(names) ? names : []).map(String));
   const references = new Set();
   let pos = 0;
@@ -124,8 +125,8 @@ function compileTableExpression(value, names) {
   const skip = () => {
     while (pos < source.length && /\s/.test(source[pos])) pos += 1;
   };
-  const syntax = (message) => {
-    throw new Error(`${message} (at character ${pos + 1}).`);
+  const syntax = (key, vars) => {
+    throw new Error(t(key, vars) + t("graph-table_at_char", { pos: pos + 1 }));
   };
 
   const parseArguments = () => {
@@ -146,7 +147,7 @@ function compileTableExpression(value, names) {
         pos += 1;
         break;
       }
-      syntax("Expected a comma or closing parenthesis");
+      syntax("graph-table_comma");
     }
     return args;
   };
@@ -158,16 +159,16 @@ function compileTableExpression(value, names) {
       pos += 1;
       const inner = parseExpression();
       skip();
-      if (source[pos] !== ")") syntax("Expected a closing parenthesis");
+      if (source[pos] !== ")") syntax("graph-table_close");
       pos += 1;
       return inner;
     }
     if (ch !== undefined && /[0-9.]/.test(ch)) {
       const match = /^\d*\.?\d+(?:[eE][+-]?\d+)?/.exec(source.slice(pos));
-      if (!match) syntax("Bad number");
+      if (!match) syntax("graph-table_bad_number");
       pos += match[0].length;
       const number = Number(match[0]);
-      if (!Number.isFinite(number)) syntax("Bad number");
+      if (!Number.isFinite(number)) syntax("graph-table_bad_number");
       return () => number;
     }
     if (ch !== undefined && /[A-Za-z_]/.test(ch)) {
@@ -178,7 +179,7 @@ function compileTableExpression(value, names) {
       if (source[pos] === "(") {
         pos += 1;
         const spec = TABLE_FUNCTIONS[name];
-        if (!spec) syntax(`Unknown function "${name}"`);
+        if (!spec) syntax("graph-table_unknown_fn", { name });
         const args = parseArguments();
         while (args.length < spec.arity) args.push(() => NaN);
         return (scope) => spec.fn(...args.slice(0, spec.arity).map((arg) => arg(scope)));
@@ -187,14 +188,14 @@ function compileTableExpression(value, names) {
         const constant = TABLE_CONSTANTS[name];
         return () => constant;
       }
-      if (!allowed.has(name)) syntax(`Unknown column "${name}"`);
+      if (!allowed.has(name)) syntax("graph-table_unknown_col", { name });
       references.add(name);
       return (scope) => {
         const value = scope && scope[name];
         return value === null || value === undefined ? NaN : Number(value);
       };
     }
-    syntax("Expected a number, a column name or a parenthesis");
+    syntax("graph-table_expected");
     return () => NaN;
   };
 
@@ -255,9 +256,9 @@ function compileTableExpression(value, names) {
   try {
     compiled = parseExpression();
     skip();
-    if (pos < source.length) syntax("Unexpected input");
+    if (pos < source.length) syntax("graph-table_unexpected");
   } catch (error) {
-    return { ok: false, reason: "syntax", message: error && error.message ? error.message : "That expression could not be read." };
+    return { ok: false, reason: "syntax", message: error && error.message ? error.message : t("graph-table_unreadable") };
   }
   return {
     ok: true,
@@ -378,14 +379,14 @@ function regressionPair(columns, rows, xName, yName) {
   for (const requested of [xName, yName]) {
     if (requested === undefined || requested === null || String(requested) === "") continue;
     if (resolved.names.indexOf(String(requested)) < 0) {
-      return { ok: false, reason: "column", message: `There is no table column named "${requested}".` };
+      return { ok: false, reason: "column", message: t("graph-table_no_column", { name: String(requested) }) };
     }
   }
   const pair = normalizeRegressionPair({ x: xName, y: yName }, resolved.columns);
   const xColumn = resolved.byName[pair.x];
   const yColumn = resolved.byName[pair.y];
   if (!xColumn || !yColumn) {
-    return { ok: false, reason: "column", message: "Choose two table columns for the regression." };
+    return { ok: false, reason: "column", message: t("graph-table_choose_two") };
   }
   const points = [];
   for (let i = 0; i < resolved.rows.length; i++) {

@@ -1,0 +1,17 @@
+{
+  "spaced-everything_0001": {
+    "en": "Fruitful",
+    "ctx": "prop label: @23",
+    "vars": []
+  },
+  "spaced-everything_0002": {
+    "en": "Unfruitful",
+    "ctx": "prop label: @24",
+    "vars": []
+  },
+  "spaced-everything_0003": {
+    "en": "Ignore",
+    "ctx": "prop label: @25",
+    "vars": []
+  }
+}

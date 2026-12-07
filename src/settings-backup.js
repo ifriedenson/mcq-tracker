@@ -13,6 +13,7 @@
  * only required from inside the backup/restore commands, never at startup.
  */
 const { QtFuzzySuggestModal } = require("./a11y");
+const { t } = require("./strings");
 
 const BACKUP_PREFIX = "mcq-settings-backup-";
 const BACKUP_SUFFIX = ".json";
@@ -66,16 +67,16 @@ function parseBackupText(text) {
   try {
     parsed = JSON.parse(String(text));
   } catch (e) {
-    return { ok: false, error: "That backup is not valid JSON." };
+    return { ok: false, error: t("settings-backup_0001") };
   }
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-    return { ok: false, error: "That backup does not hold plugin settings." };
+    return { ok: false, error: t("settings-backup_0002") };
   }
   return { ok: true, settings: parsed };
 }
 
 async function ensureDir(adapter, dir) {
-  if (!adapter) throw new Error("The vault adapter is not available.");
+  if (!adapter) throw new Error(t("settings-backup_0003"));
   if (typeof adapter.mkdir === "function") {
     try {
       await adapter.mkdir(dir);
@@ -102,7 +103,7 @@ async function listBackupNames(adapter, dir) {
 }
 
 async function writeBackup(adapter, dir, name, text) {
-  if (!adapter || typeof adapter.write !== "function") throw new Error("The vault adapter cannot write here.");
+  if (!adapter || typeof adapter.write !== "function") throw new Error(t("settings-backup_0004"));
   await ensureDir(adapter, dir);
   const path = `${dir}/${name}`;
   await adapter.write(path, text);
@@ -110,8 +111,8 @@ async function writeBackup(adapter, dir, name, text) {
 }
 
 async function readBackup(adapter, dir, name) {
-  if (!adapter || typeof adapter.read !== "function") throw new Error("The vault adapter cannot read here.");
-  if (!isBackupName(name)) throw new Error("That is not a settings backup.");
+  if (!adapter || typeof adapter.read !== "function") throw new Error(t("settings-backup_0005"));
+  if (!isBackupName(name)) throw new Error(t("settings-backup_0006"));
   return adapter.read(`${dir}/${name}`);
 }
 
@@ -133,7 +134,7 @@ class SettingsBackupPickerModal extends QtFuzzySuggestModal {
   }
 
   qtDialogLabel() {
-    return "Restore plugin settings from backup";
+    return t("settings-backup_0007");
   }
 
   getItems() {

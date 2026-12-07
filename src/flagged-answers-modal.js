@@ -9,6 +9,7 @@ const { Notice } = require("obsidian");
 const { QtModal } = require("./a11y");
 const { str } = require("./util");
 const { checkEta, findUncheckedNotes, storedCheckMedianMs } = require("./answer-check-queue");
+const { t, tp } = require("./strings");
 
 function shortQuestion(text) {
   const clean = str(text).replace(/\s+/g, " ").trim();
@@ -28,6 +29,9 @@ class FlaggedAnswersModal extends QtModal {
     this.ready = this.refresh();
   }
 
+  refreshLanguage() {
+    this.ready = this.refresh();
+  }
   async refresh() {
     const plugin = this.plugin;
     const flagged = await plugin.flaggedAnswers();
@@ -40,12 +44,12 @@ class FlaggedAnswersModal extends QtModal {
     const median = storedCheckMedianMs(this.app);
     const el = this.contentEl;
     el.empty();
-    el.createEl("h3", { text: `Flagged answers (${flagged.length})` });
+    el.createEl("h3", { text: t("flagged-answers-modal_0010", { count: flagged.length }) });
     const pace = unchecked
       ? median > 0
-        ? `${unchecked} unchecked note${unchecked === 1 ? "" : "s"}${checkEta(unchecked, median) ? ` · ${checkEta(unchecked, median)} at the last pace` : ""}.`
-        : `${unchecked} unchecked note${unchecked === 1 ? "" : "s"} (no finished run to pace them yet).`
-      : "Every other note has its verdict.";
+        ? tp("flagged-answers-modal_pace", unchecked, { eta: checkEta(unchecked, median) ? t("flagged-answers-modal_pace_eta", { eta: checkEta(unchecked, median) }) : "" })
+        : tp("flagged-answers-modal_noeta", unchecked)
+      : t("flagged-answers-modal_0012");
     el.createDiv({ cls: "qt-hint", text: pace });
     this.statusEl = el.createDiv({ cls: "qt-hint", text: "" });
     const list = el.createDiv({ cls: "qt-flagged-list" });
@@ -54,32 +58,32 @@ class FlaggedAnswersModal extends QtModal {
       row.createDiv({ cls: "qt-flagged-q", text: shortQuestion(entry.question) || entry.path });
       row.createDiv({
         cls: "qt-flagged-vs",
-        text: `The note says ${entry.stored || "?"}, the check chose ${entry.answer || "?"}${entry.voters ? ` · ${entry.voters}` : ""}${entry.date ? ` · ${entry.date}` : ""}.`,
+        text: t("flagged-answers-modal_0013", { stored: entry.stored || "?", answer: entry.answer || "?", extra: (entry.voters ? ` · ${entry.voters}` : "") + (entry.date ? ` · ${entry.date}` : "") }),
       });
       const actions = row.createDiv({ cls: "qt-row qt-small-row" });
-      const open = actions.createEl("button", { text: "Open note", cls: "qt-modal-btn" });
+      const open = actions.createEl("button", { text: t("flagged-answers-modal_0003"), cls: "qt-modal-btn" });
       open.addEventListener("click", () => this.openRow(entry.path));
-      const recheck = actions.createEl("button", { text: "Re-check", cls: "qt-modal-btn" });
+      const recheck = actions.createEl("button", { text: t("flagged-answers-modal_0004"), cls: "qt-modal-btn" });
       recheck.addEventListener("click", () => {
         this.ready = this.recheckRow(entry.path);
       });
-      const accept = actions.createEl("button", { text: "Accept stored", cls: "qt-modal-btn" });
+      const accept = actions.createEl("button", { text: t("flagged-answers-modal_0005"), cls: "qt-modal-btn" });
       accept.addEventListener("click", () => {
         this.ready = this.acceptRow(entry.path);
       });
-      const drop = actions.createEl("button", { text: "Drop", cls: "qt-modal-btn" });
+      const drop = actions.createEl("button", { text: t("flagged-answers-modal_0006"), cls: "qt-modal-btn" });
       drop.addEventListener("click", () => {
         this.ready = this.dropRow(entry.path);
       });
     }
-    if (!flagged.length) el.createDiv({ cls: "qt-hint", text: "Nothing is flagged: every checked answer matched." });
+    if (!flagged.length) el.createDiv({ cls: "qt-hint", text: t("flagged-answers-modal_0007") });
     const footer = el.createDiv({ cls: "qt-row" });
-    const all = footer.createEl("button", { text: "Re-check all", cls: "mod-cta qt-grow" });
+    const all = footer.createEl("button", { text: t("flagged-answers-modal_0008"), cls: "mod-cta qt-grow" });
     all.disabled = !flagged.length || this.busy;
     all.addEventListener("click", () => {
       this.ready = this.recheckAllRows();
     });
-    const close = footer.createEl("button", { text: "Close", cls: "qt-grow" });
+    const close = footer.createEl("button", { text: t("flagged-answers-modal_0009"), cls: "qt-grow" });
     close.addEventListener("click", () => this.close());
   }
 
@@ -141,9 +145,9 @@ class FlaggedAnswersModal extends QtModal {
     try {
       await this.plugin.acceptFlaggedAnswer(path);
       await this.settleVerdict(path, "match");
-      new Notice("The stored answer stands; the flag is cleared.");
+      new Notice(t("flagged-answers-modal_0001"));
     } catch (e) {
-      new Notice(`Couldn't accept that answer: ${e && e.message ? e.message : e}`, 8000);
+      new Notice(t("flagged-answers-modal_0014", { error: (e && e.message) || String(e) }), 8000);
     } finally {
       this.busy = false;
       await this.refresh();
@@ -156,9 +160,9 @@ class FlaggedAnswersModal extends QtModal {
     try {
       await this.plugin.dropFlaggedAnswer(path);
       await this.settleGone(path);
-      new Notice("Moved the flagged note to the trash.");
+      new Notice(t("flagged-answers-modal_0002"));
     } catch (e) {
-      new Notice(`Couldn't drop that note: ${e && e.message ? e.message : e}`, 8000);
+      new Notice(t("flagged-answers-modal_0015", { error: (e && e.message) || String(e) }), 8000);
     } finally {
       this.busy = false;
       await this.refresh();
@@ -169,12 +173,12 @@ class FlaggedAnswersModal extends QtModal {
     if (this.busy) return;
     this.busy = true;
     try {
-      this.status("Asking the checker again...");
+      this.status(t("flagged-answers-modal_0020"));
       const result = await this.plugin.recheckFlaggedAnswer(path);
       await this.settleVerdict(path, result && result.status);
-      new Notice(result && result.match ? "The checker agrees with the note now." : "Still flagged: the checker disagrees.");
+      new Notice(result && result.match ? t("flagged-answers-modal_0018") : t("flagged-answers-modal_0019"));
     } catch (e) {
-      new Notice(`Couldn't re-check that note: ${e && e.message ? e.message : e}`, 8000);
+      new Notice(t("flagged-answers-modal_0016", { error: (e && e.message) || String(e) }), 8000);
     } finally {
       this.busy = false;
       await this.refresh();
@@ -186,18 +190,18 @@ class FlaggedAnswersModal extends QtModal {
     this.busy = true;
     let outcome = { checked: 0, matched: 0, mismatched: 0 };
     try {
-      this.status("Re-checking every flagged answer...");
-      outcome = await this.plugin.recheckAllFlagged((n, total) => this.status(`Re-checked ${n} of ${total}...`));
+      this.status(t("flagged-answers-modal_0021"));
+      outcome = await this.plugin.recheckAllFlagged((n, total) => this.status(t("flagged-answers-modal_0022", { done: n, total })));
       for (const item of (outcome && outcome.results) || []) {
         if (item && item.status && item.status !== "error") await this.settleVerdict(item.path, item.status);
       }
       const left = await this.plugin.flaggedAnswers();
       new Notice(
-        left.length ? `${outcome.matched} now match, ${left.length} still flagged.` : "Every flagged answer matches now.",
+        left.length ? t("flagged-answers-modal_0023", { matched: outcome.matched, left: left.length }) : t("flagged-answers-modal_0024"),
         8000
       );
     } catch (e) {
-      new Notice(`Couldn't re-check: ${e && e.message ? e.message : e}`, 8000);
+      new Notice(t("flagged-answers-modal_0017", { error: (e && e.message) || String(e) }), 8000);
     } finally {
       this.busy = false;
       await this.refresh();

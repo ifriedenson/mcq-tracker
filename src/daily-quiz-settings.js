@@ -5,6 +5,7 @@ const { dailyDone, dailyStreak, foldersText, normalizeDailyQuiz } = require("./d
 const { adaptiveDailyCount, normalizeQuickAdaptive } = require("./adaptive-session");
 const { normalizeSimpleQuiz, simpleQuizDaySummary } = require("./simple-quiz");
 const { normalizeSimpleNoteQuiz } = require("./simple-note-quiz");
+const { t, tp } = require("./strings");
 
 function renderDailySettings(containerEl, plugin, redisplay) {
   const st = plugin.settings;
@@ -13,15 +14,15 @@ function renderDailySettings(containerEl, plugin, redisplay) {
   const streak = dailyStreak(daily, today);
   const done = dailyDone(daily, today);
 
-  new Setting(containerEl).setName("Daily quiz").setHeading();
+  new Setting(containerEl).setName(t("daily-quiz-settings_0003")).setHeading();
   containerEl.createEl("p", {
     cls: "setting-item-description",
-    text: "A small set of questions chosen once per day from the folders you pick. It is opt-in, stays local, and sends no notifications. Reviews use your normal scheduler and history.",
+    text: t("daily-quiz-settings_0029"),
   });
 
   new Setting(containerEl)
-    .setName("Enable the daily quiz")
-    .setDesc("Adds a Daily quiz command, a card on Today, and a start button here.")
+    .setName(t("daily-quiz-settings_0004"))
+    .setDesc(t("daily-quiz-settings_0005"))
     .addToggle((toggle) =>
       toggle.setValue(daily.enabled).onChange(async (value) => {
         st.dailyQuiz = { ...normalizeDailyQuiz(st.dailyQuiz), enabled: value };
@@ -32,8 +33,8 @@ function renderDailySettings(containerEl, plugin, redisplay) {
     );
 
   new Setting(containerEl)
-    .setName("Questions per day")
-    .setDesc("Between 1 and 50. If fewer questions match, the quiz uses what is available.")
+    .setName(t("daily-quiz-settings_0006"))
+    .setDesc(t("daily-quiz-settings_0007"))
     .addText((text) =>
       text
         .setValue(String(daily.count))
@@ -50,7 +51,7 @@ function renderDailySettings(containerEl, plugin, redisplay) {
   const adaptive = normalizeQuickAdaptive(st.quickAdaptive);
   const plan = adaptiveDailyCount(plugin.getQuestions ? plugin.getQuestions() : [], daily, { today, settings: adaptive });
   new Setting(containerEl)
-    .setName("Adapt the daily count")
+    .setName(t("daily-quiz-settings_0008"))
     .setDesc(
       adaptive.enabled
         ? `Today's set would use ${plan.value} question${plan.value === 1 ? "" : "s"} (${plan.band}). ${plan.reason || "The configured maximum still applies."}`
@@ -66,8 +67,8 @@ function renderDailySettings(containerEl, plugin, redisplay) {
     );
 
   new Setting(containerEl)
-    .setName("Streak freeze")
-    .setDesc("Earn one freeze every few completed daily quizzes (maximum 3). A missed day is covered automatically when you finish the next quiz, so one gap does not erase the streak. Off by default.")
+    .setName(t("daily-quiz-settings_0009"))
+    .setDesc(t("daily-quiz-settings_0010"))
     .addToggle((toggle) =>
       toggle.setValue(daily.freezeEnabled).onChange(async (value) => {
         st.dailyQuiz = { ...normalizeDailyQuiz(st.dailyQuiz), freezeEnabled: value };
@@ -78,8 +79,8 @@ function renderDailySettings(containerEl, plugin, redisplay) {
     );
 
   new Setting(containerEl)
-    .setName("Completions per freeze")
-    .setDesc("Between 2 and 50. One freeze is earned each time this many daily quizzes are completed.")
+    .setName(t("daily-quiz-settings_0011"))
+    .setDesc(t("daily-quiz-settings_0012"))
     .addText((text) =>
       text
         .setValue(String(daily.freezeEvery))
@@ -94,12 +95,12 @@ function renderDailySettings(containerEl, plugin, redisplay) {
     );
 
   new Setting(containerEl)
-    .setName("Folders")
-    .setDesc("One folder path per line. Leave empty to draw from every question note. Subfolders are included.")
+    .setName(t("daily-quiz-settings_0013"))
+    .setDesc(t("daily-quiz-settings_0014"))
     .addTextArea((area) =>
       area
         .setValue(foldersText(daily.folders))
-        .setPlaceholder("Questions/SAT\nQuestions/AP Biology")
+        .setPlaceholder(t("daily-quiz-settings_0015"))
         .onChange(async (value) => {
           st.dailyQuiz = { ...normalizeDailyQuiz(st.dailyQuiz), folders: value };
           await plugin.save();
@@ -109,13 +110,13 @@ function renderDailySettings(containerEl, plugin, redisplay) {
 
   const freezeText = daily.freezeEnabled ? ` · ${daily.freezes} freeze${daily.freezes === 1 ? "" : "s"}` : "";
   new Setting(containerEl)
-    .setName("Current streak")
+    .setName(t("daily-quiz-settings_0016"))
     .setDesc(`${streak} day${streak === 1 ? "" : "s"} · best ${daily.best}${freezeText} · ${done ? "today is complete" : "today is not complete yet"}`)
-    .addButton((button) => button.setButtonText("Start today's quiz").setCta().onClick(() => plugin.startDailyQuiz()))
+    .addButton((button) => button.setButtonText(t("daily-quiz-settings_0017")).setCta().onClick(() => plugin.startDailyQuiz()))
     .addExtraButton((button) =>
       button
         .setIcon("reset")
-        .setTooltip("Reset the daily streak")
+        .setTooltip(t("daily-quiz-settings_0018"))
         .onClick(async () => {
           st.dailyQuiz = { ...normalizeDailyQuiz(st.dailyQuiz), streak: 0, best: 0, freezes: 0, completions: 0, lastCompleted: "" };
           await plugin.save();
@@ -126,21 +127,21 @@ function renderDailySettings(containerEl, plugin, redisplay) {
 
   containerEl.createEl("p", {
     cls: "setting-item-description",
-    text: "The streak counts days on which you finish the whole daily set. It is separate from study-time and question streaks.",
+    text: t("daily-quiz-settings_0030"),
   });
 
-  new Setting(containerEl).setName("Simple quiz blocks").setHeading();
+  new Setting(containerEl).setName(t("daily-quiz-settings_0019")).setHeading();
   const simple = normalizeSimpleQuiz(st.simpleQuiz);
   const simpleToday = simpleQuizDaySummary(simple, today);
   containerEl.createEl("p", {
     cls: "setting-item-description",
-    text: "Add a quiz block to a note to review cards loaded from quizjson blocks or a JSON card list. Legacy quizjs blocks are shown as disabled and never executed. quiztoday and quizcharts show its local streak and counts. This is separate from the question scheduler and the daily quiz.",
+    text: t("daily-quiz-settings_0031"),
   });
   new Setting(containerEl)
-    .setName("Simple quiz stats")
+    .setName(t("daily-quiz-settings_0020"))
     .setDesc(`${simpleToday.streak} day streak · best ${simple.best} · ${simpleToday.cards} cards and ${simpleToday.quizzes} quizzes today.`)
     .addButton((button) =>
-      button.setButtonText("Reset stats").onClick(async () => {
+      button.setButtonText(t("daily-quiz-settings_0021")).onClick(async () => {
         const next = normalizeSimpleQuiz(st.simpleQuiz);
         st.simpleQuiz = { ...next, stats: { days: {}, streak: 0, best: 0, lastCompleted: "" } };
         await plugin.save();
@@ -148,15 +149,15 @@ function renderDailySettings(containerEl, plugin, redisplay) {
       })
     );
 
-  new Setting(containerEl).setName("Simple note quiz").setHeading();
+  new Setting(containerEl).setName(t("daily-quiz-settings_0022")).setHeading();
   const noteQuiz = normalizeSimpleNoteQuiz(st.simpleNoteQuiz);
   containerEl.createEl("p", {
     cls: "setting-item-description",
-    text: "Run Simple note quiz: start on this note. Lines ending with your question marker become questions; the lines below them become answers. Known and missed marks stay in the note and do not change the question scheduler.",
+    text: t("daily-quiz-settings_0032"),
   });
   new Setting(containerEl)
-    .setName("Question marker")
-    .setDesc("A non-empty line ending with this text becomes a question. Default: ?")
+    .setName(t("daily-quiz-settings_0023"))
+    .setDesc(t("daily-quiz-settings_0024"))
     .addText((text) =>
       text.setValue(noteQuiz.questionMark).onChange(async (value) => {
         const requested = String(value || "").trim();
@@ -166,12 +167,12 @@ function renderDailySettings(containerEl, plugin, redisplay) {
       })
     );
   new Setting(containerEl)
-    .setName("Answer separator")
-    .setDesc("Blank line ends an answer, or start the next question with an unindented bullet.")
+    .setName(t("daily-quiz-settings_0025"))
+    .setDesc(t("daily-quiz-settings_0026"))
     .addDropdown((dropdown) =>
       dropdown
-        .addOption("blank", "Blank line")
-        .addOption("bullet", "Next unindented bullet")
+        .addOption("blank", t("daily-quiz-settings_0001"))
+        .addOption("bullet", t("daily-quiz-settings_0002"))
         .setValue(noteQuiz.separator)
         .onChange(async (value) => {
           st.simpleNoteQuiz = { ...normalizeSimpleNoteQuiz(st.simpleNoteQuiz), separator: value };
@@ -179,8 +180,8 @@ function renderDailySettings(containerEl, plugin, redisplay) {
         })
     );
   new Setting(containerEl)
-    .setName("Shuffle note questions")
-    .setDesc("Shuffle the questions chosen for each Simple note quiz session.")
+    .setName(t("daily-quiz-settings_0027"))
+    .setDesc(t("daily-quiz-settings_0028"))
     .addToggle((toggle) =>
       toggle.setValue(noteQuiz.shuffle).onChange(async (value) => {
         st.simpleNoteQuiz = { ...normalizeSimpleNoteQuiz(st.simpleNoteQuiz), shuffle: value };

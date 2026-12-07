@@ -1,0 +1,22 @@
+{
+  "course-health_0001": {
+    "en": "No grade items yet, so the course estimate is empty.",
+    "ctx": "prop text: @94",
+    "vars": []
+  },
+  "course-health_0002": {
+    "en": "No lectures or absences logged for this course.",
+    "ctx": "prop text: @97",
+    "vars": []
+  },
+  "course-health_0003": {
+    "en": "No course folder set; notes are not grouped for this course.",
+    "ctx": "prop text: @137",
+    "vars": []
+  },
+  "course-health_0004": {
+    "en": "No open issue found.",
+    "ctx": "prop text: @139",
+    "vars": []
+  }
+}

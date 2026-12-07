@@ -11,6 +11,7 @@
  */
 const { str } = require("./util");
 const { dateKey, normalizeWeekParity, parseDateKey } = require("./calendar-ics");
+const { t, tp } = require("./strings");
 
 const pad2 = (n) => String(n).padStart(2, "0");
 
@@ -41,14 +42,14 @@ tags:
 `;
 
 const CLASS_CATEGORIES = [
-  { id: "wyklad", label: "Lecture", color: "#3b82f6" },
-  { id: "cwiczenia", label: "Exercises", color: "#10b981" },
-  { id: "laboratorium", label: "Lab", color: "#8b5cf6" },
-  { id: "lektorat", label: "Language", color: "#06b6d4" },
-  { id: "projekt", label: "Project", color: "#f59e0b" },
-  { id: "seminarium", label: "Seminar", color: "#ec4899" },
-  { id: "egzamin", label: "Exam", color: "#ef4444" },
-  { id: "inne", label: "Other", color: "#6b7280" },
+  { id: "wyklad", label: t("calendar-model_0001"), color: "#3b82f6" },
+  { id: "cwiczenia", label: t("calendar-model_0002"), color: "#10b981" },
+  { id: "laboratorium", label: t("calendar-model_0003"), color: "#8b5cf6" },
+  { id: "lektorat", label: t("calendar-model_0004"), color: "#06b6d4" },
+  { id: "projekt", label: t("calendar-model_0005"), color: "#f59e0b" },
+  { id: "seminarium", label: t("calendar-model_0006"), color: "#ec4899" },
+  { id: "egzamin", label: t("calendar-model_0007"), color: "#ef4444" },
+  { id: "inne", label: t("calendar-model_0008"), color: "#6b7280" },
 ];
 
 const CATEGORY_BY_ID = Object.fromEntries(CLASS_CATEGORIES.map((c) => [c.id, c]));
@@ -413,7 +414,7 @@ function noteFileName(settings, event, key) {
 
 function noteContent(settings, event, key) {
   const text = renderNoteTemplate(settings.noteTemplate || DEFAULT_NOTE_TEMPLATE, noteVariables(settings, event, key));
-  return text.endsWith("\n") ? text : `${text}\n`;
+  return text.endsWith("\n") ? text : t("calendar-model_0009", { text });
 }
 
 /** Strips characters Obsidian (and Windows) reject in a file name. */
@@ -455,7 +456,7 @@ function classTypeLabel(settings, category) {
   if (str(custom).trim()) return str(custom).trim();
   if (id.endsWith("_egzamin")) {
     const base = CATEGORY_BY_ID[id.replace(/_egzamin$/, "")];
-    return `${base ? base.label : "Other"} (exam)`;
+    return `${base ? base.label : t("calendar-model_0010")} (exam)`;
   }
   return (CATEGORY_BY_ID[id] || CATEGORY_BY_ID.inne).label;
 }

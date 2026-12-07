@@ -1,0 +1,12 @@
+{
+  "ai-import-modal_0001": {
+    "en": "Connect AI to import a file",
+    "ctx": "prop text: @56",
+    "vars": []
+  },
+  "ai-import-modal_0002": {
+    "en": "Close",
+    "ctx": "prop text: @95",
+    "vars": []
+  }
+}

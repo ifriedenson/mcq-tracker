@@ -1,0 +1,27 @@
+{
+  "progress_0001": {
+    "en": "Not tried",
+    "ctx": "prop label: @19",
+    "vars": []
+  },
+  "progress_0002": {
+    "en": "Needs work",
+    "ctx": "prop label: @20",
+    "vars": []
+  },
+  "progress_0003": {
+    "en": "Developing",
+    "ctx": "prop label: @21",
+    "vars": []
+  },
+  "progress_0004": {
+    "en": "Strong",
+    "ctx": "prop label: @22",
+    "vars": []
+  },
+  "progress_0005": {
+    "en": "Mastered",
+    "ctx": "prop label: @23",
+    "vars": []
+  }
+}

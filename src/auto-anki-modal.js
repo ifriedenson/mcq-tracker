@@ -4,6 +4,7 @@ const { Modal, Notice } = require("obsidian");
 const { str } = require("./util");
 const { readActiveNoteContext } = require("./note-context");
 const { normalizeAutoAnki } = require("./auto-anki");
+const { t, tp } = require("./strings");
 
 /** Confirm the source and deck, then draft and send the cards in one action. */
 class AutoAnkiModal extends QtModal {
@@ -30,35 +31,35 @@ class AutoAnkiModal extends QtModal {
   render() {
     const el = this.contentEl;
     el.empty();
-    el.createEl("h3", { text: "Auto Anki" });
+    el.createEl("h3", { text: t("auto-anki-modal_0001") });
     el.createDiv({
       cls: "qt-hint",
-      text: "Draft cards from the open note or selected text with AI, then send them to Anki. Existing cards generated from the same source are reused, not duplicated.",
+      text: t("auto-anki-modal_0002"),
     });
     if (!this.context) {
-      el.createEl("p", { cls: "qt-hint", text: "Open a Markdown note first." });
-      el.createEl("button", { text: "Close" }).addEventListener("click", () => this.close());
+      el.createEl("p", { cls: "qt-hint", text: t("auto-anki-modal_0003") });
+      el.createEl("button", { text: t("auto-anki-modal_0004") }).addEventListener("click", () => this.close());
       return;
     }
     if (this.result) return this.renderResult(el);
     if (!this.plugin.settings.ai.enabled) {
-      el.createEl("p", { cls: "qt-hint", text: "Turn on AI features under Settings → MCQ Tracker → AI first. Nothing is sent until you press Generate and send." });
+      el.createEl("p", { cls: "qt-hint", text: t("auto-anki-modal_0005") });
     }
     if (!this.plugin.settings.cards.ankiConnect.enabled) {
-      el.createEl("p", { cls: "qt-hint", text: "Turn on AnkiConnect under Settings → MCQ Tracker → Cards → Sync first." });
+      el.createEl("p", { cls: "qt-hint", text: t("auto-anki-modal_0006") });
     }
     if (this.error) el.createEl("p", { cls: "qt-error", text: this.error });
     if (this.busy) {
-      el.createEl("p", { cls: "qt-hint", text: "Drafting and sending cards…" });
+      el.createEl("p", { cls: "qt-hint", text: t("auto-anki-modal_0007") });
       return;
     }
 
     const source = el.createDiv({ cls: "qt-field" });
-    source.createEl("label", { text: "Source" });
+    source.createEl("label", { text: t("auto-anki-modal_0008") });
     const select = source.createEl("select", { cls: "qt-select" });
     select.setAttribute("aria-label", "Source");
-    if (this.context.selection) select.createEl("option", { value: "selection", text: "Selected text" });
-    select.createEl("option", { value: "note", text: "Whole note" });
+    if (this.context.selection) select.createEl("option", { value: "selection", text: t("auto-anki-modal_0009") });
+    select.createEl("option", { value: "note", text: t("auto-anki-modal_0010") });
     select.value = this.source;
     select.addEventListener("change", () => {
       this.source = select.value === "selection" ? "selection" : "note";
@@ -70,22 +71,22 @@ class AutoAnkiModal extends QtModal {
 
     const row = el.createDiv({ cls: "qt-row" });
     const countWrap = row.createDiv({ cls: "qt-field qt-grow" });
-    countWrap.createEl("label", { text: "How many cards?" });
+    countWrap.createEl("label", { text: t("auto-anki-modal_0011") });
     const count = countWrap.createEl("select", { cls: "qt-select" });
     count.setAttribute("aria-label", "How many cards?");
-    for (const n of [3, 5, 8, 10, 12, 15, 20]) count.createEl("option", { value: String(n), text: `${n} cards` });
+    for (const n of [3, 5, 8, 10, 12, 15, 20]) count.createEl("option", { value: String(n), text: t("auto-anki-modal_0012", { n }) });
     count.value = String(this.config.count);
     count.addEventListener("change", () => (this.config.count = Number(count.value)));
 
     const deckWrap = el.createDiv({ cls: "qt-field" });
-    deckWrap.createEl("label", { text: "Deck for new cards" });
-    const deck = deckWrap.createEl("input", { type: "text", attr: { placeholder: this.plugin.settings.cards.defaultDeck || "General", "aria-label": "Deck for new cards" } });
+    deckWrap.createEl("label", { text: t("auto-anki-modal_0013") });
+    const deck = deckWrap.createEl("input", { type: "text", attr: { placeholder: this.plugin.settings.cards.defaultDeck || "General", "aria-label": t("auto-anki-modal_0014") } });
     deck.value = this.deck;
     deck.addEventListener("input", () => (this.deck = deck.value));
 
     const actions = el.createDiv({ cls: "qt-row" });
-    actions.createEl("button", { text: "Cancel", cls: "qt-grow" }).addEventListener("click", () => this.close());
-    const go = actions.createEl("button", { text: "Generate and send", cls: "mod-cta qt-grow" });
+    actions.createEl("button", { text: t("auto-anki-modal_0015"), cls: "qt-grow" }).addEventListener("click", () => this.close());
+    const go = actions.createEl("button", { text: t("auto-anki-modal_0016"), cls: "mod-cta qt-grow" });
     go.disabled = !this.plugin.settings.ai.enabled || !this.plugin.settings.cards.ankiConnect.enabled || !str(text).trim();
     go.addEventListener("click", () => this.run());
   }
@@ -102,7 +103,7 @@ class AutoAnkiModal extends QtModal {
     if (r.pushed && Array.isArray(r.pushed.warnings) && r.pushed.warnings.length) {
       el.createEl("p", { cls: "qt-hint", text: r.pushed.warnings.slice(0, 3).join(" ") });
     }
-    el.createEl("button", { text: "Close", cls: "mod-cta" }).addEventListener("click", () => this.close());
+    el.createEl("button", { text: t("auto-anki-modal_0017"), cls: "mod-cta" }).addEventListener("click", () => this.close());
   }
 
   async run() {

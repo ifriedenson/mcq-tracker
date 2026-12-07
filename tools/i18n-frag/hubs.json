@@ -1,0 +1,32 @@
+{
+  "hubs_0001": {
+    "en": "Today",
+    "ctx": "prop label: @51",
+    "vars": []
+  },
+  "hubs_0002": {
+    "en": "Statistics",
+    "ctx": "prop label: @52",
+    "vars": []
+  },
+  "hubs_0003": {
+    "en": "Pomodoro",
+    "ctx": "prop label: @53",
+    "vars": []
+  },
+  "hubs_0004": {
+    "en": "Calendar",
+    "ctx": "prop label: @64",
+    "vars": []
+  },
+  "hubs_0005": {
+    "en": "Workspace",
+    "ctx": "prop label: @73",
+    "vars": []
+  },
+  "hubs_0006": {
+    "en": "Study Tools",
+    "ctx": "prop label: @74",
+    "vars": []
+  }
+}

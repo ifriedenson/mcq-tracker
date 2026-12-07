@@ -10,6 +10,7 @@ const { QtModal } = require("./a11y");
 const { Modal, Setting, TFile, normalizePath } = require("obsidian");
 const { FolderSuggest } = require("./modals");
 const { ensureFolder, localDate, str, uniquePath } = require("./util");
+const { t, tp } = require("./strings");
 
 const DEFAULT_SCAN_FOLDER = "Paper scans";
 const FULL_CROP = { x: 0, y: 0, w: 1, h: 1 };
@@ -249,23 +250,23 @@ class PaperScannerModal extends QtModal {
   render() {
     const el = this.contentEl;
     el.empty();
-    el.createEl("h3", { text: "Paper scanner" });
+    el.createEl("h3", { text: t("paper-scanner_0005") });
     el.createEl("p", {
       cls: "setting-item-description",
-      text: "Choose or take photos of a worksheet or textbook page, rotate and crop each page, and save one PDF in the vault. The PDF can then go through course notes or a document importer. This phase does not OCR the images.",
+      text: t("paper-scanner_0006"),
     });
     const input = createEl("input", { type: "file", attr: { accept: "image/*", multiple: "true" } });
     input.hidden = true;
     input.addEventListener("change", () => this.addFiles(input.files));
     const row = el.createDiv({ cls: "qt-row" });
-    row.createEl("button", { text: "Choose photos", cls: "qt-grow" }).addEventListener("click", () => input.click());
+    row.createEl("button", { text: t("paper-scanner_0007"), cls: "qt-grow" }).addEventListener("click", () => input.click());
     const camera = createEl("input", { type: "file", attr: { accept: "image/*", capture: "environment" } });
     camera.hidden = true;
     camera.addEventListener("change", () => this.addFiles(camera.files));
-    row.createEl("button", { text: "Take photo", cls: "qt-grow" }).addEventListener("click", () => camera.click());
+    row.createEl("button", { text: t("paper-scanner_0008"), cls: "qt-grow" }).addEventListener("click", () => camera.click());
 
     if (!this.images.length) {
-      el.createEl("p", { cls: "qt-hint", text: "No photos yet." });
+      el.createEl("p", { cls: "qt-hint", text: t("paper-scanner_0009") });
     } else {
       const list = el.createDiv({ cls: "qt-scan-list" });
       this.images.forEach((item, index) => {
@@ -280,31 +281,31 @@ class PaperScannerModal extends QtModal {
         if (item.crop) details.push("cropped");
         meta.createSpan({ cls: "qt-scan-name", text: details.join(" · ") });
         const controls = meta.createDiv({ cls: "qt-row qt-scan-controls" });
-        controls.createEl("button", { text: "Rotate" }).addEventListener("click", () => this.rotate(index));
-        controls.createEl("button", { text: "Crop" }).addEventListener("click", () => this.openCrop(index));
-        controls.createEl("button", { text: "Up" }).addEventListener("click", () => this.move(index, -1));
-        controls.createEl("button", { text: "Down" }).addEventListener("click", () => this.move(index, 1));
-        controls.createEl("button", { text: "Remove" }).addEventListener("click", () => this.remove(index));
+        controls.createEl("button", { text: t("paper-scanner_0010") }).addEventListener("click", () => this.rotate(index));
+        controls.createEl("button", { text: t("paper-scanner_0011") }).addEventListener("click", () => this.openCrop(index));
+        controls.createEl("button", { text: t("paper-scanner_0012") }).addEventListener("click", () => this.move(index, -1));
+        controls.createEl("button", { text: t("paper-scanner_0013") }).addEventListener("click", () => this.move(index, 1));
+        controls.createEl("button", { text: t("paper-scanner_0014") }).addEventListener("click", () => this.remove(index));
       });
     }
 
     if (this.cropIndex !== null) this.renderCropEditor(el);
 
     new Setting(el)
-      .setName("Save PDF in")
-      .setDesc("The folder is created if it does not exist.")
+      .setName(t("paper-scanner_0001"))
+      .setDesc(t("paper-scanner_0002"))
       .addText((t) => {
         new FolderSuggest(this.app, t.inputEl);
         t.setPlaceholder(DEFAULT_SCAN_FOLDER).setValue(this.folder).onChange((v) => (this.folder = v));
       });
     new Setting(el)
-      .setName("File name")
-      .setDesc("A date is already included in the default name.")
+      .setName(t("paper-scanner_0003"))
+      .setDesc(t("paper-scanner_0004"))
       .addText((t) => t.setValue(this.title).onChange((v) => (this.title = v)));
 
     const actions = el.createDiv({ cls: "qt-row" });
-    actions.createEl("button", { text: "Cancel", cls: "qt-grow" }).addEventListener("click", () => this.close());
-    const create = actions.createEl("button", { text: "Create PDF", cls: "mod-cta qt-grow" });
+    actions.createEl("button", { text: t("paper-scanner_0015"), cls: "qt-grow" }).addEventListener("click", () => this.close());
+    const create = actions.createEl("button", { text: t("paper-scanner_0016"), cls: "mod-cta qt-grow" });
     create.disabled = !this.images.length;
     create.addEventListener("click", () => this.createPdf());
   }
@@ -318,7 +319,7 @@ class PaperScannerModal extends QtModal {
     if (!this.cropDraft) this.cropDraft = normalizeCrop(item.crop || FULL_CROP);
     const card = el.createDiv({ cls: "qt-scan-crop" });
     card.createEl("h4", { text: `Crop photo ${this.cropIndex + 1}` });
-    card.createEl("p", { cls: "qt-hint", text: "Drag a rectangle over the page. Crop is applied before rotation." });
+    card.createEl("p", { cls: "qt-hint", text: t("paper-scanner_0017") });
     const wrap = card.createDiv({ cls: "qt-scan-crop-wrap" });
     const image = wrap.createEl("img", { cls: "qt-scan-crop-img" });
     image.src = item.url;
@@ -355,18 +356,18 @@ class PaperScannerModal extends QtModal {
     wrap.addEventListener("pointercancel", () => (start = null));
 
     const controls = card.createDiv({ cls: "qt-row qt-scan-controls" });
-    controls.createEl("button", { text: "Apply crop", cls: "mod-cta" }).addEventListener("click", () => {
+    controls.createEl("button", { text: t("paper-scanner_0018"), cls: "mod-cta" }).addEventListener("click", () => {
       item.crop = normalizeCrop(this.cropDraft);
       this.cropIndex = null;
       this.cropDraft = null;
       this.render();
     });
-    controls.createEl("button", { text: "Reset crop" }).addEventListener("click", () => {
+    controls.createEl("button", { text: t("paper-scanner_0019") }).addEventListener("click", () => {
       item.crop = null;
       this.cropDraft = normalizeCrop(FULL_CROP);
       this.render();
     });
-    controls.createEl("button", { text: "Cancel" }).addEventListener("click", () => {
+    controls.createEl("button", { text: t("paper-scanner_0020") }).addEventListener("click", () => {
       this.cropIndex = null;
       this.cropDraft = null;
       this.render();
@@ -421,8 +422,8 @@ class PaperScannerModal extends QtModal {
     const el = this.contentEl;
     const folder = normalizePath(str(this.folder).trim() || DEFAULT_SCAN_FOLDER);
     el.empty();
-    el.createEl("h3", { text: "Building the PDF..." });
-    const status = el.createDiv({ cls: "qt-hint", text: "Converting photos..." });
+    el.createEl("h3", { text: t("paper-scanner_0021") });
+    const status = el.createDiv({ cls: "qt-hint", text: t("paper-scanner_0022") });
     try {
       const images = [];
       for (let i = 0; i < this.images.length; i++) {
@@ -439,21 +440,21 @@ class PaperScannerModal extends QtModal {
       if (this.onDone) this.onDone({ path, pages: images.length });
     } catch (e) {
       el.empty();
-      el.createEl("h3", { text: "The PDF was not created" });
+      el.createEl("h3", { text: t("paper-scanner_0023") });
       el.createEl("p", { cls: "qt-error", text: str(e && e.message) || "The photos could not be converted." });
       const row = el.createDiv({ cls: "qt-row" });
-      row.createEl("button", { text: "Back", cls: "qt-grow" }).addEventListener("click", () => this.render());
+      row.createEl("button", { text: t("paper-scanner_0024"), cls: "qt-grow" }).addEventListener("click", () => this.render());
     }
   }
 
   showDone(el, path, pages) {
     el.empty();
-    el.createEl("h3", { text: "PDF created" });
+    el.createEl("h3", { text: t("paper-scanner_0025") });
     el.createEl("p", { text: `Saved ${pages} page${pages === 1 ? "" : "s"} in ${path}.` });
-    el.createEl("p", { cls: "qt-hint", text: "Run Import course notes from a lecture or chapter, or the question importer, and choose this PDF from the vault when you want to use it." });
+    el.createEl("p", { cls: "qt-hint", text: t("paper-scanner_0026") });
     const row = el.createDiv({ cls: "qt-row" });
-    row.createEl("button", { text: "Close", cls: "qt-grow" }).addEventListener("click", () => this.close());
-    row.createEl("button", { text: "Open PDF", cls: "mod-cta qt-grow" }).addEventListener("click", () => {
+    row.createEl("button", { text: t("paper-scanner_0027"), cls: "qt-grow" }).addEventListener("click", () => this.close());
+    row.createEl("button", { text: t("paper-scanner_0028"), cls: "mod-cta qt-grow" }).addEventListener("click", () => {
       const file = this.app.vault.getAbstractFileByPath(path);
       if (file instanceof TFile) this.app.workspace.getLeaf("tab").openFile(file);
       this.close();

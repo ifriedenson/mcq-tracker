@@ -9,16 +9,17 @@ const { normalizeText2Anki } = require("./text2anki");
 const { renderSettingsTabs } = require("./settings-ui");
 const { COUCHDB_PASSWORD_SECRET, normalizeCouchDb } = require("./couchdb-sync");
 const { hasSecretStorage, selectPasswordSecret, storeSecretValue } = require("./secret-keys");
+const { t, tp } = require("./strings");
 
 const CARDS_TABS = [
-  { id: "decks", label: "Decks", icon: "layers" },
-  { id: "review", label: "Review", icon: "repeat" },
-  { id: "sync", label: "Sync", icon: "refresh-cw" },
-  { id: "about", label: "About", icon: "info" },
+  { id: "decks", label: t("cards-settings_0186"), icon: "layers" },
+  { id: "review", label: t("cards-settings_0187"), icon: "repeat" },
+  { id: "sync", label: t("cards-settings_0188"), icon: "refresh-cw" },
+  { id: "about", label: t("cards-settings_0189"), icon: "info" },
 ];
 
 function renderCardsSettings(containerEl, plugin, redisplay, activeTab, setTab) {
-  const current = CARDS_TABS.some((t) => t.id === activeTab) ? activeTab : "decks";
+  const current = CARDS_TABS.some((field) => field.id === activeTab) ? activeTab : "decks";
   renderSettingsTabs(
     containerEl,
     CARDS_TABS,
@@ -30,7 +31,7 @@ function renderCardsSettings(containerEl, plugin, redisplay, activeTab, setTab) 
   if (!plugin.cardsEnabled()) {
     section.createEl("p", {
       cls: "setting-item-description",
-      text: "The Flashcards module is off. Turn it on under Global, Modules; these settings are kept while it is off.",
+      text: t("cards-settings_0190"),
     });
   }
   if (current === "review") return renderReview(section, plugin, redisplay);
@@ -47,28 +48,28 @@ function renderDecks(containerEl, plugin, redisplay) {
   const st = plugin.settings.cards;
   const decks = deckSummary(plugin.getCards(), plugin.settings, localDate());
 
-  new Setting(containerEl).setName("Decks").setHeading();
+  new Setting(containerEl).setName(t("cards-settings_0033")).setHeading();
   containerEl.createEl("p", {
     cls: "setting-item-description",
-    text: "A deck is a named group of cards. Give it a folder and a course, and every card in that folder inherits the course tag. Cards can also set deck and course themselves.",
+    text: t("cards-settings_0191"),
   });
 
   new Setting(containerEl)
-    .setName("Import existing decks")
-    .setDesc("Bring in Spaced Repetition notes, an Anki package or text export, Quizlet, or a Kahoot, Blooket or Gimkit CSV. Duplicates are skipped by import key.")
-    .addButton((b) => b.setButtonText("Import cards").onClick(() => plugin.openCardImport()));
+    .setName(t("cards-settings_0034"))
+    .setDesc(t("cards-settings_0035"))
+    .addButton((b) => b.setButtonText(t("cards-settings_0036")).onClick(() => plugin.openCardImport()));
 
   new Setting(containerEl)
-    .setName("Export cards")
-    .setDesc("Write the current deck as Quizlet text, Anki text, an Anki .apkg package, a Mochi .mochi file, a LearnKit note, or a Kahoot, Blooket or Gimkit CSV. Question-set choices and the correct answer stay with the card.")
-    .addButton((b) => b.setButtonText("Export cards").onClick(() => plugin.openCardExport()));
+    .setName(t("cards-settings_0037"))
+    .setDesc(t("cards-settings_0038"))
+    .addButton((b) => b.setButtonText(t("cards-settings_0039")).onClick(() => plugin.openCardExport()));
 
   new Setting(containerEl)
-    .setName("Default deck")
-    .setDesc("Used when a new card does not choose a deck, and for cards without their own deck property or folder match.")
+    .setName(t("cards-settings_0040"))
+    .setDesc(t("cards-settings_0041"))
     .addDropdown((d) => {
       const names = [...new Set([...deckNames(plugin), str(st.defaultDeck).trim()].filter(Boolean))];
-      d.addOption("", "No default");
+      d.addOption("", t("cards-settings_0001"));
       for (const name of names) d.addOption(name, name);
       d.setValue(st.defaultDeck || "").onChange(async (v) => {
         st.defaultDeck = v;
@@ -78,37 +79,37 @@ function renderDecks(containerEl, plugin, redisplay) {
     });
 
   new Setting(containerEl)
-    .setName("New card folder")
-    .setDesc("Where new cards go unless their deck has a folder. A deck without its own folder uses a subfolder here.")
-    .addText((t) =>
-      t.setPlaceholder("Cards").setValue(st.newCardFolder).onChange(async (v) => {
+    .setName(t("cards-settings_0042"))
+    .setDesc(t("cards-settings_0043"))
+    .addText((field) =>
+      field.setPlaceholder(t("cards-settings_0044")).setValue(st.newCardFolder).onChange(async (v) => {
         st.newCardFolder = str(v).trim().replace(/^\/+|\/+$/g, "");
         await plugin.save();
       })
     );
 
-  new Setting(containerEl).setName("Plain Markdown cards").setHeading();
+  new Setting(containerEl).setName(t("cards-settings_0045")).setHeading();
   const plain = st.plainMarkdown;
   containerEl.createEl("p", {
     cls: "setting-item-description",
-    text: "Optional. Treat every note under one folder as a card without Anki markup. Split the front and back with ---, use two --- lines for reversed cards, or wrap text in ~~tildes~~ for a cloze. Subfolders become nested Anki decks with ::. Notes outside the folder and every existing card setting stay unchanged.",
+    text: t("cards-settings_0192"),
   });
   new Setting(containerEl)
-    .setName("Use plain Markdown notes as cards")
-    .setDesc("Off by default. The folder is scanned locally; notes keep their plain Markdown and receive normal tracking properties only when reviewed.")
-    .addToggle((t) =>
-      t.setValue(plain.enabled === true).onChange(async (v) => {
+    .setName(t("cards-settings_0046"))
+    .setDesc(t("cards-settings_0047"))
+    .addToggle((field) =>
+      field.setValue(plain.enabled === true).onChange(async (v) => {
         plain.enabled = v;
         await plugin.save();
         await plugin.refreshPlainCards({ refresh: true });
       })
     );
   new Setting(containerEl)
-    .setName("Plain Markdown folder")
-    .setDesc("The folder whose notes are read as cards. Leave blank to keep this feature idle. Rescan after adding or moving notes.")
-    .addText((t) =>
+    .setName(t("cards-settings_0048"))
+    .setDesc(t("cards-settings_0049"))
+    .addText((field) =>
       t
-        .setPlaceholder("e.g. Flashcards")
+        .setPlaceholder(t("cards-settings_0050"))
         .setValue(plain.folder || "")
         .onChange(async (v) => {
           plain.folder = str(v).trim().replace(/^\/+|\/+$/g, "");
@@ -117,7 +118,7 @@ function renderDecks(containerEl, plugin, redisplay) {
         })
     )
     .addButton((b) =>
-      b.setButtonText("Rescan").onClick(async () => {
+      b.setButtonText(t("cards-settings_0051")).onClick(async () => {
         const n = await plugin.refreshPlainCards({ refresh: true });
         new Notice(n ? `Found ${n} plain Markdown card${n === 1 ? "" : "s"}.` : "No plain Markdown cards found in that folder.");
       })
@@ -126,7 +127,7 @@ function renderDecks(containerEl, plugin, redisplay) {
   if (!decks.length) {
     containerEl.createEl("p", {
       cls: "setting-item-description",
-      text: "No decks yet. Create one below, or use New card in the Cards view.",
+      text: t("cards-settings_0193"),
     });
   }
 
@@ -135,9 +136,9 @@ function renderDecks(containerEl, plugin, redisplay) {
     const bits = [`${deck.total} card${deck.total === 1 ? "" : "s"}`, `${deck.due} due`, `${deck.fresh} new`];
     if (deck.course) bits.push(deck.course);
     const s = new Setting(containerEl).setName(deck.name).setDesc(bits.join(" · "));
-    s.addText((t) =>
+    s.addText((field) =>
       t
-        .setPlaceholder("Folder")
+        .setPlaceholder(t("cards-settings_0052"))
         .setValue(deck.folder || "")
         .onChange(async (v) => {
           const cfg = ensureDeck(st, deck.name);
@@ -145,9 +146,9 @@ function renderDecks(containerEl, plugin, redisplay) {
           await plugin.save();
         })
     );
-    s.addText((t) =>
+    s.addText((field) =>
       t
-        .setPlaceholder("Course")
+        .setPlaceholder(t("cards-settings_0053"))
         .setValue(deck.course || "")
         .onChange(async (v) => {
           const cfg = ensureDeck(st, deck.name);
@@ -157,11 +158,11 @@ function renderDecks(containerEl, plugin, redisplay) {
     );
     s.addDropdown((d) =>
       d
-        .addOption("", "Use global mode")
-        .addOption("flip", "Flip")
-        .addOption("type", "Type")
-        .addOption("speak", "Speak")
-        .addOption("auto", "Auto")
+        .addOption("", t("cards-settings_0002"))
+        .addOption("flip", t("cards-settings_0003"))
+        .addOption("type", t("cards-settings_0004"))
+        .addOption("speak", t("cards-settings_0005"))
+        .addOption("auto", t("cards-settings_0006"))
         .setValue((configured && configured.answerMode) || "")
         .onChange(async (v) => {
           const cfg = ensureDeck(st, deck.name);
@@ -171,10 +172,10 @@ function renderDecks(containerEl, plugin, redisplay) {
     );
     s.addDropdown((d) =>
       d
-        .addOption("", "Use global strictness")
-        .addOption("strict", "Strict")
-        .addOption("standard", "Standard")
-        .addOption("lenient", "Lenient")
+        .addOption("", t("cards-settings_0007"))
+        .addOption("strict", t("cards-settings_0008"))
+        .addOption("standard", t("cards-settings_0009"))
+        .addOption("lenient", t("cards-settings_0010"))
         .setValue((configured && configured.gradingStrictness) || "")
         .onChange(async (v) => {
           const cfg = ensureDeck(st, deck.name);
@@ -184,10 +185,10 @@ function renderDecks(containerEl, plugin, redisplay) {
     );
     s.addDropdown((d) =>
       d
-        .addOption("", "Use global scheduler")
-        .addOption("ladder", "Simple ladder")
-        .addOption("sm2", "SM-2")
-        .addOption("fsrs", "FSRS")
+        .addOption("", t("cards-settings_0011"))
+        .addOption("ladder", t("cards-settings_0012"))
+        .addOption("sm2", t("cards-settings_0013"))
+        .addOption("fsrs", t("cards-settings_0014"))
         .setValue((configured && configured.scheduler) || "")
         .onChange(async (v) => {
           const cfg = ensureDeck(st, deck.name);
@@ -200,8 +201,8 @@ function renderDecks(containerEl, plugin, redisplay) {
     if (effective === "ladder") {
       const timing = new Setting(containerEl)
         .setName(`${deck.name} · ladder timing`)
-        .setDesc("Days between reviews. Leave blank to use the global intervals.")
-        .addText((t) =>
+        .setDesc(t("cards-settings_0054"))
+        .addText((field) =>
           t
             .setPlaceholder((plugin.settings.intervals || [1, 3, 7, 21, 60]).join(", "))
             .setValue(configured && configured.intervals && configured.intervals.length ? configured.intervals.join(", ") : "")
@@ -215,10 +216,10 @@ function renderDecks(containerEl, plugin, redisplay) {
     } else if (effective === "fsrs") {
       new Setting(containerEl)
         .setName(`${deck.name} · FSRS retention`)
-        .setDesc("Desired recall probability for this deck. Leave blank to use the global retention.")
+        .setDesc(t("cards-settings_0055"))
         .addDropdown((d) =>
           d
-            .addOption("", "Use global retention")
+            .addOption("", t("cards-settings_0015"))
             .addOption("0.85", "85%")
             .addOption("0.9", "90%")
             .addOption("0.95", "95%")
@@ -232,8 +233,8 @@ function renderDecks(containerEl, plugin, redisplay) {
     } else if (effective === "sm2") {
       new Setting(containerEl)
         .setName(`${deck.name} · SM-2 timing`)
-        .setDesc("Starting ease, first Easy interval in days, Hard multiplier, Easy bonus. Leave blank for 2.5, 4, 1.2, 1.3.")
-        .addText((t) =>
+        .setDesc(t("cards-settings_0056"))
+        .addText((field) =>
           t
             .setPlaceholder("2.5, 4, 1.2, 1.3")
             .setValue(sm2TimingText(configured && configured.sm2))
@@ -247,7 +248,7 @@ function renderDecks(containerEl, plugin, redisplay) {
     if (configured) {
       s.addButton((b) =>
         b
-          .setButtonText("Delete")
+          .setButtonText(t("cards-settings_0057"))
           .setWarning()
           .onClick(async () => {
             st.decks = (st.decks || []).filter((d) => d.name.toLowerCase() !== deck.name.toLowerCase());
@@ -258,7 +259,7 @@ function renderDecks(containerEl, plugin, redisplay) {
       );
     } else {
       s.addButton((b) =>
-        b.setButtonText("Save deck").onClick(async () => {
+        b.setButtonText(t("cards-settings_0058")).onClick(async () => {
           ensureDeck(st, deck.name);
           await plugin.save();
           redisplay();
@@ -267,20 +268,20 @@ function renderDecks(containerEl, plugin, redisplay) {
     }
   }
 
-  new Setting(containerEl).setName("Add a deck").setHeading();
+  new Setting(containerEl).setName(t("cards-settings_0059")).setHeading();
   let name = "";
   let folder = "";
   let course = "";
   new Setting(containerEl)
-    .setName("New deck")
-    .setDesc("The folder is optional. Without one, cards for this deck go under the new card folder.")
-    .addText((t) => t.setPlaceholder("Deck name").onChange((v) => (name = v)))
-    .addText((t) => t.setPlaceholder("Folder").onChange((v) => (folder = v)))
-    .addText((t) => t.setPlaceholder("Course").onChange((v) => (course = v)))
+    .setName(t("cards-settings_0060"))
+    .setDesc(t("cards-settings_0061"))
+    .addText((field) => field.setPlaceholder(t("cards-settings_0062")).onChange((v) => (name = v)))
+    .addText((field) => field.setPlaceholder(t("cards-settings_0063")).onChange((v) => (folder = v)))
+    .addText((field) => field.setPlaceholder(t("cards-settings_0064")).onChange((v) => (course = v)))
     .addButton((b) =>
-      b.setButtonText("Add").onClick(async () => {
+      b.setButtonText(t("cards-settings_0065")).onClick(async () => {
         const n = str(name).trim();
-        if (!n) return new Notice("Give the deck a name first.");
+        if (!n) return new Notice(t("cards-settings_0066"));
         const cfg = ensureDeck(st, n);
         if (str(folder).trim()) cfg.folder = str(folder).trim().replace(/^\/+|\/+$/g, "");
         if (str(course).trim()) cfg.course = str(course).trim();
@@ -292,40 +293,40 @@ function renderDecks(containerEl, plugin, redisplay) {
 
   const anki = st.ankiConnect;
   const excalidraw = anki.excalidraw && typeof anki.excalidraw === "object" ? anki.excalidraw : (anki.excalidraw = { enabled: false, folder: "" });
-  new Setting(containerEl).setName("AnkiConnect").setHeading();
+  new Setting(containerEl).setName(t("cards-settings_0067")).setHeading();
   containerEl.createEl("p", {
     cls: "setting-item-description",
-    text: "Optional two-way sync with a running Anki desktop and the AnkiConnect add-on. New cards are pushed, linked cards pull Anki edits, and cards changed on both sides are reported instead of overwritten. Nothing is sent until this is on. AnkiConnect listens on your computer only; this does not use AnkiWeb.",
+    text: t("cards-settings_0194"),
   });
   new Setting(containerEl)
-    .setName("Find a deck on AnkiWeb")
-    .setDesc("Opens AnkiWeb's shared-deck search in your browser. Download the .apkg there, then import it with Cards: import an Anki deck. Nothing is sent until you open the page.")
-    .addButton((b) => b.setButtonText("Open AnkiWeb").onClick(() => plugin.openAnkiWebSearch()));
+    .setName(t("cards-settings_0068"))
+    .setDesc(t("cards-settings_0069"))
+    .addButton((b) => b.setButtonText(t("cards-settings_0070")).onClick(() => plugin.openAnkiWebSearch()));
   new Setting(containerEl)
-    .setName("Enable AnkiConnect sync")
-    .setDesc("Adds Sync and Push to Anki commands and buttons. Your notes stay in the vault either way.")
-    .addToggle((t) =>
-      t.setValue(anki.enabled === true).onChange(async (v) => {
+    .setName(t("cards-settings_0071"))
+    .setDesc(t("cards-settings_0072"))
+    .addToggle((field) =>
+      field.setValue(anki.enabled === true).onChange(async (v) => {
         anki.enabled = v;
         await plugin.save();
         redisplay();
       })
     );
   new Setting(containerEl)
-    .setName("AnkiConnect address")
-    .setDesc("The local address AnkiConnect listens on. The default is 127.0.0.1:8765.")
-    .addText((t) =>
-      t.setValue(anki.url || "http://127.0.0.1:8765").onChange(async (v) => {
+    .setName(t("cards-settings_0073"))
+    .setDesc(t("cards-settings_0074"))
+    .addText((field) =>
+      field.setValue(anki.url || "http://127.0.0.1:8765").onChange(async (v) => {
         anki.url = str(v).trim();
         await plugin.save();
       })
     );
   new Setting(containerEl)
-    .setName("Target deck")
-    .setDesc("Leave blank to keep each card's own deck. A name here sends every card in this filter to that one deck.")
-    .addText((t) =>
+    .setName(t("cards-settings_0075"))
+    .setDesc(t("cards-settings_0076"))
+    .addText((field) =>
       t
-        .setPlaceholder("Each card's deck")
+        .setPlaceholder(t("cards-settings_0077"))
         .setValue(anki.deck || "")
         .onChange(async (v) => {
           anki.deck = str(v).trim();
@@ -333,11 +334,11 @@ function renderDecks(containerEl, plugin, redisplay) {
         })
     );
   new Setting(containerEl)
-    .setName("Extra Anki tags")
-    .setDesc("Optional comma-separated tags added to every Anki note, alongside each note's own tags. Leave blank to use only per-note tags.")
-    .addText((t) =>
+    .setName(t("cards-settings_0078"))
+    .setDesc(t("cards-settings_0079"))
+    .addText((field) =>
       t
-        .setPlaceholder("e.g. mcq-tracker")
+        .setPlaceholder(t("cards-settings_0080"))
         .setValue(anki.vaultTags || "")
         .onChange(async (v) => {
           anki.vaultTags = str(v).trim();
@@ -345,20 +346,20 @@ function renderDecks(containerEl, plugin, redisplay) {
         })
     );
   new Setting(containerEl)
-    .setName("Source backlink in Anki")
-    .setDesc("Optional. Appends a link to the exact source note, PDF page or heading (or the card note when there is no source) to each pushed Anki card. Off by default.")
-    .addToggle((t) =>
-      t.setValue(anki.backlinks === true).onChange(async (v) => {
+    .setName(t("cards-settings_0081"))
+    .setDesc(t("cards-settings_0082"))
+    .addToggle((field) =>
+      field.setValue(anki.backlinks === true).onChange(async (v) => {
         anki.backlinks = v;
         await plugin.save();
       })
     );
   new Setting(containerEl)
-    .setName("Excluded tags")
-    .setDesc("Optional comma-separated tags. Cards carrying any of them are left out of Anki previews and syncs. A leading # is optional; deck and tag settings still apply.")
-    .addText((t) =>
+    .setName(t("cards-settings_0083"))
+    .setDesc(t("cards-settings_0084"))
+    .addText((field) =>
       t
-        .setPlaceholder("e.g. #hold, draft")
+        .setPlaceholder(t("cards-settings_0085"))
         .setValue(anki.excludeTags || "")
         .onChange(async (v) => {
           anki.excludeTags = str(v).trim();
@@ -366,11 +367,11 @@ function renderDecks(containerEl, plugin, redisplay) {
         })
     );
   new Setting(containerEl)
-    .setName("Excluded decks")
-    .setDesc("Optional comma-separated decks. A deck and its subdecks are left out of Anki previews and syncs. For example, Biology also excludes Biology::Exam.")
-    .addText((t) =>
+    .setName(t("cards-settings_0086"))
+    .setDesc(t("cards-settings_0087"))
+    .addText((field) =>
       t
-        .setPlaceholder("e.g. Archive, Biology::Drafts")
+        .setPlaceholder(t("cards-settings_0088"))
         .setValue(anki.excludeDecks || "")
         .onChange(async (v) => {
           anki.excludeDecks = str(v).trim();
@@ -378,11 +379,11 @@ function renderDecks(containerEl, plugin, redisplay) {
         })
     );
   new Setting(containerEl)
-    .setName("Excluded folders")
-    .setDesc("Optional comma-separated vault folders. Cards inside them and their subfolders are left out of Anki previews and syncs. Paths are case-insensitive. For example, Cards/Archive also excludes Cards/Archive/Old.")
-    .addText((t) =>
+    .setName(t("cards-settings_0089"))
+    .setDesc(t("cards-settings_0090"))
+    .addText((field) =>
       t
-        .setPlaceholder("e.g. Cards/Archive, Courses/Old")
+        .setPlaceholder(t("cards-settings_0091"))
         .setValue(anki.excludeFolders || "")
         .onChange(async (v) => {
           anki.excludeFolders = str(v).trim();
@@ -390,9 +391,9 @@ function renderDecks(containerEl, plugin, redisplay) {
         })
     );
   new Setting(containerEl)
-    .setName("Omit text with a regex")
-    .setDesc("Optional global regular expression removed from the front and back before they are sent to Anki. The same text is removed from the local sync comparison, so it does not create a false conflict. An invalid expression is ignored with a warning.")
-    .addText((t) =>
+    .setName(t("cards-settings_0092"))
+    .setDesc(t("cards-settings_0093"))
+    .addText((field) =>
       t
         .setPlaceholder("e.g. %%[^%]*%%")
         .setValue(anki.omitRegex || "")
@@ -402,10 +403,10 @@ function renderDecks(containerEl, plugin, redisplay) {
         })
     );
   new Setting(containerEl)
-    .setName("Excalidraw support")
-    .setDesc("Optional. Point .excalidraw embeds at the .excalidraw.svg files exported by the Excalidraw plugin, then upload them with the note. Turn on Excalidraw's automatic SVG export first. Off by default.")
-    .addToggle((t) =>
-      t.setValue(excalidraw.enabled === true).onChange(async (v) => {
+    .setName(t("cards-settings_0094"))
+    .setDesc(t("cards-settings_0095"))
+    .addToggle((field) =>
+      field.setValue(excalidraw.enabled === true).onChange(async (v) => {
         excalidraw.enabled = v;
         await plugin.save();
         redisplay();
@@ -413,11 +414,11 @@ function renderDecks(containerEl, plugin, redisplay) {
     );
   if (excalidraw.enabled === true) {
     new Setting(containerEl)
-      .setName("Excalidraw export folder")
-      .setDesc("Folder where the Excalidraw plugin writes its automatic SVG exports. Leave blank when the SVG sits next to the drawing.")
-      .addText((t) =>
+      .setName(t("cards-settings_0096"))
+      .setDesc(t("cards-settings_0097"))
+      .addText((field) =>
         t
-          .setPlaceholder("e.g. Drawings")
+          .setPlaceholder(t("cards-settings_0098"))
           .setValue(excalidraw.folder || "")
           .onChange(async (v) => {
             excalidraw.folder = str(v).trim().replace(/^\/+|\/+$/g, "");
@@ -426,40 +427,40 @@ function renderDecks(containerEl, plugin, redisplay) {
       );
   }
   new Setting(containerEl)
-    .setName("Clear links to deleted Anki notes")
-    .setDesc("Opt-in. When Anki no longer has a linked note, remove its local anki_note_id, cards and scheduling metadata after the previewed sync is applied, so the card can be pushed again. Off by default.")
-    .addToggle((t) =>
-      t.setValue(anki.clearMissing === true).onChange(async (v) => {
+    .setName(t("cards-settings_0099"))
+    .setDesc(t("cards-settings_0100"))
+    .addToggle((field) =>
+      field.setValue(anki.clearMissing === true).onChange(async (v) => {
         anki.clearMissing = v;
         await plugin.save();
       })
     );
   new Setting(containerEl)
-    .setName("Delete Anki notes for deleted local cards")
-    .setDesc("Opt-in. The next preview shows linked Anki notes whose local note no longer exists, and applies the deletion only when you confirm. Off by default; moving a note out of the card folder can count as a deletion.")
-    .addToggle((t) =>
-      t.setValue(anki.deleteMissing === true).onChange(async (v) => {
+    .setName(t("cards-settings_0101"))
+    .setDesc(t("cards-settings_0102"))
+    .addToggle((field) =>
+      field.setValue(anki.deleteMissing === true).onChange(async (v) => {
         anki.deleteMissing = v;
         await plugin.save();
       })
     );
   new Setting(containerEl)
-    .setName("Folder-based decks")
-    .setDesc("When a card has no deck property, use its first subfolder under the card folder as the Anki deck. Off by default; a configured deck folder or frontmatter still wins.")
-    .addToggle((t) =>
-      t.setValue(anki.folderDecks === true).onChange(async (v) => {
+    .setName(t("cards-settings_0103"))
+    .setDesc(t("cards-settings_0104"))
+    .addToggle((field) =>
+      field.setValue(anki.folderDecks === true).onChange(async (v) => {
         anki.folderDecks = v;
         await plugin.save();
       })
     );
 
   new Setting(containerEl)
-    .setName("Card content authority")
-    .setDesc("Two-way merges edits from both sides. Obsidian owns content keeps the card text, deck and tags authored here while Anki keeps its review scheduling; an Anki content edit is overwritten on the next sync. Two-way is the default.")
+    .setName(t("cards-settings_0105"))
+    .setDesc(t("cards-settings_0106"))
     .addDropdown((d) =>
       d
-        .addOption("two-way", "Two-way (merge)")
-        .addOption("obsidian", "Obsidian owns content")
+        .addOption("two-way", t("cards-settings_0016"))
+        .addOption("obsidian", t("cards-settings_0017"))
         .setValue(anki.contentAuthority || "two-way")
         .onChange(async (v) => {
           anki.contentAuthority = v === "obsidian" ? "obsidian" : "two-way";
@@ -467,13 +468,13 @@ function renderDecks(containerEl, plugin, redisplay) {
         })
     );
   new Setting(containerEl)
-    .setName("Conflicting edits")
-    .setDesc("When a linked card changed in both places, keep the local card and report it, push the local card, or pull Anki's version.")
+    .setName(t("cards-settings_0107"))
+    .setDesc(t("cards-settings_0108"))
     .addDropdown((d) =>
       d
-        .addOption("report", "Report and keep local")
-        .addOption("local", "Use the local card")
-        .addOption("anki", "Use Anki's version")
+        .addOption("report", t("cards-settings_0018"))
+        .addOption("local", t("cards-settings_0019"))
+        .addOption("anki", t("cards-settings_0020"))
         .setValue(anki.conflict || "report")
         .onChange(async (v) => {
           anki.conflict = v;
@@ -481,11 +482,11 @@ function renderDecks(containerEl, plugin, redisplay) {
         })
     );
   new Setting(containerEl)
-    .setName("Sync the current filter with Anki")
-    .setDesc("Pushes new cards and merges Anki edits into linked cards. Uses the deck and course filter from the Cards view.")
-    .addButton((b) => b.setButtonText("Sync with Anki").onClick(() => plugin.openAnkiConnectPush({ sync: true })))
-    .addButton((b) => b.setButtonText("Push only").onClick(() => plugin.openAnkiConnectPush()))
-    .addButton((b) => b.setButtonText("Push whole vault").onClick(() => plugin.openAnkiConnectPush({ vaultWide: true })));
+    .setName(t("cards-settings_0109"))
+    .setDesc(t("cards-settings_0110"))
+    .addButton((b) => b.setButtonText(t("cards-settings_0111")).onClick(() => plugin.openAnkiConnectPush({ sync: true })))
+    .addButton((b) => b.setButtonText(t("cards-settings_0112")).onClick(() => plugin.openAnkiConnectPush()))
+    .addButton((b) => b.setButtonText(t("cards-settings_0113")).onClick(() => plugin.openAnkiConnectPush({ vaultWide: true })));
 }
 
 function sm2TimingText(value) {
@@ -521,16 +522,16 @@ function ensureDeck(st, name) {
 
 function renderSync(containerEl, plugin) {
   const current = normalizeCouchDb(plugin.settings.cards.couchdb);
-  new Setting(containerEl).setName("CouchDB sync").setHeading();
+  new Setting(containerEl).setName(t("cards-settings_0114")).setHeading();
   containerEl.createEl("p", {
     cls: "setting-item-description",
-    text: "Optional two-way sync of card review state. Only scheduling properties and review history are sent; card text stays in your vault. The newest review wins the schedule, while both histories are kept.",
+    text: t("cards-settings_0195"),
   });
   new Setting(containerEl)
-    .setName("Enable CouchDB sync")
-    .setDesc("This is manual sync from Settings or the command palette; nothing runs in the background.")
-    .addToggle((t) =>
-      t.setValue(current.enabled).onChange(async (v) => {
+    .setName(t("cards-settings_0115"))
+    .setDesc(t("cards-settings_0116"))
+    .addToggle((field) =>
+      field.setValue(current.enabled).onChange(async (v) => {
         plugin.settings.cards.couchdb = { ...normalizeCouchDb(plugin.settings.cards.couchdb), enabled: v };
         await plugin.save();
         containerEl.empty();
@@ -538,11 +539,11 @@ function renderSync(containerEl, plugin) {
       })
     );
   new Setting(containerEl)
-    .setName("Server URL")
-    .setDesc("HTTPS for a remote CouchDB. Plain HTTP is allowed only for localhost, 127.0.0.1 or ::1.")
-    .addText((t) =>
+    .setName(t("cards-settings_0117"))
+    .setDesc(t("cards-settings_0118"))
+    .addText((field) =>
       t
-        .setPlaceholder("https://couch.example.com")
+        .setPlaceholder(t("cards-settings_0119"))
         .setValue(current.url)
         .onChange(async (v) => {
           plugin.settings.cards.couchdb = { ...normalizeCouchDb(plugin.settings.cards.couchdb), url: v };
@@ -550,11 +551,11 @@ function renderSync(containerEl, plugin) {
         })
     );
   new Setting(containerEl)
-    .setName("Database")
-    .setDesc("Created automatically if it does not exist.")
-    .addText((t) =>
+    .setName(t("cards-settings_0120"))
+    .setDesc(t("cards-settings_0121"))
+    .addText((field) =>
       t
-        .setPlaceholder("mcq-tracker")
+        .setPlaceholder(t("cards-settings_0122"))
         .setValue(current.database)
         .onChange(async (v) => {
           plugin.settings.cards.couchdb = { ...normalizeCouchDb(plugin.settings.cards.couchdb), database: v };
@@ -562,9 +563,9 @@ function renderSync(containerEl, plugin) {
         })
     );
   new Setting(containerEl)
-    .setName("Username")
-    .setDesc("Leave blank for an unauthenticated local database.")
-    .addText((t) =>
+    .setName(t("cards-settings_0123"))
+    .setDesc(t("cards-settings_0124"))
+    .addText((field) =>
       t
         .setValue(current.username)
         .onChange(async (v) => {
@@ -576,9 +577,8 @@ function renderSync(containerEl, plugin) {
   const secretPicker = secretReady && typeof SecretComponent === "function";
   if (secretPicker) {
     new Setting(containerEl)
-      .setName("Password")
-      .setDesc(
-        "Stored in Obsidian Secret Storage, never in data.json. Select or create a secret. Secret Storage may be per device."
+      .setName(t("cards-settings_0125"))
+      .setDesc(t("cards-settings_0126")
       )
       .setClass("qt-settings-secret-row")
       .addComponent((el) => {
@@ -593,57 +593,56 @@ function renderSync(containerEl, plugin) {
   } else if (secretReady) {
     const name = current.passwordSecret || COUCHDB_PASSWORD_SECRET;
     new Setting(containerEl)
-      .setName("Password")
-      .setDesc("Stored in Obsidian Secret Storage, never in data.json. Leave blank to keep the saved password.")
+      .setName(t("cards-settings_0127"))
+      .setDesc(t("cards-settings_0128"))
       .setClass("qt-settings-secret-row")
-      .addText((t) => {
-        t.inputEl.type = "password";
-        t.setPlaceholder("Saved in Secret Storage").onChange(async (v) => {
+      .addText((field) => {
+        field.inputEl.type = "password";
+        field.setPlaceholder(t("cards-settings_0129")).onChange(async (v) => {
           if (!String(v).trim()) return;
           if (!storeSecretValue(plugin.app, name, v)) return;
           plugin.settings.cards.couchdb = { ...normalizeCouchDb(current), passwordSecret: name, password: "" };
-          t.setValue("");
+          field.setValue("");
           await plugin.save();
         });
       });
   } else {
     new Setting(containerEl)
-      .setName("Password")
-      .setDesc(
-        "Secret Storage is not available in this Obsidian version. The password is stored as plain text in data.json and syncs with your vault; anyone with access to the vault can read it."
+      .setName(t("cards-settings_0130"))
+      .setDesc(t("cards-settings_0131")
       )
       .setClass("qt-settings-secret-row")
-      .addText((t) => {
-        t.inputEl.type = "password";
-        t.setValue(current.password || "").onChange(async (v) => {
+      .addText((field) => {
+        field.inputEl.type = "password";
+        field.setValue(current.password || "").onChange(async (v) => {
           plugin.settings.cards.couchdb = { ...normalizeCouchDb(current), password: String(v) };
           await plugin.save();
         });
       });
   }
   const actions = new Setting(containerEl)
-    .setName("Connection and sync")
+    .setName(t("cards-settings_0132"))
     .setDesc(current.lastSync ? `Last sync: ${current.lastSync}` : "No sync yet.")
-    .addButton((b) => b.setButtonText("Test connection").onClick(() => plugin.testCouchDbConnection()))
-    .addButton((b) => b.setButtonText("Sync now").setCta().onClick(() => plugin.syncCardsCouchDb()));
+    .addButton((b) => b.setButtonText(t("cards-settings_0133")).onClick(() => plugin.testCouchDbConnection()))
+    .addButton((b) => b.setButtonText(t("cards-settings_0134")).setCta().onClick(() => plugin.syncCardsCouchDb()));
   if (current.lastError) actions.setDesc(`Last error: ${current.lastError}`);
   containerEl.createEl("p", {
     cls: "setting-item-description",
-    text: "Cards that exist only in CouchDB are counted but not created locally, because the note text is not stored remotely.",
+    text: t("cards-settings_0196"),
   });
 }
 
 function renderReview(containerEl, plugin, redisplay) {
   const st = plugin.settings.cards;
-  new Setting(containerEl).setName("Review").setHeading();
+  new Setting(containerEl).setName(t("cards-settings_0135")).setHeading();
   new Setting(containerEl)
-    .setName("Cards per session")
-    .setDesc("The most cards a review session will show.")
-    .addText((t) => {
-      t.inputEl.type = "number";
-      t.inputEl.min = "1";
-      t.inputEl.max = "100";
-      t.setValue(String(st.reviewLimit)).onChange(async (v) => {
+    .setName(t("cards-settings_0136"))
+    .setDesc(t("cards-settings_0137"))
+    .addText((field) => {
+      field.inputEl.type = "number";
+      field.inputEl.min = "1";
+      field.inputEl.max = "100";
+      field.setValue(String(st.reviewLimit)).onChange(async (v) => {
         const n = Math.round(Number(v));
         if (Number.isFinite(n) && n > 0) {
           st.reviewLimit = Math.min(100, n);
@@ -653,12 +652,12 @@ function renderReview(containerEl, plugin, redisplay) {
     });
 
   new Setting(containerEl)
-    .setName("What to review")
-    .setDesc("Due and new is the default. Review all also includes cards scheduled for later.")
+    .setName(t("cards-settings_0138"))
+    .setDesc(t("cards-settings_0139"))
     .addDropdown((d) =>
       d
-        .addOption("due", "Due and new cards")
-        .addOption("all", "All cards in the deck")
+        .addOption("due", t("cards-settings_0021"))
+        .addOption("all", t("cards-settings_0022"))
         .setValue(st.order)
         .onChange(async (v) => {
           st.order = v === "all" ? "all" : "due";
@@ -668,13 +667,13 @@ function renderReview(containerEl, plugin, redisplay) {
     );
 
   new Setting(containerEl)
-    .setName("Card reveal animation")
-    .setDesc("Instant is the default. Fade and Flip add a short entrance to the answer when you reveal it. Reduced-motion settings always reveal instantly, and typing or rating is unchanged.")
+    .setName(t("cards-settings_0140"))
+    .setDesc(t("cards-settings_0141"))
     .addDropdown((d) =>
       d
-        .addOption("instant", "Instant")
-        .addOption("fade", "Fade in")
-        .addOption("flip", "Flip")
+        .addOption("instant", t("cards-settings_0023"))
+        .addOption("fade", t("cards-settings_0024"))
+        .addOption("flip", t("cards-settings_0025"))
         .setValue(st.revealAnimation || "instant")
         .onChange(async (v) => {
           st.revealAnimation = v === "fade" || v === "flip" ? v : "instant";
@@ -684,14 +683,14 @@ function renderReview(containerEl, plugin, redisplay) {
     );
 
   new Setting(containerEl)
-    .setName("Answer mode")
-    .setDesc("Flip is the classic reveal-and-rate review. Type adds a locally graded answer box; Speak adds the same box with a microphone that turns speech into editable text before grading. Auto types on desktop and flips on mobile. Audio is not recorded or uploaded by this plugin. A card's answer_mode or its deck's setting overrides this default.")
+    .setName(t("cards-settings_0142"))
+    .setDesc(t("cards-settings_0143"))
     .addDropdown((d) =>
       d
-        .addOption("flip", "Flip and self-rate")
-        .addOption("type", "Type or dictate the answer")
-        .addOption("speak", "Speak or type (microphone)")
-        .addOption("auto", "Auto (type on desktop, flip on mobile)")
+        .addOption("flip", t("cards-settings_0026"))
+        .addOption("type", t("cards-settings_0027"))
+        .addOption("speak", t("cards-settings_0028"))
+        .addOption("auto", t("cards-settings_0029"))
         .setValue(st.answerMode || "flip")
         .onChange(async (v) => {
           st.answerMode = v === "type" || v === "speak" || v === "auto" ? v : "flip";
@@ -701,13 +700,13 @@ function renderReview(containerEl, plugin, redisplay) {
     );
 
   new Setting(containerEl)
-    .setName("Grading strictness")
-    .setDesc("Strict requires the stored wording and accents. Standard ignores case, accents, articles, punctuation and small typos. Lenient also accepts partial keyword coverage.")
+    .setName(t("cards-settings_0144"))
+    .setDesc(t("cards-settings_0145"))
     .addDropdown((d) =>
       d
-        .addOption("strict", "Strict")
-        .addOption("standard", "Standard")
-        .addOption("lenient", "Lenient")
+        .addOption("strict", t("cards-settings_0030"))
+        .addOption("standard", t("cards-settings_0031"))
+        .addOption("lenient", t("cards-settings_0032"))
         .setValue(st.gradingStrictness || "standard")
         .onChange(async (v) => {
           st.gradingStrictness = v === "strict" || v === "lenient" ? v : "standard";
@@ -717,22 +716,22 @@ function renderReview(containerEl, plugin, redisplay) {
     );
 
   new Setting(containerEl)
-    .setName("AI fallback for typed or dictated answers")
-    .setDesc("When the local check cannot decide, send only the card front, the stored answer and your answer to your AI provider for a second opinion. Needs AI features and a configured provider. Off by default; offline answers wait in a queue and are graded later. With AI off, checking still reveals the stored answer so you can self-check.")
-    .addToggle((t) =>
-      t.setValue(st.aiGrading === true).onChange(async (v) => {
+    .setName(t("cards-settings_0146"))
+    .setDesc(t("cards-settings_0147"))
+    .addToggle((field) =>
+      field.setValue(st.aiGrading === true).onChange(async (v) => {
         st.aiGrading = v;
         await plugin.save();
         plugin.refreshViews();
-        if (v && !plugin.settings.ai.enabled) new Notice("Turn on AI features under Settings, Global, Modules, then choose a provider under MCQ Tracker, AI.");
+        if (v && !plugin.settings.ai.enabled) new Notice(t("cards-settings_0148"));
       })
     );
 
   new Setting(containerEl)
-    .setName("Same-day reviews")
-    .setDesc("When a card is rated Again or Hard, keep it due today so another review session can pick it up. Good and Easy keep their next date. Off by default.")
-    .addToggle((t) =>
-      t.setValue(st.sameDayReviews === true).onChange(async (v) => {
+    .setName(t("cards-settings_0149"))
+    .setDesc(t("cards-settings_0150"))
+    .addToggle((field) =>
+      field.setValue(st.sameDayReviews === true).onChange(async (v) => {
         st.sameDayReviews = v;
         await plugin.save();
         plugin.refreshViews();
@@ -740,10 +739,10 @@ function renderReview(containerEl, plugin, redisplay) {
     );
 
   new Setting(containerEl)
-    .setName("Adaptive card frequency")
-    .setDesc("On the simple ladder, each further correct answer in a row adds 15% to the next interval, up to four steps. FSRS and SM-2 already adapt from their own memory state. Off by default.")
-    .addToggle((t) =>
-      t.setValue(st.adaptiveFrequency === true).onChange(async (v) => {
+    .setName(t("cards-settings_0151"))
+    .setDesc(t("cards-settings_0152"))
+    .addToggle((field) =>
+      field.setValue(st.adaptiveFrequency === true).onChange(async (v) => {
         st.adaptiveFrequency = v;
         await plugin.save();
         plugin.refreshViews();
@@ -751,10 +750,10 @@ function renderReview(containerEl, plugin, redisplay) {
     );
 
   new Setting(containerEl)
-    .setName("Due markers in the file explorer")
-    .setDesc("Off by default. Adds a small due or new marker to card files in Obsidian's file explorer. This uses Obsidian's internal file-explorer view and silently does nothing if that view is unavailable.")
-    .addToggle((t) =>
-      t.setValue(st.fileExplorerDue === true).onChange(async (v) => {
+    .setName(t("cards-settings_0153"))
+    .setDesc(t("cards-settings_0154"))
+    .addToggle((field) =>
+      field.setValue(st.fileExplorerDue === true).onChange(async (v) => {
         st.fileExplorerDue = v;
         await plugin.save();
         plugin.refreshViews();
@@ -762,19 +761,19 @@ function renderReview(containerEl, plugin, redisplay) {
     );
 
   new Setting(containerEl)
-    .setName("Scheduler")
-    .setDesc("Cards use the scheduler chosen under MCQ Tracker, Review. A card can override it with its own scheduler property. A card reviewed with FSRS stores its memory state in the note, and switching back to the simple ladder is lossless.")
-    .addButton((b) => b.setButtonText("Open Cards view").onClick(() => plugin.activateCards()));
+    .setName(t("cards-settings_0155"))
+    .setDesc(t("cards-settings_0156"))
+    .addButton((b) => b.setButtonText(t("cards-settings_0157")).onClick(() => plugin.activateCards()));
 
   containerEl.createEl("p", {
     cls: "setting-item-description",
-    text: "Ratings map to the scheduler as Again, Hard, Good and Easy. Typed answers are graded locally first; accepted_variants and grading_strictness on a card override the defaults. A card's history stays in the note next to its question history.",
+    text: t("cards-settings_0197"),
   });
 
-  new Setting(containerEl).setName("Flashcard generator").setHeading();
+  new Setting(containerEl).setName(t("cards-settings_0158")).setHeading();
   containerEl.createEl("p", {
     cls: "setting-item-description",
-    text: "Generate flashcards from the open note or its selection with an optional custom instruction. The command always opens these choices so you can change them for one run; the last choices are remembered here. Tracked flashcard notes are the default; inserting a formatted block into the note is optional and is not scheduled.",
+    text: t("cards-settings_0198"),
   });
   const cg = normalizeCardGenerator(plugin.settings.cardGenerator);
   const patchGenerator = async (values) => {
@@ -782,13 +781,13 @@ function renderReview(containerEl, plugin, redisplay) {
     await plugin.save();
   };
   new Setting(containerEl)
-    .setName("Default card count")
-    .setDesc("Between 1 and 20. The generator can change this for a single run.")
-    .addText((t) => {
-      t.inputEl.type = "number";
-      t.inputEl.min = "1";
-      t.inputEl.max = "20";
-      t.setValue(String(cg.count)).onChange(async (v) => {
+    .setName(t("cards-settings_0159"))
+    .setDesc(t("cards-settings_0160"))
+    .addText((field) => {
+      field.inputEl.type = "number";
+      field.inputEl.min = "1";
+      field.inputEl.max = "20";
+      field.setValue(String(cg.count)).onChange(async (v) => {
         const n = Math.round(Number(v));
         if (Number.isFinite(n) && n > 0) {
           await patchGenerator({ count: Math.min(20, n) });
@@ -796,8 +795,8 @@ function renderReview(containerEl, plugin, redisplay) {
       });
     });
   new Setting(containerEl)
-    .setName("Default card layout")
-    .setDesc("Inline uses one line per card; multiline puts the separator on its own line. The separator is editable for each run.")
+    .setName(t("cards-settings_0161"))
+    .setDesc(t("cards-settings_0162"))
     .addDropdown((d) => {
       for (const style of CARD_GENERATOR_STYLES) d.addOption(style.id, style.label);
       d.setValue(cg.style).onChange(async (v) => {
@@ -807,21 +806,21 @@ function renderReview(containerEl, plugin, redisplay) {
       });
     });
   new Setting(containerEl)
-    .setName("Hide inserted cards in reading view")
-    .setDesc("Wraps only the optional inserted block in Obsidian comment markers. Tracked card notes are never hidden or changed.")
-    .addToggle((t) =>
-      t.setValue(cg.hideInPreview === true).onChange(async (v) => {
+    .setName(t("cards-settings_0163"))
+    .setDesc(t("cards-settings_0164"))
+    .addToggle((field) =>
+      field.setValue(cg.hideInPreview === true).onChange(async (v) => {
         await patchGenerator({ hideInPreview: v });
       })
     );
   new Setting(containerEl)
-    .setName("Generate from this note or selection")
-    .addButton((b) => b.setButtonText("Open generator").onClick(() => plugin.openCardGenerator()));
+    .setName(t("cards-settings_0165"))
+    .addButton((b) => b.setButtonText(t("cards-settings_0166")).onClick(() => plugin.openCardGenerator()));
 
-  new Setting(containerEl).setName("Auto Anki").setHeading();
+  new Setting(containerEl).setName(t("cards-settings_0167")).setHeading();
   containerEl.createEl("p", {
     cls: "setting-item-description",
-    text: "One command drafts cards from the open note or selection and sends only those cards through the existing AnkiConnect bridge. Re-running on unchanged source text reuses the existing cards instead of generating duplicates.",
+    text: t("cards-settings_0199"),
   });
   const aa = normalizeAutoAnki(plugin.settings.autoAnki, st.defaultDeck);
   const patchAutoAnki = async (values) => {
@@ -829,32 +828,32 @@ function renderReview(containerEl, plugin, redisplay) {
     await plugin.save();
   };
   new Setting(containerEl)
-    .setName("Auto Anki card count")
-    .setDesc("Between 1 and 20. The command can change this for one run.")
-    .addText((t) => {
-      t.inputEl.type = "number";
-      t.inputEl.min = "1";
-      t.inputEl.max = "20";
-      t.setValue(String(aa.count)).onChange(async (v) => {
+    .setName(t("cards-settings_0168"))
+    .setDesc(t("cards-settings_0169"))
+    .addText((field) => {
+      field.inputEl.type = "number";
+      field.inputEl.min = "1";
+      field.inputEl.max = "20";
+      field.setValue(String(aa.count)).onChange(async (v) => {
         const n = Math.round(Number(v));
         if (Number.isFinite(n) && n > 0) await patchAutoAnki({ count: Math.min(20, n) });
       });
     });
   new Setting(containerEl)
-    .setName("Auto Anki deck")
-    .setDesc("Deck for generated cards. Leave blank to use each card's deck or the configured default.")
-    .addText((t) =>
-      t.setValue(aa.deck).setPlaceholder(st.defaultDeck || "General").onChange(async (v) => {
+    .setName(t("cards-settings_0170"))
+    .setDesc(t("cards-settings_0171"))
+    .addText((field) =>
+      field.setValue(aa.deck).setPlaceholder(st.defaultDeck || "General").onChange(async (v) => {
         await patchAutoAnki({ deck: v });
       })
     );
   new Setting(containerEl)
-    .setName("Send this note or selection")
-    .addButton((b) => b.setButtonText("Open Auto Anki").onClick(() => plugin.openAutoAnki()));
-  new Setting(containerEl).setName("Text2Anki").setHeading();
+    .setName(t("cards-settings_0172"))
+    .addButton((b) => b.setButtonText(t("cards-settings_0173")).onClick(() => plugin.openAutoAnki()));
+  new Setting(containerEl).setName(t("cards-settings_0174")).setHeading();
   containerEl.createEl("p", {
     cls: "setting-item-description",
-    text: "A one-shot shortcut for the selected text. It drafts cards, writes ordinary tracked card notes and sends only those cards to Anki without opening a confirmation window. Re-running on the same selection reuses the existing cards. Add a line like Deck: Computer Science::Python to the note or the selection to choose its Anki deck for that run.",
+    text: t("cards-settings_0200"),
   });
   const t2 = normalizeText2Anki(plugin.settings.text2anki, st.defaultDeck);
   const patchText2Anki = async (values) => {
@@ -862,65 +861,53 @@ function renderReview(containerEl, plugin, redisplay) {
     await plugin.save();
   };
   new Setting(containerEl)
-    .setName("Text2Anki card count")
-    .setDesc("Between 1 and 20. The command always uses the selection.")
-    .addText((t) => {
-      t.inputEl.type = "number";
-      t.inputEl.min = "1";
-      t.inputEl.max = "20";
-      t.setValue(String(t2.count)).onChange(async (v) => {
+    .setName(t("cards-settings_0175"))
+    .setDesc(t("cards-settings_0176"))
+    .addText((field) => {
+      field.inputEl.type = "number";
+      field.inputEl.min = "1";
+      field.inputEl.max = "20";
+      field.setValue(String(t2.count)).onChange(async (v) => {
         const n = Math.round(Number(v));
         if (Number.isFinite(n) && n > 0) await patchText2Anki({ count: Math.min(20, n) });
       });
     });
   new Setting(containerEl)
-    .setName("Text2Anki deck")
-    .setDesc("Default deck for the shortcut. A Deck: line in the note or selection overrides it; leave blank to use the configured default deck.")
-    .addText((t) =>
-      t.setValue(t2.deck).setPlaceholder(st.defaultDeck || "General").onChange(async (v) => {
+    .setName(t("cards-settings_0177"))
+    .setDesc(t("cards-settings_0178"))
+    .addText((field) =>
+      field.setValue(t2.deck).setPlaceholder(st.defaultDeck || "General").onChange(async (v) => {
         await patchText2Anki({ deck: v });
       })
     );
   new Setting(containerEl)
-    .setName("Text2Anki extra instruction")
-    .setDesc("Optional guidance for the card generator, such as 'focus on definitions'. It cannot change the JSON shape or use outside facts.")
-    .addTextArea((t) => t.setValue(t2.customPrompt).onChange(async (v) => {
+    .setName(t("cards-settings_0179"))
+    .setDesc(t("cards-settings_0180"))
+    .addTextArea((field) => field.setValue(t2.customPrompt).onChange(async (v) => {
       await patchText2Anki({ customPrompt: v });
     }));
   new Setting(containerEl)
-    .setName("Send the current selection")
-    .addButton((b) => b.setButtonText("Send selection now").onClick(() => plugin.runText2AnkiCommand()));
+    .setName(t("cards-settings_0181"))
+    .addButton((b) => b.setButtonText(t("cards-settings_0182")).onClick(() => plugin.runText2AnkiCommand()));
 }
 
 function renderAbout(containerEl, plugin) {
   const version = (plugin.manifest && plugin.manifest.version) || "";
   const card = containerEl.createDiv({ cls: "qt-settings-card" });
-  card.createEl("h3", { text: "Flashcards and vocabulary" });
+  card.createEl("h3", { text: t("cards-settings_0201") });
   card.createEl("p", {
     cls: "setting-item-description",
-    text: "One Markdown note per card. Deck and course are ordinary properties, so cards stay readable, searchable and portable.",
+    text: t("cards-settings_0202"),
   });
   card.createEl("pre", {
     cls: "qt-settings-code",
-    text: `---
-card_id: c-abc123
-item_type: card        # card | vocab
-deck: Spanish verbs
-course: SPAN 101
-card_type: basic       # basic | reversed | cloze
----
-
-## Front
-hablar
-
-## Back
-to speak`,
+    text: t("cards-settings_0203"),
   });
   new Setting(containerEl)
-    .setName("Version")
+    .setName(t("cards-settings_0183"))
     .setDesc(version ? `Cards in MCQ Tracker ${version}.` : "MCQ Tracker")
-    .addButton((b) => b.setButtonText("Open Cards").onClick(() => plugin.activateCards()))
-    .addButton((b) => b.setButtonText("Create a flashcard").onClick(() => plugin.openNewCard()));
+    .addButton((b) => b.setButtonText(t("cards-settings_0184")).onClick(() => plugin.activateCards()))
+    .addButton((b) => b.setButtonText(t("cards-settings_0185")).onClick(() => plugin.openNewCard()));
 }
 
 module.exports = {

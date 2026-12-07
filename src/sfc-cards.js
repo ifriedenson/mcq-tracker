@@ -40,6 +40,7 @@
  *   ```
  */
 const { str } = require("./util");
+const { t, tp } = require("./strings");
 
 const TYPES = ["basic", "reversed", "cloze", "essay", "worked", "sprint", "source"];
 const TYPE_LABELS = {
@@ -374,15 +375,15 @@ function renderSfcCardsBlock(plugin, source, el) {
       }
     } else if (card.type === "essay") {
       const list = cardEl.createDiv({ cls: "qt-sfc-cards-criteria" });
-      for (const criterion of card.criteria) list.createDiv({ cls: "qt-sfc-cards-criterion", text: `• ${criterion}` });
+      for (const criterion of card.criteria) list.createDiv({ cls: "qt-sfc-cards-criterion", text: t("sfc-cards_0001", { criterion }) });
       if (card.model) cardEl.createDiv({ cls: "qt-sfc-cards-model", text: card.model });
       const row = cardEl.createDiv({ cls: "qt-sfc-cards-selfcheck" });
-      row.createEl("button", { text: "Covered it" }).addEventListener("click", () => verdict("Self-checked: covered", true));
-      row.createEl("button", { text: "Needs work" }).addEventListener("click", () => verdict("Self-checked: needs work", false));
+      row.createEl("button", { text: t("sfc-cards_0002") }).addEventListener("click", () => verdict("Self-checked: covered", true));
+      row.createEl("button", { text: t("sfc-cards_0003") }).addEventListener("click", () => verdict("Self-checked: needs work", false));
     } else if (card.type === "worked") {
       const steps = cardEl.createDiv({ cls: "qt-sfc-cards-steps" });
       let shown = 0;
-      const next = cardEl.createEl("button", { cls: "qt-sfc-cards-next", text: "Show next step" });
+      const next = cardEl.createEl("button", { cls: "qt-sfc-cards-next", text: t("sfc-cards_0004") });
       next.addEventListener("click", () => {
         if (shown >= card.steps.length) return;
         steps.createDiv({ cls: "qt-sfc-cards-step", text: card.steps[shown] });

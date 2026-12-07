@@ -1,0 +1,32 @@
+{
+  "quick-add_0001": {
+    "en": "Answer Choices",
+    "ctx": "note heading @266",
+    "vars": []
+  },
+  "quick-add_0002": {
+    "en": "Stimulus",
+    "ctx": "note heading @255",
+    "vars": []
+  },
+  "quick-add_0003": {
+    "en": "Hint",
+    "ctx": "note heading @261",
+    "vars": []
+  },
+  "quick-add_0004": {
+    "en": "Question",
+    "ctx": "note heading @265",
+    "vars": []
+  },
+  "quick-add_0005": {
+    "en": "Answer",
+    "ctx": "note heading @271",
+    "vars": []
+  },
+  "quick-add_0006": {
+    "en": "My Notes",
+    "ctx": "note heading @275",
+    "vars": []
+  }
+}

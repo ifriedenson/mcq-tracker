@@ -9,6 +9,7 @@
  * the quote it was made over, an optional note, a colour and bounded tags.
  */
 const { str } = require("./util");
+const { t, tp } = require("./strings");
 
 const COLORS = ["yellow", "green", "blue", "red", "purple"];
 const MAX_ANNOTATIONS = 2000;
@@ -221,7 +222,7 @@ function epubAnnotationLink(epubPath, chapter, id) {
 
 function describeAnnotation(annotation) {
   const entry = normalizeAnnotation(annotation);
-  if (!entry) return "That is not an EPUB annotation.";
+  if (!entry) return t("epub-annotations_0001");
   return `chapter ${entry.chapter}, “${entry.quote.length > 60 ? entry.quote.slice(0, 60) + "…" : entry.quote}”${entry.note ? ` — ${entry.note}` : ""}`;
 }
 

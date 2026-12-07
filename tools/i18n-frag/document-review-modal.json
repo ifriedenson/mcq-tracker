@@ -1,0 +1,132 @@
+{
+  "document-review-modal_0001": {
+    "en": "Choose...",
+    "ctx": "dropdown option @53",
+    "vars": []
+  },
+  "document-review-modal_0002": {
+    "en": "File",
+    "ctx": ".setName @40",
+    "vars": []
+  },
+  "document-review-modal_0003": {
+    "en": "Choose file...",
+    "ctx": ".setButtonText @50",
+    "vars": []
+  },
+  "document-review-modal_0004": {
+    "en": "...or a file in your vault",
+    "ctx": ".setName @52",
+    "vars": []
+  },
+  "document-review-modal_0005": {
+    "en": "Use this type",
+    "ctx": ".setName @136",
+    "vars": []
+  },
+  "document-review-modal_0006": {
+    "en": "Auto-detect is shown first, but the final choice is yours.",
+    "ctx": ".setDesc @137",
+    "vars": []
+  },
+  "document-review-modal_0007": {
+    "en": "Review a document",
+    "ctx": "prop text: @34",
+    "vars": []
+  },
+  "document-review-modal_0008": {
+    "en": "Reads the document's text locally, suggests whether it is multiple choice, free response, flashcards or course notes, and shows why. Nothing is sent anywhere and nothing is written until you choose an importer.",
+    "ctx": "prop text: @37",
+    "vars": []
+  },
+  "document-review-modal_0009": {
+    "en": "Image-only scans need OCR before this step. If the PDF has no text layer, this will stop and say so instead of guessing.",
+    "ctx": "prop text: @66",
+    "vars": []
+  },
+  "document-review-modal_0010": {
+    "en": "Cancel",
+    "ctx": "prop text: @69",
+    "vars": []
+  },
+  "document-review-modal_0011": {
+    "en": "Analyze",
+    "ctx": "prop text: @70",
+    "vars": []
+  },
+  "document-review-modal_0012": {
+    "en": "Reading the document...",
+    "ctx": "prop text: @81",
+    "vars": []
+  },
+  "document-review-modal_0013": {
+    "en": "Starting...",
+    "ctx": "prop text: @83",
+    "vars": []
+  },
+  "document-review-modal_0014": {
+    "en": "This document was not classified",
+    "ctx": "prop text: @97",
+    "vars": []
+  },
+  "document-review-modal_0015": {
+    "en": "Back",
+    "ctx": "prop text: @99",
+    "vars": []
+  },
+  "document-review-modal_0016": {
+    "en": "Close",
+    "ctx": "prop text: @100",
+    "vars": []
+  },
+  "document-review-modal_0017": {
+    "en": "Why:",
+    "ctx": "prop text: @120",
+    "vars": []
+  },
+  "document-review-modal_0018": {
+    "en": "Page",
+    "ctx": "prop text: @127",
+    "vars": []
+  },
+  "document-review-modal_0019": {
+    "en": "Looks like",
+    "ctx": "prop text: @128",
+    "vars": []
+  },
+  "document-review-modal_0020": {
+    "en": "The file is checked first. If it has readable text, the next step connects AI; you can still make course notes instead.",
+    "ctx": "prop text: @153",
+    "vars": []
+  },
+  "document-review-modal_0021": {
+    "en": "MCQ Tracker is off. Turn it on under Settings, Global, Modules to import questions.",
+    "ctx": "prop text: @156",
+    "vars": []
+  },
+  "document-review-modal_0022": {
+    "en": "FRQ question notes are still planned. For now this can become a course note with the prompt and rubric text.",
+    "ctx": "prop text: @160",
+    "vars": []
+  },
+  "document-review-modal_0023": {
+    "en": "Direct card extraction from a document is not wired yet. Make a course note, then use Cards: extract cards from this note.",
+    "ctx": "prop text: @163",
+    "vars": []
+  },
+  "document-review-modal_0024": {
+    "en": "Back",
+    "ctx": "prop text: @167",
+    "vars": []
+  },
+  "document-review-modal_0025": {
+    "en": "Import questions",
+    "ctx": "prop text: @170",
+    "vars": []
+  },
+  "document-review-modal_0026": {
+    "en": "Import course notes",
+    "ctx": "prop text: @173",
+    "vars": []
+  }
+}

@@ -11,6 +11,7 @@ const { hashString, str } = require("./util");
 const { ankiTiming } = require("./anki-schedule");
 const { buildSqlite } = require("./sqlite-write");
 const { zipStore } = require("./zip-write");
+const { t, tp } = require("./strings");
 
 const MODEL_BASIC = 1001;
 const MODEL_CLOZE = 1002;
@@ -216,7 +217,7 @@ function buildApkg(records, options) {
     }
     noteIndex++;
   }
-  if (!notes.length) throw new Error("No cards with front text can be exported to Anki.");
+  if (!notes.length) throw new Error(t("apkg-export_0001"));
   const col = [
     1,
     nowSec,
@@ -255,7 +256,7 @@ function apkgMediaWarning(records) {
 }
 
 function apkgExportHint() {
-  return "Anki package: save the .apkg and open it with File → Import in Anki. Basic, reversed, cloze and multiple-choice cards are written as normal notes; images and audio are not bundled. Anki will schedule the imported cards as new.";
+  return t("apkg-export_0002");
 }
 
 module.exports = {

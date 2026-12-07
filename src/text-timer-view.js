@@ -4,6 +4,7 @@
  * deliberately plain text and does not write the note or record study time.
  */
 const { MarkdownRenderChild } = require("obsidian");
+const { t, tp } = require("./strings");
 const {
   currentTextTimerElapsed,
   formatTextTimerClock,
@@ -83,11 +84,11 @@ class TextTimerBlock extends MarkdownRenderChild {
     const controls = root.createDiv({ cls: "qt-text-timer-controls" });
     this.clockEl = controls.createSpan({ cls: "qt-text-timer-clock", text: "0:00" });
     this.clockEl.setAttr("aria-live", "polite");
-    this.toggleEl = controls.createEl("button", { cls: "qt-text-timer-toggle", text: "Start" });
+    this.toggleEl = controls.createEl("button", { cls: "qt-text-timer-toggle", text: t("text-timer-view_0001") });
     this.toggleEl.addEventListener("click", () => this.toggle().catch(() => {}));
-    const reset = controls.createEl("button", { cls: "qt-text-timer-reset", text: "Reset" });
+    const reset = controls.createEl("button", { cls: "qt-text-timer-reset", text: t("text-timer-view_0002") });
     reset.addEventListener("click", () => this.reset().catch(() => {}));
-    root.createDiv({ cls: "qt-text-timer-hint", text: "Counts up while you read. It does not change your study history." });
+    root.createDiv({ cls: "qt-text-timer-hint", text: t("text-timer-view_0003") });
     this.messageEl = root.createDiv({ cls: "qt-text-timer-message", text: this.message });
     this.paint();
     this.syncTicker();

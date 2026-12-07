@@ -1,0 +1,24 @@
+{
+  "ai-connection_0001": {
+    "en": "{running}, but no AI provider is connected yet. Add a provider key in Settings > Study agent > AI, then import again.",
+    "ctx": "prop text: @125",
+    "vars": [
+      "running"
+    ]
+  },
+  "ai-connection_0002": {
+    "en": "{running} and answering normally. Import the file again whenever you are ready.",
+    "ctx": "prop text: @127",
+    "vars": [
+      "running"
+    ]
+  },
+  "ai-connection_0003": {
+    "en": "{where} {why}",
+    "ctx": "prop text: @135",
+    "vars": [
+      "where",
+      "why"
+    ]
+  }
+}

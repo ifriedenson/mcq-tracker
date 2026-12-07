@@ -13,14 +13,15 @@ const courseIdentity = require("./course-identity");
 const { creditOf } = require("./history");
 const fsrs = require("./fsrs");
 const fsrsLib = require("./fsrs-lib");
+const { t, tp } = require("./strings");
 
 /** Mastery bands for one question, weakest first. Untried notes stay visible at the start. */
 const MASTERY_BANDS = [
-  { id: "untried", label: "Not tried" },
-  { id: "weak", label: "Needs work" },
-  { id: "developing", label: "Developing" },
-  { id: "strong", label: "Strong" },
-  { id: "mastered", label: "Mastered" },
+  { id: "untried", label: t("progress_0001") },
+  { id: "weak", label: t("progress_0002") },
+  { id: "developing", label: t("progress_0003") },
+  { id: "strong", label: t("progress_0004") },
+  { id: "mastered", label: t("progress_0005") },
 ];
 
 /** The finite mastery windows the page offers. 0 means all time. */

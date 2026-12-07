@@ -1,0 +1,167 @@
+{
+  "ocr-modal_0001": {
+    "en": "Choose...",
+    "ctx": "dropdown option @79",
+    "vars": []
+  },
+  "ocr-modal_0002": {
+    "en": "PDF",
+    "ctx": ".setName @66",
+    "vars": []
+  },
+  "ocr-modal_0003": {
+    "en": "Choose PDF...",
+    "ctx": ".setButtonText @76",
+    "vars": []
+  },
+  "ocr-modal_0004": {
+    "en": "...or a PDF in your vault",
+    "ctx": ".setName @78",
+    "vars": []
+  },
+  "ocr-modal_0005": {
+    "en": "Pages",
+    "ctx": ".setName @91",
+    "vars": []
+  },
+  "ocr-modal_0006": {
+    "en": "Blank means every page. Example: 1-3 or 2,4.",
+    "ctx": ".setDesc @92",
+    "vars": []
+  },
+  "ocr-modal_0007": {
+    "en": "All",
+    "ctx": ".setPlaceholder @93",
+    "vars": []
+  },
+  "ocr-modal_0008": {
+    "en": "Save the OCR note in",
+    "ctx": ".setName @95",
+    "vars": []
+  },
+  "ocr-modal_0009": {
+    "en": "The folder is created if it does not exist.",
+    "ctx": ".setDesc @96",
+    "vars": []
+  },
+  "ocr-modal_0010": {
+    "en": "Note title",
+    "ctx": ".setName @102",
+    "vars": []
+  },
+  "ocr-modal_0011": {
+    "en": "The date is already included in the default.",
+    "ctx": ".setDesc @103",
+    "vars": []
+  },
+  "ocr-modal_0012": {
+    "en": "I understand page images are sent to my AI provider",
+    "ctx": ".setName @106",
+    "vars": []
+  },
+  "ocr-modal_0013": {
+    "en": "OCR a scanned PDF with AI vision",
+    "ctx": "prop text: @56",
+    "vars": []
+  },
+  "ocr-modal_0014": {
+    "en": "Renders the selected PDF pages locally, sends each page image to your Direct AI provider, and returns editable text. This is opt-in and uses your provider key and credit. No OCR engine is bundled with the plugin.",
+    "ctx": "prop text: @59",
+    "vars": []
+  },
+  "ocr-modal_0015": {
+    "en": "Page images can contain names, handwriting or other personal information. Only the pages you choose are sent, and only after you confirm below. Nothing is uploaded automatically.",
+    "ctx": "prop text: @63",
+    "vars": []
+  },
+  "ocr-modal_0016": {
+    "en": "Cancel",
+    "ctx": "prop text: @114",
+    "vars": []
+  },
+  "ocr-modal_0017": {
+    "en": "Read pages",
+    "ctx": "prop text: @115",
+    "vars": []
+  },
+  "ocr-modal_0018": {
+    "en": "Vision OCR requires AI features on and the Direct AI backend. OpenCode cannot receive page images through this plugin.",
+    "ctx": "prop text: @119",
+    "vars": []
+  },
+  "ocr-modal_0019": {
+    "en": "Reading the pages...",
+    "ctx": "prop text: @147",
+    "vars": []
+  },
+  "ocr-modal_0020": {
+    "en": "Starting...",
+    "ctx": "prop text: @149",
+    "vars": []
+  },
+  "ocr-modal_0021": {
+    "en": "Review the OCR text",
+    "ctx": "prop text: @172",
+    "vars": []
+  },
+  "ocr-modal_0022": {
+    "en": "Edit anything that was misread. The saved note records the source PDF, method and date, and keeps the text as ordinary Markdown.",
+    "ctx": "prop text: @175",
+    "vars": []
+  },
+  "ocr-modal_0023": {
+    "en": "OCR text",
+    "ctx": "prop \"aria-label\": @181",
+    "vars": []
+  },
+  "ocr-modal_0024": {
+    "en": "Back",
+    "ctx": "prop text: @187",
+    "vars": []
+  },
+  "ocr-modal_0025": {
+    "en": "Save OCR note",
+    "ctx": "prop text: @188",
+    "vars": []
+  },
+  "ocr-modal_0026": {
+    "en": "Saving the OCR note...",
+    "ctx": "prop text: @198",
+    "vars": []
+  },
+  "ocr-modal_0027": {
+    "en": "Vision OCR did not finish",
+    "ctx": "prop text: @223",
+    "vars": []
+  },
+  "ocr-modal_0028": {
+    "en": "Back",
+    "ctx": "prop text: @227",
+    "vars": []
+  },
+  "ocr-modal_0029": {
+    "en": "Close",
+    "ctx": "prop text: @228",
+    "vars": []
+  },
+  "ocr-modal_0030": {
+    "en": "OCR note created",
+    "ctx": "prop text: @233",
+    "vars": []
+  },
+  "ocr-modal_0031": {
+    "en": "You can now review or import the OCR note with the normal document review and course-notes flows.",
+    "ctx": "prop text: @236",
+    "vars": []
+  },
+  "ocr-modal_0032": {
+    "en": "Close",
+    "ctx": "prop text: @238",
+    "vars": []
+  },
+  "ocr-modal_0033": {
+    "en": "Open note",
+    "ctx": "prop text: @239",
+    "vars": []
+  }
+}

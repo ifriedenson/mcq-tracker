@@ -1,0 +1,26 @@
+{
+  "quizport_issue_object": {
+    "en": "Add a QuizPort object with a questions array, or a question array.",
+    "es": "Añadir un objeto QuizPort con una lista de preguntas, o una lista de preguntas.",
+    "ctx": "issue text (quizport.js)",
+    "vars": []
+  },
+  "quizport_issue_empty": {
+    "en": "This QuizPort quiz has no questions.",
+    "es": "Este cuestionario QuizPort no tiene preguntas.",
+    "ctx": "issue text (quizport.js)",
+    "vars": []
+  },
+  "quizport_issue_file": {
+    "en": "Add QuizPort JSON or a file: path.",
+    "es": "Añadir JSON de QuizPort o una ruta de archivo.",
+    "ctx": "issue text (quizport.js)",
+    "vars": []
+  },
+  "quizport_issue_json": {
+    "en": "That quizport block is not valid JSON.",
+    "es": "Ese bloque quizport no es JSON válido.",
+    "ctx": "issue text (quizport.js)",
+    "vars": []
+  }
+}

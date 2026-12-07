@@ -1,4 +1,5 @@
 "use strict";
+const { t, tp } = require("./strings");
 /*
  * Quiz Blocks-style note gating.
  *
@@ -47,9 +48,9 @@ function begin(el, total) {
   if (!hidden.length) return null;
 
   const panel = el.createDiv({ cls: "qt-quiz-note-gate" });
-  panel.createDiv({ cls: "qt-quiz-note-gate-title", text: "Finish the quiz to unlock this note" });
-  const progress = panel.createDiv({ cls: "qt-quiz-note-gate-progress", text: `0 of ${total} answered` });
-  panel.createDiv({ cls: "qt-quiz-note-gate-hint", text: "Answer every question above; the rest of the note will appear." });
+  panel.createDiv({ cls: "qt-quiz-note-gate-title", text: t("quiz-note-gate_0002") });
+  const progress = panel.createDiv({ cls: "qt-quiz-note-gate-progress", text: tp("quiz-note-gate_progress", 0, { total }) });
+  panel.createDiv({ cls: "qt-quiz-note-gate-hint", text: t("quiz-note-gate_0004") });
 
   let open = false;
   const unlock = () => {
@@ -63,7 +64,7 @@ function begin(el, total) {
   };
   const update = (answered) => {
     if (open) return;
-    progress.setText(`${answered} of ${total} answered`);
+    progress.setText(tp("quiz-note-gate_progress", answered, { total }));
     if (answered >= total) unlock();
   };
   return { update, unlock };

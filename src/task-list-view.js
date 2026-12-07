@@ -5,6 +5,7 @@ const { localDate } = require("./util");
 const { formatTaskTime, previewTaskEntry } = require("./task-dates");
 const { agendaSections, compareStudyTasks, isHighPriority, normalizeStudyTasks, taskSummary } = require("./study-workspace");
 const { taskIcon, paintStarButton, iconPill } = require("./view-helpers");
+const { t, tp } = require("./strings");
 
 /*
  * The sidebar task list: the same local `studyTasks` rows the Study Workspace
@@ -89,9 +90,9 @@ class TaskListView extends ItemView {
 
     if (!this.plugin.studyTasksEnabled()) {
       const card = root.createDiv({ cls: "qt-task-list-empty" });
-      card.createEl("h3", { text: "Tasks are off" });
-      card.createDiv({ cls: "qt-task-list-meta", text: "Turn on Tasks in Settings, Global, Modules to use the task list." });
-      card.createEl("button", { text: "Open settings", cls: "mod-cta" }).addEventListener("click", () => this.plugin.openSettings());
+      card.createEl("h3", { text: t("task-list-view_0003") });
+      card.createDiv({ cls: "qt-task-list-meta", text: t("task-list-view_0004") });
+      card.createEl("button", { text: t("task-list-view_0005"), cls: "mod-cta" }).addEventListener("click", () => this.plugin.openSettings());
       return;
     }
 
@@ -101,12 +102,12 @@ class TaskListView extends ItemView {
 
     const head = root.createDiv({ cls: "qt-task-list-head" });
     const titlebar = head.createDiv({ cls: "qt-task-list-titlebar" });
-    titlebar.createEl("h2", { text: "Tasks" });
+    titlebar.createEl("h2", { text: t("task-list-view_0006") });
     titlebar.createSpan({ cls: "qt-task-list-badge", text: `${summary.open}/${summary.total}`, attr: { "aria-hidden": "true" } });
     // The badge shows "3/7"; assistive technology gets the sentence instead.
     titlebar.createSpan({ cls: "qt-sr-only", text: `${summary.open} open of ${summary.total} tasks` });
     const agenda = this.plugin.settings.studyTasks.agenda === true;
-    const layout = titlebar.createDiv({ cls: "qt-task-list-layout", attr: { role: "group", "aria-label": "Task list layout" } });
+    const layout = titlebar.createDiv({ cls: "qt-task-list-layout", attr: { role: "group", "aria-label": t("task-list-view_0007") } });
     for (const [id, label] of [["list", "List"], ["agenda", "Agenda"]]) {
       const active = (id === "agenda") === agenda;
       const tab = layout.createEl("button", {
@@ -127,16 +128,16 @@ class TaskListView extends ItemView {
       text: `${summary.open} open · ${summary.overdue} overdue · ${summary.dueToday} due today`,
     });
     sub
-      .createEl("button", { text: "Workspace", cls: "qt-link qt-task-list-open" })
+      .createEl("button", { text: t("task-list-view_0008"), cls: "qt-link qt-task-list-open" })
       .addEventListener("click", () => this.plugin.activateStudyWorkspace("tasks"));
     sub
-      .createEl("button", { text: "Mirror to note", cls: "qt-link qt-task-list-open", attr: { title: "Copy the tasks into a note for search and other plugins" } })
+      .createEl("button", { text: t("task-list-view_0009"), cls: "qt-link qt-task-list-open", attr: { title: "Copy the tasks into a note for search and other plugins" } })
       .addEventListener("click", async () => {
         try {
           const result = await this.plugin.syncStudyTasksToNote();
           new Notice(`Mirrored ${result.open} open task${result.open === 1 ? "" : "s"} to ${result.path}.`);
         } catch (error) {
-          new Notice("Could not mirror the tasks.");
+          new Notice(t("task-list-view_0001"));
         }
         this.render();
       });
@@ -146,25 +147,25 @@ class TaskListView extends ItemView {
     const title = top.createEl("input", {
       type: "text",
       cls: "qt-input qt-task-list-new",
-      attr: { placeholder: "What needs doing?", "aria-label": "New task", name: "qt-task-title", autocomplete: "off" },
+      attr: { placeholder: t("task-list-view_0010"), "aria-label": t("task-list-view_0011"), name: "qt-task-title", autocomplete: "off" },
     });
     const addRow = form.createDiv({ cls: "qt-task-list-add-row" });
     const due = addRow.createEl("input", {
       type: "date",
       cls: "qt-input qt-task-list-date",
-      attr: { "aria-label": "Due date", title: "Due date", name: "qt-task-due" },
+      attr: { "aria-label": t("task-list-view_0012"), title: "Due date", name: "qt-task-due" },
     });
     const tags = addRow.createEl("input", {
       type: "text",
       cls: "qt-input qt-task-list-new-tags",
-      attr: { placeholder: "#tags", "aria-label": "Tags", title: "Tags, separated by commas", name: "qt-task-tags", autocomplete: "off" },
+      attr: { placeholder: t("task-list-view_0013"), "aria-label": t("task-list-view_0014"), title: "Tags, separated by commas", name: "qt-task-tags", autocomplete: "off" },
     });
     // The add row can make the next task high priority; normal stays the default.
     let addHigh = false;
     const priority = addRow.createEl("button", {
       cls: "qt-task-list-add-priority",
       attr: {
-        "aria-label": "Make the next task high priority",
+        "aria-label": t("task-list-view_0015"),
         "aria-pressed": "false",
         title: "Mark the next task high priority",
       },
@@ -172,7 +173,7 @@ class TaskListView extends ItemView {
     const paintAddPriority = (active) => {
       priority.empty();
       taskIcon(priority, "star", "qt-task-ic");
-      priority.createSpan({ text: " High" });
+      priority.createSpan({ text: t("task-list-view_0016") });
       priority.toggleClass("is-active", active);
       priority.setAttribute("aria-pressed", active ? "true" : "false");
     };
@@ -185,7 +186,7 @@ class TaskListView extends ItemView {
     const add = async () => {
       if (!String(title.value || "").trim()) {
         // Explain the no-op instead of returning silently.
-        preview.setText("Give the task a name first.");
+        preview.setText(t("task-list-view_0002"));
         if (typeof title.focus === "function") title.focus();
         return;
       }
@@ -200,7 +201,7 @@ class TaskListView extends ItemView {
       this.focusNewAfterRender = true;
       this.render();
     };
-    top.createEl("button", { text: "Add", cls: "mod-cta qt-task-list-add-button" }).addEventListener("click", add);
+    top.createEl("button", { text: t("task-list-view_0017"), cls: "mod-cta qt-task-list-add-button" }).addEventListener("click", add);
     for (const field of [title, tags]) {
       field.addEventListener("keydown", (event) => {
         if (!event || event.key !== "Enter") return;
@@ -232,7 +233,7 @@ class TaskListView extends ItemView {
     };
     for (const field of [title, due, tags]) field.addEventListener("input", updatePreview);
     updatePreview();
-    root.createDiv({ cls: "qt-task-list-hint", text: "Name a day, time or repeat in the title — e.g. tomorrow, at 3pm, every Monday." });
+    root.createDiv({ cls: "qt-task-list-hint", text: t("task-list-view_0018") });
     if (this.focusNewAfterRender) {
       this.focusNewAfterRender = false;
       if (typeof title.focus === "function") title.focus();
@@ -255,7 +256,7 @@ class TaskListView extends ItemView {
       for (const tag of tagNames) {
         const chip = filters.createEl("button", {
         cls: "qt-task-chip qt-task-filter",
-        text: `#${tag}`,
+        text: t("task-list-view_0019", { tag }),
         attr: { "aria-label": tag === this.tagFilter ? "Show all tasks" : `Show tasks tagged #${tag}` },
       });
         if (tag === this.tagFilter) chip.addClass("is-active");
@@ -268,7 +269,7 @@ class TaskListView extends ItemView {
       }
       if (this.tagFilter) {
         filters
-          .createEl("button", { cls: "qt-link qt-task-list-filter-clear", text: "Clear" })
+          .createEl("button", { cls: "qt-link qt-task-list-filter-clear", text: t("task-list-view_0020") })
           .addEventListener("click", () => {
             this.tagFilter = "";
             this.render();
@@ -277,7 +278,7 @@ class TaskListView extends ItemView {
     }
 
     if (!tasks.length) {
-      root.createDiv({ cls: "qt-task-list-empty", text: "No tasks yet. Add one above, or generate exam tasks in the Study Workspace." });
+      root.createDiv({ cls: "qt-task-list-empty", text: t("task-list-view_0021") });
       return;
     }
     if (!visible.length) {
@@ -324,17 +325,17 @@ class TaskListView extends ItemView {
     if (isHighPriority(task)) iconPill(meta, "qt-task-pill qt-task-high", "star", "High");
     const repeatName = task.repeat === "weekday" ? "weekdays" : task.repeat;
     if (repeatName) iconPill(meta, "qt-task-pill qt-task-repeat", "repeat", repeatName);
-    if (task.source === "exam") meta.createSpan({ cls: "qt-task-pill qt-task-source", text: "exam plan" });
+    if (task.source === "exam") meta.createSpan({ cls: "qt-task-pill qt-task-source", text: t("task-list-view_0022") });
 
     const tags = this.tagsOf(task);
     for (const tag of tags) {
       const chip = meta.createEl("button", {
         cls: "qt-task-chip qt-task-row-chip",
-        text: `#${tag}`,
-        attr: { "aria-label": `Show tasks tagged #${tag}`, "aria-pressed": tag === this.tagFilter ? "true" : "false" },
+        text: t("task-list-view_0023", { tag }),
+        attr: { "aria-label": t("task-list-view_0024", { tag }), "aria-pressed": tag === this.tagFilter ? "true" : "false" },
       });
       if (tag === this.tagFilter) chip.addClass("is-active");
-      chip.setAttr("title", `Show tasks tagged #${tag}`);
+      chip.setAttr("title", t("task-list-view_0029", { tag }));
       chip.addEventListener("click", () => {
         this.tagFilter = this.tagFilter === tag ? "" : tag;
         this.render();
@@ -342,9 +343,9 @@ class TaskListView extends ItemView {
     }
     const edit = meta.createEl("button", { cls: "qt-task-tag-edit", text: "" });
     taskIcon(edit, "plus", "qt-task-ic");
-    if (!tags.length) edit.createSpan({ text: " tag" });
+    if (!tags.length) edit.createSpan({ text: t("task-list-view_0025") });
     edit.setAttr("aria-label", `Edit tags for ${task.title}`);
-    edit.setAttr("title", "Edit tags");
+    edit.setAttr("title", t("task-list-view_0030"));
     edit.addEventListener("click", () => {
       this.tagEditor = this.tagEditor === task.id ? "" : task.id;
       this.render();
@@ -354,7 +355,7 @@ class TaskListView extends ItemView {
       const input = meta.createEl("input", {
         type: "text",
         cls: "qt-input qt-task-tag-input",
-        attr: { "aria-label": `Tags for ${task.title}`, placeholder: "#math, exam" },
+        attr: { "aria-label": `Tags for ${task.title}`, placeholder: t("task-list-view_0026") },
       });
       input.value = tags.join(", ");
       const save = async () => {
@@ -405,7 +406,7 @@ class TaskListView extends ItemView {
       attr: { "aria-label": `Repeat for ${task.title}: ${task.repeat || "off"}`, title: "Cycle repeat: off, daily, weekdays, weekly" },
     });
     taskIcon(repeat, "repeat", "qt-task-ic");
-    repeat.createSpan({ text: ` ${repeatName2}` });
+    repeat.createSpan({ text: t("task-list-view_0027", { repeatName2 }) });
     repeat.addEventListener("click", async () => {
       const next = !task.repeat ? "daily" : task.repeat === "daily" ? "weekday" : task.repeat === "weekday" ? "weekly" : "";
       const name = next === "weekday" ? "weekdays" : next || "off";
@@ -427,7 +428,7 @@ class TaskListView extends ItemView {
   renderAgenda(root, tasks, today) {
     const sections = agendaSections(tasks, today);
     if (!sections.length) {
-      root.createDiv({ cls: "qt-task-list-empty", text: "Nothing scheduled. Add a task above." });
+      root.createDiv({ cls: "qt-task-list-empty", text: t("task-list-view_0028") });
       return;
     }
     const host = root.createDiv({ cls: "qt-task-list-agenda" });

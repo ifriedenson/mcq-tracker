@@ -1,0 +1,112 @@
+{
+  "graph-history_snapshot_list": {
+    "en": "The expression list snapshot is not a list.",
+    "es": "La captura de la lista de expresiones no es una lista.",
+    "ctx": "refusal",
+    "vars": []
+  },
+  "graph-history_nothing_undo": {
+    "en": "Nothing to undo.",
+    "es": "Nada que deshacer.",
+    "ctx": "refusal",
+    "vars": []
+  },
+  "graph-history_nothing_redo": {
+    "en": "Nothing to redo.",
+    "es": "Nada que rehacer.",
+    "ctx": "refusal",
+    "vars": []
+  },
+  "graph-history_rows_list": {
+    "en": "The expression list is not a list.",
+    "es": "La lista de expresiones no es una lista.",
+    "ctx": "refusal",
+    "vars": []
+  },
+  "graph-history_no_position": {
+    "en": "There is no expression at that position.",
+    "es": "No hay ninguna expresión en esa posición.",
+    "ctx": "refusal",
+    "vars": []
+  },
+  "graph-history_no_dup_folder": {
+    "en": "Folders cannot be duplicated.",
+    "es": "Las carpetas no se pueden duplicar.",
+    "ctx": "refusal",
+    "vars": []
+  },
+  "graph-history_list.one": {
+    "en": "The list has {count} expression.",
+    "es": "La lista tiene {count} expresión.",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "graph-history_list.other": {
+    "en": "The list has {count} expressions.",
+    "es": "La lista tiene {count} expresiones.",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "graph-history_undid": {
+    "en": "Undid the last expression change. {summary}",
+    "es": "Último cambio deshecho. {summary}",
+    "ctx": "history message",
+    "vars": [
+      "summary"
+    ]
+  },
+  "graph-history_redid": {
+    "en": "Redid the expression change. {summary}",
+    "es": "Cambio rehecho. {summary}",
+    "ctx": "history message",
+    "vars": [
+      "summary"
+    ]
+  },
+  "graph-history_duplicated": {
+    "en": "Duplicated expression {index}. {summary}",
+    "es": "Expresión {index} duplicada. {summary}",
+    "ctx": "history message",
+    "vars": [
+      "index",
+      "summary"
+    ]
+  },
+  "graph-history_added": {
+    "en": "Added an expression. {summary}",
+    "es": "Expresión añadida. {summary}",
+    "ctx": "history message",
+    "vars": [
+      "summary"
+    ]
+  },
+  "graph-history_removed": {
+    "en": "Removed expression {index}. {summary}",
+    "es": "Expresión {index} eliminada. {summary}",
+    "ctx": "history message",
+    "vars": [
+      "index",
+      "summary"
+    ]
+  },
+  "graph-history_folders": {
+    "en": "Changed the folders. {summary}",
+    "es": "Carpetas modificadas. {summary}",
+    "ctx": "history message",
+    "vars": [
+      "summary"
+    ]
+  },
+  "graph-history_changed": {
+    "en": "Expression list changed. {summary}",
+    "es": "Lista de expresiones modificada. {summary}",
+    "ctx": "history message",
+    "vars": [
+      "summary"
+    ]
+  }
+}

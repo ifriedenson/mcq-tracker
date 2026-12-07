@@ -1,0 +1,230 @@
+{
+  "assignments-settings_0001": {
+    "en": "Assignments and grades",
+    "es": "Tareas y notas",
+    "ctx": ".setName @58",
+    "vars": []
+  },
+  "assignments-settings_0002": {
+    "en": "Enable Assignments",
+    "es": "Activar las tareas",
+    "ctx": ".setName @61",
+    "vars": []
+  },
+  "assignments-settings_0003": {
+    "en": "Adds the gradebook and task view, its ribbon button and commands.",
+    "es": "Añade el libro de calificaciones y la vista de tareas, su botón en la cinta y sus comandos.",
+    "ctx": ".setDesc @62",
+    "vars": []
+  },
+  "assignments-settings_0004": {
+    "en": "Assignments folder",
+    "es": "Carpeta de tareas",
+    "ctx": ".setName @73",
+    "vars": []
+  },
+  "assignments-settings_0005": {
+    "en": "New assignment notes go here unless you choose another folder. Existing assignment notes are found anywhere in the vault.",
+    "es": "Las notas de tareas nuevas van aquí salvo que se elija otra carpeta. Las notas de tareas existentes se encuentran en cualquier parte del vault.",
+    "ctx": ".setDesc @74",
+    "vars": []
+  },
+  "assignments-settings_0006": {
+    "en": "Assignments",
+    "es": "Tareas",
+    "ctx": ".setPlaceholder @76",
+    "vars": []
+  },
+  "assignments-settings_0007": {
+    "en": "Category weights",
+    "es": "Pesos por categoría",
+    "ctx": ".setName @108",
+    "vars": []
+  },
+  "assignments-settings_0008": {
+    "en": "Add an assignment",
+    "es": "Añadir una tarea",
+    "ctx": ".setName @129",
+    "vars": []
+  },
+  "assignments-settings_0009": {
+    "en": "Create a note in the assignments folder with a Tasks-compatible due date.",
+    "es": "Crear una nota en la carpeta de tareas con una fecha de vencimiento compatible con Tasks.",
+    "ctx": ".setDesc @130",
+    "vars": []
+  },
+  "assignments-settings_0010": {
+    "en": "Add assignment",
+    "es": "Añadir tarea",
+    "ctx": ".setButtonText @131",
+    "vars": []
+  },
+  "assignments-settings_0011": {
+    "en": "Open the gradebook",
+    "es": "Abrir el libro de calificaciones",
+    "ctx": ".setName @133",
+    "vars": []
+  },
+  "assignments-settings_0012": {
+    "en": "Courses, weighted grades, the GPA and the task list.",
+    "es": "Asignaturas, notas ponderadas, la nota media (GPA) y la lista de tareas.",
+    "ctx": ".setDesc @134",
+    "vars": []
+  },
+  "assignments-settings_0013": {
+    "en": "Open Assignments",
+    "es": "Abrir las tareas",
+    "ctx": ".setButtonText @135",
+    "vars": []
+  },
+  "assignments-settings_0014": {
+    "en": "Credits, target grade and final weight for this course.",
+    "es": "Créditos, nota objetivo y peso del examen final para esta asignatura.",
+    "ctx": ".setDesc @175",
+    "vars": []
+  },
+  "assignments-settings_0015": {
+    "en": "credits",
+    "es": "créditos",
+    "ctx": ".setPlaceholder @180",
+    "vars": []
+  },
+  "assignments-settings_0016": {
+    "en": "target %",
+    "es": "objetivo %",
+    "ctx": ".setPlaceholder @192",
+    "vars": []
+  },
+  "assignments-settings_0017": {
+    "en": "final %",
+    "es": "final %",
+    "ctx": ".setPlaceholder @204",
+    "vars": []
+  },
+  "assignments-settings_0018": {
+    "en": "Add a course",
+    "es": "Añadir una asignatura",
+    "ctx": ".setName @215",
+    "vars": []
+  },
+  "assignments-settings_0019": {
+    "en": "Then set its credits and target. Course names match the assignment's course property, ignoring case.",
+    "es": "Después, fija sus créditos y su objetivo. Los nombres de asignatura coinciden con la propiedad course de la tarea, sin distinguir mayúsculas.",
+    "ctx": ".setDesc @216",
+    "vars": []
+  },
+  "assignments-settings_0020": {
+    "en": "e.g. CHEM 101",
+    "es": "p. ej., CHEM 101",
+    "ctx": ".setPlaceholder @217",
+    "vars": []
+  },
+  "assignments-settings_0021": {
+    "en": "Add",
+    "es": "Añadir",
+    "ctx": ".setButtonText @219",
+    "vars": []
+  },
+  "assignments-settings_0022": {
+    "en": "How grades are calculated",
+    "es": "Cómo se calculan las notas",
+    "ctx": ".setName @232",
+    "vars": []
+  },
+  "assignments-settings_0023": {
+    "en": "Assignments are Tasks-compatible",
+    "es": "Las tareas son compatibles con Tasks",
+    "ctx": ".setName @243",
+    "vars": []
+  },
+  "assignments-settings_0024": {
+    "en": "Each new assignment includes a checkbox line with its due date (📅) so Tasks, Dataview and similar plugins can query it.",
+    "es": "Cada tarea nueva incluye una línea con casilla y su fecha de vencimiento (📅) para que Tasks, Dataview y plugins similares puedan consultarla.",
+    "ctx": ".setDesc @244",
+    "vars": []
+  },
+  "assignments-settings_0025": {
+    "en": "Open the assignment note format",
+    "es": "Abrir el formato de nota de tarea",
+    "ctx": ".setButtonText @245",
+    "vars": []
+  },
+  "assignments-settings_0026": {
+    "en": "Local only",
+    "es": "Solo local",
+    "ctx": ".setName @247",
+    "vars": []
+  },
+  "assignments-settings_0027": {
+    "en": "No third-party gradebook, analytics service or network request is used. The calculation runs in the plugin.",
+    "es": "No se usa ningún libro de calificaciones de terceros, ningún servicio de análisis ni ninguna petición de red. El cálculo se ejecuta en el plugin.",
+    "ctx": ".setDesc @248",
+    "vars": []
+  },
+  "assignments-settings_0028": {
+    "en": "Open Assignments",
+    "es": "Abrir las tareas",
+    "ctx": ".setButtonText @249",
+    "vars": []
+  },
+  "assignments-settings_0029": {
+    "en": "Grading",
+    "es": "Calificación",
+    "ctx": "prop label: @8",
+    "vars": []
+  },
+  "assignments-settings_0030": {
+    "en": "Courses",
+    "es": "Asignaturas",
+    "ctx": "prop label: @9",
+    "vars": []
+  },
+  "assignments-settings_0031": {
+    "en": "About",
+    "es": "Acerca de",
+    "ctx": "prop label: @10",
+    "vars": []
+  },
+  "assignments-settings_0032": {
+    "en": "The Assignments module is off. Turn it on under Global, Modules; its notes and settings are kept.",
+    "es": "El módulo de tareas está desactivado. Actívalo en Global, Módulos; sus notas y ajustes se conservan.",
+    "ctx": "prop text: @26",
+    "vars": []
+  },
+  "assignments-settings_0033": {
+    "en": "Assignments are ordinary notes. The grade is calculated locally from scores, category weights and course targets; nothing is uploaded.",
+    "es": "Las tareas son notas normales. La nota se calcula en local a partir de puntuaciones, pesos por categoría y objetivos por asignatura; no se sube nada.",
+    "ctx": "prop text: @55",
+    "vars": []
+  },
+  "assignments-settings_0034": {
+    "en": "Categories are weighted across the course. Inside a category, each assignment's own weight orders it; a missing assignment counts as zero and ungraded work is left out until it has a score.",
+    "es": "Las categorías se ponderan en toda la asignatura. Dentro de una categoría, el propio peso de cada tarea la ordena; una tarea ausente cuenta como cero y el trabajo sin calificar se excluye hasta tener puntuación.",
+    "ctx": "prop text: @108",
+    "vars": []
+  },
+  "assignments-settings_0035": {
+    "en": "Credits make the GPA credit-weighted. A target and final weight here override the defaults for that course. A blank target or final weight uses the Grading tab value.",
+    "es": "Los créditos ponderan la nota media por créditos. Un objetivo y un peso final aquí tienen prioridad sobre los valores generales de esa asignatura. Un objetivo o peso final vacío usa el valor de la pestaña Calificación.",
+    "ctx": "prop text: @159",
+    "vars": []
+  },
+  "assignments-settings_0036": {
+    "en": "No courses yet. Add one below, or create an assignment with a course name.",
+    "es": "Aún no hay asignaturas. Añade una abajo o crea una tarea con un nombre de asignatura.",
+    "ctx": "prop text: @163",
+    "vars": []
+  },
+  "assignments-settings_0037": {
+    "en": "Within a category, graded assignments are averaged using their weight. Categories are then averaged using the category weights on the Grading tab. Missing work counts as zero; submitted but ungraded work is left out. A course with no grades yet shows no grade instead of zero.",
+    "es": "Dentro de una categoría, las tareas calificadas se promedian según su peso. Después se promedian las categorías según los pesos por categoría de la pestaña Calificación. El trabajo ausente cuenta como cero; el trabajo entregado pero sin calificar se excluye. Una asignatura aún sin notas no muestra nota en lugar de un cero.",
+    "ctx": "prop text: @233",
+    "vars": []
+  },
+  "assignments-settings_0038": {
+    "en": "The final calculation assumes your current grade carries through the rest of the non-final work. It is an estimate, not a promise from your school's gradebook.",
+    "es": "El cálculo final supone que tu nota actual se mantiene en el resto del trabajo no final. Es una estimación, no una promesa del libro de calificaciones de tu centro.",
+    "ctx": "prop text: @236",
+    "vars": []
+  }
+}

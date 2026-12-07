@@ -1,3 +1,4 @@
+const { t, tp } = require("./strings");
 "use strict";
 /* First-run guide data and per-device onboarding state. Nothing here touches a vault note. */
 
@@ -5,18 +6,18 @@ const WELCOME_STORAGE_KEY = "mcqTrackerWelcome";
 const WELCOME_NOTE_PATH = "MCQ Tracker Start here.md";
 
 const WELCOME_MODULE_INFO = [
-  { id: "mcq", label: "MCQ Tracker", description: "Practice questions from your notes, weak spots, timed tests and file import." },
-  { id: "cards", label: "Flashcards", description: "Flashcards, vocabulary, cloze and image-occlusion flashcards with spaced review. On by default." },
-  { id: "calendar", label: "Calendar", description: "Classes and exams from an .ics schedule, countdowns and class notes. On by default." },
-  { id: "assignments", label: "Assignments", description: "A local gradebook and task list: weighted course grades, final-score planning and a credit-weighted GPA." },
-  { id: "ai", label: "AI features", description: "Optional tutor chat, AI grading and document import. Importing a PDF or document into questions needs AI; practice, flashcards and review do not. Nothing is sent until you turn it on and add a key." },
-  { id: "reference", label: "Reference", description: "A local formula sheet, constants, unit converter, graph plotter, periodic table, AP resources and an unofficial AP score estimator. On by default." },
+  { id: "mcq", label: t("welcome_0001"), description: "Practice questions from your notes, weak spots, timed tests and file import." },
+  { id: "cards", label: t("welcome_0002"), description: "Flashcards, vocabulary, cloze and image-occlusion flashcards with spaced review. On by default." },
+  { id: "calendar", label: t("welcome_0003"), description: "Classes and exams from an .ics schedule, countdowns and class notes. On by default." },
+  { id: "assignments", label: t("welcome_0004"), description: "A local gradebook and task list: weighted course grades, final-score planning and a credit-weighted GPA." },
+  { id: "ai", label: t("welcome_0005"), description: "Optional tutor chat, AI grading and document import. Importing a PDF or document into questions needs AI; practice, flashcards and review do not. Nothing is sent until you turn it on and add a key." },
+  { id: "reference", label: t("welcome_0006"), description: "A local formula sheet, constants, unit converter, graph plotter, periodic table, AP resources and an unofficial AP score estimator. On by default." },
 ];
 
 const WELCOME_PRESETS = [
   {
     id: "ap",
-    label: "AP courses",
+    label: t("welcome_0007"),
     description: "Questions, cards, the exam calendar, assignments and AP resources/score tools. AI stays off.",
     adaptive: true,
     adaptiveFrequency: true,
@@ -24,14 +25,14 @@ const WELCOME_PRESETS = [
   },
   {
     id: "sat",
-    label: "SAT prep",
+    label: t("welcome_0008"),
     description: "Practice questions and adaptive review. Cards, calendar and AI stay off until you want them.",
     adaptive: true,
     modules: { mcq: true, cards: false, calendar: false, assignments: true, ai: false, reference: false },
   },
   {
     id: "university",
-    label: "University courses",
+    label: t("welcome_0009"),
     description: "Questions, cards and the calendar, with adaptive session sizing on. AI and Reference stay off.",
     adaptive: true,
     adaptiveFrequency: true,
@@ -39,28 +40,28 @@ const WELCOME_PRESETS = [
   },
   {
     id: "language",
-    label: "Language learning",
+    label: t("welcome_0010"),
     description: "Questions and vocabulary flashcards. Calendar, AI and Reference stay off.",
     adaptiveFrequency: true,
     modules: { mcq: true, cards: true, calendar: false, assignments: false, ai: false, reference: false },
   },
   {
     id: "stem",
-    label: "STEM problem sets",
+    label: t("welcome_0011"),
     description: "Questions and the local Reference panel, with adaptive session sizing on. Flashcards, calendar and AI stay off.",
     adaptive: true,
     modules: { mcq: true, cards: false, calendar: false, assignments: true, ai: false, reference: true },
   },
   {
     id: "flashcards",
-    label: "Just flashcards",
+    label: t("welcome_0012"),
     description: "Flashcards only. Questions, calendar, AI and Reference stay off.",
     adaptiveFrequency: true,
     modules: { mcq: false, cards: true, calendar: false, assignments: false, ai: false, reference: false },
   },
   {
     id: "off",
-    label: "Everything off",
+    label: t("welcome_0013"),
     description: "Start quiet; turn modules on later under Settings, Global, Modules.",
     modules: { mcq: false, cards: false, calendar: false, assignments: false, ai: false, reference: false },
   },

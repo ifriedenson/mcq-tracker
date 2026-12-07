@@ -1,0 +1,1836 @@
+{
+  "settings-tab_0001": {
+    "en": "Show only when I miss it",
+    "ctx": "dropdown option @683",
+    "vars": [],
+    "es": "Mostrar solo cuando falle"
+  },
+  "settings-tab_0002": {
+    "en": "Always show",
+    "ctx": "dropdown option @684",
+    "vars": [],
+    "es": "Mostrar siempre"
+  },
+  "settings-tab_0003": {
+    "en": "Always hide",
+    "ctx": "dropdown option @685",
+    "vars": [],
+    "es": "Ocultar siempre"
+  },
+  "settings-tab_0004": {
+    "en": "Flag mismatches for review",
+    "ctx": "dropdown option @974",
+    "vars": [],
+    "es": "Marcar discrepancias para repasar"
+  },
+  "settings-tab_0005": {
+    "en": "Drop mismatched items",
+    "ctx": "dropdown option @975",
+    "vars": [],
+    "es": "Descartar elementos discrepantes"
+  },
+  "settings-tab_0006": {
+    "en": "Off: flag the first disagreement",
+    "ctx": "dropdown option @989",
+    "vars": [],
+    "es": "Desactivado: marcar el primer desacuerdo"
+  },
+  "settings-tab_0007": {
+    "en": "Two more checks (three passes)",
+    "ctx": "dropdown option @990",
+    "vars": [],
+    "es": "Dos comprobaciones más (tres pasadas)"
+  },
+  "settings-tab_0008": {
+    "en": "Three more checks (four passes)",
+    "ctx": "dropdown option @991",
+    "vars": [],
+    "es": "Tres comprobaciones más (cuatro pasadas)"
+  },
+  "settings-tab_0009": {
+    "en": "Same as the first check",
+    "ctx": "dropdown option @1045",
+    "vars": [],
+    "es": "Igual que la primera comprobación"
+  },
+  "settings-tab_0010": {
+    "en": "Other model...",
+    "ctx": "dropdown option @1047",
+    "vars": [],
+    "es": "Otro modelo…"
+  },
+  "settings-tab_0011": {
+    "en": "OpenCode (recommended, this computer)",
+    "ctx": "dropdown option @1134",
+    "vars": [],
+    "es": "OpenCode (recomendado, este ordenador)"
+  },
+  "settings-tab_0012": {
+    "en": "Direct API",
+    "ctx": "dropdown option @1135",
+    "vars": [],
+    "es": "API directa"
+  },
+  "settings-tab_0013": {
+    "en": "Choose a fetched model...",
+    "ctx": "dropdown option @1213",
+    "vars": [],
+    "es": "Elegir un modelo obtenido…"
+  },
+  "settings-tab_0014": {
+    "en": "Question folder",
+    "ctx": ".setName @245",
+    "vars": [],
+    "es": "Carpeta de preguntas"
+  },
+  "settings-tab_0015": {
+    "en": "Only notes in this folder count as questions. Leave empty to scan the whole vault.",
+    "ctx": ".setDesc @246",
+    "vars": [],
+    "es": "Solo las notas de esta carpeta cuentan como preguntas. Vacío para examinar todo el vault."
+  },
+  "settings-tab_0016": {
+    "en": "e.g. Questions",
+    "ctx": ".setPlaceholder @248",
+    "vars": [],
+    "es": "p. ej., Questions"
+  },
+  "settings-tab_0017": {
+    "en": "Share question folders",
+    "ctx": ".setName @255",
+    "vars": [],
+    "es": "Compartir carpetas de preguntas"
+  },
+  "settings-tab_0018": {
+    "en": "Send one folder of question notes as a ZIP, or import a ZIP someone shared. Notes restore at their original paths, and an existing note is never overwritten.",
+    "ctx": ".setDesc @256",
+    "vars": [],
+    "es": "Enviar una carpeta de notas de preguntas como ZIP, o importar un ZIP compartido. Las notas se restauran en sus rutas originales y ninguna nota existente se sobrescribe."
+  },
+  "settings-tab_0019": {
+    "en": "Export a folder…",
+    "ctx": ".setButtonText @257",
+    "vars": [],
+    "es": "Exportar una carpeta…"
+  },
+  "settings-tab_0020": {
+    "en": "Import a ZIP…",
+    "ctx": ".setButtonText @259",
+    "vars": [],
+    "es": "Importar un ZIP…"
+  },
+  "settings-tab_0021": {
+    "en": "Folder filter",
+    "ctx": ".setName @269",
+    "vars": [],
+    "es": "Filtro de carpeta"
+  },
+  "settings-tab_0022": {
+    "en": "How the Folder filter is shown in the practice view. Auto uses buttons for up to {FOLDER_AUTO_MAX} folders and a search box for more.",
+    "ctx": ".setDesc @270",
+    "vars": [
+      "FOLDER_AUTO_MAX"
+    ],
+    "es": "Cómo se muestra el filtro de carpeta en la vista de práctica. El modo automático usa botones hasta {FOLDER_AUTO_MAX} carpetas y un cuadro de búsqueda para más."
+  },
+  "settings-tab_0023": {
+    "en": "Review intervals (days)",
+    "ctx": ".setName @285",
+    "vars": [],
+    "es": "Intervalos de repaso (días)"
+  },
+  "settings-tab_0024": {
+    "en": "Days until review after 1st, 2nd, 3rd... correct answer in a row. A miss always returns in 1 day.",
+    "ctx": ".setDesc @286",
+    "vars": [],
+    "es": "Días hasta el repaso tras la 1.ª, 2.ª, 3.ª… respuesta correcta seguida. Un fallo siempre vuelve en 1 día."
+  },
+  "settings-tab_0025": {
+    "en": "Review history limit",
+    "ctx": ".setName @298",
+    "vars": [],
+    "es": "Límite del historial de repaso"
+  },
+  "settings-tab_0026": {
+    "en": "Keep this many newest history rows per note; older rows are trimmed. Default 500, which matches the scheduler replay window. Allowed: 100-5000.",
+    "ctx": ".setDesc @299",
+    "vars": [],
+    "es": "Conservar esta cantidad de filas recientes del historial por nota; las antiguas se recortan. Por defecto 500, que coincide con la ventana de repetición del programa. Permitido: 100-5000."
+  },
+  "settings-tab_0027": {
+    "en": "Known snooze (days)",
+    "ctx": ".setName @312",
+    "vars": [],
+    "es": "Posponer sabidas (días)"
+  },
+  "settings-tab_0028": {
+    "en": "How long the Known button hides a question or card before it returns as due. You can still use the note property for a different period.",
+    "ctx": ".setDesc @313",
+    "vars": [],
+    "es": "Cuánto tiempo oculta el botón Sabida una pregunta o tarjeta antes de que vuelva como pendiente. Se puede usar la propiedad de la nota para un período distinto."
+  },
+  "settings-tab_0029": {
+    "en": "Due queue daily cap",
+    "ctx": ".setName @326",
+    "vars": [],
+    "es": "Límite diario de la cola de pendientes"
+  },
+  "settings-tab_0030": {
+    "en": "Hold review overflow for another day when the merged due list is too long. 0 means no cap. Hidden overflow stays due; nothing is rescheduled or lost.",
+    "ctx": ".setDesc @327",
+    "vars": [],
+    "es": "Retener el exceso de repaso para otro día cuando la lista combinada de pendientes sea demasiado larga. 0 significa sin límite. El exceso oculto sigue pendiente; nada se reprograma ni se pierde."
+  },
+  "settings-tab_0031": {
+    "en": "Per-course Known snooze",
+    "ctx": ".setName @338",
+    "vars": [],
+    "es": "Posposición de sabidas por asignatura"
+  },
+  "settings-tab_0032": {
+    "en": "Course=days pairs such as BIO 101=7, CHEM 201=21. A matching course overrides the global snooze; unmatched items use the value above.",
+    "ctx": ".setDesc @339",
+    "vars": [],
+    "es": "Pares asignatura=días como BIO 101=7, CHEM 201=21. Una asignatura coincidente tiene prioridad sobre la posposición general; los elementos sin coincidencia usan el valor de arriba."
+  },
+  "settings-tab_0033": {
+    "en": "BIO 101=7, CHEM 201=21",
+    "ctx": ".setPlaceholder @342",
+    "vars": [],
+    "es": "p. ej., BIO 101=7, CHEM 201=21"
+  },
+  "settings-tab_0034": {
+    "en": "Leech threshold",
+    "ctx": ".setName @352",
+    "vars": [],
+    "es": "Umbral de tarjetas difíciles"
+  },
+  "settings-tab_0035": {
+    "en": "Consecutive misses that mark a question as a leech. 0 turns leech handling off; a correct answer clears the mark.",
+    "ctx": ".setDesc @353",
+    "vars": [],
+    "es": "Fallos consecutivos que marcan una pregunta como tarjeta difícil. 0 desactiva el tratamiento de tarjetas difíciles; una respuesta correcta quita la marca."
+  },
+  "settings-tab_0036": {
+    "en": "When an item becomes a leech",
+    "ctx": ".setName @365",
+    "vars": [],
+    "es": "Cuando un elemento se vuelve tarjeta difícil"
+  },
+  "settings-tab_0037": {
+    "en": "Flag keeps it in practice with a visible mark. Suspend also hides it until you restore it under Hidden study items.",
+    "ctx": ".setDesc @366",
+    "vars": [],
+    "es": "Marcar lo mantiene en la práctica con una marca visible. Suspender también lo oculta hasta que se restaure en Elementos de estudio ocultos."
+  },
+  "settings-tab_0038": {
+    "en": "Needs-fixing flag",
+    "ctx": ".setName @379",
+    "vars": [],
+    "es": "Marca de pendiente de arreglo"
+  },
+  "settings-tab_0039": {
+    "en": "After misses on five different days, mark a question for repair and show a Mark fixed action. Off by default. Mark fixed clears the flag without deleting attempts or history.",
+    "ctx": ".setDesc @380",
+    "vars": [],
+    "es": "Tras fallos en cinco días distintos, marcar una pregunta para reparar y mostrar una acción de Marcar como arreglada. Desactivado por defecto. Marcar como arreglada quita la marca sin borrar intentos ni historial."
+  },
+  "settings-tab_0040": {
+    "en": "Hidden study items",
+    "ctx": ".setName @392",
+    "vars": [],
+    "es": "Elementos de estudio ocultos"
+  },
+  "settings-tab_0041": {
+    "en": "Review and restore questions or cards that are hidden from practice.",
+    "ctx": ".setDesc @393",
+    "vars": [],
+    "es": "Revisar y restaurar preguntas o tarjetas ocultas en la práctica."
+  },
+  "settings-tab_0042": {
+    "en": "Manage",
+    "ctx": ".setButtonText @394",
+    "vars": [],
+    "es": "Gestionar"
+  },
+  "settings-tab_0043": {
+    "en": "Scheduler",
+    "ctx": ".setName @397",
+    "vars": [],
+    "es": "Programador"
+  },
+  "settings-tab_0044": {
+    "en": "Desired retention",
+    "ctx": ".setName @427",
+    "vars": [],
+    "es": "Retención deseada"
+  },
+  "settings-tab_0045": {
+    "en": "The recall probability FSRS aims for. Higher retention means more reviews and shorter intervals. The default is 90%.",
+    "ctx": ".setDesc @428",
+    "vars": [],
+    "es": "La probabilidad de recuerdo que persigue FSRS. Más retención significa más repasos e intervalos más cortos. Por defecto es 90%."
+  },
+  "settings-tab_0046": {
+    "en": "Reset",
+    "ctx": ".setButtonText @468",
+    "vars": [],
+    "es": "Restablecer"
+  },
+  "settings-tab_0047": {
+    "en": "Fit retention per deck",
+    "ctx": ".setName @477",
+    "vars": [],
+    "es": "Ajustar la retención por mazo"
+  },
+  "settings-tab_0048": {
+    "en": "Read each deck's review counters and suggest a target between 85% and 95%. Weights are not trained.",
+    "ctx": ".setDesc @478",
+    "vars": [],
+    "es": "Leer los contadores de repaso de cada mazo y sugerir un objetivo entre 85% y 95%. Los pesos no se entrenan."
+  },
+  "settings-tab_0049": {
+    "en": "Fit decks",
+    "ctx": ".setButtonText @479",
+    "vars": [],
+    "es": "Ajustar mazos"
+  },
+  "settings-tab_0050": {
+    "en": "Error types",
+    "ctx": ".setName @488",
+    "vars": [],
+    "es": "Tipos de error"
+  },
+  "settings-tab_0051": {
+    "en": "Comma-separated. Shown after a wrong answer.",
+    "ctx": ".setDesc @489",
+    "vars": [],
+    "es": "Separados por comas. Se muestra tras una respuesta incorrecta."
+  },
+  "settings-tab_0052": {
+    "en": "Confidence labels",
+    "ctx": ".setName @501",
+    "vars": [],
+    "es": "Etiquetas de seguridad"
+  },
+  "settings-tab_0053": {
+    "en": "Three comma-separated labels, lowest to highest.",
+    "ctx": ".setDesc @502",
+    "vars": [],
+    "es": "Tres etiquetas separadas por comas, de menor a mayor."
+  },
+  "settings-tab_0054": {
+    "en": "Adaptive session length",
+    "ctx": ".setName @517",
+    "vars": [],
+    "es": "Duración adaptable de la sesión"
+  },
+  "settings-tab_0055": {
+    "en": "Quick Practice and the daily quiz can warm up or stretch a little based on recent accuracy, pace and logged skips. Off by default; the recommendation is always shown and can be overridden for a session.",
+    "ctx": ".setDesc @518",
+    "vars": [],
+    "es": "La práctica rápida y el cuestionario diario pueden calentar o alargarse un poco según la precisión reciente, el ritmo y las omisiones registradas. Desactivado por defecto; la recomendación siempre se muestra y se puede cambiar para una sesión."
+  },
+  "settings-tab_0056": {
+    "en": "Adaptive hard caps",
+    "ctx": ".setName @529",
+    "vars": [],
+    "es": "Límites estrictos adaptables"
+  },
+  "settings-tab_0057": {
+    "en": "Minutes: minimum and maximum. Questions: minimum and maximum. The planner never goes outside these values.",
+    "ctx": ".setDesc @530",
+    "vars": [],
+    "es": "Minutos: mínimo y máximo. Preguntas: mínimo y máximo. El planificador nunca sale de estos valores."
+  },
+  "settings-tab_0058": {
+    "en": "Study cards skin",
+    "ctx": ".setName @561",
+    "vars": [],
+    "es": "Diseño de tarjetas de estudio"
+  },
+  "settings-tab_0059": {
+    "en": "An optional Quizlet-style view over the same question notes. Off by default. Flip cards show the question first; choice cards let you pick a choice and then reveal the answer. Reviews use the normal scheduler and history.",
+    "ctx": ".setDesc @562",
+    "vars": [],
+    "es": "Una vista opcional estilo Quizlet sobre las mismas notas de preguntas. Desactivado por defecto. Las tarjetas de volteo muestran primero la pregunta; las de opciones permiten elegir una opción y después muestran la respuesta. Los repasos usan el programa y el historial normales."
+  },
+  "settings-tab_0060": {
+    "en": "Study cards mode",
+    "ctx": ".setName @574",
+    "vars": [],
+    "es": "Modo de tarjetas de estudio"
+  },
+  "settings-tab_0061": {
+    "en": "Flashcards keeps the flip or choice review. Learn repeats a missed card once in the same session. Test hides the answer until the end, then lists every item with your answer and the key. Match pairs up to six prompts with their answers; a correct match records one review and a wrong tap records nothing.",
+    "ctx": ".setDesc @575",
+    "vars": [],
+    "es": "Tarjetas mantiene el repaso de volteo o de opciones. Aprender repite una tarjeta fallada una vez en la misma sesión. Examen oculta la respuesta hasta el final y después enumera cada elemento con tu respuesta y la clave. Emparejar une hasta seis preguntas con sus respuestas; un acierto registra un repaso y un toque erróneo no registra nada."
+  },
+  "settings-tab_0062": {
+    "en": "Whole-note review",
+    "ctx": ".setName @585",
+    "vars": [],
+    "es": "Repaso de notas completas"
+  },
+  "settings-tab_0063": {
+    "en": "Enable whole-note review",
+    "ctx": ".setName @588",
+    "vars": [],
+    "es": "Activar el repaso de notas completas"
+  },
+  "settings-tab_0064": {
+    "en": "Adds a Review notes command and a due count in the status bar. Notes are scheduled by the same ladder or FSRS as questions and cards; question and card notes are excluded.",
+    "ctx": ".setDesc @589",
+    "vars": [],
+    "es": "Añade un comando de Repasar notas y un recuento de pendientes en la barra de estado. Las notas se programan con la misma escalera o FSRS que las preguntas y tarjetas; las notas de preguntas y de tarjetas están excluidas."
+  },
+  "settings-tab_0065": {
+    "en": "Note sets",
+    "ctx": ".setName @598",
+    "vars": [],
+    "es": "Conjuntos de notas"
+  },
+  "settings-tab_0066": {
+    "en": "One set per line: Name | folders | tags | priority. Folders include subfolders; blank folders or tags mean any. With no sets, only notes marked note_review: true are reviewed.",
+    "ctx": ".setDesc @599",
+    "vars": [],
+    "es": "Un conjunto por línea: nombre | carpetas | etiquetas | prioridad. Las carpetas incluyen subcarpetas; carpetas o etiquetas vacías significan cualquiera. Sin conjuntos, solo se repasan las notas marcadas con note_review: true."
+  },
+  "settings-tab_0067": {
+    "en": "Class notes | Notes, Lectures | review | high",
+    "ctx": ".setPlaceholder @601",
+    "vars": [],
+    "es": "Notas de clase | Notas, Clases | review | high"
+  },
+  "settings-tab_0068": {
+    "en": "Spaced Everything",
+    "ctx": ".setName @610",
+    "vars": [],
+    "es": "Spaced Everything"
+  },
+  "settings-tab_0069": {
+    "en": "Enable Spaced Everything",
+    "ctx": ".setName @617",
+    "vars": [],
+    "es": "Activar Spaced Everything"
+  },
+  "settings-tab_0070": {
+    "en": "Adds Spaced Everything: review due notes, log review outcome and capture thought.",
+    "ctx": ".setDesc @618",
+    "vars": [],
+    "es": "Añade Spaced Everything: repasar notas pendientes, registrar el resultado del repaso y capturar ideas."
+  },
+  "settings-tab_0071": {
+    "en": "Default interval",
+    "ctx": ".setName @627",
+    "vars": [],
+    "es": "Intervalo predeterminado"
+  },
+  "settings-tab_0072": {
+    "en": "Days before a newly onboarded note comes back for its first review.",
+    "ctx": ".setDesc @628",
+    "vars": [],
+    "es": "Días antes de que una nota recién incorporada vuelva para su primer repaso."
+  },
+  "settings-tab_0073": {
+    "en": "Default ease",
+    "ctx": ".setName @638",
+    "vars": [],
+    "es": "Facilidad predeterminada"
+  },
+  "settings-tab_0074": {
+    "en": "Starting ease factor for the SM-2 interval calculation. Minimum 1.3.",
+    "ctx": ".setDesc @639",
+    "vars": [],
+    "es": "Factor de facilidad inicial para el cálculo de intervalos SM-2. Mínimo 1,3."
+  },
+  "settings-tab_0075": {
+    "en": "Capture folder",
+    "ctx": ".setName @649",
+    "vars": [],
+    "es": "Carpeta de captura"
+  },
+  "settings-tab_0076": {
+    "en": "Vault-relative folder for captured thoughts. Leave empty for the vault root.",
+    "ctx": ".setDesc @650",
+    "vars": [],
+    "es": "Carpeta del vault para las ideas capturadas, relativa a la raíz. Vacío para la raíz del vault."
+  },
+  "settings-tab_0077": {
+    "en": "Inbox",
+    "ctx": ".setPlaceholder @652",
+    "vars": [],
+    "es": "Bandeja de entrada"
+  },
+  "settings-tab_0078": {
+    "en": "Capture title template",
+    "ctx": ".setName @658",
+    "vars": [],
+    "es": "Plantilla de título de captura"
+  },
+  "settings-tab_0079": {
+    "en": "Supports {{date}}, {{time}} and {{unixtime}}.",
+    "ctx": ".setDesc @659",
+    "vars": [],
+    "es": "Admite {{date}}, {{time}} y {{unixtime}}."
+  },
+  "settings-tab_0080": {
+    "en": "Capture note template",
+    "ctx": ".setName @667",
+    "vars": [],
+    "es": "Plantilla de nota de captura"
+  },
+  "settings-tab_0081": {
+    "en": "Body for a captured thought. {{thought}} is required; if missing, the thought is appended.",
+    "ctx": ".setDesc @668",
+    "vars": [],
+    "es": "Cuerpo de una idea capturada. {{thought}} es obligatorio; si falta, la idea se añade al final."
+  },
+  "settings-tab_0082": {
+    "en": "## Captured thought\n{{thought}}",
+    "ctx": ".setPlaceholder @670",
+    "vars": [],
+    "es": "## Idea capturada\n{{thought}}"
+  },
+  "settings-tab_0083": {
+    "en": "Explanation after answering",
+    "ctx": ".setName @679",
+    "vars": [],
+    "es": "Explicación tras responder"
+  },
+  "settings-tab_0084": {
+    "en": "Whether the explanation starts open or closed on the result screen. You can always show or hide it with the button.",
+    "ctx": ".setDesc @680",
+    "vars": [],
+    "es": "Si la explicación empieza abierta o cerrada en la pantalla de resultados. Siempre se puede mostrar u ocultar con el botón."
+  },
+  "settings-tab_0085": {
+    "en": "Closed-book practice",
+    "ctx": ".setName @694",
+    "vars": [],
+    "es": "Práctica a libro cerrado"
+  },
+  "settings-tab_0086": {
+    "en": "Hide the Open note shortcut until you submit, so the answer cannot be peeked at during practice. Explanations and source links already appear only on the result screen. Off by default; attempts, history, streak and scheduling are unchanged.",
+    "ctx": ".setDesc @696",
+    "vars": [],
+    "es": "Ocultar el atajo de Abrir nota hasta enviar, para que la respuesta no se pueda mirar durante la práctica. Las explicaciones y los enlaces de origen solo aparecen en la pantalla de resultados. Desactivado por defecto; intentos, historial, racha y programa no cambian."
+  },
+  "settings-tab_0087": {
+    "en": "Distraction-free practice mode",
+    "ctx": ".setName @707",
+    "vars": [],
+    "es": "Modo de práctica sin distracciones"
+  },
+  "settings-tab_0088": {
+    "en": "On phones and tablets, hide Obsidian's top view header and bottom navigation bar while a practice question or result is on screen. Both return when you leave practice, close the view, or turn this off. Desktop is unchanged; safe-area insets and the practice layout are untouched.",
+    "ctx": ".setDesc @709",
+    "vars": [],
+    "es": "En teléfonos y tabletas, ocultar el encabezado superior de la vista de Obsidian y la barra de navegación inferior mientras haya una pregunta o un resultado de práctica en pantalla. Ambos vuelven al salir de la práctica, cerrar la vista o desactivarlo. El escritorio no cambia; los márgenes de área segura y el diseño de práctica no se tocan."
+  },
+  "settings-tab_0089": {
+    "en": "Mobile practice view",
+    "ctx": ".setName @720",
+    "vars": [],
+    "es": "Vista de práctica móvil"
+  },
+  "settings-tab_0090": {
+    "en": "Keep the phone practice question screen on phones and tablets. Turn this off to use the computer question and review layout on an iPad or phone. Desktop always uses the computer layout; notes, attempts and scheduling are unchanged.",
+    "ctx": ".setDesc @722",
+    "vars": [],
+    "es": "Mantener la pantalla de pregunta de práctica del teléfono en teléfonos y tabletas. Desactívalo para usar el diseño de pregunta y repaso del ordenador en un iPad o un teléfono. El escritorio siempre usa el diseño del ordenador; notas, intentos y programa no cambian."
+  },
+  "settings-tab_0091": {
+    "en": "Exam-ready badge",
+    "ctx": ".setName @733",
+    "vars": [],
+    "es": "Insignia de listo para el examen"
+  },
+  "settings-tab_0092": {
+    "en": "After a question is answered, show Exam ready once it has N correct answers in a row. This reads the existing streak and changes no attempt, history, review date, Auto Anki, Text2Anki or Spaced Repetition output. Off by default.",
+    "ctx": ".setDesc @735",
+    "vars": [],
+    "es": "Tras responder una pregunta, mostrar Listo para el examen cuando tenga N respuestas correctas seguidas. Esto lee la racha existente y no cambia ningún intento, historial, fecha de repaso ni salida de Auto Anki, Text2Anki o repetición espaciada. Desactivado por defecto."
+  },
+  "settings-tab_0093": {
+    "en": "Mastered passes",
+    "ctx": ".setName @746",
+    "vars": [],
+    "es": "Aciertos para dominar"
+  },
+  "settings-tab_0094": {
+    "en": "Consecutive correct answers needed for the Exam-ready badge. The default is 2; values are kept between 1 and 10.",
+    "ctx": ".setDesc @747",
+    "vars": [],
+    "es": "Respuestas correctas consecutivas necesarias para la insignia de listo para el examen. Por defecto 2; los valores se mantienen entre 1 y 10."
+  },
+  "settings-tab_0095": {
+    "en": "Per-question hints",
+    "ctx": ".setName @759",
+    "vars": [],
+    "es": "Pistas por pregunta"
+  },
+  "settings-tab_0096": {
+    "en": "Show a Show hint button before you answer when a question has a hint property or a ## Hint section. Off by default, so existing notes look the same. Hints never change attempts, history, streak or scheduling; closed-book practice keeps them hidden.",
+    "ctx": ".setDesc @761",
+    "vars": [],
+    "es": "Mostrar un botón de Mostrar pista antes de responder cuando una pregunta tenga una propiedad de pista o una sección ## Pista. Desactivado por defecto, para que las notas existentes se vean igual. Las pistas nunca cambian intentos, historial, racha ni programa; la práctica a libro cerrado las mantiene ocultas."
+  },
+  "settings-tab_0097": {
+    "en": "Export inline quiz results",
+    "ctx": ".setName @772",
+    "vars": [],
+    "es": "Exportar resultados de cuestionarios integrados"
+  },
+  "settings-tab_0098": {
+    "en": "After every question in an mcq-quiz block with an id: line is answered, write score, totalPoints, percentage and passed under the note's quizResults property. Off by default. This is the only inline-quiz write to the note and never changes attempts, history, streak or scheduling.",
+    "ctx": ".setDesc @774",
+    "vars": [],
+    "es": "Tras responder cada pregunta de un bloque mcq-quiz con línea id:, escribir score, totalPoints, percentage y passed en la propiedad quizResults de la nota. Desactivado por defecto. Es la única escritura de cuestionario integrado en la nota y nunca cambia intentos, historial, racha ni programa."
+  },
+  "settings-tab_0099": {
+    "en": "Inline reorder questions",
+    "ctx": ".setName @785",
+    "vars": [],
+    "es": "Preguntas integradas para reordenar"
+  },
+  "settings-tab_0100": {
+    "en": "Enable Type: reorder in mcq-quiz blocks. Items use A./B./C. lines, Answer: lists every letter once in the correct order, and ▲/▼ buttons move them. Off by default; other quiz blocks are unchanged.",
+    "ctx": ".setDesc @787",
+    "vars": [],
+    "es": "Activar Type: reorder en bloques mcq-quiz. Los elementos usan líneas A./B./C., Answer: enumera cada letra una vez en el orden correcto, y los botones ▲/▼ los mueven. Desactivado por defecto; los demás bloques de cuestionario no cambian."
+  },
+  "settings-tab_0101": {
+    "en": "Inline numeric questions",
+    "ctx": ".setName @798",
+    "vars": [],
+    "es": "Preguntas numéricas integradas"
+  },
+  "settings-tab_0102": {
+    "en": "Enable Type: numeric in mcq-quiz blocks. Answer is a number, Tolerance is the allowed ± margin, and optional Min/Max bound the input. Off by default; other quiz blocks are unchanged.",
+    "ctx": ".setDesc @800",
+    "vars": [],
+    "es": "Activar Type: numeric en bloques mcq-quiz. Answer es un número, Tolerance es el margen ± permitido, y Min/Max opcionales limitan la entrada. Desactivado por defecto; los demás bloques de cuestionario no cambian."
+  },
+  "settings-tab_0103": {
+    "en": "Shared-option quiz questions",
+    "ctx": ".setName @811",
+    "vars": [],
+    "es": "Preguntas con opciones compartidas"
+  },
+  "settings-tab_0104": {
+    "en": "Use one A./B./C. option set for several mcq-quiz questions. Put the options before the first Q: line and give each question its own Answer. Off by default; blocks with per-question choices are unchanged.",
+    "ctx": ".setDesc @813",
+    "vars": [],
+    "es": "Usar un solo juego de opciones A./B./C. para varias preguntas mcq-quiz. Poner las opciones antes de la primera línea Q: y dar a cada pregunta su propio Answer. Desactivado por defecto; los bloques con opciones por pregunta no cambian."
+  },
+  "settings-tab_0105": {
+    "en": "Exam block mode",
+    "ctx": ".setName @824",
+    "vars": [],
+    "es": "Modo de bloque de examen"
+  },
+  "settings-tab_0106": {
+    "en": "Choose Study to show the correct options and analysis immediately, or Answer to hide the key until the reader clicks a choice (multi-select needs Submit). The exam block is an fenced exam code block using num, source, stem, options, answer and analysis tags.",
+    "ctx": ".setDesc @825",
+    "vars": [],
+    "es": "Elegir Estudiar para mostrar las opciones correctas y el análisis al momento, o Responder para ocultar la clave hasta que el lector pulse una opción (la selección múltiple necesita Enviar). El bloque de examen es un bloque de código exam vallado que usa las etiquetas num, source, stem, options, answer y analysis."
+  },
+  "settings-tab_0107": {
+    "en": "Pause timer when the app is backgrounded (mobile)",
+    "ctx": ".setName @838",
+    "vars": [],
+    "es": "Pausar el temporizador cuando la app pasa a segundo plano (móvil)"
+  },
+  "settings-tab_0108": {
+    "en": "Stops the clock if you switch apps or lock your phone.",
+    "ctx": ".setDesc @839",
+    "vars": [],
+    "es": "Detiene el reloj al cambiar de app o bloquear el teléfono."
+  },
+  "settings-tab_0109": {
+    "en": "Enable AI features",
+    "ctx": ".setName @859",
+    "vars": [],
+    "es": "Activar las funciones de IA"
+  },
+  "settings-tab_0110": {
+    "en": "Adds 'Ask AI' to the result screen and an AI assistant chat.",
+    "ctx": ".setDesc @860",
+    "vars": [],
+    "es": "Añade «Preguntar a la IA» a la pantalla de resultados y un chat con el asistente de IA."
+  },
+  "settings-tab_0111": {
+    "en": "Tutor role",
+    "ctx": ".setName @869",
+    "vars": [],
+    "es": "Rol de tutor"
+  },
+  "settings-tab_0112": {
+    "en": "The default voice for Ask AI and the assistant chat. You can also change it in a chat.",
+    "ctx": ".setDesc @870",
+    "vars": [],
+    "es": "La voz predeterminada para Preguntar a la IA y el chat del asistente. También se puede cambiar en un chat."
+  },
+  "settings-tab_0113": {
+    "en": "Study commands",
+    "ctx": ".setName @884",
+    "vars": [],
+    "es": "Comandos de estudio"
+  },
+  "settings-tab_0114": {
+    "en": "One command per line: Name | Prompt. Use {} or {selection} for selected text, {note} or {activeNote} for the full note, and {path} for its path. Commands use the chat's context switches, so they cannot read a note the chat is not allowed to send.",
+    "ctx": ".setDesc @885",
+    "vars": [],
+    "es": "Un comando por línea: nombre | instrucción. Usa {} o {selection} para el texto seleccionado, {note} o {activeNote} para la nota completa y {path} para su ruta. Los comandos usan los interruptores de contexto del chat, así que no pueden leer una nota que el chat no tenga permitido enviar."
+  },
+  "settings-tab_0115": {
+    "en": "Explain simply | Explain {} in plain language.",
+    "ctx": ".setPlaceholder @888",
+    "vars": [],
+    "es": "Explicar de forma sencilla | Explica {} en lenguaje sencillo."
+  },
+  "settings-tab_0116": {
+    "en": "Skills folder",
+    "ctx": ".setName @897",
+    "vars": [],
+    "es": "Carpeta de habilidades"
+  },
+  "settings-tab_0117": {
+    "en": "Vault folder of user-authored Study agent skill notes. Each enabled Markdown note can add bounded instructions while Include skills is on. Nothing is read until that switch is on.",
+    "ctx": ".setDesc @898",
+    "vars": [],
+    "es": "Carpeta del vault con notas de habilidades del agente de estudio escritas por el usuario. Cada nota de Markdown activada puede añadir instrucciones acotadas mientras Habilidades incluidas esté activado. No se lee nada hasta que ese interruptor esté activado."
+  },
+  "settings-tab_0118": {
+    "en": "Starter study commands",
+    "ctx": ".setName @910",
+    "vars": [],
+    "es": "Comandos de estudio iniciales"
+  },
+  "settings-tab_0119": {
+    "en": "Replace the saved list with four examples you can edit. They cover explaining, quizzing, cards and common gaps.",
+    "ctx": ".setDesc @911",
+    "vars": [],
+    "es": "Sustituir la lista guardada por cuatro ejemplos editables. Cubren explicar, preguntar, tarjetas y lagunas comunes."
+  },
+  "settings-tab_0120": {
+    "en": "Load starters",
+    "ctx": ".setButtonText @913",
+    "vars": [],
+    "es": "Cargar ejemplos"
+  },
+  "settings-tab_0121": {
+    "en": "Per-command model overrides",
+    "ctx": ".setName @920",
+    "vars": [],
+    "es": "Modelos por comando"
+  },
+  "settings-tab_0122": {
+    "en": "Optional. One line per slash command: command-id | model. A chat's own model wins, then this command override, then the global chat model. A model that is not in the fetched provider list falls back visibly instead of failing the send.",
+    "ctx": ".setDesc @921",
+    "vars": [],
+    "es": "Opcional. Una línea por comando de barra: id-de-comando | modelo. Gana el modelo propio del chat, después esta excepción del comando y después el modelo general del chat. Un modelo que no esté en la lista obtenida del proveedor cambia visiblemente en lugar de fallar el envío."
+  },
+  "settings-tab_0123": {
+    "en": "quiz | gpt-4o-mini\ngap | provider/model",
+    "ctx": ".setPlaceholder @924",
+    "vars": [],
+    "es": "quiz | gpt-4o-mini\ngap | provider/model"
+  },
+  "settings-tab_0124": {
+    "en": "Think-first timer",
+    "ctx": ".setName @934",
+    "vars": [],
+    "es": "Temporizador de pensar primero"
+  },
+  "settings-tab_0125": {
+    "en": "Blocks chat sends until a countdown ends, so the first reply is not a reflex. Off by default; {DEFAULT_THINK_FIRST_SECONDS} seconds is the default. The countdown starts when a chat opens or you press New chat, and applies to both AI backends.",
+    "ctx": ".setDesc @935",
+    "vars": [
+      "DEFAULT_THINK_FIRST_SECONDS"
+    ],
+    "es": "Bloquea los envíos del chat hasta que termine una cuenta atrás, para que la primera respuesta no sea un reflejo. Desactivado por defecto; {DEFAULT_THINK_FIRST_SECONDS} segundos es el valor predeterminado. La cuenta atrás empieza al abrir un chat o pulsar Nuevo chat, y se aplica a los dos backends de IA."
+  },
+  "settings-tab_0126": {
+    "en": "Think-first delay (seconds)",
+    "ctx": ".setName @944",
+    "vars": [],
+    "es": "Retraso de pensar primero (segundos)"
+  },
+  "settings-tab_0127": {
+    "en": "Seconds to wait before chat sending is allowed ({MIN_THINK_FIRST_SECONDS}-{MAX_THINK_FIRST_SECONDS}). The next chat uses the new value.",
+    "ctx": ".setDesc @945",
+    "vars": [
+      "MIN_THINK_FIRST_SECONDS",
+      "MAX_THINK_FIRST_SECONDS"
+    ],
+    "es": "Segundos de espera antes de permitir enviar al chat ({MIN_THINK_FIRST_SECONDS}-{MAX_THINK_FIRST_SECONDS}). El siguiente chat usa el nuevo valor."
+  },
+  "settings-tab_0128": {
+    "en": "Simultaneous answer checks",
+    "ctx": ".setName @957",
+    "vars": [],
+    "es": "Comprobaciones de respuesta simultáneas"
+  },
+  "settings-tab_0129": {
+    "en": "How many blind answer checks run at once when notes are verified (1-4). Two is the default: a second pass still finishes overnight, and the provider sees no more parallel load than a small batch.",
+    "ctx": ".setDesc @958",
+    "vars": [],
+    "es": "Cuántas comprobaciones ciegas de respuesta se ejecutan a la vez al verificar notas (1-4). Dos es el valor predeterminado: una segunda pasada aún termina por la noche, y el proveedor no ve más carga paralela que un lote pequeño."
+  },
+  "settings-tab_0130": {
+    "en": "Check AI-written answers",
+    "ctx": ".setName @970",
+    "vars": [],
+    "es": "Comprobar respuestas escritas por IA"
+  },
+  "settings-tab_0131": {
+    "en": "AI-written multiple-choice answers are checked by a second independent call. Numeric answers with a calculation or answer formula are checked locally by arithmetic. Flag a disagreement for review, or drop a mismatched multiple-choice item.",
+    "ctx": ".setDesc @971",
+    "vars": [],
+    "es": "Las respuestas de opción múltiple escritas por IA se comprueban con una segunda llamada independiente. Las respuestas numéricas con cálculo o fórmula de respuesta se comprueban en local con aritmética. Marcar un desacuerdo para repasar o descartar un elemento de opción múltiple discrepante."
+  },
+  "settings-tab_0132": {
+    "en": "Extra checks after a disagreement",
+    "ctx": ".setName @983",
+    "vars": [],
+    "es": "La primera comprobación se ejecuta una vez por respuesta de opción múltiple escrita por IA. Si discrepa de la respuesta guardada, dos o tres comprobaciones ciegas independientes más examinan la pregunta y la respuesta solo cuenta como verificada cuando la mayoría de las pasadas coincide con ella; un panel que coincida en otra respuesta se marca con esa respuesta nombrada, y un empate deja la nota marcada."
+  },
+  "settings-tab_0133": {
+    "en": "The first check runs once per AI-written multiple-choice answer. If it disagrees with the stored answer, two or three more independent blind checks look the question over and the answer counts as verified only when most passes agree with it; a panel that settles on one other answer is flagged with that answer named, and a split keeps the note flagged. Extra requests happen only for answers that disagree.",
+    "ctx": ".setDesc @984",
+    "vars": [],
+    "es": "Comprobaciones extra tras un desacuerdo"
+  },
+  "settings-tab_0134": {
+    "en": "model name, exactly as the provider lists it",
+    "ctx": ".setPlaceholder @1029",
+    "vars": [],
+    "es": "nombre del modelo, exactamente como lo indica el proveedor"
+  },
+  "settings-tab_0135": {
+    "en": "Use the list",
+    "ctx": ".setButtonText @1037",
+    "vars": [],
+    "es": "Usar la lista"
+  },
+  "settings-tab_0136": {
+    "en": "Build a concept record from my notes",
+    "ctx": ".setName @1092",
+    "vars": [],
+    "es": "Crear un registro de conceptos desde mis notas"
+  },
+  "settings-tab_0137": {
+    "en": "Reads note structure on this device and writes the local index. Notes remain authoritative; deleting the index only loses the cached view, not any study data.",
+    "ctx": ".setDesc @1093",
+    "vars": [],
+    "es": "Lee la estructura de las notas en este dispositivo y escribe el índice local. Las notas siguen mandando; eliminar el índice solo pierde la vista guardada, no ningún dato de estudio."
+  },
+  "settings-tab_0138": {
+    "en": "Rebuild the record",
+    "ctx": ".setName @1107",
+    "vars": [],
+    "es": "Reconstruir el registro"
+  },
+  "settings-tab_0139": {
+    "en": "Refresh concept extraction and the practice projected onto each concept. Useful after renaming headings or adding questions.",
+    "ctx": ".setDesc @1108",
+    "vars": [],
+    "es": "Actualizar la extracción de conceptos y la práctica proyectada en cada concepto. Útil tras cambiar el nombre de encabezados o añadir preguntas."
+  },
+  "settings-tab_0140": {
+    "en": "Rebuild now",
+    "ctx": ".setButtonText @1110",
+    "vars": [],
+    "es": "Reconstruir ahora"
+  },
+  "settings-tab_0141": {
+    "en": "Turn on the knowledge record first.",
+    "ctx": "new Notice @1112",
+    "vars": [],
+    "es": "Activar primero el registro de conocimiento."
+  },
+  "settings-tab_0142": {
+    "en": "Building…",
+    "ctx": ".setButtonText @1115",
+    "vars": [],
+    "es": "Creando…"
+  },
+  "settings-tab_0143": {
+    "en": "Rebuild now",
+    "ctx": ".setButtonText @1120",
+    "vars": [],
+    "es": "Reconstruir ahora"
+  },
+  "settings-tab_0144": {
+    "en": "AI backend",
+    "ctx": ".setName @1129",
+    "vars": [],
+    "es": "Backend de IA"
+  },
+  "settings-tab_0145": {
+    "en": "OpenCode is recommended on desktop: it can edit your notes and runs on this computer. Direct API is a plain chat that also works on your phone (your phone always uses it).",
+    "ctx": ".setDesc @1130",
+    "vars": [],
+    "es": "OpenCode es lo recomendado en escritorio: puede editar tus notas y se ejecuta en este ordenador. La API directa es un chat sencillo que también funciona en tu teléfono (tu teléfono siempre la usa)."
+  },
+  "settings-tab_0146": {
+    "en": "Provider",
+    "ctx": ".setName @1148",
+    "vars": [],
+    "es": "Proveedor"
+  },
+  "settings-tab_0147": {
+    "en": "Offline local model",
+    "ctx": ".setName @1162",
+    "vars": [],
+    "es": "Modelo local sin conexión"
+  },
+  "settings-tab_0148": {
+    "en": "Base URL",
+    "ctx": ".setName @1166",
+    "vars": [],
+    "es": "URL base"
+  },
+  "settings-tab_0149": {
+    "en": "Leave empty to use the provider's standard address.",
+    "ctx": ".setDesc @1167",
+    "vars": [],
+    "es": "Vacío para usar la dirección estándar del proveedor."
+  },
+  "settings-tab_0150": {
+    "en": "API key",
+    "ctx": ".setName @1178",
+    "vars": [],
+    "es": "Clave de API"
+  },
+  "settings-tab_0151": {
+    "en": "Stored in Obsidian's Secret Storage, outside data.json. Secret Storage may be per device, so select or create a secret on each device you use.",
+    "ctx": ".setDesc @1181",
+    "vars": [],
+    "es": "Guardada en el almacenamiento secreto de Obsidian, fuera de data.json. El almacenamiento secreto puede ser por dispositivo, así que elige o crea un secreto en cada dispositivo que uses."
+  },
+  "settings-tab_0152": {
+    "en": "Secret Storage is not available in this Obsidian version, so the key is stored as plain text in data.json and syncs with your vault. Anyone with access to the vault can read it.",
+    "ctx": ".setDesc @1193",
+    "vars": [],
+    "es": "El almacenamiento secreto no está disponible en esta versión de Obsidian, así que la clave se guarda como texto sin formato en data.json y se sincroniza con tu vault. Cualquiera con acceso al vault puede leerla."
+  },
+  "settings-tab_0153": {
+    "en": "Fetched models",
+    "ctx": ".setName @1209",
+    "vars": [],
+    "es": "Modelos obtenidos"
+  },
+  "settings-tab_0154": {
+    "en": "Choose a model, or type one below. This list came from your provider for the current address.",
+    "ctx": ".setDesc @1210",
+    "vars": [],
+    "es": "Elegir un modelo o escribir uno abajo. Esta lista viene de tu proveedor para la dirección actual."
+  },
+  "settings-tab_0155": {
+    "en": "Model",
+    "ctx": ".setName @1222",
+    "vars": [],
+    "es": "Modelo"
+  },
+  "settings-tab_0156": {
+    "en": "The model name exactly as your provider lists it.",
+    "ctx": ".setDesc @1222",
+    "vars": [],
+    "es": "El nombre del modelo exactamente como lo indica tu proveedor."
+  },
+  "settings-tab_0157": {
+    "en": "model name",
+    "ctx": ".setPlaceholder @1225",
+    "vars": [],
+    "es": "nombre del modelo"
+  },
+  "settings-tab_0158": {
+    "en": "Fetch available models",
+    "ctx": ".setName @1231",
+    "vars": [],
+    "es": "Obtener los modelos disponibles"
+  },
+  "settings-tab_0159": {
+    "en": "Ask the provider for its current chat models. Embedding, speech and image models are filtered out. This reads the list only and sends no prompt.",
+    "ctx": ".setDesc @1232",
+    "vars": [],
+    "es": "Pedir al proveedor sus modelos de chat actuales. Los modelos de incrustación, voz e imagen se excluyen. Esto solo lee la lista y no envía ninguna instrucción."
+  },
+  "settings-tab_0160": {
+    "en": "Fetch models",
+    "ctx": ".setButtonText @1234",
+    "vars": [],
+    "es": "Obtener modelos"
+  },
+  "settings-tab_0161": {
+    "en": "Fetching...",
+    "ctx": ".setButtonText @1236",
+    "vars": [],
+    "es": "Obteniendo…"
+  },
+  "settings-tab_0162": {
+    "en": "Fetch models",
+    "ctx": ".setButtonText @1244",
+    "vars": [],
+    "es": "Obtener modelos"
+  },
+  "settings-tab_0163": {
+    "en": "Test connection",
+    "ctx": ".setName @1250",
+    "vars": [],
+    "es": "Probar la conexión"
+  },
+  "settings-tab_0164": {
+    "en": "Sends one short request to confirm the key and model work. It generates no questions.",
+    "ctx": ".setDesc @1251",
+    "vars": [],
+    "es": "Envía una petición corta para confirmar que la clave y el modelo funcionan. No genera preguntas."
+  },
+  "settings-tab_0165": {
+    "en": "Test",
+    "ctx": ".setButtonText @1253",
+    "vars": [],
+    "es": "Probar"
+  },
+  "settings-tab_0166": {
+    "en": "Testing...",
+    "ctx": ".setButtonText @1255",
+    "vars": [],
+    "es": "Probando…"
+  },
+  "settings-tab_0167": {
+    "en": "Test",
+    "ctx": ".setButtonText @1263",
+    "vars": [],
+    "es": "Probar"
+  },
+  "settings-tab_0168": {
+    "en": "Set up and run OpenCode for me",
+    "ctx": ".setName @1270",
+    "vars": [],
+    "es": "Instalar y ejecutar OpenCode"
+  },
+  "settings-tab_0169": {
+    "en": "Start OpenCode when Obsidian opens",
+    "ctx": ".setName @1286",
+    "vars": [],
+    "es": "Iniciar OpenCode al abrir Obsidian"
+  },
+  "settings-tab_0170": {
+    "en": "Starts it quietly in the background so your first AI message doesn't wait. It stops when Obsidian closes. Off by default.",
+    "ctx": ".setDesc @1287",
+    "vars": [],
+    "es": "Lo inicia en silencio en segundo plano para que tu primer mensaje de IA no espere. Se detiene al cerrar Obsidian. Desactivado por defecto."
+  },
+  "settings-tab_0171": {
+    "en": "Status",
+    "ctx": ".setName @1296",
+    "vars": [],
+    "es": "Estado"
+  },
+  "settings-tab_0172": {
+    "en": "Check again",
+    "ctx": ".setButtonText @1312",
+    "vars": [],
+    "es": "Comprobar de nuevo"
+  },
+  "settings-tab_0173": {
+    "en": "Checking...",
+    "ctx": ".setDesc @1313",
+    "vars": [],
+    "es": "Comprobando…"
+  },
+  "settings-tab_0174": {
+    "en": "OpenCode is already being set up. Please wait.",
+    "ctx": "new Notice @1321",
+    "vars": [],
+    "es": "Instalación de OpenCode en curso."
+  },
+  "settings-tab_0175": {
+    "en": "Working...",
+    "ctx": "new Notice @1325",
+    "vars": [],
+    "es": "Trabajando…"
+  },
+  "settings-tab_0176": {
+    "en": "Download and install",
+    "ctx": ".setButtonText @1353",
+    "vars": [],
+    "es": "Descargar e instalar"
+  },
+  "settings-tab_0177": {
+    "en": "Connect an AI provider",
+    "ctx": ".setName @1377",
+    "vars": [],
+    "es": "Conectar un proveedor de IA"
+  },
+  "settings-tab_0178": {
+    "en": "API key",
+    "ctx": ".setPlaceholder @1388",
+    "vars": [],
+    "es": "Clave de API"
+  },
+  "settings-tab_0179": {
+    "en": "Save key",
+    "ctx": ".setButtonText @1391",
+    "vars": [],
+    "es": "Guardar clave"
+  },
+  "settings-tab_0180": {
+    "en": "Paste a key first.",
+    "ctx": "new Notice @1393",
+    "vars": [],
+    "es": "Pegar primero una clave."
+  },
+  "settings-tab_0181": {
+    "en": "Saved to {file}. OpenCode restarts the next time you use the AI chat.",
+    "ctx": "new Notice @1395",
+    "vars": [
+      "file"
+    ],
+    "es": "Guardada en {file}. OpenCode se reinicia la próxima vez que se use el chat de IA."
+  },
+  "settings-tab_0182": {
+    "en": "OpenCode program (optional)",
+    "ctx": ".setName @1405",
+    "vars": [],
+    "es": "Programa de OpenCode (opcional)"
+  },
+  "settings-tab_0183": {
+    "en": "Full path to an opencode program you installed yourself. Leave empty to use the downloaded one or the one on your PATH.",
+    "ctx": ".setDesc @1406",
+    "vars": [],
+    "es": "Ruta completa a un programa opencode de instalación propia. Vacío para usar el descargado o el que esté en PATH."
+  },
+  "settings-tab_0184": {
+    "en": "Server URL",
+    "ctx": ".setName @1415",
+    "vars": [],
+    "es": "URL del servidor"
+  },
+  "settings-tab_0185": {
+    "en": "For a server you start yourself with `opencode serve`. Default is http://127.0.0.1:4096",
+    "ctx": ".setDesc @1416",
+    "vars": [],
+    "es": "Para un servidor propio iniciado con `opencode serve`. Por defecto es http://127.0.0.1:4096"
+  },
+  "settings-tab_0186": {
+    "en": "Username",
+    "ctx": ".setName @1424",
+    "vars": [],
+    "es": "Nombre de usuario"
+  },
+  "settings-tab_0187": {
+    "en": "Only used if you set OPENCODE_SERVER_PASSWORD. Defaults to opencode.",
+    "ctx": ".setDesc @1425",
+    "vars": [],
+    "es": "Solo se usa si está definida OPENCODE_SERVER_PASSWORD. Por defecto es opencode."
+  },
+  "settings-tab_0188": {
+    "en": "Password",
+    "ctx": ".setName @1436",
+    "vars": [],
+    "es": "Contraseña"
+  },
+  "settings-tab_0189": {
+    "en": "Stored in Obsidian's Secret Storage, outside data.json. Select or create a secret. Secret Storage may be per device.",
+    "ctx": ".setDesc @1437",
+    "vars": [],
+    "es": "Guardada en el almacenamiento secreto de Obsidian, fuera de data.json. Hay que elegir o crear un secreto. El almacenamiento secreto puede ser por dispositivo."
+  },
+  "settings-tab_0190": {
+    "en": "Password",
+    "ctx": ".setName @1453",
+    "vars": [],
+    "es": "Contraseña"
+  },
+  "settings-tab_0191": {
+    "en": "Remember OpenCode password",
+    "ctx": ".setName @1484",
+    "vars": [],
+    "es": "Recordar la contraseña de OpenCode"
+  },
+  "settings-tab_0192": {
+    "en": "Off by default. When on, the password is saved as plain text in data.json and syncs with the vault. Leave it off to enter the password again after restarting Obsidian.",
+    "ctx": ".setDesc @1485",
+    "vars": [],
+    "es": "Desactivado por defecto. Cuando está activado, la contraseña se guarda como texto sin formato en data.json y se sincroniza con el vault. Si se deja desactivado, la contraseña se pide de nuevo tras reiniciar Obsidian."
+  },
+  "settings-tab_0193": {
+    "en": "Model (optional)",
+    "ctx": ".setName @1496",
+    "vars": [],
+    "es": "Modelo (opcional)"
+  },
+  "settings-tab_0194": {
+    "en": "Format provider/model, for example anthropic/claude-sonnet-4-5. Leave empty to use OpenCode's default.",
+    "ctx": ".setDesc @1499",
+    "vars": [],
+    "es": "Formato proveedor/modelo, por ejemplo anthropic/claude-sonnet-5. Vacío para usar el valor predeterminado de OpenCode."
+  },
+  "settings-tab_0195": {
+    "en": "Agent (optional)",
+    "ctx": ".setName @1506",
+    "vars": [],
+    "es": "Agente (opcional)"
+  },
+  "settings-tab_0196": {
+    "en": "An OpenCode agent name. Leave empty for the default. Use Test connection to see the names available.",
+    "ctx": ".setDesc @1508",
+    "vars": [],
+    "es": "Un nombre de agente de OpenCode. Vacío para el valor predeterminado. Los nombres disponibles se ven en Probar la conexión."
+  },
+  "settings-tab_0197": {
+    "en": "Review agent edits before applying",
+    "ctx": ".setName @1515",
+    "vars": [],
+    "es": "Revisar ediciones del agente antes de aplicar"
+  },
+  "settings-tab_0198": {
+    "en": "Agent mode only. The plugin pauses edits to your question, card and deck notes plus the current note, shows a diff, and writes only the files you approve. Closing the review discards the agent's changes. This review does not cover other files or shell commands. On by default.",
+    "ctx": ".setDesc @1517",
+    "vars": [],
+    "es": "Solo en modo agente. El plugin pausa las ediciones en tus notas de preguntas, tarjetas y mazos además de la nota actual, muestra las diferencias y solo escribe los archivos aprobados. Cerrar la revisión descarta los cambios del agente. Esta revisión no cubre otros archivos ni comandos de terminal. Activado por defecto."
+  },
+  "settings-tab_0199": {
+    "en": "Allow shell commands in Agent mode",
+    "ctx": ".setName @1526",
+    "vars": [],
+    "es": "Permitir comandos de terminal en modo agente"
+  },
+  "settings-tab_0200": {
+    "en": "Off by default. When on, OpenCode may run shell commands on this computer in Agent mode. The Markdown edit review does not approve or undo those commands. Leave it off unless you deliberately need them.",
+    "ctx": ".setDesc @1528",
+    "vars": [],
+    "es": "Desactivado por defecto. Cuando está activado, OpenCode puede ejecutar comandos de terminal en este ordenador en modo agente. La revisión de ediciones de Markdown no aprueba ni deshace esos comandos. Se recomienda no activarlo salvo necesidad real."
+  },
+  "settings-tab_0201": {
+    "en": "Test connection",
+    "ctx": ".setName @1534",
+    "vars": [],
+    "es": "Probar la conexión"
+  },
+  "settings-tab_0202": {
+    "en": "Test",
+    "ctx": ".setButtonText @1536",
+    "vars": [],
+    "es": "Probar"
+  },
+  "settings-tab_0203": {
+    "en": "Testing...",
+    "ctx": ".setButtonText @1538",
+    "vars": [],
+    "es": "Probando…"
+  },
+  "settings-tab_0204": {
+    "en": "Test",
+    "ctx": ".setButtonText @1560",
+    "vars": [],
+    "es": "Probar"
+  },
+  "settings-tab_0205": {
+    "en": "Local model pricing",
+    "ctx": ".setName @1588",
+    "vars": [],
+    "es": "Precios locales de modelos"
+  },
+  "settings-tab_0206": {
+    "en": "Optional. One line per model: model | USD per 1M input tokens | USD per 1M output tokens. The footer uses this only for a local estimate; no price list is fetched and no request changes.",
+    "ctx": ".setDesc @1590",
+    "vars": [],
+    "es": "Opcional. Una línea por modelo: modelo | USD por 1M de tokens de entrada | USD por 1M de tokens de salida. El pie solo lo usa para una estimación local; no se obtiene ninguna lista de precios y ninguna petición cambia."
+  },
+  "settings-tab_0207": {
+    "en": "gpt-4o-mini | 0.15 | 0.60\nclaude-sonnet | 3 | 15",
+    "ctx": ".setPlaceholder @1592",
+    "vars": [],
+    "es": "gpt-4o-mini | 0.15 | 0.60\ngap | provider/model"
+  },
+  "settings-tab_0208": {
+    "en": "Presets",
+    "ctx": ".setName @1671",
+    "vars": [],
+    "es": "Preajustes"
+  },
+  "settings-tab_0209": {
+    "en": "Rename",
+    "ctx": ".setButtonText @1692",
+    "vars": [],
+    "es": "Cambiar el nombre"
+  },
+  "settings-tab_0210": {
+    "en": "Delete",
+    "ctx": ".setButtonText @1702",
+    "vars": [],
+    "es": "Eliminar"
+  },
+  "settings-tab_0211": {
+    "en": "Restore the recommended setup?\n\nThis turns modules back on and resets module, scheduler and practice defaults. Your notes, cards and review history are not changed.",
+    "ctx": "confirm @1821",
+    "vars": [],
+    "es": "¿Restaurar la configuración recomendada?\n\nEsto vuelve a activar los módulos y restablece los valores de módulos, programa y práctica. Tus notas, tarjetas e historial de repaso no cambian."
+  },
+  "settings-tab_0212": {
+    "en": "Practice view",
+    "ctx": ".setName @1860",
+    "vars": [],
+    "es": "Vista de práctica"
+  },
+  "settings-tab_0213": {
+    "en": "Open the practice view to start a session, choose filters, or continue where you left off.",
+    "ctx": ".setDesc @1861",
+    "vars": [],
+    "es": "Abrir la vista de práctica para empezar una sesión, elegir filtros o continuar donde se dejó."
+  },
+  "settings-tab_0214": {
+    "en": "Open practice",
+    "ctx": ".setButtonText @1862",
+    "vars": [],
+    "es": "Abrir la práctica"
+  },
+  "settings-tab_0215": {
+    "en": "Export practice results",
+    "ctx": ".setName @1864",
+    "vars": [],
+    "es": "Exportar resultados de práctica"
+  },
+  "settings-tab_0216": {
+    "en": "Write a summary CSV and an attempt-history CSV to the vault root for analysis outside Obsidian.",
+    "ctx": ".setDesc @1865",
+    "vars": [],
+    "es": "Escribir un CSV de resumen y un CSV de historial de intentos en la raíz del vault para analizarlos fuera de Obsidian."
+  },
+  "settings-tab_0217": {
+    "en": "Export CSV",
+    "ctx": ".setButtonText @1866",
+    "vars": [],
+    "es": "Exportar CSV"
+  },
+  "settings-tab_0218": {
+    "en": "About the project",
+    "ctx": ".setName @1868",
+    "vars": [],
+    "es": "Acerca del proyecto"
+  },
+  "settings-tab_0219": {
+    "en": "GitHub repository",
+    "ctx": ".setButtonText @1870",
+    "vars": [],
+    "es": "Repositorio de GitHub"
+  },
+  "settings-tab_0220": {
+    "en": "Report bug",
+    "ctx": ".setButtonText @1871",
+    "vars": [],
+    "es": "Informar de un error"
+  },
+  "settings-tab_0221": {
+    "en": "Global",
+    "ctx": "prop label: @50",
+    "vars": [],
+    "es": "Global"
+  },
+  "settings-tab_0222": {
+    "en": "MCQ Tracker",
+    "ctx": "prop label: @51",
+    "vars": [],
+    "es": "MCQ Tracker"
+  },
+  "settings-tab_0223": {
+    "en": "Flashcards",
+    "ctx": "prop label: @52",
+    "vars": [],
+    "es": "Tarjetas"
+  },
+  "settings-tab_0224": {
+    "en": "Calendar",
+    "ctx": "prop label: @53",
+    "vars": [],
+    "es": "Calendario"
+  },
+  "settings-tab_0225": {
+    "en": "Note review",
+    "ctx": "prop label: @55",
+    "vars": [],
+    "es": "Repaso de notas"
+  },
+  "settings-tab_0226": {
+    "en": "Review schedule",
+    "ctx": "prop label: @56",
+    "vars": [],
+    "es": "Programa de repaso"
+  },
+  "settings-tab_0227": {
+    "en": "Review calendar",
+    "ctx": "prop label: @57",
+    "vars": [],
+    "es": "Calendario de repaso"
+  },
+  "settings-tab_0228": {
+    "en": "Study statistics",
+    "ctx": "prop label: @58",
+    "vars": [],
+    "es": "Estadísticas de estudio"
+  },
+  "settings-tab_0229": {
+    "en": "Local events",
+    "ctx": "prop label: @59",
+    "vars": [],
+    "es": "Eventos locales"
+  },
+  "settings-tab_0230": {
+    "en": "Pomodoro",
+    "ctx": "prop label: @60",
+    "vars": [],
+    "es": "Pomodoro"
+  },
+  "settings-tab_0231": {
+    "en": "Assignments",
+    "ctx": "prop label: @61",
+    "vars": [],
+    "es": "Tareas"
+  },
+  "settings-tab_0232": {
+    "en": "Reference",
+    "ctx": "prop label: @62",
+    "vars": [],
+    "es": "Referencia"
+  },
+  "settings-tab_0233": {
+    "en": "Practice",
+    "ctx": "prop label: @66",
+    "vars": [],
+    "es": "Práctica"
+  },
+  "settings-tab_0234": {
+    "en": "Review",
+    "ctx": "prop label: @67",
+    "vars": [],
+    "es": "Repaso"
+  },
+  "settings-tab_0235": {
+    "en": "Daily quiz",
+    "ctx": "prop label: @68",
+    "vars": [],
+    "es": "Cuestionario diario"
+  },
+  "settings-tab_0236": {
+    "en": "AI",
+    "ctx": "prop label: @69",
+    "vars": [],
+    "es": "IA"
+  },
+  "settings-tab_0237": {
+    "en": "About",
+    "ctx": "prop label: @70",
+    "vars": [],
+    "es": "Acerca de"
+  },
+  "settings-tab_0238": {
+    "en": "The MCQ Tracker module is off. Turn it on under Global, Modules.",
+    "ctx": "prop text: @229",
+    "vars": [],
+    "es": "El módulo MCQ Tracker está desactivado. Se activa en Global, Módulos."
+  },
+  "settings-tab_0239": {
+    "en": "Per-deck retention fit",
+    "ctx": "prop text: @410",
+    "vars": [],
+    "es": "Ajuste de retención por mazo"
+  },
+  "settings-tab_0240": {
+    "en": "Fits request_retention from each deck's own review history. The 21 FSRS weights stay fixed at the shipped defaults. Nothing changes until Apply; Reset clears that deck's target.",
+    "ctx": "prop text: @410",
+    "vars": [],
+    "es": "Ajusta request_retention con el historial de repaso propio de cada mazo. Los 21 pesos de FSRS quedan fijos en los valores incluidos. Nada cambia hasta Aplicar; Restablecer borra el objetivo de ese mazo."
+  },
+  "settings-tab_0241": {
+    "en": "No reviewed cards yet. Rate some cards, then fit the decks.",
+    "ctx": "prop text: @426",
+    "vars": [],
+    "es": "Aún no hay tarjetas repasadas. Después de calificar algunas, se pueden ajustar los mazos."
+  },
+  "settings-tab_0242": {
+    "en": "Press Fit decks to read the current history. Weights remain fixed.",
+    "ctx": "prop text: @454",
+    "vars": [],
+    "es": "Con Ajustar mazos se lee el historial actual. Los pesos no cambian."
+  },
+  "settings-tab_0243": {
+    "en": "FSRS uses the MIT-licensed ts-fsrs 5.4.1 scheduler with its shipped weights. State is stored in the note's srs property; history remains the source of truth.",
+    "ctx": "prop text: @457",
+    "vars": [],
+    "es": "FSRS usa el programa ts-fsrs 5.4.1 con licencia MIT con sus pesos incluidos. El estado se guarda en la propiedad srs de la nota; el historial sigue siendo la fuente de verdad."
+  },
+  "settings-tab_0244": {
+    "en": "An optional SuperMemo 2 whole-note queue. Use Spaced Everything: log review outcome for this note to onboard and rate the open note, or review due notes. Notes store se-interval, se-ease and se-last-reviewed; question and card tracking is never changed. Capture thought templates support {{date}}, {{time}}, {{unixtime}} and {{thought}}.",
+    "ctx": "prop text: @565",
+    "vars": [],
+    "es": "Una cola opcional de notas completas SuperMemo 2 con Spaced Everything: el resultado del repaso de esta nota sirve para incorporarla y la nota abierta se califica, o se repasan las notas pendientes. Las notas guardan se-interval, se-ease y se-last-reviewed; el seguimiento de preguntas y tarjetas nunca cambia. Las plantillas de captura de ideas admiten {{date}}, {{time}}, {{unixtime}} y {{thought}}."
+  },
+  "settings-tab_0245": {
+    "en": "Tutor commands: {commands}. Type one at the start of a chat message to steer the next reply.",
+    "ctx": "prop text: @755",
+    "vars": [
+      "commands"
+    ],
+    "es": "Comandos de tutor: {commands}. Uno de ellos al principio de un mensaje del chat guía la siguiente respuesta."
+  },
+  "settings-tab_0246": {
+    "en": "Optional aggregate context for the AI assistant: counts, accuracy, weakest skill and the next exam. No note text, question text or answers are included. Everything is off by default, and nothing is sent unless AI features are on and you send a message.",
+    "ctx": "prop text: @913",
+    "vars": [],
+    "es": "Contexto agregado opcional para el asistente de IA: recuentos, precisión, tema más débil y próximo examen. No incluye texto de notas, texto de preguntas ni respuestas. Todo viene desactivado por defecto y no se envía nada salvo que las funciones de IA estén activadas y se envíe un mensaje."
+  },
+  "settings-tab_0247": {
+    "en": "An opt-in local index of the concepts your notes teach, built from headings, definitions, terms and formulas and linked to the questions you practise. It is saved as MCQ Tracker/knowledge-record.json, can be rebuilt at any time, and is never sent anywhere unless you turn on the Knowledge record study-context toggle above.",
+    "ctx": "prop text: @944",
+    "vars": [],
+    "es": "Un índice local opcional de los conceptos que enseñan tus notas, creado a partir de encabezados, definiciones, términos y fórmulas y enlazado con las preguntas practicadas. Se guarda como MCQ Tracker/knowledge-record.json, se puede reconstruir en cualquier momento y nunca se envía a ningún sitio salvo que actives el interruptor de contexto de estudio del registro de conocimiento de arriba."
+  },
+  "settings-tab_0248": {
+    "en": "Download slow or stuck? You can skip it: download the Windows zip yourself from github.com/{OPENCODE_REPO}/releases (your browser is usually faster), unzip it, and enter the path to opencode.exe under \"OpenCode program\" below. Or use the Direct API backend, which needs no download at all.",
+    "ctx": "prop text: @1183",
+    "vars": [
+      "OPENCODE_REPO"
+    ],
+    "es": "¿Descarga lenta o bloqueada? Se puede omitir descargando el zip de Windows desde github.com/{OPENCODE_REPO}/releases (el navegador suele ser más rápido), descomprimiéndolo e introduciendo la ruta a opencode.exe en «Programa de OpenCode» más abajo. O se puede usar el backend de API directa, que no necesita ninguna descarga."
+  },
+  "settings-tab_0249": {
+    "en": "{countText}. {remaining} left under the daily cap. Counts are kept on this device only.",
+    "ctx": "prop text: @1380",
+    "vars": [
+      "countText",
+      "remaining"
+    ],
+    "es": "{countText}. Quedan {remaining} bajo el límite diario. Los recuentos se guardan solo en este dispositivo."
+  },
+  "settings-tab_0250": {
+    "en": "What each feature sends:",
+    "ctx": "prop text: @1456",
+    "vars": [],
+    "es": "Lo que envía cada función:"
+  },
+  "settings-tab_0251": {
+    "en": "Everything here is off until Enable AI features is on. Notes, pages and learner answers are treated as untrusted data, and keys are never logged.",
+    "ctx": "prop text: @1458",
+    "vars": [],
+    "es": "Todo aquí está desactivado hasta que se activen las funciones de IA. Las notas, páginas y respuestas del estudiante se tratan como datos no fiables y las claves nunca se registran."
+  },
+  "settings-tab_0252": {
+    "en": "No presets yet. Set filters in the practice view and tap 'Save as preset'.",
+    "ctx": "prop text: @1466",
+    "vars": [],
+    "es": "Aún no hay preajustes. Con filtros fijados en la vista de práctica, «Guardar como preajuste» los guarda."
+  },
+  "settings-tab_0253": {
+    "en": "Settings page",
+    "ctx": "prop \"aria-label\": @1579",
+    "vars": [],
+    "es": "Página de ajustes"
+  },
+  "settings-tab_0254": {
+    "en": "Search settings",
+    "ctx": "prop placeholder: @1588",
+    "vars": [],
+    "es": "Buscar ajustes"
+  },
+  "settings-tab_0255": {
+    "en": "Search settings on this page",
+    "ctx": "prop \"aria-label\": @1588",
+    "vars": [],
+    "es": "Buscar ajustes en esta página"
+  },
+  "settings-tab_0256": {
+    "en": "Reset to recommended",
+    "ctx": "prop text: @1591",
+    "vars": [],
+    "es": "Restablecer los recomendados"
+  },
+  "settings-tab_0257": {
+    "en": "MCQ Tracker",
+    "ctx": "prop text: @1647",
+    "vars": [],
+    "es": "MCQ Tracker"
+  },
+  "settings-tab_0258": {
+    "en": "Turn notes and PDFs into exam-style practice across seven question formats, with spaced review, timed tests and every attempt saved on its note.",
+    "ctx": "prop text: @1647",
+    "vars": [],
+    "es": "Notas y PDF convertidos en práctica estilo examen con siete formatos de pregunta, repaso espaciado, pruebas cronometradas y cada intento guardado en su nota."
+  },
+  "settings-tab_0259": {
+    "en": "Settings category",
+    "ctx": "setAttr @1529",
+    "vars": [],
+    "es": "Categoría de ajustes"
+  },
+  "settings-tab_0261": {
+    "en": "Study bundle import failed: {error}.",
+    "es": "No se pudo importar el paquete de estudio: {error}.",
+    "ctx": "Notice",
+    "vars": [
+      "error"
+    ]
+  },
+  "settings-tab_0262": {
+    "en": "Apply {value}",
+    "es": "Aplicar {value}",
+    "ctx": ".setButtonText",
+    "vars": [
+      "value"
+    ]
+  },
+  "settings-tab_0263": {
+    "en": "Extra check model {n}",
+    "es": "Modelo de comprobación extra {n}",
+    "ctx": ".setName",
+    "vars": [
+      "n"
+    ]
+  },
+  "settings-tab_0264.one": {
+    "en": " Skipped {count} non-chat model.",
+    "es": " Omitido {count} modelo que no es de chat.",
+    "ctx": "fetch notice, plural one",
+    "vars": [
+      "count"
+    ]
+  },
+  "settings-tab_0264.other": {
+    "en": " Skipped {count} non-chat models.",
+    "es": " Omitidos {count} modelos que no son de chat.",
+    "ctx": "fetch notice, plural other",
+    "vars": [
+      "count"
+    ]
+  },
+  "settings-tab_0265.one": {
+    "en": "Found {count} chat model.{skipped}",
+    "es": "Encontrado {count} modelo de chat.{skipped}",
+    "ctx": "fetch notice, plural one",
+    "vars": [
+      "count",
+      "skipped"
+    ]
+  },
+  "settings-tab_0265.other": {
+    "en": "Found {count} chat models.{skipped}",
+    "es": "Encontrados {count} modelos de chat.{skipped}",
+    "ctx": "fetch notice, plural other",
+    "vars": [
+      "count",
+      "skipped"
+    ]
+  },
+  "settings-tab_0266": {
+    "en": "Connected. Reply: {reply}",
+    "es": "Conectado. Respuesta: {reply}",
+    "ctx": "Notice",
+    "vars": [
+      "reply"
+    ]
+  },
+  "settings-tab_0267": {
+    "en": "Could not check OpenCode: {error}. Check the program path below, then press Check again.",
+    "es": "No se pudo comprobar OpenCode: {error}. Revisar la ruta del programa más abajo y pulsar Comprobar de nuevo.",
+    "ctx": ".setDesc",
+    "vars": [
+      "error"
+    ]
+  },
+  "settings-tab_0268": {
+    "en": "OpenCode setup did not finish: {error}. Check the status below, then try again.",
+    "es": "La instalación de OpenCode no terminó: {error}. Revisar el estado más abajo e intentarlo de nuevo.",
+    "ctx": "Notice",
+    "vars": [
+      "error"
+    ]
+  },
+  "settings-tab_0269": {
+    "en": "Installed OpenCode v{version} (checksum verified).",
+    "es": "OpenCode v{version} instalado (suma de comprobación verificada).",
+    "ctx": "Notice",
+    "vars": [
+      "version"
+    ]
+  },
+  "settings-tab_0270": {
+    "en": "Could not save that provider key: {error}. Check that OpenCode's config folder is writable, then try again.",
+    "es": "No se pudo guardar esa clave de proveedor: {error}. Hay que comprobar que la carpeta de configuración de OpenCode se puede escribir; después, intentarlo de nuevo.",
+    "ctx": "Notice",
+    "vars": [
+      "error"
+    ]
+  },
+  "settings-tab_0271": {
+    "en": "Connected to OpenCode{version}{agents}",
+    "es": "Conectado a OpenCode{version}{agents}",
+    "ctx": "Notice",
+    "vars": [
+      "version",
+      "agents"
+    ]
+  },
+  "settings-tab_0272": {
+    "en": "Agents: {names}",
+    "es": "Agentes: {names}",
+    "ctx": "Notice agents part",
+    "vars": [
+      "names"
+    ]
+  },
+  "settings-tab_0273": {
+    "en": "yes",
+    "es": "sí",
+    "ctx": "capability value",
+    "vars": []
+  },
+  "settings-tab_0274": {
+    "en": "no",
+    "es": "no",
+    "ctx": "capability value",
+    "vars": []
+  },
+  "settings-tab_0275": {
+    "en": "This device uses {backend}. {capabilities}. Features that need a capability this backend does not have say so instead of failing silently.",
+    "es": "Este dispositivo usa {backend}. {capabilities}. Las funciones que necesitan una capacidad que este backend no tiene lo dicen en lugar de fallar en silencio.",
+    "ctx": "prop text",
+    "vars": [
+      "backend",
+      "capabilities"
+    ]
+  },
+  "settings-tab_0276": {
+    "en": "Direct AI",
+    "es": "IA directa",
+    "ctx": "backend name",
+    "vars": []
+  },
+  "settings-tab_0277.one": {
+    "en": "{count} request today (~{tokens} tokens, estimated)",
+    "es": "{count} petición hoy (~{tokens} tokens, estimado)",
+    "ctx": "budget line, plural one",
+    "vars": [
+      "count",
+      "tokens"
+    ]
+  },
+  "settings-tab_0277.other": {
+    "en": "{count} requests today (~{tokens} tokens, estimated)",
+    "es": "{count} peticiones hoy (~{tokens} tokens, estimado)",
+    "ctx": "budget line, plural other",
+    "vars": [
+      "count",
+      "tokens"
+    ]
+  },
+  "settings-tab_0278": {
+    "en": "{countText}. No daily cap is set. Counts are kept on this device only.",
+    "es": "{countText}. No hay límite diario. Los recuentos se guardan solo en este dispositivo.",
+    "ctx": "daily cap desc, no cap",
+    "vars": [
+      "countText"
+    ]
+  },
+  "settings-tab_0279": {
+    "en": "{feature} model",
+    "es": "Modelo de {feature}",
+    "ctx": ".setName",
+    "vars": [
+      "feature"
+    ]
+  },
+  "settings-tab_0280": {
+    "en": "{feature}: {sends}",
+    "es": "{feature}: {sends}",
+    "ctx": "feature sends glue (identical, needs SAME_OK)",
+    "vars": [
+      "feature",
+      "sends"
+    ]
+  },
+  "settings-tab_0281": {
+    "en": "{desc} · {mode}",
+    "es": "{desc} · {mode}",
+    "ctx": "preset desc glue (identical, needs SAME_OK)",
+    "vars": [
+      "desc",
+      "mode"
+    ]
+  },
+  "settings-tab_0282": {
+    "en": "{category} settings",
+    "es": "Ajustes de {category}",
+    "ctx": "aria-label",
+    "vars": [
+      "category"
+    ]
+  },
+  "settings-tab_0283": {
+    "en": "{category} · {page}",
+    "es": "{category} · {page}",
+    "ctx": "breadcrumb glue (identical, needs SAME_OK)",
+    "vars": [
+      "category",
+      "page"
+    ]
+  },
+  "settings-tab_0284": {
+    "en": "{feature} needs {capability}, which this backend cannot receive. Use {backend} for this feature.",
+    "es": "{feature} necesita {capability}, que este backend no puede recibir. Esta función necesita {backend}.",
+    "ctx": ".setDesc",
+    "vars": [
+      "feature",
+      "capability",
+      "backend"
+    ]
+  },
+  "settings-tab_0285": {
+    "en": "Leave empty to use the shared model ({model}). Sends: {sends}",
+    "es": "Vacío para usar el modelo compartido ({model}). Envía: {sends}",
+    "ctx": ".setDesc",
+    "vars": [
+      "model",
+      "sends"
+    ]
+  },
+  "settings-tab_0286": {
+    "en": "provider default",
+    "es": "valor del proveedor",
+    "ctx": "placeholder fallback",
+    "vars": []
+  },
+  "settings-tab_0287": {
+    "en": "{reviews} reviews · {cards} cards · current {current}",
+    "es": "{reviews} repasos · {cards} tarjetas · actual {current}",
+    "ctx": "fit panel row",
+    "vars": [
+      "reviews",
+      "cards",
+      "current"
+    ]
+  },
+  "settings-tab_0288": {
+    "en": "{label} · suggested {suggested}",
+    "es": "{label} · sugerido {suggested}",
+    "ctx": "fit panel row",
+    "vars": [
+      "label",
+      "suggested"
+    ]
+  },
+  "settings-tab_0289": {
+    "en": "{label} · {reason}",
+    "es": "{label} · {reason}",
+    "ctx": "fit panel row glue (identical, needs SAME_OK)",
+    "vars": [
+      "label",
+      "reason"
+    ]
+  }
+}

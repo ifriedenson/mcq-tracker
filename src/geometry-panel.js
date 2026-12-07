@@ -8,6 +8,7 @@
 const { Notice } = require("obsidian");
 const geometry = require("./geometry");
 const { exportScale } = require("./graph-export");
+const { t, tp } = require("./strings");
 
 function addGeometryPoint(x, y) {
   try {
@@ -49,14 +50,14 @@ function addGeometryObject(type, first, second, polygonText, third, sourceA, sou
 
 function renderTransformForm(view, root) {
   const form = root.createDiv({ cls: "qt-ref-geometry-form" });
-  form.createDiv({ cls: "qt-ref-graph-data-head", text: "Transform an object" });
+  form.createDiv({ cls: "qt-ref-graph-data-head", text: t("geometry-panel_0001") });
   const sourceWrap = form.createEl("label", { cls: "qt-ref-graph-bound" });
-  sourceWrap.createSpan({ text: "source" });
-  const source = sourceWrap.createEl("select", { cls: "qt-ref-amount", attr: { "aria-label": "Transformation source" } });
+  sourceWrap.createSpan({ text: t("geometry-panel_0002") });
+  const source = sourceWrap.createEl("select", { cls: "qt-ref-amount", attr: { "aria-label": t("geometry-panel_0003") } });
   for (const object of view.geometryModel.objects) source.createEl("option", { text: `${object.type} ${object.label || object.id}`, value: object.id });
   const kindWrap = form.createEl("label", { cls: "qt-ref-graph-bound" });
-  kindWrap.createSpan({ text: "kind" });
-  const kind = kindWrap.createEl("select", { cls: "qt-ref-amount", attr: { "aria-label": "Transformation kind" } });
+  kindWrap.createSpan({ text: t("geometry-panel_0004") });
+  const kind = kindWrap.createEl("select", { cls: "qt-ref-amount", attr: { "aria-label": t("geometry-panel_0005") } });
   for (const [value, label] of [["translate", "translate"], ["rotate", "rotate"], ["reflectX", "reflect x-axis"], ["reflectY", "reflect y-axis"], ["dilate", "dilate"]]) kind.createEl("option", { text: label, value });
   const fields = form.createDiv({ cls: "qt-row qt-ref-geometry-fields" });
   const field = (label, aria, defaultValue) => {
@@ -70,7 +71,7 @@ function renderTransformForm(view, root) {
   const dy = field("dy", "Transformation dy", 0);
   const degrees = field("degrees", "Transformation angle", 0);
   const factor = field("factor", "Transformation factor", 2);
-  form.createEl("button", { text: "Add transform", attr: { type: "button", "aria-label": "Add geometry transformation" } })
+  form.createEl("button", { text: t("geometry-panel_0006"), attr: { type: "button", "aria-label": t("geometry-panel_0007") } })
     .addEventListener("click", () => view.addGeometryTransform(source.value, kind.value, dx.value, dy.value, degrees.value, factor.value));
 }
 

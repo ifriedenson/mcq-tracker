@@ -13,6 +13,7 @@
  *   ```
  */
 const { str } = require("./util");
+const { t, tp } = require("./strings");
 
 const MAX_FILE_CHARS = 200000;
 const MAX_SCAN_FILES = 400;
@@ -187,7 +188,7 @@ async function collectVaultDocs(plugin, options) {
 
 async function renderVaultSearchBlock(plugin, source, el) {
   if (plugin && typeof plugin.vaultSearchEnabled === "function" && !plugin.vaultSearchEnabled()) {
-    el.createDiv({ cls: "qt-vault-search-issue", text: "Vault search is off. Turn it on in Settings, Global, Modules." });
+    el.createDiv({ cls: "qt-vault-search-issue", text: t("vault-search_0001") });
     return null;
   }
   const parsed = parseVaultSearchSource(source);
@@ -209,7 +210,7 @@ async function renderVaultSearchBlock(plugin, source, el) {
     head.createSpan({ cls: "qt-vault-search-path", text: `[[${result.path}]]` });
     head.createSpan({ cls: "qt-vault-search-score", text: result.score.toFixed(2) });
     row.createDiv({ cls: "qt-vault-search-snippet", text: result.snippet });
-    row.createEl("button", { text: "Open note" }).addEventListener("click", () => {
+    row.createEl("button", { text: t("vault-search_0002") }).addEventListener("click", () => {
       if (plugin && typeof plugin.openStudyFlowSource === "function") plugin.openStudyFlowSource(result.path);
     });
   }

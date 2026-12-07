@@ -1,0 +1,22 @@
+{
+  "folder-share_0001": {
+    "en": "Choose a question folder to share",
+    "ctx": ".setPlaceholder @74",
+    "vars": []
+  },
+  "folder-share_0002": {
+    "en": "Choose a questions ZIP to import",
+    "ctx": ".setPlaceholder @100",
+    "vars": []
+  },
+  "folder-share_0003": {
+    "en": "Share a question folder as a ZIP",
+    "ctx": "returned text @79",
+    "vars": []
+  },
+  "folder-share_0004": {
+    "en": "Import questions and flashcards from a ZIP",
+    "ctx": "returned text @105",
+    "vars": []
+  }
+}

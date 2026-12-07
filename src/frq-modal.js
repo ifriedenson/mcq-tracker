@@ -5,6 +5,7 @@ const { renderMarkdownInto } = require("./view-helpers");
 const { FRQ_COURSES, courseById, compareFrqPasses, parseRubric, presetFor, presetsForCourse, rubricCategoryLabel, scoreAttempt } = require("./frq");
 const { readImageFile } = require("./handwriting");
 const { str } = require("./util");
+const { t, tp } = require("./strings");
 
 const MAX_PHOTOS = 8;
 
@@ -146,32 +147,32 @@ class FrqGraderModal extends QtModal {
   draw() {
     const root = this.contentEl;
     root.empty();
-    root.createEl("h2", { text: "AP free-response practice" });
+    root.createEl("h2", { text: t("frq-modal_0003") });
     root.createDiv({
       cls: "qt-hint",
-      text: "Grade one of your own FRQs against your own rubric. Self-grading is local. AI grading sends only this prompt, rubric and answer, and only when you press the button.",
+      text: t("frq-modal_0004"),
     });
 
     if (this.loading) {
-      root.createDiv({ cls: "qt-hint", text: "Reading your FRQ notes…" });
+      root.createDiv({ cls: "qt-hint", text: t("frq-modal_0005") });
       return;
     }
 
     const top = root.createDiv({ cls: "qt-row qt-frq-toolbar" });
-    const select = top.createEl("select", { cls: "dropdown", attr: { "aria-label": "FRQ note" } });
+    const select = top.createEl("select", { cls: "dropdown", attr: { "aria-label": t("frq-modal_0006") } });
     for (const note of this.notes) select.createEl("option", { text: noteLabel(note), value: note.path });
     if (this.note) select.value = this.note.path;
     select.addEventListener("change", () => this.selectNote(select.value));
-    top.createEl("button", { text: "New FRQ note", cls: "qt-link" }).addEventListener("click", () => this.plugin.openNewFrqNote(() => this.load()));
+    top.createEl("button", { text: t("frq-modal_0007"), cls: "qt-link" }).addEventListener("click", () => this.plugin.openNewFrqNote(() => this.load()));
 
     if (!this.notes.length) {
       const empty = root.createDiv({ cls: "qt-settings-card" });
-      empty.createEl("h3", { text: "No FRQ notes yet" });
+      empty.createEl("h3", { text: t("frq-modal_0008") });
       empty.createDiv({
         cls: "qt-hint",
-        text: "Create a note from your own prompt and rubric. The plugin does not bundle AP questions or rubrics. You can also add type: ap_frq and a ## Rubric section to an existing note.",
+        text: t("frq-modal_0009"),
       });
-      empty.createEl("button", { text: "New FRQ note", cls: "mod-cta qt-primary" }).addEventListener("click", () => this.plugin.openNewFrqNote(() => this.load()));
+      empty.createEl("button", { text: t("frq-modal_0010"), cls: "mod-cta qt-primary" }).addEventListener("click", () => this.plugin.openNewFrqNote(() => this.load()));
       return;
     }
 
@@ -184,15 +185,15 @@ class FrqGraderModal extends QtModal {
     const promptEl = root.createDiv({ cls: "qt-frq-prompt" });
     renderMarkdownInto(this.app, note.prompt || "_This note has no ## Question section._", promptEl, note.path, this);
     if (note.stimulus) {
-      root.createEl("h4", { text: "Stimulus" });
+      root.createEl("h4", { text: t("frq-modal_0011") });
       const stimulusEl = root.createDiv({ cls: "qt-frq-stimulus" });
       renderMarkdownInto(this.app, note.stimulus, stimulusEl, note.path, this);
     }
 
-    root.createEl("h4", { text: "Your answer" });
+    root.createEl("h4", { text: t("frq-modal_0012") });
     const area = root.createEl("textarea", {
       cls: "qt-frq-answer",
-      attr: { placeholder: "Type your free-response answer. OS voice dictation works here on desktop and mobile.", rows: "10", "aria-label": "Your answer" },
+      attr: { placeholder: t("frq-modal_0013"), rows: "10", "aria-label": t("frq-modal_0014") },
     });
     area.value = this.answer;
     area.addEventListener("input", () => {
@@ -201,16 +202,16 @@ class FrqGraderModal extends QtModal {
     });
     const preview = root.createEl("details", { cls: "qt-frq-math-preview" });
     preview.open = /\$|\\ce\{/.test(this.answer);
-    preview.createEl("summary", { text: "Math preview" });
+    preview.createEl("summary", { text: t("frq-modal_0015") });
     this.previewEl = preview.createDiv({ cls: "qt-frq-math-preview-body" });
     this.paintMathPreview();
     root.createDiv({
       cls: "qt-hint",
-      text: "Math preview updates as you type: use $...$, $$...$$ or \\ce{...}. You can type the answer, dictate it with your operating system, or read a photo of handwritten work below.",
+      text: t("frq-modal_0016"),
     });
 
     const photoRow = root.createDiv({ cls: "qt-row qt-frq-photo" });
-    const photoInput = photoRow.createEl("input", { type: "file", attr: { multiple: "true", accept: "image/png,image/jpeg,image/webp,image/gif,image/heic,image/heif", "aria-label": "Photos of handwritten work" } });
+    const photoInput = photoRow.createEl("input", { type: "file", attr: { multiple: "true", accept: "image/png,image/jpeg,image/webp,image/gif,image/heic,image/heif", "aria-label": t("frq-modal_0017") } });
     photoInput.hidden = true;
     const support = this.plugin.handwritingPhotoSupport ? this.plugin.handwritingPhotoSupport() : { ok: false, reason: "" };
     const readPhoto = photoRow.createEl("button", {
@@ -226,15 +227,23 @@ class FrqGraderModal extends QtModal {
     });
     root.createDiv({
       cls: "qt-hint",
-      text: `Reading photos is opt-in and sends only the images you choose, one at a time in the order you selected them, only when you press the button, to your Direct AI vision model. Up to ${MAX_PHOTOS} pages per answer. The photos are not stored in the vault; check the transcript before grading.`,
+      text: t("frq-modal_0018", { MAX_PHOTOS }),
     });
     if (!support.ok && support.reason) root.createDiv({ cls: "qt-hint", text: support.reason });
-    if (this.photoName) root.createDiv({ cls: "qt-hint", text: `Answer read from ${this.photoNames.length > 1 ? `${this.photoNames.length} photos` : this.photoName}. Fix anything the model misread before grading or saving.` });
+    if (this.photoName) {
+      root.createDiv({
+        cls: "qt-hint",
+        text: t("frq-modal_0019", {
+          what:
+            this.photoNames.length > 1 ? t("frq-modal_0019-plural", { n: this.photoNames.length }) : this.photoName,
+        }),
+      });
+    }
 
-    root.createEl("h4", { text: "Rubric" });
+    root.createEl("h4", { text: t("frq-modal_0020") });
     root.createDiv({
       cls: "qt-hint",
-      text: "Edit the rubric in the note itself. Each row is one criterion; the number in brackets is its maximum.",
+      text: t("frq-modal_0021"),
     });
     const table = root.createDiv({ cls: "qt-frq-rubric" });
     for (const criterion of note.rubric) {
@@ -260,7 +269,7 @@ class FrqGraderModal extends QtModal {
     }
 
     const actions = root.createDiv({ cls: "qt-row qt-frq-actions" });
-    actions.createEl("button", { text: "Self-grade", cls: "qt-grow" }).addEventListener("click", () => {
+    actions.createEl("button", { text: t("frq-modal_0022"), cls: "qt-grow" }).addEventListener("click", () => {
       this.aiResult = null;
       this.aiScores = {};
       this.secondResult = null;
@@ -290,12 +299,12 @@ class FrqGraderModal extends QtModal {
     save.addEventListener("click", () => this.save());
 
     const noteActions = root.createDiv({ cls: "qt-row qt-frq-note-actions" });
-    noteActions.createEl("button", { text: "Open prompt note", cls: "qt-link" }).addEventListener("click", () => {
+    noteActions.createEl("button", { text: t("frq-modal_0023"), cls: "qt-link" }).addEventListener("click", () => {
       const file = this.app.vault.getAbstractFileByPath(note.path);
       if (file) this.app.workspace.getLeaf("tab").openFile(file);
-      else new Notice("That FRQ note is no longer in the vault.");
+      else new Notice(t("frq-modal_0001"));
     });
-    noteActions.createEl("button", { text: "Start over", cls: "qt-link" }).addEventListener("click", () => {
+    noteActions.createEl("button", { text: t("frq-modal_0024"), cls: "qt-link" }).addEventListener("click", () => {
       this.answer = "";
       this.scores = {};
       this.answerSource = "typed";
@@ -316,9 +325,9 @@ class FrqGraderModal extends QtModal {
     this.renderResult(this.resultEl, this.result);
 
     const history = root.createDiv({ cls: "qt-frq-history" });
-    history.createEl("h4", { text: "Recent attempts" });
-    history.createDiv({ cls: "qt-hint", text: "Each saved attempt is its own note under AP FRQ attempts, so the prompt note stays yours to edit." });
-    if (!this.attempts.length) history.createDiv({ cls: "qt-hint", text: "No saved attempts for this prompt yet." });
+    history.createEl("h4", { text: t("frq-modal_0025") });
+    history.createDiv({ cls: "qt-hint", text: t("frq-modal_0026") });
+    if (!this.attempts.length) history.createDiv({ cls: "qt-hint", text: t("frq-modal_0027") });
     for (const entry of this.attempts.slice(0, 5)) {
       const row = history.createDiv({ cls: "qt-frq-attempt" });
       row.createSpan({ cls: "qt-frq-attempt-score", text: `${entry.earned}/${entry.max} (${entry.percent}%)` });
@@ -386,7 +395,7 @@ class FrqGraderModal extends QtModal {
     if (!this.previewEl) return;
     this.previewEl.empty();
     if (!str(this.answer).trim()) {
-      this.previewEl.createDiv({ cls: "qt-hint", text: "Type $...$ or \\ce{...} to preview math here." });
+      this.previewEl.createDiv({ cls: "qt-hint", text: t("frq-modal_0028") });
       return;
     }
     renderMarkdownInto(this.app, this.answer, this.previewEl, this.note && this.note.path, this);
@@ -402,7 +411,7 @@ class FrqGraderModal extends QtModal {
     if (result.needsReview) {
       el.createDiv({
         cls: "qt-hint qt-frq-warning",
-        text: "Review flagged: the AI draft has a low-confidence criterion or awarded a point without a quote. Check every line before saving.",
+        text: t("frq-modal_0029"),
       });
     }
     const list = el.createDiv({ cls: "qt-frq-result-list" });
@@ -555,21 +564,21 @@ class NewFrqNoteModal extends QtModal {
   draw() {
     const root = this.contentEl;
     root.empty();
-    root.createEl("h2", { text: "New AP free-response note" });
+    root.createEl("h2", { text: t("frq-modal_0030") });
     root.createDiv({
       cls: "qt-hint",
-      text: "Paste a prompt you are allowed to use and your own rubric. Presets are editable starting points written for this plugin, not official College Board rubrics.",
+      text: t("frq-modal_0031"),
     });
 
     const courseRow = root.createDiv({ cls: "qt-row" });
-    courseRow.createEl("label", { text: "Course" });
+    courseRow.createEl("label", { text: t("frq-modal_0032") });
     const course = courseRow.createEl("select", { cls: "dropdown" });
     course.setAttribute("aria-label", "Course");
     for (const item of FRQ_COURSES) course.createEl("option", { text: item.name, value: item.id });
     course.value = this.courseId;
 
     const kindRow = root.createDiv({ cls: "qt-row" });
-    kindRow.createEl("label", { text: "Question type" });
+    kindRow.createEl("label", { text: t("frq-modal_0033") });
     const kind = kindRow.createEl("select", { cls: "dropdown" });
     kind.setAttribute("aria-label", "Question type");
     const fillKinds = () => {
@@ -579,34 +588,34 @@ class NewFrqNoteModal extends QtModal {
     };
     fillKinds();
 
-    root.createEl("label", { text: "Title" });
-    const title = root.createEl("input", { type: "text", cls: "qt-modal-input", attr: { placeholder: "For example: Unit 4 DBQ practice", "aria-label": "Title" } });
+    root.createEl("label", { text: t("frq-modal_0034") });
+    const title = root.createEl("input", { type: "text", cls: "qt-modal-input", attr: { placeholder: t("frq-modal_0035"), "aria-label": t("frq-modal_0036") } });
 
-    root.createEl("label", { text: "Prompt" });
-    const prompt = root.createEl("textarea", { cls: "qt-frq-answer", attr: { rows: "6", placeholder: "Paste the free-response question.", "aria-label": "Prompt" } });
+    root.createEl("label", { text: t("frq-modal_0037") });
+    const prompt = root.createEl("textarea", { cls: "qt-frq-answer", attr: { rows: "6", placeholder: t("frq-modal_0038"), "aria-label": t("frq-modal_0039") } });
 
-    root.createEl("label", { text: "Stimulus or documents (optional)" });
-    const stimulus = root.createEl("textarea", { cls: "qt-frq-answer", attr: { rows: "4", placeholder: "Paste any shared passage, data or document set.", "aria-label": "Stimulus or documents" } });
+    root.createEl("label", { text: t("frq-modal_0040") });
+    const stimulus = root.createEl("textarea", { cls: "qt-frq-answer", attr: { rows: "4", placeholder: t("frq-modal_0041"), "aria-label": t("frq-modal_0042") } });
 
-    root.createEl("label", { text: "Rubric" });
+    root.createEl("label", { text: t("frq-modal_0043") });
     const rubric = root.createEl("textarea", { cls: "qt-frq-answer", attr: { rows: "8" } });
     rubric.setAttribute("aria-label", "Rubric");
     rubric.value = presetText(this.courseId, this.kind);
-    root.createDiv({ cls: "qt-hint", text: "One criterion per line: - [points] Name: what earns the point. A Markdown table with a points column also works." });
+    root.createDiv({ cls: "qt-hint", text: t("frq-modal_0044") });
 
     const sourceRow = root.createDiv({ cls: "qt-row" });
-    sourceRow.createEl("label", { text: "Rubric source" });
+    sourceRow.createEl("label", { text: t("frq-modal_0045") });
     const source = sourceRow.createEl("select", { cls: "dropdown" });
     source.setAttribute("aria-label", "Rubric source");
-    source.createEl("option", { text: "My own rubric", value: "user" });
-    source.createEl("option", { text: "Official or teacher-supplied rubric (pasted)", value: "official" });
+    source.createEl("option", { text: t("frq-modal_0046"), value: "user" });
+    source.createEl("option", { text: t("frq-modal_0047"), value: "official" });
     source.value = this.rubricSource;
     source.addEventListener("change", () => {
       this.rubricSource = source.value;
     });
 
-    root.createEl("label", { text: "Sample answer (optional)" });
-    const sample = root.createEl("textarea", { cls: "qt-frq-answer", attr: { rows: "4", placeholder: "Your own model answer, or leave blank.", "aria-label": "Sample answer" } });
+    root.createEl("label", { text: t("frq-modal_0048") });
+    const sample = root.createEl("textarea", { cls: "qt-frq-answer", attr: { rows: "4", placeholder: t("frq-modal_0049"), "aria-label": t("frq-modal_0050") } });
 
     const refreshPreset = () => {
       rubric.value = presetText(this.courseId, this.kind);
@@ -626,7 +635,7 @@ class NewFrqNoteModal extends QtModal {
     this.errorEl = root.createDiv({ cls: "qt-hint qt-frq-warning", text: this.error });
 
     const actions = root.createDiv({ cls: "qt-row" });
-    actions.createEl("button", { text: "Cancel", cls: "qt-grow" }).addEventListener("click", () => this.close());
+    actions.createEl("button", { text: t("frq-modal_0051"), cls: "qt-grow" }).addEventListener("click", () => this.close());
     const create = actions.createEl("button", { text: this.saving ? "Creating…" : "Create note", cls: "mod-cta qt-grow" });
     create.disabled = this.saving;
     create.addEventListener("click", async () => {
@@ -659,7 +668,7 @@ class NewFrqNoteModal extends QtModal {
       } catch (error) {
         this.saving = false;
         create.disabled = false;
-        create.setText("Create note");
+        create.setText(t("frq-modal_0002"));
         this.setError(str(error && error.message ? error.message : error));
       }
     });

@@ -1,3 +1,4 @@
+const { t, tp } = require("./strings");
 "use strict";
 /*
  * iCalendar (.ics) parsing, recurrence expansion and export for the calendar module.
@@ -492,13 +493,13 @@ function deriveSourceLabel(url, icsText) {
   const m = /^https?:\/\/([^/?#]+)(\/[^?#]*)?/i.exec(clean);
   if (!m) return name || clean.slice(0, 45) || "Calendar";
   const host = m[1];
-  if (name) return `${name} (${host})`;
+  if (name) return t("calendar-ics_0001", { name, host });
   const last = (m[2] || "").split("/").filter(Boolean).pop();
   if (last) {
     try {
       return `${host} (${decodeURIComponent(last)})`;
     } catch (e) {
-      return `${host} (${last})`;
+      return t("calendar-ics_0002", { host, last });
     }
   }
   return host;

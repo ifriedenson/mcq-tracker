@@ -1,0 +1,37 @@
+{
+  "study-match-modal_0001": {
+    "en": "Match cards",
+    "ctx": "prop text: @41",
+    "vars": []
+  },
+  "study-match-modal_0002": {
+    "en": "Pick a question on the left, then its answer on the right. A correct match records one review in the normal scheduler; a wrong tap records nothing.",
+    "ctx": "prop text: @44",
+    "vars": []
+  },
+  "study-match-modal_0003": {
+    "en": "No question has both a prompt and an answer to match.",
+    "ctx": "prop text: @53",
+    "vars": []
+  },
+  "study-match-modal_0004": {
+    "en": "Questions",
+    "ctx": "prop text: @66",
+    "vars": []
+  },
+  "study-match-modal_0005": {
+    "en": "Answers",
+    "ctx": "prop text: @81",
+    "vars": []
+  },
+  "study-match-modal_0006": {
+    "en": "Choose a question first.",
+    "ctx": "prop text: @89",
+    "vars": []
+  },
+  "study-match-modal_0007": {
+    "en": "Done",
+    "ctx": "prop text: @131",
+    "vars": []
+  }
+}

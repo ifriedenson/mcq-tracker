@@ -1,0 +1,42 @@
+{
+  "local-events_0001": {
+    "en": "Work",
+    "ctx": "prop label: @15",
+    "vars": []
+  },
+  "local-events_0002": {
+    "en": "Personal",
+    "ctx": "prop label: @16",
+    "vars": []
+  },
+  "local-events_0003": {
+    "en": "Study",
+    "ctx": "prop label: @17",
+    "vars": []
+  },
+  "local-events_0004": {
+    "en": "Meeting",
+    "ctx": "prop label: @18",
+    "vars": []
+  },
+  "local-events_0005": {
+    "en": "Health",
+    "ctx": "prop label: @19",
+    "vars": []
+  },
+  "local-events_0006": {
+    "en": "Social",
+    "ctx": "prop label: @20",
+    "vars": []
+  },
+  "local-events_0007": {
+    "en": "Other",
+    "ctx": "prop label: @21",
+    "vars": []
+  },
+  "local-events_0008": {
+    "en": "none",
+    "ctx": "prop text : @101",
+    "vars": []
+  }
+}

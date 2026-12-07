@@ -12,6 +12,7 @@ const { applyAttempt } = require("./notes");
 const { noteReviewAttempt } = require("./note-review");
 const { formatInterval } = require("./interval-preview");
 const session = require("./review-session");
+const { t, tp } = require("./strings");
 
 const GRADES = ["again", "hard", "good", "easy"];
 const GRADE_LABELS = { again: "Again", hard: "Hard", good: "Good", easy: "Easy" };
@@ -258,23 +259,23 @@ class NoteReviewDock {
     bar.setAttr("data-grade-layout", config.gradeLayout);
     this.currentTitle = item.title;
     const head = bar.createDiv({ cls: "qt-note-review-dock-head" });
-    head.createSpan({ cls: "qt-note-review-dock-title", text: "Whole-note review" });
+    head.createSpan({ cls: "qt-note-review-dock-title", text: t("note-review-dock_0001") });
     head.createSpan({ cls: "qt-note-review-dock-meta", text: `${item.title} · ${item.set} · ${item.isNew ? "new" : `due ${item.dueDate}`}` });
     const close = head.createEl("button", { cls: "qt-note-review-dock-close", text: "" });
     setIcon(close.createSpan({ cls: "qt-ic" }), "x");
-    close.setAttr("aria-label", "Hide the review bar");
+    close.setAttr("aria-label", t("note-review-dock_0009"));
     close.addEventListener("click", () => {
       this.done = true;
       this.remove();
     });
 
     if (this.done) {
-      bar.createDiv({ cls: "qt-note-review-dock-message", text: "Review session finished." });
+      bar.createDiv({ cls: "qt-note-review-dock-message", text: t("note-review-dock_0002") });
       const actions = bar.createDiv({ cls: "qt-row qt-note-review-dock-actions" });
       if (this.plugin.sessionReportEnabled && this.plugin.sessionReportEnabled()) {
-        actions.createEl("button", { text: "Save session report", cls: "mod-cta" }).addEventListener("click", () => this.plugin.saveReviewSessionReport(this.log));
+        actions.createEl("button", { text: t("note-review-dock_0003"), cls: "mod-cta" }).addEventListener("click", () => this.plugin.saveReviewSessionReport(this.log));
       }
-      actions.createEl("button", { text: "Close" }).addEventListener("click", () => {
+      actions.createEl("button", { text: t("note-review-dock_0004") }).addEventListener("click", () => {
         this.done = true;
         this.remove();
       });
@@ -311,12 +312,12 @@ class NoteReviewDock {
     }
 
     const secondary = bar.createDiv({ cls: "qt-row qt-note-review-dock-secondary" });
-    secondary.createEl("button", { text: "Skip" }).addEventListener("click", () => this.skip());
-    secondary.createEl("button", { text: "Postpone 1 day" }).addEventListener("click", () => this.postpone());
-    const undo = secondary.createEl("button", { text: "Undo" });
+    secondary.createEl("button", { text: t("note-review-dock_0005") }).addEventListener("click", () => this.skip());
+    secondary.createEl("button", { text: t("note-review-dock_0006") }).addEventListener("click", () => this.postpone());
+    const undo = secondary.createEl("button", { text: t("note-review-dock_0007") });
     undo.disabled = !this.lastUndo || this.lastUndo.path !== item.path;
     undo.addEventListener("click", () => this.undo());
-    secondary.createEl("button", { text: "Open next" }).addEventListener("click", () => this.openNext(item.path));
+    secondary.createEl("button", { text: t("note-review-dock_0008") }).addEventListener("click", () => this.openNext(item.path));
     bar.createDiv({
       cls: "qt-note-review-dock-hint",
       text: this.settings().keyboard ? "Keys: 1–4 or 0–5 to grade · n skip · p postpone · u undo" : "Keyboard grading is off in settings.",

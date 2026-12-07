@@ -8,6 +8,7 @@
  */
 const { clamp } = require("./util");
 const { compileScoped } = require("./reference-graph");
+const { t, tp } = require("./strings");
 
 const DEFAULTS = {
   xMin: -6,
@@ -64,7 +65,7 @@ function compileField(pText, qText) {
   const p = compileScoped(pSource, ["x", "y"], {});
   const q = compileScoped(qSource, ["x", "y"], {});
   return {
-    text: `P = ${pSource}, Q = ${qSource}`,
+    text: t("vector-field_0001", { pSource, qSource }),
     pText: pSource,
     qText: qSource,
     fn(x, y) {

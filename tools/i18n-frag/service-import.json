@@ -1,0 +1,42 @@
+{
+  "service-import_0001": {
+    "en": "Evernote",
+    "ctx": "prop label: @496",
+    "vars": []
+  },
+  "service-import_0002": {
+    "en": "Google Keep",
+    "ctx": "prop label: @497",
+    "vars": []
+  },
+  "service-import_0003": {
+    "en": "Google Keep",
+    "ctx": "prop label: @503",
+    "vars": []
+  },
+  "service-import_0004": {
+    "en": "Roam",
+    "ctx": "prop label: @506",
+    "vars": []
+  },
+  "service-import_0005": {
+    "en": "Airtable",
+    "ctx": "prop label: @508",
+    "vars": []
+  },
+  "service-import_0006": {
+    "en": "Airtable or Notion CSV",
+    "ctx": "prop label: @515",
+    "vars": []
+  },
+  "service-import_0007": {
+    "en": "Bear",
+    "ctx": "prop label: @519",
+    "vars": []
+  },
+  "service-import_0008": {
+    "en": "Notion",
+    "ctx": "prop label: @521",
+    "vars": []
+  }
+}

@@ -12,6 +12,7 @@ const fsrsLib = require("./fsrs-lib");
 const { isNoteCandidate } = require("./note-review");
 const { buttonMix, counterHeatmap, normalizeStudyCounters } = require("./study-counters");
 const { durabilitySummary, normalizeDurabilitySettings } = require("./durability");
+const { t, tp } = require("./strings");
 
 const MATURITY_LABELS = {
   learning: "Learning (<1d)",
@@ -173,7 +174,7 @@ function historyRows(records, kind) {
 function retentionByMaturity(rows) {
   const out = {};
   for (const maturity of MATURITY_ORDER) out[maturity] = { maturity, label: MATURITY_LABELS[maturity], attempts: 0, correct: 0, retention: null };
-  const all = { maturity: "all", label: "All reviews", attempts: 0, correct: 0, retention: null };
+  const all = { maturity: "all", label: t("study-stats_0001"), attempts: 0, correct: 0, retention: null };
   for (const row of Array.isArray(rows) ? rows : []) {
     if (!row) continue;
     const bucket = out[row.maturity] || out.learning;
