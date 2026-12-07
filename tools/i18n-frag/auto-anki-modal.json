@@ -2,88 +2,105 @@
   "auto-anki-modal_0001": {
     "en": "Auto Anki",
     "ctx": "prop text: @33",
-    "vars": []
+    "vars": [],
+    "es": "Auto Anki"
   },
   "auto-anki-modal_0002": {
     "en": "Draft cards from the open note or selected text with AI, then send them to Anki. Existing cards generated from the same source are reused, not duplicated.",
     "ctx": "prop text: @36",
-    "vars": []
+    "vars": [],
+    "es": "Prepara tarjetas con IA desde la nota abierta o el texto seleccionado y envíalas a Anki. Las tarjetas existentes generadas desde la misma fuente se reutilizan, no se duplican."
   },
   "auto-anki-modal_0003": {
     "en": "Open a Markdown note first.",
     "ctx": "prop text: @39",
-    "vars": []
+    "vars": [],
+    "es": "Abre primero una nota Markdown."
   },
   "auto-anki-modal_0004": {
     "en": "Close",
     "ctx": "prop text: @40",
-    "vars": []
+    "vars": [],
+    "es": "Cerrar"
   },
   "auto-anki-modal_0005": {
     "en": "Turn on AI features under Settings → MCQ Tracker → AI first. Nothing is sent until you press Generate and send.",
     "ctx": "prop text: @45",
-    "vars": []
+    "vars": [],
+    "es": "Activa primero las funciones de IA en Ajustes → MCQ Tracker → IA. No se envía nada hasta que pulses Generar y enviar."
   },
   "auto-anki-modal_0006": {
     "en": "Turn on AnkiConnect under Settings → MCQ Tracker → Cards → Sync first.",
     "ctx": "prop text: @48",
-    "vars": []
+    "vars": [],
+    "es": "Activa primero AnkiConnect en Ajustes → MCQ Tracker → Tarjetas → Sincronizar."
   },
   "auto-anki-modal_0007": {
     "en": "Drafting and sending cards…",
     "ctx": "prop text: @52",
-    "vars": []
+    "vars": [],
+    "es": "Preparando y enviando tarjetas…"
   },
   "auto-anki-modal_0008": {
     "en": "Source",
     "ctx": "prop text: @57",
-    "vars": []
+    "vars": [],
+    "es": "Fuente"
   },
   "auto-anki-modal_0009": {
     "en": "Selected text",
     "ctx": "prop text: @60",
-    "vars": []
+    "vars": [],
+    "es": "Texto seleccionado"
   },
   "auto-anki-modal_0010": {
     "en": "Whole note",
     "ctx": "prop text: @61",
-    "vars": []
+    "vars": [],
+    "es": "Nota completa"
   },
   "auto-anki-modal_0011": {
     "en": "How many cards?",
     "ctx": "prop text: @73",
-    "vars": []
+    "vars": [],
+    "es": "¿Cuántas tarjetas?"
   },
   "auto-anki-modal_0012": {
     "en": "{n} cards",
     "ctx": "prop text: @76",
     "vars": [
       "n"
-    ]
+    ],
+    "es": "{n} tarjetas"
   },
   "auto-anki-modal_0013": {
     "en": "Deck for new cards",
     "ctx": "prop text: @81",
-    "vars": []
+    "vars": [],
+    "es": "Mazo para tarjetas nuevas"
   },
   "auto-anki-modal_0014": {
     "en": "Deck for new cards",
     "ctx": "prop \"aria-label\": @82",
-    "vars": []
+    "vars": [],
+    "es": "Mazo para tarjetas nuevas"
   },
   "auto-anki-modal_0015": {
     "en": "Cancel",
     "ctx": "prop text: @87",
-    "vars": []
+    "vars": [],
+    "es": "Cancelar"
   },
   "auto-anki-modal_0016": {
     "en": "Generate and send",
     "ctx": "prop text: @88",
-    "vars": []
+    "vars": [],
+    "es": "Generar y enviar"
   },
   "auto-anki-modal_0017": {
     "en": "Close",
     "ctx": "prop text: @105",
-    "vars": []
+    "vars": [],
+    "es": "Cerrar"
   }
 }

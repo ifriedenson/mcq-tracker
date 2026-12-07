@@ -2,56 +2,67 @@
   "tutor-presets_0001": {
     "en": "Private tutor",
     "ctx": "prop label: @12",
-    "vars": []
+    "vars": [],
+    "es": "Tutor privado"
   },
   "tutor-presets_0002": {
     "en": "Socratic tutor",
     "ctx": "prop label: @20",
-    "vars": []
+    "vars": [],
+    "es": "Tutor socrático"
   },
   "tutor-presets_0003": {
     "en": "Objective coach",
     "ctx": "prop label: @28",
-    "vars": []
+    "vars": [],
+    "es": "Entrenador objetivo"
   },
   "tutor-presets_0004": {
     "en": "Language partner",
     "ctx": "prop label: @40",
-    "vars": []
+    "vars": [],
+    "es": "Compañero de idiomas"
   },
   "tutor-presets_0005": {
     "en": "Guide",
     "ctx": "prop label: @51",
-    "vars": []
+    "vars": [],
+    "es": "Guía"
   },
   "tutor-presets_0006": {
     "en": "Quiz me",
     "ctx": "prop label: @57",
-    "vars": []
+    "vars": [],
+    "es": "Ponme a prueba"
   },
   "tutor-presets_0007": {
     "en": "Confuse me",
     "ctx": "prop label: @63",
-    "vars": []
+    "vars": [],
+    "es": "Confúndeme"
   },
   "tutor-presets_0008": {
     "en": "Find my gap",
     "ctx": "prop label: @69",
-    "vars": []
+    "vars": [],
+    "es": "Detecta mis lagunas"
   },
   "tutor-presets_0009": {
     "en": "Predict my mistake",
     "ctx": "prop label: @75",
-    "vars": []
+    "vars": [],
+    "es": "Predice mi error"
   },
   "tutor-presets_0010": {
     "en": "Feynman",
     "ctx": "prop label: @81",
-    "vars": []
+    "vars": [],
+    "es": "Feynman"
   },
   "tutor-presets_0011": {
     "en": "Mock exam",
     "ctx": "prop label: @87",
-    "vars": []
+    "vars": [],
+    "es": "Simulacro de examen"
   }
 }

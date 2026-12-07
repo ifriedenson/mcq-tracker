@@ -2,51 +2,61 @@
   "pomodoro-view_0001": {
     "en": "Pomodoro is off",
     "ctx": "prop text: @95",
-    "vars": []
+    "vars": [],
+    "es": "Pomodoro está desactivado"
   },
   "pomodoro-view_0002": {
     "en": "Turn it on in Settings → Pomodoro.",
     "ctx": "prop text: @96",
-    "vars": []
+    "vars": [],
+    "es": "Actívalo en Ajustes → Pomodoro."
   },
   "pomodoro-view_0003": {
     "en": "Open settings",
     "ctx": "prop text: @97",
-    "vars": []
+    "vars": [],
+    "es": "Abrir ajustes"
   },
   "pomodoro-view_0004": {
     "en": "Reset",
     "ctx": "prop text: @124",
-    "vars": []
+    "vars": [],
+    "es": "Restablecer"
   },
   "pomodoro-view_0005": {
     "en": "Skip phase",
     "ctx": "prop text: @129",
-    "vars": []
+    "vars": [],
+    "es": "Omitir fase"
   },
   "pomodoro-view_0006": {
     "en": "Focus",
     "ctx": "prop label: @159",
-    "vars": []
+    "vars": [],
+    "es": "Concentración"
   },
   "pomodoro-view_0007": {
     "en": "Short break",
     "ctx": "prop label: @160",
-    "vars": []
+    "vars": [],
+    "es": "Pausa corta"
   },
   "pomodoro-view_0008": {
     "en": "Long break",
     "ctx": "prop label: @161",
-    "vars": []
+    "vars": [],
+    "es": "Pausa larga"
   },
   "pomodoro-view_0009": {
     "en": "Save",
     "ctx": "prop text: @187",
-    "vars": []
+    "vars": [],
+    "es": "Guardar"
   },
   "pomodoro-view_0010": {
     "en": "Cancel",
     "ctx": "prop text: @204",
-    "vars": []
+    "vars": [],
+    "es": "Cancelar"
   }
 }

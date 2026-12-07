@@ -2,98 +2,117 @@
   "transcript-modal_0001": {
     "en": "Close",
     "ctx": "prop text: @57",
-    "vars": []
+    "vars": [],
+    "es": "Cerrar"
   },
   "transcript-modal_0002": {
     "en": "Reading the note...",
     "ctx": "prop text: @62",
-    "vars": []
+    "vars": [],
+    "es": "Leyendo la nota…"
   },
   "transcript-modal_0003": {
     "en": "This note has no transcript markers. You can still use it if it holds a lecture recording or a long talk.",
     "ctx": "prop text: @68",
-    "vars": []
+    "vars": [],
+    "es": "Esta nota no tiene marcadores de transcripción. Aun así sirve si contiene la grabación de una clase o una charla larga."
   },
   "transcript-modal_0004": {
     "en": "Reading the transcript and drafting study items...",
     "ctx": "prop text: @80",
-    "vars": []
+    "vars": [],
+    "es": "Leyendo la transcripción y preparando elementos de estudio…"
   },
   "transcript-modal_0005": {
     "en": "What should it make?",
     "ctx": "prop text: @88",
-    "vars": []
+    "vars": [],
+    "es": "¿Qué debe crear?"
   },
   "transcript-modal_0006": {
     "en": "Flashcards from headings (no AI)",
     "ctx": "prop text: @96",
-    "vars": []
+    "vars": [],
+    "es": "Tarjetas desde encabezados (sin IA)"
   },
   "transcript-modal_0007": {
     "en": "How many?",
     "ctx": "prop text: @105",
-    "vars": []
+    "vars": [],
+    "es": "¿Cuántas?"
   },
   "transcript-modal_0008": {
     "en": "{n} items",
     "ctx": "prop text: @108",
     "vars": [
       "n"
-    ]
+    ],
+    "es": "{n} elementos"
   },
   "transcript-modal_0009": {
     "en": "Difficulty",
     "ctx": "prop text: @114",
-    "vars": []
+    "vars": [],
+    "es": "Dificultad"
   },
   "transcript-modal_0010": {
     "en": "Deck",
     "ctx": "prop text: @126",
-    "vars": []
+    "vars": [],
+    "es": "Mazo"
   },
   "transcript-modal_0011": {
     "en": "e.g. Biology",
     "ctx": "prop placeholder: @127",
-    "vars": []
+    "vars": [],
+    "es": "p. ej. Biología"
   },
   "transcript-modal_0012": {
     "en": "Deck",
     "ctx": "prop \"aria-label\": @127",
-    "vars": []
+    "vars": [],
+    "es": "Mazo"
   },
   "transcript-modal_0013": {
     "en": "Question folder",
     "ctx": "prop text: @132",
-    "vars": []
+    "vars": [],
+    "es": "Carpeta de preguntas"
   },
   "transcript-modal_0014": {
     "en": "Questions",
     "ctx": "prop placeholder: @133",
-    "vars": []
+    "vars": [],
+    "es": "Preguntas"
   },
   "transcript-modal_0015": {
     "en": "Question folder",
     "ctx": "prop \"aria-label\": @133",
-    "vars": []
+    "vars": [],
+    "es": "Carpeta de preguntas"
   },
   "transcript-modal_0016": {
     "en": "Generated items keep a source_note link back to this note. AI-written answers are marked as AI-generated.",
     "ctx": "prop text: @151",
-    "vars": []
+    "vars": [],
+    "es": "Los elementos generados conservan un enlace source_note a esta nota. Las respuestas escritas por la IA se marcan como generadas por IA."
   },
   "transcript-modal_0017": {
     "en": "Cancel",
     "ctx": "prop text: @155",
-    "vars": []
+    "vars": [],
+    "es": "Cancelar"
   },
   "transcript-modal_0018": {
     "en": "Back",
     "ctx": "prop text: @181",
-    "vars": []
+    "vars": [],
+    "es": "Atrás"
   },
   "transcript-modal_0019": {
     "en": "Create these",
     "ctx": "prop text: @186",
-    "vars": []
+    "vars": [],
+    "es": "Crear estos"
   }
 }

@@ -2,7 +2,8 @@
   "note-review-modal_0001": {
     "en": "This note is not in the due review queue.",
     "ctx": "new Notice @40",
-    "vars": []
+    "vars": [],
+    "es": "Esta nota no está en la cola de repaso."
   },
   "note-review-modal_0002": {
     "en": "due {due} · interval {interval}d · ease {ease} · {pos}/{total}",
@@ -14,17 +15,19 @@
       "pos",
       "total"
     ],
-    "es": ""
+    "es": "pendiente {due} · intervalo {interval}d · facilidad {ease} · {pos}/{total}"
   },
   "note-review-modal_0004": {
     "en": "Could not read this note.",
     "ctx": "prop text: @96",
-    "vars": []
+    "vars": [],
+    "es": "No se pudo leer esta nota."
   },
   "note-review-modal_0005": {
     "en": "Open note",
     "ctx": "prop text: @106",
-    "vars": []
+    "vars": [],
+    "es": "Abrir nota"
   },
   "note-review-modal_0002_new": {
     "en": "not onboarded yet · interval {interval}d · ease {ease} · {pos}/{total}",
@@ -35,7 +38,7 @@
       "pos",
       "total"
     ],
-    "es": ""
+    "es": "sin incorporar aún · intervalo {interval}d · facilidad {ease} · {pos}/{total}"
   },
   "note-review-modal_0007": {
     "en": "{set} · {priority} · {state} · {pos}/{total}",
@@ -47,13 +50,13 @@
       "pos",
       "total"
     ],
-    "es": ""
+    "es": "{set} · {priority} · {state} · {pos}/{total}"
   },
   "note-review-modal_0008": {
     "en": "Note priority",
     "ctx": "aria-label",
     "vars": [],
-    "es": ""
+    "es": "Prioridad de la nota"
   },
   "note-review-modal_0009": {
     "en": "Priority set to {priority}.",
@@ -61,31 +64,31 @@
     "vars": [
       "priority"
     ],
-    "es": ""
+    "es": "Prioridad: {priority}."
   },
   "note-review-modal_priority_high": {
     "en": "high",
     "ctx": "priority option",
     "vars": [],
-    "es": ""
+    "es": "alta"
   },
   "note-review-modal_priority_normal": {
     "en": "normal",
     "ctx": "priority option",
     "vars": [],
-    "es": ""
+    "es": "normal"
   },
   "note-review-modal_priority_low": {
     "en": "low",
     "ctx": "priority option",
     "vars": [],
-    "es": ""
+    "es": "baja"
   },
   "note-review-modal_state_new": {
     "en": "new",
     "ctx": "card state",
     "vars": [],
-    "es": ""
+    "es": "nueva"
   },
   "note-review-modal_state_due": {
     "en": "due {due}",
@@ -93,7 +96,7 @@
     "vars": [
       "due"
     ],
-    "es": ""
+    "es": "pendiente {due}"
   },
   "note-review-modal_priority_option": {
     "en": "{priority} priority",
@@ -101,6 +104,6 @@
     "vars": [
       "priority"
     ],
-    "es": ""
+    "es": "prioridad {priority}"
   }
 }

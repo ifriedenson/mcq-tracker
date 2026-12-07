@@ -2,76 +2,91 @@
   "study-blocks_0001": {
     "en": "Embedded graph",
     "ctx": "prop \"aria-label\": @321",
-    "vars": []
+    "vars": [],
+    "es": "Grafo integrado"
   },
   "study-blocks_0002": {
     "en": "hidden",
     "ctx": "prop text: @332",
-    "vars": []
+    "vars": [],
+    "es": "oculto"
   },
   "study-blocks_0003": {
     "en": "Drawn locally with the Reference Graph engine. Settings: left, right, bottom, top, width, height, grid. Row controls: color, style, width, hidden.",
     "ctx": "prop text: @338",
-    "vars": []
+    "vars": [],
+    "es": "Dibujado en local con el motor del grafo de referencia. Ajustes: left, right, bottom, top, width, height, grid. Controles de fila: color, style, width, hidden."
   },
   "study-blocks_0004": {
     "en": "Collapse branch",
     "ctx": "prop \"aria-label\": @388",
-    "vars": []
+    "vars": [],
+    "es": "Contraer rama"
   },
   "study-blocks_0005": {
     "en": "Add Markdown headings or a list, or set Source to a Markmind or Markdown note.",
     "ctx": "prop text: @441",
-    "vars": []
+    "vars": [],
+    "es": "Añade encabezados Markdown o una lista, o pon Source como una nota de Markmind o Markdown."
   },
   "study-blocks_0006": {
     "en": "Visual tree from Markdown. Use the +/− buttons to fold branches; the note stays the source of truth.",
     "ctx": "prop text: @450",
-    "vars": []
+    "vars": [],
+    "es": "Árbol visual desde Markdown. Usa los botones +/− para plegar ramas; la nota sigue siendo la fuente de verdad."
   },
   "study-blocks_0007": {
     "en": "Could not find headings, definitions or bold terms to ask about. Add some structure to the note.",
     "ctx": "prop text: @580",
-    "vars": []
+    "vars": [],
+    "es": "No se encontraron encabezados, definiciones ni términos en negrita sobre los que preguntar. Añade estructura a la nota."
   },
   "study-blocks_0008": {
     "en": "Nothing was written or sent. Run the block again for a fresh self-graded session.",
     "ctx": "prop text: @597",
-    "vars": []
+    "vars": [],
+    "es": "No se escribió ni se envió nada. Ejecuta el bloque de nuevo para una sesión nueva con autocalificación."
   },
   "study-blocks_0009": {
     "en": "Start again",
     "ctx": "prop text: @598",
-    "vars": []
+    "vars": [],
+    "es": "Empezar de nuevo"
   },
   "study-blocks_0010": {
     "en": "Show answer",
     "ctx": "prop text: @613",
-    "vars": []
+    "vars": [],
+    "es": "Mostrar respuesta"
   },
   "study-blocks_0011": {
     "en": "Next question",
     "ctx": "prop text: @621",
-    "vars": []
+    "vars": [],
+    "es": "Siguiente pregunta"
   },
   "study-blocks_0012": {
     "en": "I knew it",
     "ctx": "prop text: @630",
-    "vars": []
+    "vars": [],
+    "es": "La sabía"
   },
   "study-blocks_0013": {
     "en": "Review again",
     "ctx": "prop text: @635",
-    "vars": []
+    "vars": [],
+    "es": "Repasar de nuevo"
   },
   "study-blocks_0014": {
     "en": "Upcoming deadlines",
     "ctx": "prop text: @687",
-    "vars": []
+    "vars": [],
+    "es": "Próximos vencimientos"
   },
   "study-blocks_0015": {
     "en": "No open assignments with a due date in this window. Add an assignment note with `assignment: true` and a due date.",
     "ctx": "prop text: @690",
-    "vars": []
+    "vars": [],
+    "es": "No hay tareas abiertas con fecha de entrega en este intervalo. Añade una nota de tarea con `assignment: true` y una fecha de entrega."
   }
 }

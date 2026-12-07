@@ -2,83 +2,99 @@
   "weak-spot-modal_0001": {
     "en": "Generate practice from a weak spot",
     "ctx": "prop text: @35",
-    "vars": []
+    "vars": [],
+    "es": "Generar práctica desde un punto débil"
   },
   "weak-spot-modal_0002": {
     "en": "Answer at least one question first, then come back. The weakest practised skills appear here.",
     "ctx": "prop text: @38",
-    "vars": []
+    "vars": [],
+    "es": "Responde al menos una pregunta primero y vuelve después. Aquí aparecen los temas practicados más débiles."
   },
   "weak-spot-modal_0003": {
     "en": "Close",
     "ctx": "prop text: @39",
-    "vars": []
+    "vars": [],
+    "es": "Cerrar"
   },
   "weak-spot-modal_0004": {
     "en": "Drafting original practice items...",
     "ctx": "prop text: @44",
-    "vars": []
+    "vars": [],
+    "es": "Redactando ejercicios de práctica originales…"
   },
   "weak-spot-modal_0005": {
     "en": "Weak spot",
     "ctx": "prop text: @49",
-    "vars": []
+    "vars": [],
+    "es": "Punto débil"
   },
   "weak-spot-modal_0006": {
     "en": "What should it make?",
     "ctx": "prop text: @60",
-    "vars": []
+    "vars": [],
+    "es": "¿Qué debe crear?"
   },
   "weak-spot-modal_0007": {
     "en": "Multiple-choice questions",
     "ctx": "prop text: @63",
-    "vars": []
+    "vars": [],
+    "es": "Preguntas de opción múltiple"
   },
   "weak-spot-modal_0008": {
     "en": "Flashcards",
     "ctx": "prop text: @64",
-    "vars": []
+    "vars": [],
+    "es": "Tarjetas"
   },
   "weak-spot-modal_0009": {
     "en": "How many?",
     "ctx": "prop text: @73",
-    "vars": []
+    "vars": [],
+    "es": "¿Cuántas?"
   },
   "weak-spot-modal_0010": {
     "en": "{n} items",
     "ctx": "prop text: @76",
     "vars": [
       "n"
-    ]
+    ],
+    "es": "{n} elementos"
   },
   "weak-spot-modal_0011": {
     "en": "Only the skill name, optional course and format are sent. No question text or notes are included. Review the draft before anything is written.",
     "ctx": "prop text: @82",
-    "vars": []
+    "vars": [],
+    "es": "Solo se envían el nombre del tema, la asignatura opcional y el formato. No se incluye texto de preguntas ni notas. Revisa el borrador antes de escribir nada."
   },
   "weak-spot-modal_0012": {
     "en": "Cancel",
     "ctx": "prop text: @86",
-    "vars": []
+    "vars": [],
+    "es": "Cancelar"
   },
   "weak-spot-modal_0013": {
     "en": "Draft items",
     "ctx": "prop text: @87",
-    "vars": []
+    "vars": [],
+    "es": "Redactar elementos"
   },
   "weak-spot-modal_0014": {
     "en": "These items were generated for a weak spot, not copied from a note. The files can be undone with AI: undo the last generated notes.",
     "ctx": "prop text: @106",
-    "vars": []
+    "vars": [],
+    "es": "Estos elementos se generaron para un punto débil, no se copiaron de una nota. Los archivos se pueden deshacer con IA: deshacer las últimas notas generadas."
   },
   "weak-spot-modal_0015": {
     "en": "Back",
     "ctx": "prop text: @108",
-    "vars": []
+    "vars": [],
+    "es": "Atrás"
   },
   "weak-spot-modal_0016": {
     "en": "Create these",
     "ctx": "prop text: @112",
-    "vars": []
+    "vars": [],
+    "es": "Crear estos"
   }
 }

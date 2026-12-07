@@ -2,56 +2,67 @@
   "whisper-registry_0001": {
     "en": "base.en-q5_1 · English · 57 MiB (recommended)",
     "ctx": "prop label: @43",
-    "vars": []
+    "vars": [],
+    "es": "base.en-q5_1 · inglés · 57 MiB (recomendado)"
   },
   "whisper-registry_0002": {
     "en": "tiny.en-q5_1 · English · 31 MiB (low disk)",
     "ctx": "prop label: @51",
-    "vars": []
+    "vars": [],
+    "es": "tiny.en-q5_1 · inglés · 31 MiB (poco espacio)"
   },
   "whisper-registry_0003": {
     "en": "base.en-q8_0 · English · 78 MiB",
     "ctx": "prop label: @59",
-    "vars": []
+    "vars": [],
+    "es": "base.en-q8_0 · inglés · 78 MiB"
   },
   "whisper-registry_0004": {
     "en": "base.en · English · 141 MiB",
     "ctx": "prop label: @67",
-    "vars": []
+    "vars": [],
+    "es": "base.en · inglés · 141 MiB"
   },
   "whisper-registry_0005": {
     "en": "small.en-q5_1 · English · 181 MiB (accents)",
     "ctx": "prop label: @75",
-    "vars": []
+    "vars": [],
+    "es": "small.en-q5_1 · inglés · 181 MiB (acentos)"
   },
   "whisper-registry_0006": {
     "en": "small.en · English · 465 MiB",
     "ctx": "prop label: @83",
-    "vars": []
+    "vars": [],
+    "es": "small.en · inglés · 465 MiB"
   },
   "whisper-registry_0007": {
     "en": "tiny-q5_1 · multilingual · 31 MiB",
     "ctx": "prop label: @91",
-    "vars": []
+    "vars": [],
+    "es": "tiny-q5_1 · multilingüe · 31 MiB"
   },
   "whisper-registry_0008": {
     "en": "base-q5_1 · multilingual · 57 MiB",
     "ctx": "prop label: @99",
-    "vars": []
+    "vars": [],
+    "es": "base-q5_1 · multilingüe · 57 MiB"
   },
   "whisper-registry_0009": {
     "en": "small-q5_1 · multilingual · 181 MiB",
     "ctx": "prop label: @107",
-    "vars": []
+    "vars": [],
+    "es": "small-q5_1 · multilingüe · 181 MiB"
   },
   "whisper-registry_0010": {
     "en": "small · multilingual · 465 MiB",
     "ctx": "prop label: @115",
-    "vars": []
+    "vars": [],
+    "es": "small · multilingüe · 465 MiB"
   },
   "whisper-registry_0011": {
     "en": "en",
     "ctx": "prop text : @177",
-    "vars": []
+    "vars": [],
+    "es": "en"
   }
 }

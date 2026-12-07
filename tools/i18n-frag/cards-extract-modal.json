@@ -2,76 +2,91 @@
   "cards-extract-modal_0001": {
     "en": "Writing cards…",
     "ctx": ".setText @103",
-    "vars": []
+    "vars": [],
+    "es": "Escribiendo tarjetas…"
   },
   "cards-extract-modal_0002": {
     "en": "Extract flashcards from this note",
     "ctx": "prop text: @21",
-    "vars": []
+    "vars": [],
+    "es": "Extraer tarjetas de esta nota"
   },
   "cards-extract-modal_0003": {
     "en": "Close",
     "ctx": "prop text: @34",
-    "vars": []
+    "vars": [],
+    "es": "Cerrar"
   },
   "cards-extract-modal_0004": {
     "en": "Deck",
     "ctx": "prop text: @47",
-    "vars": []
+    "vars": [],
+    "es": "Mazo"
   },
   "cards-extract-modal_0005": {
     "en": "e.g. Biology",
     "ctx": "prop placeholder: @48",
-    "vars": []
+    "vars": [],
+    "es": "p. ej. Biología"
   },
   "cards-extract-modal_0006": {
     "en": "Deck",
     "ctx": "prop \"aria-label\": @48",
-    "vars": []
+    "vars": [],
+    "es": "Mazo"
   },
   "cards-extract-modal_0007": {
     "en": "Course tag (optional)",
     "ctx": "prop text: @52",
-    "vars": []
+    "vars": [],
+    "es": "Etiqueta de asignatura (opcional)"
   },
   "cards-extract-modal_0008": {
     "en": "e.g. BIOL 201",
     "ctx": "prop placeholder: @53",
-    "vars": []
+    "vars": [],
+    "es": "p. ej. BIOL 201"
   },
   "cards-extract-modal_0009": {
     "en": "Course",
     "ctx": "prop \"aria-label\": @53",
-    "vars": []
+    "vars": [],
+    "es": "Asignatura"
   },
   "cards-extract-modal_0010": {
     "en": "Order seed (optional)",
     "ctx": "prop text: @57",
-    "vars": []
+    "vars": [],
+    "es": "Semilla de orden (opcional)"
   },
   "cards-extract-modal_0011": {
     "en": "e.g. midterm-1",
     "ctx": "prop placeholder: @59",
-    "vars": []
+    "vars": [],
+    "es": "p. ej. parcial-1"
   },
   "cards-extract-modal_0012": {
     "en": "Import seed",
     "ctx": "prop \"aria-label\": @59",
-    "vars": []
+    "vars": [],
+    "es": "Semilla de importación"
   },
   "cards-extract-modal_0013": {
     "en": "Preview seed",
     "ctx": "prop text: @61",
-    "vars": []
+    "vars": [],
+    "es": "Vista previa con semilla"
   },
   "cards-extract-modal_0014": {
     "en": "Same note and seed reproduce the same card order. Leave blank to keep the note's order.",
     "ctx": "prop text: @64",
-    "vars": []
+    "vars": [],
+    "es": "La misma nota y semilla reproducen el mismo orden de tarjetas. Deja en blanco para mantener el orden de la nota."
   },
   "cards-extract-modal_0015": {
     "en": "Cancel",
     "ctx": "prop text: @94",
-    "vars": []
+    "vars": [],
+    "es": "Cancelar"
   }
 }

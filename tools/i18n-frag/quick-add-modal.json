@@ -2,71 +2,85 @@
   "quick-add-modal_0001": {
     "en": "Writing…",
     "ctx": ".setText @131",
-    "vars": []
+    "vars": [],
+    "es": "Escribiendo…"
   },
   "quick-add-modal_0002": {
     "en": "Quick add questions",
     "ctx": "prop text: @42",
-    "vars": []
+    "vars": [],
+    "es": "Añadir preguntas"
   },
   "quick-add-modal_0003": {
     "en": "Paste one or more questions. Each one starts with \"Q:\", its choices go on lines like \"A.\", and the key goes on \"Answer:\". Nothing is written until you press Create.",
     "ctx": "prop text: @45",
-    "vars": []
+    "vars": [],
+    "es": "Pega una o más preguntas. Cada una empieza con «Q:», sus opciones van en líneas como «A.» y la clave en «Answer:». No se escribe nada hasta pulsar Crear."
   },
   "quick-add-modal_0004": {
     "en": "Paste your questions here…",
     "ctx": "prop placeholder: @52",
-    "vars": []
+    "vars": [],
+    "es": "Pega aquí tus preguntas…"
   },
   "quick-add-modal_0005": {
     "en": "Pasted questions",
     "ctx": "prop \"aria-label\": @52",
-    "vars": []
+    "vars": [],
+    "es": "Preguntas pegadas"
   },
   "quick-add-modal_0006": {
     "en": "Folder",
     "ctx": "prop text: @62",
-    "vars": []
+    "vars": [],
+    "es": "Carpeta"
   },
   "quick-add-modal_0007": {
     "en": "Questions",
     "ctx": "prop placeholder: @63",
-    "vars": []
+    "vars": [],
+    "es": "Preguntas"
   },
   "quick-add-modal_0008": {
     "en": "Folder",
     "ctx": "prop \"aria-label\": @63",
-    "vars": []
+    "vars": [],
+    "es": "Carpeta"
   },
   "quick-add-modal_0009": {
     "en": "Course (optional)",
     "ctx": "prop text: @67",
-    "vars": []
+    "vars": [],
+    "es": "Asignatura (opcional)"
   },
   "quick-add-modal_0010": {
     "en": "e.g. AP Biology",
     "ctx": "prop placeholder: @68",
-    "vars": []
+    "vars": [],
+    "es": "p. ej. Biología AP"
   },
   "quick-add-modal_0011": {
     "en": "Course",
     "ctx": "prop \"aria-label\": @68",
-    "vars": []
+    "vars": [],
+    "es": "Asignatura"
   },
   "quick-add-modal_0012": {
     "en": "Cancel",
     "ctx": "prop text: @78",
-    "vars": []
+    "vars": [],
+    "es": "Cancelar"
   },
   "quick-add-modal_0013": {
     "en": "Create questions",
     "ctx": "prop text: @79",
-    "vars": []
+    "vars": [],
+    "es": "Crear preguntas"
   },
   "quick-add-modal_0014": {
     "en": "Paste questions above to see the preview.",
     "ctx": "prop text: @97",
-    "vars": []
+    "vars": [],
+    "es": "Pega preguntas arriba para ver la vista previa."
   }
 }

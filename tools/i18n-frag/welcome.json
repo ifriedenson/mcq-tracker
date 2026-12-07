@@ -2,66 +2,79 @@
   "welcome_0001": {
     "en": "MCQ Tracker",
     "ctx": "prop label: @8",
-    "vars": []
+    "vars": [],
+    "es": "MCQ Tracker"
   },
   "welcome_0002": {
     "en": "Flashcards",
     "ctx": "prop label: @9",
-    "vars": []
+    "vars": [],
+    "es": "Tarjetas"
   },
   "welcome_0003": {
     "en": "Calendar",
     "ctx": "prop label: @10",
-    "vars": []
+    "vars": [],
+    "es": "Calendario"
   },
   "welcome_0004": {
     "en": "Assignments",
     "ctx": "prop label: @11",
-    "vars": []
+    "vars": [],
+    "es": "Tareas"
   },
   "welcome_0005": {
     "en": "AI features",
     "ctx": "prop label: @12",
-    "vars": []
+    "vars": [],
+    "es": "Funciones de IA"
   },
   "welcome_0006": {
     "en": "Reference",
     "ctx": "prop label: @13",
-    "vars": []
+    "vars": [],
+    "es": "Referencia"
   },
   "welcome_0007": {
     "en": "AP courses",
     "ctx": "prop label: @19",
-    "vars": []
+    "vars": [],
+    "es": "Asignaturas AP"
   },
   "welcome_0008": {
     "en": "SAT prep",
     "ctx": "prop label: @27",
-    "vars": []
+    "vars": [],
+    "es": "Preparación SAT"
   },
   "welcome_0009": {
     "en": "University courses",
     "ctx": "prop label: @34",
-    "vars": []
+    "vars": [],
+    "es": "Asignaturas universitarias"
   },
   "welcome_0010": {
     "en": "Language learning",
     "ctx": "prop label: @42",
-    "vars": []
+    "vars": [],
+    "es": "Aprendizaje de idiomas"
   },
   "welcome_0011": {
     "en": "STEM problem sets",
     "ctx": "prop label: @49",
-    "vars": []
+    "vars": [],
+    "es": "Series de problemas STEM"
   },
   "welcome_0012": {
     "en": "Just flashcards",
     "ctx": "prop label: @56",
-    "vars": []
+    "vars": [],
+    "es": "Solo tarjetas"
   },
   "welcome_0013": {
     "en": "Everything off",
     "ctx": "prop label: @63",
-    "vars": []
+    "vars": [],
+    "es": "Todo desactivado"
   }
 }
