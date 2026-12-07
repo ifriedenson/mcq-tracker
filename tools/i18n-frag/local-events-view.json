@@ -2,151 +2,181 @@
   "local-events-view_0001": {
     "en": "Category",
     "ctx": "prop text: @70",
-    "vars": []
+    "vars": [],
+    "es": "Categoría"
   },
   "local-events-view_0002": {
     "en": "Category",
     "ctx": "prop \"aria-label\": @71",
-    "vars": []
+    "vars": [],
+    "es": "Categoría"
   },
   "local-events-view_0003": {
     "en": "Colour",
     "ctx": "prop text: @75",
-    "vars": []
+    "vars": [],
+    "es": "Color"
   },
   "local-events-view_0004": {
     "en": "Colour",
     "ctx": "prop \"aria-label\": @76",
-    "vars": []
+    "vars": [],
+    "es": "Color"
   },
   "local-events-view_0005": {
     "en": "Repeat",
     "ctx": "prop text: @80",
-    "vars": []
+    "vars": [],
+    "es": "Repetición"
   },
   "local-events-view_0006": {
     "en": "Repeat",
     "ctx": "prop \"aria-label\": @81",
-    "vars": []
+    "vars": [],
+    "es": "Repetición"
   },
   "local-events-view_0007": {
     "en": "Description",
     "ctx": "prop text: @91",
-    "vars": []
+    "vars": [],
+    "es": "Descripción"
   },
   "local-events-view_0008": {
     "en": "Description",
     "ctx": "prop \"aria-label\": @92",
-    "vars": []
+    "vars": [],
+    "es": "Descripción"
   },
   "local-events-view_0009": {
     "en": "Cancel",
     "ctx": "prop text: @96",
-    "vars": []
+    "vars": [],
+    "es": "Cancelar"
   },
   "local-events-view_0010": {
     "en": "Save",
     "ctx": "prop text: @97",
-    "vars": []
+    "vars": [],
+    "es": "Guardar"
   },
   "local-events-view_0011": {
     "en": "Local events is off",
     "ctx": "prop text: @238",
-    "vars": []
+    "vars": [],
+    "es": "Los eventos locales están desactivados"
   },
   "local-events-view_0012": {
     "en": "Turn it on in Settings → Local events.",
     "ctx": "prop text: @239",
-    "vars": []
+    "vars": [],
+    "es": "Actívalo en Ajustes → Eventos locales."
   },
   "local-events-view_0013": {
     "en": "Open settings",
     "ctx": "prop text: @240",
-    "vars": []
+    "vars": [],
+    "es": "Abrir ajustes"
   },
   "local-events-view_0014": {
     "en": "Local events",
     "ctx": "prop text: @245",
-    "vars": []
+    "vars": [],
+    "es": "Eventos locales"
   },
   "local-events-view_0015": {
     "en": "Stored in plugin data and separate from imported .ics feeds and Full Calendar notes. Recurrence is expanded locally.",
     "ctx": "prop text: @246",
-    "vars": []
+    "vars": [],
+    "es": "Se guardan en los datos del plugin, aparte de las fuentes .ics importadas y las notas de Full Calendar. La repetición se calcula en local."
   },
   "local-events-view_0016": {
     "en": "New event",
     "ctx": "prop text: @249",
-    "vars": []
+    "vars": [],
+    "es": "Nuevo evento"
   },
   "local-events-view_0017": {
     "en": "Today",
     "ctx": "prop text: @251",
-    "vars": []
+    "vars": [],
+    "es": "Hoy"
   },
   "local-events-view_0018": {
     "en": "Previous month",
     "ctx": "prop text: @253",
-    "vars": []
+    "vars": [],
+    "es": "Mes anterior"
   },
   "local-events-view_0019": {
     "en": "Today",
     "ctx": "prop text: @254",
-    "vars": []
+    "vars": [],
+    "es": "Hoy"
   },
   "local-events-view_0020": {
     "en": "Next month",
     "ctx": "prop text: @255",
-    "vars": []
+    "vars": [],
+    "es": "Mes siguiente"
   },
   "local-events-view_0021": {
     "en": "Event category",
     "ctx": "prop \"aria-label\": @258",
-    "vars": []
+    "vars": [],
+    "es": "Categoría del evento"
   },
   "local-events-view_0022": {
     "en": "No events on this day.",
     "ctx": "prop text: @322",
-    "vars": []
+    "vars": [],
+    "es": "No hay eventos este día."
   },
   "local-events-view_0023": {
     "en": "Edit",
     "ctx": "prop text: @334",
-    "vars": []
+    "vars": [],
+    "es": "Editar"
   },
   "local-events-view_0024": {
     "en": "Delete",
     "ctx": "prop text: @336",
-    "vars": []
+    "vars": [],
+    "es": "Eliminar"
   },
   "local-events-view_0025": {
     "en": "Previous day",
     "ctx": "prop text: @352",
-    "vars": []
+    "vars": [],
+    "es": "Día anterior"
   },
   "local-events-view_0026": {
     "en": "Next day",
     "ctx": "prop text: @359",
-    "vars": []
+    "vars": [],
+    "es": "Día siguiente"
   },
   "local-events-view_0027": {
     "en": "Events this day",
     "ctx": "prop text: @378",
-    "vars": []
+    "vars": [],
+    "es": "Eventos de este día"
   },
   "local-events-view_0028": {
     "en": "No events on this day.",
     "ctx": "prop text: @380",
-    "vars": []
+    "vars": [],
+    "es": "No hay eventos este día."
   },
   "local-events-view_0029": {
     "en": "Edit",
     "ctx": "prop text: @397",
-    "vars": []
+    "vars": [],
+    "es": "Editar"
   },
   "local-events-view_0030": {
     "en": "Delete",
     "ctx": "prop text: @399",
-    "vars": []
+    "vars": [],
+    "es": "Eliminar"
   }
 }

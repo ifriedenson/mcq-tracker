@@ -2,197 +2,235 @@
   "graph-3d-panel_0001": {
     "en": "This device did not provide a 2D canvas.",
     "ctx": ".setText @331",
-    "vars": []
+    "vars": [],
+    "es": "Este dispositivo no proporcionó un lienzo 2D."
   },
   "graph-3d-panel_0002": {
     "en": "Saved {path}.",
     "ctx": "new Notice @399",
     "vars": [
       "path"
-    ]
+    ],
+    "es": "Guardado {path}."
   },
   "graph-3d-panel_0003": {
     "en": "Audio trace stopped.",
     "ctx": ".setText @459",
-    "vars": []
+    "vars": [],
+    "es": "Traza de audio detenida."
   },
   "graph-3d-panel_0004": {
     "en": "A local software-rendered 3D surface. Choose an explicit surface z = f(x, y) or an implicit surface F(x, y, z) = 0, set the box and camera, and optionally add points as x, y, z. Both modes use the same bounded ray-marcher; there is no WebGL, mesh library, network request or eval.",
     "ctx": "prop text: @191",
-    "vars": []
+    "vars": [],
+    "es": "Una superficie 3D renderizada por software, en local. Elige una superficie explícita z = f(x, y) o una superficie implícita F(x, y, z) = 0, ajusta el recuadro y la cámara, y opcionalmente añade puntos como x, y, z. Ambos modos usan el mismo marchador de rayos acotado; no hay WebGL, ni biblioteca de mallas, ni peticiones de red ni eval."
   },
   "graph-3d-panel_0005": {
     "en": "Surface",
     "ctx": "prop text: @194",
-    "vars": []
+    "vars": [],
+    "es": "Superficie"
   },
   "graph-3d-panel_0006": {
     "en": "Render surface",
     "ctx": "prop text: @216",
-    "vars": []
+    "vars": [],
+    "es": "Renderizar superficie"
   },
   "graph-3d-panel_0007": {
     "en": "Render 3D surface",
     "ctx": "prop \"aria-label\": @216",
-    "vars": []
+    "vars": [],
+    "es": "Renderizar superficie 3D"
   },
   "graph-3d-panel_0008": {
     "en": "Detail",
     "ctx": "prop text: @219",
-    "vars": []
+    "vars": [],
+    "es": "Detalle"
   },
   "graph-3d-panel_0009": {
     "en": "3D rendering detail",
     "ctx": "prop \"aria-label\": @220",
-    "vars": []
+    "vars": [],
+    "es": "Detalle del renderizado 3D"
   },
   "graph-3d-panel_0010": {
     "en": "Bounding box",
     "ctx": "prop text: @226",
-    "vars": []
+    "vars": [],
+    "es": "Recuadro delimitador"
   },
   "graph-3d-panel_0011": {
     "en": "3D {label}",
     "ctx": "prop \"aria-label\": @231",
     "vars": [
       "label"
-    ]
+    ],
+    "es": "3D {label}"
   },
   "graph-3d-panel_0012": {
     "en": "Points",
     "ctx": "prop text: @238",
-    "vars": []
+    "vars": [],
+    "es": "Puntos"
   },
   "graph-3d-panel_0013": {
     "en": "3D point list",
     "ctx": "prop \"aria-label\": @243",
-    "vars": []
+    "vars": [],
+    "es": "Lista de puntos 3D"
   },
   "graph-3d-panel_0014": {
     "en": "Apply points",
     "ctx": "prop text: @246",
-    "vars": []
+    "vars": [],
+    "es": "Aplicar puntos"
   },
   "graph-3d-panel_0015": {
     "en": "Apply 3D points",
     "ctx": "prop \"aria-label\": @246",
-    "vars": []
+    "vars": [],
+    "es": "Aplicar puntos 3D"
   },
   "graph-3d-panel_0016": {
     "en": "Separate points with semicolons or new lines. Each point needs three finite coordinates.",
     "ctx": "prop text: @248",
-    "vars": []
+    "vars": [],
+    "es": "Separa los puntos con punto y coma o saltos de línea. Cada punto necesita tres coordenadas finitas."
   },
   "graph-3d-panel_0017": {
     "en": "Camera",
     "ctx": "prop text: @251",
-    "vars": []
+    "vars": [],
+    "es": "Cámara"
   },
   "graph-3d-panel_0018": {
     "en": "3D camera {label}",
     "ctx": "prop \"aria-label\": @256",
     "vars": [
       "label"
-    ]
+    ],
+    "es": "Cámara 3D {label}"
   },
   "graph-3d-panel_0019": {
     "en": "Parametric curves",
     "ctx": "prop text: @274",
-    "vars": []
+    "vars": [],
+    "es": "Curvas paramétricas"
   },
   "graph-3d-panel_0020": {
     "en": "(cos(t), sin(t), t / 3)",
     "ctx": "prop placeholder: @277",
-    "vars": []
+    "vars": [],
+    "es": "(cos(t), sin(t), t / 3)"
   },
   "graph-3d-panel_0021": {
     "en": "3D parametric curve",
     "ctx": "prop \"aria-label\": @277",
-    "vars": []
+    "vars": [],
+    "es": "Curva paramétrica 3D"
   },
   "graph-3d-panel_0022": {
     "en": "colour",
     "ctx": "prop text: @290",
-    "vars": []
+    "vars": [],
+    "es": "color"
   },
   "graph-3d-panel_0023": {
     "en": "3D curve colour",
     "ctx": "prop \"aria-label\": @291",
-    "vars": []
+    "vars": [],
+    "es": "color de la curva 3D"
   },
   "graph-3d-panel_0024": {
     "en": "Add curve",
     "ctx": "prop text: @293",
-    "vars": []
+    "vars": [],
+    "es": "Añadir curva"
   },
   "graph-3d-panel_0025": {
     "en": "Add 3D parametric curve",
     "ctx": "prop \"aria-label\": @293",
-    "vars": []
+    "vars": [],
+    "es": "Añadir curva paramétrica 3D"
   },
   "graph-3d-panel_0026": {
     "en": "Export, print and audio",
     "ctx": "prop text: @305",
-    "vars": []
+    "vars": [],
+    "es": "Exportar, imprimir y audio"
   },
   "graph-3d-panel_0027": {
     "en": "Save 3D PNG",
     "ctx": "prop text: @307",
-    "vars": []
+    "vars": [],
+    "es": "Guardar PNG 3D"
   },
   "graph-3d-panel_0028": {
     "en": "Save 3D view as PNG",
     "ctx": "prop \"aria-label\": @307",
-    "vars": []
+    "vars": [],
+    "es": "Guardar vista 3D como PNG"
   },
   "graph-3d-panel_0029": {
     "en": "Print 3D view",
     "ctx": "prop text: @308",
-    "vars": []
+    "vars": [],
+    "es": "Imprimir vista 3D"
   },
   "graph-3d-panel_0030": {
     "en": "Print 3D view",
     "ctx": "prop \"aria-label\": @308",
-    "vars": []
+    "vars": [],
+    "es": "Imprimir vista 3D"
   },
   "graph-3d-panel_0031": {
     "en": "Play audio trace",
     "ctx": "prop text: @309",
-    "vars": []
+    "vars": [],
+    "es": "Reproducir traza de audio"
   },
   "graph-3d-panel_0032": {
     "en": "Play 3D audio trace",
     "ctx": "prop \"aria-label\": @309",
-    "vars": []
+    "vars": [],
+    "es": "Reproducir traza de audio 3D"
   },
   "graph-3d-panel_0033": {
     "en": "Stop audio",
     "ctx": "prop text: @310",
-    "vars": []
+    "vars": [],
+    "es": "Detener audio"
   },
   "graph-3d-panel_0034": {
     "en": "Stop 3D audio trace",
     "ctx": "prop \"aria-label\": @310",
-    "vars": []
+    "vars": [],
+    "es": "Detener traza de audio 3D"
   },
   "graph-3d-panel_0035": {
     "en": "3D audio trace status",
     "ctx": "prop \"aria-label\": @311",
-    "vars": []
+    "vars": [],
+    "es": "Estado de la traza de audio 3D"
   },
   "graph-3d-panel_0036": {
     "en": "3D status",
     "ctx": "prop \"aria-label\": @313",
-    "vars": []
+    "vars": [],
+    "es": "Estado 3D"
   },
   "graph-3d-panel_0037": {
     "en": "3D error",
     "ctx": "prop \"aria-label\": @314",
-    "vars": []
+    "vars": [],
+    "es": "Error 3D"
   },
   "graph-3d-panel_0038": {
     "en": "3D surface rendering. Change the expression, box or camera to redraw it.",
     "ctx": "prop \"aria-label\": @317",
-    "vars": []
+    "vars": [],
+    "es": "Renderizado de superficie 3D. Cambia la expresión, el recuadro o la cámara para redibujarlo."
   }
 }

@@ -2,189 +2,226 @@
   "course-notes_0001": {
     "en": "Choose...",
     "ctx": "dropdown option @223",
-    "vars": []
+    "vars": [],
+    "es": "Elige..."
   },
   "course-notes_0002": {
     "en": "File",
     "ctx": ".setName @206",
-    "vars": []
+    "vars": [],
+    "es": "Archivo"
   },
   "course-notes_0003": {
     "en": "Choose file...",
     "ctx": ".setButtonText @220",
-    "vars": []
+    "vars": [],
+    "es": "Elige archivo..."
   },
   "course-notes_0004": {
     "en": "...or a file in your vault",
     "ctx": ".setName @222",
-    "vars": []
+    "vars": [],
+    "es": "...o un archivo de tu vault"
   },
   "course-notes_0005": {
     "en": "No file chosen",
     "ctx": ".setDesc @229",
-    "vars": []
+    "vars": [],
+    "es": "Ningún archivo elegido"
   },
   "course-notes_0006": {
     "en": "Save notes in",
     "ctx": ".setName @237",
-    "vars": []
+    "vars": [],
+    "es": "Guardar notas en"
   },
   "course-notes_0007": {
     "en": "The folder is created if it does not exist.",
     "ctx": ".setDesc @238",
-    "vars": []
+    "vars": [],
+    "es": "La carpeta se crea si no existe."
   },
   "course-notes_0008": {
     "en": "Title",
     "ctx": ".setName @241",
-    "vars": []
+    "vars": [],
+    "es": "Título"
   },
   "course-notes_0009": {
     "en": "Blank uses the file name or the first slide/page heading.",
     "ctx": ".setDesc @242",
-    "vars": []
+    "vars": [],
+    "es": "En blanco usa el nombre del archivo o el primer encabezado de diapositiva o página."
   },
   "course-notes_0010": {
     "en": "Example: Lecture 3 — Cell division",
     "ctx": ".setPlaceholder @243",
-    "vars": []
+    "vars": [],
+    "es": "Ejemplo: Clase 3 — División celular"
   },
   "course-notes_0011": {
     "en": "Course",
     "ctx": ".setName @245",
-    "vars": []
+    "vars": [],
+    "es": "Asignatura"
   },
   "course-notes_0012": {
     "en": "Optional course property and tag on the note.",
     "ctx": ".setDesc @246",
-    "vars": []
+    "vars": [],
+    "es": "Propiedad de asignatura y etiqueta opcionales en la nota."
   },
   "course-notes_0013": {
     "en": "Example: BIOL 201",
     "ctx": ".setPlaceholder @247",
-    "vars": []
+    "vars": [],
+    "es": "Ejemplo: BIOL 201"
   },
   "course-notes_0014": {
     "en": "Pages or slides",
     "ctx": ".setName @249",
-    "vars": []
+    "vars": [],
+    "es": "Páginas o diapositivas"
   },
   "course-notes_0015": {
     "en": "Blank means all. Example: 1-12 or 2,4,6-8.",
     "ctx": ".setDesc @250",
-    "vars": []
+    "vars": [],
+    "es": "En blanco significa todas. Ejemplo: 1-12 o 2,4,6-8."
   },
   "course-notes_0016": {
     "en": "All",
     "ctx": ".setPlaceholder @251",
-    "vars": []
+    "vars": [],
+    "es": "Todas"
   },
   "course-notes_0017": {
     "en": "Copy figures from PDF pages",
     "ctx": ".setName @253",
-    "vars": []
+    "vars": [],
+    "es": "Copiar figuras de páginas PDF"
   },
   "course-notes_0018": {
     "en": "Saves diagrams and pictures beside the note and embeds them where they appeared. Only PDFs are rendered; other formats stay text-only.",
     "ctx": ".setDesc @254",
-    "vars": []
+    "vars": [],
+    "es": "Guarda diagramas e imágenes junto a la nota y los incrusta donde aparecían. Solo se procesan los PDF; otros formatos quedan solo como texto."
   },
   "course-notes_0019": {
     "en": "Add an AI summary and key terms",
     "ctx": ".setName @257",
-    "vars": []
+    "vars": [],
+    "es": "Añadir un resumen de IA y términos clave"
   },
   "course-notes_0020": {
     "en": "Optional. Sends the selected document text to your configured AI provider and marks the note with the model. Off by default; the note is still created without it.",
     "ctx": ".setDesc @258",
-    "vars": []
+    "vars": [],
+    "es": "Opcional. Envía el texto del documento elegido a tu proveedor de IA configurado y marca la nota con el modelo. Desactivado por defecto; la nota se crea igual sin él."
   },
   "course-notes_0021": {
     "en": "Choose a file first.",
     "ctx": "new Notice @277",
-    "vars": []
+    "vars": [],
+    "es": "Elige primero un archivo."
   },
   "course-notes_0022": {
     "en": "Writing the AI summary...",
     "ctx": ".setText @315",
-    "vars": []
+    "vars": [],
+    "es": "Escribiendo el resumen de IA..."
   },
   "course-notes_0023": {
     "en": "Import course notes",
     "ctx": "prop text: @199",
-    "vars": []
+    "vars": [],
+    "es": "Importar notas de clase"
   },
   "course-notes_0024": {
     "en": "Turn a lecture deck, textbook chapter or document into one readable study note. Text extraction and source links work locally. An AI summary is optional and off by default; nothing is sent to a provider unless you turn it on.",
     "ctx": "prop text: @202",
-    "vars": []
+    "vars": [],
+    "es": "Convierte un conjunto de diapositivas, un capítulo del libro o un documento en una nota de estudio legible. La extracción de texto y los enlaces a la fuente funcionan en local. El resumen de IA es opcional y está desactivado por defecto; no se envía nada a un proveedor salvo que lo actives."
   },
   "course-notes_0025": {
     "en": "Scanned PDFs need text recognition (OCR) first. This importer keeps the text and page boundaries; it can copy figures from PDFs, but does not write an AI summary.",
     "ctx": "prop text: @258",
-    "vars": []
+    "vars": [],
+    "es": "Los PDF escaneados necesitan reconocimiento de texto (OCR) primero. Este importador conserva el texto y los límites de página; puede copiar figuras de los PDF, pero no escribe un resumen de IA."
   },
   "course-notes_0026": {
     "en": "Cancel",
     "ctx": "prop text: @261",
-    "vars": []
+    "vars": [],
+    "es": "Cancelar"
   },
   "course-notes_0027": {
     "en": "Import notes",
     "ctx": "prop text: @263",
-    "vars": []
+    "vars": [],
+    "es": "Importar notas"
   },
   "course-notes_0028": {
     "en": "Reading the document...",
     "ctx": "prop text: @271",
-    "vars": []
+    "vars": [],
+    "es": "Leyendo el documento..."
   },
   "course-notes_0029": {
     "en": "Starting...",
     "ctx": "prop text: @276",
-    "vars": []
+    "vars": [],
+    "es": "Empezando..."
   },
   "course-notes_0030": {
     "en": "Course notes were not created",
     "ctx": "prop text: @349",
-    "vars": []
+    "vars": [],
+    "es": "Las notas de clase no se crearon"
   },
   "course-notes_0031": {
     "en": "Close",
     "ctx": "prop text: @352",
-    "vars": []
+    "vars": [],
+    "es": "Cerrar"
   },
   "course-notes_0032": {
     "en": "Course note created",
     "ctx": "prop text: @356",
-    "vars": []
+    "vars": [],
+    "es": "Nota de clase creada"
   },
   "course-notes_0033": {
     "en": "Source: {sourceLink}",
     "ctx": "prop text: @358",
     "vars": [
       "sourceLink"
-    ]
+    ],
+    "es": "Fuente: {sourceLink}"
   },
   "course-notes_0034": {
     "en": "Close",
     "ctx": "prop text: @365",
-    "vars": []
+    "vars": [],
+    "es": "Cerrar"
   },
   "course-notes_0035": {
     "en": "Open note",
     "ctx": "prop text: @366",
-    "vars": []
+    "vars": [],
+    "es": "Abrir nota"
   },
   "course-notes_0036": {
     "en": "No readable text was found in that file. Scanned pages need OCR first.",
     "ctx": "thrown error @307",
-    "vars": []
+    "vars": [],
+    "es": "No se encontró texto legible en ese archivo. Las páginas escaneadas necesitan OCR primero."
   },
   "course-notes_0037": {
     "en": "The AI returned no usable summary.",
     "ctx": "thrown error @321",
-    "vars": []
+    "vars": [],
+    "es": "La IA no devolvió un resumen utilizable."
   },
   "course-notes_reading": {
     "en": "Reading {doc}...",

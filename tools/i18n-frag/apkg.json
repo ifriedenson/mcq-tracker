@@ -2,78 +2,92 @@
   "apkg_0001": {
     "en": "Reading ZIP archives (.apkg and zipped QTI) needs desktop Obsidian because it uses the local decompressor. On mobile, export the deck or quiz as text or XML first.",
     "ctx": "fail() @65",
-    "vars": []
+    "vars": [],
+    "es": "Leer archivos ZIP (.apkg y QTI comprimido) necesita el Obsidian de escritorio porque usa el descompresor local. En el móvil, exporta primero el mazo o el cuestionario como texto o XML."
   },
   "apkg_0002": {
     "en": "This Obsidian build cannot open .apkg files. Export the deck from Anki as Notes in Plain Text instead.",
     "ctx": "fail() @68",
-    "vars": []
+    "vars": [],
+    "es": "Esta versión de Obsidian no puede abrir archivos .apkg. Exporta el mazo desde Anki como notas en texto sin formato."
   },
   "apkg_0003": {
     "en": "That .apkg file is damaged: one of its ZIP entries could not be decompressed.",
     "ctx": "fail() @73",
-    "vars": []
+    "vars": [],
+    "es": "Ese archivo .apkg está dañado: no se pudo descomprimir una de sus entradas ZIP."
   },
   "apkg_0004": {
     "en": "That file is not a valid .apkg archive.",
     "ctx": "fail() @82",
-    "vars": []
+    "vars": [],
+    "es": "Ese archivo no es un archivo .apkg válido."
   },
   "apkg_0005": {
     "en": "That file is not a valid .apkg archive: the ZIP directory is missing.",
     "ctx": "fail() @91",
-    "vars": []
+    "vars": [],
+    "es": "Ese archivo no es un archivo .apkg válido: falta el directorio ZIP."
   },
   "apkg_0006": {
     "en": "ZIP64 .apkg files are not supported. Export the deck as Anki text instead.",
     "ctx": "fail() @96",
-    "vars": []
+    "vars": [],
+    "es": "Los archivos .apkg ZIP64 no son compatibles. Exporta el mazo como texto de Anki."
   },
   "apkg_0007": {
     "en": "That .apkg file is damaged: its ZIP directory is outside the file.",
     "ctx": "fail() @97",
-    "vars": []
+    "vars": [],
+    "es": "Ese archivo .apkg está dañado: su directorio ZIP está fuera del archivo."
   },
   "apkg_0008": {
     "en": "That .apkg file has a damaged ZIP directory.",
     "ctx": "fail() @101",
-    "vars": []
+    "vars": [],
+    "es": "Ese archivo .apkg tiene dañado el directorio ZIP."
   },
   "apkg_0009": {
     "en": "That .apkg file has a damaged ZIP entry name.",
     "ctx": "fail() @111",
-    "vars": []
+    "vars": [],
+    "es": "Ese archivo .apkg tiene dañado el nombre de una entrada ZIP."
   },
   "apkg_0010": {
     "en": "The .apkg entry {name} is encrypted and cannot be read.",
     "ctx": "fail() @113",
     "vars": [
       "name"
-    ]
+    ],
+    "es": "La entrada {name} del .apkg está cifrada y no se puede leer."
   },
   "apkg_0011": {
     "en": "ZIP64 .apkg files are not supported. Export the deck as Anki text instead.",
     "ctx": "fail() @114",
-    "vars": []
+    "vars": [],
+    "es": "Los archivos .apkg ZIP64 no son compatibles. Exporta el mazo como texto de Anki."
   },
   "apkg_0012": {
     "en": "That .apkg file expands to too much data.",
     "ctx": "fail() @116",
-    "vars": []
+    "vars": [],
+    "es": "Ese archivo .apkg se expande a demasiados datos."
   },
   "apkg_0013": {
     "en": "The .apkg entry {name} has a damaged local header.",
     "ctx": "fail() @117",
     "vars": [
       "name"
-    ]
+    ],
+    "es": "La entrada {name} del .apkg tiene dañada la cabecera local."
   },
   "apkg_0014": {
     "en": "The .apkg entry {name} is truncated.",
     "ctx": "fail() @121",
     "vars": [
       "name"
-    ]
+    ],
+    "es": "La entrada {name} del .apkg está truncada."
   },
   "apkg_0015": {
     "en": "The .apkg entry {name} uses an unsupported ZIP compression method ({method}).",
@@ -81,99 +95,118 @@
     "vars": [
       "name",
       "method"
-    ]
+    ],
+    "es": "La entrada {name} del .apkg usa un método de compresión ZIP no compatible ({method})."
   },
   "apkg_0016": {
     "en": "The .apkg entry {name} has the wrong size after decompression.",
     "ctx": "fail() @130",
     "vars": [
       "name"
-    ]
+    ],
+    "es": "La entrada {name} del .apkg tiene un tamaño incorrecto tras la descompresión."
   },
   "apkg_0017": {
     "en": "The Anki collection is truncated.",
     "ctx": "fail() @142",
-    "vars": []
+    "vars": [],
+    "es": "La colección de Anki está truncada."
   },
   "apkg_0018": {
     "en": "The Anki collection has a truncated record.",
     "ctx": "fail() @173",
-    "vars": []
+    "vars": [],
+    "es": "La colección de Anki tiene un registro truncado."
   },
   "apkg_0019": {
     "en": "The Anki collection has a damaged record header.",
     "ctx": "fail() @180",
-    "vars": []
+    "vars": [],
+    "es": "La colección de Anki tiene dañada la cabecera de un registro."
   },
   "apkg_0020": {
     "en": "The Anki collection has a damaged record header.",
     "ctx": "fail() @188",
-    "vars": []
+    "vars": [],
+    "es": "La colección de Anki tiene dañada la cabecera de un registro."
   },
   "apkg_0021": {
     "en": "The Anki collection has a truncated record.",
     "ctx": "fail() @195",
-    "vars": []
+    "vars": [],
+    "es": "La colección de Anki tiene un registro truncado."
   },
   "apkg_0022": {
     "en": "The Anki collection inside this .apkg is not a SQLite database.",
     "ctx": "fail() @217",
-    "vars": []
+    "vars": [],
+    "es": "La colección de Anki dentro de este .apkg no es una base de datos SQLite."
   },
   "apkg_0023": {
     "en": "The Anki collection has an invalid SQLite page size.",
     "ctx": "fail() @220",
-    "vars": []
+    "vars": [],
+    "es": "La colección de Anki tiene un tamaño de página SQLite no válido."
   },
   "apkg_0024": {
     "en": "The Anki collection has an invalid SQLite page layout.",
     "ctx": "fail() @224",
-    "vars": []
+    "vars": [],
+    "es": "La colección de Anki tiene un diseño de página SQLite no válido."
   },
   "apkg_0025": {
     "en": "The Anki collection points to a missing SQLite page.",
     "ctx": "fail() @230",
-    "vars": []
+    "vars": [],
+    "es": "La colección de Anki apunta a una página SQLite inexistente."
   },
   "apkg_0026": {
     "en": "The Anki collection is truncated.",
     "ctx": "fail() @234",
-    "vars": []
+    "vars": [],
+    "es": "La colección de Anki está truncada."
   },
   "apkg_0027": {
     "en": "The Anki collection has a looping overflow page.",
     "ctx": "fail() @247",
-    "vars": []
+    "vars": [],
+    "es": "La colección de Anki tiene una página de desbordamiento que forma un bucle."
   },
   "apkg_0028": {
     "en": "The Anki collection has a truncated overflow page.",
     "ctx": "fail() @254",
-    "vars": []
+    "vars": [],
+    "es": "La colección de Anki tiene una página de desbordamiento truncada."
   },
   "apkg_0029": {
     "en": "The Anki collection has a looping SQLite page.",
     "ctx": "fail() @266",
-    "vars": []
+    "vars": [],
+    "es": "La colección de Anki tiene una página SQLite que forma un bucle."
   },
   "apkg_0030": {
     "en": "The Anki collection uses an unsupported SQLite b-tree page.",
     "ctx": "fail() @300",
-    "vars": []
+    "vars": [],
+    "es": "La colección de Anki usa una página de árbol B de SQLite no compatible."
   },
   "apkg_0031": {
     "en": "This .apkg uses Anki's newer compressed collection format, which this plugin cannot read yet. Open it in Anki and export Notes in Plain Text.",
     "ctx": "fail() @424",
-    "vars": []
+    "vars": [],
+    "es": "Este .apkg usa el nuevo formato comprimido de colección de Anki, que este plugin aún no puede leer. Ábrelo en Anki y exporta las notas en texto sin formato."
   },
   "apkg_0032": {
     "en": "That .apkg has no Anki collection inside it. Export the deck again from Anki.",
     "ctx": "fail() @426",
-    "vars": []
+    "vars": [],
+    "es": "Ese .apkg no contiene ninguna colección de Anki. Vuelve a exportar el mazo desde Anki."
   },
   "apkg_0033": {
     "en": "That .apkg has no notes table. It may be a media-only package.",
     "ctx": "fail() @430",
-    "vars": []
+    "vars": [],
+    "es": "Ese .apkg no tiene tabla de notas. Puede ser un paquete solo de medios."
   },
   "apkg_too_large_mb": {
     "en": "That .apkg file is too large (over {mb} MB).",
