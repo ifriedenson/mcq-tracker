@@ -2,479 +2,574 @@
   "cards-import_0001": {
     "en": "Choose a .csv, .tsv or .txt file first.",
     "ctx": ".setText @2415",
-    "vars": []
+    "vars": [],
+    "es": "Elige primero un archivo .csv, .tsv o .txt."
   },
   "cards-import_0002": {
     "en": "Choose a file or folder first.",
     "ctx": ".setText @2590",
-    "vars": []
+    "vars": [],
+    "es": "Elige primero un archivo o una carpeta."
   },
   "cards-import_0003": {
     "en": "Reading preview…",
     "ctx": ".setText @2594",
-    "vars": []
+    "vars": [],
+    "es": "Leyendo vista previa…"
   },
   "cards-import_0004": {
     "en": "Choose a Front column and a Back column before importing.",
     "ctx": ".setText @2626",
-    "vars": []
+    "vars": [],
+    "es": "Elige una columna Front y una columna Back antes de importar."
   },
   "cards-import_0005": {
     "en": "Press Preview to review the card updates before importing.",
     "ctx": ".setText @2632",
-    "vars": []
+    "vars": [],
+    "es": "Pulsa Vista previa para revisar los cambios de las tarjetas antes de importar."
   },
   "cards-import_0006": {
     "en": "Review the card changes above and tick the box before importing.",
     "ctx": ".setText @2637",
-    "vars": []
+    "vars": [],
+    "es": "Revisa los cambios de arriba y marca la casilla antes de importar."
   },
   "cards-import_0007": {
     "en": "Reading and importing…",
     "ctx": ".setText @2642",
-    "vars": []
+    "vars": [],
+    "es": "Leyendo e importando…"
   },
   "cards-import_0008": {
     "en": "Writing the export…",
     "ctx": ".setText @2753",
-    "vars": []
+    "vars": [],
+    "es": "Escribiendo la exportación…"
   },
   "cards-import_0009": {
     "en": "True",
     "ctx": "prop text: @1280",
-    "vars": []
+    "vars": [],
+    "es": "Verdadero"
   },
   "cards-import_0010": {
     "en": "False",
     "ctx": "prop text: @1281",
-    "vars": []
+    "vars": [],
+    "es": "Falso"
   },
   "cards-import_0011": {
     "en": "Import existing decks",
     "ctx": "prop text: @2225",
-    "vars": []
+    "vars": [],
+    "es": "Importar mazos existentes"
   },
   "cards-import_0012": {
     "en": "Source",
     "ctx": "prop text: @2228",
-    "vars": []
+    "vars": [],
+    "es": "Origen"
   },
   "cards-import_0013": {
     "en": "Import source",
     "ctx": "prop \"aria-label\": @2229",
-    "vars": []
+    "vars": [],
+    "es": "Origen de importación"
   },
   "cards-import_0014": {
     "en": "Spaced Repetition notes in this vault",
     "ctx": "prop text: @2230",
-    "vars": []
+    "vars": [],
+    "es": "Notas de Spaced Repetition en este vault"
   },
   "cards-import_0015": {
     "en": "Mochi Markdown folder",
     "ctx": "prop text: @2231",
-    "vars": []
+    "vars": [],
+    "es": "Carpeta Markdown de Mochi"
   },
   "cards-import_0016": {
     "en": "LearnKit note or folder",
     "ctx": "prop text: @2232",
-    "vars": []
+    "vars": [],
+    "es": "Nota o carpeta de LearnKit"
   },
   "cards-import_0017": {
     "en": "CrowdAnki JSON export",
     "ctx": "prop text: @2233",
-    "vars": []
+    "vars": [],
+    "es": "Exportación JSON de CrowdAnki"
   },
   "cards-import_0018": {
     "en": "Anki plain-text export",
     "ctx": "prop text: @2234",
-    "vars": []
+    "vars": [],
+    "es": "Exportación de Anki en texto plano"
   },
   "cards-import_0019": {
     "en": "Anki package (.apkg)",
     "ctx": "prop text: @2235",
-    "vars": []
+    "vars": [],
+    "es": "Paquete de Anki (.apkg)"
   },
   "cards-import_0020": {
     "en": "Quizlet text export or PDF test bank",
     "ctx": "prop text: @2236",
-    "vars": []
+    "vars": [],
+    "es": "Exportación de texto de Quizlet o banco de pruebas en PDF"
   },
   "cards-import_0021": {
     "en": "Moodle GIFT (.txt or .gift)",
     "ctx": "prop text: @2237",
-    "vars": []
+    "vars": [],
+    "es": "GIFT de Moodle (.txt o .gift)"
   },
   "cards-import_0022": {
     "en": "Moodle XML quiz bank (.xml)",
     "ctx": "prop text: @2238",
-    "vars": []
+    "vars": [],
+    "es": "Banco de preguntas XML de Moodle (.xml)"
   },
   "cards-import_0023": {
     "en": "QTI quiz bank (.xml or .zip)",
     "ctx": "prop text: @2239",
-    "vars": []
+    "vars": [],
+    "es": "Banco de preguntas QTI (.xml o .zip)"
   },
   "cards-import_0024": {
     "en": "FlashQuiz text (@mc / @sata / @tf)",
     "ctx": "prop text: @2240",
-    "vars": []
+    "vars": [],
+    "es": "Texto de FlashQuiz (@mc / @sata / @tf)"
   },
   "cards-import_0025": {
     "en": "QuizPort JSON (.json)",
     "ctx": "prop text: @2241",
-    "vars": []
+    "vars": [],
+    "es": "JSON de QuizPort (.json)"
   },
   "cards-import_0026": {
     "en": "Markdown checkbox quiz (.md)",
     "ctx": "prop text: @2242",
-    "vars": []
+    "vars": [],
+    "es": "Cuestionario Markdown con casillas (.md)"
   },
   "cards-import_0027": {
     "en": "Markdown table (Front / Back columns)",
     "ctx": "prop text: @2243",
-    "vars": []
+    "vars": [],
+    "es": "Tabla Markdown (columnas Front / Back)"
   },
   "cards-import_0028": {
     "en": "Generic CSV / TSV (choose columns)",
     "ctx": "prop text: @2244",
-    "vars": []
+    "vars": [],
+    "es": "CSV / TSV genérico (elegir columnas)"
   },
   "cards-import_0029": {
     "en": "Kahoot spreadsheet (CSV)",
     "ctx": "prop text: @2245",
-    "vars": []
+    "vars": [],
+    "es": "Hoja de cálculo de Kahoot (CSV)"
   },
   "cards-import_0030": {
     "en": "Blooket spreadsheet (CSV)",
     "ctx": "prop text: @2246",
-    "vars": []
+    "vars": [],
+    "es": "Hoja de cálculo de Blooket (CSV)"
   },
   "cards-import_0031": {
     "en": "Gimkit spreadsheet (CSV)",
     "ctx": "prop text: @2247",
-    "vars": []
+    "vars": [],
+    "es": "Hoja de cálculo de Gimkit (CSV)"
   },
   "cards-import_0032": {
     "en": "Folder",
     "ctx": "prop text: @2251",
-    "vars": []
+    "vars": [],
+    "es": "Carpeta"
   },
   "cards-import_0033": {
     "en": "Import file or folder",
     "ctx": "prop \"aria-label\": @2252",
-    "vars": []
+    "vars": [],
+    "es": "Archivo o carpeta de importación"
   },
   "cards-import_0034": {
     "en": "Or choose a PDF from this device",
     "ctx": "prop text: @2255",
-    "vars": []
+    "vars": [],
+    "es": "O elige un PDF de este dispositivo"
   },
   "cards-import_0035": {
     "en": "Choose PDF from device...",
     "ctx": "prop text: @2257",
-    "vars": []
+    "vars": [],
+    "es": "Elegir PDF del dispositivo…"
   },
   "cards-import_0036": {
     "en": "Use a vault file",
     "ctx": "prop text: @2258",
-    "vars": []
+    "vars": [],
+    "es": "Usar un archivo del vault"
   },
   "cards-import_0037": {
     "en": "Choose a PDF from this device",
     "ctx": "prop \"aria-label\": @2260",
-    "vars": []
+    "vars": [],
+    "es": "Elegir un PDF de este dispositivo"
   },
   "cards-import_0038": {
     "en": "Fallback deck (source deck wins when present)",
     "ctx": "prop text: @2341",
-    "vars": []
+    "vars": [],
+    "es": "Mazo de reserva (el mazo de origen tiene prioridad si existe)"
   },
   "cards-import_0039": {
     "en": "Fallback deck",
     "ctx": "prop \"aria-label\": @2342",
-    "vars": []
+    "vars": [],
+    "es": "Mazo de reserva"
   },
   "cards-import_0040": {
     "en": "Course tag (optional)",
     "ctx": "prop text: @2345",
-    "vars": []
+    "vars": [],
+    "es": "Etiqueta de asignatura (opcional)"
   },
   "cards-import_0041": {
     "en": "e.g. BIOL 201",
     "ctx": "prop placeholder: @2346",
-    "vars": []
+    "vars": [],
+    "es": "p. ej. BIOL 201"
   },
   "cards-import_0042": {
     "en": "Course tag",
     "ctx": "prop \"aria-label\": @2346",
-    "vars": []
+    "vars": [],
+    "es": "Etiqueta de asignatura"
   },
   "cards-import_0043": {
     "en": "If an import key already exists",
     "ctx": "prop text: @2350",
-    "vars": []
+    "vars": [],
+    "es": "Si ya existe una clave de importación"
   },
   "cards-import_0044": {
     "en": "Duplicate handling",
     "ctx": "prop \"aria-label\": @2351",
-    "vars": []
+    "vars": [],
+    "es": "Gestión de duplicados"
   },
   "cards-import_0045": {
     "en": "Skip duplicates",
     "ctx": "prop text: @2352",
-    "vars": []
+    "vars": [],
+    "es": "Omitir duplicados"
   },
   "cards-import_0046": {
     "en": "Update the existing card",
     "ctx": "prop text: @2353",
-    "vars": []
+    "vars": [],
+    "es": "Actualizar la tarjeta existente"
   },
   "cards-import_0047": {
     "en": "Create a copy",
     "ctx": "prop text: @2354",
-    "vars": []
+    "vars": [],
+    "es": "Crear una copia"
   },
   "cards-import_0048": {
     "en": "First row is a header",
     "ctx": "prop \"aria-label\": @2361",
-    "vars": []
+    "vars": [],
+    "es": "La primera fila es un encabezado"
   },
   "cards-import_0049": {
     "en": "First row is a header",
     "ctx": "prop text: @2363",
-    "vars": []
+    "vars": [],
+    "es": "La primera fila es un encabezado"
   },
   "cards-import_0050": {
     "en": "Remember this mapping",
     "ctx": "prop \"aria-label\": @2366",
-    "vars": []
+    "vars": [],
+    "es": "Recordar esta asignación"
   },
   "cards-import_0051": {
     "en": "Remember this mapping for the same column headers",
     "ctx": "prop text: @2368",
-    "vars": []
+    "vars": [],
+    "es": "Recordar esta asignación para los mismos encabezados de columna"
   },
   "cards-import_0052": {
     "en": "Not imported",
     "ctx": "prop text: @2376",
-    "vars": []
+    "vars": [],
+    "es": "No importado"
   },
   "cards-import_0053": {
     "en": "Cancel",
     "ctx": "prop text: @2479",
-    "vars": []
+    "vars": [],
+    "es": "Cancelar"
   },
   "cards-import_0054": {
     "en": "Preview",
     "ctx": "prop text: @2480",
-    "vars": []
+    "vars": [],
+    "es": "Vista previa"
   },
   "cards-import_0055": {
     "en": "Import cards",
     "ctx": "prop text: @2481",
-    "vars": []
+    "vars": [],
+    "es": "Importar tarjetas"
   },
   "cards-import_0056": {
     "en": "Import report",
     "ctx": "prop text: @2485",
-    "vars": []
+    "vars": [],
+    "es": "Informe de importación"
   },
   "cards-import_0057": {
     "en": "Done",
     "ctx": "prop text: @2511",
-    "vars": []
+    "vars": [],
+    "es": "Hecho"
   },
   "cards-import_0058": {
     "en": "Only the card body, deck and course can change. Review history, attempts and scheduling are protected.",
     "ctx": "prop text: @2527",
-    "vars": []
+    "vars": [],
+    "es": "Solo pueden cambiar el cuerpo de la tarjeta, el mazo y la asignatura. El historial de repaso, los intentos y la programación están protegidos."
   },
   "cards-import_0059": {
     "en": "No visible field changes.",
     "ctx": "prop text: @2534",
-    "vars": []
+    "vars": [],
+    "es": "Sin cambios visibles en los campos."
   },
   "cards-import_0060": {
     "en": "I reviewed these updates",
     "ctx": "prop \"aria-label\": @2541",
-    "vars": []
+    "vars": [],
+    "es": "He revisado estos cambios"
   },
   "cards-import_0061": {
     "en": "I reviewed these updates",
     "ctx": "prop text: @2543",
-    "vars": []
+    "vars": [],
+    "es": "He revisado estos cambios"
   },
   "cards-import_0062": {
     "en": "Export cards",
     "ctx": "prop text: @2709",
-    "vars": []
+    "vars": [],
+    "es": "Exportar tarjetas"
   },
   "cards-import_0063": {
     "en": "Format",
     "ctx": "prop text: @2721",
-    "vars": []
+    "vars": [],
+    "es": "Formato"
   },
   "cards-import_0064": {
     "en": "Export format",
     "ctx": "prop \"aria-label\": @2724",
-    "vars": []
+    "vars": [],
+    "es": "Formato de exportación"
   },
   "cards-import_0065": {
     "en": "Quizlet text",
     "ctx": "prop text: @2725",
-    "vars": []
+    "vars": [],
+    "es": "Texto de Quizlet"
   },
   "cards-import_0066": {
     "en": "Anki text",
     "ctx": "prop text: @2726",
-    "vars": []
+    "vars": [],
+    "es": "Texto de Anki"
   },
   "cards-import_0067": {
     "en": "Anki package (.apkg)",
     "ctx": "prop text: @2727",
-    "vars": []
+    "vars": [],
+    "es": "Paquete de Anki (.apkg)"
   },
   "cards-import_0068": {
     "en": "Mochi (.mochi)",
     "ctx": "prop text: @2728",
-    "vars": []
+    "vars": [],
+    "es": "Mochi (.mochi)"
   },
   "cards-import_0069": {
     "en": "LearnKit note (.md)",
     "ctx": "prop text: @2729",
-    "vars": []
+    "vars": [],
+    "es": "Nota de LearnKit (.md)"
   },
   "cards-import_0070": {
     "en": "Kahoot CSV",
     "ctx": "prop text: @2730",
-    "vars": []
+    "vars": [],
+    "es": "CSV de Kahoot"
   },
   "cards-import_0071": {
     "en": "Blooket CSV",
     "ctx": "prop text: @2731",
-    "vars": []
+    "vars": [],
+    "es": "CSV de Blooket"
   },
   "cards-import_0072": {
     "en": "Gimkit CSV",
     "ctx": "prop text: @2732",
-    "vars": []
+    "vars": [],
+    "es": "CSV de Gimkit"
   },
   "cards-import_0073": {
     "en": "Cancel",
     "ctx": "prop text: @2746",
-    "vars": []
+    "vars": [],
+    "es": "Cancelar"
   },
   "cards-import_0074": {
     "en": "Export file",
     "ctx": "prop text: @2747",
-    "vars": []
+    "vars": [],
+    "es": "Exportar archivo"
   },
   "cards-import_0075": {
     "en": "Kahoot: upload the CSV in the Kahoot creator; if it asks for .xlsx, open the CSV in Excel or Sheets and save it as .xlsx first. Kahoot accepts 4 answers and a 5–240 second limit.",
     "ctx": "returned text @721",
-    "vars": []
+    "vars": [],
+    "es": "Kahoot: sube el CSV en el creador de Kahoot; si pide .xlsx, abre el CSV en Excel o Sheets y guárdalo primero como .xlsx. Kahoot acepta 4 respuestas y un límite de 5–240 segundos."
   },
   "cards-import_0076": {
     "en": "Blooket: use CSV Import in the Set Creator, then upload this file. Blooket accepts 4 answers and a 5–300 second limit.",
     "ctx": "returned text @723",
-    "vars": []
+    "vars": [],
+    "es": "Blooket: usa la importación de CSV en el creador de sets y sube este archivo. Blooket acepta 4 respuestas y un límite de 5–300 segundos."
   },
   "cards-import_0077": {
     "en": "{name}: use Import from Spreadsheet in the kit editor and upload this CSV. Gimkit's multiple-choice template has one correct answer and three incorrect answers.",
     "ctx": "returned text @724",
     "vars": [
       "name"
-    ]
+    ],
+    "es": "{name}: usa la importación desde hoja de cálculo en el editor del kit y sube este CSV. La plantilla de opción múltiple de Gimkit tiene una respuesta correcta y tres incorrectas."
   },
   "cards-import_0078": {
     "en": "Anki: File → Export → Notes in Plain Text, include the deck column if you want decks kept.",
     "ctx": "returned text @2176",
-    "vars": []
+    "vars": [],
+    "es": "Anki: Archivo → Exportar → Notas en texto plano; incluye la columna del mazo si quieres conservar los mazos."
   },
   "cards-import_0079": {
     "en": "Anki: File → Import, choose this .txt and keep the detected fields. Deck, Basic/Cloze note type and tags are in the header. Images and audio stay in the vault and are not bundled.",
     "ctx": "returned text @2181",
-    "vars": []
+    "vars": [],
+    "es": "Anki: Archivo → Importar, elige este .txt y conserva los campos detectados. El mazo, el tipo de nota Básica/Cloze y las etiquetas están en el encabezado. Las imágenes y el audio se quedan en el vault y no se incluyen."
   },
   "cards-import_0080": {
     "en": "Mochi: in Mochi choose Import, then pick this .mochi file. Decks and front/back sides are kept; images and audio are not bundled.",
     "ctx": "returned text @2196",
-    "vars": []
+    "vars": [],
+    "es": "Mochi: en Mochi elige Importar y luego este archivo .mochi. Se conservan los mazos y los anversos y reversos; las imágenes y el audio no se incluyen."
   },
   "cards-import_0081": {
     "en": "Quizlet: open the set → Export, use Tab between term and definition and New line between cards, then save the copied text as a .txt or .csv file in this vault.",
     "ctx": "returned text @2201",
-    "vars": []
+    "vars": [],
+    "es": "Quizlet: abre el set → Exportar, usa Tabulador entre término y definición y Nueva línea entre tarjetas, y luego guarda el texto copiado como archivo .txt o .csv en este vault."
   },
   "cards-import_0082": {
     "en": "Moodle GIFT: save the course's GIFT text as a .txt or .gift file in this vault. Each question needs an answer block in braces, for example ::Capital::What is the capital of France?{=Paris ~Lyon ~Marseille}.",
     "ctx": "returned text @2205",
-    "vars": []
+    "vars": [],
+    "es": "GIFT de Moodle: guarda el texto GIFT del curso como archivo .txt o .gift en este vault. Cada pregunta necesita un bloque de respuestas entre llaves, por ejemplo ::Capital::What is the capital of France?{=Paris ~Lyon ~Marseille}."
   },
   "cards-import_0083": {
     "en": "Mochi: export the deck as Markdown, unzip it into a vault folder, then choose that folder. Each card file uses --- or *** between its sides; the folder name supplies the deck unless you enter a fallback deck.",
     "ctx": "returned text @2457",
-    "vars": []
+    "vars": [],
+    "es": "Mochi: exporta el mazo como Markdown, descomprímelo en una carpeta del vault y elige esa carpeta. Cada archivo de tarjeta usa --- o *** entre sus lados; el nombre de la carpeta aporta el mazo salvo que indiques un mazo de reserva."
   },
   "cards-import_0084": {
     "en": "LearnKit: choose a note or folder in this vault. Pipe blocks (T, Q, A, CQ, MCQ, O, RQ, OQ, G) and quick cards (question::answer, question:::answer, cloze::...) are read. LearnKit anchors are ignored, and hotspot cards are skipped.",
     "ctx": "returned text @2458",
-    "vars": []
+    "vars": [],
+    "es": "LearnKit: elige una nota o carpeta de este vault. Se leen los bloques con tuberías (T, Q, A, CQ, MCQ, O, RQ, OQ, G) y las tarjetas rápidas (question::answer, question:::answer, cloze::...). Se ignoran las anclas de LearnKit y se omiten las tarjetas de zonas."
   },
   "cards-import_0085": {
     "en": "CrowdAnki: export the deck as CrowdAnki JSON and save the .json file in the vault. Nested deck names, note fields, Anki tags and cloze models are read; review history is not exported by CrowdAnki.",
     "ctx": "returned text @2459",
-    "vars": []
+    "vars": [],
+    "es": "CrowdAnki: exporta el mazo como JSON de CrowdAnki y guarda el archivo .json en el vault. Se leen los nombres de mazos anidados, los campos de nota, las etiquetas de Anki y los modelos cloze; CrowdAnki no exporta el historial de repaso."
   },
   "cards-import_0086": {
     "en": "Moodle XML: export the course question bank as Moodle XML, then save the .xml file in this vault. Multiple choice, true/false, short answer and numerical questions are read; matching, essay, description and cloze questions are skipped.",
     "ctx": "returned text @2461",
-    "vars": []
+    "vars": [],
+    "es": "XML de Moodle: exporta el banco de preguntas del curso como XML de Moodle y guarda el archivo .xml en este vault. Se leen preguntas de opción múltiple, verdadero/falso, respuesta corta y numéricas; se omiten las de emparejamiento, redacción, descripción y cloze."
   },
   "cards-import_0087": {
     "en": "QTI: save the .xml file, or the zipped QTI archive Canvas and Blackboard export, in this vault. QTI 1.2 and QTI 2.1 multiple-choice items are read, including response labels and correct-response identifiers. A .zip is read on desktop because it needs the local decompressor.",
     "ctx": "returned text @2462",
-    "vars": []
+    "vars": [],
+    "es": "QTI: guarda el archivo .xml, o el archivo QTI comprimido que exportan Canvas y Blackboard, en este vault. Se leen ítems de opción múltiple QTI 1.2 y QTI 2.1, incluidas las etiquetas de respuesta y los identificadores de respuesta correcta. Un .zip se lee en escritorio porque necesita el descompresor local."
   },
   "cards-import_0088": {
     "en": "FlashQuiz: save the quiz text as a .txt or .md file in this vault. A prompt is followed by @mc, @sata or @tf and its options; mark correct choices with [x] or +, or add an Answer: line.",
     "ctx": "returned text @2463",
-    "vars": []
+    "vars": [],
+    "es": "FlashQuiz: guarda el texto del cuestionario como archivo .txt o .md en este vault. A la instrucción le siguen @mc, @sata o @tf con sus opciones; marca las opciones correctas con [x] o +, o añade una línea Answer:."
   },
   "cards-import_0089": {
     "en": "QuizPort: save the quiz .json in this vault. A question array, or an object with a questions array, is read; choices may be strings or { text, correct } objects, and correct accepts an index, a letter or the choice text.",
     "ctx": "returned text @2464",
-    "vars": []
+    "vars": [],
+    "es": "QuizPort: guarda el .json del cuestionario en este vault. Se lee una lista de preguntas, o un objeto con una lista de preguntas; las opciones pueden ser cadenas o objetos { text, correct }, y correct acepta un índice, una letra o el texto de la opción."
   },
   "cards-import_0090": {
     "en": "Markdown quiz: each ## or ### heading is a question and the - [ ] / - [x] lines under it are the choices. More than one box may be checked; an Answer: line works when no box is checked.",
     "ctx": "returned text @2465",
-    "vars": []
+    "vars": [],
+    "es": "Cuestionario Markdown: cada encabezado ## o ### es una pregunta y las líneas - [ ] / - [x] que hay debajo son las opciones. Puede haber más de una casilla marcada; una línea Answer: sirve cuando no hay ninguna marcada."
   },
   "cards-import_0091": {
     "en": "Markdown table: the first table in the note is read. Its header row supplies the columns (Question/Answer or Front/Back, plus Deck, Course, Tags, Notes and Type). Escaped pipes stay in a cell, and <br> becomes a line break.",
     "ctx": "returned text @2466",
-    "vars": []
+    "vars": [],
+    "es": "Tabla Markdown: se lee la primera tabla de la nota. Su fila de encabezado aporta las columnas (Question/Answer o Front/Back, además de Deck, Course, Tags, Notes y Type). Las barras escapadas se quedan en la celda y <br> se convierte en salto de línea."
   },
   "cards-import_0092": {
     "en": "Read a CSV or TSV with a header row. Front/term/question and Back/definition/answer columns are detected automatically; check or change the mapping, then import. Mappings are remembered for the same header layout.",
     "ctx": "returned text @2467",
-    "vars": []
+    "vars": [],
+    "es": "Lee un CSV o TSV con fila de encabezado. Las columnas Front/término/pregunta y Back/definición/respuesta se detectan solas; comprueba o cambia la asignación e importa. Las asignaciones se recuerdan para la misma disposición de encabezados."
   },
   "cards-import_0093": {
     "en": "Anki: File → Export → Anki Deck Package (.apkg), save it in this vault, then choose it here. Notes, decks, tags, cloze cards and basic review dates are read; images and audio are not imported. Newer zstd-compressed packages are rejected with a text-export hint.",
     "ctx": "returned text @2469",
-    "vars": []
+    "vars": [],
+    "es": "Anki: Archivo → Exportar → Paquete de mazos de Anki (.apkg), guárdalo en este vault y elígelo aquí. Se leen notas, mazos, etiquetas, tarjetas cloze y fechas básicas de repaso; no se importan imágenes ni audio. Los paquetes nuevos comprimidos con zstd se rechazan con una pista para exportar en texto."
   },
   "cards-import_0094": {
     "en": "Save the platform's spreadsheet as CSV first. Question, answer choices, correct answer and time limit are read automatically; the set's choices stay in the card so it can be exported back.",
     "ctx": "returned text @2471",
-    "vars": []
+    "vars": [],
+    "es": "Guarda primero la hoja de cálculo de la plataforma como CSV. La pregunta, las opciones, la respuesta correcta y el límite de tiempo se leen solos; las opciones del conjunto se conservan en la tarjeta para poder exportarla de nuevo."
   },
   "cards-import_0095": {
     "en": "Pick a folder of Markdown notes. Files without a #flashcards tag only contribute explicit :: cards.",
     "ctx": "returned text @2473",
-    "vars": []
+    "vars": [],
+    "es": "Elige una carpeta de notas Markdown. Los archivos sin etiqueta #flashcards solo aportan tarjetas :: explícitas."
   },
   "cards-import_choose_file": {
     "en": "Choose a {kind} file first.",

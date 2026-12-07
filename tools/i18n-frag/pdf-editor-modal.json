@@ -2,369 +2,442 @@
   "pdf-editor-modal_0001": {
     "en": "Choose a PDF to add its pages",
     "ctx": ".setPlaceholder @85",
-    "vars": []
+    "vars": [],
+    "es": "Elige un PDF para añadir sus páginas"
   },
   "pdf-editor-modal_0002": {
     "en": "Choose a PNG or JPEG from the vault",
     "ctx": ".setPlaceholder @113",
-    "vars": []
+    "vars": [],
+    "es": "Elige un PNG o JPEG del vault"
   },
   "pdf-editor-modal_0003": {
     "en": "Saved {path}.",
     "ctx": "new Notice @1810",
     "vars": [
       "path"
-    ]
+    ],
+    "es": "Guardado: {path}."
   },
   "pdf-editor-modal_0004": {
     "en": "PDF editor",
     "ctx": "prop text: @271",
-    "vars": []
+    "vars": [],
+    "es": "Editor de PDF"
   },
   "pdf-editor-modal_0005": {
     "en": "Reorder, rotate, duplicate, delete and merge pages, and fill a PDF form. Saving always writes a new copy; the original PDF and its annotations are never changed.",
     "ctx": "prop text: @273",
-    "vars": []
+    "vars": [],
+    "es": "Reordena, rota, duplica, elimina y combina páginas, y rellena un formulario PDF. Al guardar siempre se escribe una copia nueva; el PDF original y sus anotaciones nunca cambian."
   },
   "pdf-editor-modal_0006": {
     "en": "Add pages from a PDF…",
     "ctx": "prop text: @279",
-    "vars": []
+    "vars": [],
+    "es": "Añadir páginas desde un PDF…"
   },
   "pdf-editor-modal_0007": {
     "en": "Add pages from another PDF in the vault",
     "ctx": "prop \"aria-label\": @279",
-    "vars": []
+    "vars": [],
+    "es": "Añadir páginas desde otro PDF del vault"
   },
   "pdf-editor-modal_0008": {
     "en": "Add blank page",
     "ctx": "prop text: @281",
-    "vars": []
+    "vars": [],
+    "es": "Añadir página en blanco"
   },
   "pdf-editor-modal_0009": {
     "en": "Append a blank page",
     "ctx": "prop \"aria-label\": @281",
-    "vars": []
+    "vars": [],
+    "es": "Añadir una página en blanco al final"
   },
   "pdf-editor-modal_0010": {
     "en": "Insert at",
     "ctx": "prop text: @284",
-    "vars": []
+    "vars": [],
+    "es": "Insertar en"
   },
   "pdf-editor-modal_0011": {
     "en": "Insert blank page",
     "ctx": "prop text: @292",
-    "vars": []
+    "vars": [],
+    "es": "Insertar página en blanco"
   },
   "pdf-editor-modal_0012": {
     "en": "Insert a blank page at the chosen position",
     "ctx": "prop \"aria-label\": @292",
-    "vars": []
+    "vars": [],
+    "es": "Insertar una página en blanco en la posición elegida"
   },
   "pdf-editor-modal_0013": {
     "en": "Extract selected",
     "ctx": "prop text: @294",
-    "vars": []
+    "vars": [],
+    "es": "Extraer selección"
   },
   "pdf-editor-modal_0014": {
     "en": "Save the selected pages as a new PDF",
     "ctx": "prop \"aria-label\": @294",
-    "vars": []
+    "vars": [],
+    "es": "Guardar las páginas elegidas como un PDF nuevo"
   },
   "pdf-editor-modal_0015": {
     "en": "Reset changes",
     "ctx": "prop text: @296",
-    "vars": []
+    "vars": [],
+    "es": "Restablecer cambios"
   },
   "pdf-editor-modal_0016": {
     "en": "Discard every change and reload the original PDF",
     "ctx": "prop \"aria-label\": @296",
-    "vars": []
+    "vars": [],
+    "es": "Descarta todos los cambios y recarga el PDF original"
   },
   "pdf-editor-modal_0017": {
     "en": "Select",
     "ctx": "prop text: @619",
-    "vars": []
+    "vars": [],
+    "es": "Seleccionar"
   },
   "pdf-editor-modal_0018": {
     "en": "This PDF has no fillable form fields. Scanned pages and XFA forms are not supported.",
     "ctx": "prop text: @791",
-    "vars": []
+    "vars": [],
+    "es": "Este PDF no tiene campos de formulario rellenables. Las páginas escaneadas y los formularios XFA no son compatibles."
   },
   "pdf-editor-modal_0019": {
     "en": "Form fields",
     "ctx": "prop text: @794",
-    "vars": []
+    "vars": [],
+    "es": "Campos de formulario"
   },
   "pdf-editor-modal_0020": {
     "en": "Values are written into the copy you save. Nothing is sent anywhere.",
     "ctx": "prop text: @795",
-    "vars": []
+    "vars": [],
+    "es": "Los valores se escriben en la copia que guardes. No se envía nada a ningún sitio."
   },
   "pdf-editor-modal_0021": {
     "en": "Choose…",
     "ctx": "prop text: @813",
-    "vars": []
+    "vars": [],
+    "es": "Elegir…"
   },
   "pdf-editor-modal_0022": {
     "en": "This field type cannot be filled here.",
     "ctx": "prop text: @843",
-    "vars": []
+    "vars": [],
+    "es": "Este tipo de campo no se puede rellenar aquí."
   },
   "pdf-editor-modal_0023": {
     "en": "Add content",
     "ctx": "prop text: @870",
-    "vars": []
+    "vars": [],
+    "es": "Añadir contenido"
   },
   "pdf-editor-modal_0024": {
     "en": "Typed text, images, page numbers and cropping are written into the copy when you save. The previews catch up after the next change.",
     "ctx": "prop text: @872",
-    "vars": []
+    "vars": [],
+    "es": "El texto escrito, las imágenes, los números de página y el recorte se escriben en la copia al guardar. Las vistas previas se actualizan con el siguiente cambio."
   },
   "pdf-editor-modal_0025": {
     "en": "Add text",
     "ctx": "prop text: @897",
-    "vars": []
+    "vars": [],
+    "es": "Añadir texto"
   },
   "pdf-editor-modal_0026": {
     "en": "Add image…",
     "ctx": "prop text: @901",
-    "vars": []
+    "vars": [],
+    "es": "Añadir imagen…"
   },
   "pdf-editor-modal_0027": {
     "en": "Place image",
     "ctx": "prop text: @908",
-    "vars": []
+    "vars": [],
+    "es": "Colocar imagen"
   },
   "pdf-editor-modal_0028": {
     "en": "Crop all pages",
     "ctx": "prop text: @918",
-    "vars": []
+    "vars": [],
+    "es": "Recortar todas las páginas"
   },
   "pdf-editor-modal_0029": {
     "en": "Add page numbers",
     "ctx": "prop text: @928",
-    "vars": []
+    "vars": [],
+    "es": "Añadir números de página"
   },
   "pdf-editor-modal_0030": {
     "en": "Add shape",
     "ctx": "prop text: @951",
-    "vars": []
+    "vars": [],
+    "es": "Añadir forma"
   },
   "pdf-editor-modal_0031": {
     "en": "Resize pages",
     "ctx": "prop text: @959",
-    "vars": []
+    "vars": [],
+    "es": "Redimensionar páginas"
   },
   "pdf-editor-modal_0032": {
     "en": "Links",
     "ctx": "prop text: @962",
-    "vars": []
+    "vars": [],
+    "es": "Enlaces"
   },
   "pdf-editor-modal_0033": {
     "en": "Add link",
     "ctx": "prop text: @986",
-    "vars": []
+    "vars": [],
+    "es": "Añadir enlace"
   },
   "pdf-editor-modal_0034": {
     "en": "Remove link",
     "ctx": "prop text: @993",
-    "vars": []
+    "vars": [],
+    "es": "Quitar enlace"
   },
   "pdf-editor-modal_0035": {
     "en": "Remove all links",
     "ctx": "prop text: @995",
-    "vars": []
+    "vars": [],
+    "es": "Quitar todos los enlaces"
   },
   "pdf-editor-modal_0036": {
     "en": "Change link",
     "ctx": "prop text: @1002",
-    "vars": []
+    "vars": [],
+    "es": "Cambiar enlace"
   },
   "pdf-editor-modal_0037": {
     "en": "Keeps the area; the address and jump above feed Change to Address and Change to Page.",
     "ctx": "prop text: @1005",
-    "vars": []
+    "vars": [],
+    "es": "Conserva el área; la dirección y el salto anteriores sirven para «Change to Address» y «Change to Page»."
   },
   "pdf-editor-modal_0038": {
     "en": "Launch keeps /Launch and sets its file, Named keeps the destination name, Remote keeps /GoToR and sets its file and page or name instead of converting it.",
     "ctx": "prop text: @1023",
-    "vars": []
+    "vars": [],
+    "es": "«Launch» conserva /Launch y fija su archivo; «Named» conserva el nombre del destino; «Remote» conserva /GoToR y fija su archivo y página o nombre en lugar de convertirlo."
   },
   "pdf-editor-modal_0039": {
     "en": "Move link",
     "ctx": "prop text: @1031",
-    "vars": []
+    "vars": [],
+    "es": "Mover enlace"
   },
   "pdf-editor-modal_0040": {
     "en": "All four move the box and keep the address.",
     "ctx": "prop text: @1033",
-    "vars": []
+    "vars": [],
+    "es": "Las cuatro mueven el recuadro y conservan la dirección."
   },
   "pdf-editor-modal_0041": {
     "en": "Move to page",
     "ctx": "prop text: @1039",
-    "vars": []
+    "vars": [],
+    "es": "Mover a la página"
   },
   "pdf-editor-modal_0042": {
     "en": "Moves the link at Change to that page; all four Area % set its box there.",
     "ctx": "prop text: @1041",
-    "vars": []
+    "vars": [],
+    "es": "Mueve el enlace de «Change» a esa página; las cuatro opciones de «Area %» fijan su recuadro allí."
   },
   "pdf-editor-modal_0043": {
     "en": "Style link",
     "ctx": "prop text: @1062",
-    "vars": []
+    "vars": [],
+    "es": "Estilo del enlace"
   },
   "pdf-editor-modal_0044": {
     "en": "Bookmarks",
     "ctx": "prop text: @1066",
-    "vars": []
+    "vars": [],
+    "es": "Marcadores"
   },
   "pdf-editor-modal_0045": {
     "en": "One per line as Title | page; indent two spaces to nest.",
     "ctx": "prop text: @1076",
-    "vars": []
+    "vars": [],
+    "es": "Uno por línea como Título | página; sangra dos espacios para anidar."
   },
   "pdf-editor-modal_0046": {
     "en": "Empty zoom means the whole page.",
     "ctx": "prop text: @1084",
-    "vars": []
+    "vars": [],
+    "es": "Un zoom vacío significa la página entera."
   },
   "pdf-editor-modal_0047": {
     "en": "Save bookmarks",
     "ctx": "prop text: @1085",
-    "vars": []
+    "vars": [],
+    "es": "Guardar marcadores"
   },
   "pdf-editor-modal_0048": {
     "en": "Watermark and document",
     "ctx": "prop text: @1088",
-    "vars": []
+    "vars": [],
+    "es": "Marca de agua y documento"
   },
   "pdf-editor-modal_0049": {
     "en": "Add watermark",
     "ctx": "prop text: @1110",
-    "vars": []
+    "vars": [],
+    "es": "Añadir marca de agua"
   },
   "pdf-editor-modal_0050": {
     "en": "Save properties",
     "ctx": "prop text: @1121",
-    "vars": []
+    "vars": [],
+    "es": "Guardar propiedades"
   },
   "pdf-editor-modal_0051": {
     "en": "Split every N pages",
     "ctx": "prop text: @1128",
-    "vars": []
+    "vars": [],
+    "es": "Dividir cada N páginas"
   },
   "pdf-editor-modal_0052": {
     "en": "Burn annotations into the pages",
     "ctx": "prop text: @1136",
-    "vars": []
+    "vars": [],
+    "es": "Incrustar las anotaciones en las páginas"
   },
   "pdf-editor-modal_0053": {
     "en": "New form field",
     "ctx": "prop text: @1151",
-    "vars": []
+    "vars": [],
+    "es": "Nuevo campo de formulario"
   },
   "pdf-editor-modal_0054": {
     "en": "Adds a fillable field to the copy. Position and size are PDF points measured from the page's bottom-left corner; the form stays fillable and is never flattened.",
     "ctx": "prop text: @1153",
-    "vars": []
+    "vars": [],
+    "es": "Añade un campo rellenable a la copia. La posición y el tamaño son puntos PDF medidos desde la esquina inferior izquierda de la página; el formulario sigue siendo rellenable y nunca se aplana."
   },
   "pdf-editor-modal_0055": {
     "en": "Starts checked",
     "ctx": "prop text: @1201",
-    "vars": []
+    "vars": [],
+    "es": "Empieza marcado"
   },
   "pdf-editor-modal_0056": {
     "en": "Add field",
     "ctx": "prop text: @1211",
-    "vars": []
+    "vars": [],
+    "es": "Añadir campo"
   },
   "pdf-editor-modal_0057": {
     "en": "Change a form field",
     "ctx": "prop text: @1215",
-    "vars": []
+    "vars": [],
+    "es": "Cambiar un campo de formulario"
   },
   "pdf-editor-modal_0058": {
     "en": "Rename or remove a flat field. Its value and widget stay where they are, so nothing moves on the page.",
     "ctx": "prop text: @1217",
-    "vars": []
+    "vars": [],
+    "es": "Cambia el nombre o elimina un campo simple. Su valor y su control se quedan donde están, así que nada se mueve en la página."
   },
   "pdf-editor-modal_0059": {
     "en": "Rename field",
     "ctx": "prop text: @1227",
-    "vars": []
+    "vars": [],
+    "es": "Cambiar el nombre"
   },
   "pdf-editor-modal_0060": {
     "en": "Delete field",
     "ctx": "prop text: @1229",
-    "vars": []
+    "vars": [],
+    "es": "Eliminar campo"
   },
   "pdf-editor-modal_0061": {
     "en": "Page",
     "ctx": "prop text: @1309",
-    "vars": []
+    "vars": [],
+    "es": "Página"
   },
   "pdf-editor-modal_0062": {
     "en": "All pages",
     "ctx": "prop text: @1312",
-    "vars": []
+    "vars": [],
+    "es": "Todas las páginas"
   },
   "pdf-editor-modal_0063": {
     "en": "Burn annotations into the copy",
     "ctx": "prop \"aria-label\": @1735",
-    "vars": []
+    "vars": [],
+    "es": "Incrustar las anotaciones en la copia"
   },
   "pdf-editor-modal_0064": {
     "en": "Flatten the form",
     "ctx": "prop \"aria-label\": @1744",
-    "vars": []
+    "vars": [],
+    "es": "Aplanar el formulario"
   },
   "pdf-editor-modal_0065": {
     "en": "Flatten the form so the values cannot be edited",
     "ctx": "prop text: @1749",
-    "vars": []
+    "vars": [],
+    "es": "Aplana el formulario para que los valores no se puedan editar"
   },
   "pdf-editor-modal_0066": {
     "en": "Save a copy",
     "ctx": "prop text: @1752",
-    "vars": []
+    "vars": [],
+    "es": "Guardar una copia"
   },
   "pdf-editor-modal_0067": {
     "en": "Cancel",
     "ctx": "prop text: @1754",
-    "vars": []
+    "vars": [],
+    "es": "Cancelar"
   },
   "pdf-editor-modal_0068": {
     "en": "The copy is written beside the original with a new name.",
     "ctx": "prop text: @1756",
-    "vars": []
+    "vars": [],
+    "es": "La copia se escribe junto al original con un nombre nuevo."
   },
   "pdf-editor-modal_0069": {
     "en": "That PDF is no longer in the vault.",
     "ctx": "thrown error @510",
-    "vars": []
+    "vars": [],
+    "es": "Ese PDF ya no está en el vault."
   },
   "pdf-editor-modal_0070": {
     "en": "Choose a PDF to add pages",
     "ctx": "returned text @79",
-    "vars": []
+    "vars": [],
+    "es": "Elige un PDF para añadir páginas"
   },
   "pdf-editor-modal_0071": {
     "en": "Choose an image",
     "ctx": "returned text @108",
-    "vars": []
+    "vars": [],
+    "es": "Elige una imagen"
   },
   "pdf-editor-modal_0072": {
     "en": "Border width, dash and highlight for the link at Change.",
     "ctx": "returned text @1519",
-    "vars": []
+    "vars": [],
+    "es": "Grosor del borde, discontinuidad y resaltado del enlace de «Change»."
   },
   "pdf-editor-modal_0073": {
     "en": "No links yet.",
     "ctx": "returned text @1521",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay enlaces."
   },
   "pdf-editor-modal_0074": {
     "en": "Link {index}: {border}{dash}, {highlight}. Keep leaves a choice as it is; Dash phase takes a number or none.",
@@ -374,68 +447,81 @@
       "border",
       "dash",
       "highlight"
-    ]
+    ],
+    "es": "Enlace {index}: {border}{dash}, {highlight}. «Keep» deja una opción como está; «Dash phase» acepta un número o nada."
   },
   "pdf-editor-modal_0075": {
     "en": "No links yet.",
     "ctx": "returned text @1592",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay enlaces."
   },
   "pdf-editor-modal_0076": {
     "en": "No links yet.",
     "ctx": "returned text @1594",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay enlaces."
   },
   "pdf-editor-modal_0077": {
     "en": "an address",
     "ctx": "returned text @1612",
-    "vars": []
+    "vars": [],
+    "es": "una dirección"
   },
   "pdf-editor-modal_0078": {
     "en": "a page jump",
     "ctx": "returned text @1613",
-    "vars": []
+    "vars": [],
+    "es": "un salto de página"
   },
   "pdf-editor-modal_0079": {
     "en": "a launch action",
     "ctx": "returned text @1614",
-    "vars": []
+    "vars": [],
+    "es": "una acción de apertura"
   },
   "pdf-editor-modal_0080": {
     "en": "a remote go-to",
     "ctx": "returned text @1615",
-    "vars": []
+    "vars": [],
+    "es": "un salto remoto"
   },
   "pdf-editor-modal_0081": {
     "en": "a named destination",
     "ctx": "returned text @1616",
-    "vars": []
+    "vars": [],
+    "es": "un destino con nombre"
   },
   "pdf-editor-modal_0082": {
     "en": "another action",
     "ctx": "returned text @1617",
-    "vars": []
+    "vars": [],
+    "es": "otra acción"
   },
   "pdf-editor-modal_0083": {
     "en": "no action",
     "ctx": "returned text @1617",
-    "vars": []
+    "vars": [],
+    "es": "ninguna acción"
   },
   "pdf-editor-modal_0084": {
     "en": "What the link at Change opens.",
     "ctx": "returned text @1623",
-    "vars": []
+    "vars": [],
+    "es": "Lo que abre el enlace de «Change»."
   },
   "pdf-editor-modal_0085": {
     "en": "No links yet.",
     "ctx": "returned text @1625",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay enlaces."
   },
   "pdf-editor-modal_0086": {
     "en": "Link {index} has no action yet.",
     "ctx": "returned text @1634",
     "vars": [
       "index"
-    ]
+    ],
+    "es": "El enlace {index} aún no tiene acción."
   }
 }
