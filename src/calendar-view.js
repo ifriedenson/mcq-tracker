@@ -40,6 +40,9 @@ const calendarMerge = require("./calendar-merge");
 const calendarWeek = require("./calendar-week");
 const { t, tp } = require("./strings");
 
+// Day-cell dot tooltips name the layer in the active language.
+const LAYER_TITLE_KEYS = { planned: "calendar-view_0164", events: "calendar-view_0165", review: "calendar-view_0166", tasks: "calendar-view_0167" }; // i18n-allow-dynamic: key comes from the layer map above
+
 
 function detailsOf(event) {
   if (!event.details) event.details = parseClassDetails(event.summary, event.description, event.location);
@@ -275,7 +278,7 @@ function renderEventCard(plugin, timeline, event, key, options) {
   const label = str(event.summary) || t("calendar-view_0160");
   const noteAction = foreign ? t("calendar-view_0075") : exists ? t("calendar-view_0076") : t("calendar-view_0077");
   const readingSuffix = event.termReadingWeek ? t("calendar-view_0078") : "";
-  card.setAttr("aria-label", noteAction + " " + label + readingSuffix);
+  card.setAttr("aria-label", t("calendar-view_0162", { action: noteAction, label, suffix: readingSuffix }));
 
   const open = (e) => {
     if (e && e.stopPropagation) e.stopPropagation();
@@ -316,7 +319,8 @@ function renderDayPlanner(plugin, section, key, plan) {
       const row = list.createDiv({ cls: `uni-planner-block${block.overlap ? " is-overlap" : ""}` });
       row.createSpan({ cls: "uni-planner-time", text: `${block.start}–${block.end}` });
       row.createSpan({ cls: "uni-planner-block-title", text: block.title });
-      const meta = [block.course, timeBlocks.durationLabel(block.minutes), block.overlap ? "overlaps a class" : ""].filter(Boolean).join(" · ");
+      const overlapBit = block.overlap ? t("calendar-view_0170") : "";
+      const meta = [block.course, timeBlocks.durationLabel(block.minutes), overlapBit].filter(Boolean).join(" · ");
       if (meta) row.createSpan({ cls: "uni-planner-meta", text: meta });
       const remove = row.createEl("button", { cls: "qt-link", text: t("calendar-view_0024"), attr: { "aria-label": t("calendar-view_0082", { title: block.title }) } });
       remove.addEventListener("click", async (e) => {
@@ -760,7 +764,9 @@ class CalendarView extends ItemView {
 
       const dayEvents = eventsOnDay(events, cell.key);
       const termText = term ? `, ${termWeekLabel(term)}` : "";
-      day.setAttr("aria-label", `${dayHeading(cell.key)}${termText}${dayEvents.length ? `, ${classesCount(dayEvents.length)}` : ""}`);
+      const ariaClasses = dayEvents.length ? `, ${classesCount(dayEvents.length)}` : "";
+      const baseAria = t("calendar-view_0163", { day: dayHeading(cell.key), term: termText, classes: ariaClasses });
+      day.setAttr("aria-label", baseAria);
       const layerCounts = calendarMerge.countsForDay(merged, cell.key);
       if (dayEvents.length || layerCounts.planned || layerCounts.events || layerCounts.review || layerCounts.tasks) {
         // The dots are colour only; the cell's own label names the counts, so
@@ -773,10 +779,11 @@ class CalendarView extends ItemView {
         for (const layer of ["planned", "events", "review", "tasks"]) {
           if (!layerCounts[layer]) continue;
           const dot = dots.createDiv({ cls: `uni-event-dot is-layer-${layer}` });
-          dot.setAttr("title", `${layerCounts[layer]} ${layer}`);
+          const layerKey = LAYER_TITLE_KEYS[layer];
+          dot.setAttr("title", t("calendar-view_0168", { count: layerCounts[layer], layer: layerKey ? t(layerKey) : layer })); // i18n-allow-dynamic: key comes from LAYER_TITLE_KEYS above
         }
         const extra = layerCounts.planned + layerCounts.events + layerCounts.review + layerCounts.tasks;
-        if (extra) day.setAttr("aria-label", `${dayHeading(cell.key)}${termText}${dayEvents.length ? `, ${classesCount(dayEvents.length)}` : ""}, ${extra} more`);
+        if (extra) day.setAttr("aria-label", t("calendar-view_0169", { base: baseAria, extra }));
       }
 
       day.addEventListener("click", () => this.selectDay(cell));
@@ -1090,7 +1097,7 @@ class CalendarView extends ItemView {
         const node = col.createEl("button", {
           cls: `uni-week-block is-layer-${block.layer}`,
           attr: {
-            "aria-label": `${block.title}${block.time ? `, ${block.time}` : ""}, ${dayHeading(day.key)}`,
+            "aria-label": `${block.title}${block.time ? `, ${block.time}` : ""}, ${dayHeading(day.key)}`, // i18n-allow-dynamic: data-only composition (titles, times, dates)
             title: `${block.title}${block.time ? ` \u00b7 ${block.time}` : ""}${block.meta ? ` \u00b7 ${block.meta}` : ""}`,
           },
         });

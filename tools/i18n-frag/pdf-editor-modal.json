@@ -251,7 +251,7 @@
     "en": "Moves the link at Change to that page; all four Area % set its box there.",
     "ctx": "prop text: @1041",
     "vars": [],
-    "es": "Mueve el enlace de «Change» a esa página; las cuatro opciones de «Area %» fijan su recuadro allí."
+    "es": "Mueve el enlace de «Cambiar» a esa página; las cuatro opciones de «Área» fijan su recuadro allí."
   },
   "pdf-editor-modal_0043": {
     "en": "Style link",
@@ -431,7 +431,7 @@
     "en": "Border width, dash and highlight for the link at Change.",
     "ctx": "returned text @1519",
     "vars": [],
-    "es": "Grosor del borde, discontinuidad y resaltado del enlace de «Change»."
+    "es": "Grosor del borde, discontinuidad y resaltado del enlace de «Cambiar»."
   },
   "pdf-editor-modal_0073": {
     "en": "No links yet.",
@@ -448,7 +448,7 @@
       "dash",
       "highlight"
     ],
-    "es": "Enlace {index}: {border}{dash}, {highlight}. «Keep» deja una opción como está; «Dash phase» acepta un número o nada."
+    "es": "Enlace {index}: {border}{dash}, {highlight}. «conservar» deja una opción como está; «Fase de guion» acepta un número o nada."
   },
   "pdf-editor-modal_0075": {
     "en": "No links yet.",
@@ -508,7 +508,7 @@
     "en": "What the link at Change opens.",
     "ctx": "returned text @1623",
     "vars": [],
-    "es": "Lo que abre el enlace de «Change»."
+    "es": "Lo que abre el enlace de «Cambiar»."
   },
   "pdf-editor-modal_0085": {
     "en": "No links yet.",
@@ -644,6 +644,2389 @@
     "en": "Add a form field to the copy",
     "es": "Añadir un campo de formulario a la copia",
     "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "pdf-editor-modal_0101": {
+    "en": "Size",
+    "es": "Tamaño",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0102": {
+    "en": "Font size",
+    "es": "Tamaño de la fuente",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0103": {
+    "en": "Colour",
+    "es": "Color",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0104": {
+    "en": "Text colour",
+    "es": "Color del texto",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0105": {
+    "en": "Font",
+    "es": "Fuente",
+    "ctx": "field label+aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0106": {
+    "en": "Position",
+    "es": "Posición",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0107": {
+    "en": "Text position",
+    "es": "Posición del texto",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0108": {
+    "en": "Text page",
+    "es": "Página del texto",
+    "ctx": "page picker aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0109": {
+    "en": "Width %",
+    "es": "Ancho %",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0110": {
+    "en": "Image width percent",
+    "es": "Ancho de la imagen en porcentaje",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0111": {
+    "en": "Image page",
+    "es": "Página de la imagen",
+    "ctx": "page picker aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0114": {
+    "en": "top",
+    "es": "superior",
+    "ctx": "crop side",
+    "vars": []
+  },
+  "pdf-editor-modal_0115": {
+    "en": "right",
+    "es": "derecha",
+    "ctx": "crop side",
+    "vars": []
+  },
+  "pdf-editor-modal_0116": {
+    "en": "bottom",
+    "es": "inferior",
+    "ctx": "crop side",
+    "vars": []
+  },
+  "pdf-editor-modal_0117": {
+    "en": "left",
+    "es": "izquierda",
+    "ctx": "crop side",
+    "vars": []
+  },
+  "pdf-editor-modal_0118": {
+    "en": "Format",
+    "es": "Formato",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0119": {
+    "en": "Page number format",
+    "es": "Formato del número de página",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0120": {
+    "en": "Page number size",
+    "es": "Tamaño del número de página",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0121": {
+    "en": "Shape",
+    "es": "Forma",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0122": {
+    "en": "Shape to add",
+    "es": "Forma que se añade",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0123": {
+    "en": "Shape position",
+    "es": "Posición de la forma",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0124": {
+    "en": "Width pt",
+    "es": "Ancho en puntos",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0125": {
+    "en": "Shape width",
+    "es": "Ancho de la forma",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0126": {
+    "en": "Height pt",
+    "es": "Alto en puntos",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0127": {
+    "en": "Shape height",
+    "es": "Alto de la forma",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0128": {
+    "en": "Shape colour",
+    "es": "Color de la forma",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0129": {
+    "en": "Fill",
+    "es": "Relleno",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0130": {
+    "en": "Shape fill",
+    "es": "Relleno de la forma",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0131": {
+    "en": "Shape page",
+    "es": "Página de la forma",
+    "ctx": "page picker aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0132": {
+    "en": "Paper",
+    "es": "Papel",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0133": {
+    "en": "Page size",
+    "es": "Tamaño de página",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0134": {
+    "en": "Resize page",
+    "es": "Página que se redimensiona",
+    "ctx": "page picker aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0135": {
+    "en": "Kind",
+    "es": "Tipo",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0136": {
+    "en": "Link kind",
+    "es": "Tipo de enlace",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0137": {
+    "en": "Jump to",
+    "es": "Saltar a",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0138": {
+    "en": "Page the link jumps to",
+    "es": "Página a la que salta el enlace",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0139": {
+    "en": "Left %",
+    "es": "Izquierda %",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0140": {
+    "en": "Top %",
+    "es": "Arriba %",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0141": {
+    "en": "Height %",
+    "es": "Alto %",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0142": {
+    "en": "Link left %",
+    "es": "Enlace: izquierda %",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0143": {
+    "en": "Link top %",
+    "es": "Enlace: arriba %",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0144": {
+    "en": "Link width %",
+    "es": "Enlace: ancho %",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0145": {
+    "en": "Link height %",
+    "es": "Enlace: alto %",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0146": {
+    "en": "Link page",
+    "es": "Página del enlace",
+    "ctx": "page picker aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0147": {
+    "en": "Remove",
+    "es": "Eliminar",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0148": {
+    "en": "Number of the link to remove",
+    "es": "Número del enlace que se elimina",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0149": {
+    "en": "Change",
+    "es": "Cambiar",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0150": {
+    "en": "Number of the link to change",
+    "es": "Número del enlace que se cambia",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0151": {
+    "en": "Change to",
+    "es": "Cambiar a",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0152": {
+    "en": "Link change kind",
+    "es": "Tipo de cambio del enlace",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0153": {
+    "en": "File path",
+    "es": "Ruta del archivo",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0154": {
+    "en": "Link launch file",
+    "es": "Archivo que abre el enlace",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0155": {
+    "en": "Destination",
+    "es": "Destino",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0156": {
+    "en": "Link named destination",
+    "es": "Destino con nombre del enlace",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0157": {
+    "en": "Remote file",
+    "es": "Archivo remoto",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0158": {
+    "en": "Link remote file",
+    "es": "Archivo remoto del enlace",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0159": {
+    "en": "Remote page or name",
+    "es": "Página o nombre remotos",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0160": {
+    "en": "Link remote destination",
+    "es": "Destino remoto del enlace",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0161": {
+    "en": "Area left %",
+    "es": "Área: izquierda %",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0162": {
+    "en": "Area top %",
+    "es": "Área: arriba %",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0163": {
+    "en": "Area width %",
+    "es": "Área: ancho %",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0164": {
+    "en": "Area height %",
+    "es": "Área: alto %",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0165": {
+    "en": "New link area left %",
+    "es": "Enlace nuevo: área izquierda %",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0166": {
+    "en": "New link area top %",
+    "es": "Enlace nuevo: área arriba %",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0167": {
+    "en": "New link area width %",
+    "es": "Enlace nuevo: área ancho %",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0168": {
+    "en": "New link area height %",
+    "es": "Enlace nuevo: área alto %",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0169": {
+    "en": "To page",
+    "es": "A la página",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0170": {
+    "en": "Page to move the link to",
+    "es": "Página a la que se mueve el enlace",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0171": {
+    "en": "Link border width",
+    "es": "Ancho del borde del enlace",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0172": {
+    "en": "Border style",
+    "es": "Estilo de borde",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0173": {
+    "en": "Link border style",
+    "es": "Estilo de borde del enlace",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0174": {
+    "en": "Dash",
+    "es": "Guion",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0175": {
+    "en": "Link border dash",
+    "es": "Guion del borde del enlace",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0176": {
+    "en": "Dash lengths",
+    "es": "Longitudes de guion",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0177": {
+    "en": "Link dash pattern",
+    "es": "Patrón de guion del enlace",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0178": {
+    "en": "Dash phase",
+    "es": "Fase de guion",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0179": {
+    "en": "Link dash phase",
+    "es": "Fase de guion del enlace",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0180": {
+    "en": "Highlight",
+    "es": "Resaltado",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0181": {
+    "en": "Link highlight",
+    "es": "Resaltado del enlace",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0182": {
+    "en": "Zoom %",
+    "es": "Zoom %",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0183": {
+    "en": "Bookmark zoom percent, empty for the whole page",
+    "es": "Zoom del marcador en porcentaje; vacío para la página completa",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0184": {
+    "en": "Position %",
+    "es": "Posición %",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0185": {
+    "en": "How far down the page each bookmark starts",
+    "es": "A qué altura de la página empieza cada marcador",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0186": {
+    "en": "Watermark size",
+    "es": "Tamaño de la marca de agua",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0187": {
+    "en": "Opacity %",
+    "es": "Opacidad %",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0188": {
+    "en": "Watermark opacity percent",
+    "es": "Opacidad de la marca de agua en porcentaje",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0189": {
+    "en": "Watermark colour",
+    "es": "Color de la marca de agua",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0190": {
+    "en": "Angle",
+    "es": "Ángulo",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0191": {
+    "en": "Watermark angle",
+    "es": "Ángulo de la marca de agua",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0192": {
+    "en": "Watermark page",
+    "es": "Página de la marca de agua",
+    "ctx": "page picker aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0193": {
+    "en": "Title",
+    "es": "Título",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0194": {
+    "en": "Author",
+    "es": "Autor",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0195": {
+    "en": "Subject",
+    "es": "Asunto",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0196": {
+    "en": "Keywords",
+    "es": "Palabras clave",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0197": {
+    "en": "Document title",
+    "es": "Título del documento",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0198": {
+    "en": "Document author",
+    "es": "Autor del documento",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0199": {
+    "en": "Document subject",
+    "es": "Asunto del documento",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0200": {
+    "en": "Document keywords",
+    "es": "Palabras clave del documento",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0201": {
+    "en": "Pages per file",
+    "es": "Páginas por archivo",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0202": {
+    "en": "Pages per split file",
+    "es": "Páginas por archivo dividido",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0203": {
+    "en": "Label",
+    "es": "Etiqueta",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0204": {
+    "en": "New field label",
+    "es": "Etiqueta del campo nuevo",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0205": {
+    "en": "Type",
+    "es": "Tipo",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0206": {
+    "en": "New field type",
+    "es": "Tipo del campo nuevo",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0207": {
+    "en": "Page",
+    "es": "Página",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0208": {
+    "en": "New field page",
+    "es": "Página del campo nuevo",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0209": {
+    "en": "X",
+    "es": "X",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0210": {
+    "en": "New field x",
+    "es": "X del campo nuevo",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0211": {
+    "en": "Y",
+    "es": "Y",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0212": {
+    "en": "New field y",
+    "es": "Y del campo nuevo",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0213": {
+    "en": "Width",
+    "es": "Ancho",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0214": {
+    "en": "New field width",
+    "es": "Ancho del campo nuevo",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0215": {
+    "en": "Height",
+    "es": "Alto",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0216": {
+    "en": "New field height",
+    "es": "Alto del campo nuevo",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0217": {
+    "en": "Default text",
+    "es": "Texto predeterminado",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0218": {
+    "en": "New field default text",
+    "es": "Texto predeterminado del campo nuevo",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0219": {
+    "en": "Options",
+    "es": "Opciones",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0220": {
+    "en": "New field options",
+    "es": "Opciones del campo nuevo",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0221": {
+    "en": "Initial choice",
+    "es": "Elección inicial",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0222": {
+    "en": "New field initial choice",
+    "es": "Elección inicial del campo nuevo",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0223": {
+    "en": "Field",
+    "es": "Campo",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0224": {
+    "en": "Existing field name",
+    "es": "Nombre del campo existente",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0225": {
+    "en": "New name",
+    "es": "Nombre nuevo",
+    "ctx": "field label",
+    "vars": []
+  },
+  "pdf-editor-modal_0226": {
+    "en": "New field name",
+    "es": "Nombre del campo nuevo",
+    "ctx": "field aria",
+    "vars": []
+  },
+  "pdf-editor-modal_0227": {
+    "en": "yellow",
+    "es": "amarillo",
+    "ctx": "colour option",
+    "vars": []
+  },
+  "pdf-editor-modal_0228": {
+    "en": "green",
+    "es": "verde",
+    "ctx": "colour option",
+    "vars": []
+  },
+  "pdf-editor-modal_0229": {
+    "en": "blue",
+    "es": "azul",
+    "ctx": "colour option",
+    "vars": []
+  },
+  "pdf-editor-modal_0230": {
+    "en": "red",
+    "es": "rojo",
+    "ctx": "colour option",
+    "vars": []
+  },
+  "pdf-editor-modal_0231": {
+    "en": "purple",
+    "es": "morado",
+    "ctx": "colour option",
+    "vars": []
+  },
+  "pdf-editor-modal_0232": {
+    "en": "gray",
+    "es": "gris",
+    "ctx": "colour option",
+    "vars": []
+  },
+  "pdf-editor-modal_0233": {
+    "en": "top-left",
+    "es": "arriba a la izquierda",
+    "ctx": "position option",
+    "vars": []
+  },
+  "pdf-editor-modal_0234": {
+    "en": "top-center",
+    "es": "arriba al centro",
+    "ctx": "position option",
+    "vars": []
+  },
+  "pdf-editor-modal_0235": {
+    "en": "top-right",
+    "es": "arriba a la derecha",
+    "ctx": "position option",
+    "vars": []
+  },
+  "pdf-editor-modal_0236": {
+    "en": "middle-left",
+    "es": "en medio a la izquierda",
+    "ctx": "position option",
+    "vars": []
+  },
+  "pdf-editor-modal_0237": {
+    "en": "middle-center",
+    "es": "en medio al centro",
+    "ctx": "position option",
+    "vars": []
+  },
+  "pdf-editor-modal_0238": {
+    "en": "middle-right",
+    "es": "en medio a la derecha",
+    "ctx": "position option",
+    "vars": []
+  },
+  "pdf-editor-modal_0239": {
+    "en": "bottom-left",
+    "es": "abajo a la izquierda",
+    "ctx": "position option",
+    "vars": []
+  },
+  "pdf-editor-modal_0240": {
+    "en": "bottom-center",
+    "es": "abajo al centro",
+    "ctx": "position option",
+    "vars": []
+  },
+  "pdf-editor-modal_0241": {
+    "en": "bottom-right",
+    "es": "abajo a la derecha",
+    "ctx": "position option",
+    "vars": []
+  },
+  "pdf-editor-modal_0242": {
+    "en": "rectangle",
+    "es": "rectángulo",
+    "ctx": "shape option",
+    "vars": []
+  },
+  "pdf-editor-modal_0243": {
+    "en": "ellipse",
+    "es": "elipse",
+    "ctx": "shape option",
+    "vars": []
+  },
+  "pdf-editor-modal_0244": {
+    "en": "line",
+    "es": "línea",
+    "ctx": "shape option",
+    "vars": []
+  },
+  "pdf-editor-modal_0245": {
+    "en": "none",
+    "es": "ninguno",
+    "ctx": "option",
+    "vars": []
+  },
+  "pdf-editor-modal_0246": {
+    "en": "url",
+    "es": "URL",
+    "ctx": "link kind option",
+    "vars": []
+  },
+  "pdf-editor-modal_0247": {
+    "en": "page",
+    "es": "página",
+    "ctx": "link kind option",
+    "vars": []
+  },
+  "pdf-editor-modal_0248": {
+    "en": "keep",
+    "es": "conservar",
+    "ctx": "option",
+    "vars": []
+  },
+  "pdf-editor-modal_0249": {
+    "en": "solid",
+    "es": "continuo",
+    "ctx": "border option",
+    "vars": []
+  },
+  "pdf-editor-modal_0250": {
+    "en": "dashed",
+    "es": "discontinuo",
+    "ctx": "border option",
+    "vars": []
+  },
+  "pdf-editor-modal_0251": {
+    "en": "beveled",
+    "es": "biselado",
+    "ctx": "border option",
+    "vars": []
+  },
+  "pdf-editor-modal_0252": {
+    "en": "inset",
+    "es": "hundido",
+    "ctx": "border option",
+    "vars": []
+  },
+  "pdf-editor-modal_0253": {
+    "en": "underline",
+    "es": "subrayado",
+    "ctx": "border option",
+    "vars": []
+  },
+  "pdf-editor-modal_0254": {
+    "en": "dotted",
+    "es": "punteado",
+    "ctx": "dash option",
+    "vars": []
+  },
+  "pdf-editor-modal_0255": {
+    "en": "custom",
+    "es": "personalizado",
+    "ctx": "dash option",
+    "vars": []
+  },
+  "pdf-editor-modal_0256": {
+    "en": "invert",
+    "es": "invertido",
+    "ctx": "highlight option",
+    "vars": []
+  },
+  "pdf-editor-modal_0257": {
+    "en": "outline",
+    "es": "contorno",
+    "ctx": "highlight option",
+    "vars": []
+  },
+  "pdf-editor-modal_0258": {
+    "en": "push",
+    "es": "al fondo",
+    "ctx": "highlight option",
+    "vars": []
+  },
+  "pdf-editor-modal_0259": {
+    "en": "text",
+    "es": "texto",
+    "ctx": "field type option",
+    "vars": []
+  },
+  "pdf-editor-modal_0260": {
+    "en": "checkbox",
+    "es": "casilla",
+    "ctx": "field type option",
+    "vars": []
+  },
+  "pdf-editor-modal_0261": {
+    "en": "dropdown",
+    "es": "desplegable",
+    "ctx": "field type option",
+    "vars": []
+  },
+  "pdf-editor-modal_0262": {
+    "en": "radio",
+    "es": "botón de opción",
+    "ctx": "field type option",
+    "vars": []
+  },
+  "pdf-editor-modal_0112": {
+    "en": "Crop {side}",
+    "es": "Recorte {side}",
+    "ctx": "crop label",
+    "vars": [
+      "side"
+    ]
+  },
+  "pdf-editor-modal_0113": {
+    "en": "Crop margin {side}",
+    "es": "Margen de recorte {side}",
+    "ctx": "crop aria",
+    "vars": [
+      "side"
+    ]
+  },
+  "pdf-editor-modal_opt_named": {
+    "en": "named",
+    "es": "con nombre",
+    "ctx": "link kind option",
+    "vars": []
+  },
+  "pdf-editor-modal_opt_launch": {
+    "en": "launch",
+    "es": "abrir",
+    "ctx": "link kind option",
+    "vars": []
+  },
+  "pdf-editor-modal_opt_remote": {
+    "en": "remote",
+    "es": "remoto",
+    "ctx": "link kind option",
+    "vars": []
+  },
+  "pdf-editor-modal_0263": {
+    "en": "Rotate page {n} counter-clockwise",
+    "es": "Girar la página {n} a la izquierda",
+    "ctx": "page action",
+    "vars": [
+      "n"
+    ]
+  },
+  "pdf-editor-modal_0264": {
+    "en": "Rotate page {n} clockwise",
+    "es": "Girar la página {n} a la derecha",
+    "ctx": "page action",
+    "vars": [
+      "n"
+    ]
+  },
+  "pdf-editor-modal_0265": {
+    "en": "Move page {n} earlier",
+    "es": "Mover la página {n} hacia el inicio",
+    "ctx": "page action",
+    "vars": [
+      "n"
+    ]
+  },
+  "pdf-editor-modal_0266": {
+    "en": "Move page {n} later",
+    "es": "Mover la página {n} hacia el final",
+    "ctx": "page action",
+    "vars": [
+      "n"
+    ]
+  },
+  "pdf-editor-modal_0267": {
+    "en": "Duplicate",
+    "es": "Duplicar",
+    "ctx": "page action",
+    "vars": []
+  },
+  "pdf-editor-modal_0268": {
+    "en": "Duplicate page {n}",
+    "es": "Duplicar la página {n}",
+    "ctx": "page action",
+    "vars": [
+      "n"
+    ]
+  },
+  "pdf-editor-modal_0269": {
+    "en": "Delete",
+    "es": "Eliminar",
+    "ctx": "page action",
+    "vars": []
+  },
+  "pdf-editor-modal_0270": {
+    "en": "Delete page {n}",
+    "es": "Eliminar la página {n}",
+    "ctx": "page action",
+    "vars": [
+      "n"
+    ]
+  },
+  "pdf-editor-modal_0271": {
+    "en": "Preview of page {number}",
+    "es": "Vista previa de la página {number}",
+    "ctx": "image alt",
+    "vars": [
+      "number"
+    ]
+  },
+  "pdf-editor-modal_0272": {
+    "en": "Undo {label}",
+    "es": "Deshacer {label}",
+    "ctx": "undo button",
+    "vars": [
+      "label"
+    ]
+  },
+  "pdf-editor-modal_0273": {
+    "en": "Undo",
+    "es": "Deshacer",
+    "ctx": "undo button",
+    "vars": []
+  },
+  "pdf-editor-modal_0274": {
+    "en": "Nothing to undo",
+    "es": "Nada que deshacer",
+    "ctx": "undo state",
+    "vars": []
+  },
+  "pdf-editor-modal_0275": {
+    "en": "Undo {label} (Ctrl/Cmd+Z)",
+    "es": "Deshacer {label} (Ctrl/Cmd+Z)",
+    "ctx": "undo title",
+    "vars": [
+      "label"
+    ]
+  },
+  "pdf-editor-modal_0276": {
+    "en": "Redo {label}",
+    "es": "Rehacer {label}",
+    "ctx": "redo button",
+    "vars": [
+      "label"
+    ]
+  },
+  "pdf-editor-modal_0277": {
+    "en": "Redo",
+    "es": "Rehacer",
+    "ctx": "redo button",
+    "vars": []
+  },
+  "pdf-editor-modal_0278": {
+    "en": "Nothing to redo",
+    "es": "Nada que rehacer",
+    "ctx": "redo state",
+    "vars": []
+  },
+  "pdf-editor-modal_0279": {
+    "en": "Redo {label} (Shift+Ctrl/Cmd+Z)",
+    "es": "Rehacer {label} (Shift+Ctrl/Cmd+Z)",
+    "ctx": "redo title",
+    "vars": [
+      "label"
+    ]
+  },
+  "pdf-editor-modal_0280": {
+    "en": "{summary} Ctrl/Cmd+Z undoes, Shift+Ctrl/Cmd+Z redoes.",
+    "es": "{summary} Ctrl/Cmd+Z deshace, Shift+Ctrl/Cmd+Z rehace.",
+    "ctx": "history hint",
+    "vars": [
+      "summary"
+    ]
+  },
+  "pdf-editor-modal_0281": {
+    "en": "add a blank page",
+    "es": "añadir una página en blanco",
+    "ctx": "history label",
+    "vars": []
+  },
+  "pdf-editor-modal_0282": {
+    "en": "add a form field",
+    "es": "añadir un campo de formulario",
+    "ctx": "history label",
+    "vars": []
+  },
+  "pdf-editor-modal_0283": {
+    "en": "add a link",
+    "es": "añadir un enlace",
+    "ctx": "history label",
+    "vars": []
+  },
+  "pdf-editor-modal_0284": {
+    "en": "burn annotations",
+    "es": "integrar anotaciones",
+    "ctx": "history label",
+    "vars": []
+  },
+  "pdf-editor-modal_0285": {
+    "en": "change a link",
+    "es": "cambiar un enlace",
+    "ctx": "history label",
+    "vars": []
+  },
+  "pdf-editor-modal_0286": {
+    "en": "delete a form field",
+    "es": "eliminar un campo de formulario",
+    "ctx": "history label",
+    "vars": []
+  },
+  "pdf-editor-modal_0287": {
+    "en": "insert a blank page",
+    "es": "insertar una página en blanco",
+    "ctx": "history label",
+    "vars": []
+  },
+  "pdf-editor-modal_0288": {
+    "en": "move a link to another page",
+    "es": "mover un enlace a otra página",
+    "ctx": "history label",
+    "vars": []
+  },
+  "pdf-editor-modal_0289": {
+    "en": "move a link",
+    "es": "mover un enlace",
+    "ctx": "history label",
+    "vars": []
+  },
+  "pdf-editor-modal_0290": {
+    "en": "move a page",
+    "es": "mover una página",
+    "ctx": "history label",
+    "vars": []
+  },
+  "pdf-editor-modal_0291": {
+    "en": "remove a link",
+    "es": "quitar un enlace",
+    "ctx": "history label",
+    "vars": []
+  },
+  "pdf-editor-modal_0292": {
+    "en": "rename a form field",
+    "es": "renombrar un campo de formulario",
+    "ctx": "history label",
+    "vars": []
+  },
+  "pdf-editor-modal_0293": {
+    "en": "set the bookmarks",
+    "es": "fijar los marcadores",
+    "ctx": "history label",
+    "vars": []
+  },
+  "pdf-editor-modal_0294": {
+    "en": "set the document properties",
+    "es": "fijar las propiedades del documento",
+    "ctx": "history label",
+    "vars": []
+  },
+  "pdf-editor-modal_0295": {
+    "en": "style a link",
+    "es": "dar estilo a un enlace",
+    "ctx": "history label",
+    "vars": []
+  },
+  "pdf-editor-modal_0296": {
+    "en": "add pages from {path}",
+    "es": "añadir páginas de {path}",
+    "ctx": "history label",
+    "vars": [
+      "path"
+    ]
+  },
+  "pdf-editor-modal_0297": {
+    "en": "delete page {n}",
+    "es": "eliminar la página {n}",
+    "ctx": "history label",
+    "vars": [
+      "n"
+    ]
+  },
+  "pdf-editor-modal_0298": {
+    "en": "duplicate page {n}",
+    "es": "duplicar la página {n}",
+    "ctx": "history label",
+    "vars": [
+      "n"
+    ]
+  },
+  "pdf-editor-modal_0299": {
+    "en": "rotate page {n}",
+    "es": "girar la página {n}",
+    "ctx": "history label",
+    "vars": [
+      "n"
+    ]
+  },
+  "pdf-editor-modal_0300": {
+    "en": "the {name} field",
+    "es": "el campo {name}",
+    "ctx": "history label",
+    "vars": [
+      "name"
+    ]
+  },
+  "pdf-editor-modal_0301": {
+    "en": "add text",
+    "es": "añadir texto",
+    "ctx": "history label",
+    "vars": []
+  },
+  "pdf-editor-modal_0302": {
+    "en": "place an image",
+    "es": "colocar una imagen",
+    "ctx": "history label",
+    "vars": []
+  },
+  "pdf-editor-modal_0303": {
+    "en": "crop pages",
+    "es": "recortar páginas",
+    "ctx": "history label",
+    "vars": []
+  },
+  "pdf-editor-modal_0304": {
+    "en": "add page numbers",
+    "es": "añadir números de página",
+    "ctx": "history label",
+    "vars": []
+  },
+  "pdf-editor-modal_0305": {
+    "en": "add a shape",
+    "es": "añadir una forma",
+    "ctx": "history label",
+    "vars": []
+  },
+  "pdf-editor-modal_0306": {
+    "en": "set the page size",
+    "es": "fijar el tamaño de página",
+    "ctx": "history label",
+    "vars": []
+  },
+  "pdf-editor-modal_0307": {
+    "en": "add a watermark",
+    "es": "añadir una marca de agua",
+    "ctx": "history label",
+    "vars": []
+  },
+  "pdf-editor-modal_0309": {
+    "en": "Loading the PDF…",
+    "es": "Cargando el PDF…",
+    "ctx": "status",
+    "vars": []
+  },
+  "pdf-editor-modal_0310": {
+    "en": "The copy is being written; wait for it to finish.",
+    "es": "La copia se está escribiendo; espera a que termine.",
+    "ctx": "status",
+    "vars": []
+  },
+  "pdf-editor-modal_0311": {
+    "en": "That change could not be applied.",
+    "es": "Ese cambio no se pudo aplicar.",
+    "ctx": "status",
+    "vars": []
+  },
+  "pdf-editor-modal_0312": {
+    "en": "That step has no saved bytes.",
+    "es": "Ese paso no tiene bytes guardados.",
+    "ctx": "status",
+    "vars": []
+  },
+  "pdf-editor-modal_0313": {
+    "en": "Undid {label}. Nothing is written until you save a copy.",
+    "es": "Se deshizo {label}. No se escribe nada hasta guardar una copia.",
+    "ctx": "status",
+    "vars": [
+      "label"
+    ]
+  },
+  "pdf-editor-modal_0314": {
+    "en": "Redid {label}. Nothing is written until you save a copy.",
+    "es": "Se rehízo {label}. No se escribe nada hasta guardar una copia.",
+    "ctx": "status",
+    "vars": [
+      "label"
+    ]
+  },
+  "pdf-editor-modal_0315": {
+    "en": "Open a PDF first, then run the editor again.",
+    "es": "Abre un PDF primero y vuelve a ejecutar el editor.",
+    "ctx": "status",
+    "vars": []
+  },
+  "pdf-editor-modal_0316": {
+    "en": "Reading the PDF…",
+    "es": "Leyendo el PDF…",
+    "ctx": "status",
+    "vars": []
+  },
+  "pdf-editor-modal_0319": {
+    "en": "Rotated page {n}. Nothing is written until you save a copy.",
+    "es": "Página {n} girada. No se escribe nada hasta guardar una copia.",
+    "ctx": "status",
+    "vars": [
+      "n"
+    ]
+  },
+  "pdf-editor-modal_0320": {
+    "en": " The live form stays fillable and its values move with the page.",
+    "es": " El formulario activo sigue siendo rellenable y sus valores se mueven con la página.",
+    "ctx": "status note",
+    "vars": []
+  },
+  "pdf-editor-modal_0321": {
+    "en": "Moved page {from} to position {to}.{note} Nothing is written until you save a copy.",
+    "es": "Página {from} movida a la posición {to}.{note} No se escribe nada hasta guardar una copia.",
+    "ctx": "status",
+    "vars": [
+      "from",
+      "to",
+      "note"
+    ]
+  },
+  "pdf-editor-modal_0322": {
+    "en": " Its live fields were copied with unique names; the source form stays untouched.",
+    "es": " Sus campos activos se copiaron con nombres únicos; el formulario de origen queda intacto.",
+    "ctx": "status note",
+    "vars": []
+  },
+  "pdf-editor-modal_0323": {
+    "en": " The live form stays fillable.",
+    "es": " El formulario activo sigue siendo rellenable.",
+    "ctx": "status note",
+    "vars": []
+  },
+  "pdf-editor-modal_0324": {
+    "en": "Page {n} was duplicated.{note} Nothing is written until you save a copy.",
+    "es": "Página {n} duplicada.{note} No se escribe nada hasta guardar una copia.",
+    "ctx": "status",
+    "vars": [
+      "n",
+      "note"
+    ]
+  },
+  "pdf-editor-modal_0325": {
+    "en": "Deleted page {n}. Nothing is written until you save a copy.",
+    "es": "Página {n} eliminada. No se escribe nada hasta guardar una copia.",
+    "ctx": "status",
+    "vars": [
+      "n"
+    ]
+  },
+  "pdf-editor-modal_0326": {
+    "en": "A blank page was added at the end. Nothing is written until you save a copy.",
+    "es": "Página en blanco añadida al final. No se escribe nada hasta guardar una copia.",
+    "ctx": "status",
+    "vars": []
+  },
+  "pdf-editor-modal_0327": {
+    "en": "Inserted a blank page at position {n}. Nothing is written until you save a copy.",
+    "es": "Página en blanco insertada en la posición {n}. No se escribe nada hasta guardar una copia.",
+    "ctx": "status",
+    "vars": [
+      "n"
+    ]
+  },
+  "pdf-editor-modal_0331": {
+    "en": " (form values baked into the pages)",
+    "es": " (valores del formulario integrados en las páginas)",
+    "ctx": "status note",
+    "vars": []
+  },
+  "pdf-editor-modal_0332": {
+    "en": "“{name}” is set for the copy you save.",
+    "es": "«{name}» queda fijado para la copia que se guarda.",
+    "ctx": "status",
+    "vars": [
+      "name"
+    ]
+  },
+  "pdf-editor-modal_0333": {
+    "en": "Renamed “{from}” to “{to}”. Nothing is written until you save a copy.",
+    "es": "Renombrado de «{from}» a «{to}». No se escribe nada hasta guardar una copia.",
+    "ctx": "status",
+    "vars": [
+      "from",
+      "to"
+    ]
+  },
+  "pdf-editor-modal_0335": {
+    "en": "Added the form field “{name}” on page {page}. Nothing is written until you save a copy.",
+    "es": "Campo de formulario «{name}» añadido en la página {page}. No se escribe nada hasta guardar una copia.",
+    "ctx": "status",
+    "vars": [
+      "name",
+      "page"
+    ]
+  },
+  "pdf-editor-modal_0336": {
+    "en": "Choose an image with Add image… first.",
+    "es": "Elige una imagen con Añadir imagen… primero.",
+    "ctx": "status",
+    "vars": []
+  },
+  "pdf-editor-modal_0338": {
+    "en": "{pages} page",
+    "es": "{pages} página",
+    "ctx": "count bit",
+    "vars": [
+      "pages"
+    ]
+  },
+  "pdf-editor-modal_0339": {
+    "en": "{pages} pages",
+    "es": "{pages} páginas",
+    "ctx": "count bit",
+    "vars": [
+      "pages"
+    ]
+  },
+  "pdf-editor-modal_0343": {
+    "en": "Drew a {shape} on {pages}.",
+    "es": "Dibujada una forma {shape} en {pages}.",
+    "ctx": "status",
+    "vars": [
+      "shape",
+      "pages"
+    ]
+  },
+  "pdf-editor-modal_0344": {
+    "en": ", {n} already that size",
+    "es": ", {n} ya con ese tamaño",
+    "ctx": "status bit",
+    "vars": [
+      "n"
+    ]
+  },
+  "pdf-editor-modal_0347": {
+    "en": "to {url}. Nothing is written until you save a copy.",
+    "es": "a {url}. No se escribe nada hasta guardar una copia.",
+    "ctx": "status target",
+    "vars": [
+      "url"
+    ]
+  },
+  "pdf-editor-modal_0348": {
+    "en": "to page {to}. Nothing is written until you save a copy.",
+    "es": "a la página {to}. No se escribe nada hasta guardar una copia.",
+    "ctx": "status target",
+    "vars": [
+      "to"
+    ]
+  },
+  "pdf-editor-modal_0349": {
+    "en": "The bookmarks are cleared for the copy you save. Nothing is written until you save a copy.",
+    "es": "Los marcadores quedan borrados para la copia que se guarda. No se escribe nada hasta guardar una copia.",
+    "ctx": "status",
+    "vars": []
+  },
+  "pdf-editor-modal_0350": {
+    "en": " at {zoom}% zoom",
+    "es": " con zoom del {zoom}%",
+    "ctx": "status bit",
+    "vars": [
+      "zoom"
+    ]
+  },
+  "pdf-editor-modal_0351": {
+    "en": ", {top}% down the page",
+    "es": ", {top}% desde arriba",
+    "ctx": "status bit",
+    "vars": [
+      "top"
+    ]
+  },
+  "pdf-editor-modal_0352": {
+    "en": " at the viewer's zoom",
+    "es": " con el zoom del visor",
+    "ctx": "status bit",
+    "vars": []
+  },
+  "pdf-editor-modal_0353": {
+    "en": " at a whole page",
+    "es": " en una página completa",
+    "ctx": "status bit",
+    "vars": []
+  },
+  "pdf-editor-modal_0355": {
+    "en": "{levels} level",
+    "es": "{levels} nivel",
+    "ctx": "count bit",
+    "vars": [
+      "levels"
+    ]
+  },
+  "pdf-editor-modal_0356": {
+    "en": "{levels} levels",
+    "es": "{levels} niveles",
+    "ctx": "count bit",
+    "vars": [
+      "levels"
+    ]
+  },
+  "pdf-editor-modal_0357": {
+    "en": "Link {index} now sits on page {page}, was page {fromPage}, with its address unchanged. Nothing is written until you save a copy.",
+    "es": "El enlace {index} queda en la página {page} (antes en la {fromPage}), con su dirección intacta. No se escribe nada hasta guardar una copia.",
+    "ctx": "status",
+    "vars": [
+      "index",
+      "page",
+      "fromPage"
+    ]
+  },
+  "pdf-editor-modal_0358": {
+    "en": "Link {index} on page {page} now sits {w}% wide and {h}% tall at {x}% across and {y}% down, with its address unchanged. Nothing is written until you save a copy.",
+    "es": "El enlace {index} en la página {page} queda con {w}% de ancho y {h}% de alto, a {x}% del borde izquierdo y a {y}% del borde superior, con su dirección intacta. No se escribe nada hasta guardar una copia.",
+    "ctx": "status",
+    "vars": [
+      "index",
+      "page",
+      "w",
+      "h",
+      "x",
+      "y"
+    ]
+  },
+  "pdf-editor-modal_0359": {
+    "en": "jumps to",
+    "es": "salta a",
+    "ctx": "verb",
+    "vars": []
+  },
+  "pdf-editor-modal_0360": {
+    "en": "opens",
+    "es": "abre",
+    "ctx": "verb",
+    "vars": []
+  },
+  "pdf-editor-modal_0362": {
+    "en": "{file} page {to}",
+    "es": "{file} página {to}",
+    "ctx": "opened bit",
+    "vars": [
+      "file",
+      "to"
+    ]
+  },
+  "pdf-editor-modal_0363": {
+    "en": "{file} at {name}",
+    "es": "{file} en {name}",
+    "ctx": "opened bit",
+    "vars": [
+      "file",
+      "name"
+    ]
+  },
+  "pdf-editor-modal_0364": {
+    "en": "the destination {name}",
+    "es": "el destino {name}",
+    "ctx": "opened bit",
+    "vars": [
+      "name"
+    ]
+  },
+  "pdf-editor-modal_0365": {
+    "en": " instead of {words}",
+    "es": " en lugar de {words}",
+    "ctx": "status bit",
+    "vars": [
+      "words"
+    ]
+  },
+  "pdf-editor-modal_0366": {
+    "en": "Link {index} on page {page} now {verb} {opened}{instead}. Nothing is written until you save a copy.",
+    "es": "El enlace {index} en la página {page} ahora {verb} {opened}{instead}. No se escribe nada hasta guardar una copia.",
+    "ctx": "status",
+    "vars": [
+      "index",
+      "page",
+      "verb",
+      "opened",
+      "instead"
+    ]
+  },
+  "pdf-editor-modal_0368": {
+    "en": " on page",
+    "es": " en la página",
+    "ctx": "count bit",
+    "vars": []
+  },
+  "pdf-editor-modal_0369": {
+    "en": " on pages",
+    "es": " en las páginas",
+    "ctx": "count bit",
+    "vars": []
+  },
+  "pdf-editor-modal_0372": {
+    "en": "{pages} page",
+    "es": "{pages} página",
+    "ctx": "count bit",
+    "vars": [
+      "pages"
+    ]
+  },
+  "pdf-editor-modal_0373": {
+    "en": "{pages} pages",
+    "es": "{pages} páginas",
+    "ctx": "count bit",
+    "vars": [
+      "pages"
+    ]
+  },
+  "pdf-editor-modal_0374": {
+    "en": "This PDF has no annotations to draw into the pages.",
+    "es": "Este PDF no tiene anotaciones que dibujar en las páginas.",
+    "ctx": "status",
+    "vars": []
+  },
+  "pdf-editor-modal_0376": {
+    "en": "The document properties are set for the copy you save. Nothing is written until you save a copy.",
+    "es": "Las propiedades del documento quedan fijadas para la copia que se guarda. No se escribe nada hasta guardar una copia.",
+    "ctx": "status",
+    "vars": []
+  },
+  "pdf-editor-modal_0379": {
+    "en": "No PDF chosen",
+    "es": "Ningún PDF elegido",
+    "ctx": "empty state",
+    "vars": []
+  },
+  "pdf-editor-modal_0380": {
+    "en": "No image chosen",
+    "es": "Ninguna imagen elegida",
+    "ctx": "empty state",
+    "vars": []
+  },
+  "pdf-editor-modal_0382": {
+    "en": "Link {index} opens {url}.",
+    "es": "El enlace {index} abre {url}.",
+    "ctx": "link hint",
+    "vars": [
+      "index",
+      "url"
+    ]
+  },
+  "pdf-editor-modal_0383": {
+    "en": "Link {index} jumps to page {to}.",
+    "es": "El enlace {index} salta a la página {to}.",
+    "ctx": "link hint",
+    "vars": [
+      "index",
+      "to"
+    ]
+  },
+  "pdf-editor-modal_0384": {
+    "en": "Link {index} is a launch action for {file}; Change to Launch keeps it and sets the file.",
+    "es": "El enlace {index} abre {file}; Cambiar a «abrir» lo conserva y fija el archivo.",
+    "ctx": "link hint",
+    "vars": [
+      "index",
+      "file"
+    ]
+  },
+  "pdf-editor-modal_0385": {
+    "en": "Link {index} is a remote go-to in {file}{extra}; Change to Remote keeps it and sets the file and destination.",
+    "es": "El enlace {index} lleva a {file}{extra}; Cambiar a «remoto» lo conserva y fija el archivo y el destino.",
+    "ctx": "link hint",
+    "vars": [
+      "index",
+      "file",
+      "extra"
+    ]
+  },
+  "pdf-editor-modal_0386": {
+    "en": "Link {index} is a named destination{extra}; Change to Named keeps it and sets the name.",
+    "es": "El enlace {index} es un destino con nombre{extra}; Cambiar a «con nombre» lo conserva y fija el nombre.",
+    "ctx": "link hint",
+    "vars": [
+      "index",
+      "extra"
+    ]
+  },
+  "pdf-editor-modal_0387": {
+    "en": "Link {index} runs {action} action, which this editor does not rewrite.",
+    "es": "El enlace {index} ejecuta una acción {action}, que este editor no reescribe.",
+    "ctx": "link hint",
+    "vars": [
+      "index",
+      "action"
+    ]
+  },
+  "pdf-editor-modal_0388": {
+    "en": "a /{name}",
+    "es": "«/{name}»",
+    "ctx": "action bit",
+    "vars": [
+      "name"
+    ]
+  },
+  "pdf-editor-modal_0389": {
+    "en": "an",
+    "es": "una",
+    "ctx": "action bit",
+    "vars": []
+  },
+  "pdf-editor-modal_0390": {
+    "en": ", page {to}",
+    "es": ", página {to}",
+    "ctx": "link bit",
+    "vars": [
+      "to"
+    ]
+  },
+  "pdf-editor-modal_0391": {
+    "en": ", {name}",
+    "es": ", {name}",
+    "ctx": "link bit",
+    "vars": [
+      "name"
+    ]
+  },
+  "pdf-editor-modal_0392": {
+    "en": " {name}",
+    "es": " {name}",
+    "ctx": "link bit",
+    "vars": [
+      "name"
+    ]
+  },
+  "pdf-editor-modal_0393": {
+    "en": "a file",
+    "es": "un archivo",
+    "ctx": "file bit",
+    "vars": []
+  },
+  "pdf-editor-modal_0394": {
+    "en": "p{page} → {url}",
+    "es": "p{page} → {url}",
+    "ctx": "link line",
+    "vars": [
+      "page",
+      "url"
+    ]
+  },
+  "pdf-editor-modal_0395": {
+    "en": "p{page} → page {to}",
+    "es": "p{page} → página {to}",
+    "ctx": "link line",
+    "vars": [
+      "page",
+      "to"
+    ]
+  },
+  "pdf-editor-modal_0396": {
+    "en": "p{page} → launch {file}",
+    "es": "p{page} → abrir {file}",
+    "ctx": "link line",
+    "vars": [
+      "page",
+      "file"
+    ]
+  },
+  "pdf-editor-modal_0397": {
+    "en": "p{page} → remote {file}{extra}",
+    "es": "p{page} → remoto {file}{extra}",
+    "ctx": "link line",
+    "vars": [
+      "page",
+      "file",
+      "extra"
+    ]
+  },
+  "pdf-editor-modal_0398": {
+    "en": " page {to}",
+    "es": " página {to}",
+    "ctx": "link bit",
+    "vars": [
+      "to"
+    ]
+  },
+  "pdf-editor-modal_0399": {
+    "en": "another file",
+    "es": "otro archivo",
+    "ctx": "file bit",
+    "vars": []
+  },
+  "pdf-editor-modal_0400": {
+    "en": "p{page} → destination {name}",
+    "es": "p{page} → destino {name}",
+    "ctx": "link line",
+    "vars": [
+      "page",
+      "name"
+    ]
+  },
+  "pdf-editor-modal_0401": {
+    "en": "?",
+    "es": "?",
+    "ctx": "missing bit",
+    "vars": []
+  },
+  "pdf-editor-modal_0402": {
+    "en": "p{page} → {action}",
+    "es": "p{page} → {action}",
+    "ctx": "link line",
+    "vars": [
+      "page",
+      "action"
+    ]
+  },
+  "pdf-editor-modal_0403": {
+    "en": "/{name} action",
+    "es": "/{name}",
+    "ctx": "action bit",
+    "vars": [
+      "name"
+    ]
+  },
+  "pdf-editor-modal_0404": {
+    "en": "an action",
+    "es": "una acción",
+    "ctx": "action bit",
+    "vars": []
+  },
+  "pdf-editor-modal_0405": {
+    "en": "p{page} → no action",
+    "es": "p{page} → sin acción",
+    "ctx": "link line",
+    "vars": [
+      "page"
+    ]
+  },
+  "pdf-editor-modal_0407": {
+    "en": "{w}pt {b} border",
+    "es": "{w}pt borde {b}",
+    "ctx": "border bit",
+    "vars": [
+      "w",
+      "b"
+    ]
+  },
+  "pdf-editor-modal_0408": {
+    "en": "no border",
+    "es": "sin borde",
+    "ctx": "border bit",
+    "vars": []
+  },
+  "pdf-editor-modal_0409": {
+    "en": " phase {phase}",
+    "es": " fase {phase}",
+    "ctx": "dash bit",
+    "vars": [
+      "phase"
+    ]
+  },
+  "pdf-editor-modal_0410": {
+    "en": ", custom dash {pattern}{phase}",
+    "es": ", guion personalizado {pattern}{phase}",
+    "ctx": "dash bit",
+    "vars": [
+      "pattern",
+      "phase"
+    ]
+  },
+  "pdf-editor-modal_0411": {
+    "en": ", {dash} dash",
+    "es": ", guion {dash}",
+    "ctx": "dash bit",
+    "vars": [
+      "dash"
+    ]
+  },
+  "pdf-editor-modal_0412": {
+    "en": "no highlight",
+    "es": "sin resaltado",
+    "ctx": "highlight bit",
+    "vars": []
+  },
+  "pdf-editor-modal_0413": {
+    "en": "{style} highlight",
+    "es": "resaltado {style}",
+    "ctx": "highlight bit",
+    "vars": [
+      "style"
+    ]
+  },
+  "pdf-editor-modal_0416": {
+    "en": "a {w}-point {b} border{dash}",
+    "es": "un borde {b} de {w} puntos{dash}",
+    "ctx": "border bit",
+    "vars": [
+      "w",
+      "b",
+      "dash"
+    ]
+  },
+  "pdf-editor-modal_0417": {
+    "en": "the {h} highlight",
+    "es": "el resaltado {h}",
+    "ctx": "highlight bit",
+    "vars": [
+      "h"
+    ]
+  },
+  "pdf-editor-modal_0418": {
+    "en": "Link {index} on page {page} now has {border} and {highlight}. Nothing is written until you save a copy.",
+    "es": "El enlace {index} en la página {page} ahora tiene {border} y {highlight}. No se escribe nada hasta guardar una copia.",
+    "ctx": "status",
+    "vars": [
+      "index",
+      "page",
+      "border",
+      "highlight"
+    ]
+  },
+  "pdf-editor-modal_0419": {
+    "en": "page {to}",
+    "es": "la página {to}",
+    "ctx": "opened bit",
+    "vars": [
+      "to"
+    ]
+  },
+  "pdf-editor-modal_0423": {
+    "en": "Writing the copy…",
+    "es": "Escribiendo la copia…",
+    "ctx": "status",
+    "vars": []
+  },
+  "pdf-editor-modal_0424": {
+    "en": "Saved copy",
+    "es": "Copia guardada",
+    "ctx": "history label",
+    "vars": []
+  },
+  "pdf-editor-modal_0425": {
+    "en": "Small, Medium, Large",
+    "es": "Pequeño, Mediano, Grande",
+    "ctx": "default options",
+    "vars": []
+  },
+  "pdf-editor-modal_0426": {
+    "en": " {name}",
+    "es": " {name}",
+    "ctx": "link bit",
+    "vars": [
+      "name"
+    ]
+  },
+  "pdf-editor-modal_0427": {
+    "en": "The copy could not be written.",
+    "es": "La copia no se pudo escribir.",
+    "ctx": "status",
+    "vars": []
+  },
+  "pdf-editor-modal_0317.one": {
+    "en": ", {count} form field",
+    "es": ", {count} campo de formulario",
+    "ctx": "status note (one)",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-editor-modal_0317.other": {
+    "en": ", {count} form fields",
+    "es": ", {count} campos de formulario",
+    "ctx": "status note (other)",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-editor-modal_0318.one": {
+    "en": "{count} page{fields}. Changes stay in this window until you save a copy.",
+    "es": "{count} página{fields}. Los cambios se quedan en esta ventana hasta guardar una copia.",
+    "ctx": "status (one)",
+    "vars": [
+      "count",
+      "fields"
+    ]
+  },
+  "pdf-editor-modal_0318.other": {
+    "en": "{count} pages{fields}. Changes stay in this window until you save a copy.",
+    "es": "{count} páginas{fields}. Los cambios se quedan en esta ventana hasta guardar una copia.",
+    "ctx": "status (other)",
+    "vars": [
+      "count",
+      "fields"
+    ]
+  },
+  "pdf-editor-modal_0328.one": {
+    "en": " ({count} live form field copied)",
+    "es": " ({count} campo de formulario activo copiado)",
+    "ctx": "status note (one)",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-editor-modal_0328.other": {
+    "en": " ({count} live form fields copied)",
+    "es": " ({count} campos de formulario activos copiados)",
+    "ctx": "status note (other)",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-editor-modal_0329.one": {
+    "en": "Added {count} page{note} from {path}.",
+    "es": "Página {count} añadida{note} de {path}.",
+    "ctx": "status (one)",
+    "vars": [
+      "count",
+      "note",
+      "path"
+    ]
+  },
+  "pdf-editor-modal_0329.other": {
+    "en": "Added {count} pages{note} from {path}.",
+    "es": "{count} páginas añadidas{note} de {path}.",
+    "ctx": "status (other)",
+    "vars": [
+      "count",
+      "note",
+      "path"
+    ]
+  },
+  "pdf-editor-modal_0330.one": {
+    "en": "Saved {count} page{note} to {path}.",
+    "es": "Página {count} guardada{note} en {path}.",
+    "ctx": "status (one)",
+    "vars": [
+      "count",
+      "note",
+      "path"
+    ]
+  },
+  "pdf-editor-modal_0330.other": {
+    "en": "Saved {count} pages{note} to {path}.",
+    "es": "{count} páginas guardadas{note} en {path}.",
+    "ctx": "status (other)",
+    "vars": [
+      "count",
+      "note",
+      "path"
+    ]
+  },
+  "pdf-editor-modal_0334.one": {
+    "en": "Deleted “{name}” and {count} widget. Nothing is written until you save a copy.",
+    "es": "«{name}» eliminado y {count} widget. No se escribe nada hasta guardar una copia.",
+    "ctx": "status (one)",
+    "vars": [
+      "name",
+      "count"
+    ]
+  },
+  "pdf-editor-modal_0334.other": {
+    "en": "Deleted “{name}” and {count} widgets. Nothing is written until you save a copy.",
+    "es": "«{name}» eliminado y {count} widgets. No se escribe nada hasta guardar una copia.",
+    "ctx": "status (other)",
+    "vars": [
+      "name",
+      "count"
+    ]
+  },
+  "pdf-editor-modal_0337.one": {
+    "en": "Added {count} line of text to {pages}.",
+    "es": "Añadida {count} línea de texto a {pages}.",
+    "ctx": "status (one)",
+    "vars": [
+      "count",
+      "pages"
+    ]
+  },
+  "pdf-editor-modal_0337.other": {
+    "en": "Added {count} lines of text to {pages}.",
+    "es": "Añadidas {count} líneas de texto a {pages}.",
+    "ctx": "status (other)",
+    "vars": [
+      "count",
+      "pages"
+    ]
+  },
+  "pdf-editor-modal_0340.one": {
+    "en": "Placed the image on {count} page.",
+    "es": "Imagen colocada en {count} página.",
+    "ctx": "status (one)",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-editor-modal_0340.other": {
+    "en": "Placed the image on {count} pages.",
+    "es": "Imagen colocada en {count} páginas.",
+    "ctx": "status (other)",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-editor-modal_0341.one": {
+    "en": "Cropped {count} page.",
+    "es": "Página {count} recortada.",
+    "ctx": "status (one)",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-editor-modal_0341.other": {
+    "en": "Cropped {count} pages.",
+    "es": "{count} páginas recortadas.",
+    "ctx": "status (other)",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-editor-modal_0342.one": {
+    "en": "Numbered {count} page.",
+    "es": "Página {count} numerada.",
+    "ctx": "status (one)",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-editor-modal_0342.other": {
+    "en": "Numbered {count} pages.",
+    "es": "{count} páginas numeradas.",
+    "ctx": "status (other)",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-editor-modal_0345.one": {
+    "en": "Resized {count} page to {w} by {h} points{skipped}.",
+    "es": "Página {count} redimensionada a {w} por {h} puntos{skipped}.",
+    "ctx": "status (one)",
+    "vars": [
+      "count",
+      "w",
+      "h",
+      "skipped"
+    ]
+  },
+  "pdf-editor-modal_0345.other": {
+    "en": "Resized {count} pages to {w} by {h} points{skipped}.",
+    "es": "{count} páginas redimensionadas a {w} por {h} puntos{skipped}.",
+    "ctx": "status (other)",
+    "vars": [
+      "count",
+      "w",
+      "h",
+      "skipped"
+    ]
+  },
+  "pdf-editor-modal_0346.one": {
+    "en": "Linked {count} page {target}.",
+    "es": "Página {count} enlazada {target}.",
+    "ctx": "status (one)",
+    "vars": [
+      "count",
+      "target"
+    ]
+  },
+  "pdf-editor-modal_0346.other": {
+    "en": "Linked {count} pages {target}.",
+    "es": "{count} páginas enlazadas {target}.",
+    "ctx": "status (other)",
+    "vars": [
+      "count",
+      "target"
+    ]
+  },
+  "pdf-editor-modal_0354.one": {
+    "en": "Wrote {count} bookmark in {levels}{at}. Nothing is written until you save a copy.",
+    "es": "Marcador {count} escrito en {levels}{at}. No se escribe nada hasta guardar una copia.",
+    "ctx": "status (one)",
+    "vars": [
+      "count",
+      "levels",
+      "at"
+    ]
+  },
+  "pdf-editor-modal_0354.other": {
+    "en": "Wrote {count} bookmarks in {levels}{at}. Nothing is written until you save a copy.",
+    "es": "Marcadores {count} escritos en {levels}{at}. No se escribe nada hasta guardar una copia.",
+    "ctx": "status (other)",
+    "vars": [
+      "count",
+      "levels",
+      "at"
+    ]
+  },
+  "pdf-editor-modal_0367.one": {
+    "en": "Removed {count} link{pages} {list}; {left} left. Nothing is written until you save a copy.",
+    "es": "Enlace {count} quitado{pages} {list}; quedan {left}. No se escribe nada hasta guardar una copia.",
+    "ctx": "status (one)",
+    "vars": [
+      "count",
+      "pages",
+      "list",
+      "left"
+    ]
+  },
+  "pdf-editor-modal_0367.other": {
+    "en": "Removed {count} links{pages} {list}; {left} left. Nothing is written until you save a copy.",
+    "es": "{count} enlaces quitados{pages} {list}; quedan {left}. No se escribe nada hasta guardar una copia.",
+    "ctx": "status (other)",
+    "vars": [
+      "count",
+      "pages",
+      "list",
+      "left"
+    ]
+  },
+  "pdf-editor-modal_0371.one": {
+    "en": "Burned {count} annotation item into {pages}.",
+    "es": "Integrado {count} elemento de anotación en {pages}.",
+    "ctx": "status (one)",
+    "vars": [
+      "count",
+      "pages"
+    ]
+  },
+  "pdf-editor-modal_0371.other": {
+    "en": "Burned {count} annotation items into {pages}.",
+    "es": "Integrados {count} elementos de anotación en {pages}.",
+    "ctx": "status (other)",
+    "vars": [
+      "count",
+      "pages"
+    ]
+  },
+  "pdf-editor-modal_0375.one": {
+    "en": "Burned {count} annotation item into {pages}. Nothing is written until you save a copy.",
+    "es": "Integrado {count} elemento de anotación en {pages}. No se escribe nada hasta guardar una copia.",
+    "ctx": "status (one)",
+    "vars": [
+      "count",
+      "pages"
+    ]
+  },
+  "pdf-editor-modal_0375.other": {
+    "en": "Burned {count} annotation items into {pages}. Nothing is written until you save a copy.",
+    "es": "Integrados {count} elementos de anotación en {pages}. No se escribe nada hasta guardar una copia.",
+    "ctx": "status (other)",
+    "vars": [
+      "count",
+      "pages"
+    ]
+  },
+  "pdf-editor-modal_0377.one": {
+    "en": "Added the watermark to {count} page.",
+    "es": "Marca de agua añadida a {count} página.",
+    "ctx": "status (one)",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-editor-modal_0377.other": {
+    "en": "Added the watermark to {count} pages.",
+    "es": "Marca de agua añadida a {count} páginas.",
+    "ctx": "status (other)",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-editor-modal_0378.one": {
+    "en": "Wrote {count} file: {paths}. The original PDF is unchanged.",
+    "es": "Archivo {count} escrito: {paths}. El PDF original queda intacto.",
+    "ctx": "status (one)",
+    "vars": [
+      "count",
+      "paths"
+    ]
+  },
+  "pdf-editor-modal_0378.other": {
+    "en": "Wrote {count} files: {paths}. The original PDF is unchanged.",
+    "es": "{count} archivos escritos: {paths}. El PDF original queda intacto.",
+    "ctx": "status (other)",
+    "vars": [
+      "count",
+      "paths"
+    ]
+  },
+  "pdf-editor-modal_0381.one": {
+    "en": "{count} link; pick one by number.",
+    "es": "{count} enlace; elige uno por número.",
+    "ctx": "link hint (one)",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-editor-modal_0381.other": {
+    "en": "{count} links; pick one by number.",
+    "es": "{count} enlaces; elige uno por número.",
+    "ctx": "link hint (other)",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-editor-modal_0406.one": {
+    "en": "{count} link: {shown}{more}.",
+    "es": "{count} enlace: {shown}{more}.",
+    "ctx": "links summary (one)",
+    "vars": [
+      "count",
+      "shown",
+      "more"
+    ]
+  },
+  "pdf-editor-modal_0406.other": {
+    "en": "{count} links: {shown}{more}.",
+    "es": "{count} enlaces: {shown}{more}.",
+    "ctx": "links summary (other)",
+    "vars": [
+      "count",
+      "shown",
+      "more"
+    ]
+  },
+  "pdf-editor-modal_0428": {
+    "en": " with a custom dash ({pattern}{phase})",
+    "es": " con un guion personalizado ({pattern}{phase})",
+    "ctx": "style bit",
+    "vars": [
+      "pattern",
+      "phase"
+    ]
+  },
+  "pdf-editor-modal_0429": {
+    "en": "https://example.com",
+    "es": "https://example.com",
+    "ctx": "link URL format example",
     "vars": []
   }
 }

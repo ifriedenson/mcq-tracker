@@ -199,5 +199,33 @@
     "es": "En plazo con {count} días de lectura restantes.",
     "ctx": "pace line (human)",
     "vars": []
+  },
+  "reading-view_0027": {
+    "en": "Reading plan",
+    "es": "Plan de lectura",
+    "ctx": "untitled plan fallback (human)",
+    "vars": []
+  },
+  "reading-view_0028": {
+    "en": "Course: {course}",
+    "es": "Asignatura: {course}",
+    "ctx": "course line (human)",
+    "vars": [
+      "course"
+    ]
+  },
+  "reading-view_0029": {
+    "en": "Due: {due}",
+    "es": "Fecha de entrega: {due}",
+    "ctx": "due line (human)",
+    "vars": [
+      "due"
+    ]
+  },
+  "reading-view_0030": {
+    "en": "Pages read",
+    "es": "Páginas leídas",
+    "ctx": "pages input placeholder (human)",
+    "vars": []
   }
 }

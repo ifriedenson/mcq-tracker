@@ -9,7 +9,7 @@
     "en": "Start recall",
     "ctx": "prop text: @44",
     "vars": [],
-    "es": "Empezar el recuerdo"
+    "es": "Empezar el repaso"
   },
   "cornell-view_0003": {
     "en": "This Cornell note needs a small fix",
@@ -46,5 +46,23 @@
     "ctx": "prop text: @101",
     "vars": [],
     "es": "Resumen"
+  },
+  "cornell-view_0009": {
+    "en": "Cornell note",
+    "ctx": "fallback title when the note has none",
+    "vars": [],
+    "es": "Nota Cornell"
+  },
+  "cornell-view_0010": {
+    "en": "Reveal note {index}",
+    "ctx": "reveal button aria-label",
+    "vars": ["index"],
+    "es": "Revelar nota {index}"
+  },
+  "cornell-view_0011": {
+    "en": "Show notes",
+    "ctx": "recall toggle on-label (hiding active)",
+    "vars": [],
+    "es": "Mostrar notas"
   }
 }

@@ -48,7 +48,7 @@ class TallyBlock extends MarkdownRenderChild {
 
   saveState() {
     return Promise.resolve(this.plugin.save()).catch(() => {
-      this.message = "Could not save the tally. Try again.";
+      this.message = t("tally-view_0006");
       if (this.messageEl) this.messageEl.setText(this.message);
       return false;
     });
@@ -78,8 +78,8 @@ class TallyBlock extends MarkdownRenderChild {
     if (this.counts) {
       this.counts.correct.count.setText(String(this.state.correct));
       this.counts.incorrect.count.setText(String(this.state.incorrect));
-      this.counts.correct.button.setAttr("aria-label", `Add ${this.state.step} to ${this.parsed.correct}`);
-      this.counts.incorrect.button.setAttr("aria-label", `Add ${this.state.step} to ${this.parsed.incorrect}`);
+      this.counts.correct.button.setAttr("aria-label", t("tally-view_0007", { step: this.state.step, label: this.parsed.correct }));
+      this.counts.incorrect.button.setAttr("aria-label", t("tally-view_0007", { step: this.state.step, label: this.parsed.incorrect }));
     }
     this.paintStats();
   }
@@ -93,7 +93,7 @@ class TallyBlock extends MarkdownRenderChild {
 
   makeCounter(root, kind, label, cls) {
     const button = root.createEl("button", { cls: `qt-tally-button ${cls}`, text: label });
-    button.setAttr("aria-label", `Add ${this.state.step} to ${label}`);
+    button.setAttr("aria-label", t("tally-view_0007", { step: this.state.step, label }));
     const count = button.createSpan({ cls: "qt-tally-count", text: String(kind === "correct" ? this.state.correct : this.state.incorrect) });
     button.addEventListener("click", () => this.act(kind).catch(() => {}));
     return { button, count };
@@ -147,7 +147,7 @@ class TallyBlock extends MarkdownRenderChild {
   async act(kind) {
     this.state = kind === "reset" ? resetTally(this.state, this.parsed) : recordTally(this.state, kind, this.now(), this.parsed);
     this.settings.sessions[this.key] = this.state;
-    this.message = kind === "reset" ? "Counters reset. The next click starts a new session." : "";
+    this.message = kind === "reset" ? t("tally-view_0008") : "";
     this.paintCounts();
     this.syncTicker();
     await this.saveState();

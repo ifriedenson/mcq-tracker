@@ -1031,5 +1031,59 @@
     "vars": [
       "timeRange"
     ]
+  },
+  "calendar-view_0162": {
+    "en": "{action} {label}{suffix}",
+    "ctx": "class event card aria-label composition",
+    "vars": ["action", "label", "suffix"],
+    "es": "{action} {label}{suffix}"
+  },
+  "calendar-view_0163": {
+    "en": "{day}{term}{classes}",
+    "ctx": "month day cell aria-label composition",
+    "vars": ["day", "term", "classes"],
+    "es": "{day}{term}{classes}"
+  },
+  "calendar-view_0164": {
+    "en": "planned",
+    "ctx": "day dot layer word: planned blocks",
+    "vars": [],
+    "es": "planificado"
+  },
+  "calendar-view_0165": {
+    "en": "events",
+    "ctx": "day dot layer word: local events",
+    "vars": [],
+    "es": "eventos"
+  },
+  "calendar-view_0166": {
+    "en": "review",
+    "ctx": "day dot layer word: review due",
+    "vars": [],
+    "es": "repaso"
+  },
+  "calendar-view_0167": {
+    "en": "tasks",
+    "ctx": "day dot layer word: study tasks",
+    "vars": [],
+    "es": "tareas"
+  },
+  "calendar-view_0168": {
+    "en": "{count} {layer}",
+    "ctx": "day dot title with layer count",
+    "vars": ["count", "layer"],
+    "es": "{count} {layer}"
+  },
+  "calendar-view_0169": {
+    "en": "{base}, {extra} more",
+    "ctx": "day cell aria-label with overflow layer count",
+    "vars": ["base", "extra"],
+    "es": "{base}, {extra} más"
+  },
+  "calendar-view_0170": {
+    "en": "overlaps a class",
+    "ctx": "planner block meta when it overlaps a class",
+    "vars": [],
+    "es": "se solapa con una clase"
   }
 }

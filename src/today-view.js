@@ -137,7 +137,7 @@ class TodayView extends ItemView {
     if (visible.length) {
       const pool = due.length ? due : visible;
       const mode = due.length ? "due" : "smart";
-      const label = due.length ? "questions due today" : "available questions";
+      const label = due.length ? t("today-view_0133") : t("today-view_0134");
       const hero = root.createDiv({ cls: "qt-today-hero" });
       const start = hero.createEl("button", { text: t("today-view_0007"), cls: "mod-cta qt-primary qt-today-start" });
       start.addEventListener("click", () => p.startQuickPractice({ minutes: 5, pool, mode, label }));
@@ -205,26 +205,29 @@ class TodayView extends ItemView {
     card.createEl("h3", { text: t("today-view_0013") });
     card.createDiv({ cls: "qt-today-meta", text: t("today-view_0014") });
 
+    const reviewedHint = reviewedDone
+      ? t("today-view_0111", { n: reviewed })
+      : t("today-view_0112", { done: Math.min(reviewed, REVIEW_GOAL), goal: REVIEW_GOAL });
     const steps = [
       {
-        title: "Pick a PDF",
-        hint: "Choose a lecture PDF to study.",
+        title: t("today-view_0105"),
+        hint: t("today-view_0106"),
         done: picked,
-        button: "Import a file",
+        button: t("today-view_0107"),
         run: () => p.openPdfImport(),
       },
       {
-        title: "Generate questions",
-        hint: "Turn your material into quiz questions.",
+        title: t("today-view_0108"),
+        hint: t("today-view_0109"),
         done: generated,
-        button: "Generate questions",
+        button: t("today-view_0108"),
         run: () => p.openQuizGenerator(),
       },
       {
-        title: "Review 5 flashcards",
-        hint: reviewedDone ? `${reviewed} reviewed \u2014 nice work.` : `${Math.min(reviewed, REVIEW_GOAL)} of ${REVIEW_GOAL} reviewed`,
+        title: t("today-view_0110"),
+        hint: reviewedHint,
         done: reviewedDone,
-        button: "Open flashcards",
+        button: t("today-view_0113"),
         run: () => p.activateCards(),
       },
     ];
@@ -500,11 +503,14 @@ class TodayView extends ItemView {
     }
     if (plan.frqTotal) {
       const next = plan.frqNext;
+      const frqLine = next
+        ? (next.missed.length
+          ? tp("today-view_0114", next.missed.length, { title: next.title })
+          : t("today-view_0115", { title: next.title }))
+        : t("today-view_0116");
       card.createDiv({
         cls: "qt-toggle-hint",
-        text: next
-          ? `FRQ: ${next.title} · ${next.missed.length ? `${next.missed.length} missed rubric line${next.missed.length === 1 ? "" : "s"}` : "no missed rubric lines"}`
-          : "FRQ prompts for this course are scheduled for later this week.",
+        text: frqLine,
       });
     }
     const row = card.createDiv({ cls: "qt-row qt-small-row" });
@@ -560,7 +566,7 @@ class TodayView extends ItemView {
     const card = panel.createDiv({ cls: "qt-today-card qt-frq-review" });
     card.createDiv({
       cls: "qt-today-kicker",
-      text: due.length === 1 ? "1 free-response prompt due" : `${due.length} free-response prompts due`,
+      text: tp("today-view_0117", due.length),
     });
     card.createDiv({ cls: "qt-today-meta", text: t("today-view_0036") });
     for (const row of due.slice(0, 3)) {
@@ -591,7 +597,7 @@ class TodayView extends ItemView {
     card.createDiv({ cls: "qt-today-kicker", text: t("today-view_0039") });
     card.createDiv({
       cls: "qt-today-title",
-      text: done ? "Today is complete" : `${count} question${count === 1 ? "" : "s"} today`,
+      text: done ? t("today-view_0118") : tp("today-view_0119", count),
     });
     const freezeText = daily.freezeEnabled ? tp("today-view_0083-freeze", daily.freezes) : "";
     const doneText = done ? t("today-view_0083-done") : "";
@@ -620,7 +626,7 @@ class TodayView extends ItemView {
       card.createDiv({ cls: "qt-today-title", text: lecture.title });
       card.createDiv({
         cls: "qt-today-meta",
-        text: `${lecture.course} · ${lecture.date}${lecture.topics ? ` · ${lecture.topics}` : ""}`,
+        text: `${lecture.course} · ${lecture.date}${lecture.topics ? ` · ${lecture.topics}` : ""}`, // i18n-allow-dynamic: data-only composition (course, date, topics)
       });
     }
     if (summary && summary.next) {
@@ -721,15 +727,15 @@ class TodayView extends ItemView {
     const panel = root.createDiv({ cls: "qt-today-panel" });
     panel.createEl("h3", { cls: "qt-today-section", text: t("today-view_0049") });
     const card = panel.createDiv({ cls: "qt-today-card" });
-    card.createDiv({ cls: "qt-today-kicker", text: due ? "Ready to review" : "All caught up" });
+    card.createDiv({ cls: "qt-today-kicker", text: due ? t("today-view_0120") : t("today-view_0121") });
     card.createDiv({
       cls: "qt-today-title",
-      text: due ? `${due} flashcard${due === 1 ? "" : "s"} due or new` : `${cards.length} flashcard${cards.length === 1 ? "" : "s"} in your decks`,
+      text: due ? tp("today-view_0122", due) : tp("today-view_0123", cards.length),
     });
     card.createDiv({ cls: "qt-today-meta", text: t("today-view_0050") });
     if (pending.length) {
       const box = card.createDiv({ cls: "qt-today-pending" });
-      box.createDiv({ cls: "qt-today-kicker", text: pending.length === 1 ? "Pending AI grade" : `${pending.length} pending AI grades` });
+      box.createDiv({ cls: "qt-today-kicker", text: tp("today-view_0124", pending.length) });
       box.createDiv({ cls: "qt-today-meta", text: t("today-view_0051") });
       const list = box.createDiv({ cls: "qt-pending-list" });
       const seen = new Set();
@@ -758,7 +764,7 @@ class TodayView extends ItemView {
       grade.addEventListener("click", () => this.gradePending(grade));
     }
     const row = card.createDiv({ cls: "qt-row" });
-    row.createEl("button", { text: due ? "Review flashcards" : "Open flashcards", cls: "mod-cta qt-primary" }).addEventListener("click", () => p.activateCards());
+    row.createEl("button", { text: due ? t("today-view_0125") : t("today-view_0113"), cls: "mod-cta qt-primary" }).addEventListener("click", () => p.activateCards());
     if (due) row.createEl("button", { text: t("today-view_0055") }).addEventListener("click", () => p.openNewCard());
   }
 
@@ -769,12 +775,12 @@ class TodayView extends ItemView {
     let message = "";
     try {
       const r = await p.flushPendingCardGrades();
-      if (r.disabled) message = "Turn on AI features and the Cards AI fallback first.";
-      else if (r.remaining) message = `Graded ${r.graded}; ${r.remaining} answer${r.remaining === 1 ? "" : "s"} still waiting.`;
-      else if (r.graded) message = `Graded ${r.graded} pending answer${r.graded === 1 ? "" : "s"}.`;
-      else message = "No typed answers are waiting for an AI grade.";
+      if (r.disabled) message = t("today-view_0135");
+      else if (r.remaining) message = tp("today-view_0136", r.remaining, { graded: r.graded });
+      else if (r.graded) message = tp("today-view_0137", r.graded, { graded: r.graded });
+      else message = t("today-view_0138");
     } catch (e) {
-      message = (e && e.message) || "Could not grade pending answers.";
+      message = (e && e.message) || t("today-view_0139");
     }
     this.gradeMessage = message;
     this.render();
@@ -840,7 +846,7 @@ class TodayView extends ItemView {
       card.createDiv({ cls: "qt-today-kicker", text: focus.course ? t("today-view_0093", { course: focus.course }) : t("today-view_0094") });
       this.focusClockEl = card.createDiv({ cls: "qt-focus-clock" });
       const row = card.createDiv({ cls: "qt-row qt-small-row" });
-      row.createEl("button", { text: focus.runningSince ? "Pause" : "Resume", cls: "mod-cta" }).addEventListener("click", () =>
+      row.createEl("button", { text: focus.runningSince ? t("today-view_0126") : t("today-view_0127"), cls: "mod-cta" }).addEventListener("click", () =>
         focus.runningSince ? p.pauseFocusSession() : p.resumeFocusSession()
       );
       row.createEl("button", { text: t("today-view_0062") }).addEventListener("click", () => p.finishFocusSession());
@@ -913,17 +919,17 @@ class TodayView extends ItemView {
       const event = classStatus.event;
       const details = event.details || parseClassDetails(event.summary, event.description, event.location);
       const card = panel.createDiv({ cls: "qt-today-card" });
-      this.nextClassKickerEl = card.createDiv({ cls: "qt-today-kicker", text: classStatus.state === "ongoing" ? "In class now" : "Next class" });
-      card.createDiv({ cls: "qt-today-title", text: cleanSubjectTitle(event.summary) || event.summary || "Class" });
+      this.nextClassKickerEl = card.createDiv({ cls: "qt-today-kicker", text: classStatus.state === "ongoing" ? t("today-view_0103") : t("today-view_0104") });
+      card.createDiv({ cls: "qt-today-title", text: cleanSubjectTitle(event.summary) || event.summary || t("today-view_0128") });
       const when = classStatus.state === "ongoing"
-        ? `Until ${formatTime(settings, event.dtend)}`
-        : `${formatTime(settings, event.dtstart)}–${formatTime(settings, event.dtend)} · ${humanizeDuration(classStatus.startsInMs)}`;
+        ? t("today-view_0101", { time: formatTime(settings, event.dtend) })
+        : t("today-view_0132", { start: formatTime(settings, event.dtstart), end: formatTime(settings, event.dtend), duration: humanizeDuration(classStatus.startsInMs) });
       this.nextClassWhenEl = card.createDiv({ cls: "qt-today-meta", text: [when, details.room].filter(Boolean).join(" · ") });
     }
     if (exam) {
       const card = panel.createDiv({ cls: "qt-today-card" });
       card.createDiv({ cls: "qt-today-kicker", text: t("today-view_0070") });
-      card.createDiv({ cls: "qt-today-title", text: cleanSubjectTitle(exam.summary) || exam.summary || "Exam" });
+      card.createDiv({ cls: "qt-today-title", text: cleanSubjectTitle(exam.summary) || exam.summary || t("today-view_0129") });
       this.nextExamMetaEl = card.createDiv({ cls: "qt-today-meta", text: t("today-view_0080", { date: formatDateValue(settings.dateFormat, exam.dateKey), countdown: examCountdown(exam, now) }) });
       const resource =
         p.referenceEnabled && p.referenceEnabled() && p.getApResourceNotes
@@ -952,7 +958,7 @@ class TodayView extends ItemView {
       await this.plugin.attachApResourceToExam(entry.path, exam);
       this.render();
     } catch (err) {
-      new Notice(err && err.message ? err.message : "Could not attach that resource.");
+      new Notice(err && err.message ? err.message : t("today-view_0130"));
     }
   }
 
@@ -962,7 +968,7 @@ class TodayView extends ItemView {
       await this.plugin.detachApResourceFromExam(entry.path);
       this.render();
     } catch (err) {
-      new Notice(err && err.message ? err.message : "Could not detach that resource.");
+      new Notice(err && err.message ? err.message : t("today-view_0131"));
     }
   }
 

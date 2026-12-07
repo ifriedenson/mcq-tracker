@@ -135,7 +135,7 @@ class QuizGeneratorModal extends QtModal {
     sourceField.createDiv({ cls: "qt-hint", text: sourceOption(this.sourceMode).hint });
 
     const briefField = el.createDiv({ cls: "qt-field" });
-    briefField.createEl("label", { text: this.sourceMode === "prompt" ? "Question brief (required)" : "Question brief (optional)" });
+    briefField.createEl("label", { text: this.sourceMode === "prompt" ? t("quiz-generator-modal_0052") : t("quiz-generator-modal_0053") });
     const brief = briefField.createEl("textarea", {
       attr: {
         placeholder: t("quiz-generator-modal_0010"),
@@ -166,7 +166,7 @@ class QuizGeneratorModal extends QtModal {
     const countWrap = row.createDiv({ cls: "qt-field qt-grow" });
     countWrap.createEl("label", { text: t("quiz-generator-modal_0016") });
     const count = countWrap.createEl("select", { cls: "qt-select" });
-    count.setAttribute("aria-label", "How many questions?");
+    count.setAttribute("aria-label", t("quiz-generator-modal_0054"));
     for (const n of [5, 8, 10, 12, 15, 20]) count.createEl("option", { value: String(n), text: t("quiz-generator-modal_0017", { n }) });
     count.value = String(this.count);
     count.addEventListener("change", () => (this.count = Number(count.value)));
@@ -207,15 +207,15 @@ class QuizGeneratorModal extends QtModal {
     const field = el.createDiv({ cls: "qt-field" });
     field.createEl("label", { text: t("quiz-generator-modal_0023", { MAX_PDF_SOURCES }) });
     const select = field.createEl("select", { cls: "qt-select", attr: { "aria-label": t("quiz-generator-modal_0024") } });
-    select.createEl("option", { value: "", text: pdfs.length ? "Choose a PDF…" : "No PDFs in this vault" });
+    select.createEl("option", { value: "", text: pdfs.length ? t("quiz-generator-modal_0055") : t("quiz-generator-modal_0056") });
     for (const file of pdfs.slice(0, 100)) select.createEl("option", { value: file.path, text: file.path });
     select.addEventListener("change", () => {
       const path = select.value;
       if (!path) return;
       if (this.pdfPaths.includes(path)) {
-        this.error = "That PDF is already selected.";
+        this.error = t("quiz-generator-modal_0057");
       } else if (this.pdfPaths.length >= MAX_PDF_SOURCES) {
-        this.error = `Choose at most ${MAX_PDF_SOURCES} PDFs.`;
+        this.error = t("quiz-generator-modal_0058", { max: MAX_PDF_SOURCES });
       } else {
         this.pdfPaths.push(path);
         this.error = "";
@@ -359,7 +359,7 @@ class QuizGeneratorModal extends QtModal {
       await this.plugin.save();
       this.prepared = await this.plugin.prepareQuizGeneration({ ...config, paste: this.pasteText });
     } catch (e) {
-      this.error = str(e && e.message ? e.message : e) || "Could not prepare the quiz request.";
+      this.error = str(e && e.message ? e.message : e) || t("quiz-generator-modal_0061");
     }
     this.busy = false;
     this.busyLabel = "";
@@ -374,9 +374,9 @@ class QuizGeneratorModal extends QtModal {
     this.render();
     try {
       this.generated = await this.plugin.generateQuizFromNotes(this.prepared.config, this.prepared);
-      if (!this.generated.items.length) this.error = "The AI returned no usable questions. Try a different brief, source or fewer types.";
+      if (!this.generated.items.length) this.error = t("quiz-generator-modal_0059");
     } catch (e) {
-      this.error = str(e && e.message ? e.message : e) || "Could not generate questions.";
+      this.error = str(e && e.message ? e.message : e) || t("quiz-generator-modal_0060");
     }
     this.busy = false;
     this.busyLabel = "";
@@ -392,16 +392,16 @@ class QuizGeneratorModal extends QtModal {
         folder: this.plugin.settings.questionFolder,
         ai: true,
         model: this.generated.model,
-        summary: "Question finder",
+        summary: t("quiz-generator-modal_0062"),
       });
       const made = result.created || 0;
       const review = disputedDrafts(this.generated.items);
-      const flagged = made && review ? ` · ${review} marked for review after an answer check disagreed` : "";
-      new Notice(made ? `Created ${made} question${made === 1 ? "" : "s"}${flagged}.` : "Nothing new was written.", 6000);
+      const flagged = made && review ? t("quiz-generator-modal_0065", { review }) : "";
+      new Notice(made ? tp("quiz-generator-modal_0063", made, { flagged }) : t("quiz-generator-modal_0064"), 6000);
       this.close();
       this.onDone(result);
     } catch (e) {
-      this.error = str(e && e.message ? e.message : e) || "Could not write the generated questions.";
+      this.error = str(e && e.message ? e.message : e) || t("quiz-generator-modal_0066");
       this.busy = false;
       this.render();
     }

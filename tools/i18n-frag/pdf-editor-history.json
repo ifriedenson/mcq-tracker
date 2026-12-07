@@ -10,5 +10,59 @@
     "ctx": "returned text @159",
     "vars": [],
     "es": "Aún no hay cambios."
+  },
+  "pdf-editor-history_0003": {
+    "en": "edit",
+    "es": "edición",
+    "ctx": "history fallback label",
+    "vars": []
+  },
+  "pdf-editor-history_0004.one": {
+    "en": "{count} change to undo",
+    "es": "{count} cambio por deshacer",
+    "ctx": "history summary (one)",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-editor-history_0004.other": {
+    "en": "{count} changes to undo",
+    "es": "{count} cambios por deshacer",
+    "ctx": "history summary (other)",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-editor-history_0005": {
+    "en": "{n} to redo",
+    "es": "{n} por rehacer",
+    "ctx": "history summary",
+    "vars": [
+      "n"
+    ]
+  },
+  "pdf-editor-history_0006": {
+    "en": "An edit needs the document's saved bytes.",
+    "es": "La edición necesita los bytes guardados del documento.",
+    "ctx": "refusal",
+    "vars": []
+  },
+  "pdf-editor-history_0007": {
+    "en": "Nothing to undo.",
+    "es": "Nada que deshacer.",
+    "ctx": "refusal",
+    "vars": []
+  },
+  "pdf-editor-history_0008": {
+    "en": "Nothing to redo.",
+    "es": "Nada que rehacer.",
+    "ctx": "refusal",
+    "vars": []
+  },
+  "pdf-editor-history_0009": {
+    "en": "Saved copy",
+    "es": "Copia guardada",
+    "ctx": "history label",
+    "vars": []
   }
 }

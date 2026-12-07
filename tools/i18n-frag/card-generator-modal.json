@@ -192,5 +192,125 @@
     "es": "Insertadas {count} tarjetas al final de la nota. Usa Ctrl/Cmd+Z para deshacer.",
     "ctx": "pass-2 conversion (human)",
     "vars": []
+  },
+  "card-generator-modal_0030": {
+    "en": "Hide the inserted block in reading view",
+    "ctx": "hide-in-preview checkbox aria-label",
+    "vars": [],
+    "es": "Ocultar el bloque insertado en la vista de lectura"
+  },
+  "card-generator-modal_0031": {
+    "en": "This appends a block to the open note using the chosen layout. It is not tracked as cards; use Ctrl/Cmd+Z to undo the insertion. Tracking stays opt-in.",
+    "ctx": "output hint for insert mode",
+    "vars": [],
+    "es": "Esto añade un bloque a la nota abierta con el diseño elegido. No se registra como tarjetas; usa Ctrl/Cmd+Z para deshacer la inserción. El registro sigue siendo opcional."
+  },
+  "card-generator-modal_0032": {
+    "en": "This saves a separate #flashcards note with multiline ? cards, then imports those cards through the normal card importer. Deck, source and AI provenance are kept.",
+    "ctx": "output hint for spaced mode",
+    "vars": [],
+    "es": "Esto guarda una nota #flashcards aparte con tarjetas multilínea ?, e importa esas tarjetas con el importador normal. Se conservan el mazo, la fuente y la procedencia de la IA."
+  },
+  "card-generator-modal_0033": {
+    "en": "This creates ordinary card notes through the existing card importer, with deck, source and AI provenance. Nothing is written until you confirm.",
+    "ctx": "output hint for notes mode",
+    "vars": [],
+    "es": "Esto crea notas de tarjetas normales con el importador existente, con mazo, fuente y procedencia de la IA. No se escribe nada hasta que confirmes."
+  },
+  "card-generator-modal_0034": {
+    "en": "Selection",
+    "ctx": "preview source word for a text selection",
+    "vars": [],
+    "es": "Selección"
+  },
+  "card-generator-modal_0035": {
+    "en": "Note",
+    "ctx": "preview source word for the whole note",
+    "vars": [],
+    "es": "Nota"
+  },
+  "card-generator-modal_0036": {
+    "en": "hidden",
+    "ctx": "preview visibility word when hidden in reading view",
+    "vars": [],
+    "es": "oculto"
+  },
+  "card-generator-modal_0037": {
+    "en": "visible",
+    "ctx": "preview visibility word when shown in reading view",
+    "vars": [],
+    "es": "visible"
+  },
+  "card-generator-modal_0038": {
+    "en": "{source}: {path}. The block uses {style} layout and is {visibility} in reading view.",
+    "ctx": "preview hint for insert mode",
+    "vars": ["source", "path", "style", "visibility"],
+    "es": "{source}: {path}. El bloque usa el diseño {style} y está {visibility} en la vista de lectura."
+  },
+  "card-generator-modal_0039": {
+    "en": "{source}: {path}. Deck: {deck}. The quiz note uses one question, a ? line and one answer per card.",
+    "ctx": "preview hint for spaced mode",
+    "vars": ["source", "path", "deck"],
+    "es": "{source}: {path}. Mazo: {deck}. La nota del cuestionario usa una pregunta, una línea ? y una respuesta por tarjeta."
+  },
+  "card-generator-modal_0040": {
+    "en": "{source}: {path}. Deck: {deck}.",
+    "ctx": "preview hint for notes mode",
+    "vars": ["source", "path", "deck"],
+    "es": "{source}: {path}. Mazo: {deck}."
+  },
+  "card-generator-modal_0041": {
+    "en": "Insert cards",
+    "ctx": "save button in insert mode",
+    "vars": [],
+    "es": "Insertar tarjetas"
+  },
+  "card-generator-modal_0042": {
+    "en": "Save quiz and cards",
+    "ctx": "save button in spaced mode",
+    "vars": [],
+    "es": "Guardar cuestionario y tarjetas"
+  },
+  "card-generator-modal_0043": {
+    "en": "Create cards",
+    "ctx": "save button in notes mode",
+    "vars": [],
+    "es": "Crear tarjetas"
+  },
+  "card-generator-modal_0044": {
+    "en": "The AI returned no usable cards. Try a different prompt or source.",
+    "ctx": "empty generation error",
+    "vars": [],
+    "es": "La IA no devolvió ninguna tarjeta útil. Prueba con otra instrucción u otra fuente."
+  },
+  "card-generator-modal_0045": {
+    "en": "Could not generate flashcards.",
+    "ctx": "generation failure fallback",
+    "vars": [],
+    "es": "No se pudieron generar las tarjetas."
+  },
+  "card-generator-modal_0046.one": {
+    "en": "Created {count} card.",
+    "ctx": "cards created notice",
+    "vars": [],
+    "es": "Se ha creado {count} tarjeta."
+  },
+  "card-generator-modal_0046.other": {
+    "en": "Created {count} cards.",
+    "ctx": "cards created notice",
+    "vars": [],
+    "es": "Se han creado {count} tarjetas."
+  },
+  "card-generator-modal_0047": {
+    "en": "Nothing new was written.",
+    "ctx": "zero cards created notice",
+    "vars": [],
+    "es": "No se ha escrito nada nuevo."
+  },
+  "card-generator-modal_0048": {
+    "en": "Could not write the generated cards.",
+    "ctx": "write failure fallback",
+    "vars": [],
+    "es": "No se pudieron escribir las tarjetas generadas."
   }
 }

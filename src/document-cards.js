@@ -161,7 +161,7 @@ class DocumentCardsModal extends QtModal {
     this.deckInput.value = str(this.options.deck).trim() || str(this.plugin.settings.cards.defaultDeck).trim() || "Imported";
     const aiLabel = this.contentEl.createEl("label", { cls: "qt-row" });
     this.aiInput = aiLabel.createEl("input", { type: "checkbox", attr: { "aria-label": t("document-cards_0012") } });
-    aiLabel.appendText(" Use AI only if local extraction finds no cards");
+    aiLabel.appendText(t("document-cards_0024"));
     const scan = this.contentEl.createEl("button", { text: t("document-cards_0013"), cls: "mod-cta" });
     scan.addEventListener("click", () => this.scan());
     this.status = this.contentEl.createDiv({ cls: "qt-hint" });
@@ -186,7 +186,7 @@ class DocumentCardsModal extends QtModal {
         progress: (message) => this.status.setText(message),
       });
     } catch (error) {
-      this.status.setText(str(error && error.message) || "Could not read that document.");
+      this.status.setText(str(error && error.message) || t("document-cards_0025"));
       return;
     }
     const p = this.preview;

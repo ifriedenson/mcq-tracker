@@ -164,5 +164,17 @@
     "es": "No se pudieron importar estas tarjetas.",
     "ctx": "import failure fallback",
     "vars": []
+  },
+  "document-cards_0024": {
+    "en": " Use AI only if local extraction finds no cards",
+    "es": " Usar la IA solo si la extracción local no encuentra tarjetas",
+    "ctx": "ai fallback label (human)",
+    "vars": []
+  },
+  "document-cards_0025": {
+    "en": "Could not read that document.",
+    "es": "No se pudo leer ese documento.",
+    "ctx": "read failure fallback (human)",
+    "vars": []
   }
 }

@@ -998,5 +998,263 @@
     "es": "Próxima clase",
     "ctx": "today view (human)",
     "vars": []
+  },
+  "today-view_0105": {
+    "en": "Pick a PDF",
+    "es": "Elige un PDF",
+    "ctx": "setup step title (human)",
+    "vars": []
+  },
+  "today-view_0106": {
+    "en": "Choose a lecture PDF to study.",
+    "es": "Elige un PDF de tus apuntes para estudiar.",
+    "ctx": "setup step hint (human)",
+    "vars": []
+  },
+  "today-view_0107": {
+    "en": "Import a file",
+    "es": "Importar un archivo",
+    "ctx": "setup step button (human)",
+    "vars": []
+  },
+  "today-view_0108": {
+    "en": "Generate questions",
+    "es": "Generar preguntas",
+    "ctx": "setup step title and button (human)",
+    "vars": []
+  },
+  "today-view_0109": {
+    "en": "Turn your material into quiz questions.",
+    "es": "Convierte tu material en preguntas de prueba.",
+    "ctx": "setup step hint (human)",
+    "vars": []
+  },
+  "today-view_0110": {
+    "en": "Review 5 flashcards",
+    "es": "Repasar 5 tarjetas",
+    "ctx": "setup step title (human)",
+    "vars": []
+  },
+  "today-view_0111": {
+    "en": "{n} reviewed — nice work.",
+    "es": "{n} repasadas. Buen trabajo.",
+    "ctx": "setup step hint when done (human)",
+    "vars": ["n"]
+  },
+  "today-view_0112": {
+    "en": "{done} of {goal} reviewed",
+    "es": "{done} de {goal} repasadas",
+    "ctx": "setup step hint progress (human)",
+    "vars": ["done", "goal"]
+  },
+  "today-view_0113": {
+    "en": "Open flashcards",
+    "es": "Abrir tarjetas",
+    "ctx": "setup step and review button (human)",
+    "vars": []
+  },
+  "today-view_0114.one": {
+    "en": "FRQ: {title} · {count} missed rubric line",
+    "es": "FRQ: {title} · {count} línea de rúbrica pendiente",
+    "ctx": "study plan FRQ line one (human)",
+    "vars": ["title"]
+  },
+  "today-view_0114.other": {
+    "en": "FRQ: {title} · {count} missed rubric lines",
+    "es": "FRQ: {title} · {count} líneas de rúbrica pendientes",
+    "ctx": "study plan FRQ line other (human)",
+    "vars": ["title"]
+  },
+  "today-view_0115": {
+    "en": "FRQ: {title} · no missed rubric lines",
+    "es": "FRQ: {title} · sin líneas de rúbrica pendientes",
+    "ctx": "study plan FRQ line none (human)",
+    "vars": ["title"]
+  },
+  "today-view_0116": {
+    "en": "FRQ prompts for this course are scheduled for later this week.",
+    "es": "Las preguntas FRQ de esta asignatura están programadas para más adelante esta semana.",
+    "ctx": "study plan FRQ later (human)",
+    "vars": []
+  },
+  "today-view_0117.one": {
+    "en": "{count} free-response prompt due",
+    "es": "{count} pregunta de desarrollo pendiente",
+    "ctx": "FRQ due kicker one (human)",
+    "vars": []
+  },
+  "today-view_0117.other": {
+    "en": "{count} free-response prompts due",
+    "es": "{count} preguntas de desarrollo pendientes",
+    "ctx": "FRQ due kicker other (human)",
+    "vars": []
+  },
+  "today-view_0118": {
+    "en": "Today is complete",
+    "es": "Hoy está completo",
+    "ctx": "daily quiz done title (human)",
+    "vars": []
+  },
+  "today-view_0119.one": {
+    "en": "{count} question today",
+    "es": "{count} pregunta hoy",
+    "ctx": "daily quiz count one (human)",
+    "vars": []
+  },
+  "today-view_0119.other": {
+    "en": "{count} questions today",
+    "es": "{count} preguntas hoy",
+    "ctx": "daily quiz count other (human)",
+    "vars": []
+  },
+  "today-view_0120": {
+    "en": "Ready to review",
+    "es": "Listo para repasar",
+    "ctx": "flashcards kicker due (human)",
+    "vars": []
+  },
+  "today-view_0121": {
+    "en": "All caught up",
+    "es": "Todo al día",
+    "ctx": "flashcards kicker empty (human)",
+    "vars": []
+  },
+  "today-view_0122.one": {
+    "en": "{count} flashcard due or new",
+    "es": "{count} tarjeta pendiente o nueva",
+    "ctx": "flashcards due one (human)",
+    "vars": []
+  },
+  "today-view_0122.other": {
+    "en": "{count} flashcards due or new",
+    "es": "{count} tarjetas pendientes o nuevas",
+    "ctx": "flashcards due other (human)",
+    "vars": []
+  },
+  "today-view_0123.one": {
+    "en": "{count} flashcard in your decks",
+    "es": "{count} tarjeta en tus mazos",
+    "ctx": "flashcards total one (human)",
+    "vars": []
+  },
+  "today-view_0123.other": {
+    "en": "{count} flashcards in your decks",
+    "es": "{count} tarjetas en tus mazos",
+    "ctx": "flashcards total other (human)",
+    "vars": []
+  },
+  "today-view_0124.one": {
+    "en": "Pending AI grade",
+    "es": "Calificación de IA pendiente",
+    "ctx": "pending grade kicker one (human)",
+    "vars": []
+  },
+  "today-view_0124.other": {
+    "en": "{count} pending AI grades",
+    "es": "{count} calificaciones de IA pendientes",
+    "ctx": "pending grade kicker other (human)",
+    "vars": []
+  },
+  "today-view_0125": {
+    "en": "Review flashcards",
+    "es": "Repasar tarjetas",
+    "ctx": "review button (human)",
+    "vars": []
+  },
+  "today-view_0126": {
+    "en": "Pause",
+    "es": "Pausar",
+    "ctx": "focus button (human)",
+    "vars": []
+  },
+  "today-view_0127": {
+    "en": "Resume",
+    "es": "Continuar",
+    "ctx": "focus button (human)",
+    "vars": []
+  },
+  "today-view_0128": {
+    "en": "Class",
+    "es": "Clase",
+    "ctx": "class fallback title (human)",
+    "vars": []
+  },
+  "today-view_0129": {
+    "en": "Exam",
+    "es": "Examen",
+    "ctx": "exam fallback title (human)",
+    "vars": []
+  },
+  "today-view_0130": {
+    "en": "Could not attach that resource.",
+    "es": "No se pudo adjuntar ese recurso.",
+    "ctx": "attach error (human)",
+    "vars": []
+  },
+  "today-view_0131": {
+    "en": "Could not detach that resource.",
+    "es": "No se pudo quitar ese recurso.",
+    "ctx": "detach error (human)",
+    "vars": []
+  },
+  "today-view_0132": {
+    "en": "{start}–{end} · {duration}",
+    "es": "{start}–{end} · {duration}",
+    "ctx": "class time range (human)",
+    "vars": ["start", "end", "duration"]
+  },
+  "today-view_0133": {
+    "en": "questions due today",
+    "es": "preguntas pendientes de hoy",
+    "ctx": "practice session label (human)",
+    "vars": []
+  },
+  "today-view_0134": {
+    "en": "available questions",
+    "es": "preguntas disponibles",
+    "ctx": "practice session label (human)",
+    "vars": []
+  },
+  "today-view_0135": {
+    "en": "Turn on AI features and the Cards AI fallback first.",
+    "es": "Activa las funciones de IA y el modo de IA de tarjetas primero.",
+    "ctx": "grade error (human)",
+    "vars": []
+  },
+  "today-view_0136.one": {
+    "en": "Graded {graded}; {count} answer still waiting.",
+    "es": "Calificadas {graded}; {count} respuesta aún pendiente.",
+    "ctx": "grade status one (human)",
+    "vars": ["graded"]
+  },
+  "today-view_0136.other": {
+    "en": "Graded {graded}; {count} answers still waiting.",
+    "es": "Calificadas {graded}; {count} respuestas aún pendientes.",
+    "ctx": "grade status other (human)",
+    "vars": ["graded"]
+  },
+  "today-view_0137.one": {
+    "en": "Graded {graded} pending answer.",
+    "es": "Calificada {graded} respuesta pendiente.",
+    "ctx": "grade status one (human)",
+    "vars": ["graded"]
+  },
+  "today-view_0137.other": {
+    "en": "Graded {graded} pending answers.",
+    "es": "Calificadas {graded} respuestas pendientes.",
+    "ctx": "grade status other (human)",
+    "vars": ["graded"]
+  },
+  "today-view_0138": {
+    "en": "No typed answers are waiting for an AI grade.",
+    "es": "No hay respuestas escritas esperando calificación de IA.",
+    "ctx": "grade status empty (human)",
+    "vars": []
+  },
+  "today-view_0139": {
+    "en": "Could not grade pending answers.",
+    "es": "No se pudieron calificar las respuestas pendientes.",
+    "ctx": "grade error (human)",
+    "vars": []
   }
 }

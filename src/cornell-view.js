@@ -40,7 +40,7 @@ function renderCornellBlock(plugin, source, el) {
   const box = el.createDiv({ cls: "qt-cornell" });
   const head = box.createDiv({ cls: "qt-cornell-head" });
   const titleWrap = head.createDiv({ cls: "qt-cornell-title-wrap" });
-  titleWrap.createDiv({ cls: "qt-cornell-title", text: parsed.title || "Cornell note" });
+  titleWrap.createDiv({ cls: "qt-cornell-title", text: parsed.title || t("cornell-view_0009") });
   if (parsed.course) titleWrap.createDiv({ cls: "qt-cornell-course", text: parsed.course });
   const recall = head.createEl("button", { cls: "qt-cornell-recall", text: t("cornell-view_0002") });
   recall.setAttr("aria-pressed", "false");
@@ -74,7 +74,7 @@ function renderCornellBlock(plugin, source, el) {
     const margin = marginColumn ? marginColumn.createDiv({ cls: "qt-cornell-margin" }) : null;
     if (margin) margin.createDiv({ cls: "qt-cornell-margin-text", text: row.margin || "" });
     const reveal = note.createEl("button", { cls: "qt-cornell-reveal", text: t("cornell-view_0007") });
-    reveal.setAttr("aria-label", `Reveal note ${index + 1}`);
+    reveal.setAttr("aria-label", t("cornell-view_0010", { index: index + 1 }));
     reveal.addEventListener("click", () => {
       text.toggleClass("is-hidden", false);
       if (margin) margin.toggleClass("is-hidden", false);
@@ -85,7 +85,7 @@ function renderCornellBlock(plugin, source, el) {
 
   const setHiding = (next) => {
     hiding = next;
-    recall.setText(hiding ? "Show notes" : "Start recall");
+    recall.setText(hiding ? t("cornell-view_0011") : t("cornell-view_0002"));
     recall.setAttr("aria-pressed", hiding ? "true" : "false");
     for (const row of rows) {
       row.note.toggleClass("is-hidden", hiding);

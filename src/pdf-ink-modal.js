@@ -15,7 +15,7 @@ const { t, tp } = require("./strings");
 
 const TOOL_LABELS = { pen: "pdf-ink-modal_0051", highlighter: "pdf-ink-modal_0052", text: "pdf-ink-modal_0013", highlight: "pdf-ink-modal_0053", underline: "pdf-ink-modal_0054", strike: "pdf-ink-modal_0055", box: "pdf-ink-modal_0056", select: "pdf-ink-modal_0057", eraser: "pdf-ink-modal_0058" };
 const MARK_TOOLS = ["highlight", "underline", "strike", "box", "select"];
-const COLOR_LABELS = { yellow: "Yellow", green: "Green", blue: "Blue", red: "Red", purple: "Purple", gray: "Gray" };
+const COLOR_LABELS = { yellow: "pdf-ink-modal_0082", green: "pdf-ink-modal_0083", blue: "pdf-ink-modal_0084", red: "pdf-ink-modal_0085", purple: "pdf-ink-modal_0086", gray: "pdf-ink-modal_0087" };
 const SIZE_PRESETS = {
   thin: { pen: 0.0018, highlighter: 0.012 },
   medium: { pen: 0.003, highlighter: 0.018 },
@@ -100,7 +100,7 @@ class TextBoxPromptModal extends QtModal {
     this.modalEl.addClass("qt-pdf-ink-prompt");
     const el = this.contentEl;
     el.empty();
-    el.createEl("h3", { text: this.options.title || "Text box" });
+    el.createEl("h3", { text: this.options.title || t("pdf-ink-modal_0072") });
     el.createEl("p", {
       cls: "setting-item-description",
       text: t("pdf-ink-modal_0014"),
@@ -349,7 +349,7 @@ class PdfInkModal extends QtModal {
     this.applyPageAnnotations(target);
     if (this.plugin.rememberPdfPage) this.plugin.rememberPdfPage(this.pdfPath, this.page);
     this.redrawAll();
-    if (!opts.silent) this.setStatus(`Page ${this.page} of ${this.total || "?"}.`);
+    if (!opts.silent) this.setStatus(t("pdf-ink-modal_0073", { page: this.page, total: this.total || "?" }));
     return this.page;
   }
 
@@ -434,7 +434,10 @@ class PdfInkModal extends QtModal {
     });
 
     new Setting(el).setName(t("pdf-ink-modal_0010")).addDropdown((d) => {
-      for (const color of INK_COLORS) d.addOption(color, COLOR_LABELS[color]);
+      for (const color of INK_COLORS) {
+        const colorKey = COLOR_LABELS[color];
+        d.addOption(color, colorKey ? t(colorKey) : color); // i18n-allow-dynamic: colorKey is always one of the COLOR_LABELS literals above
+      }
       d.setValue(this.color).onChange((v) => {
         this.color = INK_COLORS.includes(v) ? v : "blue";
       });
@@ -483,7 +486,7 @@ class PdfInkModal extends QtModal {
     this.sidebarEl = layout.createDiv({ cls: "qt-pdf-ink-sidebar-host" });
     if (!this.sidebarOpen) this.sidebarEl.addClass("is-collapsed");
     this.renderSidebarPanel();
-    if (this.busy) this.setStatus("Loading…");
+    if (this.busy) this.setStatus(t("pdf-ink-modal_0074"));
   }
 
   async loadPage() {
@@ -495,7 +498,7 @@ class PdfInkModal extends QtModal {
     if (!this.stageEl) return;
     const token = ++this.loadToken;
     this.busy = true;
-    this.setStatus("Rendering all pages…");
+    this.setStatus(t("pdf-ink-modal_0075"));
     try {
       const file = this.app.vault.getAbstractFileByPath(this.pdfPath);
       if (!file || !(file instanceof TFile)) throw new Error(t("pdf-ink-modal_0040"));
@@ -543,9 +546,9 @@ class PdfInkModal extends QtModal {
       if (token !== this.loadToken) return;
       this.applyPageAnnotations(this.page);
       this.redrawAll();
-      const warning = this.savedHash && this.savedHash !== hash ? " The PDF changed since its annotations were saved; check that the page still matches." : "";
-      const backlinks = this.backlinkCount ? ` ${this.backlinkCount} backlink highlight${this.backlinkCount === 1 ? "" : "s"} from notes.` : "";
-      this.setStatus(`${this.total} page${this.total === 1 ? "" : "s"} ready. Scroll or jump, then draw and Save.${warning}${backlinks}`);
+      const warning = this.savedHash && this.savedHash !== hash ? t("pdf-ink-modal_0076") : "";
+      const backlinks = this.backlinkCount ? tp("pdf-ink-modal_0077", this.backlinkCount) : "";
+      this.setStatus(tp("pdf-ink-modal_0078", this.total, { warning, backlinks }));
       if (this.plugin.rememberPdfPage) this.plugin.rememberPdfPage(this.pdfPath, this.page);
     } catch (e) {
       if (token === this.loadToken) this.setStatus(e && e.message ? e.message : String(e));
@@ -1085,7 +1088,7 @@ class PdfInkModal extends QtModal {
   editHighlightNote(existing) {
     new TextBoxPromptModal(
       this.app,
-      { title: "Edit highlight note", text: existing.note || "" },
+      { title: t("pdf-ink-modal_0079"), text: existing.note || "" },
       (value) => {
         this.pushHistory();
         existing.note = String(value || "").trim();
@@ -1098,7 +1101,7 @@ class PdfInkModal extends QtModal {
   editTextBox(point, existing) {
     new TextBoxPromptModal(
       this.app,
-      { title: existing ? "Edit text box" : "Add text box", text: existing ? existing.text : "" },
+      { title: existing ? t("pdf-ink-modal_0080") : t("pdf-ink-modal_0081"), text: existing ? existing.text : "" },
       (value) => {
         const text = String(value || "").trim();
         if (existing) {

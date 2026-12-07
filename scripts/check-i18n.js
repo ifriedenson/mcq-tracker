@@ -235,24 +235,7 @@ for (const key of enKeys) {
 // Raw literals left in converted user-facing positions. Files still awaiting
 // conversion are listed in RAW_EXEMPT with their owner batch; the list must
 // shrink to zero — a stale entry (file fully converted) fails too.
-const RAW_EXEMPT = new Set([
-  "agent-view.js",
-
-  "calendar-view.js",
-  "card-generator-modal.js",
-  "cornell-view.js",
-
-  "document-cards.js",
-
-  "pdf-editor-modal.js",
-  "pdf-ink-modal.js",
-  "quiz-generator-modal.js",
-
-  "reading-view.js",
-  "study-workspace-view.js",
-  "tally-view.js",
-  "today-view.js",
-]);
+const RAW_EXEMPT = new Set([]);
 const rawPatterns = [
   /new Notice\(\s*["'`]/,
   /\.setText\(\s*["'`]/,
@@ -269,6 +252,9 @@ const rawPatterns = [
   /\b(?:confirm|prompt)\(\s*["'`]/,
   /(?:addRibbonIcon|addModuleRibbon)\([^)\n]*,\s*["'`]/,
 ];
+// A catalogue key used as a value (STATUS_LABELS maps, key registries):
+// lowercase stem + underscore words, never prose (prose has spaces/capitals).
+const isKeyLiteral = (lit) => /^[a-z][a-z0-9.-]*_[a-z0-9][a-z0-9_.]*$/.test(lit);
 // Every rawPatterns hit whose line carries no English words of its own is
 // data, not prose: empty literals, dynamic-only templates, symbols, counts.
 const rawHits = (text) => {
@@ -276,6 +262,9 @@ const rawHits = (text) => {
   for (const line of text.split("\n")) {
     const trimmed = line.trim();
     if (trimmed.startsWith("//") || trimmed.startsWith("*")) continue;
+    // Dynamic data compositions carry an explicit marker (same marker the
+    // non-literal lookup audit honours): their words are variable names.
+    if (/i18n-allow-dynamic/.test(line)) continue;
     for (const pattern of rawPatterns) {
       const rx = new RegExp(pattern.source, "g");
       for (const m of line.matchAll(rx)) {
@@ -294,6 +283,7 @@ const rawHits = (text) => {
         }
         const words = quote === "`" ? lit.replace(/\$\{[^}]*\}/g, "") : lit;
         if (!/[A-Za-z]{3,}/.test(words)) continue;
+        if (isKeyLiteral(lit)) continue; // catalogue keys travel as values
         hits.push(`${pattern} :: ${trimmed.slice(0, 120)}`);
       }
     }

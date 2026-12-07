@@ -452,5 +452,128 @@
     "es": " (solo lectura)",
     "ctx": "pass-2 conversion (human)",
     "vars": []
+  },
+  "pdf-ink-modal_0072": {
+    "en": "Text box",
+    "es": "Cuadro de texto",
+    "ctx": "prompt title",
+    "vars": []
+  },
+  "pdf-ink-modal_0073": {
+    "en": "Page {page} of {total}.",
+    "es": "Página {page} de {total}.",
+    "ctx": "status",
+    "vars": [
+      "page",
+      "total"
+    ]
+  },
+  "pdf-ink-modal_0074": {
+    "en": "Loading…",
+    "es": "Cargando…",
+    "ctx": "status",
+    "vars": []
+  },
+  "pdf-ink-modal_0075": {
+    "en": "Rendering all pages…",
+    "es": "Representando todas las páginas…",
+    "ctx": "status",
+    "vars": []
+  },
+  "pdf-ink-modal_0076": {
+    "en": " The PDF changed since its annotations were saved; check that the page still matches.",
+    "es": " El PDF cambió desde que se guardaron sus anotaciones; comprueba que la página siga coincidiendo.",
+    "ctx": "status note",
+    "vars": []
+  },
+  "pdf-ink-modal_0079": {
+    "en": "Edit highlight note",
+    "es": "Editar nota de resaltado",
+    "ctx": "prompt title",
+    "vars": []
+  },
+  "pdf-ink-modal_0080": {
+    "en": "Edit text box",
+    "es": "Editar cuadro de texto",
+    "ctx": "prompt title",
+    "vars": []
+  },
+  "pdf-ink-modal_0081": {
+    "en": "Add text box",
+    "es": "Añadir cuadro de texto",
+    "ctx": "prompt title",
+    "vars": []
+  },
+  "pdf-ink-modal_0082": {
+    "en": "Yellow",
+    "es": "Amarillo",
+    "ctx": "colour option",
+    "vars": []
+  },
+  "pdf-ink-modal_0083": {
+    "en": "Green",
+    "es": "Verde",
+    "ctx": "colour option",
+    "vars": []
+  },
+  "pdf-ink-modal_0084": {
+    "en": "Blue",
+    "es": "Azul",
+    "ctx": "colour option",
+    "vars": []
+  },
+  "pdf-ink-modal_0085": {
+    "en": "Red",
+    "es": "Rojo",
+    "ctx": "colour option",
+    "vars": []
+  },
+  "pdf-ink-modal_0086": {
+    "en": "Purple",
+    "es": "Morado",
+    "ctx": "colour option",
+    "vars": []
+  },
+  "pdf-ink-modal_0087": {
+    "en": "Gray",
+    "es": "Gris",
+    "ctx": "colour option",
+    "vars": []
+  },
+  "pdf-ink-modal_0077.one": {
+    "en": " {count} backlink highlight from notes.",
+    "es": " {count} resaltado de enlace de notas.",
+    "ctx": "status note (one)",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-ink-modal_0077.other": {
+    "en": " {count} backlink highlights from notes.",
+    "es": " {count} resaltados de enlace de notas.",
+    "ctx": "status note (other)",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-ink-modal_0078.one": {
+    "en": "{count} page ready. Scroll or jump, then draw and Save.{warning}{backlinks}",
+    "es": "{count} página lista. Desplázate o salta, dibuja y guarda.{warning}{backlinks}",
+    "ctx": "status (one)",
+    "vars": [
+      "count",
+      "warning",
+      "backlinks"
+    ]
+  },
+  "pdf-ink-modal_0078.other": {
+    "en": "{count} pages ready. Scroll or jump, then draw and Save.{warning}{backlinks}",
+    "es": "{count} páginas listas. Desplázate o salta, dibuja y guarda.{warning}{backlinks}",
+    "ctx": "status (other)",
+    "vars": [
+      "count",
+      "warning",
+      "backlinks"
+    ]
   }
 }

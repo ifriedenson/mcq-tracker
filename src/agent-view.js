@@ -151,7 +151,7 @@ class AgentView extends ItemView {
     searchRow.createEl("button", { text: t("agent-view_0031") }).addEventListener("click", () => this.search());
     const contextLabel = body.createEl("label", { cls: "qt-agent-search-toggle" });
     this.vaultToggle = contextLabel.createEl("input", { type: "checkbox", attr: { "aria-label": t("agent-view_0032") } });
-    contextLabel.appendText(" Include a full-vault file index in chat (opt-in)");
+    contextLabel.appendText(t("agent-view_0055"));
     this.vaultToggle.addEventListener("change", () => {
       this.includeVaultIndex = this.vaultToggle.checked;
     });
@@ -589,7 +589,7 @@ class AgentView extends ItemView {
     if (key && !project) return false;
     target.project = project ? project.id : "";
     this.updateTab(target, { project: target.project });
-    new Notice(project ? `This chat is in the project "${project.name}".` : "This chat is no longer in a project.", 5000);
+    new Notice(project ? t("agent-view_0056", { name: project.name }) : t("agent-view_0057"), 5000);
     return true;
   }
 
@@ -647,7 +647,7 @@ class AgentView extends ItemView {
       const wrap = this.tabBar.createDiv({
         cls: `qt-chat-tab${tab.id === this.activeTabId ? " is-active" : ""}`,
       });
-      const label = tab.title || (tab.messages.length ? titleFromMessages(tab.messages) : "New chat");
+      const label = tab.title || (tab.messages.length ? titleFromMessages(tab.messages) : t("agent-view_0058"));
       const open = wrap.createEl("button", {
         cls: "qt-chat-tab-open",
         text: t("agent-view_0048", {
@@ -1230,7 +1230,7 @@ class AgentView extends ItemView {
     }
     const pending = panel.send(value);
     if (pending && typeof pending.catch === "function") {
-      pending.catch((e) => new Notice(str(e && e.message ? e.message : e) || "Quick Chat could not send.", 8000));
+      pending.catch((e) => new Notice(str(e && e.message ? e.message : e) || t("agent-view_0059"), 8000));
     }
     return true;
   }
@@ -1349,12 +1349,12 @@ class AgentView extends ItemView {
     if (this.searchDetails) this.searchDetails.open = true;
     this.resultsEl.setText(t("agent-view_0024"));
     this.resultsEl.setAttr("aria-busy", "true");
-    this.announceResults("Searching…");
+    this.announceResults(t("agent-view_0060"));
     try {
       this.results = await searchVault(this.app, query, 8);
     } catch (error) {
       this.results = [];
-      this.paintResults(str(error && error.message) || "Search failed.");
+      this.paintResults(str(error && error.message) || t("agent-view_0061"));
       return;
     }
     this.paintResults();

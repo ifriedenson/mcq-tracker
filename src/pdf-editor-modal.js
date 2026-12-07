@@ -70,6 +70,16 @@ const { t, tp } = require("./strings");
 
 const MAX_THUMBNAILS = 24;
 const THUMBNAIL_SCALE = 0.45;
+/* Crop-side words shown beside their inputs (the state key stays English). */
+const SIDE_LABELS = { top: "pdf-editor-modal_0114", right: "pdf-editor-modal_0115", bottom: "pdf-editor-modal_0116", left: "pdf-editor-modal_0117" };
+/* Dropdown ids with catalogue-backed display names; unknown ids show raw. */
+const OPTION_LABELS = {
+  yellow: "pdf-editor-modal_0227", green: "pdf-editor-modal_0228", blue: "pdf-editor-modal_0229", red: "pdf-editor-modal_0230", purple: "pdf-editor-modal_0231", gray: "pdf-editor-modal_0232",
+  "top-left": "pdf-editor-modal_0233", "top-center": "pdf-editor-modal_0234", "top-right": "pdf-editor-modal_0235", "middle-left": "pdf-editor-modal_0236", "middle-center": "pdf-editor-modal_0237", "middle-right": "pdf-editor-modal_0238", "bottom-left": "pdf-editor-modal_0239", "bottom-center": "pdf-editor-modal_0240", "bottom-right": "pdf-editor-modal_0241",
+  rectangle: "pdf-editor-modal_0242", ellipse: "pdf-editor-modal_0243", line: "pdf-editor-modal_0244", none: "pdf-editor-modal_0245",
+  url: "pdf-editor-modal_0246", page: "pdf-editor-modal_0247", named: "pdf-editor-modal_opt_named", keep: "pdf-editor-modal_0248", solid: "pdf-editor-modal_0249", dashed: "pdf-editor-modal_0250", beveled: "pdf-editor-modal_0251", inset: "pdf-editor-modal_0252", underline: "pdf-editor-modal_0253", dotted: "pdf-editor-modal_0254", custom: "pdf-editor-modal_0255",
+  invert: "pdf-editor-modal_0256", outline: "pdf-editor-modal_0257", push: "pdf-editor-modal_0258", text: "pdf-editor-modal_0259", checkbox: "pdf-editor-modal_0260", dropdown: "pdf-editor-modal_0261", radio: "pdf-editor-modal_0262", launch: "pdf-editor-modal_opt_launch", remote: "pdf-editor-modal_opt_remote",
+};
 /* One undo step per action; the opened file is always kept as state zero. */
 const HISTORY_LIMIT_STEPS = HISTORY_LIMIT;
 
@@ -184,7 +194,7 @@ class PdfEditorModal extends QtModal {
       fieldHeight: "24",
       fieldValue: "",
       fieldSelect: "",
-      fieldOptions: "Small, Medium, Large",
+      fieldOptions: t("pdf-editor-modal_0425"),
       fieldChecked: false,
       fieldManage: "",
       fieldRename: "",
@@ -274,7 +284,7 @@ class PdfEditorModal extends QtModal {
       cls: "setting-item-description",
       text: t("pdf-editor-modal_0005"),
     });
-    el.createDiv({ cls: "qt-hint qt-pdf-editor-file", text: this.pdfPath || "No PDF chosen" });
+    el.createDiv({ cls: "qt-hint qt-pdf-editor-file", text: this.pdfPath || t("pdf-editor-modal_0379") });
 
     const bar = el.createDiv({ cls: "qt-row qt-pdf-editor-toolbar" });
     const addPages = bar.createEl("button", { text: t("pdf-editor-modal_0006"), cls: "qt-grow", attr: { "aria-label": t("pdf-editor-modal_0007") } });
@@ -310,7 +320,7 @@ class PdfEditorModal extends QtModal {
     this.contentHost = el.createDiv({ cls: "qt-pdf-editor-content" });
     this.actionsEl = el.createDiv({ cls: "qt-pdf-editor-footer" });
     this.renderHistory();
-    this.setStatus("Loading the PDF…");
+    this.setStatus(t("pdf-editor-modal_0309"));
   }
 
   setStatus(message) {
@@ -360,19 +370,19 @@ class PdfEditorModal extends QtModal {
     const undoLabel = this.history ? nextUndoLabel(this.history) : "";
     const redoLabel = this.history ? nextRedoLabel(this.history) : "";
     if (this.undoButton) {
-      this.undoButton.setText(undoLabel ? `Undo ${undoLabel}` : "Undo");
+      this.undoButton.setText(undoLabel ? t("pdf-editor-modal_0272", { label: undoLabel }) : t("pdf-editor-modal_0273"));
       this.undoButton.disabled = !undoLabel;
-      this.undoButton.setAttribute("aria-label", undoLabel ? `Undo ${undoLabel}` : "Nothing to undo");
-      this.undoButton.setAttribute("title", undoLabel ? `Undo ${undoLabel} (Ctrl/Cmd+Z)` : "Nothing to undo");
+      this.undoButton.setAttribute("aria-label", undoLabel ? t("pdf-editor-modal_0272", { label: undoLabel }) : t("pdf-editor-modal_0274"));
+      this.undoButton.setAttribute("title", undoLabel ? t("pdf-editor-modal_0275", { label: undoLabel }) : t("pdf-editor-modal_0274"));
     }
     if (this.redoButton) {
-      this.redoButton.setText(redoLabel ? `Redo ${redoLabel}` : "Redo");
+      this.redoButton.setText(redoLabel ? t("pdf-editor-modal_0276", { label: redoLabel }) : t("pdf-editor-modal_0277"));
       this.redoButton.disabled = !redoLabel;
-      this.redoButton.setAttribute("aria-label", redoLabel ? `Redo ${redoLabel}` : "Nothing to redo");
-      this.redoButton.setAttribute("title", redoLabel ? `Redo ${redoLabel} (Shift+Ctrl/Cmd+Z)` : "Nothing to redo");
+      this.redoButton.setAttribute("aria-label", redoLabel ? t("pdf-editor-modal_0276", { label: redoLabel }) : t("pdf-editor-modal_0278"));
+      this.redoButton.setAttribute("title", redoLabel ? t("pdf-editor-modal_0279", { label: redoLabel }) : t("pdf-editor-modal_0278"));
     }
     if (this.historyHint) {
-      this.historyHint.setText(this.history ? `${historySummary(this.history)} Ctrl/Cmd+Z undoes, Shift+Ctrl/Cmd+Z redoes.` : "");
+      this.historyHint.setText(this.history ? t("pdf-editor-modal_0280", { summary: historySummary(this.history) }) : "");
     }
   }
 
@@ -398,8 +408,8 @@ class PdfEditorModal extends QtModal {
   runMutation(label, task, after) {
     return this.enqueueTask(async () => {
       if (this.saving) {
-        this.setStatus("The copy is being written; wait for it to finish.");
-        return { ok: false, reason: "saving", message: "The copy is being written." };
+        this.setStatus(t("pdf-editor-modal_0310"));
+        return { ok: false, reason: "saving", message: t("pdf-editor-modal_0310") };
       }
       let result;
       try {
@@ -410,8 +420,8 @@ class PdfEditorModal extends QtModal {
         return { ok: false, reason: "error", message };
       }
       if (!result || result.ok === false) {
-        this.setStatus(result && result.message ? result.message : "That change could not be applied.");
-        return result || { ok: false, reason: "refused", message: "That change could not be applied." };
+        this.setStatus(result && result.message ? result.message : t("pdf-editor-modal_0311"));
+        return result || { ok: false, reason: "refused", message: t("pdf-editor-modal_0311") };
       }
       const saved = await savePdf(this.doc);
       if (!saved.ok) {
@@ -456,7 +466,7 @@ class PdfEditorModal extends QtModal {
   /** Restores a stored state's bytes; nothing is replayed from UI fields. */
   async stepHistory(direction) {
     if (this.saving) {
-      this.setStatus("The copy is being written; wait for it to finish.");
+      this.setStatus(t("pdf-editor-modal_0310"));
       return { ok: false, reason: "saving" };
     }
     const step = direction === "redo" ? redoStep(this.history) : undoStep(this.history);
@@ -465,7 +475,7 @@ class PdfEditorModal extends QtModal {
       return step;
     }
     const entry = step.entry;
-    const loaded = entry.bytes ? await loadEditorDocument(entry.bytes) : { ok: false, message: "That step has no saved bytes." };
+    const loaded = entry.bytes ? await loadEditorDocument(entry.bytes) : { ok: false, message: t("pdf-editor-modal_0312") };
     if (!loaded.ok) {
       this.setStatus(loaded.message);
       return loaded;
@@ -481,7 +491,7 @@ class PdfEditorModal extends QtModal {
     this.renderContent();
     this.renderFooter();
     this.renderHistory();
-    this.setStatus(`${direction === "undo" ? "Undid" : "Redid"} ${step.label}. Nothing is written until you save a copy.`);
+          this.setStatus(direction === "undo" ? t("pdf-editor-modal_0313", { label: step.label }) : t("pdf-editor-modal_0314", { label: step.label }));
     await this.refreshPreviews();
     return { ok: true, label: step.label };
   }
@@ -499,12 +509,12 @@ class PdfEditorModal extends QtModal {
 
   async load() {
     if (!this.pdfPath) {
-      this.setStatus("Open a PDF first, then run the editor again.");
+      this.setStatus(t("pdf-editor-modal_0315"));
       return;
     }
     const token = ++this.thumbToken;
     this.setBusy(true);
-    this.setStatus("Reading the PDF…");
+    this.setStatus(t("pdf-editor-modal_0316"));
     try {
       const file = this.app.vault.getAbstractFileByPath(this.pdfPath);
       if (!file || !(file instanceof TFile)) throw new Error(t("pdf-editor-modal_0069"));
@@ -530,7 +540,8 @@ class PdfEditorModal extends QtModal {
       this.renderContent();
       this.renderFooter();
       this.renderHistory();
-      this.setStatus(`${this.pages.length} page${this.pages.length === 1 ? "" : "s"}${this.fields.length ? `, ${this.fields.length} form field${this.fields.length === 1 ? "" : "s"}` : ""}. Changes stay in this window until you save a copy.`);
+      const fieldsBit = this.fields.length ? tp("pdf-editor-modal_0317", this.fields.length) : "";
+      this.setStatus(tp("pdf-editor-modal_0318", this.pages.length, { fields: fieldsBit }));
       this.loadThumbnails(token);
     } catch (error) {
       if (token === this.thumbToken) this.setStatus(str(error && error.message ? error.message : error));
@@ -587,7 +598,7 @@ class PdfEditorModal extends QtModal {
       if (url) {
         const image = thumb.createEl("img", { cls: "qt-pdf-editor-image" });
         image.src = url;
-        image.alt = `Preview of page ${page.number}`;
+        image.alt = t("pdf-editor-modal_0271", { number: page.number });
         if (page.rotation) image.style.transform = `rotate(${page.rotation}deg)`;
       } else {
         thumb.createDiv({ cls: "qt-pdf-editor-placeholder", text: String(page.number) });
@@ -597,16 +608,16 @@ class PdfEditorModal extends QtModal {
       meta.createDiv({ cls: "qt-pdf-editor-title", text: t("pdf-editor-modal_0087", { number: page.number }) });
       meta.createDiv({
         cls: "qt-hint",
-        text: `${Math.round(page.width)} × ${Math.round(page.height)} pt${page.rotation ? ` · ${page.rotation}°` : ""}`,
+        text: `${Math.round(page.width)} × ${Math.round(page.height)} pt${page.rotation ? ` · ${page.rotation}°` : ""}`, // i18n-allow-dynamic: data-only composition (dimensions)
       });
 
       const row = card.createDiv({ cls: "qt-row qt-pdf-editor-actions" });
-      this.pageButton(row, "⟲", `Rotate page ${page.number} counter-clockwise`, () => this.rotate(index, -90));
-      this.pageButton(row, "⟳", `Rotate page ${page.number} clockwise`, () => this.rotate(index, 90));
-      this.pageButton(row, "↑", `Move page ${page.number} earlier`, () => this.reorder(index, index - 1), index === 0);
-      this.pageButton(row, "↓", `Move page ${page.number} later`, () => this.reorder(index, index + 1), index === total - 1);
-      this.pageButton(row, "Duplicate", `Duplicate page ${page.number}`, () => this.duplicate(index));
-      this.pageButton(row, "Delete", `Delete page ${page.number}`, () => this.remove(index), total === 1);
+      this.pageButton(row, "⟲", t("pdf-editor-modal_0263", { n: page.number }), () => this.rotate(index, -90));
+      this.pageButton(row, "⟳", t("pdf-editor-modal_0264", { n: page.number }), () => this.rotate(index, 90));
+      this.pageButton(row, "↑", t("pdf-editor-modal_0265", { n: page.number }), () => this.reorder(index, index - 1), index === 0);
+      this.pageButton(row, "↓", t("pdf-editor-modal_0266", { n: page.number }), () => this.reorder(index, index + 1), index === total - 1);
+      this.pageButton(row, t("pdf-editor-modal_0267"), t("pdf-editor-modal_0268", { n: page.number }), () => this.duplicate(index));
+      this.pageButton(row, t("pdf-editor-modal_0269"), t("pdf-editor-modal_0270", { n: page.number }), () => this.remove(index), total === 1);
 
       const select = row.createEl("label", { cls: "qt-pdf-editor-select" });
       const box = select.createEl("input", { type: "checkbox" });
@@ -629,10 +640,10 @@ class PdfEditorModal extends QtModal {
   }
 
   rotate(index, by) {
-    return this.runMutation(`rotate page ${index + 1}`, () => rotatePage(this.doc, index, by), () => {
+    return this.runMutation(t("pdf-editor-modal_0299", { n: index + 1 }), () => rotatePage(this.doc, index, by), () => {
       this.renderPages();
       this.renderFooter();
-      this.setStatus(`Rotated page ${index + 1}. Nothing is written until you save a copy.`);
+      this.setStatus(t("pdf-editor-modal_0319", { n: index + 1 }));
     });
   }
 
@@ -642,7 +653,7 @@ class PdfEditorModal extends QtModal {
       this.setStatus(message);
       return Promise.resolve({ ok: false, reason: "index", message });
     }
-    return this.runMutation("move a page", () => {
+    return this.runMutation(t("pdf-editor-modal_0290"), () => {
       const result = movePage(this.doc, from, to);
       if (result.ok) {
         const [moved] = this.originOrder.splice(from, 1);
@@ -654,13 +665,13 @@ class PdfEditorModal extends QtModal {
       this.syncFields();
       this.renderPages();
       this.renderFooter();
-      const formNote = result.liveForm ? " The live form stays fillable and its values move with the page." : "";
-      this.setStatus(`Moved page ${from + 1} to position ${to + 1}.${formNote} Nothing is written until you save a copy.`);
+      const formNote = result.liveForm ? t("pdf-editor-modal_0320") : "";
+      this.setStatus(t("pdf-editor-modal_0321", { from: from + 1, to: to + 1, note: formNote }));
     });
   }
 
   duplicate(index) {
-    return this.runMutation(`duplicate page ${index + 1}`, async () => {
+    return this.runMutation(t("pdf-editor-modal_0298", { n: index + 1 }), async () => {
       const result = await duplicatePage(this.doc, index);
       if (result.ok) {
         this.originOrder.splice(index + 1, 0, 0);
@@ -672,16 +683,16 @@ class PdfEditorModal extends QtModal {
       this.renderPages();
       this.renderFooter();
       const formNote = result.fields
-        ? " Its live fields were copied with unique names; the source form stays untouched."
+        ? t("pdf-editor-modal_0322")
         : result.liveForm
-          ? " The live form stays fillable."
+          ? t("pdf-editor-modal_0323")
           : "";
-      this.setStatus(`Page ${index + 1} was duplicated.${formNote} Nothing is written until you save a copy.`);
+      this.setStatus(t("pdf-editor-modal_0324", { n: index + 1, note: formNote }));
     });
   }
 
   remove(index) {
-    return this.runMutation(`delete page ${index + 1}`, () => {
+    return this.runMutation(t("pdf-editor-modal_0297", { n: index + 1 }), () => {
       const result = deletePage(this.doc, index);
       if (result.ok) {
         this.originOrder.splice(index, 1);
@@ -692,12 +703,12 @@ class PdfEditorModal extends QtModal {
       this.syncFields();
       this.renderPages();
       this.renderFooter();
-      this.setStatus(`Deleted page ${index + 1}. Nothing is written until you save a copy.`);
+      this.setStatus(t("pdf-editor-modal_0325", { n: index + 1 }));
     });
   }
 
   appendBlank() {
-    return this.runMutation("add a blank page", () => {
+    return this.runMutation(t("pdf-editor-modal_0281"), () => {
       const result = addBlankPage(this.doc, this.originOrder.length);
       if (result.ok) this.originOrder.push(0);
       return result;
@@ -705,7 +716,7 @@ class PdfEditorModal extends QtModal {
       this.syncFields();
       this.renderPages();
       this.renderFooter();
-      this.setStatus("A blank page was added at the end. Nothing is written until you save a copy.");
+      this.setStatus(t("pdf-editor-modal_0326"));
     });
   }
 
@@ -713,7 +724,7 @@ class PdfEditorModal extends QtModal {
   insertBlank() {
     /* the field reads as a position (1 is before the first page) */
     const position = Math.round(Number(this.content.insertAt));
-    return this.runMutation("insert a blank page", () => {
+    return this.runMutation(t("pdf-editor-modal_0287"), () => {
       if (!Number.isInteger(position) || position < 1) {
         return { ok: false, reason: "index", message: "Type a position from 1 to one past the last page." };
       }
@@ -727,7 +738,7 @@ class PdfEditorModal extends QtModal {
       this.syncFields();
       this.renderPages();
       this.renderFooter();
-      this.setStatus(`Inserted a blank page at position ${result.index + 1}. Nothing is written until you save a copy.`);
+      this.setStatus(t("pdf-editor-modal_0327", { n: result.index + 1 }));
     });
   }
 
@@ -754,7 +765,7 @@ class PdfEditorModal extends QtModal {
       this.setStatus(str(error && error.message ? error.message : error));
       return { ok: false, reason: "read" };
     }
-    return this.runMutation(`add pages from ${file.path}`, async () => {
+    return this.runMutation(t("pdf-editor-modal_0296", { path: file.path }), async () => {
       const result = await insertPdfPages(this.doc, bytes, this.originOrder.length);
       if (result.ok) for (let i = 0; i < result.added; i++) this.originOrder.push(0);
       return result;
@@ -762,8 +773,8 @@ class PdfEditorModal extends QtModal {
       this.syncFields();
       this.renderPages();
       this.renderFooter();
-      const formNote = result.fields ? ` (${result.fields} live form field${result.fields === 1 ? "" : "s"} copied)` : "";
-      this.setStatus(`Added ${result.added} page${result.added === 1 ? "" : "s"}${formNote} from ${file.path}.`);
+      const formNote = result.fields ? tp("pdf-editor-modal_0328", result.fields) : "";
+      this.setStatus(tp("pdf-editor-modal_0329", result.added, { note: formNote, path: file.path }));
     });
   }
 
@@ -777,8 +788,8 @@ class PdfEditorModal extends QtModal {
     }
     const written = await this.writeCopy(result.bytes, "extract");
     if (written) {
-      const formNote = result.flattened ? " (form values baked into the pages)" : "";
-      this.setStatus(`Saved ${result.pages} page${result.pages === 1 ? "" : "s"}${formNote} to ${written}.`);
+      const formNote = result.flattened ? t("pdf-editor-modal_0331") : "";
+      this.setStatus(tp("pdf-editor-modal_0330", result.pages, { note: formNote, path: written }));
     }
   }
 
@@ -846,7 +857,7 @@ class PdfEditorModal extends QtModal {
   }
 
   applyField(name, value) {
-    const run = this.runMutation(`the ${name} field`, () => {
+    const run = this.runMutation(t("pdf-editor-modal_0300", { name }), () => {
       const result = setFieldValue(this.doc, name, value);
       if (result.ok) {
         const field = this.fields.find((item) => item.name === name);
@@ -854,7 +865,7 @@ class PdfEditorModal extends QtModal {
       }
       return result;
     }, () => {
-      this.setStatus(`“${name}” is set for the copy you save.`);
+      this.setStatus(t("pdf-editor-modal_0332", { name }));
     });
     return run.then((result) => {
       if (result && result.ok === false) this.renderFields();
@@ -882,37 +893,38 @@ class PdfEditorModal extends QtModal {
     textArea.addEventListener("change", () => {
       this.content.text = textArea.value;
     });
-    this.contentInput(textRow, "Size", "number", "Font size", this.content.size, (value) => {
+    this.contentInput(textRow, t("pdf-editor-modal_0101"), "number", t("pdf-editor-modal_0102"), this.content.size, (value) => {
       this.content.size = value;
     });
-    this.contentSelect(textRow, "Colour", "Text colour", INK_COLORS, this.content.color, (value) => {
+    this.contentSelect(textRow, t("pdf-editor-modal_0103"), t("pdf-editor-modal_0104"), INK_COLORS, this.content.color, (value) => {
       this.content.color = value;
     });
-    this.contentSelect(textRow, "Font", "Font", ["helvetica", "times", "courier"], this.content.font, (value) => {
+    this.contentSelect(textRow, t("pdf-editor-modal_0105"), t("pdf-editor-modal_0105"), ["helvetica", "times", "courier"], this.content.font, (value) => {
       this.content.font = value;
     });
-    this.contentSelect(textRow, "Position", "Text position", TEXT_POSITIONS, this.content.position, (value) => {
+    this.contentSelect(textRow, t("pdf-editor-modal_0106"), t("pdf-editor-modal_0107"), TEXT_POSITIONS, this.content.position, (value) => {
       this.content.position = value;
     });
-    this.pageSelect(textRow, "Text page", "textPage");
+    this.pageSelect(textRow, t("pdf-editor-modal_0108"), "textPage");
     const addTextButton = textRow.createEl("button", { text: t("pdf-editor-modal_0025"), cls: "qt-grow" });
     addTextButton.addEventListener("click", () => this.addTextContent());
 
     const imageRow = host.createDiv({ cls: "qt-pdf-editor-row" });
     const chooseImage = imageRow.createEl("button", { text: t("pdf-editor-modal_0026"), cls: "qt-grow" });
     chooseImage.addEventListener("click", () => this.pickImage());
-    imageRow.createSpan({ cls: "qt-hint qt-pdf-editor-image-name", text: this.content.imagePath || "No image chosen" });
-    this.contentInput(imageRow, "Width %", "number", "Image width percent", this.content.imageWidth, (value) => {
+    imageRow.createSpan({ cls: "qt-hint qt-pdf-editor-image-name", text: this.content.imagePath || t("pdf-editor-modal_0380") });
+    this.contentInput(imageRow, t("pdf-editor-modal_0109"), "number", t("pdf-editor-modal_0110"), this.content.imageWidth, (value) => {
       this.content.imageWidth = value;
     });
-    this.pageSelect(imageRow, "Image page", "imagePage");
+    this.pageSelect(imageRow, t("pdf-editor-modal_0111"), "imagePage");
     const placeImage = imageRow.createEl("button", { text: t("pdf-editor-modal_0027"), cls: "qt-grow" });
     placeImage.addEventListener("click", () => this.placeImageContent());
 
     const cropRow = host.createDiv({ cls: "qt-pdf-editor-row" });
     for (const side of ["top", "right", "bottom", "left"]) {
       const key = `crop${side[0].toUpperCase()}${side.slice(1)}`;
-      this.contentInput(cropRow, `Crop ${side}`, "number", `Crop margin ${side}`, this.content[key], (value) => {
+      const sideLabel = t(SIDE_LABELS[side]); // i18n-allow-dynamic: SIDE_LABELS values are catalogue keys
+      this.contentInput(cropRow, t("pdf-editor-modal_0112", { side: sideLabel }), "number", t("pdf-editor-modal_0113", { side: sideLabel }), this.content[key], (value) => {
         this.content[key] = value;
       });
     }
@@ -920,43 +932,43 @@ class PdfEditorModal extends QtModal {
     cropButton.addEventListener("click", () => this.cropContent());
 
     const numberRow = host.createDiv({ cls: "qt-pdf-editor-row" });
-    this.contentInput(numberRow, "Format", "text", "Page number format", this.content.numberFormat, (value) => {
+    this.contentInput(numberRow, t("pdf-editor-modal_0118"), "text", t("pdf-editor-modal_0119"), this.content.numberFormat, (value) => {
       this.content.numberFormat = value;
     });
-    this.contentInput(numberRow, "Size", "number", "Page number size", this.content.numberSize, (value) => {
+    this.contentInput(numberRow, t("pdf-editor-modal_0101"), "number", t("pdf-editor-modal_0120"), this.content.numberSize, (value) => {
       this.content.numberSize = value;
     });
     const numberButton = numberRow.createEl("button", { text: t("pdf-editor-modal_0029"), cls: "qt-grow" });
     numberButton.addEventListener("click", () => this.numberContent());
 
     const shapeRow = host.createDiv({ cls: "qt-row qt-pdf-editor-row" });
-    this.contentSelect(shapeRow, "Shape", "Shape to add", SHAPES, this.content.shape, (value) => {
+    this.contentSelect(shapeRow, t("pdf-editor-modal_0121"), t("pdf-editor-modal_0122"), SHAPES, this.content.shape, (value) => {
       this.content.shape = value;
     });
-    this.contentSelect(shapeRow, "Position", "Shape position", TEXT_POSITIONS, this.content.shapePosition, (value) => {
+    this.contentSelect(shapeRow, t("pdf-editor-modal_0106"), t("pdf-editor-modal_0123"), TEXT_POSITIONS, this.content.shapePosition, (value) => {
       this.content.shapePosition = value;
     });
-    this.contentInput(shapeRow, "Width pt", "number", "Shape width", this.content.shapeWidth, (value) => {
+    this.contentInput(shapeRow, t("pdf-editor-modal_0124"), "number", t("pdf-editor-modal_0125"), this.content.shapeWidth, (value) => {
       this.content.shapeWidth = value;
     });
-    this.contentInput(shapeRow, "Height pt", "number", "Shape height", this.content.shapeHeight, (value) => {
+    this.contentInput(shapeRow, t("pdf-editor-modal_0126"), "number", t("pdf-editor-modal_0127"), this.content.shapeHeight, (value) => {
       this.content.shapeHeight = value;
     });
-    this.contentSelect(shapeRow, "Colour", "Shape colour", INK_COLORS, this.content.shapeColor, (value) => {
+    this.contentSelect(shapeRow, t("pdf-editor-modal_0103"), t("pdf-editor-modal_0128"), INK_COLORS, this.content.shapeColor, (value) => {
       this.content.shapeColor = value;
     });
-    this.contentSelect(shapeRow, "Fill", "Shape fill", SHAPE_FILLS, this.content.shapeFill, (value) => {
+    this.contentSelect(shapeRow, t("pdf-editor-modal_0129"), t("pdf-editor-modal_0130"), SHAPE_FILLS, this.content.shapeFill, (value) => {
       this.content.shapeFill = value;
     });
-    this.pageSelect(shapeRow, "Shape page", "shapePage");
+    this.pageSelect(shapeRow, t("pdf-editor-modal_0131"), "shapePage");
     const shapeButton = shapeRow.createEl("button", { text: t("pdf-editor-modal_0030"), cls: "qt-grow" });
     shapeButton.addEventListener("click", () => this.shapeContent());
 
     const paperRow = host.createDiv({ cls: "qt-row qt-pdf-editor-row" });
-    this.contentSelect(paperRow, "Paper", "Page size", PAGE_SIZES.map((entry) => entry.label), this.content.pageSize, (value) => {
+    this.contentSelect(paperRow, t("pdf-editor-modal_0132"), t("pdf-editor-modal_0133"), PAGE_SIZES.map((entry) => entry.label), this.content.pageSize, (value) => {
       this.content.pageSize = value;
     });
-    this.pageSelect(paperRow, "Resize page", "resizePage");
+    this.pageSelect(paperRow, t("pdf-editor-modal_0134"), "resizePage");
     const paperButton = paperRow.createEl("button", { text: t("pdf-editor-modal_0031"), cls: "qt-grow" });
     paperButton.addEventListener("click", () => this.resizeContent());
 
@@ -964,31 +976,31 @@ class PdfEditorModal extends QtModal {
     const linkRow = host.createDiv({ cls: "qt-row qt-pdf-editor-row" });
     const linkUrl = linkRow.createEl("input", { cls: "qt-pdf-editor-input", type: "text" });
     linkUrl.setAttribute("aria-label", t("pdf-editor-modal_0093"));
-    linkUrl.placeholder = "https://example.com";
+    linkUrl.placeholder = t("pdf-editor-modal_0429");
     linkUrl.value = this.content.linkUrl;
     linkUrl.addEventListener("change", () => {
       this.content.linkUrl = linkUrl.value;
     });
-    this.contentSelect(linkRow, "Kind", "Link kind", ["url", "page"], this.content.linkTarget, (value) => {
+    this.contentSelect(linkRow, t("pdf-editor-modal_0135"), t("pdf-editor-modal_0136"), ["url", "page"], this.content.linkTarget, (value) => {
       this.content.linkTarget = value;
     });
-    this.contentInput(linkRow, "Jump to", "number", "Page the link jumps to", this.content.linkTo, (value) => {
+    this.contentInput(linkRow, t("pdf-editor-modal_0137"), "number", t("pdf-editor-modal_0138"), this.content.linkTo, (value) => {
       this.content.linkTo = value;
     });
     linkRow.createSpan({ cls: "qt-hint", text: this.linksSummary() });
 
     const linkBox = host.createDiv({ cls: "qt-row qt-pdf-editor-row" });
-    for (const [key, label] of [["linkX", "Left %"], ["linkY", "Top %"], ["linkWidth", "Width %"], ["linkHeight", "Height %"]]) {
-      this.contentInput(linkBox, label, "number", `Link ${label.toLowerCase()}`, this.content[key], (value) => {
+    for (const [key, labelKey, ariaKey] of [["linkX", "pdf-editor-modal_0139", "pdf-editor-modal_0142"], ["linkY", "pdf-editor-modal_0140", "pdf-editor-modal_0143"], ["linkWidth", "pdf-editor-modal_0109", "pdf-editor-modal_0144"], ["linkHeight", "pdf-editor-modal_0141", "pdf-editor-modal_0145"]]) {
+      this.contentInput(linkBox, t(labelKey), "number", t(ariaKey), this.content[key], (value) => { // i18n-allow-dynamic: labelKey/ariaKey are always catalogue keys from the row above
         this.content[key] = value;
       });
     }
-    this.pageSelect(linkBox, "Link page", "linkPage");
+    this.pageSelect(linkBox, t("pdf-editor-modal_0146"), "linkPage");
     const linkButton = linkBox.createEl("button", { text: t("pdf-editor-modal_0033"), cls: "qt-grow" });
     linkButton.addEventListener("click", () => this.linkContent());
 
     const removeRow = host.createDiv({ cls: "qt-row qt-pdf-editor-row" });
-    this.contentInput(removeRow, "Remove", "number", "Number of the link to remove", this.content.linkRemove, (value) => {
+    this.contentInput(removeRow, t("pdf-editor-modal_0147"), "number", t("pdf-editor-modal_0148"), this.content.linkRemove, (value) => {
       this.content.linkRemove = value;
     });
     const removeButton = removeRow.createEl("button", { text: t("pdf-editor-modal_0034"), cls: "qt-grow" });
@@ -997,7 +1009,7 @@ class PdfEditorModal extends QtModal {
     removeAllButton.addEventListener("click", () => this.removeLinksContent(true));
 
     const changeRow = host.createDiv({ cls: "qt-row qt-pdf-editor-row" });
-    this.contentInput(changeRow, "Change", "number", "Number of the link to change", this.content.linkEdit, (value) => {
+    this.contentInput(changeRow, t("pdf-editor-modal_0149"), "number", t("pdf-editor-modal_0150"), this.content.linkEdit, (value) => {
       this.content.linkEdit = value;
     });
     const changeButton = changeRow.createEl("button", { text: t("pdf-editor-modal_0036"), cls: "qt-grow" });
@@ -1006,26 +1018,26 @@ class PdfEditorModal extends QtModal {
     changeRow.createSpan({ cls: "qt-hint", text: t("pdf-editor-modal_0037") });
 
     const changeKindRow = host.createDiv({ cls: "qt-row qt-pdf-editor-row" });
-    this.contentSelect(changeKindRow, "Change to", "Link change kind", ["url", "page", "launch", "named", "remote"], this.content.linkChangeKind, (value) => {
+    this.contentSelect(changeKindRow, t("pdf-editor-modal_0151"), t("pdf-editor-modal_0152"), ["url", "page", "launch", "named", "remote"], this.content.linkChangeKind, (value) => {
       this.content.linkChangeKind = value;
     });
-    this.contentInput(changeKindRow, "File path", "text", "Link launch file", this.content.linkLaunchFile, (value) => {
+    this.contentInput(changeKindRow, t("pdf-editor-modal_0153"), "text", t("pdf-editor-modal_0154"), this.content.linkLaunchFile, (value) => {
       this.content.linkLaunchFile = value;
     });
-    this.contentInput(changeKindRow, "Destination", "text", "Link named destination", this.content.linkNamedDest, (value) => {
+    this.contentInput(changeKindRow, t("pdf-editor-modal_0155"), "text", t("pdf-editor-modal_0156"), this.content.linkNamedDest, (value) => {
       this.content.linkNamedDest = value;
     });
-    this.contentInput(changeKindRow, "Remote file", "text", "Link remote file", this.content.linkRemoteFile, (value) => {
+    this.contentInput(changeKindRow, t("pdf-editor-modal_0157"), "text", t("pdf-editor-modal_0158"), this.content.linkRemoteFile, (value) => {
       this.content.linkRemoteFile = value;
     });
-    this.contentInput(changeKindRow, "Remote page or name", "text", "Link remote destination", this.content.linkRemoteDest, (value) => {
+    this.contentInput(changeKindRow, t("pdf-editor-modal_0159"), "text", t("pdf-editor-modal_0160"), this.content.linkRemoteDest, (value) => {
       this.content.linkRemoteDest = value;
     });
     changeKindRow.createSpan({ cls: "qt-hint", text: t("pdf-editor-modal_0038") });
 
     const linkAreaRow = host.createDiv({ cls: "qt-row qt-pdf-editor-row" });
-    for (const [key, label] of [["linkAreaLeft", "Area left %"], ["linkAreaTop", "Area top %"], ["linkAreaWidth", "Area width %"], ["linkAreaHeight", "Area height %"]]) {
-      this.contentInput(linkAreaRow, label, "number", `New link ${label.toLowerCase()}`, this.content[key], (value) => {
+    for (const [key, labelKey, ariaKey] of [["linkAreaLeft", "pdf-editor-modal_0161", "pdf-editor-modal_0165"], ["linkAreaTop", "pdf-editor-modal_0162", "pdf-editor-modal_0166"], ["linkAreaWidth", "pdf-editor-modal_0163", "pdf-editor-modal_0167"], ["linkAreaHeight", "pdf-editor-modal_0164", "pdf-editor-modal_0168"]]) {
+      this.contentInput(linkAreaRow, t(labelKey), "number", t(ariaKey), this.content[key], (value) => { // i18n-allow-dynamic: labelKey/ariaKey are always catalogue keys from the row above
         this.content[key] = value;
       });
     }
@@ -1034,7 +1046,7 @@ class PdfEditorModal extends QtModal {
     linkAreaRow.createSpan({ cls: "qt-hint", text: t("pdf-editor-modal_0040") });
 
     const linkPageRow = host.createDiv({ cls: "qt-row qt-pdf-editor-row" });
-    this.contentInput(linkPageRow, "To page", "number", "Page to move the link to", this.content.linkPageTo, (value) => {
+    this.contentInput(linkPageRow, t("pdf-editor-modal_0169"), "number", t("pdf-editor-modal_0170"), this.content.linkPageTo, (value) => {
       this.content.linkPageTo = value;
     });
     const pageMoveButton = linkPageRow.createEl("button", { text: t("pdf-editor-modal_0041"), cls: "qt-grow" });
@@ -1042,22 +1054,22 @@ class PdfEditorModal extends QtModal {
     linkPageRow.createSpan({ cls: "qt-hint", text: t("pdf-editor-modal_0042") });
 
     const styleRow = host.createDiv({ cls: "qt-row qt-pdf-editor-row" });
-    this.contentInput(styleRow, "Width pt", "number", "Link border width", this.content.linkStyleWidth, (value) => {
+    this.contentInput(styleRow, t("pdf-editor-modal_0124"), "number", t("pdf-editor-modal_0171"), this.content.linkStyleWidth, (value) => {
       this.content.linkStyleWidth = value;
     });
-    this.contentSelect(styleRow, "Border style", "Link border style", ["keep", "solid", "dashed", "beveled", "inset", "underline"], this.content.linkStyleBorder, (value) => {
+    this.contentSelect(styleRow, t("pdf-editor-modal_0172"), t("pdf-editor-modal_0173"), ["keep", "solid", "dashed", "beveled", "inset", "underline"], this.content.linkStyleBorder, (value) => {
       this.content.linkStyleBorder = value;
     });
-    this.contentSelect(styleRow, "Dash", "Link border dash", ["keep", "solid", "dashed", "dotted", "custom"], this.content.linkStyleDash, (value) => {
+    this.contentSelect(styleRow, t("pdf-editor-modal_0174"), t("pdf-editor-modal_0175"), ["keep", "solid", "dashed", "dotted", "custom"], this.content.linkStyleDash, (value) => {
       this.content.linkStyleDash = value;
     });
-    this.contentInput(styleRow, "Dash lengths", "text", "Link dash pattern", this.content.linkStylePattern, (value) => {
+    this.contentInput(styleRow, t("pdf-editor-modal_0176"), "text", t("pdf-editor-modal_0177"), this.content.linkStylePattern, (value) => {
       this.content.linkStylePattern = value;
     });
-    this.contentInput(styleRow, "Dash phase", "text", "Link dash phase", this.content.linkStylePhase, (value) => {
+    this.contentInput(styleRow, t("pdf-editor-modal_0178"), "text", t("pdf-editor-modal_0179"), this.content.linkStylePhase, (value) => {
       this.content.linkStylePhase = value;
     });
-    this.contentSelect(styleRow, "Highlight", "Link highlight", ["keep", "none", "invert", "outline", "push"], this.content.linkStyleHighlight, (value) => {
+    this.contentSelect(styleRow, t("pdf-editor-modal_0180"), t("pdf-editor-modal_0181"), ["keep", "none", "invert", "outline", "push"], this.content.linkStyleHighlight, (value) => {
       this.content.linkStyleHighlight = value;
     });
     const styleButton = styleRow.createEl("button", { text: t("pdf-editor-modal_0043"), cls: "qt-grow" });
@@ -1076,10 +1088,10 @@ class PdfEditorModal extends QtModal {
     });
     bookmarkRow.createSpan({ cls: "qt-hint", text: t("pdf-editor-modal_0045") });
     const bookmarkViewRow = host.createDiv({ cls: "qt-row qt-pdf-editor-row" });
-    this.contentInput(bookmarkViewRow, "Zoom %", "number", "Bookmark zoom percent, empty for the whole page", this.content.bookmarkZoom, (value) => {
+    this.contentInput(bookmarkViewRow, t("pdf-editor-modal_0182"), "number", t("pdf-editor-modal_0183"), this.content.bookmarkZoom, (value) => {
       this.content.bookmarkZoom = value;
     });
-    this.contentInput(bookmarkViewRow, "Position %", "number", "How far down the page each bookmark starts", this.content.bookmarkTop, (value) => {
+    this.contentInput(bookmarkViewRow, t("pdf-editor-modal_0184"), "number", t("pdf-editor-modal_0185"), this.content.bookmarkTop, (value) => {
       this.content.bookmarkTop = value;
     });
     bookmarkViewRow.createSpan({ cls: "qt-hint", text: t("pdf-editor-modal_0046") });
@@ -1095,26 +1107,26 @@ class PdfEditorModal extends QtModal {
     watermarkText.addEventListener("change", () => {
       this.content.watermarkText = watermarkText.value;
     });
-    this.contentInput(watermarkRow, "Size", "number", "Watermark size", this.content.watermarkSize, (value) => {
+    this.contentInput(watermarkRow, t("pdf-editor-modal_0101"), "number", t("pdf-editor-modal_0186"), this.content.watermarkSize, (value) => {
       this.content.watermarkSize = value;
     });
-    this.contentInput(watermarkRow, "Opacity %", "number", "Watermark opacity percent", this.content.watermarkOpacity, (value) => {
+    this.contentInput(watermarkRow, t("pdf-editor-modal_0187"), "number", t("pdf-editor-modal_0188"), this.content.watermarkOpacity, (value) => {
       this.content.watermarkOpacity = value;
     });
-    this.contentSelect(watermarkRow, "Colour", "Watermark colour", INK_COLORS, this.content.watermarkColor, (value) => {
+    this.contentSelect(watermarkRow, t("pdf-editor-modal_0103"), t("pdf-editor-modal_0189"), INK_COLORS, this.content.watermarkColor, (value) => {
       this.content.watermarkColor = value;
     });
-    this.contentSelect(watermarkRow, "Angle", "Watermark angle", ["0", "30", "45", "60", "90"], this.content.watermarkAngle, (value) => {
+    this.contentSelect(watermarkRow, t("pdf-editor-modal_0190"), t("pdf-editor-modal_0191"), ["0", "30", "45", "60", "90"], this.content.watermarkAngle, (value) => {
       this.content.watermarkAngle = value;
     });
-    this.pageSelect(watermarkRow, "Watermark page", "watermarkPage");
+    this.pageSelect(watermarkRow, t("pdf-editor-modal_0192"), "watermarkPage");
     const watermarkButton = watermarkRow.createEl("button", { text: t("pdf-editor-modal_0049"), cls: "qt-grow" });
     watermarkButton.addEventListener("click", () => this.watermarkContent());
 
     this.content.properties = this.readProperties();
     const propertyRow = host.createDiv({ cls: "qt-row qt-pdf-editor-row" });
-    for (const [key, label] of [["title", "Title"], ["author", "Author"], ["subject", "Subject"], ["keywords", "Keywords"]]) {
-      const field = this.contentInput(propertyRow, label, "text", `Document ${key}`, this.content.properties[key], (value) => {
+    for (const [key, labelKey, ariaKey] of [["title", "pdf-editor-modal_0193", "pdf-editor-modal_0197"], ["author", "pdf-editor-modal_0194", "pdf-editor-modal_0198"], ["subject", "pdf-editor-modal_0195", "pdf-editor-modal_0199"], ["keywords", "pdf-editor-modal_0196", "pdf-editor-modal_0200"]]) {
+      const field = this.contentInput(propertyRow, t(labelKey), "text", t(ariaKey), this.content.properties[key], (value) => { // i18n-allow-dynamic: labelKey/ariaKey are always catalogue keys from the row above
         this.content.properties[key] = value;
       });
       if (key === "keywords") field.placeholder = t("pdf-editor-modal_0097");
@@ -1123,7 +1135,7 @@ class PdfEditorModal extends QtModal {
     propertyButton.addEventListener("click", () => this.propertiesContent());
 
     const splitRow = host.createDiv({ cls: "qt-row qt-pdf-editor-row" });
-    this.contentInput(splitRow, "Pages per file", "number", "Pages per split file", this.content.splitEvery, (value) => {
+    this.contentInput(splitRow, t("pdf-editor-modal_0201"), "number", t("pdf-editor-modal_0202"), this.content.splitEvery, (value) => {
       this.content.splitEvery = value;
     });
     const splitButton = splitRow.createEl("button", { text: t("pdf-editor-modal_0051"), cls: "qt-grow" });
@@ -1155,10 +1167,10 @@ class PdfEditorModal extends QtModal {
       text: t("pdf-editor-modal_0054"),
     });
     const row = host.createDiv({ cls: "qt-row qt-pdf-editor-row" });
-    this.contentInput(row, "Label", "text", "New field label", this.content.fieldLabel, (value) => {
+    this.contentInput(row, t("pdf-editor-modal_0203"), "text", t("pdf-editor-modal_0204"), this.content.fieldLabel, (value) => {
       this.content.fieldLabel = value;
     });
-    this.contentSelect(row, "Type", "New field type", ["text", "checkbox", "dropdown", "radio"], this.content.fieldType || "text", (value) => {
+    this.contentSelect(row, t("pdf-editor-modal_0205"), t("pdf-editor-modal_0206"), ["text", "checkbox", "dropdown", "radio"], this.content.fieldType || "text", (value) => {
       this.content.fieldType = value;
       this.renderFieldForm();
     });
@@ -1167,28 +1179,28 @@ class PdfEditorModal extends QtModal {
       const names = [];
       for (let index = 1; index <= pages; index++) names.push(`Page ${index}`);
       const current = `Page ${Math.min(pages, Math.max(1, Number(this.content.fieldPage || 0) + 1))}`;
-      this.contentSelect(row, "Page", "New field page", names, current, (value) => {
+      this.contentSelect(row, t("pdf-editor-modal_0207"), t("pdf-editor-modal_0208"), names, current, (value) => {
         const match = /^Page (\d+)$/.exec(str(value));
         this.content.fieldPage = String(match ? Number(match[1]) - 1 : 0);
       });
     }
-    this.contentInput(row, "X", "number", "New field x", this.content.fieldX, (value) => {
+    this.contentInput(row, t("pdf-editor-modal_0209"), "number", t("pdf-editor-modal_0210"), this.content.fieldX, (value) => {
       this.content.fieldX = value;
     });
-    this.contentInput(row, "Y", "number", "New field y", this.content.fieldY, (value) => {
+    this.contentInput(row, t("pdf-editor-modal_0211"), "number", t("pdf-editor-modal_0212"), this.content.fieldY, (value) => {
       this.content.fieldY = value;
     });
-    this.contentInput(row, "Width", "number", "New field width", this.content.fieldWidth, (value) => {
+    this.contentInput(row, t("pdf-editor-modal_0213"), "number", t("pdf-editor-modal_0214"), this.content.fieldWidth, (value) => {
       this.content.fieldWidth = value;
     });
-    this.contentInput(row, "Height", "number", "New field height", this.content.fieldHeight, (value) => {
+    this.contentInput(row, t("pdf-editor-modal_0215"), "number", t("pdf-editor-modal_0216"), this.content.fieldHeight, (value) => {
       this.content.fieldHeight = value;
     });
 
     const type = this.content.fieldType || "text";
     const detail = host.createDiv({ cls: "qt-row qt-pdf-editor-row" });
     if (type === "text") {
-      this.contentInput(detail, "Default text", "text", "New field default text", this.content.fieldValue, (value) => {
+      this.contentInput(detail, t("pdf-editor-modal_0217"), "text", t("pdf-editor-modal_0218"), this.content.fieldValue, (value) => {
         this.content.fieldValue = value;
       });
     } else if (type === "checkbox") {
@@ -1201,11 +1213,11 @@ class PdfEditorModal extends QtModal {
       });
       wrap.createSpan({ text: t("pdf-editor-modal_0055") });
     } else {
-      const options = this.contentInput(detail, "Options", "text", "New field options", this.content.fieldOptions, (value) => {
+      const options = this.contentInput(detail, t("pdf-editor-modal_0219"), "text", t("pdf-editor-modal_0220"), this.content.fieldOptions, (value) => {
         this.content.fieldOptions = value;
       });
       options.placeholder = t("pdf-editor-modal_0097");
-      this.contentInput(detail, "Initial choice", "text", "New field initial choice", this.content.fieldSelect, (value) => {
+      this.contentInput(detail, t("pdf-editor-modal_0221"), "text", t("pdf-editor-modal_0222"), this.content.fieldSelect, (value) => {
         this.content.fieldSelect = value;
       });
     }
@@ -1219,10 +1231,10 @@ class PdfEditorModal extends QtModal {
       text: t("pdf-editor-modal_0058"),
     });
     const manageRow = host.createDiv({ cls: "qt-row qt-pdf-editor-row" });
-    this.contentInput(manageRow, "Field", "text", "Existing field name", this.content.fieldManage, (value) => {
+    this.contentInput(manageRow, t("pdf-editor-modal_0223"), "text", t("pdf-editor-modal_0224"), this.content.fieldManage, (value) => {
       this.content.fieldManage = value;
     });
-    this.contentInput(manageRow, "New name", "text", "New field name", this.content.fieldRename, (value) => {
+    this.contentInput(manageRow, t("pdf-editor-modal_0225"), "text", t("pdf-editor-modal_0226"), this.content.fieldRename, (value) => {
       this.content.fieldRename = value;
     });
     const renameButton = manageRow.createEl("button", { text: t("pdf-editor-modal_0059"), cls: "qt-grow" });
@@ -1232,25 +1244,25 @@ class PdfEditorModal extends QtModal {
   }
 
   renameField() {
-    return this.runMutation("rename a form field", () => renameFormField(this.doc, this.content.fieldManage, this.content.fieldRename), (result) => {
+    return this.runMutation(t("pdf-editor-modal_0292"), () => renameFormField(this.doc, this.content.fieldManage, this.content.fieldRename), (result) => {
       this.fields = formFields(this.doc).fields;
       this.content.fieldManage = result.to;
       this.content.fieldRename = "";
       this.renderFields();
       this.renderContent();
       this.renderFooter();
-      this.setStatus(`Renamed “${result.from}” to “${result.to}”. Nothing is written until you save a copy.`);
+      this.setStatus(t("pdf-editor-modal_0333", { from: result.from, to: result.to }));
     });
   }
 
   deleteField() {
-    return this.runMutation("delete a form field", () => deleteFormField(this.doc, this.content.fieldManage), (result) => {
+    return this.runMutation(t("pdf-editor-modal_0286"), () => deleteFormField(this.doc, this.content.fieldManage), (result) => {
       this.fields = formFields(this.doc).fields;
       this.content.fieldManage = "";
       this.renderFields();
       this.renderContent();
       this.renderFooter();
-      this.setStatus(`Deleted “${result.name}” and ${result.widgets} widget${result.widgets === 1 ? "" : "s"}. Nothing is written until you save a copy.`);
+      this.setStatus(tp("pdf-editor-modal_0334", result.widgets, { name: result.name }));
     });
   }
 
@@ -1260,7 +1272,7 @@ class PdfEditorModal extends QtModal {
       .split(",")
       .map((item) => item.trim())
       .filter(Boolean);
-    return this.runMutation("add a form field", async () => {
+    return this.runMutation(t("pdf-editor-modal_0282"), async () => {
       const result = await addFormField(this.doc, {
         label: this.content.fieldLabel,
         type: this.content.fieldType || "text",
@@ -1278,7 +1290,7 @@ class PdfEditorModal extends QtModal {
       return result;
     }, (result) => {
       this.renderFields();
-      this.setStatus(`Added the form field “${result.name}” on page ${result.page + 1}. Nothing is written until you save a copy.`);
+      this.setStatus(t("pdf-editor-modal_0335", { name: result.name, page: result.page + 1 }));
     });
   }
 
@@ -1298,7 +1310,10 @@ class PdfEditorModal extends QtModal {
     wrap.createSpan({ text: label });
     const select = wrap.createEl("select", { cls: "dropdown" });
     select.setAttribute("aria-label", ariaLabel);
-    for (const option of options) select.createEl("option", { text: option, attr: { value: option } });
+    for (const option of options) {
+      const optionKey = OPTION_LABELS[option];
+      select.createEl("option", { text: optionKey ? t(optionKey) : option, attr: { value: option } }); // i18n-allow-dynamic: optionKey is always one of the OPTION_LABELS literals above
+    }
     select.value = str(value);
     select.addEventListener("change", () => onChange(select.value));
     return select;
@@ -1359,14 +1374,17 @@ class PdfEditorModal extends QtModal {
   }
 
   addTextContent() {
-    return this.runContentEdit("add text", () => addText(this.doc, {
+    return this.runContentEdit(t("pdf-editor-modal_0301"), () => addText(this.doc, {
       text: this.content.text,
       size: Number(this.content.size) || 12,
       color: this.content.color,
       font: this.content.font,
       position: this.content.position,
       pages: this.content.textPage === "all" ? "all" : Number(this.content.textPage),
-    }), (value) => `Added ${value.drawn} line${value.drawn === 1 ? "" : "s"} of text to ${value.pages} page${value.pages === 1 ? "" : "s"}.`);
+    }), (value) => {
+      const pagesBit = value.pages === 1 ? t("pdf-editor-modal_0338", { pages: value.pages }) : t("pdf-editor-modal_0339", { pages: value.pages });
+      return tp("pdf-editor-modal_0337", value.drawn, { pages: pagesBit });
+    });
   }
 
   pickImage() {
@@ -1380,10 +1398,10 @@ class PdfEditorModal extends QtModal {
   placeImageContent() {
     const image = this.content.image;
     if (!image) {
-      this.setStatus("Choose an image with Add image… first.");
+      this.setStatus(t("pdf-editor-modal_0336"));
       return Promise.resolve({ ok: false, reason: "empty" });
     }
-    return this.runContentEdit("place an image", async () => {
+    return this.runContentEdit(t("pdf-editor-modal_0302"), async () => {
       const bytes = await this.app.vault.readBinary(image);
       return addImage(this.doc, {
         bytes,
@@ -1391,11 +1409,14 @@ class PdfEditorModal extends QtModal {
         position: this.content.position,
         pages: this.content.imagePage === "all" ? "all" : Number(this.content.imagePage),
       });
-    }, (value) => `Placed the image on ${value.pages} page${value.pages === 1 ? "" : "s"}.`);
+    }, (value) => {
+      const pagesBit = value.pages === 1 ? t("pdf-editor-modal_0338", { pages: value.pages }) : t("pdf-editor-modal_0339", { pages: value.pages });
+      return tp("pdf-editor-modal_0340", value.pages, { pages: pagesBit });
+    });
   }
 
   cropContent() {
-    return this.runContentEdit("crop pages", () => cropPages(
+    return this.runContentEdit(t("pdf-editor-modal_0303"), () => cropPages(
       this.doc,
       {
         top: Number(this.content.cropTop) || 0,
@@ -1404,19 +1425,19 @@ class PdfEditorModal extends QtModal {
         left: Number(this.content.cropLeft) || 0,
       },
       { pages: "all" },
-    ), (value) => `Cropped ${value.pages} page${value.pages === 1 ? "" : "s"}.`);
+    ), (value) => tp("pdf-editor-modal_0341", value.pages));
   }
 
   numberContent() {
-    return this.runContentEdit("add page numbers", () => addPageNumbers(this.doc, {
+    return this.runContentEdit(t("pdf-editor-modal_0304"), () => addPageNumbers(this.doc, {
       format: this.content.numberFormat,
       size: Number(this.content.numberSize) || 9,
       pages: "all",
-    }), (value) => `Numbered ${value.pages} page${value.pages === 1 ? "" : "s"}.`);
+    }), (value) => tp("pdf-editor-modal_0342", value.pages));
   }
 
   shapeContent() {
-    return this.runContentEdit("add a shape", () => addShape(this.doc, {
+    return this.runContentEdit(t("pdf-editor-modal_0305"), () => addShape(this.doc, {
       shape: this.content.shape,
       position: this.content.shapePosition,
       width: Number(this.content.shapeWidth),
@@ -1424,19 +1445,25 @@ class PdfEditorModal extends QtModal {
       color: this.content.shapeColor,
       fill: this.content.shapeFill,
       pages: this.content.shapePage === "all" ? "all" : Number(this.content.shapePage),
-    }), (value) => `Drew a ${value.shape} on ${value.pages} page${value.pages === 1 ? "" : "s"}.`);
+    }), (value) => {
+      const pagesBit = value.pages === 1 ? t("pdf-editor-modal_0338", { pages: value.pages }) : t("pdf-editor-modal_0339", { pages: value.pages });
+      return t("pdf-editor-modal_0343", { shape: value.shape, pages: pagesBit });
+    });
   }
 
   resizeContent() {
     const preset = PAGE_SIZES.find((entry) => entry.label === this.content.pageSize) || PAGE_SIZES[0];
-    return this.runContentEdit("set the page size", () => resizePages(this.doc, {
+    return this.runContentEdit(t("pdf-editor-modal_0306"), () => resizePages(this.doc, {
       size: preset.id,
       pages: this.content.resizePage === "all" ? "all" : Number(this.content.resizePage),
-    }), (value) => `Resized ${value.resized} page${value.resized === 1 ? "" : "s"} to ${Math.round(value.width)} by ${Math.round(value.height)} points${value.skipped ? `, ${value.skipped} already that size` : ""}.`);
+    }), (value) => {
+      const skippedBit = value.skipped ? t("pdf-editor-modal_0344", { n: value.skipped }) : "";
+      return tp("pdf-editor-modal_0345", value.resized, { w: Math.round(value.width), h: Math.round(value.height), skipped: skippedBit });
+    });
   }
 
   linkContent() {
-    return this.runMutation("add a link", () => addLink(this.doc, {
+    return this.runMutation(t("pdf-editor-modal_0283"), () => addLink(this.doc, {
       target: this.content.linkTarget,
       url: this.content.linkUrl,
       to: Number(this.content.linkTo),
@@ -1449,9 +1476,10 @@ class PdfEditorModal extends QtModal {
       pages: this.content.linkPage === "all" ? "all" : Number(this.content.linkPage),
     }), (result) => {
       this.renderContent();
-      this.setStatus(result.target === "url"
-        ? `Linked ${result.pages} page${result.pages === 1 ? "" : "s"} to ${result.url}. Nothing is written until you save a copy.`
-        : `Linked ${result.pages} page${result.pages === 1 ? "" : "s"} to page ${result.to}. Nothing is written until you save a copy.`);
+      const target = result.target === "url"
+        ? t("pdf-editor-modal_0347", { url: result.url })
+        : t("pdf-editor-modal_0348", { to: result.to });
+      this.setStatus(tp("pdf-editor-modal_0346", result.pages, { target })); // 0346 is a .one/.other pair
     });
   }
 
@@ -1462,15 +1490,16 @@ class PdfEditorModal extends QtModal {
       return Promise.resolve(parsed);
     }
     const view = { zoom: this.content.bookmarkZoom, top: this.content.bookmarkTop };
-    return this.runMutation("set the bookmarks", () => setOutline(this.doc, parsed.entries, view), (result) => {
+    return this.runMutation(t("pdf-editor-modal_0293"), () => setOutline(this.doc, parsed.entries, view), (result) => {
       this.content.bookmarks = formatBookmarkText(parsed.entries);
       this.renderContent();
-      const at = result.view
-        ? ` at ${result.view.zoom ? `${result.view.zoom}% zoom` : "the viewer's zoom"}${result.view.top ? `, ${result.view.top}% down the page` : ""}`
-        : " at a whole page";
+      const zoomBit = result.view && result.view.zoom ? t("pdf-editor-modal_0350", { zoom: result.view.zoom }) : t("pdf-editor-modal_0352");
+      const topBit = result.view && result.view.top ? t("pdf-editor-modal_0351", { top: result.view.top }) : "";
+      const at = result.view ? zoomBit + topBit : t("pdf-editor-modal_0353");
+      const levelsBit = result.depth === 1 ? t("pdf-editor-modal_0355", { levels: result.depth }) : t("pdf-editor-modal_0356", { levels: result.depth });
       this.setStatus(result.written
-        ? `Wrote ${result.written} bookmark${result.written === 1 ? "" : "s"} in ${result.depth} level${result.depth === 1 ? "" : "s"}${at}. Nothing is written until you save a copy.`
-        : "The bookmarks are cleared for the copy you save. Nothing is written until you save a copy.");
+        ? tp("pdf-editor-modal_0354", result.written, { levels: levelsBit, at })
+        : t("pdf-editor-modal_0349"));
     });
   }
 
@@ -1478,7 +1507,7 @@ class PdfEditorModal extends QtModal {
   moveLinkContent() {
     const fields = [this.content.linkAreaLeft, this.content.linkAreaTop, this.content.linkAreaWidth, this.content.linkAreaHeight]
       .map((value) => String(value ?? "").trim());
-    return this.runMutation("move a link", () => updateLink(this.doc, {
+    return this.runMutation(t("pdf-editor-modal_0289"), () => updateLink(this.doc, {
       index: Number(this.content.linkEdit),
       area: {
         x: fields[0] === "" ? NaN : Number(fields[0]) / 100,
@@ -1488,7 +1517,7 @@ class PdfEditorModal extends QtModal {
       },
     }), (result) => {
       this.renderContent();
-      this.setStatus(`Link ${result.index} on page ${result.page} now sits ${fields[2]}% wide and ${fields[3]}% tall at ${fields[0]}% across and ${fields[1]}% down, with its address unchanged. Nothing is written until you save a copy.`);
+      this.setStatus(t("pdf-editor-modal_0358", { index: result.index, page: result.page, w: fields[2], h: fields[3], x: fields[0], y: fields[1] }));
     });
   }
 
@@ -1504,13 +1533,13 @@ class PdfEditorModal extends QtModal {
     const phaseText = String(this.content.linkStylePhase ?? "").trim();
     if (phaseText !== "") style.phase = /^(none|clear|off)$/i.test(phaseText) ? null : Number(phaseText);
     if (this.content.linkStyleHighlight !== "keep" && this.content.linkStyleHighlight !== "") style.highlight = String(this.content.linkStyleHighlight);
-    return this.runMutation("style a link", () => updateLink(this.doc, { index: Number(this.content.linkEdit), style }), (result) => {
+    return this.runMutation(t("pdf-editor-modal_0295"), () => updateLink(this.doc, { index: Number(this.content.linkEdit), style }), (result) => {
       this.renderContent();
-      const phase = result.style.phase !== undefined ? `, phase ${result.style.phase}` : "";
-      const dash = result.style.dash === "solid" || result.style.dash === result.style.border ? "" : result.style.dash === "custom" ? ` with a custom dash (${result.style.pattern.join(" ")}${phase})` : ` with a ${result.style.dash} dash`;
-      const border = result.style.width > 0 ? `a ${result.style.width}-point ${result.style.border} border${dash}` : "no border";
-      const highlight = result.style.highlight === "none" ? "no highlight" : `the ${result.style.highlight} highlight`;
-      this.setStatus(`Link ${result.index} on page ${result.page} now has ${border} and ${highlight}. Nothing is written until you save a copy.`);
+      const phase = result.style.phase !== undefined ? t("pdf-editor-modal_0409", { phase: result.style.phase }) : "";
+      const dash = result.style.dash === "solid" || result.style.dash === result.style.border ? "" : result.style.dash === "custom" ? t("pdf-editor-modal_0428", { pattern: result.style.pattern.join(" "), phase }) : t("pdf-editor-modal_0411", { dash: result.style.dash });
+      const border = result.style.width > 0 ? t("pdf-editor-modal_0416", { w: result.style.width, b: result.style.border, dash }) : t("pdf-editor-modal_0408");
+      const highlight = result.style.highlight === "none" ? t("pdf-editor-modal_0412") : t("pdf-editor-modal_0417", { h: result.style.highlight });
+      this.setStatus(t("pdf-editor-modal_0418", { index: result.index, page: result.page, border, highlight }));
     });
   }
 
@@ -1520,12 +1549,12 @@ class PdfEditorModal extends QtModal {
     const found = readLinks(this.doc);
     if (!found.ok || !found.total) return t("pdf-editor-modal_0073");
     const index = Math.round(Number(this.content.linkEdit));
-    if (!Number.isFinite(index) || index < 1 || index > found.links.length) return `${found.total} link${found.total === 1 ? "" : "s"}; pick one by number.`;
+    if (!Number.isFinite(index) || index < 1 || index > found.links.length) return tp("pdf-editor-modal_0381", found.total);
     const style = found.links[index - 1].style;
-    const border = style.width > 0 ? `${style.width}pt ${style.border} border` : "no border";
-    const phase = style.phase !== undefined ? ` phase ${style.phase}` : "";
-    const dash = style.dash === "solid" || style.dash === style.border ? "" : style.dash === "custom" ? `, custom dash ${style.pattern.join(" ")}${phase}` : `, ${style.dash} dash`;
-    const highlight = style.highlight === "none" ? "no highlight" : `${style.highlight} highlight`;
+    const border = style.width > 0 ? t("pdf-editor-modal_0407", { w: style.width, b: style.border }) : t("pdf-editor-modal_0408");
+    const phase = style.phase !== undefined ? t("pdf-editor-modal_0409", { phase: style.phase }) : "";
+    const dash = style.dash === "solid" || style.dash === style.border ? "" : style.dash === "custom" ? t("pdf-editor-modal_0410", { pattern: style.pattern.join(" "), phase }) : t("pdf-editor-modal_0411", { dash: style.dash });
+    const highlight = style.highlight === "none" ? t("pdf-editor-modal_0412") : t("pdf-editor-modal_0413", { style: style.highlight });
     return t("pdf-editor-modal_0074", { index, border, dash, highlight });
   }
 
@@ -1543,13 +1572,13 @@ class PdfEditorModal extends QtModal {
         height: fields[3] === "" ? NaN : Number(fields[3]) / 100,
       };
     const pageField = String(this.content.linkPageTo ?? "").trim();
-    return this.runMutation("move a link to another page", () => updateLink(this.doc, {
+    return this.runMutation(t("pdf-editor-modal_0288"), () => updateLink(this.doc, {
       index: Number(this.content.linkEdit),
       page: pageField === "" ? NaN : Number(pageField),
       area,
     }), (result) => {
       this.renderContent();
-      this.setStatus(`Link ${result.index} now sits on page ${result.page}, was page ${result.fromPage}, with its address unchanged. Nothing is written until you save a copy.`);
+      this.setStatus(t("pdf-editor-modal_0357", { index: result.index, page: result.page, fromPage: result.fromPage }));
     });
   }
 
@@ -1566,24 +1595,25 @@ class PdfEditorModal extends QtModal {
       if (/^\d+$/.test(destination)) opts.to = Number(destination);
       else if (destination !== "") opts.name = destination;
     } else opts.url = this.content.linkUrl;
-    return this.runMutation("change a link", () => updateLink(this.doc, opts), (result) => {
+    return this.runMutation(t("pdf-editor-modal_0285"), () => updateLink(this.doc, opts), (result) => {
       this.renderContent();
-      const instead = result.fromKind && result.fromKind !== result.target ? ` instead of ${this.linkKindWords(result.fromKind)}` : "";
+      const instead = result.fromKind && result.fromKind !== result.target ? t("pdf-editor-modal_0365", { words: this.linkKindWords(result.fromKind) }) : "";
       const opened = result.target === "url" ? result.url
-        : result.target === "page" ? `page ${result.to}`
+        : result.target === "page" ? t("pdf-editor-modal_0419", { to: result.to })
           : result.target === "launch" ? result.file
-            : result.target === "remote" ? `${result.file} ${result.to ? `page ${result.to}` : `at ${result.name}`}`
-              : `the destination ${result.name}`;
-      const verb = result.target === "page" ? "jumps to" : "opens";
-      this.setStatus(`Link ${result.index} on page ${result.page} now ${verb} ${opened}${instead}. Nothing is written until you save a copy.`);
+            : result.target === "remote" ? (result.to ? t("pdf-editor-modal_0362", { file: result.file, to: result.to }) : t("pdf-editor-modal_0363", { file: result.file, name: result.name }))
+              : t("pdf-editor-modal_0364", { name: result.name });
+      const verb = result.target === "page" ? t("pdf-editor-modal_0359") : t("pdf-editor-modal_0360");
+      this.setStatus(t("pdf-editor-modal_0366", { index: result.index, page: result.page, verb, opened, instead }));
     });
   }
 
   /** Removes one numbered link, or all of them, as an ordinary undoable edit. */
   removeLinksContent(all) {
-    return this.runMutation("remove a link", () => removeLinks(this.doc, all ? { all: true } : { index: Number(this.content.linkRemove) }), (result) => {
+    return this.runMutation(t("pdf-editor-modal_0291"), () => removeLinks(this.doc, all ? { all: true } : { index: Number(this.content.linkRemove) }), (result) => {
       this.renderContent();
-      this.setStatus(`Removed ${result.removed} link${result.removed === 1 ? "" : "s"} on page${result.pages.length === 1 ? "" : "s"} ${result.pages.join(", ")}; ${result.left} left. Nothing is written until you save a copy.`);
+      const pagesBit = result.pages.length === 1 ? t("pdf-editor-modal_0368") : t("pdf-editor-modal_0369");
+      this.setStatus(tp("pdf-editor-modal_0367", result.removed, { pages: pagesBit, list: result.pages.join(", "), left: result.left }));
     });
   }
 
@@ -1593,18 +1623,26 @@ class PdfEditorModal extends QtModal {
     const found = readLinks(this.doc);
     if (!found.ok || !found.total) return t("pdf-editor-modal_0076");
     const shown = found.links.slice(0, 3).map((row) => this.linkTargetLine(row));
-    return `${found.total} link${found.total === 1 ? "" : "s"}: ${shown.join(", ")}${found.total > 3 ? " …" : ""}`;
+    const more = found.total > 3 ? " …" : "";
+    return tp("pdf-editor-modal_0406", found.total, { shown: shown.join(", "), more });
   }
 
   /** What one link opens, as a short line in the Links summary. */
   linkTargetLine(row) {
-    if (row.target === "url") return `p${row.page} → ${row.url}`;
-    if (row.target === "page") return `p${row.page} → page ${row.to}`;
-    if (row.target === "launch") return `p${row.page} → launch ${row.file || "a file"}`;
-    if (row.target === "remote") return `p${row.page} → remote ${row.file || "a file"}${row.to ? ` page ${row.to}` : ""}${row.name ? ` ${row.name}` : ""}`;
-    if (row.target === "named") return `p${row.page} → destination ${row.name || "?"}`;
-    if (row.target === "other") return `p${row.page} → ${row.name ? `/${row.name} action` : "an action"}`;
-    return `p${row.page} → no action`;
+    if (row.target === "url") return t("pdf-editor-modal_0394", { page: row.page, url: row.url });
+    if (row.target === "page") return t("pdf-editor-modal_0395", { page: row.page, to: row.to });
+    if (row.target === "launch") return t("pdf-editor-modal_0396", { page: row.page, file: row.file || t("pdf-editor-modal_0393") });
+    if (row.target === "remote") {
+      const pageBit = row.to ? t("pdf-editor-modal_0398", { to: row.to }) : "";
+      const nameBit = row.name ? t("pdf-editor-modal_0426", { name: row.name }) : "";
+      return t("pdf-editor-modal_0397", { page: row.page, file: row.file || t("pdf-editor-modal_0393"), extra: pageBit + nameBit });
+    }
+    if (row.target === "named") return t("pdf-editor-modal_0400", { page: row.page, name: row.name || t("pdf-editor-modal_0401") });
+    if (row.target === "other") {
+      const action = row.name ? t("pdf-editor-modal_0403", { name: row.name }) : t("pdf-editor-modal_0404");
+      return t("pdf-editor-modal_0402", { page: row.page, action });
+    }
+    return t("pdf-editor-modal_0405", { page: row.page });
   }
 
   /** How a link action reads in the middle of a sentence. */
@@ -1624,26 +1662,35 @@ class PdfEditorModal extends QtModal {
     const found = readLinks(this.doc);
     if (!found.ok || !found.total) return t("pdf-editor-modal_0085");
     const index = Math.round(Number(this.content.linkEdit));
-    if (!Number.isFinite(index) || index < 1 || index > found.links.length) return `${found.total} link${found.total === 1 ? "" : "s"}; pick one by number.`;
+    if (!Number.isFinite(index) || index < 1 || index > found.links.length) return tp("pdf-editor-modal_0381", found.total);
     const row = found.links[index - 1];
-    if (row.target === "url") return `Link ${index} opens ${row.url}.`;
-    if (row.target === "page") return `Link ${index} jumps to page ${row.to}.`;
-    if (row.target === "launch") return `Link ${index} is a launch action for ${row.file || "a file"}; Change to Launch keeps it and sets the file.`;
-    if (row.target === "remote") return `Link ${index} is a remote go-to in ${row.file || "another file"}${row.to ? `, page ${row.to}` : row.name ? `, ${row.name}` : ""}; Change to Remote keeps it and sets the file and destination.`;
-    if (row.target === "named") return `Link ${index} is a named destination${row.name ? ` ${row.name}` : ""}; Change to Named keeps it and sets the name.`;
-    if (row.target === "other") return `Link ${index} runs ${row.name ? `a /${row.name}` : "an"} action, which this editor does not rewrite.`;
+    if (row.target === "url") return t("pdf-editor-modal_0382", { index, url: row.url });
+    if (row.target === "page") return t("pdf-editor-modal_0383", { index, to: row.to });
+    if (row.target === "launch") return t("pdf-editor-modal_0384", { index, file: row.file || t("pdf-editor-modal_0393") });
+    if (row.target === "remote") {
+      const extra = row.to ? t("pdf-editor-modal_0390", { to: row.to }) : row.name ? t("pdf-editor-modal_0391", { name: row.name }) : "";
+      return t("pdf-editor-modal_0385", { index, file: row.file || t("pdf-editor-modal_0399"), extra });
+    }
+    if (row.target === "named") {
+      const extra = row.name ? t("pdf-editor-modal_0392", { name: row.name }) : "";
+      return t("pdf-editor-modal_0386", { index, extra });
+    }
+    if (row.target === "other") {
+      const action = row.name ? t("pdf-editor-modal_0388", { name: row.name }) : t("pdf-editor-modal_0389");
+      return t("pdf-editor-modal_0387", { index, action });
+    }
     return t("pdf-editor-modal_0086", { index });
   }
 
   /** The annotation tool as an ordinary edit: draw the sidecar marks now, undoably. */
   burnContent() {
     if (!this.annotations.length) {
-      this.setStatus("This PDF has no annotations to draw into the pages.");
+      this.setStatus(t("pdf-editor-modal_0374"));
       return Promise.resolve({ ok: false, reason: "empty" });
     }
     const annotations = this.annotations.slice();
     const pageMap = this.originOrder.slice();
-    return this.runMutation("burn annotations", async () => {
+    return this.runMutation(t("pdf-editor-modal_0284"), async () => {
       const burned = await flattenAnnotations(this.doc, annotations, { pageMap });
       if (burned.ok) {
         this.annotations = [];
@@ -1653,7 +1700,8 @@ class PdfEditorModal extends QtModal {
     }, (burned) => {
       this.renderContent();
       this.renderFooter();
-      this.setStatus(`Burned ${burned.drawn} annotation item${burned.drawn === 1 ? "" : "s"} into ${burned.pages} page${burned.pages === 1 ? "" : "s"}. Nothing is written until you save a copy.`);
+      const pagesBit = burned.pages === 1 ? t("pdf-editor-modal_0372", { pages: burned.pages }) : t("pdf-editor-modal_0373", { pages: burned.pages });
+      this.setStatus(tp("pdf-editor-modal_0375", burned.drawn, { pages: pagesBit }));
     });
   }
 
@@ -1678,25 +1726,25 @@ class PdfEditorModal extends QtModal {
 
   propertiesContent() {
     const properties = this.content.properties || {};
-    return this.runMutation("set the document properties", () => setDocumentProperties(this.doc, {
+    return this.runMutation(t("pdf-editor-modal_0294"), () => setDocumentProperties(this.doc, {
       title: properties.title,
       author: properties.author,
       subject: properties.subject,
       keywords: properties.keywords,
     }), () => {
-      this.setStatus("The document properties are set for the copy you save. Nothing is written until you save a copy.");
+      this.setStatus(t("pdf-editor-modal_0376"));
     });
   }
 
   watermarkContent() {
-    return this.runContentEdit("add a watermark", () => addWatermark(this.doc, {
+    return this.runContentEdit(t("pdf-editor-modal_0307"), () => addWatermark(this.doc, {
       text: this.content.watermarkText,
       size: Number(this.content.watermarkSize) || 72,
       opacity: (Number(this.content.watermarkOpacity) || 15) / 100,
       color: this.content.watermarkColor,
       angle: Number(this.content.watermarkAngle) || 0,
       pages: this.content.watermarkPage === "all" ? "all" : Number(this.content.watermarkPage),
-    }), (value) => `Added the watermark to ${value.pages} page${value.pages === 1 ? "" : "s"}.`);
+    }), (value) => tp("pdf-editor-modal_0377", value.pages));
   }
 
   /** Splits into separate files beside the original; the edited document is untouched. */
@@ -1716,7 +1764,7 @@ class PdfEditorModal extends QtModal {
         if (path) paths.push(path);
       }
       this.setStatus(paths.length
-        ? `Wrote ${paths.length} file${paths.length === 1 ? "" : "s"}: ${paths.join(", ")}. The original PDF is unchanged.`
+        ? tp("pdf-editor-modal_0378", paths.length, { paths: paths.join(", ") })
         : "The split files could not be written.");
     } catch (error) {
       this.setStatus(str(error && error.message ? error.message : error));
@@ -1771,7 +1819,7 @@ class PdfEditorModal extends QtModal {
   async saveCopy() {
     if (this.saving) return;
     this.setBusy(true);
-    this.setStatus("Writing the copy…");
+    this.setStatus(t("pdf-editor-modal_0423"));
     try {
       // finish and snapshot every edit that was accepted before this save began
       while (this.pendingEdits > 0) await this.queue;
@@ -1784,7 +1832,8 @@ class PdfEditorModal extends QtModal {
         }
         this.flattenMarks = false;
         this.annotations = [];
-        this.setStatus(`Burned ${burned.drawn} annotation item${burned.drawn === 1 ? "" : "s"} into ${burned.pages} page${burned.pages === 1 ? "" : "s"}.`);
+        const burnPages = burned.pages === 1 ? t("pdf-editor-modal_0372", { pages: burned.pages }) : t("pdf-editor-modal_0373", { pages: burned.pages });
+      this.setStatus(tp("pdf-editor-modal_0371", burned.drawn, { pages: burnPages }));
       }
       if (this.flattenFields && this.fields.length) {
         const flattened = await flattenForm(this.doc);
@@ -1802,11 +1851,11 @@ class PdfEditorModal extends QtModal {
       }
       const path = await this.writeCopy(saved.bytes, "edited");
       if (!path) {
-        this.setStatus("The copy could not be written.");
+        this.setStatus(t("pdf-editor-modal_0427"));
         return;
       }
       this.bytes = saved.bytes;
-      this.history = clearHistory(this.history, saved.bytes, this.captureState(), "Saved copy");
+      this.history = clearHistory(this.history, saved.bytes, this.captureState(), t("pdf-editor-modal_0424"));
       this.renderHistory();
       new Notice(t("pdf-editor-modal_0003", { path }));
       this.close();

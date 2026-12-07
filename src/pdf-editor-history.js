@@ -62,7 +62,7 @@ function normalizeHistory(history) {
 function createHistory(bytes, state, options) {
   const source = options && typeof options === "object" ? options : {};
   return {
-    states: [{ label: str(source.label) || "Open the PDF", bytes: bytes || null, state: state && typeof state === "object" ? state : {} }],
+    states: [{ label: str(source.label) || t("pdf-editor-history_0001"), bytes: bytes || null, state: state && typeof state === "object" ? state : {} }],
     cursor: 0,
     limit: normalizeLimit(source.limit),
     byteLimit: normalizeByteLimit(source.byteLimit),
@@ -96,10 +96,10 @@ function trim(history) {
 function recordEdit(history, label, bytes, state) {
   const value = normalizeHistory(history);
   if (!bytes || typeof bytes.length !== "number" || !bytes.length) {
-    return Object.assign(refusal("bytes", "An edit needs the document's saved bytes."), { history: value });
+    return Object.assign(refusal("bytes", t("pdf-editor-history_0006")), { history: value });
   }
   const states = value.states.slice(0, value.cursor + 1);
-  states.push({ label: str(label) || "edit", bytes, state: state && typeof state === "object" ? state : {} });
+  states.push({ label: str(label) || t("pdf-editor-history_0003"), bytes, state: state && typeof state === "object" ? state : {} });
   return trim(Object.assign({}, value, { states, cursor: states.length - 1 }));
 }
 
@@ -126,7 +126,7 @@ function nextRedoLabel(history) {
 
 function undoStep(history) {
   const value = normalizeHistory(history);
-  if (value.cursor <= 0) return Object.assign(refusal("empty", "Nothing to undo."), { history: value });
+  if (value.cursor <= 0) return Object.assign(refusal("empty", t("pdf-editor-history_0007")), { history: value });
   return {
     ok: true,
     label: value.states[value.cursor].label,
@@ -137,7 +137,7 @@ function undoStep(history) {
 
 function redoStep(history) {
   const value = normalizeHistory(history);
-  if (value.cursor >= value.states.length - 1) return Object.assign(refusal("empty", "Nothing to redo."), { history: value });
+  if (value.cursor >= value.states.length - 1) return Object.assign(refusal("empty", t("pdf-editor-history_0008")), { history: value });
   const entry = value.states[value.cursor + 1];
   return { ok: true, label: entry.label, entry, history: Object.assign({}, value, { cursor: value.cursor + 1 }) };
 }
@@ -146,7 +146,7 @@ function redoStep(history) {
 function clearHistory(history, bytes, state, label) {
   const value = normalizeHistory(history);
   return createHistory(bytes, state, {
-    label: str(label) || "Saved copy",
+    label: str(label) || t("pdf-editor-history_0009"),
     limit: value.limit,
     byteLimit: value.byteLimit,
   });
@@ -158,8 +158,8 @@ function historySummary(history) {
   const redoable = value.states.length - 1 - value.cursor;
   if (!undoable && !redoable) return t("pdf-editor-history_0002");
   const parts = [];
-  if (undoable) parts.push(`${undoable} change${undoable === 1 ? "" : "s"} to undo`);
-  if (redoable) parts.push(`${redoable} to redo`);
+  if (undoable) parts.push(tp("pdf-editor-history_0004", undoable));
+  if (redoable) parts.push(t("pdf-editor-history_0005", { n: redoable }));
   return `${parts.join(", ")}.`;
 }
 

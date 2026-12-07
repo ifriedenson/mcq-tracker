@@ -37,5 +37,26 @@
       "cps",
       "elapsed"
     ]
+  },
+  "tally-view_0006": {
+    "en": "Could not save the tally. Try again.",
+    "es": "No se pudo guardar el recuento. Inténtalo de nuevo.",
+    "ctx": "save failure notice (human)",
+    "vars": []
+  },
+  "tally-view_0007": {
+    "en": "Add {step} to {label}",
+    "es": "Añade {step} a {label}",
+    "ctx": "counter button aria (human)",
+    "vars": [
+      "step",
+      "label"
+    ]
+  },
+  "tally-view_0008": {
+    "en": "Counters reset. The next click starts a new session.",
+    "es": "Recuento a cero. El próximo clic inicia una nueva sesión.",
+    "ctx": "reset confirmation (human)",
+    "vars": []
   }
 }

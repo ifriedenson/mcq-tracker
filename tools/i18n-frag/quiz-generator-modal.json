@@ -591,5 +591,111 @@
     "vars": [
       "label"
     ]
+  },
+  "quiz-generator-modal_0052": {
+    "en": "Question brief (required)",
+    "es": "Descripción breve (obligatoria)",
+    "ctx": "brief label for prompt source (human)",
+    "vars": []
+  },
+  "quiz-generator-modal_0053": {
+    "en": "Question brief (optional)",
+    "es": "Descripción breve (opcional)",
+    "ctx": "brief label for other sources (human)",
+    "vars": []
+  },
+  "quiz-generator-modal_0054": {
+    "en": "How many questions?",
+    "es": "¿Cuántas preguntas?",
+    "ctx": "count select aria (human)",
+    "vars": []
+  },
+  "quiz-generator-modal_0055": {
+    "en": "Choose a PDF…",
+    "es": "Elige un PDF…",
+    "ctx": "pdf picker empty option with files (human)",
+    "vars": []
+  },
+  "quiz-generator-modal_0056": {
+    "en": "No PDFs in this vault",
+    "es": "No hay PDF en este vault",
+    "ctx": "pdf picker empty option without files (human)",
+    "vars": []
+  },
+  "quiz-generator-modal_0057": {
+    "en": "That PDF is already selected.",
+    "es": "Ese PDF ya está seleccionado.",
+    "ctx": "duplicate pdf error (human)",
+    "vars": []
+  },
+  "quiz-generator-modal_0058": {
+    "en": "Choose at most {max} PDFs.",
+    "es": "Elige como máximo {max} PDF.",
+    "ctx": "too many pdfs error (human)",
+    "vars": [
+      "max"
+    ]
+  },
+  "quiz-generator-modal_0059": {
+    "en": "The AI returned no usable questions. Try a different brief, source or fewer types.",
+    "es": "La IA no devolvió preguntas utilizables. Prueba con otra descripción, fuente o menos tipos.",
+    "ctx": "empty generation error (human)",
+    "vars": []
+  },
+  "quiz-generator-modal_0060": {
+    "en": "Could not generate questions.",
+    "es": "No se pudieron generar las preguntas.",
+    "ctx": "generation failure fallback (human)",
+    "vars": []
+  },
+  "quiz-generator-modal_0061": {
+    "en": "Could not prepare the quiz request.",
+    "es": "No se pudo preparar la petición del cuestionario.",
+    "ctx": "prepare failure fallback (human)",
+    "vars": []
+  },
+  "quiz-generator-modal_0062": {
+    "en": "Question finder",
+    "es": "Buscador de preguntas",
+    "ctx": "AI write record summary (human)",
+    "vars": []
+  },
+  "quiz-generator-modal_0063.one": {
+    "en": "Created {count} question{flagged}.",
+    "es": "Creada {count} pregunta{flagged}.",
+    "ctx": "created notice one (human)",
+    "vars": [
+      "count",
+      "flagged"
+    ]
+  },
+  "quiz-generator-modal_0063.other": {
+    "en": "Created {count} questions{flagged}.",
+    "es": "Creadas {count} preguntas{flagged}.",
+    "ctx": "created notice other (human)",
+    "vars": [
+      "count",
+      "flagged"
+    ]
+  },
+  "quiz-generator-modal_0064": {
+    "en": "Nothing new was written.",
+    "es": "No se escribió nada nuevo.",
+    "ctx": "created nothing notice (human)",
+    "vars": []
+  },
+  "quiz-generator-modal_0065": {
+    "en": " · {review} marked for review after an answer check disagreed",
+    "es": " · {review} pendientes de revisión (la comprobación no coincidió)",
+    "ctx": "review flag suffix (human)",
+    "vars": [
+      "review"
+    ]
+  },
+  "quiz-generator-modal_0066": {
+    "en": "Could not write the generated questions.",
+    "es": "No se pudieron escribir las preguntas generadas.",
+    "ctx": "write failure fallback (human)",
+    "vars": []
   }
 }

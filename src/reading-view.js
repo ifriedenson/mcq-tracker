@@ -57,10 +57,10 @@ async function renderReadingPlanBlock(plugin, source, el, ctx) {
 
   const paint = () => {
     box.empty();
-    box.createDiv({ cls: "qt-reading-title", text: parsed.title || "Reading plan" });
+    box.createDiv({ cls: "qt-reading-title", text: parsed.title || t("reading-view_0027") });
     if (parsed.author) box.createDiv({ cls: "qt-reading-author", text: parsed.author });
     if (parsed.course || parsed.due) {
-      box.createDiv({ cls: "qt-reading-author", text: [parsed.course ? `Course: ${parsed.course}` : "", parsed.due ? `Due: ${parsed.due}` : ""].filter(Boolean).join(" · ") });
+      box.createDiv({ cls: "qt-reading-author", text: [parsed.course ? t("reading-view_0028", { course: parsed.course }) : "", parsed.due ? t("reading-view_0029", { due: parsed.due }) : ""].filter(Boolean).join(" · ") });
     }
 
     if (!parsed.valid) {
@@ -103,7 +103,7 @@ async function renderReadingPlanBlock(plugin, source, el, ctx) {
       input.type = "number";
       input.min = "1";
       input.max = String(parsed.pages);
-      input.placeholder = "Pages read";
+      input.placeholder = t("reading-view_0030");
       const button = log.createEl("button", { cls: "qt-reading-log-button", text: t("reading-view_0007") });
       const message = log.createDiv({ cls: "qt-reading-message" });
       button.addEventListener("click", async () => {

@@ -363,5 +363,49 @@
     "vars": [
       "results"
     ]
+  },
+  "agent-view_0055": {
+    "en": " Include a full-vault file index in chat (opt-in)",
+    "es": " Incluir un índice de archivos de todo el vault en el chat (opcional)",
+    "ctx": "vault index toggle label (human)",
+    "vars": []
+  },
+  "agent-view_0056": {
+    "en": "This chat is in the project \"{name}\".",
+    "es": "Este chat está en el proyecto «{name}».",
+    "ctx": "assigned project notice (human)",
+    "vars": [
+      "name"
+    ]
+  },
+  "agent-view_0057": {
+    "en": "This chat is no longer in a project.",
+    "es": "Este chat ya no está en ningún proyecto.",
+    "ctx": "unassigned notice (human)",
+    "vars": []
+  },
+  "agent-view_0058": {
+    "en": "New chat",
+    "es": "Nuevo chat",
+    "ctx": "untitled tab label (human)",
+    "vars": []
+  },
+  "agent-view_0059": {
+    "en": "Quick Chat could not send.",
+    "es": "El chat rápido no se pudo enviar.",
+    "ctx": "quick chat failure fallback (human)",
+    "vars": []
+  },
+  "agent-view_0060": {
+    "en": "Searching…",
+    "es": "Buscando…",
+    "ctx": "search status (human)",
+    "vars": []
+  },
+  "agent-view_0061": {
+    "en": "Search failed.",
+    "es": "La búsqueda falló.",
+    "ctx": "search failure fallback (human)",
+    "vars": []
   }
 }

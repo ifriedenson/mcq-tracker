@@ -6480,5 +6480,305 @@
     "es": "Buscar asignaturas",
     "ctx": "pass-2 conversion (human)",
     "vars": []
+  },
+  "study-workspace-view_0900": {
+    "en": "Vault filter",
+    "es": "Filtro del vault",
+    "ctx": "task vault filter label (human)",
+    "vars": []
+  },
+  "study-workspace-view_0901": {
+    "en": "Text, tag or note path",
+    "es": "Texto, etiqueta o ruta de nota",
+    "ctx": "task vault filter placeholder (human)",
+    "vars": []
+  },
+  "study-workspace-view_0902": {
+    "en": "Words",
+    "es": "Palabras",
+    "ctx": "bulk vocab label (human)",
+    "vars": []
+  },
+  "study-workspace-view_0903": {
+    "en": "ATP | energy currency | ATP powers the cell.",
+    "es": "ATP | moneda de energía | El ATP da energía a la célula.",
+    "ctx": "bulk vocab placeholder example (human)",
+    "vars": []
+  },
+  "study-workspace-view_0904": {
+    "en": "Glossary lookup",
+    "es": "Buscar en el glosario",
+    "ctx": "glossary label (human)",
+    "vars": []
+  },
+  "study-workspace-view_0905": {
+    "en": "Search a term",
+    "es": "Busca un término",
+    "ctx": "glossary placeholder (human)",
+    "vars": []
+  },
+  "study-workspace-view_0906": {
+    "en": "WordNet lookup",
+    "es": "Buscar en WordNet",
+    "ctx": "wordnet label (human)",
+    "vars": []
+  },
+  "study-workspace-view_0907": {
+    "en": "Search a word",
+    "es": "Busca una palabra",
+    "ctx": "wordnet placeholder (human)",
+    "vars": []
+  },
+  "study-workspace-view_0908": {
+    "en": "Subject",
+    "es": "Asignatura",
+    "ctx": "subject select label (human)",
+    "vars": []
+  },
+  "study-workspace-view_0909": {
+    "en": "Project",
+    "es": "Proyecto",
+    "ctx": "project label (human)",
+    "vars": []
+  },
+  "study-workspace-view_0910": {
+    "en": "Cell lab report",
+    "es": "Informe de laboratorio celular",
+    "ctx": "project placeholder example (human)",
+    "vars": []
+  },
+  "study-workspace-view_0911": {
+    "en": "Due (optional)",
+    "es": "Vencimiento (opcional)",
+    "ctx": "project due label (human)",
+    "vars": []
+  },
+  "study-workspace-view_0912": {
+    "en": "Date",
+    "es": "Fecha",
+    "ctx": "date label (human)",
+    "vars": []
+  },
+  "study-workspace-view_0913": {
+    "en": "Reason (optional)",
+    "es": "Motivo (opcional)",
+    "ctx": "absence reason label (human)",
+    "vars": []
+  },
+  "study-workspace-view_0914": {
+    "en": "Medical appointment",
+    "es": "Cita médica",
+    "ctx": "absence reason placeholder example (human)",
+    "vars": []
+  },
+  "study-workspace-view_0915": {
+    "en": "Explanation",
+    "es": "Explicación",
+    "ctx": "feynman session select label (human)",
+    "vars": []
+  },
+  "study-workspace-view_0916": {
+    "en": "Start",
+    "es": "Inicio",
+    "ctx": "time block start label (human)",
+    "vars": []
+  },
+  "study-workspace-view_0917": {
+    "en": "End",
+    "es": "Fin",
+    "ctx": "time block end label (human)",
+    "vars": []
+  },
+  "study-workspace-view_0918": {
+    "en": "Project or domain",
+    "es": "Proyecto o área",
+    "ctx": "time block project label (human)",
+    "vars": []
+  },
+  "study-workspace-view_0919": {
+    "en": "Type",
+    "es": "Tipo",
+    "ctx": "annotation type label (human)",
+    "vars": []
+  },
+  "study-workspace-view_0920": {
+    "en": "Filter",
+    "es": "Filtrar",
+    "ctx": "citation filter label (human)",
+    "vars": []
+  },
+  "study-workspace-view_0921": {
+    "en": "Author, title, journal or key",
+    "es": "Autor, título, revista o clave",
+    "ctx": "citation filter placeholder (human)",
+    "vars": []
+  },
+  "study-workspace-view_0922": {
+    "en": "Show",
+    "es": "Mostrar",
+    "ctx": "reading filter label (human)",
+    "vars": []
+  },
+  "study-workspace-view_0923": {
+    "en": "Current page",
+    "es": "Página actual",
+    "ctx": "reading page label (human)",
+    "vars": []
+  },
+  "study-workspace-view_0924": {
+    "en": "Rating",
+    "es": "Valoración",
+    "ctx": "reading rating label (human)",
+    "vars": []
+  },
+  "study-workspace-view_0925": {
+    "en": "Quote",
+    "es": "Cita",
+    "ctx": "quote label (human)",
+    "vars": []
+  },
+  "study-workspace-view_0926": {
+    "en": "A sentence worth keeping",
+    "es": "Una frase que merezca guardarse",
+    "ctx": "quote placeholder (human)",
+    "vars": []
+  },
+  "study-workspace-view_0927": {
+    "en": "Quote page (optional)",
+    "es": "Página de la cita (opcional)",
+    "ctx": "quote page label (human)",
+    "vars": []
+  },
+  "study-workspace-view_0928": {
+    "en": "Memo label",
+    "es": "Etiqueta de la nota de voz",
+    "ctx": "voice memo label (human)",
+    "vars": []
+  },
+  "study-workspace-view_0929": {
+    "en": "Optional note to add with the recording",
+    "es": "Nota opcional para acompañar la grabación",
+    "ctx": "voice memo placeholder (human)",
+    "vars": []
+  },
+  "study-workspace-view_0930": {
+    "en": "Text to read",
+    "es": "Texto para leer",
+    "ctx": "read aloud label (human)",
+    "vars": []
+  },
+  "study-workspace-view_0931": {
+    "en": "Load the active note or paste text here",
+    "es": "Carga la nota activa o pega el texto aquí",
+    "ctx": "read aloud placeholder (human)",
+    "vars": []
+  },
+  "study-workspace-view_0932.one": {
+    "en": "{count} review · {correct} correct · streak {streak}{lapse} · due {due}",
+    "es": "{count} repaso · {correct} correctas · racha {streak}{lapse} · vence {due}",
+    "ctx": "vocab stats line one (human)",
+    "vars": ["count", "correct", "streak", "lapse", "due"]
+  },
+  "study-workspace-view_0932.other": {
+    "en": "{count} reviews · {correct} correct · streak {streak}{lapse} · due {due}",
+    "es": "{count} repasos · {correct} correctas · racha {streak}{lapse} · vence {due}",
+    "ctx": "vocab stats line other (human)",
+    "vars": ["count", "correct", "streak", "lapse", "due"]
+  },
+  "study-workspace-view_0933.one": {
+    "en": " · {count} lapse",
+    "es": " · {count} lapso",
+    "ctx": "vocab lapse bit one (human)",
+    "vars": ["count"]
+  },
+  "study-workspace-view_0933.other": {
+    "en": " · {count} lapses",
+    "es": " · {count} lapsos",
+    "ctx": "vocab lapse bit other (human)",
+    "vars": ["count"]
+  },
+  "study-workspace-view_0934": {
+    "en": "now",
+    "es": "ahora",
+    "ctx": "vocab due now (human)",
+    "vars": []
+  },
+  "study-workspace-view_0935": {
+    "en": "New",
+    "es": "Nueva",
+    "ctx": "vocab unreviewed (human)",
+    "vars": []
+  },
+  "study-workspace-view_0936": {
+    "en": "{title}, {start} to {end}. Arrow keys move it, Shift plus the arrow keys resizes it, Enter opens its editor.",
+    "es": "{title}, de {start} a {end}. Las flechas lo mueven, Mayús más las flechas lo redimensiona, Enter abre el editor.",
+    "ctx": "time block bar aria (human)",
+    "vars": ["title", "start", "end"]
+  },
+  "study-workspace-view_0937": {
+    "en": "{name} on {date}, {duration} planned",
+    "es": "{name} el {date}, {duration} planificado",
+    "ctx": "grid cell aria with work (human)",
+    "vars": ["name", "date", "duration"]
+  },
+  "study-workspace-view_0938": {
+    "en": "{name} on {date}, nothing planned",
+    "es": "{name} el {date}, nada planificado",
+    "ctx": "grid cell aria empty (human)",
+    "vars": ["name", "date"]
+  },
+  "study-workspace-view_0939": {
+    "en": "{date}: {duration} planned",
+    "es": "{date}: {duration} planificado",
+    "ctx": "week bar title with work (human)",
+    "vars": ["date", "duration"]
+  },
+  "study-workspace-view_0940": {
+    "en": "Sun",
+    "es": "dom.",
+    "ctx": "weekday display name (human)",
+    "vars": []
+  },
+  "study-workspace-view_0941": {
+    "en": "Mon",
+    "es": "lun.",
+    "ctx": "weekday display name (human)",
+    "vars": []
+  },
+  "study-workspace-view_0942": {
+    "en": "Tue",
+    "es": "mar.",
+    "ctx": "weekday display name (human)",
+    "vars": []
+  },
+  "study-workspace-view_0943": {
+    "en": "Wed",
+    "es": "mié.",
+    "ctx": "weekday display name (human)",
+    "vars": []
+  },
+  "study-workspace-view_0944": {
+    "en": "Thu",
+    "es": "jue.",
+    "ctx": "weekday display name (human)",
+    "vars": []
+  },
+  "study-workspace-view_0945": {
+    "en": "Fri",
+    "es": "vie.",
+    "ctx": "weekday display name (human)",
+    "vars": []
+  },
+  "study-workspace-view_0946": {
+    "en": "Sat",
+    "es": "sáb.",
+    "ctx": "weekday display name (human)",
+    "vars": []
+  },
+  "study-workspace-view_0947": {
+    "en": "{day} {date}",
+    "es": "{day} {date}",
+    "ctx": "weekday date heading composition (human)",
+    "vars": ["day", "date"]
   }
 }
