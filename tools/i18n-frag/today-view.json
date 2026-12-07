@@ -2,137 +2,164 @@
   "today-view_0001": {
     "en": "MCQ Tracker is off",
     "ctx": "prop text: @104",
-    "vars": []
+    "vars": [],
+    "es": "MCQ Tracker está desactivado"
   },
   "today-view_0002": {
     "en": "Turn the MCQ Tracker module back on under Settings, Global, Modules to use Today.",
     "ctx": "prop text: @105",
-    "vars": []
+    "vars": [],
+    "es": "Vuelve a activar el módulo MCQ Tracker en Ajustes, Global, Módulos para usar Hoy."
   },
   "today-view_0003": {
     "en": "Open settings",
     "ctx": "prop text: @106",
-    "vars": []
+    "vars": [],
+    "es": "Abrir ajustes"
   },
   "today-view_0004": {
     "en": "Today",
     "ctx": "prop text: @122",
-    "vars": []
+    "vars": [],
+    "es": "Hoy"
   },
   "today-view_0005": {
     "en": "Hidden items",
     "ctx": "prop text: @130",
-    "vars": []
+    "vars": [],
+    "es": "Elementos ocultos"
   },
   "today-view_0006": {
     "en": "What can this do?",
     "ctx": "prop text: @131",
-    "vars": []
+    "vars": [],
+    "es": "¿Qué puede hacer esto?"
   },
   "today-view_0007": {
     "en": "Start 5 minutes",
     "ctx": "prop text: @140",
-    "vars": []
+    "vars": [],
+    "es": "Empezar 5 minutos"
   },
   "today-view_0008": {
     "en": "More Quick Practice options",
     "ctx": "prop text: @143",
-    "vars": []
+    "vars": [],
+    "es": "Más opciones de práctica rápida"
   },
   "today-view_0009": {
     "en": "Open practice view",
     "ctx": "prop text: @144",
-    "vars": []
+    "vars": [],
+    "es": "Abrir la vista de práctica"
   },
   "today-view_0010": {
     "en": "All questions are hidden",
     "ctx": "prop text: @166",
-    "vars": []
+    "vars": [],
+    "es": "Todas las preguntas están ocultas"
   },
   "today-view_0011": {
     "en": "Hidden items are not in the practice queue. Restore them whenever you want them back.",
     "ctx": "prop text: @169",
-    "vars": []
+    "vars": [],
+    "es": "Los elementos ocultos no están en la cola de práctica. Restáuralos cuando quieras recuperarlos."
   },
   "today-view_0012": {
     "en": "Manage hidden items",
     "ctx": "prop text: @172",
-    "vars": []
+    "vars": [],
+    "es": "Gestionar elementos ocultos"
   },
   "today-view_0013": {
     "en": "Get started in 3 steps",
     "ctx": "prop text: @203",
-    "vars": []
+    "vars": [],
+    "es": "Empieza en 3 pasos"
   },
   "today-view_0014": {
     "en": "One short loop: import a file, generate questions, review flashcards.",
     "ctx": "prop text: @204",
-    "vars": []
+    "vars": [],
+    "es": "Un ciclo corto: importa un archivo, genera preguntas, repasa tarjetas."
   },
   "today-view_0015": {
     "en": "Study reminder",
     "ctx": "prop text: @356",
-    "vars": []
+    "vars": [],
+    "es": "Recordatorio de estudio"
   },
   "today-view_0016": {
     "en": "Start daily quiz",
     "ctx": "prop text: @364",
-    "vars": []
+    "vars": [],
+    "es": "Empezar el cuestionario diario"
   },
   "today-view_0017": {
     "en": "Start 5 minutes",
     "ctx": "prop text: @366",
-    "vars": []
+    "vars": [],
+    "es": "Empezar 5 minutos"
   },
   "today-view_0018": {
     "en": "questions due today",
     "ctx": "prop label: @367",
-    "vars": []
+    "vars": [],
+    "es": "preguntas pendientes hoy"
   },
   "today-view_0019": {
     "en": "Dismiss today",
     "ctx": "prop text: @370",
-    "vars": []
+    "vars": [],
+    "es": "Descartar hoy"
   },
   "today-view_0020": {
     "en": "Mark attendance",
     "ctx": "prop text: @380",
-    "vars": []
+    "vars": [],
+    "es": "Marcar asistencia"
   },
   "today-view_0021": {
     "en": "These classes have ended today and have no lecture or absence entry.",
     "ctx": "prop text: @382",
-    "vars": []
+    "vars": [],
+    "es": "Estas clases ya terminaron hoy y no tienen registro de asistencia ni de ausencia."
   },
   "today-view_0022": {
     "en": "Attended",
     "ctx": "prop text: @386",
-    "vars": []
+    "vars": [],
+    "es": "Presente"
   },
   "today-view_0023": {
     "en": "Absent",
     "ctx": "prop text: @390",
-    "vars": []
+    "vars": [],
+    "es": "Ausente"
   },
   "today-view_0024": {
     "en": "Show mastery for",
     "ctx": "prop text: @416",
-    "vars": []
+    "vars": [],
+    "es": "Mostrar dominio de"
   },
   "today-view_0025": {
     "en": "All questions",
     "ctx": "prop text: @418",
-    "vars": []
+    "vars": [],
+    "es": "Todas las preguntas"
   },
   "today-view_0026": {
     "en": "Open progress",
     "ctx": "prop text: @441",
-    "vars": []
+    "vars": [],
+    "es": "Abrir progreso"
   },
   "today-view_0027": {
     "en": "Study plan",
     "ctx": "prop text: @461",
-    "vars": []
+    "vars": [],
+    "es": "Plan de estudio"
   },
   "today-view_0028": {
     "en": "{readiness} · {due} due · {fresh} new · {cards} cards{frq}{topics}",
@@ -156,7 +183,8 @@
   "today-view_0030": {
     "en": "Cram 10 min",
     "ctx": "prop text: @489",
-    "vars": []
+    "vars": [],
+    "es": "Intensivo 10 min"
   },
   "today-view_0031": {
     "en": "{label}: {value}{detail}",
@@ -196,37 +224,44 @@
   "today-view_0035": {
     "en": "FRQ review",
     "ctx": "prop text: @530",
-    "vars": []
+    "vars": [],
+    "es": "Repaso FRQ"
   },
   "today-view_0036": {
     "en": "Weak attempts and missed rubric lines return in 1–3 days; stronger attempts wait longer.",
     "ctx": "prop text: @536",
-    "vars": []
+    "vars": [],
+    "es": "Los intentos flojos y las líneas de rúbrica falladas vuelven en 1–3 días; los intentos mejores esperan más."
   },
   "today-view_0037": {
     "en": "Practice",
     "ctx": "prop text: @545",
-    "vars": []
+    "vars": [],
+    "es": "Práctica"
   },
   "today-view_0038": {
     "en": "Open AP FRQ practice",
     "ctx": "prop text: @548",
-    "vars": []
+    "vars": [],
+    "es": "Abrir práctica FRQ de AP"
   },
   "today-view_0039": {
     "en": "Daily quiz",
     "ctx": "prop text: @562",
-    "vars": []
+    "vars": [],
+    "es": "Cuestionario diario"
   },
   "today-view_0040": {
     "en": "Study Tools",
     "ctx": "prop text: @586",
-    "vars": []
+    "vars": [],
+    "es": "Herramientas de estudio"
   },
   "today-view_0041": {
     "en": "Next lecture",
     "ctx": "prop text: @589",
-    "vars": []
+    "vars": [],
+    "es": "Próxima clase"
   },
   "today-view_0042": {
     "en": "{course}{spent} of {target}{due}",
@@ -264,146 +299,174 @@
   "today-view_0046": {
     "en": "Start mixed review",
     "ctx": "prop text: @645",
-    "vars": []
+    "vars": [],
+    "es": "Empezar repaso mixto"
   },
   "today-view_0047": {
     "en": "today",
     "ctx": "prop label: @656",
-    "vars": []
+    "vars": [],
+    "es": "hoy"
   },
   "today-view_0048": {
     "en": "Open due queue",
     "ctx": "prop text: @672",
-    "vars": []
+    "vars": [],
+    "es": "Abrir cola de pendientes"
   },
   "today-view_0049": {
     "en": "Flashcards",
     "ctx": "prop text: @686",
-    "vars": []
+    "vars": [],
+    "es": "Tarjetas"
   },
   "today-view_0050": {
     "en": "Flashcards and vocabulary share the same review schedule as your questions.",
     "ctx": "prop text: @693",
-    "vars": []
+    "vars": [],
+    "es": "Las tarjetas y el vocabulario comparten el mismo programa de repaso que tus preguntas."
   },
   "today-view_0051": {
     "en": "Typed answers waiting for the AI grader. They are not counted as incorrect.",
     "ctx": "prop text: @697",
-    "vars": []
+    "vars": [],
+    "es": "Respuestas escritas esperando al corrector de IA. No cuentan como incorrectas."
   },
   "today-view_0052": {
     "en": "{n} answers",
     "ctx": "prop text: @710",
     "vars": [
       "n"
-    ]
+    ],
+    "es": "{n} respuestas"
   },
   "today-view_0053": {
     "en": "Review",
     "ctx": "prop text: @713",
-    "vars": []
+    "vars": [],
+    "es": "Repaso"
   },
   "today-view_0054": {
     "en": "Grade pending",
     "ctx": "prop text: @721",
-    "vars": []
+    "vars": [],
+    "es": "Calificación pendiente"
   },
   "today-view_0055": {
     "en": "New flashcard",
     "ctx": "prop text: @726",
-    "vars": []
+    "vars": [],
+    "es": "Nueva tarjeta"
   },
   "today-view_0056": {
     "en": "Tasks",
     "ctx": "prop text: @765",
-    "vars": []
+    "vars": [],
+    "es": "Tareas"
   },
   "today-view_0057": {
     "en": "Start 5 minutes",
     "ctx": "prop text: @774",
-    "vars": []
+    "vars": [],
+    "es": "Empezar 5 minutos"
   },
   "today-view_0058": {
     "en": "due today",
     "ctx": "prop label: @775",
-    "vars": []
+    "vars": [],
+    "es": "pendientes hoy"
   },
   "today-view_0059": {
     "en": "Open",
     "ctx": "prop text: @779",
-    "vars": []
+    "vars": [],
+    "es": "Abrir"
   },
   "today-view_0060": {
     "en": "Open Assignments",
     "ctx": "prop text: @789",
-    "vars": []
+    "vars": [],
+    "es": "Abrir tareas"
   },
   "today-view_0061": {
     "en": "Focus",
     "ctx": "prop text: @797",
-    "vars": []
+    "vars": [],
+    "es": "Concentración"
   },
   "today-view_0062": {
     "en": "Finish & log",
     "ctx": "prop text: @807",
-    "vars": []
+    "vars": [],
+    "es": "Terminar y registrar"
   },
   "today-view_0063": {
     "en": "Discard",
     "ctx": "prop text: @808",
-    "vars": []
+    "vars": [],
+    "es": "Descartar"
   },
   "today-view_0064": {
     "en": "Focus session",
     "ctx": "prop text: @812",
-    "vars": []
+    "vars": [],
+    "es": "Sesión de concentración"
   },
   "today-view_0065": {
     "en": "Course (optional)",
     "ctx": "prop placeholder: @820",
-    "vars": []
+    "vars": [],
+    "es": "Asignatura (opcional)"
   },
   "today-view_0066": {
     "en": "Course for this focus session",
     "ctx": "prop \"aria-label\": @821",
-    "vars": []
+    "vars": [],
+    "es": "Asignatura para esta sesión de concentración"
   },
   "today-view_0067": {
     "en": "Start {minutes}",
     "ctx": "prop text: @830",
     "vars": [
       "minutes"
-    ]
+    ],
+    "es": "Empezar {minutes}"
   },
   "today-view_0068": {
     "en": "Log study time",
     "ctx": "prop text: @834",
-    "vars": []
+    "vars": [],
+    "es": "Registrar tiempo de estudio"
   },
   "today-view_0069": {
     "en": "Next up",
     "ctx": "prop text: @871",
-    "vars": []
+    "vars": [],
+    "es": "Lo siguiente"
   },
   "today-view_0070": {
     "en": "Next exam",
     "ctx": "prop text: @885",
-    "vars": []
+    "vars": [],
+    "es": "Próximo examen"
   },
   "today-view_0071": {
     "en": "Attach to exam",
     "ctx": "prop text: @897",
-    "vars": []
+    "vars": [],
+    "es": "Vincular al examen"
   },
   "today-view_0072": {
     "en": "Detach from exam",
     "ctx": "prop text: @900",
-    "vars": []
+    "vars": [],
+    "es": "Desvincular del examen"
   },
   "today-view_0073": {
     "en": "Open resource",
     "ctx": "prop text: @902",
-    "vars": []
+    "vars": [],
+    "es": "Abrir recurso"
   },
   "today-view_0028-na": {
     "en": "Readiness not set",

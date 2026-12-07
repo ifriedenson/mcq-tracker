@@ -2,94 +2,112 @@
   "frq-modal_0001": {
     "en": "That FRQ note is no longer in the vault.",
     "ctx": "new Notice @296",
-    "vars": []
+    "vars": [],
+    "es": "Esa nota FRQ ya no está en el vault."
   },
   "frq-modal_0002": {
     "en": "Create note",
     "ctx": ".setText @662",
-    "vars": []
+    "vars": [],
+    "es": "Crear nota"
   },
   "frq-modal_0003": {
     "en": "AP free-response practice",
     "ctx": "prop text: @149",
-    "vars": []
+    "vars": [],
+    "es": "Práctica de respuesta libre AP"
   },
   "frq-modal_0004": {
     "en": "Grade one of your own FRQs against your own rubric. Self-grading is local. AI grading sends only this prompt, rubric and answer, and only when you press the button.",
     "ctx": "prop text: @152",
-    "vars": []
+    "vars": [],
+    "es": "Califica una de tus FRQ con tu propia rúbrica. La autocalificación es local. La calificación por IA solo envía esta instrucción, la rúbrica y la respuesta, y solo al pulsar el botón."
   },
   "frq-modal_0005": {
     "en": "Reading your FRQ notes…",
     "ctx": "prop text: @156",
-    "vars": []
+    "vars": [],
+    "es": "Leyendo tus notas FRQ…"
   },
   "frq-modal_0006": {
     "en": "FRQ note",
     "ctx": "prop \"aria-label\": @161",
-    "vars": []
+    "vars": [],
+    "es": "Nota FRQ"
   },
   "frq-modal_0007": {
     "en": "New FRQ note",
     "ctx": "prop text: @165",
-    "vars": []
+    "vars": [],
+    "es": "Nueva nota FRQ"
   },
   "frq-modal_0008": {
     "en": "No FRQ notes yet",
     "ctx": "prop text: @169",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay notas FRQ"
   },
   "frq-modal_0009": {
     "en": "Create a note from your own prompt and rubric. The plugin does not bundle AP questions or rubrics. You can also add type: ap_frq and a ## Rubric section to an existing note.",
     "ctx": "prop text: @172",
-    "vars": []
+    "vars": [],
+    "es": "Crea una nota desde tu propia instrucción y rúbrica. El plugin no incluye preguntas ni rúbricas AP. También puedes añadir type: ap_frq y una sección ## Rubric a una nota existente."
   },
   "frq-modal_0010": {
     "en": "New FRQ note",
     "ctx": "prop text: @174",
-    "vars": []
+    "vars": [],
+    "es": "Nueva nota FRQ"
   },
   "frq-modal_0011": {
     "en": "Stimulus",
     "ctx": "prop text: @187",
-    "vars": []
+    "vars": [],
+    "es": "Texto base"
   },
   "frq-modal_0012": {
     "en": "Your answer",
     "ctx": "prop text: @192",
-    "vars": []
+    "vars": [],
+    "es": "Tu respuesta"
   },
   "frq-modal_0013": {
     "en": "Type your free-response answer. OS voice dictation works here on desktop and mobile.",
     "ctx": "prop placeholder: @195",
-    "vars": []
+    "vars": [],
+    "es": "Escribe tu respuesta libre. El dictado por voz del sistema funciona aquí en escritorio y móvil."
   },
   "frq-modal_0014": {
     "en": "Your answer",
     "ctx": "prop \"aria-label\": @195",
-    "vars": []
+    "vars": [],
+    "es": "Tu respuesta"
   },
   "frq-modal_0015": {
     "en": "Math preview",
     "ctx": "prop text: @204",
-    "vars": []
+    "vars": [],
+    "es": "Vista previa de matemáticas"
   },
   "frq-modal_0016": {
     "en": "Math preview updates as you type: use $...$, $$...$$ or \\ce{...}. You can type the answer, dictate it with your operating system, or read a photo of handwritten work below.",
     "ctx": "prop text: @209",
-    "vars": []
+    "vars": [],
+    "es": "La vista previa de matemáticas se actualiza al escribir: usa $...$, $$...$$ o \\\\ce{...}. Puedes escribir la respuesta, dictarla con el sistema operativo o leer una foto del trabajo manuscrito más abajo."
   },
   "frq-modal_0017": {
     "en": "Photos of handwritten work",
     "ctx": "prop \"aria-label\": @213",
-    "vars": []
+    "vars": [],
+    "es": "Fotos del trabajo manuscrito"
   },
   "frq-modal_0018": {
     "en": "Reading photos is opt-in and sends only the images you choose, one at a time in the order you selected them, only when you press the button, to your Direct AI vision model. Up to {MAX_PHOTOS} pages per answer. The photos are not stored in the vault; check the transcript before grading.",
     "ctx": "prop text: @229",
     "vars": [
       "MAX_PHOTOS"
-    ]
+    ],
+    "es": "Leer fotos es opcional y solo envía las imágenes elegidas, de una en una y en el orden seleccionado, solo al pulsar el botón, a tu modelo de visión de Direct AI. Hasta {MAX_PHOTOS} páginas por respuesta. Las fotos no se guardan en el vault; revisa la transcripción antes de calificar."
   },
   "frq-modal_0019": {
     "en": "Answer read from {what}. Fix anything the model misread before grading or saving.",
@@ -102,162 +120,194 @@
   "frq-modal_0020": {
     "en": "Rubric",
     "ctx": "prop text: @234",
-    "vars": []
+    "vars": [],
+    "es": "Rúbrica"
   },
   "frq-modal_0021": {
     "en": "Edit the rubric in the note itself. Each row is one criterion; the number in brackets is its maximum.",
     "ctx": "prop text: @237",
-    "vars": []
+    "vars": [],
+    "es": "Edita la rúbrica en la propia nota. Cada fila es un criterio; el número entre corchetes es su máximo."
   },
   "frq-modal_0022": {
     "en": "Self-grade",
     "ctx": "prop text: @263",
-    "vars": []
+    "vars": [],
+    "es": "Autocalificar"
   },
   "frq-modal_0023": {
     "en": "Open prompt note",
     "ctx": "prop text: @293",
-    "vars": []
+    "vars": [],
+    "es": "Abrir la nota de la instrucción"
   },
   "frq-modal_0024": {
     "en": "Start over",
     "ctx": "prop text: @298",
-    "vars": []
+    "vars": [],
+    "es": "Empezar de nuevo"
   },
   "frq-modal_0025": {
     "en": "Recent attempts",
     "ctx": "prop text: @319",
-    "vars": []
+    "vars": [],
+    "es": "Intentos recientes"
   },
   "frq-modal_0026": {
     "en": "Each saved attempt is its own note under AP FRQ attempts, so the prompt note stays yours to edit.",
     "ctx": "prop text: @320",
-    "vars": []
+    "vars": [],
+    "es": "Cada intento guardado es su propia nota en AP FRQ attempts; la nota del enunciado queda libre para editar."
   },
   "frq-modal_0027": {
     "en": "No saved attempts for this prompt yet.",
     "ctx": "prop text: @321",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay intentos guardados para esta instrucción."
   },
   "frq-modal_0028": {
     "en": "Type $...$ or \\ce{...} to preview math here.",
     "ctx": "prop text: @389",
-    "vars": []
+    "vars": [],
+    "es": "Escribe $...$ o \\\\ce{...} para ver las fórmulas aquí."
   },
   "frq-modal_0029": {
     "en": "Review flagged: the AI draft has a low-confidence criterion or awarded a point without a quote. Check every line before saving.",
     "ctx": "prop text: @404",
-    "vars": []
+    "vars": [],
+    "es": "Revisión marcada: el borrador de la IA tiene un criterio de poca seguridad o ha otorgado un punto sin cita. Revisa cada línea antes de guardar."
   },
   "frq-modal_0030": {
     "en": "New AP free-response note",
     "ctx": "prop text: @558",
-    "vars": []
+    "vars": [],
+    "es": "Nueva nota AP de respuesta libre"
   },
   "frq-modal_0031": {
     "en": "Paste a prompt you are allowed to use and your own rubric. Presets are editable starting points written for this plugin, not official College Board rubrics.",
     "ctx": "prop text: @560",
-    "vars": []
+    "vars": [],
+    "es": "Pega un enunciado que tengas permitido usar y tu propia rúbrica. Los ajustes predefinidos son puntos de partida editables escritos para este plugin, no rúbricas oficiales del College Board."
   },
   "frq-modal_0032": {
     "en": "Course",
     "ctx": "prop text: @565",
-    "vars": []
+    "vars": [],
+    "es": "Asignatura"
   },
   "frq-modal_0033": {
     "en": "Question type",
     "ctx": "prop text: @572",
-    "vars": []
+    "vars": [],
+    "es": "Tipo de pregunta"
   },
   "frq-modal_0034": {
     "en": "Title",
     "ctx": "prop text: @582",
-    "vars": []
+    "vars": [],
+    "es": "Título"
   },
   "frq-modal_0035": {
     "en": "For example: Unit 4 DBQ practice",
     "ctx": "prop placeholder: @583",
-    "vars": []
+    "vars": [],
+    "es": "Por ejemplo: práctica DBQ de la unidad 4"
   },
   "frq-modal_0036": {
     "en": "Title",
     "ctx": "prop \"aria-label\": @583",
-    "vars": []
+    "vars": [],
+    "es": "Título"
   },
   "frq-modal_0037": {
     "en": "Prompt",
     "ctx": "prop text: @585",
-    "vars": []
+    "vars": [],
+    "es": "Instrucción"
   },
   "frq-modal_0038": {
     "en": "Paste the free-response question.",
     "ctx": "prop placeholder: @586",
-    "vars": []
+    "vars": [],
+    "es": "Pega la pregunta de respuesta libre."
   },
   "frq-modal_0039": {
     "en": "Prompt",
     "ctx": "prop \"aria-label\": @586",
-    "vars": []
+    "vars": [],
+    "es": "Instrucción"
   },
   "frq-modal_0040": {
     "en": "Stimulus or documents (optional)",
     "ctx": "prop text: @588",
-    "vars": []
+    "vars": [],
+    "es": "Texto base o documentos (opcional)"
   },
   "frq-modal_0041": {
     "en": "Paste any shared passage, data or document set.",
     "ctx": "prop placeholder: @589",
-    "vars": []
+    "vars": [],
+    "es": "Pega cualquier texto, datos o conjunto de documentos compartidos."
   },
   "frq-modal_0042": {
     "en": "Stimulus or documents",
     "ctx": "prop \"aria-label\": @589",
-    "vars": []
+    "vars": [],
+    "es": "Texto base o documentos"
   },
   "frq-modal_0043": {
     "en": "Rubric",
     "ctx": "prop text: @591",
-    "vars": []
+    "vars": [],
+    "es": "Rúbrica"
   },
   "frq-modal_0044": {
     "en": "One criterion per line: - [points] Name: what earns the point. A Markdown table with a points column also works.",
     "ctx": "prop text: @595",
-    "vars": []
+    "vars": [],
+    "es": "Un criterio por línea: - [puntos] Nombre: qué otorga el punto. También sirve una tabla Markdown con columna de puntos."
   },
   "frq-modal_0045": {
     "en": "Rubric source",
     "ctx": "prop text: @598",
-    "vars": []
+    "vars": [],
+    "es": "Origen de la rúbrica"
   },
   "frq-modal_0046": {
     "en": "My own rubric",
     "ctx": "prop text: @601",
-    "vars": []
+    "vars": [],
+    "es": "Mi propia rúbrica"
   },
   "frq-modal_0047": {
     "en": "Official or teacher-supplied rubric (pasted)",
     "ctx": "prop text: @602",
-    "vars": []
+    "vars": [],
+    "es": "Rúbrica oficial o del profesor (pegada)"
   },
   "frq-modal_0048": {
     "en": "Sample answer (optional)",
     "ctx": "prop text: @608",
-    "vars": []
+    "vars": [],
+    "es": "Respuesta modelo (opcional)"
   },
   "frq-modal_0049": {
     "en": "Your own model answer, or leave blank.",
     "ctx": "prop placeholder: @609",
-    "vars": []
+    "vars": [],
+    "es": "Tu propia respuesta modelo, o déjala en blanco."
   },
   "frq-modal_0050": {
     "en": "Sample answer",
     "ctx": "prop \"aria-label\": @609",
-    "vars": []
+    "vars": [],
+    "es": "Respuesta modelo"
   },
   "frq-modal_0051": {
     "en": "Cancel",
     "ctx": "prop text: @629",
-    "vars": []
+    "vars": [],
+    "es": "Cancelar"
   },
   "frq-modal_0019-plural": {
     "en": "{n} photos",

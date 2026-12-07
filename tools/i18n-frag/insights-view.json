@@ -4,104 +4,124 @@
     "ctx": "new Notice @1040",
     "vars": [
       "path"
-    ]
+    ],
+    "es": "Esa nota fuente ya no está en el vault: {path}"
   },
   "insights-view_0002": {
     "en": "The MCQ Tracker module is off. Turn it on in Settings, Global.",
     "ctx": "prop text: @223",
-    "vars": []
+    "vars": [],
+    "es": "El módulo MCQ Tracker está desactivado. Actívalo en Ajustes, Global."
   },
   "insights-view_0003": {
     "en": "Insights",
     "ctx": "prop text: @227",
-    "vars": []
+    "vars": [],
+    "es": "Análisis"
   },
   "insights-view_0004": {
     "en": "Practice, courses, memory and the next step, calculated locally.",
     "ctx": "prop text: @228",
-    "vars": []
+    "vars": [],
+    "es": "Práctica, asignaturas, memoria y próximos pasos, calculados en local."
   },
   "insights-view_0005": {
     "en": "Insights sections",
     "ctx": "prop \"aria-label\": @231",
-    "vars": []
+    "vars": [],
+    "es": "Secciones de análisis"
   },
   "insights-view_0006": {
     "en": "No question notes found yet.",
     "ctx": "prop text: @265",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay notas de preguntas."
   },
   "insights-view_0007": {
     "en": "No question notes found yet.",
     "ctx": "prop text: @275",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay notas de preguntas."
   },
   "insights-view_0008": {
     "en": "At a glance",
     "ctx": "prop text: @318",
-    "vars": []
+    "vars": [],
+    "es": "De un vistazo"
   },
   "insights-view_0009": {
     "en": "Grades, course health, FSRS memory, the next seven days of reviews and exam readiness in one place.",
     "ctx": "prop text: @321",
-    "vars": []
+    "vars": [],
+    "es": "Notas, salud de las asignaturas, memoria FSRS, los próximos siete días de repasos y preparación del examen en un solo lugar."
   },
   "insights-view_0010": {
     "en": "Courses to watch",
     "ctx": "prop text: @370",
-    "vars": []
+    "vars": [],
+    "es": "Asignaturas a vigilar"
   },
   "insights-view_0011": {
     "en": "Add a subject, a lecture or a grade item in Study Workspace to build course health.",
     "ctx": "prop text: @372",
-    "vars": []
+    "vars": [],
+    "es": "Añade una asignatura, una clase o un elemento calificable en el espacio de estudio para crear la salud de las asignaturas."
   },
   "insights-view_0012": {
     "en": "Study activity",
     "ctx": "prop text: @392",
-    "vars": []
+    "vars": [],
+    "es": "Actividad de estudio"
   },
   "insights-view_0013": {
     "en": "Practice volume, accuracy, focus time and review load from your notes.",
     "ctx": "prop text: @393",
-    "vars": []
+    "vars": [],
+    "es": "Volumen de práctica, precisión, tiempo de concentración y carga de repaso según tus notas."
   },
   "insights-view_0014": {
     "en": "Study heatmap",
     "ctx": "prop text: @411",
-    "vars": []
+    "vars": [],
+    "es": "Mapa de calor del estudio"
   },
   "insights-view_0015": {
     "en": "Less",
     "ctx": "prop text: @426",
-    "vars": []
+    "vars": [],
+    "es": "Menos"
   },
   "insights-view_0016": {
     "en": "More",
     "ctx": "prop text: @428",
-    "vars": []
+    "vars": [],
+    "es": "Más"
   },
   "insights-view_0017": {
     "en": "Break the overview down by",
     "ctx": "prop \"aria-label\": @433",
-    "vars": []
+    "vars": [],
+    "es": "Desglosar el resumen por"
   },
   "insights-view_0018": {
     "en": "Study time by course",
     "ctx": "prop text: @449",
-    "vars": []
+    "vars": [],
+    "es": "Tiempo de estudio por asignatura"
   },
   "insights-view_0019": {
     "en": "{course} study time",
     "ctx": "prop label: @460",
     "vars": [
       "course"
-    ]
+    ],
+    "es": "Tiempo de estudio de {course}"
   },
   "insights-view_0020": {
     "en": "Next exam",
     "ctx": "prop text: @467",
-    "vars": []
+    "vars": [],
+    "es": "Próximo examen"
   },
   "insights-view_0021": {
     "en": "Readiness {readiness} · {due} due · {fresh} new · {cards} cards{topics}",
@@ -118,12 +138,14 @@
   "insights-view_0022": {
     "en": "Start 10 min",
     "ctx": "prop text: @472",
-    "vars": []
+    "vars": [],
+    "es": "Empezar 10 min"
   },
   "insights-view_0023": {
     "en": "Everything on this dashboard is calculated locally; nothing is uploaded.",
     "ctx": "prop text: @475",
-    "vars": []
+    "vars": [],
+    "es": "Todo en este panel se calcula en local; no se sube nada."
   },
   "insights-view_0024": {
     "en": "Exam today",
@@ -134,301 +156,360 @@
   "insights-view_0025": {
     "en": "A few minutes of practice fills this in",
     "ctx": "prop text: @483",
-    "vars": []
+    "vars": [],
+    "es": "Unos minutos de práctica rellenan esto"
   },
   "insights-view_0026": {
     "en": "Answer a question, review a card or log a focus session. Grades, memory and study trends appear here once there is something to measure.",
     "ctx": "prop text: @486",
-    "vars": []
+    "vars": [],
+    "es": "Responde una pregunta, repasa una tarjeta o registra una sesión de concentración. Las notas, la memoria y las tendencias de estudio aparecen aquí cuando haya algo que medir."
   },
   "insights-view_0027": {
     "en": "Nothing to chart yet. Answer a question, review a card, save an FRQ attempt or log a focus session and this page fills in.",
     "ctx": "prop text: @536",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay nada que graficar. Responde una pregunta, repasa una tarjeta, guarda un intento de FRQ o registra una sesión de concentración y esta página se rellena."
   },
   "insights-view_0028": {
     "en": "Today's study goal",
     "ctx": "prop text: @550",
-    "vars": []
+    "vars": [],
+    "es": "Objetivo de estudio de hoy"
   },
   "insights-view_0029": {
     "en": "Log study time",
     "ctx": "prop text: @557",
-    "vars": []
+    "vars": [],
+    "es": "Registrar tiempo de estudio"
   },
   "insights-view_0030": {
     "en": "Start 25-minute focus",
     "ctx": "prop text: @559",
-    "vars": []
+    "vars": [],
+    "es": "Empezar concentración de 25 minutos"
   },
   "insights-view_0031": {
     "en": "This week",
     "ctx": "prop text: @562",
-    "vars": []
+    "vars": [],
+    "es": "Esta semana"
   },
   "insights-view_0032": {
     "en": "Monday to today, next to last week. Deltas compare the two.",
     "ctx": "prop text: @563",
-    "vars": []
+    "vars": [],
+    "es": "De lunes a hoy, junto a la semana pasada. Los deltas comparan ambas."
   },
   "insights-view_0033": {
     "en": "First week",
     "ctx": "prop text: @570",
-    "vars": []
+    "vars": [],
+    "es": "Primera semana"
   },
   "insights-view_0034": {
     "en": "No change vs last week",
     "ctx": "prop text: @571",
-    "vars": []
+    "vars": [],
+    "es": "Sin cambios respecto a la semana pasada"
   },
   "insights-view_0035": {
     "en": "Question mastery",
     "ctx": "prop text: @588",
-    "vars": []
+    "vars": [],
+    "es": "Dominio de preguntas"
   },
   "insights-view_0036": {
     "en": "Show mastery for",
     "ctx": "prop text: @592",
-    "vars": []
+    "vars": [],
+    "es": "Mostrar dominio de"
   },
   "insights-view_0037": {
     "en": "Show mastery for",
     "ctx": "prop \"aria-label\": @593",
-    "vars": []
+    "vars": [],
+    "es": "Mostrar dominio de"
   },
   "insights-view_0038": {
     "en": "All questions",
     "ctx": "prop text: @594",
-    "vars": []
+    "vars": [],
+    "es": "Todas las preguntas"
   },
   "insights-view_0039": {
     "en": "Add a course property to question notes to compare mastery by subject.",
     "ctx": "prop text: @632",
-    "vars": []
+    "vars": [],
+    "es": "Añade una propiedad de asignatura a las notas de preguntas para comparar el dominio por asignatura."
   },
   "insights-view_0040": {
     "en": "Practice",
     "ctx": "prop text: @662",
-    "vars": []
+    "vars": [],
+    "es": "Práctica"
   },
   "insights-view_0041": {
     "en": "{weeks} weeks",
     "ctx": "prop text: @680",
     "vars": [
       "weeks"
-    ]
+    ],
+    "es": "{weeks} semanas"
   },
   "insights-view_0042": {
     "en": "Course progress",
     "ctx": "prop text: @691",
-    "vars": []
+    "vars": [],
+    "es": "Progreso por asignatura"
   },
   "insights-view_0043": {
     "en": "Practice accuracy per course, with the study time you logged against it.",
     "ctx": "prop text: @692",
-    "vars": []
+    "vars": [],
+    "es": "Precisión de práctica por asignatura, con el tiempo de estudio registrado."
   },
   "insights-view_0044": {
     "en": "Practice",
     "ctx": "prop text: @713",
-    "vars": []
+    "vars": [],
+    "es": "Práctica"
   },
   "insights-view_0045": {
     "en": "Free-response practice",
     "ctx": "prop text: @719",
-    "vars": []
+    "vars": [],
+    "es": "Práctica de respuesta libre"
   },
   "insights-view_0046": {
     "en": "Next up",
     "ctx": "prop text: @741",
-    "vars": []
+    "vars": [],
+    "es": "Lo siguiente"
   },
   "insights-view_0047": {
     "en": "Practice",
     "ctx": "prop text: @752",
-    "vars": []
+    "vars": [],
+    "es": "Práctica"
   },
   "insights-view_0048": {
     "en": "Your weakest skill shows up once questions have a skill property and some attempts.",
     "ctx": "prop text: @754",
-    "vars": []
+    "vars": [],
+    "es": "El tema más débil aparece cuando las preguntas tienen propiedad de tema y algunos intentos."
   },
   "insights-view_0049": {
     "en": "Everything on this page is calculated locally from your notes; nothing is uploaded.",
     "ctx": "prop text: @765",
-    "vars": []
+    "vars": [],
+    "es": "Todo en esta página se calcula en local a partir de tus notas; no se sube nada."
   },
   "insights-view_0050": {
     "en": "Adaptive focus",
     "ctx": "prop text: @775",
-    "vars": []
+    "vars": [],
+    "es": "Enfoque adaptativo"
   },
   "insights-view_0051": {
     "en": "The order Adaptive mastery would work through: credit-weighted accuracy per course, unit, skill, test or tag. Slower and skipped answers raise a row, and another course's results never count for it.",
     "ctx": "prop text: @778",
-    "vars": []
+    "vars": [],
+    "es": "El orden en que el dominio adaptativo avanzaría: precisión ponderada por créditos por asignatura, unidad, tema, prueba o etiqueta. Las respuestas lentas y omitidas suben una fila, y los resultados de otra asignatura nunca cuentan para ella."
   },
   "insights-view_0052": {
     "en": "Practice",
     "ctx": "prop text: @809",
-    "vars": []
+    "vars": [],
+    "es": "Práctica"
   },
   "insights-view_0053": {
     "en": "Read-only: this is the selector's ranking. Review dates and the FSRS queue are untouched.",
     "ctx": "prop text: @814",
-    "vars": []
+    "vars": [],
+    "es": "Solo lectura: esta es la clasificación del selector. Las fechas de repaso y la cola FSRS no se tocan."
   },
   "insights-view_0054": {
     "en": "Break the list down by",
     "ctx": "prop \"aria-label\": @847",
-    "vars": []
+    "vars": [],
+    "es": "Desglosar la lista por"
   },
   "insights-view_0055": {
     "en": "None of your notes have a value for this yet.",
     "ctx": "prop text: @860",
-    "vars": []
+    "vars": [],
+    "es": "Ninguna de tus notas tiene aún un valor para esto."
   },
   "insights-view_0056": {
     "en": "{name} accuracy",
     "ctx": "prop label: @882",
     "vars": [
       "name"
-    ]
+    ],
+    "es": "Precisión de {name}"
   },
   "insights-view_0057": {
     "en": "Practice",
     "ctx": "prop text: @886",
-    "vars": []
+    "vars": [],
+    "es": "Práctica"
   },
   "insights-view_0058": {
     "en": "Knowledge record",
     "ctx": "prop text: @899",
-    "vars": []
+    "vars": [],
+    "es": "Registro de conocimiento"
   },
   "insights-view_0059": {
     "en": "What your notes teach, linked to the practice you have done. Built locally from headings, terms and error tags; your notes remain the source of truth.",
     "ctx": "prop text: @902",
-    "vars": []
+    "vars": [],
+    "es": "Lo que enseñan tus notas, vinculado a la práctica realizada. Generado en local a partir de encabezados, términos y etiquetas de error; tus notas siguen siendo la fuente de verdad."
   },
   "insights-view_0060": {
     "en": "Off by default. Building the record reads note structure on this device and writes a small JSON index. Nothing is sent anywhere.",
     "ctx": "prop text: @906",
-    "vars": []
+    "vars": [],
+    "es": "Desactivado por defecto. Generar el registro lee la estructura de las notas en este dispositivo y escribe un pequeño índice JSON. No se envía nada a ningún sitio."
   },
   "insights-view_0061": {
     "en": "Build my knowledge record",
     "ctx": "prop text: @907",
-    "vars": []
+    "vars": [],
+    "es": "Generar mi registro de conocimiento"
   },
   "insights-view_0062": {
     "en": "No concepts are indexed yet. Build the record to read headings and terms from your notes.",
     "ctx": "prop text: @926",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay conceptos indexados. Genera el registro para leer encabezados y términos de tus notas."
   },
   "insights-view_0063": {
     "en": "Build now",
     "ctx": "prop text: @927",
-    "vars": []
+    "vars": [],
+    "es": "Generar ahora"
   },
   "insights-view_0064": {
     "en": "Rebuild record",
     "ctx": "prop text: @959",
-    "vars": []
+    "vars": [],
+    "es": "Regenerar registro"
   },
   "insights-view_0065": {
     "en": "Copy learner digest",
     "ctx": "prop text: @970",
-    "vars": []
+    "vars": [],
+    "es": "Copiar resumen del estudiante"
   },
   "insights-view_0066": {
     "en": "Coverage by note",
     "ctx": "prop text: @975",
-    "vars": []
+    "vars": [],
+    "es": "Cobertura por nota"
   },
   "insights-view_0067": {
     "en": "Misconceptions",
     "ctx": "prop text: @1001",
-    "vars": []
+    "vars": [],
+    "es": "Conceptos erróneos"
   },
   "insights-view_0068": {
     "en": "Concepts to revisit",
     "ctx": "prop text: @1022",
-    "vars": []
+    "vars": [],
+    "es": "Conceptos para repasar"
   },
   "insights-view_0069": {
     "en": "The record is a local index, not a second schedule: a concept's due date is projected from the questions linked to its note. Edit a note and rebuild to refresh it.",
     "ctx": "prop text: @1034",
-    "vars": []
+    "vars": [],
+    "es": "El registro es un índice local, no un segundo programa: la fecha de un concepto se proyecta a partir de las preguntas vinculadas a su nota. Edita una nota y regenera para actualizarlo."
   },
   "insights-view_0070": {
     "en": "Concept mastery",
     "ctx": "prop text: @1046",
-    "vars": []
+    "vars": [],
+    "es": "Dominio de conceptos"
   },
   "insights-view_0071": {
     "en": "One row per note that generated practice items, weakest first. The meter is practice accuracy on that note's linked questions; open a note to reread it.",
     "ctx": "prop text: @1048",
-    "vars": []
+    "vars": [],
+    "es": "Una fila por nota que generó elementos de práctica, primero las más débiles. El medidor es la precisión de práctica en las preguntas vinculadas a esa nota; abre una nota para releerla."
   },
   "insights-view_0072": {
     "en": "No linked practice yet. Generate practice from a course note, or write questions with source_note, and they are grouped here.",
     "ctx": "prop text: @1053",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay práctica vinculada. Genera práctica desde una nota de asignatura o escribe preguntas con source_note, y se agrupan aquí."
   },
   "insights-view_0073": {
     "en": "Mastery is practice accuracy, not a grade. A note with no attempts stays visible but sits at the end.",
     "ctx": "prop text: @1087",
-    "vars": []
+    "vars": [],
+    "es": "El dominio es precisión de práctica, no una nota. Una nota sin intentos sigue visible pero queda al final."
   },
   "insights-view_0074": {
     "en": "Accuracy by week",
     "ctx": "prop text: @1094",
-    "vars": []
+    "vars": [],
+    "es": "Precisión por semana"
   },
   "insights-view_0075": {
     "en": "Each bar is one week, oldest on the left.",
     "ctx": "prop text: @1104",
-    "vars": []
+    "vars": [],
+    "es": "Cada barra es una semana, la más antigua a la izquierda."
   },
   "insights-view_0076": {
     "en": "FRQ criteria to review",
     "ctx": "prop text: @1111",
-    "vars": []
+    "vars": [],
+    "es": "Criterios FRQ para repasar"
   },
   "insights-view_0077": {
     "en": "Saved FRQ attempts will show missed rubric criteria here.",
     "ctx": "prop text: @1119",
-    "vars": []
+    "vars": [],
+    "es": "Los intentos FRQ guardados mostrarán aquí los criterios de rúbrica fallados."
   },
   "insights-view_0078": {
     "en": "Built from criteria marked short in your saved AP FRQ attempts. This is a practice signal, not a score prediction.",
     "ctx": "prop text: @1123",
-    "vars": []
+    "vars": [],
+    "es": "Generado a partir de criterios marcados como insuficientes en tus intentos AP FRQ guardados. Es una señal de práctica, no una predicción de puntuación."
   },
   "insights-view_0079": {
     "en": "Practice",
     "ctx": "prop text: @1134",
-    "vars": []
+    "vars": [],
+    "es": "Práctica"
   },
   "insights-view_0080": {
     "en": "Open AP FRQ practice",
     "ctx": "prop text: @1137",
-    "vars": []
+    "vars": [],
+    "es": "Abrir práctica AP FRQ"
   },
   "insights-view_0081": {
     "en": "No missed questions yet. When you miss one, pick why on the result screen and it will be grouped here.",
     "ctx": "prop text: @1145",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay preguntas falladas. Cuando falles una, indica el motivo en la pantalla de resultados y se agrupará aquí."
   },
   "insights-view_0082": {
     "en": "Questions whose latest attempt was a miss, grouped by the reason you gave.",
     "ctx": "prop text: @1150",
-    "vars": []
+    "vars": [],
+    "es": "Preguntas cuyo último intento fue un fallo, agrupadas por el motivo indicado."
   },
   "insights-view_0083": {
     "en": "Export due review sheet",
     "ctx": "prop text: @1151",
-    "vars": []
+    "vars": [],
+    "es": "Exportar hoja de repaso pendiente"
   },
   "insights-view_0021-pct": {
     "en": "{pct}%",

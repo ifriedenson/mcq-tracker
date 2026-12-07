@@ -2,307 +2,368 @@
   "exam-view_0001": {
     "en": "Your test's time ran out while Obsidian was closed. Here are your results.",
     "ctx": "new Notice @264",
-    "vars": []
+    "vars": [],
+    "es": "El tiempo de la prueba se agotó mientras Obsidian estaba cerrado. Aquí están los resultados."
   },
   "exam-view_0002": {
     "en": "Picked your timed test back up.",
     "ctx": "new Notice @266",
-    "vars": []
+    "vars": [],
+    "es": "Prueba cronometrada retomada."
   },
   "exam-view_0003": {
     "en": "No FRQ prompts matched the course filter. Add a note under AP FRQs or set Written responses to 0.",
     "ctx": "new Notice @664",
-    "vars": []
+    "vars": [],
+    "es": "Ninguna consigna FRQ coincide con el filtro de asignatura. Añade una nota en FRQ de AP o pon Respuestas escritas en 0."
   },
   "exam-view_0004": {
     "en": "Making flashcards...",
     "ctx": ".setText @1040",
-    "vars": []
+    "vars": [],
+    "es": "Creando tarjetas…"
   },
   "exam-view_0005": {
     "en": "Make flashcards from misses",
     "ctx": ".setText @1050",
-    "vars": []
+    "vars": [],
+    "es": "Crear tarjetas de los fallos"
   },
   "exam-view_0006": {
     "en": "Make flashcards from misses",
     "ctx": ".setText @1056",
-    "vars": []
+    "vars": [],
+    "es": "Crear tarjetas de los fallos"
   },
   "exam-view_0007": {
     "en": "The MCQ Tracker module is off. Turn it on in Settings, Global.",
     "ctx": "prop text: @369",
-    "vars": []
+    "vars": [],
+    "es": "El módulo MCQ Tracker está desactivado. Actívalo en Ajustes, Global."
   },
   "exam-view_0008": {
     "en": "Timed test",
     "ctx": "prop text: @381",
-    "vars": []
+    "vars": [],
+    "es": "Prueba cronometrada"
   },
   "exam-view_0009": {
     "en": "Start over",
     "ctx": "prop text: @384",
-    "vars": []
+    "vars": [],
+    "es": "Empezar de nuevo"
   },
   "exam-view_0010": {
     "en": "Timed test",
     "ctx": "prop text: @402",
-    "vars": []
+    "vars": [],
+    "es": "Prueba cronometrada"
   },
   "exam-view_0011": {
     "en": "Explanations stay hidden until you finish. You can move between questions and change answers. Questions you answer are logged like normal attempts; ones you leave blank are not.",
     "ctx": "prop text: @409",
-    "vars": []
+    "vars": [],
+    "es": "Las explicaciones quedan ocultas hasta terminar. Puedes pasar de una pregunta a otra y cambiar respuestas. Las preguntas respondidas se registran como intentos normales; las que queden en blanco, no."
   },
   "exam-view_0012": {
     "en": "Sections",
     "ctx": "prop text: @419",
-    "vars": []
+    "vars": [],
+    "es": "Secciones"
   },
   "exam-view_0013": {
     "en": "Each section has its own timer. Questions are picked once for the whole test, then split in this order.",
     "ctx": "prop text: @420",
-    "vars": []
+    "vars": [],
+    "es": "Cada sección tiene su temporizador. Las preguntas se eligen una vez para toda la prueba y luego se reparten en este orden."
   },
   "exam-view_0014": {
     "en": "Sections",
     "ctx": "prop \"aria-label\": @422",
-    "vars": []
+    "vars": [],
+    "es": "Secciones"
   },
   "exam-view_0015": {
     "en": "Remove",
     "ctx": "prop text: @447",
-    "vars": []
+    "vars": [],
+    "es": "Quitar"
   },
   "exam-view_0016": {
     "en": "Add section",
     "ctx": "prop text: @462",
-    "vars": []
+    "vars": [],
+    "es": "Añadir sección"
   },
   "exam-view_0017": {
     "en": "Question range (optional)",
     "ctx": "prop text: @466",
-    "vars": []
+    "vars": [],
+    "es": "Intervalo de preguntas (opcional)"
   },
   "exam-view_0018": {
     "en": "Question range",
     "ctx": "prop \"aria-label\": @471",
-    "vars": []
+    "vars": [],
+    "es": "Intervalo de preguntas"
   },
   "exam-view_0019": {
     "en": "From",
     "ctx": "prop placeholder: @472",
-    "vars": []
+    "vars": [],
+    "es": "Desde"
   },
   "exam-view_0020": {
     "en": "First question",
     "ctx": "prop \"aria-label\": @472",
-    "vars": []
+    "vars": [],
+    "es": "Primera pregunta"
   },
   "exam-view_0021": {
     "en": "To (last)",
     "ctx": "prop placeholder: @474",
-    "vars": []
+    "vars": [],
+    "es": "Hasta (última)"
   },
   "exam-view_0022": {
     "en": "Last question",
     "ctx": "prop \"aria-label\": @474",
-    "vars": []
+    "vars": [],
+    "es": "Última pregunta"
   },
   "exam-view_0023": {
     "en": "Use a range for Bluebook-style section practice, for example 1 to 20. Leave To empty to use the last question.",
     "ctx": "prop text: @475",
-    "vars": []
+    "vars": [],
+    "es": "Usa un intervalo para practicar secciones estilo Bluebook, por ejemplo del 1 al 20. Deja Hasta vacío para usar la última pregunta."
   },
   "exam-view_0024": {
     "en": "Test options",
     "ctx": "prop text: @476",
-    "vars": []
+    "vars": [],
+    "es": "Opciones de la prueba"
   },
   "exam-view_0025": {
     "en": "Test options",
     "ctx": "prop \"aria-label\": @479",
-    "vars": []
+    "vars": [],
+    "es": "Opciones de la prueba"
   },
   "exam-view_0026": {
     "en": "Shuffle answer choices",
     "ctx": "prop \"aria-label\": @481",
-    "vars": []
+    "vars": [],
+    "es": "Mezclar opciones de respuesta"
   },
   "exam-view_0027": {
     "en": " Shuffle answer choices",
     "ctx": "prop text: @482",
-    "vars": []
+    "vars": [],
+    "es": " Mezclar las opciones de respuesta"
   },
   "exam-view_0028": {
     "en": "Pass score % ",
     "ctx": "prop text: @485",
-    "vars": []
+    "vars": [],
+    "es": "Nota de corte % "
   },
   "exam-view_0029": {
     "en": "None",
     "ctx": "prop placeholder: @487",
-    "vars": []
+    "vars": [],
+    "es": "Ninguna"
   },
   "exam-view_0030": {
     "en": "Pass score percentage",
     "ctx": "prop \"aria-label\": @487",
-    "vars": []
+    "vars": [],
+    "es": "Porcentaje de nota de corte"
   },
   "exam-view_0031": {
     "en": "Shuffle changes the order of each multiple-choice question's choices; saved letters still match the note. A pass mark applies to objective questions; 0 or blank means none.",
     "ctx": "prop text: @490",
-    "vars": []
+    "vars": [],
+    "es": "Mezclar cambia el orden de las opciones de cada pregunta de opción múltiple; las letras guardadas siguen coincidiendo con la nota. La nota de corte se aplica a las preguntas objetivas; 0 o vacío significa ninguna."
   },
   "exam-view_0032": {
     "en": "Pick questions",
     "ctx": "prop text: @491",
-    "vars": []
+    "vars": [],
+    "es": "Elegir preguntas"
   },
   "exam-view_0033": {
     "en": "Pick questions",
     "ctx": "prop \"aria-label\": @492",
-    "vars": []
+    "vars": [],
+    "es": "Elegir preguntas"
   },
   "exam-view_0034": {
     "en": "Written responses (FRQ)",
     "ctx": "prop text: @494",
-    "vars": []
+    "vars": [],
+    "es": "Respuestas escritas (FRQ)"
   },
   "exam-view_0035": {
     "en": "Written responses",
     "ctx": "prop \"aria-label\": @498",
-    "vars": []
+    "vars": [],
+    "es": "Respuestas escritas"
   },
   "exam-view_0036": {
     "en": "Written response count",
     "ctx": "prop \"aria-label\": @499",
-    "vars": []
+    "vars": [],
+    "es": "Número de respuestas escritas"
   },
   "exam-view_0037": {
     "en": "FRQ prompts count toward the section totals. Type each response during the test, then grade it against your rubric afterwards. 0 keeps the test multiple choice and short answer only.",
     "ctx": "prop text: @502",
-    "vars": []
+    "vars": [],
+    "es": "Las consignas FRQ cuentan para los totales de sección. Escribe cada respuesta durante la prueba y califícala con tu rúbrica después. Con 0, la prueba solo tiene opción múltiple y respuesta corta."
   },
   "exam-view_0038": {
     "en": "Saved blueprint",
     "ctx": "prop text: @506",
-    "vars": []
+    "vars": [],
+    "es": "Modelo guardado"
   },
   "exam-view_0039": {
     "en": "Saved blueprint",
     "ctx": "prop \"aria-label\": @508",
-    "vars": []
+    "vars": [],
+    "es": "Modelo guardado"
   },
   "exam-view_0040": {
     "en": "Choose a blueprint",
     "ctx": "prop text: @508",
-    "vars": []
+    "vars": [],
+    "es": "Elige un modelo"
   },
   "exam-view_0041": {
     "en": "Save blueprint",
     "ctx": "prop text: @524",
-    "vars": []
+    "vars": [],
+    "es": "Guardar modelo"
   },
   "exam-view_0042": {
     "en": "Start the test",
     "ctx": "prop text: @550",
-    "vars": []
+    "vars": [],
+    "es": "Empezar la prueba"
   },
   "exam-view_0043": {
     "en": "Finish test",
     "ctx": "prop text: @736",
-    "vars": []
+    "vars": [],
+    "es": "Terminar la prueba"
   },
   "exam-view_0044": {
     "en": "Select all that apply.",
     "ctx": "prop text: @797",
-    "vars": []
+    "vars": [],
+    "es": "Marca todas las que correspondan."
   },
   "exam-view_0045": {
     "en": "Type your free-response answer. OS voice dictation works here.",
     "ctx": "prop placeholder: @841",
-    "vars": []
+    "vars": [],
+    "es": "Escribe tu respuesta libre. El dictado por voz del sistema funciona aquí."
   },
   "exam-view_0046": {
     "en": "Your free-response answer",
     "ctx": "prop \"aria-label\": @845",
-    "vars": []
+    "vars": [],
+    "es": "Tu respuesta libre"
   },
   "exam-view_0047": {
     "en": "This response is graded after the test against the rubric in its note. It is not scored automatically.",
     "ctx": "prop text: @851",
-    "vars": []
+    "vars": [],
+    "es": "Esta respuesta se califica después de la prueba con la rúbrica de su nota. No se puntúa automáticamente."
   },
   "exam-view_0048": {
     "en": "Your answer",
     "ctx": "prop placeholder: @855",
-    "vars": []
+    "vars": [],
+    "es": "Tu respuesta"
   },
   "exam-view_0049": {
     "en": "Your answer",
     "ctx": "prop \"aria-label\": @855",
-    "vars": []
+    "vars": [],
+    "es": "Tu respuesta"
   },
   "exam-view_0050": {
     "en": "How sure are you?",
     "ctx": "prop text: @863",
-    "vars": []
+    "vars": [],
+    "es": "¿Nivel de seguridad?"
   },
   "exam-view_0051": {
     "en": "Previous",
     "ctx": "prop text: @904",
-    "vars": []
+    "vars": [],
+    "es": "Anterior"
   },
   "exam-view_0052": {
     "en": "Confidence calibration",
     "ctx": "prop text: @1082",
-    "vars": []
+    "vars": [],
+    "es": "Calibración de la seguridad"
   },
   "exam-view_0053": {
     "en": "By section",
     "ctx": "prop text: @1099",
-    "vars": []
+    "vars": [],
+    "es": "Por sección"
   },
   "exam-view_0054": {
     "en": "By skill",
     "ctx": "prop text: @1119",
-    "vars": []
+    "vars": [],
+    "es": "Por tema"
   },
   "exam-view_0055": {
     "en": "New test",
     "ctx": "prop text: @1128",
-    "vars": []
+    "vars": [],
+    "es": "Nueva prueba"
   },
   "exam-view_0056": {
     "en": "Back to practice",
     "ctx": "prop text: @1133",
-    "vars": []
+    "vars": [],
+    "es": "Volver a la práctica"
   },
   "exam-view_0057": {
     "en": "Your response",
     "ctx": "prop text: @1210",
-    "vars": []
+    "vars": [],
+    "es": "Tu respuesta"
   },
   "exam-view_0058": {
     "en": "No response was written for this prompt.",
     "ctx": "prop text: @1213",
-    "vars": []
+    "vars": [],
+    "es": "No se escribió ninguna respuesta para esta consigna."
   },
   "exam-view_0059": {
     "en": "Rubric",
     "ctx": "prop text: @1214",
-    "vars": []
+    "vars": [],
+    "es": "Rúbrica"
   },
   "exam-view_0060": {
     "en": "Grade this response",
     "ctx": "prop text: @1222",
-    "vars": []
+    "vars": [],
+    "es": "Calificar esta respuesta"
   },
   "exam-view_0061": {
     "en": "Open prompt note",
     "ctx": "prop text: @1226",
-    "vars": []
+    "vars": [],
+    "es": "Abrir la nota de la consigna"
   },
   "exam-view_0062": {
     "en": "Correct answers: {keyText} · Your answer: {mineText}",
@@ -310,31 +371,37 @@
     "vars": [
       "keyText",
       "mineText"
-    ]
+    ],
+    "es": "Respuestas correctas: {keyText} · Tu respuesta: {mineText}"
   },
   "exam-view_0063": {
     "en": "Explanation",
     "ctx": "prop text: @1281",
-    "vars": []
+    "vars": [],
+    "es": "Explicación"
   },
   "exam-view_0064": {
     "en": "This note has no explanation.",
     "ctx": "prop text: @1285",
-    "vars": []
+    "vars": [],
+    "es": "Esta nota no tiene explicación."
   },
   "exam-view_0065": {
     "en": "Why did you miss it?",
     "ctx": "prop text: @1286",
-    "vars": []
+    "vars": [],
+    "es": "¿Motivo del fallo?"
   },
   "exam-view_0066": {
     "en": "Open note",
     "ctx": "prop text: @1301",
-    "vars": []
+    "vars": [],
+    "es": "Abrir nota"
   },
   "exam-view_0067": {
     "en": "A test needs at least one section",
     "ctx": "setAttr @444",
-    "vars": []
+    "vars": [],
+    "es": "Una prueba necesita al menos una sección"
   }
 }

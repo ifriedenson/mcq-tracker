@@ -2,401 +2,481 @@
   "settings-global_0001": {
     "en": "Grouped: Today, Plan and Study hubs",
     "ctx": "dropdown option @313",
-    "vars": []
+    "vars": [],
+    "es": "Agrupado: centros Hoy, Plan y Estudio"
   },
   "settings-global_0002": {
     "en": "One button per view",
     "ctx": "dropdown option @314",
-    "vars": []
+    "vars": [],
+    "es": "Un botón por vista"
   },
   "settings-global_0003": {
     "en": "Main modules",
     "ctx": ".setName @106",
-    "vars": []
+    "vars": [],
+    "es": "Módulos principales"
   },
   "settings-global_0004": {
     "en": "MCQ Tracker",
     "ctx": ".setName @113",
-    "vars": []
+    "vars": [],
+    "es": "MCQ Tracker"
   },
   "settings-global_0005": {
     "en": "Practice questions, review and the error log. On by default.",
     "ctx": ".setDesc @114",
-    "vars": []
+    "vars": [],
+    "es": "Preguntas de práctica, repaso y registro de errores. Activado por defecto."
   },
   "settings-global_0006": {
     "en": "Flashcards and vocabulary",
     "ctx": ".setName @125",
-    "vars": []
+    "vars": [],
+    "es": "Tarjetas y vocabulario"
   },
   "settings-global_0007": {
     "en": "Flashcards, vocabulary and spaced review. On by default.",
     "ctx": ".setDesc @126",
-    "vars": []
+    "vars": [],
+    "es": "Tarjetas, vocabulario y repaso espaciado. Activado por defecto."
   },
   "settings-global_0008": {
     "en": "Calendar",
     "ctx": ".setName @137",
-    "vars": []
+    "vars": [],
+    "es": "Calendario"
   },
   "settings-global_0009": {
     "en": "Class and exam schedules, with study time from free periods. On by default.",
     "ctx": ".setDesc @138",
-    "vars": []
+    "vars": [],
+    "es": "Horarios de clases y exámenes, con tiempo de estudio de los periodos libres. Activado por defecto."
   },
   "settings-global_0010": {
     "en": "Assignments",
     "ctx": ".setName @149",
-    "vars": []
+    "vars": [],
+    "es": "Tareas"
   },
   "settings-global_0011": {
     "en": "Grades, due dates and the final-score calculator. On by default.",
     "ctx": ".setDesc @150",
-    "vars": []
+    "vars": [],
+    "es": "Notas, fechas de vencimiento y calculadora de nota final. Activado por defecto."
   },
   "settings-global_0012": {
     "en": "Reference",
     "ctx": ".setName @162",
-    "vars": []
+    "vars": [],
+    "es": "Referencia"
   },
   "settings-global_0013": {
     "en": "Formula sheet, constants and unit converter. On by default.",
     "ctx": ".setDesc @163",
-    "vars": []
+    "vars": [],
+    "es": "Hoja de fórmulas, constantes y conversor de unidades. Activado por defecto."
   },
   "settings-global_0014": {
     "en": "Getting started",
     "ctx": ".setName @189",
-    "vars": []
+    "vars": [],
+    "es": "Primeros pasos"
   },
   "settings-global_0015": {
     "en": "Start here note",
     "ctx": ".setName @195",
-    "vars": []
+    "vars": [],
+    "es": "Nota «Empieza aquí»"
   },
   "settings-global_0016": {
     "en": "Open the persistent guide with a five-minute Obsidian primer, an AP student path and power-user shortcuts. It is safe to edit.",
     "ctx": ".setDesc @196",
-    "vars": []
+    "vars": [],
+    "es": "Abre la guía permanente con una introducción a Obsidian de cinco minutos, una ruta para estudiantes AP y atajos para usuarios avanzados. Se puede editar sin riesgo."
   },
   "settings-global_0017": {
     "en": "Open Start here note",
     "ctx": ".setButtonText @197",
-    "vars": []
+    "vars": [],
+    "es": "Abrir la nota «Empieza aquí»"
   },
   "settings-global_0018": {
     "en": "Welcome guide",
     "ctx": ".setName @199",
-    "vars": []
+    "vars": [],
+    "es": "Guía de bienvenida"
   },
   "settings-global_0019": {
     "en": "Open the interactive tour again. It never blocks startup and stores its progress only on this device.",
     "ctx": ".setDesc @200",
-    "vars": []
+    "vars": [],
+    "es": "Vuelve a abrir el tour interactivo. Nunca bloquea el inicio y guarda su progreso solo en este dispositivo."
   },
   "settings-global_0020": {
     "en": "Open welcome guide",
     "ctx": ".setButtonText @201",
-    "vars": []
+    "vars": [],
+    "es": "Abrir la guía de bienvenida"
   },
   "settings-global_0021": {
     "en": "What's new",
     "ctx": ".setName @203",
-    "vars": []
+    "vars": [],
+    "es": "Novedades"
   },
   "settings-global_0022": {
     "en": "Review the changes in this version. After an update, the same note opens once on its own.",
     "ctx": ".setDesc @204",
-    "vars": []
+    "vars": [],
+    "es": "Revisa los cambios de esta versión. Tras una actualización, la misma nota se abre sola una vez."
   },
   "settings-global_0023": {
     "en": "Open What's new",
     "ctx": ".setButtonText @205",
-    "vars": []
+    "vars": [],
+    "es": "Abrir Novedades"
   },
   "settings-global_0024": {
     "en": "Quick start and documentation",
     "ctx": ".setName @207",
-    "vars": []
+    "vars": [],
+    "es": "Inicio rápido y documentación"
   },
   "settings-global_0025": {
     "en": "The README covers question-note formats, imports, cards, the calendar and reference tools.",
     "ctx": ".setDesc @208",
-    "vars": []
+    "vars": [],
+    "es": "El README explica los formatos de notas de preguntas, las importaciones, las tarjetas, el calendario y las herramientas de referencia."
   },
   "settings-global_0026": {
     "en": "Open README",
     "ctx": ".setButtonText @209",
-    "vars": []
+    "vars": [],
+    "es": "Abrir README"
   },
   "settings-global_0027": {
     "en": "Show feedback and donation links",
     "ctx": ".setName @219",
-    "vars": []
+    "vars": [],
+    "es": "Mostrar enlaces de comentarios y donaciones"
   },
   "settings-global_0028": {
     "en": "Show optional links in the welcome guide. The plugin stays MIT and fully usable either way.",
     "ctx": ".setDesc @220",
-    "vars": []
+    "vars": [],
+    "es": "Muestra enlaces opcionales en la guía de bienvenida. El plugin sigue siendo MIT y totalmente usable en ambos casos."
   },
   "settings-global_0029": {
     "en": "Feedback link",
     "ctx": ".setName @229",
-    "vars": []
+    "vars": [],
+    "es": "Enlace de comentarios"
   },
   "settings-global_0030": {
     "en": "Opens when the user chooses Send feedback. Defaults to the MCQ Tracker feedback form.",
     "ctx": ".setDesc @230",
-    "vars": []
+    "vars": [],
+    "es": "Se abre al elegir Enviar comentarios. Por defecto lleva al formulario de comentarios de MCQ Tracker."
   },
   "settings-global_0031": {
     "en": "https://…",
     "ctx": ".setPlaceholder @233",
-    "vars": []
+    "vars": [],
+    "es": "https://…"
   },
   "settings-global_0032": {
     "en": "Donation link",
     "ctx": ".setName @241",
-    "vars": []
+    "vars": [],
+    "es": "Enlace de donación"
   },
   "settings-global_0033": {
     "en": "Optional funding page, for example GitHub Sponsors or Ko-fi. Blank hides the donation button.",
     "ctx": ".setDesc @242",
-    "vars": []
+    "vars": [],
+    "es": "Página de financiación opcional, por ejemplo GitHub Sponsors o Ko-fi. En blanco oculta el botón de donación."
   },
   "settings-global_0034": {
     "en": "Leave blank to hide",
     "ctx": ".setPlaceholder @245",
-    "vars": []
+    "vars": [],
+    "es": "Dejar en blanco para ocultar"
   },
   "settings-global_0035": {
     "en": "Preview links",
     "ctx": ".setName @254",
-    "vars": []
+    "vars": [],
+    "es": "Vista previa de enlaces"
   },
   "settings-global_0036": {
     "en": "Open donation page",
     "ctx": ".setButtonText @255",
-    "vars": []
+    "vars": [],
+    "es": "Abrir la página de donación"
   },
   "settings-global_0037": {
     "en": "Feedback",
     "ctx": ".setName @257",
-    "vars": []
+    "vars": [],
+    "es": "Comentarios"
   },
   "settings-global_0038": {
     "en": "Send feedback",
     "ctx": ".setName @263",
-    "vars": []
+    "vars": [],
+    "es": "Enviar comentarios"
   },
   "settings-global_0039": {
     "en": "Tell us what works and what should change.",
     "ctx": ".setDesc @264",
-    "vars": []
+    "vars": [],
+    "es": "Cuéntanos qué funciona y qué debería cambiar."
   },
   "settings-global_0040": {
     "en": "Send feedback",
     "ctx": ".setButtonText @265",
-    "vars": []
+    "vars": [],
+    "es": "Enviar comentarios"
   },
   "settings-global_0041": {
     "en": "Version",
     "ctx": ".setName @268",
-    "vars": []
+    "vars": [],
+    "es": "Versión"
   },
   "settings-global_0042": {
     "en": "Everyday",
     "ctx": ".setName @294",
-    "vars": []
+    "vars": [],
+    "es": "Todos los días"
   },
   "settings-global_0043": {
     "en": "Show ribbon icons",
     "ctx": ".setName @297",
-    "vars": []
+    "vars": [],
+    "es": "Mostrar iconos en la cinta"
   },
   "settings-global_0044": {
     "en": "The plugin's buttons in the left ribbon, one for each module that is on.",
     "ctx": ".setDesc @298",
-    "vars": []
+    "vars": [],
+    "es": "Los botones del plugin en la cinta izquierda, uno por cada módulo activado."
   },
   "settings-global_0045": {
     "en": "Ribbon layout",
     "ctx": ".setName @309",
-    "vars": []
+    "vars": [],
+    "es": "Diseño de la cinta"
   },
   "settings-global_0046": {
     "en": "Grouped puts Today, Plan and Study in one button each, with the views as tabs. One button per view restores the longer ribbon.",
     "ctx": ".setDesc @310",
-    "vars": []
+    "vars": [],
+    "es": "Agrupado pone Hoy, Plan y Estudio en un botón cada uno, con las vistas como pestañas. Un botón por vista restaura la cinta larga."
   },
   "settings-global_0047": {
     "en": "Open the practice view when Obsidian starts",
     "ctx": ".setName @324",
-    "vars": []
+    "vars": [],
+    "es": "Abrir la vista de práctica al iniciar Obsidian"
   },
   "settings-global_0048": {
     "en": "Open practice as soon as the workspace is ready, so you can start with one tap. Needs the MCQ Tracker module.",
     "ctx": ".setDesc @325",
-    "vars": []
+    "vars": [],
+    "es": "Abre la práctica en cuanto el espacio de trabajo esté listo, para empezar con un toque. Necesita el módulo MCQ Tracker."
   },
   "settings-global_0049": {
     "en": "Study plan",
     "ctx": ".setName @334",
-    "vars": []
+    "vars": [],
+    "es": "Plan de estudio"
   },
   "settings-global_0050": {
     "en": "Daily study goal",
     "ctx": ".setName @336",
-    "vars": []
+    "vars": [],
+    "es": "Objetivo diario de estudio"
   },
   "settings-global_0051": {
     "en": "Minutes of focus and manually logged study per day. Used by the Today focus card and its streak.",
     "ctx": ".setDesc @337",
-    "vars": []
+    "vars": [],
+    "es": "Minutos de concentración y estudio manual registrado por día. Lo usan la tarjeta de concentración de Hoy y su racha."
   },
   "settings-global_0052": {
     "en": "Study-plan window",
     "ctx": ".setName @350",
-    "vars": []
+    "vars": [],
+    "es": "Ventana del plan de estudio"
   },
   "settings-global_0053": {
     "en": "How many days ahead the study plan looks for exams. Each exam in the window gets its own plan, soonest first. Default 30.",
     "ctx": ".setDesc @351",
-    "vars": []
+    "vars": [],
+    "es": "Cuántos días por delante mira el plan de estudio para los exámenes. Cada examen en la ventana tiene su propio plan, primero el más cercano. Por defecto 30."
   },
   "settings-global_0054": {
     "en": "Reminders",
     "ctx": ".setName @366",
-    "vars": []
+    "vars": [],
+    "es": "Recordatorios"
   },
   "settings-global_0055": {
     "en": "Daily study reminder",
     "ctx": ".setName @369",
-    "vars": []
+    "vars": [],
+    "es": "Recordatorio diario de estudio"
   },
   "settings-global_0056": {
     "en": "A quiet in-app nudge on Today and in the status bar, at most once a day. It sends nothing and is off by default.",
     "ctx": ".setDesc @370",
-    "vars": []
+    "vars": [],
+    "es": "Un aviso discreto en la app, en Hoy y en la barra de estado, como mucho una vez al día. No envía nada y está desactivado por defecto."
   },
   "settings-global_0057": {
     "en": "Reminder hour",
     "ctx": ".setName @386",
-    "vars": []
+    "vars": [],
+    "es": "Hora del recordatorio"
   },
   "settings-global_0058": {
     "en": "The local hour for the in-app nudge, from 0 to 23. Default 9.",
     "ctx": ".setDesc @387",
-    "vars": []
+    "vars": [],
+    "es": "La hora local del aviso en la app, de 0 a 23. Por defecto 9."
   },
   "settings-global_0059": {
     "en": "Today's reminder",
     "ctx": ".setName @404",
-    "vars": []
+    "vars": [],
+    "es": "Recordatorio de hoy"
   },
   "settings-global_0060": {
     "en": "Hide today's nudge without changing the schedule.",
     "ctx": ".setDesc @405",
-    "vars": []
+    "vars": [],
+    "es": "Oculta el aviso de hoy sin cambiar el programa."
   },
   "settings-global_0061": {
     "en": "Dismiss today",
     "ctx": ".setButtonText @407",
-    "vars": []
+    "vars": [],
+    "es": "Descartar el de hoy"
   },
   "settings-global_0062": {
     "en": "Operating-system notifications",
     "ctx": ".setName @409",
-    "vars": []
+    "vars": [],
+    "es": "Notificaciones del sistema operativo"
   },
   "settings-global_0063": {
     "en": "Show the daily reminder as a desktop notification, at most once a day. Off by default; nothing is sent over the network, and the permission prompt appears only when you turn this on or press the button.",
     "ctx": ".setDesc @410",
-    "vars": []
+    "vars": [],
+    "es": "Muestra el recordatorio diario como notificación de escritorio, como mucho una vez al día. Desactivado por defecto; no se envía nada por la red, y el permiso solo se pide al activarlo o pulsar el botón."
   },
   "settings-global_0064": {
     "en": "Request permission",
     "ctx": ".setButtonText @421",
-    "vars": []
+    "vars": [],
+    "es": "Pedir permiso"
   },
   "settings-global_0065": {
     "en": "Version",
     "ctx": ".setName @424",
-    "vars": []
+    "vars": [],
+    "es": "Versión"
   },
   "settings-global_0066": {
     "en": "Open practice",
     "ctx": ".setButtonText @427",
-    "vars": []
+    "vars": [],
+    "es": "Abrir la práctica"
   },
   "settings-global_0067": {
     "en": "Modules",
     "ctx": "prop label: @14",
-    "vars": []
+    "vars": [],
+    "es": "Módulos"
   },
   "settings-global_0068": {
     "en": "General",
     "ctx": "prop label: @15",
-    "vars": []
+    "vars": [],
+    "es": "General"
   },
   "settings-global_0069": {
     "en": "About",
     "ctx": "prop label: @16",
-    "vars": []
+    "vars": [],
+    "es": "Acerca de"
   },
   "settings-global_0070": {
     "en": "MCQ Tracker",
     "ctx": "prop label: @83",
-    "vars": []
+    "vars": [],
+    "es": "MCQ Tracker"
   },
   "settings-global_0071": {
     "en": "Flashcards and vocabulary",
     "ctx": "prop label: @84",
-    "vars": []
+    "vars": [],
+    "es": "Tarjetas y vocabulario"
   },
   "settings-global_0072": {
     "en": "Calendar",
     "ctx": "prop label: @85",
-    "vars": []
+    "vars": [],
+    "es": "Calendario"
   },
   "settings-global_0073": {
     "en": "Assignments",
     "ctx": "prop label: @86",
-    "vars": []
+    "vars": [],
+    "es": "Tareas"
   },
   "settings-global_0074": {
     "en": "Reference",
     "ctx": "prop label: @88",
-    "vars": []
+    "vars": [],
+    "es": "Referencia"
   },
   "settings-global_0075": {
     "en": "Start with the essentials",
     "ctx": "prop text: @92",
-    "vars": []
+    "vars": [],
+    "es": "Empieza con lo esencial"
   },
   "settings-global_0076": {
     "en": "main modules on",
     "ctx": "prop text: @104",
-    "vars": []
+    "vars": [],
+    "es": "módulos principales activados"
   },
   "settings-global_0077": {
     "en": "Turn off only what you don't use. A module that is off keeps its settings and your notes; it just stops showing its views, ribbon button and commands.",
     "ctx": "prop text: @109",
-    "vars": []
+    "vars": [],
+    "es": "Desactiva solo lo que no uses. Un módulo desactivado conserva sus ajustes y tus notas; solo deja de mostrar sus vistas, su botón en la cinta y sus comandos."
   },
   "settings-global_0078": {
     "en": "Optional study tools and advanced options are hidden in Simple settings. Turn on Show all settings above to see them.",
     "ctx": "prop text: @179",
-    "vars": []
+    "vars": [],
+    "es": "Las herramientas de estudio opcionales y las opciones avanzadas están ocultas en los ajustes simples. Activa Mostrar todos los ajustes arriba para verlas."
   },
   "settings-global_0079": {
     "en": "The Start here note teaches Obsidian basics, AP setup, and the main workflows. The interactive guide offers a quick tour and module presets. Both can be reopened at any time.",
     "ctx": "prop text: @189",
-    "vars": []
+    "vars": [],
+    "es": "La nota «Empieza aquí» enseña lo básico de Obsidian, la configuración AP y los flujos principales. La guía interactiva ofrece un tour rápido y preajustes de módulos. Ambas se pueden reabrir en cualquier momento."
   },
   "settings-global_0080": {
     "en": "Opens the MCQ Tracker feedback form in your browser. Nothing is sent until you submit it there.",
     "ctx": "prop text: @248",
-    "vars": []
+    "vars": [],
+    "es": "Abre el formulario de comentarios de MCQ Tracker en tu navegador. No se envía nada hasta que lo envías allí."
   }
 }

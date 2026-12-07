@@ -2,334 +2,397 @@
   "calendar-view_0001": {
     "en": "Schedule updated.",
     "ctx": "new Notice @982",
-    "vars": []
+    "vars": [],
+    "es": "Horario actualizado."
   },
   "calendar-view_0002": {
     "en": "Start {minutes} minutes",
     "ctx": ".setText @1239",
     "vars": [
       "minutes"
-    ]
+    ],
+    "es": "Empezar ({minutes} minutos)"
   },
   "calendar-view_0003": {
     "en": "No questions match this filter.",
     "ctx": "new Notice @1276",
-    "vars": []
+    "vars": [],
+    "es": "Ninguna pregunta coincide con este filtro."
   },
   "calendar-view_0004": {
     "en": "Schedule file",
     "ctx": ".setName @1352",
-    "vars": []
+    "vars": [],
+    "es": "Archivo de horario"
   },
   "calendar-view_0005": {
     "en": "Add file",
     "ctx": ".setButtonText @1360",
-    "vars": []
+    "vars": [],
+    "es": "Añadir archivo"
   },
   "calendar-view_0006": {
     "en": "Add an .ics file to your vault first.",
     "ctx": "new Notice @1361",
-    "vars": []
+    "vars": [],
+    "es": "Añade primero un archivo .ics a tu vault."
   },
   "calendar-view_0007": {
     "en": "Calendar feed URL",
     "ctx": ".setName @1374",
-    "vars": []
+    "vars": [],
+    "es": "URL del calendario"
   },
   "calendar-view_0008": {
     "en": "A public https:// or webcal:// link that returns an .ics file. Google share links are converted for you.",
     "ctx": ".setDesc @1375",
-    "vars": []
+    "vars": [],
+    "es": "Un enlace público https:// o webcal:// que devuelva un archivo .ics. Los enlaces para compartir de Google se convierten automáticamente."
   },
   "calendar-view_0009": {
     "en": "https://.../basic.ics",
     "ctx": ".setPlaceholder @1376",
-    "vars": []
+    "vars": [],
+    "es": "https://.../basic.ics"
   },
   "calendar-view_0010": {
     "en": "Add feed",
     "ctx": ".setButtonText @1378",
-    "vars": []
+    "vars": [],
+    "es": "Añadir fuente"
   },
   "calendar-view_0011": {
     "en": "Paste a calendar URL first.",
     "ctx": "new Notice @1379",
-    "vars": []
+    "vars": [],
+    "es": "Pega primero la URL del calendario."
   },
   "calendar-view_0012": {
     "en": "Semester label for courses that have none",
     "ctx": ".setName @1422",
-    "vars": []
+    "vars": [],
+    "es": "Etiqueta de semestre para asignaturas sin etiqueta"
   },
   "calendar-view_0013": {
     "en": "Existing labels are kept; this only fills in the blank ones.",
     "ctx": ".setDesc @1423",
-    "vars": []
+    "vars": [],
+    "es": "Las etiquetas existentes se conservan; esto solo rellena las vacías."
   },
   "calendar-view_0014": {
     "en": "New semester starts",
     "ctx": ".setName @1428",
-    "vars": []
+    "vars": [],
+    "es": "El nuevo semestre empieza"
   },
   "calendar-view_0015": {
     "en": "Week 1 counts from this date, and classes before it are hidden until they are in term again.",
     "ctx": ".setDesc @1429",
-    "vars": []
+    "vars": [],
+    "es": "La semana 1 se cuenta desde esta fecha, y las clases anteriores se ocultan hasta que vuelvan a estar en el trimestre."
   },
   "calendar-view_0016": {
     "en": "New semester ends",
     "ctx": ".setName @1437",
-    "vars": []
+    "vars": [],
+    "es": "El nuevo semestre termina"
   },
   "calendar-view_0017": {
     "en": "Optional. Exams are never hidden.",
     "ctx": ".setDesc @1438",
-    "vars": []
+    "vars": [],
+    "es": "Opcional. Los exámenes nunca se ocultan."
   },
   "calendar-view_0018": {
     "en": "Free period / Break",
     "ctx": "prop text: @117",
-    "vars": []
+    "vars": [],
+    "es": "Periodo libre / Pausa"
   },
   "calendar-view_0019": {
     "en": " {label}",
     "ctx": "prop text: @135",
     "vars": [
       "label"
-    ]
+    ],
+    "es": " {label}"
   },
   "calendar-view_0020": {
     "en": "Attended",
     "ctx": "prop text: @252",
-    "vars": []
+    "vars": [],
+    "es": "Presente"
   },
   "calendar-view_0021": {
     "en": "Absent",
     "ctx": "prop text: @257",
-    "vars": []
+    "vars": [],
+    "es": "Ausente"
   },
   "calendar-view_0022": {
     "en": "Not an exam",
     "ctx": "prop text: @264",
-    "vars": []
+    "vars": [],
+    "es": "No es un examen"
   },
   "calendar-view_0023": {
     "en": "Study plan",
     "ctx": "prop text: @299",
-    "vars": []
+    "vars": [],
+    "es": "Plan de estudio"
   },
   "calendar-view_0024": {
     "en": "Remove",
     "ctx": "prop text: @314",
-    "vars": []
+    "vars": [],
+    "es": "Quitar"
   },
   "calendar-view_0025": {
     "en": "No blocks planned for this day yet.",
     "ctx": "prop text: @321",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay bloques planificados para este día."
   },
   "calendar-view_0026": {
     "en": "Free slots",
     "ctx": "prop text: @325",
-    "vars": []
+    "vars": [],
+    "es": "Huecos libres"
   },
   "calendar-view_0027": {
     "en": "No free slot of 30 minutes or more is left in the planning window.",
     "ctx": "prop text: @345",
-    "vars": []
+    "vars": [],
+    "es": "No queda ningún hueco libre de 30 minutos o más en la ventana de planificación."
   },
   "calendar-view_0028": {
     "en": "After a class",
     "ctx": "prop text: @351",
-    "vars": []
+    "vars": [],
+    "es": "Después de una clase"
   },
   "calendar-view_0029": {
     "en": "Plan a review block",
     "ctx": "prop text: @356",
-    "vars": []
+    "vars": [],
+    "es": "Planificar un bloque de repaso"
   },
   "calendar-view_0030": {
     "en": "Open Time blocks",
     "ctx": "prop text: @369",
-    "vars": []
+    "vars": [],
+    "es": "Abrir los bloques de tiempo"
   },
   "calendar-view_0031": {
     "en": "Upcoming exams",
     "ctx": "prop text: @845",
-    "vars": []
+    "vars": [],
+    "es": "Próximos exámenes"
   },
   "calendar-view_0032": {
     "en": "Open",
     "ctx": "prop text: @866",
-    "vars": []
+    "vars": [],
+    "es": "Abrir"
   },
   "calendar-view_0033": {
     "en": "Add to note",
     "ctx": "prop text: @869",
-    "vars": []
+    "vars": [],
+    "es": "Añadir a la nota"
   },
   "calendar-view_0034": {
     "en": "Today",
     "ctx": "prop text: @935",
-    "vars": []
+    "vars": [],
+    "es": "Hoy"
   },
   "calendar-view_0035": {
     "en": "Study in your free time",
     "ctx": "prop text: @1177",
-    "vars": []
+    "vars": [],
+    "es": "Estudia en tu tiempo libre"
   },
   "calendar-view_0036": {
     "en": "No free period has at least 5 minutes after the {buffer}-minute buffer before the next class.",
     "ctx": "prop text: @1187",
     "vars": [
       "buffer"
-    ]
+    ],
+    "es": "Ningún periodo libre tiene al menos 5 minutos después del margen de {buffer} minutos antes de la siguiente clase."
   },
   "calendar-view_0037": {
     "en": "Close",
     "ctx": "prop text: @1189",
-    "vars": []
+    "vars": [],
+    "es": "Cerrar"
   },
   "calendar-view_0038": {
     "en": "Free period",
     "ctx": "prop text: @1203",
-    "vars": []
+    "vars": [],
+    "es": "Periodo libre"
   },
   "calendar-view_0039": {
     "en": "Session length",
     "ctx": "prop text: @1224",
-    "vars": []
+    "vars": [],
+    "es": "Duración de la sesión"
   },
   "calendar-view_0040": {
     "en": "This free period is too short for a 5-minute session after the buffer.",
     "ctx": "prop text: @1227",
-    "vars": []
+    "vars": [],
+    "es": "Este periodo libre es demasiado corto para una sesión de 5 minutos después del margen."
   },
   "calendar-view_0041": {
     "en": "{value} min",
     "ctx": "prop text: @1235",
     "vars": [
       "value"
-    ]
+    ],
+    "es": "{value} min"
   },
   "calendar-view_0042": {
     "en": "Questions",
     "ctx": "prop text: @1244",
-    "vars": []
+    "vars": [],
+    "es": "Preguntas"
   },
   "calendar-view_0043": {
     "en": "My current filters",
     "ctx": "prop label: @1246",
-    "vars": []
+    "vars": [],
+    "es": "Mis filtros actuales"
   },
   "calendar-view_0044": {
     "en": "Due for review",
     "ctx": "prop label: @1247",
-    "vars": []
+    "vars": [],
+    "es": "Pendientes de repaso"
   },
   "calendar-view_0045": {
     "en": "Start {minutes} minutes",
     "ctx": "prop text: @1263",
     "vars": [
       "minutes"
-    ]
+    ],
+    "es": "Empezar ({minutes} minutos)"
   },
   "calendar-view_0046": {
     "en": "Cancel",
     "ctx": "prop text: @1287",
-    "vars": []
+    "vars": [],
+    "es": "Cancelar"
   },
   "calendar-view_0047": {
     "en": "Resource",
     "ctx": "prop text: @1302",
-    "vars": []
+    "vars": [],
+    "es": "Recurso"
   },
   "calendar-view_0048": {
     "en": "Attach to this block",
     "ctx": "prop text: @1309",
-    "vars": []
+    "vars": [],
+    "es": "Adjuntar a este bloque"
   },
   "calendar-view_0049": {
     "en": "Detach",
     "ctx": "prop text: @1314",
-    "vars": []
+    "vars": [],
+    "es": "Separar"
   },
   "calendar-view_0050": {
     "en": "Open",
     "ctx": "prop text: @1319",
-    "vars": []
+    "vars": [],
+    "es": "Abrir"
   },
   "calendar-view_0051": {
     "en": "Add a schedule",
     "ctx": "prop text: @1343",
-    "vars": []
+    "vars": [],
+    "es": "Añadir un horario"
   },
   "calendar-view_0052": {
     "en": "Import a .ics file that is already in your vault, or paste a public calendar feed. For a Google Calendar, use Settings, Integrate calendar, Secret address in iCal format (private), or the public calendar address.",
     "ctx": "prop text: @1346",
-    "vars": []
+    "vars": [],
+    "es": "Importa un archivo .ics que ya esté en tu vault o pega una fuente pública de calendario. Para Google Calendar, usa Ajustes, Integrar calendario, Dirección secreta en formato iCal (privada) o la dirección pública del calendario."
   },
   "calendar-view_0053": {
     "en": "Start the next semester",
     "ctx": "prop text: @1411",
-    "vars": []
+    "vars": [],
+    "es": "Empezar el siguiente semestre"
   },
   "calendar-view_0054": {
     "en": "Courses without a semester get the label you type. The calendar then starts on the new date; notes, lecture history and imported events are left exactly where they are.",
     "ctx": "prop text: @1413",
-    "vars": []
+    "vars": [],
+    "es": "Las asignaturas sin semestre reciben la etiqueta que escribas. El calendario empieza entonces en la nueva fecha; las notas, el historial de clases y los eventos importados se quedan exactamente donde están."
   },
   "calendar-view_0055": {
     "en": "Cancel",
     "ctx": "prop text: @1441",
-    "vars": []
+    "vars": [],
+    "es": "Cancelar"
   },
   "calendar-view_0056": {
     "en": "Start the next semester",
     "ctx": "prop text: @1446",
-    "vars": []
+    "vars": [],
+    "es": "Empezar el siguiente semestre"
   },
   "calendar-view_0057": {
     "en": "Study during the free period, {timeRange}",
     "ctx": "setAttr @97",
     "vars": [
       "timeRange"
-    ]
+    ],
+    "es": "Estudiar durante el periodo libre, {timeRange}"
   },
   "calendar-view_0058": {
     "en": "Free time between the first and last class. Click to study.",
     "ctx": "setAttr @395",
-    "vars": []
+    "vars": [],
+    "es": "Tiempo libre entre la primera y la última clase. Pulsa para estudiar."
   },
   "calendar-view_0059": {
     "en": "Calendar layers",
     "ctx": "setAttr @465",
-    "vars": []
+    "vars": [],
+    "es": "Capas del calendario"
   },
   "calendar-view_0060": {
     "en": "Open note for {name}",
     "ctx": "setAttr @851",
     "vars": [
       "name"
-    ]
+    ],
+    "es": "Abrir la nota de {name}"
   },
   "calendar-view_0061": {
     "en": "Open the resource attached to {name}",
     "ctx": "setAttr @868",
     "vars": [
       "name"
-    ]
+    ],
+    "es": "Abrir el recurso adjunto a {name}"
   },
   "calendar-view_0062": {
     "en": "Add the attached resource to the class note for {name}",
     "ctx": "setAttr @871",
     "vars": [
       "name"
-    ]
+    ],
+    "es": "Añadir el recurso adjunto a la nota de clase de {name}"
   },
   "calendar-view_0063": {
     "en": "Today",
     "ctx": "setAttr @938",
-    "vars": []
+    "vars": [],
+    "es": "Hoy"
   }
 }
