@@ -2,131 +2,157 @@
   "document-review-modal_0001": {
     "en": "Choose...",
     "ctx": "dropdown option @53",
-    "vars": []
+    "vars": [],
+    "es": "Elige…"
   },
   "document-review-modal_0002": {
     "en": "File",
     "ctx": ".setName @40",
-    "vars": []
+    "vars": [],
+    "es": "Archivo"
   },
   "document-review-modal_0003": {
     "en": "Choose file...",
     "ctx": ".setButtonText @50",
-    "vars": []
+    "vars": [],
+    "es": "Elige un archivo…"
   },
   "document-review-modal_0004": {
     "en": "...or a file in your vault",
     "ctx": ".setName @52",
-    "vars": []
+    "vars": [],
+    "es": "…o un archivo de tu vault"
   },
   "document-review-modal_0005": {
     "en": "Use this type",
     "ctx": ".setName @136",
-    "vars": []
+    "vars": [],
+    "es": "Usar este tipo"
   },
   "document-review-modal_0006": {
     "en": "Auto-detect is shown first, but the final choice is yours.",
     "ctx": ".setDesc @137",
-    "vars": []
+    "vars": [],
+    "es": "La detección automática se muestra primero, pero la elección final queda en tus manos."
   },
   "document-review-modal_0007": {
     "en": "Review a document",
     "ctx": "prop text: @34",
-    "vars": []
+    "vars": [],
+    "es": "Revisar un documento"
   },
   "document-review-modal_0008": {
     "en": "Reads the document's text locally, suggests whether it is multiple choice, free response, flashcards or course notes, and shows why. Nothing is sent anywhere and nothing is written until you choose an importer.",
     "ctx": "prop text: @37",
-    "vars": []
+    "vars": [],
+    "es": "Lee el texto del documento en local, sugiere si es de opción múltiple, respuesta libre, tarjetas o notas de clase, y explica por qué. No se envía nada a ningún sitio ni se escribe nada hasta que elijas un importador."
   },
   "document-review-modal_0009": {
     "en": "Image-only scans need OCR before this step. If the PDF has no text layer, this will stop and say so instead of guessing.",
     "ctx": "prop text: @66",
-    "vars": []
+    "vars": [],
+    "es": "Los escaneos solo de imagen necesitan OCR antes de este paso. Si el PDF no tiene capa de texto, el proceso se detendrá y lo indicará en lugar de adivinar."
   },
   "document-review-modal_0010": {
     "en": "Cancel",
     "ctx": "prop text: @69",
-    "vars": []
+    "vars": [],
+    "es": "Cancelar"
   },
   "document-review-modal_0011": {
     "en": "Analyze",
     "ctx": "prop text: @70",
-    "vars": []
+    "vars": [],
+    "es": "Analizar"
   },
   "document-review-modal_0012": {
     "en": "Reading the document...",
     "ctx": "prop text: @81",
-    "vars": []
+    "vars": [],
+    "es": "Leyendo el documento…"
   },
   "document-review-modal_0013": {
     "en": "Starting...",
     "ctx": "prop text: @83",
-    "vars": []
+    "vars": [],
+    "es": "Empezando…"
   },
   "document-review-modal_0014": {
     "en": "This document was not classified",
     "ctx": "prop text: @97",
-    "vars": []
+    "vars": [],
+    "es": "No se pudo clasificar este documento"
   },
   "document-review-modal_0015": {
     "en": "Back",
     "ctx": "prop text: @99",
-    "vars": []
+    "vars": [],
+    "es": "Atrás"
   },
   "document-review-modal_0016": {
     "en": "Close",
     "ctx": "prop text: @100",
-    "vars": []
+    "vars": [],
+    "es": "Cerrar"
   },
   "document-review-modal_0017": {
     "en": "Why:",
     "ctx": "prop text: @120",
-    "vars": []
+    "vars": [],
+    "es": "Por qué:"
   },
   "document-review-modal_0018": {
     "en": "Page",
     "ctx": "prop text: @127",
-    "vars": []
+    "vars": [],
+    "es": "Página"
   },
   "document-review-modal_0019": {
     "en": "Looks like",
     "ctx": "prop text: @128",
-    "vars": []
+    "vars": [],
+    "es": "Parece"
   },
   "document-review-modal_0020": {
     "en": "The file is checked first. If it has readable text, the next step connects AI; you can still make course notes instead.",
     "ctx": "prop text: @153",
-    "vars": []
+    "vars": [],
+    "es": "Primero se comprueba el archivo. Si tiene texto legible, el siguiente paso conecta la IA; también es posible crear notas de clase."
   },
   "document-review-modal_0021": {
     "en": "MCQ Tracker is off. Turn it on under Settings, Global, Modules to import questions.",
     "ctx": "prop text: @156",
-    "vars": []
+    "vars": [],
+    "es": "MCQ Tracker está desactivado. Actívalo en Ajustes, Global, Módulos para importar preguntas."
   },
   "document-review-modal_0022": {
     "en": "FRQ question notes are still planned. For now this can become a course note with the prompt and rubric text.",
     "ctx": "prop text: @160",
-    "vars": []
+    "vars": [],
+    "es": "Las notas de preguntas FRQ aún están previstas. De momento, esto puede convertirse en una nota de clase con el texto de la instrucción y la rúbrica."
   },
   "document-review-modal_0023": {
     "en": "Direct card extraction from a document is not wired yet. Make a course note, then use Cards: extract cards from this note.",
     "ctx": "prop text: @163",
-    "vars": []
+    "vars": [],
+    "es": "La extracción directa de tarjetas desde un documento aún no está disponible. Crea una nota de clase y usa «Tarjetas: extraer tarjetas de esta nota»."
   },
   "document-review-modal_0024": {
     "en": "Back",
     "ctx": "prop text: @167",
-    "vars": []
+    "vars": [],
+    "es": "Atrás"
   },
   "document-review-modal_0025": {
     "en": "Import questions",
     "ctx": "prop text: @170",
-    "vars": []
+    "vars": [],
+    "es": "Importar preguntas"
   },
   "document-review-modal_0026": {
     "en": "Import course notes",
     "ctx": "prop text: @173",
-    "vars": []
+    "vars": [],
+    "es": "Importar notas de clase"
   }
 }

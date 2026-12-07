@@ -2,161 +2,199 @@
   "task-list-view_0001": {
     "en": "Could not mirror the tasks.",
     "ctx": "new Notice @139",
-    "vars": []
+    "vars": [],
+    "es": "No se pudieron reflejar las tareas."
   },
   "task-list-view_0002": {
     "en": "Give the task a name first.",
     "ctx": ".setText @188",
-    "vars": []
+    "vars": [],
+    "es": "Pon primero un nombre a la tarea."
   },
   "task-list-view_0003": {
     "en": "Tasks are off",
     "ctx": "prop text: @92",
-    "vars": []
+    "vars": [],
+    "es": "Las tareas están desactivadas"
   },
   "task-list-view_0004": {
     "en": "Turn on Tasks in Settings, Global, Modules to use the task list.",
     "ctx": "prop text: @93",
-    "vars": []
+    "vars": [],
+    "es": "Activa el módulo Tareas en Ajustes, Global, Módulos para usar la lista de tareas."
   },
   "task-list-view_0005": {
     "en": "Open settings",
     "ctx": "prop text: @94",
-    "vars": []
+    "vars": [],
+    "es": "Abrir ajustes"
   },
   "task-list-view_0006": {
     "en": "Tasks",
     "ctx": "prop text: @104",
-    "vars": []
+    "vars": [],
+    "es": "Tareas"
   },
   "task-list-view_0007": {
     "en": "Task list layout",
     "ctx": "prop \"aria-label\": @109",
-    "vars": []
+    "vars": [],
+    "es": "Diseño de la lista de tareas"
   },
   "task-list-view_0008": {
     "en": "Workspace",
     "ctx": "prop text: @130",
-    "vars": []
+    "vars": [],
+    "es": "Espacio de estudio"
   },
   "task-list-view_0009": {
     "en": "Mirror to note",
     "ctx": "prop text: @133",
-    "vars": []
+    "vars": [],
+    "es": "Reflejar en nota"
   },
   "task-list-view_0010": {
     "en": "What needs doing?",
     "ctx": "prop placeholder: @149",
-    "vars": []
+    "vars": [],
+    "es": "¿Qué hay que hacer?"
   },
   "task-list-view_0011": {
     "en": "New task",
     "ctx": "prop \"aria-label\": @149",
-    "vars": []
+    "vars": [],
+    "es": "Nueva tarea"
   },
   "task-list-view_0012": {
     "en": "Due date",
     "ctx": "prop \"aria-label\": @155",
-    "vars": []
+    "vars": [],
+    "es": "Fecha de vencimiento"
   },
   "task-list-view_0013": {
     "en": "#tags",
     "ctx": "prop placeholder: @160",
-    "vars": []
+    "vars": [],
+    "es": "#etiquetas"
   },
   "task-list-view_0014": {
     "en": "Tags",
     "ctx": "prop \"aria-label\": @160",
-    "vars": []
+    "vars": [],
+    "es": "Etiquetas"
   },
   "task-list-view_0015": {
     "en": "Make the next task high priority",
     "ctx": "prop \"aria-label\": @167",
-    "vars": []
+    "vars": [],
+    "es": "Marca la próxima tarea como prioritaria"
   },
   "task-list-view_0016": {
     "en": " High",
     "ctx": "prop text: @175",
-    "vars": []
+    "vars": [],
+    "es": " Alta"
   },
   "task-list-view_0017": {
     "en": "Add",
     "ctx": "prop text: @203",
-    "vars": []
+    "vars": [],
+    "es": "Añadir"
   },
   "task-list-view_0018": {
     "en": "Name a day, time or repeat in the title — e.g. tomorrow, at 3pm, every Monday.",
     "ctx": "prop text: @235",
-    "vars": []
+    "vars": [],
+    "es": "Nombra un día, una hora o una repetición en el título; p. ej. mañana, a las 15:00, todos los lunes."
   },
   "task-list-view_0019": {
     "en": "#{tag}",
     "ctx": "prop text: @257",
     "vars": [
       "tag"
-    ]
+    ],
+    "es": "#{tag}"
   },
   "task-list-view_0020": {
     "en": "Clear",
     "ctx": "prop text: @271",
-    "vars": []
+    "vars": [],
+    "es": "Borrar"
   },
   "task-list-view_0021": {
     "en": "No tasks yet. Add one above, or generate exam tasks in the Study Workspace.",
     "ctx": "prop text: @280",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay tareas. Añade una arriba o genera tareas de examen en el espacio de estudio."
   },
   "task-list-view_0022": {
     "en": "exam plan",
     "ctx": "prop text: @327",
-    "vars": []
+    "vars": [],
+    "es": "plan de examen"
   },
   "task-list-view_0023": {
     "en": "#{tag}",
     "ctx": "prop text: @332",
     "vars": [
       "tag"
-    ]
+    ],
+    "es": "#{tag}"
   },
   "task-list-view_0024": {
     "en": "Show tasks tagged #{tag}",
     "ctx": "prop \"aria-label\": @334",
     "vars": [
       "tag"
-    ]
+    ],
+    "es": "Mostrar las tareas con la etiqueta #{tag}"
   },
   "task-list-view_0025": {
     "en": " tag",
     "ctx": "prop text: @345",
-    "vars": []
+    "vars": [],
+    "es": " etiqueta"
   },
   "task-list-view_0026": {
     "en": "#math, exam",
     "ctx": "prop placeholder: @357",
-    "vars": []
+    "vars": [],
+    "es": "#mates, examen"
   },
   "task-list-view_0027": {
     "en": " {repeatName2}",
     "ctx": "prop text: @408",
     "vars": [
       "repeatName2"
-    ]
+    ],
+    "es": " {repeatName2}"
   },
   "task-list-view_0028": {
     "en": "Nothing scheduled. Add a task above.",
     "ctx": "prop text: @430",
-    "vars": []
+    "vars": [],
+    "es": "Nada programado. Añade una tarea arriba."
   },
   "task-list-view_0029": {
     "en": "Show tasks tagged #{tag}",
     "ctx": "setAttr @338",
     "vars": [
       "tag"
-    ]
+    ],
+    "es": "Mostrar las tareas con la etiqueta #{tag}"
   },
   "task-list-view_0030": {
     "en": "Edit tags",
     "ctx": "setAttr @349",
-    "vars": []
+    "vars": [],
+    "es": "Editar etiquetas"
+  },
+  "task-list-view_0031": {
+    "en": "Edit tags for {title}",
+    "es": "Editar las etiquetas de {title}",
+    "ctx": "aria-label @349 (human)",
+    "vars": [
+      "title"
+    ]
   }
 }

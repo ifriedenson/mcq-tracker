@@ -344,7 +344,7 @@ class TaskListView extends ItemView {
     const edit = meta.createEl("button", { cls: "qt-task-tag-edit", text: "" });
     taskIcon(edit, "plus", "qt-task-ic");
     if (!tags.length) edit.createSpan({ text: t("task-list-view_0025") });
-    edit.setAttr("aria-label", `Edit tags for ${task.title}`);
+    edit.setAttr("aria-label", t("task-list-view_0031", { title: task.title }));
     edit.setAttr("title", t("task-list-view_0030"));
     edit.addEventListener("click", () => {
       this.tagEditor = this.tagEditor === task.id ? "" : task.id;

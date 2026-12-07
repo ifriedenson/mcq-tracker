@@ -2,143 +2,171 @@
   "study-stats-view_0001": {
     "en": "Study statistics",
     "ctx": "prop text: @108",
-    "vars": []
+    "vars": [],
+    "es": "Estadísticas de estudio"
   },
   "study-stats-view_0002": {
     "en": "Read-only: true retention by maturity, memory-now, distributions, weekday rhythm, button mix, per-deck summaries, durable recall, a permanent heatmap and leeches.",
     "ctx": "prop text: @109",
-    "vars": []
+    "vars": [],
+    "es": "Solo lectura: retención real por madurez, memoria actual, distribuciones, ritmo semanal, mezcla de botones, resúmenes por mazo, recuerdo duradero, un mapa de calor permanente y tarjetas difíciles."
   },
   "study-stats-view_0003": {
     "en": "Study statistics is off",
     "ctx": "prop text: @137",
-    "vars": []
+    "vars": [],
+    "es": "Las estadísticas de estudio están desactivadas"
   },
   "study-stats-view_0004": {
     "en": "Turn it on in Settings → Study statistics.",
     "ctx": "prop text: @138",
-    "vars": []
+    "vars": [],
+    "es": "Actívalas en Ajustes → Estadísticas de estudio."
   },
   "study-stats-view_0005": {
     "en": "Open settings",
     "ctx": "prop text: @139",
-    "vars": []
+    "vars": [],
+    "es": "Abrir ajustes"
   },
   "study-stats-view_0006": {
     "en": "Answer button mix",
     "ctx": "prop text: @144",
-    "vars": []
+    "vars": [],
+    "es": "Mezcla de botones de respuesta"
   },
   "study-stats-view_0007": {
     "en": "No rated reviews yet. Grade a note, card or question to start the mix.",
     "ctx": "prop text: @147",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay repasos calificados. Califica una nota, tarjeta o pregunta para empezar la mezcla."
   },
   "study-stats-view_0008": {
     "en": "Again rate by maturity",
     "ctx": "prop text: @160",
-    "vars": []
+    "vars": [],
+    "es": "Tasa de «Otra vez» por madurez"
   },
   "study-stats-view_0009": {
     "en": "Two-day durable recall",
     "ctx": "prop text: @176",
-    "vars": []
+    "vars": [],
+    "es": "Recuerdo duradero de dos días"
   },
   "study-stats-view_0010": {
     "en": "No item has recorded a recall day yet.",
     "ctx": "prop text: @179",
-    "vars": []
+    "vars": [],
+    "es": "Ningún elemento ha registrado aún un día de recuerdo."
   },
   "study-stats-view_0011": {
     "en": "Study heatmap",
     "ctx": "prop text: @200",
-    "vars": []
+    "vars": [],
+    "es": "Mapa de calor de estudio"
   },
   "study-stats-view_0012": {
     "en": "Scroll sideways to see earlier weeks.",
     "ctx": "prop text: @212",
-    "vars": []
+    "vars": [],
+    "es": "Desplaza la vista lateralmente para ver semanas anteriores."
   },
   "study-stats-view_0013": {
     "en": "Per-deck breakdown",
     "ctx": "prop text: @265",
-    "vars": []
+    "vars": [],
+    "es": "Desglose por mazo"
   },
   "study-stats-view_0014": {
     "en": "No cards yet, so there is no deck to compare.",
     "ctx": "prop text: @267",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay tarjetas, así que no hay mazos que comparar."
   },
   "study-stats-view_0015": {
     "en": "True retention by maturity",
     "ctx": "prop text: @288",
-    "vars": []
+    "vars": [],
+    "es": "Retención real por madurez"
   },
   "study-stats-view_0016": {
     "en": "Memory now",
     "ctx": "prop text: @308",
-    "vars": []
+    "vars": [],
+    "es": "Memoria actual"
   },
   "study-stats-view_0017": {
     "en": "No FSRS card state yet. Review a card with FSRS to estimate recall.",
     "ctx": "prop text: @310",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay estado FSRS de tarjetas. Repasa una tarjeta con FSRS para estimar el recuerdo."
   },
   "study-stats-view_0018": {
     "en": "Distributions",
     "ctx": "prop text: @321",
-    "vars": []
+    "vars": [],
+    "es": "Distribuciones"
   },
   "study-stats-view_0019": {
     "en": "No data yet.",
     "ctx": "prop text: @334",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay datos."
   },
   "study-stats-view_0020": {
     "en": "Set target_seconds on a note to flag slow answers; timed reviews are counted even without a target.",
     "ctx": "prop text: @364",
-    "vars": []
+    "vars": [],
+    "es": "Define target_seconds en una nota para marcar respuestas lentas; los repasos cronometrados se cuentan aunque no haya objetivo."
   },
   "study-stats-view_0021": {
     "en": "Weekday rhythm",
     "ctx": "prop text: @370",
-    "vars": []
+    "vars": [],
+    "es": "Ritmo semanal"
   },
   "study-stats-view_0022": {
     "en": "Day detail",
     "ctx": "prop text: @386",
-    "vars": []
+    "vars": [],
+    "es": "Detalle del día"
   },
   "study-stats-view_0023": {
     "en": "No review history yet.",
     "ctx": "prop text: @388",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay historial de repaso."
   },
   "study-stats-view_0024": {
     "en": "Leeches worth refactoring",
     "ctx": "prop text: @419",
-    "vars": []
+    "vars": [],
+    "es": "Tarjetas difíciles que conviene reformular"
   },
   "study-stats-view_0025": {
     "en": "No item has reached the leech threshold.",
     "ctx": "prop text: @421",
-    "vars": []
+    "vars": [],
+    "es": "Ningún elemento ha alcanzado el umbral de tarjeta difícil."
   },
   "study-stats-view_0026": {
     "en": "Open",
     "ctx": "prop text: @431",
-    "vars": []
+    "vars": [],
+    "es": "Abrir"
   },
   "study-stats-view_0027": {
     "en": "Daily review heatmap",
     "ctx": "setAttr @204",
-    "vars": []
+    "vars": [],
+    "es": "Mapa de calor de repaso diario"
   },
   "study-stats-view_0028": {
     "en": "{when}: future day, nothing recorded yet",
     "ctx": "setAttr @233",
     "vars": [
       "when"
-    ]
+    ],
+    "es": "{when}: día futuro, nada registrado aún"
   }
 }

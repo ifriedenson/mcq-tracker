@@ -4,136 +4,163 @@
     "ctx": "new Notice @116",
     "vars": [
       "result"
-    ]
+    ],
+    "es": "{result} ya está en repaso."
   },
   "review-sidebar_0002": {
     "en": "That note is no longer in the vault.",
     "ctx": "new Notice @401",
-    "vars": []
+    "vars": [],
+    "es": "Esa nota ya no está en el vault."
   },
   "review-sidebar_0003": {
     "en": "Review sidebar is off",
     "ctx": "prop text: @98",
-    "vars": []
+    "vars": [],
+    "es": "La barra lateral de repaso está desactivada"
   },
   "review-sidebar_0004": {
     "en": "Turn it on in Settings → Review schedule.",
     "ctx": "prop text: @99",
-    "vars": []
+    "vars": [],
+    "es": "Actívala en Ajustes → Programa de repaso."
   },
   "review-sidebar_0005": {
     "en": "Open settings",
     "ctx": "prop text: @100",
-    "vars": []
+    "vars": [],
+    "es": "Abrir ajustes"
   },
   "review-sidebar_0006": {
     "en": "Review schedule",
     "ctx": "prop text: @106",
-    "vars": []
+    "vars": [],
+    "es": "Programa de repaso"
   },
   "review-sidebar_0007": {
     "en": "Whole notes due from your review sets. Times are estimates and never change a schedule.",
     "ctx": "prop text: @107",
-    "vars": []
+    "vars": [],
+    "es": "Notas completas pendientes de tus conjuntos de repaso. Las horas son estimaciones y nunca cambian un programa."
   },
   "review-sidebar_0008": {
     "en": "Open the full review calendar",
     "ctx": "prop \"aria-label\": @109",
-    "vars": []
+    "vars": [],
+    "es": "Abrir el calendario de repaso completo"
   },
   "review-sidebar_0009": {
     "en": "Add the current note to review",
     "ctx": "prop \"aria-label\": @112",
-    "vars": []
+    "vars": [],
+    "es": "Añadir la nota actual al repaso"
   },
   "review-sidebar_0010": {
     "en": "Review sidebar view",
     "ctx": "prop \"aria-label\": @120",
-    "vars": []
+    "vars": [],
+    "es": "Vista de la barra lateral de repaso"
   },
   "review-sidebar_0011": {
     "en": "Clear",
     "ctx": "prop text: @157",
-    "vars": []
+    "vars": [],
+    "es": "Limpiar"
   },
   "review-sidebar_0012": {
     "en": "Sort",
     "ctx": "prop text: @189",
-    "vars": []
+    "vars": [],
+    "es": "Ordenar"
   },
   "review-sidebar_0013": {
     "en": "Show",
     "ctx": "prop text: @200",
-    "vars": []
+    "vars": [],
+    "es": "Mostrar"
   },
   "review-sidebar_0014": {
     "en": "Extra time",
     "ctx": "prop text: @212",
-    "vars": []
+    "vars": [],
+    "es": "Tiempo extra"
   },
   "review-sidebar_0015": {
     "en": "Extra minutes",
     "ctx": "prop \"aria-label\": @225",
-    "vars": []
+    "vars": [],
+    "es": "Minutos extra"
   },
   "review-sidebar_0016": {
     "en": "How extra time applies",
     "ctx": "prop \"aria-label\": @237",
-    "vars": []
+    "vars": [],
+    "es": "Cómo se aplica el tiempo extra"
   },
   "review-sidebar_0017": {
     "en": "Add",
     "ctx": "prop text: @238",
-    "vars": []
+    "vars": [],
+    "es": "Añadir"
   },
   "review-sidebar_0018": {
     "en": "Replace",
     "ctx": "prop text: @239",
-    "vars": []
+    "vars": [],
+    "es": "Reemplazar"
   },
   "review-sidebar_0019": {
     "en": "new",
     "ctx": "prop text: @290",
-    "vars": []
+    "vars": [],
+    "es": "nuevo"
   },
   "review-sidebar_0020": {
     "en": "Review",
     "ctx": "prop text: @297",
-    "vars": []
+    "vars": [],
+    "es": "Repaso"
   },
   "review-sidebar_0021": {
     "en": "Postpone 1 day",
     "ctx": "prop text: @323",
-    "vars": []
+    "vars": [],
+    "es": "Posponer 1 día"
   },
   "review-sidebar_0022": {
     "en": "Remove from review",
     "ctx": "prop text: @329",
-    "vars": []
+    "vars": [],
+    "es": "Quitar del repaso"
   },
   "review-sidebar_0023": {
     "en": "Previous month",
     "ctx": "prop \"aria-label\": @356",
-    "vars": []
+    "vars": [],
+    "es": "Mes anterior"
   },
   "review-sidebar_0024": {
     "en": "Next month",
     "ctx": "prop \"aria-label\": @360",
-    "vars": []
+    "vars": [],
+    "es": "Mes siguiente"
   },
   "review-sidebar_0025": {
     "en": "Today",
     "ctx": "prop text: @363",
-    "vars": []
+    "vars": [],
+    "es": "Hoy"
   },
   "review-sidebar_0026": {
     "en": "Reset",
     "ctx": "prop text: @481",
-    "vars": []
+    "vars": [],
+    "es": "Restablecer"
   },
   "review-sidebar_0027": {
     "en": "Skip",
     "ctx": "prop text: @486",
-    "vars": []
+    "vars": [],
+    "es": "Omitir"
   }
 }

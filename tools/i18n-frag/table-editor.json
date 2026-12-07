@@ -2,136 +2,163 @@
   "table-editor_0001": {
     "en": "Insert row below",
     "ctx": "prop label: @19",
-    "vars": []
+    "vars": [],
+    "es": "Insertar fila debajo"
   },
   "table-editor_0002": {
     "en": "Insert row above",
     "ctx": "prop label: @20",
-    "vars": []
+    "vars": [],
+    "es": "Insertar fila encima"
   },
   "table-editor_0003": {
     "en": "Delete row",
     "ctx": "prop label: @21",
-    "vars": []
+    "vars": [],
+    "es": "Eliminar fila"
   },
   "table-editor_0004": {
     "en": "Move row up",
     "ctx": "prop label: @22",
-    "vars": []
+    "vars": [],
+    "es": "Subir fila"
   },
   "table-editor_0005": {
     "en": "Move row down",
     "ctx": "prop label: @23",
-    "vars": []
+    "vars": [],
+    "es": "Bajar fila"
   },
   "table-editor_0006": {
     "en": "Insert column right",
     "ctx": "prop label: @24",
-    "vars": []
+    "vars": [],
+    "es": "Insertar columna a la derecha"
   },
   "table-editor_0007": {
     "en": "Insert column left",
     "ctx": "prop label: @25",
-    "vars": []
+    "vars": [],
+    "es": "Insertar columna a la izquierda"
   },
   "table-editor_0008": {
     "en": "Delete column",
     "ctx": "prop label: @26",
-    "vars": []
+    "vars": [],
+    "es": "Eliminar columna"
   },
   "table-editor_0009": {
     "en": "Move column left",
     "ctx": "prop label: @27",
-    "vars": []
+    "vars": [],
+    "es": "Mover columna a la izquierda"
   },
   "table-editor_0010": {
     "en": "Move column right",
     "ctx": "prop label: @28",
-    "vars": []
+    "vars": [],
+    "es": "Mover columna a la derecha"
   },
   "table-editor_0011": {
     "en": "Bold cell text",
     "ctx": "prop label: @33",
-    "vars": []
+    "vars": [],
+    "es": "Negrita en la celda"
   },
   "table-editor_0012": {
     "en": "Italic cell text",
     "ctx": "prop label: @34",
-    "vars": []
+    "vars": [],
+    "es": "Cursiva en la celda"
   },
   "table-editor_0013": {
     "en": "Inline code",
     "ctx": "prop label: @35",
-    "vars": []
+    "vars": [],
+    "es": "Código en línea"
   },
   "table-editor_0014": {
     "en": "Strikethrough cell text",
     "ctx": "prop label: @36",
-    "vars": []
+    "vars": [],
+    "es": "Tachado en la celda"
   },
   "table-editor_0015": {
     "en": "Align column left",
     "ctx": "prop label: @37",
-    "vars": []
+    "vars": [],
+    "es": "Alinear columna a la izquierda"
   },
   "table-editor_0016": {
     "en": "Align column center",
     "ctx": "prop label: @38",
-    "vars": []
+    "vars": [],
+    "es": "Centrar columna"
   },
   "table-editor_0017": {
     "en": "Align column right",
     "ctx": "prop label: @39",
-    "vars": []
+    "vars": [],
+    "es": "Alinear columna a la derecha"
   },
   "table-editor_0018": {
     "en": "Default column alignment",
     "ctx": "prop label: @40",
-    "vars": []
+    "vars": [],
+    "es": "Alineación de columna predeterminada"
   },
   "table-editor_0019": {
     "en": "Sort rows ascending by this column",
     "ctx": "prop label: @44",
-    "vars": []
+    "vars": [],
+    "es": "Ordenar filas de menor a mayor por esta columna"
   },
   "table-editor_0020": {
     "en": "Sort rows descending by this column",
     "ctx": "prop label: @45",
-    "vars": []
+    "vars": [],
+    "es": "Ordenar filas de mayor a menor por esta columna"
   },
   "table-editor_0021": {
     "en": "Evaluate table formulas",
     "ctx": "prop label: @49",
-    "vars": []
+    "vars": [],
+    "es": "Evaluar fórmulas de la tabla"
   },
   "table-editor_0022": {
     "en": "Copy table as CSV",
     "ctx": "prop label: @50",
-    "vars": []
+    "vars": [],
+    "es": "Copiar tabla como CSV"
   },
   "table-editor_0023": {
     "en": "Import CSV or TSV below this table",
     "ctx": "prop label: @55",
-    "vars": []
+    "vars": [],
+    "es": "Importar CSV o TSV debajo de esta tabla"
   },
   "table-editor_0024": {
     "en": "Replace the table rows with CSV or TSV",
     "ctx": "prop label: @56",
-    "vars": []
+    "vars": [],
+    "es": "Sustituir las filas de la tabla por CSV o TSV"
   },
   "table-editor_0025": {
     "en": "Transpose rows and columns",
     "ctx": "prop label: @61",
-    "vars": []
+    "vars": [],
+    "es": "Trasponer filas y columnas"
   },
   "table-editor_0026": {
     "en": "Toggle the header row",
     "ctx": "prop label: @62",
-    "vars": []
+    "vars": [],
+    "es": "Activar o desactivar la fila de encabezado"
   },
   "table-editor_0027": {
     "en": "Show the row and column count",
     "ctx": "prop label: @63",
-    "vars": []
+    "vars": [],
+    "es": "Mostrar el número de filas y columnas"
   }
 }

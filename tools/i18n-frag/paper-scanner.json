@@ -2,141 +2,169 @@
   "paper-scanner_0001": {
     "en": "Save PDF in",
     "ctx": ".setName @294",
-    "vars": []
+    "vars": [],
+    "es": "Guardar el PDF en"
   },
   "paper-scanner_0002": {
     "en": "The folder is created if it does not exist.",
     "ctx": ".setDesc @295",
-    "vars": []
+    "vars": [],
+    "es": "La carpeta se crea si no existe."
   },
   "paper-scanner_0003": {
     "en": "File name",
     "ctx": ".setName @301",
-    "vars": []
+    "vars": [],
+    "es": "Nombre del archivo"
   },
   "paper-scanner_0004": {
     "en": "A date is already included in the default name.",
     "ctx": ".setDesc @302",
-    "vars": []
+    "vars": [],
+    "es": "El nombre predeterminado ya incluye una fecha."
   },
   "paper-scanner_0005": {
     "en": "Paper scanner",
     "ctx": "prop text: @252",
-    "vars": []
+    "vars": [],
+    "es": "Escáner de papel"
   },
   "paper-scanner_0006": {
     "en": "Choose or take photos of a worksheet or textbook page, rotate and crop each page, and save one PDF in the vault. The PDF can then go through course notes or a document importer. This phase does not OCR the images.",
     "ctx": "prop text: @255",
-    "vars": []
+    "vars": [],
+    "es": "Elige o haz fotos de una hoja de ejercicios o una página del libro, gira y recorta cada página, y guarda un PDF en el vault. El PDF puede pasar después por las notas de clase o un importador de documentos. Esta fase no aplica OCR a las imágenes."
   },
   "paper-scanner_0007": {
     "en": "Choose photos",
     "ctx": "prop text: @261",
-    "vars": []
+    "vars": [],
+    "es": "Elegir fotos"
   },
   "paper-scanner_0008": {
     "en": "Take photo",
     "ctx": "prop text: @265",
-    "vars": []
+    "vars": [],
+    "es": "Hacer foto"
   },
   "paper-scanner_0009": {
     "en": "No photos yet.",
     "ctx": "prop text: @268",
-    "vars": []
+    "vars": [],
+    "es": "Aún no hay fotos."
   },
   "paper-scanner_0010": {
     "en": "Rotate",
     "ctx": "prop text: @283",
-    "vars": []
+    "vars": [],
+    "es": "Girar"
   },
   "paper-scanner_0011": {
     "en": "Crop",
     "ctx": "prop text: @284",
-    "vars": []
+    "vars": [],
+    "es": "Recortar"
   },
   "paper-scanner_0012": {
     "en": "Up",
     "ctx": "prop text: @285",
-    "vars": []
+    "vars": [],
+    "es": "Subir"
   },
   "paper-scanner_0013": {
     "en": "Down",
     "ctx": "prop text: @286",
-    "vars": []
+    "vars": [],
+    "es": "Bajar"
   },
   "paper-scanner_0014": {
     "en": "Remove",
     "ctx": "prop text: @287",
-    "vars": []
+    "vars": [],
+    "es": "Quitar"
   },
   "paper-scanner_0015": {
     "en": "Cancel",
     "ctx": "prop text: @306",
-    "vars": []
+    "vars": [],
+    "es": "Cancelar"
   },
   "paper-scanner_0016": {
     "en": "Create PDF",
     "ctx": "prop text: @307",
-    "vars": []
+    "vars": [],
+    "es": "Crear PDF"
   },
   "paper-scanner_0017": {
     "en": "Drag a rectangle over the page. Crop is applied before rotation.",
     "ctx": "prop text: @321",
-    "vars": []
+    "vars": [],
+    "es": "Arrastra un rectángulo sobre la página. El recorte se aplica antes del giro."
   },
   "paper-scanner_0018": {
     "en": "Apply crop",
     "ctx": "prop text: @358",
-    "vars": []
+    "vars": [],
+    "es": "Aplicar recorte"
   },
   "paper-scanner_0019": {
     "en": "Reset crop",
     "ctx": "prop text: @364",
-    "vars": []
+    "vars": [],
+    "es": "Restablecer recorte"
   },
   "paper-scanner_0020": {
     "en": "Cancel",
     "ctx": "prop text: @369",
-    "vars": []
+    "vars": [],
+    "es": "Cancelar"
   },
   "paper-scanner_0021": {
     "en": "Building the PDF...",
     "ctx": "prop text: @423",
-    "vars": []
+    "vars": [],
+    "es": "Creando el PDF…"
   },
   "paper-scanner_0022": {
     "en": "Converting photos...",
     "ctx": "prop text: @425",
-    "vars": []
+    "vars": [],
+    "es": "Convirtiendo las fotos…"
   },
   "paper-scanner_0023": {
     "en": "The PDF was not created",
     "ctx": "prop text: @442",
-    "vars": []
+    "vars": [],
+    "es": "El PDF no se creó"
   },
   "paper-scanner_0024": {
     "en": "Back",
     "ctx": "prop text: @445",
-    "vars": []
+    "vars": [],
+    "es": "Atrás"
   },
   "paper-scanner_0025": {
     "en": "PDF created",
     "ctx": "prop text: @450",
-    "vars": []
+    "vars": [],
+    "es": "PDF creado"
   },
   "paper-scanner_0026": {
     "en": "Run Import course notes from a lecture or chapter, or the question importer, and choose this PDF from the vault when you want to use it.",
     "ctx": "prop text: @453",
-    "vars": []
+    "vars": [],
+    "es": "Ejecuta Importar notas de clase desde una lección o capítulo, o el importador de preguntas, y elige este PDF del vault cuando quieras usarlo."
   },
   "paper-scanner_0027": {
     "en": "Close",
     "ctx": "prop text: @455",
-    "vars": []
+    "vars": [],
+    "es": "Cerrar"
   },
   "paper-scanner_0028": {
     "en": "Open PDF",
     "ctx": "prop text: @456",
-    "vars": []
+    "vars": [],
+    "es": "Abrir PDF"
   }
 }
