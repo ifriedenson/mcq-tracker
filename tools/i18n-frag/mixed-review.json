@@ -2,131 +2,157 @@
   "mixed-review_0001": {
     "en": "Saved offline. This result will be written when the vault is available.",
     "ctx": "new Notice @300",
-    "vars": []
+    "vars": [],
+    "es": "Guardado sin conexión. Este resultado se escribirá cuando el vault esté disponible."
   },
   "mixed-review_0002": {
     "en": "Again",
     "ctx": "prop label: @20",
-    "vars": []
+    "vars": [],
+    "es": "Otra vez"
   },
   "mixed-review_0003": {
     "en": "Hard",
     "ctx": "prop label: @21",
-    "vars": []
+    "vars": [],
+    "es": "Difícil"
   },
   "mixed-review_0004": {
     "en": "Good",
     "ctx": "prop label: @22",
-    "vars": []
+    "vars": [],
+    "es": "Bien"
   },
   "mixed-review_0005": {
     "en": "Easy",
     "ctx": "prop label: @23",
-    "vars": []
+    "vars": [],
+    "es": "Fácil"
   },
   "mixed-review_0006": {
     "en": "Mixed review",
     "ctx": "prop text: @165",
-    "vars": []
+    "vars": [],
+    "es": "Repaso mixto"
   },
   "mixed-review_0007": {
     "en": "Loading the next item…",
     "ctx": "prop text: @166",
-    "vars": []
+    "vars": [],
+    "es": "Cargando el siguiente elemento…"
   },
   "mixed-review_0008": {
     "en": "Mixed review",
     "ctx": "prop text: @174",
-    "vars": []
+    "vars": [],
+    "es": "Repaso mixto"
   },
   "mixed-review_0009": {
     "en": "Nothing due across modules",
     "ctx": "prop text: @176",
-    "vars": []
+    "vars": [],
+    "es": "Nada pendiente en los módulos"
   },
   "mixed-review_0010": {
     "en": "Turn on both MCQ Tracker and Flashcards, and add or review some questions and flashcards. Due work from both modules will be woven into one session.",
     "ctx": "prop text: @179",
-    "vars": []
+    "vars": [],
+    "es": "Activa MCQ Tracker y Tarjetas, y añade o repasa algunas preguntas y tarjetas. El trabajo pendiente de ambos módulos se combinará en una sesión."
   },
   "mixed-review_0011": {
     "en": "Open due queue",
     "ctx": "prop text: @182",
-    "vars": []
+    "vars": [],
+    "es": "Abrir la cola de pendientes"
   },
   "mixed-review_0012": {
     "en": "Close",
     "ctx": "prop text: @186",
-    "vars": []
+    "vars": [],
+    "es": "Cerrar"
   },
   "mixed-review_0013": {
     "en": "Close",
     "ctx": "prop text: @192",
-    "vars": []
+    "vars": [],
+    "es": "Cerrar"
   },
   "mixed-review_0014": {
     "en": "Show answer",
     "ctx": "prop text: @211",
-    "vars": []
+    "vars": [],
+    "es": "Mostrar respuesta"
   },
   "mixed-review_0015": {
     "en": "Recall the answer first, then reveal it and rate how well you did.",
     "ctx": "prop text: @213",
-    "vars": []
+    "vars": [],
+    "es": "Recuerda primero la respuesta, luego muéstrala y califica tu recuerdo."
   },
   "mixed-review_0016": {
     "en": "Open note",
     "ctx": "prop text: @220",
-    "vars": []
+    "vars": [],
+    "es": "Abrir nota"
   },
   "mixed-review_0017": {
     "en": "Ratings save to the note and the shared scheduler immediately.",
     "ctx": "prop text: @222",
-    "vars": []
+    "vars": [],
+    "es": "Las calificaciones se guardan en la nota y en el planificador compartido al momento."
   },
   "mixed-review_0018": {
     "en": "Answer",
     "ctx": "prop text: @243",
-    "vars": []
+    "vars": [],
+    "es": "Respuesta"
   },
   "mixed-review_0019": {
     "en": "This note has no answer text to show.",
     "ctx": "prop text: @247",
-    "vars": []
+    "vars": [],
+    "es": "Esta nota no tiene texto de respuesta que mostrar."
   },
   "mixed-review_0020": {
     "en": "Open this card in Flashcards to see the diagram mask.",
     "ctx": "prop text: @259",
-    "vars": []
+    "vars": [],
+    "es": "Abre esta tarjeta en Tarjetas para ver la máscara del diagrama."
   },
   "mixed-review_0021": {
     "en": "Example",
     "ctx": "prop text: @266",
-    "vars": []
+    "vars": [],
+    "es": "Ejemplo"
   },
   "mixed-review_0022": {
     "en": "Again means not recalled; Hard, Good and Easy mark it recalled and schedule it.",
     "ctx": "prop text: @279",
-    "vars": []
+    "vars": [],
+    "es": "«Otra vez» significa no recordada; «Difícil», «Bien» y «Fácil» la marcan como recordada y la programan."
   },
   "mixed-review_0023": {
     "en": "Mixed review complete",
     "ctx": "prop text: @324",
-    "vars": []
+    "vars": [],
+    "es": "Repaso mixto completado"
   },
   "mixed-review_0024": {
     "en": "Review again",
     "ctx": "prop text: @334",
-    "vars": []
+    "vars": [],
+    "es": "Repasar de nuevo"
   },
   "mixed-review_0025": {
     "en": "Open due queue",
     "ctx": "prop text: @335",
-    "vars": []
+    "vars": [],
+    "es": "Abrir la cola de pendientes"
   },
   "mixed-review_0026": {
     "en": "Close",
     "ctx": "prop text: @338",
-    "vars": []
+    "vars": [],
+    "es": "Cerrar"
   }
 }

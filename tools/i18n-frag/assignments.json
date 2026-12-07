@@ -2,123 +2,147 @@
   "assignments_0001": {
     "en": "Homework",
     "ctx": "prop label: @15",
-    "vars": []
+    "vars": [],
+    "es": "Deberes"
   },
   "assignments_0002": {
     "en": "Quiz",
     "ctx": "prop label: @16",
-    "vars": []
+    "vars": [],
+    "es": "Cuestionario"
   },
   "assignments_0003": {
     "en": "Test",
     "ctx": "prop label: @17",
-    "vars": []
+    "vars": [],
+    "es": "Prueba"
   },
   "assignments_0004": {
     "en": "Exam",
     "ctx": "prop label: @18",
-    "vars": []
+    "vars": [],
+    "es": "Examen"
   },
   "assignments_0005": {
     "en": "Project or paper",
     "ctx": "prop label: @19",
-    "vars": []
+    "vars": [],
+    "es": "Proyecto o trabajo"
   },
   "assignments_0006": {
     "en": "Other",
     "ctx": "prop label: @20",
-    "vars": []
+    "vars": [],
+    "es": "Otro"
   },
   "assignments_0007": {
     "en": "Homework",
     "ctx": "prop label: @24",
-    "vars": []
+    "vars": [],
+    "es": "Deberes"
   },
   "assignments_0008": {
     "en": "Quizzes",
     "ctx": "prop label: @25",
-    "vars": []
+    "vars": [],
+    "es": "Cuestionarios"
   },
   "assignments_0009": {
     "en": "Tests",
     "ctx": "prop label: @26",
-    "vars": []
+    "vars": [],
+    "es": "Pruebas"
   },
   "assignments_0010": {
     "en": "Exams",
     "ctx": "prop label: @27",
-    "vars": []
+    "vars": [],
+    "es": "Exámenes"
   },
   "assignments_0011": {
     "en": "Projects and papers",
     "ctx": "prop label: @28",
-    "vars": []
+    "vars": [],
+    "es": "Proyectos y trabajos"
   },
   "assignments_0012": {
     "en": "Other",
     "ctx": "prop label: @29",
-    "vars": []
+    "vars": [],
+    "es": "Otro"
   },
   "assignments_0013": {
     "en": "To do",
     "ctx": "prop label: @33",
-    "vars": []
+    "vars": [],
+    "es": "Por hacer"
   },
   "assignments_0014": {
     "en": "In progress",
     "ctx": "prop label: @34",
-    "vars": []
+    "vars": [],
+    "es": "En curso"
   },
   "assignments_0015": {
     "en": "Submitted",
     "ctx": "prop label: @35",
-    "vars": []
+    "vars": [],
+    "es": "Entregada"
   },
   "assignments_0016": {
     "en": "Graded",
     "ctx": "prop label: @36",
-    "vars": []
+    "vars": [],
+    "es": "Calificada"
   },
   "assignments_0017": {
     "en": "Missing",
     "ctx": "prop label: @37",
-    "vars": []
+    "vars": [],
+    "es": "No entregada"
   },
   "assignments_0018": {
     "en": "Excused",
     "ctx": "prop label: @38",
-    "vars": []
+    "vars": [],
+    "es": "Justificada"
   },
   "assignments_0019": {
     "en": "To do",
     "ctx": "prop label : @143",
-    "vars": []
+    "vars": [],
+    "es": "Por hacer"
   },
   "assignments_0020": {
     "en": "Assignment",
     "ctx": "prop label : @163",
-    "vars": []
+    "vars": [],
+    "es": "Tarea"
   },
   "assignments_0021": {
     "en": "No date",
     "ctx": "prop label: @570",
-    "vars": []
+    "vars": [],
+    "es": "Sin fecha"
   },
   "assignments_0022": {
     "en": "Due today",
     "ctx": "prop label: @574",
-    "vars": []
+    "vars": [],
+    "es": "Vence hoy"
   },
   "assignments_0023": {
     "en": "Due tomorrow",
     "ctx": "prop label: @575",
-    "vars": []
+    "vars": [],
+    "es": "Vence mañana"
   },
   "assignments_0024": {
     "en": "Due in {days} days",
     "ctx": "prop label: @576",
     "vars": [
       "days"
-    ]
+    ],
+    "es": "Vence en {days} días"
   }
 }

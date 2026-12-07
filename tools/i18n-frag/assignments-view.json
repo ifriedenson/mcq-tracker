@@ -2,116 +2,139 @@
   "assignments-view_0001": {
     "en": "Assignments are off",
     "ctx": "prop text: @52",
-    "vars": []
+    "vars": [],
+    "es": "Las tareas están desactivadas"
   },
   "assignments-view_0002": {
     "en": "Turn the Assignments module back on under Settings, Global, Modules.",
     "ctx": "prop text: @53",
-    "vars": []
+    "vars": [],
+    "es": "Vuelve a activar el módulo de tareas en Ajustes, Global, Módulos."
   },
   "assignments-view_0003": {
     "en": "Open settings",
     "ctx": "prop text: @54",
-    "vars": []
+    "vars": [],
+    "es": "Abrir ajustes"
   },
   "assignments-view_0004": {
     "en": "Gradebook",
     "ctx": "prop text: @63",
-    "vars": []
+    "vars": [],
+    "es": "Libro de calificaciones"
   },
   "assignments-view_0005": {
     "en": "Assignments & grades",
     "ctx": "prop text: @64",
-    "vars": []
+    "vars": [],
+    "es": "Tareas y notas"
   },
   "assignments-view_0006": {
     "en": "Add a deadline, a score and a course target; the gradebook does the rest.",
     "ctx": "prop text: @66",
-    "vars": []
+    "vars": [],
+    "es": "Añade una fecha de entrega, una puntuación y un objetivo de la asignatura; el libro de calificaciones hace el resto."
   },
   "assignments-view_0007": {
     "en": "Add assignment",
     "ctx": "prop text: @87",
-    "vars": []
+    "vars": [],
+    "es": "Añadir tarea"
   },
   "assignments-view_0008": {
     "en": "Assignment settings",
     "ctx": "prop text: @88",
-    "vars": []
+    "vars": [],
+    "es": "Ajustes de tareas"
   },
   "assignments-view_0009": {
     "en": "Estimated workload",
     "ctx": "prop text: @104",
-    "vars": []
+    "vars": [],
+    "es": "Carga de trabajo estimada"
   },
   "assignments-view_0010": {
     "en": "Credit-weighted GPA",
     "ctx": "prop text: @118",
-    "vars": []
+    "vars": [],
+    "es": "Nota media ponderada por créditos"
   },
   "assignments-view_0011": {
     "en": "Courses",
     "ctx": "prop text: @133",
-    "vars": []
+    "vars": [],
+    "es": "Asignaturas"
   },
   "assignments-view_0012": {
     "en": "Add your first assignment",
     "ctx": "prop text: @136",
-    "vars": []
+    "vars": [],
+    "es": "Añade tu primera tarea"
   },
   "assignments-view_0013": {
     "en": "Assignments are ordinary notes with a due date, course, category weight and optional score. Use Add assignment above to start.",
     "ctx": "prop text: @137",
-    "vars": []
+    "vars": [],
+    "es": "Las tareas son notas normales con fecha de entrega, asignatura, peso de categoría y nota opcional. Usa Añadir tarea para empezar."
   },
   "assignments-view_0014": {
     "en": "Tasks",
     "ctx": "prop text: @143",
-    "vars": []
+    "vars": [],
+    "es": "Tareas"
   },
   "assignments-view_0015": {
     "en": "Start here",
     "ctx": "prop text: @151",
-    "vars": []
+    "vars": [],
+    "es": "Empieza aquí"
   },
   "assignments-view_0016": {
     "en": "One place for every deadline",
     "ctx": "prop text: @152",
-    "vars": []
+    "vars": [],
+    "es": "Un solo lugar para cada fecha de entrega"
   },
   "assignments-view_0017": {
     "en": "Add your first assignment above. Each one is an ordinary note, so it stays searchable and works with your other notes.",
     "ctx": "prop text: @155",
-    "vars": []
+    "vars": [],
+    "es": "Añade tu primera tarea arriba. Cada una es una nota normal, así que sigue siendo localizable y funciona con tus otras notas."
   },
   "assignments-view_0018": {
     "en": "Filter assignments",
     "ctx": "prop \"aria-label\": @173",
-    "vars": []
+    "vars": [],
+    "es": "Filtrar tareas"
   },
   "assignments-view_0019": {
     "en": "Practice this course",
     "ctx": "prop text: @219",
-    "vars": []
+    "vars": [],
+    "es": "Practicar esta asignatura"
   },
   "assignments-view_0020": {
     "en": "Add assignment",
     "ctx": "prop text: @221",
-    "vars": []
+    "vars": [],
+    "es": "Añadir tarea"
   },
   "assignments-view_0021": {
     "en": "No due date",
     "ctx": "prop label : @257",
-    "vars": []
+    "vars": [],
+    "es": "Sin fecha de entrega"
   },
   "assignments-view_0022": {
     "en": "Open",
     "ctx": "prop text: @261",
-    "vars": []
+    "vars": [],
+    "es": "Abrir"
   },
   "assignments-view_0023": {
     "en": "Mark done",
     "ctx": "prop text: @265",
-    "vars": []
+    "vars": [],
+    "es": "Marcar como hecha"
   }
 }
