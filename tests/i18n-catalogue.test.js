@@ -124,6 +124,29 @@ test("the dispatcher never falls back to English at runtime", async () => {
   T.strings.setLanguage("en");
 });
 
+test("every shipped key renders in both languages with sample values", async () => {
+  const { T } = load();
+  const sample = (name) => (/count|n$|total|length|number|num/i.test(name) ? 2 : `x-${name}`);
+  for (const lang of ["en", "es"]) {
+    T.strings.setLanguage(lang);
+    for (const key of Object.keys(en)) {
+      const vars = {};
+      for (const m of String(en[key]).matchAll(/\{([A-Za-z_][A-Za-z0-9_]*)\}/g)) {
+        if (/^\{\{/.test(en[key].slice(m.index - 1))) continue; // {{template}} passes through
+        vars[m[1]] = sample(m[1]);
+      }
+      let out;
+      assert.doesNotThrow(() => {
+        out = /\.(one|other)$/.test(key)
+          ? T.strings.tp(key.replace(/\.(one|other)$/, ""), key.endsWith(".one") ? 1 : 2, vars)
+          : T.strings.t(key, vars);
+      }, `${lang}:${key} must render with sample values`);
+      assert.ok(!/\{[A-Za-z_][A-Za-z0-9_]*\}/.test(String(out).replace(/\{\{[\s\S]*?\}\}/g, "")), `${lang}:${key} left an unfilled placeholder`);
+    }
+  }
+  T.strings.setLanguage("en");
+});
+
 test("the dispatcher resolves plurals and placeholders", async () => {
   const { T } = load();
   T.strings.setLanguage("en");

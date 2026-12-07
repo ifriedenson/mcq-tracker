@@ -114,7 +114,7 @@ function renderNoteReviewSettings(containerEl, plugin, redisplay) {
   const queue = plugin.getNoteQueue({ limit: 0 });
   new Setting(containerEl)
     .setName(t("review-settings_0023"))
-    .setDesc(tp("review-settings_0064", queue.counts.due, { fresh: queue.counts.new }))
+    .setDesc(tp("review-settings_0064", queue.counts.due, { due: queue.counts.due, fresh: queue.counts.new }))
     .addButton((b) => b.setButtonText(t("review-settings_0024")).onClick(() => plugin.openNextDueNote()));
   new Setting(containerEl)
     .setName(t("review-settings_0025"))
@@ -191,7 +191,7 @@ function renderReviewCalendarSettings(containerEl, plugin, redisplay) {
   const forecast = plugin.reviewCalendarSnapshot({ days: 7 });
   new Setting(containerEl)
     .setName(t("review-settings_0038"))
-    .setDesc(tp("review-settings_0065", forecast.next7.total, { workload: workloadLabel(forecast.next7.minutes) }))
+    .setDesc(tp("review-settings_0065", forecast.next7.total, { total: forecast.next7.total, workload: workloadLabel(forecast.next7.minutes) }))
     .addButton((b) => b.setButtonText(t("review-settings_0039")).onClick(() => plugin.activateReviewCalendar()))
     .addButton((b) => b.setButtonText(t("review-settings_0040")).onClick(() => plugin.addActiveNoteToReview()))
     .addButton((b) => b.setButtonText(t("review-settings_0041")).onClick(() => plugin.addActiveFolderToReview()));

@@ -1,1 +1,47 @@
-{}
+{
+  "simple-flashcards_0001": {
+    "en": "The \"{label}\" ::: block has no cards.",
+    "es": "El bloque ::: «{label}» no tiene tarjetas.",
+    "ctx": "empty block (human)",
+    "vars": [
+      "label"
+    ]
+  },
+  "simple-flashcards_0002": {
+    "en": "untitled",
+    "es": "sin título",
+    "ctx": "fallback label (human)",
+    "vars": []
+  },
+  "simple-flashcards_0003": {
+    "en": "No cards were found. Add one child bullet with ::, >>, <<, <>, ;; or a {cloze}.",
+    "es": "No se encontraron tarjetas. Añade una viñeta hija con ::, >>, <<, <>, ;; o un {cloze}.",
+    "ctx": "no cards (human)",
+    "vars": [
+      "cloze"
+    ]
+  },
+  "simple-flashcards_0004": {
+    "en": "Card {number}: {message}",
+    "es": "Tarjeta {number}: {message}",
+    "ctx": "card issue (human)",
+    "vars": [
+      "number",
+      "message"
+    ]
+  },
+  "simple-flashcards_0005": {
+    "en": "Only the first {max} cards were loaded.",
+    "es": "Solo se cargaron las primeras {max} tarjetas.",
+    "ctx": "cap notice (human)",
+    "vars": [
+      "max"
+    ]
+  },
+  "simple-flashcards_0006": {
+    "en": "Start a card block with a bullet ending in :::, for example \"- French vocab :::\".",
+    "es": "Empieza un bloque de tarjetas con una viñeta que termine en :::, por ejemplo «- Vocabulario de francés :::».",
+    "ctx": "how-to (human)",
+    "vars": []
+  }
+}

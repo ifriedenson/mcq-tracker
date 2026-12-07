@@ -15,6 +15,7 @@
  *       - Venus, Earth, Mars
  */
 const { str } = require("./util");
+const { t } = require("./strings");
 
 const MAX_CARDS = 300;
 const PAIR_DELIMITERS = ["<>", ">>", "<<", "::", ";;"];
@@ -108,7 +109,7 @@ function clozeCards(text, deck, label) {
 }
 
 function cardIssue(issues, number, message) {
-  issues.push(`Card ${number}: ${message}`);
+  issues.push(t("simple-flashcards_0004", { number, message }));
 }
 
 function addCard(cards, issues, raw, nested, header, number) {
@@ -190,6 +191,7 @@ function parseSimpleFlashcards(source) {
   let blocks = 0;
   let number = 0;
   let index = 0;
+  let sawEmptyBlock = false;
 
   while (index < lines.length) {
     const header = headerOf(lines[index]);
@@ -206,7 +208,8 @@ function parseSimpleFlashcards(source) {
       .filter((line) => !isBlank(line))
       .reduce((lowest, line) => Math.min(lowest, indentOf(line)), Infinity);
     if (!Number.isFinite(childIndent)) {
-      issues.push(`The "${header.label || "untitled"}" ::: block has no cards.`);
+      issues.push(t("simple-flashcards_0001", { label: header.label || t("simple-flashcards_0002") }));
+      sawEmptyBlock = true;
       index = end;
       continue;
     }
@@ -226,7 +229,7 @@ function parseSimpleFlashcards(source) {
       }
       number++;
       if (cards.length >= MAX_CARDS) {
-        issues.push(`Only the first ${MAX_CARDS} cards were loaded.`);
+        issues.push(t("simple-flashcards_0005", { max: MAX_CARDS }));
         break;
       }
       addCard(cards, issues, raw, nested, header, number);
@@ -235,9 +238,9 @@ function parseSimpleFlashcards(source) {
   }
 
   if (!blocks) {
-    issues.push('Start a card block with a bullet ending in :::, for example "- French vocab :::".');
-  } else if (!cards.length && !issues.some((issue) => issue.startsWith("The "))) {
-    issues.push("No cards were found. Add one child bullet with ::, >>, <<, <>, ;; or a {cloze}.");
+    issues.push(t("simple-flashcards_0006"));
+  } else if (!cards.length && !sawEmptyBlock) {
+    issues.push(t("simple-flashcards_0003", { cloze: "{cloze}" }));
   }
 
   return { cards, issues, blocks };

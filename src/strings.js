@@ -44,7 +44,9 @@ function lookup(key, lang) {
 
 function fill(value, vars) {
   if (!vars) return value;
-  return String(value).replace(/\{([A-Za-z_][A-Za-z0-9_]*)\}/g, (m, name) => {
+  // Single braces are i18n placeholders; double braces belong to the note
+  // template engine ({{date}}, {{course}}) and pass through untouched.
+  return String(value).replace(/(?<!\{)\{([A-Za-z_][A-Za-z0-9_]*)\}(?!\})/g, (m, name) => {
     if (!Object.prototype.hasOwnProperty.call(vars, name)) {
       throw new Error(`mcq-tracker: missing value for {${name}}`);
     }
