@@ -467,5 +467,11 @@
     "es": "+30m",
     "ctx": "symbol-only button label (human)",
     "vars": []
+  },
+  "study-tools-view_0065": {
+    "en": "Biology | 2026-11-02 | Cellular respiration | glycolysis, Krebs cycle",
+    "es": "Biología | 2026-11-02 | Respiración celular | glucólisis, ciclo de Krebs",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
   }
 }

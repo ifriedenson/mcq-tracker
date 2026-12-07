@@ -119,13 +119,13 @@
   },
   "study-blocks_0019.one": {
     "en": "next {count} day",
-    "es": "el próximo día",
+    "es": "próximo {count} día",
     "ctx": "pass-2 conversion (human)",
     "vars": []
   },
   "study-blocks_0019.other": {
     "en": "next {count} days",
-    "es": "los próximos {count} días",
+    "es": "próximos {count} días",
     "ctx": "pass-2 conversion (human)",
     "vars": []
   }

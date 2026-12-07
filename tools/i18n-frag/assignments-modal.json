@@ -48,5 +48,23 @@
     "vars": [
       "detail"
     ]
+  },
+  "assignments-modal_0009": {
+    "en": "Type",
+    "es": "Tipo",
+    "ctx": "aria (sibling callsite, human)",
+    "vars": []
+  },
+  "assignments-modal_0010": {
+    "en": "Due date",
+    "es": "Fecha de entrega",
+    "ctx": "aria (sibling callsite, human)",
+    "vars": []
+  },
+  "assignments-modal_0011": {
+    "en": "Status",
+    "es": "Estado",
+    "ctx": "aria (sibling callsite, human)",
+    "vars": []
   }
 }

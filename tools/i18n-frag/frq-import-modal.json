@@ -166,5 +166,23 @@
     "es": "Elegir un PDF",
     "ctx": "picker title",
     "vars": []
+  },
+  "frq-import-modal_0022": {
+    "en": "Title",
+    "es": "Título",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "frq-import-modal_0023": {
+    "en": "Prompt",
+    "es": "Enunciado",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "frq-import-modal_0024": {
+    "en": "Rubric",
+    "es": "Rúbrica",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
   }
 }

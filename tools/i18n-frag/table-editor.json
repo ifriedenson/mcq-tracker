@@ -160,5 +160,11 @@
     "ctx": "prop label: @63",
     "vars": [],
     "es": "Mostrar el número de filas y columnas"
+  },
+  "table-editor_0028": {
+    "en": "Table controls",
+    "es": "Controles de tabla",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
   }
 }

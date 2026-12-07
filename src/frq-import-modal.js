@@ -104,7 +104,7 @@ class FrqImportPreviewModal extends QtModal {
 
       card.createEl("label", { text: t("frq-import-modal_0007") });
       const title = card.createEl("input", { type: "text", cls: "qt-modal-input" });
-      title.setAttribute("aria-label", "Title");
+      title.setAttribute("aria-label", t("frq-import-modal_0022"));
       title.value = item.title;
       title.addEventListener("input", () => {
         item.title = title.value;
@@ -112,7 +112,7 @@ class FrqImportPreviewModal extends QtModal {
 
       card.createEl("label", { text: t("frq-import-modal_0008") });
       const prompt = card.createEl("textarea", { cls: "qt-frq-answer", attr: { rows: "5" } });
-      prompt.setAttribute("aria-label", "Prompt");
+      prompt.setAttribute("aria-label", t("frq-import-modal_0023"));
       prompt.value = item.prompt;
       prompt.addEventListener("input", () => {
         item.prompt = prompt.value;
@@ -120,7 +120,7 @@ class FrqImportPreviewModal extends QtModal {
 
       card.createEl("label", { text: t("frq-import-modal_0009") });
       const rubric = card.createEl("textarea", { cls: "qt-frq-answer", attr: { rows: "6" } });
-      rubric.setAttribute("aria-label", "Rubric");
+      rubric.setAttribute("aria-label", t("frq-import-modal_0024"));
       rubric.value = item.rubricText;
       rubric.addEventListener("input", () => {
         item.rubricText = rubric.value;

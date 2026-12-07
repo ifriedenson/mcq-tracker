@@ -366,7 +366,7 @@ function createTableToolbar(tableEl, run) {
   const toolbar = doc.createElement("div");
   toolbar.className = "qt-table-toolbar";
   toolbar.setAttribute("role", "toolbar");
-  toolbar.setAttribute("aria-label", "Table controls");
+  toolbar.setAttribute("aria-label", t("table-editor_0028"));
   toolbar.setAttribute("contenteditable", "false");
 
   for (const action of TABLE_TOOLBAR_ACTIONS) {

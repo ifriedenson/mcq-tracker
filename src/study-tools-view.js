@@ -400,7 +400,7 @@ class StudyToolsView extends ItemView {
     bulkCard.createEl("h3", { text: t("study-tools-view_0034") });
     bulkCard.createDiv({ cls: "qt-hint", text: t("study-tools-view_0035") });
     const textarea = bulkCard.createEl("textarea", { cls: "qt-study-bulk", attr: { "aria-label": t("study-tools-view_0036") } });
-    textarea.placeholder = "Biology | 2026-11-02 | Cellular respiration | glycolysis, Krebs cycle";
+    textarea.placeholder = t("study-tools-view_0065");
     textarea.rows = 4;
     const bulkActions = bulkCard.createDiv({ cls: "qt-row qt-study-actions" });
     const addBulk = bulkActions.createEl("button", { text: t("study-tools-view_0037") });

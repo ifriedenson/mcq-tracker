@@ -44,7 +44,7 @@ class TableCsvModal extends QtModal {
     tabCheckbox.checked = this.useTabs;
     tabLabel.createSpan({ text: t("table-csv-modal_0006") });
     const area = el.createEl("textarea", { cls: "qt-table-csv-text" });
-    area.setAttribute("aria-label", "CSV output");
+    area.setAttribute("aria-label", t("table-csv-modal_0010"));
     area.readOnly = true;
     area.value = this.csv();
     const render = () => {

@@ -34,7 +34,7 @@ class CardModal extends QtModal {
     const kindWrap = contentEl.createDiv({ cls: "qt-field" });
     kindWrap.createEl("label", { text: t("card-modal_0002") });
     const kind = kindWrap.createEl("select", { cls: "dropdown" });
-    kind.setAttribute("aria-label", "Type");
+    kind.setAttribute("aria-label", t("card-modal_0049"));
     kind.createEl("option", { text: t("card-modal_0003"), value: "card" });
     kind.createEl("option", { text: t("card-modal_0004"), value: "vocab" });
     kind.value = this.kind;
@@ -42,7 +42,7 @@ class CardModal extends QtModal {
     const typeWrap = contentEl.createDiv({ cls: "qt-field" });
     typeWrap.createEl("label", { text: t("card-modal_0005") });
     const typeSel = typeWrap.createEl("select", { cls: "dropdown" });
-    typeSel.setAttribute("aria-label", "Card style");
+    typeSel.setAttribute("aria-label", t("card-modal_0050"));
     cardTypeOptions(typeSel);
     typeSel.value = "basic";
     this.cardType = "basic";
@@ -54,7 +54,7 @@ class CardModal extends QtModal {
     const deckWrap = contentEl.createDiv({ cls: "qt-field" });
     deckWrap.createEl("label", { text: t("card-modal_0006") });
     const deck = deckWrap.createEl("select", { cls: "dropdown" });
-    deck.setAttribute("aria-label", "Deck");
+    deck.setAttribute("aria-label", t("card-modal_0051"));
     const decks = p.cardDecks().map((d) => d.name);
     // Keep the preferred/default deck selectable even before it has a note or
     // a saved deck entry.
@@ -89,7 +89,7 @@ class CardModal extends QtModal {
     const schedulerWrap = contentEl.createDiv({ cls: "qt-field" });
     schedulerWrap.createEl("label", { text: t("card-modal_0021") });
     const scheduler = schedulerWrap.createEl("select", { cls: "dropdown" });
-    scheduler.setAttribute("aria-label", "Scheduler");
+    scheduler.setAttribute("aria-label", t("card-modal_0052"));
     scheduler.createEl("option", { text: t("card-modal_0022"), value: "" });
     scheduler.createEl("option", { text: t("card-modal_0023"), value: "ladder" });
     scheduler.createEl("option", { text: t("card-modal_0024"), value: "sm2" });
@@ -139,7 +139,7 @@ class CardModal extends QtModal {
     const exampleWrap = contentEl.createDiv({ cls: "qt-field qt-hidden" });
     exampleWrap.createEl("label", { text: t("card-modal_0040") });
     const example = exampleWrap.createEl("textarea", { attr: { rows: "2" } });
-    example.setAttribute("aria-label", "Example sentence");
+    example.setAttribute("aria-label", t("card-modal_0053"));
 
     const metaWrap = contentDiv(contentEl, "qt-field qt-hidden");
     metaWrap.createEl("label", { text: t("card-modal_0041") });
@@ -154,7 +154,7 @@ class CardModal extends QtModal {
       exampleWrap.toggleClass("qt-hidden", !vocab);
       metaWrap.toggleClass("qt-hidden", !vocab);
       typeWrap.toggleClass("qt-hidden", vocab);
-      front.placeholder = vocab ? "The word" : this.cardType === "cloze" ? "The capital of France is ==Paris==." : "What should the card ask?";
+      front.placeholder = vocab ? t("card-modal_0054") : this.cardType === "cloze" ? t("card-modal_0055") : t("card-modal_0056");
     };
     kind.addEventListener("change", () => {
       this.kind = kind.value;

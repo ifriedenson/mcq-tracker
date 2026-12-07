@@ -217,5 +217,11 @@
     "vars": [
       "count"
     ]
+  },
+  "transcript-modal_0033": {
+    "en": "What should it make?",
+    "es": "¿Qué debe crear?",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
   }
 }

@@ -47,6 +47,10 @@ const SAME_OK = new Set([
   "Study tasks.md",
   "New block",
   "Vision OCR",
+  "Total: {questions} · {minutes}",
+  "Again {again} · Hard {hard} · Good {good} · Easy {easy}",
+  "Quiz Maker · {pack}",
+  "SFC Cards · {deck}",
   "Anthropic (Claude)",
   "Together AI",
   "Google Gemini",
@@ -231,120 +235,56 @@ for (const key of enKeys) {
 // conversion are listed in RAW_EXEMPT with their owner batch; the list must
 // shrink to zero — a stale entry (file fully converted) fails too.
 const RAW_EXEMPT = new Set([
-  "agent-edit-history-modal.js",
   "agent-edit-review-modal.js",
-  "agent-edit-review.js",
   "agent-view.js",
   "ai-connection-form.js",
-  "ai-import-modal.js",
-  "ai-tool-review-modal.js",
   "analytics-embed.js",
   "anki-connect.js",
-  "assignments-modal.js",
   "assignments-view.js",
-  "auto-anki-modal.js",
-  "calculation-preview-modal.js",
   "calculator.js",
-  "calendar-settings.js",
   "calendar-view.js",
-  "canvas-kanban-view.js",
-  "canvas-presentations-view.js",
-  "canvas-query-view.js",
   "canvas-query.js",
-  "card-archive.js",
   "card-generator-modal.js",
-  "card-modal.js",
-  "cards-extract-modal.js",
   "cards-import.js",
-  "cards-settings.js",
-  "cards-view.js",
   "cbt-exam.js",
-  "chat-branches.js",
-  "chat-memory-modal.js",
   "chat-panel.js",
-  "chat-pdf-modal.js",
   "chat-pdf.js",
   "complex.js",
   "cornell-view.js",
-  "course-health.js",
   "course-notes.js",
-  "daily-quiz-settings.js",
   "document-cards.js",
-  "document-review-modal.js",
-  "due-queue.js",
   "epub-reader-modal.js",
   "exam-view.js",
-  "flagged-answers-modal.js",
-  "focus-day-view.js",
   "frq-modal.js",
-  "geometry-panel.js",
-  "graph-3d-panel.js",
   "hotkey-audit-modal.js",
-  "hub-view.js",
-  "image-occlusion-modal.js",
-  "import-complete-modal.js",
-  "import-health-modal.js",
   "import-modal.js",
   "local-events-view.js",
   "mixed-review.js",
-  "modals.js",
-  "note-review-dock.js",
-  "note-review-modal.js",
-  "ocr-modal.js",
-  "paper-scanner.js",
-  "pdf-annotation-modal.js",
-  "pdf-annotator-sidebar.js",
   "pdf-editor-modal.js",
   "pdf-ink-modal.js",
-  "pdf.js",
   "plugin.js",
-  "pomodoro-view.js",
   "practice-view.js",
-  "quick-add-modal.js",
-  "quick-ask-modal.js",
-  "quiz-block.js",
-  "quiz-clipboard.js",
   "quiz-generator-modal.js",
   "quiz-maker.js",
-  "quizport-view.js",
   "reading-companion.js",
   "reading-view.js",
   "recent-files-view.js",
-  "reference-settings.js",
   "reference-view.js",
   "review-calendar-view.js",
-  "review-sidebar-settings.js",
   "review-sidebar.js",
-  "sat-math.js",
-  "settings-global.js",
-  "settings-tab.js",
   "sfc-cards.js",
   "simple-flashcards-view.js",
-  "simple-note-quiz-modal.js",
   "source-recall.js",
-  "spaced-everything-modal.js",
   "study-blocks.js",
   "study-map.js",
-  "study-match-modal.js",
-  "study-stats-view.js",
   "study-status-modal.js",
-  "study-tool-settings.js",
-  "study-tools-view.js",
   "study-workspace-view.js",
-  "table-controls-view.js",
-  "table-csv-modal.js",
   "tag-timer-view.js",
   "tally-view.js",
   "task-list-view.js",
-  "text-timer-view.js",
   "today-view.js",
-  "transcript-modal.js",
   "vault-search.js",
-  "vector-panel.js",
-  "view-helpers.js",
-  "weak-spot-modal.js",
   "welcome-modal.js",
-  "whats-new-modal.js",
 ]);
 const rawPatterns = [
   /new Notice\(\s*["'`]/,
@@ -356,33 +296,40 @@ const rawPatterns = [
   /addCommand\(\{[^}\n]*name:\s*["'`]/,
   /\.addOption\([^)\n]*,\s*["'`]/,
   /\.setAttr\(\s*"(?:aria-label|title|placeholder)"\s*,\s*["'`]/,
+  /\.setAttribute\(\s*"(?:aria-label|title|placeholder)"\s*,\s*["'`]/,
+  /\.placeholder\s*=\s*["'`]/,
+  /\.appendText\(\s*["'`]/,
   /\b(?:confirm|prompt)\(\s*["'`]/,
   /(?:addRibbonIcon|addModuleRibbon)\([^)\n]*,\s*["'`]/,
 ];
-const hasRaw = (text) => {
-  const stripped = text
-    .split("\n")
-    .filter((line) => !line.trim().startsWith("//") && !line.trim().startsWith("*"))
-    .join("\n");
-  return rawPatterns.some((pattern) => pattern.test(stripped));
+// Every rawPatterns hit whose line carries no English words of its own is
+// data, not prose: empty literals, dynamic-only templates, symbols, counts.
+const rawHits = (text) => {
+  const hits = [];
+  for (const line of text.split("\n")) {
+    const trimmed = line.trim();
+    if (trimmed.startsWith("//") || trimmed.startsWith("*")) continue;
+    for (const pattern of rawPatterns) {
+      const rx = new RegExp(pattern.source, "g");
+      for (const m of line.matchAll(rx)) {
+        const rest = line.slice(m.index + m[0].length, m.index + m[0].length + 150);
+        if (/^\s*t\(/.test(rest)) continue;
+        if (!/[A-Za-z]{3,}/.test(rest)) continue;
+        hits.push(`${pattern} :: ${trimmed.slice(0, 120)}`);
+      }
+    }
+  }
+  return hits;
 };
+const hasRaw = (text) => rawHits(text).length > 0;
 for (const file of srcFiles) {
   const text = fs.readFileSync(path.join(root, "src", file), "utf8");
   if (RAW_EXEMPT.has(file)) {
     if (!hasRaw(text)) fail(`${file}: converted but still exempt — remove it from RAW_EXEMPT`);
     continue;
   }
-  const stripped = text
-    .split("\n")
-    .filter((line) => !line.trim().startsWith("//") && !line.trim().startsWith("*"))
-    .join("\n");
-  for (const pattern of rawPatterns) {
-    const m = pattern.exec(stripped);
-    if (m) {
-      fail(`${file}: raw English literal in a user-facing position (${pattern}) — convert or exempt`);
-      break;
-    }
-  }
+  const hits = rawHits(text);
+  if (hits.length) fail(`${file}: raw English literal in a user-facing position (${hits[0]}) — convert or exempt`);
 }
 
 if (failures.length) {

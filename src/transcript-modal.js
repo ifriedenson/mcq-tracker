@@ -88,7 +88,7 @@ class TranscriptPracticeModal extends QtModal {
     const modeWrap = el.createDiv({ cls: "qt-field" });
     modeWrap.createEl("label", { text: t("transcript-modal_0005") });
     const mode = modeWrap.createEl("select", { cls: "qt-select" });
-    mode.setAttribute("aria-label", "What should it make?");
+    mode.setAttribute("aria-label", t("transcript-modal_0033"));
     mode.createEl("option", { value: "cards", text: ai ? "Flashcards (AI)" : "Flashcards from headings (no AI)" });
     mode.createEl("option", {
       value: "questions",

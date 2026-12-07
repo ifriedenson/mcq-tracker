@@ -160,5 +160,17 @@
       "added",
       "updatedBits"
     ]
+  },
+  "auto-anki-modal_0023": {
+    "en": "Source",
+    "es": "Fuente",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "auto-anki-modal_0024": {
+    "en": "How many cards?",
+    "es": "¿Cuántas tarjetas?",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
   }
 }

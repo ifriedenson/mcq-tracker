@@ -288,5 +288,53 @@
     "vars": [
       "detail"
     ]
+  },
+  "card-modal_0049": {
+    "en": "Type",
+    "es": "Tipo",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "card-modal_0050": {
+    "en": "Card style",
+    "es": "Estilo de tarjeta",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "card-modal_0051": {
+    "en": "Deck",
+    "es": "Mazo",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "card-modal_0052": {
+    "en": "Scheduler",
+    "es": "Planificador",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "card-modal_0053": {
+    "en": "Example sentence",
+    "es": "Frase de ejemplo",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "card-modal_0054": {
+    "en": "The word",
+    "es": "La palabra",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "card-modal_0055": {
+    "en": "The capital of France is ==Paris==.",
+    "es": "La capital de Francia es ==París==.",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "card-modal_0056": {
+    "en": "What should the card ask?",
+    "es": "¿Qué debe preguntar la tarjeta?",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
   }
 }

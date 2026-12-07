@@ -150,7 +150,7 @@ class CardGeneratorModal extends QtModal {
   renderPreview(el) {
     const g = this.generated;
     const verbKey = this.config.output === "insert" ? "card-generator-modal_0024" : this.config.output === "spaced" ? "card-generator-modal_0025" : "card-generator-modal_0026"; // i18n-allow-dynamic: key comes from the verb map above
-    el.createEl("h4", { text: tp("card-generator-modal_0027", g.items.length, { verb: t(verbKey) }) });
+    el.createEl("h4", { text: tp("card-generator-modal_0027", g.items.length, { verb: t(verbKey) }) }); // i18n-allow-dynamic: verbKey is one of the 0024/0025/0026 literals above
     const list = el.createEl("ul", { cls: "qt-extract-preview" });
     for (const card of g.items.slice(0, 20)) {
       list.createEl("li", { text: `${card.front} → ${this.config.hideInPreview && !this.reveal ? "•••" : card.back}` });

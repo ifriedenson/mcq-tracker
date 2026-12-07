@@ -16,5 +16,11 @@
     "ctx": "prop text: @30",
     "vars": [],
     "es": "Fijar fecha"
+  },
+  "task-chip-date-modal_0004": {
+    "en": "Task due date",
+    "es": "Fecha de entrega de la tarea",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
   }
 }

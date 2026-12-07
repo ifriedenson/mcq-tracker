@@ -54,5 +54,11 @@
     "es": "No se pudo copiar la tabla como CSV.",
     "ctx": "csv copy failure short (human)",
     "vars": []
+  },
+  "table-csv-modal_0010": {
+    "en": "CSV output",
+    "es": "Salida CSV",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
   }
 }

@@ -57,7 +57,7 @@ class AutoAnkiModal extends QtModal {
     const source = el.createDiv({ cls: "qt-field" });
     source.createEl("label", { text: t("auto-anki-modal_0008") });
     const select = source.createEl("select", { cls: "qt-select" });
-    select.setAttribute("aria-label", "Source");
+    select.setAttribute("aria-label", t("auto-anki-modal_0023"));
     if (this.context.selection) select.createEl("option", { value: "selection", text: t("auto-anki-modal_0009") });
     select.createEl("option", { value: "note", text: t("auto-anki-modal_0010") });
     select.value = this.source;
@@ -73,7 +73,7 @@ class AutoAnkiModal extends QtModal {
     const countWrap = row.createDiv({ cls: "qt-field qt-grow" });
     countWrap.createEl("label", { text: t("auto-anki-modal_0011") });
     const count = countWrap.createEl("select", { cls: "qt-select" });
-    count.setAttribute("aria-label", "How many cards?");
+    count.setAttribute("aria-label", t("auto-anki-modal_0024"));
     for (const n of [3, 5, 8, 10, 12, 15, 20]) count.createEl("option", { value: String(n), text: t("auto-anki-modal_0012", { n }) });
     count.value = String(this.config.count);
     count.addEventListener("change", () => (this.config.count = Number(count.value)));

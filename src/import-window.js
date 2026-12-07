@@ -96,7 +96,7 @@ class ImportWindowView extends ItemView {
   namePanel(panel) {
     if (!panel || typeof panel.setAttribute !== "function") return;
     panel.setAttribute("role", "region");
-    panel.setAttribute("aria-label", "Import questions");
+    panel.setAttribute("aria-label", t("import-window_0001"));
     panel.setAttribute("tabindex", "-1");
   }
 

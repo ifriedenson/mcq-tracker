@@ -39,20 +39,20 @@ class AssignmentModal extends QtModal {
     const typeWrap = contentEl.createDiv({ cls: "qt-field" });
     typeWrap.createEl("label", { text: t("assignments-modal_0004") });
     const type = typeWrap.createEl("select", { cls: "dropdown" });
-    type.setAttribute("aria-label", "Type");
+    type.setAttribute("aria-label", t("assignments-modal_0009"));
     for (const t of ASSIGNMENT_TYPES) type.createEl("option", { text: t.label, value: t.id });
     type.value = a ? a.type : "homework";
 
     const dueWrap = contentEl.createDiv({ cls: "qt-field" });
     dueWrap.createEl("label", { text: t("assignments-modal_0005") });
     const due = dueWrap.createEl("input", { type: "date" });
-    due.setAttribute("aria-label", "Due date");
+    due.setAttribute("aria-label", t("assignments-modal_0010"));
     due.value = a ? normalizeDate(a.due) : normalizeDate(this.options.due) || localDate();
 
     const statusWrap = contentEl.createDiv({ cls: "qt-field" });
     statusWrap.createEl("label", { text: t("assignments-modal_0006") });
     const status = statusWrap.createEl("select", { cls: "dropdown" });
-    status.setAttribute("aria-label", "Status");
+    status.setAttribute("aria-label", t("assignments-modal_0011"));
     for (const s of ASSIGNMENT_STATUSES) status.createEl("option", { text: s.label, value: s.id });
     status.value = a ? a.status : "todo";
 
