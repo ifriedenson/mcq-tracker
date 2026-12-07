@@ -42,8 +42,8 @@ test("the practice pane keeps the names, timers and labels the audit added", () 
 
 test("the import dialog keeps its progress readings and announcements", () => {
   const s = source("import-modal.js");
-  assert.equal((s.match(/role: "progressbar"/g) || []).length, 2, "both import bars stay named progress readings");
-  assert.equal((s.match(/"aria-label": "Import progress"/g) || []).length, 2, "each one says what it measures");
+  assert.equal((s.match(/role: "progressbar"/g) || []).length, 3, "the batch row, running and success bars stay named progress readings");
+  assert.equal((s.match(/"aria-label": "Import progress"/g) || []).length, 3, "each one says what it measures");
   assert.match(s, /qt-import-selection", attr: \{ role: "status", "aria-live": "polite" \}/, "the review count stays a status line");
   assert.equal((s.match(/cls: "qt-error", attr: \{ role: "alert" \}/g) || []).length, 2, "both failure screens stay announced");
   assert.match(s, /qt-import-addmore-hint/, "the queue button keeps its visible sentence");

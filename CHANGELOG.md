@@ -1,3 +1,13 @@
+## 1.309.2 - 2026-12-07
+
+- **The finished import keeps its progress bar.** The success screen rebuilt
+  away the running bar, so “Created 1 note” showed no progress reading; it
+  now carries a full bar that says “Import complete.”
+- **1.309.1 regression sweep in a real window.** Every render-pass row was
+  re-measured at desktop width and at 390 px on the phone shell with no
+  regressions; the sweep's two phone notes (timeline grips, core toggles)
+  are recorded for the owner.
+
 ## 1.309.1 - 2026-12-06
 
 - **A finished import reaches 100.** The single-file bar used to stop near the

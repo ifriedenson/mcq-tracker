@@ -715,6 +715,22 @@ provider call, **100 / “Import complete.”**, no error screen, one note writt
 with `question_id` and `answer: B`, and “Created 1 note”. Only a real provider's
 reply remains unexercised.
 
+### 1.309.2 re-check (Dec 7, 2026)
+
+The 1.309.1 sweep was re-driven row by row at 1280 px and 390 px with no
+regressions, and the live completed import exposed one gap the unit pin could
+not see: the review and success screens rebuild the panel, so the running bar
+that `finishProgress("Import complete.")` sets to 100 was wiped with it and
+the live “Created 1 note” screen carried no progress reading — the 100 lived
+only on a detached node the fake DOM still records. `showAgentDone` now draws
+the completion reading on the finished screen itself (named progressbar, 100,
+“Import complete.”, fill `aria-hidden`, only when notes were made),
+re-measured live, and `tests/import-completed-path.test.js` asserts the bar
+and fill are attached to the success screen while the ui-view-accessibility
+guard counts three named import bars. Phone notes recorded, not fixed: the
+184 × 9 px timeline resize grips and the 34 × 19 px core toggle switches stay
+the owner's visual call.
+
 ### Still unverified
 
 This pass used Obsidian's default light and dark themes only; other themes,

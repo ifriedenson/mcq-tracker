@@ -14,6 +14,16 @@ const WHATS_NEW_STORAGE_KEY = "mcqTrackerWhatsNew";
 
 const RELEASES = [
   {
+    version: "1.309.2",
+    date: "December 7, 2026",
+    title: "A finished import keeps its bar",
+    bullets: [
+      "The Created note screen now keeps a full progress bar that reads Import complete.",
+      "The last release was driven again in a real window with nothing regressing.",
+      "Phone and desktop layouts came back exactly as they were.",
+    ],
+  },
+  {
     version: "1.309.1",
     date: "December 6, 2026",
     title: "Import finishes, heatmap days fit a thumb",

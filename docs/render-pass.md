@@ -473,3 +473,51 @@ a real provider's reply.
   under 24 px, no clipped text, nothing occluded by the 52 px navbar. The stats,
   workspace, embed, settings and import screens were measured on the phone rather
   than inferred from desktop.
+
+---
+
+## 1.309.2 regression sweep (Dec 7, 2026)
+
+`main` at 1.309.1 was re-driven row by row in Obsidian 1.15.1 (headless ozone,
+CDP, seeded scratch vault: 12 questions, 4 cards, 21 days of counters, 3 time
+blocks, 3 tasks), at 1280 px and again at 390 × 844 with
+`app.emulateMobile(true)`. Pass rate: every row passed; one code-side gap was
+found and fixed (see below). Numbers that differ from 1.309.1 are seed
+shape, not regressions: 12 Practice chips (seven Biology plus five sample
+questions across courses), 20 workspace section tabs, and a 367 px phone
+import panel.
+
+- **P1** 24 × 44 desktop, 44 × 44 phone — pass.
+- **P2** #424242 on white at 13 px, 10.05:1 — pass.
+- **P3** 12 chips with `aria-pressed`, selects [1, 8], no duplicate picker —
+  pass.
+- **P4–P6** no timeline nodes in the Practice view — not applicable, unchanged.
+- **W1** 20 tabs with a roving stop and a 20-option Section picker (26 tabs in
+  the phone Study hub) — pass; the picker mirroring the strip stays the
+  owner's decision.
+- **W2** keyboard move stored 09:00→09:15 — pass. **W4** grip 16 × 14 with
+  the ring, end stored 10:00→10:15 — pass. **W3** stood on the 1.309.0 pin
+  and unchanged code — pass.
+- **S1** cells 24 × 24; 300 px sidebar rows ≤ 146 px with 0 clipped and 0
+  page overflow (360/320 px: rows stack, no clipping, no overflow); inner
+  value cells spill ≤ 13 px visibly without clipping — pass.
+- **S2** 13 rows, 7 column headers, 84 gridcells, three tables — pass.
+- **E1** strip fits at 610/610 desktop and scrolls 387-in-364 on the phone,
+  focus accepted, scroll moves — pass. **E2** 177 `role="img"` days, 0
+  tabbable, future days hidden — pass.
+- **I1** bar 15→15 static under `prefers-reduced-motion: reduce`, fill `0s`;
+  **I2** focus on the `H3` “Importing” — pass.
+- **Completed import** review “Found 1 question” with one provider call, note
+  with `question_id` and `answer: B`, “Created 1 note”, 0 errors — pass, plus
+  the fix: the live success screen carried no progress reading (the 100 lived
+  only on a detached node), so it now draws its own 100 / “Import complete.”
+  bar, re-measured live; pinned in `tests/import-completed-path.test.js`.
+- **Phone-only:** 0 px overflow on all seven screens; no clipped text (only
+  designed strip scrollers and a visually-hidden heading); named-not-fixed:
+  184 × 9 px timeline grips and 34 × 19 px core toggle switches stay the
+  owner's visual call. Phone import setup measured (367 px, file attaches,
+  folder typing works, Start gates on file+folder with Notices); the phone
+  running screen shares the desktop-verified paint.
+- **D1–D5** all pinned and passing (`tests/exam-time-warnings.test.js`,
+  `tests/practice-module-over.test.js`, `tests/import-stop-disclosure.test.js`,
+  `tests/block-date-edit.test.js`).

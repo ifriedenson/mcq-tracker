@@ -126,6 +126,18 @@ test("import completes: the bar finishes, the notes are written, the success scr
   assert.equal(attrs(doneBar)["aria-valuetext"], "Import complete.");
   const doneFill = byClass(dom, "qt-import-bar-fill");
   assert.equal(attrs(doneFill)["aria-hidden"], "true", "the fill is not a second reading");
+  // The live window rebuilds the screen, so the reading must be on the
+  // finished screen itself and not left on a detached node.
+  const attached = (record) => {
+    let node = record;
+    while (node) {
+      if (node === dom.root.__own) return true;
+      node = node.parent;
+    }
+    return false;
+  };
+  assert.ok(attached(doneBar), "the 100 bar is on the success screen, not detached");
+  assert.ok(attached(doneFill), "the fill is on the success screen, not detached");
 
   // No failure anywhere on the finished screen.
   assert.equal(byClass(dom, "qt-error"), undefined, "no error line is drawn");

@@ -2339,6 +2339,22 @@ class PdfImportModal extends QtModal {
           ? `Moved ${r.trashedRepeats} repeat${r.trashedRepeats === 1 ? "" : "s"} to the trash`
           : "No notes were created",
     });
+    // The running bar is rebuilt away with the running screen, so the finished
+    // screen carries its own completion reading: full, and saying so.
+    if (r.made) {
+      const doneWrap = el.createDiv({
+        cls: "qt-import-bar-wrap",
+        attr: {
+          role: "progressbar",
+          "aria-label": "Import progress",
+          "aria-valuemin": "0",
+          "aria-valuemax": "100",
+          "aria-valuenow": "100",
+          "aria-valuetext": "Import complete.",
+        },
+      });
+      doneWrap.createDiv({ cls: "qt-import-bar-fill", attr: { "aria-hidden": "true" } });
+    }
     if (r.made) {
       el.createEl("p", { text: `Saved in ${folder}, together with a copy of the original file${r.images ? ` and ${r.images} picture${r.images === 1 ? "" : "s"} cut from it (in the images folder)` : ""}.` });
     } else if (r.trashedRepeats) {
