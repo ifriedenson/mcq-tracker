@@ -98,8 +98,8 @@ function renderSidebar(container, model, handlers) {
 
   const filters = wrap.createDiv({ cls: "qt-pdf-sidebar-filters" });
   const search = filters.createEl("input", { cls: "qt-input", type: "search" });
-  search.setAttribute("aria-label", "Search annotations");
-  search.placeholder = "Search notes, quotes and tags";
+  search.setAttribute("aria-label", t("pdf-annotator-sidebar_0014"));
+  search.placeholder = t("pdf-annotator-sidebar_0015");
   search.value = str(data.query);
   search.addEventListener("input", () => h.onQuery && h.onQuery(search.value));
   const select = filters.createEl("select", { cls: "dropdown", attr: { "aria-label": t("pdf-annotator-sidebar_0003") } });
@@ -164,7 +164,7 @@ function renderSidebar(container, model, handlers) {
     if (data.editingNoteId === row.id) {
       const editor = item.createDiv({ cls: "qt-pdf-sidebar-editor" });
       const area = editor.createEl("textarea", { cls: "qt-pdf-ink-textarea" });
-      area.setAttribute("aria-label", "Annotation note");
+      area.setAttribute("aria-label", t("pdf-annotator-sidebar_0016"));
       area.value = row.note;
       const buttons = editor.createDiv({ cls: "qt-row qt-pdf-sidebar-actions" });
       buttons
@@ -181,7 +181,7 @@ function renderSidebar(container, model, handlers) {
     if (data.editingTagsId === row.id) {
       const editor = item.createDiv({ cls: "qt-pdf-sidebar-editor" });
       const input = editor.createEl("input", { cls: "qt-input", type: "text" });
-      input.setAttribute("aria-label", "Annotation tags");
+      input.setAttribute("aria-label", t("pdf-annotator-sidebar_0017"));
       input.value = row.tags.map((tag) => `#${tag}`).join(" ");
       editor.createDiv({ cls: "qt-hint", text: t("pdf-annotator-sidebar_0009") });
       const buttons = editor.createDiv({ cls: "qt-row qt-pdf-sidebar-actions" });

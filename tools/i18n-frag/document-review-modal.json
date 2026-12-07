@@ -154,5 +154,88 @@
     "ctx": "prop text: @173",
     "vars": [],
     "es": "Importar notas de clase"
+  },
+  "document-review-modal_0027": {
+    "en": "This plugin can't read .{ext} files.",
+    "es": "Este plugin no puede leer archivos .{ext}.",
+    "ctx": "unreadable type error",
+    "vars": [
+      "ext"
+    ]
+  },
+  "document-review-modal_0028": {
+    "en": "that",
+    "es": "esos",
+    "ctx": "unknown extension fallback",
+    "vars": []
+  },
+  "document-review-modal_0029": {
+    "en": "Reading {label}...",
+    "es": "Leyendo {label}...",
+    "ctx": "reading status",
+    "vars": [
+      "label"
+    ]
+  },
+  "document-review-modal_0030": {
+    "en": "No readable text was found. Scanned pages need OCR first; this review will not guess from images.",
+    "es": "No se encontró texto legible. Las páginas escaneadas necesitan OCR primero; esta revisión no adivinará a partir de imágenes.",
+    "ctx": "no text error",
+    "vars": []
+  },
+  "document-review-modal_0031": {
+    "en": "The document could not be read.",
+    "es": "No se pudo leer el documento.",
+    "ctx": "read failure fallback",
+    "vars": []
+  },
+  "document-review-modal_0032": {
+    "en": "{confidence} confidence · {how}",
+    "es": "{confidence} de confianza · {how}",
+    "ctx": "result badge",
+    "vars": [
+      "confidence",
+      "how"
+    ]
+  },
+  "document-review-modal_0033": {
+    "en": "auto-detected",
+    "es": "detectado automáticamente",
+    "ctx": "auto choice label",
+    "vars": []
+  },
+  "document-review-modal_0034": {
+    "en": "chosen by you",
+    "es": "selección manual",
+    "ctx": "manual choice label",
+    "vars": []
+  },
+  "document-review-modal_0035.one": {
+    "en": "{count} page · {chars} characters · {choices} choice lines · {questions} numbered questions",
+    "es": "{count} página · {chars} caracteres · {choices} líneas de opciones · {questions} preguntas numeradas",
+    "ctx": "result counts, singular",
+    "vars": [
+      "chars",
+      "choices",
+      "questions"
+    ]
+  },
+  "document-review-modal_0035.other": {
+    "en": "{count} pages · {chars} characters · {choices} choice lines · {questions} numbered questions",
+    "es": "{count} páginas · {chars} caracteres · {choices} líneas de opciones · {questions} preguntas numeradas",
+    "ctx": "result counts, plural",
+    "vars": [
+      "chars",
+      "choices",
+      "questions"
+    ]
+  },
+  "document-review-modal_0036": {
+    "en": "Auto-detect ({label})",
+    "es": "Detección automática ({label})",
+    "ctx": "auto option",
+    "vars": [
+      "label"
+    ]
   }
 }

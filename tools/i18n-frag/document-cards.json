@@ -88,5 +88,81 @@
     "ctx": "prop text: @207",
     "vars": [],
     "es": "Cancelar"
+  },
+  "document-cards_0016.one": {
+    "en": "{count} card found{where}. Nothing is written yet.",
+    "es": "Se encontró {count} tarjeta{where}. Aún no se ha escrito nada.",
+    "ctx": "preview status, singular",
+    "vars": [
+      "where"
+    ]
+  },
+  "document-cards_0016.other": {
+    "en": "{count} cards found{where}. Nothing is written yet.",
+    "es": "Se encontraron {count} tarjetas{where}. Aún no se ha escrito nada.",
+    "ctx": "preview status, plural",
+    "vars": [
+      "where"
+    ]
+  },
+  "document-cards_0017": {
+    "en": " with AI",
+    "es": " con IA",
+    "ctx": "found-with-AI bit",
+    "vars": []
+  },
+  "document-cards_0018": {
+    "en": " locally",
+    "es": " localmente",
+    "ctx": "found-locally bit",
+    "vars": []
+  },
+  "document-cards_0019": {
+    "en": "No cards found. Markdown headings, Q:/A: pairs, tables, :: lines and cloze marks work best.",
+    "es": "No se encontraron tarjetas. Los encabezados Markdown, los pares Q:/A:, las tablas, las líneas :: y las marcas de cloze funcionan mejor.",
+    "ctx": "no cards hint",
+    "vars": []
+  },
+  "document-cards_0020.one": {
+    "en": "Import {count} card",
+    "es": "Importar {count} tarjeta",
+    "ctx": "import button, singular",
+    "vars": []
+  },
+  "document-cards_0020.other": {
+    "en": "Import {count} cards",
+    "es": "Importar {count} tarjetas",
+    "ctx": "import button, plural",
+    "vars": []
+  },
+  "document-cards_0021.one": {
+    "en": "Imported {count} card{skipped}.",
+    "es": "Se importó {count} tarjeta{skipped}.",
+    "ctx": "imported notice, singular",
+    "vars": [
+      "skipped"
+    ]
+  },
+  "document-cards_0021.other": {
+    "en": "Imported {count} cards{skipped}.",
+    "es": "Se importaron {count} tarjetas{skipped}.",
+    "ctx": "imported notice, plural",
+    "vars": [
+      "skipped"
+    ]
+  },
+  "document-cards_0022": {
+    "en": ", skipped {skipped}",
+    "es": ", omitidas {skipped}",
+    "ctx": "skipped bit",
+    "vars": [
+      "skipped"
+    ]
+  },
+  "document-cards_0023": {
+    "en": "Could not import these cards.",
+    "es": "No se pudieron importar estas tarjetas.",
+    "ctx": "import failure fallback",
+    "vars": []
   }
 }

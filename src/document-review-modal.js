@@ -82,11 +82,14 @@ class DocumentReviewModal extends QtModal {
     const status = el.createDiv({ cls: "qt-hint", text: t("document-review-modal_0013") });
     try {
       const src = await this.readSource();
-      if (!src.kind) throw new Error(`This plugin can't read .${src.ext || "that"} files.`);
-      status.setText(`Reading ${documentLabel(`${src.name}.${src.ext}`)}...`);
+      if (!src.kind) {
+        const extLabel = src.ext || t("document-review-modal_0028");
+        throw new Error(t("document-review-modal_0027", { ext: extLabel }));
+      }
+      status.setText(t("document-review-modal_0029", { label: documentLabel(`${src.name}.${src.ext}`) }));
       const read = await readPagesForSource(src, "", (message) => status.setText(message));
       const pages = (read.pages || []).filter((page) => str(page.text).trim());
-      if (!pages.length) throw new Error("No readable text was found. Scanned pages need OCR first; this review will not guess from images.");
+      if (!pages.length) throw new Error(t("document-review-modal_0030"));
       this.source = src;
       this.pages = pages;
       this.result = classifyDocument(pages);
@@ -95,7 +98,7 @@ class DocumentReviewModal extends QtModal {
     } catch (e) {
       el.empty();
       el.createEl("h3", { text: t("document-review-modal_0014") });
-      el.createEl("p", { cls: "qt-error", text: str(e && e.message) || "The document could not be read." });
+      el.createEl("p", { cls: "qt-error", text: str(e && e.message) || t("document-review-modal_0031") });
       const row = el.createDiv({ cls: "qt-row" });
       row.createEl("button", { text: t("document-review-modal_0015"), cls: "qt-grow" }).addEventListener("click", () => this.renderSetup());
       row.createEl("button", { text: t("document-review-modal_0016"), cls: "qt-grow" }).addEventListener("click", () => this.close());
@@ -112,9 +115,14 @@ class DocumentReviewModal extends QtModal {
     el.createEl("h3", { text: source.name });
     const badge = el.createDiv({ cls: "qt-doc-badge" });
     badge.createSpan({ cls: `qt-doc-kind qt-doc-kind-${kind}`, text: label });
-    badge.createSpan({ cls: "qt-hint", text: `${result.confidence} confidence · ${this.choice === "auto" ? "auto-detected" : "chosen by you"}` });
+    const howLabel = this.choice === "auto" ? t("document-review-modal_0033") : t("document-review-modal_0034");
+    badge.createSpan({ cls: "qt-hint", text: t("document-review-modal_0032", { confidence: result.confidence, how: howLabel }) });
     el.createEl("p", {
-      text: `${result.counts.pages} page${result.counts.pages === 1 ? "" : "s"} · ${result.counts.chars.toLocaleString()} characters · ${result.counts.choices} choice lines · ${result.counts.questions} numbered questions`,
+      text: tp("document-review-modal_0035", result.counts.pages, {
+        chars: result.counts.chars.toLocaleString(),
+        choices: result.counts.choices,
+        questions: result.counts.questions,
+      }),
     });
     if (result.reasons.length) {
       el.createEl("p", { cls: "qt-hint", text: t("document-review-modal_0017") });
@@ -137,7 +145,7 @@ class DocumentReviewModal extends QtModal {
       .setName(t("document-review-modal_0005"))
       .setDesc(t("document-review-modal_0006"))
       .addDropdown((d) => {
-        d.addOption("auto", `Auto-detect (${result.label})`);
+        d.addOption("auto", t("document-review-modal_0036", { label: result.label }));
         for (const type of DOCUMENT_TYPES) d.addOption(type, DOCUMENT_TYPE_LABELS[type]);
         d.setValue(this.choice).onChange((value) => {
           this.choice = value;

@@ -10,37 +10,41 @@ const { MAX_PROGRESS_ENTRIES, formatDay, parseReadingPlan, planReading, readingP
 const { t, tp } = require("./strings");
 
 const STATUS_LABELS = {
-  complete: "Complete",
-  "not-started": "Not started",
-  "off-pace": "Off pace",
-  behind: "Behind",
-  ahead: "Ahead",
-  "on-track": "On track",
+  complete: "reading-view_0010",
+  "not-started": "reading-view_0011",
+  "off-pace": "reading-view_0012",
+  behind: "reading-view_0013",
+  ahead: "reading-view_0014",
+  "on-track": "reading-view_0015",
 };
 
 function pageLabel(count) {
-  return `${count} page${count === 1 ? "" : "s"}`;
+  return tp("reading-view_0016", count);
 }
 
 function paceText(plan) {
-  if (plan.status === "complete") return `Finished ${pageLabel(plan.parsed.pages)}.`;
-  if (plan.status === "not-started") return `Starts ${formatDay(plan.parsed.start)}.`;
+  if (plan.status === "complete") return t("reading-view_0017", { pages: pageLabel(plan.parsed.pages) });
+  if (plan.status === "not-started") return t("reading-view_0024", { day: formatDay(plan.parsed.start) });
   if (plan.status === "off-pace") {
-    return `The target date has passed. Set a new target date in the block to rebuild the schedule from page ${plan.read}.`;
+    return t("reading-view_0025", { page: plan.read });
   }
   if (plan.status === "behind") {
-    return `Behind by ${pageLabel(plan.behindBy)}. The remaining ${pageLabel(plan.remainingPages)} are redistributed across ${plan.daysLeft} reading day${plan.daysLeft === 1 ? "" : "s"}.`;
+    return t("reading-view_0018", {
+      behind: pageLabel(plan.behindBy),
+      remaining: pageLabel(plan.remainingPages),
+      days: tp("reading-view_0019", plan.daysLeft),
+    });
   }
-  if (plan.status === "ahead") return `Ahead by ${pageLabel(plan.aheadBy)}.`;
-  return `On pace with ${plan.daysLeft} reading day${plan.daysLeft === 1 ? "" : "s"} left.`;
+  if (plan.status === "ahead") return t("reading-view_0020", { pages: pageLabel(plan.aheadBy) });
+  return tp("reading-view_0026", plan.daysLeft);
 }
 
 function todayText(plan) {
   if (plan.status === "complete" || plan.status === "off-pace") return "";
-  if (plan.todayChunk > 0) return `Today: ${pageLabel(plan.todayChunk)}.`;
+  if (plan.todayChunk > 0) return t("reading-view_0021", { pages: pageLabel(plan.todayChunk) });
   if (plan.nextDate) {
     const next = plan.schedule[0];
-    return `Next reading day: ${formatDay(next.date)} · ${pageLabel(next.pages)}.`;
+    return t("reading-view_0022", { day: formatDay(next.date), pages: pageLabel(next.pages) });
   }
   return "";
 }
@@ -72,13 +76,14 @@ async function renderReadingPlanBlock(plugin, source, el, ctx) {
     }
 
     const head = box.createDiv({ cls: "qt-reading-head" });
-    head.createSpan({ cls: `qt-reading-status is-${plan.status}`, text: STATUS_LABELS[plan.status] || plan.status });
-    head.createSpan({ cls: "qt-reading-count", text: `${plan.read} / ${parsed.pages} pages` });
+    const statusKey = STATUS_LABELS[plan.status];
+    head.createSpan({ cls: `qt-reading-status is-${plan.status}`, text: statusKey ? t(statusKey) : plan.status }); // i18n-allow-dynamic: statusKey is always one of the STATUS_LABELS literals above
+    head.createSpan({ cls: "qt-reading-count", text: t("reading-view_0008", { read: plan.read, total: parsed.pages }) });
 
     const bar = box.createDiv({ cls: "qt-reading-bar" });
     const fill = bar.createDiv({ cls: "qt-reading-fill" });
     fill.style.width = `${plan.pct}%`;
-    box.createDiv({ cls: "qt-reading-pct", text: `${plan.pct}% complete` });
+    box.createDiv({ cls: "qt-reading-pct", text: t("reading-view_0009", { pct: plan.pct }) });
     box.createDiv({ cls: "qt-reading-pace", text: paceText(plan) });
     const todayLine = todayText(plan);
     if (todayLine) box.createDiv({ cls: "qt-reading-today", text: todayLine });
@@ -88,7 +93,7 @@ async function renderReadingPlanBlock(plugin, source, el, ctx) {
       details.createEl("summary", { text: t("reading-view_0005") });
       const list = details.createDiv({ cls: "qt-reading-days" });
       for (const item of plan.schedule) {
-        list.createDiv({ cls: "qt-reading-day", text: `${formatDay(item.date)} · ${pageLabel(item.pages)}` });
+        list.createDiv({ cls: "qt-reading-day", text: t("reading-view_0023", { day: formatDay(item.date), pages: pageLabel(item.pages) }) });
       }
     }
 

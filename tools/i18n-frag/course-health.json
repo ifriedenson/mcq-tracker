@@ -22,5 +22,86 @@
     "ctx": "prop text: @139",
     "vars": [],
     "es": "No se encontró ningún problema abierto."
+  },
+  "course-health_0005": {
+    "en": "Attendance is {attendance}% ({attended} of {total}), under the {target}% target.",
+    "es": "La asistencia es {attendance}% ({attended} de {total}), por debajo del objetivo de {target}%.",
+    "ctx": "attendance warning",
+    "vars": [
+      "attendance",
+      "attended",
+      "total",
+      "target"
+    ]
+  },
+  "course-health_0006.one": {
+    "en": "{count} open task is overdue for this course.",
+    "es": "{count} tarea abierta está vencida en esta asignatura.",
+    "ctx": "overdue warning, singular",
+    "vars": []
+  },
+  "course-health_0006.other": {
+    "en": "{count} open tasks are overdue for this course.",
+    "es": "{count} tareas abiertas están vencidas en esta asignatura.",
+    "ctx": "overdue warning, plural",
+    "vars": []
+  },
+  "course-health_0007.one": {
+    "en": " with {count} topic pass left",
+    "es": " con {count} pasada de tema pendiente",
+    "ctx": "exam passes bit, singular",
+    "vars": []
+  },
+  "course-health_0007.other": {
+    "en": " with {count} topic passes left",
+    "es": " con {count} pasadas de tema pendientes",
+    "ctx": "exam passes bit, plural",
+    "vars": []
+  },
+  "course-health_0008.one": {
+    "en": "Exam {title} in {count} day{passes}.",
+    "es": "Examen {title} en {count} día{passes}.",
+    "ctx": "exam warning, singular",
+    "vars": [
+      "title",
+      "passes"
+    ]
+  },
+  "course-health_0008.other": {
+    "en": "Exam {title} in {count} days{passes}.",
+    "es": "Examen {title} en {count} días{passes}.",
+    "ctx": "exam warning, plural",
+    "vars": [
+      "title",
+      "passes"
+    ]
+  },
+  "course-health_0009.one": {
+    "en": "{count} topic pass left",
+    "es": "{count} pasada de tema pendiente",
+    "ctx": "plan passes bit, singular",
+    "vars": []
+  },
+  "course-health_0009.other": {
+    "en": "{count} topic passes left",
+    "es": "{count} pasadas de tema pendientes",
+    "ctx": "plan passes bit, plural",
+    "vars": []
+  },
+  "course-health_0010.one": {
+    "en": "Exam in {count} day with {passes}.",
+    "es": "Examen en {count} día con {passes}.",
+    "ctx": "plan exam warning, singular",
+    "vars": [
+      "passes"
+    ]
+  },
+  "course-health_0010.other": {
+    "en": "Exam in {count} days with {passes}.",
+    "es": "Examen en {count} días con {passes}.",
+    "ctx": "plan exam warning, plural",
+    "vars": [
+      "passes"
+    ]
   }
 }

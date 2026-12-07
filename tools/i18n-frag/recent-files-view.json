@@ -42,5 +42,49 @@
     "ctx": "prop text: @132",
     "vars": [],
     "es": "El orden reciente viene de Obsidian. Los fijados y el filtro de búsqueda son locales; ninguna nota se copia ni se modifica."
+  },
+  "recent-files-view_0008": {
+    "en": " in {folder}",
+    "es": " en {folder}",
+    "ctx": "location suffix (human)",
+    "vars": [
+      "folder"
+    ]
+  },
+  "recent-files-view_0009": {
+    "en": "Open {name}{where}",
+    "es": "Abrir {name}{where}",
+    "ctx": "open button aria-label (human)",
+    "vars": [
+      "name",
+      "where"
+    ]
+  },
+  "recent-files-view_0010": {
+    "en": "Vault root",
+    "es": "Raíz de la bóveda",
+    "ctx": "root fallback (human)",
+    "vars": []
+  },
+  "recent-files-view_0011": {
+    "en": "{action} {name}",
+    "es": "{action} {name}",
+    "ctx": "pin button aria-label (human)",
+    "vars": [
+      "action",
+      "name"
+    ]
+  },
+  "recent-files-view_0012": {
+    "en": "Unpin",
+    "es": "Desfijar",
+    "ctx": "pin verb (human)",
+    "vars": []
+  },
+  "recent-files-view_0013": {
+    "en": "Pin",
+    "es": "Fijar",
+    "ctx": "pin verb (human)",
+    "vars": []
   }
 }

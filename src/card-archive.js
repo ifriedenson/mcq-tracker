@@ -136,7 +136,7 @@ class CardArchiveImportModal {
     });
     const box = el.createEl("textarea", { cls: "qt-input", attr: { "aria-label": t("card-archive_0003") } });
     box.rows = 12;
-    box.placeholder = '{ "schema": 1, "cards": [ { "path": "Cards/…md", "text": "…" } ] }';
+    box.placeholder = t("card-archive_0007");
     box.value = this.text;
     box.addEventListener("input", () => (this.text = box.value));
     const row = el.createDiv({ cls: "qt-row" });

@@ -63,7 +63,7 @@ class ImportHealthModal extends QtModal {
     if (this.report.unstamped) {
       el.createEl("p", {
         cls: "qt-hint",
-        text: `${this.report.unstamped} note${this.report.unstamped === 1 ? " has" : "s have"} no source file stamped at all. That is normal for hand-written notes.`,
+        text: tp("import-health-modal_0008", this.report.unstamped),
       });
     }
 

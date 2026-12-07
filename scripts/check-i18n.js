@@ -47,6 +47,7 @@ const SAME_OK = new Set([
   "Study tasks.md",
   "New block",
   "Vision OCR",
+  "'{ \"schema\": 1, \"cards\": [ { \"path\": \"Cards/…md\", \"text\": \"…\" } ] }'",
   "Total: {questions} · {minutes}",
   "Again {again} · Hard {hard} · Good {good} · Easy {easy}",
   "Quiz Maker · {pack}",
@@ -237,7 +238,7 @@ for (const key of enKeys) {
 const RAW_EXEMPT = new Set([
   "agent-edit-review-modal.js",
   "agent-view.js",
-  "ai-connection-form.js",
+
   "analytics-embed.js",
   "anki-connect.js",
   "assignments-view.js",
@@ -251,9 +252,9 @@ const RAW_EXEMPT = new Set([
   "chat-pdf.js",
   "complex.js",
   "cornell-view.js",
-  "course-notes.js",
+
   "document-cards.js",
-  "epub-reader-modal.js",
+
   "exam-view.js",
   "frq-modal.js",
   "hotkey-audit-modal.js",
@@ -266,7 +267,7 @@ const RAW_EXEMPT = new Set([
   "practice-view.js",
   "quiz-generator-modal.js",
   "quiz-maker.js",
-  "reading-companion.js",
+
   "reading-view.js",
   "recent-files-view.js",
   "reference-view.js",

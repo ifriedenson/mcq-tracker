@@ -38,5 +38,11 @@
       "updated",
       "skipped"
     ]
+  },
+  "card-archive_0007": {
+    "en": "'{ \"schema\": 1, \"cards\": [ { \"path\": \"Cards/…md\", \"text\": \"…\" } ] }'",
+    "es": "'{ \"schema\": 1, \"cards\": [ { \"path\": \"Cards/…md\", \"text\": \"…\" } ] }'",
+    "ctx": "technical format sample, identical by design",
+    "vars": []
   }
 }

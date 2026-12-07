@@ -91,7 +91,7 @@ class QuickAddModal extends QtModal {
     this.previewEl.empty();
     this.statusEl.empty();
     this.createBtn.disabled = this.busy || !this.items.length;
-    this.createBtn.setText(`Create ${this.items.length} question${this.items.length === 1 ? "" : "s"}`);
+    this.createBtn.setText(tp("quick-add-modal_0015", this.items.length));
 
     if (this.error) this.statusEl.createEl("p", { cls: "qt-error", text: this.error });
     if (!str(this.text).trim()) {
@@ -108,19 +108,19 @@ class QuickAddModal extends QtModal {
     if (this.issues.length) {
       const list = this.previewEl.createEl("ul", { cls: "qt-quick-add-issues" });
       for (const issue of this.issues.slice(0, 8)) {
-        const where = issue.question ? `“${issue.question}…” ` : `Block ${issue.index + 1}: `;
+        const where = issue.question ? t("quick-add-modal_0017", { q: issue.question }) : t("quick-add-modal_0018", { n: issue.index + 1 });
         list.createEl("li", { cls: "qt-error", text: where + issue.message });
       }
-      if (this.issues.length > 8) this.previewEl.createEl("p", { cls: "qt-hint", text: `…and ${this.issues.length - 8} more.` });
+      if (this.issues.length > 8) this.previewEl.createEl("p", { cls: "qt-hint", text: t("quick-add-modal_0016", { n: this.issues.length - 8 }) });
     }
 
     if (ready) {
       const list = this.previewEl.createEl("ol", { cls: "qt-extract-preview" });
       for (const item of this.items.slice(0, 20)) {
-        const choices = item.choices.length ? ` (${item.choices.length} choices, answer ${item.answer})` : ` (written answer: ${item.answer})`;
-        list.createEl("li", { text: `${item.question.slice(0, 120)}${item.question.length > 120 ? "…" : ""}${choices}` });
+        const choices = item.choices.length ? tp("quick-add-modal_0019", item.choices.length, { answer: item.answer }) : t("quick-add-modal_0020", { answer: item.answer });
+        list.createEl("li", { text: t("quick-add-modal_0021", { question: item.question.slice(0, 120), ellipsis: item.question.length > 120 ? "…" : "", choices }) });
       }
-      if (ready > 20) this.previewEl.createEl("p", { cls: "qt-hint", text: `…and ${ready - 20} more.` });
+      if (ready > 20) this.previewEl.createEl("p", { cls: "qt-hint", text: t("quick-add-modal_0016", { n: ready - 20 }) });
     }
   }
 

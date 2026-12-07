@@ -130,5 +130,13 @@
     "ctx": "prop text: @67",
     "vars": [],
     "es": "Crear tarjetas"
+  },
+  "image-occlusion-modal_0023": {
+    "en": "Could not create the image occlusion cards: {detail}. The image and masks are unchanged; try again.",
+    "es": "No se pudieron crear las tarjetas de oclusión de imagen: {detail}. La imagen y las máscaras no han cambiado; inténtalo de nuevo.",
+    "ctx": "save error notice (human)",
+    "vars": [
+      "detail"
+    ]
   }
 }

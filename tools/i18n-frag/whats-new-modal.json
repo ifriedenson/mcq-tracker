@@ -34,5 +34,28 @@
     "ctx": "prop text: @77",
     "vars": [],
     "es": "Vuelve a abrir esto desde la paleta de comandos con Mostrar las novedades."
+  },
+  "whats-new-modal_0007": {
+    "en": "Version {version} · {date}",
+    "es": "Versión {version} · {date}",
+    "ctx": "release meta",
+    "vars": [
+      "version",
+      "date"
+    ]
+  },
+  "whats-new-modal_0008": {
+    "en": "Updated to {version}",
+    "es": "Actualizado a la versión {version}",
+    "ctx": "auto-update kicker",
+    "vars": [
+      "version"
+    ]
+  },
+  "whats-new-modal_0009": {
+    "en": "What's new",
+    "es": "Novedades",
+    "ctx": "whats-new kicker",
+    "vars": []
   }
 }

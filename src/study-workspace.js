@@ -1161,8 +1161,8 @@ function agendaSections(tasks, today) {
   }
   const upcomingDays = [...upcoming.keys()].sort();
   const sections = [];
-  if (overdue.length) sections.push({ id: "overdue", title: "Overdue", tasks: overdue, total: overdue.length });
-  if (dueToday.length) sections.push({ id: "today", title: "Today", tasks: dueToday, total: dueToday.length });
+  if (overdue.length) sections.push({ id: "overdue", title: "Overdue", titleKey: "study-workspace_agenda_overdue", tasks: overdue, total: overdue.length });
+  if (dueToday.length) sections.push({ id: "today", title: "Today", titleKey: "study-workspace_agenda_today", tasks: dueToday, total: dueToday.length });
   for (const key of upcomingDays.slice(0, 7)) {
     const rows = upcoming.get(key).sort(compareAgendaTasks);
     sections.push({ id: `day-${key}`, title: agendaDayTitle(key), key, tasks: rows, total: rows.length });
@@ -1170,13 +1170,13 @@ function agendaSections(tasks, today) {
   const laterKeys = upcomingDays.slice(7);
   const later = laterKeys.flatMap((key) => upcoming.get(key)).sort(compareAgendaTasks);
   if (later.length) {
-    sections.push({ id: "later", title: "Later", tasks: later.slice(0, AGENDA_SECTION_CAP), total: later.length, capped: later.length > AGENDA_SECTION_CAP });
+    sections.push({ id: "later", title: "Later", titleKey: "study-workspace_agenda_later", tasks: later.slice(0, AGENDA_SECTION_CAP), total: later.length, capped: later.length > AGENDA_SECTION_CAP });
   }
   const noDate = open.filter((task) => !dayValue(task.due)).sort(compareAgendaTasks);
   if (noDate.length) {
-    sections.push({ id: "nodate", title: "No date", tasks: noDate.slice(0, AGENDA_SECTION_CAP), total: noDate.length, capped: noDate.length > AGENDA_SECTION_CAP });
+    sections.push({ id: "nodate", title: "No date", titleKey: "study-workspace_agenda_nodate", tasks: noDate.slice(0, AGENDA_SECTION_CAP), total: noDate.length, capped: noDate.length > AGENDA_SECTION_CAP });
   }
-  if (doneToday.length) sections.push({ id: "done", title: "Done today", tasks: doneToday.slice().sort(compareAgendaTasks), total: doneToday.length });
+  if (doneToday.length) sections.push({ id: "done", title: "Done today", titleKey: "study-workspace_agenda_done", tasks: doneToday.slice().sort(compareAgendaTasks), total: doneToday.length });
   return sections;
 }
 

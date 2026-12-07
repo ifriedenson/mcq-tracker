@@ -100,7 +100,7 @@ class QuickAskModal extends QtModal {
     this.actionSelect.createEl("option", { value: "", text: t("quick-ask-modal_0016") });
     for (const action of QUICK_ACTIONS) this.actionSelect.createEl("option", { value: action.id, text: action.label });
     for (const command of this.commands) {
-      this.actionSelect.createEl("option", { value: `command:${command.id}`, text: `/${command.id} — ${command.name}` });
+      this.actionSelect.createEl("option", { value: `command:${command.id}`, text: t("quick-ask-modal_0025", { id: command.id, name: command.name }) });
     }
     this.actionSelect.value = this.actionValue();
     this.actionSelect.addEventListener("change", () => {
@@ -116,7 +116,7 @@ class QuickAskModal extends QtModal {
       const noteRow = root.createEl("label", { cls: "qt-row qt-small-row qt-quick-note" });
       this.noteToggle = noteRow.createEl("input", { type: "checkbox", attr: { "aria-label": t("quick-ask-modal_0017") } });
       this.noteToggle.checked = this.includeNote;
-      noteRow.appendText(" Include the full note (otherwise only the selection is sent)");
+      noteRow.appendText(t("quick-ask-modal_0026"));
       this.noteToggle.addEventListener("change", () => {
         this.includeNote = this.noteToggle.checked === true;
         if (this.currentCommand()) {
@@ -126,7 +126,7 @@ class QuickAskModal extends QtModal {
       if (this.context.selection) {
         root.createDiv({
           cls: "qt-hint",
-          text: `Selection attached (${this.context.selection.length.toLocaleString()} characters).`,
+          text: t("quick-ask-modal_0027", { n: this.context.selection.length.toLocaleString() }),
         });
       }
     }
@@ -263,9 +263,9 @@ class QuickAskModal extends QtModal {
         return;
       }
       const result = await insertReplyIntoNote(this.app, this.answer);
-      if (this.status) this.status.setText(result.mode === "append" ? "Added the answer to the end of the note." : "Inserted the answer.");
+      if (this.status) this.status.setText(result.mode === "append" ? t("quick-ask-modal_0028") : t("quick-ask-modal_0029"));
     } catch (e) {
-      new Notice(`Could not insert the answer: ${errorDetail(e)}. The note was not changed; copy the answer and add it yourself.`, 9000);
+      new Notice(t("quick-ask-modal_0030", { detail: errorDetail(e) }), 9000);
     }
   }
 

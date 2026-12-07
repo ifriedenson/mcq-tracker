@@ -64,5 +64,17 @@
       "detail"
     ],
     "es": "No se pudo volver a enlazar: {detail}."
+  },
+  "import-health-modal_0008.one": {
+    "en": "{count} note has no source file stamped at all. That is normal for hand-written notes.",
+    "es": "{count} nota no tiene ningún archivo de origen sellado. Es normal en notas escritas a mano.",
+    "ctx": "unstamped hint (human)",
+    "vars": []
+  },
+  "import-health-modal_0008.other": {
+    "en": "{count} notes have no source file stamped at all. That is normal for hand-written notes.",
+    "es": "{count} notas no tienen ningún archivo de origen sellado. Es normal en notas escritas a mano.",
+    "ctx": "unstamped hint (human)",
+    "vars": []
   }
 }

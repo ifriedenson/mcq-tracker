@@ -83,5 +83,29 @@
     "vars": [
       "label"
     ]
+  },
+  "pdf-annotator-sidebar_0014": {
+    "en": "Search annotations",
+    "es": "Buscar anotaciones",
+    "ctx": "search aria (human)",
+    "vars": []
+  },
+  "pdf-annotator-sidebar_0015": {
+    "en": "Search notes, quotes and tags",
+    "es": "Buscar notas, citas y etiquetas",
+    "ctx": "search placeholder (human)",
+    "vars": []
+  },
+  "pdf-annotator-sidebar_0016": {
+    "en": "Annotation note",
+    "es": "Nota de anotación",
+    "ctx": "editor aria (human)",
+    "vars": []
+  },
+  "pdf-annotator-sidebar_0017": {
+    "en": "Annotation tags",
+    "es": "Etiquetas de anotación",
+    "ctx": "editor aria (human)",
+    "vars": []
   }
 }

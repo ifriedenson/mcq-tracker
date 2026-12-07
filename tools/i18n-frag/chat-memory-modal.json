@@ -52,5 +52,22 @@
     "ctx": "prop text: @50",
     "vars": [],
     "es": "Añadir"
+  },
+  "chat-memory-modal_0010": {
+    "en": "Remove saved fact {fact}",
+    "es": "Eliminar el dato guardado {fact}",
+    "ctx": "remove button aria-label (human)",
+    "vars": [
+      "fact"
+    ]
+  },
+  "chat-memory-modal_0011": {
+    "en": "At most {max} facts of {chars} characters each. Nothing leaves this device.",
+    "es": "Como máximo {max} datos de {chars} caracteres cada uno. Nada sale de este dispositivo.",
+    "ctx": "limits hint (human)",
+    "vars": [
+      "max",
+      "chars"
+    ]
   }
 }

@@ -76,5 +76,14 @@
     "ctx": "returned text @15",
     "vars": [],
     "es": "Adjuntar un PDF"
+  },
+  "chat-pdf-modal_0014": {
+    "en": "Use 1-20 or 2,4,6-8. At most {pages} pages and {pdfs} PDFs per chat. Leave Pages blank for the first {pages} pages.",
+    "es": "Usa 1-20 o 2,4,6-8. Como máximo {pages} páginas y {pdfs} PDF por chat. Deja Páginas en blanco para las primeras {pages} páginas.",
+    "ctx": "limits hint (human)",
+    "vars": [
+      "pages",
+      "pdfs"
+    ]
   }
 }

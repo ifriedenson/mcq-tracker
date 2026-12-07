@@ -40,5 +40,14 @@
     "ctx": "prop \"aria-label\": @73",
     "vars": [],
     "es": "Añadir transformación geométrica"
+  },
+  "geometry-panel_0008": {
+    "en": "{type} {label}",
+    "es": "{type} {label}",
+    "ctx": "object option (data composition)",
+    "vars": [
+      "type",
+      "label"
+    ]
   }
 }

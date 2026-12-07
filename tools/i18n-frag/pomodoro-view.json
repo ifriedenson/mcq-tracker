@@ -58,5 +58,128 @@
     "ctx": "prop text: @204",
     "vars": [],
     "es": "Cancelar"
+  },
+  "pomodoro-view_0011": {
+    "en": "{label} progress",
+    "es": "Progreso de {label}",
+    "ctx": "bar aria (human)",
+    "vars": [
+      "label"
+    ]
+  },
+  "pomodoro-view_0012": {
+    "en": "{display} remaining",
+    "es": "Quedan {display}",
+    "ctx": "bar text (human)",
+    "vars": [
+      "display"
+    ]
+  },
+  "pomodoro-view_0013.one": {
+    "en": "{completed} completed · {count} work session · {state}",
+    "es": "{completed} completados · {count} sesión de trabajo · {state}",
+    "ctx": "status one (human)",
+    "vars": [
+      "completed",
+      "state"
+    ]
+  },
+  "pomodoro-view_0013.other": {
+    "en": "{completed} completed · {count} work sessions · {state}",
+    "es": "{completed} completados · {count} sesiones de trabajo · {state}",
+    "ctx": "status other (human)",
+    "vars": [
+      "completed",
+      "state"
+    ]
+  },
+  "pomodoro-view_0014": {
+    "en": "running",
+    "es": "en marcha",
+    "ctx": "state word (human)",
+    "vars": []
+  },
+  "pomodoro-view_0015": {
+    "en": "paused",
+    "es": "en pausa",
+    "ctx": "state word (human)",
+    "vars": []
+  },
+  "pomodoro-view_0016": {
+    "en": "Pause",
+    "es": "Pausar",
+    "ctx": "button (human)",
+    "vars": []
+  },
+  "pomodoro-view_0017": {
+    "en": "Resume",
+    "es": "Reanudar",
+    "ctx": "button (human)",
+    "vars": []
+  },
+  "pomodoro-view_0018": {
+    "en": "Start",
+    "es": "Empezar",
+    "ctx": "button (human)",
+    "vars": []
+  },
+  "pomodoro-view_0019": {
+    "en": "{phase} started.",
+    "es": "{phase} ha comenzado.",
+    "ctx": "announcement (human)",
+    "vars": [
+      "phase"
+    ]
+  },
+  "pomodoro-view_0020": {
+    "en": "Focus {work} min · short {short} min · long {long} min every {every} sessions",
+    "es": "Enfoque {work} min · corto {short} min · largo {long} min cada {every} sesiones",
+    "ctx": "settings hint (human)",
+    "vars": [
+      "work",
+      "short",
+      "long",
+      "every"
+    ]
+  },
+  "pomodoro-view_0021": {
+    "en": "{label} (min)",
+    "es": "{label} (min)",
+    "ctx": "field label (human)",
+    "vars": [
+      "label"
+    ]
+  },
+  "pomodoro-view_0022": {
+    "en": "{label} must be a whole number of minutes from 1 to 180.",
+    "es": "{label} debe ser un número entero de minutos entre 1 y 180.",
+    "ctx": "validation (human)",
+    "vars": [
+      "label"
+    ]
+  },
+  "pomodoro-view_0023": {
+    "en": "Pomodoro",
+    "es": "Pomodoro",
+    "ctx": "view title (human)",
+    "vars": []
+  },
+  "pomodoro-view_phase_work": {
+    "en": "Focus",
+    "es": "Enfoque",
+    "ctx": "phase name (human)",
+    "vars": []
+  },
+  "pomodoro-view_phase_short": {
+    "en": "Short break",
+    "es": "Descanso corto",
+    "ctx": "phase name (human)",
+    "vars": []
+  },
+  "pomodoro-view_phase_long": {
+    "en": "Long break",
+    "es": "Descanso largo",
+    "ctx": "phase name (human)",
+    "vars": []
   }
 }

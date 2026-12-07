@@ -42,5 +42,162 @@
     "ctx": "prop text: @101",
     "vars": [],
     "es": "Registrar páginas"
+  },
+  "reading-view_0008": {
+    "en": "{read} / {total} pages",
+    "es": "{read} / {total} páginas",
+    "ctx": "progress count (human)",
+    "vars": [
+      "read",
+      "total"
+    ]
+  },
+  "reading-view_0009": {
+    "en": "{pct}% complete",
+    "es": "{pct}% completado",
+    "ctx": "progress pct (human)",
+    "vars": [
+      "pct"
+    ]
+  },
+  "reading-view_0010": {
+    "en": "Complete",
+    "es": "Completada",
+    "ctx": "status chip (human)",
+    "vars": []
+  },
+  "reading-view_0011": {
+    "en": "Not started",
+    "es": "Sin empezar",
+    "ctx": "status chip (human)",
+    "vars": []
+  },
+  "reading-view_0012": {
+    "en": "Off pace",
+    "es": "Fuera de ritmo",
+    "ctx": "status chip (human)",
+    "vars": []
+  },
+  "reading-view_0013": {
+    "en": "Behind",
+    "es": "Con retraso",
+    "ctx": "status chip (human)",
+    "vars": []
+  },
+  "reading-view_0014": {
+    "en": "Ahead",
+    "es": "Con adelanto",
+    "ctx": "status chip (human)",
+    "vars": []
+  },
+  "reading-view_0015": {
+    "en": "On track",
+    "es": "En plazo",
+    "ctx": "status chip (human)",
+    "vars": []
+  },
+  "reading-view_0016.one": {
+    "en": "{count} page",
+    "es": "{count} página",
+    "ctx": "page count (human)",
+    "vars": []
+  },
+  "reading-view_0016.other": {
+    "en": "{count} pages",
+    "es": "{count} páginas",
+    "ctx": "page count (human)",
+    "vars": []
+  },
+  "reading-view_0017": {
+    "en": "Finished {pages}.",
+    "es": "Terminadas {pages}.",
+    "ctx": "pace line (human)",
+    "vars": [
+      "pages"
+    ]
+  },
+  "reading-view_0018": {
+    "en": "Behind by {behind}. The remaining {remaining} are redistributed across {days}.",
+    "es": "Retraso de {behind}. Las {remaining} restantes se redistribuyen en {days}.",
+    "ctx": "pace line (human)",
+    "vars": [
+      "behind",
+      "remaining",
+      "days"
+    ]
+  },
+  "reading-view_0019.one": {
+    "en": "{count} reading day",
+    "es": "{count} día de lectura",
+    "ctx": "day count (human)",
+    "vars": []
+  },
+  "reading-view_0019.other": {
+    "en": "{count} reading days",
+    "es": "{count} días de lectura",
+    "ctx": "day count (human)",
+    "vars": []
+  },
+  "reading-view_0020": {
+    "en": "Ahead by {pages}.",
+    "es": "Adelanto de {pages}.",
+    "ctx": "pace line (human)",
+    "vars": [
+      "pages"
+    ]
+  },
+  "reading-view_0021": {
+    "en": "Today: {pages}.",
+    "es": "Hoy: {pages}.",
+    "ctx": "today line (human)",
+    "vars": [
+      "pages"
+    ]
+  },
+  "reading-view_0022": {
+    "en": "Next reading day: {day} · {pages}.",
+    "es": "Próximo día de lectura: {day} · {pages}.",
+    "ctx": "next line (human)",
+    "vars": [
+      "day",
+      "pages"
+    ]
+  },
+  "reading-view_0023": {
+    "en": "{day} · {pages}",
+    "es": "{day} · {pages}",
+    "ctx": "schedule row (data composition)",
+    "vars": [
+      "day",
+      "pages"
+    ]
+  },
+  "reading-view_0024": {
+    "en": "Starts {day}.",
+    "es": "Empieza el {day}.",
+    "ctx": "pace line (human)",
+    "vars": [
+      "day"
+    ]
+  },
+  "reading-view_0025": {
+    "en": "The target date has passed. Set a new target date in the block to rebuild the schedule from page {page}.",
+    "es": "La fecha objetivo ya pasó. Pon una nueva fecha objetivo en el bloque para reconstruir el plan desde la página {page}.",
+    "ctx": "pace line (human)",
+    "vars": [
+      "page"
+    ]
+  },
+  "reading-view_0026.one": {
+    "en": "On pace with {count} reading day left.",
+    "es": "En plazo con {count} día de lectura restante.",
+    "ctx": "pace line (human)",
+    "vars": []
+  },
+  "reading-view_0026.other": {
+    "en": "On pace with {count} reading days left.",
+    "es": "En plazo con {count} días de lectura restantes.",
+    "ctx": "pace line (human)",
+    "vars": []
   }
 }

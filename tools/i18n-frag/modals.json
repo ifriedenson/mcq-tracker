@@ -16,5 +16,14 @@
     "ctx": "prop text: @31",
     "vars": [],
     "es": "Guardar"
+  },
+  "modals_0004": {
+    "en": "{label} ({count})",
+    "es": "{label} ({count})",
+    "ctx": "suggestion row (data composition)",
+    "vars": [
+      "label",
+      "count"
+    ]
   }
 }

@@ -282,5 +282,27 @@
     "ctx": "prop text: @345",
     "vars": [],
     "es": "Volver al inicio rápido"
+  },
+  "welcome-modal_0048": {
+    "en": "OpenCode install failed: {detail}",
+    "es": "La instalación de OpenCode falló: {detail}",
+    "ctx": "opencode install failure",
+    "vars": [
+      "detail"
+    ]
+  },
+  "welcome-modal_0049": {
+    "en": "Step 1 done: OpenCode is already installed. Step 2: open Import, then press Test OpenCode and Continue to import there (do not install again).",
+    "es": "Paso 1 listo: OpenCode ya está instalado. Paso 2: abre Importar, luego pulsa Probar OpenCode y Continuar para importar allí (no lo instales de nuevo).",
+    "ctx": "opencode already installed",
+    "vars": []
+  },
+  "welcome-modal_0050": {
+    "en": "Step 1 done: OpenCode{version} installed. Step 2: open Import, then press Test OpenCode and Continue to import there (do not install again).",
+    "es": "Paso 1 listo: OpenCode{version} instalado. Paso 2: abre Importar, luego pulsa Probar OpenCode y Continuar para importar allí (no lo instales de nuevo).",
+    "ctx": "opencode installed",
+    "vars": [
+      "version"
+    ]
   }
 }

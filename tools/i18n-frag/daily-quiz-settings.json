@@ -190,5 +190,60 @@
     "es": "Ejecutar el cuestionario sencillo de nota: empezar en esta nota. Las líneas que terminen con el marcador de pregunta se convierten en preguntas; las líneas de abajo se convierten en respuestas. Las marcas de sabida y fallada se quedan en la nota y no cambian el programa de preguntas.",
     "ctx": "prop text: @147",
     "vars": []
+  },
+  "daily-quiz-settings_0033.one": {
+    "en": " · {count} freeze",
+    "es": " · {count} protección de racha",
+    "ctx": "freeze count (human)",
+    "vars": []
+  },
+  "daily-quiz-settings_0033.other": {
+    "en": " · {count} freezes",
+    "es": " · {count} protecciones de racha",
+    "ctx": "freeze count (human)",
+    "vars": []
+  },
+  "daily-quiz-settings_0034.one": {
+    "en": "{count} day · best {best}{freeze} · {done}",
+    "es": "{count} día · mejor {best}{freeze} · {done}",
+    "ctx": "streak summary (human)",
+    "vars": [
+      "best",
+      "freeze",
+      "done"
+    ]
+  },
+  "daily-quiz-settings_0034.other": {
+    "en": "{count} days · best {best}{freeze} · {done}",
+    "es": "{count} días · mejor {best}{freeze} · {done}",
+    "ctx": "streak summary (human)",
+    "vars": [
+      "best",
+      "freeze",
+      "done"
+    ]
+  },
+  "daily-quiz-settings_0035": {
+    "en": "today is complete",
+    "es": "hoy está completo",
+    "ctx": "status word (human)",
+    "vars": []
+  },
+  "daily-quiz-settings_0036": {
+    "en": "today is not complete yet",
+    "es": "hoy aún no está completo",
+    "ctx": "status word (human)",
+    "vars": []
+  },
+  "daily-quiz-settings_0037": {
+    "en": "{streak} day streak · best {best} · {cards} cards and {quizzes} quizzes today.",
+    "es": "Racha de {streak} días · mejor {best} · {cards} tarjetas y {quizzes} pruebas hoy.",
+    "ctx": "simple summary (human)",
+    "vars": [
+      "streak",
+      "best",
+      "cards",
+      "quizzes"
+    ]
   }
 }

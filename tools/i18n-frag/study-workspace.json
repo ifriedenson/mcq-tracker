@@ -1,1 +1,32 @@
-{}
+{
+  "study-workspace_agenda_overdue": {
+    "en": "Overdue",
+    "es": "Atrasadas",
+    "ctx": "agenda section title (human)",
+    "vars": []
+  },
+  "study-workspace_agenda_today": {
+    "en": "Today",
+    "es": "Hoy",
+    "ctx": "agenda section title (human)",
+    "vars": []
+  },
+  "study-workspace_agenda_later": {
+    "en": "Later",
+    "es": "Más tarde",
+    "ctx": "agenda section title (human)",
+    "vars": []
+  },
+  "study-workspace_agenda_nodate": {
+    "en": "No date",
+    "es": "Sin fecha",
+    "ctx": "agenda section title (human)",
+    "vars": []
+  },
+  "study-workspace_agenda_done": {
+    "en": "Done today",
+    "es": "Hechas hoy",
+    "ctx": "agenda section title (human)",
+    "vars": []
+  }
+}

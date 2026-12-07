@@ -91,7 +91,7 @@ class ImageOcclusionModal extends QtModal {
         this.onDone(result);
       } catch (e) {
         save.disabled = false;
-        new Notice(`Could not create the image occlusion cards: ${errorDetail(e)}. The image and masks are unchanged; try again.`, 9000);
+        new Notice(t("image-occlusion-modal_0023", { detail: errorDetail(e) }), 9000);
       }
     });
   }

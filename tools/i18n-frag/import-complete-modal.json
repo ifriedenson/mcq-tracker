@@ -150,5 +150,21 @@
       "detail"
     ],
     "es": "No se pudo eliminar: {detail}."
+  },
+  "import-complete-modal_0021": {
+    "en": "Retry skipped ({count})",
+    "es": "Reintentar omitidas ({count})",
+    "ctx": "retry button (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "import-complete-modal_0022": {
+    "en": "Could not start practice: {detail}",
+    "es": "No se pudo iniciar la práctica: {detail}",
+    "ctx": "error notice (human)",
+    "vars": [
+      "detail"
+    ]
   }
 }

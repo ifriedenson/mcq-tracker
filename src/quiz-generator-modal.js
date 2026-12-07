@@ -188,7 +188,7 @@ class QuizGeneratorModal extends QtModal {
       box.addEventListener("change", () => {
         this.types = this.types.includes(type.id) ? this.types.filter((id) => id !== type.id) : [...this.types, type.id];
       });
-      label.createSpan({ text: ` ${type.label}` });
+      label.createSpan({ text: t("quiz-generator-modal_0051", { label: type.label }) });
     }
 
     el.createDiv({

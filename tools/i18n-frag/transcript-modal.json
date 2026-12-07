@@ -223,5 +223,17 @@
     "es": "¿Qué debe crear?",
     "ctx": "pass-2 conversion (human)",
     "vars": []
+  },
+  "transcript-modal_0034": {
+    "en": "How many items?",
+    "es": "¿Cuántos elementos?",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
+  "transcript-modal_0035": {
+    "en": "Difficulty",
+    "es": "Dificultad",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
   }
 }

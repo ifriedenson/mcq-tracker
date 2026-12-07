@@ -131,7 +131,7 @@ function renderAiConnectionForm(container, options) {
     const providerSelect = body.createEl("select", { cls: "qt-select", attr: { "aria-label": t("ai-connection-form_0003") } });
     for (const [id, item] of Object.entries(API_PRESETS)) {
       const recommended = isRecommendedProvider(id) ? t("ai-connection-form_0038") : "";
-      providerSelect.createEl("option", { value: id, text: `${item.label}${recommended}` });
+      providerSelect.createEl("option", { value: id, text: item.label + recommended });
     }
     providerSelect.value = provider;
     providerSelect.disabled = busy;

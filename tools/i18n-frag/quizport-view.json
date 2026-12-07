@@ -120,5 +120,23 @@
     "es": "Siguiente pregunta",
     "ctx": "button",
     "vars": []
+  },
+  "quizport-view_0014": {
+    "en": "{n}. {prompt}",
+    "es": "{n}. {prompt}",
+    "ctx": "question item (data composition)",
+    "vars": [
+      "n",
+      "prompt"
+    ]
+  },
+  "quizport-view_0015": {
+    "en": "{letter}. {text}",
+    "es": "{letter}. {text}",
+    "ctx": "choice item (data composition)",
+    "vars": [
+      "letter",
+      "text"
+    ]
   }
 }

@@ -54,7 +54,7 @@ function renderTransformForm(view, root) {
   const sourceWrap = form.createEl("label", { cls: "qt-ref-graph-bound" });
   sourceWrap.createSpan({ text: t("geometry-panel_0002") });
   const source = sourceWrap.createEl("select", { cls: "qt-ref-amount", attr: { "aria-label": t("geometry-panel_0003") } });
-  for (const object of view.geometryModel.objects) source.createEl("option", { text: `${object.type} ${object.label || object.id}`, value: object.id });
+  for (const object of view.geometryModel.objects) source.createEl("option", { text: t("geometry-panel_0008", { type: object.type, label: object.label || object.id }), value: object.id });
   const kindWrap = form.createEl("label", { cls: "qt-ref-graph-bound" });
   kindWrap.createSpan({ text: t("geometry-panel_0004") });
   const kind = kindWrap.createEl("select", { cls: "qt-ref-amount", attr: { "aria-label": t("geometry-panel_0005") } });

@@ -583,5 +583,13 @@
     "vars": [
       "language"
     ]
+  },
+  "quiz-generator-modal_0051": {
+    "en": " {label}",
+    "es": " {label}",
+    "ctx": "type checkbox label (data composition)",
+    "vars": [
+      "label"
+    ]
   }
 }

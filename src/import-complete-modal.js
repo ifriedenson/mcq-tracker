@@ -106,7 +106,7 @@ class ImportCompleteModal extends QtModal {
     }
     const retryable = results.filter((row) => !row.error ? !Number(row.made) : true);
     if (retryable.length && !undo && typeof this.plugin.openPdfImport === "function") {
-      const retry = row.createEl("button", { text: `Retry skipped (${retryable.length})`, cls: "qt-grow" });
+      const retry = row.createEl("button", { text: t("import-complete-modal_0021", { count: retryable.length }), cls: "qt-grow" });
       retry.addEventListener("click", () => this.retrySkipped(retry, retryable));
     }
     row.createEl("button", { text: t("import-complete-modal_0019"), cls: "qt-grow" }).addEventListener("click", () => this.close());
@@ -193,7 +193,7 @@ class ImportCompleteModal extends QtModal {
         button.disabled = false;
         button.setText(t("import-complete-modal_0012"));
       }
-      new Notice(`Could not start practice: ${e && e.message ? e.message : e}`, 8000);
+      new Notice(t("import-complete-modal_0022", { detail: e && e.message ? e.message : e }), 8000);
     }
   }
 }

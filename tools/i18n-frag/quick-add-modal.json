@@ -82,5 +82,75 @@
     "ctx": "prop text: @97",
     "vars": [],
     "es": "Pega preguntas arriba para ver la vista previa."
+  },
+  "quick-add-modal_0015.one": {
+    "en": "Create {count} question",
+    "es": "Crear {count} pregunta",
+    "ctx": "button (human)",
+    "vars": []
+  },
+  "quick-add-modal_0015.other": {
+    "en": "Create {count} questions",
+    "es": "Crear {count} preguntas",
+    "ctx": "button (human)",
+    "vars": []
+  },
+  "quick-add-modal_0016": {
+    "en": "…and {n} more.",
+    "es": "…y {n} más.",
+    "ctx": "overflow hint (human)",
+    "vars": [
+      "n"
+    ]
+  },
+  "quick-add-modal_0017": {
+    "en": "“{q}…” ",
+    "es": "«{q}…» ",
+    "ctx": "issue location (human)",
+    "vars": [
+      "q"
+    ]
+  },
+  "quick-add-modal_0018": {
+    "en": "Block {n}: ",
+    "es": "Bloque {n}: ",
+    "ctx": "issue location (human)",
+    "vars": [
+      "n"
+    ]
+  },
+  "quick-add-modal_0019.one": {
+    "en": "({count} choice, answer {answer})",
+    "es": "({count} opción, respuesta {answer})",
+    "ctx": "choices summary one (human)",
+    "vars": [
+      "answer"
+    ]
+  },
+  "quick-add-modal_0019.other": {
+    "en": "({count} choices, answer {answer})",
+    "es": "({count} opciones, respuesta {answer})",
+    "ctx": "choices summary other (human)",
+    "vars": [
+      "answer"
+    ]
+  },
+  "quick-add-modal_0020": {
+    "en": "(written answer: {answer})",
+    "es": "(respuesta escrita: {answer})",
+    "ctx": "choices summary (human)",
+    "vars": [
+      "answer"
+    ]
+  },
+  "quick-add-modal_0021": {
+    "en": "{question}{ellipsis}{choices}",
+    "es": "{question}{ellipsis}{choices}",
+    "ctx": "preview row composition (human)",
+    "vars": [
+      "question",
+      "ellipsis",
+      "choices"
+    ]
   }
 }

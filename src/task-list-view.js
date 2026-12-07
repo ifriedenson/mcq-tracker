@@ -434,7 +434,7 @@ class TaskListView extends ItemView {
     }
     const host = root.createDiv({ cls: "qt-task-list-agenda" });
     for (const section of sections) {
-      host.createEl("h3", { cls: "qt-task-list-agenda-title", text: section.title });
+      host.createEl("h3", { cls: "qt-task-list-agenda-title", text: section.titleKey ? t(section.titleKey) : section.title }); // i18n-allow-dynamic: titleKey is always one of the study-workspace_agenda_* literals
       if (section.capped) {
         host.createDiv({ cls: "qt-task-list-meta", text: t("task-list-view_0041", { shown: section.tasks.length, total: section.total }) });
       }

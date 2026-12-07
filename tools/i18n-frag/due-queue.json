@@ -34,5 +34,113 @@
     "ctx": "prop label: @190",
     "vars": [],
     "es": "la cola de pendientes"
+  },
+  "due-queue_0007.one": {
+    "en": "{count} item due or new · {questions} · {cards}{deferred}",
+    "es": "{count} elemento pendiente o nuevo · {questions} · {cards}{deferred}",
+    "ctx": "queue summary, singular",
+    "vars": [
+      "questions",
+      "cards",
+      "deferred"
+    ]
+  },
+  "due-queue_0007.other": {
+    "en": "{count} items due or new · {questions} · {cards}{deferred}",
+    "es": "{count} elementos pendientes o nuevos · {questions} · {cards}{deferred}",
+    "ctx": "queue summary, plural",
+    "vars": [
+      "questions",
+      "cards",
+      "deferred"
+    ]
+  },
+  "due-queue_0008.one": {
+    "en": "{count} question",
+    "es": "{count} pregunta",
+    "ctx": "question bit, singular",
+    "vars": []
+  },
+  "due-queue_0008.other": {
+    "en": "{count} questions",
+    "es": "{count} preguntas",
+    "ctx": "question bit, plural",
+    "vars": []
+  },
+  "due-queue_0009.one": {
+    "en": "{count} card",
+    "es": "{count} tarjeta",
+    "ctx": "card bit, singular",
+    "vars": []
+  },
+  "due-queue_0009.other": {
+    "en": "{count} cards",
+    "es": "{count} tarjetas",
+    "ctx": "card bit, plural",
+    "vars": []
+  },
+  "due-queue_0010": {
+    "en": " · {deferred} held for another day by the daily cap",
+    "es": " · {deferred} en espera para otro día por el límite diario",
+    "ctx": "deferred bit",
+    "vars": [
+      "deferred"
+    ]
+  },
+  "due-queue_0011": {
+    "en": "New",
+    "es": "Nuevo",
+    "ctx": "new badge",
+    "vars": []
+  },
+  "due-queue_0012": {
+    "en": "Due {date}",
+    "es": "Vence {date}",
+    "ctx": "due badge",
+    "vars": [
+      "date"
+    ]
+  },
+  "due-queue_0013": {
+    "en": "Due",
+    "es": "Pendiente",
+    "ctx": "due badge, no date",
+    "vars": []
+  },
+  "due-queue_0014": {
+    "en": "Practice",
+    "es": "Practicar",
+    "ctx": "row practice button",
+    "vars": []
+  },
+  "due-queue_0015": {
+    "en": "Review",
+    "es": "Repasar",
+    "ctx": "row review button",
+    "vars": []
+  },
+  "due-queue_0016.one": {
+    "en": "Practice {count} due question",
+    "es": "Practicar {count} pregunta pendiente",
+    "ctx": "bulk practice, singular",
+    "vars": []
+  },
+  "due-queue_0016.other": {
+    "en": "Practice {count} due questions",
+    "es": "Practicar {count} preguntas pendientes",
+    "ctx": "bulk practice, plural",
+    "vars": []
+  },
+  "due-queue_0017.one": {
+    "en": "Review {count} due card",
+    "es": "Repasar {count} tarjeta pendiente",
+    "ctx": "bulk review, singular",
+    "vars": []
+  },
+  "due-queue_0017.other": {
+    "en": "Review {count} due cards",
+    "es": "Repasar {count} tarjetas pendientes",
+    "ctx": "bulk review, plural",
+    "vars": []
   }
 }

@@ -100,7 +100,12 @@ function courseHealthReport(input) {
       checks.push({
         id: "attendance",
         level: "warn",
-        text: `Attendance is ${attendance}% (${attended} of ${attended + absences}), under the ${settings.attendanceThreshold}% target.`,
+        text: t("course-health_0005", {
+          attendance,
+          attended,
+          total: attended + absences,
+          target: settings.attendanceThreshold,
+        }),
       });
     }
     const overdue = tasks.filter(
@@ -110,7 +115,7 @@ function courseHealthReport(input) {
       checks.push({
         id: "tasks",
         level: "warn",
-        text: `${overdue.length} open ${overdue.length === 1 ? "task is" : "tasks are"} overdue for this course.`,
+        text: tp("course-health_0006", overdue.length),
       });
     }
     const plan = planForCourse(plans, name, day, source.settings);
@@ -125,13 +130,16 @@ function courseHealthReport(input) {
       checks.push({
         id: "exam",
         level: "warn",
-        text: `Exam ${exam.title || ""} in ${examDays} ${examDays === 1 ? "day" : "days"}${remaining > 0 ? ` with ${remaining} topic ${remaining === 1 ? "pass" : "passes"} left` : ""}.`,
+        text: tp("course-health_0008", examDays, {
+          title: exam.title || "",
+          passes: remaining > 0 ? tp("course-health_0007", remaining) : "",
+        }),
       });
     } else if (!examList && plan && plan.remaining > 0 && plan.daysLeft <= settings.examWindowDays) {
       checks.push({
         id: "exam",
         level: "warn",
-        text: `Exam in ${plan.daysLeft} ${plan.daysLeft === 1 ? "day" : "days"} with ${plan.remaining} topic ${plan.remaining === 1 ? "pass" : "passes"} left.`,
+        text: tp("course-health_0010", plan.daysLeft, { passes: tp("course-health_0009", plan.remaining) }),
       });
     }
     if (!str(course && course.folder).trim()) {

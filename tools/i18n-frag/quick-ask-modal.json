@@ -144,5 +144,48 @@
     "ctx": "prop text: @158",
     "vars": [],
     "es": "Reemplazar selección"
+  },
+  "quick-ask-modal_0025": {
+    "en": "/{id} — {name}",
+    "es": "/{id} — {name}",
+    "ctx": "command option (human)",
+    "vars": [
+      "id",
+      "name"
+    ]
+  },
+  "quick-ask-modal_0026": {
+    "en": " Include the full note (otherwise only the selection is sent)",
+    "es": " Incluir la nota completa (si no, solo se envía la selección)",
+    "ctx": "checkbox text (human)",
+    "vars": []
+  },
+  "quick-ask-modal_0027": {
+    "en": "Selection attached ({n} characters).",
+    "es": "Selección adjunta ({n} caracteres).",
+    "ctx": "hint (human)",
+    "vars": [
+      "n"
+    ]
+  },
+  "quick-ask-modal_0028": {
+    "en": "Added the answer to the end of the note.",
+    "es": "Respuesta añadida al final de la nota.",
+    "ctx": "status (human)",
+    "vars": []
+  },
+  "quick-ask-modal_0029": {
+    "en": "Inserted the answer.",
+    "es": "Respuesta insertada.",
+    "ctx": "status (human)",
+    "vars": []
+  },
+  "quick-ask-modal_0030": {
+    "en": "Could not insert the answer: {detail}. The note was not changed; copy the answer and add it yourself.",
+    "es": "No se pudo insertar la respuesta: {detail}. La nota no ha cambiado; copia la respuesta y añádela manualmente.",
+    "ctx": "error notice (human)",
+    "vars": [
+      "detail"
+    ]
   }
 }

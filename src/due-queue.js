@@ -121,7 +121,11 @@ class DueQueueModal extends QtModal {
     const c = queue.shown;
     contentEl.createEl("p", {
       cls: "setting-item-description",
-      text: `${c.total} item${c.total === 1 ? "" : "s"} due or new · ${c.questions} question${c.questions === 1 ? "" : "s"} · ${c.cards + c.vocab} card${c.cards + c.vocab === 1 ? "" : "s"}${queue.deferred ? ` · ${queue.deferred} held for another day by the daily cap` : ""}`,
+      text: tp("due-queue_0007", c.total, {
+        questions: tp("due-queue_0008", c.questions),
+        cards: tp("due-queue_0009", c.cards + c.vocab),
+        deferred: queue.deferred ? t("due-queue_0010", { deferred: queue.deferred }) : "",
+      }),
     });
 
     if (!queue.items.length) {
@@ -135,14 +139,19 @@ class DueQueueModal extends QtModal {
       const main = row.createDiv({ cls: "qt-due-main" });
       main.createDiv({ cls: "qt-due-title", text: item.title });
       main.createDiv({ cls: "qt-due-meta", text: item.meta });
+      const badgeText = item.isNew
+        ? t("due-queue_0011")
+        : item.dueDate
+          ? t("due-queue_0012", { date: item.dueDate })
+          : t("due-queue_0013");
       row.createSpan({
         cls: `qt-due-badge${item.isNew ? " is-new" : ""}`,
-        text: item.isNew ? "New" : item.dueDate ? `Due ${item.dueDate}` : "Due",
+        text: badgeText,
       });
       const open = row.createEl("button", { text: t("due-queue_0003"), cls: "qt-link" });
       open.addEventListener("click", () => this.app.workspace.getLeaf("tab").openFile(item.file));
       const start = row.createEl("button", {
-        text: item.type === "question" ? "Practice" : "Review",
+        text: item.type === "question" ? t("due-queue_0014") : t("due-queue_0015"),
         cls: "mod-cta",
       });
       start.addEventListener("click", () => this.start(item));
@@ -150,13 +159,13 @@ class DueQueueModal extends QtModal {
 
     const actions = contentEl.createDiv({ cls: "qt-row" });
     if (c.questions) {
-      actions.createEl("button", { text: `Practice ${c.questions} due question${c.questions === 1 ? "" : "s"}`, cls: "mod-cta qt-primary" }).addEventListener(
+      actions.createEl("button", { text: tp("due-queue_0016", c.questions), cls: "mod-cta qt-primary" }).addEventListener(
         "click",
         () => this.startQuestions(queue.all)
       );
     }
     if (c.cards + c.vocab) {
-      actions.createEl("button", { text: `Review ${c.cards + c.vocab} due card${c.cards + c.vocab === 1 ? "" : "s"}` }).addEventListener(
+      actions.createEl("button", { text: tp("due-queue_0017", c.cards + c.vocab) }).addEventListener(
         "click",
         () => this.startCards(queue.all)
       );

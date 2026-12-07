@@ -147,16 +147,18 @@ class RecentFilesView extends ItemView {
     }
     for (const row of visible) {
       const item = list.createDiv({ cls: `qt-recent-row${row.pinned ? " is-pinned" : ""}` });
-      const open = item.createEl("button", { cls: "qt-recent-open", attr: { "aria-label": `Open ${row.name}${row.folder ? ` in ${row.folder}` : ""}` } });
+      const where = row.folder ? t("recent-files-view_0008", { folder: row.folder }) : "";
+      const open = item.createEl("button", { cls: "qt-recent-open", attr: { "aria-label": t("recent-files-view_0009", { name: row.name, where }) } });
       open.createSpan({ cls: "qt-recent-name", text: row.name });
       open.createSpan({ cls: "qt-recent-sep", text: "·", attr: { "aria-hidden": "true" } });
-      open.createSpan({ cls: "qt-recent-path", text: row.folder || "Vault root" });
+      open.createSpan({ cls: "qt-recent-path", text: row.folder || t("recent-files-view_0010") });
       const meta = item.createDiv({ cls: "qt-recent-meta" });
       if (row.relative) meta.createSpan({ cls: "qt-recent-age", text: row.relative });
+      const pinWord = row.pinned ? t("recent-files-view_0012") : t("recent-files-view_0013");
       const pin = item.createEl("button", {
         cls: "qt-recent-pin",
-        text: row.pinned ? "Unpin" : "Pin",
-        attr: { "aria-label": `${row.pinned ? "Unpin" : "Pin"} ${row.name}` },
+        text: pinWord,
+        attr: { "aria-label": t("recent-files-view_0011", { action: pinWord, name: row.name }) },
       });
       open.addEventListener("click", () => this.openRow(row.path));
       pin.addEventListener("click", () => this.togglePin(row.path));

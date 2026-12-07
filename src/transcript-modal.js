@@ -105,7 +105,7 @@ class TranscriptPracticeModal extends QtModal {
     const countWrap = el.createDiv({ cls: "qt-field" });
     countWrap.createEl("label", { text: t("transcript-modal_0007") });
     const count = countWrap.createEl("select", { cls: "qt-select" });
-    count.setAttribute("aria-label", "How many items?");
+    count.setAttribute("aria-label", t("transcript-modal_0034"));
     for (const n of [5, 8, 10, 12, 15, 20]) count.createEl("option", { value: String(n), text: t("transcript-modal_0008", { n }) });
     count.value = String(this.count);
     count.addEventListener("change", () => (this.count = Number(count.value)));
@@ -114,7 +114,7 @@ class TranscriptPracticeModal extends QtModal {
       const diffWrap = el.createDiv({ cls: "qt-field" });
       diffWrap.createEl("label", { text: t("transcript-modal_0009") });
       const diff = diffWrap.createEl("select", { cls: "qt-select" });
-      diff.setAttribute("aria-label", "Difficulty");
+      diff.setAttribute("aria-label", t("transcript-modal_0035"));
       for (const [value, label] of [["mixed", "Mixed"], ["easy", "Easy"], ["medium", "Medium"], ["hard", "Hard"]]) {
         diff.createEl("option", { value, text: label });
       }

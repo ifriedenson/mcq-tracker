@@ -1126,5 +1126,371 @@
     "vars": [
       "count"
     ]
+  },
+  "import-modal_0159": {
+    "en": "Importing {index} of {total} · {name}",
+    "es": "Importando {index} de {total} · {name}",
+    "ctx": "batch label (human)",
+    "vars": [
+      "index",
+      "total",
+      "name"
+    ]
+  },
+  "import-modal_0160": {
+    "en": "Importing...",
+    "es": "Importando...",
+    "ctx": "progress fallback (human)",
+    "vars": []
+  },
+  "import-modal_0161": {
+    "en": "{text} ({time})",
+    "es": "{text} ({time})",
+    "ctx": "wait clock line (human)",
+    "vars": [
+      "text",
+      "time"
+    ]
+  },
+  "import-modal_0162": {
+    "en": "Finishing this file, then stopping...",
+    "es": "Terminando este archivo y deteniéndose...",
+    "ctx": "stop status (human)",
+    "vars": []
+  },
+  "import-modal_0163": {
+    "en": "Undoing this import...",
+    "es": "Deshaciendo esta importación...",
+    "ctx": "stop status (human)",
+    "vars": []
+  },
+  "import-modal_0164": {
+    "en": "Stopping this file...",
+    "es": "Deteniendo este archivo...",
+    "ctx": "stop status (human)",
+    "vars": []
+  },
+  "import-modal_0165.one": {
+    "en": "Preparing {count} file",
+    "es": "Preparando {count} archivo",
+    "ctx": "batch progress (human)",
+    "vars": []
+  },
+  "import-modal_0165.other": {
+    "en": "Preparing {count} files",
+    "es": "Preparando {count} archivos",
+    "ctx": "batch progress (human)",
+    "vars": []
+  },
+  "import-modal_0166": {
+    "en": "Reading {name} ({index} of {total})...",
+    "es": "Leyendo {name} ({index} de {total})...",
+    "ctx": "batch progress (human)",
+    "vars": [
+      "name",
+      "index",
+      "total"
+    ]
+  },
+  "import-modal_0167": {
+    "en": "Copying the file into the folder...",
+    "es": "Copiando el archivo en la carpeta...",
+    "ctx": "progress status (human)",
+    "vars": []
+  },
+  "import-modal_0168": {
+    "en": "Capturing pictures...",
+    "es": "Capturando imágenes...",
+    "ctx": "progress status (human)",
+    "vars": []
+  },
+  "import-modal_0169": {
+    "en": "Starting OpenCode...",
+    "es": "Iniciando OpenCode...",
+    "ctx": "progress status (human)",
+    "vars": []
+  },
+  "import-modal_0170": {
+    "en": "The free model {from} is out of quota, so this file is being started again with {to}...",
+    "es": "El modelo gratuito {from} se ha quedado sin cuota, así que este archivo se está empezando de nuevo con {to}...",
+    "ctx": "progress status (human)",
+    "vars": [
+      "from",
+      "to"
+    ]
+  },
+  "import-modal_0171": {
+    "en": "The agent stopped answering, so OpenCode is being restarted, and this file is being started again...",
+    "es": "El agente ha dejado de responder, así que OpenCode se está reiniciando y este archivo se está empezando de nuevo...",
+    "ctx": "progress status (human)",
+    "vars": []
+  },
+  "import-modal_0172": {
+    "en": "Checking the notes...",
+    "es": "Comprobando las notas...",
+    "ctx": "progress status (human)",
+    "vars": []
+  },
+  "import-modal_0173": {
+    "en": "Lost contact with OpenCode. Stopping this file...",
+    "es": "Se ha perdido el contacto con OpenCode. Deteniendo este archivo...",
+    "ctx": "progress status (human)",
+    "vars": []
+  },
+  "import-modal_0174.one": {
+    "en": "The agent is working... {count} note written so far.",
+    "es": "El agente está trabajando... {count} nota escrita hasta ahora.",
+    "ctx": "progress status (human)",
+    "vars": []
+  },
+  "import-modal_0174.other": {
+    "en": "The agent is working... {count} notes written so far.",
+    "es": "El agente está trabajando... {count} notas escritas hasta ahora.",
+    "ctx": "progress status (human)",
+    "vars": []
+  },
+  "import-modal_0175": {
+    "en": "Finished {name}. Starting the next file...",
+    "es": "Terminado {name}. Empezando el siguiente archivo...",
+    "ctx": "progress status (human)",
+    "vars": [
+      "name"
+    ]
+  },
+  "import-modal_0176": {
+    "en": "this file",
+    "es": "este archivo",
+    "ctx": "file fallback word (human)",
+    "vars": []
+  },
+  "import-modal_0177": {
+    "en": "File",
+    "es": "Archivo",
+    "ctx": "file fallback word (human)",
+    "vars": []
+  },
+  "import-modal_0178": {
+    "en": "Skipped: {text}",
+    "es": "Omitido: {text}",
+    "ctx": "progress status (human)",
+    "vars": [
+      "text"
+    ]
+  },
+  "import-modal_0179": {
+    "en": "Waiting for your review.",
+    "es": "Esperando tu revisión.",
+    "ctx": "progress status (human)",
+    "vars": []
+  },
+  "import-modal_0180": {
+    "en": "Created {made} of {total}...{suffix}",
+    "es": "Creadas {made} de {total}...{suffix}",
+    "ctx": "progress status (human)",
+    "vars": [
+      "made",
+      "total",
+      "suffix"
+    ]
+  },
+  "import-modal_0181": {
+    "en": "The AI took too long to read pages {range}.",
+    "es": "La IA ha tardado demasiado en leer las páginas {range}.",
+    "ctx": "timeout notice (human)",
+    "vars": [
+      "range"
+    ]
+  },
+  "import-modal_0182": {
+    "en": "Checking answer {index} of {total}: {base}...{extra}",
+    "es": "Comprobando la respuesta {index} de {total}: {base}...{extra}",
+    "ctx": "wait clock label (human)",
+    "vars": [
+      "index",
+      "total",
+      "base",
+      "extra"
+    ]
+  },
+  "import-modal_0183": {
+    "en": "Checking answer {index} of {total} without showing the key...",
+    "es": "Comprobando la respuesta {index} de {total} sin mostrar la clave...",
+    "ctx": "wait clock label (human)",
+    "vars": [
+      "index",
+      "total"
+    ]
+  },
+  "import-modal_0184": {
+    "en": "{label}{extra}",
+    "es": "{label}{extra}",
+    "ctx": "wait clock line (data composition)",
+    "vars": [
+      "label",
+      "extra"
+    ]
+  },
+  "import-modal_0185": {
+    "en": "OpenCode stopped answering while it was writing this file: nothing was written for {minutes} minutes.{seen} The plugin will restart OpenCode and start this file again once. If it cannot, press Check OpenCode below and import the file again.",
+    "es": "OpenCode ha dejado de responder mientras escribía este archivo: no se ha escrito nada en {minutes} minutos.{seen} El complemento reiniciará OpenCode y empezará este archivo de nuevo una vez. Si no puede, pulsa Comprobar OpenCode abajo e importa el archivo de nuevo.",
+    "ctx": "agent error (human)",
+    "vars": [
+      "minutes",
+      "seen"
+    ]
+  },
+  "import-modal_0186": {
+    "en": "OpenCode stopped answering while it was writing this file: no new note or action for {minutes} minutes, with {notes}.{seen} Press Discard this file and import it again, or press Check OpenCode below first.",
+    "es": "OpenCode ha dejado de responder mientras escribía este archivo: ninguna nota ni acción nueva en {minutes} minutos, con {notes}.{seen} Pulsa Descartar este archivo e impórtalo de nuevo, o pulsa primero Comprobar OpenCode.",
+    "ctx": "agent error (human)",
+    "vars": [
+      "minutes",
+      "notes",
+      "seen"
+    ]
+  },
+  "import-modal_0187.one": {
+    "en": "{count} note already written",
+    "es": "{count} nota ya escrita",
+    "ctx": "written count (human)",
+    "vars": []
+  },
+  "import-modal_0187.other": {
+    "en": "{count} notes already written",
+    "es": "{count} notas ya escritas",
+    "ctx": "written count (human)",
+    "vars": []
+  },
+  "import-modal_0188": {
+    "en": "OpenCode's model sent no reply at all: the provider accepted the request and returned an empty answer. That is usually a usage limit, a rejected key or an unavailable model. Check the AI setup in Settings, Study agent, AI (backend, model and key), then import this file again. Files already imported are kept.",
+    "es": "El modelo de OpenCode no ha enviado ninguna respuesta: el proveedor ha aceptado la petición y ha devuelto una respuesta vacía. Suele ser un límite de uso, una clave rechazada o un modelo no disponible. Comprueba la configuración de IA en Ajustes, Agente de estudio, IA (backend, modelo y clave) y vuelve a importar este archivo. Los archivos ya importados se conservan.",
+    "ctx": "agent error (human)",
+    "vars": []
+  },
+  "import-modal_0189": {
+    "en": "Lost contact with OpenCode while importing this file: the program that writes the notes stopped answering. Nothing is broken in your vault, and the files already imported are kept. Press Check OpenCode below (or run the command Check that OpenCode is running) and it will tell you in plain words whether OpenCode is running and restart it for you if it stopped. Then import this file again.",
+    "es": "Se ha perdido el contacto con OpenCode mientras se importaba este archivo: el programa que escribe las notas ha dejado de responder. No hay nada roto en tu bóveda y los archivos ya importados se conservan. Pulsa Comprobar OpenCode abajo (o ejecuta el comando Comprobar que OpenCode se está ejecutando) y te dirá en palabras claras si OpenCode se está ejecutando y lo reiniciará por ti si se ha detenido. Después vuelve a importar este archivo.",
+    "ctx": "agent error (human)",
+    "vars": []
+  },
+  "import-modal_0190": {
+    "en": "Undo everything",
+    "es": "Deshacer todo",
+    "ctx": "stop button (human)",
+    "vars": []
+  },
+  "import-modal_0191": {
+    "en": "Advanced: delete every note, source copy and picture this import has made, then stop now.",
+    "es": "Avanzado: elimina cada nota, copia de origen e imagen que esta importación haya creado y detente ahora.",
+    "ctx": "stop button tooltip (human)",
+    "vars": []
+  },
+  "import-modal_0192": {
+    "en": "Finish this file, then stop",
+    "es": "Terminar este archivo y detenerse",
+    "ctx": "stop button (human)",
+    "vars": []
+  },
+  "import-modal_0193": {
+    "en": "Only shown when importing several files: finish and save the current file, then stop before the next file.",
+    "es": "Solo se muestra al importar varios archivos: termina y guarda el archivo actual y detente antes del siguiente.",
+    "ctx": "stop button tooltip (human)",
+    "vars": []
+  },
+  "import-modal_0194": {
+    "en": "Discard this file",
+    "es": "Descartar este archivo",
+    "ctx": "stop button (human)",
+    "vars": []
+  },
+  "import-modal_0195": {
+    "en": "Advanced: stop now. Keep files that already finished, but delete the current one.",
+    "es": "Avanzado: detente ahora. Conserva los archivos que ya hayan terminado, pero elimina el actual.",
+    "ctx": "stop button tooltip (human)",
+    "vars": []
+  },
+  "import-modal_0196.one": {
+    "en": "{count} choice",
+    "es": "{count} opción",
+    "ctx": "review tag (human)",
+    "vars": []
+  },
+  "import-modal_0196.other": {
+    "en": "{count} choices",
+    "es": "{count} opciones",
+    "ctx": "review tag (human)",
+    "vars": []
+  },
+  "import-modal_0197": {
+    "en": "no answer choices",
+    "es": "sin opciones de respuesta",
+    "ctx": "review tag (human)",
+    "vars": []
+  },
+  "import-modal_0198": {
+    "en": "no answer",
+    "es": "sin respuesta",
+    "ctx": "review tag (human)",
+    "vars": []
+  },
+  "import-modal_0199": {
+    "en": "answer {ans} (written by AI)",
+    "es": "respuesta {ans} (escrita por la IA)",
+    "ctx": "review tag (human)",
+    "vars": [
+      "ans"
+    ]
+  },
+  "import-modal_0200": {
+    "en": "answer {ans} (from the file)",
+    "es": "respuesta {ans} (del archivo)",
+    "ctx": "review tag (human)",
+    "vars": [
+      "ans"
+    ]
+  },
+  "import-modal_0201": {
+    "en": "explanation written by AI",
+    "es": "explicación escrita por la IA",
+    "ctx": "review tag (human)",
+    "vars": []
+  },
+  "import-modal_0202": {
+    "en": "answer checked",
+    "es": "respuesta comprobada",
+    "ctx": "review tag (human)",
+    "vars": []
+  },
+  "import-modal_0203": {
+    "en": "answer check failed: AI chose {ans}",
+    "es": "comprobación fallida: la IA eligió {ans}",
+    "ctx": "review tag (human)",
+    "vars": [
+      "ans"
+    ]
+  },
+  "import-modal_0204": {
+    "en": "answer check did not finish",
+    "es": "la comprobación no terminó",
+    "ctx": "review tag (human)",
+    "vars": []
+  },
+  "import-modal_0205": {
+    "en": "has passage",
+    "es": "con pasaje",
+    "ctx": "review tag (human)",
+    "vars": []
+  },
+  "import-modal_0206": {
+    "en": "has picture",
+    "es": "con imagen",
+    "ctx": "review tag (human)",
+    "vars": []
+  },
+  "import-modal_0207": {
+    "en": "figure missing",
+    "es": "figura ausente",
+    "ctx": "review tag (human)",
+    "vars": []
   }
 }

@@ -484,7 +484,7 @@ class PdfImportModal extends QtModal {
         this.barWrap.setAttribute("aria-valuetext", msg);
       }
     }
-    if (this.batchMode && this.progress) this.progress.update(this.progressLabel || "Importing...", msg, this.batchIndex / Math.max(1, this.batchJobs.length));
+    if (this.batchMode && this.progress) this.progress.update(this.progressLabel || t("import-modal_0160"), msg, this.batchIndex / Math.max(1, this.batchJobs.length));
   }
 
   /**
@@ -508,7 +508,8 @@ class PdfImportModal extends QtModal {
     const started = Date.now();
     const paint = () => {
       const secs = Math.max(0, Math.floor((Date.now() - started) / 1000));
-      this.status(`${makeText()} (${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")})`);
+      const clock = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
+      this.status(t("import-modal_0161", { text: makeText(), time: clock }));
     };
     paint();
     // A caller that has news (a restart, a retry) repaints at once instead of
@@ -549,35 +550,24 @@ class PdfImportModal extends QtModal {
     const written = Number(state && state.noteCount) || 0;
     if (!written) {
       const error = new Error(
-        `OpenCode stopped answering while it was writing this file: nothing was written for ${quiet} minutes.${seen} ` +
-          "The plugin will restart OpenCode and start this file again once. If it cannot, press Check OpenCode below and import the file again."
+        t("import-modal_0185", { minutes: quiet, seen })
       );
       error.agentStalled = true;
       return error;
     }
+    const writtenBits = tp("import-modal_0187", written);
     return new Error(
-      `OpenCode stopped answering while it was writing this file: no new note or action for ${quiet} minutes, with ${written} note${written === 1 ? "" : "s"} already written.${seen} ` +
-        "Press Discard this file and import it again, or press Check OpenCode below first."
+      t("import-modal_0186", { minutes: quiet, notes: writtenBits, seen })
     );
   }
 
   /** A provider that accepted the request and returned an empty answer. */
   emptyReplyText() {
-    return (
-      "OpenCode's model sent no reply at all: the provider accepted the request and returned an empty answer. " +
-      "That is usually a usage limit, a rejected key or an unavailable model. " +
-      "Check the AI setup in Settings, Study agent, AI (backend, model and key), then import this file again. " +
-      "Files already imported are kept."
-    );
+    return t("import-modal_0188");
   }
 
   lostContactText() {
-    return (
-      "Lost contact with OpenCode while importing this file: the program that writes the notes stopped answering. " +
-      "Nothing is broken in your vault, and the files already imported are kept. " +
-      "Press Check OpenCode below (or run the command Check that OpenCode is running) and it will tell you in plain words whether OpenCode is running and restart it for you if it stopped. " +
-      "Then import this file again."
-    );
+    return t("import-modal_0189");
   }
 
   isStopError(e) {
@@ -609,14 +599,14 @@ class PdfImportModal extends QtModal {
       this.batchStopped = true;
       this.stopMode = "finish";
       this.disableStopButtons();
-      this.status("Finishing this file, then stopping...");
+      this.status(t("import-modal_0162"));
       return;
     }
     this.stopMode = mode === "undo" ? "undo" : "discard";
     if (this.batchMode) this.batchStopped = true;
     this.stop = true;
     this.disableStopButtons();
-    this.status(this.stopMode === "undo" ? "Undoing this import..." : "Stopping this file...");
+    this.status(this.stopMode === "undo" ? t("import-modal_0163") : t("import-modal_0164"));
     if (typeof this.cancelRun === "function") {
       try {
         this.cancelRun();
@@ -1286,8 +1276,8 @@ class PdfImportModal extends QtModal {
       const file = this.files[i];
       if (this.progress) {
         this.progress.update(
-          "Preparing " + this.files.length + " file" + (this.files.length === 1 ? "" : "s"),
-          "Reading " + file.name + " (" + (i + 1) + " of " + this.files.length + ")...",
+          tp("import-modal_0165", this.files.length),
+          t("import-modal_0166", { name: file.name, index: i + 1, total: this.files.length }),
           i / this.files.length
         );
       }
@@ -1321,8 +1311,8 @@ class PdfImportModal extends QtModal {
       ];
       if (!this.progress) {
         this.progress = new ImportProgressNotice(this.app, 2);
-        this.progressLabel = "Importing 1 of 2 · " + (this.file ? this.file.name : "File");
-        this.progress.update(this.progressLabel, this.lastStatus || "Starting...", 0);
+        this.progressLabel = t("import-modal_0159", { index: 1, total: 2, name: this.file ? this.file.name : t("import-modal_0177") });
+        this.progress.update(this.progressLabel, this.lastStatus || t("import-modal_0054"), 0);
       }
     }
     const used = new Set(this.batchJobs.map((job) => String(job.folder || "").toLowerCase()));
@@ -1363,10 +1353,10 @@ class PdfImportModal extends QtModal {
     if (!total) return;
     const job = this.batchJobs[this.batchIndex];
     const name = job && job.file ? job.file.name : this.file ? this.file.name : "File";
-    this.progressLabel = "Importing " + (this.batchIndex + 1) + " of " + total + " · " + name;
+    this.progressLabel = t("import-modal_0159", { index: this.batchIndex + 1, total, name });
     if (this.progress) {
       this.progress.total = total;
-      this.progress.update(this.progressLabel, this.lastStatus || "Starting...", this.batchIndex / Math.max(1, total));
+      this.progress.update(this.progressLabel, this.lastStatus || t("import-modal_0054"), this.batchIndex / Math.max(1, total));
     }
     if (this.headerEl) this.headerEl.setText(t("import-modal_0101", { index: this.batchIndex + 1, total, name }));
   }
@@ -1428,9 +1418,9 @@ class PdfImportModal extends QtModal {
     this.stopMode = "";
     for (const button of this.stopBtns || []) button.disabled = false;
     this.closed = false;
-    this.lastStatus = "Starting...";
-    this.progressLabel = "Importing " + (index + 1) + " of " + this.batchJobs.length + " · " + job.file.name;
-    if (this.progress) this.progress.update(this.progressLabel, "Starting...", index / this.batchJobs.length);
+    this.lastStatus = t("import-modal_0054");
+    this.progressLabel = t("import-modal_0159", { index: index + 1, total: this.batchJobs.length, name: job.file.name });
+    if (this.progress) this.progress.update(this.progressLabel, t("import-modal_0054"), index / this.batchJobs.length);
     return true;
   }
 
@@ -1574,8 +1564,8 @@ class PdfImportModal extends QtModal {
     if (this.batchMode && !this.batchJobs.length) { this.startBatch(); return; }
     if (this.batchMode && !this.progress) {
       this.progress = new ImportProgressNotice(this.app, this.files.length);
-      this.progressLabel = "Importing " + (this.batchIndex + 1) + " of " + this.files.length + " · " + (this.file ? this.file.name : "File");
-      this.progress.update(this.progressLabel, "Starting...", this.batchIndex / Math.max(1, this.files.length));
+      this.progressLabel = t("import-modal_0159", { index: this.batchIndex + 1, total: this.files.length, name: this.file ? this.file.name : t("import-modal_0177") });
+      this.progress.update(this.progressLabel, t("import-modal_0054"), this.batchIndex / Math.max(1, this.files.length));
     }
     const p = this.plugin;
     const aiState = importAiState(p);
@@ -1634,7 +1624,7 @@ class PdfImportModal extends QtModal {
         "aria-valuemin": "0",
         "aria-valuemax": "100",
         "aria-valuenow": "0",
-        "aria-valuetext": "Starting...",
+        "aria-valuetext": t("import-modal_0054"),
       },
     });
     this.barFill = this.barWrap.createDiv({ cls: "qt-import-bar-fill", attr: { "aria-hidden": "true" } });
@@ -1649,10 +1639,10 @@ class PdfImportModal extends QtModal {
       this.stopBtns.push(button);
       return button;
     };
-    addStop("Undo everything", "undo", "Advanced: delete every note, source copy and picture this import has made, then stop now.");
+    addStop(t("import-modal_0190"), "undo", t("import-modal_0191"));
     const isMulti = (this.batchJobs && this.batchJobs.length > 1) || (this.files && this.files.length > 1) || this.batchMode;
-    if (isMulti) addStop("Finish this file, then stop", "finish", "Only shown when importing several files: finish and save the current file, then stop before the next file.");
-    this.stopBtn = addStop("Discard this file", "discard", "Advanced: stop now. Keep files that already finished, but delete the current one.");
+    if (isMulti) addStop(t("import-modal_0192"), "finish", t("import-modal_0193"));
+    this.stopBtn = addStop(t("import-modal_0194"), "discard", t("import-modal_0195"));
     // The running screen replaces the setup form, so the keyboard follows the
     // rebuild: the heading takes focus instead of dropping to the window body.
     this.claimRunningFocus();
@@ -1708,7 +1698,7 @@ class PdfImportModal extends QtModal {
         }
       }
       // keep a copy of the original file with the notes
-      this.status("Copying the file into the folder...");
+      this.status(t("import-modal_0167"));
       const sourcePath = uniquePath(vault, folder, src.name, src.ext, "Source");
       this.trackArtifact(sourcePath);
       await vault.createBinary(sourcePath, src.buf);
@@ -1736,7 +1726,7 @@ class PdfImportModal extends QtModal {
             return path;
           },
         };
-        this.status("Capturing pictures...");
+        this.status(t("import-modal_0168"));
         const withPictures = await readPdfPages(src.buf, this.meta.pages, (m) => !this.closed && this.status(m), cap, this.pdfPassword);
         pages = withPictures.pages;
         figCount = withPictures.figCount;
@@ -1786,7 +1776,7 @@ class PdfImportModal extends QtModal {
     this.trackArtifact(textPath);
     await vault.create(textPath, pages.map((pg) => `--- Page ${pg.n} ---\n${pg.text.trim()}`).join("\n\n"));
 
-    this.status("Starting OpenCode...");
+          this.status(t("import-modal_0169"));
     await this.awaitCancellable(p.ensureOpenCode((m) => !this.closed && this.status(m)));
     const oc = p.openCode();
     await this.awaitCancellable(ensureProviders(oc));
@@ -1833,7 +1823,9 @@ class PdfImportModal extends QtModal {
         if (quota) {
           this.agentSendError = null;
           this.abortAgent();
-          this.status(`The free model ${failingModel.replace(/^.*\//, "")} is out of quota, so this file is being started again with ${quota.replace(/^.*\//, "")}...`);
+          const failingShort = failingModel.replace(/^.*\//, "");
+          const quotaShort = quota.replace(/^.*\//, "");
+          this.status(t("import-modal_0170", { from: failingShort, to: quotaShort }));
           client = p.openCode();
           const fresh = await this.awaitCancellable(client.createSession(`Import ${sourceName}`));
           mySid = fresh && fresh.id;
@@ -1846,7 +1838,7 @@ class PdfImportModal extends QtModal {
         // notes exist yet, so nothing is duplicated. One restart per file.
         if (e && e.agentStalled && !restarted && !this.closed && typeof p.recoverAiConnection === "function") {
           restarted = true;
-          this.status("The agent stopped answering, so OpenCode is being restarted, and this file is being started again...");
+          this.status(t("import-modal_0171"));
           const recovered = await this.awaitCancellable(p.recoverAiConnection(e, { onNotice: (m) => !this.closed && this.status(m) }));
           if (recovered) {
             this.agentSendError = null;
@@ -1869,7 +1861,7 @@ class PdfImportModal extends QtModal {
       if (this.isStopError(e)) throw e;
       /* the model name is only for the label */
     }
-    this.status("Checking the notes...");
+    this.status(t("import-modal_0172"));
     await this.awaitCancellable(sleep(1500));
     this.throwIfCancelled();
     const model2 = str(this.importModel).trim() || str(ai.model).trim() || modelFromMessages(msgs) || "the AI model set up in OpenCode";
@@ -2107,7 +2099,7 @@ class PdfImportModal extends QtModal {
         // failed read is not proof the agent is idle, so it must not move the
         // idle verdict. Fail fast instead when contact is repeatedly lost.
         if (++pollFailures >= 5) {
-          this.status("Lost contact with OpenCode. Stopping this file...");
+          this.status(t("import-modal_0173"));
           this.abortAgent();
           throw new Error(this.lostContactText());
         }
@@ -2166,7 +2158,7 @@ class PdfImportModal extends QtModal {
       const assistant = [...(msgs || [])].reverse().find((m) => m && m.info && m.info.role === "assistant");
       const lines = partsToTurns(msgs).flatMap((t) => t.tools).slice(-6);
       const n = (await this.awaitCancellable(this.listNotes(folder))).length;
-      this.status(`The agent is working... ${n} note${n === 1 ? "" : "s"} written so far.`);
+      this.status(tp("import-modal_0174", n));
       if (this.activityEl) this.activityEl.setText(lines.join("\n"));
       const parts = (assistant && assistant.parts) || [];
       const running = parts.some((part) => part && part.type === "tool" && part.state && (part.state.status === "pending" || part.state.status === "running" || part.state.status === "streaming"));
@@ -2239,7 +2231,10 @@ class PdfImportModal extends QtModal {
         // The wait counts up, and a frozen server says so on the same line
         // before it is restarted and this same answer is asked again.
         let noteText = "";
-        const stopClock = this.waitClock(() => `Checking answer ${i + 1} of ${files.length}: ${base}...${noteText ? ` ${noteText}` : ""}`);
+        const stopClock = this.waitClock(() => {
+          const extra = noteText ? ` ${noteText}` : "";
+          return t("import-modal_0182", { index: i + 1, total: files.length, base, extra });
+        });
         try {
           await this.awaitCancellable(
             this.plugin.verifyDraftQuestions([draft], {
@@ -2324,7 +2319,7 @@ class PdfImportModal extends QtModal {
         el.empty();
         el.createEl("h3", { text: t("import-modal_0103", { made: r.made || 0, file: this.currentFileName() }) });
         el.createEl("p", { cls: "qt-hint", text: t("import-modal_0104", { index: this.batchIndex + 1, total: this.batchJobs.length }) });
-        this.status("Finished " + this.currentFileName() + ". Starting the next file...");
+        this.status(t("import-modal_0175", { name: this.currentFileName() }));
         this.scheduleNextBatch();
         return;
       }
@@ -2494,7 +2489,7 @@ class PdfImportModal extends QtModal {
           this.requestWithTimeout(
             extractNotesChunk(client, ch, keyText, carry),
             this.apiChunkTimeoutMs,
-            `The AI took too long to read pages ${ch[0].n}-${ch[ch.length - 1].n}.`
+            t("import-modal_0181", { range: `${ch[0].n}-${ch[ch.length - 1].n}` })
           )
         );
         blocks.push(...chunk);
@@ -2543,7 +2538,7 @@ class PdfImportModal extends QtModal {
     el.empty();
     this.headerEl = el.createEl("h3", { text: t("import-modal_0070") });
     this.statusEl = el.createDiv({ cls: "qt-hint", text: t("import-modal_0071") });
-    this.lastStatus = "Starting...";
+    this.lastStatus = t("import-modal_0054");
     const stop = el.createEl("button", { text: t("import-modal_0072"), cls: "qt-modal-btn" });
     stop.addEventListener("click", () => this.requestStop(this.plugin, "discard"));
     this.stopBtns = [stop];
@@ -2581,7 +2576,8 @@ class PdfImportModal extends QtModal {
   advanceBatch() {
     if (this.batchStopped) return this.finishBatch("stopped");
     if (this.batchIndex + 1 < this.batchJobs.length) {
-      this.status(`Finished ${this.file ? this.file.name : "this file"}. Starting the next file...`);
+      const finishedName = this.file ? this.file.name : t("import-modal_0176");
+      this.status(t("import-modal_0175", { name: finishedName }));
       this.scheduleNextBatch();
       return;
     }
@@ -2600,14 +2596,17 @@ class PdfImportModal extends QtModal {
     // The check has no time limit, so keep one line counting: a slow provider
     // must not leave a frozen sentence on screen, and closing the window stops
     // paying for checks whose results are no longer shown.
-    let label = `Checking answer 1 of ${drafts.length} without showing the key...`;
+    let label = t("import-modal_0183", { index: 1, total: drafts.length });
     let noteText = "";
-    const stopClock = this.waitClock(() => `${label}${noteText ? ` ${noteText}` : ""}`);
+    const stopClock = this.waitClock(() => {
+      const extra = noteText ? ` ${noteText}` : "";
+      return t("import-modal_0184", { label, extra });
+    });
     try {
       await this.plugin.verifyDraftQuestions(drafts, {
         model: this.importModel || undefined,
         onProgress: (n, total) => {
-          label = `Checking answer ${n} of ${total} without showing the key...`;
+          label = t("import-modal_0183", { index: n, total });
         },
         onNotice: (m) => {
           noteText = str(m);
@@ -2639,7 +2638,7 @@ class PdfImportModal extends QtModal {
         // not litter one empty folder per PDF. Notes that were written survive.
         if (!this.attemptWroteNotes()) this.cleanupArtifacts().catch(() => {});
       }
-      if (this.progress) this.progress.update(this.progressLabel, "Skipped: " + text, this.batchIndex / Math.max(1, this.batchJobs.length));
+      if (this.progress) this.progress.update(this.progressLabel, t("import-modal_0178", { text }), this.batchIndex / Math.max(1, this.batchJobs.length));
       const el = this.contentEl;
       el.empty();
       const failedJob = this.batchJobs[this.batchIndex] || {};
@@ -2665,7 +2664,7 @@ class PdfImportModal extends QtModal {
     const el = this.contentEl;
     this.reviewing = true;
     el.empty();
-    this.lastStatus = "Waiting for your review.";
+    this.lastStatus = t("import-modal_0179");
     if (this.batchMode && this.progress) this.progress.update(this.progressLabel, this.lastStatus, this.batchIndex / Math.max(1, this.batchJobs.length));
     if (this.batchMode) el.createEl("p", { cls: "qt-hint", text: t("import-modal_0116", { index: this.batchIndex + 1, total: this.batchJobs.length, name: this.currentFileName() }) });
     const items = this.items;
@@ -2712,14 +2711,15 @@ class PdfImportModal extends QtModal {
       cb.setAttribute("aria-label", t("import-modal_0157", { label: `${num}${text}` }));
       body.createDiv({ cls: "qt-imp-title", attr: { title: `${num}${text}` }, text: `${num}${text.length > 130 ? text.slice(0, 130) + "…" : text}` });
       const f = aiFlags(q.fm, q.sec);
-      const tags = [q.sec.choices.length ? `${q.sec.choices.length} choices` : "no answer choices"];
-      tags.push(!f.hasAnswer ? "no answer" : f.aiAnswer ? `answer ${str(q.fm.answer)} (written by AI)` : `answer ${str(q.fm.answer)} (from the file)`);
-      if (f.aiExp) tags.push("explanation written by AI");
+      const tags = [q.sec.choices.length ? tp("import-modal_0196", q.sec.choices.length) : t("import-modal_0197")];
+      const answerWord = str(q.fm.answer);
+      tags.push(!f.hasAnswer ? t("import-modal_0198") : f.aiAnswer ? t("import-modal_0199", { ans: answerWord }) : t("import-modal_0200", { ans: answerWord }));
+      if (f.aiExp) tags.push(t("import-modal_0201"));
       const v = q.verification;
-      if (v) tags.push(v.status === "match" ? "answer checked" : v.status === "mismatch" ? `answer check failed: AI chose ${v.answer}` : "answer check did not finish");
-      if (str(q.sec.stimulus).trim()) tags.push("has passage");
-      if (/!\[\[/.test(q.text)) tags.push("has picture");
-      if (/\[Figure not captured\]/i.test(q.sec.stimulus)) tags.push("figure missing");
+      if (v) tags.push(v.status === "match" ? t("import-modal_0202") : v.status === "mismatch" ? t("import-modal_0203", { ans: v.answer }) : t("import-modal_0204"));
+      if (str(q.sec.stimulus).trim()) tags.push(t("import-modal_0205"));
+      if (/!\[\[/.test(q.text)) tags.push(t("import-modal_0206"));
+      if (/\[Figure not captured\]/i.test(q.sec.stimulus)) tags.push(t("import-modal_0207"));
       body.createDiv({ cls: "qt-imp-tags", text: tags.join(" · ") });
     });
     const setAll = (v) => {
@@ -2796,7 +2796,8 @@ class PdfImportModal extends QtModal {
         if (!fl.hasAnswer) result.noAnswer++;
         result.made++;
         const eta = estimateRemainingText(createStartedAt, i + 1, chosen.length);
-        this.status(`Created ${result.made} of ${chosen.length}...${eta ? " " + eta : ""}`, 0.85 + 0.13 * ((i + 1) / Math.max(1, chosen.length)));
+        const createdSuffix = eta ? " " + eta : "";
+        this.status(t("import-modal_0180", { made: result.made, total: chosen.length, suffix: createdSuffix }), 0.85 + 0.13 * ((i + 1) / Math.max(1, chosen.length)));
         if (this.unattended && result.made % 10 === 0) await sleep(0);
       }
       await this.pruneImages(folder, result);

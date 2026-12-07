@@ -84,7 +84,7 @@ async function renderQuizPortBlock(plugin, source, el, ctx) {
     if (result.missed.length) {
       const missed = stage.createDiv({ cls: "qt-quizport-missed" });
       missed.createDiv({ cls: "qt-quizport-missed-title", text: tp("quizport-view_missed", result.missed.length) });
-      for (const at of result.missed) missed.createDiv({ cls: "qt-quizport-missed-item", text: `${at + 1}. ${active[at].prompt}` });
+      for (const at of result.missed) missed.createDiv({ cls: "qt-quizport-missed-item", text: t("quizport-view_0014", { n: at + 1, prompt: active[at].prompt }) });
       stage.createEl("button", { cls: "qt-quiz-submit", text: t("quizport-view_0009", { count: result.missed.length }) }).addEventListener("click", () => {
         active = result.missed.map((at) => active[at]);
         records = [];
@@ -102,7 +102,7 @@ async function renderQuizPortBlock(plugin, source, el, ctx) {
       return;
     }
     const question = active[index];
-    stage.createDiv({ cls: "qt-quiz-question", text: `${index + 1}. ${question.prompt}` });
+    stage.createDiv({ cls: "qt-quiz-question", text: t("quizport-view_0014", { n: index + 1, prompt: question.prompt }) });
     if (question.hint) {
       const hint = stage.createEl("button", { cls: "qt-quiz-submit qt-quizport-hint", text: t("quizport-view_0003") });
       hint.addEventListener("click", () => {
@@ -138,7 +138,7 @@ async function renderQuizPortBlock(plugin, source, el, ctx) {
       });
     };
     const buttons = question.choices.map((choice, at) => {
-      const button = choices.createEl("button", { cls: "qt-quiz-choice", text: `${LETTERS[at]}. ${choice.text}` });
+      const button = choices.createEl("button", { cls: "qt-quiz-choice", text: t("quizport-view_0015", { letter: LETTERS[at], text: choice.text }) });
       button.addEventListener("click", () => {
         if (locked) return;
         if (!question.multi) {

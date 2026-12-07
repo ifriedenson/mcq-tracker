@@ -154,7 +154,7 @@ class FolderFilterSuggest extends AbstractInputSuggest {
       .slice(0, 40);
   }
   renderSuggestion(o, el) {
-    el.setText(`${folderLabel(o.value, this.root)} (${o.count})`);
+    el.setText(t("modals_0004", { label: folderLabel(o.value, this.root), count: o.count }));
   }
   selectSuggestion(o) {
     this.inputEl.value = "";

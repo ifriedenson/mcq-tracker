@@ -1,8 +1,10 @@
 "use strict";
 const { ItemView } = require("obsidian");
 const { VIEW_TYPE_POMODORO } = require("./constants");
-const { phaseLabel } = require("./pomodoro");
 const { t, tp } = require("./strings");
+
+/* Phase names in the current language (pomodoro.js stays dependency-free). */
+const PHASE_KEYS = { work: "pomodoro-view_phase_work", short: "pomodoro-view_phase_short", long: "pomodoro-view_phase_long" };
 
 class PomodoroView extends ItemView {
   constructor(leaf, plugin) {
@@ -22,7 +24,7 @@ class PomodoroView extends ItemView {
   }
 
   getDisplayText() {
-    return "Pomodoro";
+    return t("pomodoro-view_0023");
   }
 
   getIcon() {
@@ -61,13 +63,13 @@ class PomodoroView extends ItemView {
     const refs = this.timerRefs;
     const elapsed = Math.min(data.phaseSeconds, Math.max(0, data.phaseSeconds - data.remaining));
     const percent = data.phaseSeconds ? Math.round((elapsed / data.phaseSeconds) * 1000) / 10 : 0;
-    refs.phase.setText(phaseLabel(data.phase));
+    refs.phase.setText(t(PHASE_KEYS[data.phase] || PHASE_KEYS.work)); // i18n-allow-dynamic: phase key comes from PHASE_KEYS above
     refs.clock.setText(data.display);
-    refs.progress.setAttr("aria-label", `${data.label} progress`);
+    refs.progress.setAttr("aria-label", t("pomodoro-view_0011", { label: data.label }));
     refs.progress.setAttr("aria-valuemin", "0");
     refs.progress.setAttr("aria-valuemax", String(data.phaseSeconds));
     refs.progress.setAttr("aria-valuenow", String(elapsed));
-    refs.progress.setAttr("aria-valuetext", `${data.display} remaining`);
+    refs.progress.setAttr("aria-valuetext", t("pomodoro-view_0012", { display: data.display }));
     refs.fill.style.width = `${percent}%`;
     refs.fill.toggleClass("is-running", data.running);
     refs.fill.toggleClass("is-break", data.phase !== "work");
@@ -77,10 +79,12 @@ class PomodoroView extends ItemView {
     } else {
       refs.fill.style.animationDelay = "";
     }
-    refs.status.setText(`${data.completed} completed · ${data.workSessions} work session${data.workSessions === 1 ? "" : "s"} · ${data.running ? "running" : "paused"}`
+    const runState = data.running ? t("pomodoro-view_0014") : t("pomodoro-view_0015");
+    refs.status.setText(
+      tp("pomodoro-view_0013", data.workSessions, { completed: data.completed, state: runState })
     );
-    refs.primary.setText(data.running ? "Pause" : data.remaining < data.phaseSeconds ? "Resume" : "Start");
-    if (this.lastPhase && data.phase !== this.lastPhase) refs.announce.setText(`${phaseLabel(data.phase)} started.`);
+    refs.primary.setText(data.running ? t("pomodoro-view_0016") : data.remaining < data.phaseSeconds ? t("pomodoro-view_0017") : t("pomodoro-view_0018"));
+    if (this.lastPhase && data.phase !== this.lastPhase) refs.announce.setText(t("pomodoro-view_0019", { phase: t(PHASE_KEYS[data.phase] || PHASE_KEYS.work) })); // i18n-allow-dynamic: phase key comes from PHASE_KEYS above
     this.lastPhase = data.phase;
   }
 
@@ -148,7 +152,7 @@ class PomodoroView extends ItemView {
     else {
       card.createDiv({
         cls: "qt-hint",
-        text: `Focus ${settings.workMinutes} min · short ${settings.shortBreakMinutes} min · long ${settings.longBreakMinutes} min every ${settings.longBreakEvery} sessions`,
+        text: t("pomodoro-view_0020", { work: settings.workMinutes, short: settings.shortBreakMinutes, long: settings.longBreakMinutes, every: settings.longBreakEvery }),
       });
     }
   }
@@ -164,13 +168,13 @@ class PomodoroView extends ItemView {
     for (const field of fields) {
       const row = form.createDiv({ cls: "qt-pomodoro-adjust-row" });
       const id = `qt-pomodoro-${field.key}`;
-      row.createEl("label", { text: `${field.label} (min)`, attr: { for: id } });
+      row.createEl("label", { text: t("pomodoro-view_0021", { label: field.label }), attr: { for: id } });
       inputs[field.key] = row.createEl("input", {
         type: "number",
         cls: "qt-input",
         attr: {
           id,
-          "aria-label": `${field.label} (min)`,
+          "aria-label": t("pomodoro-view_0021", { label: field.label }),
           name: `qt-pomodoro-${field.key}`,
           inputmode: "numeric",
           autocomplete: "off",
@@ -193,7 +197,7 @@ class PomodoroView extends ItemView {
         return !Number.isFinite(value) || value < 1 || value > 180 || Math.round(value) !== value;
       });
       if (bad) {
-        message.setText(`${bad.label} must be a whole number of minutes from 1 to 180.`);
+        message.setText(t("pomodoro-view_0022", { label: bad.label }));
         inputs[bad.key].focus();
         return;
       }

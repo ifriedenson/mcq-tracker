@@ -108,10 +108,11 @@ function renderDailySettings(containerEl, plugin, redisplay) {
         })
     );
 
-  const freezeText = daily.freezeEnabled ? ` · ${daily.freezes} freeze${daily.freezes === 1 ? "" : "s"}` : "";
+  const freezeText = daily.freezeEnabled ? tp("daily-quiz-settings_0033", daily.freezes) : "";
+  const doneWord = done ? t("daily-quiz-settings_0035") : t("daily-quiz-settings_0036");
   new Setting(containerEl)
     .setName(t("daily-quiz-settings_0016"))
-    .setDesc(`${streak} day${streak === 1 ? "" : "s"} · best ${daily.best}${freezeText} · ${done ? "today is complete" : "today is not complete yet"}`)
+    .setDesc(tp("daily-quiz-settings_0034", streak, { best: daily.best, freeze: freezeText, done: doneWord }))
     .addButton((button) => button.setButtonText(t("daily-quiz-settings_0017")).setCta().onClick(() => plugin.startDailyQuiz()))
     .addExtraButton((button) =>
       button
@@ -139,7 +140,7 @@ function renderDailySettings(containerEl, plugin, redisplay) {
   });
   new Setting(containerEl)
     .setName(t("daily-quiz-settings_0020"))
-    .setDesc(`${simpleToday.streak} day streak · best ${simple.best} · ${simpleToday.cards} cards and ${simpleToday.quizzes} quizzes today.`)
+    .setDesc(t("daily-quiz-settings_0037", { streak: simpleToday.streak, best: simple.best, cards: simpleToday.cards, quizzes: simpleToday.quizzes }))
     .addButton((button) =>
       button.setButtonText(t("daily-quiz-settings_0021")).onClick(async () => {
         const next = normalizeSimpleQuiz(st.simpleQuiz);
