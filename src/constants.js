@@ -59,6 +59,7 @@ const DEFAULT_SETTINGS = {
   showRibbonIcons: true, // show the plugin's ribbon buttons
   ribbonLayout: "grouped", // "grouped" (Today/Plan/Study hubs) | "classic" (one button per view)
   openPracticeOnStartUp: false, // open the practice view when the workspace is ready
+  language: "auto", // interface language: "auto" (Obsidian's language) | "en" | "es"
   support: { ...DEFAULT_SUPPORT }, // optional feedback/donation links; never automatic, never gating
   questionFolder: "",
   intervals: [1, 3, 7, 21, 60],

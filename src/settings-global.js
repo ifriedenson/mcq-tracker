@@ -270,6 +270,26 @@ function renderGlobalAbout(containerEl, plugin, redisplay) {
 
 function renderGeneral(containerEl, plugin, redisplay) {
   const st = plugin.settings;
+  const { t } = require("./strings");
+
+  new Setting(containerEl).setName(t("language_section")).setHeading();
+
+  new Setting(containerEl)
+    .setName(t("language_name"))
+    .setDesc(t("language_desc"))
+    .addDropdown((d) =>
+      d
+        .addOption("auto", t("language_auto", { lang: plugin.obsidianLanguageName() }))
+        .addOption("en", t("language_english"))
+        .addOption("es", t("language_spanish"))
+        .setValue(st.language === "en" || st.language === "es" ? st.language : "auto")
+        .onChange(async (v) => {
+          st.language = v === "en" || v === "es" ? v : "auto";
+          await plugin.save();
+          plugin.applyLanguage(plugin.resolveLanguage());
+          redisplay();
+        })
+    );
 
   new Setting(containerEl).setName("Everyday").setHeading();
 

@@ -99,6 +99,9 @@ class Plugin extends Base {
   addCommand(c) {
     this.commands.push(c);
   }
+  removeCommand(id) {
+    this.commands = this.commands.filter((c) => c && c.id !== id);
+  }
   addRibbonIcon() {}
   addSettingTab() {}
   registerView(type, fn) {
@@ -124,6 +127,9 @@ class TFile {}
 class TFolder {}
 
 const obsidian = {
+  getLanguage() {
+    return typeof globalThis.__mcqTestLanguage === "string" ? globalThis.__mcqTestLanguage : "en";
+  },
   Plugin,
   MarkdownRenderChild,
   ItemView: class extends Base {

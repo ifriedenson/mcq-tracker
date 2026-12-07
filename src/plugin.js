@@ -2,6 +2,7 @@
 const { QtModal } = require("./a11y");
 const { normalizeExamReadyPasses, renderMarkdownInto } = require("./view-helpers");
 const { Menu, Notice, Platform, Plugin, TFile, TFolder, requestUrl, stringifyYaml } = require("obsidian");
+const { languageForObsidianLocale, setLanguage, t } = require("./strings");
 const { OpenCodeManager } = require("./opencode-manager");
 const { releaseCommandPaletteShortcut, releaseCoreShortcuts } = require("./hotkey-cleanup");
 const { DEFAULT_SETTINGS, FILTER_FIELDS, FOLDER_AUTO_MAX, VIEW_TYPE, VIEW_TYPE_TODAY, VIEW_TYPE_CALENDAR, VIEW_TYPE_CARDS, VIEW_TYPE_REFERENCE, VIEW_TYPE_ASSIGNMENTS, VIEW_TYPE_STUDY_TOOLS, VIEW_TYPE_STUDY_WORKSPACE, VIEW_TYPE_REVIEW_CALENDAR, VIEW_TYPE_REVIEW_SIDEBAR, VIEW_TYPE_STUDY_STATS, VIEW_TYPE_LOCAL_EVENTS, VIEW_TYPE_POMODORO, VIEW_TYPE_FOCUS_DAY, VIEW_TYPE_TASK_LIST, VIEW_TYPE_RECENT_FILES, VIEW_TYPE_CAPABILITY_MAP, VIEW_TYPE_AGENT, VIEW_TYPE_IMPORT_WINDOW,
@@ -428,6 +429,28 @@ class QuestionTrackerPlugin extends Plugin {
     practiceFullscreen.setPracticeFullscreen(null, false);
     this.settingsTab = null;
     await this.loadSettings();
+    // Command defs are recorded so a language switch can re-register every
+    // command with its translated name; the wrapper is installed before the
+    // first addCommand below.
+    this._commandDefs = [];
+    this._commandIds = new Set();
+    this._reregisteringCommands = false;
+    const baseAddCommand = this.addCommand.bind(this);
+    this.addCommand = (def) => {
+      if (def && def.id) {
+        if (!this._reregisteringCommands) this._commandDefs.push(def);
+        this._commandIds.add(def.id);
+      }
+      return baseAddCommand(def);
+    };
+    this._viewTypes = [];
+    const baseRegisterView = this.registerView.bind(this);
+    this.registerView = (type, creator) => {
+      if (type && !this._viewTypes.includes(type)) this._viewTypes.push(type);
+      return baseRegisterView(type, creator);
+    };
+    this._keyedRibbons = [];
+    this.applyLanguage(this.resolveLanguage(), { silent: true });
     this.knowledgeRecord = knowledgeRecord.emptyRecord();
     this._knowledgeRecordLoaded = false;
     this._knowledgeRecordBuild = null;
@@ -4574,6 +4597,113 @@ class QuestionTrackerPlugin extends Plugin {
     if (el && typeof el.remove === "function") el.remove();
     if (this.ribbonButtons) delete this.ribbonButtons[id];
     if (this.ribbonAdded) delete this.ribbonAdded[id];
+  }
+
+  /** Adds one module's ribbon button by catalogue key, so it can be renamed. */
+  addModuleRibbonKey(id, icon, key, onClick) {
+    if (!this.ribbonKeys) this.ribbonKeys = {};
+    if (!this.ribbonKeys[id]) {
+      this.ribbonKeys[id] = key;
+      this.addModuleRibbon(id, icon, t(key), onClick); // i18n-allow-dynamic: key is the caller's catalogue key
+      const button = this.ribbonButtons && this.ribbonButtons[id];
+      if (button) this._keyedRibbons.push({ el: button, key });
+    }
+    return (this.ribbonButtons && this.ribbonButtons[id]) || null;
+  }
+
+  /** The interface language: the settings override, or Obsidian's own. */
+  resolveLanguage() {
+    const override = this.settings && this.settings.language;
+    if (override === "en" || override === "es") return override;
+    try {
+      const obsidian = require("obsidian");
+      if (obsidian && typeof obsidian.getLanguage === "function") {
+        return languageForObsidianLocale(obsidian.getLanguage());
+      }
+    } catch (e) { /* very old Obsidian without getLanguage: stay English */ }
+    return "en";
+  }
+
+  /** Obsidian's own interface language as a short display name. */
+  obsidianLanguageName() {
+    const names = {
+      en: "English", es: "Español", de: "Deutsch", fr: "Français", it: "Italiano",
+      pt: "Português", ru: "Русский", ja: "日本語", ko: "한국어", zh: "中文",
+      nl: "Nederlands", pl: "Polski", cs: "Čeština", uk: "Українська",
+    };
+    try {
+      const obsidian = require("obsidian");
+      if (obsidian && typeof obsidian.getLanguage === "function") {
+        const base = String(obsidian.getLanguage()).toLowerCase().split(/[-_]/)[0];
+        return names[base] || base || "English";
+      }
+    } catch (e) { /* very old Obsidian without getLanguage: stay English */ }
+    return "English";
+  }
+
+  /** Re-register every recorded command with its translated name. */
+  refreshCommands() {
+    if (typeof this.removeCommand !== "function") return false;
+    const defs = this._commandDefs.slice();
+    this._reregisteringCommands = true;
+    try {
+      for (const def of defs) {
+        if (def && def.id && this._commandIds.has(def.id)) this.removeCommand(def.id);
+      }
+      this._commandDefs = [];
+      this._commandIds = new Set();
+      for (const def of defs) {
+        if (!def || !def.id) continue;
+        const next = def.key ? Object.assign({}, def, { name: t(def.key) }) : def; // i18n-allow-dynamic: key recorded from the literal addCommand call site
+        this.addCommand(next);
+        this._commandIds.add(def.id);
+      }
+    } finally {
+      this._reregisteringCommands = false;
+    }
+    return true;
+  }
+
+  /**
+   * Switch the interface language everywhere Obsidian allows: commands,
+   * ribbon tooltips, open views, the settings tab and open QtModals.
+   * Modals without a refreshLanguage() override keep their language until
+   * they are reopened; the settings save is left to the caller.
+   */
+  applyLanguage(lang, opts = {}) {
+    const next = setLanguage(lang);
+    this.refreshCommands();
+    for (const { el, key } of this._keyedRibbons || []) {
+      if (!el) continue;
+      const text = t(key); // i18n-allow-dynamic: key recorded beside the ribbon button
+      if (typeof el.setAttr === "function") el.setAttr("aria-label", text);
+      else if (typeof el.setAttribute === "function") el.setAttribute("aria-label", text);
+      if (typeof el.setAttr === "function") el.setAttr("title", text);
+      else if (typeof el.setAttribute === "function") el.setAttribute("title", text);
+    }
+    for (const type of this._viewTypes || []) {
+      let leaves = [];
+      try {
+        leaves = this.app.workspace.getLeavesOfType(type) || [];
+      } catch (e) { /* workspace not ready in this host: skip */ }
+      for (const leaf of leaves) {
+        const view = leaf && leaf.view;
+        if (view && typeof view.render === "function") view.render();
+      }
+    }
+    if (this.settingsTab && typeof this.settingsTab.display === "function") {
+      this.settingsTab.display();
+    }
+    try {
+      const { QtModal } = require("./a11y");
+      for (const modal of QtModal.openModals || []) {
+        if (modal && typeof modal.refreshLanguage === "function") modal.refreshLanguage();
+      }
+    } catch (e) { /* a11y stays loaded in every host: unreachable */ }
+    if (!opts.silent && typeof Notice !== "undefined") {
+      new Notice(t("language_changed", { lang: next === "es" ? "Español" : "English" }));
+    }
+    return next;
   }
 
   /** Whether the ribbon groups views into Today / Plan / Study hubs. */

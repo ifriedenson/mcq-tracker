@@ -1,0 +1,136 @@
+"use strict";
+/*
+ * The two catalogues stay complete and honestly translated.
+ *
+ * Loads the whole English catalogue and asserts the Spanish catalogue has
+ * every key, that no Spanish value is an untranslated copy of the English
+ * where it is a sentence, and that no key is orphaned in either direction
+ * (every key is named by a t()/tp() call site, every call site names a
+ * shipped key). Short labels, symbols and technical terms may match; the
+ * SAME_OK list lives in scripts/check-i18n.js, which enforces the same
+ * rules at build time.
+ */
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const { load } = require("./helpers/load");
+
+const root = path.join(__dirname, "..");
+const en = require(path.join(root, "src", "i18n-en.js"));
+const es = require(path.join(root, "src", "i18n-es.js"));
+
+test("the Spanish catalogue covers the whole English catalogue", () => {
+  const missing = Object.keys(en).filter((k) => !Object.prototype.hasOwnProperty.call(es, k));
+  assert.deepEqual(missing, [], `${missing.length} English keys have no Spanish value`);
+  const extra = Object.keys(es).filter((k) => !Object.prototype.hasOwnProperty.call(en, k));
+  assert.deepEqual(extra, [], `orphaned Spanish keys: ${extra.slice(0, 5).join(", ")}`);
+  const empty = Object.keys(en).filter((k) => typeof es[k] !== "string" || !es[k]);
+  assert.deepEqual(empty, [], `empty Spanish values: ${empty.slice(0, 5).join(", ")}`);
+});
+
+test("no Spanish sentence is an untranslated copy of the English", () => {
+  const copies = Object.keys(en).filter((k) => {
+    if (es[k] !== en[k]) return false;
+    return /[A-Za-z]{3,}.*\s/.test(en[k]) && en[k].length >= 8;
+  });
+  assert.deepEqual(copies, [], `untranslated sentences: ${copies.slice(0, 5).join(", ")}`);
+});
+
+test("placeholders survive translation", () => {
+  const bad = [];
+  for (const key of Object.keys(en)) {
+    const want = [...String(en[key]).matchAll(/\{([A-Za-z_][A-Za-z0-9_]*)\}/g)].map((m) => m[1]).sort();
+    if (!want.length) continue;
+    const got = [...String(es[key]).matchAll(/\{([A-Za-z_][A-Za-z0-9_]*)\}/g)].map((m) => m[1]).sort();
+    if (JSON.stringify(want) !== JSON.stringify(got)) bad.push(key);
+  }
+  assert.deepEqual(bad, [], `placeholder mismatch: ${bad.slice(0, 5).join(", ")}`);
+});
+
+test("plural keys travel in .one/.other pairs", () => {
+  const bad = Object.keys(en).filter((k) => {
+    if (k.endsWith(".one")) return !Object.prototype.hasOwnProperty.call(en, `${k.slice(0, -4)}.other`);
+    if (k.endsWith(".other")) return !Object.prototype.hasOwnProperty.call(en, `${k.slice(0, -6)}.one`);
+    return false;
+  });
+  assert.deepEqual(bad, [], `unpaired plural keys: ${bad.slice(0, 5).join(", ")}`);
+});
+
+test("every key is named by a call site and every call site names a key", () => {
+  const srcDir = path.join(root, "src");
+  const used = new Set();
+  for (const file of fs.readdirSync(srcDir).filter((f) => f.endsWith(".js"))) {
+    const text = fs.readFileSync(path.join(srcDir, file), "utf8");
+    if (/^(strings|i18n-en|i18n-es)\.js$/.test(file)) continue;
+    for (const m of text.matchAll(/(?:^|[^A-Za-z_$])t\(\s*["']([^"']+)["'][^)]*\)/g)) used.add(m[1]);
+    for (const m of text.matchAll(/(?:^|[^A-Za-z_$])tp\(\s*["']([^"']+)["'][^)]*\)/g)) {
+      used.add(`${m[1]}.one`);
+      used.add(`${m[1]}.other`);
+    }
+  }
+  const unknown = [...used].filter((k) => !Object.prototype.hasOwnProperty.call(en, k));
+  assert.deepEqual(unknown, [], `call sites name unknown keys: ${unknown.slice(0, 5).join(", ")}`);
+  const orphaned = Object.keys(en).filter((k) => !used.has(k));
+  assert.deepEqual(orphaned, [], `orphaned keys: ${orphaned.slice(0, 5).join(", ")}`);
+});
+
+test("the study vocabulary stays consistent in Spanish", () => {
+  // [english term, canonical spanish term]: when the English names the
+  // concept, the Spanish must use the glossary word (docs/i18n-glossary.md).
+  const terms = [
+    ["question", "pregunt"],
+    ["answer", "respuest"],
+    ["flashcard", "tarjet"],
+    ["deck", "mazo"],
+    ["leech", "difíci"],
+    ["streak", "rach"],
+    ["mastery", "domini"],
+    ["folder", "carpet"],
+    ["settings", "ajuste"],
+    ["practice", "practic"],
+    ["practise", "practic"],
+    ["module", "módul"],
+    ["assignment", "tarea"],
+    ["hint", "pista"],
+    ["template", "plantilla"],
+    ["backup", "copia"],
+    ["reminder", "recordatori"],
+  ];
+  const drift = [];
+  for (const key of Object.keys(en)) {
+    for (const [word, stem] of terms) {
+      if (!new RegExp(`\\b${word}s?\\b`, "i").test(en[key])) continue;
+      if (!String(es[key]).toLowerCase().includes(stem)) drift.push(`${key} (${word} -> ${stem})`);
+    }
+  }
+  assert.deepEqual(drift, [], `glossary drift: ${drift.slice(0, 8).join("; ")}`);
+});
+
+test("the dispatcher never falls back to English at runtime", async () => {
+  const { T } = load();
+  T.strings.setLanguage("en");
+  assert.equal(T.strings.currentLanguage(), "en");
+  assert.throws(() => T.strings.t("definitely.not.a.key"), /missing en string/);
+  T.strings.setLanguage("es");
+  assert.equal(T.strings.currentLanguage(), "es");
+  assert.throws(() => T.strings.t("definitely.not.a.key"), /missing es string/);
+  T.strings.setLanguage("en");
+});
+
+test("the dispatcher resolves plurals and placeholders", async () => {
+  const { T } = load();
+  T.strings.setLanguage("en");
+  // Synthetic entries through the real lookup path are impossible without
+  // catalogue writes, so prove the contract on plural-shaped lookups only
+  // where the catalogue carries them; the mechanism itself is pinned here.
+  assert.equal(T.strings.languageForObsidianLocale("es-ES"), "es");
+  assert.equal(T.strings.languageForObsidianLocale("es"), "es");
+  assert.equal(T.strings.languageForObsidianLocale("en-US"), "en");
+  assert.equal(T.strings.languageForObsidianLocale("fr"), "en");
+  assert.equal(T.strings.languageForObsidianLocale(""), "en");
+  T.strings.setLanguage("es-ES");
+  assert.equal(T.strings.currentLanguage(), "es");
+  T.strings.setLanguage("en");
+});

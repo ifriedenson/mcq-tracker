@@ -1,0 +1,44 @@
+{
+  "language_section": {
+    "en": "Language",
+    "es": "Idioma",
+    "ctx": "settings section heading",
+    "vars": []
+  },
+  "language_name": {
+    "en": "Language",
+    "es": "Idioma",
+    "ctx": "settings row name",
+    "vars": []
+  },
+  "language_desc": {
+    "en": "Use Obsidian's language automatically, or force English or Spanish. Open panels switch right away.",
+    "es": "Usar el idioma de Obsidian automáticamente u obligar inglés o español. Los paneles abiertos cambian al momento.",
+    "ctx": "settings row description",
+    "vars": []
+  },
+  "language_auto": {
+    "en": "Same as Obsidian ({lang})",
+    "es": "Igual que Obsidian ({lang})",
+    "ctx": "dropdown option",
+    "vars": ["lang"]
+  },
+  "language_english": {
+    "en": "English",
+    "es": "English",
+    "ctx": "dropdown option",
+    "vars": []
+  },
+  "language_spanish": {
+    "en": "Spanish (Español)",
+    "es": "Español (Spanish)",
+    "ctx": "dropdown option",
+    "vars": []
+  },
+  "language_changed": {
+    "en": "Language switched to {lang}.",
+    "es": "Idioma cambiado a {lang}.",
+    "ctx": "Notice",
+    "vars": ["lang"]
+  }
+}

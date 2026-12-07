@@ -91,6 +91,12 @@ function describeDialog(modal, fallback) {
 /** A Modal whose container is named after it renders. */
 class QtModal extends Modal {
   /**
+   * Re-render this dialog in the current language. The default keeps the
+   * language the dialog opened with; dialogs whose content is fully rebuilt
+   * by a render-style method override this to call it.
+   */
+  refreshLanguage() {}
+  /**
    * Obsidian's Modal is not a Component, so handing `this` to
    * MarkdownRenderer warns and leaks whatever the rendered markdown registers.
    * Every dialog owns one Component for its rendered markdown instead, loaded
@@ -106,6 +112,7 @@ class QtModal extends Modal {
   open() {
     this.markdownComponent();
     const result = super.open();
+    QtModal.openModals.add(this);
     describeDialog(this);
     return result;
   }
@@ -113,6 +120,7 @@ class QtModal extends Modal {
     try {
       return super.close();
     } finally {
+      QtModal.openModals.delete(this);
       if (this.mdComponent instanceof Component) {
         this.mdComponent.unload();
         this.mdComponent = null;
@@ -132,5 +140,8 @@ class QtFuzzySuggestModal extends FuzzySuggestModal {
     return result;
   }
 }
+
+/** Every open QtModal, so a language switch can reach them. */
+QtModal.openModals = new Set();
 
 module.exports = { QtFuzzySuggestModal, QtModal, describeDialog };

@@ -237,6 +237,7 @@ const quickPractice = require("./quick-practice");
 const referenceData = require("./reference-data");
 const pdfAnnotations = require("./pdf-annotations");
 const pdfInk = require("./pdf-ink");
+const strings = require("./strings");
 const { PdfAnnotationModal } = require("./pdf-annotation-modal");
 const welcome = require("./welcome");
 const focus = require("./focus");
@@ -777,6 +778,7 @@ QuestionTrackerPlugin.__test = {
   get PdfInkModal() { return require("./pdf-ink-modal").PdfInkModal; },
   welcome,
   whatsNew,
+  strings,
   WelcomeModal,
   WhatsNewModal,
   hotkeyAudit,
