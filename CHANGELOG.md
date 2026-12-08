@@ -1,3 +1,14 @@
+## 1.310.1 - 2026-12-08
+
+- **The audit fixes, verified on screen.** A real-window Spanish pass
+  (1280px and 390px, screenshots in `docs/render-pass.md`) keyed the
+  strings it caught: the exam footer wrap, hub/workspace/review/practice/
+  reference/trend labels, the Insights empty state, and the settings mode
+  bar, overview copy and navigation labels.
+- **English is unchanged** apart from one grammar fix: “Copied 1
+  expressions” becomes “Copied 1 expression”. Notes, settings and review
+  schedules are untouched.
+
 ## 1.310.0 - 2026-12-08
 
 - **The interface speaks Spanish.** Every screen, command, notice and

@@ -14,6 +14,16 @@ const WHATS_NEW_STORAGE_KEY = "mcqTrackerWhatsNew";
 
 const RELEASES = [
   {
+    version: "1.310.1",
+    date: "December 8, 2026",
+    title: "The audit fixes, verified on screen",
+    bullets: [
+      "Spanish screens found in a real-window pass are now keyed: exam footer, hub, review and settings labels.",
+      "The settings navigation follows a mid-session language switch both ways.",
+      "English stays exactly as it was apart from one grammar fix.",
+    ],
+  },
+  {
     version: "1.310.0",
     date: "December 8, 2026",
     title: "The interface speaks Spanish",

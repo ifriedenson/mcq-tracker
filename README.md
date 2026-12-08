@@ -92,7 +92,7 @@ Use **Check for updates** on the Community plugins page. If you installed manual
 - **Your results live in your notes.** Attempts, dates, flags and review dates are written to the question note's properties, so you can query them with Bases or Dataview.
 - **The plugin's `data.json`** stores settings, presets, the running timer, local events, chat history and other plugin state. Your other notes stay ordinary Markdown.
 - **Main modules have clear defaults.** MCQ Tracker, Assignments, Flashcards and vocabulary, Calendar and Reference are on by default; only AI features stay opt-in. Turn modules on or off under **Settings → App & documents → Modules and global options → Modules**.
-- **English or Spanish interface.** The plugin follows Obsidian's own language out of the box, and **Settings → Global → Language** pins English or Español. Everything on screen switches; your notes, settings and review schedule stay exactly as they are.
+- **English or Spanish interface.** The plugin follows Obsidian's own language out of the box, and **Settings → Global → Language** pins English or Español. Everything on screen switches; your notes, settings and review schedule stay exactly as they are. 1.310.1 keys the strings a real-window Spanish pass caught (exam footer, hub/workspace/review/practice/reference labels, Insights empty state, settings navigation); English is unchanged apart from one grammar fix.
 - **Optional integrations stay optional.** AI, AnkiConnect, CouchDB sync and calendar feeds do nothing until you turn them on and configure them.
 
 ### Question note format

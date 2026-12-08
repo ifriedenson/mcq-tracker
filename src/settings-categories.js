@@ -16,7 +16,7 @@ const STUDY_TOOL_BY_ID = Object.fromEntries(STUDY_TOOL_SETTINGS_MODULES.map((mod
 function toolPage(id) {
   const module = STUDY_TOOL_BY_ID[id];
   if (!module) throw new Error(`settings: no study tool settings module named "${id}"`);
-  return { id, labelKey: module.labelKey, get label() { return t(module.labelKey); }, module: id, icon: module.icon };
+  return { id, labelKey: module.labelKey, get label() { return t(module.labelKey); }, module: id, icon: module.icon }; // i18n-allow-dynamic: module.labelKey is always one of the study-tool-settings labelKey literals
 }
 
 const CATEGORIES = [
@@ -129,7 +129,7 @@ function copyPage(category, page) {
     enumerable: true,
     configurable: true,
     get() {
-      return t(page.labelKey);
+      return t(page.labelKey); // i18n-allow-dynamic: page.labelKey is always one of the settings-categories labelKey literals
     },
   });
   return copy;
