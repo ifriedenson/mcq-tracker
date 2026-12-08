@@ -8,6 +8,7 @@
  * provider call and no file write.
  */
 const { str } = require("./util");
+const { t } = require("./strings");
 
 const MAX_TITLE = 80;
 const MAX_TEXT = 20000;
@@ -79,11 +80,11 @@ function forkPlan(messages, index, title) {
 }
 
 function reasonText(reason) {
-  if (reason === "no-messages") return "There is no conversation to branch yet.";
-  if (reason === "missing") return "That question is no longer in this transcript.";
-  if (reason === "not-user") return "Rewind and fork start from a question, not a reply.";
-  if (reason === "first") return "This is the first question. There is nothing before it to keep.";
-  return "That conversation could not be branched.";
+  if (reason === "no-messages") return t("chat-branches_0001");
+  if (reason === "missing") return t("chat-branches_0002");
+  if (reason === "not-user") return t("chat-branches_0003");
+  if (reason === "first") return t("chat-branches_0004");
+  return t("chat-branches_0005");
 }
 
 module.exports = {

@@ -6,6 +6,7 @@
  * and the status bar should show a quiet nudge, at most once per local day.
  */
 const { fmtDate, str } = require("./util");
+const { t, tp } = require("./strings");
 
 const DEFAULT_REMINDER = {
   enabled: false,
@@ -32,9 +33,9 @@ function reminderText(counts) {
   const due = Math.max(0, Math.round(Number(c.due) || 0));
   const fresh = Math.max(0, Math.round(Number(c.fresh) || 0));
   const daily = c.daily === true;
-  if (due > 0) return `${due} question${due === 1 ? "" : "s"} due today`;
-  if (fresh > 0) return `${fresh} new question${fresh === 1 ? "" : "s"} ready`;
-  if (daily) return "Today's daily quiz is ready";
+  if (due > 0) return tp("reminder_0001", due);
+  if (fresh > 0) return tp("reminder_0002", fresh);
+  if (daily) return t("reminder_0003");
   return "";
 }
 

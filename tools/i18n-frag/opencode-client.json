@@ -1,1 +1,19 @@
-{}
+{
+  "opencode-client_0001": {
+    "en": "{label} timed out after {duration}.",
+    "es": "{label} agotó el tiempo de espera tras {duration}.",
+    "ctx": "request timeout error",
+    "vars": [
+      "label",
+      "duration"
+    ]
+  },
+  "opencode-client_0002": {
+    "en": "OpenCode accepted the request but wrote nothing new for {duration}. Check that OpenCode is still running and a provider is connected, then try again.",
+    "es": "OpenCode aceptó la petición pero no escribió nada nuevo en {duration}. Comprueba que OpenCode siga en ejecución y que haya un proveedor conectado, e inténtalo de nuevo.",
+    "ctx": "idle provider error",
+    "vars": [
+      "duration"
+    ]
+  }
+}

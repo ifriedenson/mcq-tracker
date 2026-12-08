@@ -489,9 +489,9 @@
   },
   "settings-tab_0082": {
     "en": "## Captured thought\n{{thought}}",
-    "ctx": ".setPlaceholder @670",
-    "vars": [],
-    "es": "## Idea capturada\n{{thought}}"
+    "es": "## Captured thought\n{{thought}}",
+    "ctx": "note template placeholder (mirrors canonical default)",
+    "vars": []
   },
   "settings-tab_0083": {
     "en": "Explanation after answering",

@@ -28,5 +28,35 @@
     "ctx": "prop label: @19",
     "vars": [],
     "es": "Tareas"
+  },
+  "calendar-merge_0006": {
+    "en": "classes and exams",
+    "es": "clases y exámenes",
+    "ctx": "layer aria classes",
+    "vars": []
+  },
+  "calendar-merge_0007": {
+    "en": "planned study blocks",
+    "es": "bloques de estudio planificados",
+    "ctx": "layer aria planned",
+    "vars": []
+  },
+  "calendar-merge_0008": {
+    "en": "local events",
+    "es": "eventos locales",
+    "ctx": "layer aria events",
+    "vars": []
+  },
+  "calendar-merge_0009": {
+    "en": "review due",
+    "es": "repaso pendiente",
+    "ctx": "layer aria review",
+    "vars": []
+  },
+  "calendar-merge_0010": {
+    "en": "study tasks",
+    "es": "tareas de estudio",
+    "ctx": "layer aria tasks",
+    "vars": []
   }
 }

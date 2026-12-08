@@ -2,6 +2,7 @@
 const { requestUrl } = require("obsidian");
 const { sleep, str } = require("./util");
 const { safeApiBase } = require("./url-safety");
+const { t } = require("./strings");
 const { extractRationale } = require("./notes");
 const { roleInstruction, commandReference } = require("./tutor-presets");
 const { chunksFromStream, sseData } = require("./chat-stream");
@@ -33,7 +34,7 @@ function durationLabel(ms) {
 function bounded(promise, ms, label) {
   let timer = null;
   const limit = new Promise((_, reject) => {
-    timer = setTimeout(() => reject(new Error(`${label} timed out after ${durationLabel(ms)}.`)), ms);
+    timer = setTimeout(() => reject(new Error(t("opencode-client_0001", { label, duration: durationLabel(ms) }))), ms);
   });
   return Promise.race([promise, limit]).finally(() => {
     if (timer) clearTimeout(timer);
@@ -403,9 +404,7 @@ class OpenCodeClient {
         } catch (abortError) {
           /* the abort is cleanup; the silence is the error */
         }
-        throw new Error(
-          `OpenCode accepted the request but wrote nothing new for ${durationLabel(idleMs)}. Check that OpenCode is still running and a provider is connected, then try again.`
-        );
+        throw new Error(t("opencode-client_0002", { duration: durationLabel(idleMs) }));
       }
     }
     } finally {

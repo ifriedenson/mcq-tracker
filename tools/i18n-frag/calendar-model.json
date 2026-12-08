@@ -60,5 +60,322 @@
     "ctx": "prop label : @458",
     "vars": [],
     "es": "Otro"
+  },
+  "calendar-model_0011": {
+    "en": "January",
+    "es": "enero",
+    "ctx": "month January",
+    "vars": []
+  },
+  "calendar-model_0012": {
+    "en": "February",
+    "es": "febrero",
+    "ctx": "month February",
+    "vars": []
+  },
+  "calendar-model_0013": {
+    "en": "March",
+    "es": "marzo",
+    "ctx": "month March",
+    "vars": []
+  },
+  "calendar-model_0014": {
+    "en": "April",
+    "es": "abril",
+    "ctx": "month April",
+    "vars": []
+  },
+  "calendar-model_0015": {
+    "en": "May",
+    "es": "mayo",
+    "ctx": "month May",
+    "vars": []
+  },
+  "calendar-model_0016": {
+    "en": "June",
+    "es": "junio",
+    "ctx": "month June",
+    "vars": []
+  },
+  "calendar-model_0017": {
+    "en": "July",
+    "es": "julio",
+    "ctx": "month July",
+    "vars": []
+  },
+  "calendar-model_0018": {
+    "en": "August",
+    "es": "agosto",
+    "ctx": "month August",
+    "vars": []
+  },
+  "calendar-model_0019": {
+    "en": "September",
+    "es": "septiembre",
+    "ctx": "month September",
+    "vars": []
+  },
+  "calendar-model_0020": {
+    "en": "October",
+    "es": "octubre",
+    "ctx": "month October",
+    "vars": []
+  },
+  "calendar-model_0021": {
+    "en": "November",
+    "es": "noviembre",
+    "ctx": "month November",
+    "vars": []
+  },
+  "calendar-model_0022": {
+    "en": "December",
+    "es": "diciembre",
+    "ctx": "month December",
+    "vars": []
+  },
+  "calendar-model_0023": {
+    "en": "Mon",
+    "es": "lun.",
+    "ctx": "short Monday",
+    "vars": []
+  },
+  "calendar-model_0024": {
+    "en": "Tue",
+    "es": "mar.",
+    "ctx": "short Tuesday",
+    "vars": []
+  },
+  "calendar-model_0025": {
+    "en": "Wed",
+    "es": "mié.",
+    "ctx": "short Wednesday",
+    "vars": []
+  },
+  "calendar-model_0026": {
+    "en": "Thu",
+    "es": "jue.",
+    "ctx": "short Thursday",
+    "vars": []
+  },
+  "calendar-model_0027": {
+    "en": "Fri",
+    "es": "vie.",
+    "ctx": "short Friday",
+    "vars": []
+  },
+  "calendar-model_0028": {
+    "en": "Sat",
+    "es": "sáb.",
+    "ctx": "short Saturday",
+    "vars": []
+  },
+  "calendar-model_0029": {
+    "en": "Sun",
+    "es": "dom.",
+    "ctx": "short Sunday",
+    "vars": []
+  },
+  "calendar-model_0030": {
+    "en": "Monday",
+    "es": "lunes",
+    "ctx": "full Monday",
+    "vars": []
+  },
+  "calendar-model_0031": {
+    "en": "Tuesday",
+    "es": "martes",
+    "ctx": "full Tuesday",
+    "vars": []
+  },
+  "calendar-model_0032": {
+    "en": "Wednesday",
+    "es": "miércoles",
+    "ctx": "full Wednesday",
+    "vars": []
+  },
+  "calendar-model_0033": {
+    "en": "Thursday",
+    "es": "jueves",
+    "ctx": "full Thursday",
+    "vars": []
+  },
+  "calendar-model_0034": {
+    "en": "Friday",
+    "es": "viernes",
+    "ctx": "full Friday",
+    "vars": []
+  },
+  "calendar-model_0035": {
+    "en": "Saturday",
+    "es": "sábado",
+    "ctx": "full Saturday",
+    "vars": []
+  },
+  "calendar-model_0036": {
+    "en": "Sunday",
+    "es": "domingo",
+    "ctx": "full Sunday",
+    "vars": []
+  },
+  "calendar-model_0037": {
+    "en": "{month} {year}",
+    "es": "{month} de {year}",
+    "ctx": "month heading",
+    "vars": [
+      "month",
+      "year"
+    ]
+  },
+  "calendar-model_0038": {
+    "en": "{weekday}, {month} {day}, {year}",
+    "es": "{weekday}, {day} de {month} de {year}",
+    "ctx": "day heading",
+    "vars": [
+      "weekday",
+      "month",
+      "day",
+      "year"
+    ]
+  },
+  "calendar-model_0039": {
+    "en": "After term",
+    "es": "Fuera del periodo lectivo",
+    "ctx": "past-term label",
+    "vars": []
+  },
+  "calendar-model_0040": {
+    "en": "Before term",
+    "es": "Antes del periodo lectivo",
+    "ctx": "pre-term label",
+    "vars": []
+  },
+  "calendar-model_0041": {
+    "en": "Week {n}",
+    "es": "Semana {n}",
+    "ctx": "term week",
+    "vars": [
+      "n"
+    ]
+  },
+  "calendar-model_0042": {
+    "en": "{base} · {label}",
+    "es": "{base} · {label}",
+    "ctx": "term week with reading",
+    "vars": [
+      "base",
+      "label"
+    ]
+  },
+  "calendar-model_0043": {
+    "en": "Reading week",
+    "es": "Semana de repaso",
+    "ctx": "reading-week fallback",
+    "vars": []
+  },
+  "calendar-model_0044": {
+    "en": "Calendar feed",
+    "es": "Calendario suscrito",
+    "ctx": "source fallback feed",
+    "vars": []
+  },
+  "calendar-model_0045": {
+    "en": "Schedule file",
+    "es": "Archivo de horario",
+    "ctx": "source fallback file",
+    "vars": []
+  },
+  "calendar-model_0048": {
+    "en": "AM",
+    "es": "a. m.",
+    "ctx": "meridiem am",
+    "vars": []
+  },
+  "calendar-model_0049": {
+    "en": "PM",
+    "es": "p. m.",
+    "ctx": "meridiem pm",
+    "vars": []
+  },
+  "calendar-model_0050": {
+    "en": "{base} (exam)",
+    "es": "{base} (examen)",
+    "ctx": "exam category",
+    "vars": [
+      "base"
+    ]
+  },
+  "calendar-model_0051": {
+    "en": "{hours}h {rest}m",
+    "es": "{hours} h {rest} min",
+    "ctx": "gap hours+minutes",
+    "vars": [
+      "hours",
+      "rest"
+    ]
+  },
+  "calendar-model_0052": {
+    "en": "{hours}h",
+    "es": "{hours} h",
+    "ctx": "gap whole hours",
+    "vars": [
+      "hours"
+    ]
+  },
+  "calendar-model_0053": {
+    "en": "{rest}m",
+    "es": "{rest} min",
+    "ctx": "gap minutes",
+    "vars": [
+      "rest"
+    ]
+  },
+  "calendar-model_0054": {
+    "en": "less than a minute",
+    "es": "menos de un minuto",
+    "ctx": "duration under a minute",
+    "vars": []
+  },
+  "calendar-model_0055": {
+    "en": "{n} min",
+    "es": "{n} min",
+    "ctx": "duration minutes",
+    "vars": [
+      "n"
+    ]
+  },
+  "calendar-model_0056": {
+    "en": "{h} h {mm} m",
+    "es": "{h} h {mm} min",
+    "ctx": "duration hours",
+    "vars": [
+      "h",
+      "mm"
+    ]
+  },
+  "calendar-model_0057": {
+    "en": "past",
+    "es": "pasado",
+    "ctx": "exam countdown past",
+    "vars": []
+  },
+  "calendar-model_0058": {
+    "en": "today",
+    "es": "hoy",
+    "ctx": "exam countdown today",
+    "vars": []
+  },
+  "calendar-model_0059": {
+    "en": "tomorrow",
+    "es": "mañana",
+    "ctx": "exam countdown tomorrow",
+    "vars": []
+  },
+  "calendar-model_0060": {
+    "en": "in {n} days",
+    "es": "dentro de {n} días",
+    "ctx": "exam countdown future",
+    "vars": [
+      "n"
+    ]
   }
 }

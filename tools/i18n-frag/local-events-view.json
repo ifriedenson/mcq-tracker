@@ -194,5 +194,11 @@
     "vars": [
       "title"
     ]
+  },
+  "local-events-view_0033": {
+    "en": "All day",
+    "es": "Todo el día",
+    "ctx": "all-day event fallback",
+    "vars": []
   }
 }

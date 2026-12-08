@@ -123,12 +123,12 @@ function estimateSpeechSeconds(text, rate, options) {
 
 function durationLabel(seconds) {
   const total = Math.max(0, Math.round(Number(seconds) || 0));
-  if (!total) return "0 s";
+  if (!total) return t("read-aloud_0006");
   const minutes = Math.floor(total / 60);
   const rest = total % 60;
-  if (!minutes) return `${rest} s`;
-  if (!rest) return `${minutes} min`;
-  return `${minutes} min ${rest} s`;
+  if (!minutes) return t("read-aloud_0007", { rest });
+  if (!rest) return t("read-aloud_0008", { minutes });
+  return t("read-aloud_0009", { minutes, rest });
 }
 
 /**

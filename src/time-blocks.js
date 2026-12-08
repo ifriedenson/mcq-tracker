@@ -136,12 +136,17 @@ function durationMinutes(block) {
   return start >= 0 && end > start ? end - start : 0;
 }
 
+const TB_DAY_KEY = { Sun: "time-blocks_0008", Mon: "time-blocks_0009", Tue: "time-blocks_0010", Wed: "time-blocks_0011", Thu: "time-blocks_0012", Fri: "time-blocks_0013", Sat: "time-blocks_0014" }; // i18n-allow-dynamic: values are always the literals above
+function dayListLabel(days) {
+  return days.map((day) => t(TB_DAY_KEY[WEEKDAY_NAMES[day]])).join(", "); // i18n-allow-dynamic: WEEKDAY_NAMES[day] is always one of the TB_DAY_KEY literals
+}
 function durationLabel(minutes) {
   const value = Math.max(0, Math.round(Number(minutes) || 0));
-  if (value < 60) return `${value} min`;
+  if (value < 60) return t("time-blocks_0005", { value });
   const hours = Math.floor(value / 60);
   const rest = value % 60;
-  return `${hours}h${rest ? ` ${rest}m` : ""}`;
+  const restBit = rest ? t("time-blocks_0007", { rest }) : "";
+  return t("time-blocks_0006", { hours, rest: restBit });
 }
 
 function enabledValue(value) {
@@ -1113,9 +1118,12 @@ function parseRoutineRule(value) {
   }
   if (!days.length) return null;
   days.sort((a, b) => a - b);
-  return { days, monthlyDay: 0, label: days.map((day) => WEEKDAY_NAMES[day]).join(", ") };
+  return { days, monthlyDay: 0, label: dayListLabel(days) };
 }
 
+// NOTE-FORMAT CANONICAL: routinesMarkdown() writes `## ${label}` headings
+// that parseRoutineRule() reads back with English patterns, so this stays
+// English in both languages (a Spanish heading would not reparse).
 function routineRuleLabel(routine) {
   if (routine.monthlyDay) return `Monthly on ${routine.monthlyDay}`;
   const days = Array.isArray(routine.days) ? routine.days : [];

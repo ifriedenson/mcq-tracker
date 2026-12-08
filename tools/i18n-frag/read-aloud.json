@@ -28,5 +28,36 @@
     "ctx": "prop label: @24",
     "vars": [],
     "es": "Puntos clave"
+  },
+  "read-aloud_0006": {
+    "en": "0 s",
+    "es": "0 s",
+    "ctx": "zero duration",
+    "vars": []
+  },
+  "read-aloud_0007": {
+    "en": "{rest} s",
+    "es": "{rest} s",
+    "ctx": "seconds duration",
+    "vars": [
+      "rest"
+    ]
+  },
+  "read-aloud_0008": {
+    "en": "{minutes} min",
+    "es": "{minutes} min",
+    "ctx": "whole minutes duration",
+    "vars": [
+      "minutes"
+    ]
+  },
+  "read-aloud_0009": {
+    "en": "{minutes} min {rest} s",
+    "es": "{minutes} min {rest} s",
+    "ctx": "minutes and seconds duration",
+    "vars": [
+      "minutes",
+      "rest"
+    ]
   }
 }

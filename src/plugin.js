@@ -8059,7 +8059,7 @@ class QuestionTrackerPlugin extends Plugin {
     const paths = [];
     const errors = [];
     const aiGenerated = opts.ai === true || opts.aiGenerated === true || list.some((item) => item && (item.aiGenerated || item.verification));
-    if (!list.length) return { created: 0, paths, errors: ["There are no questions to write."], duplicates: 0 };
+    if (!list.length) return { created: 0, paths, errors: [t("plugin_0732")], duplicates: 0 };
     await ensureFolder(this.app, folder);
     let duplicates = 0;
     let pending = list;
@@ -8103,7 +8103,7 @@ class QuestionTrackerPlugin extends Plugin {
       this.recordAiWrite(makeAiWriteRecord({
         kind: "questions",
         model: opts.model || list.map((item) => item && item.aiGenerated).find(Boolean) || this.aiModelLabel("generation"),
-        summary: opts.summary || "AI-generated questions",
+        summary: opts.summary || t("plugin_0733"),
         paths,
       }));
     }

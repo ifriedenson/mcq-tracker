@@ -31,6 +31,7 @@ const {
   upcomingExams,
   parseClassDetails,
   weekdayLabels,
+  SHORT_DAY_KEY,
 } = require("./calendar-model");
 const { isAttachedToExam, recommendApResource, recommendStudyResource, resourceTitle } = require("./ap-exam-resources");
 const { isAttachedToStudySlot } = require("./ap-resource-notes");
@@ -480,7 +481,7 @@ function renderLayerChips(plugin, container, layers) {
     const chip = bar.createEl("button", { cls: `uni-layer-chip${on ? " is-active" : ""}`, text: layer.label });
     chip.setAttr("type", "button");
     chip.setAttr("aria-pressed", on ? "true" : "false");
-    chip.setAttr("title", (on ? t("calendar-view_0153") : t("calendar-view_0154")) + " " + layer.aria);
+    chip.setAttr("title", (on ? t("calendar-view_0153") : t("calendar-view_0154")) + " " + t(layer.ariaKey)); // i18n-allow-dynamic: ariaKey is one of the calendar-merge_0006-0010 literals
     chip.addEventListener("click", async () => {
       const current = calendarMerge.normalizeLayers(plugin.settings.calendar && plugin.settings.calendar.layers);
       current[layer.id] = !on;
@@ -730,9 +731,10 @@ class CalendarView extends ItemView {
     const weekdays = grid.createDiv({ cls: "uni-weekdays-row" });
     weekdays.setAttr("role", "row");
     for (const label of weekdayLabels(settings.firstDayOfWeek)) {
-      const head = weekdays.createDiv({ text: str(label).slice(0, 2) });
+      const dayName = t(SHORT_DAY_KEY[label]); // i18n-allow-dynamic: label is always one of the SHORT_DAY_KEY literals
+      const head = weekdays.createDiv({ text: str(dayName).slice(0, 2) });
       head.setAttr("role", "columnheader");
-      head.setAttr("aria-label", str(label));
+      head.setAttr("aria-label", str(dayName));
     }
 
     const cells = compactMonthCells(this.cursor.getFullYear(), this.cursor.getMonth(), settings.firstDayOfWeek);

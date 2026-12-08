@@ -44,6 +44,7 @@ const SAME_OK = new Set([
   // Brand-plus-value templates that must stay identical.
   "AnkiConnect: {url}",
   // Code defaults mirrored verbatim (translating them would fork behavior).
+  "## Captured thought\n{{thought}}",
   "Study tasks.md",
   "New block",
   "Vision OCR",

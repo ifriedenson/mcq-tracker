@@ -5328,5 +5328,17 @@
       "title",
       "key"
     ]
+  },
+  "plugin_0732": {
+    "en": "There are no questions to write.",
+    "es": "No hay preguntas para escribir.",
+    "ctx": "quick-add empty error",
+    "vars": []
+  },
+  "plugin_0733": {
+    "en": "AI-generated questions",
+    "es": "Preguntas generadas por IA",
+    "ctx": "AI write record summary default",
+    "vars": []
   }
 }

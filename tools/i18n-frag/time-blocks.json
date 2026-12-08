@@ -24,5 +24,72 @@
       "day"
     ],
     "es": "Mensual el {day}"
+  },
+  "time-blocks_0005": {
+    "en": "{value} min",
+    "es": "{value} min",
+    "ctx": "duration under an hour",
+    "vars": [
+      "value"
+    ]
+  },
+  "time-blocks_0006": {
+    "en": "{hours}h{rest}",
+    "es": "{hours} h{rest}",
+    "ctx": "duration hours plus optional minutes",
+    "vars": [
+      "hours",
+      "rest"
+    ]
+  },
+  "time-blocks_0007": {
+    "en": " {rest}m",
+    "es": " {rest} min",
+    "ctx": "duration minutes bit",
+    "vars": [
+      "rest"
+    ]
+  },
+  "time-blocks_0008": {
+    "en": "Sun",
+    "es": "dom.",
+    "ctx": "short weekday",
+    "vars": []
+  },
+  "time-blocks_0009": {
+    "en": "Mon",
+    "es": "lun.",
+    "ctx": "short weekday",
+    "vars": []
+  },
+  "time-blocks_0010": {
+    "en": "Tue",
+    "es": "mar.",
+    "ctx": "short weekday",
+    "vars": []
+  },
+  "time-blocks_0011": {
+    "en": "Wed",
+    "es": "mié.",
+    "ctx": "short weekday",
+    "vars": []
+  },
+  "time-blocks_0012": {
+    "en": "Thu",
+    "es": "jue.",
+    "ctx": "short weekday",
+    "vars": []
+  },
+  "time-blocks_0013": {
+    "en": "Fri",
+    "es": "vie.",
+    "ctx": "short weekday",
+    "vars": []
+  },
+  "time-blocks_0014": {
+    "en": "Sat",
+    "es": "sáb.",
+    "ctx": "short weekday",
+    "vars": []
   }
 }

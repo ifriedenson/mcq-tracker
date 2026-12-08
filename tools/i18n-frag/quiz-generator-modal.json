@@ -594,13 +594,13 @@
   },
   "quiz-generator-modal_0052": {
     "en": "Question brief (required)",
-    "es": "Descripción breve (obligatoria)",
+    "es": "Descripción breve de las preguntas (obligatoria)",
     "ctx": "brief label for prompt source (human)",
     "vars": []
   },
   "quiz-generator-modal_0053": {
     "en": "Question brief (optional)",
-    "es": "Descripción breve (opcional)",
+    "es": "Descripción breve de las preguntas (opcional)",
     "ctx": "brief label for other sources (human)",
     "vars": []
   },
@@ -686,7 +686,7 @@
   },
   "quiz-generator-modal_0065": {
     "en": " · {review} marked for review after an answer check disagreed",
-    "es": " · {review} pendientes de revisión (la comprobación no coincidió)",
+    "es": " · {review} pendientes de revisión tras una comprobación de respuestas que no coincidió",
     "ctx": "review flag suffix (human)",
     "vars": [
       "review"

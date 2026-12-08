@@ -109,6 +109,11 @@ const DEFAULT_CALENDAR_SETTINGS = {
 };
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+// Display names for MONTHS/WEEKDAYS indexes. The arrays above stay English:
+// weekdayLabels() output and Routines-style parsing are pinned by tests.
+const MONTH_KEY = { January: "calendar-model_0011", February: "calendar-model_0012", March: "calendar-model_0013", April: "calendar-model_0014", May: "calendar-model_0015", June: "calendar-model_0016", July: "calendar-model_0017", August: "calendar-model_0018", September: "calendar-model_0019", October: "calendar-model_0020", November: "calendar-model_0021", December: "calendar-model_0022" };
+const SHORT_DAY_KEY = { Mon: "calendar-model_0023", Tue: "calendar-model_0024", Wed: "calendar-model_0025", Thu: "calendar-model_0026", Fri: "calendar-model_0027", Sat: "calendar-model_0028", Sun: "calendar-model_0029" };
+const FULL_DAY_KEY = { Monday: "calendar-model_0030", Tuesday: "calendar-model_0031", Wednesday: "calendar-model_0032", Thursday: "calendar-model_0033", Friday: "calendar-model_0034", Saturday: "calendar-model_0035", Sunday: "calendar-model_0036" }; // i18n-allow-dynamic: values are always the literals above
 const WEEKDAYS = { monday: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], sunday: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] };
 
 const subjectKey = (s) => str(s).trim().toLowerCase().replace(/\s+/g, " ");
@@ -206,7 +211,7 @@ function mergeCalendarSettings(saved) {
     .filter((s) => s && (s.type === "url" ? s.url : s.content))
     .map((s, i) => ({
       id: str(s.id) || `src${i}`,
-      name: str(s.name) || (s.type === "url" ? "Calendar feed" : "Schedule file"),
+      name: str(s.name) || (s.type === "url" ? t("calendar-model_0044") : t("calendar-model_0045")),
       type: s.type === "url" ? "url" : "file",
       path: normalizeFolder(s.path),
       url: str(s.url),
@@ -323,10 +328,10 @@ function termWeekInfo(settings, key) {
 /** `Week 6`, `Week 7 · Reading week` or a clear out-of-term label. */
 function termWeekLabel(info) {
   if (!info) return "";
-  if (!info.inTerm) return info.end && info.start && info.week > 0 ? "After term" : "Before term";
-  const base = `Week ${info.week}`;
+  if (!info.inTerm) return info.end && info.start && info.week > 0 ? t("calendar-model_0039") : t("calendar-model_0040");
+  const base = t("calendar-model_0041", { n: info.week });
   if (!info.readingWeek) return base;
-  return `${base} · ${info.readingLabel || "Reading week"}`;
+  return t("calendar-model_0042", { base, label: info.readingLabel || t("calendar-model_0043") });
 }
 
 /**
@@ -368,7 +373,7 @@ function plainObject(v) {
 /** Values placed into a note template; `{course}` is the same as `{subject}`. */
 function noteVariables(settings, event, key) {
   const details = event.details || parseClassDetails(event.summary, event.description, event.location);
-  const rawSubject = str(event.summary) || "Class";
+        const rawSubject = str(event.summary) || "Class"; // NOTE-FORMAT CANONICAL: written into class notes via renderNoteTemplate
   const subject = settings.cleanSubjectNames ? cleanSubjectTitle(rawSubject) : rawSubject;
   const registered = findRegisteredCourse(settings, rawSubject);
   const allDay = event.allDay === true;
@@ -383,7 +388,7 @@ function noteVariables(settings, event, key) {
     credits: registered ? registered.credits : "",
     date: formatDateValue(settings.dateFormat, key),
     iso_date: key,
-    time: allDay ? "All day" : end ? `${start}–${end}` : start,
+    time: allDay ? "All day" : end ? `${start}–${end}` : start, // NOTE-FORMAT CANONICAL: written into class notes via renderNoteTemplate
     time_start: allDay ? "" : start,
     time_end: allDay ? "" : end,
     room: str(details.room),
@@ -445,7 +450,7 @@ function formatTime(settings, date) {
   const minutes = pad2(date.getMinutes());
   if (settings.timeFormat === "12h") {
     const hours = date.getHours();
-    return `${hours % 12 || 12}:${minutes} ${hours < 12 ? "AM" : "PM"}`;
+    return `${hours % 12 || 12}:${minutes} ${hours < 12 ? t("calendar-model_0048") : t("calendar-model_0049")}`;
   }
   return `${pad2(date.getHours())}:${minutes}`;
 }
@@ -456,7 +461,7 @@ function classTypeLabel(settings, category) {
   if (str(custom).trim()) return str(custom).trim();
   if (id.endsWith("_egzamin")) {
     const base = CATEGORY_BY_ID[id.replace(/_egzamin$/, "")];
-    return `${base ? base.label : t("calendar-model_0010")} (exam)`;
+    return t("calendar-model_0050", { base: base ? base.label : t("calendar-model_0010") });
   }
   return (CATEGORY_BY_ID[id] || CATEGORY_BY_ID.inne).label;
 }
@@ -642,7 +647,7 @@ function weekdayLabels(firstDay) {
 }
 
 function monthLabel(year, month) {
-  return `${MONTHS[month]} ${year}`;
+  return t("calendar-model_0037", { month: t(MONTH_KEY[MONTHS[month]]), year }); // i18n-allow-dynamic: MONTHS[month] is always one of the MONTHS literals
 }
 
 /** `Wednesday, October 23, 2026`, the date heading the original calendar uses. */
@@ -650,7 +655,7 @@ function dayHeading(key) {
   const d = parseDateKey(key);
   if (!d) return key;
   const names = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-  return `${names[d.getDay()]}, ${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+  return t("calendar-model_0038", { weekday: t(FULL_DAY_KEY[names[d.getDay()]]), month: t(MONTH_KEY[MONTHS[d.getMonth()]]), day: d.getDate(), year: d.getFullYear() }); // i18n-allow-dynamic: names index the FULL_DAY_KEY/MONTH_KEY literals
 }
 
 /** `1h 30m`, `1h` or `45m`, the label the original break marker uses. */
@@ -658,8 +663,8 @@ function gapLabel(minutes) {
   const total = Math.max(0, Math.round(Number(minutes) || 0));
   const hours = Math.floor(total / 60);
   const rest = total % 60;
-  if (hours > 0) return rest > 0 ? `${hours}h ${rest}m` : `${hours}h`;
-  return `${rest}m`;
+  if (hours > 0) return rest > 0 ? t("calendar-model_0051", { hours, rest }) : t("calendar-model_0052", { hours });
+  return t("calendar-model_0053", { rest });
 }
 
 /**
@@ -759,9 +764,9 @@ function nextClassStatus(events, now) {
 /** "1 h 05 m", "12 min", "now". */
 function humanizeDuration(ms) {
   const minutes = Math.max(0, Math.round(ms / 60000));
-  if (minutes < 1) return "less than a minute";
-  if (minutes < 60) return `${minutes} min`;
-  return `${Math.floor(minutes / 60)} h ${pad2(minutes % 60)} m`;
+  if (minutes < 1) return t("calendar-model_0054");
+  if (minutes < 60) return t("calendar-model_0055", { n: minutes });
+  return t("calendar-model_0056", { h: Math.floor(minutes / 60), mm: pad2(minutes % 60) });
 }
 
 function examCountdown(event, now) {
@@ -769,10 +774,10 @@ function examCountdown(event, now) {
   const startOfToday = new Date(at.getFullYear(), at.getMonth(), at.getDate());
   const examDay = new Date(event.dtstart.getFullYear(), event.dtstart.getMonth(), event.dtstart.getDate());
   const days = Math.round((examDay - startOfToday) / (24 * 60 * 60 * 1000));
-  if (days < 0) return "past";
-  if (days === 0) return "today";
-  if (days === 1) return "tomorrow";
-  return `in ${days} days`;
+  if (days < 0) return t("calendar-model_0057");
+  if (days === 0) return t("calendar-model_0058");
+  if (days === 1) return t("calendar-model_0059");
+  return t("calendar-model_0060", { n: days });
 }
 
 /** Future exams, soonest first, without duplicates from recurring feeds. */
@@ -935,6 +940,7 @@ module.exports = {
   eventsOnDay,
   monthGrid,
   weekdayLabels,
+  SHORT_DAY_KEY,
   monthLabel,
   dayHeading,
   gapLabel,

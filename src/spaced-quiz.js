@@ -8,6 +8,7 @@
  * duplicate protection stay in the existing card store.
  */
 const { hashString, str } = require("./util");
+const { t, tp } = require("./strings");
 
 function cleanLine(value) {
   return str(value).replace(/\r\n/g, "\n").replace(/\s+/g, " ").trim();
@@ -69,8 +70,9 @@ function spacedQuizNotice(result) {
   const r = result || {};
   const cards = Number(r.cards) || 0;
   const created = Number(r.created) || 0;
-  if (r.reused) return `Spaced quiz updated: ${cards} card${cards === 1 ? "" : "s"} already tracked.`;
-  return `Saved a Spaced Repetition quiz with ${cards} card${cards === 1 ? "" : "s"}${created ? ` (${created} new tracked card${created === 1 ? "" : "s"})` : ""}.`;
+  if (r.reused) return tp("spaced-quiz_0001", cards);
+  const createdBit = created ? tp("spaced-quiz_0003", created) : "";
+  return tp("spaced-quiz_0002", cards, { created: createdBit });
 }
 
 module.exports = {

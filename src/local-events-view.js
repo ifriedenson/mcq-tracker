@@ -387,7 +387,7 @@ class LocalEventsView extends ItemView {
       if (row.style) row.style.borderLeftColor = event.color;
       row.createDiv({
         cls: "qt-day-agenda-time",
-        text: event.startTime ? `${event.startTime}${event.endTime ? `–${event.endTime}` : ""}` : "All day",
+        text: event.startTime ? `${event.startTime}${event.endTime ? `–${event.endTime}` : ""}` : t("local-events-view_0033"),
       });
       const main = row.createDiv({ cls: "qt-study-row-main" });
       const eventTitle = main.createDiv({ cls: "qt-study-row-title", text: event.title });
