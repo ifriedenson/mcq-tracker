@@ -796,7 +796,7 @@
     "en": "Extra checks after a disagreement",
     "ctx": ".setName @983",
     "vars": [],
-    "es": "La primera comprobación se ejecuta una vez por respuesta de opción múltiple escrita por IA. Si discrepa de la respuesta guardada, dos o tres comprobaciones ciegas independientes más examinan la pregunta y la respuesta solo cuenta como verificada cuando la mayoría de las pasadas coincide con ella; un panel que coincida en otra respuesta se marca con esa respuesta nombrada, y un empate deja la nota marcada."
+    "es": "Comprobaciones adicionales tras un desacuerdo"
   },
   "settings-tab_0133": {
     "en": "The first check runs once per AI-written multiple-choice answer. If it disagrees with the stored answer, two or three more independent blind checks look the question over and the answer counts as verified only when most passes agree with it; a panel that settles on one other answer is flagged with that answer named, and a split keeps the note flagged. Extra requests happen only for answers that disagree.",

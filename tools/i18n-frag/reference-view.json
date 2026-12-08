@@ -2214,5 +2214,138 @@
     "vars": [
       "input"
     ]
+  },
+  "reference-view_0334": {
+    "en": "Add an expression before using the keypad.",
+    "es": "Añade una expresión antes de usar el teclado.",
+    "ctx": "graph keypad empty (human)",
+    "vars": []
+  },
+  "reference-view_0335": {
+    "en": "This device cannot write files into the vault.",
+    "es": "Este dispositivo no puede escribir archivos en este vault.",
+    "ctx": "graph save no vault (human)",
+    "vars": []
+  },
+  "reference-view_0336": {
+    "en": "Saved {path}.",
+    "es": "Se guardó {path}.",
+    "ctx": "graph file saved (human)",
+    "vars": [
+      "path"
+    ]
+  },
+  "reference-view_0337": {
+    "en": "Could not save {name}: {detail}.",
+    "es": "No se pudo guardar {name}: {detail}.",
+    "ctx": "graph file save failed (human)",
+    "vars": [
+      "name",
+      "detail"
+    ]
+  },
+  "reference-view_0338": {
+    "en": "Add a data point before exporting a CSV.",
+    "es": "Añade un punto de datos antes de exportar un CSV.",
+    "ctx": "graph csv empty (human)",
+    "vars": []
+  },
+  "reference-view_0339": {
+    "en": "Add an expression that draws something before exporting an image.",
+    "es": "Añade una expresión que dibuje algo antes de exportar una imagen.",
+    "ctx": "graph image empty (human)",
+    "vars": []
+  },
+  "reference-view_0340": {
+    "en": "This device cannot build an image from the graph.",
+    "es": "Este dispositivo no puede crear una imagen a partir del gráfico.",
+    "ctx": "graph image unsupported (human)",
+    "vars": []
+  },
+  "reference-view_0341": {
+    "en": "The image could not be encoded on this device.",
+    "es": "No se pudo codificar la imagen en este dispositivo.",
+    "ctx": "graph encode failed (human)",
+    "vars": []
+  },
+  "reference-view_0342": {
+    "en": "The clipboard is not available on this device.",
+    "es": "El portapapeles no está disponible en este dispositivo.",
+    "ctx": "clipboard unavailable (human)",
+    "vars": []
+  },
+  "reference-view_0343": {
+    "en": "The clipboard refused the copy.",
+    "es": "El portapapeles rechazó la copia.",
+    "ctx": "clipboard refused (human)",
+    "vars": []
+  },
+  "reference-view_0344": {
+    "en": "Add an expression that draws something before printing.",
+    "es": "Añade una expresión que dibuje algo antes de imprimir.",
+    "ctx": "print empty (human)",
+    "vars": []
+  },
+  "reference-view_0345": {
+    "en": "This device cannot prepare a print sheet.",
+    "es": "Este dispositivo no puede preparar la hoja de impresión.",
+    "ctx": "print unsupported (human)",
+    "vars": []
+  },
+  "reference-view_0346": {
+    "en": "The graph image could not be prepared for printing.",
+    "es": "No se pudo preparar la imagen del gráfico para imprimir.",
+    "ctx": "print prepare failed (human)",
+    "vars": []
+  },
+  "reference-view_0347": {
+    "en": "Saved {path}. Open it and print from the browser.",
+    "es": "Se guardó {path}. Ábrelo e imprime desde el navegador.",
+    "ctx": "print sheet saved (human)",
+    "vars": [
+      "path"
+    ]
+  },
+  "reference-view_0348": {
+    "en": "Print sheet opened. Choose Print in the browser dialog.",
+    "es": "Hoja de impresión abierta. Elige Imprimir en el diálogo del navegador.",
+    "ctx": "print sheet opened (human)",
+    "vars": []
+  },
+  "reference-view_0349": {
+    "en": "Copied expression {index}.",
+    "es": "Expresión {index} copiada.",
+    "ctx": "copied one expression (human)",
+    "vars": [
+      "index"
+    ]
+  },
+  "reference-view_0350.one": {
+    "en": "Copied {count} expression.",
+    "es": "Se copió {count} expresión.",
+    "ctx": "copied count one (ghost)",
+    "vars": [
+      "count"
+    ]
+  },
+  "reference-view_0350.other": {
+    "en": "Copied {count} expressions.",
+    "es": "Se copiaron {count} expresiones.",
+    "ctx": "copied count other (ghost)",
+    "vars": [
+      "count"
+    ]
+  },
+  "reference-view_0352": {
+    "en": "This expression is empty.",
+    "es": "Esta expresión está vacía.",
+    "ctx": "copy empty row (human)",
+    "vars": []
+  },
+  "reference-view_0353": {
+    "en": "Add an expression before copying.",
+    "es": "Añade una expresión antes de copiar.",
+    "ctx": "copy no rows (human)",
+    "vars": []
   }
 }

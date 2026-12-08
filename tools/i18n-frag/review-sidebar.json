@@ -228,5 +228,61 @@
     "vars": [
       "name"
     ]
+  },
+  "review-sidebar_0037": {
+    "en": "Pause",
+    "es": "Pausar",
+    "ctx": "pomodoro start button running (human)",
+    "vars": []
+  },
+  "review-sidebar_0038": {
+    "en": "Resume",
+    "es": "Reanudar",
+    "ctx": "pomodoro start button paused (human)",
+    "vars": []
+  },
+  "review-sidebar_0039": {
+    "en": "Start",
+    "es": "Empezar",
+    "ctx": "pomodoro start button idle (human)",
+    "vars": []
+  },
+  "review-sidebar_0040": {
+    "en": "No notes for that day",
+    "es": "Sin notas ese día",
+    "ctx": "empty day title (human)",
+    "vars": []
+  },
+  "review-sidebar_0041": {
+    "en": "All caught up",
+    "es": "Todo al día",
+    "ctx": "empty list title (human)",
+    "vars": []
+  },
+  "review-sidebar_0042": {
+    "en": "Pick another day or clear the day filter.",
+    "es": "Elige otro día o borra el filtro de día.",
+    "ctx": "empty day hint (human)",
+    "vars": []
+  },
+  "review-sidebar_0043": {
+    "en": "No whole notes are due in the next {days} days.",
+    "es": "No vence ninguna nota completa en los próximos {days} días.",
+    "ctx": "empty list hint (human)",
+    "vars": [
+      "days"
+    ]
+  },
+  "review-sidebar_0044": {
+    "en": "Overdue",
+    "es": "Atrasadas",
+    "ctx": "group label overdue (human)",
+    "vars": []
+  },
+  "review-sidebar_0045": {
+    "en": "Today",
+    "es": "Hoy",
+    "ctx": "group label today (human)",
+    "vars": []
   }
 }

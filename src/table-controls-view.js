@@ -122,6 +122,11 @@ class TableControlsView extends ItemView {
     this.draw();
   }
 
+  /** Repaints the panel so a language switch re-renders it like any view. */
+  render(focusKey) {
+    return this.draw(focusKey);
+  }
+
   /**
    * Rebuilds the panel and its status line from the cursor's table. The action
    * buttons run against the editor selection, so the panel is redrawn after

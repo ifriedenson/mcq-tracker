@@ -304,5 +304,23 @@
     "vars": [
       "version"
     ]
+  },
+  "welcome-modal_0051": {
+    "en": "Optional setup",
+    "es": "Configuración opcional",
+    "ctx": ".createDiv progress step 1 (human)",
+    "vars": []
+  },
+  "welcome-modal_0052": {
+    "en": "Done",
+    "es": "Hecho",
+    "ctx": "guide step state done (human)",
+    "vars": []
+  },
+  "welcome-modal_0053": {
+    "en": "To do",
+    "es": "Por hacer",
+    "ctx": "guide step state todo (human)",
+    "vars": []
   }
 }

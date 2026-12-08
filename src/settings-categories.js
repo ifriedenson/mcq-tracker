@@ -24,7 +24,7 @@ const CATEGORIES = [
     id: "practice",
     label: t("settings-categories_0001"),
     icon: "list-checks",
-    description: "Run questions, review what is due, and read how practice is going.",
+    description: t("settings-categories_0023"),
     pages: [
       { id: "mcq-practice", label: t("settings-categories_0002"), module: "mcq", tab: "practice", icon: "play" },
       { id: "mcq-review", label: t("settings-categories_0003"), module: "mcq", tab: "review", icon: "repeat" },
@@ -40,7 +40,7 @@ const CATEGORIES = [
     id: "memory",
     label: t("settings-categories_0010"),
     icon: "layers",
-    description: "Flashcards, recall schedules and the pace of spaced review.",
+    description: t("settings-categories_0024"),
     pages: [
       { id: "cards", label: t("settings-categories_0011"), module: "cards", icon: "layers" },
       toolPage("recall-scheduler"),
@@ -54,7 +54,7 @@ const CATEGORIES = [
     id: "planning",
     label: t("settings-categories_0012"),
     icon: "graduation-cap",
-    description: "Courses, calendar, assignments, time and the study plan for the week.",
+    description: t("settings-categories_0025"),
     pages: [
       { id: "calendar", label: t("settings-categories_0013"), module: "calendar", icon: "graduation-cap" },
       { id: "assignments", label: t("settings-categories_0014"), module: "assignments", icon: "clipboard-list" },
@@ -76,7 +76,7 @@ const CATEGORIES = [
     id: "notes",
     label: t("settings-categories_0017"),
     icon: "notebook-pen",
-    description: "Writing, reading, documents and the study tools that read your notes.",
+    description: t("settings-categories_0026"),
     pages: [
       toolPage("cornell"),
       toolPage("lecture-log"),
@@ -105,14 +105,14 @@ const CATEGORIES = [
     id: "agent",
     label: t("settings-categories_0019"),
     icon: "sparkles",
-    description: "The assistant: backend, models, commands, memory and what it may see.",
+    description: t("settings-categories_0027"),
     pages: [{ id: "mcq-ai", label: t("settings-categories_0020"), module: "mcq", tab: "ai", icon: "sparkles" }],
   },
   {
     id: "app",
     label: t("settings-categories_0021"),
     icon: "settings",
-    description: "Plugin-wide switches and modules.",
+    description: t("settings-categories_0028"),
     pages: [
       { id: "global", label: t("settings-categories_0022"), module: "global", icon: "toggle-left" },
     ],

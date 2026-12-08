@@ -130,5 +130,41 @@
     "es": "Módulos y opciones generales",
     "ctx": "prop label: @116",
     "vars": []
+  },
+  "settings-categories_0023": {
+    "en": "Run questions, review what is due, and read how practice is going.",
+    "es": "Responde preguntas, repasa lo pendiente y consulta cómo va la práctica.",
+    "ctx": "practice group description (human)",
+    "vars": []
+  },
+  "settings-categories_0024": {
+    "en": "Flashcards, recall schedules and the pace of spaced review.",
+    "es": "Tarjetas, horarios de recuerdo y el ritmo del repaso espaciado.",
+    "ctx": "memory group description (human)",
+    "vars": []
+  },
+  "settings-categories_0025": {
+    "en": "Courses, calendar, assignments, time and the study plan for the week.",
+    "es": "Asignaturas, calendario, tareas, tiempo y el plan de estudio de la semana.",
+    "ctx": "planning group description (human)",
+    "vars": []
+  },
+  "settings-categories_0026": {
+    "en": "Writing, reading, documents and the study tools that read your notes.",
+    "es": "Escritura, lectura, documentos y las herramientas de estudio que leen tus notas.",
+    "ctx": "notes group description (human)",
+    "vars": []
+  },
+  "settings-categories_0027": {
+    "en": "The assistant: backend, models, commands, memory and what it may see.",
+    "es": "El asistente: motor, modelos, comandos, memoria y lo que puede ver.",
+    "ctx": "agent group description (human)",
+    "vars": []
+  },
+  "settings-categories_0028": {
+    "en": "Plugin-wide switches and modules.",
+    "es": "Interruptores y módulos generales del plugin.",
+    "ctx": "app group description (human)",
+    "vars": []
   }
 }

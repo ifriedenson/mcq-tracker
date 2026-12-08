@@ -40,7 +40,7 @@ class ReviewSidebarView extends ItemView {
     if (!data) return;
     refs.label.setText(data.label);
     refs.clock.setText(data.display);
-    refs.start.setText(data.running ? "Pause" : data.remaining < data.phaseSeconds ? "Resume" : "Start");
+    refs.start.setText(data.running ? t("review-sidebar_0037") : data.remaining < data.phaseSeconds ? t("review-sidebar_0038") : t("review-sidebar_0039"));
     refs.start.setAttr("aria-pressed", data.running ? "true" : "false");
   }
 
@@ -256,14 +256,14 @@ class ReviewSidebarView extends ItemView {
     const rows = this.visibleRows(data);
     if (!rows.length) {
       const empty = root.createDiv({ cls: "qt-study-card qt-review-sidebar-empty" });
-      empty.createEl("h3", { text: this.selectedDay ? "No notes for that day" : "All caught up" });
-      empty.createDiv({ cls: "qt-study-empty", text: this.selectedDay ? "Pick another day or clear the day filter." : "No whole notes are due in the next " + data.settings.upcomingDays + " days." });
+      empty.createEl("h3", { text: this.selectedDay ? t("review-sidebar_0040") : t("review-sidebar_0041") });
+      empty.createDiv({ cls: "qt-study-empty", text: this.selectedDay ? t("review-sidebar_0042") : t("review-sidebar_0043", { days: data.settings.upcomingDays }) });
       return;
     }
     const groups = [];
     const index = new Map();
     for (const row of rows) {
-      const label = row.status === "overdue" ? "Overdue" : row.status === "due" ? "Today" : row.due;
+      const label = row.status === "overdue" ? t("review-sidebar_0044") : row.status === "due" ? t("review-sidebar_0045") : row.due;
       if (!index.has(label)) {
         index.set(label, { label, rows: [], minutes: 0 });
         groups.push(index.get(label));
@@ -471,7 +471,7 @@ class ReviewSidebarView extends ItemView {
     const clock = head.createSpan({ cls: "qt-review-sidebar-pomodoro-clock" });
     const actions = card.createDiv({ cls: "qt-review-sidebar-pomodoro-actions" });
     const start = actions.createEl("button", {
-      text: data.running ? "Pause" : data.remaining < data.phaseSeconds ? "Resume" : "Start",
+      text: data.running ? t("review-sidebar_0037") : data.remaining < data.phaseSeconds ? t("review-sidebar_0038") : t("review-sidebar_0039"),
       cls: "mod-cta",
     });
     start.setAttr("aria-pressed", data.running ? "true" : "false");

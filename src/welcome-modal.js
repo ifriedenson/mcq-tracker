@@ -59,7 +59,7 @@ class WelcomeModal extends QtModal {
       this.renderQuickStart(card);
       return;
     }
-    card.createDiv({ cls: "qt-welcome-progress", text: this.step === 1 ? "Optional setup" : "More workflows" });
+    card.createDiv({ cls: "qt-welcome-progress", text: this.step === 1 ? t("welcome-modal_0051") : t("welcome-modal_0026") });
     if (this.step === 1) this.renderModules(card);
     else this.renderGuide(card);
   }
@@ -325,7 +325,7 @@ class WelcomeModal extends QtModal {
     for (const step of WELCOME_STEPS) {
       const item = list.createDiv({ cls: "qt-welcome-step" });
       const done = this.state.completed.includes(step.id);
-      item.createSpan({ cls: `qt-welcome-check${done ? " is-done" : ""}`, text: done ? "Done" : "To do" });
+      item.createSpan({ cls: `qt-welcome-check${done ? " is-done" : ""}`, text: done ? t("welcome-modal_0052") : t("welcome-modal_0053") });
       item.createEl("strong", { text: step.title });
       item.createDiv({ cls: "qt-welcome-step-body", text: step.body });
       item.createEl("button", { text: step.button, cls: "qt-welcome-step-button" }).addEventListener("click", () => {

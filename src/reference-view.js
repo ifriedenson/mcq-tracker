@@ -1747,7 +1747,7 @@ class ReferenceView extends ItemView {
     const source = this.graphRowInputs[index] || (this.graphRowInputs || [])[0];
     const row = this.graphRows[index];
     if (!source || !row) {
-      this.graphExportStatus("Add an expression before using the keypad.");
+      this.graphExportStatus(t("reference-view_0334"));
       return { ok: false, reason: "empty" };
     }
     const value = typeof source.value === "string" ? source.value : String(row.text || "");
@@ -2354,14 +2354,14 @@ class ReferenceView extends ItemView {
         ? (payload) => vault.createBinary(path, payload)
         : typeof vault.create === "function" ? (payload) => vault.create(path, payload) : null;
       if (!write) {
-        this.graphExportStatus("This device cannot write files into the vault.");
+        this.graphExportStatus(t("reference-view_0335"));
         return { ok: false, reason: "vault" };
       }
       await write(data);
-      this.graphExportStatus(`Saved ${path}.`);
+      this.graphExportStatus(t("reference-view_0336", { path }));
       return { ok: true, path };
     } catch (e) {
-      this.graphExportStatus(`Could not save ${name}: ${e && e.message ? e.message : "unknown error"}.`);
+      this.graphExportStatus(t("reference-view_0337", { name, detail: (e && e.message) || t("plugin_0543") }));
       return { ok: false, reason: "save" };
     }
   }
@@ -2370,7 +2370,7 @@ class ReferenceView extends ItemView {
     const table = tableExport(this.graphColumns, this.graphData);
     const csv = tableCsv(table.rows, table.headers);
     if (!csv) {
-      this.graphExportStatus("Add a data point before exporting a CSV.");
+      this.graphExportStatus(t("reference-view_0338"));
       return { ok: false, reason: "empty" };
     }
     return this.saveGraphFile(exportFileName("graph-data", new Date(), "csv"), `${csv}\n`, false);
@@ -2385,12 +2385,12 @@ class ReferenceView extends ItemView {
     if (!this.graphBuilt) this.drawGraph();
     const graph = this.graphBuilt;
     if (!graph || !hasDrawableContent(graph)) {
-      this.graphPrintStatus("Add an expression that draws something before printing.");
+      this.graphPrintStatus(t("reference-view_0344"));
       return { ok: false, reason: "empty", message: "Add an expression that draws something before printing." };
     }
     const doc = this.graphExportDocument();
     if (!doc || typeof doc.createElement !== "function") {
-      this.graphPrintStatus("This device cannot prepare a print sheet.");
+      this.graphPrintStatus(t("reference-view_0345"));
       return { ok: false, reason: "canvas", message: "This device cannot prepare a print sheet." };
     }
     const ratio = exportScale(typeof window !== "undefined" && window.devicePixelRatio ? window.devicePixelRatio : 1);
@@ -2409,7 +2409,7 @@ class ReferenceView extends ItemView {
       canvas = null;
     }
     if (!canvas || !ctx) {
-      this.graphPrintStatus("This device cannot prepare a print sheet.");
+      this.graphPrintStatus(t("reference-view_0345"));
       return { ok: false, reason: "canvas", message: "This device cannot prepare a print sheet." };
     }
     if (typeof ctx.scale === "function") ctx.scale(ratio, ratio);
@@ -2421,7 +2421,7 @@ class ReferenceView extends ItemView {
       imageDataUrl = "";
     }
     if (!imageDataUrl) {
-      this.graphPrintStatus("The graph image could not be prepared for printing.");
+      this.graphPrintStatus(t("reference-view_0346"));
       return { ok: false, reason: "canvas", message: "The graph image could not be prepared for printing." };
     }
     const table = tableExport(this.graphColumns, this.graphData);
@@ -2443,7 +2443,7 @@ class ReferenceView extends ItemView {
 
   async saveGraphPrintSheet(built) {
     const saved = await this.saveGraphFile(exportFileName("graph-print", new Date(), "html"), built.html, false);
-    if (saved.ok) this.graphPrintStatus(`Saved ${saved.path}. Open it and print from the browser.`);
+    if (saved.ok) this.graphPrintStatus(t("reference-view_0347", { path: saved.path }));
     return saved;
   }
 
@@ -2471,7 +2471,7 @@ class ReferenceView extends ItemView {
           opened.document.close();
           if (typeof opened.focus === "function") opened.focus();
           if (typeof opened.print === "function") opened.print();
-          this.graphPrintStatus("Print sheet opened. Choose Print in the browser dialog.");
+          this.graphPrintStatus(t("reference-view_0348"));
           return { ok: true, method: "print" };
         }
       } catch (e) {
@@ -2492,12 +2492,12 @@ class ReferenceView extends ItemView {
   async exportGraphImage() {
     const graph = this.graphBuilt;
     if (!graph || !hasDrawableContent(graph)) {
-      this.graphExportStatus("Add an expression that draws something before exporting an image.");
+      this.graphExportStatus(t("reference-view_0339"));
       return { ok: false, reason: "empty" };
     }
     const doc = this.graphExportDocument();
     if (!doc) {
-      this.graphExportStatus("This device cannot build an image from the graph.");
+      this.graphExportStatus(t("reference-view_0340"));
       return { ok: false, reason: "canvas" };
     }
     const ratio = exportScale(typeof window !== "undefined" && window.devicePixelRatio ? window.devicePixelRatio : 1);
@@ -2516,7 +2516,7 @@ class ReferenceView extends ItemView {
       canvas = null;
     }
     if (!canvas || !ctx) {
-      this.graphExportStatus("This device cannot build an image from the graph.");
+      this.graphExportStatus(t("reference-view_0340"));
       return { ok: false, reason: "canvas" };
     }
     if (typeof ctx.scale === "function") ctx.scale(ratio, ratio);
@@ -2525,7 +2525,7 @@ class ReferenceView extends ItemView {
     try {
       bytes = await canvasPngBytes(canvas);
     } catch (e) {
-      this.graphExportStatus(e && e.message ? e.message : "The image could not be encoded on this device.");
+      this.graphExportStatus((e && e.message) || t("reference-view_0341"));
       return { ok: false, reason: "encode" };
     }
     return this.saveGraphFile(exportFileName("graph", new Date(), "png"), bytes, true);
@@ -2534,7 +2534,7 @@ class ReferenceView extends ItemView {
   copyTextToClipboard(text, success) {
     const nav = typeof navigator !== "undefined" ? navigator : null;
     if (!nav || !nav.clipboard || typeof nav.clipboard.writeText !== "function") {
-      this.graphExportStatus("The clipboard is not available on this device.");
+      this.graphExportStatus(t("reference-view_0342"));
       return Promise.resolve({ ok: false, reason: "clipboard" });
     }
     try {
@@ -2544,12 +2544,12 @@ class ReferenceView extends ItemView {
           return { ok: true };
         },
         () => {
-          this.graphExportStatus("The clipboard refused the copy.");
+          this.graphExportStatus(t("reference-view_0343"));
           return { ok: false, reason: "clipboard" };
         }
       );
     } catch (e) {
-      this.graphExportStatus("The clipboard refused the copy.");
+      this.graphExportStatus(t("reference-view_0343"));
       return Promise.resolve({ ok: false, reason: "clipboard" });
     }
   }
@@ -2558,19 +2558,19 @@ class ReferenceView extends ItemView {
     const row = this.graphRows[index];
     const text = row && typeof row.text === "string" ? row.text : "";
     if (!text.trim()) {
-      this.graphExportStatus("This expression is empty.");
+      this.graphExportStatus(t("reference-view_0352"));
       return Promise.resolve({ ok: false, reason: "empty" });
     }
-    return this.copyTextToClipboard(text, `Copied expression ${index + 1}.`);
+    return this.copyTextToClipboard(text, t("reference-view_0349", { index: index + 1 }));
   }
 
   copyGraphExpressions() {
     const text = expressionsText(this.graphRows);
     if (!text) {
-      this.graphExportStatus("Add an expression before copying.");
+      this.graphExportStatus(t("reference-view_0353"));
       return Promise.resolve({ ok: false, reason: "empty" });
     }
-    return this.copyTextToClipboard(text, `Copied ${text.split("\n").length} expressions.`);
+    return this.copyTextToClipboard(text, tp("reference-view_0350", text.split("\n").length));
   }
 
   syncGraphViewInputs() {
