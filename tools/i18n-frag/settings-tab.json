@@ -1832,5 +1832,47 @@
       "label",
       "reason"
     ]
+  },
+  "settings-tab_0290": {
+    "en": "Simple settings",
+    "es": "Ajustes simples",
+    "ctx": "mode bar title (human)",
+    "vars": []
+  },
+  "settings-tab_0291": {
+    "en": "All settings",
+    "es": "Todos los ajustes",
+    "ctx": "mode bar title (human)",
+    "vars": []
+  },
+  "settings-tab_0292": {
+    "en": "Practice, review and the main modules. Optional tools stay out of the way.",
+    "es": "Práctica, repaso y módulos principales. Las herramientas opcionales no estorban.",
+    "ctx": "mode bar description (human)",
+    "vars": []
+  },
+  "settings-tab_0293": {
+    "en": "Every optional tool and advanced option is visible.",
+    "es": "Todas las herramientas opcionales y opciones avanzadas están visibles.",
+    "ctx": "mode bar description (human)",
+    "vars": []
+  },
+  "settings-tab_0294": {
+    "en": "Show all settings",
+    "es": "Mostrar todos los ajustes",
+    "ctx": "mode toggle (human)",
+    "vars": []
+  },
+  "settings-tab_0295": {
+    "en": "Use simple settings",
+    "es": "Usar ajustes simples",
+    "ctx": "mode toggle (human)",
+    "vars": []
+  },
+  "settings-tab_0296": {
+    "en": "No setting on this page matches that search.",
+    "es": "Ningún ajuste de esta página coincide con esa búsqueda.",
+    "ctx": "settings search empty (human)",
+    "vars": []
   }
 }

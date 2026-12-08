@@ -4,6 +4,7 @@
  * cards. It reads the same `next_review` properties and note sets as the normal
  * queues, and only estimates time; it never schedules or writes anything.
  */
+const { t } = require("./strings");
 const { str } = require("./util");
 const { isStudyable } = require("./study-status");
 const { isNoteCandidate, noteDueDate, notePriority, noteSetFor, normalizePriority } = require("./note-review");
@@ -172,7 +173,7 @@ function buildReviewForecast(input) {
 
 function workloadLabel(minutes) {
   const value = Math.max(0, Number(minutes) || 0);
-  if (!value) return "no work";
+  if (!value) return t("review-calendar_0001");
   if (value < 60) return `${Math.round(value)} min`;
   const hours = Math.floor(value / 60);
   const rest = Math.round(value - hours * 60);

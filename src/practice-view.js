@@ -27,6 +27,10 @@ const practiceTools = require("./practice-tools");
 const calculator = require("./calculator");
 const { t, tp } = require("./strings");
 
+/* Filter-field headers resolve through keys: FILTER_FIELDS in constants.js is
+ * shared data, so the Spanish header is looked up here at render time. */
+const FILTER_FIELD_KEYS = { folder: "practice-view_0387", course: "practice-view_0388", test: "practice-view_0389", section: "practice-view_0390", domain: "practice-view_0391", skill: "practice-view_0392", unit: "practice-view_0393", difficulty: "practice-view_0394", last_error_type: "practice-view_0395" }; // i18n-allow-dynamic: keys are always the literals above
+
 class PracticeView extends ItemView {
   constructor(leaf, plugin) {
     super(leaf);
@@ -836,7 +840,8 @@ class PracticeView extends ItemView {
           this.render();
         });
       }
-      for (const [key, label] of FILTER_FIELDS) {
+      for (const [key] of FILTER_FIELDS) {
+        const label = t(FILTER_FIELD_KEYS[key] || key); // i18n-allow-dynamic: key is always one of the FILTER_FIELDS ids above
         const chosen = fvals(set, key);
         const counts = filterOptionCounts(questions, set, key);
         const countOf = new Map(counts.map((c) => [c.value, c.count]));

@@ -7,8 +7,8 @@ const { monthCells, monthLabel, addUtcDays, todayKey, validDayKey, formatDayLabe
 const { makeKeyboardClickable } = require("./view-helpers");
 const { t, tp } = require("./strings");
 
-const SORT_LABELS = { due: "Due date", title: "Title", time: "Longest first", priority: "Priority" };
-const FILTER_LABELS = { all: "All", due: "Due today", upcoming: "Upcoming", overdue: "Overdue" };
+const SORT_KEYS = { due: "review-sidebar_0050", title: "review-sidebar_0051", time: "review-sidebar_0052", priority: "review-sidebar_0053" };
+const FILTER_KEYS = { all: "review-sidebar_0054", due: "review-sidebar_0055", upcoming: "review-sidebar_0056", overdue: "review-sidebar_0057" };
 const GRADE_LABELS = [["again", "Again"], ["hard", "Hard"], ["good", "Good"], ["easy", "Easy"]];
 
 class ReviewSidebarView extends ItemView {
@@ -107,10 +107,10 @@ class ReviewSidebarView extends ItemView {
     title.createEl("h2", { text: t("review-sidebar_0006") });
     title.createDiv({ cls: "qt-hint", text: t("review-sidebar_0007") });
     const headActions = head.createDiv({ cls: "qt-review-sidebar-head-actions" });
-    const calendarButton = headActions.createEl("button", { cls: "qt-icon-button", attr: { "aria-label": t("review-sidebar_0008"), title: "Full review calendar" } });
+    const calendarButton = headActions.createEl("button", { cls: "qt-icon-button", attr: { "aria-label": t("review-sidebar_0008"), title: t("review-sidebar_0048") } });
     setIcon(calendarButton, "calendar-days");
     calendarButton.addEventListener("click", () => this.plugin.activateReviewCalendar());
-    const addButton = headActions.createEl("button", { cls: "qt-icon-button", attr: { "aria-label": t("review-sidebar_0009"), title: "Add this note" } });
+    const addButton = headActions.createEl("button", { cls: "qt-icon-button", attr: { "aria-label": t("review-sidebar_0009"), title: t("review-sidebar_0049") } });
     setIcon(addButton, "plus");
     addButton.addEventListener("click", async () => {
       const result = await this.plugin.addActiveNoteToReview();
@@ -119,7 +119,7 @@ class ReviewSidebarView extends ItemView {
     });
 
     const tabs = root.createDiv({ cls: "qt-review-sidebar-tabs", attr: { role: "tablist", "aria-label": t("review-sidebar_0010") } });
-    for (const [id, label, icon] of [["list", "List", "list"], ["calendar", "Calendar", "calendar-days"]]) {
+    for (const [id, label, icon] of [["list", t("review-sidebar_0046"), "list"], ["calendar", t("review-sidebar_0047"), "calendar-days"]]) {
       const button = tabs.createEl("button", {
         cls: "qt-review-sidebar-tab",
         attr: {
@@ -177,10 +177,10 @@ class ReviewSidebarView extends ItemView {
         name.setAttr("aria-describedby", id);
       }
     };
-    stat(data.counts.overdue, "overdue", "Notes whose next review date is before today");
-    stat(data.counts.due, "due today", "New notes and notes due today");
-    stat(data.settings.showEstimates ? workloadLabel(data.minutes) : "—", "estimate");
-    stat(data.settings.showEstimates ? workloadLabel(data.targetMinutes) : "—", data.settings.overrideMode === "replace" ? "target" : "with extra time");
+    stat(data.counts.overdue, t("review-sidebar_0058"), t("review-sidebar_0063"));
+    stat(data.counts.due, t("review-sidebar_0059"), t("review-sidebar_0064"));
+    stat(data.settings.showEstimates ? workloadLabel(data.minutes) : "—", t("review-sidebar_0060"));
+    stat(data.settings.showEstimates ? workloadLabel(data.targetMinutes) : "—", data.settings.overrideMode === "replace" ? t("review-sidebar_0061") : t("review-sidebar_0062"));
   }
 
   renderToolbar(root) {
@@ -189,7 +189,7 @@ class ReviewSidebarView extends ItemView {
     const sortWrap = bar.createDiv({ cls: "qt-review-sidebar-select" });
     sortWrap.createEl("label", { text: t("review-sidebar_0012"), attr: { for: "qt-review-sidebar-sort" } });
     const sort = sortWrap.createEl("select", { cls: "dropdown", attr: { id: "qt-review-sidebar-sort", name: "review-sort" } });
-    for (const [value, label] of Object.entries(SORT_LABELS)) sort.createEl("option", { value, text: label });
+    for (const value of Object.keys(SORT_KEYS)) sort.createEl("option", { value, text: t(SORT_KEYS[value]) }); // i18n-allow-dynamic: value is always one of the SORT_KEYS literals above
     sort.value = config.sort;
     sort.addEventListener("change", async () => {
       this.plugin.settings.reviewSidebar = { ...this.plugin.settings.reviewSidebar, sort: sort.value };
@@ -200,7 +200,7 @@ class ReviewSidebarView extends ItemView {
     const filterWrap = bar.createDiv({ cls: "qt-review-sidebar-select" });
     filterWrap.createEl("label", { text: t("review-sidebar_0013"), attr: { for: "qt-review-sidebar-filter" } });
     const filter = filterWrap.createEl("select", { cls: "dropdown", attr: { id: "qt-review-sidebar-filter", name: "review-filter" } });
-    for (const [value, label] of Object.entries(FILTER_LABELS)) filter.createEl("option", { value, text: label });
+    for (const value of Object.keys(FILTER_KEYS)) filter.createEl("option", { value, text: t(FILTER_KEYS[value]) }); // i18n-allow-dynamic: value is always one of the FILTER_KEYS literals above
     filter.value = config.filter;
     filter.addEventListener("change", async () => {
       this.plugin.settings.reviewSidebar = { ...this.plugin.settings.reviewSidebar, filter: filter.value };

@@ -192,11 +192,12 @@ function buildMasteryTrend(questions, options) {
 /** A plain-language one-line summary of a mastery trend. */
 function masteryTrendText(trend) {
   if (!trend) return "";
-  const previous = `the previous ${trend.days} days`;
-  if (!trend.hasComparison) return `No earlier attempts in ${previous} to compare.`;
-  const period = trend.allTime ? " in the last 7 days" : "";
-  if (!trend.delta) return `No change in mastered questions${period} vs ${previous}.`;
-  return `${trend.delta > 0 ? "+" : ""}${trend.delta} mastered${period} vs ${previous}.`;
+  const previous = t("progress_0006", { days: trend.days });
+  if (!trend.hasComparison) return t("progress_0007", { previous });
+  const period = trend.allTime ? t("progress_0009") : "";
+  if (!trend.delta) return t("progress_0008", { period, previous });
+  const signed = `${trend.delta > 0 ? "+" : ""}${trend.delta}`;
+  return t("progress_0010", { signed, period, previous });
 }
 
 function registryCourses(courses) {

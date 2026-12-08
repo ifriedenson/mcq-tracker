@@ -48,27 +48,27 @@ const { hasSecretStorage, readSecretValue, selectApiSecret, selectPasswordSecret
 const { t, tp } = require("./strings");
 
 const SETTINGS_MODULES = [
-  { id: "global", label: t("settings-tab_0221"), icon: "settings" },
-  { id: "mcq", label: t("settings-tab_0222"), icon: "list-checks" },
-  { id: "cards", label: t("settings-tab_0223"), icon: "layers" },
-  { id: "calendar", label: t("settings-tab_0224"), icon: "graduation-cap" },
+  { id: "global", labelKey: "settings-tab_0221", get label() { return t("settings-tab_0221"); }, icon: "settings" },
+  { id: "mcq", labelKey: "settings-tab_0222", get label() { return t("settings-tab_0222"); }, icon: "list-checks" },
+  { id: "cards", labelKey: "settings-tab_0223", get label() { return t("settings-tab_0223"); }, icon: "layers" },
+  { id: "calendar", labelKey: "settings-tab_0224", get label() { return t("settings-tab_0224"); }, icon: "graduation-cap" },
   ...STUDY_TOOL_SETTINGS_MODULES,
-  { id: "note-review", label: t("settings-tab_0225"), icon: "repeat" },
-  { id: "review-sidebar", label: t("settings-tab_0226"), icon: "calendar-check" },
-  { id: "review-calendar", label: t("settings-tab_0227"), icon: "calendar-clock" },
-  { id: "study-stats", label: t("settings-tab_0228"), icon: "bar-chart-3" },
-  { id: "local-events", label: t("settings-tab_0229"), icon: "calendar-plus" },
-  { id: "pomodoro", label: t("settings-tab_0230"), icon: "timer" },
-  { id: "assignments", label: t("settings-tab_0231"), icon: "clipboard-list" },
-  { id: "reference", label: t("settings-tab_0232"), icon: "book-open" },
+  { id: "note-review", labelKey: "settings-tab_0225", get label() { return t("settings-tab_0225"); }, icon: "repeat" },
+  { id: "review-sidebar", labelKey: "settings-tab_0226", get label() { return t("settings-tab_0226"); }, icon: "calendar-check" },
+  { id: "review-calendar", labelKey: "settings-tab_0227", get label() { return t("settings-tab_0227"); }, icon: "calendar-clock" },
+  { id: "study-stats", labelKey: "settings-tab_0228", get label() { return t("settings-tab_0228"); }, icon: "bar-chart-3" },
+  { id: "local-events", labelKey: "settings-tab_0229", get label() { return t("settings-tab_0229"); }, icon: "calendar-plus" },
+  { id: "pomodoro", labelKey: "settings-tab_0230", get label() { return t("settings-tab_0230"); }, icon: "timer" },
+  { id: "assignments", labelKey: "settings-tab_0231", get label() { return t("settings-tab_0231"); }, icon: "clipboard-list" },
+  { id: "reference", labelKey: "settings-tab_0232", get label() { return t("settings-tab_0232"); }, icon: "book-open" },
 ];
 
 const MCQ_TABS = [
-  { id: "practice", label: t("settings-tab_0233"), icon: "play" },
-  { id: "review", label: t("settings-tab_0234"), icon: "repeat" },
-  { id: "daily", label: t("settings-tab_0235"), icon: "sun" },
-  { id: "ai", label: t("settings-tab_0236"), icon: "sparkles" },
-  { id: "about", label: t("settings-tab_0237"), icon: "info" },
+  { id: "practice", labelKey: "settings-tab_0233", get label() { return t("settings-tab_0233"); }, icon: "play" },
+  { id: "review", labelKey: "settings-tab_0234", get label() { return t("settings-tab_0234"); }, icon: "repeat" },
+  { id: "daily", labelKey: "settings-tab_0235", get label() { return t("settings-tab_0235"); }, icon: "sun" },
+  { id: "ai", labelKey: "settings-tab_0236", get label() { return t("settings-tab_0236"); }, icon: "sparkles" },
+  { id: "about", labelKey: "settings-tab_0237", get label() { return t("settings-tab_0237"); }, icon: "info" },
 ];
 
 /* --------------------------------------------------------------- settings */
@@ -1729,20 +1729,18 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
     const simple = this.plugin.settings.simpleSettings === true;
     const bar = layout.createDiv({ cls: "qt-settings-mode" });
     const copy = bar.createDiv({ cls: "qt-settings-mode-copy" });
-    copy.createSpan({ cls: "qt-settings-mode-title", text: simple ? "Simple settings" : "All settings" });
+    copy.createSpan({ cls: "qt-settings-mode-title", text: simple ? t("settings-tab_0290") : t("settings-tab_0291") });
     copy.createSpan({
       cls: "qt-settings-mode-description",
-      text: simple
-        ? "Practice, review and the main modules. Optional tools stay out of the way."
-        : "Every optional tool and advanced option is visible.",
+      text: simple ? t("settings-tab_0292") : t("settings-tab_0293"),
     });
     const toggle = bar.createEl("button", { cls: "qt-settings-mode-toggle" });
     toggle.setAttr("type", "button");
     toggle.setAttr("role", "switch");
     toggle.setAttr("aria-checked", simple ? "false" : "true");
-    toggle.setAttr("aria-label", simple ? "Show all settings" : "Use simple settings");
-    toggle.createSpan({ cls: "qt-settings-mode-label", text: simple ? "Show all settings" : "Use simple settings" });
-    toggle.createSpan({ cls: "qt-settings-mode-state", text: simple ? "Off" : "On" });
+    toggle.setAttr("aria-label", simple ? t("settings-tab_0294") : t("settings-tab_0295"));
+    toggle.createSpan({ cls: "qt-settings-mode-label", text: simple ? t("settings-tab_0294") : t("settings-tab_0295") });
+    toggle.createSpan({ cls: "qt-settings-mode-state", text: simple ? t("settings-global_0085") : t("settings-global_0084") });
     toggle.addEventListener("click", () => this.setSimpleSettings(!simple));
   }
 
@@ -1802,7 +1800,7 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
         else item.style.display = hit ? "" : "none";
         if (hit) shown += 1;
       }
-      empty.setText(query && !shown ? "No setting on this page matches that search." : "");
+      empty.setText(query && !shown ? t("settings-tab_0296") : "");
     };
     search.addEventListener("input", filterItems);
     reset.addEventListener("click", async () => {

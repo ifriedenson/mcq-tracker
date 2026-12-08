@@ -5,6 +5,7 @@
  * additive or replacement time target. No Obsidian API and no writes.
  */
 
+const { t } = require("./strings");
 const { str } = require("./util");
 const { addUtcDays, dayDifference, todayKey, validDayKey } = require("./utc-dates");
 
@@ -159,7 +160,7 @@ function adjacentPath(rows, currentPath, direction) {
 
 function workloadLabel(minutes) {
   const value = Math.max(0, Number(minutes) || 0);
-  if (!value) return "no work";
+  if (!value) return t("review-sidebar-model_0001");
   if (value < 60) return `${Math.round(value)} min`;
   const hours = Math.floor(value / 60);
   const rest = Math.round(value - hours * 60);

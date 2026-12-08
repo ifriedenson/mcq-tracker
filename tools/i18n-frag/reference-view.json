@@ -2347,5 +2347,83 @@
     "es": "Añade una expresión antes de copiar.",
     "ctx": "copy no rows (human)",
     "vars": []
+  },
+  "reference-view_0354": {
+    "en": "Formulas",
+    "es": "Fórmulas",
+    "ctx": "section tab (human)",
+    "vars": []
+  },
+  "reference-view_0355": {
+    "en": "Structures",
+    "es": "Estructuras",
+    "ctx": "section tab (human)",
+    "vars": []
+  },
+  "reference-view_0356": {
+    "en": "Unit converter",
+    "es": "Conversor de unidades",
+    "ctx": "section tab (human)",
+    "vars": []
+  },
+  "reference-view_0357": {
+    "en": "Calculator",
+    "es": "Calculadora",
+    "ctx": "section tab (human)",
+    "vars": []
+  },
+  "reference-view_0358": {
+    "en": "Matrix",
+    "es": "Matriz",
+    "ctx": "section tab (human)",
+    "vars": []
+  },
+  "reference-view_0359": {
+    "en": "Graph",
+    "es": "Gráfico",
+    "ctx": "section tab (human)",
+    "vars": []
+  },
+  "reference-view_0360": {
+    "en": "Geometry",
+    "es": "Geometría",
+    "ctx": "section tab (human)",
+    "vars": []
+  },
+  "reference-view_0361": {
+    "en": "3D",
+    "es": "3D",
+    "ctx": "section tab (human)",
+    "vars": []
+  },
+  "reference-view_0362": {
+    "en": "Vector field",
+    "es": "Campo vectorial",
+    "ctx": "section tab (human)",
+    "vars": []
+  },
+  "reference-view_0363": {
+    "en": "Constants",
+    "es": "Constantes",
+    "ctx": "section tab (human)",
+    "vars": []
+  },
+  "reference-view_0364": {
+    "en": "Sheets",
+    "es": "Hojas de referencia",
+    "ctx": "section tab (human)",
+    "vars": []
+  },
+  "reference-view_0365": {
+    "en": "AP score",
+    "es": "Puntuación AP",
+    "ctx": "section tab (human)",
+    "vars": []
+  },
+  "reference-view_0366": {
+    "en": "AP resources",
+    "es": "Recursos AP",
+    "ctx": "section tab (human)",
+    "vars": []
   }
 }

@@ -49,9 +49,9 @@ const HUB_SPECS = [
     title: "Today",
     icon: "sun",
     tabs: [
-      { id: "today", label: t("hubs_0001"), create: todayView, enabled: (plugin) => plugin.mcqEnabled() },
-      { id: "stats", label: t("hubs_0002"), create: studyStatsView, enabled: (plugin) => plugin.studyStatsEnabled() },
-      { id: "pomodoro", label: t("hubs_0003"), create: pomodoroView, enabled: (plugin) => plugin.pomodoroEnabled() },
+      { id: "today", label: t("hubs_0001"), labelKey: "hubs_0001", create: todayView, enabled: (plugin) => plugin.mcqEnabled() },
+      { id: "stats", label: t("hubs_0002"), labelKey: "hubs_0002", create: studyStatsView, enabled: (plugin) => plugin.studyStatsEnabled() },
+      { id: "pomodoro", label: t("hubs_0003"), labelKey: "hubs_0003", create: pomodoroView, enabled: (plugin) => plugin.pomodoroEnabled() },
     ],
   },
   {
@@ -62,7 +62,7 @@ const HUB_SPECS = [
     tabs: [
       // One merged calendar: classes, planned blocks, local events, review due
       // and dated tasks share the same days, with layer chips to hide any of them.
-      { id: "calendar", label: t("hubs_0004"), create: calendarView, enabled: () => true },
+      { id: "calendar", label: t("hubs_0004"), labelKey: "hubs_0004", create: calendarView, enabled: () => true },
     ],
   },
   {
@@ -71,8 +71,8 @@ const HUB_SPECS = [
     title: "Study",
     icon: "workflow",
     tabs: [
-      { id: "workspace", label: t("hubs_0005"), create: studyWorkspaceView, enabled: (plugin) => plugin.studyWorkspaceEnabled() },
-      { id: "tools", label: t("hubs_0006"), create: studyToolsView, enabled: (plugin) => plugin.studyToolsEnabled() },
+      { id: "workspace", label: t("hubs_0005"), labelKey: "hubs_0005", create: studyWorkspaceView, enabled: (plugin) => plugin.studyWorkspaceEnabled() },
+      { id: "tools", label: t("hubs_0006"), labelKey: "hubs_0006", create: studyToolsView, enabled: (plugin) => plugin.studyToolsEnabled() },
     ],
   },
 ];

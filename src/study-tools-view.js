@@ -9,6 +9,17 @@ const { VIEW_TYPE_STUDY_TOOLS } = require("./constants");
 const { localDate, str } = require("./util");
 const { cornellTemplate } = require("./cornell");
 const { t, tp } = require("./strings");
+
+/*
+ * Section labels resolve through their stored key: TABS is built once at
+ * require time, so the baked label is always English until settings load and
+ * across language switches. render() rebuilds the frame, so resolving here
+ * covers both cold start and live switching.
+ */
+function tabLabel(tab) {
+  if (tab && tab.labelKey) return t(tab.labelKey); // i18n-allow-dynamic: section keys study-tools-view_0001.._0004 recorded above
+  return tab ? tab.label : "";
+}
 const {
   examGoalFromPlan,
   formatStudyMinutes,
@@ -21,10 +32,10 @@ const {
 } = require("./study-tools");
 
 const TABS = [
-  { id: "overview", label: t("study-tools-view_0001") },
-  { id: "goals", label: t("study-tools-view_0002"), module: "studyGoals" },
-  { id: "lectures", label: t("study-tools-view_0003"), module: "lectureLog" },
-  { id: "cornell", label: t("study-tools-view_0004"), module: "cornellNotes" },
+  { id: "overview", label: t("study-tools-view_0001"), labelKey: "study-tools-view_0001" },
+  { id: "goals", label: t("study-tools-view_0002"), labelKey: "study-tools-view_0002", module: "studyGoals" },
+  { id: "lectures", label: t("study-tools-view_0003"), labelKey: "study-tools-view_0003", module: "lectureLog" },
+  { id: "cornell", label: t("study-tools-view_0004"), labelKey: "study-tools-view_0004", module: "cornellNotes" },
 ];
 
 class StudyToolsView extends ItemView {
@@ -132,7 +143,7 @@ class StudyToolsView extends ItemView {
       const active = tab.id === this.tab;
       const button = nav.createEl("button", {
         cls: `qt-study-tab${active ? " is-active" : ""}`,
-        text: tab.label,
+        text: tabLabel(tab),
         attr: {
           role: "tab",
           id: `qt-study-tab-${tab.id}`,

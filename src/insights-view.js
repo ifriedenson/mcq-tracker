@@ -521,12 +521,12 @@ class InsightsView extends ItemView {
       facts.createSpan({ text });
       factCount++;
     };
-    if (data.overall.notes) fact(`${data.overall.notes} question${data.overall.notes === 1 ? "" : "s"} ready`);
-    if (data.cardStats.total) fact(`${data.cardStats.total} card${data.cardStats.total === 1 ? "" : "s"} ready`);
+    if (data.overall.notes) fact(tp("insights-view_0219", data.overall.notes));
+    if (data.cardStats.total) fact(tp("insights-view_0220", data.cardStats.total));
     if (gradebook && gradebook.courses && gradebook.courses.length) {
-      fact(`${gradebook.courses.length} course${gradebook.courses.length === 1 ? "" : "s"} in the gradebook`);
+      fact(tp("insights-view_0221", gradebook.courses.length));
     }
-    if (!factCount) fact("No notes yet");
+    if (!factCount) fact(t("insights-view_0222"));
 
     const canPractice = questions.length && typeof p.practiceWith === "function";
     const canReview = data.cardStats.total && typeof p.activateCards === "function";
@@ -539,9 +539,9 @@ class InsightsView extends ItemView {
       button.addEventListener("click", handler);
       primary = false;
     };
-    if (canPractice) action("Practice a question", () => p.practiceWith({}, "unseen"));
-    if (canReview) action("Review cards", () => p.activateCards());
-    if (canLog) action("Log study time", () => p.openFocusLog());
+    if (canPractice) action(t("insights-view_0223"), () => p.practiceWith({}, "unseen"));
+    if (canReview) action(t("insights-view_0224"), () => p.activateCards());
+    if (canLog) action(t("insights-view_0029"), () => p.openFocusLog());
   }
 
   /** A goal-first progress page: today's target, weekly momentum, mastery and the next step. */

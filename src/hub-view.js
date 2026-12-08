@@ -9,6 +9,16 @@
 const { ItemView } = require("obsidian");
 const { t, tp } = require("./strings");
 
+/*
+ * Hub tab labels resolve through their stored key, not through the label the
+ * spec object baked at require time: the catalogue is English until the
+ * plugin settings load, and a language switch must repaint open tabs.
+ */
+function tabLabel(tab) {
+  if (tab && tab.labelKey) return t(tab.labelKey); // i18n-allow-dynamic: hub tab keys hubs_0001..hubs_0006 recorded in src/hubs.js
+  return tab ? tab.label : "";
+}
+
 class QtHubView extends ItemView {
   constructor(leaf, plugin, spec) {
     super(leaf);
@@ -82,16 +92,17 @@ class QtHubView extends ItemView {
     this.tabButtons = {};
     for (const tab of tabs) {
       const active = tab.id === this.activeTab;
+      const name = tabLabel(tab);
       const button = bar.createEl("button", {
         cls: "qt-hub-tab" + (active ? " is-active" : ""),
-        text: tab.label,
+        text: name,
         attr: {
           role: "tab",
           id: this.tabElementId(tab.id),
           "aria-controls": this.paneElementId(tab.id),
           "aria-selected": active ? "true" : "false",
           tabindex: active ? "0" : "-1",
-          title: `${tab.label} inside ${this.spec.title}`,
+          title: t("hub-view_0004", { label: name, title: this.spec.title }),
         },
       });
       button.setAttr("type", "button");
@@ -169,7 +180,7 @@ class QtHubView extends ItemView {
       }
     }
     if (!view) {
-      entry.el.createDiv({ cls: "qt-hub-error", text: t("hub-view_0003", { label: entry.tab.label }) });
+      entry.el.createDiv({ cls: "qt-hub-error", text: t("hub-view_0003", { label: tabLabel(entry.tab) }) });
       return null;
     }
     entry.view = view;
@@ -227,6 +238,13 @@ class QtHubView extends ItemView {
    */
   render() {
     if (!this.tabs.length) return this.renderHub();
+    for (const tab of this.tabs) {
+      const button = this.tabButtons[tab.id];
+      if (!button) continue;
+      const name = tabLabel(tab);
+      if (typeof button.setText === "function") button.setText(name);
+      if (typeof button.setAttr === "function") button.setAttr("title", t("hub-view_0004", { label: name, title: this.spec.title }));
+    }
     for (const entry of Object.values(this.panes)) {
       const view = entry.view;
       if (!view || typeof view.render !== "function") continue;

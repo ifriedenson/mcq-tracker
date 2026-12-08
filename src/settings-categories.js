@@ -16,33 +16,33 @@ const STUDY_TOOL_BY_ID = Object.fromEntries(STUDY_TOOL_SETTINGS_MODULES.map((mod
 function toolPage(id) {
   const module = STUDY_TOOL_BY_ID[id];
   if (!module) throw new Error(`settings: no study tool settings module named "${id}"`);
-  return { id, label: module.label, module: id, icon: module.icon };
+  return { id, labelKey: module.labelKey, get label() { return t(module.labelKey); }, module: id, icon: module.icon };
 }
 
 const CATEGORIES = [
   {
     id: "practice",
-    label: t("settings-categories_0001"),
+    labelKey: "settings-categories_0001", get label() { return t("settings-categories_0001"); },
     icon: "list-checks",
-    description: t("settings-categories_0023"),
+    descriptionKey: "settings-categories_0023", get description() { return t("settings-categories_0023"); },
     pages: [
-      { id: "mcq-practice", label: t("settings-categories_0002"), module: "mcq", tab: "practice", icon: "play" },
-      { id: "mcq-review", label: t("settings-categories_0003"), module: "mcq", tab: "review", icon: "repeat" },
-      { id: "mcq-daily", label: t("settings-categories_0004"), module: "mcq", tab: "daily", icon: "sun" },
-      { id: "note-review", label: t("settings-categories_0005"), module: "note-review", icon: "notebook" },
-      { id: "review-sidebar", label: t("settings-categories_0006"), module: "review-sidebar", icon: "calendar-check" },
-      { id: "review-calendar", label: t("settings-categories_0007"), module: "review-calendar", icon: "calendar-clock" },
-      { id: "study-stats", label: t("settings-categories_0008"), module: "study-stats", icon: "bar-chart-3" },
-      { id: "mcq-about", label: t("settings-categories_0009"), module: "mcq", tab: "about", icon: "download" },
+      { id: "mcq-practice", labelKey: "settings-categories_0002", get label() { return t("settings-categories_0002"); }, module: "mcq", tab: "practice", icon: "play" },
+      { id: "mcq-review", labelKey: "settings-categories_0003", get label() { return t("settings-categories_0003"); }, module: "mcq", tab: "review", icon: "repeat" },
+      { id: "mcq-daily", labelKey: "settings-categories_0004", get label() { return t("settings-categories_0004"); }, module: "mcq", tab: "daily", icon: "sun" },
+      { id: "note-review", labelKey: "settings-categories_0005", get label() { return t("settings-categories_0005"); }, module: "note-review", icon: "notebook" },
+      { id: "review-sidebar", labelKey: "settings-categories_0006", get label() { return t("settings-categories_0006"); }, module: "review-sidebar", icon: "calendar-check" },
+      { id: "review-calendar", labelKey: "settings-categories_0007", get label() { return t("settings-categories_0007"); }, module: "review-calendar", icon: "calendar-clock" },
+      { id: "study-stats", labelKey: "settings-categories_0008", get label() { return t("settings-categories_0008"); }, module: "study-stats", icon: "bar-chart-3" },
+      { id: "mcq-about", labelKey: "settings-categories_0009", get label() { return t("settings-categories_0009"); }, module: "mcq", tab: "about", icon: "download" },
     ],
   },
   {
     id: "memory",
-    label: t("settings-categories_0010"),
+    labelKey: "settings-categories_0010", get label() { return t("settings-categories_0010"); },
     icon: "layers",
-    description: t("settings-categories_0024"),
+    descriptionKey: "settings-categories_0024", get description() { return t("settings-categories_0024"); },
     pages: [
-      { id: "cards", label: t("settings-categories_0011"), module: "cards", icon: "layers" },
+      { id: "cards", labelKey: "settings-categories_0011", get label() { return t("settings-categories_0011"); }, module: "cards", icon: "layers" },
       toolPage("recall-scheduler"),
       toolPage("retention"),
       toolPage("scheduler-fit"),
@@ -52,14 +52,14 @@ const CATEGORIES = [
   },
   {
     id: "planning",
-    label: t("settings-categories_0012"),
+    labelKey: "settings-categories_0012", get label() { return t("settings-categories_0012"); },
     icon: "graduation-cap",
-    description: t("settings-categories_0025"),
+    descriptionKey: "settings-categories_0025", get description() { return t("settings-categories_0025"); },
     pages: [
-      { id: "calendar", label: t("settings-categories_0013"), module: "calendar", icon: "graduation-cap" },
-      { id: "assignments", label: t("settings-categories_0014"), module: "assignments", icon: "clipboard-list" },
-      { id: "pomodoro", label: t("settings-categories_0015"), module: "pomodoro", icon: "timer" },
-      { id: "local-events", label: t("settings-categories_0016"), module: "local-events", icon: "calendar-plus" },
+      { id: "calendar", labelKey: "settings-categories_0013", get label() { return t("settings-categories_0013"); }, module: "calendar", icon: "graduation-cap" },
+      { id: "assignments", labelKey: "settings-categories_0014", get label() { return t("settings-categories_0014"); }, module: "assignments", icon: "clipboard-list" },
+      { id: "pomodoro", labelKey: "settings-categories_0015", get label() { return t("settings-categories_0015"); }, module: "pomodoro", icon: "timer" },
+      { id: "local-events", labelKey: "settings-categories_0016", get label() { return t("settings-categories_0016"); }, module: "local-events", icon: "calendar-plus" },
       toolPage("study-goals"),
       toolPage("topic-planner"),
       toolPage("study-flow"),
@@ -74,9 +74,9 @@ const CATEGORIES = [
   },
   {
     id: "notes",
-    label: t("settings-categories_0017"),
+    labelKey: "settings-categories_0017", get label() { return t("settings-categories_0017"); },
     icon: "notebook-pen",
-    description: t("settings-categories_0026"),
+    descriptionKey: "settings-categories_0026", get description() { return t("settings-categories_0026"); },
     pages: [
       toolPage("cornell"),
       toolPage("lecture-log"),
@@ -98,28 +98,43 @@ const CATEGORIES = [
       toolPage("sat-math"),
       toolPage("cbt-exam"),
       toolPage("sfc-cards"),
-      { id: "reference", label: t("settings-categories_0018"), module: "reference", icon: "book-open" },
+      { id: "reference", labelKey: "settings-categories_0018", get label() { return t("settings-categories_0018"); }, module: "reference", icon: "book-open" },
     ],
   },
   {
     id: "agent",
-    label: t("settings-categories_0019"),
+    labelKey: "settings-categories_0019", get label() { return t("settings-categories_0019"); },
     icon: "sparkles",
-    description: t("settings-categories_0027"),
-    pages: [{ id: "mcq-ai", label: t("settings-categories_0020"), module: "mcq", tab: "ai", icon: "sparkles" }],
+    descriptionKey: "settings-categories_0027", get description() { return t("settings-categories_0027"); },
+    pages: [{ id: "mcq-ai", labelKey: "settings-categories_0020", get label() { return t("settings-categories_0020"); }, module: "mcq", tab: "ai", icon: "sparkles" }],
   },
   {
     id: "app",
-    label: t("settings-categories_0021"),
+    labelKey: "settings-categories_0021", get label() { return t("settings-categories_0021"); },
     icon: "settings",
-    description: t("settings-categories_0028"),
+    descriptionKey: "settings-categories_0028", get description() { return t("settings-categories_0028"); },
     pages: [
-      { id: "global", label: t("settings-categories_0022"), module: "global", icon: "toggle-left" },
+      { id: "global", labelKey: "settings-categories_0022", get label() { return t("settings-categories_0022"); }, module: "global", icon: "toggle-left" },
     ],
   },
 ];
 
-const SETTINGS_PAGES = CATEGORIES.flatMap((category) => category.pages.map((page) => Object.assign({}, page, { category: category.id })));
+/*
+ * The copies keep a live label: Object.assign and object spread evaluate
+ * getters, so the getter is defined on the copy after the plain fields land.
+ */
+function copyPage(category, page) {
+  const copy = Object.assign({}, page, { category: category.id, labelKey: page.labelKey });
+  Object.defineProperty(copy, "label", {
+    enumerable: true,
+    configurable: true,
+    get() {
+      return t(page.labelKey);
+    },
+  });
+  return copy;
+}
+const SETTINGS_PAGES = CATEGORIES.flatMap((category) => category.pages.map((page) => copyPage(category, page)));
 
 /*
  * Simple settings is the beginner path: the pages needed to practise, review,

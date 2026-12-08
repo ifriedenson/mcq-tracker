@@ -520,5 +520,17 @@
       "enabled",
       "total"
     ]
+  },
+  "settings-global_0087": {
+    "en": "Practice and review work as soon as MCQ Tracker is on. Optional study tools and advanced options stay hidden until you need them.",
+    "es": "La práctica y el repaso funcionan en cuanto se activa MCQ Tracker. Las herramientas de estudio opcionales y las opciones avanzadas permanecen ocultas hasta que las necesites.",
+    "ctx": "overview copy (human)",
+    "vars": []
+  },
+  "settings-global_0088": {
+    "en": "Practice and review work as soon as MCQ Tracker is on. Optional tools are grouped below so they stay out of the way.",
+    "es": "La práctica y el repaso funcionan en cuanto se activa MCQ Tracker. Las herramientas opcionales están agrupadas abajo para no estorbar.",
+    "ctx": "overview copy (human)",
+    "vars": []
   }
 }

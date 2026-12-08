@@ -435,28 +435,28 @@ class ReferenceView extends ItemView {
     });
 
     const sections = [
-      ["formulas", "Formulas"],
-      ["structures", "Structures"],
-      ["units", "Unit converter"],
-      ["calculator", "Calculator"],
-      ["matrix", "Matrix"],
-      ["graph", "Graph"],
-      ["geometry", "Geometry"],
-      ["threeD", "3D"],
-      ["fields", "Vector field"],
-      ["elements", "Periodic table"],
-      ["constants", "Constants"],
-      ["sheets", "Sheets"],
-      ["ap", "AP score"],
-      ["resources", "AP resources"],
-    ];
+      ["formulas", "reference-view_0354"],
+      ["structures", "reference-view_0355"],
+      ["units", "reference-view_0356"],
+      ["calculator", "reference-view_0357"],
+      ["matrix", "reference-view_0358"],
+      ["graph", "reference-view_0359"],
+      ["geometry", "reference-view_0360"],
+      ["threeD", "reference-view_0361"],
+      ["fields", "reference-view_0362"],
+      ["elements", "reference-view_0152"],
+      ["constants", "reference-view_0363"],
+      ["sheets", "reference-view_0364"],
+      ["ap", "reference-view_0365"],
+      ["resources", "reference-view_0366"],
+    ]; // i18n-allow-dynamic: labels below always resolve through these literals
     const picker = root.createEl("select", {
       cls: "qt-ref-picker qt-select",
       attr: { "aria-label": t("reference-view_0038") },
     });
     this.pickerEl = picker;
     this.tabSections = sections;
-    for (const [id, label] of sections) picker.createEl("option", { value: id, text: label });
+    for (const [id, key] of sections) picker.createEl("option", { value: id, text: t(key) }); // i18n-allow-dynamic: key is always one of the section literals above
     picker.value = this.tab;
     picker.addEventListener("change", () => {
       this.tab = picker.value;
@@ -473,8 +473,8 @@ class ReferenceView extends ItemView {
     if (!this.tabsEl) return;
     if (this.pickerEl) this.pickerEl.value = this.tab;
     this.tabsEl.empty();
-    for (const [id, label] of this.tabSections || []) {
-      const button = this.tabsEl.createEl("button", { text: label, cls: "qt-ref-tab" });
+    for (const [id, key] of this.tabSections || []) {
+      const button = this.tabsEl.createEl("button", { text: t(key), cls: "qt-ref-tab" }); // i18n-allow-dynamic: key is always one of the section literals in render
       if (this.tab === id) button.addClass("mod-cta");
       button.addEventListener("click", () => {
         this.tabScrollLeft = this.tabsEl.scrollLeft;

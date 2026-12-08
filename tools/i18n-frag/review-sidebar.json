@@ -284,5 +284,119 @@
     "es": "Hoy",
     "ctx": "group label today (human)",
     "vars": []
+  },
+  "review-sidebar_0046": {
+    "en": "List",
+    "es": "Lista",
+    "ctx": "tab label list (human)",
+    "vars": []
+  },
+  "review-sidebar_0047": {
+    "en": "Calendar",
+    "es": "Calendario",
+    "ctx": "tab label calendar (human)",
+    "vars": []
+  },
+  "review-sidebar_0048": {
+    "en": "Full review calendar",
+    "es": "Calendario de repaso completo",
+    "ctx": "icon-button title: open calendar (human)",
+    "vars": []
+  },
+  "review-sidebar_0049": {
+    "en": "Add this note",
+    "es": "Añadir esta nota",
+    "ctx": "icon-button title: add note (human)",
+    "vars": []
+  },
+  "review-sidebar_0050": {
+    "en": "Due date",
+    "es": "Fecha de vencimiento",
+    "ctx": "sort option (human)",
+    "vars": []
+  },
+  "review-sidebar_0051": {
+    "en": "Title",
+    "es": "Título",
+    "ctx": "sort option (human)",
+    "vars": []
+  },
+  "review-sidebar_0052": {
+    "en": "Longest first",
+    "es": "Mayor duración primero",
+    "ctx": "sort option (human)",
+    "vars": []
+  },
+  "review-sidebar_0053": {
+    "en": "Priority",
+    "es": "Prioridad",
+    "ctx": "sort option (human)",
+    "vars": []
+  },
+  "review-sidebar_0054": {
+    "en": "All",
+    "es": "Todas",
+    "ctx": "filter option (human)",
+    "vars": []
+  },
+  "review-sidebar_0055": {
+    "en": "Due today",
+    "es": "Hoy",
+    "ctx": "filter option (human)",
+    "vars": []
+  },
+  "review-sidebar_0056": {
+    "en": "Upcoming",
+    "es": "Próximas",
+    "ctx": "filter option (human)",
+    "vars": []
+  },
+  "review-sidebar_0057": {
+    "en": "Overdue",
+    "es": "Atrasadas",
+    "ctx": "filter option (human)",
+    "vars": []
+  },
+  "review-sidebar_0058": {
+    "en": "overdue",
+    "es": "Atrasadas",
+    "ctx": "stat label (human)",
+    "vars": []
+  },
+  "review-sidebar_0059": {
+    "en": "due today",
+    "es": "Hoy",
+    "ctx": "stat label (human)",
+    "vars": []
+  },
+  "review-sidebar_0060": {
+    "en": "estimate",
+    "es": "Estimación",
+    "ctx": "stat label (human)",
+    "vars": []
+  },
+  "review-sidebar_0061": {
+    "en": "target",
+    "es": "Objetivo",
+    "ctx": "stat label (human)",
+    "vars": []
+  },
+  "review-sidebar_0062": {
+    "en": "with extra time",
+    "es": "Con tiempo extra",
+    "ctx": "stat label (human)",
+    "vars": []
+  },
+  "review-sidebar_0063": {
+    "en": "Notes whose next review date is before today",
+    "es": "Notas cuya próxima fecha de repaso es anterior a hoy",
+    "ctx": "stat explanation (human)",
+    "vars": []
+  },
+  "review-sidebar_0064": {
+    "en": "New notes and notes due today",
+    "es": "Notas nuevas y notas que vencen hoy",
+    "ctx": "stat explanation (human)",
+    "vars": []
   }
 }

@@ -1869,5 +1869,71 @@
     "es": "Tu resumen de estudio",
     "ctx": "onboarding kicker (human)",
     "vars": []
+  },
+  "insights-view_0219.one": {
+    "en": "{count} question ready",
+    "es": "{count} pregunta lista",
+    "ctx": "empty facts (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "insights-view_0219.other": {
+    "en": "{count} questions ready",
+    "es": "{count} preguntas listas",
+    "ctx": "empty facts (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "insights-view_0220.one": {
+    "en": "{count} card ready",
+    "es": "{count} tarjeta lista",
+    "ctx": "empty facts (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "insights-view_0220.other": {
+    "en": "{count} cards ready",
+    "es": "{count} tarjetas listas",
+    "ctx": "empty facts (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "insights-view_0221.one": {
+    "en": "{count} course in the gradebook",
+    "es": "{count} asignatura en el libro de calificaciones",
+    "ctx": "empty facts (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "insights-view_0221.other": {
+    "en": "{count} courses in the gradebook",
+    "es": "{count} asignaturas en el libro de calificaciones",
+    "ctx": "empty facts (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "insights-view_0222": {
+    "en": "No notes yet",
+    "es": "Aún no hay notas",
+    "ctx": "empty facts (human)",
+    "vars": []
+  },
+  "insights-view_0223": {
+    "en": "Practice a question",
+    "es": "Practicar una pregunta",
+    "ctx": "empty action (human)",
+    "vars": []
+  },
+  "insights-view_0224": {
+    "en": "Review cards",
+    "es": "Repasar tarjetas",
+    "ctx": "empty action (human)",
+    "vars": []
   }
 }

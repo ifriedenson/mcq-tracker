@@ -25,6 +25,16 @@ const courseIdentity = require("./course-identity");
 const { bookmarkLink, bookmarkPaths, chaptersFor, formatTimestamp, parseTimestamp } = require("./audio-bookmarks");
 const { STATUS_LABELS: READING_LABELS, bookProgress, librarySummary, shelfBooks } = require("./reading-library");
 const { t, tp } = require("./strings");
+
+/*
+ * Section labels resolve through their stored key: TABS is built once at
+ * require time, so the baked label is always English until settings load and
+ * across language switches.
+ */
+function tabLabel(tab) {
+  if (tab && tab.labelKey) return t(tab.labelKey); // i18n-allow-dynamic: section keys study-workspace-view_0002.._0022 recorded above
+  return tab ? tab.label : "";
+}
 const {
   FEYNMAN_STEPS,
   SOCRATIC_STEPS,
@@ -48,27 +58,27 @@ const {
 } = require("./study-workspace");
 
 const TABS = [
-  { id: "feynman", label: t("study-workspace-view_0002"), module: "feynmanLearning" },
-  { id: "recall", label: t("study-workspace-view_0003"), module: "recallScheduler" },
-  { id: "planner", label: t("study-workspace-view_0004"), module: "lerntracker" },
-  { id: "flow", label: t("study-workspace-view_0005"), module: "studyFlow" },
-  { id: "subjects", label: t("study-workspace-view_0006"), module: "subjectManager" },
-  { id: "courses", label: t("study-workspace-view_0007"), module: "courseHub" },
-  { id: "tasks", label: t("study-workspace-view_0008"), module: "studyTasks" },
-  { id: "timeBlocks", label: t("study-workspace-view_0009"), module: "timeBlocks" },
-  { id: "annotations", label: t("study-workspace-view_0010"), module: "annotations" },
-  { id: "deepNotes", label: t("study-workspace-view_0011"), module: "deepNotes" },
-  { id: "retention", label: t("study-workspace-view_0012"), module: "retention" },
-  { id: "vocabulary", label: t("study-workspace-view_0013"), module: "vocabulary" },
-  { id: "readingLibrary", label: t("study-workspace-view_0014"), module: "readingLibrary" },
-  { id: "citations", label: t("study-workspace-view_0015"), module: "citations" },
-  { id: "quizIndex", label: t("study-workspace-view_0016"), module: "quizIndex" },
-  { id: "health", label: t("study-workspace-view_0017"), module: "courseHealth" },
-  { id: "lectures", label: t("study-workspace-view_0018"), module: "lectureCompiler" },
-  { id: "readAloud", label: t("study-workspace-view_0019"), module: "readAloud" },
-  { id: "bookmarks", label: t("study-workspace-view_0020"), module: "audioBookmarks" },
-  { id: "feynmanAi", label: t("study-workspace-view_0021"), module: "feynmanAi" },
-  { id: "pdfAnnotations", label: t("study-workspace-view_0022"), module: "pdfAnnotationIndex" },
+  { id: "feynman", label: t("study-workspace-view_0002"), labelKey: "study-workspace-view_0002", module: "feynmanLearning" },
+  { id: "recall", label: t("study-workspace-view_0003"), labelKey: "study-workspace-view_0003", module: "recallScheduler" },
+  { id: "planner", label: t("study-workspace-view_0004"), labelKey: "study-workspace-view_0004", module: "lerntracker" },
+  { id: "flow", label: t("study-workspace-view_0005"), labelKey: "study-workspace-view_0005", module: "studyFlow" },
+  { id: "subjects", label: t("study-workspace-view_0006"), labelKey: "study-workspace-view_0006", module: "subjectManager" },
+  { id: "courses", label: t("study-workspace-view_0007"), labelKey: "study-workspace-view_0007", module: "courseHub" },
+  { id: "tasks", label: t("study-workspace-view_0008"), labelKey: "study-workspace-view_0008", module: "studyTasks" },
+  { id: "timeBlocks", label: t("study-workspace-view_0009"), labelKey: "study-workspace-view_0009", module: "timeBlocks" },
+  { id: "annotations", label: t("study-workspace-view_0010"), labelKey: "study-workspace-view_0010", module: "annotations" },
+  { id: "deepNotes", label: t("study-workspace-view_0011"), labelKey: "study-workspace-view_0011", module: "deepNotes" },
+  { id: "retention", label: t("study-workspace-view_0012"), labelKey: "study-workspace-view_0012", module: "retention" },
+  { id: "vocabulary", label: t("study-workspace-view_0013"), labelKey: "study-workspace-view_0013", module: "vocabulary" },
+  { id: "readingLibrary", label: t("study-workspace-view_0014"), labelKey: "study-workspace-view_0014", module: "readingLibrary" },
+  { id: "citations", label: t("study-workspace-view_0015"), labelKey: "study-workspace-view_0015", module: "citations" },
+  { id: "quizIndex", label: t("study-workspace-view_0016"), labelKey: "study-workspace-view_0016", module: "quizIndex" },
+  { id: "health", label: t("study-workspace-view_0017"), labelKey: "study-workspace-view_0017", module: "courseHealth" },
+  { id: "lectures", label: t("study-workspace-view_0018"), labelKey: "study-workspace-view_0018", module: "lectureCompiler" },
+  { id: "readAloud", label: t("study-workspace-view_0019"), labelKey: "study-workspace-view_0019", module: "readAloud" },
+  { id: "bookmarks", label: t("study-workspace-view_0020"), labelKey: "study-workspace-view_0020", module: "audioBookmarks" },
+  { id: "feynmanAi", label: t("study-workspace-view_0021"), labelKey: "study-workspace-view_0021", module: "feynmanAi" },
+  { id: "pdfAnnotations", label: t("study-workspace-view_0022"), labelKey: "study-workspace-view_0022", module: "pdfAnnotationIndex" },
 ];
 
 const SCORE_LABELS = { clarity: "study-workspace-view_0425", accuracy: "study-workspace-view_0426", simplicity: "study-workspace-view_0427" };
@@ -353,7 +363,7 @@ class StudyWorkspaceView extends ItemView {
     const picker = header.createDiv({ cls: "qt-workspace-picker" });
     picker.createEl("label", { cls: "qt-workspace-picker-label", text: t("study-workspace-view_0026"), attr: { for: "qt-study-section-picker", id: "qt-study-section-picker-label" } });
     const sectionPicker = picker.createEl("select", { cls: "dropdown", attr: { id: "qt-study-section-picker", "aria-labelledby": "qt-study-section-picker-label", "aria-controls": "qt-study-workspace-panel" } });
-    for (const tab of tabs) sectionPicker.createEl("option", { value: tab.id, text: tab.label });
+    for (const tab of tabs) sectionPicker.createEl("option", { value: tab.id, text: tabLabel(tab) });
     sectionPicker.value = this.tab;
     sectionPicker.addEventListener("change", () => this.setTab(sectionPicker.value));
     const nav = wrap.createDiv({ cls: "qt-study-tabs qt-workspace-tabs", attr: { role: "tablist", "aria-label": t("study-workspace-view_0027") } });
@@ -361,7 +371,7 @@ class StudyWorkspaceView extends ItemView {
       const active = tab.id === this.tab;
       const button = nav.createEl("button", {
         cls: "qt-study-tab",
-        text: tab.label,
+        text: tabLabel(tab),
         attr: {
           role: "tab",
           id: `qt-sw-tab-${tab.id}`,

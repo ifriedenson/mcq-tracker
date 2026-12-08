@@ -28,5 +28,46 @@
     "ctx": "prop label: @23",
     "vars": [],
     "es": "Dominado"
+  },
+  "progress_0006": {
+    "en": "the previous {days} days",
+    "es": "los {days} días anteriores",
+    "ctx": "trend comparison window (human)",
+    "vars": [
+      "days"
+    ]
+  },
+  "progress_0007": {
+    "en": "No earlier attempts in {previous} to compare.",
+    "es": "Sin intentos anteriores en {previous} que comparar.",
+    "ctx": "trend footer (human)",
+    "vars": [
+      "previous"
+    ]
+  },
+  "progress_0008": {
+    "en": "No change in mastered questions{period} vs {previous}.",
+    "es": "Sin cambios en preguntas dominadas{period} frente a {previous}.",
+    "ctx": "trend footer (human)",
+    "vars": [
+      "period",
+      "previous"
+    ]
+  },
+  "progress_0009": {
+    "en": " in the last 7 days",
+    "es": " en los últimos 7 días",
+    "ctx": "trend period (human)",
+    "vars": []
+  },
+  "progress_0010": {
+    "en": "{signed} mastered{period} vs {previous}.",
+    "es": "{signed} dominadas{period} frente a {previous}.",
+    "ctx": "trend footer (human)",
+    "vars": [
+      "signed",
+      "period",
+      "previous"
+    ]
   }
 }

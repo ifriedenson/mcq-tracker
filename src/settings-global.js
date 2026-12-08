@@ -12,9 +12,9 @@ const { simpleSettingsEnabled } = require("./settings-categories");
 const { t, tp } = require("./strings");
 
 const GLOBAL_TABS = [
-  { id: "modules", label: t("settings-global_0067"), icon: "toggle-left" },
-  { id: "general", label: t("settings-global_0068"), icon: "sliders-horizontal" },
-  { id: "about", label: t("settings-global_0069"), icon: "info" },
+  { id: "modules", labelKey: "settings-global_0067", get label() { return t("settings-global_0067"); }, icon: "toggle-left" },
+  { id: "general", labelKey: "settings-global_0068", get label() { return t("settings-global_0068"); }, icon: "sliders-horizontal" },
+  { id: "about", labelKey: "settings-global_0069", get label() { return t("settings-global_0069"); }, icon: "info" },
 ];
 
 function renderGlobalSettings(containerEl, plugin, redisplay, activeTab, setTab, openModule) {
@@ -82,21 +82,19 @@ function renderStudyToolIndex(containerEl, plugin, openModule, rows) {
 function renderModules(containerEl, plugin, redisplay, openModule) {
   const simple = simpleSettingsEnabled(plugin);
   const mainModules = [
-    { label: t("settings-global_0070"), enabled: plugin.mcqEnabled() },
-    { label: t("settings-global_0071"), enabled: plugin.cardsEnabled() },
-    { label: t("settings-global_0072"), enabled: plugin.calendarEnabled() },
-    { label: t("settings-global_0073"), enabled: plugin.assignmentsEnabled() },
+    { labelKey: "settings-global_0070", get label() { return t("settings-global_0070"); }, enabled: plugin.mcqEnabled() },
+    { labelKey: "settings-global_0071", get label() { return t("settings-global_0071"); }, enabled: plugin.cardsEnabled() },
+    { labelKey: "settings-global_0072", get label() { return t("settings-global_0072"); }, enabled: plugin.calendarEnabled() },
+    { labelKey: "settings-global_0073", get label() { return t("settings-global_0073"); }, enabled: plugin.assignmentsEnabled() },
   ];
-  if (!simple) mainModules.push({ label: t("settings-global_0074"), enabled: plugin.referenceEnabled() });
+  if (!simple) mainModules.push({ labelKey: "settings-global_0074", get label() { return t("settings-global_0074"); }, enabled: plugin.referenceEnabled() });
 
   const overview = containerEl.createDiv({ cls: "qt-settings-overview" });
   const overviewCopy = overview.createDiv({ cls: "qt-settings-overview-copy" });
   overviewCopy.createEl("h3", { text: t("settings-global_0075") });
   overviewCopy.createEl("p", {
     cls: "setting-item-description",
-    text: simple
-      ? "Practice and review work as soon as MCQ Tracker is on. Optional study tools and advanced options stay hidden until you need them."
-      : "Practice and review work as soon as MCQ Tracker is on. Optional tools are grouped below so they stay out of the way.",
+    text: simple ? t("settings-global_0087") : t("settings-global_0088"),
   });
   const overviewStatus = overview.createDiv({ cls: "qt-settings-overview-status" });
   overviewStatus.createSpan({

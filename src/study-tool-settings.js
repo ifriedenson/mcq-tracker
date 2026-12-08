@@ -33,41 +33,41 @@ const { t, tp } = require("./strings");
 
 /** Sidebar order follows the plan: local tools, then the workspace, then analysis. */
 const STUDY_TOOL_SETTINGS_MODULES = [
-  { id: "cornell", label: t("study-tool-settings_0004"), icon: "notebook-pen" },
-  { id: "lecture-log", label: t("study-tool-settings_0005"), icon: "presentation" },
-  { id: "study-goals", label: t("study-tool-settings_0006"), icon: "target" },
-  { id: "feynman", label: t("study-tool-settings_0007"), icon: "brain" },
-  { id: "recall-scheduler", label: t("study-tool-settings_0008"), icon: "rotate-ccw" },
-  { id: "topic-planner", label: t("study-tool-settings_0009"), icon: "map" },
-  { id: "study-flow", label: t("study-tool-settings_0010"), icon: "inbox" },
-  { id: "subjects", label: t("study-tool-settings_0011"), icon: "folder-tree" },
-  { id: "courses", label: t("study-tool-settings_0012"), icon: "graduation-cap" },
-  { id: "study-tasks", label: t("study-tool-settings_0013"), icon: "check-square" },
-  { id: "time-blocks", label: t("study-tool-settings_0014"), icon: "calendar-clock" },
-  { id: "annotations", label: t("study-tool-settings_0015"), icon: "highlighter" },
-  { id: "deep-notes", label: t("study-tool-settings_0016"), icon: "messages-square" },
-  { id: "retention", label: t("study-tool-settings_0017"), icon: "line-chart" },
-  { id: "vocabulary", label: t("study-tool-settings_0018"), icon: "book-a" },
-  { id: "advanced-tables", label: t("study-tool-settings_0019"), icon: "table" },
-  { id: "reading-library", label: t("study-tool-settings_0020"), icon: "library" },
-  { id: "citations", label: t("study-tool-settings_0021"), icon: "book-marked" },
-  { id: "quiz-index", label: t("study-tool-settings_0022"), icon: "list-checks" },
-  { id: "quiz-maker", label: t("study-tool-settings_0023"), icon: "puzzle" },
-  { id: "sat-math", label: t("study-tool-settings_0024"), icon: "calculator" },
-  { id: "cbt-exam", label: t("study-tool-settings_0025"), icon: "monitor" },
-  { id: "sfc-cards", label: t("study-tool-settings_0026"), icon: "gallery-horizontal" },
-  { id: "course-health", label: t("study-tool-settings_0027"), icon: "stethoscope" },
-  { id: "read-aloud", label: t("study-tool-settings_0028"), icon: "volume-2" },
-  { id: "lecture-notes", label: t("study-tool-settings_0029"), icon: "file-text" },
-  { id: "audio-bookmarks", label: t("study-tool-settings_0030"), icon: "bookmark" },
-  { id: "feynman-ai", label: t("study-tool-settings_0031"), icon: "sparkles" },
-  { id: "pdf-annotations", label: t("study-tool-settings_0032"), icon: "file-search" },
-  { id: "scheduler-fit", label: t("study-tool-settings_0033"), icon: "gauge" },
-  { id: "study-map", label: t("study-tool-settings_0034"), icon: "network" },
-  { id: "vault-search", label: t("study-tool-settings_0035"), icon: "search" },
-  { id: "card-archive", label: t("study-tool-settings_0036"), icon: "archive" },
-  { id: "study-nudge", label: t("study-tool-settings_0037"), icon: "bell" },
-  { id: "course-templates", label: t("study-tool-settings_0038"), icon: "file-plus" },
+  { id: "cornell", labelKey: "study-tool-settings_0004", get label() { return t("study-tool-settings_0004"); }, icon: "notebook-pen" },
+  { id: "lecture-log", labelKey: "study-tool-settings_0005", get label() { return t("study-tool-settings_0005"); }, icon: "presentation" },
+  { id: "study-goals", labelKey: "study-tool-settings_0006", get label() { return t("study-tool-settings_0006"); }, icon: "target" },
+  { id: "feynman", labelKey: "study-tool-settings_0007", get label() { return t("study-tool-settings_0007"); }, icon: "brain" },
+  { id: "recall-scheduler", labelKey: "study-tool-settings_0008", get label() { return t("study-tool-settings_0008"); }, icon: "rotate-ccw" },
+  { id: "topic-planner", labelKey: "study-tool-settings_0009", get label() { return t("study-tool-settings_0009"); }, icon: "map" },
+  { id: "study-flow", labelKey: "study-tool-settings_0010", get label() { return t("study-tool-settings_0010"); }, icon: "inbox" },
+  { id: "subjects", labelKey: "study-tool-settings_0011", get label() { return t("study-tool-settings_0011"); }, icon: "folder-tree" },
+  { id: "courses", labelKey: "study-tool-settings_0012", get label() { return t("study-tool-settings_0012"); }, icon: "graduation-cap" },
+  { id: "study-tasks", labelKey: "study-tool-settings_0013", get label() { return t("study-tool-settings_0013"); }, icon: "check-square" },
+  { id: "time-blocks", labelKey: "study-tool-settings_0014", get label() { return t("study-tool-settings_0014"); }, icon: "calendar-clock" },
+  { id: "annotations", labelKey: "study-tool-settings_0015", get label() { return t("study-tool-settings_0015"); }, icon: "highlighter" },
+  { id: "deep-notes", labelKey: "study-tool-settings_0016", get label() { return t("study-tool-settings_0016"); }, icon: "messages-square" },
+  { id: "retention", labelKey: "study-tool-settings_0017", get label() { return t("study-tool-settings_0017"); }, icon: "line-chart" },
+  { id: "vocabulary", labelKey: "study-tool-settings_0018", get label() { return t("study-tool-settings_0018"); }, icon: "book-a" },
+  { id: "advanced-tables", labelKey: "study-tool-settings_0019", get label() { return t("study-tool-settings_0019"); }, icon: "table" },
+  { id: "reading-library", labelKey: "study-tool-settings_0020", get label() { return t("study-tool-settings_0020"); }, icon: "library" },
+  { id: "citations", labelKey: "study-tool-settings_0021", get label() { return t("study-tool-settings_0021"); }, icon: "book-marked" },
+  { id: "quiz-index", labelKey: "study-tool-settings_0022", get label() { return t("study-tool-settings_0022"); }, icon: "list-checks" },
+  { id: "quiz-maker", labelKey: "study-tool-settings_0023", get label() { return t("study-tool-settings_0023"); }, icon: "puzzle" },
+  { id: "sat-math", labelKey: "study-tool-settings_0024", get label() { return t("study-tool-settings_0024"); }, icon: "calculator" },
+  { id: "cbt-exam", labelKey: "study-tool-settings_0025", get label() { return t("study-tool-settings_0025"); }, icon: "monitor" },
+  { id: "sfc-cards", labelKey: "study-tool-settings_0026", get label() { return t("study-tool-settings_0026"); }, icon: "gallery-horizontal" },
+  { id: "course-health", labelKey: "study-tool-settings_0027", get label() { return t("study-tool-settings_0027"); }, icon: "stethoscope" },
+  { id: "read-aloud", labelKey: "study-tool-settings_0028", get label() { return t("study-tool-settings_0028"); }, icon: "volume-2" },
+  { id: "lecture-notes", labelKey: "study-tool-settings_0029", get label() { return t("study-tool-settings_0029"); }, icon: "file-text" },
+  { id: "audio-bookmarks", labelKey: "study-tool-settings_0030", get label() { return t("study-tool-settings_0030"); }, icon: "bookmark" },
+  { id: "feynman-ai", labelKey: "study-tool-settings_0031", get label() { return t("study-tool-settings_0031"); }, icon: "sparkles" },
+  { id: "pdf-annotations", labelKey: "study-tool-settings_0032", get label() { return t("study-tool-settings_0032"); }, icon: "file-search" },
+  { id: "scheduler-fit", labelKey: "study-tool-settings_0033", get label() { return t("study-tool-settings_0033"); }, icon: "gauge" },
+  { id: "study-map", labelKey: "study-tool-settings_0034", get label() { return t("study-tool-settings_0034"); }, icon: "network" },
+  { id: "vault-search", labelKey: "study-tool-settings_0035", get label() { return t("study-tool-settings_0035"); }, icon: "search" },
+  { id: "card-archive", labelKey: "study-tool-settings_0036", get label() { return t("study-tool-settings_0036"); }, icon: "archive" },
+  { id: "study-nudge", labelKey: "study-tool-settings_0037", get label() { return t("study-tool-settings_0037"); }, icon: "bell" },
+  { id: "course-templates", labelKey: "study-tool-settings_0038", get label() { return t("study-tool-settings_0038"); }, icon: "file-plus" },
 ];
 
 const DISABLED_HINT = "Off keeps its settings and your notes; it only hides the view, ribbon entry and command.";
@@ -172,7 +172,7 @@ const PAGES = {
       const notes = plugin.app && plugin.app.vault ? plugin.app.vault.getMarkdownFiles().filter((f) => f.path) : [];
       return `Cornell blocks render in any Markdown note. ${notes.length} Markdown note${notes.length === 1 ? "" : "s"} can use a block.`;
     },
-    open: { label: t("study-tool-settings_0039"), run: (plugin) => plugin.activateStudyTools("cornell") },
+    open: { labelKey: "study-tool-settings_0039", get label() { return t("study-tool-settings_0039"); }, run: (plugin) => plugin.activateStudyTools("cornell") },
   },
   "lecture-log": {
     title: t("study-tool-settings_0091"),
@@ -195,7 +195,7 @@ const PAGES = {
       const next = studyTools.nextLecture(data.lectures, new Date().toISOString().slice(0, 10));
       return `${data.lectures.length} lecture${data.lectures.length === 1 ? "" : "s"} logged${next ? `; next: ${next.title} on ${next.date}` : ""}.`;
     },
-    open: { label: t("study-tool-settings_0040"), run: (plugin) => plugin.activateStudyTools("lectures") },
+    open: { labelKey: "study-tool-settings_0040", get label() { return t("study-tool-settings_0040"); }, run: (plugin) => plugin.activateStudyTools("lectures") },
   },
   "study-goals": {
     title: t("study-tool-settings_0095"),
@@ -208,7 +208,7 @@ const PAGES = {
       const data = studyTools.normalizeStudyGoals(plugin.settings.studyGoals);
       return `${studyTools.openGoals(data.goals).length} open goal${studyTools.openGoals(data.goals).length === 1 ? "" : "s"} of ${data.goals.length}.`;
     },
-    open: { label: t("study-tool-settings_0041"), run: (plugin) => plugin.activateStudyTools("goals") },
+    open: { labelKey: "study-tool-settings_0041", get label() { return t("study-tool-settings_0041"); }, run: (plugin) => plugin.activateStudyTools("goals") },
   },
   feynman: {
     title: t("study-tool-settings_0097"),
@@ -218,7 +218,7 @@ const PAGES = {
     enable: (plugin, v) => update(plugin, "feynmanLearning", studyWorkspace.normalizeFeynmanSettings, { enabled: v }),
     afterToggle: "onStudyWorkspaceToggled",
     status: (plugin) => `${studyWorkspace.normalizeFeynmanSettings(plugin.settings.feynmanLearning).sessions.length} saved cycle(s).`,
-    open: { label: t("study-tool-settings_0042"), run: (plugin) => plugin.activateStudyWorkspace("feynman") },
+    open: { labelKey: "study-tool-settings_0042", get label() { return t("study-tool-settings_0042"); }, run: (plugin) => plugin.activateStudyWorkspace("feynman") },
   },
   "recall-scheduler": {
     title: t("study-tool-settings_0099"),
@@ -233,8 +233,8 @@ const PAGES = {
         name: t("study-tool-settings_0101"),
         desc: t("study-tool-settings_0102"),
         options: [
-          { id: "headings", label: t("study-tool-settings_0043") },
-          { id: "fragments", label: t("study-tool-settings_0044") },
+          { id: "headings", labelKey: "study-tool-settings_0043", get label() { return t("study-tool-settings_0043"); } },
+          { id: "fragments", labelKey: "study-tool-settings_0044", get label() { return t("study-tool-settings_0044"); } },
         ],
         get: (plugin) => studyWorkspace.normalizeRecallScheduler(plugin.settings.recallScheduler).mode,
         set: async (plugin, v) => update(plugin, "recallScheduler", studyWorkspace.normalizeRecallScheduler, { mode: v }),
@@ -257,7 +257,7 @@ const PAGES = {
         set: async (plugin, v) => update(plugin, "recallScheduler", studyWorkspace.normalizeRecallScheduler, { limit: v }),
       },
     ],
-    open: { label: t("study-tool-settings_0046"), run: (plugin) => plugin.activateStudyWorkspace("recall") },
+    open: { labelKey: "study-tool-settings_0046", get label() { return t("study-tool-settings_0046"); }, run: (plugin) => plugin.activateStudyWorkspace("recall") },
   },
   "topic-planner": {
     title: t("study-tool-settings_0107"),
@@ -267,7 +267,7 @@ const PAGES = {
     enable: (plugin, v) => update(plugin, "lerntracker", studyWorkspace.normalizePlanner, { enabled: v }),
     afterToggle: "onStudyWorkspaceToggled",
     status: (plugin) => `${studyWorkspace.normalizePlanner(plugin.settings.lerntracker).plans.length} plan(s).`,
-    open: { label: t("study-tool-settings_0047"), run: (plugin) => plugin.activateStudyWorkspace("planner") },
+    open: { labelKey: "study-tool-settings_0047", get label() { return t("study-tool-settings_0047"); }, run: (plugin) => plugin.activateStudyWorkspace("planner") },
   },
   "study-flow": {
     title: t("study-tool-settings_0109"),
@@ -280,7 +280,7 @@ const PAGES = {
       const stats = studyWorkspace.flowStats(studyWorkspace.normalizeStudyFlow(plugin.settings.studyFlow).excerpts);
       return `${stats.inbox} in the inbox, ${stats.reviewed} reviewed, ${stats.understood} understood.`;
     },
-    open: { label: t("study-tool-settings_0048"), run: (plugin) => plugin.activateStudyWorkspace("flow") },
+    open: { labelKey: "study-tool-settings_0048", get label() { return t("study-tool-settings_0048"); }, run: (plugin) => plugin.activateStudyWorkspace("flow") },
   },
   subjects: {
     title: t("study-tool-settings_0111"),
@@ -293,7 +293,7 @@ const PAGES = {
       const data = studyWorkspace.normalizeSubjectManager(plugin.settings.subjectManager);
       return `${data.subjects.length} subject(s), ${data.absences.length} absence(s).`;
     },
-    open: { label: t("study-tool-settings_0049"), run: (plugin) => plugin.activateStudyWorkspace("subjects") },
+    open: { labelKey: "study-tool-settings_0049", get label() { return t("study-tool-settings_0049"); }, run: (plugin) => plugin.activateStudyWorkspace("subjects") },
   },
   courses: {
     title: "Courses",
@@ -303,7 +303,7 @@ const PAGES = {
     enable: (plugin, v) => update(plugin, "courseHub", studyWorkspace.normalizeCourseHub, { enabled: v }),
     afterToggle: "onStudyWorkspaceToggled",
     status: (plugin) => `${studyWorkspace.normalizeCourseHub(plugin.settings.courseHub).grades.length} grade chip(s).`,
-    open: { label: t("study-tool-settings_0050"), run: (plugin) => plugin.activateStudyWorkspace("courses") },
+    open: { labelKey: "study-tool-settings_0050", get label() { return t("study-tool-settings_0050"); }, run: (plugin) => plugin.activateStudyWorkspace("courses") },
   },
   "study-tasks": {
     title: "Tasks",
@@ -316,7 +316,7 @@ const PAGES = {
       const tasks = studyWorkspace.normalizeStudyTasks(plugin.settings.studyTasks).tasks;
       return `${studyWorkspace.dueStudyTasks(tasks, new Date().toISOString().slice(0, 10)).length} due today of ${tasks.length}.`;
     },
-    open: { label: t("study-tool-settings_0051"), run: (plugin) => plugin.activateStudyWorkspace("tasks") },
+    open: { labelKey: "study-tool-settings_0051", get label() { return t("study-tool-settings_0051"); }, run: (plugin) => plugin.activateStudyWorkspace("tasks") },
     fields: [
       {
         type: "text",
@@ -341,8 +341,8 @@ const PAGES = {
         name: t("study-tool-settings_0119"),
         desc: t("study-tool-settings_0120"),
         options: [
-          { id: "monday", label: t("study-tool-settings_0053") },
-          { id: "sunday", label: t("study-tool-settings_0054") },
+          { id: "monday", labelKey: "study-tool-settings_0053", get label() { return t("study-tool-settings_0053"); } },
+          { id: "sunday", labelKey: "study-tool-settings_0054", get label() { return t("study-tool-settings_0054"); } },
         ],
         get: (plugin) => timeBlocks.normalizeTimeBlocks(plugin.settings.timeBlocks).weekStartsOn,
         set: async (plugin, v) => update(plugin, "timeBlocks", timeBlocks.normalizeTimeBlocks, { weekStartsOn: v }),
@@ -453,7 +453,7 @@ const PAGES = {
       const data = timeBlocks.normalizeTimeBlocks(plugin.settings.timeBlocks);
       return data.blocks.length + " block(s), " + data.projects.length + " project(s) and " + data.backlog.length + " backlog item(s).";
     },
-    open: { label: t("study-tool-settings_0063"), run: (plugin) => plugin.activateStudyWorkspace("timeBlocks") },
+    open: { labelKey: "study-tool-settings_0063", get label() { return t("study-tool-settings_0063"); }, run: (plugin) => plugin.activateStudyWorkspace("timeBlocks") },
   },
   annotations: {
     title: "Annotations",
@@ -463,7 +463,7 @@ const PAGES = {
     enable: (plugin, v) => update(plugin, "annotations", studyWorkspace.normalizeAnnotations, { enabled: v }),
     afterToggle: "onStudyWorkspaceToggled",
     status: (plugin) => `${studyWorkspace.normalizeAnnotations(plugin.settings.annotations).annotations.length} saved selection(s).`,
-    open: { label: t("study-tool-settings_0064"), run: (plugin) => plugin.activateStudyWorkspace("annotations") },
+    open: { labelKey: "study-tool-settings_0064", get label() { return t("study-tool-settings_0064"); }, run: (plugin) => plugin.activateStudyWorkspace("annotations") },
   },
   "deep-notes": {
     title: t("study-tool-settings_0148"),
@@ -473,7 +473,7 @@ const PAGES = {
     enable: (plugin, v) => update(plugin, "deepNotes", studyWorkspace.normalizeDeepNotes, { enabled: v }),
     afterToggle: "onStudyWorkspaceToggled",
     status: (plugin) => `${studyWorkspace.normalizeDeepNotes(plugin.settings.deepNotes).sessions.length} session(s).`,
-    open: { label: t("study-tool-settings_0065"), run: (plugin) => plugin.activateStudyWorkspace("deepNotes") },
+    open: { labelKey: "study-tool-settings_0065", get label() { return t("study-tool-settings_0065"); }, run: (plugin) => plugin.activateStudyWorkspace("deepNotes") },
   },
   retention: {
     title: "Retention",
@@ -482,7 +482,7 @@ const PAGES = {
     enabledGetter: "retentionEnabled",
     enable: (plugin, v) => update(plugin, "retention", studyWorkspace.normalizeRetention, { enabled: v }),
     afterToggle: "onStudyWorkspaceToggled",
-    open: { label: t("study-tool-settings_0066"), run: (plugin) => plugin.activateStudyWorkspace("retention") },
+    open: { labelKey: "study-tool-settings_0066", get label() { return t("study-tool-settings_0066"); }, run: (plugin) => plugin.activateStudyWorkspace("retention") },
   },
   vocabulary: {
     title: "Vocabulary",
@@ -513,7 +513,7 @@ const PAGES = {
         },
       },
     ],
-    open: { label: t("study-tool-settings_0068"), run: (plugin) => plugin.activateStudyWorkspace("vocabulary") },
+    open: { labelKey: "study-tool-settings_0068", get label() { return t("study-tool-settings_0068"); }, run: (plugin) => plugin.activateStudyWorkspace("vocabulary") },
   },
   "advanced-tables": {
     title: t("study-tool-settings_0156"),
@@ -579,7 +579,7 @@ const PAGES = {
       const data = citations.normalizeCitationSettings(plugin.settings.citations);
       return data.entries.length + " citation(s) in the local library.";
     },
-    open: { label: t("study-tool-settings_0070"), run: (plugin) => plugin.activateStudyWorkspace("citations") },
+    open: { labelKey: "study-tool-settings_0070", get label() { return t("study-tool-settings_0070"); }, run: (plugin) => plugin.activateStudyWorkspace("citations") },
   },
   "reading-library": {
     title: t("study-tool-settings_0169"),
@@ -601,7 +601,7 @@ const PAGES = {
       const summary = readingLibrary.librarySummary(readingLibrary.normalizeLibrary(plugin.settings.readingLibrary).books);
       return `${summary.total} book(s) · ${summary.reading} reading · ${summary.finished} finished · ${summary.quotes} quote(s).`;
     },
-    open: { label: t("study-tool-settings_0071"), run: (plugin) => plugin.activateStudyWorkspace("readingLibrary") },
+    open: { labelKey: "study-tool-settings_0071", get label() { return t("study-tool-settings_0071"); }, run: (plugin) => plugin.activateStudyWorkspace("readingLibrary") },
   },
   "quiz-index": {
     title: t("study-tool-settings_0173"),
@@ -640,7 +640,7 @@ const PAGES = {
       const attempts = studyWorkspace.normalizeQuizIndex(plugin.settings.quizIndex).attempts.length;
       return `${attempts} recorded attempt note group(s).`;
     },
-    open: { label: t("study-tool-settings_0073"), run: (plugin) => plugin.activateStudyWorkspace("quizIndex") },
+    open: { labelKey: "study-tool-settings_0073", get label() { return t("study-tool-settings_0073"); }, run: (plugin) => plugin.activateStudyWorkspace("quizIndex") },
   },
   "quiz-maker": {
     title: t("study-tool-settings_0181"),
@@ -720,7 +720,7 @@ const PAGES = {
         set: async (plugin, v) => update(plugin, "courseHealth", courseHealth.normalizeCourseHealthSettings, { minSessions: v }),
       },
     ],
-    open: { label: t("study-tool-settings_0074"), run: (plugin) => plugin.activateStudyWorkspace("health") },
+    open: { labelKey: "study-tool-settings_0074", get label() { return t("study-tool-settings_0074"); }, run: (plugin) => plugin.activateStudyWorkspace("health") },
   },
   "read-aloud": {
     title: t("study-tool-settings_0197"),
@@ -846,7 +846,7 @@ const PAGES = {
       },
     ],
     note: "Setup downloads whisper.cpp and its model into this plugin's own data folder after a confirmation, verifies their SHA-256 and records what was installed. Nothing is uploaded and no transcript is graded.",
-    open: { label: t("study-tool-settings_0077"), run: (plugin) => plugin.activateStudyWorkspace("readAloud") },
+    open: { labelKey: "study-tool-settings_0077", get label() { return t("study-tool-settings_0077"); }, run: (plugin) => plugin.activateStudyWorkspace("readAloud") },
   },
   "lecture-notes": {
     title: t("study-tool-settings_0229"),
@@ -893,7 +893,7 @@ const PAGES = {
         set: async (plugin, v) => update(plugin, "lectureCompiler", lectureCompiler.normalizeLectureCompilerSettings, { includeSections: v }),
       },
     ],
-    open: { label: t("study-tool-settings_0079"), run: (plugin) => plugin.activateStudyWorkspace("lectures") },
+    open: { labelKey: "study-tool-settings_0079", get label() { return t("study-tool-settings_0079"); }, run: (plugin) => plugin.activateStudyWorkspace("lectures") },
   },
   "audio-bookmarks": {
     title: t("study-tool-settings_0241"),
@@ -903,7 +903,7 @@ const PAGES = {
     enable: (plugin, v) => update(plugin, "audioBookmarks", audioBookmarks.normalizeAudioBookmarkSettings, { enabled: v }),
     afterToggle: "onStudyWorkspaceToggled",
     status: (plugin) => `${audioBookmarks.normalizeAudioBookmarkSettings(plugin.settings.audioBookmarks).entries.length} bookmark(s).`,
-    open: { label: t("study-tool-settings_0080"), run: (plugin) => plugin.activateStudyWorkspace("bookmarks") },
+    open: { labelKey: "study-tool-settings_0080", get label() { return t("study-tool-settings_0080"); }, run: (plugin) => plugin.activateStudyWorkspace("bookmarks") },
   },
   "feynman-ai": {
     title: t("study-tool-settings_0243"),
@@ -913,7 +913,7 @@ const PAGES = {
     enable: (plugin, v) => update(plugin, "feynmanAi", feynmanAi.normalizeFeynmanAiSettings, { enabled: v }),
     afterToggle: "onStudyWorkspaceToggled",
     note: "This module has no key of its own: it uses the existing AI settings and makes a request only on an explicit button press.",
-    open: { label: t("study-tool-settings_0081"), run: (plugin) => plugin.activateStudyWorkspace("feynmanAi") },
+    open: { labelKey: "study-tool-settings_0081", get label() { return t("study-tool-settings_0081"); }, run: (plugin) => plugin.activateStudyWorkspace("feynmanAi") },
   },
   "pdf-annotations": {
     title: t("study-tool-settings_0245"),
@@ -941,7 +941,7 @@ const PAGES = {
         set: async (plugin, v) => update(plugin, "pdfAnnotationIndex", pdfAnnotationIndex.normalizePdfAnnotationIndexSettings, { limit: v }),
       },
     ],
-    open: { label: t("study-tool-settings_0083"), run: (plugin) => plugin.activateStudyWorkspace("pdfAnnotations") },
+    open: { labelKey: "study-tool-settings_0083", get label() { return t("study-tool-settings_0083"); }, run: (plugin) => plugin.activateStudyWorkspace("pdfAnnotations") },
   },
   "scheduler-fit": {
     title: t("study-tool-settings_0251"),
@@ -962,7 +962,7 @@ const PAGES = {
       },
     ],
     note: "Apply and Reset live in Settings -> MCQ Tracker -> Scheduler; the Retention tab links there. Weights are never trained.",
-    open: { label: t("study-tool-settings_0084"), run: (plugin) => plugin.openSettings() },
+    open: { labelKey: "study-tool-settings_0084", get label() { return t("study-tool-settings_0084"); }, run: (plugin) => plugin.openSettings() },
   },
   "study-map": {
     title: t("study-tool-settings_0255"),
@@ -1076,7 +1076,7 @@ const PAGES = {
       },
     ],
     note: "The reminder can also be delivered as a desktop notification under MCQ Tracker, Review.",
-    open: { label: t("study-tool-settings_0086"), run: (plugin) => plugin.activateToday() },
+    open: { labelKey: "study-tool-settings_0086", get label() { return t("study-tool-settings_0086"); }, run: (plugin) => plugin.activateToday() },
   },
   "course-templates": {
     title: t("study-tool-settings_0279"),
@@ -1096,7 +1096,7 @@ const PAGES = {
       },
     ],
     status: (plugin) => `${courseTemplates.normalizeCourseTemplates(plugin.settings.courseTemplates).templates.length} template(s) available.`,
-    open: { label: t("study-tool-settings_0088"), run: (plugin) => plugin.openCourseNoteBuilder() },
+    open: { labelKey: "study-tool-settings_0088", get label() { return t("study-tool-settings_0088"); }, run: (plugin) => plugin.openCourseNoteBuilder() },
   },
 };
 

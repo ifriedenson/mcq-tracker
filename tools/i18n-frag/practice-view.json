@@ -2534,5 +2534,59 @@
     "es": "Preguntar a la IA",
     "ctx": "ai toggle",
     "vars": []
+  },
+  "practice-view_0387": {
+    "en": "Question folder",
+    "es": "Carpeta de preguntas",
+    "ctx": "filter field header (human)",
+    "vars": []
+  },
+  "practice-view_0388": {
+    "en": "Course",
+    "es": "Asignatura",
+    "ctx": "filter field header (human)",
+    "vars": []
+  },
+  "practice-view_0389": {
+    "en": "Test",
+    "es": "Prueba",
+    "ctx": "filter field header (human)",
+    "vars": []
+  },
+  "practice-view_0390": {
+    "en": "Section",
+    "es": "Sección",
+    "ctx": "filter field header (human)",
+    "vars": []
+  },
+  "practice-view_0391": {
+    "en": "Domain",
+    "es": "Dominio",
+    "ctx": "filter field header (human)",
+    "vars": []
+  },
+  "practice-view_0392": {
+    "en": "Skill",
+    "es": "Habilidad",
+    "ctx": "filter field header (human)",
+    "vars": []
+  },
+  "practice-view_0393": {
+    "en": "Unit",
+    "es": "Unidad",
+    "ctx": "filter field header (human)",
+    "vars": []
+  },
+  "practice-view_0394": {
+    "en": "Difficulty",
+    "es": "Dificultad",
+    "ctx": "filter field header (human)",
+    "vars": []
+  },
+  "practice-view_0395": {
+    "en": "Error type",
+    "es": "Tipo de error",
+    "ctx": "filter field header (human)",
+    "vars": []
   }
 }
