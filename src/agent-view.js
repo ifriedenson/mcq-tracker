@@ -1230,7 +1230,7 @@ class AgentView extends ItemView {
     }
     const pending = panel.send(value);
     if (pending && typeof pending.catch === "function") {
-      pending.catch((e) => new Notice(str(e && e.message ? e.message : e) || t("agent-view_0059"), 8000));
+      pending.catch((e) => new Notice(errorDetail(e, t("agent-view_0059")), 8000));
     }
     return true;
   }

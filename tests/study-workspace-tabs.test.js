@@ -414,5 +414,7 @@ test("study workspace: the undecorated deletes now carry names and undo", () => 
     const before = text.slice(Math.max(0, call - 300), call);
     assert.match(before, /deleteWithUndo\(\{/, `${method} goes through the shared undo`);
   }
-  assert.match(text, /row\.name \+ " on " \+ date \+ \(minutes \?/, "the time grid names its planned minutes");
+  assert.match(text, /study-workspace-view_0937/, "the time grid names its planned minutes");
+  const i18nEn = require("../src/i18n-en.js");
+  assert.match(i18nEn["study-workspace-view_0937"], /\{name\} on \{date\}, \{duration\} planned/, "the planned-minutes name keeps its shape");
 });

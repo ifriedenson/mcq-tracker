@@ -86,10 +86,11 @@ test("notices: no plugin notice interpolates a raw exception again", () => {
   }
   const stragglers = offenders.filter((line) => !NETWORK.some((allowed) => line.includes(allowed)));
   assert.deepEqual(stragglers, [], `raw exception notices remain:\n${stragglers.join("\n")}`);
-  // Six matching lines: the Quick Chat message appears once in
-  // src/agent-view.js and once in src/quick-chat-modal.js, plus the calendar
-  // download and the AI answer check in their keyed catalogue forms.
-  assert.equal(offenders.length, 6, `unexpected raw-notice count: ${offenders.length}`);
+  // Five matching lines: the Quick Chat message survives once raw in
+  // src/quick-chat-modal.js (the agent-view.js copy is keyed through
+  // errorDetail + agent-view_0059), plus the calendar download and the AI
+  // answer check in their keyed catalogue forms.
+  assert.equal(offenders.length, 5, `unexpected raw-notice count: ${offenders.length}`);
   // The keyed exemptions above must stay the shared request-path messages.
   assert.equal(en["calendar-view_0140"], "Could not download that calendar.");
   assert.equal(en["plugin_0554"], "Could not verify that answer.");
