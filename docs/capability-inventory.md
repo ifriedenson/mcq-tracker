@@ -5,7 +5,7 @@ plugin's registered commands, not from prose. Each row names the exports a group
 and the test files that cite that group; `tests/capability-inventory.test.js` re-derives
 the table and fails if a group, export count, command or citing test drifts.
 
-**Modules:** 479 groups, 3374 exports. **Commands:** 256. **Gaps:** 3 groups and 0 commands with no citing test (listed at the end).
+**Modules:** 479 groups, 3375 exports. **Commands:** 256. **Gaps:** 3 groups and 0 commands with no citing test (listed at the end).
 
 ## Modules
 
@@ -158,7 +158,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `calculus` | 5 | `tests/reference-tools.test.js` |
 | `calendarIcs` | 19 | `tests/calendar.test.js`, `tests/term-calendar.test.js` |
 | `calendarInterop` | 3 | `tests/calendar-interop.test.js` |
-| `calendarModel` | 53 | `tests/calendar.test.js`, `tests/core-values.test.js`, `tests/exam-schedule.test.js`, `tests/term-calendar.test.js` |
+| `calendarModel` | 54 | `tests/calendar.test.js`, `tests/core-values.test.js`, `tests/exam-schedule.test.js`, `tests/term-calendar.test.js` |
 | `calendarNotes` | 8 | `tests/calendar.test.js` |
 | `calendarPlanner` | 10 | `tests/calendar-planner.test.js` |
 | `calendarSettings` | 2 | `tests/settings-error-paths.test.js` |
