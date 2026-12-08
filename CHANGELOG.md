@@ -1,3 +1,11 @@
+## 1.310.0 - 2026-12-08
+
+- **The interface speaks Spanish.** Every screen, command, notice and
+  settings row is translated: pick Español under **Settings → Global →
+  Language**, or leave Same as Obsidian and follow Obsidian's own language.
+- **English is unchanged.** All 9,396 strings render byte-identically in
+  English; notes, settings and review schedules are untouched.
+
 ## 1.309.2 - 2026-12-07
 
 - **The finished import keeps its progress bar.** The success screen rebuilt

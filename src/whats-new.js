@@ -14,6 +14,16 @@ const WHATS_NEW_STORAGE_KEY = "mcqTrackerWhatsNew";
 
 const RELEASES = [
   {
+    version: "1.310.0",
+    date: "December 8, 2026",
+    title: "The interface speaks Spanish",
+    bullets: [
+      "Pick Espa\u00f1ol under Settings \u2192 Global and every screen, command and notice switches over.",
+      "Leave it on Same as Obsidian and the plugin follows Obsidian's own language.",
+      "English stays exactly as it was; your notes and settings do not change.",
+    ],
+  },
+  {
     version: "1.309.2",
     date: "December 7, 2026",
     title: "A finished import keeps its bar",

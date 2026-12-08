@@ -92,6 +92,7 @@ Use **Check for updates** on the Community plugins page. If you installed manual
 - **Your results live in your notes.** Attempts, dates, flags and review dates are written to the question note's properties, so you can query them with Bases or Dataview.
 - **The plugin's `data.json`** stores settings, presets, the running timer, local events, chat history and other plugin state. Your other notes stay ordinary Markdown.
 - **Main modules have clear defaults.** MCQ Tracker, Assignments, Flashcards and vocabulary, Calendar and Reference are on by default; only AI features stay opt-in. Turn modules on or off under **Settings → App & documents → Modules and global options → Modules**.
+- **English or Spanish interface.** The plugin follows Obsidian's own language out of the box, and **Settings → Global → Language** pins English or Español. Everything on screen switches; your notes, settings and review schedule stay exactly as they are.
 - **Optional integrations stay optional.** AI, AnkiConnect, CouchDB sync and calendar feeds do nothing until you turn them on and configure them.
 
 ### Question note format
@@ -399,7 +400,7 @@ Open the command palette with `Ctrl/Cmd+P` and search **MCQ Tracker**, **Flashca
 
 ### How it compares with Spaceforge
 
-Spaceforge is a strong spaced-repetition and study suite. This comparison is based on its public README (reference `dralkh/spaceforge` at `1.2.92`) and on this 1.309.2 build. The point is to show the trade-offs, not to claim that one plugin wins every row.
+Spaceforge is a strong spaced-repetition and study suite. This comparison is based on its public README (reference `dralkh/spaceforge` at `1.2.92`) and on this 1.310.0 build. The point is to show the trade-offs, not to claim that one plugin wins every row.
 
 | Capability | MCQ Tracker | Spaceforge | The practical difference |
 | --- | --- | --- | --- |
