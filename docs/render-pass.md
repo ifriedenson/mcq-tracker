@@ -88,3 +88,44 @@ The 6 items in `docs/ui-audit.md` stay as Isaac left them:
 - Catalogue 9,434 → 9,501 keys (67 new), en/es agree, gate green.
 - Full suite + `npm run check`: see the release commit (green before tagging).
 - Screenshots in this folder: 11 definitive captures + 2 settings shots.
+
+## 1.310.3 Spanish completeness pass (Dec 9, 2026)
+
+Obsidian 1.15.1 on Xvfb, a fresh vault with 6 question notes, driven over CDP.
+Captures in `artifacts/render-1.310.3/` (outside git).
+
+**Desktop 1280x800, both languages.** Today, Practice, the welcome guide, the
+What's New note and Settings were captured in English and in Spanish. Spanish
+results: Today reads `Hoy · Estadísticas · Pomodoro`, `MIÉRCOLES, 9 DE
+DICIEMBRE`, `5 pendientes · 1 nuevas · 6 preguntas`, bands `Sin intentar /
+Necesita trabajo / En desarrollo / Sólido / Dominado`, tasks card `Repasar 5
+elementos pendientes`; the update note reads `NOVEDADES`, `El español llega a
+las notas, la guía y las pestañas`, `Versión 1.310.3 · 9 de diciembre de 2026`;
+the welcome guide reads `EMPIEZA AQUÍ / Bienvenido a MCQ Tracker`. Tab titles
+after a live switch: `Hoy`, `Tareas`, `Estudio`, `Práctica`; back to English:
+`Today`, `Assignments`, `Study`, `Practice`. Switch times: 355–446 ms
+English→Spanish, 362–410 ms Spanish→English, no reload, no exception.
+
+**Phone 390x844 with `app.emulateMobile(true)`.** Practice preset row: the
+first button is 151x44 with "Guardar como preajuste" on two lines, "Actualizar"
+beside it, "Eliminar" full width below (was a 76 px column with three lines).
+Settings: search field ends 544, reset row starts 552 (8 px, was ~140 px of
+blank space). Every captured screen had `scrollWidth == clientWidth`, no key
+text and no `{placeholder}`.
+
+**What's New once-rule.** With `mcqTrackerWhatsNew.seenVersion` set to 1.310.2,
+the first reload opened the popup automatically (`ACTUALIZADO A LA VERSIÓN
+1.310.3`) and closing it stored `1.310.3`; the second reload showed no popup.
+
+**Console.** No plugin exception and no console error in any run; the plugin
+loaded with no error on every launch.
+
+**Defects found in this pass and fixed:** mastery band labels and hub titles
+frozen at module load; raw English title and subtitle in the Today tasks card;
+open tab headers keeping the old language after a switch; the two 390 px
+layout defects above.
+
+**Still English in Spanish (recorded, not fixed):** OS dates outside the Today
+header (recent files, study tools, task list, focus day) still call
+`Intl.DateTimeFormat(undefined, …)`; brand names, file names and AP course
+names stay canonical.

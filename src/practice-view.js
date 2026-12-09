@@ -93,7 +93,7 @@ class PracticeView extends ItemView {
     return VIEW_TYPE;
   }
   getDisplayText() {
-    return "Practice";
+    return t("practice-view_0261");
   }
   getIcon() {
     return "graduation-cap";
@@ -785,7 +785,7 @@ class PracticeView extends ItemView {
       this.render();
     });
 
-    const brow = root.createDiv({ cls: "qt-row qt-small-row" });
+    const brow = root.createDiv({ cls: "qt-row qt-small-row qt-preset-actions" });
     const saveAs = brow.createEl("button", { text: t("practice-view_0028") });
     saveAs.addEventListener("click", () =>
       new NameModal(this.app, "Preset name", "", (name) => {

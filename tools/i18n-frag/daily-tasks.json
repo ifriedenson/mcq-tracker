@@ -1,0 +1,24 @@
+{
+  "daily-tasks_0001.one": {
+    "en": "Review {count} due item",
+    "ctx": "Today tasks card title, one item",
+    "vars": [
+      "count"
+    ],
+    "es": "Repasar {count} elemento pendiente"
+  },
+  "daily-tasks_0001.other": {
+    "en": "Review {count} due items",
+    "ctx": "Today tasks card title, many items",
+    "vars": [
+      "count"
+    ],
+    "es": "Repasar {count} elementos pendientes"
+  },
+  "daily-tasks_0002": {
+    "en": "Questions and flashcards due today",
+    "ctx": "Today tasks card subtitle",
+    "vars": [],
+    "es": "Preguntas y tarjetas pendientes hoy"
+  }
+}

@@ -165,7 +165,7 @@ class LocalEventsView extends ItemView {
   }
 
   getDisplayText() {
-    return "Local events";
+    return t("local-events-view_0014");
   }
 
   getIcon() {

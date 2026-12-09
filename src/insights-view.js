@@ -149,7 +149,7 @@ class InsightsView extends ItemView {
     return VIEW_TYPE_INSIGHTS;
   }
   getDisplayText() {
-    return "Insights";
+    return t("insights-view_0003");
   }
   getIcon() {
     return "bar-chart-2";

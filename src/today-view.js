@@ -3,6 +3,7 @@ const { ItemView, Notice } = require("obsidian");
 const { VIEW_TYPE_TODAY } = require("./constants");
 const { pendingGradeCounts } = require("./card-grade-queue");
 const { fmtDate, str } = require("./util");
+const { formatWeekdayDate } = require("./date-format");
 const { isDue } = require("./filters");
 const { isStudyable } = require("./study-status");
 const { cleanSubjectTitle, examCountdown, formatDateValue, formatTime, humanizeDuration, isExamEvent, nextClassStatus, parseClassDetails, upcomingExams } = require("./calendar-model");
@@ -62,7 +63,7 @@ class TodayView extends ItemView {
     return VIEW_TYPE_TODAY;
   }
   getDisplayText() {
-    return "Today";
+    return t("hubs_0001");
   }
   getIcon() {
     return "sun";
@@ -121,7 +122,7 @@ class TodayView extends ItemView {
     this.liveDay = today;
     // The heading comes first in the DOM; CSS orders the date above it visually.
     header.createEl("h2", { text: t("today-view_0004") });
-    this.dateEl = header.createDiv({ cls: "qt-today-date", text: now.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" }) });
+    this.dateEl = header.createDiv({ cls: "qt-today-date", text: formatWeekdayDate(now) });
     const hiddenBit = hidden ? t("today-view_0079-hidden", { count: hidden }) : "";
     this.countEl = header.createDiv({
       cls: "qt-today-count",
@@ -271,7 +272,7 @@ class TodayView extends ItemView {
     const today = fmtDate(at);
     this.liveDay = today;
     if (this.dateEl) {
-      this.dateEl.setText(at.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" }));
+      this.dateEl.setText(formatWeekdayDate(at));
     }
     this.refreshCounts(today);
     this.nextClassKickerEl = null;

@@ -1,3 +1,16 @@
+## 1.310.3 - 2026-12-09
+
+- **Spanish is complete.** Release notes, the welcome guide, the first-run
+  tour and every view tab title now come from the Spanish string table, and a
+  release note with no Spanish fails the build instead of showing English.
+- **Dates follow the plugin language.** The Today header reads
+  `MIÉRCOLES, 9 DE DICIEMBRE` in Spanish and `WEDNESDAY, DECEMBER 9` in English,
+  and the update note writes its date the same way.
+- **Two phone layouts fixed.** At 390 px the preset buttons wrap on their own
+  line and the settings search field no longer stretches to 220 px tall.
+- `main.js` is 4,839,109 bytes. No note, setting key, review schedule, command
+  or network default changed.
+
 ## 1.310.2 - 2026-12-09
 
 - **The plugin fits Obsidian Sync Standard.** `main.js` is 4,828,351 bytes,

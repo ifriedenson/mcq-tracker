@@ -54,7 +54,7 @@ class StudyToolsView extends ItemView {
   }
 
   getDisplayText() {
-    return "Study Tools";
+    return t("hubs_0006");
   }
 
   getIcon() {

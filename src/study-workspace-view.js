@@ -261,7 +261,7 @@ class StudyWorkspaceView extends ItemView {
   }
 
   getDisplayText() {
-    return "Study Workspace";
+    return t("study-workspace-view_0023");
   }
 
   getIcon() {

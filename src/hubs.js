@@ -46,7 +46,10 @@ const HUB_SPECS = [
   {
     id: "today",
     type: VIEW_TYPE_HUB_TODAY,
-    title: "Today",
+    // Read when Obsidian draws the tab, so a language switch renames it without a reload.
+    get title() {
+      return t("hubs_0001");
+    },
     icon: "sun",
     tabs: [
       { id: "today", label: t("hubs_0001"), labelKey: "hubs_0001", create: todayView, enabled: (plugin) => plugin.mcqEnabled() },
@@ -57,7 +60,9 @@ const HUB_SPECS = [
   {
     id: "plan",
     type: VIEW_TYPE_HUB_PLAN,
-    title: "Plan",
+    get title() {
+      return t("view-titles_0003");
+    },
     icon: "calendar-days",
     tabs: [
       // One merged calendar: classes, planned blocks, local events, review due
@@ -68,7 +73,9 @@ const HUB_SPECS = [
   {
     id: "study",
     type: VIEW_TYPE_HUB_STUDY,
-    title: "Study",
+    get title() {
+      return t("view-titles_0004");
+    },
     icon: "workflow",
     tabs: [
       { id: "workspace", label: t("hubs_0005"), labelKey: "hubs_0005", create: studyWorkspaceView, enabled: (plugin) => plugin.studyWorkspaceEnabled() },

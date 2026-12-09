@@ -165,7 +165,10 @@ test("the task list opens in the right sidebar", async () => {
   const view = await plugin.activateTaskList();
   assert.equal(opened[0], "question-tracker-task-list");
   assert.equal(rightCalls, 1, "the existing right sidebar is reused without a new split");
-  assert.ok(view && view.getDisplayText() === "Task list");
+  assert.ok(view, "the view opened");
+  // The tab title is catalogue text now, so it follows the chosen language.
+  assert.equal(view.getDisplayText(), require("../src/i18n-en")["view-titles_0001"]);
+  assert.equal(require("../src/i18n-es")["view-titles_0001"], "Lista de tareas");
 });
 
 test("the task list command and ribbon entry are registered with the view", async () => {

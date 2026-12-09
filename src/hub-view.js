@@ -40,7 +40,7 @@ class QtHubView extends ItemView {
   }
 
   getDisplayText() {
-    return this.spec && this.spec.title ? this.spec.title : "Hub";
+    return this.spec && this.spec.title ? this.spec.title : t("view-titles_0002");
   }
 
   getIcon() {

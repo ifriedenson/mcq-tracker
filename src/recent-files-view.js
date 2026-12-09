@@ -22,7 +22,7 @@ class RecentFilesView extends ItemView {
   }
 
   getDisplayText() {
-    return "Recent files";
+    return t("recent-files-view_0003");
   }
 
   getIcon() {

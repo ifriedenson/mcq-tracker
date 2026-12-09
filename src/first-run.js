@@ -12,20 +12,35 @@
  * A vault that already holds question notes skips all of it, and the plugin
  * says so instead of showing a tour to someone who does not need one.
  */
+const { t } = require("./strings");
 const { str } = require("./util");
 
 const FIRST_RUN_STORAGE_KEY = "mcqTrackerFirstRun";
 
-const FIRST_RUN_TERMS = [
-  { term: "A vault", plain: "A vault is just a folder on your computer. Everything Obsidian shows you lives inside that one folder." },
-  { term: "A folder", plain: "Folders inside the vault keep notes together. The questions this plugin writes go into a folder called Questions." },
-  { term: "A note", plain: "A note is one text file. Each question is its own note, so you can open it, read it and edit it like any other." },
-  { term: "A plugin", plain: "A plugin is an add-on to Obsidian. This one turns those notes into practice, marks your answers and brings a question back later." },
+// The copy is read through getters, not stored: plugin.js and the welcome
+// modal read these exports after the language may already have switched, and
+// a value frozen at require time would stay English.
+const FIRST_RUN_TERMS_COPY = [
+  { termKey: "first-run-content_0001", plainKey: "first-run-content_0002" },
+  { termKey: "first-run-content_0003", plainKey: "first-run-content_0004" },
+  { termKey: "first-run-content_0005", plainKey: "first-run-content_0006" },
+  { termKey: "first-run-content_0007", plainKey: "first-run-content_0008" },
 ];
 
-const FIRST_RUN_COME_BACK = "That is the whole first day. Come back tomorrow and Today will bring this question back, so you can see what remembering it looks like.";
+function firstRunTerms() {
+  return FIRST_RUN_TERMS_COPY.map((entry) => ({
+    term: t(entry.termKey), // i18n-allow-dynamic: keys are the literals above
+    plain: t(entry.plainKey), // i18n-allow-dynamic: keys are the literals above
+  }));
+}
 
-const FIRST_RUN_SKIP_NOTE = "This vault already has question notes, so the first-run setup is skipped. Open welcome guide any time from the command palette.";
+function firstRunComeBack() {
+  return t("first-run-content_0009");
+}
+
+function firstRunSkipNote() {
+  return t("first-run-content_0010");
+}
 
 function normalizeFirstRunState(value) {
   let src = value;
@@ -106,10 +121,16 @@ function firstRunShouldShow(app) {
 }
 
 module.exports = {
-  FIRST_RUN_COME_BACK,
-  FIRST_RUN_SKIP_NOTE,
+  get FIRST_RUN_COME_BACK() {
+    return firstRunComeBack();
+  },
+  get FIRST_RUN_SKIP_NOTE() {
+    return firstRunSkipNote();
+  },
   FIRST_RUN_STORAGE_KEY,
-  FIRST_RUN_TERMS,
+  get FIRST_RUN_TERMS() {
+    return firstRunTerms();
+  },
   firstRunAnswered,
   firstRunShouldShow,
   isQuestionNote,

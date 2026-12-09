@@ -143,7 +143,7 @@ class TestView extends ItemView {
     return VIEW_TYPE_TEST;
   }
   getDisplayText() {
-    return "Timed test";
+    return t("exam-view_0008");
   }
   getIcon() {
     return "timer";

@@ -4723,6 +4723,20 @@ class QuestionTrackerPlugin extends Plugin {
         if (view && typeof view.render === "function") view.render();
       }
     }
+    // A tab title is the view's getDisplayText(), cached by Obsidian in the tab
+    // header, so redraw the header of every plugin leaf after a switch.
+    try {
+      this.app.workspace.iterateAllLeaves((leaf) => {
+        const view = leaf && leaf.view;
+        if (!view || typeof view.getViewType !== "function") return;
+        if (!String(view.getViewType()).startsWith("question-tracker")) return;
+        if (typeof leaf.updateHeader === "function") leaf.updateHeader();
+        if (leaf.tabHeaderEl && typeof view.getDisplayText === "function") {
+          const text = view.getDisplayText();
+          if (text && text !== view.getViewType()) leaf.tabHeaderEl.setText(text);
+        }
+      });
+    } catch (e) { /* workspace not ready in this host: skip */ }
     if (this.settingsTab && typeof this.settingsTab.display === "function") {
       this.settingsTab.display();
     }

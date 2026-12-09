@@ -428,6 +428,25 @@ body.theme-dark .qt-task-pill.is-overdue {
   flex: 1 1 7rem;
 }
 
+/* The preset row (save, update, delete) sizes by its labels, not by equal
+   thirds: at 390 px two buttons share the line and the third takes the next,
+   so "Save as preset" wraps to two lines at most. Desktop keeps one line. */
+.qt-row.qt-preset-actions {
+  flex-wrap: wrap;
+}
+
+.qt-row.qt-preset-actions > button {
+  flex: 1 1 8.5rem;
+  min-width: 0;
+}
+
+@media (max-width: 420px) {
+  .qt-row.qt-preset-actions > button {
+    flex-basis: 9rem;
+    min-height: 44px;
+  }
+}
+
 .qt-grow {
   flex: 1;
 }
@@ -18961,8 +18980,11 @@ body {
     flex-direction: column;
     align-items: stretch;
   }
+  /* The row stacks here, so the 220px flex-basis of the search field would
+     become its height: pin both children to their content height instead. */
   .qt-settings-search,
   .qt-settings-reset {
+    flex: 0 0 auto;
     width: 100%;
     min-height: 44px;
   }

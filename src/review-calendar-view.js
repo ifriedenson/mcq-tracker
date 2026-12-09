@@ -68,7 +68,7 @@ class ReviewCalendarView extends ItemView {
   }
 
   getDisplayText() {
-    return "Review calendar";
+    return t("review-calendar-view_0001");
   }
 
   getIcon() {

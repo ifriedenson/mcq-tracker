@@ -49,7 +49,7 @@ class ReviewSidebarView extends ItemView {
   }
 
   getDisplayText() {
-    return "Review schedule";
+    return t("review-sidebar_0006");
   }
 
   getIcon() {

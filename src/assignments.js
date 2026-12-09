@@ -9,8 +9,8 @@
  */
 const { addDays, clamp, fmtDate, localDate, str } = require("./util");
 const { stringifyYaml } = require("obsidian");
-const courseIdentity = require("./course-identity");
 const { t, tp } = require("./strings");
+const courseIdentity = require("./course-identity");
 
 const ASSIGNMENT_TYPES = [
   { id: "homework", label: t("assignments_0001"), category: "homework" },
@@ -599,8 +599,8 @@ function buildDailyTasks(input) {
     rows.push({
       id: "review",
       kind: "review",
-      title: `Review ${review} due item${review === 1 ? "" : "s"}`,
-      meta: "Questions and flashcards due today",
+      title: tp("daily-tasks_0001", review),
+      meta: t("daily-tasks_0002"),
       minutes: 5,
     });
   }

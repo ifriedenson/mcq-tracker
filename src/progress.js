@@ -17,11 +17,11 @@ const { t, tp } = require("./strings");
 
 /** Mastery bands for one question, weakest first. Untried notes stay visible at the start. */
 const MASTERY_BANDS = [
-  { id: "untried", label: t("progress_0001") },
-  { id: "weak", label: t("progress_0002") },
-  { id: "developing", label: t("progress_0003") },
-  { id: "strong", label: t("progress_0004") },
-  { id: "mastered", label: t("progress_0005") },
+  { id: "untried", get label() { return t("progress_0001"); } },
+  { id: "weak", get label() { return t("progress_0002"); } },
+  { id: "developing", get label() { return t("progress_0003"); } },
+  { id: "strong", get label() { return t("progress_0004"); } },
+  { id: "mastered", get label() { return t("progress_0005"); } },
 ];
 
 /** The finite mastery windows the page offers. 0 means all time. */
@@ -148,7 +148,7 @@ function buildMastery(questions, options) {
   const total = list.length;
   const bands = MASTERY_BANDS.map((band) => {
     const count = counts.get(band.id) || 0;
-    const label = days && band.id === "untried" ? "Not tried recently" : band.label;
+    const label = days && band.id === "untried" ? t("progress-recent_0001") : band.label;
     return { id: band.id, label, count, pct: total ? count / total : 0 };
   });
   const tried = total - (counts.get("untried") || 0);

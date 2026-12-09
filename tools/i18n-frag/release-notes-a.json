@@ -1,0 +1,458 @@
+{
+  "release-notes_1_310_3_title": {
+    "en": "Spanish reaches the notes, the guide and the tabs",
+    "ctx": "release title 1.310.3",
+    "vars": [],
+    "es": "El español llega a las notas, la guía y las pestañas"
+  },
+  "release-notes_1_310_3_b1": {
+    "en": "Release notes, the welcome guide and every tab title now have Spanish text of their own.",
+    "ctx": "release bullet 1.310.3 #1",
+    "vars": [],
+    "es": "Las notas de la versión, la guía de bienvenida y los títulos de pestaña ya tienen su texto en español."
+  },
+  "release-notes_1_310_3_b2": {
+    "en": "The date in Today follows the plugin language, not the computer's language.",
+    "ctx": "release bullet 1.310.3 #2",
+    "vars": [],
+    "es": "La fecha de Hoy sigue el idioma del complemento, no el del ordenador."
+  },
+  "release-notes_1_310_3_b3": {
+    "en": "On a phone, the preset buttons and the settings search keep the room they need.",
+    "ctx": "release bullet 1.310.3 #3",
+    "vars": [],
+    "es": "En el teléfono, los botones de preajuste y la búsqueda de ajustes conservan su espacio."
+  },
+  "release-notes_1_310_2_title": {
+    "en": "A smaller plugin that fits Obsidian Sync",
+    "ctx": "release title 1.310.2",
+    "vars": [],
+    "es": "Un complemento más pequeño que cabe en Obsidian Sync"
+  },
+  "release-notes_1_310_2_b1": {
+    "en": "The plugin file is now under 5 MB, so Obsidian Sync Standard can sync it.",
+    "ctx": "release bullet 1.310.2 #1",
+    "vars": [],
+    "es": "El archivo del complemento ahora pesa menos de 5 MB, así que Obsidian Sync Standard puede sincronizarlo."
+  },
+  "release-notes_1_310_2_b2": {
+    "en": "The English and Spanish string tables travel compressed and unpack when first used.",
+    "ctx": "release bullet 1.310.2 #2",
+    "vars": [],
+    "es": "Las tablas de texto en inglés y español viajan comprimidas y se descomprimen la primera vez que se usan."
+  },
+  "release-notes_1_310_2_b3": {
+    "en": "Your notes, settings and review schedule are untouched; there is nothing to do.",
+    "ctx": "release bullet 1.310.2 #3",
+    "vars": [],
+    "es": "Tus notas, ajustes y calendario de repaso no cambian; no tienes que hacer nada."
+  },
+  "release-notes_1_310_1_title": {
+    "en": "The audit fixes, verified on screen",
+    "ctx": "release title 1.310.1",
+    "vars": [],
+    "es": "Las correcciones de la auditoría, vistas en pantalla"
+  },
+  "release-notes_1_310_1_b1": {
+    "en": "Spanish screens found in a real-window pass are now keyed: exam footer, hub, review and settings labels.",
+    "ctx": "release bullet 1.310.1 #1",
+    "vars": [],
+    "es": "Las pantallas en español de una pasada con la ventana real ya usan claves: pie del examen, centro, repaso y ajustes."
+  },
+  "release-notes_1_310_1_b2": {
+    "en": "The settings navigation follows a mid-session language switch both ways.",
+    "ctx": "release bullet 1.310.1 #2",
+    "vars": [],
+    "es": "La navegación de Ajustes sigue un cambio de idioma a mitad de sesión en los dos sentidos."
+  },
+  "release-notes_1_310_1_b3": {
+    "en": "English stays exactly as it was apart from one grammar fix.",
+    "ctx": "release bullet 1.310.1 #3",
+    "vars": [],
+    "es": "El inglés queda igual salvo una corrección gramatical."
+  },
+  "release-notes_1_310_0_title": {
+    "en": "The interface speaks Spanish",
+    "ctx": "release title 1.310.0",
+    "vars": [],
+    "es": "La interfaz habla español"
+  },
+  "release-notes_1_310_0_b1": {
+    "en": "Pick Español under Settings → Global and every screen, command and notice switches over.",
+    "ctx": "release bullet 1.310.0 #1",
+    "vars": [],
+    "es": "Elige Español en Ajustes → Global y todas las pantallas, comandos y avisos cambian."
+  },
+  "release-notes_1_310_0_b2": {
+    "en": "Leave it on Same as Obsidian and the plugin follows Obsidian's own language.",
+    "ctx": "release bullet 1.310.0 #2",
+    "vars": [],
+    "es": "Déjalo en Igual que Obsidian y el complemento sigue el idioma de Obsidian."
+  },
+  "release-notes_1_310_0_b3": {
+    "en": "English stays exactly as it was; your notes and settings do not change.",
+    "ctx": "release bullet 1.310.0 #3",
+    "vars": [],
+    "es": "El inglés queda igual; tus notas y ajustes no cambian."
+  },
+  "release-notes_1_309_2_title": {
+    "en": "A finished import keeps its bar",
+    "ctx": "release title 1.309.2",
+    "vars": [],
+    "es": "Una importación terminada conserva su barra"
+  },
+  "release-notes_1_309_2_b1": {
+    "en": "The Created note screen now keeps a full progress bar that reads Import complete.",
+    "ctx": "release bullet 1.309.2 #1",
+    "vars": [],
+    "es": "La pantalla Nota creada ahora conserva una barra de progreso llena que dice Importación completa."
+  },
+  "release-notes_1_309_2_b2": {
+    "en": "The last release was driven again in a real window with nothing regressing.",
+    "ctx": "release bullet 1.309.2 #2",
+    "vars": [],
+    "es": "La versión anterior se volvió a probar en una ventana real sin que nada empeorara."
+  },
+  "release-notes_1_309_2_b3": {
+    "en": "Phone and desktop layouts came back exactly as they were.",
+    "ctx": "release bullet 1.309.2 #3",
+    "vars": [],
+    "es": "Los diseños de teléfono y escritorio volvieron exactamente como estaban."
+  },
+  "release-notes_1_309_1_title": {
+    "en": "Import finishes, heatmap days fit a thumb",
+    "ctx": "release title 1.309.1",
+    "vars": [],
+    "es": "La importación termina, los días del mapa caben en un pulgar"
+  },
+  "release-notes_1_309_1_b1": {
+    "en": "The import bar now runs to the end and says Import complete before the success screen.",
+    "ctx": "release bullet 1.309.1 #1",
+    "vars": [],
+    "es": "La barra de importación llega al final y dice Importación completa antes de la pantalla de éxito."
+  },
+  "release-notes_1_309_1_b2": {
+    "en": "Study statistics heatmap days are 24 px targets, so a phone tap lands on the day you meant.",
+    "ctx": "release bullet 1.309.1 #2",
+    "vars": [],
+    "es": "Los días del mapa de Estadísticas de estudio son de 24 px, así que un toque en el teléfono cae en el día que querías."
+  },
+  "release-notes_1_309_1_b3": {
+    "en": "The 26-week statistics heatmap takes keyboard focus and says how to scroll it sideways.",
+    "ctx": "release bullet 1.309.1 #3",
+    "vars": [],
+    "es": "El mapa de 26 semanas de estadísticas recibe el foco del teclado y explica cómo desplazarlo en horizontal."
+  },
+  "release-notes_1_309_0_title": {
+    "en": "A Continue press, a keyboard timeline, readable grids",
+    "ctx": "release title 1.309.0",
+    "vars": [],
+    "es": "Un botón Continuar, una línea de tiempo con teclado, tablas legibles"
+  },
+  "release-notes_1_309_0_b1": {
+    "en": "Module over now waits for your Continue press, and Continue is the control in focus.",
+    "ctx": "release bullet 1.309.0 #1",
+    "vars": [],
+    "es": "El aviso de fin de módulo ahora espera tu pulsación en Continuar, y Continuar es el control con el foco."
+  },
+  "release-notes_1_309_0_b2": {
+    "en": "A running import keeps the keyboard on its heading instead of dropping it on the page.",
+    "ctx": "release bullet 1.309.0 #2",
+    "vars": [],
+    "es": "Una importación en curso mantiene el teclado en su encabezado en vez de soltarlo en la página."
+  },
+  "release-notes_1_309_0_b3": {
+    "en": "In the day timeline, Tab reaches every block; arrows move it and Shift with arrows resizes it.",
+    "ctx": "release bullet 1.309.0 #3",
+    "vars": [],
+    "es": "En la línea de tiempo del día, el tabulador llega a cada bloque; las flechas lo mueven y Mayús las redimensiona."
+  },
+  "release-notes_1_309_0_b4": {
+    "en": "Enter opens a block's editor, the resize handle has its own keys, and a status line calls out changes.",
+    "ctx": "release bullet 1.309.0 #4",
+    "vars": [],
+    "es": "Intro abre el editor de un bloque, el tirador tiene sus propias teclas y una línea de estado anuncia los cambios."
+  },
+  "release-notes_1_309_0_b5": {
+    "en": "Study statistics and the dashboard heatmap now read as tables and named groups to a screen reader.",
+    "ctx": "release bullet 1.309.0 #5",
+    "vars": [],
+    "es": "Estadísticas de estudio y el mapa del panel ahora se leen como tablas y grupos con nombre en un lector de pantalla."
+  },
+  "release-notes_1_308_13_title": {
+    "en": "Time warnings, one last check, a typed move",
+    "ctx": "release title 1.308.13",
+    "vars": [],
+    "es": "Avisos de tiempo, una última comprobación, un movimiento escrito"
+  },
+  "release-notes_1_308_13_b1": {
+    "en": "A timed exam warns you before the end, twice, and the clock turns red as time runs low.",
+    "ctx": "release bullet 1.308.13 #1",
+    "vars": [],
+    "es": "Un examen cronometrado te avisa dos veces antes del final, y el reloj se pone rojo cuando queda poco tiempo."
+  },
+  "release-notes_1_308_13_b2": {
+    "en": "The finish button asks once, so a completed set of answers is not sent by a stray press.",
+    "ctx": "release bullet 1.308.13 #2",
+    "vars": [],
+    "es": "El botón de terminar pide confirmación una vez, así que una pulsación suelta no envía todas las respuestas."
+  },
+  "release-notes_1_308_13_b3": {
+    "en": "A block or a task can be moved by typing a day in Edit, and Undo works the same as after a drag.",
+    "ctx": "release bullet 1.308.13 #3",
+    "vars": [],
+    "es": "Puedes mover un bloque o una tarea escribiendo un día en Editar, y Deshacer funciona igual que tras arrastrar."
+  },
+  "release-notes_1_308_13_b4": {
+    "en": "The pause button beside the practice clock is easier to hit.",
+    "ctx": "release bullet 1.308.13 #4",
+    "vars": [],
+    "es": "El botón de pausa junto al reloj de práctica es más fácil de pulsar."
+  },
+  "release-notes_1_308_12_title": {
+    "en": "No screen changes this time",
+    "ctx": "release title 1.308.12",
+    "vars": [],
+    "es": "Esta vez no cambian las pantallas"
+  },
+  "release-notes_1_308_12_b1": {
+    "en": "No screen changes this time: the notes no longer list practice work that had already shipped.",
+    "ctx": "release bullet 1.308.12 #1",
+    "vars": [],
+    "es": "Esta vez no cambian las pantallas: las notas ya no enumeran trabajo de práctica que ya había salido."
+  },
+  "release-notes_1_308_11_title": {
+    "en": "The import says where it is",
+    "ctx": "release title 1.308.11",
+    "vars": [],
+    "es": "La importación dice dónde está"
+  },
+  "release-notes_1_308_11_b1": {
+    "en": "The import bar is a real progress reading, and it says which step it is on in words.",
+    "ctx": "release bullet 1.308.11 #1",
+    "vars": [],
+    "es": "La barra de importación es una lectura real de progreso y dice en palabras en qué paso está."
+  },
+  "release-notes_1_308_11_b2": {
+    "en": "A failed import is announced as it appears instead of quietly replacing the screen.",
+    "ctx": "release bullet 1.308.11 #2",
+    "vars": [],
+    "es": "Una importación fallida se anuncia en cuanto aparece en lugar de sustituir la pantalla en silencio."
+  },
+  "release-notes_1_308_11_b3": {
+    "en": "The import window explains the queue button and the overnight option on the page, not in a tooltip.",
+    "ctx": "release bullet 1.308.11 #3",
+    "vars": [],
+    "es": "La ventana de importación explica en la página el botón de cola y la opción nocturna, no en un globo de ayuda."
+  },
+  "release-notes_1_308_10_title": {
+    "en": "The import window knows its name",
+    "ctx": "release title 1.308.10",
+    "vars": [],
+    "es": "La ventana de importación sabe su nombre"
+  },
+  "release-notes_1_308_10_b1": {
+    "en": "The import panel says “Import questions”, so a reader landing in the window knows where they are.",
+    "ctx": "release bullet 1.308.10 #1",
+    "vars": [],
+    "es": "El panel de importación dice «Importar preguntas», así que quien llega a la ventana sabe dónde está."
+  },
+  "release-notes_1_308_10_b2": {
+    "en": "Reopening the import window puts the keyboard back into the import instead of the window body.",
+    "ctx": "release bullet 1.308.10 #2",
+    "vars": [],
+    "es": "Al reabrir la ventana de importación, el teclado vuelve a la importación en vez de al cuerpo de la ventana."
+  },
+  "release-notes_1_308_8_title": {
+    "en": "A quieter timed test",
+    "ctx": "release title 1.308.8",
+    "vars": [],
+    "es": "Un examen cronometrado más tranquilo"
+  },
+  "release-notes_1_308_8_b1": {
+    "en": "The exam screen leads with a page heading, and its setup fields sit in named groups.",
+    "ctx": "release bullet 1.308.8 #1",
+    "vars": [],
+    "es": "La pantalla del examen empieza con un encabezado de página, y sus campos de configuración están en grupos con nombre."
+  },
+  "release-notes_1_308_8_b2": {
+    "en": "Each question button says Question 3, whether it is answered or marked, and which one you are on.",
+    "ctx": "release bullet 1.308.8 #2",
+    "vars": [],
+    "es": "Cada botón de pregunta dice Pregunta 3, si está contestada o marcada, y en cuál estás."
+  },
+  "release-notes_1_308_8_b3": {
+    "en": "A new section says it has started, and the running clock stays silent instead of reading twice a second.",
+    "ctx": "release bullet 1.308.8 #3",
+    "vars": [],
+    "es": "Una sección nueva dice que ha empezado, y el reloj en marcha calla en vez de leerse dos veces por segundo."
+  },
+  "release-notes_1_308_8_b4": {
+    "en": "Remove says why it is unavailable while only one section is set up.",
+    "ctx": "release bullet 1.308.8 #4",
+    "vars": [],
+    "es": "Quitar explica por qué no está disponible mientras solo hay una sección configurada."
+  },
+  "release-notes_1_308_7_title": {
+    "en": "Assignments that name themselves",
+    "ctx": "release title 1.308.7",
+    "vars": [],
+    "es": "Tareas que dicen su nombre"
+  },
+  "release-notes_1_308_7_b1": {
+    "en": "Every Open, Mark done and Grade button names the assignment it acts on.",
+    "ctx": "release bullet 1.308.7 #1",
+    "vars": [],
+    "es": "Cada botón Abrir, Marcar como hecha y Calificar nombra la tarea sobre la que actúa."
+  },
+  "release-notes_1_308_7_b2": {
+    "en": "The gradebook counts read as one sentence: 1 open, 0 overdue, 0 graded, 1 course.",
+    "ctx": "release bullet 1.308.7 #2",
+    "vars": [],
+    "es": "Los recuentos del libro de notas se leen en una frase: 1 abierta, 0 atrasada, 0 calificada, 1 curso."
+  },
+  "release-notes_1_308_7_b3": {
+    "en": "Switching Open, All or Graded says how many assignments are showing, or that none are.",
+    "ctx": "release bullet 1.308.7 #3",
+    "vars": [],
+    "es": "Al cambiar entre Abiertas, Todas y Calificadas dice cuántas tareas se ven, o que no hay ninguna."
+  },
+  "release-notes_1_308_6_title": {
+    "en": "Statistics that say the day",
+    "ctx": "release title 1.308.6",
+    "vars": [],
+    "es": "Estadísticas que dicen el día"
+  },
+  "release-notes_1_308_6_b1": {
+    "en": "A heatmap day that has not happened yet says so, and is no longer a button that answers nothing.",
+    "ctx": "release bullet 1.308.6 #1",
+    "vars": [],
+    "es": "Un día del mapa que aún no ha llegado lo dice, y ya no es un botón que no da respuesta."
+  },
+  "release-notes_1_308_6_b2": {
+    "en": "Choosing a day names it in words, and a day with no reviews says none were recorded.",
+    "ctx": "release bullet 1.308.6 #2",
+    "vars": [],
+    "es": "Al elegir un día se nombra en palabras, y un día sin repasos dice que no se registró ninguno."
+  },
+  "release-notes_1_308_6_b3": {
+    "en": "The summary row reads Reviews, Card reviews, Study days, Memory now and Leeches, like the headings.",
+    "ctx": "release bullet 1.308.6 #3",
+    "vars": [],
+    "es": "La fila de resumen dice Repasos, Repasos de tarjetas, Días de estudio, Memoria ahora y Sanguijuelas."
+  },
+  "release-notes_1_308_5_title": {
+    "en": "Dashboard notes you can hear",
+    "ctx": "release title 1.308.5",
+    "vars": [],
+    "es": "Notas del panel que puedes oír"
+  },
+  "release-notes_1_308_5_b1": {
+    "en": "A dashboard embed now has a real heading, and each Practice button names the row it starts.",
+    "ctx": "release bullet 1.308.5 #1",
+    "vars": [],
+    "es": "Una nota incrustada del panel ahora tiene un encabezado real, y cada botón de Práctica nombra la fila que inicia."
+  },
+  "release-notes_1_308_5_b2": {
+    "en": "Heatmap and retention dates are written as dates, and future days are no longer read as empty ones.",
+    "ctx": "release bullet 1.308.5 #2",
+    "vars": [],
+    "es": "Las fechas del mapa y de retención se escriben como fechas, y los días futuros ya no se leen como días vacíos."
+  },
+  "release-notes_1_308_5_b3": {
+    "en": "Every bar in the embed says what it is for and how far along it is, including the mastery bar.",
+    "ctx": "release bullet 1.308.5 #3",
+    "vars": [],
+    "es": "Cada barra de la nota dice para qué sirve y cuánto ha avanzado, incluida la barra de dominio."
+  },
+  "release-notes_1_308_5_b4": {
+    "en": "The empty skips hint says Don’t know instead of showing asterisks.",
+    "ctx": "release bullet 1.308.5 #4",
+    "vars": [],
+    "es": "La pista de omisiones vacía dice No lo sé en lugar de mostrar asteriscos."
+  },
+  "release-notes_1_308_4_title": {
+    "en": "Insights that say what they show",
+    "ctx": "release title 1.308.4",
+    "vars": [],
+    "es": "Análisis que dicen qué muestran"
+  },
+  "release-notes_1_308_4_b1": {
+    "en": "The five Insights sections are a real tab strip: arrow keys move between them and each one is announced as open.",
+    "ctx": "release bullet 1.308.4 #1",
+    "vars": [],
+    "es": "Las cinco secciones de Análisis son pestañas reales: las flechas se mueven entre ellas y cada una se anuncia."
+  },
+  "release-notes_1_308_4_b2": {
+    "en": "Every bar on Insights now says what it is for and how far along it is, not just a colour.",
+    "ctx": "release bullet 1.308.4 #2",
+    "vars": [],
+    "es": "Cada barra de Análisis ahora dice para qué sirve y cuánto ha avanzado, no solo un color."
+  },
+  "release-notes_1_308_4_b3": {
+    "en": "The mastery bar is read as one sentence, with the legend underneath as its plain copy.",
+    "ctx": "release bullet 1.308.4 #3",
+    "vars": [],
+    "es": "La barra de dominio se lee en una frase, con la leyenda de debajo como su copia en texto llano."
+  },
+  "release-notes_1_308_4_b4": {
+    "en": "Error-log groups have headings and real lists, and Show all opens and closes in place.",
+    "ctx": "release bullet 1.308.4 #4",
+    "vars": [],
+    "es": "Los grupos del registro de errores tienen encabezados y listas reales, y Mostrar todo se abre y se cierra en el sitio."
+  },
+  "release-notes_1_308_3_title": {
+    "en": "A first five minutes that assumes nothing",
+    "ctx": "release title 1.308.3",
+    "vars": [],
+    "es": "Un primer cuarto de hora que no da nada por supuesto"
+  },
+  "release-notes_1_308_3_b1": {
+    "en": "A new first run explains a vault, a folder, a note and a plugin, then asks one real question.",
+    "ctx": "release bullet 1.308.3 #1",
+    "vars": [],
+    "es": "Un primer arranque explica qué es una bóveda, una carpeta, una nota y un complemento, y luego hace una pregunta."
+  },
+  "release-notes_1_308_3_b2": {
+    "en": "A vault that already has questions skips the tour and says so.",
+    "ctx": "release bullet 1.308.3 #2",
+    "vars": [],
+    "es": "Una bóveda que ya tiene preguntas se salta el recorrido y lo dice."
+  },
+  "release-notes_1_308_3_b3": {
+    "en": "What can this do? on Today lists every surface in plain words, with AI rows marked.",
+    "ctx": "release bullet 1.308.3 #3",
+    "vars": [],
+    "es": "¿Qué puede hacer esto? en Hoy enumera cada superficie en palabras llanas, con las filas de IA marcadas."
+  },
+  "release-notes_1_308_2_title": {
+    "en": "The in-app browser is gone",
+    "ctx": "release title 1.308.2",
+    "vars": [],
+    "es": "El navegador interno ya no está"
+  },
+  "release-notes_1_308_2_b1": {
+    "en": "The Web browser view and its command are removed; links open in your browser.",
+    "ctx": "release bullet 1.308.2 #1",
+    "vars": [],
+    "es": "La vista de navegador web y su comando se eliminan; los enlaces se abren en tu navegador."
+  },
+  "release-notes_1_308_2_b2": {
+    "en": "Its settings page, styles and bookmarks panel are gone with it.",
+    "ctx": "release bullet 1.308.2 #2",
+    "vars": [],
+    "es": "Su página de ajustes, sus estilos y su panel de marcadores se van con él."
+  },
+  "release-notes_1_308_2_b3": {
+    "en": "A browser section left in your settings is ignored and left untouched.",
+    "ctx": "release bullet 1.308.2 #3",
+    "vars": [],
+    "es": "Una sección de navegador que quede en tus ajustes se ignora y se deja intacta."
+  },
+  "release-notes_1_308_1_title": {
+    "en": "One place to send feedback",
+    "ctx": "release title 1.308.1",
+    "vars": [],
+    "es": "Un solo sitio para enviar comentarios"
+  }
+}

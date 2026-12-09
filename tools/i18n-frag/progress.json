@@ -69,5 +69,11 @@
       "period",
       "previous"
     ]
+  },
+  "progress-recent_0001": {
+    "en": "Not tried recently",
+    "ctx": "mastery band label inside a 7/30 day window",
+    "vars": [],
+    "es": "Sin intentar hace poco"
   }
 }

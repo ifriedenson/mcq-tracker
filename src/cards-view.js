@@ -113,7 +113,7 @@ class CardView extends ItemView {
   }
 
   getDisplayText() {
-    return "Flashcards";
+    return t("cards-view_0024");
   }
 
   getIcon() {

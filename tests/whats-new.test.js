@@ -24,13 +24,14 @@ test("what's new: every release lists only new features and fixes", () => {
   // was added or fixed, not how it was tested, checked, measured or proven.
   const PROCESS_WORDS = /\b(tests?|tested|testing|checks?|checked|checking|verif(y|ies|ied|ication)|measures?|measured|measurement|evidence|proof|proves?|proven|suite|coverage|lint|screenshots?|benchmarks?)\b/i;
   for (const entry of whatsNew.RELEASES) {
-    assert.match(entry.version, /^\d+\.\d+\.\d+$/);
-    assert.ok(entry.date.length > 5, "the release has a date");
-    assert.ok(entry.title.length > 3, "the release has a title");
-    assert.ok(Array.isArray(entry.bullets), entry.version + " lists bullets");
-    assert.ok(entry.bullets.length >= 1 && entry.bullets.length <= 5,
-      entry.version + " keeps the update window short (" + entry.bullets.length + " bullets)");
-    for (const line of entry.bullets) {
+    const release = whatsNew.localizedRelease(entry);
+    assert.match(release.version, /^\d+\.\d+\.\d+$/);
+    assert.ok(release.date.length > 5, "the release has a date");
+    assert.ok(release.title.length > 3, "the release has a title");
+    assert.ok(Array.isArray(release.bullets), release.version + " lists bullets");
+    assert.ok(release.bullets.length >= 1 && release.bullets.length <= 5,
+      release.version + " keeps the update window short (" + release.bullets.length + " bullets)");
+    for (const line of release.bullets) {
       assert.equal(typeof line, "string", entry.version + " bullet is text");
       // One line a person can scan in the popup, not a paragraph of evidence.
       assert.ok(line.length >= 20 && line.length <= 120,
@@ -42,8 +43,45 @@ test("what's new: every release lists only new features and fixes", () => {
         entry.version + " bullet states what changed, not why: " + line);
     }
     // The old evidence surface is gone: no summary paragraph, no per-item bodies.
-    assert.equal(entry.summary, undefined, entry.version + " has no paragraph summary");
-    assert.equal(entry.highlights, undefined, entry.version + " has no numbered highlights");
+    assert.equal(entry.summary, undefined, release.version + " has no paragraph summary");
+    assert.equal(entry.highlights, undefined, release.version + " has no numbered highlights");
+  }
+});
+
+test("what's new: every release note exists in Spanish too, never an English fallback", () => {
+  const en = require("../src/i18n-en.js");
+  const es = require("../src/i18n-es.js");
+  const missing = [];
+  const englishOnly = [];
+  for (const entry of whatsNew.RELEASES) {
+    for (const key of [entry.titleKey, ...entry.bulletKeys]) {
+      assert.ok(Object.prototype.hasOwnProperty.call(en, key), "the English note names a shipped key: " + key);
+      if (!Object.prototype.hasOwnProperty.call(es, key)) missing.push(key);
+      else if (!String(es[key]).trim()) missing.push(key);
+      // A release note is prose: the Spanish must be its own sentence, not the English one.
+      else if (es[key] === en[key]) englishOnly.push(key);
+    }
+  }
+  assert.deepEqual(missing, [], "a release note exists in English but not in Spanish");
+  assert.deepEqual(englishOnly, [], "a release note ships the English sentence as its Spanish text");
+
+  // And the popup really renders the Spanish under the Spanish language.
+  // The bundle carries its own copy of strings.js, so switch that one.
+  const { setLanguage } = T.strings;
+  try {
+    setLanguage("es");
+    for (const entry of whatsNew.RELEASES) {
+      const release = whatsNew.localizedRelease(entry);
+      assert.equal(release.title, es[entry.titleKey], "the Spanish popup shows the Spanish title");
+      assert.notEqual(release.title, en[entry.titleKey], entry.version + " title is translated");
+      release.bullets.forEach((line, index) => {
+        assert.equal(line, es[entry.bulletKeys[index]], entry.version + " bullet " + (index + 1) + " is Spanish");
+        assert.ok(line.length >= 20 && line.length <= 120, entry.version + " Spanish bullet stays short: " + line);
+      });
+      assert.match(release.date, /\bde\b/, entry.version + " date reads in Spanish: " + release.date);
+    }
+  } finally {
+    setLanguage("en");
   }
 });
 
@@ -96,7 +134,8 @@ test("what's new: startup schedules the note for an existing install", async () 
 
 test("what's new: the command opens the bundled note and the modal marks it seen", async () => {
   const { app, plugin } = await setup();
-  const release = whatsNew.releaseFor(plugin.manifest.version);
+  const raw = whatsNew.releaseFor(plugin.manifest.version);
+  const release = whatsNew.localizedRelease(raw);
   const command = plugin.commands.find((entry) => entry.id === "open-whats-new");
   assert.ok(command, "the command is registered");
   const before = obsidian.modals.length;
@@ -105,7 +144,7 @@ test("what's new: the command opens the bundled note and the modal marks it seen
   assert.ok(obsidian.modals.at(-1) instanceof T.WhatsNewModal);
 
   const dom = makeDom();
-  const modal = new T.WhatsNewModal(app, plugin, release, { automatic: true });
+  const modal = new T.WhatsNewModal(app, plugin, raw, { automatic: true });
   modal.containerEl = dom.root;
   modal.modalEl = dom.root;
   modal.contentEl = dom.root;

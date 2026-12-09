@@ -365,7 +365,7 @@ class ReferenceView extends ItemView {
   }
 
   getDisplayText() {
-    return "Reference";
+    return t("reference-view_0036");
   }
 
   getIcon() {

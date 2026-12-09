@@ -82,7 +82,7 @@ class StudyStatsView extends ItemView {
   }
 
   getDisplayText() {
-    return "Study statistics";
+    return t("study-stats-view_0001");
   }
 
   getIcon() {

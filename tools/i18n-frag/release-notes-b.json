@@ -1,0 +1,428 @@
+{
+  "release-notes_1_308_1_b1": {
+    "en": "The update notice now offers Leave feedback, opening the feedback form in your browser.",
+    "ctx": "release bullet 1.308.1 #1",
+    "vars": [],
+    "es": "El aviso de actualización ahora ofrece Dejar comentarios y abre el formulario en tu navegador."
+  },
+  "release-notes_1_308_1_b2": {
+    "en": "Settings has one Send feedback button, with the same form behind it.",
+    "ctx": "release bullet 1.308.1 #2",
+    "vars": [],
+    "es": "Ajustes tiene un solo botón Enviar comentarios, con el mismo formulario detrás."
+  },
+  "release-notes_1_308_1_b3": {
+    "en": "The local survey form and the guide's feedback button are gone.",
+    "ctx": "release bullet 1.308.1 #3",
+    "vars": [],
+    "es": "El formulario local de encuesta y el botón de comentarios de la guía han desaparecido."
+  },
+  "release-notes_1_308_0_title": {
+    "en": "Eight screens read better with a screen reader",
+    "ctx": "release title 1.308.0",
+    "vars": [],
+    "es": "Ocho pantallas se leen mejor con un lector de pantalla"
+  },
+  "release-notes_1_308_0_b1": {
+    "en": "Practice, Study workspace and Reference announce their controls and results.",
+    "ctx": "release bullet 1.308.0 #1",
+    "vars": [],
+    "es": "Práctica, Espacio de estudio y Referencia anuncian sus controles y resultados."
+  },
+  "release-notes_1_308_0_b2": {
+    "en": "Flashcard chips, labels and row titles are named the way they look.",
+    "ctx": "release bullet 1.308.0 #2",
+    "vars": [],
+    "es": "Los chips, las etiquetas y los títulos de fila de las tarjetas se nombran como se ven."
+  },
+  "release-notes_1_308_0_b3": {
+    "en": "The Review sidebar and Review calendar say which day and tab is chosen.",
+    "ctx": "release bullet 1.308.0 #3",
+    "vars": [],
+    "es": "La barra lateral de repaso y el Calendario de repaso dicen qué día y qué pestaña están elegidos."
+  },
+  "release-notes_1_308_0_b4": {
+    "en": "The Study agent and Web browser announce search results and private tabs.",
+    "ctx": "release bullet 1.308.0 #4",
+    "vars": [],
+    "es": "El Agente de estudio y el Navegador web anuncian los resultados de búsqueda y las pestañas privadas."
+  },
+  "release-notes_1_307_45_title": {
+    "en": "The transcriber recipe now covers Macs",
+    "ctx": "release title 1.307.45",
+    "vars": [],
+    "es": "La receta del transcriptor ahora cubre los Mac"
+  },
+  "release-notes_1_307_45_b1": {
+    "en": "The build recipe now covers macOS as well as Linux.",
+    "ctx": "release bullet 1.307.45 #1",
+    "vars": [],
+    "es": "La receta de compilación ahora cubre macOS y también Linux."
+  },
+  "release-notes_1_307_45_b2": {
+    "en": "A Mac section lists the Xcode command-line tools and how to get CMake.",
+    "ctx": "release bullet 1.307.45 #2",
+    "vars": [],
+    "es": "Una sección para Mac explica las herramientas de línea de comandos de Xcode y cómo obtener CMake."
+  },
+  "release-notes_1_307_45_b3": {
+    "en": "A downloaded build's Gatekeeper warning is explained, with the command to clear it.",
+    "ctx": "release bullet 1.307.45 #3",
+    "vars": [],
+    "es": "Se explica el aviso de Gatekeeper de una compilación descargada, con el comando para quitarlo."
+  },
+  "release-notes_1_307_45_b4": {
+    "en": "Homebrew's whisper-cpp is offered as the simpler alternative to a source build.",
+    "ctx": "release bullet 1.307.45 #4",
+    "vars": [],
+    "es": "El whisper-cpp de Homebrew se ofrece como alternativa más simple a compilar el código."
+  },
+  "release-notes_1_307_44_title": {
+    "en": "A question without a passage fits the screen",
+    "ctx": "release title 1.307.44",
+    "vars": [],
+    "es": "Una pregunta sin pasaje cabe en la pantalla"
+  },
+  "release-notes_1_307_44_b1": {
+    "en": "A question without a passage no longer hangs past the right edge of a narrow screen.",
+    "ctx": "release bullet 1.307.44 #1",
+    "vars": [],
+    "es": "Una pregunta sin pasaje ya no se sale por el borde derecho de una pantalla estrecha."
+  },
+  "release-notes_1_307_43_title": {
+    "en": "Big stimuli stay readable and in place",
+    "ctx": "release title 1.307.43",
+    "vars": [],
+    "es": "Los estímulos grandes se leen bien y se quedan en su sitio"
+  },
+  "release-notes_1_307_43_b1": {
+    "en": "A wide table scrolls sideways instead of squeezing words into single letters.",
+    "ctx": "release bullet 1.307.43 #1",
+    "vars": [],
+    "es": "Una tabla ancha se desplaza en horizontal en vez de apretar las palabras en letras sueltas."
+  },
+  "release-notes_1_307_43_b2": {
+    "en": "A long passage in a practice exam no longer scrolls the timer and finish button away.",
+    "ctx": "release bullet 1.307.43 #2",
+    "vars": [],
+    "es": "Un pasaje largo en un examen de práctica ya no desplaza el cronómetro ni el botón de terminar."
+  },
+  "release-notes_1_307_43_b3": {
+    "en": "A capped picture keeps its border inside the pane at every width.",
+    "ctx": "release bullet 1.307.43 #3",
+    "vars": [],
+    "es": "Una imagen con tope de altura mantiene su borde dentro del panel en cualquier ancho."
+  },
+  "release-notes_1_307_43_b4": {
+    "en": "The layout harness runs only when a browser is pointed at it.",
+    "ctx": "release bullet 1.307.43 #4",
+    "vars": [],
+    "es": "La herramienta de diseño solo funciona si un navegador apunta a ella."
+  },
+  "release-notes_1_307_41_title": {
+    "en": "Tall stimuli keep the timer in reach",
+    "ctx": "release title 1.307.41",
+    "vars": [],
+    "es": "Los estímulos altos dejan el cronómetro a mano"
+  },
+  "release-notes_1_307_41_b1": {
+    "en": "Long passages, wide tables and code blocks stay inside a narrow practice pane.",
+    "ctx": "release bullet 1.307.41 #1",
+    "vars": [],
+    "es": "Los pasajes largos, las tablas anchas y los bloques de código caben en un panel de práctica estrecho."
+  },
+  "release-notes_1_307_41_b2": {
+    "en": "A tall stimulus no longer scrolls the phone timer and answer tools away.",
+    "ctx": "release bullet 1.307.41 #2",
+    "vars": [],
+    "es": "Un estímulo alto ya no desplaza el cronómetro y las herramientas de respuesta del teléfono."
+  },
+  "release-notes_1_307_41_b3": {
+    "en": "Figures scale to the pane, and a wide table scrolls instead of pushing it sideways.",
+    "ctx": "release bullet 1.307.41 #3",
+    "vars": [],
+    "es": "Las figuras se ajustan al panel y una tabla ancha se desplaza en vez de empujarlo hacia un lado."
+  },
+  "release-notes_1_307_40_title": {
+    "en": "Narrow panes keep stimulus inside",
+    "ctx": "release title 1.307.40",
+    "vars": [],
+    "es": "Los paneles estrechos mantienen el estímulo dentro"
+  },
+  "release-notes_1_307_40_b1": {
+    "en": "Long passages and tables fit a narrow phone pane with no sideways overflow.",
+    "ctx": "release bullet 1.307.40 #1",
+    "vars": [],
+    "es": "Los pasajes y las tablas largas caben en un panel estrecho de teléfono sin desbordarse a los lados."
+  },
+  "release-notes_1_307_40_b2": {
+    "en": "Stimulus figures, tables and code blocks wrap or scroll inside the pane.",
+    "ctx": "release bullet 1.307.40 #2",
+    "vars": [],
+    "es": "Las figuras, las tablas y los bloques de código del estímulo se ajustan o se desplazan dentro del panel."
+  },
+  "release-notes_1_307_40_b3": {
+    "en": "The phone timer and tools keep their size instead of squeezing together.",
+    "ctx": "release bullet 1.307.40 #3",
+    "vars": [],
+    "es": "El cronómetro y las herramientas del teléfono conservan su tamaño en vez de apretarse."
+  },
+  "release-notes_1_307_39_title": {
+    "en": "Stimulus panes and smarter miss tags",
+    "ctx": "release title 1.307.39",
+    "vars": [],
+    "es": "Paneles de estímulo y motivos de fallo más listos"
+  },
+  "release-notes_1_307_39_b1": {
+    "en": "Long passages keep full height beside the question on a laptop.",
+    "ctx": "release bullet 1.307.39 #1",
+    "vars": [],
+    "es": "Los pasajes largos conservan toda su altura junto a la pregunta en un portátil."
+  },
+  "release-notes_1_307_39_b2": {
+    "en": "The practice header and answer bar wrap inside a narrow pane.",
+    "ctx": "release bullet 1.307.39 #2",
+    "vars": [],
+    "es": "La cabecera de práctica y la barra de respuestas se ajustan dentro de un panel estrecho."
+  },
+  "release-notes_1_307_39_b3": {
+    "en": "Miss reasons follow the subject, hiding math-only tags elsewhere.",
+    "ctx": "release bullet 1.307.39 #3",
+    "vars": [],
+    "es": "Los motivos de fallo siguen a la asignatura y ocultan las etiquetas solo de matemáticas en el resto."
+  },
+  "release-notes_1_307_39_b4": {
+    "en": "A finished filter set ends on a summary with a missed-only retry.",
+    "ctx": "release bullet 1.307.39 #4",
+    "vars": [],
+    "es": "Un conjunto de filtros terminado acaba en un resumen con un reintento solo de falladas."
+  },
+  "release-notes_1_307_38_title": {
+    "en": "Faster startup, clearer notes",
+    "ctx": "release title 1.307.38",
+    "vars": [],
+    "es": "Arranque más rápido, notas más claras"
+  },
+  "release-notes_1_307_38_b1": {
+    "en": "The plugin loads less code at startup and enables faster.",
+    "ctx": "release bullet 1.307.38 #1",
+    "vars": [],
+    "es": "El complemento carga menos código al arrancar y se activa antes."
+  },
+  "release-notes_1_307_38_b2": {
+    "en": "Icon-only buttons keep their screen-reader names.",
+    "ctx": "release bullet 1.307.38 #2",
+    "vars": [],
+    "es": "Los botones solo con icono conservan su nombre para el lector de pantalla."
+  },
+  "release-notes_1_307_38_b3": {
+    "en": "Update notes now list only new features and fixes.",
+    "ctx": "release bullet 1.307.38 #3",
+    "vars": [],
+    "es": "Las notas de actualización ahora solo listan funciones nuevas y arreglos."
+  },
+  "release-notes_1_307_37_title": {
+    "en": "A shorter What's New",
+    "ctx": "release title 1.307.37",
+    "vars": [],
+    "es": "Unas Novedades más cortas"
+  },
+  "release-notes_1_307_37_b1": {
+    "en": "What's New shows a few short bullet points instead of long numbered cards.",
+    "ctx": "release bullet 1.307.37 #1",
+    "vars": [],
+    "es": "Novedades muestra unos pocos puntos cortos en vez de tarjetas largas numeradas."
+  },
+  "release-notes_1_307_37_b2": {
+    "en": "The plugin loads less code at startup and enables faster.",
+    "ctx": "release bullet 1.307.37 #2",
+    "vars": [],
+    "es": "El complemento carga menos código al arrancar y se activa antes."
+  },
+  "release-notes_1_307_37_b3": {
+    "en": "Icon-only buttons keep their screen-reader names.",
+    "ctx": "release bullet 1.307.37 #3",
+    "vars": [],
+    "es": "Los botones solo con icono conservan su nombre para el lector de pantalla."
+  },
+  "release-notes_1_307_36_title": {
+    "en": "Share one folder of questions",
+    "ctx": "release title 1.307.36",
+    "vars": [],
+    "es": "Comparte una carpeta de preguntas"
+  },
+  "release-notes_1_307_36_b1": {
+    "en": "Share a folder of question notes as one ZIP from the practice home.",
+    "ctx": "release bullet 1.307.36 #1",
+    "vars": [],
+    "es": "Comparte una carpeta de notas de preguntas como un ZIP desde el inicio de Práctica."
+  },
+  "release-notes_1_307_36_b2": {
+    "en": "Pick a folder and see how many notes it holds before exporting.",
+    "ctx": "release bullet 1.307.36 #2",
+    "vars": [],
+    "es": "Elige una carpeta y mira cuántas notas tiene antes de exportar."
+  },
+  "release-notes_1_307_36_b3": {
+    "en": "Import a shared ZIP with the same rules as a full study bundle.",
+    "ctx": "release bullet 1.307.36 #3",
+    "vars": [],
+    "es": "Importa un ZIP compartido con las mismas reglas que un paquete de estudio completo."
+  },
+  "release-notes_1_307_35_title": {
+    "en": "Build the transcriber in one command",
+    "ctx": "release title 1.307.35",
+    "vars": [],
+    "es": "Compila el transcriptor con un solo comando"
+  },
+  "release-notes_1_307_35_b1": {
+    "en": "A one-command recipe builds the local transcriber on Linux and macOS.",
+    "ctx": "release bullet 1.307.35 #1",
+    "vars": [],
+    "es": "Una receta de un solo comando compila el transcriptor local en Linux y macOS."
+  },
+  "release-notes_1_307_35_b2": {
+    "en": "The build stays in a scratch folder and never enters the plugin.",
+    "ctx": "release bullet 1.307.35 #2",
+    "vars": [],
+    "es": "La compilación se queda en una carpeta temporal y nunca entra en el complemento."
+  },
+  "release-notes_1_307_35_b3": {
+    "en": "The recipe uses the same pinned version the installer names.",
+    "ctx": "release bullet 1.307.35 #3",
+    "vars": [],
+    "es": "La receta usa la misma versión fijada que nombra el instalador."
+  },
+  "release-notes_1_307_34_title": {
+    "en": "A real recording, end to end",
+    "ctx": "release title 1.307.34",
+    "vars": [],
+    "es": "Una grabación real, de principio a fin"
+  },
+  "release-notes_1_307_34_b1": {
+    "en": "Local transcription now reads WAV recordings directly.",
+    "ctx": "release bullet 1.307.34 #1",
+    "vars": [],
+    "es": "La transcripción local ahora lee grabaciones WAV directamente."
+  },
+  "release-notes_1_307_34_b2": {
+    "en": "Transcripts can be compiled into study notes.",
+    "ctx": "release bullet 1.307.34 #2",
+    "vars": [],
+    "es": "Las transcripciones se pueden compilar en notas de estudio."
+  },
+  "release-notes_1_307_34_b3": {
+    "en": "A real recording was transcribed from start to finish.",
+    "ctx": "release bullet 1.307.34 #3",
+    "vars": [],
+    "es": "Se transcribió una grabación real de principio a fin."
+  },
+  "release-notes_1_307_14_title": {
+    "en": "One calendar",
+    "ctx": "release title 1.307.14",
+    "vars": [],
+    "es": "Un solo calendario"
+  },
+  "release-notes_1_307_14_b1": {
+    "en": "Classes, planned blocks, local events, due reviews and dated tasks share one calendar.",
+    "ctx": "release bullet 1.307.14 #1",
+    "vars": [],
+    "es": "Clases, bloques planificados, eventos locales, repasos pendientes y tareas con fecha comparten un calendario."
+  },
+  "release-notes_1_307_14_b2": {
+    "en": "Layer chips hide whatever you do not need.",
+    "ctx": "release bullet 1.307.14 #2",
+    "vars": [],
+    "es": "Los chips de capas ocultan todo lo que no necesites."
+  },
+  "release-notes_1_307_14_b3": {
+    "en": "Month cells, the day view and Upcoming show the same rows.",
+    "ctx": "release bullet 1.307.14 #3",
+    "vars": [],
+    "es": "Las celdas del mes, la vista del día y Próximos muestran las mismas filas."
+  },
+  "release-notes_1_307_13_title": {
+    "en": "One pane, one row",
+    "ctx": "release title 1.307.13",
+    "vars": [],
+    "es": "Un panel, una fila"
+  },
+  "release-notes_1_307_13_b1": {
+    "en": "Each hub is one pane again, without stacked empty rows.",
+    "ctx": "release bullet 1.307.13 #1",
+    "vars": [],
+    "es": "Cada centro vuelve a ser un panel, sin filas vacías apiladas."
+  },
+  "release-notes_1_307_13_b2": {
+    "en": "The calendar header now fits a narrow pane.",
+    "ctx": "release bullet 1.307.13 #2",
+    "vars": [],
+    "es": "La cabecera del calendario ahora cabe en un panel estrecho."
+  },
+  "release-notes_1_307_13_b3": {
+    "en": "Muted labels are easier to read in both themes.",
+    "ctx": "release bullet 1.307.13 #3",
+    "vars": [],
+    "es": "Las etiquetas atenuadas se leen mejor en los dos temas."
+  },
+  "release-notes_1_307_12_title": {
+    "en": "Pixels, not assertions",
+    "ctx": "release title 1.307.12",
+    "vars": [],
+    "es": "Píxeles, no afirmaciones"
+  },
+  "release-notes_1_307_12_b1": {
+    "en": "Long conversation titles end with an ellipsis.",
+    "ctx": "release bullet 1.307.12 #1",
+    "vars": [],
+    "es": "Los títulos largos de conversación acaban en puntos suspensivos."
+  },
+  "release-notes_1_307_12_b2": {
+    "en": "The chat library search fills the drawer.",
+    "ctx": "release bullet 1.307.12 #2",
+    "vars": [],
+    "es": "La búsqueda de la biblioteca de chat llena el cajón."
+  },
+  "release-notes_1_307_12_b3": {
+    "en": "This chat and Filter keep their labels in a narrow pane.",
+    "ctx": "release bullet 1.307.12 #3",
+    "vars": [],
+    "es": "Este chat y Filtro conservan sus etiquetas en un panel estrecho."
+  },
+  "release-notes_1_307_12_b4": {
+    "en": "Undo notices stay readable in both themes.",
+    "ctx": "release bullet 1.307.12 #4",
+    "vars": [],
+    "es": "Los avisos de deshacer se leen bien en los dos temas."
+  },
+  "release-notes_1_307_11_title": {
+    "en": "The drawer above the conversation",
+    "ctx": "release title 1.307.11",
+    "vars": [],
+    "es": "El cajón por encima de la conversación"
+  },
+  "release-notes_1_307_11_b1": {
+    "en": "The chat library no longer opens under the composer.",
+    "ctx": "release bullet 1.307.11 #1",
+    "vars": [],
+    "es": "La biblioteca de chat ya no se abre debajo del cuadro de escritura."
+  },
+  "release-notes_1_307_11_b2": {
+    "en": "Row actions are compact and long titles truncate.",
+    "ctx": "release bullet 1.307.11 #2",
+    "vars": [],
+    "es": "Las acciones de fila son compactas y los títulos largos se recortan."
+  },
+  "release-notes_1_307_11_b3": {
+    "en": "Archived rows are easier to read.",
+    "ctx": "release bullet 1.307.11 #3",
+    "vars": [],
+    "es": "Las filas archivadas se leen mejor."
+  },
+  "release-notes_1_307_11_b4": {
+    "en": "What's New scrolls instead of clipping its last card.",
+    "ctx": "release bullet 1.307.11 #4",
+    "vars": [],
+    "es": "Novedades se desplaza en vez de cortar su última tarjeta."
+  }
+}

@@ -25,7 +25,7 @@ class TaskListView extends ItemView {
   }
 
   getDisplayText() {
-    return "Task list";
+    return t("view-titles_0001");
   }
 
   getIcon() {

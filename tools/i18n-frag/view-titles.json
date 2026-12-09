@@ -1,0 +1,26 @@
+{
+  "view-titles_0001": {
+    "en": "Task list",
+    "ctx": "view tab title (task-list-view getDisplayText)",
+    "vars": [],
+    "es": "Lista de tareas"
+  },
+  "view-titles_0002": {
+    "en": "Hub",
+    "ctx": "fallback view tab title (hub-view getDisplayText)",
+    "vars": [],
+    "es": "Centro"
+  },
+  "view-titles_0003": {
+    "en": "Plan",
+    "ctx": "hub tab title (hubs.js HUB_SPECS plan)",
+    "vars": [],
+    "es": "Plan"
+  },
+  "view-titles_0004": {
+    "en": "Study",
+    "ctx": "hub tab title (hubs.js HUB_SPECS study)",
+    "vars": [],
+    "es": "Estudio"
+  }
+}

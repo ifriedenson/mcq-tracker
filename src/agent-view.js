@@ -80,7 +80,7 @@ class AgentView extends ItemView {
   }
 
   getDisplayText() {
-    return "Study agent";
+    return t("settings-categories_0019");
   }
 
   getIcon() {

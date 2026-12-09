@@ -1,0 +1,284 @@
+{
+  "welcome-content_0001": {
+    "en": "Practice questions from your notes, weak spots, timed tests and file import.",
+    "ctx": "welcome module description (mcq)",
+    "vars": [],
+    "es": "Preguntas de práctica de tus notas, puntos débiles, exámenes cronometrados e importación de archivos."
+  },
+  "welcome-content_0002": {
+    "en": "Flashcards, vocabulary, cloze and image-occlusion flashcards with spaced review. On by default.",
+    "ctx": "welcome module description (cards)",
+    "vars": [],
+    "es": "Tarjetas, vocabulario, tarjetas de huecos y de oclusión de imagen, con repaso espaciado. Activadas por defecto."
+  },
+  "welcome-content_0003": {
+    "en": "Classes and exams from an .ics schedule, countdowns and class notes. On by default.",
+    "ctx": "welcome module description (calendar)",
+    "vars": [],
+    "es": "Clases y exámenes desde un calendario .ics, cuentas atrás y notas de clase. Activado por defecto."
+  },
+  "welcome-content_0004": {
+    "en": "A local gradebook and task list: weighted course grades, final-score planning and a credit-weighted GPA.",
+    "ctx": "welcome module description (assignments)",
+    "vars": [],
+    "es": "Un libro de notas local y una lista de tareas: notas de asignatura ponderadas, planificación de la nota final y una media GPA ponderada por créditos."
+  },
+  "welcome-content_0005": {
+    "en": "Optional tutor chat, AI grading and document import. Importing a PDF or document into questions needs AI; practice, flashcards and review do not. Nothing is sent until you turn it on and add a key.",
+    "ctx": "welcome module description (ai)",
+    "vars": [],
+    "es": "Chat de tutor opcional, calificación con IA e importación de documentos. Importar un PDF o un documento a preguntas necesita IA; la práctica, las tarjetas y el repaso no. No se envía nada hasta que lo actives y añadas una clave."
+  },
+  "welcome-content_0006": {
+    "en": "A local formula sheet, constants, unit converter, graph plotter, periodic table, AP resources and an unofficial AP score estimator. On by default.",
+    "ctx": "welcome module description (reference)",
+    "vars": [],
+    "es": "Una hoja de fórmulas local, constantes, conversor de unidades, trazador de gráficas, tabla periódica, recursos AP y un estimador no oficial de la nota AP. Activado por defecto."
+  },
+  "welcome-content_0007": {
+    "en": "Questions, cards, the exam calendar, assignments and AP resources/score tools. AI stays off.",
+    "ctx": "welcome preset description (ap)",
+    "vars": [],
+    "es": "Preguntas, tarjetas, el calendario de exámenes, tareas y recursos y calculadora de nota AP. La IA queda desactivada."
+  },
+  "welcome-content_0008": {
+    "en": "Practice questions and adaptive review. Cards, calendar and AI stay off until you want them.",
+    "ctx": "welcome preset description (sat)",
+    "vars": [],
+    "es": "Preguntas de práctica y repaso adaptativo. Las tarjetas, el calendario y la IA quedan desactivados hasta que los quieras."
+  },
+  "welcome-content_0009": {
+    "en": "Questions, cards and the calendar, with adaptive session sizing on. AI and Reference stay off.",
+    "ctx": "welcome preset description (university)",
+    "vars": [],
+    "es": "Preguntas, tarjetas y el calendario, con el tamaño de sesión adaptativo activado. La IA y Referencia quedan desactivadas."
+  },
+  "welcome-content_0010": {
+    "en": "Questions and vocabulary flashcards. Calendar, AI and Reference stay off.",
+    "ctx": "welcome preset description (language)",
+    "vars": [],
+    "es": "Preguntas y tarjetas de vocabulario. El calendario, la IA y Referencia quedan desactivados."
+  },
+  "welcome-content_0011": {
+    "en": "Questions and the local Reference panel, with adaptive session sizing on. Flashcards, calendar and AI stay off.",
+    "ctx": "welcome preset description (stem)",
+    "vars": [],
+    "es": "Preguntas y el panel local de Referencia, con el tamaño de sesión adaptativo activado. Las tarjetas, el calendario y la IA quedan desactivados."
+  },
+  "welcome-content_0012": {
+    "en": "Flashcards only. Questions, calendar, AI and Reference stay off.",
+    "ctx": "welcome preset description (flashcards)",
+    "vars": [],
+    "es": "Solo tarjetas. Las preguntas, el calendario, la IA y Referencia quedan desactivados."
+  },
+  "welcome-content_0013": {
+    "en": "Start quiet; turn modules on later under Settings, Global, Modules.",
+    "ctx": "welcome preset description (off)",
+    "vars": [],
+    "es": "Empieza en silencio; activa módulos más tarde en Ajustes → Global → Módulos."
+  },
+  "welcome-content_0014": {
+    "en": "Try a ready-made question",
+    "ctx": "welcome setup step title (example)",
+    "vars": [],
+    "es": "Prueba una pregunta ya preparada"
+  },
+  "welcome-content_0015": {
+    "en": "Answer and check",
+    "ctx": "welcome setup step title (answer)",
+    "vars": [],
+    "es": "Da tu respuesta y comprueba"
+  },
+  "welcome-content_0016": {
+    "en": "Let the review come back",
+    "ctx": "welcome setup step title (review)",
+    "vars": [],
+    "es": "Deja que vuelva el repaso"
+  },
+  "welcome-content_0017": {
+    "en": "Use the example below. It adds one ordinary note to Questions and opens it in Practice.",
+    "ctx": "welcome setup step body (example)",
+    "vars": [],
+    "es": "Usa el ejemplo de abajo. Añade una nota de pregunta normal a Questions y la abre en Práctica."
+  },
+  "welcome-content_0018": {
+    "en": "Choose an answer, submit, and read the explanation. The result is saved to that note.",
+    "ctx": "welcome setup step body (answer)",
+    "vars": [],
+    "es": "Elige una respuesta, envíala y lee la explicación. El resultado se guarda en esa nota."
+  },
+  "welcome-content_0019": {
+    "en": "MCQ Tracker schedules the next review. Today shows what is due.",
+    "ctx": "welcome setup step body (review)",
+    "vars": [],
+    "es": "MCQ Tracker programa el próximo repaso. Hoy muestra lo que toca."
+  },
+  "welcome-content_0020": {
+    "en": "You just installed MCQ Tracker. Where do you open the clickable welcome guide from Obsidian?",
+    "ctx": "welcome example question",
+    "vars": [],
+    "es": "Acabas de instalar MCQ Tracker. ¿Dónde abres la guía de bienvenida desde Obsidian?"
+  },
+  "welcome-content_0021": {
+    "en": "Press Ctrl/Cmd+P, type Open welcome guide, and press Enter.",
+    "ctx": "welcome example choice A",
+    "vars": [],
+    "es": "Pulsa Ctrl/Cmd+P, escribe Abrir la guía de bienvenida y pulsa Intro."
+  },
+  "welcome-content_0022": {
+    "en": "Delete the Obsidian vault.",
+    "ctx": "welcome example choice B",
+    "vars": [],
+    "es": "Borra la bóveda de Obsidian."
+  },
+  "welcome-content_0023": {
+    "en": "Turn off every module.",
+    "ctx": "welcome example choice C",
+    "vars": [],
+    "es": "Desactiva todos los módulos."
+  },
+  "welcome-content_0024": {
+    "en": "Email the plugin your password.",
+    "ctx": "welcome example choice D",
+    "vars": [],
+    "es": "Envía tu contraseña del complemento por correo."
+  },
+  "welcome-content_0025": {
+    "en": "Press Ctrl/Cmd+P (the command palette), type Open welcome guide, and press Enter. Try the example question there: it writes one ordinary note under Questions/ and opens Practice.",
+    "ctx": "welcome example explanation",
+    "vars": [],
+    "es": "Pulsa Ctrl/Cmd+P (la paleta de comandos), escribe Abrir la guía de bienvenida y pulsa Intro. Prueba allí la pregunta de ejemplo: escribe una nota normal en Questions/ y abre Práctica."
+  },
+  "welcome-content_0026": {
+    "en": "Getting started",
+    "ctx": "welcome example course label",
+    "vars": [],
+    "es": "Primeros pasos"
+  },
+  "welcome-content_0027": {
+    "en": "Plugin setup",
+    "ctx": "welcome example skill label",
+    "vars": [],
+    "es": "Configurar el complemento"
+  },
+  "welcome-content_0028": {
+    "en": "Get questions in",
+    "ctx": "welcome step title (import)",
+    "vars": [],
+    "es": "Trae preguntas"
+  },
+  "welcome-content_0029": {
+    "en": "Practice",
+    "ctx": "welcome step title (practice)",
+    "vars": [],
+    "es": "Practica"
+  },
+  "welcome-content_0030": {
+    "en": "Review what is due",
+    "ctx": "welcome step title (today)",
+    "vars": [],
+    "es": "Repasa lo que toca"
+  },
+  "welcome-content_0031": {
+    "en": "Add flashcards (optional)",
+    "ctx": "welcome step title (card)",
+    "vars": [],
+    "es": "Añade tarjetas (opcional)"
+  },
+  "welcome-content_0032": {
+    "en": "Add your schedule (optional)",
+    "ctx": "welcome step title (calendar)",
+    "vars": [],
+    "es": "Añade tu horario (opcional)"
+  },
+  "welcome-content_0033": {
+    "en": "Find settings later",
+    "ctx": "welcome step title (settings)",
+    "vars": [],
+    "es": "Encuentra los ajustes más tarde"
+  },
+  "welcome-content_0034": {
+    "en": "Import a PDF, PowerPoint, Word file or other document, or make a question note.",
+    "ctx": "welcome step body (import)",
+    "vars": [],
+    "es": "Importa un PDF, un PowerPoint, un archivo de Word u otro documento, o crea una nota de pregunta."
+  },
+  "welcome-content_0035": {
+    "en": "Open the practice view, choose filters, or start a short Quick Practice session.",
+    "ctx": "welcome step body (practice)",
+    "vars": [],
+    "es": "Abre la vista de práctica, elige filtros o empieza una sesión corta de Práctica rápida."
+  },
+  "welcome-content_0036": {
+    "en": "Today shows due questions, flashcards and the next class in one place.",
+    "ctx": "welcome step body (today)",
+    "vars": [],
+    "es": "Hoy muestra en un solo lugar las preguntas que tocan, las tarjetas y la próxima clase."
+  },
+  "welcome-content_0037": {
+    "en": "Create a flashcard, vocabulary item or cloze flashcard in a deck you choose.",
+    "ctx": "welcome step body (card)",
+    "vars": [],
+    "es": "Crea una tarjeta, un elemento de vocabulario o una tarjeta de huecos en un mazo que elijas."
+  },
+  "welcome-content_0038": {
+    "en": "Import an .ics file or calendar link, then open the month or day view.",
+    "ctx": "welcome step body (calendar)",
+    "vars": [],
+    "es": "Importa un archivo .ics o un enlace de calendario y abre la vista de mes o de día."
+  },
+  "welcome-content_0039": {
+    "en": "Settings has Global, MCQ Tracker, Flashcards, Calendar, Assignments and Reference groups, each with its own tabs.",
+    "ctx": "welcome step body (settings)",
+    "vars": [],
+    "es": "Ajustes tiene los grupos Global, MCQ Tracker, Tarjetas, Calendario, Tareas y Referencia, cada uno con sus pestañas."
+  },
+  "welcome-content_0040": {
+    "en": "Import questions",
+    "ctx": "welcome step button (import)",
+    "vars": [],
+    "es": "Importar preguntas"
+  },
+  "welcome-content_0041": {
+    "en": "Open practice",
+    "ctx": "welcome step button (practice)",
+    "vars": [],
+    "es": "Abrir práctica"
+  },
+  "welcome-content_0042": {
+    "en": "Open Today",
+    "ctx": "welcome step button (today)",
+    "vars": [],
+    "es": "Abrir Hoy"
+  },
+  "welcome-content_0043": {
+    "en": "Create a flashcard",
+    "ctx": "welcome step button (card)",
+    "vars": [],
+    "es": "Crear una tarjeta"
+  },
+  "welcome-content_0044": {
+    "en": "Open calendar",
+    "ctx": "welcome step button (calendar)",
+    "vars": [],
+    "es": "Abrir calendario"
+  },
+  "welcome-content_0045": {
+    "en": "Open settings",
+    "ctx": "welcome step button (settings)",
+    "vars": [],
+    "es": "Abrir ajustes"
+  },
+  "welcome-content_0046": {
+    "en": "All modules off",
+    "ctx": "module summary when every module is off",
+    "vars": [],
+    "es": "Todos los módulos desactivados"
+  },
+  "welcome-content_0047": {
+    "en": "# Start here with MCQ Tracker\n\nThis note is created once, on your first run. It is a normal Obsidian note: read it, edit it, or delete it when it has done its job. MCQ Tracker does not need this note to work.\n\n> [!tip] The one-minute version\n> Press **Ctrl/Cmd+P**, type **Open welcome guide**, and press Enter. Choose **Try the example question**. It writes one ordinary note to **Questions/** and opens Practice. Answer it, submit, and open **Today** tomorrow to see it come back.\n\n## Pick your path\n\n| If this sounds like you | Read |\n| --- | --- |\n| I have never used Obsidian. | [[#New to Obsidian in five minutes]] |\n| I am taking an AP course. | [[#AP student path]] |\n| I use Obsidian, but not this plugin. | [[#Obsidian user path]] |\n| I want the shortcuts and file formats. | [[#Power-user shortcuts]] |\n\nYou can read all four; they are short. Nothing here locks you in.\n\n## What needs AI, and what does not\n\nMost of this plugin works with AI turned off. One everyday step does need it: turning a PDF or another document into question notes.\n\n> [!important] Turning a PDF into questions needs AI\n> There is no offline PDF-to-question converter. **Import questions from a file (PDF, PowerPoint, Word)** needs **AI features** turned on, plus either a provider key (**Direct AI**) or the **OpenCode agent** on desktop. The file's text is sent to that provider, which may charge for long files. Without AI set up, the import checks the file first, then asks you to connect a provider.\n\n| Works with AI off | Needs AI turned on and a provider or the OpenCode agent |\n| --- | --- |\n| Writing question notes by hand, the example question, practice, timed tests, review and **Today** | Turning a PDF, PowerPoint, Word or other document into question notes |\n| Making cards by hand, card review, cram, `.apkg` import/export and AnkiConnect | Tutor chat and the Study agent; AI grading of free response and the optional AI second opinion on typed answers |\n| Calendar, classes, exams, assignments, grades and GPA | Generating questions, quizzes or cards from a document, photo or handwritten page |\n| Reference tools, AP resources and the unofficial AP score calculator | Summarising a course note, and turning PDF pages into a LaTeX note |\n\n**If you do not have AI:** run **Quick add questions from pasted text** and paste questions you already have; it works offline. You can also import ready-made flashcards (Quizlet, Kahoot, Moodle, QTI, GIFT, CSV or Markdown). Practice, review, cards, the calendar and the reference tools all keep working.\n\n## New to Obsidian in five minutes\n\nObsidian is a note-taking app. It is not a website and it does not need an account.\n\n- **A vault is a folder.** Everything you see is a file in that folder. Back it up the same way you back up school files.\n- **The left sidebar is your file list.** If you close this note, it is still there. Click **MCQ Tracker Start here** to return.\n- **The command palette is the action search.** Press **Ctrl/Cmd+P**, type the name of something you want to do, and press Enter. This is how you reach most of MCQ Tracker. On a phone, the same command names are available from the app menu.\n- **Settings is the gear at the bottom-left.** The plugin switches live under **Settings → Global → Modules**.\n- **The top block between the two --- lines is note properties.** Question notes use it to store the answer and your review history. Leave it alone until you are comfortable; editing it can change how a question is graded.\n- **Reading and editing are separate.** Use the book/pencil control at the top-right, or run **Toggle reading view** from the command palette. You do not need to edit this note.\n- **Links are two opening square brackets.** Type two square brackets in any note, start typing a note name, and press Enter. You do not need links to start.\n\n> [!note] If you get lost\n> Press **Ctrl/Cmd+P** and type **Open Start here note**. That brings this note back. If that does not work, open **Settings → Global → About** and choose **Open Start here note**.\n\n## AP student path\n\nThe short version: use the AP setup, add your exam date, bring in one small unit of practice, then let **Today** tell you what to do.\n\n1. **Choose the AP starting setup.** Press **Ctrl/Cmd+P**, type **Open welcome guide**, and choose **Choose modules**. Pick **AP courses**. This turns on questions, cards, the calendar, assignments, and Reference (where AP resources and the AP score calculator live). AI stays off.\n2. **Put the exam on your calendar.** Run **Open AP resources**, choose your course, and open **AP exam calendar** for the official date. Then run **Exams: add an exam** and add that date. Class times are optional; add them later if you want them.\n3. **Bring in one small batch of practice.** Start with one unit, not the whole course.\n   **This step needs AI.** Turning a file into questions has no offline version: turn on AI features and add a provider key (**Direct AI**), or use the **OpenCode agent** on desktop. Without that, run **Quick add questions from pasted text** (it works offline) or import ready-made flashcards, then continue at step 4.\n   - For multiple-choice, run **Import questions from a file (PDF, PowerPoint, Word)**. A unit review, teacher handout, or your own notes are enough. The Direct AI route previews what it found before writing anything; the desktop OpenCode agent writes the notes itself, then shows you what it created.\n   - For free response, run **AP: import free-response questions from a PDF**, or **AP: create a free-response note**. Put the PDF in your vault first. If you have a released FRQ and scoring guidelines from AP Central, download them yourself and import the PDF. The plugin reads the text layer, and you approve the questions before they are saved.\n   - AP Classroom is account-gated. The plugin never signs in, scrapes, or stores College Board content; use your own AP Classroom access in a browser.\n4. **Practice for a short session.** Run **Open practice view**. Filter to your course or one skill, or run **Quick Practice** for 2, 5, or 10 minutes. For written answers, run **AP: open free-response practice and grader**. The rubric grade is a study aid, not an official AP score.\n5. **Review the next day.** Run **Open Today**. It brings back due questions, FRQs, cards, deadlines, and the next exam. If you want an estimate after a full practice exam, run **Open AP score calculator**. It is an unofficial estimate, not a prediction.\n6. **Use the official pages when you need them.** Run **Open AP resources** for the course page, exam format, released FRQs and scoring guidelines, AP Students dates, AP Classroom, and the exam calendar.\n\nSupported AP resource packs: AP Biology, Calculus AB, Calculus BC, Chemistry, English Language and Composition, Statistics, U.S. History, and World History: Modern.\n\n> [!warning] Keep it honest\n> AP is a trademark of the College Board. This plugin is not affiliated with or endorsed by the College Board. The score estimator and FRQ grader are practice aids.\n\n## Obsidian user path\n\nYou already know the app, so here is the shortest route:\n\n1. Run **Open welcome guide** and choose **Try the example question** for a working question and a review date.\n2. Run **Import questions from a file (PDF, PowerPoint, Word)** for a real unit, or write a question note in **Questions/**.\n3. Run **Open practice view** for filters and sessions, **Open Today** for the due queue, and **Open welcome guide → Choose modules** to match the plugin to your course load.\n4. Question notes are ordinary Markdown. **question_id**, **course**, **skill**, **answer**, and **question_type** live in properties; attempts and review dates are written back to the same note.\n5. The README has the full command, format, import, cards, calendar, and AI reference.\n\n## Power-user shortcuts\n\n- **Quick Practice from anywhere:** obsidian://mcq-tracker-quick?minutes=10&course=AP%20Biology. Use **minutes** 2, 5 or 10, or **count** 5, 10 or 20, not both. The course name must match the note's **course** property.\n- **Useful commands:** **Open practice view**, **Open Today**, **Quick Practice**, **Import questions from a file (PDF, PowerPoint, Word)**, **Open AP resources**, **Open AP score calculator**, **AP: import free-response questions from a PDF**, **AP: open free-response practice and grader**.\n- **Notes are the database:** default question notes are under **Questions/**; review state stays in their properties. Importers write ordinary notes, not a locked database.\n- **Optional integrations:** AnkiConnect, .apkg import/export, CouchDB sync, .ics calendars, Full Calendar notes, and AI through your own provider key. All are opt-in. Document-to-question import needs AI; the Quizlet, Kahoot, Moodle, QTI, GIFT, CSV, Markdown and .apkg importers are local.\n- **Markdown blocks:** mcq-quiz, quiz-maker, quizport, study-map, and mcq-dashboard are available if you prefer writing study material directly in notes. The README has the formats.\n- **Settings map:** **Global** has modules and about; **MCQ Tracker**, **Cards**, **Calendar**, **Assignments**, and **Reference** own their pages.\n\n## If something does not work\n\n- **The note did not open automatically:** open **MCQ Tracker Start here** in the left sidebar, or run **Open Start here note**.\n- **A command is missing:** the module may be off. Open **Settings → Global → Modules** and turn it on. Turning a module off hides its views; it does not delete notes.\n- **An import looks wrong:** on the Direct AI route, cancel the preview and nothing is written. The desktop OpenCode agent writes notes directly, so check the list it shows and remove any note you do not want.\n- **An import says to turn on AI:** that step is AI-only. PDF and document imports have no offline converter. Everything else here still works without AI.\n- **You need more detail:** open the [README](https://github.com/ifriedenson/mcq-tracker#readme) or the [website](https://ifriedenson.github.io/mcq-tracker/).\n\n## Make this guide better\n\nThis note is intentionally plain Markdown. If a step was unclear, edit it with what you needed to know, or send feedback from **Settings → Global → About**. Clearer first-run instructions help the next student.\n\n- [Read the full README](https://github.com/ifriedenson/mcq-tracker#readme)\n- [Open the website](https://ifriedenson.github.io/mcq-tracker/)\n\nIt is safe to delete this note when you are done; **Open Start here note** will create it again if you want it back.\n",
+    "ctx": "Start here note body (Markdown, frontmatter excluded)",
+    "vars": [],
+    "es": "# Empieza aquí con MCQ Tracker\n\nEsta nota se crea una sola vez, en tu primera ejecución. Es una nota normal de Obsidian: léela, edítala o bórrala cuando haya cumplido su función. MCQ Tracker no necesita esta nota para funcionar.\n\n> [!tip] La versión de un minuto\n> Pulsa **Ctrl/Cmd+P**, escribe **Abrir la guía de bienvenida** y pulsa Intro. Elige **Probar la pregunta de ejemplo**. Escribe una nota normal en **Questions/** y abre Práctica. Respóndela, envíala y abre **Hoy** mañana para ver cómo vuelve.\n\n## Elige tu ruta\n\n| Si esto te suena | Lee |\n| --- | --- |\n| Nunca he usado Obsidian. | [[#Obsidian en cinco minutos]] |\n| Estoy en un curso AP. | [[#Ruta para estudiantes de AP]] |\n| Uso Obsidian, pero no este complemento. | [[#Ruta para usuarios de Obsidian]] |\n| Quiero los atajos y los formatos de archivo. | [[#Atajos para usuarios avanzados]] |\n\nPuedes leer las cuatro; son cortas. Nada de aquí te ata.\n\n## Qué necesita IA y qué no\n\nCasi todo este complemento funciona con la IA desactivada. Un paso cotidiano sí la necesita: convertir un PDF u otro documento en notas de preguntas.\n\n> [!important] Convertir un PDF en preguntas necesita IA\n> No hay un conversor de PDF a preguntas sin conexión. **Importar preguntas desde un archivo (PDF, PowerPoint, Word)** necesita **Funciones de IA** activadas y una clave de proveedor (**IA directa**) o el **agente OpenCode** en escritorio. El texto del archivo se envía a ese proveedor, que puede cobrar por archivos largos. Sin la IA configurada, la importación revisa primero el archivo y luego te pide conectar un proveedor.\n\n| Funciona con la IA desactivada | Necesita la IA activada y un proveedor o el agente OpenCode |\n| --- | --- |\n| Escribir notas de preguntas a mano, la pregunta de ejemplo, la práctica, los exámenes cronometrados, el repaso y **Hoy** | Convertir un PDF, un PowerPoint, un archivo de Word u otro documento en notas de preguntas |\n| Crear tarjetas a mano, repasar tarjetas, el repaso intensivo, la importación y exportación `.apkg` y AnkiConnect | El chat de tutor y el agente de estudio; la calificación con IA de la respuesta libre y la segunda opinión opcional de la IA sobre respuestas escritas |\n| Calendario, clases, exámenes, tareas, notas y GPA | Generar preguntas, cuestionarios o tarjetas desde un documento, una foto o una página escrita a mano |\n| Herramientas de referencia, recursos AP y la calculadora no oficial de nota AP | Resumir una nota de asignatura y convertir páginas de PDF en una nota de LaTeX |\n\n**Si no tienes IA:** ejecuta **Añadido rápido de preguntas desde texto pegado** y pega preguntas que ya tengas; funciona sin conexión. También puedes importar tarjetas ya hechas (Quizlet, Kahoot, Moodle, QTI, GIFT, CSV o Markdown). La práctica, el repaso, las tarjetas, el calendario y las herramientas de referencia siguen funcionando.\n\n## Obsidian en cinco minutos\n\nObsidian es una aplicación para tomar notas. No es un sitio web y no necesita una cuenta.\n\n- **Una bóveda es una carpeta.** Todo lo que ves es un archivo dentro de esa carpeta. Haz una copia de seguridad igual que con tus archivos del colegio.\n- **La barra lateral izquierda es tu lista de archivos.** Si cierras esta nota, sigue ahí. Pulsa **MCQ Tracker Start here** para volver.\n- **La paleta de comandos es la búsqueda de acciones.** Pulsa **Ctrl/Cmd+P**, escribe el nombre de algo que quieras hacer y pulsa Intro. Así llegas a casi todo MCQ Tracker. En un teléfono, los mismos nombres de comando están en el menú de la aplicación.\n- **Ajustes es el engranaje de la esquina inferior izquierda.** Los interruptores del complemento están en **Ajustes → Global → Módulos**.\n- **El bloque de arriba, entre las dos líneas ---, son las propiedades de la nota.** Las notas de preguntas lo usan para guardar la respuesta y tu historial de repaso. No lo toques hasta que te sientas cómodo; editarlo puede cambiar cómo se califica una pregunta.\n- **Leer y editar son cosas distintas.** Usa el control de libro y lápiz de la esquina superior derecha o ejecuta **Alternar vista de lectura** desde la paleta de comandos. No necesitas editar esta nota.\n- **Los enlaces son dos corchetes de apertura.** Escribe dos corchetes en cualquier nota, empieza a escribir el nombre de una nota y pulsa Intro. No necesitas enlaces para empezar.\n\n> [!note] Si te pierdes\n> Pulsa **Ctrl/Cmd+P** y escribe **Abrir la nota «Empieza aquí»**. Eso trae esta nota de vuelta. Si no funciona, abre **Ajustes → Global → Acerca de** y elige **Abrir la nota «Empieza aquí»**.\n\n## Ruta para estudiantes de AP\n\nLa versión corta: usa la configuración AP, añade la fecha de tu examen, trae una unidad pequeña de práctica y deja que **Hoy** te diga qué hacer.\n\n1. **Elige la configuración inicial de AP.** Pulsa **Ctrl/Cmd+P**, escribe **Abrir la guía de bienvenida** y elige **Elegir módulos**. Elige **Asignaturas AP**. Activa las preguntas, las tarjetas, el calendario, las tareas y Referencia (donde están los recursos AP y la calculadora de nota AP). La IA queda desactivada.\n2. **Pon el examen en tu calendario.** Ejecuta **Abrir recursos AP**, elige tu asignatura y abre el **calendario de exámenes AP** para ver la fecha oficial. Luego ejecuta **Exámenes: añadir un examen** y añade esa fecha. Los horarios de clase son opcionales; añádelos luego si quieres.\n3. **Trae un lote pequeño de práctica.** Empieza por una unidad, no por todo el curso.\n   **Este paso necesita IA.** Convertir un archivo en preguntas no tiene versión sin conexión: activa las funciones de IA y añade una clave de proveedor (**IA directa**) o usa el **agente OpenCode** en escritorio. Sin eso, ejecuta **Añadido rápido de preguntas desde texto pegado** (funciona sin conexión) o importa tarjetas ya hechas y sigue en el paso 4.\n   - Para opción múltiple, ejecuta **Importar preguntas desde un archivo (PDF, PowerPoint, Word)**. Basta un repaso de unidad, una hoja del profesor o tus propios apuntes. La ruta de IA directa muestra una vista previa de lo que encontró antes de escribir nada; el agente OpenCode de escritorio escribe las notas y luego te muestra lo que creó.\n   - Para respuesta libre, ejecuta **AP: importar preguntas de respuesta libre desde un PDF** o **AP: crear una nota de respuesta libre**. Pon el PDF en tu bóveda primero. Si tienes un FRQ publicado y sus criterios de corrección de AP Central, descárgalos tú e importa el PDF. El complemento lee la capa de texto y tú apruebas las preguntas antes de que se guarden.\n   - AP Classroom necesita cuenta. El complemento nunca inicia sesión, no extrae ni guarda contenido de College Board; usa tu propio acceso a AP Classroom en un navegador.\n4. **Practica en una sesión corta.** Ejecuta **Abrir la vista de práctica**. Filtra por asignatura o por una destreza, o ejecuta **Práctica rápida** durante 2, 5 o 10 minutos. Para respuestas escritas, ejecuta **AP: abrir práctica de respuesta libre y calificador**. La nota de la rúbrica es una ayuda de estudio, no una nota AP oficial.\n5. **Repasa al día siguiente.** Ejecuta **Abrir Hoy**. Trae las preguntas que tocan, los FRQ, las tarjetas, las fechas límite y el próximo examen. Si quieres una estimación tras un examen de práctica completo, ejecuta **Abrir la calculadora de nota AP**. Es una estimación no oficial, no una predicción.\n6. **Usa las páginas oficiales cuando las necesites.** Ejecuta **Abrir recursos AP** para la página de la asignatura, el formato del examen, los FRQ publicados y los criterios de corrección, las fechas de AP Students, AP Classroom y el calendario de exámenes.\n\nPaquetes de recursos AP compatibles: AP Biology, Calculus AB, Calculus BC, Chemistry, English Language and Composition, Statistics, U.S. History y World History: Modern.\n\n> [!warning] Sé honesto\n> AP es una marca registrada de College Board. Este complemento no está afiliado ni respaldado por College Board. El estimador de nota y el calificador de FRQ son ayudas de práctica.\n\n## Ruta para usuarios de Obsidian\n\nYa conoces la aplicación, así que aquí está la ruta más corta:\n\n1. Ejecuta **Abrir la guía de bienvenida** y elige **Probar la pregunta de ejemplo** para tener una pregunta que funciona y una fecha de repaso.\n2. Ejecuta **Importar preguntas desde un archivo (PDF, PowerPoint, Word)** para una unidad real, o escribe una nota de pregunta en **Questions/**.\n3. Ejecuta **Abrir la vista de práctica** para filtros y sesiones, **Abrir Hoy** para la cola pendiente, y **Abrir la guía de bienvenida → Elegir módulos** para ajustar el complemento a tu carga de asignaturas.\n4. Las notas de preguntas son Markdown normal. **question_id**, **course**, **skill**, **answer** y **question_type** viven en las propiedades; los intentos y las fechas de repaso se escriben de vuelta en la misma nota.\n5. El README tiene la referencia completa de comandos, formatos, importación, tarjetas, calendario e IA.\n\n## Atajos para usuarios avanzados\n\n- **Práctica rápida desde cualquier lugar:** obsidian://mcq-tracker-quick?minutes=10&course=AP%20Biology. Usa **minutes** con 2, 5 o 10, o **count** con 5, 10 o 20, no ambos. El nombre de la asignatura debe coincidir con la propiedad **course** de la nota.\n- **Comandos útiles:** **Abrir la vista de práctica**, **Abrir Hoy**, **Práctica rápida**, **Importar preguntas desde un archivo (PDF, PowerPoint, Word)**, **Abrir recursos AP**, **Abrir la calculadora de nota AP**, **AP: importar preguntas de respuesta libre desde un PDF**, **AP: abrir práctica de respuesta libre y calificador**.\n- **Las notas son la base de datos:** las notas de preguntas por defecto están en **Questions/**; el estado de repaso se queda en sus propiedades. Los importadores escriben notas normales, no una base de datos cerrada.\n- **Integraciones opcionales:** AnkiConnect, importación y exportación `.apkg`, sincronización con CouchDB, calendarios .ics, notas de Full Calendar e IA con tu propia clave de proveedor. Todas son opcionales. La importación de documentos a preguntas necesita IA; los importadores de Quizlet, Kahoot, Moodle, QTI, GIFT, CSV, Markdown y `.apkg` son locales.\n- **Bloques de Markdown:** mcq-quiz, quiz-maker, quizport, study-map y mcq-dashboard están disponibles si prefieres escribir material de estudio directamente en las notas. El README tiene los formatos.\n- **Mapa de ajustes:** **Global** tiene los módulos y el acerca de; **MCQ Tracker**, **Tarjetas**, **Calendario**, **Tareas** y **Referencia** tienen sus propias páginas.\n\n## Si algo no funciona\n\n- **La nota no se abrió sola:** abre **MCQ Tracker Start here** en la barra lateral izquierda o ejecuta **Abrir la nota «Empieza aquí»**.\n- **Falta un comando:** puede que el módulo esté desactivado. Abre **Ajustes → Global → Módulos** y actívalo. Desactivar un módulo oculta sus vistas; no borra notas.\n- **Una importación se ve mal:** en la ruta de IA directa, cancela la vista previa y no se escribe nada. El agente OpenCode de escritorio escribe las notas directamente, así que revisa la lista que muestra y borra cualquier nota que no quieras.\n- **Una importación pide activar la IA:** ese paso es solo con IA. Las importaciones de PDF y documentos no tienen conversor sin conexión. Todo lo demás sigue funcionando sin IA.\n- **Necesitas más detalle:** abre el [README](https://github.com/ifriedenson/mcq-tracker#readme) o el [sitio web](https://ifriedenson.github.io/mcq-tracker/).\n\n## Mejora esta guía\n\nEsta nota es Markdown sencillo a propósito. Si un paso no quedó claro, edítala con lo que necesitabas saber, o envía comentarios desde **Ajustes → Global → Acerca de**. Unas instrucciones de inicio más claras ayudan al siguiente estudiante.\n\n- [Leer el README completo](https://github.com/ifriedenson/mcq-tracker#readme)\n- [Abrir el sitio web](https://ifriedenson.github.io/mcq-tracker/)\n\nEs seguro borrar esta nota cuando termines; **Abrir la nota «Empieza aquí»** la creará de nuevo si la quieres recuperar.\n"
+  }
+}

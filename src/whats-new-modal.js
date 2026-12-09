@@ -1,7 +1,7 @@
 "use strict";
 const { QtModal } = require("./a11y");
 const { Modal } = require("obsidian");
-const { markWhatsNewSeen } = require("./whats-new");
+const { localizedRelease, markWhatsNewSeen } = require("./whats-new");
 const { DEFAULT_FEEDBACK_URL } = require("./support");
 const { openExternal } = require("./settings-ui");
 const { t, tp } = require("./strings");
@@ -27,7 +27,7 @@ class WhatsNewModal extends QtModal {
   render() {
     const el = this.contentEl;
     el.empty();
-    const release = this.release;
+    const release = localizedRelease(this.release);
     const card = el.createDiv({ cls: "qt-whats-new" });
     card.createDiv({
       cls: "qt-whats-new-kicker",

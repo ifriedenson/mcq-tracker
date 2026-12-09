@@ -22,7 +22,7 @@ class AssignmentsView extends ItemView {
   }
 
   getDisplayText() {
-    return "Assignments";
+    return t("assignments-settings_0006");
   }
 
   getIcon() {

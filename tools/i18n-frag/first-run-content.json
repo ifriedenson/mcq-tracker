@@ -1,0 +1,74 @@
+{
+  "first-run-content_0001": {
+    "en": "A vault",
+    "ctx": "first-run term heading",
+    "vars": [],
+    "es": "Una bóveda"
+  },
+  "first-run-content_0002": {
+    "en": "A vault is just a folder on your computer. Everything Obsidian shows you lives inside that one folder.",
+    "ctx": "first-run term explanation",
+    "vars": [],
+    "es": "Una bóveda es solo una carpeta de tu ordenador. Todo lo que Obsidian te muestra vive dentro de esa carpeta."
+  },
+  "first-run-content_0003": {
+    "en": "A folder",
+    "ctx": "first-run term heading",
+    "vars": [],
+    "es": "Una carpeta"
+  },
+  "first-run-content_0004": {
+    "en": "Folders inside the vault keep notes together. The questions this plugin writes go into a folder called Questions.",
+    "ctx": "first-run term explanation",
+    "vars": [],
+    "es": "Las carpetas dentro de la bóveda mantienen juntas las notas. Las preguntas que escribe este complemento van a una carpeta llamada Questions."
+  },
+  "first-run-content_0005": {
+    "en": "A note",
+    "ctx": "first-run term heading",
+    "vars": [],
+    "es": "Una nota"
+  },
+  "first-run-content_0006": {
+    "en": "A note is one text file. Each question is its own note, so you can open it, read it and edit it like any other.",
+    "ctx": "first-run term explanation",
+    "vars": [],
+    "es": "Una nota es un archivo de texto. Cada pregunta es su propia nota, así que puedes abrirla, leerla y editarla como cualquier otra."
+  },
+  "first-run-content_0007": {
+    "en": "A plugin",
+    "ctx": "first-run term heading",
+    "vars": [],
+    "es": "Un complemento"
+  },
+  "first-run-content_0008": {
+    "en": "A plugin is an add-on to Obsidian. This one turns those notes into practice, marks your answers and brings a question back later.",
+    "ctx": "first-run term explanation",
+    "vars": [],
+    "es": "Un complemento es una extensión de Obsidian. Este convierte esas notas en práctica, corrige tus respuestas y trae una pregunta de vuelta más tarde."
+  },
+  "first-run-content_0009": {
+    "en": "That is the whole first day. Come back tomorrow and Today will bring this question back, so you can see what remembering it looks like.",
+    "ctx": "first-run closing line",
+    "vars": [],
+    "es": "Eso es todo el primer día. Vuelve mañana y Hoy te traerá esta pregunta de nuevo, para que veas cómo es recordarla."
+  },
+  "first-run-content_0010": {
+    "en": "This vault already has question notes, so the first-run setup is skipped. Open welcome guide any time from the command palette.",
+    "ctx": "notice when a vault already holds questions",
+    "vars": [],
+    "es": "Esta bóveda ya tiene notas de preguntas, así que se omite la configuración inicial. Abre la guía de bienvenida cuando quieras desde la paleta de comandos."
+  },
+  "first-run-content_0011": {
+    "en": "Could not create the example question.",
+    "ctx": "notice when the welcome example note fails",
+    "vars": [],
+    "es": "No se pudo crear la pregunta de ejemplo."
+  },
+  "first-run-content_0012": {
+    "en": "OpenCode is installed{version}. Add a provider key in Settings, MCQ Tracker, AI to chat.",
+    "ctx": "welcome AI status when the binary is already installed; version is \" (vX)\" or empty",
+    "vars": ["version"],
+    "es": "OpenCode está instalado{version}. Añade una clave de proveedor en Ajustes, MCQ Tracker, IA para chatear."
+  }
+}

@@ -5,13 +5,8 @@ const { QUICK_START_URL } = require("./empty-state");
 const { openExternal } = require("./settings-ui");
 const { supportLinks } = require("./support");
 const { t, tp } = require("./strings");
-const {
-  FIRST_RUN_COME_BACK,
-  FIRST_RUN_TERMS,
-  firstRunAnswered,
-  markFirstRunAnswered,
-  markFirstRunSeen,
-} = require("./first-run");
+const firstRun = require("./first-run");
+const { firstRunAnswered, markFirstRunAnswered, markFirstRunSeen } = firstRun;
 const {
   WELCOME_EXAMPLE,
   WELCOME_MODULE_INFO,
@@ -79,7 +74,7 @@ class WelcomeModal extends QtModal {
     });
 
     const terms = card.createDiv({ cls: "qt-welcome-terms" });
-    for (const entry of FIRST_RUN_TERMS) {
+    for (const entry of firstRun.FIRST_RUN_TERMS) {
       const row = terms.createDiv({ cls: "qt-welcome-term" });
       row.createEl("strong", { text: entry.term });
       row.createDiv({ cls: "qt-welcome-term-plain", text: entry.plain });
@@ -101,14 +96,14 @@ class WelcomeModal extends QtModal {
       try {
         await this.plugin.openWelcomeExample();
       } catch (e) {
-        new Notice(String((e && e.message) || e) || "Could not create the example question.", 10000);
+        new Notice(String((e && e.message) || e) || t("first-run-content_0011"), 10000);
       }
     });
     example.createDiv({
       cls: "qt-welcome-hint",
       text: t("welcome-modal_0014"),
     });
-    example.createEl("p", { cls: "qt-welcome-come-back", text: FIRST_RUN_COME_BACK });
+    example.createEl("p", { cls: "qt-welcome-come-back", text: firstRun.FIRST_RUN_COME_BACK });
 
     const skip = card.createDiv({ cls: "qt-welcome-links" });
     skip
@@ -160,7 +155,7 @@ class WelcomeModal extends QtModal {
       try {
         await this.plugin.openWelcomeExample();
       } catch (e) {
-        new Notice(String((e && e.message) || e) || "Could not create the example question.", 10000);
+        new Notice(String((e && e.message) || e) || t("first-run-content_0011"), 10000);
       }
     });
     example.createDiv({
@@ -210,7 +205,7 @@ class WelcomeModal extends QtModal {
     const installed = !!(ai.managedBinary || ai.binaryPath || (this.plugin.manager && this.plugin.manager.foundPath));
     if (installed) {
       status.setText(
-        `OpenCode is installed${ai.installedVersion ? ` (v${ai.installedVersion})` : ""}. Add a provider key in Settings, MCQ Tracker, AI to chat.`
+        t("first-run-content_0012", { version: ai.installedVersion ? ` (v${ai.installedVersion})` : "" })
       );
       this.renderAiSettingsLink(section);
       return;

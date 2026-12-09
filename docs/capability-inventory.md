@@ -5,7 +5,7 @@ plugin's registered commands, not from prose. Each row names the exports a group
 and the test files that cite that group; `tests/capability-inventory.test.js` re-derives
 the table and fails if a group, export count, command or citing test drifts.
 
-**Modules:** 479 groups, 3375 exports. **Commands:** 256. **Gaps:** 3 groups and 0 commands with no citing test (listed at the end).
+**Modules:** 479 groups, 3377 exports. **Commands:** 256. **Gaps:** 3 groups and 0 commands with no citing test (listed at the end).
 
 ## Modules
 
@@ -426,7 +426,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `statVals` | 0 | `tests/uncited-groups.test.js` |
 | `statistics` | 8 | `tests/reference-tools.test.js` |
 | `stemDiagrams` | 6 | `tests/security-inventory.test.js`, `tests/stem-diagrams.test.js` |
-| `strings` | 6 | `tests/i18n-catalogue.test.js`, `tests/i18n-packed.test.js` |
+| `strings` | 6 | `tests/i18n-catalogue.test.js`, `tests/i18n-packed.test.js`, `tests/whats-new.test.js` |
 | `studyBlocks` | 14 | `tests/study-blocks.test.js` |
 | `studyBundle` | 8 | `tests/folder-share.test.js`, `tests/study-bundle-import.test.js`, `tests/study-bundle.test.js` |
 | `studyBundleImport` | 4 | `tests/study-bundle-import.test.js` |
@@ -479,8 +479,8 @@ the table and fails if a group, export count, command or citing test drifts.
 | `weekStart` | 0 | `tests/stats.test.js` |
 | `weeklyAccuracy` | 0 | `tests/stats.test.js` |
 | `weightOf` | 0 | `tests/uncited-groups.test.js` |
-| `welcome` | 16 | `tests/feedback-survey.test.js`, `tests/first-run.test.js`, `tests/welcome.test.js`, `tests/whats-new.test.js` |
-| `whatsNew` | 10 | `tests/feature-surfaces.test.js`, `tests/feedback-survey.test.js`, `tests/whats-new.test.js` |
+| `welcome` | 17 | `tests/feedback-survey.test.js`, `tests/first-run.test.js`, `tests/welcome.test.js`, `tests/whats-new.test.js` |
+| `whatsNew` | 11 | `tests/feature-surfaces.test.js`, `tests/feedback-survey.test.js`, `tests/whats-new.test.js` |
 | `whisperInstall` | 21 | `tests/whisper.test.js` |
 | `whisperNote` | 12 | `tests/whisper.test.js` |
 | `whisperPicker` | 2 | `tests/whisper.test.js` |

@@ -111,7 +111,7 @@ class TableControlsView extends ItemView {
   }
 
   getDisplayText() {
-    return "Advanced Tables";
+    return t("table-controls-view_0006");
   }
 
   getIcon() {
