@@ -17924,6 +17924,22 @@ body.is-mobile .qt-review-sidebar-review, body.is-mobile .qt-review-sidebar-grad
   min-height: 2.75rem;
 }
 
+/* The link and its note are two pieces of one sentence: keep them apart, and
+   let the note fall to a second line when the dialog is narrow. */
+.qt-whats-new-feedback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  margin-top: 12px;
+}
+
+.qt-whats-new-feedback-note {
+  color: var(--qt-text-faint);
+  font-size: var(--qt-type-sm);
+  line-height: 1.4;
+}
+
 .qt-whats-new-foot {
   color: var(--qt-text-faint);
   font-size: var(--qt-type-sm);

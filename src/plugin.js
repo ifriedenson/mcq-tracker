@@ -605,6 +605,10 @@ class QuestionTrackerPlugin extends Plugin {
     this.registerEvent(this.app.workspace.on("layout-change", () => this.syncPracticeFullscreen()));
     this.registerEvent(this.app.workspace.on("file-open", () => this.refreshNoteReviewDock()));
     this.registerEvent(this.app.metadataCache.on("changed", () => this.refreshNoteReviewDock()));
+    // The first view can ask for questions before Obsidian has resolved the
+    // metadata cache, and a scan taken then holds no frontmatter and stays
+    // empty for the whole session. Once the cache is ready, rescan.
+    this.registerEvent(this.app.metadataCache.on("resolved", () => this.refreshQuestionIndexes()));
     if (typeof activeDocument !== "undefined" && activeDocument) {
       this.registerDomEvent(activeDocument, "keydown", (event) => this.noteReviewDock.onKey(event));
       this.registerDomEvent(activeDocument, "keydown", (event) => this.onTableEditorKeydown(event), true);
@@ -11656,6 +11660,16 @@ ${body}
     if (questionChanged || cardChanged) this.invalidateSnapshots();
     this.invalidateCalendarNotes();
     return { questionChanged, cardChanged };
+  }
+
+  /** Drop both path indexes so the next read sees the resolved metadata cache. */
+  refreshQuestionIndexes() {
+    const before = this._questionIndex ? this._questionIndex.size : -1;
+    this._questionIndex = null;
+    this._questionIndexFolder = null;
+    this._cardIndex = null;
+    this.invalidateSnapshots();
+    if (this.getQuestions().length !== before) this.refreshViews();
   }
 
   getQuestions() {

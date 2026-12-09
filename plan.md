@@ -15,7 +15,7 @@ surfaces, so unfinished ideas are not disguised as checked work.
 
 **Verified at this commit:** `node --test` → 3,424 tests pass, 0 fail;
 `npm run check` clean (no dynamic code across 395 source files, vendor guard,
-bundle up to date); `main.js` generated from 396 modules at 4,828,351 bytes.
+bundle up to date); `main.js` generated from 396 modules at 4,828,687 bytes.
 Re-run both before quoting these numbers.
 
 **How to read this file.**

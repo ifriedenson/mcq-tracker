@@ -126,3 +126,17 @@ test("what's new: the command opens the bundled note and the modal marks it seen
   await dom.click("Got it");
   assert.equal(whatsNew.loadWhatsNewState(app).seenVersion, release.version);
 });
+
+test("what's new: the feedback link and its note keep a gap", () => {
+  // Rendered in a real window, the link and the note ran together as
+  // "Leave feedbackOpens the feedback form…" because the row had no layout.
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const css = fs.readFileSync(path.join(__dirname, "..", "styles.css"), "utf8");
+  const rule = css.match(/\.qt-whats-new-feedback\s*\{[^}]*\}/);
+  assert.ok(rule, "the feedback row has a rule");
+  assert.match(rule[0], /display:\s*flex/);
+  assert.match(rule[0], /gap:/);
+  const note = css.match(/\.qt-whats-new-feedback-note\s*\{[^}]*\}/);
+  assert.ok(note, "the note beside the link has a rule");
+});
