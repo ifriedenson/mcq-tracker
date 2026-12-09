@@ -14,7 +14,12 @@
  * of printing English, so a gap fails loudly in tests instead of shipping a
  * half-translated mix. `scripts/check-i18n.js` (part of `npm run check`)
  * proves the two tables carry exactly the same keys before that can happen.
+ *
+ * In the repository each catalogue is the readable key -> string table. In the
+ * shipped bundle `scripts/build.js` replaces it with a compressed payload, and
+ * `i18n-pack.js` decodes that payload on first use. Either shape arrives here.
  */
+const { unpack } = require("./i18n-pack");
 
 let tables = { en: null, es: null };
 let current = "en";
@@ -26,9 +31,9 @@ function activeTable() {
 /** First use loads the English table (a static literal require, lazily run). */
 function ensureLoaded(lang) {
   if (lang === "es") {
-    if (!tables.es) tables.es = require("./i18n-es");
+    if (!tables.es) tables.es = unpack(require("./i18n-es"));
   } else if (!tables.en) {
-    tables.en = require("./i18n-en");
+    tables.en = unpack(require("./i18n-en"));
   }
 }
 
@@ -104,7 +109,7 @@ function initStrings(lang) {
  */
 function setLanguage(lang) {
   const next = normalizeLang(lang);
-  if (next === "es" && !tables.es) tables.es = require("./i18n-es");
+  if (next === "es" && !tables.es) tables.es = unpack(require("./i18n-es"));
   if (next === "en") initStrings();
   current = next;
   return current;

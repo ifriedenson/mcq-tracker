@@ -426,7 +426,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `statVals` | 0 | `tests/uncited-groups.test.js` |
 | `statistics` | 8 | `tests/reference-tools.test.js` |
 | `stemDiagrams` | 6 | `tests/security-inventory.test.js`, `tests/stem-diagrams.test.js` |
-| `strings` | 6 | `tests/i18n-catalogue.test.js` |
+| `strings` | 6 | `tests/i18n-catalogue.test.js`, `tests/i18n-packed.test.js` |
 | `studyBlocks` | 14 | `tests/study-blocks.test.js` |
 | `studyBundle` | 8 | `tests/folder-share.test.js`, `tests/study-bundle-import.test.js`, `tests/study-bundle.test.js` |
 | `studyBundleImport` | 4 | `tests/study-bundle-import.test.js` |

@@ -9,6 +9,7 @@
  */
 const fs = require("fs");
 const path = require("path");
+const zlib = require("zlib");
 const { minify } = require("./minify.js");
 const { mangleModule } = require("./mangle.js");
 
@@ -16,6 +17,26 @@ const root = path.join(__dirname, "..");
 const srcDir = path.join(root, "src");
 const vendorDir = path.join(root, "vendor");
 const ENTRY = "main";
+
+/*
+ * The two language catalogues ship compressed. They are 1.19 MB of text in a
+ * bundle that Obsidian Sync's Standard plan (5 MB per file) refuses; DEFLATE
+ * plus base64 carries the same tables in about 400 KB, and `src/i18n-pack.js`
+ * decodes each one on first use in the language that needs it. The readable
+ * tables stay in src/ as the source of truth that tools/i18n-merge.mjs writes
+ * and scripts/check-i18n.js reads.
+ */
+const PACKED = new Set(["i18n-en", "i18n-es"]);
+const packedCache = new Map();
+
+/** The base64 DEFLATE payload of one readable catalogue, cached for repeat builds. */
+function packCatalogue(file) {
+  if (!packedCache.has(file)) {
+    const json = JSON.stringify(require(file));
+    packedCache.set(file, zlib.deflateRawSync(Buffer.from(json, "utf8"), { level: 9 }).toString("base64"));
+  }
+  return packedCache.get(file);
+}
 
 const jsFiles = (dir) => fs.readdirSync(dir).filter((f) => f.endsWith(".js"));
 
@@ -71,6 +92,10 @@ function __require(name) {
 `;
   for (const id of ids) {
     const file = files.get(id);
+    if (PACKED.has(id)) {
+      out += `\n__defs[${JSON.stringify(id)}] = function (module, exports, require) {\nmodule.exports = ${JSON.stringify(packCatalogue(file))};\n};\n`;
+      continue;
+    }
     const vendored = id.startsWith("vendor/");
     let code = minify(readLf(file));
     if (!vendored) {

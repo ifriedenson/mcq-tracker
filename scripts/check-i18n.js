@@ -76,49 +76,61 @@ const SAME_OK = new Set([
   "---\ncard_id: c-abc123\nitem_type: card        # card | vocab\ndeck: Spanish verbs\ncourse: SPAN 101\ncard_type: basic       # basic | reversed | cloze\n---\n\n## Front\nhablar\n\n## Back\nto speak",
 ]);
 
-const enKeys = Object.keys(en).sort();
-const esKeys = Object.keys(es).sort();
+/**
+ * Every disagreement between the two complete readable catalogues. Exported so
+ * a test can prove a missing Spanish key still fails the check, without
+ * touching the repository files.
+ */
+function compareCatalogues(enTable, esTable) {
+  const problems = [];
+  const enKeys = Object.keys(enTable).sort();
+  const esKeys = Object.keys(esTable).sort();
 
-for (const key of enKeys) {
-  if (!Object.prototype.hasOwnProperty.call(es, key)) {
-    fail(`missing Spanish value for key "${key}"`);
-  }
-}
-for (const key of esKeys) {
-  if (!Object.prototype.hasOwnProperty.call(en, key)) {
-    fail(`orphaned Spanish key "${key}" (no English entry)`);
-  }
-  if (typeof es[key] !== "string" || !es[key]) {
-    fail(`Spanish value for key "${key}" is empty`);
-  }
-}
-
-for (const key of enKeys) {
-  if (!Object.prototype.hasOwnProperty.call(es, key)) continue;
-  if (typeof en[key] !== "string" || !en[key]) fail(`English value for key "${key}" is empty`);
-  // A template whose only words live inside {placeholders} cannot be translated.
-  const bare = en[key].replace(/\{[A-Za-z_][A-Za-z0-9_]*\}/g, "").trim();
-  if (en[key] === es[key] && /[A-Za-z]{3,}.*\s/.test(bare) && bare.length >= 8 && !SAME_OK.has(en[key])) {
-    fail(`key "${key}" ships the English sentence as its Spanish value: ${JSON.stringify(en[key]).slice(0, 80)}`);
-  }
-  if (/\{[A-Za-z_][A-Za-z0-9_]*\}/.test(en[key])) {
-    const want = [...en[key].matchAll(/\{([A-Za-z_][A-Za-z0-9_]*)\}/g)].map((m) => m[1]).sort();
-    const got = [...String(es[key]).matchAll(/\{([A-Za-z_][A-Za-z0-9_]*)\}/g)].map((m) => m[1]).sort();
-    if (JSON.stringify(want) !== JSON.stringify(got)) {
-      fail(`key "${key}" placeholders differ: en {${want}} vs es {${got}}`);
+  for (const key of enKeys) {
+    if (!Object.prototype.hasOwnProperty.call(esTable, key)) {
+      problems.push(`missing Spanish value for key "${key}"`);
     }
   }
+  for (const key of esKeys) {
+    if (!Object.prototype.hasOwnProperty.call(enTable, key)) {
+      problems.push(`orphaned Spanish key "${key}" (no English entry)`);
+    }
+    if (typeof esTable[key] !== "string" || !esTable[key]) {
+      problems.push(`Spanish value for key "${key}" is empty`);
+    }
+  }
+
+  for (const key of enKeys) {
+    if (!Object.prototype.hasOwnProperty.call(esTable, key)) continue;
+    if (typeof enTable[key] !== "string" || !enTable[key]) problems.push(`English value for key "${key}" is empty`);
+    // A template whose only words live inside {placeholders} cannot be translated.
+    const bare = enTable[key].replace(/\{[A-Za-z_][A-Za-z0-9_]*\}/g, "").trim();
+    if (enTable[key] === esTable[key] && /[A-Za-z]{3,}.*\s/.test(bare) && bare.length >= 8 && !SAME_OK.has(enTable[key])) {
+      problems.push(`key "${key}" ships the English sentence as its Spanish value: ${JSON.stringify(enTable[key]).slice(0, 80)}`);
+    }
+    if (/\{[A-Za-z_][A-Za-z0-9_]*\}/.test(enTable[key])) {
+      const want = [...enTable[key].matchAll(/\{([A-Za-z_][A-Za-z0-9_]*)\}/g)].map((m) => m[1]).sort();
+      const got = [...String(esTable[key]).matchAll(/\{([A-Za-z_][A-Za-z0-9_]*)\}/g)].map((m) => m[1]).sort();
+      if (JSON.stringify(want) !== JSON.stringify(got)) {
+        problems.push(`key "${key}" placeholders differ: en {${want}} vs es {${got}}`);
+      }
+    }
+  }
+
+  // Plural keys travel in .one/.other pairs.
+  for (const key of enKeys) {
+    if (key.endsWith(".one") && !Object.prototype.hasOwnProperty.call(enTable, key.slice(0, -4) + ".other")) {
+      problems.push(`plural key "${key}" has no .other sibling`);
+    }
+    if (key.endsWith(".other") && !Object.prototype.hasOwnProperty.call(enTable, key.slice(0, -6) + ".one")) {
+      problems.push(`plural key "${key}" has no .one sibling`);
+    }
+  }
+  return problems;
 }
 
-// Plural keys travel in .one/.other pairs.
-for (const key of enKeys) {
-  if (key.endsWith(".one") && !Object.prototype.hasOwnProperty.call(en, key.slice(0, -4) + ".other")) {
-    fail(`plural key "${key}" has no .other sibling`);
-  }
-  if (key.endsWith(".other") && !Object.prototype.hasOwnProperty.call(en, key.slice(0, -6) + ".one")) {
-    fail(`plural key "${key}" has no .one sibling`);
-  }
-}
+const enKeys = Object.keys(en).sort();
+for (const problem of compareCatalogues(en, es)) fail(problem);
 
 // Every literal t()/tp() call site names a shipped key (plurals name the stem).
 const srcFiles = fs.readdirSync(path.join(root, "src")).filter((f) => f.endsWith(".js"));
@@ -302,9 +314,13 @@ for (const file of srcFiles) {
   if (hits.length) fail(`${file}: raw English literal in a user-facing position (${hits[0]}) — convert or exempt`);
 }
 
-if (failures.length) {
-  for (const f of failures.slice(0, 40)) console.error(`check-i18n: ${f}`);
-  console.error(`check-i18n: ${failures.length} problem(s)`);
-  process.exit(1);
+module.exports = { compareCatalogues };
+
+if (require.main === module) {
+  if (failures.length) {
+    for (const f of failures.slice(0, 40)) console.error(`check-i18n: ${f}`);
+    console.error(`check-i18n: ${failures.length} problem(s)`);
+    process.exit(1);
+  }
+  console.log(`check-i18n: ${enKeys.length} keys, en/es agree, every key used, no raw literals.`);
 }
-console.log(`check-i18n: ${enKeys.length} keys, en/es agree, every key used, no raw literals.`);
