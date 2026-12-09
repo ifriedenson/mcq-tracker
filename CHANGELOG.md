@@ -1,3 +1,11 @@
+## 1.310.2 - 2026-12-09
+
+- **The plugin fits Obsidian Sync Standard.** `main.js` is 4,828,351 bytes,
+  down from 5,613,456, so the plan's 5 MB per-file limit no longer blocks it.
+- **Nothing to do.** The English and Spanish string tables are stored
+  compressed inside `main.js` and unpack when a language is first used.
+  Notes, settings and review schedules are untouched.
+
 ## 1.310.1 - 2026-12-08
 
 - **The audit fixes, verified on screen.** A real-window Spanish pass

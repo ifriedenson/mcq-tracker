@@ -14,6 +14,16 @@ const WHATS_NEW_STORAGE_KEY = "mcqTrackerWhatsNew";
 
 const RELEASES = [
   {
+    version: "1.310.2",
+    date: "December 9, 2026",
+    title: "A smaller plugin that fits Obsidian Sync",
+    bullets: [
+      "The plugin file is now under 5 MB, so Obsidian Sync Standard can sync it.",
+      "The English and Spanish string tables travel compressed and unpack when first used.",
+      "Your notes, settings and review schedule are untouched; there is nothing to do.",
+    ],
+  },
+  {
     version: "1.310.1",
     date: "December 8, 2026",
     title: "The audit fixes, verified on screen",
