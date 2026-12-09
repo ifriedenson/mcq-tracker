@@ -12,7 +12,7 @@ const { courseDashboard } = require("./study-workspace");
 const { conceptMasteryRows } = require("./concept-mastery");
 const knowledgeRecord = require("./knowledge-record");
 const { renderBreakdown, renderCalibration, renderGrade, renderHeatmap, renderRetention, renderSkips } = require("./analytics-embed");
-const { MASTERY_POOL_NOTE, MASTERY_WINDOWS, bandQuestions, buildProgress, masteryScopes, masteryTrendText, masteryWindowDays, scopeQuestions: questionsInScope } = require("./progress");
+const { masteryPoolNote, MASTERY_WINDOWS, bandQuestions, buildProgress, masteryScopes, masteryTrendText, masteryWindowDays, scopeQuestions: questionsInScope } = require("./progress");
 const { facetsOf, rankFacets } = require("./mastery-picker");
 const { t, tp } = require("./strings");
 
@@ -708,7 +708,7 @@ class InsightsView extends ItemView {
           p.practiceQuestionPool(pool, t("insights-view_0181", { label: band.label, scope: poolScope, window: windowText }));
         });
       }
-      root.createDiv({ cls: "qt-hint", text: MASTERY_POOL_NOTE });
+      root.createDiv({ cls: "qt-hint", text: masteryPoolNote() });
     }
 
     this.renderAdaptiveFocus(root, questions, progress.masteryScope, registry);

@@ -2,7 +2,7 @@
 const { fmtPct } = require("./stats");
 const { fmtClock, shortDay } = require("./util");
 const { BREAKDOWN_FIELDS, fieldLabelFor } = require("./analytics");
-const { MASTERY_POOL_NOTE, masteryTrendText } = require("./progress");
+const { masteryPoolNote, masteryTrendText } = require("./progress");
 const { paintMeter } = require("./meter");
 const { t, tp } = require("./strings");
 
@@ -453,7 +453,7 @@ function renderMastery(container, data, hooks, controls) {
   }
   container.createDiv({
     cls: "qt-hint",
-    text: MASTERY_POOL_NOTE,
+    text: masteryPoolNote(),
   });
 }
 

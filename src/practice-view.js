@@ -918,7 +918,7 @@ class PracticeView extends ItemView {
     const mrow = root.createDiv({ cls: "qt-field" });
     mrow.createEl("label", { text: t("practice-view_0041"), attr: { for: "qt-practice-mode", id: "qt-practice-mode-label" } });
     const msel = mrow.createEl("select", { cls: "qt-select", attr: { id: "qt-practice-mode", "aria-labelledby": "qt-practice-mode-label" } });
-    for (const [v, t] of MODES) msel.createEl("option", { value: v, text: t });
+    for (const [v, key] of MODES) msel.createEl("option", { value: v, text: t(key) }); // i18n-allow-dynamic: key is one of the MODES literals in constants.js
     msel.value = st.mode;
     msel.addEventListener("change", () => {
       st.mode = msel.value;

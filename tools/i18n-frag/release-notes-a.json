@@ -1,4 +1,28 @@
 {
+  "release-notes_1_310_4_title": {
+    "en": "Spanish reaches the last labels",
+    "ctx": "release title 1.310.4",
+    "vars": [],
+    "es": "El español llega a las últimas etiquetas"
+  },
+  "release-notes_1_310_4_b1": {
+    "en": "The mastery note on Today and Insights now reads in Spanish, like the rest of the screen.",
+    "ctx": "release bullet 1.310.4 #1",
+    "vars": [],
+    "es": "La nota de dominio de Hoy y Análisis ya se lee en español, como el resto de la pantalla."
+  },
+  "release-notes_1_310_4_b2": {
+    "en": "Practice and exam mode names are translated: Mezcla inteligente, Aleatorio puro and the rest.",
+    "ctx": "release bullet 1.310.4 #2",
+    "vars": [],
+    "es": "Los nombres de modo de Práctica y del examen ya están traducidos, incluido Aleatorio puro."
+  },
+  "release-notes_1_310_4_b3": {
+    "en": "A pane header and its tab now change language together, with no reload.",
+    "ctx": "release bullet 1.310.4 #3",
+    "vars": [],
+    "es": "La cabecera de un panel y su pestaña cambian de idioma a la vez, sin recargar."
+  },
   "release-notes_1_310_3_title": {
     "en": "Spanish reaches the notes, the guide and the tabs",
     "ctx": "release title 1.310.3",

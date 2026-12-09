@@ -1,3 +1,13 @@
+## 1.310.4 - 2026-12-09
+
+- **The last English labels in Spanish.** The mastery note on Today and
+  Insights, and the practice and exam mode names, now come from the Spanish
+  string table.
+- **Pane headers follow the language.** A live switch rewrites the header above
+  each open view as well as its tab.
+- `main.js` is 4,840,103 bytes. No note, setting key, review schedule, command
+  or network default changed.
+
 ## 1.310.3 - 2026-12-09
 
 - **Spanish is complete.** Release notes, the welcome guide, the first-run

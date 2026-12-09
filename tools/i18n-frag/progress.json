@@ -75,5 +75,11 @@
     "ctx": "mastery band label inside a 7/30 day window",
     "vars": [],
     "es": "Sin intentar hace poco"
+  },
+  "progress-pool_0001": {
+    "en": "Band counts include hidden, suspended and excluded questions; band practice starts only the studyable ones.",
+    "ctx": "progress pool note (Today, Insights, embed)",
+    "vars": [],
+    "es": "Los recuentos por banda incluyen las preguntas ocultas, suspendidas y excluidas; la práctica por banda solo empieza con las que se pueden estudiar."
   }
 }

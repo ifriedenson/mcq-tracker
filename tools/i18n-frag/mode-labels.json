@@ -1,0 +1,50 @@
+{
+  "mode-labels_0001": {
+    "en": "Smart mix (weighted)",
+    "ctx": "practice mode option (constants.js MODES)",
+    "vars": [],
+    "es": "Mezcla inteligente (ponderada)"
+  },
+  "mode-labels_0002": {
+    "en": "Adaptive mastery",
+    "ctx": "practice mode option (constants.js MODES)",
+    "vars": [],
+    "es": "Dominio adaptativo"
+  },
+  "mode-labels_0003": {
+    "en": "Due for review",
+    "ctx": "practice mode option (constants.js MODES)",
+    "vars": [],
+    "es": "Pendientes de repaso"
+  },
+  "mode-labels_0004": {
+    "en": "Never attempted",
+    "ctx": "practice mode option (constants.js MODES)",
+    "vars": [],
+    "es": "Nunca intentadas"
+  },
+  "mode-labels_0005": {
+    "en": "Missed last time",
+    "ctx": "practice mode option (constants.js MODES)",
+    "vars": [],
+    "es": "Falladas la última vez"
+  },
+  "mode-labels_0006": {
+    "en": "Cram: most-missed first",
+    "ctx": "practice mode option (constants.js MODES)",
+    "vars": [],
+    "es": "Repaso intensivo: primero las más falladas"
+  },
+  "mode-labels_0007": {
+    "en": "Flagged",
+    "ctx": "practice mode option (constants.js MODES)",
+    "vars": [],
+    "es": "Marcadas"
+  },
+  "mode-labels_0008": {
+    "en": "Pure random",
+    "ctx": "practice mode option (constants.js MODES)",
+    "vars": [],
+    "es": "Aleatorio puro"
+  }
+}

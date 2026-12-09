@@ -4735,6 +4735,10 @@ class QuestionTrackerPlugin extends Plugin {
           const text = view.getDisplayText();
           if (text && text !== view.getViewType()) leaf.tabHeaderEl.setText(text);
         }
+        // The pane's own header (above the view) keeps the title it was built
+        // with, so write the new one there too.
+        const titleEl = view.containerEl && view.containerEl.querySelector(".view-header-title");
+        if (titleEl && typeof view.getDisplayText === "function") titleEl.setText(view.getDisplayText());
       });
     } catch (e) { /* workspace not ready in this host: skip */ }
     if (this.settingsTab && typeof this.settingsTab.display === "function") {

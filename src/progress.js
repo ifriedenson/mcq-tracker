@@ -28,7 +28,10 @@ const MASTERY_BANDS = [
 const MASTERY_WINDOWS = [7, 30];
 
 /** Kept beside the counts so Today, Progress and the embed explain the same pool rule. */
-const MASTERY_POOL_NOTE = "Band counts include hidden, suspended and excluded questions; band practice starts only the studyable ones.";
+/** Read at render time so a language switch reaches every place that shows it. */
+function masteryPoolNote() {
+  return t("progress-pool_0001");
+}
 
 function dayKey(value) {
   const d = value instanceof Date ? value : new Date(value);
@@ -400,7 +403,7 @@ function buildProgress(options) {
 module.exports = {
   MASTERY_BANDS,
   MASTERY_WINDOWS,
-  MASTERY_POOL_NOTE,
+  masteryPoolNote,
   accuracyOf,
   bandQuestions,
   buildCourses,

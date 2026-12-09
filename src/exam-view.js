@@ -494,7 +494,7 @@ class TestView extends ItemView {
     root.createDiv({ cls: "qt-hint", text: t("exam-view_0031") });
     root.createDiv({ cls: "qt-label", text: t("exam-view_0032") });
     const sel = root.createEl("select", { cls: "qt-select", attr: { "aria-label": t("exam-view_0033") } });
-    for (const [v, t] of MODES) sel.createEl("option", { value: v, text: t });
+    for (const [v, key] of MODES) sel.createEl("option", { value: v, text: t(key) }); // i18n-allow-dynamic: key is one of the MODES literals in constants.js
     sel.value = st.mode;
 
     root.createDiv({ cls: "qt-label", text: t("exam-view_0034") });

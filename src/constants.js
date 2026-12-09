@@ -42,15 +42,17 @@ const FILTER_FIELDS = [
   ["last_error_type", "Error type"],
 ];
 
+/* Mode ids stay stable in notes and settings; the label is a catalogue key so
+ * the practice and timed-test selects read in the chosen language. */
 const MODES = [
-  ["smart", "Smart mix (weighted)"],
-  ["adaptive", "Adaptive mastery"],
-  ["due", "Due for review"],
-  ["unseen", "Never attempted"],
-  ["missed", "Missed last time"],
-  ["cram", "Cram: most-missed first"],
-  ["flagged", "Flagged"],
-  ["random", "Pure random"],
+  ["smart", "mode-labels_0001"],
+  ["adaptive", "mode-labels_0002"],
+  ["due", "mode-labels_0003"],
+  ["unseen", "mode-labels_0004"],
+  ["missed", "mode-labels_0005"],
+  ["cram", "mode-labels_0006"],
+  ["flagged", "mode-labels_0007"],
+  ["random", "mode-labels_0008"],
 ];
 
 const DEFAULT_SETTINGS = {
