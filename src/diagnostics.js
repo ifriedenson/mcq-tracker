@@ -6,6 +6,7 @@
  * a recent error string rather than in their usual settings field.
  */
 const { str } = require("./util");
+const { t } = require("./strings");
 
 const MAX_SETTINGS_CHARS = 24000;
 const MAX_ERRORS = 20;
@@ -131,7 +132,7 @@ function safeLimits(ai) {
 function budgetSnapshot(panelState) {
   const budget = panelState && panelState.budget;
   if (!budget || !Number.isFinite(Number(budget.limit)) || Number(budget.limit) <= 0) {
-    return { available: false, note: "The Study agent panel was not open, so no live chat-budget state was available." };
+    return { available: false, note: t("diagnostics_0001") };
   }
   return {
     available: true,
@@ -172,14 +173,14 @@ function errorRows(input) {
   const add = (scope, value) => {
     const message = str(value).trim();
     if (!message) return;
-    rows.push({ scope: str(scope || "local"), message: message.length > MAX_ERROR_CHARS ? `${message.slice(0, MAX_ERROR_CHARS)}…` : message });
+    rows.push({ scope: str(scope || t("diagnostics_0026")), message: message.length > MAX_ERROR_CHARS ? `${message.slice(0, MAX_ERROR_CHARS)}…` : message });
   };
-  if (input.panelState && input.panelState.error) add("study chat", input.panelState.error);
+  if (input.panelState && input.panelState.error) add(t("diagnostics_0027"), input.panelState.error);
   for (const item of Array.isArray(input.recentErrors) ? input.recentErrors : []) {
     if (item && typeof item === "object") add(item.scope, item.message);
-    else add("local", item);
+    else add(t("diagnostics_0026"), item);
   }
-  add("opencode setup", input.setupError);
+  add(t("diagnostics_0028"), input.setupError);
   add("couchdb", input.couchdbError);
   return rows.slice(-MAX_ERRORS);
 }
@@ -189,7 +190,7 @@ function settingsSnapshot(settings, secrets) {
   const text = JSON.stringify(redacted, null, 2);
   return {
     redacted,
-    markdown: text.length > MAX_SETTINGS_CHARS ? `${text.slice(0, MAX_SETTINGS_CHARS)}\n… (settings snapshot truncated)` : text,
+    markdown: text.length > MAX_SETTINGS_CHARS ? `${text.slice(0, MAX_SETTINGS_CHARS)}\n${t("diagnostics_0025")}` : text,
   };
 }
 
@@ -213,7 +214,7 @@ function buildDiagnosticsBundle(input) {
     plugin: {
       id: scrubText(manifest.id || "mcq-tracker", secrets),
       name: scrubText(manifest.name || "MCQ Tracker", secrets),
-      version: scrubText(manifest.version || "unknown", secrets),
+      version: scrubText(manifest.version || t("diagnostics_0020"), secrets),
     },
     app: {
       version: scrubText(source.appVersion || "", secrets),
@@ -244,8 +245,8 @@ function buildDiagnosticsBundle(input) {
       },
     },
     plan: {
-      release: scrubText(manifest.version || "unknown", secrets),
-      roadmap: "plan.md is the source of truth. This bundle records the installed release and observable capability state only.",
+      release: scrubText(manifest.version || t("diagnostics_0020"), secrets),
+      roadmap: t("diagnostics_0002"),
       commandsRegistered: source.commandCount === undefined ? null : Math.max(0, Math.round(Number(source.commandCount) || 0)),
       capabilities: source.capabilities && typeof source.capabilities === "object" ? redactValue(source.capabilities, "capabilities", secrets, new Set(), 0) : {},
     },
@@ -254,53 +255,54 @@ function buildDiagnosticsBundle(input) {
     errors: errorRows(source).map((row) => ({ scope: row.scope, message: scrubText(row.message, secrets) })),
     settings: settingsView.redacted,
   };
+  const platformLabel = data.app.desktop ? t("diagnostics_0018") : data.app.mobile ? t("diagnostics_0019") : t("diagnostics_0020");
   const lines = [
-    "# MCQ Tracker diagnostics bundle",
+    t("diagnostics_0003"),
     "",
-    `Generated: ${data.generatedAt}`,
-    "Local only: this report was built from plugin state. No network request or telemetry was made.",
+    t("diagnostics_0012", { date: data.generatedAt }),
+    t("diagnostics_0004"),
     "",
-    "## Plugin",
+    t("diagnostics_0005"),
     "",
-    `- Name: ${data.plugin.name}`,
-    `- Id: ${data.plugin.id}`,
-    `- Version: ${data.plugin.version}`,
-    `- Obsidian: ${data.app.version || "unknown"}`,
-    `- Platform: ${data.app.desktop ? "desktop" : data.app.mobile ? "mobile" : "unknown"}`,
+    t("diagnostics_0013", { value: data.plugin.name }),
+    t("diagnostics_0014", { value: data.plugin.id }),
+    t("diagnostics_0015", { value: data.plugin.version }),
+    t("diagnostics_0016", { value: data.app.version || t("diagnostics_0020") }),
+    t("diagnostics_0017", { value: platformLabel }),
     "",
-    "## Configuration",
+    t("diagnostics_0006"),
     "",
     "```json",
     JSON.stringify(data.configuration, null, 2),
     "```",
     "",
-    "## Chat budget and model",
+    t("diagnostics_0007"),
     "",
     "```json",
     JSON.stringify({ budget: data.budget, model: data.model }, null, 2),
     "```",
     "",
-    "## Plan and capability status",
+    t("diagnostics_0008"),
     "",
-    `- Installed release: ${data.plan.release}`,
-    `- Commands registered: ${data.plan.commandsRegistered === null ? "not reported" : data.plan.commandsRegistered}`,
-    `- Roadmap: ${data.plan.roadmap}`,
+    t("diagnostics_0022", { value: data.plan.release }),
+    t("diagnostics_0023", { value: data.plan.commandsRegistered === null ? t("diagnostics_0021") : data.plan.commandsRegistered }),
+    t("diagnostics_0024", { value: data.plan.roadmap }),
     "",
     "```json",
     JSON.stringify(data.plan.capabilities, null, 2),
     "```",
     "",
-    "## Recent local errors",
+    t("diagnostics_0009"),
     "",
   ];
   if (data.errors.length) {
     for (const row of data.errors) lines.push(`- ${row.scope}: ${row.message}`);
   } else {
-    lines.push("No recent local errors were recorded.");
+    lines.push(t("diagnostics_0010"));
   }
   lines.push(
     "",
-    "## Settings snapshot (secrets redacted)",
+    t("diagnostics_0011"),
     "",
     "```json",
     settingsView.markdown,

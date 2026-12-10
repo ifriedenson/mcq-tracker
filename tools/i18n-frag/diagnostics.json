@@ -1,1 +1,188 @@
-{}
+{
+  "diagnostics_0001": {
+    "en": "The Study agent panel was not open, so no live chat-budget state was available.",
+    "es": "El panel del agente de estudio no estaba abierto, así que no había datos del presupuesto de chat en vivo.",
+    "ctx": "diagnostics bundle budget note",
+    "vars": []
+  },
+  "diagnostics_0002": {
+    "en": "plan.md is the source of truth. This bundle records the installed release and observable capability state only.",
+    "es": "plan.md es la fuente de verdad. Este paquete solo registra la versión instalada y el estado observable de las capacidades.",
+    "ctx": "diagnostics bundle roadmap line",
+    "vars": []
+  },
+  "diagnostics_0003": {
+    "en": "# MCQ Tracker diagnostics bundle",
+    "es": "# Paquete de diagnóstico de MCQ Tracker",
+    "ctx": "diagnostics note heading",
+    "vars": []
+  },
+  "diagnostics_0004": {
+    "en": "Local only: this report was built from plugin state. No network request or telemetry was made.",
+    "es": "Solo local: este informe se creó a partir del estado del complemento. No se hizo ninguna petición de red ni telemetría.",
+    "ctx": "diagnostics note intro",
+    "vars": []
+  },
+  "diagnostics_0005": {
+    "en": "## Plugin",
+    "es": "## Complemento",
+    "ctx": "diagnostics note heading",
+    "vars": []
+  },
+  "diagnostics_0006": {
+    "en": "## Configuration",
+    "es": "## Configuración",
+    "ctx": "diagnostics note heading",
+    "vars": []
+  },
+  "diagnostics_0007": {
+    "en": "## Chat budget and model",
+    "es": "## Presupuesto de chat y modelo",
+    "ctx": "diagnostics note heading",
+    "vars": []
+  },
+  "diagnostics_0008": {
+    "en": "## Plan and capability status",
+    "es": "## Estado del plan y las capacidades",
+    "ctx": "diagnostics note heading",
+    "vars": []
+  },
+  "diagnostics_0009": {
+    "en": "## Recent local errors",
+    "es": "## Errores locales recientes",
+    "ctx": "diagnostics note heading",
+    "vars": []
+  },
+  "diagnostics_0010": {
+    "en": "No recent local errors were recorded.",
+    "es": "No se registraron errores locales recientes.",
+    "ctx": "diagnostics note body",
+    "vars": []
+  },
+  "diagnostics_0011": {
+    "en": "## Settings snapshot (secrets redacted)",
+    "es": "## Instantánea de ajustes (secretos ocultos)",
+    "ctx": "diagnostics note heading",
+    "vars": []
+  },
+  "diagnostics_0012": {
+    "en": "Generated: {date}",
+    "es": "Generado: {date}",
+    "ctx": "diagnostics note line",
+    "vars": [
+      "date"
+    ]
+  },
+  "diagnostics_0013": {
+    "en": "- Name: {value}",
+    "es": "- Nombre: {value}",
+    "ctx": "diagnostics note line",
+    "vars": [
+      "value"
+    ]
+  },
+  "diagnostics_0014": {
+    "en": "- Id: {value}",
+    "es": "- Id.: {value}",
+    "ctx": "diagnostics note line",
+    "vars": [
+      "value"
+    ]
+  },
+  "diagnostics_0015": {
+    "en": "- Version: {value}",
+    "es": "- Versión: {value}",
+    "ctx": "diagnostics note line",
+    "vars": [
+      "value"
+    ]
+  },
+  "diagnostics_0016": {
+    "en": "- Obsidian: {value}",
+    "es": "- Aplicación Obsidian: {value}",
+    "ctx": "diagnostics note line",
+    "vars": [
+      "value"
+    ]
+  },
+  "diagnostics_0017": {
+    "en": "- Platform: {value}",
+    "es": "- Plataforma: {value}",
+    "ctx": "diagnostics note line",
+    "vars": [
+      "value"
+    ]
+  },
+  "diagnostics_0018": {
+    "en": "desktop",
+    "es": "escritorio",
+    "ctx": "diagnostics platform value",
+    "vars": []
+  },
+  "diagnostics_0019": {
+    "en": "mobile",
+    "es": "móvil",
+    "ctx": "diagnostics platform value",
+    "vars": []
+  },
+  "diagnostics_0020": {
+    "en": "unknown",
+    "es": "desconocida",
+    "ctx": "diagnostics value fallback",
+    "vars": []
+  },
+  "diagnostics_0021": {
+    "en": "not reported",
+    "es": "no informado",
+    "ctx": "diagnostics note value",
+    "vars": []
+  },
+  "diagnostics_0022": {
+    "en": "- Installed release: {value}",
+    "es": "- Versión instalada: {value}",
+    "ctx": "diagnostics note line",
+    "vars": [
+      "value"
+    ]
+  },
+  "diagnostics_0023": {
+    "en": "- Commands registered: {value}",
+    "es": "- Comandos registrados: {value}",
+    "ctx": "diagnostics note line",
+    "vars": [
+      "value"
+    ]
+  },
+  "diagnostics_0024": {
+    "en": "- Roadmap: {value}",
+    "es": "- Hoja de ruta: {value}",
+    "ctx": "diagnostics note line",
+    "vars": [
+      "value"
+    ]
+  },
+  "diagnostics_0025": {
+    "en": "… (settings snapshot truncated)",
+    "es": "… (instantánea de ajustes truncada)",
+    "ctx": "diagnostics snapshot truncation",
+    "vars": []
+  },
+  "diagnostics_0026": {
+    "en": "local",
+    "es": "local",
+    "ctx": "diagnostics error scope",
+    "vars": []
+  },
+  "diagnostics_0027": {
+    "en": "study chat",
+    "es": "chat de estudio",
+    "ctx": "diagnostics error scope",
+    "vars": []
+  },
+  "diagnostics_0028": {
+    "en": "opencode setup",
+    "es": "configuración de OpenCode",
+    "ctx": "diagnostics error scope",
+    "vars": []
+  }
+}

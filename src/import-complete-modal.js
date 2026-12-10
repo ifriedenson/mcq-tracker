@@ -31,22 +31,22 @@ class ImportCompleteModal extends QtModal {
 
     const root = el.createDiv({ cls: "qt-import-complete" });
     root.createEl("h3", {
-      text: undo ? "Import undone" : stopped ? "Import stopped" : failed ? "Import finished with problems" : "Import complete",
+      text: undo ? t("import-complete-modal_0023") : stopped ? t("import-complete-modal_0024") : failed ? t("import-complete-modal_0025") : t("import-complete-modal_0026"),
     });
-    const failureText = failed ? ` ${failed} file${failed === 1 ? "" : "s"} failed.` : "";
+    const failureText = failed ? tp("import-complete-modal_0027", failed) : "";
     // A silent skip erodes trust: say how many files produced nothing and why.
     const skippedRows = results.filter((row) => !row.error && Number(row.made) > 0 ? false : !row.error && (Array.isArray(row.skipped) && row.skipped.length));
     const noQuestions = results.filter((row) => !row.error && !Number(row.made) && !(Array.isArray(row.skipped) && row.skipped.length)).length;
     const skipText = skippedRows.length || noQuestions
-      ? ` ${skippedRows.length + noQuestions} file${skippedRows.length + noQuestions === 1 ? " produced" : "s produced"} no notes${failed ? "" : ""}.`
+      ? tp("import-complete-modal_0028", skippedRows.length + noQuestions)
       : "";
     root.createEl("p", {
       cls: "qt-import-complete-summary",
       text: undo
-        ? `Undo removed ${removed} file${removed === 1 ? "" : "s"} from this import. No imported notes were kept.`
+        ? tp("import-complete-modal_0029", removed)
         : (made > 0
-          ? `${made} question note${made === 1 ? "" : "s"} imported from ${filesWithNotes} file${filesWithNotes === 1 ? "" : "s"}.`
-          : "No question notes were imported.") + skipText + failureText,
+          ? tp("import-complete-modal_0030", made, { files: tp("import-complete-modal_0041", filesWithNotes) })
+          : t("import-complete-modal_0031")) + skipText + failureText,
     });
     if (skippedRows.length || noQuestions || failed) {
       root.createEl("p", {
@@ -63,16 +63,16 @@ class ImportCompleteModal extends QtModal {
       const list = root.createDiv({ cls: "qt-import-complete-list" });
       for (const row of results) {
         const item = list.createDiv({ cls: "qt-import-complete-row" });
-        item.createSpan({ cls: "qt-import-complete-name", text: row.name || "File" });
+        item.createSpan({ cls: "qt-import-complete-name", text: row.name || t("import-complete-modal_0037") });
         const state = row.error
-          ? "Could not import"
+          ? t("import-complete-modal_0032")
           : undo && Number(row.made) > 0
-            ? "Removed by Undo"
+            ? t("import-complete-modal_0033")
             : Number(row.made) > 0
-              ? `${row.made} note${Number(row.made) === 1 ? "" : "s"}`
+              ? tp("import-complete-modal_0034", Number(row.made))
               : Array.isArray(row.skipped) && row.skipped.length
-                ? "Stopped"
-                : "No questions found";
+                ? t("import-complete-modal_0035")
+                : t("import-complete-modal_0036");
         item.createSpan({ cls: row.error ? "qt-import-complete-state is-error" : "qt-import-complete-state", text: state });
         // The state label alone never explains why a file produced nothing;
         // keep the per-file reason in the summary so a batch failure is actionable.
@@ -101,7 +101,7 @@ class ImportCompleteModal extends QtModal {
       practice.addEventListener("click", () => this.practice(practice, folder, made));
     }
     if (folder && !undo && made > 0) {
-      const del = row.createEl("button", { text: t("import-complete-modal_0018"), cls: "qt-grow", attr: { title: "Delete the source PDF copy, pictures and question notes saved under this import folder." } });
+      const del = row.createEl("button", { text: t("import-complete-modal_0018"), cls: "qt-grow", attr: { title: t("import-complete-modal_0038") } });
       del.addEventListener("click", () => this.deleteImport(del, folder));
     }
     const retryable = results.filter((row) => !row.error ? !Number(row.made) : true);
@@ -164,7 +164,7 @@ class ImportCompleteModal extends QtModal {
     if (button) { button.disabled = true; button.setText(t("import-complete-modal_0008")); }
     try {
       const n = await this.plugin.deleteImportFolder(folder);
-      new Notice(n ? `Deleted ${n} file${n === 1 ? "" : "s"} under ${folder}.` : `Deleted ${folder}.`, 8000);
+      new Notice(n ? tp("import-complete-modal_0039", n, { folder }) : t("import-complete-modal_0040", { folder }), 8000);
       this.close();
     } catch (e) {
       this.busy = false;

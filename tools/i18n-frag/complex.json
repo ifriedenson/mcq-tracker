@@ -1,1 +1,70 @@
-{}
+{
+  "complex_0001": {
+    "en": "Unsupported character \"{ch}\".",
+    "es": "Carácter no admitido: \"{ch}\".",
+    "ctx": "complex parser error",
+    "vars": [
+      "ch"
+    ]
+  },
+  "complex_0002": {
+    "en": "Expected a closing parenthesis.",
+    "es": "Se esperaba un paréntesis de cierre.",
+    "ctx": "complex parser error",
+    "vars": []
+  },
+  "complex_0003": {
+    "en": "Expected {type}.",
+    "es": "Se esperaba {type}.",
+    "ctx": "complex parser error",
+    "vars": [
+      "type"
+    ]
+  },
+  "complex_0004": {
+    "en": "Unknown function \"{name}\".",
+    "es": "Función desconocida: \"{name}\".",
+    "ctx": "complex parser error",
+    "vars": [
+      "name"
+    ]
+  },
+  "complex_0005": {
+    "en": "Unknown name \"{name}\".",
+    "es": "Nombre desconocido: \"{name}\".",
+    "ctx": "complex parser error",
+    "vars": [
+      "name"
+    ]
+  },
+  "complex_0006": {
+    "en": "Expected a number, name or opening parenthesis.",
+    "es": "Se esperaba un número, un nombre o un paréntesis de apertura.",
+    "ctx": "complex parser error",
+    "vars": []
+  },
+  "complex_0007": {
+    "en": "That expression has extra characters.",
+    "es": "Esa expresión tiene caracteres de más.",
+    "ctx": "complex parser error",
+    "vars": []
+  },
+  "complex_0008": {
+    "en": "Enter a calculation.",
+    "es": "Escribe un cálculo.",
+    "ctx": "complex calculator error",
+    "vars": []
+  },
+  "complex_0009": {
+    "en": "That result is not a finite complex number.",
+    "es": "Ese resultado no es un número complejo finito.",
+    "ctx": "complex calculator error",
+    "vars": []
+  },
+  "complex_0010": {
+    "en": "That expression is not valid.",
+    "es": "Esa expresión no es válida.",
+    "ctx": "complex calculator error",
+    "vars": []
+  }
+}

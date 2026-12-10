@@ -42,5 +42,23 @@
     "es": "No se pudo crear la idea guardada.",
     "ctx": "capture error (human)",
     "vars": []
+  },
+  "spaced-everything-modal_0008": {
+    "en": "Creating…",
+    "es": "Creando…",
+    "ctx": "capture button while busy",
+    "vars": []
+  },
+  "spaced-everything-modal_0009": {
+    "en": "Create thought",
+    "es": "Crear idea",
+    "ctx": "capture button",
+    "vars": []
+  },
+  "spaced-everything-modal_0010": {
+    "en": "Write a thought first.",
+    "es": "Escribe primero una idea.",
+    "ctx": "capture validation",
+    "vars": []
   }
 }

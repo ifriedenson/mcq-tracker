@@ -28,5 +28,97 @@
     "es": "Hechas hoy",
     "ctx": "agenda section title (human)",
     "vars": []
+  },
+  "study-workspace_0001": {
+    "en": "Explain it simply",
+    "ctx": "Feynman step",
+    "vars": [],
+    "es": "Explícalo de forma sencilla"
+  },
+  "study-workspace_0002": {
+    "en": "Find the gaps",
+    "ctx": "Feynman step",
+    "vars": [],
+    "es": "Encuentra los huecos"
+  },
+  "study-workspace_0003": {
+    "en": "Simplify and connect",
+    "ctx": "Feynman step",
+    "vars": [],
+    "es": "Simplifica y conecta"
+  },
+  "study-workspace_0004": {
+    "en": "Teach it back",
+    "ctx": "Feynman step",
+    "vars": [],
+    "es": "Enséñalo de vuelta"
+  },
+  "study-workspace_0005": {
+    "en": "Clarify the claim",
+    "ctx": "Socratic step",
+    "vars": [],
+    "es": "Aclara la afirmación"
+  },
+  "study-workspace_0006": {
+    "en": "Surface assumptions",
+    "ctx": "Socratic step",
+    "vars": [],
+    "es": "Saca las suposiciones"
+  },
+  "study-workspace_0007": {
+    "en": "Find the evidence",
+    "ctx": "Socratic step",
+    "vars": [],
+    "es": "Busca las pruebas"
+  },
+  "study-workspace_0008": {
+    "en": "Test a counterexample",
+    "ctx": "Socratic step",
+    "vars": [],
+    "es": "Prueba un contraejemplo"
+  },
+  "study-workspace_0009": {
+    "en": "Synthesize",
+    "ctx": "Socratic step",
+    "vars": [],
+    "es": "Sintetiza"
+  },
+  "study-workspace_0010": {
+    "en": "State the idea in one sentence. What exactly are you trying to understand?",
+    "ctx": "Socratic prompt",
+    "vars": [],
+    "es": "Expresa la idea en una frase. ¿Qué intentas entender exactamente?"
+  },
+  "study-workspace_0011": {
+    "en": "What must already be true for this idea to work? Which assumptions are weakest?",
+    "ctx": "Socratic prompt",
+    "vars": [],
+    "es": "¿Qué debe ser cierto ya para que esta idea funcione? ¿Qué suposiciones son más débiles?"
+  },
+  "study-workspace_0012": {
+    "en": "What observation, example or source would support this? What would contradict it?",
+    "ctx": "Socratic prompt",
+    "vars": [],
+    "es": "¿Qué observación, ejemplo o fuente lo apoyaría? ¿Qué lo contradiría?"
+  },
+  "study-workspace_0013": {
+    "en": "Invent a case where the idea breaks. What does that case reveal?",
+    "ctx": "Socratic prompt",
+    "vars": [],
+    "es": "Inventa un caso en el que la idea falle. ¿Qué revela ese caso?"
+  },
+  "study-workspace_0014": {
+    "en": "Explain the idea again, including the boundary you found and how you would teach it.",
+    "ctx": "Socratic prompt",
+    "vars": [],
+    "es": "Explica la idea de nuevo, incluido el límite que encontraste y cómo la enseñarías."
+  },
+  "study-workspace_0015": {
+    "en": "Line {line}: use term | definition.",
+    "ctx": "vocabulary issue",
+    "vars": [
+      "line"
+    ],
+    "es": "Línea {line}: usa término | definición."
   }
 }

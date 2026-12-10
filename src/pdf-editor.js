@@ -177,8 +177,8 @@ function wrapLines(text, font, size, maxWidth) {
 /** Opens PDF bytes for editing. Returns `{ok:false}` with a readable reason. */
 async function loadEditorDocument(bytes) {
   const data = toBytes(bytes);
-  if (!data || data.length < 8) return { ok: false, reason: "empty", message: "That file is empty." };
-  if (data.length > MAX_BYTES) return { ok: false, reason: "size", message: `That PDF is larger than ${Math.round(MAX_BYTES / (1024 * 1024))} MB.` };
+  if (!data || data.length < 8) return { ok: false, reason: "empty", message: t("pdf-editor_0005") };
+  if (data.length > MAX_BYTES) return { ok: false, reason: "size", message: t("pdf-editor_0006", { v1: Math.round(MAX_BYTES / (1024 * 1024)) }) };
   let doc;
   try {
     doc = await PDFDocument.load(data, { updateMetadata: false });
@@ -187,17 +187,17 @@ async function loadEditorDocument(bytes) {
     return {
       ok: false,
       reason: encrypted ? "encrypted" : "parse",
-      message: encrypted ? "That PDF is encrypted, so it cannot be edited here. Remove its password first." : `That PDF could not be opened: ${pdfError(error)}`,
+      message: encrypted ? t("pdf-editor_0180") : t("pdf-editor_0181", { v1: pdfError(error) }),
     };
   }
   let count;
   try {
     count = doc.getPageCount();
   } catch (error) {
-    return { ok: false, reason: "parse", message: `That PDF could not be opened: its page tree is missing or damaged.` };
+    return { ok: false, reason: "parse", message: t("pdf-editor_0007") };
   }
-  if (!count) return { ok: false, reason: "pages", message: "That PDF has no pages." };
-  if (count > MAX_PAGES) return { ok: false, reason: "pages", message: `That PDF has more than ${MAX_PAGES} pages.` };
+  if (!count) return { ok: false, reason: "pages", message: t("pdf-editor_0008") };
+  if (count > MAX_PAGES) return { ok: false, reason: "pages", message: t("pdf-editor_0009", { v1: MAX_PAGES }) };
   return { ok: true, doc, pageCount: count };
 }
 
@@ -217,7 +217,7 @@ function pageList(doc) {
 function checkIndex(doc, index) {
   const total = doc.getPageCount();
   const n = Math.round(Number(index));
-  if (!Number.isFinite(n) || n < 0 || n >= total) return { ok: false, reason: "index", message: `Page ${Number(index) + 1} is not in this PDF.` };
+  if (!Number.isFinite(n) || n < 0 || n >= total) return { ok: false, reason: "index", message: t("pdf-editor_0010", { v1: Number(index) + 1 }) };
   return { ok: true, index: n };
 }
 
@@ -237,7 +237,7 @@ function rotatePage(doc, index, by) {
   if (!check.ok) return check;
   const requested = by === undefined || by === null || by === "" ? 90 : Number(by);
   if (!Number.isFinite(requested) || requested % 90 !== 0) {
-    return { ok: false, reason: "rotation", message: "A page rotation has to be a multiple of 90 degrees." };
+    return { ok: false, reason: "rotation", message: t("pdf-editor_0011") };
   }
   const page = doc.getPage(check.index);
   const step = requested === 0 ? 90 : requested;
@@ -245,7 +245,7 @@ function rotatePage(doc, index, by) {
   try {
     page.setRotation(degrees(next));
   } catch (error) {
-    return { ok: false, reason: "rotate", message: `That page could not be rotated: ${pdfError(error)}` };
+    return { ok: false, reason: "rotate", message: t("pdf-editor_0012", { v1: pdfError(error) }) };
   }
   return { ok: true, index: check.index, rotation: next };
 }
@@ -269,12 +269,12 @@ function forgetPageCache(doc) {
 function deletePage(doc, index) {
   const check = checkIndex(doc, index);
   if (!check.ok) return check;
-  if (doc.getPageCount() <= 1) return { ok: false, reason: "last-page", message: "A PDF needs at least one page. Add a page before deleting this one." };
+  if (doc.getPageCount() <= 1) return { ok: false, reason: "last-page", message: t("pdf-editor_0013") };
   try {
     doc.removePage(check.index);
     forgetPageCache(doc);
   } catch (error) {
-    return { ok: false, reason: "delete", message: `That page could not be removed: ${pdfError(error)}` };
+    return { ok: false, reason: "delete", message: t("pdf-editor_0014", { v1: pdfError(error) }) };
   }
   return { ok: true, pageCount: doc.getPageCount() };
 }
@@ -292,7 +292,7 @@ function movePage(doc, from, to) {
   const liveForm = formFieldCount(doc) > 0;
   const target = Number(to);
   if (!Number.isInteger(target) || target < 0 || target >= total) {
-    return { ok: false, reason: "index", message: `Position ${str(to) || "?"} is not in this PDF (1 to ${total}).` };
+    return { ok: false, reason: "index", message: t("pdf-editor_0015", { v1: str(to) || "?", v2: total }) };
   }
   if (target === check.index) return { ok: true, moved: false, pageCount: total, flattened: false, liveForm };
   try {
@@ -301,7 +301,7 @@ function movePage(doc, from, to) {
     doc.insertPage(target, page);
     forgetPageCache(doc);
   } catch (error) {
-    return { ok: false, reason: "move", message: `That page could not be moved: ${pdfError(error)}` };
+    return { ok: false, reason: "move", message: t("pdf-editor_0016", { v1: pdfError(error) }) };
   }
   return { ok: true, moved: true, pageCount: doc.getPageCount(), flattened: false, liveForm };
 }
@@ -418,36 +418,36 @@ function cloneMergedField(doc, copiedWidgetRef, pageRef, name) {
 async function duplicatePage(doc, index) {
   const check = checkIndex(doc, index);
   if (!check.ok) return check;
-  if (doc.getPageCount() >= MAX_PAGES) return { ok: false, reason: "pages", message: `A document cannot exceed ${MAX_PAGES} pages here.` };
+  if (doc.getPageCount() >= MAX_PAGES) return { ok: false, reason: "pages", message: t("pdf-editor_0017", { v1: MAX_PAGES }) };
 
   let found;
   try {
     const form = doc.getForm();
     if (typeof form.hasXFA === "function" && form.hasXFA()) {
-      return { ok: false, reason: "form", message: "Duplicate-page cannot safely duplicate an XFA form. Flatten it first." };
+      return { ok: false, reason: "form", message: t("pdf-editor_0018") };
     }
     found = formWidgetsOnPage(doc, doc.getPage(check.index));
   } catch (error) {
-    return { ok: false, reason: "form", message: `Duplicate-page could not read this form safely: ${pdfError(error)}` };
+    return { ok: false, reason: "form", message: t("pdf-editor_0019", { v1: pdfError(error) }) };
   }
   if (found.unknown.length) {
-    return { ok: false, reason: "form", message: "Duplicate-page cannot safely duplicate a widget annotation that is not registered in this PDF's AcroForm. Flatten it first." };
+    return { ok: false, reason: "form", message: t("pdf-editor_0020") };
   }
   const unsupported = found.widgets.find((entry) => fieldKind(entry.field) === "other");
   if (unsupported) {
     const label = str(unsupported.field.getName()) || "unnamed";
-    return { ok: false, reason: "form", message: `Duplicate-page cannot safely duplicate the “${label}” button, signature or unsupported field. Flatten it first, or duplicate a page without it.` };
+    return { ok: false, reason: "form", message: t("pdf-editor_0021", { v1: label }) };
   }
 
   let copy;
   try {
     [copy] = await doc.copyPages(doc, [check.index]);
   } catch (error) {
-    return { ok: false, reason: "duplicate", message: `That page could not be duplicated: ${pdfError(error)}` };
+    return { ok: false, reason: "duplicate", message: t("pdf-editor_0022", { v1: pdfError(error) }) };
   }
   const copiedWidgets = pageWidgetRefs(doc, copy);
   if (copiedWidgets.length !== found.widgets.length) {
-    return { ok: false, reason: "form", message: "Duplicate-page could not match the copied widgets to their form fields. Flatten the form first." };
+    return { ok: false, reason: "form", message: t("pdf-editor_0023") };
   }
 
   const taken = found.form.getFields().map((field) => field.getName()).filter(Boolean);
@@ -479,19 +479,19 @@ async function duplicatePage(doc, index) {
         /* a field that was never registered needs no cleanup */
       }
     }
-    return { ok: false, reason: "form", message: `Duplicate-page could not copy this form safely: ${pdfError(error)}` };
+    return { ok: false, reason: "form", message: t("pdf-editor_0024", { v1: pdfError(error) }) };
   }
 
   return { ok: true, pageCount: doc.getPageCount(), flattened: false, liveForm: formFieldCount(doc) > 0, fields: newFields.length };
 }
 
 function addBlankPage(doc, index, size) {
-  if (doc.getPageCount() >= MAX_PAGES) return { ok: false, reason: "pages", message: `A document cannot exceed ${MAX_PAGES} pages here.` };
+  if (doc.getPageCount() >= MAX_PAGES) return { ok: false, reason: "pages", message: t("pdf-editor_0017", { v1: MAX_PAGES }) };
   const total = doc.getPageCount();
   const given = !(index === undefined || index === null || index === "");
   const at = given ? Number(index) : total;
   if (!Number.isInteger(at) || at < 0 || at > total) {
-    return { ok: false, reason: "index", message: `A blank page cannot go at position ${str(index) || "?"} in a ${total}-page PDF.` };
+    return { ok: false, reason: "index", message: t("pdf-editor_0025", { v1: str(index) || "?", v2: total }) };
   }
   const width = clamp(Number(size && size.width) || DEFAULT_PAGE[0], 72, 14400);
   const height = clamp(Number(size && size.height) || DEFAULT_PAGE[1], 72, 14400);
@@ -499,7 +499,7 @@ function addBlankPage(doc, index, size) {
     doc.insertPage(at, [round(width, 2), round(height, 2)]);
     forgetPageCache(doc);
   } catch (error) {
-    return { ok: false, reason: "add", message: `A blank page could not be added: ${pdfError(error)}` };
+    return { ok: false, reason: "add", message: t("pdf-editor_0026", { v1: pdfError(error) }) };
   }
   return { ok: true, pageCount: doc.getPageCount(), index: at };
 }
@@ -517,8 +517,8 @@ async function insertPdfPages(doc, bytes, at) {
   if (!loaded.ok) return loaded;
   const source = loaded.doc;
   const added = source.getPageCount();
-  if (added > MAX_INSERT_PAGES) return { ok: false, reason: "pages", message: `That PDF has more than ${MAX_INSERT_PAGES} pages.` };
-  if (doc.getPageCount() + added > MAX_PAGES) return { ok: false, reason: "pages", message: `A document cannot exceed ${MAX_PAGES} pages here.` };
+  if (added > MAX_INSERT_PAGES) return { ok: false, reason: "pages", message: t("pdf-editor_0009", { v1: MAX_INSERT_PAGES }) };
+  if (doc.getPageCount() + added > MAX_PAGES) return { ok: false, reason: "pages", message: t("pdf-editor_0017", { v1: MAX_PAGES }) };
   const total = doc.getPageCount();
   const position = Math.max(0, Math.min(total, Math.round(Number(at))));
 
@@ -528,49 +528,49 @@ async function insertPdfPages(doc, bytes, at) {
   try {
     sourceForm = source.getForm();
     if (typeof sourceForm.hasXFA === "function" && sourceForm.hasXFA()) {
-      return { ok: false, reason: "form", message: "Add-pages cannot safely merge an XFA form. Flatten it first." };
+      return { ok: false, reason: "form", message: t("pdf-editor_0027") };
     }
     for (let index = 0; index < added; index++) {
       const found = formWidgetsOnPage(source, source.getPage(index));
       if (found.unknown.length) {
-        return { ok: false, reason: "form", message: "Add-pages cannot safely merge a widget annotation that is not registered in this PDF's AcroForm. Flatten it first." };
+        return { ok: false, reason: "form", message: t("pdf-editor_0028") };
       }
       const unsupported = found.widgets.find((entry) => fieldKind(entry.field) === "other");
       if (unsupported) {
         const label = str(unsupported.field.getName()) || "unnamed";
-        return { ok: false, reason: "form", message: `Add-pages cannot safely merge the “${label}” button, signature or unsupported field. Flatten it first, or add a PDF without it.` };
+        return { ok: false, reason: "form", message: t("pdf-editor_0029", { v1: label }) };
       }
       pages.push(found);
     }
     form = doc.getForm();
     if (typeof form.hasXFA === "function" && form.hasXFA()) {
-      return { ok: false, reason: "form", message: "Add-pages cannot safely merge live fields into an XFA target. Flatten it first." };
+      return { ok: false, reason: "form", message: t("pdf-editor_0030") };
     }
   } catch (error) {
-    return { ok: false, reason: "form", message: `Add-pages could not read a form safely: ${pdfError(error)}` };
+    return { ok: false, reason: "form", message: t("pdf-editor_0031", { v1: pdfError(error) }) };
   }
 
   let copies;
   try {
     copies = await doc.copyPages(source, source.getPageIndices());
   } catch (error) {
-    return { ok: false, reason: "insert", message: `Those pages could not be added: ${pdfError(error)}` };
+    return { ok: false, reason: "insert", message: t("pdf-editor_0032", { v1: pdfError(error) }) };
   }
   if (copies.length !== pages.length) {
-    return { ok: false, reason: "form", message: "Add-pages could not match the copied pages to their form fields. Flatten the form first." };
+    return { ok: false, reason: "form", message: t("pdf-editor_0033") };
   }
 
   const pairs = [];
   for (let offset = 0; offset < copies.length; offset++) {
     const copiedWidgets = pageWidgetRefs(doc, copies[offset]);
     if (copiedWidgets.length !== pages[offset].widgets.length) {
-      return { ok: false, reason: "form", message: "Add-pages could not match the copied widgets to their form fields. Flatten the form first." };
+      return { ok: false, reason: "form", message: t("pdf-editor_0034") };
     }
     for (let index = 0; index < copiedWidgets.length; index++) {
       const sourceField = pages[offset].widgets[index].field;
       const copiedWidget = doc.context.lookup(copiedWidgets[index]);
       if (fieldWidgetRefs(sourceField).length && !copiedWidget.get(PDFName.of("Parent"))) {
-        return { ok: false, reason: "form", message: "Add-pages could not pair a copied widget with its field. Flatten the form first." };
+        return { ok: false, reason: "form", message: t("pdf-editor_0035") };
       }
       pairs.push({ field: sourceField, widget: copiedWidgets[index], page: copies[offset].ref });
     }
@@ -604,7 +604,7 @@ async function insertPdfPages(doc, bytes, at) {
         /* a field that was never registered needs no cleanup */
       }
     }
-    return { ok: false, reason: "form", message: `Add-pages could not copy this form safely: ${pdfError(error)}` };
+    return { ok: false, reason: "form", message: t("pdf-editor_0036", { v1: pdfError(error) }) };
   }
 
   return { ok: true, added, pageCount: doc.getPageCount(), index: position, flattened: false, liveForm: formFieldCount(doc) > 0, fields: newFields.length };
@@ -667,7 +667,7 @@ function formFields(doc) {
   try {
     fields = doc.getForm().getFields();
   } catch (error) {
-    return { ok: true, fields: [], total: 0, message: "This PDF has no form fields." };
+    return { ok: true, fields: [], total: 0, message: t("pdf-editor_0037") };
   }
   const rows = [];
   for (const field of fields) {
@@ -729,12 +729,12 @@ function truthy(value) {
 /** Removes one field and its widget annotations; the rest of the form stays live. */
 function deleteFormField(doc, name) {
   const key = str(name).trim();
-  if (!key) return { ok: false, reason: "empty", message: "Choose the field to delete." };
+  if (!key) return { ok: false, reason: "empty", message: t("pdf-editor_0038") };
   const field = findField(doc, key);
-  if (!field) return { ok: false, reason: "missing", message: `There is no form field named “${key}”.` };
+  if (!field) return { ok: false, reason: "missing", message: t("pdf-editor_0039", { v1: key }) };
   const kind = fieldKind(field);
   if (kind === "other") {
-    return { ok: false, reason: "unsupported", message: `“${key}” is not a text, checkbox, radio or dropdown field, so it is not removed here.` };
+    return { ok: false, reason: "unsupported", message: t("pdf-editor_0040", { v1: key }) };
   }
   const refs = new Set(fieldWidgetRefs(field).map(String));
   let widgets = 0;
@@ -749,12 +749,12 @@ function deleteFormField(doc, name) {
       }
     }
   } catch (error) {
-    return { ok: false, reason: "widgets", message: `“${key}” could not be taken off its page: ${pdfError(error)}` };
+    return { ok: false, reason: "widgets", message: t("pdf-editor_0041", { v1: key, v2: pdfError(error) }) };
   }
   try {
     doc.getForm().removeField(field);
   } catch (error) {
-    return { ok: false, reason: "form", message: `“${key}” could not be removed from the form: ${pdfError(error)}` };
+    return { ok: false, reason: "form", message: t("pdf-editor_0042", { v1: key, v2: pdfError(error) }) };
   }
   return { ok: true, name: key, kind, widgets, fields: formFieldCount(doc) };
 }
@@ -765,27 +765,27 @@ function deleteFormField(doc, name) {
  */
 function renameFormField(doc, name, next) {
   const from = str(name).trim();
-  if (!from) return { ok: false, reason: "empty", message: "Choose the field to rename." };
+  if (!from) return { ok: false, reason: "empty", message: t("pdf-editor_0043") };
   const field = findField(doc, from);
-  if (!field) return { ok: false, reason: "missing", message: `There is no form field named “${from}”.` };
+  if (!field) return { ok: false, reason: "missing", message: t("pdf-editor_0039", { v1: from }) };
   const to = winAnsiText(next).replace(/\s+/g, " ").trim().slice(0, MAX_FIELD_NAME);
-  if (!to) return { ok: false, reason: "name", message: "Type the new field name." };
-  if (to === from) return { ok: false, reason: "name", message: `“${from}” already has that name.` };
+  if (!to) return { ok: false, reason: "name", message: t("pdf-editor_0044") };
+  if (to === from) return { ok: false, reason: "name", message: t("pdf-editor_0045", { v1: from }) };
   let taken = [];
   try {
     taken = doc.getForm().getFields().map((item) => str(item.getName()));
   } catch (error) {
     taken = [];
   }
-  if (taken.includes(to)) return { ok: false, reason: "duplicate", message: `A field named “${to}” already exists.` };
+  if (taken.includes(to)) return { ok: false, reason: "duplicate", message: t("pdf-editor_0046", { v1: to }) };
   const kind = fieldKind(field);
   if (kind === "other") {
-    return { ok: false, reason: "unsupported", message: `“${from}” is not a text, checkbox, radio or dropdown field, so it is not renamed here.` };
+    return { ok: false, reason: "unsupported", message: t("pdf-editor_0047", { v1: from }) };
   }
   try {
     field.acroField.dict.set(PDFName.of("T"), PDFHexString.fromText(to));
   } catch (error) {
-    return { ok: false, reason: "name", message: `“${from}” could not be renamed: ${pdfError(error)}` };
+    return { ok: false, reason: "name", message: t("pdf-editor_0048", { v1: from, v2: pdfError(error) }) };
   }
   return { ok: true, from, to, kind };
 }
@@ -793,9 +793,9 @@ function renameFormField(doc, name, next) {
 /** Writes one field value; every refusal names the field and the reason. */
 function setFieldValue(doc, name, value) {
   const field = findField(doc, name);
-  if (!field) return { ok: false, reason: "missing", message: `There is no form field named “${str(name)}”.` };
+  if (!field) return { ok: false, reason: "missing", message: t("pdf-editor_0039", { v1: str(name) }) };
   try {
-    if (field.isReadOnly()) return { ok: false, reason: "readonly", message: `“${str(name)}” is read-only in this PDF.` };
+    if (field.isReadOnly()) return { ok: false, reason: "readonly", message: t("pdf-editor_0049", { v1: str(name) }) };
   } catch (error) {
     /* a field without a read-only flag stays editable */
   }
@@ -815,24 +815,24 @@ function setFieldValue(doc, name, value) {
       else field.uncheck();
     } else if (kind === "radio" || kind === "dropdown") {
       const option = str(value);
-      if (!option) return { ok: false, reason: "value", message: `Choose a value for “${str(name)}”.` };
+      if (!option) return { ok: false, reason: "value", message: t("pdf-editor_0050", { v1: str(name) }) };
       const allowed = fieldOptions(field);
       if (allowed.length && !allowed.includes(option)) {
-        return { ok: false, reason: "option", message: `“${option}” is not one of the choices for “${str(name)}”.` };
+        return { ok: false, reason: "option", message: t("pdf-editor_0051", { v1: option, v2: str(name) }) };
       }
       field.select(option);
     } else if (kind === "optionlist") {
       const list = (Array.isArray(value) ? value : str(value).split(",")).map((item) => str(item).trim()).filter(Boolean);
-      if (!list.length) return { ok: false, reason: "value", message: `Choose a value for “${str(name)}”.` };
+      if (!list.length) return { ok: false, reason: "value", message: t("pdf-editor_0050", { v1: str(name) }) };
       const allowed = fieldOptions(field);
       const unknown = allowed.length ? list.filter((item) => !allowed.includes(item)) : [];
-      if (unknown.length) return { ok: false, reason: "option", message: `“${unknown[0]}” is not one of the choices for “${str(name)}”.` };
+      if (unknown.length) return { ok: false, reason: "option", message: t("pdf-editor_0051", { v1: unknown[0], v2: str(name) }) };
       field.select(list);
     } else {
-      return { ok: false, reason: "unsupported", message: `“${str(name)}” is a field type this editor cannot fill.` };
+      return { ok: false, reason: "unsupported", message: t("pdf-editor_0052", { v1: str(name) }) };
     }
   } catch (error) {
-    return { ok: false, reason: "field", message: `“${str(name)}” could not be saved: ${pdfError(error)}` };
+    return { ok: false, reason: "field", message: t("pdf-editor_0053", { v1: str(name), v2: pdfError(error) }) };
   }
   return { ok: true, name: str(name), value: fieldValue(field) };
 }
@@ -897,16 +897,16 @@ async function addFormField(doc, input) {
   const options = input && typeof input === "object" ? input : {};
   const type = str(options.type).trim().toLowerCase();
   if (!FORM_FIELD_TYPES.includes(type)) {
-    return { ok: false, reason: "type", message: "A new field must be a text field, a checkbox, a dropdown or a radio group." };
+    return { ok: false, reason: "type", message: t("pdf-editor_0054") };
   }
   const label = winAnsiText(str(options.label)).trim().slice(0, MAX_FIELD_LABEL);
   const explicit = winAnsiText(str(options.name)).trim().slice(0, MAX_FIELD_NAME);
-  if (!label && !explicit) return { ok: false, reason: "name", message: "A new field needs a label or a name." };
+  if (!label && !explicit) return { ok: false, reason: "name", message: t("pdf-editor_0055") };
 
   const pages = doc.getPages();
   const index = Math.round(Number(options.page));
   if (!Number.isFinite(index) || index < 0 || index >= pages.length) {
-    return { ok: false, reason: "page", message: `Page ${str(options.page)} does not exist in this PDF.` };
+    return { ok: false, reason: "page", message: t("pdf-editor_0056", { v1: str(options.page) }) };
   }
   const page = pages[index];
   const visible = page.getCropBox();
@@ -915,16 +915,16 @@ async function addFormField(doc, input) {
   const width = Number(options.width);
   const height = Number(options.height);
   if (![x, y, width, height].every(Number.isFinite)) {
-    return { ok: false, reason: "rect", message: "A new field needs a position and a size in points." };
+    return { ok: false, reason: "rect", message: t("pdf-editor_0057") };
   }
   if (width < MIN_FIELD_SIZE || height < MIN_FIELD_SIZE) {
-    return { ok: false, reason: "size", message: `A new field must be at least ${MIN_FIELD_SIZE} by ${MIN_FIELD_SIZE} points.` };
+    return { ok: false, reason: "size", message: t("pdf-editor_0058", { v1: MIN_FIELD_SIZE, v2: MIN_FIELD_SIZE }) };
   }
   if (x < visible.x || y < visible.y || x + width > visible.x + visible.width || y + height > visible.y + visible.height) {
     return {
       ok: false,
       reason: "rect",
-      message: `A ${round(width, 1)} by ${round(height, 1)} field at ${round(x, 1)}, ${round(y, 1)} does not fit on page ${index + 1}, whose visible area is ${round(visible.width, 1)} by ${round(visible.height, 1)} points starting at ${round(visible.x, 1)}, ${round(visible.y, 1)}.`,
+      message: t("pdf-editor_0059", { v1: round(width, 1), v2: round(height, 1), v3: round(x, 1), v4: round(y, 1), v5: index + 1, v6: round(visible.width, 1), v7: round(visible.height, 1), v8: round(visible.x, 1), v9: round(visible.y, 1) }),
     };
   }
 
@@ -937,7 +937,7 @@ async function addFormField(doc, input) {
   let name = "";
   if (explicit) {
     if (taken.some((item) => item.toLowerCase() === explicit.toLowerCase())) {
-      return { ok: false, reason: "duplicate", message: `This PDF already has a field named “${explicit}”. Choose another name.` };
+      return { ok: false, reason: "duplicate", message: t("pdf-editor_0060", { v1: explicit }) };
     }
     name = explicit;
   } else {
@@ -947,18 +947,18 @@ async function addFormField(doc, input) {
   let choices = [];
   if (type === "dropdown" || type === "radio") {
     const parsed = fieldOptionList(options.options);
-    if (!parsed.total) return { ok: false, reason: "options", message: "A dropdown or radio group needs at least one choice." };
+    if (!parsed.total) return { ok: false, reason: "options", message: t("pdf-editor_0061") };
     if (parsed.duplicates.length) {
-      return { ok: false, reason: "options", message: `“${parsed.duplicates[0]}” is listed twice. Every choice must be different.` };
+      return { ok: false, reason: "options", message: t("pdf-editor_0062", { v1: parsed.duplicates[0] }) };
     }
     if (parsed.total > MAX_FIELD_OPTIONS) {
-      return { ok: false, reason: "options", message: `A field can hold at most ${MAX_FIELD_OPTIONS} choices.` };
+      return { ok: false, reason: "options", message: t("pdf-editor_0063", { v1: MAX_FIELD_OPTIONS }) };
     }
     choices = parsed.options;
   }
   const chosen = str(options.select).trim();
   if (chosen && (type === "dropdown" || type === "radio") && !choices.includes(chosen)) {
-    return { ok: false, reason: "option", message: `“${chosen}” is not one of the choices for this field.` };
+    return { ok: false, reason: "option", message: t("pdf-editor_0064", { v1: chosen }) };
   }
 
   const rect = { x, y, width, height };
@@ -967,7 +967,7 @@ async function addFormField(doc, input) {
     return {
       ok: false,
       reason: "size",
-      message: `${choices.length} choices need a box at least ${choices.length * MIN_FIELD_SIZE} points tall, so each ring stays usable.`,
+      message: t("pdf-editor_0065", { v1: choices.length, v2: choices.length * MIN_FIELD_SIZE }),
     };
   }
   let stored = rect;
@@ -1020,7 +1020,7 @@ async function addFormField(doc, input) {
       return {
         ok: false,
         reason: "rect",
-        message: "That box leaves no room for the field's one-point border inside the visible page. Leave a point of margin on every side.",
+        message: t("pdf-editor_0066"),
       };
     }
     try {
@@ -1030,7 +1030,7 @@ async function addFormField(doc, input) {
       /* the save path rebuilds the appearances again */
     }
   } catch (error) {
-    return { ok: false, reason: "field", message: `The form field could not be added: ${pdfError(error)}` };
+    return { ok: false, reason: "field", message: t("pdf-editor_0067", { v1: pdfError(error) }) };
   }
 
   return {
@@ -1055,10 +1055,10 @@ async function flattenForm(doc) {
   try {
     form = doc.getForm();
   } catch (error) {
-    return { ok: false, reason: "form", message: "This PDF has no form fields to flatten." };
+    return { ok: false, reason: "form", message: t("pdf-editor_0068") };
   }
   const unsupported = form.getFields().filter((field) => fieldKind(field) === "other");
-  if (unsupported.length) return { ok: false, reason: "unsupported", message: "This form has signature or button fields, which cannot be flattened safely." };
+  if (unsupported.length) return { ok: false, reason: "unsupported", message: t("pdf-editor_0069") };
   try {
     const font = await doc.embedFont(StandardFonts.Helvetica);
     form.updateFieldAppearances(font);
@@ -1090,7 +1090,7 @@ async function flattenForm(doc) {
   try {
     form.flatten();
   } catch (error) {
-    return { ok: false, reason: "flatten", message: `The form could not be flattened: ${pdfError(error)}` };
+    return { ok: false, reason: "flatten", message: t("pdf-editor_0070", { v1: pdfError(error) }) };
   }
   try {
     for (const page of doc.getPages()) {
@@ -1212,7 +1212,7 @@ async function flattenAnnotations(doc, annotations, options) {
   try {
     font = await doc.embedFont(StandardFonts.Helvetica);
   } catch (error) {
-    return { ok: false, reason: "font", message: `Annotation text needs a font that could not be embedded: ${pdfError(error)}` };
+    return { ok: false, reason: "font", message: t("pdf-editor_0071", { v1: pdfError(error) }) };
   }
   const total = doc.getPageCount();
   const targetsFor = (page) => {
@@ -1280,7 +1280,7 @@ function resolvePages(doc, options) {
   else if (Array.isArray(raw)) list = raw.map((value) => Math.round(Number(value)));
   else list = [Math.round(Number(raw))];
   const unique = [...new Set(list)].filter((value) => Number.isFinite(value) && value >= 0 && value < total).sort((a, b) => a - b);
-  if (!unique.length) return { ok: false, reason: "index", message: `Page ${str(raw) || "?"} is not in this PDF.` };
+  if (!unique.length) return { ok: false, reason: "index", message: t("pdf-editor_0010", { v1: str(raw) || "?" }) };
   return { ok: true, pages: unique };
 }
 
@@ -1316,14 +1316,14 @@ function drawTextBlock(page, text, options) {
 async function addText(doc, options) {
   const opts = options && typeof options === "object" ? options : {};
   const text = winAnsiText(opts.text).replace(/\r\n?/g, "\n").trim().slice(0, MAX_CONTENT_TEXT);
-  if (!text) return { ok: false, reason: "empty", message: "Type the text to add first." };
+  if (!text) return { ok: false, reason: "empty", message: t("pdf-editor_0072") };
   const targets = resolvePages(doc, opts);
   if (!targets.ok) return targets;
   let font;
   try {
     font = await doc.embedFont(TEXT_FONTS[str(opts.font)] || StandardFonts.Helvetica);
   } catch (error) {
-    return { ok: false, reason: "font", message: `That font could not be embedded: ${pdfError(error)}` };
+    return { ok: false, reason: "font", message: t("pdf-editor_0073", { v1: pdfError(error) }) };
   }
   const size = clamp(Number(opts.size) || 12, MIN_CONTENT_SIZE, MAX_CONTENT_SIZE);
   const position = TEXT_POSITIONS.includes(str(opts.position)) ? str(opts.position) : "top-left";
@@ -1360,7 +1360,7 @@ async function addPageNumbers(doc, options) {
   try {
     font = await doc.embedFont(StandardFonts.Helvetica);
   } catch (error) {
-    return { ok: false, reason: "font", message: `Page numbers need a font that could not be embedded: ${pdfError(error)}` };
+    return { ok: false, reason: "font", message: t("pdf-editor_0074", { v1: pdfError(error) }) };
   }
   const total = doc.getPageCount();
   const start = Math.round(Number(opts.start) || 1);
@@ -1401,7 +1401,7 @@ function cropPages(doc, margins, options) {
   const top = clamp(Number(source.top) || 0, 0, 5000);
   const bottom = clamp(Number(source.bottom) || 0, 0, 5000);
   if (!left && !right && !top && !bottom) {
-    return { ok: false, reason: "empty", message: "Enter at least one crop margin." };
+    return { ok: false, reason: "empty", message: t("pdf-editor_0075") };
   }
   const targets = resolvePages(doc, options);
   if (!targets.ok) return targets;
@@ -1410,7 +1410,7 @@ function cropPages(doc, margins, options) {
     const width = box.width - left - right;
     const height = box.height - top - bottom;
     if (!(width >= MIN_CROP_POINTS) || !(height >= MIN_CROP_POINTS)) {
-      return { ok: false, reason: "size", message: `A crop has to leave at least ${MIN_CROP_POINTS} by ${MIN_CROP_POINTS} points of page.` };
+      return { ok: false, reason: "size", message: t("pdf-editor_0076", { v1: MIN_CROP_POINTS, v2: MIN_CROP_POINTS }) };
     }
   }
   let cropped = 0;
@@ -1421,7 +1421,7 @@ function cropPages(doc, margins, options) {
       page.setCropBox(box.x + left, box.y + bottom, box.width - left - right, box.height - top - bottom);
       cropped += 1;
     } catch (error) {
-      return { ok: false, reason: "crop", message: `That page could not be cropped: ${pdfError(error)}` };
+      return { ok: false, reason: "crop", message: t("pdf-editor_0077", { v1: pdfError(error) }) };
     }
   }
   return { ok: true, pages: cropped };
@@ -1431,22 +1431,22 @@ function cropPages(doc, margins, options) {
 async function addImage(doc, options) {
   const opts = options && typeof options === "object" ? options : {};
   const data = toBytes(opts.bytes);
-  if (!data || !data.length) return { ok: false, reason: "empty", message: "Choose an image first." };
-  if (data.length > MAX_IMAGE_BYTES) return { ok: false, reason: "size", message: "That image is larger than 20 MB." };
+  if (!data || !data.length) return { ok: false, reason: "empty", message: t("pdf-editor_0078") };
+  if (data.length > MAX_IMAGE_BYTES) return { ok: false, reason: "size", message: t("pdf-editor_0079") };
   const targets = resolvePages(doc, opts);
   if (!targets.ok) return targets;
   for (const index of targets.pages) {
     if (normalizedRotation(doc.getPage(index).getRotation().angle)) {
-      return { ok: false, reason: "rotation", message: "Images cannot be placed on a rotated page. Rotate it back first." };
+      return { ok: false, reason: "rotation", message: t("pdf-editor_0080") };
     }
   }
   let image;
   try {
     if (data[0] === 0x89 && data[1] === 0x50) image = await doc.embedPng(data);
     else if (data[0] === 0xff && data[1] === 0xd8) image = await doc.embedJpg(data);
-    else return { ok: false, reason: "format", message: "Use a PNG or a JPEG image." };
+    else return { ok: false, reason: "format", message: t("pdf-editor_0081") };
   } catch (error) {
-    return { ok: false, reason: "image", message: `That image could not be read: ${pdfError(error)}` };
+    return { ok: false, reason: "image", message: t("pdf-editor_0082", { v1: pdfError(error) }) };
   }
   const widthFraction = clamp(Number(opts.width) || 0.4, 0.02, 1);
   const position = TEXT_POSITIONS.includes(str(opts.position)) ? str(opts.position) : "top-left";
@@ -1463,7 +1463,7 @@ async function addImage(doc, options) {
       page.drawImage(image, { x: anchor.x, y, width, height, opacity });
       drawn += 1;
     } catch (error) {
-      return { ok: false, reason: "image", message: `That image could not be placed: ${pdfError(error)}` };
+      return { ok: false, reason: "image", message: t("pdf-editor_0083", { v1: pdfError(error) }) };
     }
   }
   return { ok: true, drawn, pages: targets.pages.length };
@@ -1480,29 +1480,29 @@ function addShape(doc, options) {
   const opts = options && typeof options === "object" ? options : {};
   const shape = str(opts.shape);
   if (!SHAPES.includes(shape)) {
-    return { ok: false, reason: "shape", message: "Choose a rectangle, an ellipse or a line." };
+    return { ok: false, reason: "shape", message: t("pdf-editor_0084") };
   }
   const width = Number(opts.width);
   const height = Number(opts.height);
   if (!(width >= MIN_SHAPE_POINTS) || !(height >= MIN_SHAPE_POINTS)) {
-    return { ok: false, reason: "size", message: `A shape has to be at least ${MIN_SHAPE_POINTS} by ${MIN_SHAPE_POINTS} points.` };
+    return { ok: false, reason: "size", message: t("pdf-editor_0085", { v1: MIN_SHAPE_POINTS, v2: MIN_SHAPE_POINTS }) };
   }
   if (!(width <= MAX_SHAPE_POINTS) || !(height <= MAX_SHAPE_POINTS)) {
-    return { ok: false, reason: "size", message: `A shape cannot be larger than ${MAX_SHAPE_POINTS} points a side.` };
+    return { ok: false, reason: "size", message: t("pdf-editor_0086", { v1: MAX_SHAPE_POINTS }) };
   }
   const targets = resolvePages(doc, opts);
   if (!targets.ok) return targets;
   for (const index of targets.pages) {
     const page = doc.getPage(index);
     if (normalizedRotation(page.getRotation().angle)) {
-      return { ok: false, reason: "rotation", message: "A shape needs an unrotated page. Rotate it back first." };
+      return { ok: false, reason: "rotation", message: t("pdf-editor_0087") };
     }
     const size = page.getSize();
     if (width > size.width || height > size.height) {
       return {
         ok: false,
         reason: "size",
-        message: `A ${Math.round(width)} by ${Math.round(height)} point shape does not fit on the ${Math.round(size.width)} by ${Math.round(size.height)} point page.`,
+        message: t("pdf-editor_0088", { v1: Math.round(width), v2: Math.round(height), v3: Math.round(size.width), v4: Math.round(size.height) }),
       };
     }
   }
@@ -1556,7 +1556,7 @@ function addShape(doc, options) {
       }
       drawn += 1;
     } catch (error) {
-      return { ok: false, reason: "shape", message: `That shape could not be drawn: ${pdfError(error)}` };
+      return { ok: false, reason: "shape", message: t("pdf-editor_0089", { v1: pdfError(error) }) };
     }
   }
   return { ok: true, shape, drawn, pages: targets.pages.length, width, height };
@@ -1575,21 +1575,21 @@ function resizePages(doc, options) {
   const width = preset ? preset.width : Number(opts.width);
   const height = preset ? preset.height : Number(opts.height);
   if (!(width >= MIN_PAGE_POINTS) || !(height >= MIN_PAGE_POINTS)) {
-    return { ok: false, reason: "size", message: `A page has to be at least ${MIN_PAGE_POINTS} by ${MIN_PAGE_POINTS} points.` };
+    return { ok: false, reason: "size", message: t("pdf-editor_0090", { v1: MIN_PAGE_POINTS, v2: MIN_PAGE_POINTS }) };
   }
   if (width > MAX_PAGE_POINTS || height > MAX_PAGE_POINTS) {
-    return { ok: false, reason: "size", message: `A page cannot be larger than ${MAX_PAGE_POINTS} points a side.` };
+    return { ok: false, reason: "size", message: t("pdf-editor_0091", { v1: MAX_PAGE_POINTS }) };
   }
   const targets = resolvePages(doc, opts);
   if (!targets.ok) return targets;
   for (const index of targets.pages) {
     if (normalizedRotation(doc.getPage(index).getRotation().angle)) {
-      return { ok: false, reason: "rotation", message: "A page has to be unrotated before it can be resized. Rotate it back first." };
+      return { ok: false, reason: "rotation", message: t("pdf-editor_0092") };
     }
   }
   try {
     if (doc.getForm().getFields().length) {
-      return { ok: false, reason: "form", message: "A PDF with form fields cannot be resized. Flatten the form first." };
+      return { ok: false, reason: "form", message: t("pdf-editor_0093") };
     }
   } catch (error) {
     /* a PDF without a form has nothing to protect */
@@ -1606,7 +1606,7 @@ function resizePages(doc, options) {
     }
     const scale = Math.min(width / size.width, height / size.height);
     if (!(scale > 0) || !Number.isFinite(scale)) {
-      return { ok: false, reason: "size", message: "That page could not be measured, so it was not resized." };
+      return { ok: false, reason: "size", message: t("pdf-editor_0094") };
     }
     const scalesForPage = { page: index, scale };
     try {
@@ -1614,7 +1614,7 @@ function resizePages(doc, options) {
       page.setSize(width, height);
       page.setCropBox(0, 0, width, height);
     } catch (error) {
-      return { ok: false, reason: "resize", message: `That page could not be resized: ${pdfError(error)}` };
+      return { ok: false, reason: "resize", message: t("pdf-editor_0095", { v1: pdfError(error) }) };
     }
     scales.push(scalesForPage);
     resized += 1;
@@ -1626,7 +1626,7 @@ function resizePages(doc, options) {
 function setDocumentProperties(doc, props) {
   const source = props && typeof props === "object" ? props : {};
   if (!["title", "author", "subject", "keywords"].some((key) => source[key] !== undefined)) {
-    return { ok: false, reason: "empty", message: "There is nothing to change in the document properties." };
+    return { ok: false, reason: "empty", message: t("pdf-editor_0096") };
   }
   const text = (value) => winAnsiText(value).replace(/\s+/g, " ").trim().slice(0, MAX_PROPERTY_TEXT);
   const keywords = (Array.isArray(source.keywords) ? source.keywords : str(source.keywords).split(","))
@@ -1639,7 +1639,7 @@ function setDocumentProperties(doc, props) {
     doc.setSubject(text(source.subject));
     doc.setKeywords(keywords);
   } catch (error) {
-    return { ok: false, reason: "properties", message: `The document properties could not be written: ${pdfError(error)}` };
+    return { ok: false, reason: "properties", message: t("pdf-editor_0097", { v1: pdfError(error) }) };
   }
   return { ok: true, title: text(source.title), author: text(source.author), subject: text(source.subject), keywords };
 }
@@ -1665,19 +1665,19 @@ function rotatedBounds(width, height, angle) {
 async function addWatermark(doc, options) {
   const opts = options && typeof options === "object" ? options : {};
   const text = winAnsiText(opts.text).replace(/\s+/g, " ").trim().slice(0, MAX_WATERMARK_TEXT);
-  if (!text) return { ok: false, reason: "empty", message: "Type the watermark text first." };
+  if (!text) return { ok: false, reason: "empty", message: t("pdf-editor_0098") };
   const targets = resolvePages(doc, opts);
   if (!targets.ok) return targets;
   for (const index of targets.pages) {
     if (normalizedRotation(doc.getPage(index).getRotation().angle)) {
-      return { ok: false, reason: "rotation", message: "A watermark needs an unrotated page. Rotate it back first." };
+      return { ok: false, reason: "rotation", message: t("pdf-editor_0099") };
     }
   }
   let font;
   try {
     font = await doc.embedFont(TEXT_FONTS[str(opts.font)] || StandardFonts.Helvetica);
   } catch (error) {
-    return { ok: false, reason: "font", message: `That font could not be embedded: ${pdfError(error)}` };
+    return { ok: false, reason: "font", message: t("pdf-editor_0073", { v1: pdfError(error) }) };
   }
   const angle = WATERMARK_ANGLES.includes(Math.round(Number(opts.angle))) ? Math.round(Number(opts.angle)) : 45;
   const opacity = clamp(Number(opts.opacity) || 0.15, 0.02, 1);
@@ -1708,7 +1708,7 @@ async function addWatermark(doc, options) {
       });
       drawn += 1;
     } catch (error) {
-      return { ok: false, reason: "watermark", message: `The watermark could not be drawn: ${pdfError(error)}` };
+      return { ok: false, reason: "watermark", message: t("pdf-editor_0100", { v1: pdfError(error) }) };
     }
   }
   return { ok: true, drawn, pages: targets.pages.length, size: round(smallest, 2) };
@@ -1718,10 +1718,10 @@ async function addWatermark(doc, options) {
 async function splitPdf(doc, every) {
   const total = doc.getPageCount();
   const size = Math.round(Number(every));
-  if (!Number.isFinite(size) || size < 1) return { ok: false, reason: "size", message: "Split needs a whole number of pages per file." };
-  if (total < 2) return { ok: false, reason: "pages", message: "A single-page PDF cannot be split." };
+  if (!Number.isFinite(size) || size < 1) return { ok: false, reason: "size", message: t("pdf-editor_0101") };
+  if (total < 2) return { ok: false, reason: "pages", message: t("pdf-editor_0102") };
   if (Math.ceil(total / size) > MAX_SPLIT_PARTS) {
-    return { ok: false, reason: "parts", message: `That would write more than ${MAX_SPLIT_PARTS} files. Use more pages per file.` };
+    return { ok: false, reason: "parts", message: t("pdf-editor_0103", { v1: MAX_SPLIT_PARTS }) };
   }
   const prepared = await prepareForPageCopy(doc, "split");
   if (!prepared.ok) return prepared;
@@ -1925,11 +1925,11 @@ function addLink(doc, options) {
   const url = winAnsiText(opts.url).trim();
   const to = Math.round(Number(opts.to));
   if (target === "url") {
-    if (!url) return { ok: false, reason: "empty", message: "Type the address the link should open." };
-    if (url.length > MAX_LINK_URL) return { ok: false, reason: "url", message: `A link address cannot be longer than ${MAX_LINK_URL} characters.` };
-    if (!/^https?:\/\/\S+$/i.test(url)) return { ok: false, reason: "scheme", message: "A link opens an http or https address only." };
+    if (!url) return { ok: false, reason: "empty", message: t("pdf-editor_0104") };
+    if (url.length > MAX_LINK_URL) return { ok: false, reason: "url", message: t("pdf-editor_0105", { v1: MAX_LINK_URL }) };
+    if (!/^https?:\/\/\S+$/i.test(url)) return { ok: false, reason: "scheme", message: t("pdf-editor_0106") };
   } else if (!Number.isFinite(to) || to < 1 || to > doc.getPageCount()) {
-    return { ok: false, reason: "page", message: `Page ${str(opts.to) || "?"} is not in this PDF.` };
+    return { ok: false, reason: "page", message: t("pdf-editor_0010", { v1: str(opts.to) || "?" }) };
   }
   const area = opts.area && typeof opts.area === "object" ? opts.area : {};
   const box = {
@@ -1939,16 +1939,16 @@ function addLink(doc, options) {
     height: Number(area.height),
   };
   if (![box.x, box.y, box.width, box.height].every((value) => Number.isFinite(value))) {
-    return { ok: false, reason: "area", message: "A link needs a left, a top, a width and a height." };
+    return { ok: false, reason: "area", message: t("pdf-editor_0107") };
   }
   if (!(box.width > 0) || !(box.height > 0)) {
-    return { ok: false, reason: "area", message: "A link needs a width and a height." };
+    return { ok: false, reason: "area", message: t("pdf-editor_0108") };
   }
   if (box.width < MIN_LINK_SIZE || box.height < MIN_LINK_SIZE) {
-    return { ok: false, reason: "area", message: "A link area is too small to click. Make it at least 0.2% of the page each way." };
+    return { ok: false, reason: "area", message: t("pdf-editor_0109") };
   }
   if (box.x < 0 || box.y < 0 || box.x + box.width > 1.0001 || box.y + box.height > 1.0001) {
-    return { ok: false, reason: "area", message: "A link has to stay inside the page." };
+    return { ok: false, reason: "area", message: t("pdf-editor_0110") };
   }
   const targets = resolvePages(doc, opts);
   if (!targets.ok) return targets;
@@ -1975,7 +1975,7 @@ function addLink(doc, options) {
       page.node.addAnnot(doc.context.register(annot));
       added += 1;
     } catch (error) {
-      return { ok: false, reason: "link", message: `That link could not be added: ${pdfError(error)}` };
+      return { ok: false, reason: "link", message: t("pdf-editor_0111", { v1: pdfError(error) }) };
     }
   }
   return { ok: true, target, url: target === "url" ? url : "", to: target === "page" ? to : 0, pages: added };
@@ -2062,16 +2062,16 @@ function linkStyle(dict) {
 function removeLinks(doc, options) {
   const opts = options && typeof options === "object" ? options : {};
   const entries = linkEntries(doc);
-  if (!entries.length) return { ok: false, reason: "empty", message: "This PDF has no links to remove." };
+  if (!entries.length) return { ok: false, reason: "empty", message: t("pdf-editor_0112") };
   const total = entries.length;
   let picked;
   if (opts.all === true || str(opts.all) === "all") {
-    if (total > MAX_LINKS) return { ok: false, reason: "size", message: `This PDF has more than ${MAX_LINKS} links; remove them one at a time.` };
+    if (total > MAX_LINKS) return { ok: false, reason: "size", message: t("pdf-editor_0113", { v1: MAX_LINKS }) };
     picked = entries;
   } else {
     const index = Math.round(Number(opts.index));
     if (!Number.isFinite(index) || index < 1 || index > total) {
-      return { ok: false, reason: "index", message: `Link ${str(opts.index) || "?"} is not in this PDF (1 to ${total}).` };
+      return { ok: false, reason: "index", message: t("pdf-editor_0114", { v1: str(opts.index) || "?", v2: total }) };
     }
     picked = [entries[index - 1]];
   }
@@ -2101,14 +2101,14 @@ function removeLinks(doc, options) {
 function updateLink(doc, options) {
   const opts = options && typeof options === "object" ? options : {};
   const entries = linkEntries(doc);
-  if (!entries.length) return { ok: false, reason: "empty", message: "This PDF has no links to change." };
+  if (!entries.length) return { ok: false, reason: "empty", message: t("pdf-editor_0115") };
   const index = Math.round(Number(opts.index));
   if (!Number.isFinite(index) || index < 1 || index > entries.length) {
-    return { ok: false, reason: "index", message: `Link ${str(opts.index) || "?"} is not in this PDF (1 to ${entries.length}).` };
+    return { ok: false, reason: "index", message: t("pdf-editor_0114", { v1: str(opts.index) || "?", v2: entries.length }) };
   }
   const entry = entries[index - 1];
   const dict = doc.context.lookup(entry.ref, PDFDict);
-  if (!dict) return { ok: false, reason: "link", message: "That link could not be read back from this PDF." };
+  if (!dict) return { ok: false, reason: "link", message: t("pdf-editor_0116") };
   const pages = doc.getPages();
   const previous = linkAction(dict, pages, doc.context);
   const fromPage = entry.pageIndex + 1;
@@ -2118,13 +2118,13 @@ function updateLink(doc, options) {
   if (relocate) {
     const requested = Number(opts.page);
     if (!Number.isFinite(requested) || Math.round(requested) !== requested) {
-      return { ok: false, reason: "page", message: `Page ${str(opts.page) || "?"} is not in this PDF.` };
+      return { ok: false, reason: "page", message: t("pdf-editor_0010", { v1: str(opts.page) || "?" }) };
     }
     if (requested < 1 || requested > doc.getPageCount()) {
-      return { ok: false, reason: "page", message: `Page ${requested} is not in this PDF (1 to ${doc.getPageCount()}).` };
+      return { ok: false, reason: "page", message: t("pdf-editor_0117", { v1: requested, v2: doc.getPageCount() }) };
     }
     if (requested === fromPage) {
-      return { ok: false, reason: "samepage", message: `Link ${index} is already on page ${fromPage}. Pick a different page to move it to.` };
+      return { ok: false, reason: "samepage", message: t("pdf-editor_0118", { v1: index, v2: fromPage }) };
     }
     pageNumber = requested;
     page = doc.getPage(pageNumber - 1);
@@ -2137,20 +2137,20 @@ function updateLink(doc, options) {
     const area = typeof opts.area === "object" ? opts.area : {};
     const box = { x: Number(area.x), y: Number(area.y), width: Number(area.width), height: Number(area.height) };
     if (![box.x, box.y, box.width, box.height].every((value) => Number.isFinite(value))) {
-      return { ok: false, reason: "area", message: "A link area needs a left, a top, a width and a height." };
+      return { ok: false, reason: "area", message: t("pdf-editor_0119") };
     }
     if (!(box.width > 0) || !(box.height > 0)) {
-      return { ok: false, reason: "area", message: "A link needs a width and a height." };
+      return { ok: false, reason: "area", message: t("pdf-editor_0108") };
     }
     if (box.width < MIN_LINK_SIZE || box.height < MIN_LINK_SIZE) {
-      return { ok: false, reason: "area", message: "A link area is too small to click. Make it at least 0.2% of the page each way." };
+      return { ok: false, reason: "area", message: t("pdf-editor_0109") };
     }
     if (box.x < 0 || box.y < 0 || box.x + box.width > 1.0001 || box.y + box.height > 1.0001) {
-      return { ok: false, reason: "area", message: "A link has to stay inside the page." };
+      return { ok: false, reason: "area", message: t("pdf-editor_0110") };
     }
     const placed = displayRect(box, size.width, size.height, rotation);
     if (placed.x < -0.01 || placed.y < -0.01 || placed.x + placed.width > size.width + 0.01 || placed.y + placed.height > size.height + 0.01) {
-      return { ok: false, reason: "area", message: "A link has to stay inside the page." };
+      return { ok: false, reason: "area", message: t("pdf-editor_0110") };
     }
     rect = [placed.x, placed.y, placed.x + placed.width, placed.y + placed.height];
   }
@@ -2159,7 +2159,7 @@ function updateLink(doc, options) {
     const source = doc.getPage(entry.pageIndex);
     const current = displayArea(dict.lookupMaybe(PDFName.of("Rect"), PDFArray), source.getSize(), normalizedRotation(source.getRotation().angle));
     if (!(current.width > 0) || !(current.height > 0)) {
-      return { ok: false, reason: "area", message: "That link has no clickable area to carry to another page." };
+      return { ok: false, reason: "area", message: t("pdf-editor_0120") };
     }
     const placed = displayRect(current, size.width, size.height, rotation);
     rect = [placed.x, placed.y, placed.x + placed.width, placed.y + placed.height];
@@ -2172,26 +2172,26 @@ function updateLink(doc, options) {
   let styleName = "";
   if (wantsStyle) {
     const source = opts.style && typeof opts.style === "object" ? opts.style : null;
-    if (!source) return { ok: false, reason: "style", message: "A link style needs a width, a border, a dash or a highlight mode." };
+    if (!source) return { ok: false, reason: "style", message: t("pdf-editor_0121") };
     const given = {};
     if (source.width !== undefined && source.width !== null) {
       const width = Number(source.width);
       if (!Number.isFinite(width) || width <= 0 || width > MAX_LINK_BORDER) {
-        return { ok: false, reason: "style", message: `A link border needs a width above 0 and at most ${MAX_LINK_BORDER} points.` };
+        return { ok: false, reason: "style", message: t("pdf-editor_0122", { v1: MAX_LINK_BORDER }) };
       }
       given.width = width;
     }
     if (source.border !== undefined && source.border !== null) {
       const border = str(source.border);
       if (!Object.prototype.hasOwnProperty.call(LINK_BORDERS, border)) {
-        return { ok: false, reason: "style", message: "A link border style has to be solid, dashed, beveled, inset or underline." };
+        return { ok: false, reason: "style", message: t("pdf-editor_0123") };
       }
       given.border = border;
     }
     if (source.dash !== undefined && source.dash !== null) {
       const dash = str(source.dash);
       if (dash !== "custom" && !Object.prototype.hasOwnProperty.call(LINK_DASHES, dash)) {
-        return { ok: false, reason: "style", message: "A link dash has to be solid, dashed, dotted or custom." };
+        return { ok: false, reason: "style", message: t("pdf-editor_0124") };
       }
       given.dash = dash;
     }
@@ -2200,11 +2200,11 @@ function updateLink(doc, options) {
         ? source.pattern
         : typeof source.pattern === "string" ? str(source.pattern).trim().split(/[\s,]+/).filter(Boolean) : null;
       if (!raw || !raw.length || raw.length > MAX_LINK_DASH) {
-        return { ok: false, reason: "style", message: `A custom dash needs 1 to ${MAX_LINK_DASH} lengths.` };
+        return { ok: false, reason: "style", message: t("pdf-editor_0125", { v1: MAX_LINK_DASH }) };
       }
       const values = raw.map((value) => Number(value));
       if (!values.every((value) => Number.isFinite(value) && value > 0 && value <= MAX_LINK_DASH_VALUE)) {
-        return { ok: false, reason: "style", message: `A custom dash length has to be above 0 and at most ${MAX_LINK_DASH_VALUE}.` };
+        return { ok: false, reason: "style", message: t("pdf-editor_0126", { v1: MAX_LINK_DASH_VALUE }) };
       }
       given.pattern = values;
     }
@@ -2212,11 +2212,11 @@ function updateLink(doc, options) {
       if (source.phase === null || (typeof source.phase !== "number" && str(source.phase) === "")) {
         given.phase = null;
       } else if (typeof source.phase !== "number" && typeof source.phase !== "string") {
-        return { ok: false, reason: "style", message: `A dash phase has to be a single number from 0 to ${MAX_LINK_DASH_PHASE}.` };
+        return { ok: false, reason: "style", message: t("pdf-editor_0127", { v1: MAX_LINK_DASH_PHASE }) };
       } else {
         const phase = Number(str(source.phase));
         if (!Number.isFinite(phase) || phase < 0 || phase > MAX_LINK_DASH_PHASE) {
-          return { ok: false, reason: "style", message: `A dash phase has to be a single number from 0 to ${MAX_LINK_DASH_PHASE}.` };
+          return { ok: false, reason: "style", message: t("pdf-editor_0127", { v1: MAX_LINK_DASH_PHASE }) };
         }
         given.phase = phase;
       }
@@ -2224,19 +2224,19 @@ function updateLink(doc, options) {
     if (source.highlight !== undefined && source.highlight !== null) {
       const highlight = str(source.highlight);
       if (!Object.prototype.hasOwnProperty.call(LINK_HIGHLIGHTS, highlight)) {
-        return { ok: false, reason: "style", message: "A link highlight has to be none, invert, outline or push." };
+        return { ok: false, reason: "style", message: t("pdf-editor_0128") };
       }
       given.highlight = highlight;
     }
     if (!Object.keys(given).length) {
-      return { ok: false, reason: "empty", message: "Give the link a border width, a border style, a dash or a highlight mode." };
+      return { ok: false, reason: "empty", message: t("pdf-editor_0129") };
     }
     const current = linkStyle(dict);
     const currentName = linkBorderName(dict);
     const wantedDash = given.dash !== undefined ? given.dash : null;
     const wantedBorder = given.border !== undefined ? given.border : null;
     if (given.pattern && wantedDash !== "custom") {
-      return { ok: false, reason: "style", message: "A dash pattern only applies to a custom dash." };
+      return { ok: false, reason: "style", message: t("pdf-editor_0130") };
     }
     let pattern;
     if (wantedDash === "custom") pattern = given.pattern !== undefined ? given.pattern : current.pattern;
@@ -2244,16 +2244,16 @@ function updateLink(doc, options) {
     else if (wantedBorder === "dashed" && !current.pattern.length) pattern = LINK_DASHES.dashed;
     else pattern = given.pattern !== undefined ? given.pattern : current.pattern;
     if (wantedDash === "custom" && !pattern.length) {
-      return { ok: false, reason: "style", message: `A custom dash needs a pattern of 1 to ${MAX_LINK_DASH} lengths above 0.` };
+      return { ok: false, reason: "style", message: t("pdf-editor_0131", { v1: MAX_LINK_DASH }) };
     }
     let phase = current.phase !== undefined ? current.phase : null;
     if (given.phase !== undefined) phase = given.phase;
     if (given.phase !== undefined && given.phase !== null) {
       if (wantedDash && wantedDash !== "custom") {
-        return { ok: false, reason: "style", message: "A dash phase only applies to a custom dash." };
+        return { ok: false, reason: "style", message: t("pdf-editor_0132") };
       }
       if (!pattern.length || linkDashName(pattern) !== "custom") {
-        return { ok: false, reason: "style", message: "A dash phase needs a custom dash with its lengths." };
+        return { ok: false, reason: "style", message: t("pdf-editor_0133") };
       }
     }
     /* a dash that is no longer custom has no lengths left to phase */
@@ -2276,7 +2276,7 @@ function updateLink(doc, options) {
     if (phase !== null) style.phase = phase;
   }
   const retarget = opts.target !== undefined || opts.url !== undefined || opts.to !== undefined || opts.file !== undefined || opts.name !== undefined;
-  if (!rect && !retarget && !style) return { ok: false, reason: "empty", message: "Give the link a new area, a new address or a new style." };
+  if (!rect && !retarget && !style) return { ok: false, reason: "empty", message: t("pdf-editor_0134") };
   if (retarget && previous.kind === "other") {
     return {
       ok: false,
@@ -2299,56 +2299,56 @@ function updateLink(doc, options) {
   let replacement = null;
   if (retarget) {
     if (target !== "url" && target !== "page" && target !== "launch" && target !== "named" && target !== "remote") {
-      return { ok: false, reason: "target", message: "A link can open an address, a page, a launch file or a named destination." };
+      return { ok: false, reason: "target", message: t("pdf-editor_0135") };
     }
     if (target === "url" || target === "page") {
-      if (opts.file !== undefined) return { ok: false, reason: "target", message: "A file path only applies to a launch link." };
-      if (opts.name !== undefined) return { ok: false, reason: "target", message: "A destination name only applies to a named destination." };
+      if (opts.file !== undefined) return { ok: false, reason: "target", message: t("pdf-editor_0136") };
+      if (opts.name !== undefined) return { ok: false, reason: "target", message: t("pdf-editor_0137") };
     }
     if (target === "launch") {
-      if (opts.url !== undefined) return { ok: false, reason: "target", message: "A launch link takes a file path, not an address." };
-      if (opts.to !== undefined) return { ok: false, reason: "target", message: "A launch link takes a file path, not a page." };
-      if (opts.name !== undefined) return { ok: false, reason: "target", message: "A launch link takes a file path, not a destination name." };
-      if (typeof opts.file !== "string" || !file) return { ok: false, reason: "target", message: "Type the file a launch link opens." };
-      if (file.length > MAX_LINK_URL) return { ok: false, reason: "target", message: `A launch file path cannot be longer than ${MAX_LINK_URL} characters.` };
-      if (/[\u0000-\u001f\u007f]/.test(file)) return { ok: false, reason: "target", message: "A launch file path cannot contain a control character." };
+      if (opts.url !== undefined) return { ok: false, reason: "target", message: t("pdf-editor_0138") };
+      if (opts.to !== undefined) return { ok: false, reason: "target", message: t("pdf-editor_0139") };
+      if (opts.name !== undefined) return { ok: false, reason: "target", message: t("pdf-editor_0140") };
+      if (typeof opts.file !== "string" || !file) return { ok: false, reason: "target", message: t("pdf-editor_0141") };
+      if (file.length > MAX_LINK_URL) return { ok: false, reason: "target", message: t("pdf-editor_0142", { v1: MAX_LINK_URL }) };
+      if (/[\u0000-\u001f\u007f]/.test(file)) return { ok: false, reason: "target", message: t("pdf-editor_0143") };
     }
     if (target === "named") {
-      if (opts.url !== undefined) return { ok: false, reason: "target", message: "A named destination takes a name, not an address." };
-      if (opts.to !== undefined) return { ok: false, reason: "target", message: "A named destination takes a name, not a page." };
-      if (opts.file !== undefined) return { ok: false, reason: "target", message: "A named destination takes a name, not a file path." };
-      if (typeof opts.name !== "string" || !name) return { ok: false, reason: "target", message: "Type the destination name this link opens." };
-      if (name.length > MAX_LINK_NAME) return { ok: false, reason: "target", message: `A destination name cannot be longer than ${MAX_LINK_NAME} characters.` };
-      if (/[\u0000-\u001f\u007f]/.test(name)) return { ok: false, reason: "target", message: "A destination name cannot contain a control character." };
-      if (name.includes("/")) return { ok: false, reason: "target", message: "A destination name cannot contain a slash." };
+      if (opts.url !== undefined) return { ok: false, reason: "target", message: t("pdf-editor_0144") };
+      if (opts.to !== undefined) return { ok: false, reason: "target", message: t("pdf-editor_0145") };
+      if (opts.file !== undefined) return { ok: false, reason: "target", message: t("pdf-editor_0146") };
+      if (typeof opts.name !== "string" || !name) return { ok: false, reason: "target", message: t("pdf-editor_0147") };
+      if (name.length > MAX_LINK_NAME) return { ok: false, reason: "target", message: t("pdf-editor_0148", { v1: MAX_LINK_NAME }) };
+      if (/[\u0000-\u001f\u007f]/.test(name)) return { ok: false, reason: "target", message: t("pdf-editor_0149") };
+      if (name.includes("/")) return { ok: false, reason: "target", message: t("pdf-editor_0150") };
     }
     if (target === "remote") {
-      if (opts.url !== undefined) return { ok: false, reason: "target", message: "A remote go-to takes a file path and a destination, not an address." };
-      if (typeof opts.file !== "string" || !file) return { ok: false, reason: "target", message: "Type the file a remote go-to opens." };
-      if (file.length > MAX_LINK_URL) return { ok: false, reason: "target", message: `A remote file path cannot be longer than ${MAX_LINK_URL} characters.` };
-      if (/[\u0000-\u001f\u007f]/.test(file)) return { ok: false, reason: "target", message: "A remote file path cannot contain a control character." };
+      if (opts.url !== undefined) return { ok: false, reason: "target", message: t("pdf-editor_0151") };
+      if (typeof opts.file !== "string" || !file) return { ok: false, reason: "target", message: t("pdf-editor_0152") };
+      if (file.length > MAX_LINK_URL) return { ok: false, reason: "target", message: t("pdf-editor_0153", { v1: MAX_LINK_URL }) };
+      if (/[\u0000-\u001f\u007f]/.test(file)) return { ok: false, reason: "target", message: t("pdf-editor_0154") };
       if (opts.to !== undefined && opts.name !== undefined) {
-        return { ok: false, reason: "target", message: "A remote go-to names either a page or a destination name, not both." };
+        return { ok: false, reason: "target", message: t("pdf-editor_0155") };
       }
       if (opts.to !== undefined) {
         const remoteTo = Number(opts.to);
         if (!Number.isFinite(remoteTo) || Math.round(remoteTo) !== remoteTo || remoteTo < 1 || remoteTo > MAX_REMOTE_PAGE) {
-          return { ok: false, reason: "target", message: `A remote page has to be a whole number from 1 to ${MAX_REMOTE_PAGE}.` };
+          return { ok: false, reason: "target", message: t("pdf-editor_0156", { v1: MAX_REMOTE_PAGE }) };
         }
       } else if (typeof opts.name !== "string" || !name) {
-        return { ok: false, reason: "target", message: "Type the page or destination name this remote link opens." };
+        return { ok: false, reason: "target", message: t("pdf-editor_0157") };
       } else if (name.length > MAX_LINK_NAME) {
-        return { ok: false, reason: "target", message: `A remote destination name cannot be longer than ${MAX_LINK_NAME} characters.` };
+        return { ok: false, reason: "target", message: t("pdf-editor_0158", { v1: MAX_LINK_NAME }) };
       } else if (/[\u0000-\u001f\u007f]/.test(name)) {
-        return { ok: false, reason: "target", message: "A remote destination name cannot contain a control character." };
+        return { ok: false, reason: "target", message: t("pdf-editor_0159") };
       }
     }
     if (target === "url") {
-      if (!url) return { ok: false, reason: "empty", message: "Type the address the link should open." };
-      if (url.length > MAX_LINK_URL) return { ok: false, reason: "url", message: `A link address cannot be longer than ${MAX_LINK_URL} characters.` };
-      if (!/^https?:\/\/\S+$/i.test(url)) return { ok: false, reason: "scheme", message: "A link opens an http or https address only." };
+      if (!url) return { ok: false, reason: "empty", message: t("pdf-editor_0104") };
+      if (url.length > MAX_LINK_URL) return { ok: false, reason: "url", message: t("pdf-editor_0105", { v1: MAX_LINK_URL }) };
+      if (!/^https?:\/\/\S+$/i.test(url)) return { ok: false, reason: "scheme", message: t("pdf-editor_0106") };
     } else if (target === "page" && (!Number.isFinite(to) || to < 1 || to > doc.getPageCount())) {
-      return { ok: false, reason: "page", message: `Page ${str(opts.to) || "?"} is not in this PDF.` };
+      return { ok: false, reason: "page", message: t("pdf-editor_0010", { v1: str(opts.to) || "?" }) };
     }
     try {
       if (target === "url") {
@@ -2383,7 +2383,7 @@ function updateLink(doc, options) {
         replacement = { key: PDFName.of("A"), value: action };
       }
     } catch (error) {
-      return { ok: false, reason: "link", message: `That link could not be changed: ${pdfError(error)}` };
+      return { ok: false, reason: "link", message: t("pdf-editor_0160", { v1: pdfError(error) }) };
     }
   }
   try {
@@ -2416,7 +2416,7 @@ function updateLink(doc, options) {
       if (dict.get(PDFName.of("P"))) dict.set(PDFName.of("P"), page.ref);
     }
   } catch (error) {
-    return { ok: false, reason: "link", message: `That link could not be changed: ${pdfError(error)}` };
+    return { ok: false, reason: "link", message: t("pdf-editor_0160", { v1: pdfError(error) }) };
   }
   return {
     ok: true,
@@ -2515,8 +2515,8 @@ function readOutline(doc) {
  * the tree is cyclic.
  */
 function setOutline(doc, entries, options) {
-  if (!Array.isArray(entries)) return { ok: false, reason: "shape", message: "Bookmarks need a list of entries." };
-  if (entries.length > MAX_OUTLINE) return { ok: false, reason: "size", message: `Keep the bookmarks to ${MAX_OUTLINE} entries.` };
+  if (!Array.isArray(entries)) return { ok: false, reason: "shape", message: t("pdf-editor_0161") };
+  if (entries.length > MAX_OUTLINE) return { ok: false, reason: "size", message: t("pdf-editor_0162", { v1: MAX_OUTLINE }) };
   const opts = options && typeof options === "object" ? options : {};
   const zoomText = str(opts.zoom).trim();
   const topText = str(opts.top).trim();
@@ -2525,10 +2525,10 @@ function setOutline(doc, entries, options) {
     const zoom = zoomText ? Number(zoomText) : 0;
     const top = topText ? Number(topText) : 0;
     if (zoomText && (!Number.isFinite(zoom) || zoom < MIN_BOOKMARK_ZOOM || zoom > MAX_BOOKMARK_ZOOM)) {
-      return { ok: false, reason: "zoom", message: `Bookmark zoom has to be between ${MIN_BOOKMARK_ZOOM}% and ${MAX_BOOKMARK_ZOOM}%.` };
+      return { ok: false, reason: "zoom", message: t("pdf-editor_0163", { v1: MIN_BOOKMARK_ZOOM, v2: MAX_BOOKMARK_ZOOM }) };
     }
     if (topText && (!Number.isFinite(top) || top < 0 || top > 100)) {
-      return { ok: false, reason: "top", message: "A bookmark starts between 0% and 100% down the page." };
+      return { ok: false, reason: "top", message: t("pdf-editor_0164") };
     }
     view = { zoom: zoomText ? zoom : 0, top: topText ? top : 0 };
   }
@@ -2537,19 +2537,19 @@ function setOutline(doc, entries, options) {
   for (let index = 0; index < entries.length; index++) {
     const raw = entries[index] && typeof entries[index] === "object" ? entries[index] : {};
     const title = winAnsiText(raw.title).replace(/\s+/g, " ").trim();
-    if (!title) return { ok: false, reason: "title", message: `Bookmark ${index + 1} needs a title.` };
-    if (title.length > MAX_OUTLINE_TITLE) return { ok: false, reason: "title", message: `Bookmark ${index + 1} has a title longer than ${MAX_OUTLINE_TITLE} characters.` };
+    if (!title) return { ok: false, reason: "title", message: t("pdf-editor_0165", { v1: index + 1 }) };
+    if (title.length > MAX_OUTLINE_TITLE) return { ok: false, reason: "title", message: t("pdf-editor_0166", { v1: index + 1, v2: MAX_OUTLINE_TITLE }) };
     const page = Math.round(Number(raw.page));
     if (!Number.isFinite(page) || page < 1 || page > total) {
-      return { ok: false, reason: "page", message: `Bookmark ${index + 1} points at page ${str(raw.page) || "?"}, which is not in this PDF.` };
+      return { ok: false, reason: "page", message: t("pdf-editor_0167", { v1: index + 1, v2: str(raw.page) || "?" }) };
     }
     const level = Math.round(Number(raw.level) || 0);
     if (level < 0 || level > MAX_OUTLINE_DEPTH - 1) {
-      return { ok: false, reason: "level", message: `Bookmark ${index + 1} is nested too deeply; use at most ${MAX_OUTLINE_DEPTH} levels.` };
+      return { ok: false, reason: "level", message: t("pdf-editor_0168", { v1: index + 1, v2: MAX_OUTLINE_DEPTH }) };
     }
-    if (!index && level) return { ok: false, reason: "level", message: "The first bookmark has to be a top-level one." };
+    if (!index && level) return { ok: false, reason: "level", message: t("pdf-editor_0169") };
     if (index && level > rows[index - 1].level + 1) {
-      return { ok: false, reason: "level", message: `Bookmark ${index + 1} is nested under nothing; move it one level up.` };
+      return { ok: false, reason: "level", message: t("pdf-editor_0170", { v1: index + 1 }) };
     }
     rows.push({ title, page, level });
   }
@@ -2609,16 +2609,16 @@ function parseBookmarkText(text) {
   for (let index = 0; index < lines.length; index++) {
     const line = lines[index];
     if (!line.trim()) continue;
-    if (entries.length >= MAX_OUTLINE) return { ok: false, reason: "size", message: `Keep the bookmarks to ${MAX_OUTLINE} lines.` };
+    if (entries.length >= MAX_OUTLINE) return { ok: false, reason: "size", message: t("pdf-editor_0171", { v1: MAX_OUTLINE }) };
     const indent = line.match(/^[ \t]*/)[0].replace(/\t/g, "  ").length;
     const body = line.trim();
     const split = body.lastIndexOf("|");
-    if (split < 0) return { ok: false, reason: "format", message: `Bookmark line ${index + 1} needs a page, like "Introduction | 1".` };
+    if (split < 0) return { ok: false, reason: "format", message: t("pdf-editor_0172", { v1: index + 1 }) };
     const title = body.slice(0, split).trim();
     const page = Number(body.slice(split + 1).trim());
-    if (!title) return { ok: false, reason: "title", message: `Bookmark line ${index + 1} needs a title before the |.` };
+    if (!title) return { ok: false, reason: "title", message: t("pdf-editor_0173", { v1: index + 1 }) };
     if (!Number.isFinite(page) || !Number.isInteger(page)) {
-      return { ok: false, reason: "format", message: `Bookmark line ${index + 1} needs a whole page number after the |.` };
+      return { ok: false, reason: "format", message: t("pdf-editor_0174", { v1: index + 1 }) };
     }
     entries.push({ title, page, level: Math.floor(indent / 2) });
   }
@@ -2640,7 +2640,7 @@ async function savePdf(doc) {
     const bytes = await doc.save({ useObjectStreams: true, addDefaultPage: false });
     return { ok: true, bytes };
   } catch (error) {
-    return { ok: false, reason: "save", message: `The edited PDF could not be written: ${pdfError(error)}` };
+    return { ok: false, reason: "save", message: t("pdf-editor_0175", { v1: pdfError(error) }) };
   }
 }
 
@@ -2668,11 +2668,11 @@ async function prepareForPageCopy(doc, action) {
     const copy = await PDFDocument.load(serialized);
     const baked = await flattenForm(copy);
     if (!baked.ok) {
-      return { ok: false, reason: "form", message: `The form could not be flattened for the ${action}: ${baked.message}` };
+      return { ok: false, reason: "form", message: t("pdf-editor_0176", { v1: action, v2: baked.message }) };
     }
     return { ok: true, source: copy, flattened: true };
   } catch (error) {
-    return { ok: false, reason: "form", message: `The form could not be prepared for the ${action}: ${pdfError(error)}` };
+    return { ok: false, reason: "form", message: t("pdf-editor_0177", { v1: action, v2: pdfError(error) }) };
   }
 }
 
@@ -2683,7 +2683,7 @@ async function extractPdfPages(doc, indexes) {
     .map((value) => Math.round(Number(value)))
     .filter((value) => Number.isFinite(value) && value >= 0 && value < total);
   const unique = [...new Set(picked)].sort((a, b) => a - b);
-  if (!unique.length) return { ok: false, reason: "empty", message: "Select at least one page to extract." };
+  if (!unique.length) return { ok: false, reason: "empty", message: t("pdf-editor_0178") };
   const prepared = await prepareForPageCopy(doc, "extract");
   if (!prepared.ok) return prepared;
   try {
@@ -2693,7 +2693,7 @@ async function extractPdfPages(doc, indexes) {
     const bytes = await out.save({ useObjectStreams: true, addDefaultPage: false });
     return { ok: true, bytes, pages: unique.length, indexes: unique, flattened: prepared.flattened };
   } catch (error) {
-    return { ok: false, reason: "extract", message: `Those pages could not be extracted: ${pdfError(error)}` };
+    return { ok: false, reason: "extract", message: t("pdf-editor_0179", { v1: pdfError(error) }) };
   }
 }
 

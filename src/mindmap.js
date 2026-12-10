@@ -32,7 +32,7 @@ function isMarkmind(text) {
 function parseMarkmind(text) {
   const { frontmatter, body } = splitNote(text);
   const heading = /^#\s+(.+)$/m.exec(body);
-  const root = { text: heading ? heading[1].trim() : "Mind map", children: [] };
+  const root = { text: heading ? heading[1].trim() : t("mindmap_0003"), children: [] };
   const stack = [{ node: root, indent: -1 }];
   for (const line of body.split("\n")) {
     if (/^\s*#/.test(line)) continue;
@@ -129,20 +129,20 @@ function flattenMindmap(root) {
 
 function addChild(root, parentText, text) {
   const label = str(text).trim();
-  if (!label) return { ok: false, reason: "text", message: "A node needs text." };
+  if (!label) return { ok: false, reason: "text", message: t("mindmap_0004") };
   const tree = clone(root);
   const parent = str(parentText).trim() ? findWithParent(tree, parentText, null) : { node: tree, parent: null };
-  if (!parent) return { ok: false, reason: "parent", message: `There is no node named “${str(parentText).trim()}”.` };
+  if (!parent) return { ok: false, reason: "parent", message: t("mindmap_0005", { name: str(parentText).trim() }) };
   parent.node.children.push({ text: label, children: [] });
   return { ok: true, tree };
 }
 
 function renameNode(root, from, to) {
   const label = str(to).trim();
-  if (!label) return { ok: false, reason: "text", message: "A node needs text." };
+  if (!label) return { ok: false, reason: "text", message: t("mindmap_0004") };
   const tree = clone(root);
   const hit = findWithParent(tree, from, null);
-  if (!hit) return { ok: false, reason: "node", message: `There is no node named “${str(from).trim()}”.` };
+  if (!hit) return { ok: false, reason: "node", message: t("mindmap_0005", { name: str(from).trim() }) };
   hit.node.text = label;
   return { ok: true, tree };
 }
@@ -150,8 +150,8 @@ function renameNode(root, from, to) {
 function removeNode(root, text) {
   const tree = clone(root);
   const hit = findWithParent(tree, text, null);
-  if (!hit) return { ok: false, reason: "node", message: `There is no node named “${str(text).trim()}”.` };
-  if (!hit.parent) return { ok: false, reason: "root", message: "The central node cannot be removed." };
+  if (!hit) return { ok: false, reason: "node", message: t("mindmap_0005", { name: str(text).trim() }) };
+  if (!hit.parent) return { ok: false, reason: "root", message: t("mindmap_0006") };
   hit.parent.children = hit.parent.children.filter((child) => child !== hit.node);
   return { ok: true, tree };
 }
@@ -159,11 +159,11 @@ function removeNode(root, text) {
 function moveNode(root, text, parentText) {
   const tree = clone(root);
   const hit = findWithParent(tree, text, null);
-  if (!hit) return { ok: false, reason: "node", message: `There is no node named “${str(text).trim()}”.` };
-  if (!hit.parent) return { ok: false, reason: "root", message: "The central node cannot be moved." };
+  if (!hit) return { ok: false, reason: "node", message: t("mindmap_0005", { name: str(text).trim() }) };
+  if (!hit.parent) return { ok: false, reason: "root", message: t("mindmap_0007") };
   const target = findWithParent(tree, parentText, null);
-  if (!target) return { ok: false, reason: "parent", message: `There is no node named “${str(parentText).trim()}”.` };
-  if (contains(hit.node, target.node)) return { ok: false, reason: "cycle", message: "A node cannot move inside itself." };
+  if (!target) return { ok: false, reason: "parent", message: t("mindmap_0005", { name: str(parentText).trim() }) };
+  if (contains(hit.node, target.node)) return { ok: false, reason: "cycle", message: t("mindmap_0008") };
   hit.parent.children = hit.parent.children.filter((child) => child !== hit.node);
   target.node.children.push(hit.node);
   return { ok: true, tree };

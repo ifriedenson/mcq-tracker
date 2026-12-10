@@ -1,4 +1,5 @@
 "use strict";
+const { t, tp } = require("./strings");
 /*
  * Automatic links between JSON Canvas 1.0 nodes.
  *
@@ -128,20 +129,23 @@ function summarize(result) {
   const mentions = total - wikilinks;
   const bits = [];
   bits.push(total
-    ? total + (total === 1 ? " link" : " links") + " proposed (" + wikilinks + " wikilink" + (wikilinks === 1 ? "" : "s") + ", " + mentions + " mention" + (mentions === 1 ? "" : "s") + ")"
-    : "No new links");
-  if (result.skipped.existing.length) bits.push(result.skipped.existing.length + " already linked");
-  if (result.skipped.ambiguous.length) bits.push(result.skipped.ambiguous.length + " ambiguous");
-  if (result.skipped.self.length) bits.push(result.skipped.self.length + " self");
-  if (result.skipped.unresolved.length) bits.push(result.skipped.unresolved.length + " unresolved");
-  if (result.stats.limits) bits.push("work limits reached");
+    ? tp("canvas-auto-link-summary_proposed", total, {
+        wikilinks: tp("canvas-auto-link-summary_wikilinks", wikilinks),
+        mentions: tp("canvas-auto-link-summary_mentions", mentions),
+      })
+    : t("canvas-auto-link-summary_none"));
+  if (result.skipped.existing.length) bits.push(tp("canvas-auto-link-summary_existing", result.skipped.existing.length));
+  if (result.skipped.ambiguous.length) bits.push(tp("canvas-auto-link-summary_ambiguous", result.skipped.ambiguous.length));
+  if (result.skipped.self.length) bits.push(tp("canvas-auto-link-summary_self", result.skipped.self.length));
+  if (result.skipped.unresolved.length) bits.push(tp("canvas-auto-link-summary_unresolved", result.skipped.unresolved.length));
+  if (result.stats.limits) bits.push(t("canvas-auto-link-summary_limits"));
   return bits.join("; ") + ".";
 }
 
 /** Propose the missing edges for one validated board. Nothing is written here. */
 function proposeLinks(canvas) {
   if (!canvas || !Array.isArray(canvas.nodes) || !canvas.nodes.length) {
-    return { ok: false, reason: "empty", message: "That canvas has no cards." };
+    return { ok: false, reason: "empty", message: t("canvas-auto-link_0001") };
   }
   const nodes = canvas.nodes.slice().sort((a, b) => a.id.localeCompare(b.id));
   const byKey = new Map();
@@ -197,7 +201,7 @@ function proposeLinks(canvas) {
       to: target.id,
       via,
       title,
-      reason: via === "wikilink" ? "the text links [[" + title + "]]" : 'the text names "' + title + '"',
+      reason: via === "wikilink" ? t("canvas-auto-link_0003", { title }) : t("canvas-auto-link_0004", { title }),
     });
   };
 
@@ -328,7 +332,7 @@ function applyLinks(raw) {
   try {
     data = JSON.parse(raw);
   } catch (error) {
-    return { ok: false, reason: "json", message: "That file is not JSON Canvas." };
+    return { ok: false, reason: "json", message: t("canvas-auto-link_0002") };
   }
   const edges = Array.isArray(data.edges) ? data.edges.slice() : [];
   const used = new Set(edges.map((edge) => edge && edge.id));

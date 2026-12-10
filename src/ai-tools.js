@@ -8,6 +8,7 @@
  * the rest of AI generation.
  */
 const { str } = require("./util");
+const { t } = require("./strings");
 
 const TOOL_NAMES = ["create_question", "create_card", "update_section"];
 const SAFE_HEADINGS = ["stimulus", "question", "answer choices", "answer", "explanation", "my notes", "front", "back", "notes"];
@@ -57,15 +58,15 @@ function normalizeAnswer(value, choices) {
 function normalizeProposal(raw) {
   const item = raw && typeof raw === "object" ? raw : {};
   const tool = str(item.tool || item.action || item.type).trim().toLowerCase().replace(/[\s-]+/g, "_");
-  if (!TOOL_NAMES.includes(tool)) return { ok: false, error: `Unknown tool: ${tool || "(missing)"}.` };
+  if (!TOOL_NAMES.includes(tool)) return { ok: false, error: t("ai-tools_0008", { tool: tool || t("ai-tools_0009") }) };
 
   if (tool === "create_question") {
     const question = str(item.question || item.stem).trim();
     const choices = asChoices(item.choices);
     const answer = normalizeAnswer(item.answer, choices);
-    if (question.length < 5) return { ok: false, error: "A question needs at least five characters." };
-    if (choices.length < 2) return { ok: false, error: "A question needs at least two choices." };
-    if (!answer) return { ok: false, error: "A question needs an answer." };
+    if (question.length < 5) return { ok: false, error: t("ai-tools_0001") };
+    if (choices.length < 2) return { ok: false, error: t("ai-tools_0002") };
+    if (!answer) return { ok: false, error: t("ai-tools_0003") };
     return {
       ok: true,
       proposal: {
@@ -84,7 +85,7 @@ function normalizeProposal(raw) {
   if (tool === "create_card") {
     const front = str(item.front || item.prompt).trim();
     const back = str(item.back || item.answer).trim();
-    if (!front || !back) return { ok: false, error: "A card needs both a front and a back." };
+    if (!front || !back) return { ok: false, error: t("ai-tools_0004") };
     return {
       ok: true,
       proposal: {
@@ -100,9 +101,9 @@ function normalizeProposal(raw) {
   const path = str(item.path).trim().replace(/\\/g, "/").replace(/^\/+/, "");
   const heading = str(item.heading).trim();
   const content = str(item.content).trim();
-  if (!path || !/\.md$/i.test(path)) return { ok: false, error: "update_section needs a Markdown note path." };
-  if (!SAFE_HEADINGS.includes(heading.toLowerCase())) return { ok: false, error: `Heading "${heading}" is not on the allowed list.` };
-  if (!content) return { ok: false, error: "update_section needs content." };
+  if (!path || !/\.md$/i.test(path)) return { ok: false, error: t("ai-tools_0005") };
+  if (!SAFE_HEADINGS.includes(heading.toLowerCase())) return { ok: false, error: t("ai-tools_0010", { heading }) };
+  if (!content) return { ok: false, error: t("ai-tools_0006") };
   return { ok: true, proposal: { tool, path, heading, content } };
 }
 
@@ -114,7 +115,7 @@ function parseToolProposals(reply) {
     try {
       parsed = JSON.parse(block);
     } catch (e) {
-      errors.push("A tool block was not valid JSON.");
+      errors.push(t("ai-tools_0007"));
       continue;
     }
     const list = Array.isArray(parsed) ? parsed : parsed && Array.isArray(parsed.actions) ? parsed.actions : [parsed];
@@ -131,27 +132,27 @@ function proposalPreview(proposal) {
   const p = proposal || {};
   if (p.tool === "create_question") {
     return [
-      `Question: ${p.question}`,
-      ...p.choices.map((choice, index) => `  ${"ABCDEFGH"[index]}. ${choice}`),
-      `Answer: ${p.answer}`,
-      p.explanation ? `Explanation: ${p.explanation}` : "",
+      t("ai-tools_0013", { question: p.question }),
+      ...p.choices.map((choice, index) => t("ai-tools_0014", { letter: "ABCDEFGH"[index], choice })),
+      t("ai-tools_0015", { answer: p.answer }),
+      p.explanation ? t("ai-tools_0016", { explanation: p.explanation }) : "",
       [p.course, p.skill, p.difficulty].filter(Boolean).join(" · "),
     ]
       .filter(Boolean)
       .join("\n");
   }
-  if (p.tool === "create_card") return `Front: ${p.front}\nBack: ${p.back}\n${[p.deck, p.course].filter(Boolean).join(" · ")}`.trim();
-  return `Note: ${p.path}\nSection: ${p.heading}\n\n${p.content}`;
+  if (p.tool === "create_card") return [t("ai-tools_0017", { front: p.front }), t("ai-tools_0018", { back: p.back }), [p.deck, p.course].filter(Boolean).join(" · ")].filter(Boolean).join("\n").trim();
+  return [t("ai-tools_0019", { path: p.path }), t("ai-tools_0020", { heading: p.heading }), "", p.content].join("\n");
 }
 
 /** Replace exactly one safe body section. Frontmatter and other sections are untouched. */
 function replaceSection(text, heading, content) {
   const source = String(text || "");
   const name = str(heading).trim();
-  if (!SAFE_HEADINGS.includes(name.toLowerCase())) throw new Error(`Heading "${name}" is not allowed.`);
+  if (!SAFE_HEADINGS.includes(name.toLowerCase())) throw new Error(t("ai-tools_0011", { name }));
   const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const re = new RegExp(`(^##[ \\t]+${escaped}[ \\t]*\\r?\\n)([\\s\\S]*?)(?=^##[ \\t]+|(?![\\s\\S]))`, "mi");
-  if (!re.test(source)) throw new Error(`This note has no "## ${name}" section.`);
+  if (!re.test(source)) throw new Error(t("ai-tools_0012", { name }));
   return source.replace(re, (_match, head) => `${head}\n${str(content).trim()}\n\n`);
 }
 

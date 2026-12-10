@@ -5,6 +5,7 @@
  * original and dependency-free; no third-party source is copied.
  */
 const { boundedText, clampInt, hashString, localDate, str } = require("./util");
+const { t } = require("./strings");
 const { addDays, dayValue } = require("./study-tools");
 const courseIdentity = require("./course-identity");
 const { fencedQuizBlocks, parseQuizBlock } = require("./quiz-block");
@@ -35,17 +36,23 @@ const MAX_SOCRATIC = 100;
 const MAX_VOCAB = 1000;
 const VOCAB_LADDER = [1, 3, 7, 21, 60, 120];
 
-const FEYNMAN_STEPS = ["Explain it simply", "Find the gaps", "Simplify and connect", "Teach it back"];
+// Each step reads its label at use time, so a language switch is live.
+const FEYNMAN_STEPS = [
+  { toString: () => t("study-workspace_0001") },
+  { toString: () => t("study-workspace_0002") },
+  { toString: () => t("study-workspace_0003") },
+  { toString: () => t("study-workspace_0004") },
+];
 const FEYNMAN_KEYS = ["explain", "gaps", "simplify", "teach"];
 const FEYNMAN_DIMENSIONS = ["clarity", "accuracy", "simplicity"];
 const FLOW_STATUSES = ["inbox", "review", "understood"];
 const RECALL_MODES = ["headings", "fragments"];
 const SOCRATIC_STEPS = [
-  { key: "clarify", title: "Clarify the claim", prompt: "State the idea in one sentence. What exactly are you trying to understand?" },
-  { key: "assumptions", title: "Surface assumptions", prompt: "What must already be true for this idea to work? Which assumptions are weakest?" },
-  { key: "evidence", title: "Find the evidence", prompt: "What observation, example or source would support this? What would contradict it?" },
-  { key: "counterexample", title: "Test a counterexample", prompt: "Invent a case where the idea breaks. What does that case reveal?" },
-  { key: "synthesis", title: "Synthesize", prompt: "Explain the idea again, including the boundary you found and how you would teach it." },
+  { key: "clarify", get title() { return t("study-workspace_0005"); }, get prompt() { return t("study-workspace_0010"); } },
+  { key: "assumptions", get title() { return t("study-workspace_0006"); }, get prompt() { return t("study-workspace_0011"); } },
+  { key: "evidence", get title() { return t("study-workspace_0007"); }, get prompt() { return t("study-workspace_0012"); } },
+  { key: "counterexample", get title() { return t("study-workspace_0008"); }, get prompt() { return t("study-workspace_0013"); } },
+  { key: "synthesis", get title() { return t("study-workspace_0009"); }, get prompt() { return t("study-workspace_0014"); } },
 ];
 
 function enabledValue(value) {
@@ -1404,7 +1411,7 @@ function parseVocabLines(text) {
     if (!line || line.startsWith("#")) continue;
     const parts = line.split(/\s*\|\s*|\s*::\s*/).map((part) => part.trim());
     if (parts.length < 2 || !parts[0] || !parts[1]) {
-      issues.push(`Line ${index + 1}: use term | definition.`);
+      issues.push(t("study-workspace_0015", { line: index + 1 }));
       continue;
     }
     const word = { term: parts[0], definition: parts[1] };

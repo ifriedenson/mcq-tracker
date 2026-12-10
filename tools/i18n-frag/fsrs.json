@@ -1,1 +1,8 @@
-{}
+{
+  "fsrs_0001": {
+    "en": "A same-day FSRS result is stored as the next day because notes hold dates, not times.",
+    "es": "Un resultado FSRS del mismo día se guarda como el día siguiente porque las notas guardan fechas, no horas.",
+    "ctx": "same-day scheduling note",
+    "vars": []
+  }
+}

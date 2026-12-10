@@ -9,6 +9,8 @@
  * uses eval, Function, a DOM or an Obsidian API.
  */
 
+const { t } = require("./strings");
+
 const FORMULA_COMMENT = /^\s*(?:<!--\s*TBLFM:\s*(.*?)\s*-->|#\+TBLFM:\s*(.*?))\s*$/i;
 const MAX_FORMULA_LENGTH = 4000;
 const MAX_FORMULAS = 100;
@@ -29,10 +31,10 @@ function sameNumber(left, right) {
 
 function cell(table, row, column) {
   if (!table || !Array.isArray(table.rows) || !table.rows[row]) {
-    throw new Error(`Row ${row + 1} is outside the table.`);
+    throw new Error(t("table-formulas_0001", { row: row + 1 }));
   }
   const value = table.rows[row][column];
-  if (value === undefined) throw new Error(`Column ${column + 1} is outside the table.`);
+  if (value === undefined) throw new Error(t("table-formulas_0002", { column: column + 1 }));
   return value;
 }
 
@@ -87,20 +89,20 @@ function pad2(value) {
 /** `YYYY-MM-DD HH:mm` in local time, the shape upstream's `;dt` prints. */
 function formatDateTime(milliseconds) {
   const date = new Date(milliseconds);
-  if (!Number.isFinite(date.getTime())) throw new Error("The result is not a datetime.");
+  if (!Number.isFinite(date.getTime())) throw new Error(t("table-formulas_0003"));
   return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())} ${pad2(date.getHours())}:${pad2(date.getMinutes())}`;
 }
 
 /** A signed `hh:mm` duration, the shape upstream's `;hm` prints. */
 function formatDuration(milliseconds) {
-  if (!Number.isFinite(milliseconds)) throw new Error("The result is not a duration.");
+  if (!Number.isFinite(milliseconds)) throw new Error(t("table-formulas_0004"));
   const sign = milliseconds < 0 ? "-" : "";
   const minutes = Math.round(Math.abs(milliseconds) / 60000);
   return `${sign}${pad2(Math.floor(minutes / 60))}:${pad2(minutes % 60)}`;
 }
 
 function formatNumber(value) {
-  if (!Number.isFinite(value)) throw new Error("The result is not a finite number.");
+  if (!Number.isFinite(value)) throw new Error(t("table-formulas_0005"));
   const normal = Object.is(value, -0) ? 0 : value;
   return String(Number(normal.toPrecision(12)));
 }
@@ -130,7 +132,7 @@ function splitFormulas(value) {
     if (source[i] === "(") depth += 1;
     else if (source[i] === ")") depth = Math.max(0, depth - 1);
     if (depth === 0 && source.slice(i, i + 2) === "::") {
-      if (!current.trim()) throw new Error("An empty formula was found.");
+      if (!current.trim()) throw new Error(t("table-formulas_0006"));
       parts.push(current.trim());
       current = "";
       i += 1;
@@ -138,26 +140,26 @@ function splitFormulas(value) {
     }
     current += source[i];
   }
-  if (!current.trim()) throw new Error("An empty formula was found.");
+  if (!current.trim()) throw new Error(t("table-formulas_0006"));
   parts.push(current.trim());
-  if (parts.length > MAX_FORMULAS) throw new Error(`A table can have at most ${MAX_FORMULAS} formulas.`);
+  if (parts.length > MAX_FORMULAS) throw new Error(t("table-formulas_0007", { max: MAX_FORMULAS }));
   return parts;
 }
 
 /** Extract contiguous TBLFM comments immediately after a parsed table. */
 function parseTableFormulas(lines, table) {
-  if (!Array.isArray(lines) || !table) return fail("The table is no longer available.", "table");
+  if (!Array.isArray(lines) || !table) return fail(t("table-formulas_0008"), "table");
   let index = table.end + 1;
   const formulas = [];
   while (index < lines.length) {
     const match = FORMULA_COMMENT.exec(lines[index]);
     if (!match) break;
     const body = text(match[1] !== undefined ? match[1] : match[2]).trim();
-    if (body.length > MAX_FORMULA_LENGTH) return fail(`A formula is longer than ${MAX_FORMULA_LENGTH} characters.`);
+    if (body.length > MAX_FORMULA_LENGTH) return fail(t("table-formulas_0009", { max: MAX_FORMULA_LENGTH }));
     try {
       formulas.push(...splitFormulas(body));
     } catch (error) {
-      return fail(error && error.message ? error.message : "That formula could not be read.");
+      return fail(error && error.message ? error.message : t("table-formulas_0010"));
     }
     if (formulas.length > MAX_FORMULAS) return fail(`A table can have at most ${MAX_FORMULAS} formulas.`);
     index += 1;
@@ -172,10 +174,10 @@ function readRowToken(source, position) {
   if (source[index] === ">") return { token: { kind: "last" }, next: index + 1 };
   if (source[index] === "I" || source[index] === "i") return { token: { kind: "body" }, next: index + 1 };
   const match = /^([+-]?)(\d+)/.exec(source.slice(index));
-  if (!match) throw new Error("Expected a row after @ (use @1, @<, @>, @I, @-1 or @+1).");
+  if (!match) throw new Error(t("table-formulas_0011"));
   const value = Number(match[2]);
-  if (!Number.isInteger(value) || value < 0) throw new Error("That row number is invalid.");
-  if (!match[1] && value < 1) throw new Error("Table rows are numbered from 1.");
+  if (!Number.isInteger(value) || value < 0) throw new Error(t("table-formulas_0012"));
+  if (!match[1] && value < 1) throw new Error(t("table-formulas_0013"));
   return { token: match[1] ? { kind: "relative", value: match[1] === "-" ? -value : value } : { kind: "absolute", value }, next: index + match[0].length };
 }
 
@@ -185,10 +187,10 @@ function readColumnToken(source, position) {
   if (source[index] === "<") return { token: { kind: "first" }, next: index + 1 };
   if (source[index] === ">") return { token: { kind: "last" }, next: index + 1 };
   const match = /^([+-]?)(\d+)/.exec(source.slice(index));
-  if (!match) throw new Error("Expected a column after $ (use $1, $<, $>, $-1 or $+1).");
+  if (!match) throw new Error(t("table-formulas_0014"));
   const value = Number(match[2]);
-  if (!Number.isInteger(value) || value < 0) throw new Error("That column number is invalid.");
-  if (!match[1] && value < 1) throw new Error("Table columns are numbered from 1.");
+  if (!Number.isInteger(value) || value < 0) throw new Error(t("table-formulas_0015"));
+  if (!match[1] && value < 1) throw new Error(t("table-formulas_0016"));
   return { token: match[1] ? { kind: "relative", value: match[1] === "-" ? -value : value } : { kind: "absolute", value }, next: index + match[0].length };
 }
 
@@ -215,13 +217,13 @@ function readEndpoint(source, position) {
 
 function readReference(source, position) {
   const first = readEndpoint(source, position);
-  if (!first) throw new Error("Expected a cell reference such as @2$3, @< or $>.");
+  if (!first) throw new Error(t("table-formulas_0017"));
   let index = first.next;
   let second = null;
   if (source.slice(index, index + 2) === "..") {
     index += 2;
     const part = readEndpoint(source, index);
-    if (!part) throw new Error("Expected a reference after the range dots.");
+    if (!part) throw new Error(t("table-formulas_0018"));
     second = part.endpoint;
     index = part.next;
   }
@@ -244,12 +246,12 @@ function resolveColumn(token, destinationColumn, table) {
 }
 
 function ensureRow(table, row) {
-  if (!Number.isInteger(row) || row < 0 || row >= table.rows.length) throw new Error("A formula reference points outside the table.");
+  if (!Number.isInteger(row) || row < 0 || row >= table.rows.length) throw new Error(t("table-formulas_0019"));
   return row;
 }
 
 function ensureColumn(table, column) {
-  if (!Number.isInteger(column) || column < 0 || column >= table.columns) throw new Error("A formula reference points outside the table.");
+  if (!Number.isInteger(column) || column < 0 || column >= table.columns) throw new Error(t("table-formulas_0019"));
   return column;
 }
 
@@ -259,7 +261,7 @@ function cellList(table, rowStart, rowEnd, columnStart, columnEnd) {
   const firstColumn = ensureColumn(table, Math.min(columnStart, columnEnd));
   const lastColumn = ensureColumn(table, Math.max(columnStart, columnEnd));
   if ((lastRow - firstRow + 1) * (lastColumn - firstColumn + 1) > MAX_RANGE_CELLS) {
-    throw new Error(`A range cannot contain more than ${MAX_RANGE_CELLS} cells.`);
+    throw new Error(t("table-formulas_0020", { max: MAX_RANGE_CELLS }));
   }
   const cells = [];
   for (let row = firstRow; row <= lastRow; row += 1) {
@@ -279,7 +281,7 @@ function expressionRange(table, reference, destinationRow, destinationColumn) {
   const first = reference.first;
   const second = reference.second;
   if (second && ((first.rowOnly && second.columnOnly) || (first.columnOnly && second.rowOnly))) {
-    throw new Error("A range cannot go from a row to a column.");
+    throw new Error(t("table-formulas_0021"));
   }
   const firstRow = first.row ? resolveRow(first.row, destinationRow, table) : null;
   const secondRow = second.row ? resolveRow(second.row, destinationRow, table) : null;
@@ -296,11 +298,11 @@ function destinationCells(table, reference) {
   const first = reference.first;
   const second = reference.second;
   if (second && ((first.rowOnly && second.columnOnly) || (first.columnOnly && second.rowOnly))) {
-    throw new Error("A range cannot go from a row to a column.");
+    throw new Error(t("table-formulas_0021"));
   }
   const relative = (endpoint) => (endpoint.row && endpoint.row.kind === "relative") || (endpoint.column && endpoint.column.kind === "relative");
   if (relative(first) || (second && relative(second))) {
-    throw new Error("The destination cannot use a relative reference.");
+    throw new Error(t("table-formulas_0022"));
   }
   const firstRow = first.row ? resolveRow(first.row, 0, table) : null;
   const secondRow = second ? (second.row ? resolveRow(second.row, 0, table) : null) : null;
@@ -333,19 +335,19 @@ function parseDirective(value) {
   const fixed = /^%\.(\d+)f$/.exec(directive);
   if (fixed) {
     const digits = Number(fixed[1]);
-    if (!Number.isInteger(digits) || digits < 0 || digits > 20) return fail("Choose a decimal precision from 0 to 20.");
+    if (!Number.isInteger(digits) || digits < 0 || digits > 20) return fail(t("table-formulas_0023"));
     return { ok: true, directive: { kind: "fixed", digits } };
   }
   if (directive === "%d") return { ok: true, directive: { kind: "integer" } };
   if (directive === "dt") return { ok: true, directive: { kind: "datetime" } };
   if (directive === "hm") return { ok: true, directive: { kind: "duration" } };
-  return fail(`Unsupported TBLFM format "${directive}". Use ;%.2f, ;%d, ;dt or ;hm.`);
+  return fail(t("table-formulas_0024", { format: directive }));
 }
 
 function parseFormulaPart(value) {
   const part = text(value).trim();
   const equals = part.indexOf("=");
-  if (equals <= 0 || equals >= part.length - 1) throw new Error('A formula must look like "DEST=SOURCE".');
+  if (equals <= 0 || equals >= part.length - 1) throw new Error(t("table-formulas_0025"));
   const destination = part.slice(0, equals).trim();
   let expression = part.slice(equals + 1).trim();
   let directive = null;
@@ -356,7 +358,7 @@ function parseFormulaPart(value) {
     if (!parsed.ok) throw new Error(parsed.message);
     directive = parsed.directive;
   }
-  if (!expression) throw new Error("A formula needs a source expression.");
+  if (!expression) throw new Error(t("table-formulas_0026"));
   return { part, destination, expression, directive };
 }
 
@@ -380,16 +382,16 @@ function evaluateExpression(source, table, destinationRow, destinationColumn) {
     while (position < source.length && /\s/.test(source[position])) position += 1;
   };
   const error = (message) => {
-    throw new Error(`${message} (at character ${position + 1}).`);
+    throw new Error(t("table-formulas_0028", { message, character: position + 1 }));
   };
   const scalar = (value) => {
-    if (!value || value.kind !== "scalar") error("A range needs sum(), mean(), count(), min() or max().");
+    if (!value || value.kind !== "scalar") error(t("table-formulas_0027"));
     return value.value;
   };
   const number = (value) => {
     const raw = scalar(value);
     const parsed = numeric(raw);
-    if (!Number.isFinite(parsed)) error(`"${text(raw)}" is not a number.`);
+    if (!Number.isFinite(parsed)) error(t("table-formulas_0029", { value: text(raw) }));
     return parsed;
   };
 
@@ -402,7 +404,7 @@ function evaluateExpression(source, table, destinationRow, destinationColumn) {
     }
     while (position < source.length) {
       args.push(parseExpression());
-      if (args.length > MAX_FORMULA_ARGUMENTS) error(`A function can take at most ${MAX_FORMULA_ARGUMENTS} arguments.`);
+      if (args.length > MAX_FORMULA_ARGUMENTS) error(t("table-formulas_0030", { max: MAX_FORMULA_ARGUMENTS }));
       skip();
       if (source[position] === ",") {
         position += 1;
@@ -412,7 +414,7 @@ function evaluateExpression(source, table, destinationRow, destinationColumn) {
         position += 1;
         break;
       }
-      error("Expected a comma or closing parenthesis.");
+      error(t("table-formulas_0031"));
     }
     return args;
   };
@@ -447,21 +449,21 @@ function evaluateExpression(source, table, destinationRow, destinationColumn) {
 
   const parsePrimary = () => {
     skip();
-    if (position >= source.length) error("Expected a number, cell reference or function.");
+    if (position >= source.length) error(t("table-formulas_0032"));
     if (source[position] === "(") {
       position += 1;
       const inner = parseExpression();
       skip();
-      if (source[position] !== ")") error("Expected a closing parenthesis.");
+      if (source[position] !== ")") error(t("table-formulas_0033"));
       position += 1;
       return inner;
     }
     if (/[0-9.]/.test(source[position])) {
       const match = /^\d*\.?\d+(?:[eE][+-]?\d+)?/.exec(source.slice(position));
-      if (!match) error("Bad number.");
+      if (!match) error(t("table-formulas_0034"));
       position += match[0].length;
       const value = Number(match[0]);
-      if (!Number.isFinite(value)) error("Bad number.");
+      if (!Number.isFinite(value)) error(t("table-formulas_0034"));
       return { kind: "scalar", value };
     }
     if (source[position] === "@" || source[position] === "$") {
@@ -492,7 +494,7 @@ function evaluateExpression(source, table, destinationRow, destinationColumn) {
           return { kind: "scalar", value: values.length ? (name === "min" ? Math.min(...values) : Math.max(...values)) : 0 };
         }
         if (name === "if") {
-          if (args.length !== 3) error("if() needs a condition, a true value and a false value.");
+          if (args.length !== 3) error(t("table-formulas_0035"));
           const condition = scalar(args[0]);
           const conditionText = text(condition).trim();
           const conditionNumber = Number(conditionText);
@@ -500,20 +502,20 @@ function evaluateExpression(source, table, destinationRow, destinationColumn) {
           return truthy ? args[1] : args[2];
         }
         if (name === "round") {
-          if (args.length < 1 || args.length > 2) error("round() needs a value and an optional digit count.");
+          if (args.length < 1 || args.length > 2) error(t("table-formulas_0036"));
           const digits = args.length === 2 ? Math.max(0, Math.min(20, Math.round(number(args[1])))) : 0;
           return { kind: "scalar", value: Number(number(args[0]).toFixed(digits)) };
         }
         if (name === "abs") return { kind: "scalar", value: Math.abs(number(args[0] || { kind: "scalar", value: "" })) };
         if (name === "sqrt") return { kind: "scalar", value: Math.sqrt(number(args[0] || { kind: "scalar", value: "" })) };
-        error(`Unknown function "${name}".`);
+        error(t("table-formulas_0037", { name }));
       }
       if (name === "pi") return { kind: "scalar", value: Math.PI };
       if (name === "e") return { kind: "scalar", value: Math.E };
       if (name === "tau") return { kind: "scalar", value: Math.PI * 2 };
-      error(`Unknown function "${name}".`);
+      error(t("table-formulas_0037", { name }));
     }
-    error("Expected a number, cell reference or function.");
+    error(t("table-formulas_0032"));
     return { kind: "scalar", value: "" };
   };
 
@@ -582,16 +584,16 @@ function evaluateExpression(source, table, destinationRow, destinationColumn) {
   const parseExpression = () => parseComparison();
   const value = parseExpression();
   skip();
-  if (position < source.length) error("Unexpected input.");
+  if (position < source.length) error(t("table-formulas_0038"));
   return value;
 }
 
 function formatValue(value, directive) {
-  if (!value || value.kind !== "scalar") throw new Error("A formula must produce one value.");
+  if (!value || value.kind !== "scalar") throw new Error(t("table-formulas_0039"));
   const raw = value.value;
   if (directive) {
     const number = numeric(raw);
-    if (!Number.isFinite(number)) throw new Error(`"${text(raw)}" cannot be formatted as a number.`);
+    if (!Number.isFinite(number)) throw new Error(t("table-formulas_0040", { value: text(raw) }));
     if (directive.kind === "integer") return String(Math.round(number));
     if (directive.kind === "datetime") return formatDateTime(number);
     if (directive.kind === "duration") return formatDuration(number);
@@ -603,9 +605,9 @@ function formatValue(value, directive) {
 
 /** Apply parsed TBLFM formulas to a table, returning a detached new table. */
 function applyTableFormulas(table, formulas, escape) {
-  if (!table || !Array.isArray(table.rows)) return fail("The table is no longer available.", "table");
+  if (!table || !Array.isArray(table.rows)) return fail(t("table-formulas_0008"), "table");
   const list = Array.isArray(formulas) ? formulas : [];
-  if (!list.length) return fail("No TBLFM formula follows this table.", "no-formulas");
+  if (!list.length) return fail(t("table-formulas_0041"), "no-formulas");
   const rows = table.rows.map((row) => row.slice());
   const working = { ...table, rows, header: rows[0].slice() };
   let changed = false;
@@ -615,11 +617,11 @@ function applyTableFormulas(table, formulas, escape) {
     try {
       parsed = parseFormulaPart(part);
       const reference = readReference(parsed.destination, 0);
-      if (text(parsed.destination).slice(reference.next).trim()) throw new Error("The destination has trailing text.");
+      if (text(parsed.destination).slice(reference.next).trim()) throw new Error(t("table-formulas_0042"));
       destinations = destinationCells(working, reference.reference);
-      if (!destinations.length) throw new Error("The destination selects no cells.");
+      if (!destinations.length) throw new Error(t("table-formulas_0043"));
     } catch (error) {
-      return fail(`Formula "${part}": ${error && error.message ? error.message : "could not be read."}`);
+      return fail(t("table-formulas_0044", { formula: part, message: error && error.message ? error.message : t("table-formulas_0045") }));
     }
     for (const destination of destinations) {
       try {
@@ -631,7 +633,7 @@ function applyTableFormulas(table, formulas, escape) {
           changed = true;
         }
       } catch (error) {
-        return fail(`Formula "${part}": ${error && error.message ? error.message : "could not be evaluated."}`);
+        return fail(t("table-formulas_0044", { formula: part, message: error && error.message ? error.message : t("table-formulas_0046") }));
       }
     }
   }

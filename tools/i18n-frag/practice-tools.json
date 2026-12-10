@@ -252,5 +252,347 @@
     "es": "Cómo funcionan las herramientas, con los atajos de teclado.",
     "ctx": "tool tooltip",
     "vars": []
+  },
+  "practice-tools_short_timer": {
+    "en": "Timer",
+    "ctx": "compact tool label",
+    "vars": [],
+    "es": "Temporizador"
+  },
+  "practice-tools_short_eliminator": {
+    "en": "Cross out",
+    "ctx": "compact tool label",
+    "vars": [],
+    "es": "Tachar"
+  },
+  "practice-tools_short_highlights": {
+    "en": "Highlight",
+    "ctx": "compact tool label",
+    "vars": [],
+    "es": "Subrayar"
+  },
+  "practice-tools_short_linereader": {
+    "en": "Line reader",
+    "ctx": "compact tool label",
+    "vars": [],
+    "es": "Lector de líneas"
+  },
+  "practice-tools_short_calculator": {
+    "en": "Calculator",
+    "ctx": "compact tool label",
+    "vars": [],
+    "es": "Calculadora"
+  },
+  "practice-tools_short_reference": {
+    "en": "Reference",
+    "ctx": "compact tool label",
+    "vars": [],
+    "es": "Referencia"
+  },
+  "practice-tools_short_flag": {
+    "en": "Flag",
+    "ctx": "compact tool label",
+    "vars": [],
+    "es": "Marcar"
+  },
+  "practice-tools_short_questions": {
+    "en": "Questions",
+    "ctx": "compact tool label",
+    "vars": [],
+    "es": "Preguntas"
+  },
+  "practice-tools_short_zoom": {
+    "en": "Zoom",
+    "ctx": "compact tool label",
+    "vars": [],
+    "es": "Zoom"
+  },
+  "practice-tools_short_contrast": {
+    "en": "Contrast",
+    "ctx": "compact tool label",
+    "vars": [],
+    "es": "Contraste"
+  },
+  "practice-tools_short_expand": {
+    "en": "Expand",
+    "ctx": "compact tool label",
+    "vars": [],
+    "es": "Ampliar"
+  },
+  "practice-tools_short_help": {
+    "en": "Help",
+    "ctx": "compact tool label",
+    "vars": [],
+    "es": "Ayuda"
+  },
+  "practice-tools_group_area": {
+    "en": "Area and circumference",
+    "ctx": "reference sheet group",
+    "vars": [],
+    "es": "Área y circunferencia"
+  },
+  "practice-tools_group_volume": {
+    "en": "Volume",
+    "ctx": "reference sheet group",
+    "vars": [],
+    "es": "Volumen"
+  },
+  "practice-tools_group_triangles": {
+    "en": "Right triangles",
+    "ctx": "reference sheet group",
+    "vars": [],
+    "es": "Triángulos rectángulos"
+  },
+  "practice-tools_group_angles": {
+    "en": "Angles",
+    "ctx": "reference sheet group",
+    "vars": [],
+    "es": "Ángulos"
+  },
+  "practice-tools_group_quadratics": {
+    "en": "Quadratics",
+    "ctx": "reference sheet group",
+    "vars": [],
+    "es": "Cuadráticas"
+  },
+  "practice-tools_group_growth": {
+    "en": "Exponents and growth",
+    "ctx": "reference sheet group",
+    "vars": [],
+    "es": "Potencias y crecimiento"
+  },
+  "practice-tools_group_statistics": {
+    "en": "Statistics",
+    "ctx": "reference sheet group",
+    "vars": [],
+    "es": "Estadística"
+  },
+  "practice-tools_name_circle_area": {
+    "en": "Area of a circle",
+    "ctx": "reference sheet item",
+    "vars": [],
+    "es": "Área de un círculo"
+  },
+  "practice-tools_name_circumference": {
+    "en": "Circumference of a circle",
+    "ctx": "reference sheet item",
+    "vars": [],
+    "es": "Longitud de la circunferencia"
+  },
+  "practice-tools_name_rectangle": {
+    "en": "Area of a rectangle",
+    "ctx": "reference sheet item",
+    "vars": [],
+    "es": "Área de un rectángulo"
+  },
+  "practice-tools_name_triangle": {
+    "en": "Area of a triangle",
+    "ctx": "reference sheet item",
+    "vars": [],
+    "es": "Área de un triángulo"
+  },
+  "practice-tools_name_trapezoid": {
+    "en": "Area of a trapezoid",
+    "ctx": "reference sheet item",
+    "vars": [],
+    "es": "Área de un trapecio"
+  },
+  "practice-tools_name_arc": {
+    "en": "Arc length",
+    "ctx": "reference sheet item",
+    "vars": [],
+    "es": "Longitud de arco"
+  },
+  "practice-tools_name_sector": {
+    "en": "Area of a sector",
+    "ctx": "reference sheet item",
+    "vars": [],
+    "es": "Área de un sector"
+  },
+  "practice-tools_name_rectsolid": {
+    "en": "Rectangular solid",
+    "ctx": "reference sheet item",
+    "vars": [],
+    "es": "Ortoedro"
+  },
+  "practice-tools_name_cylinder": {
+    "en": "Cylinder",
+    "ctx": "reference sheet item",
+    "vars": [],
+    "es": "Cilindro"
+  },
+  "practice-tools_name_sphere": {
+    "en": "Sphere",
+    "ctx": "reference sheet item",
+    "vars": [],
+    "es": "Esfera"
+  },
+  "practice-tools_name_cone": {
+    "en": "Cone",
+    "ctx": "reference sheet item",
+    "vars": [],
+    "es": "Cono"
+  },
+  "practice-tools_name_pyramid": {
+    "en": "Pyramid",
+    "ctx": "reference sheet item",
+    "vars": [],
+    "es": "Pirámide"
+  },
+  "practice-tools_name_pythagoras": {
+    "en": "Pythagorean theorem",
+    "ctx": "reference sheet item",
+    "vars": [],
+    "es": "Teorema de Pitágoras"
+  },
+  "practice-tools_name_triangle45": {
+    "en": "45°–45°–90° sides",
+    "ctx": "reference sheet item",
+    "vars": [],
+    "es": "Lados 45°–45°–90°"
+  },
+  "practice-tools_name_triangle30": {
+    "en": "30°–60°–90° sides",
+    "ctx": "reference sheet item",
+    "vars": [],
+    "es": "Lados 30°–60°–90°"
+  },
+  "practice-tools_name_angle_triangle": {
+    "en": "Angles in a triangle",
+    "ctx": "reference sheet item",
+    "vars": [],
+    "es": "Ángulos de un triángulo"
+  },
+  "practice-tools_name_angle_circle": {
+    "en": "Angles in a circle",
+    "ctx": "reference sheet item",
+    "vars": [],
+    "es": "Ángulos de una circunferencia"
+  },
+  "practice-tools_name_degrees": {
+    "en": "Degrees to radians",
+    "ctx": "reference sheet item",
+    "vars": [],
+    "es": "Grados a radianes"
+  },
+  "practice-tools_name_quadratic": {
+    "en": "Quadratic formula",
+    "ctx": "reference sheet item",
+    "vars": [],
+    "es": "Fórmula cuadrática"
+  },
+  "practice-tools_name_discriminant": {
+    "en": "Discriminant",
+    "ctx": "reference sheet item",
+    "vars": [],
+    "es": "Discriminante"
+  },
+  "practice-tools_name_vertex": {
+    "en": "Vertex x-value",
+    "ctx": "reference sheet item",
+    "vars": [],
+    "es": "Valor x del vértice"
+  },
+  "practice-tools_name_product": {
+    "en": "Product rule",
+    "ctx": "reference sheet item",
+    "vars": [],
+    "es": "Regla del producto"
+  },
+  "practice-tools_name_power": {
+    "en": "Power rule",
+    "ctx": "reference sheet item",
+    "vars": [],
+    "es": "Regla de la potencia"
+  },
+  "practice-tools_name_growth": {
+    "en": "Exponential growth",
+    "ctx": "reference sheet item",
+    "vars": [],
+    "es": "Crecimiento exponencial"
+  },
+  "practice-tools_name_decay": {
+    "en": "Exponential decay",
+    "ctx": "reference sheet item",
+    "vars": [],
+    "es": "Decaimiento exponencial"
+  },
+  "practice-tools_name_mean": {
+    "en": "Mean",
+    "ctx": "reference sheet item",
+    "vars": [],
+    "es": "Media"
+  },
+  "practice-tools_name_probability": {
+    "en": "Probability",
+    "ctx": "reference sheet item",
+    "vars": [],
+    "es": "Probabilidad"
+  },
+  "practice-tools_name_rate": {
+    "en": "Rate",
+    "ctx": "reference sheet item",
+    "vars": [],
+    "es": "Tasa"
+  },
+  "practice-tools_formula_mean": {
+    "en": "sum of values ÷ number of values",
+    "ctx": "reference sheet formula in words",
+    "vars": [],
+    "es": "suma de los valores ÷ número de valores"
+  },
+  "practice-tools_formula_probability": {
+    "en": "favorable outcomes ÷ total outcomes",
+    "ctx": "reference sheet formula in words",
+    "vars": [],
+    "es": "casos favorables ÷ casos totales"
+  },
+  "practice-tools_formula_rate": {
+    "en": "distance = rate · time",
+    "ctx": "reference sheet formula in words",
+    "vars": [],
+    "es": "distancia = velocidad · tiempo"
+  },
+  "practice-tools_formula_angle_circle": {
+    "en": "360° = 2π radians",
+    "ctx": "reference sheet formula in words",
+    "vars": [],
+    "es": "360° = 2π radianes"
+  },
+  "practice-tools_formula_degrees": {
+    "en": "radians = degrees · π/180",
+    "ctx": "reference sheet formula in words",
+    "vars": [],
+    "es": "radianes = grados · π/180"
+  },
+  "practice-tools_dir_flag": {
+    "en": "Mark a question with the bookmark when you want to come back to it. The question menu lists every flagged and skipped question in this session.",
+    "ctx": "directions panel row",
+    "vars": [],
+    "es": "Marca una pregunta con el marcador cuando quieras volver a ella. El menú de preguntas lista todas las preguntas marcadas y omitidas de esta sesión."
+  },
+  "practice-tools_dir_eliminator": {
+    "en": "The option eliminator crosses out wrong choices. Click a crossed-out choice again to bring it back, and clear them all from the tool panel.",
+    "ctx": "directions panel row",
+    "vars": [],
+    "es": "El tachador de opciones tacha las opciones incorrectas. Pulsa otra vez una opción tachada para recuperarla y bórralas todas desde el panel de herramientas."
+  },
+  "practice-tools_dir_highlights": {
+    "en": "Highlights & notes keeps the text you select, a colour and your note for this question. It is stored in this practice session only.",
+    "ctx": "directions panel row",
+    "vars": [],
+    "es": "Subrayados y notas guarda el texto que seleccionas, un color y tu nota para esta pregunta. Solo se guarda en esta sesión de práctica."
+  },
+  "practice-tools_dir_linereader": {
+    "en": "The line reader shadows the passage except for the band under your pointer. The timer can be hidden, and it returns five minutes before a Quick Practice session ends.",
+    "ctx": "directions panel row",
+    "vars": [],
+    "es": "El lector de líneas oscurece el texto salvo la franja bajo el puntero. El temporizador se puede ocultar y vuelve cinco minutos antes de que termine una sesión de Práctica rápida."
+  },
+  "practice-tools_dir_local": {
+    "en": "The calculator and reference sheet are local: no network request, no account and no College Board code.",
+    "ctx": "directions panel row",
+    "vars": [],
+    "es": "La calculadora y la hoja de referencia son locales: sin peticiones de red, sin cuenta y sin código del College Board."
   }
 }

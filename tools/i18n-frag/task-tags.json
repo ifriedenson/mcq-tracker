@@ -1,1 +1,66 @@
-{}
+{
+  "task-tags_0001": {
+    "en": "Type the tag to rename.",
+    "es": "Escribe la etiqueta que quieres renombrar.",
+    "ctx": "tag rename refusal",
+    "vars": []
+  },
+  "task-tags_0002": {
+    "en": "Type the new tag name.",
+    "es": "Escribe el nombre nuevo de la etiqueta.",
+    "ctx": "tag rename refusal",
+    "vars": []
+  },
+  "task-tags_0003": {
+    "en": "The new tag is the same as the old one.",
+    "es": "La etiqueta nueva es igual que la anterior.",
+    "ctx": "tag rename refusal",
+    "vars": []
+  },
+  "task-tags_0004": {
+    "en": "No task uses #{source}.",
+    "es": "Ninguna tarea usa #{source}.",
+    "ctx": "tag rename refusal",
+    "vars": [
+      "source"
+    ]
+  },
+  "task-tags_0005.one": {
+    "en": "Renamed #{from} to #{to} on {count} task.",
+    "es": "Se renombró #{from} a #{to} en {count} tarea.",
+    "ctx": "tag rename summary",
+    "vars": [
+      "from",
+      "to",
+      "count"
+    ]
+  },
+  "task-tags_0005.other": {
+    "en": "Renamed #{from} to #{to} on {count} tasks.",
+    "es": "Se renombró #{from} a #{to} en {count} tareas.",
+    "ctx": "tag rename summary",
+    "vars": [
+      "from",
+      "to",
+      "count"
+    ]
+  },
+  "task-tags_0006.one": {
+    "en": "{count} task already had #{tag} and was merged.",
+    "es": "{count} tarea ya tenía #{tag} y se combinó.",
+    "ctx": "tag rename merge note",
+    "vars": [
+      "count",
+      "tag"
+    ]
+  },
+  "task-tags_0006.other": {
+    "en": "{count} tasks already had #{tag} and were merged.",
+    "es": "{count} tareas ya tenían #{tag} y se combinaron.",
+    "ctx": "tag rename merge note",
+    "vars": [
+      "count",
+      "tag"
+    ]
+  }
+}

@@ -34,5 +34,23 @@
     "vars": [
       "chars"
     ]
+  },
+  "ai-import-modal_0005": {
+    "en": "Turning a PDF, PowerPoint or Word file into question notes is the one everyday step that needs AI. Practice, timed tests, review and Today, flashcards, the calendar, assignments, and the reference and AP tools all work without it.",
+    "es": "Convertir un archivo PDF, PowerPoint o Word en notas de preguntas es el único paso diario que necesita IA. La práctica, los exámenes cronometrados, el repaso y Hoy, las tarjetas, el calendario, las tareas y las herramientas de referencia y AP funcionan sin ella.",
+    "ctx": "import help paragraph 1",
+    "vars": []
+  },
+  "ai-import-modal_0006": {
+    "en": "Direct AI uses your own provider key. OpenCode is the recommended desktop setup and can be installed right here; it keeps its own provider login and also works on phones through Direct AI. The file's text is sent to that provider, which may charge for long files.",
+    "es": "La IA directa usa tu propia clave de proveedor. OpenCode es la configuración recomendada en escritorio y puede instalarse aquí mismo; mantiene su propio inicio de sesión de proveedor y también funciona en móviles mediante IA directa. El texto del archivo se envía a ese proveedor, que puede cobrar por archivos largos.",
+    "ctx": "import help paragraph 2",
+    "vars": []
+  },
+  "ai-import-modal_0007": {
+    "en": "There is no offline PDF-to-question converter. Paste questions instead — Quick add works offline — or import ready-made flashcards (Quizlet, Kahoot, Moodle, QTI, GIFT, CSV or Markdown). Both stay local.",
+    "es": "No hay ningún convertidor sin conexión de PDF a preguntas. Pega las preguntas —el alta rápida funciona sin conexión— o importa tarjetas ya hechas (Quizlet, Kahoot, Moodle, QTI, GIFT, CSV o Markdown). Ambas opciones se quedan en local.",
+    "ctx": "import help paragraph 3",
+    "vars": []
   }
 }

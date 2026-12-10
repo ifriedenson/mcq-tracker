@@ -112,8 +112,8 @@ class RecentFilesView extends ItemView {
     });
     const pinFilter = controls.createEl("button", {
       cls: `qt-recent-filter${this.pinnedOnly ? " mod-cta" : ""}`,
-      text: this.pinnedOnly ? "Pinned only" : "Show pinned",
-      attr: { "aria-pressed": this.pinnedOnly ? "true" : "false", title: "Only show pinned files" },
+      text: this.pinnedOnly ? t("recent-files-view_0014") : t("recent-files-view_0015"),
+      attr: { "aria-pressed": this.pinnedOnly ? "true" : "false", title: t("recent-files-view_0016") },
     });
     pinFilter.addEventListener("click", () => {
       this.pinnedOnly = !this.pinnedOnly;
@@ -141,7 +141,7 @@ class RecentFilesView extends ItemView {
     if (!visible.length) {
       list.createDiv({
         cls: "qt-recent-empty",
-        text: this.pinnedOnly ? "No pinned files yet." : this.query ? "No recent file matches that filter." : "Open a note and it will appear here.",
+        text: this.pinnedOnly ? t("recent-files-view_0017") : this.query ? t("recent-files-view_0018") : t("recent-files-view_0019"),
       });
       return;
     }

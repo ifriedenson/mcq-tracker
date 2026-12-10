@@ -64,5 +64,32 @@
     "ctx": "prop text : @177",
     "vars": [],
     "es": "en"
+  },
+  "whisper-registry_0012": {
+    "en": "Local transcription needs the desktop app (it isn't available on mobile yet).",
+    "ctx": "desktop-only transcription message",
+    "vars": [],
+    "es": "La transcripción local necesita la aplicación de escritorio (todavía no está disponible en móvil)."
+  },
+  "whisper-registry_0013": {
+    "en": "this system",
+    "ctx": "unsupported build message fallback",
+    "vars": [],
+    "es": "este sistema"
+  },
+  "whisper-registry_0014": {
+    "en": "unknown",
+    "ctx": "unsupported build message fallback",
+    "vars": [],
+    "es": "desconocido"
+  },
+  "whisper-registry_0015": {
+    "en": "No official whisper.cpp build is published for {platform}/{arch}. Install whisper.cpp yourself (for example \"brew install whisper-cpp\" on macOS, or build it from source), then set the program path under Settings > Read aloud > Local transcription program.",
+    "ctx": "unsupported build message",
+    "vars": [
+      "platform",
+      "arch"
+    ],
+    "es": "No hay una compilación oficial de whisper.cpp publicada para {platform}/{arch}. Instala whisper.cpp por tu cuenta (por ejemplo, «brew install whisper-cpp» en macOS, o compílalo desde el código fuente) y luego indica la ruta del programa en Ajustes > Leer en voz alta > Programa de transcripción local."
   }
 }

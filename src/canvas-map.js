@@ -14,6 +14,7 @@
  * are placed in their own column so the layout never drops or overlaps a card.
  */
 const canvasMarkdown = require("./canvas-markdown");
+const { t } = require("./strings");
 
 const H_GAP = 120;
 const V_GAP = 40;
@@ -30,7 +31,7 @@ function boardOrder(a, b) {
 }
 
 function nameOf(node) {
-  if (!node) return "that card";
+  if (!node) return t("canvas-map_0001");
   return canvasMarkdown.labelOf(node);
 }
 
@@ -42,12 +43,12 @@ function nameOf(node) {
  */
 function resolveTree(canvas) {
   if (!canvas || !Array.isArray(canvas.nodes) || !canvas.nodes.length) {
-    return { ok: false, reason: "empty", message: "That canvas has no cards." };
+    return { ok: false, reason: "empty", message: t("canvas-map_0002") };
   }
   const nodes = canvas.nodes.slice().sort(boardOrder);
   // A group is a frame, not a card: the tree, the walk and the layout leave it where it is.
   const cards = nodes.filter((node) => node.type !== "group");
-  if (!cards.length) return { ok: false, reason: "cards", message: "That canvas has no cards to arrange." };
+  if (!cards.length) return { ok: false, reason: "cards", message: t("canvas-map_0003") };
   const byId = new Map(cards.map((node) => [node.id, node]));
   const parentOf = new Map();
   let cut = 0;
@@ -101,29 +102,29 @@ function resolveTree(canvas) {
  * edge of the tree instead of wrapping around.
  */
 function neighbour(tree, id, direction) {
-  if (!tree || !tree.byId) return { ok: false, reason: "tree", message: "That board has no tree." };
+  if (!tree || !tree.byId) return { ok: false, reason: "tree", message: t("canvas-map_0004") };
   const card = tree.byId.get(id);
-  if (!card) return { ok: false, reason: "card", message: "That card is not on this board." };
-  if (!DIRECTIONS.includes(direction)) return { ok: false, reason: "direction", message: `"${direction}" is not a mind-map direction.` };
+  if (!card) return { ok: false, reason: "card", message: t("canvas-map_0005") };
+  if (!DIRECTIONS.includes(direction)) return { ok: false, reason: "direction", message: t("canvas-map_0006", { direction }) };
   if (direction === "parent") {
     const parent = tree.parentOf.get(card.id);
-    if (!parent) return { ok: false, reason: "edge", message: `"${nameOf(card)}" is the root of this board.` };
+    if (!parent) return { ok: false, reason: "edge", message: t("canvas-map_0007", { name: nameOf(card) }) };
     return { ok: true, id: parent, card: tree.byId.get(parent), direction };
   }
   if (direction === "child") {
     const children = tree.childrenOf.get(card.id) || [];
-    if (!children.length) return { ok: false, reason: "edge", message: `"${nameOf(card)}" has no child card.` };
+    if (!children.length) return { ok: false, reason: "edge", message: t("canvas-map_0008", { name: nameOf(card) }) };
     return { ok: true, id: children[0].id, card: children[0], direction };
   }
   const parent = tree.parentOf.get(card.id);
   const siblings = parent ? tree.childrenOf.get(parent) || [] : tree.roots;
   const index = siblings.findIndex((node) => node.id === card.id);
-  if (index < 0) return { ok: false, reason: "card", message: `"${nameOf(card)}" has no sibling card.` };
+  if (index < 0) return { ok: false, reason: "card", message: t("canvas-map_0009", { name: nameOf(card) }) };
   const target = direction === "next" ? index + 1 : index - 1;
   if (target < 0 || target >= siblings.length) {
     const message = direction === "next"
-      ? `"${nameOf(card)}" is the last card in its branch.`
-      : `"${nameOf(card)}" is the first card in its branch.`;
+      ? t("canvas-map_0010", { name: nameOf(card) })
+      : t("canvas-map_0011", { name: nameOf(card) });
     return { ok: false, reason: "edge", message };
   }
   return { ok: true, id: siblings[target].id, card: siblings[target], direction };
@@ -230,7 +231,7 @@ function layoutCanvas(raw) {
   try {
     data = JSON.parse(raw);
   } catch (error) {
-    return { ok: false, reason: "json", message: "That file is not JSON Canvas." };
+    return { ok: false, reason: "json", message: t("canvas-map_0012") };
   }
   let changed = false;
   const nodes = (Array.isArray(data.nodes) ? data.nodes : []).map((node) => {

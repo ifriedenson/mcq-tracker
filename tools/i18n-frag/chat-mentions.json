@@ -6,5 +6,76 @@
       "path"
     ],
     "es": "{path}/"
+  },
+  "chat-mentions_0002": {
+    "en": "Only the first {max} mentions are attached.",
+    "es": "Solo se adjuntan las primeras {max} menciones.",
+    "ctx": "mention resolution warning",
+    "vars": [
+      "max"
+    ]
+  },
+  "chat-mentions_0003": {
+    "en": "The attached-note limit is {limit} characters; remaining notes were skipped.",
+    "es": "El límite de notas adjuntas es de {limit} caracteres; se omitieron las notas restantes.",
+    "ctx": "mention resolution warning",
+    "vars": [
+      "limit"
+    ]
+  },
+  "chat-mentions_0004": {
+    "en": "{path} was truncated to {limit} characters.",
+    "es": "{path} se truncó a {limit} caracteres.",
+    "ctx": "mention resolution warning",
+    "vars": [
+      "path",
+      "limit"
+    ]
+  },
+  "chat-mentions_0005": {
+    "en": "The {limit}-character attachment limit was reached.",
+    "es": "Se alcanzó el límite de adjuntos de {limit} caracteres.",
+    "ctx": "mention resolution warning",
+    "vars": [
+      "limit"
+    ]
+  },
+  "chat-mentions_0006": {
+    "en": "{path} had no readable text.",
+    "es": "{path} no tenía texto legible.",
+    "ctx": "mention resolution warning",
+    "vars": [
+      "path"
+    ]
+  },
+  "chat-mentions_0007": {
+    "en": "not found or unreadable",
+    "es": "no encontrado o ilegible",
+    "ctx": "mention missing reason",
+    "vars": []
+  },
+  "chat-mentions_0008": {
+    "en": "not found or no longer in the vault",
+    "es": "no encontrado o ya no está en la bóveda",
+    "ctx": "mention missing reason",
+    "vars": []
+  },
+  "chat-mentions_0009": {
+    "en": "reading is unavailable",
+    "es": "la lectura no está disponible",
+    "ctx": "mention missing reason",
+    "vars": []
+  },
+  "chat-mentions_0010": {
+    "en": "folder listing is unavailable",
+    "es": "el listado de carpetas no está disponible",
+    "ctx": "mention missing reason",
+    "vars": []
+  },
+  "chat-mentions_0011": {
+    "en": "no Markdown notes found",
+    "es": "no se encontraron notas Markdown",
+    "ctx": "mention missing reason",
+    "vars": []
   }
 }

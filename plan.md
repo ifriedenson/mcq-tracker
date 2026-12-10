@@ -1,6 +1,6 @@
 # MCQ Tracker → Ultimate Study Tool: Product & Integration Plan
 
-**Status: v1.310.4 (Dec 9, 2026).** One MIT, dependency-free Obsidian plugin
+**Status: v1.310.5 (Dec 10, 2026).** One MIT, dependency-free Obsidian plugin
 (`mcq-tracker`) covering exam practice, cards and vocabulary, courses and
 calendars, study planning, document ingestion, reference/STEM tools and an
 optional BYOK/OpenCode AI layer.
@@ -15,7 +15,7 @@ surfaces, so unfinished ideas are not disguised as checked work.
 
 **Verified at this commit:** `node --test` → 3,428 tests pass, 0 fail;
 `npm run check` clean (no dynamic code across 396 source files, vendor guard,
-bundle up to date); `main.js` generated from 397 modules at 4,840,103 bytes.
+bundle up to date); `main.js` generated from 397 modules at 4,909,985 bytes.
 Re-run both before quoting these numbers.
 
 **How to read this file.**

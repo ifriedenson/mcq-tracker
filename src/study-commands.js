@@ -8,6 +8,7 @@
  * allow it; a command is never a second, hidden way to read the vault.
  */
 const { str } = require("./util");
+const { t } = require("./strings");
 
 const MAX_STUDY_COMMANDS = 40;
 const MAX_COMMAND_NAME = 48;
@@ -15,20 +16,36 @@ const MAX_COMMAND_PROMPT = 2000;
 
 const STARTER_STUDY_COMMANDS = [
   {
-    name: "Explain simply",
-    prompt: "Explain {} in plain language. Give one concrete example, then ask me one short check question.",
+    get name() {
+      return t("study-commands_0001");
+    },
+    get prompt() {
+      return t("study-commands_0002");
+    },
   },
   {
-    name: "Quiz me",
-    prompt: "Write three short questions about {}. Do not reveal the answers until I ask for them.",
+    get name() {
+      return t("study-commands_0003");
+    },
+    get prompt() {
+      return t("study-commands_0004");
+    },
   },
   {
-    name: "Make flashcards",
-    prompt: "Turn {} into five flashcards. For each, write Front and Back on its own line. Keep the wording concise.",
+    get name() {
+      return t("study-commands_0005");
+    },
+    get prompt() {
+      return t("study-commands_0006");
+    },
   },
   {
-    name: "Find gaps",
-    prompt: "Read {}. Name the two ideas a learner is most likely to confuse, then give one check question for each.",
+    get name() {
+      return t("study-commands_0007");
+    },
+    get prompt() {
+      return t("study-commands_0008");
+    },
   },
 ];
 

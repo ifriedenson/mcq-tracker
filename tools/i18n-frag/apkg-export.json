@@ -10,5 +10,21 @@
     "ctx": "returned text @257",
     "vars": [],
     "es": "Paquete Anki: guarda el .apkg y ábrelo con Archivo → Importar en Anki. Las tarjetas básicas, inversas, cloze y de opción múltiple se escriben como notas normales; las imágenes y el audio no se incluyen. Anki programará las tarjetas importadas como nuevas."
+  },
+  "apkg-export_0003.one": {
+    "en": "{count} card references images or audio. The .apkg export is text only; add those files in Anki if you need them.",
+    "ctx": "media warning for one card",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} tarjeta hace referencia a imágenes o audio. La exportación .apkg es solo texto; añade esos archivos en Anki si los necesitas."
+  },
+  "apkg-export_0003.other": {
+    "en": "{count} cards reference images or audio. The .apkg export is text only; add those files in Anki if you need them.",
+    "ctx": "media warning",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} tarjetas hacen referencia a imágenes o audio. La exportación .apkg es solo texto; añade esos archivos en Anki si los necesitas."
   }
 }

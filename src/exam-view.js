@@ -238,7 +238,7 @@ class TestView extends ItemView {
     }
     this.items = items;
     const fallbackMinutes = Math.max(1, Math.round(plan.allowedSeconds / 60));
-    const specs = plan.sections.length ? plan.sections : [{ name: "Section 1", count: items.length, minutes: fallbackMinutes }];
+    const specs = plan.sections.length ? plan.sections : [{ name: t("exam-view_0126", { n: 1 }), count: items.length, minutes: fallbackMinutes }];
     this.sections = buildSections(items, specs, plan.startedAt);
     plan.sections.forEach((saved, i) => {
       if (this.sections[i] && saved.endAt > 0) this.sections[i].endAt = saved.endAt;
@@ -375,7 +375,7 @@ class TestView extends ItemView {
       if (this.phase === "test") this.renderTest(root);
       else if (this.phase === "review") this.renderReview(root);
       else if (this.phase === "setup") this.renderSetup(root);
-      else root.createDiv({ cls: "qt-hint", text: this.phase === "saving" ? "Saving your results..." : "Getting your questions ready..." });
+      else root.createDiv({ cls: "qt-hint", text: this.phase === "saving" ? t("exam-view_0127") : t("exam-view_0128") });
     } catch (e) {
       // Never leave a blank tab: show what went wrong and a way back to the start screen.
       console.error("MCQ Tracker: the timed test view failed to draw", e);
@@ -532,9 +532,9 @@ class TestView extends ItemView {
     const bpRow = root.createDiv({ cls: "qt-row" });
     const saveBp = bpRow.createEl("button", { text: t("exam-view_0041"), cls: "qt-grow" });
     saveBp.addEventListener("click", () => {
-      new NameModal(this.app, "Save test blueprint", "", async (name) => {
+      new NameModal(this.app, t("exam-view_0129"), "", async (name) => {
         const sections = draft.map((section, i) => ({
-          name: str(section.name).trim() || `Section ${i + 1}`,
+          name: str(section.name).trim() || t("exam-view_0126", { n: i + 1 }),
           count: Math.max(1, parseInt(section.count, 10) || 1),
           minutes: Math.max(1, parseInt(section.minutes, 10) || 1),
         }));
@@ -563,7 +563,7 @@ class TestView extends ItemView {
     go.disabled = !pool.length && !(Math.max(0, parseInt(frqIn.value, 10) || 0));
     go.addEventListener("click", () => {
       const sections = draft.map((section, i) => ({
-        name: str(section.name).trim() || `Section ${i + 1}`,
+        name: str(section.name).trim() || t("exam-view_0126", { n: i + 1 }),
         count: Math.max(1, parseInt(section.count, 10) || 1),
         minutes: Math.max(1, parseInt(section.minutes, 10) || 1),
       }));
@@ -734,8 +734,8 @@ class TestView extends ItemView {
     const bar = root.createDiv({ cls: "qt-bar qt-exam-bar" });
     const kind = it.mode === "frq" ? " · FRQ" : "";
     const metaText = section && this.sections.length > 1
-      ? `${section.name} · Question ${this.idx - section.start + 1} of ${section.count}${kind}`
-      : `Question ${this.idx + 1} of ${this.items.length}${kind}`;
+      ? `${t("exam-view_0130", { section: section.name, n: this.idx - section.start + 1, total: section.count })}${kind}`
+      : `${t("exam-view_0131", { n: this.idx + 1, total: this.items.length })}${kind}`;
     bar.createDiv({ cls: "qt-meta", text: metaText });
     const timerWrap = bar.createDiv({ cls: "qt-timer-wrap" });
     this.timerEl = timerWrap.createSpan({ cls: "qt-timer" });
@@ -757,7 +757,7 @@ class TestView extends ItemView {
     const paintFlag = () => {
       fb.empty();
       setIcon(fb.createSpan({ cls: "qt-flag-ic" }), it.flagged ? "bookmark-check" : "bookmark");
-      fb.createSpan({ text: it.flagged ? "Marked for review" : "Mark for review" });
+      fb.createSpan({ text: it.flagged ? t("exam-view_0132") : t("practice-tools_0007") });
       fb.toggleClass("is-on", !!it.flagged);
     };
     paintFlag();
@@ -836,7 +836,7 @@ class TestView extends ItemView {
         order: it.matchOrder && it.matchOrder.length ? it.matchOrder : pairs.map((_pair, i) => i),
         picks: parsePicks(it.sel),
         renderLeft: (text, el) => renderMarkdownInto(this.app, text, el, path, this),
-        hint: "Match every item.",
+        hint: t("exam-view_0125"),
         onChange: (index, value) => {
           const width = pairs.length;
           const next = parsePicks(it.sel);
@@ -874,7 +874,7 @@ class TestView extends ItemView {
     confRow.createDiv({ cls: "qt-label", text: t("exam-view_0050") });
     const confChips = confRow.createDiv({ cls: "qt-chips" });
     const confBtns = [];
-    const confLabels = (p.settings.confidenceLabels || ["Guessing", "Probably Right", "Confident"]).slice(0, 3);
+    const confLabels = (p.settings.confidenceLabels || [t("analytics_conf_1"), t("analytics_conf_2"), t("analytics_conf_3")]).slice(0, 3);
     const paintConf = () => {
       for (const { btn, value } of confBtns) {
         const on = Number(it.conf) === value;
@@ -916,7 +916,7 @@ class TestView extends ItemView {
     prev.addEventListener("click", () => this.go(this.idx - 1));
     const last = this.idx === navEnd - 1;
     const moreSections = this.sectionIdx < this.sections.length - 1;
-    const nextLabel = last ? (moreSections ? "Next section" : "Finish test") : "Next";
+    const nextLabel = last ? (moreSections ? t("exam-view_0134") : t("exam-view_0043")) : t("exam-view_0133");
     const next = row.createEl("button", { text: nextLabel, cls: `qt-grow ${last && !moreSections ? "mod-cta" : ""}` });
     next.addEventListener("click", () => {
       if (!last) return this.go(this.idx + 1);
@@ -932,15 +932,15 @@ class TestView extends ItemView {
     const blank = this.items.filter((it) => !itemAnswered(it)).length;
     if (blank) {
       const ok = await this.plugin.askConfirm(
-        "Finish the test?",
-        `${blank} item${blank === 1 ? " has" : "s have"} no answer. Blank objective items count as wrong and are not logged as attempts; blank written responses stay ungraded.`,
-        "Finish"
+        t("exam-view_0135"),
+        tp("exam-view_0136", blank),
+        t("exam-view_0152")
       );
       if (!ok) return;
     } else {
       /* Nothing is blank, but a submit cannot be undone: ask once with the real
          count, and let Keep going put the reader back on the test untouched. */
-      const ok = await this.plugin.askConfirm("Submit?", `All ${this.items.length} are answered.`, "Submit", "Keep going");
+      const ok = await this.plugin.askConfirm(t("exam-view_0137"), t("exam-view_0138", { count: this.items.length }), t("practice-view_0101"), t("exam-view_0139"));
       if (!ok) {
         if (this.finishBtn && typeof this.finishBtn.focus === "function") this.finishBtn.focus();
         return;
@@ -956,7 +956,7 @@ class TestView extends ItemView {
     this.phase = "saving";
     this.render();
     const now = new Date();
-    const confLabels = (p.settings.confidenceLabels || ["Guessing", "Probably Right", "Confident"]).slice(0, 3);
+    const confLabels = (p.settings.confidenceLabels || [t("analytics_conf_1"), t("analytics_conf_2"), t("analytics_conf_3")]).slice(0, 3);
     const confidenceLevels = confLabels.map((label, index) => ({ value: index + 1, label, total: 0, correct: 0 }));
     let rated = 0;
     let correct = 0;
@@ -1046,7 +1046,7 @@ class TestView extends ItemView {
       button.setText(t("exam-view_0004"));
     }
     try {
-      const deck = str(this.result && this.result.course) || "Test misses";
+      const deck = str(this.result && this.result.course) || t("exam-view_0140");
       const made = await this.plugin.createCardsFromMissed(missed, { deck });
       new Notice(made ? tp("exam-view_0084", made, { deck }) : t("exam-view_0085"), 8000);
       if (button) {
@@ -1070,22 +1070,22 @@ class TestView extends ItemView {
   renderReview(root) {
     const p = this.plugin;
     const r = this.result;
-    root.createEl("h2", { text: r.timeUp ? "Time's up" : "Test finished" });
+    root.createEl("h2", { text: r.timeUp ? t("exam-view_0141") : t("exam-view_0142") });
     const pct = r.total ? r.correct / r.total : 0;
     const passScore = normalizePassScore(r.passScore);
     const passed = passScore ? !r.total || !!r.passed : !r.total || pct >= 0.7;
     const card = root.createDiv({ cls: `qt-banner ${passed ? "is-correct" : "is-wrong"}` });
     const bannerBits = [
-      r.total ? `${r.correct} of ${r.total} objective correct (${fmtPct(pct)})` : "No objective items",
-      r.frqTotal ? `${r.frqTotal} written response${r.frqTotal === 1 ? "" : "s"} to grade` : "",
+      r.total ? t("exam-view_0143", { correct: r.correct, total: r.total, pct: fmtPct(pct) }) : t("exam-view_0144"),
+      r.frqTotal ? tp("exam-view_0145", r.frqTotal) : "",
     ].filter(Boolean);
     card.createDiv({ cls: "qt-banner-title", text: bannerBits.join(" · ") });
     const passText = passScore
-      ? `Pass mark ${passScore}% · ${r.total ? (r.passed ? "Passed" : "Not passed") : "No objective items"}`
+      ? t("exam-view_0146", { score: passScore, result: r.total ? (r.passed ? t("exam-view_0147") : t("exam-view_0148")) : t("exam-view_0144") })
       : "";
     card.createDiv({
       cls: "qt-banner-sub",
-      text: [`Answered ${r.answered}${r.frqTotal ? ` + ${r.frqAnswered} written` : ""}`, `${fmtClock(r.usedSeconds)} used of ${fmtClock(r.allowed)}`, passText]
+      text: [`${t("exam-view_0149", { count: r.answered })}${r.frqTotal ? ` ${t("exam-view_0150", { count: r.frqAnswered })}` : ""}`, t("exam-view_0151", { used: fmtClock(r.usedSeconds), allowed: fmtClock(r.allowed) }), passText]
         .filter(Boolean)
         .join(" · "),
     });

@@ -1,1 +1,151 @@
-{}
+{
+  "local-models_0001": {
+    "en": "Install Ollama from ollama.com and start it.",
+    "ctx": "Ollama setup step",
+    "vars": [],
+    "es": "Instala Ollama desde ollama.com y arráncalo."
+  },
+  "local-models_0002": {
+    "en": "Pull a chat model once while online; it is stored on this computer.",
+    "ctx": "Ollama setup step",
+    "vars": [],
+    "es": "Descarga un modelo de chat una vez con conexión; se guarda en este ordenador."
+  },
+  "local-models_0003": {
+    "en": "Type the tag you pulled as the model name, for example gemma4:12b.",
+    "ctx": "Ollama setup step",
+    "vars": [],
+    "es": "Escribe la etiqueta que descargaste como nombre del modelo, por ejemplo gemma4:12b."
+  },
+  "local-models_0004": {
+    "en": "Set OLLAMA_CONTEXT_LENGTH=32768 before starting Ollama so long passages are not cut to its 4096-token default.",
+    "ctx": "Ollama setup note",
+    "vars": [],
+    "es": "Define OLLAMA_CONTEXT_LENGTH=32768 antes de arrancar Ollama para que los pasajes largos no se recorten a su valor por defecto de 4096 tokens."
+  },
+  "local-models_0005": {
+    "en": "Set OLLAMA_NO_CLOUD=1 to keep Ollama local; cloud tags such as gemma4:31b-cloud are not offline.",
+    "ctx": "Ollama setup note",
+    "vars": [],
+    "es": "Define OLLAMA_NO_CLOUD=1 para mantener Ollama en local; las etiquetas en la nube como gemma4:31b-cloud no funcionan sin conexión."
+  },
+  "local-models_0006": {
+    "en": "Install LM Studio, download a chat model (a Gemma 4 GGUF or MLX build) and load it.",
+    "ctx": "LM Studio setup step",
+    "vars": [],
+    "es": "Instala LM Studio, descarga un modelo de chat (una compilación GGUF o MLX de Gemma 4) y cárgalo."
+  },
+  "local-models_0007": {
+    "en": "Open the Developer tab and press Start server, or run lms server start.",
+    "ctx": "LM Studio setup step",
+    "vars": [],
+    "es": "Abre la pestaña Developer y pulsa Start server, o ejecuta lms server start."
+  },
+  "local-models_0008": {
+    "en": "Type the model identifier LM Studio shows as the model name.",
+    "ctx": "LM Studio setup step",
+    "vars": [],
+    "es": "Escribe el identificador de modelo que muestra LM Studio como nombre del modelo."
+  },
+  "local-models_0009": {
+    "en": "The default address is http://localhost:1234/v1; change the base URL if you use another port.",
+    "ctx": "LM Studio setup note",
+    "vars": [],
+    "es": "La dirección por defecto es http://localhost:1234/v1; cambia la URL base si usas otro puerto."
+  },
+  "local-models_0010": {
+    "en": "Download a GGUF model, or let llama-server fetch one with -hf.",
+    "ctx": "llama.cpp setup step",
+    "vars": [],
+    "es": "Descarga un modelo GGUF, o deja que llama-server descargue uno con -hf."
+  },
+  "local-models_0011": {
+    "en": "Start llama-server with --port 9931. Older builds default to 8080, so use the port you pass.",
+    "ctx": "llama.cpp setup step",
+    "vars": [],
+    "es": "Arranca llama-server con --port 9931. Las compilaciones antiguas usan 8080 por defecto, así que usa el puerto que indiques."
+  },
+  "local-models_0012": {
+    "en": "Type the model name you loaded as the model name.",
+    "ctx": "llama.cpp setup step",
+    "vars": [],
+    "es": "Escribe el nombre del modelo que cargaste como nombre del modelo."
+  },
+  "local-models_0013": {
+    "en": "Add --offline to refuse network access once the model is on disk.",
+    "ctx": "llama.cpp setup note",
+    "vars": [],
+    "es": "Añade --offline para rechazar el acceso a la red cuando el modelo ya esté en disco."
+  },
+  "local-models_0014": {
+    "en": "Install Jan, download a model and load it.",
+    "ctx": "Jan setup step",
+    "vars": [],
+    "es": "Instala Jan, descarga un modelo y cárgalo."
+  },
+  "local-models_0015": {
+    "en": "Open Settings, Local API Server and start it.",
+    "ctx": "Jan setup step",
+    "vars": [],
+    "es": "Abre Ajustes, Local API Server y arráncalo."
+  },
+  "local-models_0016": {
+    "en": "Type the model identifier Jan shows as the model name.",
+    "ctx": "Jan setup step",
+    "vars": [],
+    "es": "Escribe el identificador de modelo que muestra Jan como nombre del modelo."
+  },
+  "local-models_0017": {
+    "en": "Jan's server needs a loaded local model before it starts.",
+    "ctx": "Jan setup note",
+    "vars": [],
+    "es": "El servidor de Jan necesita un modelo local cargado antes de arrancar."
+  },
+  "local-models_0018": {
+    "en": "Runs on this computer through {title} at {baseUrl}.",
+    "ctx": "local model description lead",
+    "vars": [
+      "title",
+      "baseUrl"
+    ],
+    "es": "Se ejecuta en este ordenador mediante {title} en {baseUrl}."
+  },
+  "local-models_0019": {
+    "en": "The server must run on the same computer as Obsidian.",
+    "ctx": "local model description line",
+    "vars": [],
+    "es": "El servidor debe ejecutarse en el mismo ordenador que Obsidian."
+  },
+  "local-models_0020": {
+    "en": "Commands: {commands}",
+    "ctx": "local model description commands",
+    "vars": [
+      "commands"
+    ],
+    "es": "Comandos: {commands}"
+  },
+  "local-models_0021": {
+    "en": "Choose a local provider to see its setup steps.",
+    "ctx": "no provider chosen",
+    "vars": [],
+    "es": "Elige un proveedor local para ver sus pasos de configuración."
+  },
+  "local-models_0022": {
+    "en": "The server must run on the same computer as Obsidian. A phone cannot reach your computer's localhost address.",
+    "ctx": "local model note",
+    "vars": [],
+    "es": "El servidor debe ejecutarse en el mismo ordenador que Obsidian. Un teléfono no puede acceder a la dirección localhost de tu ordenador."
+  },
+  "local-models_0023": {
+    "en": "Downloading the model needs a connection once; after that, replies are generated on your computer and the network can stay off.",
+    "ctx": "local model note",
+    "vars": [],
+    "es": "Descargar el modelo necesita conexión una vez; después, las respuestas se generan en tu ordenador y la red puede seguir desconectada."
+  },
+  "local-models_0024": {
+    "en": "Gemma 4 is Apache 2.0. Older Gemma 2/3/3n models use the Gemma Terms of Use, so prefer Gemma 4 for anything you share.",
+    "ctx": "local model note",
+    "vars": [],
+    "es": "Gemma 4 es Apache 2.0. Los modelos Gemma 2/3/3n antiguos usan los Términos de uso de Gemma, así que prefiere Gemma 4 para cualquier cosa que compartas."
+  }
+}

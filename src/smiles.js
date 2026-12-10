@@ -8,6 +8,7 @@
  * full SMILES implementation and never guesses at unsupported syntax: the
  * result is either a deterministic SVG or a clear error.
  */
+const { t, tp } = require("./strings");
 
 const ORGANIC = new Set(["B", "C", "N", "O", "P", "S", "F", "Cl", "Br", "I"]);
 const AROMATIC = new Set(["b", "c", "n", "o", "p", "s"]);
@@ -45,9 +46,9 @@ function atomAt(smiles, i) {
   const char = smiles[i];
   if (char === "[") {
     const end = smiles.indexOf("]", i + 1);
-    if (end < 0) return { error: "An atom bracket is not closed." };
+    if (end < 0) return { error: t("smiles_0001") };
     const atom = parseBracket(smiles.slice(i + 1, end));
-    if (!atom) return { error: `Unsupported bracket atom: [${smiles.slice(i + 1, end)}].` };
+    if (!atom) return { error: t("smiles_0002", { atom: smiles.slice(i + 1, end) }) };
     return { atom, i: end + 1 };
   }
   const two = smiles.slice(i, i + 2);
@@ -60,18 +61,18 @@ function atomAt(smiles, i) {
   if (AROMATIC.has(char)) {
     return { atom: { element: char, aromatic: true, hydrogens: 0, charge: 0, bracket: false }, i: i + 1 };
   }
-  return { error: `Unexpected character "${char}".` };
+  return { error: t("smiles_0003", { char }) };
 }
 
 function addAtom(graph, atom) {
-  if (graph.atoms.length >= MAX_ATOMS) throw new Error(`A structure is limited to ${MAX_ATOMS} atoms.`);
+  if (graph.atoms.length >= MAX_ATOMS) throw new Error(t("smiles_0004", { max: MAX_ATOMS }));
   graph.atoms.push({ id: graph.atoms.length, ...atom });
   return graph.atoms[graph.atoms.length - 1];
 }
 
 function addBond(graph, a, b, order) {
-  if (a === undefined || b === undefined) throw new Error("A bond is missing an atom.");
-  if (a === b) throw new Error("A bond cannot connect an atom to itself.");
+  if (a === undefined || b === undefined) throw new Error(t("smiles_0005"));
+  if (a === b) throw new Error(t("smiles_0006"));
   const existing = graph.bonds.find((bond) => (bond.a === a && bond.b === b) || (bond.a === b && bond.b === a));
   if (existing) {
     existing.order = Math.max(existing.order, order || 1);
@@ -85,7 +86,7 @@ function addBond(graph, a, b, order) {
 /** Parse the supported SMILES subset into atoms and bonds. */
 function parseSmiles(input) {
   const smiles = String(input || "").trim();
-  if (!smiles) return { error: "Enter a SMILES string." };
+  if (!smiles) return { error: t("smiles_0007") };
   const graph = { smiles, atoms: [], bonds: [], rings: new Map() };
   let current = null;
   let pendingOrder = null;
@@ -94,21 +95,21 @@ function parseSmiles(input) {
   try {
     while (i < smiles.length) {
       const char = smiles[i];
-      if (/\s/.test(char)) return { error: "SMILES cannot contain whitespace." };
+      if (/\s/.test(char)) return { error: t("smiles_0008") };
       if (BOND_CHARS[char] !== undefined) {
         pendingOrder = BOND_CHARS[char];
         i++;
         continue;
       }
       if (char === "(") {
-        if (current === null) throw new Error("A branch cannot start before an atom.");
-        if (branchStack.length >= 32) throw new Error("Branches are nested too deeply.");
+        if (current === null) throw new Error(t("smiles_0009"));
+        if (branchStack.length >= 32) throw new Error(t("smiles_0010"));
         branchStack.push(current);
         i++;
         continue;
       }
       if (char === ")") {
-        if (!branchStack.length) throw new Error("A branch closes without opening.");
+        if (!branchStack.length) throw new Error(t("smiles_0011"));
         current = branchStack.pop();
         pendingOrder = null;
         i++;
@@ -121,10 +122,10 @@ function parseSmiles(input) {
         continue;
       }
       if (/\d/.test(char) || char === "%") {
-        if (current === null) throw new Error("A ring label needs an atom.");
+        if (current === null) throw new Error(t("smiles_0012"));
         let label = char;
         if (char === "%") {
-          if (!/^\d{2}$/.test(smiles.slice(i + 1, i + 3))) throw new Error("A % ring label needs two digits.");
+          if (!/^\d{2}$/.test(smiles.slice(i + 1, i + 3))) throw new Error(t("smiles_0013"));
           label = smiles.slice(i + 1, i + 3);
           i += 2;
         }
@@ -134,7 +135,7 @@ function parseSmiles(input) {
           addBond(graph, prior.atom, current, pendingOrder || prior.order || 1);
           graph.rings.delete(label);
         } else {
-          if (graph.rings.size >= MAX_RINGS) throw new Error("Too many open ring labels.");
+          if (graph.rings.size >= MAX_RINGS) throw new Error(t("smiles_0014"));
           graph.rings.set(label, { atom: current, order: pendingOrder || 1 });
         }
         pendingOrder = null;
@@ -148,9 +149,9 @@ function parseSmiles(input) {
       pendingOrder = null;
       i = parsed.i;
     }
-    if (branchStack.length) throw new Error("A branch is not closed.");
-    if (graph.rings.size) throw new Error(`Unclosed ring label${graph.rings.size === 1 ? "" : "s"}.`);
-    if (!graph.atoms.length) throw new Error("No atoms were found.");
+    if (branchStack.length) throw new Error(t("smiles_0015"));
+    if (graph.rings.size) throw new Error(tp("smiles_0016", graph.rings.size));
+    if (!graph.atoms.length) throw new Error(t("smiles_0017"));
     return { ok: true, graph };
   } catch (e) {
     return { ok: false, error: e && e.message ? e.message : String(e) };
@@ -336,7 +337,7 @@ function renderSmilesSvg(input, options) {
     labels.push(`<rect x="${(p.x - w / 2).toFixed(1)}" y="${(p.y - 11).toFixed(1)}" width="${w.toFixed(1)}" height="22" rx="4" fill="var(--background-primary, #fff)" />`);
     labels.push(`<text x="${p.x.toFixed(1)}" y="${p.y.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="14" font-family="var(--font-interface, sans-serif)" fill="currentColor">${escapeXml(text)}</text>`);
   }
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" class="qt-smiles-svg" viewBox="0 0 ${width.toFixed(0)} ${height.toFixed(0)}" width="${width.toFixed(0)}" height="${height.toFixed(0)}" role="img" aria-label="Chemical structure: ${escapeXml(graph.smiles)}">${lines.join("")}${labels.join("")}</svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" class="qt-smiles-svg" viewBox="0 0 ${width.toFixed(0)} ${height.toFixed(0)}" width="${width.toFixed(0)}" height="${height.toFixed(0)}" role="img" aria-label="${escapeXml(t("smiles_0018", { smiles: graph.smiles }))}">${lines.join("")}${labels.join("")}</svg>`;
   return { ok: true, svg, atoms: graph.atoms.length, bonds: graph.bonds.length, smiles: graph.smiles };
 }
 

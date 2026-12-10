@@ -279,5 +279,294 @@
     "vars": [
       "n"
     ]
+  },
+  "graph-3d-panel_0045": {
+    "en": "That 3D view could not be drawn.",
+    "ctx": "failThreeD fallback",
+    "vars": [],
+    "es": "Esa vista 3D no se pudo dibujar."
+  },
+  "graph-3d-panel_0046": {
+    "en": "That 3D curve no longer exists.",
+    "ctx": "removeThreeDCurve",
+    "vars": [],
+    "es": "Esa curva 3D ya no existe."
+  },
+  "graph-3d-panel_0047": {
+    "en": "A 3D curve needs a finite start below its end.",
+    "ctx": "applyThreeDCurve error",
+    "vars": [],
+    "es": "Una curva 3D necesita un inicio finito menor que su final."
+  },
+  "graph-3d-panel_0048": {
+    "en": "A 3D scene can have at most {n} curves.",
+    "ctx": "applyThreeDCurve limit",
+    "vars": [
+      "n"
+    ],
+    "es": "Una escena 3D puede tener como máximo {n} curvas."
+  },
+  "graph-3d-panel_0049": {
+    "en": "The 3D box needs six finite numbers with each minimum below its maximum.",
+    "ctx": "setThreeDBound error",
+    "vars": [],
+    "es": "La caja 3D necesita seis números finitos con cada mínimo por debajo de su máximo."
+  },
+  "graph-3d-panel_0050": {
+    "en": "Camera values must be finite numbers.",
+    "ctx": "setThreeDCamera error",
+    "vars": [],
+    "es": "Los valores de cámara deben ser números finitos."
+  },
+  "graph-3d-panel_0051": {
+    "en": "Orbit left",
+    "ctx": "orbit button",
+    "vars": [],
+    "es": "Girar a la izquierda"
+  },
+  "graph-3d-panel_0052": {
+    "en": "Orbit the 3D camera left",
+    "ctx": "orbit button aria",
+    "vars": [],
+    "es": "Girar la cámara 3D a la izquierda"
+  },
+  "graph-3d-panel_0053": {
+    "en": "Orbit right",
+    "ctx": "orbit button",
+    "vars": [],
+    "es": "Girar a la derecha"
+  },
+  "graph-3d-panel_0054": {
+    "en": "Orbit the 3D camera right",
+    "ctx": "orbit button aria",
+    "vars": [],
+    "es": "Girar la cámara 3D a la derecha"
+  },
+  "graph-3d-panel_0055": {
+    "en": "Tilt up",
+    "ctx": "orbit button",
+    "vars": [],
+    "es": "Inclinar hacia arriba"
+  },
+  "graph-3d-panel_0056": {
+    "en": "Tilt the 3D camera up",
+    "ctx": "orbit button aria",
+    "vars": [],
+    "es": "Inclinar la cámara 3D hacia arriba"
+  },
+  "graph-3d-panel_0057": {
+    "en": "Tilt down",
+    "ctx": "orbit button",
+    "vars": [],
+    "es": "Inclinar hacia abajo"
+  },
+  "graph-3d-panel_0058": {
+    "en": "Tilt the 3D camera down",
+    "ctx": "orbit button aria",
+    "vars": [],
+    "es": "Inclinar la cámara 3D hacia abajo"
+  },
+  "graph-3d-panel_0059": {
+    "en": "Zoom in",
+    "ctx": "orbit button",
+    "vars": [],
+    "es": "Acercar"
+  },
+  "graph-3d-panel_0060": {
+    "en": "Zoom the 3D camera in",
+    "ctx": "orbit button aria",
+    "vars": [],
+    "es": "Acercar la cámara 3D"
+  },
+  "graph-3d-panel_0061": {
+    "en": "Zoom out",
+    "ctx": "orbit button",
+    "vars": [],
+    "es": "Alejar"
+  },
+  "graph-3d-panel_0062": {
+    "en": "Zoom the 3D camera out",
+    "ctx": "orbit button aria",
+    "vars": [],
+    "es": "Alejar la cámara 3D"
+  },
+  "graph-3d-panel_0063": {
+    "en": "Reset view",
+    "ctx": "orbit button",
+    "vars": [],
+    "es": "Restablecer vista"
+  },
+  "graph-3d-panel_0064": {
+    "en": "Reset the 3D box and camera",
+    "ctx": "orbit button aria",
+    "vars": [],
+    "es": "Restablecer la caja y la cámara 3D"
+  },
+  "graph-3d-panel_0065": {
+    "en": "t from",
+    "ctx": "curve field label",
+    "vars": [],
+    "es": "t desde"
+  },
+  "graph-3d-panel_0066": {
+    "en": "3D curve start",
+    "ctx": "curve field aria",
+    "vars": [],
+    "es": "Inicio de la curva 3D"
+  },
+  "graph-3d-panel_0067": {
+    "en": "to",
+    "ctx": "curve field label",
+    "vars": [],
+    "es": "hasta"
+  },
+  "graph-3d-panel_0068": {
+    "en": "3D curve end",
+    "ctx": "curve field aria",
+    "vars": [],
+    "es": "Final de la curva 3D"
+  },
+  "graph-3d-panel_0069": {
+    "en": "That 3D surface could not be drawn.",
+    "ctx": "drawThreeD fallback",
+    "vars": [],
+    "es": "Esa superficie 3D no se pudo dibujar."
+  },
+  "graph-3d-panel_0070": {
+    "en": "3D surface not drawn.",
+    "ctx": "announceThreeD",
+    "vars": [],
+    "es": "Superficie 3D no dibujada."
+  },
+  "graph-3d-panel_0071": {
+    "en": "A stored 3D curve could not be read.",
+    "ctx": "drawThreeD curve error",
+    "vars": [],
+    "es": "No se pudo leer una curva 3D guardada."
+  },
+  "graph-3d-panel_0072": {
+    "en": "The 3D points could not be read.",
+    "ctx": "drawThreeD points error",
+    "vars": [],
+    "es": "No se pudieron leer los puntos 3D."
+  },
+  "graph-3d-panel_0073.one": {
+    "en": "1 point",
+    "ctx": "drawThreeD point count",
+    "vars": [],
+    "es": "1 punto"
+  },
+  "graph-3d-panel_0073.other": {
+    "en": "{count} points",
+    "ctx": "drawThreeD point count",
+    "vars": [],
+    "es": "{count} puntos"
+  },
+  "graph-3d-panel_0074": {
+    "en": "{summary} {curves} {points}. {lod} detail.",
+    "ctx": "drawThreeD announcement",
+    "vars": [
+      "summary",
+      "curves",
+      "points",
+      "lod"
+    ],
+    "es": "{summary} {curves} {points}. Detalle {lod}."
+  },
+  "graph-3d-panel_0075": {
+    "en": "Open the 3D tab before saving an image.",
+    "ctx": "saveThreeDImage error",
+    "vars": [],
+    "es": "Abre la pestaña 3D antes de guardar una imagen."
+  },
+  "graph-3d-panel_0076": {
+    "en": "This device did not provide a 3D canvas.",
+    "ctx": "printThreeDView error",
+    "vars": [],
+    "es": "Este dispositivo no proporcionó un lienzo 3D."
+  },
+  "graph-3d-panel_0077": {
+    "en": "MCQ Tracker 3D view",
+    "ctx": "print document title",
+    "vars": [],
+    "es": "Vista 3D de MCQ Tracker"
+  },
+  "graph-3d-panel_0078": {
+    "en": "3D print sheet opened.",
+    "ctx": "announceThreeD",
+    "vars": [],
+    "es": "Hoja de impresión 3D abierta."
+  },
+  "graph-3d-panel_0079": {
+    "en": "The print window was blocked; save the 3D PNG instead.",
+    "ctx": "printThreeDView error",
+    "vars": [],
+    "es": "La ventana de impresión se bloqueó; guarda mejor el PNG 3D."
+  },
+  "graph-3d-panel_0080": {
+    "en": "This device did not provide Web Audio.",
+    "ctx": "playThreeDAudio error",
+    "vars": [],
+    "es": "Este dispositivo no proporcionó Web Audio."
+  },
+  "graph-3d-panel_0081": {
+    "en": "The audio trace could not be played.",
+    "ctx": "playThreeDAudio error",
+    "vars": [],
+    "es": "No se pudo reproducir la traza de audio."
+  },
+  "graph-3d-panel_0082": {
+    "en": "min x",
+    "ctx": "3D box field label",
+    "vars": [],
+    "es": "x mín."
+  },
+  "graph-3d-panel_0083": {
+    "en": "max x",
+    "ctx": "3D box field label",
+    "vars": [],
+    "es": "x máx."
+  },
+  "graph-3d-panel_0084": {
+    "en": "min y",
+    "ctx": "3D box field label",
+    "vars": [],
+    "es": "y mín."
+  },
+  "graph-3d-panel_0085": {
+    "en": "max y",
+    "ctx": "3D box field label",
+    "vars": [],
+    "es": "y máx."
+  },
+  "graph-3d-panel_0086": {
+    "en": "min z",
+    "ctx": "3D box field label",
+    "vars": [],
+    "es": "z mín."
+  },
+  "graph-3d-panel_0087": {
+    "en": "max z",
+    "ctx": "3D box field label",
+    "vars": [],
+    "es": "z máx."
+  },
+  "graph-3d-panel_0088": {
+    "en": "yaw",
+    "ctx": "camera field label",
+    "vars": [],
+    "es": "guiñada"
+  },
+  "graph-3d-panel_0089": {
+    "en": "pitch",
+    "ctx": "camera field label",
+    "vars": [],
+    "es": "inclinación"
+  },
+  "graph-3d-panel_0090": {
+    "en": "distance",
+    "ctx": "camera field label",
+    "vars": [],
+    "es": "distancia"
   }
 }

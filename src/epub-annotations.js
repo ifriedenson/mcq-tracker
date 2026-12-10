@@ -95,24 +95,24 @@ function parseSidecar(text) {
   }
   const block = /```json\s*\n([\s\S]*?)```/i.exec(source);
   if (!block) {
-    if (source.includes(MARKER)) out.damaged.push("The annotation block is missing its JSON body.");
+    if (source.includes(MARKER)) out.damaged.push(t("epub-annotations_0002"));
     return out;
   }
   let list;
   try {
     list = JSON.parse(block[1]);
   } catch (e) {
-    out.damaged.push("The annotation block is not valid JSON; no annotation was loaded from it.");
+    out.damaged.push(t("epub-annotations_0003"));
     return out;
   }
   if (!Array.isArray(list)) {
-    out.damaged.push("The annotation block is not a list.");
+    out.damaged.push(t("epub-annotations_0004"));
     return out;
   }
   for (const item of list) {
     const normalized = normalizeAnnotation(item);
     if (normalized) out.annotations.push(normalized);
-    else out.damaged.push(`Skipped an annotation that is not usable (${str(item && item.id) || "no id"}).`);
+    else out.damaged.push(t("epub-annotations_0005", { id: str(item && item.id) || t("epub-annotations_0006") }));
   }
   return out;
 }
@@ -128,9 +128,9 @@ function serializeSidecar(epubPath, hash, annotations) {
     `annotations: ${list.length}`,
     "---",
     "",
-    "# EPUB annotations",
+    t("epub-annotations_0007"),
     "",
-    `Book: ${path ? `[[${path}]]` : "(unknown)"}`,
+    t("epub-annotations_0008", { book: path ? `[[${path}]]` : t("epub-annotations_0009") }),
     "",
     MARKER,
     "```json",
@@ -161,12 +161,12 @@ function addAnnotation(text, input, meta) {
   const m = meta && typeof meta === "object" ? meta : {};
   const chapterText = str(m.chapterText);
   const quote = str(source.quote).trim().slice(0, MAX_QUOTE);
-  if (!quote) return { text: str(text), annotations: [], error: "Select some text to annotate first." };
+  if (!quote) return { text: str(text), annotations: [], error: t("epub-annotations_0010") };
   if (chapterText && !chapterText.includes(quote)) {
-    return { text: str(text), annotations: [], error: "That quote is not in this chapter's text, so it cannot be anchored." };
+    return { text: str(text), annotations: [], error: t("epub-annotations_0011") };
   }
   const chapter = number(source.chapter);
-  if (chapter === null || chapter < 1) return { text: str(text), annotations: [], error: "An annotation needs a chapter." };
+  if (chapter === null || chapter < 1) return { text: str(text), annotations: [], error: t("epub-annotations_0012") };
   const at = chapterText ? chapterText.indexOf(quote) : -1;
   const start = number(source.start) !== null ? number(source.start) : at >= 0 ? at : 0;
   const end = number(source.end) !== null ? number(source.end) : start + quote.length;
@@ -182,7 +182,7 @@ function addAnnotation(text, input, meta) {
     color: source.color,
     tags: source.tags,
   });
-  if (!annotation) return { text: str(text), annotations: parsed.annotations, error: "That annotation has no usable range." };
+  if (!annotation) return { text: str(text), annotations: parsed.annotations, error: t("epub-annotations_0013") };
   const annotations = existing
     ? parsed.annotations.map((entry) => (entry.id === existing.id ? annotation : entry))
     : parsed.annotations.concat([annotation]).slice(-MAX_ANNOTATIONS);
@@ -223,7 +223,11 @@ function epubAnnotationLink(epubPath, chapter, id) {
 function describeAnnotation(annotation) {
   const entry = normalizeAnnotation(annotation);
   if (!entry) return t("epub-annotations_0001");
-  return `chapter ${entry.chapter}, “${entry.quote.length > 60 ? entry.quote.slice(0, 60) + "…" : entry.quote}”${entry.note ? ` — ${entry.note}` : ""}`;
+  const base = t("epub-annotations_0014", {
+    chapter: entry.chapter,
+    quote: entry.quote.length > 60 ? entry.quote.slice(0, 60) + "…" : entry.quote,
+  });
+  return entry.note ? t("epub-annotations_0015", { base, note: entry.note }) : base;
 }
 
 module.exports = {

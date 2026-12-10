@@ -1,1 +1,105 @@
-{}
+{
+  "tally_0001": {
+    "en": "Tally",
+    "es": "Recuento",
+    "ctx": "tally default title",
+    "vars": []
+  },
+  "tally_0002": {
+    "en": "Correct",
+    "es": "Correctas",
+    "ctx": "tally default label",
+    "vars": []
+  },
+  "tally_0003": {
+    "en": "Incorrect",
+    "es": "Incorrectas",
+    "ctx": "tally default label",
+    "vars": []
+  },
+  "tally_0004": {
+    "en": "Line {line}: {key} must be a whole number from 1 to {max}.",
+    "es": "Línea {line}: {key} debe ser un número entero de 1 a {max}.",
+    "ctx": "tally block parse issue",
+    "vars": [
+      "line",
+      "key",
+      "max"
+    ]
+  },
+  "tally_0005": {
+    "en": "Line {line}: use \"key: value\", or remove this line.",
+    "es": "Línea {line}: usa \"clave: valor\" o elimina esta línea.",
+    "ctx": "tally block parse issue",
+    "vars": [
+      "line"
+    ]
+  },
+  "tally_0006": {
+    "en": "Line {line}: title cannot be empty.",
+    "es": "Línea {line}: el título no puede estar vacío.",
+    "ctx": "tally block parse issue",
+    "vars": [
+      "line"
+    ]
+  },
+  "tally_0007": {
+    "en": "Line {line}: correct label cannot be empty.",
+    "es": "Línea {line}: la etiqueta de correctas no puede estar vacía.",
+    "ctx": "tally block parse issue",
+    "vars": [
+      "line"
+    ]
+  },
+  "tally_0008": {
+    "en": "Line {line}: incorrect label cannot be empty.",
+    "es": "Línea {line}: la etiqueta de incorrectas no puede estar vacía.",
+    "ctx": "tally block parse issue",
+    "vars": [
+      "line"
+    ]
+  },
+  "tally_0009": {
+    "en": "Line {line}: add at least one step from 1 to {max}.",
+    "es": "Línea {line}: añade al menos un paso de 1 a {max}.",
+    "ctx": "tally block parse issue",
+    "vars": [
+      "line",
+      "max"
+    ]
+  },
+  "tally_0010": {
+    "en": "Line {line}: use at most {max} step sizes.",
+    "es": "Línea {line}: usa como máximo {max} tamaños de paso.",
+    "ctx": "tally block parse issue",
+    "vars": [
+      "line",
+      "max"
+    ]
+  },
+  "tally_0011": {
+    "en": "Line {line}: id cannot be empty.",
+    "es": "Línea {line}: el id no puede estar vacío.",
+    "ctx": "tally block parse issue",
+    "vars": [
+      "line"
+    ]
+  },
+  "tally_0012": {
+    "en": "Line {line}: \"{key}\" is not a tally setting. Use title, correct, incorrect, step, steps or id.",
+    "es": "Línea {line}: \"{key}\" no es un ajuste de recuento. Usa title, correct, incorrect, step, steps o id.",
+    "ctx": "tally block parse issue",
+    "vars": [
+      "line",
+      "key"
+    ]
+  },
+  "tally_0013": {
+    "en": "Add at most {max} step sizes, including the default step.",
+    "es": "Añade como máximo {max} tamaños de paso, incluido el paso predeterminado.",
+    "ctx": "tally block parse issue",
+    "vars": [
+      "max"
+    ]
+  }
+}

@@ -1,1 +1,98 @@
-{}
+{
+  "canvas-presentations-summary_cards.one": {
+    "en": "{count} card",
+    "es": "{count} tarjeta",
+    "ctx": "presentation summary",
+    "vars": []
+  },
+  "canvas-presentations-summary_cards.other": {
+    "en": "{count} cards",
+    "es": "{count} tarjetas",
+    "ctx": "presentation summary",
+    "vars": []
+  },
+  "canvas-presentations-summary_cards_dropped": {
+    "en": "{count} beyond the {max}-card limit",
+    "es": "{count} por encima del límite de {max} tarjetas",
+    "ctx": "presentation summary",
+    "vars": []
+  },
+  "canvas-presentations-summary_frames.one": {
+    "en": "{count} frame",
+    "es": "{count} marco",
+    "ctx": "presentation summary",
+    "vars": []
+  },
+  "canvas-presentations-summary_frames.other": {
+    "en": "{count} frames",
+    "es": "{count} marcos",
+    "ctx": "presentation summary",
+    "vars": []
+  },
+  "canvas-presentations-summary_from": {
+    "en": "{slides} from {cards}",
+    "es": "{slides} a partir de {cards}",
+    "ctx": "presentation summary",
+    "vars": []
+  },
+  "canvas-presentations-summary_from_frames": {
+    "en": "{slides} from {cards} in {groups}",
+    "es": "{slides} a partir de {cards} en {groups}",
+    "ctx": "presentation summary",
+    "vars": []
+  },
+  "canvas-presentations-summary_links_dropped": {
+    "en": "{count} beyond the {max}-link limit",
+    "es": "{count} por encima del límite de {max} enlaces",
+    "ctx": "presentation summary",
+    "vars": []
+  },
+  "canvas-presentations-summary_slides.one": {
+    "en": "{count} slide",
+    "es": "{count} diapositiva",
+    "ctx": "presentation summary",
+    "vars": []
+  },
+  "canvas-presentations-summary_slides.other": {
+    "en": "{count} slides",
+    "es": "{count} diapositivas",
+    "ctx": "presentation summary",
+    "vars": []
+  },
+  "canvas-presentations-summary_slides_skipped": {
+    "en": "{count} beyond the {max}-slide limit",
+    "es": "{count} por encima del límite de {max} diapositivas",
+    "ctx": "presentation summary",
+    "vars": []
+  },
+  "canvas-presentations-summary_unplaced.one": {
+    "en": "{count} card is not on a slide",
+    "es": "{count} tarjeta no está en una diapositiva",
+    "ctx": "presentation summary",
+    "vars": []
+  },
+  "canvas-presentations-summary_unplaced.other": {
+    "en": "{count} cards are not on a slide",
+    "es": "{count} tarjetas no están en una diapositiva",
+    "ctx": "presentation summary",
+    "vars": []
+  },
+  "canvas-presentations_0001": {
+    "en": "That canvas has no cards.",
+    "es": "Ese lienzo no tiene tarjetas.",
+    "ctx": "presentation refusal",
+    "vars": []
+  },
+  "canvas-presentations_0002": {
+    "en": "That presentation has no slides.",
+    "es": "Esa presentación no tiene diapositivas.",
+    "ctx": "presentation refusal",
+    "vars": []
+  },
+  "canvas-presentations_0003": {
+    "en": "A slide step has to be a whole number.",
+    "es": "El paso entre diapositivas tiene que ser un número entero.",
+    "ctx": "presentation refusal",
+    "vars": []
+  }
+}

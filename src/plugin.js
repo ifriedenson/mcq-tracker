@@ -153,30 +153,30 @@ class TimeBlocksTourModal extends QtModal {
 
 /** Command-palette entries mirroring the Advanced Tables plugin. */
 const TABLE_COMMANDS = [
-  { id: "tables-next-cell", name: "Tables: go to the next cell", action: "next-cell" },
-  { id: "tables-previous-cell", name: "Tables: go to the previous cell", action: "previous-cell" },
-  { id: "tables-next-row", name: "Tables: go to the next row", action: "next-row" },
-  { id: "tables-escape", name: "Tables: move the cursor out of the table", action: "escape" },
-  { id: "tables-format", name: "Tables: format the table under the cursor", action: "format" },
-  { id: "tables-insert-row-above", name: "Tables: insert a row above", action: "insert-row-above" },
-  { id: "tables-insert-row-below", name: "Tables: insert a row below", action: "insert-row-below" },
-  { id: "tables-insert-column-left", name: "Tables: insert a column to the left", action: "insert-column-left" },
-  { id: "tables-insert-column-right", name: "Tables: insert a column to the right", action: "insert-column-right" },
-  { id: "tables-delete-row", name: "Tables: delete the row", action: "delete-row" },
-  { id: "tables-delete-column", name: "Tables: delete the column", action: "delete-column" },
-  { id: "tables-move-row-up", name: "Tables: move the row up", action: "move-row-up" },
-  { id: "tables-move-row-down", name: "Tables: move the row down", action: "move-row-down" },
-  { id: "tables-move-column-left", name: "Tables: move the column left", action: "move-column-left" },
-  { id: "tables-move-column-right", name: "Tables: move the column right", action: "move-column-right" },
-  { id: "tables-align-left", name: "Tables: align the column left", action: "align-left" },
-  { id: "tables-align-center", name: "Tables: align the column center", action: "align-center" },
-  { id: "tables-align-right", name: "Tables: align the column right", action: "align-right" },
-  { id: "tables-align-default", name: "Tables: clear the column alignment", action: "align-default" },
-  { id: "tables-sort-asc", name: "Tables: sort rows ascending", action: "sort-asc" },
-  { id: "tables-sort-desc", name: "Tables: sort rows descending", action: "sort-desc" },
-  { id: "tables-transpose", name: "Tables: transpose", action: "transpose" },
-  { id: "tables-formulas", name: "Tables: evaluate formulas", action: "formulas" },
-  { id: "tables-export-csv", name: "Tables: export as CSV", action: "export-csv" },
+  { id: "tables-next-cell", nameKey: "plugin_0734", action: "next-cell" },
+  { id: "tables-previous-cell", nameKey: "plugin_0735", action: "previous-cell" },
+  { id: "tables-next-row", nameKey: "plugin_0736", action: "next-row" },
+  { id: "tables-escape", nameKey: "plugin_0737", action: "escape" },
+  { id: "tables-format", nameKey: "plugin_0738", action: "format" },
+  { id: "tables-insert-row-above", nameKey: "plugin_0739", action: "insert-row-above" },
+  { id: "tables-insert-row-below", nameKey: "plugin_0740", action: "insert-row-below" },
+  { id: "tables-insert-column-left", nameKey: "plugin_0741", action: "insert-column-left" },
+  { id: "tables-insert-column-right", nameKey: "plugin_0742", action: "insert-column-right" },
+  { id: "tables-delete-row", nameKey: "plugin_0743", action: "delete-row" },
+  { id: "tables-delete-column", nameKey: "plugin_0744", action: "delete-column" },
+  { id: "tables-move-row-up", nameKey: "plugin_0745", action: "move-row-up" },
+  { id: "tables-move-row-down", nameKey: "plugin_0746", action: "move-row-down" },
+  { id: "tables-move-column-left", nameKey: "plugin_0747", action: "move-column-left" },
+  { id: "tables-move-column-right", nameKey: "plugin_0748", action: "move-column-right" },
+  { id: "tables-align-left", nameKey: "plugin_0749", action: "align-left" },
+  { id: "tables-align-center", nameKey: "plugin_0750", action: "align-center" },
+  { id: "tables-align-right", nameKey: "plugin_0751", action: "align-right" },
+  { id: "tables-align-default", nameKey: "plugin_0752", action: "align-default" },
+  { id: "tables-sort-asc", nameKey: "plugin_0753", action: "sort-asc" },
+  { id: "tables-sort-desc", nameKey: "plugin_0754", action: "sort-desc" },
+  { id: "tables-transpose", nameKey: "plugin_0755", action: "transpose" },
+  { id: "tables-formulas", nameKey: "plugin_0756", action: "formulas" },
+  { id: "tables-export-csv", nameKey: "plugin_0757", action: "export-csv" },
 ];
 
 const writingSessions = require("./writing-sessions");
@@ -1257,36 +1257,36 @@ class QuestionTrackerPlugin extends Plugin {
         if (file instanceof TFolder) {
           menu.addItem((item) =>
             item
-              .setTitle("Add to review schedule")
+              .setTitle(t("plugin_0778"))
               .setIcon("calendar-plus")
               .onClick(() => this.addFolderToReview(file.path))
           );
           if (!this.folderHasQuestions(file.path)) return;
           menu.addItem((item) =>
             item
-              .setTitle("Practice this folder")
+              .setTitle(t("plugin_0779"))
               .setIcon("graduation-cap")
               .onClick(() => this.practiceFolder(file.path))
           );
           return;
         }
         if (file instanceof TFile && /\.pdf$/i.test(file.path)) {
-          menu.addItem((item) => item.setTitle("Add PDF annotation").setIcon("highlighter").onClick(() => this.openPdfAnnotation(file.path)));
-          menu.addItem((item) => item.setTitle("Draw on PDF").setIcon("pencil").onClick(() => this.openPdfInk(file.path)));
+          menu.addItem((item) => item.setTitle(t("plugin_0780")).setIcon("highlighter").onClick(() => this.openPdfAnnotation(file.path)));
+          menu.addItem((item) => item.setTitle(t("plugin_0890")).setIcon("pencil").onClick(() => this.openPdfInk(file.path)));
           menu.addItem((item) => item.setTitle("Open PDF annotations").setIcon("notebook-pen").onClick(() => this.openPdfAnnotations(file.path)));
           return;
         }
         if (!(file instanceof TFile) || !/\.md$/i.test(file.path)) return;
         menu.addItem((item) =>
           item
-            .setTitle("Add to review schedule")
+            .setTitle(t("plugin_0778"))
             .setIcon("calendar-plus")
             .onClick(() => this.addNoteToReview(file))
         );
         const fm = this.app.metadataCache.getFileCache(file)?.frontmatter;
         if (fm && fm.calendar_uid && fm.calendar_date) {
-          menu.addItem((item) => item.setTitle("Calendar: mark attended").setIcon("check").onClick(() => this.logClassNoteAttendance(file, true)));
-          menu.addItem((item) => item.setTitle("Calendar: mark absent").setIcon("x").onClick(() => this.logClassNoteAttendance(file, false)));
+          menu.addItem((item) => item.setTitle(t("plugin_0781")).setIcon("check").onClick(() => this.logClassNoteAttendance(file, true)));
+          menu.addItem((item) => item.setTitle(t("plugin_0891")).setIcon("x").onClick(() => this.logClassNoteAttendance(file, false)));
         }
         if (fm && fm.question_id !== undefined && fm.question_id !== null && fm.question_id !== "") {
           menu.addItem((item) =>
@@ -1325,7 +1325,7 @@ class QuestionTrackerPlugin extends Plugin {
         if (!this.settings.ai || this.settings.ai.enabled !== true) return;
         menu.addItem((item) =>
           item
-            .setTitle("Quick Ask about this selection")
+            .setTitle(t("plugin_0782"))
             .setIcon("sparkles")
             .onClick(() => {
               const file = view && view.file;
@@ -1413,7 +1413,7 @@ class QuestionTrackerPlugin extends Plugin {
     for (const command of TABLE_COMMANDS) {
       this.addCommand({
         id: command.id,
-        name: command.name,
+        name: t(command.nameKey), // i18n-allow-dynamic: nameKey holds a literal key from TABLE_COMMANDS
         checkCallback: (checking) => {
           const context = this.activeTableContext();
           if (!context) return false;
@@ -2704,7 +2704,7 @@ class QuestionTrackerPlugin extends Plugin {
       else {
         const handle = this._overnightHandles && this._overnightHandles.get(entry.sourcePath);
         if (handle) pickedHandles.push(handle);
-        else markRunFile(run, entry.sourcePath, { status: "skipped", error: "That file was chosen from the device, so it can't be re-read. Import it again by hand." });
+        else markRunFile(run, entry.sourcePath, { status: "skipped", error: t("plugin_0758") });
       }
     }
     storeOvernightRun(this.app, run);
@@ -2780,13 +2780,13 @@ class QuestionTrackerPlugin extends Plugin {
         const outcome = await runCheckQueue(this, todo.map((item) => item.path), {
           shouldStop: () => modal.stop || modal.closed,
           onProgress: (n, total) => {
-            const line = `Checking answer ${n} of ${total}...`;
+            const line = t("plugin_0783", { n, total });
             modal.status(line);
             if (modal.progress) modal.progress.update("Checking answers", line, n / Math.max(1, total));
           },
           onNotice: (m) => modal.status(m),
           onWakeGap: async () => {
-            modal.status("Woke up — making sure OpenCode is still there...");
+            modal.status(t("plugin_0784"));
             try {
               if (this.backend() === "opencode") await this.ensureOpenCode();
             } catch (e) {
@@ -2883,21 +2883,21 @@ class QuestionTrackerPlugin extends Plugin {
   /** The morning evidence: a per-file table plus every flagged answer. */
   async writeOvernightLog(run, checked) {
     const totals = runTotals(run);
-    const lines = ["# Overnight import log", ""];
-    lines.push(`Run ${run.id} · ${run.date} · status: ${run.status}`, "");
-    if (run.pauseReason) lines.push(`Paused: ${run.pauseReason}`, "");
-    lines.push(`Files: ${totals.files} (${totals.done} done) · Notes: ${totals.notes} · Matched: ${totals.matched} · Flagged: ${totals.mismatched} · Check errors: ${totals.errored}`, "");
-    lines.push("## Files", "");
-    lines.push("| File | Notes | Matched | Flagged | Status |");
+    const lines = [t("plugin_0785"), ""];
+    lines.push(t("plugin_0792", { id: run.id, date: run.date, status: run.status }), "");
+    if (run.pauseReason) lines.push(t("plugin_0793", { reason: run.pauseReason }), "");
+    lines.push(t("plugin_0794", { files: totals.files, done: totals.done, notes: totals.notes, matched: totals.matched, flagged: totals.mismatched, errored: totals.errored }), "");
+    lines.push(t("plugin_0786"), "");
+    lines.push(t("plugin_0787"));
     lines.push("| --- | ---: | ---: | ---: | --- |");
     for (const entry of run.files) {
       const checks = entry.checks || {};
       const note = `${entry.sourcePath} | ${(entry.notes || []).length} | ${checks.matched || 0} | ${checks.mismatched || 0} | ${entry.status}${entry.error ? ` — ${String(entry.error).slice(0, 200)}` : ""}`;
       lines.push(`| ${note} |`);
     }
-    lines.push("", "## Flagged answers", "");
+    lines.push("", t("plugin_0788"), "");
     const flagged = (checked || []).filter((item) => item.verification && item.verification.status === "mismatch");
-    if (!flagged.length) lines.push("None — every checked answer matched.", "");
+    if (!flagged.length) lines.push(t("plugin_0789"), "");
     else {
       for (const item of flagged) {
         const v = item.verification;
@@ -2907,7 +2907,7 @@ class QuestionTrackerPlugin extends Plugin {
     }
     const partial = run.files.filter((f) => (f.status === "stopped" || f.status === "error") && f.folders && f.folders.length);
     if (partial.length) {
-      lines.push("## Partial files", "", "These did not finish writing. Look inside, keep what you want, then delete the folder:", "");
+      lines.push(t("plugin_0790"), "", t("plugin_0791"), "");
       for (const f of partial) lines.push(`- ${f.sourcePath} — ${(f.folders || []).join(", ")}`);
       lines.push("");
     }
@@ -3059,7 +3059,7 @@ class QuestionTrackerPlugin extends Plugin {
    * (plain Linux, network drives), so fall back to the vault's own `.trash`.
    */
   async trashVaultFile(file) {
-    if (!file || !file.path) throw new Error("No file was given.");
+    if (!file || !file.path) throw new Error(t("plugin_0882"));
     const path = file.path;
     const gone = () => !this.app.vault.getAbstractFileByPath(path);
     if (this.app.fileManager && typeof this.app.fileManager.trashFile === "function") {
@@ -3075,7 +3075,7 @@ class QuestionTrackerPlugin extends Plugin {
 
   async deleteCardNote(file) {
     const target = file && file.path ? file : this.app.vault.getAbstractFileByPath(String(file || ""));
-    if (!target) throw new Error("No card was given.");
+    if (!target) throw new Error(t("plugin_0883"));
     await this.trashVaultFile(target);
     this.refreshViews();
   }
@@ -3206,7 +3206,7 @@ class QuestionTrackerPlugin extends Plugin {
   /** Point every note that stamped `source` at a new vault path. */
   async relinkImportSource(source, newPath) {
     const target = String(newPath || "").trim().replace(/^\/+|\/+$/g, "");
-    if (!target || !this.app.vault.getAbstractFileByPath(target)) throw new Error("Pick a file that is in the vault.");
+    if (!target || !this.app.vault.getAbstractFileByPath(target)) throw new Error(t("plugin_0884"));
     const items = [...this.getQuestions(), ...(this.getCards ? this.getCards() : [])];
     let changed = 0;
     for (const item of items) {
@@ -3249,9 +3249,9 @@ class QuestionTrackerPlugin extends Plugin {
   async deleteImportFolder(folder) {
     const vault = this.app.vault;
     const target = String(folder || "").trim().replace(/^\/+|\/+$/g, "");
-    if (!target) throw new Error("No import folder was given.");
+    if (!target) throw new Error(t("plugin_0885"));
     const root = target.split("/")[0] || "Questions";
-    if (target === root) throw new Error(`Refusing to delete the whole ${root} folder. Delete single import subfolders instead.`);
+    if (target === root) throw new Error(t("plugin_0886", { root }));
     const adapter = vault.adapter;
     const collect = async (dir, out) => {
       let listing = null;
@@ -3330,7 +3330,7 @@ class QuestionTrackerPlugin extends Plugin {
   /** The learner overrules the checker: the stored answer stands. */
   async acceptFlaggedAnswer(path) {
     const file = this.app.vault.getAbstractFileByPath(str(path).trim());
-    if (!(file instanceof TFile)) throw new Error("That note is not in the vault.");
+    if (!(file instanceof TFile)) throw new Error(t("plugin_0887"));
     const fm = ((this.app.metadataCache.getFileCache(file) || {}).frontmatter) || {};
     let stored = "";
     try {
@@ -3356,7 +3356,7 @@ class QuestionTrackerPlugin extends Plugin {
   /** Drop a flagged note to the trash, like the import review does. */
   async dropFlaggedAnswer(path) {
     const file = this.app.vault.getAbstractFileByPath(str(path).trim());
-    if (!(file instanceof TFile)) throw new Error("That note is not in the vault.");
+    if (!(file instanceof TFile)) throw new Error(t("plugin_0887"));
     await this.trashVaultFile(file);
     this.refreshViews();
     return file.path;
@@ -4225,7 +4225,7 @@ class QuestionTrackerPlugin extends Plugin {
     const file = typeof this.app.workspace.getActiveFile === "function" ? this.app.workspace.getActiveFile() : null;
     if (!file || !/\.canvas$/i.test(file.path)) {
       new Notice(t("plugin_0047"));
-      return { ok: false, reason: "file", message: "Open a canvas first." };
+      return { ok: false, reason: "file", message: t("plugin_0771") };
     }
     const parsed = canvasMarkdown.parseCanvas(await this.app.vault.read(file));
     if (!parsed.ok) {
@@ -4268,7 +4268,7 @@ class QuestionTrackerPlugin extends Plugin {
     const file = typeof this.app.workspace.getActiveFile === "function" ? this.app.workspace.getActiveFile() : null;
     if (!file || !/\.canvas$/i.test(file.path)) {
       new Notice(t("plugin_0049"));
-      return { ok: false, reason: "file", message: "Open a canvas first." };
+      return { ok: false, reason: "file", message: t("plugin_0771") };
     }
     const parsed = canvasMarkdown.parseCanvas(await this.app.vault.read(file));
     if (!parsed.ok) {
@@ -4285,7 +4285,7 @@ class QuestionTrackerPlugin extends Plugin {
     if (!remembered) {
       this.canvasWalk = { path: file.path, id: tree.root.id };
       const revealed = await this.revealCanvasCard(file, tree.root);
-      const message = 'Mind map: "' + canvasMarkdown.labelOf(tree.root) + '" is the root card.';
+      const message = t("plugin_0759", { card: canvasMarkdown.labelOf(tree.root) });
       new Notice(message);
       return { ok: true, id: tree.root.id, root: true, revealed, message };
     }
@@ -4296,7 +4296,7 @@ class QuestionTrackerPlugin extends Plugin {
     }
     this.canvasWalk = { path: file.path, id: step.id };
     const revealed = await this.revealCanvasCard(file, step.card);
-    const message = 'Mind map: focused "' + canvasMarkdown.labelOf(step.card) + '".';
+    const message = t("plugin_0760", { card: canvasMarkdown.labelOf(step.card) });
     new Notice(message);
     return { ok: true, id: step.id, card: step.card, revealed, message };
   }
@@ -4333,7 +4333,7 @@ class QuestionTrackerPlugin extends Plugin {
     const file = typeof this.app.workspace.getActiveFile === "function" ? this.app.workspace.getActiveFile() : null;
     if (!file || !/\.canvas$/i.test(file.path)) {
       new Notice(t("plugin_0050"));
-      return { ok: false, reason: "file", message: "Open a canvas first." };
+      return { ok: false, reason: "file", message: t("plugin_0771") };
     }
     const laid = canvasMap.layoutCanvas(await this.app.vault.read(file));
     if (!laid.ok) {
@@ -4341,13 +4341,14 @@ class QuestionTrackerPlugin extends Plugin {
       return laid;
     }
     if (!laid.changed) {
-      const message = "That board is already arranged (" + laid.stats.cards + " cards).";
+      const message = t("plugin_0761", { cards: laid.stats.cards });
       new Notice(message);
       return { ok: true, path: file.path, changed: false, stats: laid.stats, message };
     }
     await this.app.vault.modify(file, laid.text);
-    const loose = laid.stats.orphans ? " and " + laid.stats.orphans + " loose card" + (laid.stats.orphans === 1 ? "" : "s") + " beside it" : "";
-    const message = "Arranged " + laid.stats.placed + " cards" + loose + ".";
+    const message = laid.stats.orphans
+      ? tp("plugin_0763", laid.stats.orphans, { placed: laid.stats.placed })
+      : t("plugin_0762", { placed: laid.stats.placed });
     new Notice(message);
     return { ok: true, path: file.path, changed: true, stats: laid.stats, message };
   }
@@ -4357,7 +4358,7 @@ class QuestionTrackerPlugin extends Plugin {
     const file = typeof this.app.workspace.getActiveFile === "function" ? this.app.workspace.getActiveFile() : null;
     if (!file || !/\.canvas$/i.test(file.path)) {
       new Notice(t("plugin_0051"));
-      return { ok: false, reason: "file", message: "Open a canvas first." };
+      return { ok: false, reason: "file", message: t("plugin_0771") };
     }
     const report = canvasKanban.kanbanReport(await this.app.vault.read(file));
     if (!report.ok) {
@@ -4374,7 +4375,7 @@ class QuestionTrackerPlugin extends Plugin {
     const file = typeof this.app.workspace.getActiveFile === "function" ? this.app.workspace.getActiveFile() : null;
     if (!file || !/\.canvas$/i.test(file.path)) {
       new Notice(t("plugin_0052"));
-      return { ok: false, reason: "file", message: "Open a canvas first." };
+      return { ok: false, reason: "file", message: t("plugin_0771") };
     }
     const stacked = canvasKanban.restackColumns(await this.app.vault.read(file));
     if (!stacked.ok) {
@@ -4382,12 +4383,12 @@ class QuestionTrackerPlugin extends Plugin {
       return stacked;
     }
     if (!stacked.changed) {
-      const message = "Those columns are already stacked (" + stacked.stats.cards + " cards).";
+      const message = t("plugin_0764", { cards: stacked.stats.cards });
       new Notice(message);
       return { ok: true, path: file.path, changed: false, mode: stacked.mode, stats: stacked.stats, message };
     }
     await this.app.vault.modify(file, stacked.text);
-    const message = "Stacked " + stacked.stats.cards + " cards into " + stacked.stats.columns + (stacked.stats.columns === 1 ? " column" : " columns") + ".";
+    const message = tp("plugin_0765", stacked.stats.columns, { cards: stacked.stats.cards });
     new Notice(message);
     return { ok: true, path: file.path, changed: true, mode: stacked.mode, stats: stacked.stats, message };
   }
@@ -4397,7 +4398,7 @@ class QuestionTrackerPlugin extends Plugin {
     const file = typeof this.app.workspace.getActiveFile === "function" ? this.app.workspace.getActiveFile() : null;
     if (!file || !/\.canvas$/i.test(file.path)) {
       new Notice(t("plugin_0053"));
-      return { ok: false, reason: "file", message: "Open a canvas first." };
+      return { ok: false, reason: "file", message: t("plugin_0771") };
     }
     const report = canvasAutoLink.linkReport(await this.app.vault.read(file));
     if (!report.ok) {
@@ -4414,7 +4415,7 @@ class QuestionTrackerPlugin extends Plugin {
     const file = typeof this.app.workspace.getActiveFile === "function" ? this.app.workspace.getActiveFile() : null;
     if (!file || !/\.canvas$/i.test(file.path)) {
       new Notice(t("plugin_0054"));
-      return { ok: false, reason: "file", message: "Open a canvas first." };
+      return { ok: false, reason: "file", message: t("plugin_0771") };
     }
     const linked = canvasAutoLink.applyLinks(await this.app.vault.read(file));
     if (!linked.ok) {
@@ -4422,13 +4423,13 @@ class QuestionTrackerPlugin extends Plugin {
       return linked;
     }
     if (!linked.changed) {
-      const message = "No new links; that board is already linked (" + linked.stats.nodes + " cards).";
+      const message = t("plugin_0766", { cards: linked.stats.nodes });
       new Notice(message);
       return { ok: true, path: file.path, changed: false, stats: linked.stats, summary: linked.summary, message };
     }
     await this.app.vault.modify(file, linked.text);
     const count = linked.applied.length;
-    const message = "Added " + count + (count === 1 ? " link" : " links") + "; " + linked.summary;
+    const message = tp("plugin_0767", count, { summary: linked.summary });
     new Notice(message);
     return { ok: true, path: file.path, changed: true, applied: linked.applied, stats: linked.stats, summary: linked.summary, message };
   }
@@ -4438,7 +4439,7 @@ class QuestionTrackerPlugin extends Plugin {
     const file = typeof this.app.workspace.getActiveFile === "function" ? this.app.workspace.getActiveFile() : null;
     if (!file || !/\.canvas$/i.test(file.path)) {
       new Notice(t("plugin_0055"));
-      return { ok: false, reason: "file", message: "Open a canvas first." };
+      return { ok: false, reason: "file", message: t("plugin_0771") };
     }
     const report = canvasPresentations.presentationReport(await this.app.vault.read(file));
     if (!report.ok) {
@@ -4455,7 +4456,7 @@ class QuestionTrackerPlugin extends Plugin {
     const file = typeof this.app.workspace.getActiveFile === "function" ? this.app.workspace.getActiveFile() : null;
     if (!file || !/\.canvas$/i.test(file.path)) {
       new Notice(t("plugin_0056"));
-      return { ok: false, reason: "file", message: "Open a canvas first." };
+      return { ok: false, reason: "file", message: t("plugin_0771") };
     }
     const plan = canvasPresentations.presentationPlan(await this.app.vault.read(file));
     if (!plan.ok) {
@@ -4478,7 +4479,7 @@ class QuestionTrackerPlugin extends Plugin {
     const file = typeof this.app.workspace.getActiveFile === "function" ? this.app.workspace.getActiveFile() : null;
     if (!file || !/\.canvas$/i.test(file.path)) {
       new Notice(t("plugin_0057"));
-      return { ok: false, reason: "file", message: "Open a canvas first." };
+      return { ok: false, reason: "file", message: t("plugin_0771") };
     }
     const report = canvasQuery.queryReport(await this.app.vault.read(file));
     if (!report.ok) {
@@ -4495,7 +4496,7 @@ class QuestionTrackerPlugin extends Plugin {
     const file = typeof this.app.workspace.getActiveFile === "function" ? this.app.workspace.getActiveFile() : null;
     if (!file || !/\.canvas$/i.test(file.path)) {
       new Notice(t("plugin_0058"));
-      return { ok: false, reason: "file", message: "Open a canvas first." };
+      return { ok: false, reason: "file", message: t("plugin_0771") };
     }
     const fitted = canvasQuery.applyQueries(await this.app.vault.read(file));
     if (!fitted.ok) {
@@ -4503,14 +4504,17 @@ class QuestionTrackerPlugin extends Plugin {
       return fitted;
     }
     if (!fitted.changed) {
-      const message = "Those query groups already fit their matches (" + fitted.stats.queries + ").";
+      const message = t("plugin_0768", { queries: fitted.stats.queries });
       new Notice(message);
       return { ok: true, path: file.path, changed: false, stats: fitted.stats, summary: fitted.summary, message };
     }
     await this.app.vault.modify(file, fitted.text);
     const groups = fitted.applied.length;
-    const message = "Fitted " + groups + (groups === 1 ? " query group" : " query groups")
-      + " around " + fitted.stats.matched + (fitted.stats.matched === 1 ? " card" : " cards") + "; " + fitted.summary;
+    const message = tp("plugin_0769", groups, {
+      matched: fitted.stats.matched,
+      cards: tp("plugin_0770", fitted.stats.matched),
+      summary: fitted.summary,
+    });
     new Notice(message);
     return { ok: true, path: file.path, changed: true, applied: fitted.applied, stats: fitted.stats, summary: fitted.summary, message };
   }
@@ -7075,7 +7079,7 @@ class QuestionTrackerPlugin extends Plugin {
     return {
       kind,
       sourcePath: "",
-      title: `Weak spot: ${row.value}`,
+      title: t("plugin_0772", { value: row.value }),
       course: str(opts.course).trim(),
       skill: row.value,
       items: items.filter((item) => !(item.verification && item.verification.drop)),
@@ -7634,7 +7638,7 @@ class QuestionTrackerPlugin extends Plugin {
   async verifyAnswerWithAi(path) {
     if (!this.settings.ai.enabled) throw new Error("Turn on AI features under Settings, Global, Modules first.");
     const file = this.app.vault.getAbstractFileByPath(str(path).trim());
-    if (!(file instanceof TFile)) throw new Error("That note is not in the vault.");
+    if (!(file instanceof TFile)) throw new Error(t("plugin_0887"));
     const fm = this.app.metadataCache.getFileCache(file)?.frontmatter || {};
     if (fm.question_id === undefined || fm.question_id === null || fm.question_id === "") throw new Error("Only question notes can be verified.");
     const sections = parseSections(await this.app.vault.cachedRead(file));
@@ -7666,7 +7670,7 @@ class QuestionTrackerPlugin extends Plugin {
   /** Compare a note's numeric answer with its calculation, without calling a model. */
   async verifyAnswerByCalculation(path) {
     const file = this.app.vault.getAbstractFileByPath(str(path).trim());
-    if (!(file instanceof TFile)) throw new Error("That note is not in the vault.");
+    if (!(file instanceof TFile)) throw new Error(t("plugin_0887"));
     const fm = this.app.metadataCache.getFileCache(file)?.frontmatter || {};
     if (fm.question_id === undefined || fm.question_id === null || fm.question_id === "") {
       throw new Error("Only question notes can be verified.");
@@ -7784,7 +7788,7 @@ class QuestionTrackerPlugin extends Plugin {
   async inspectTranscript(path) {
     const target = path && path.path ? path.path : str(path).trim();
     const file = this.app.vault.getAbstractFileByPath(target);
-    if (!(file instanceof TFile)) throw new Error("That note is not in the vault.");
+    if (!(file instanceof TFile)) throw new Error(t("plugin_0887"));
     if (!/\.md$/i.test(file.path)) throw new Error("Choose a Markdown note.");
     const text = await this.app.vault.cachedRead(file);
     const fm = this.app.metadataCache.getFileCache(file)?.frontmatter || {};
@@ -8066,7 +8070,7 @@ class QuestionTrackerPlugin extends Plugin {
     }
     new QuickAddModal(this.app, this, () => this.refreshViews(), {
       text: parsed.text,
-      note: `Read ${parsed.valid} question${parsed.valid === 1 ? "" : "s"} from the clipboard. Review the preview, then press Create.`,
+      note: tp("plugin_0773", parsed.valid),
     }).open();
     return parsed;
   }
@@ -10697,7 +10701,7 @@ ${body}
     const opts = options || {};
     const target = path && path.path ? path.path : str(path).trim();
     const file = this.app.vault.getAbstractFileByPath(target);
-    if (!(file instanceof TFile)) throw new Error("That note is not in the vault.");
+    if (!(file instanceof TFile)) throw new Error(t("plugin_0887"));
     if (!/\.md$/i.test(file.path)) throw new Error("Choose a Markdown note.");
     const fm = this.app.metadataCache.getFileCache(file)?.frontmatter || {};
     if (isCardNote(fm)) {
@@ -11207,7 +11211,7 @@ ${body}
       minutes: 10,
       pool,
       mode: cram ? "cram" : "smart",
-      label: `${cram ? "Cram" : "Study plan"}: ${plan.course}`,
+      label: cram ? t("plugin_0775", { course: plan.course }) : t("plugin_0774", { course: plan.course }),
     });
   }
 
@@ -11888,7 +11892,7 @@ ${body}
     let config = normalizeCouchDb(this.settings.cards.couchdb);
     if (!config.enabled) {
       new Notice(t("plugin_0177"));
-      return { pulled: 0, pushed: 0, error: "CouchDB sync is off." };
+      return { pulled: 0, pushed: 0, error: t("plugin_0776") };
     }
     const client = this.couchDbClient();
     let pulled = 0;
@@ -12179,7 +12183,7 @@ ${body}
     else if (action === "remove") op = mindmap.removeNode(root, a.text);
     else if (action === "move") op = mindmap.moveNode(root, a.text, a.parent);
     else throw new Error("Unknown mind-map action.");
-    if (!op || !op.ok) throw new Error(op && op.message ? op.message : "That node is not in this map.");
+    if (!op || !op.ok) throw new Error(op && op.message ? op.message : t("plugin_0777"));
     await this.app.vault.modify(file, mindmap.markmindMarkdown(op.tree));
     return { path: file.path, root: op.tree };
   }
@@ -14086,17 +14090,17 @@ ${body}
     const source = input && typeof input === "object" ? input : {};
     const settings = this.voiceMemoSettings();
     if (!source.data || typeof source.data.byteLength !== "number" || !source.data.byteLength) {
-      return { ok: false, reason: "empty", message: "Nothing was recorded." };
+      return { ok: false, reason: "empty", message: t("plugin_0795") };
     }
     const when = source.date instanceof Date ? source.date : new Date();
     const base = voiceMemo.memoPath(settings.folder, when, source.mimeType);
-    if (!base) return { ok: false, reason: "path", message: "Set a safe memo folder in the Read aloud settings." };
+    if (!base) return { ok: false, reason: "path", message: t("plugin_0796") };
     let path = base;
     for (let n = 2; this.app.vault.getAbstractFileByPath(path) && n < 21; n++) {
       path = base.replace(/(\.[a-z0-9]+)$/i, " " + n + "$1");
     }
     if (this.app.vault.getAbstractFileByPath(path)) {
-      return { ok: false, reason: "exists", message: "A recording with that name already exists." };
+      return { ok: false, reason: "exists", message: t("plugin_0797") };
     }
     const folder = path.slice(0, path.lastIndexOf("/"));
     if (folder && !this.app.vault.getAbstractFileByPath(folder)) {
@@ -14107,7 +14111,7 @@ ${body}
       }
     }
     if (typeof this.app.vault.createBinary !== "function") {
-      return { ok: false, reason: "unsupported", message: "This vault cannot save audio files." };
+      return { ok: false, reason: "unsupported", message: t("plugin_0798") };
     }
     await this.app.vault.createBinary(path, source.data);
     const notePath = timeBlocks.dailyNotePath(voiceMemo.dayKey(when), settings.dailyNoteFolder);
@@ -14156,7 +14160,7 @@ ${body}
   /** Why a transcription command cannot run right now, or "". */
   transcriptionRefusal() {
     const settings = this.transcriptionSettings();
-    if (!settings.enabled) return "Local transcription is off. Turn it on in Settings > Read aloud under Local transcription (Whisper).";
+    if (!settings.enabled) return t("plugin_0799");
     if (!Platform.isDesktopApp) return whisperRegistry.DESKTOP_ONLY_MESSAGE;
     return "";
   }
@@ -14175,7 +14179,7 @@ ${body}
       return { ready: false, binary, model, entry, message: str(e && e.message ? e.message : e) };
     }
     const message = !binary
-      ? "whisper.cpp isn't installed yet. Run Audio: set up local transcription…"
+      ? t("plugin_0800")
       : !model
         ? `The ${entry.name} model isn't downloaded yet. Run Audio: set up local transcription…`
         : "";
@@ -14193,18 +14197,18 @@ ${body}
     const entry = whisperRegistry.modelForLanguage(settings.model, settings.language);
     const asset = whisperRegistry.binaryAsset(process.platform, process.arch);
     const lines = [
-      "whisper.cpp is a separate, free, open-source speech recogniser (MIT) that runs on this computer. It is not part of this plugin, and no audio is uploaded.",
+      t("plugin_0801"),
       "",
-      `Release: ${whisperRegistry.TAG} (github.com/${whisperRegistry.REPO})`,
-      asset ? `Program: ${asset.asset}, ${whisperRegistry.formatBytes(asset.bytes)}` : "Program: install whisper.cpp yourself; no official build is published for this system.",
-      `Model: ${entry.name}, ${whisperRegistry.formatBytes(entry.bytes)} (huggingface.co/ggerganov/whisper.cpp)`,
-      `SHA-256: ${asset ? asset.sha256 : entry.sha256}`,
+      t("plugin_0802", { tag: whisperRegistry.TAG, repo: whisperRegistry.REPO }),
+      asset ? t("plugin_0803", { name: asset.asset, size: whisperRegistry.formatBytes(asset.bytes) }) : t("plugin_0804"),
+      t("plugin_0805", { name: entry.name, size: whisperRegistry.formatBytes(entry.bytes) }),
+      t("plugin_0806", { hash: asset ? asset.sha256 : entry.sha256 }),
       "",
-      "Both files go into this plugin's own data folder, outside your notes. Nothing is downloaded until you confirm, and a file that does not match its recorded hash is deleted instead of run.",
+      t("plugin_0807"),
     ];
     if (!asset) lines.push("", whisperRegistry.unsupportedBinaryMessage(process.platform, process.arch));
-    const ok = await this.askConfirm("Download local transcription files?", lines.join("\n"), "Download");
-    if (!ok) return { ok: false, cancelled: true, message: "Setup cancelled. Nothing was downloaded." };
+    const ok = await this.askConfirm(t("plugin_0808"), lines.join("\n"), t("plugin_0809"));
+    if (!ok) return { ok: false, cancelled: true, message: t("plugin_0810") };
     const notice = new Notice(t("plugin_0202"), 0);
     const say = (message) => {
       try {
@@ -14223,10 +14227,10 @@ ${body}
         /* ignore */
       }
       const message = binary
-        ? `Local transcription is ready: whisper.cpp ${whisperRegistry.TAG} and ${entry.name}.`
+        ? t("plugin_0827", { tag: whisperRegistry.TAG, model: entry.name })
         : asset
-          ? `The ${entry.name} model is ready. The program was left as it was.`
-          : `The ${entry.name} model is ready. Set the whisper.cpp program path in Settings > Read aloud.`;
+          ? t("plugin_0828", { model: entry.name })
+          : t("plugin_0829", { model: entry.name });
       new Notice(message, 10000);
       return { ok: true, model, binary, message };
     } catch (e) {
@@ -14235,7 +14239,7 @@ ${body}
       } catch (err) {
         /* ignore */
       }
-      const message = `Local transcription setup failed: ${str(e && e.message ? e.message : e)}`;
+      const message = t("plugin_0830", { detail: str(e && e.message ? e.message : e) });
       new Notice(message, 12000);
       return { ok: false, message };
     }
@@ -14248,11 +14252,11 @@ ${body}
       return { ok: false, message: whisperRegistry.DESKTOP_ONLY_MESSAGE };
     }
     const ok = await this.askConfirm(
-      "Remove the local transcription files?",
-      "This deletes the whisper.cpp program, every downloaded model and the install receipt from this plugin's data folder. Your recordings and transcript notes are not touched.",
-      "Remove files"
+      t("plugin_0811"),
+      t("plugin_0812"),
+      t("plugin_0813")
     );
-    if (!ok) return { ok: false, cancelled: true, message: "Nothing was removed." };
+    if (!ok) return { ok: false, cancelled: true, message: t("plugin_0814") };
     const runtime = require("./whisper-install");
     let result;
     try {
@@ -14298,7 +14302,7 @@ ${body}
   async transcribeRecording(audioPath) {
     const refusal = this.transcriptionRefusal();
     if (refusal) return { ok: false, message: refusal };
-    if (this.transcriptionJob) return { ok: false, message: "A transcription is already running. Wait for it to finish, or press Cancel first." };
+    if (this.transcriptionJob) return { ok: false, message: t("plugin_0815") };
     const installModule = require("./whisper-install");
     const note = require("./whisper-note");
     const run = require("./whisper-run");
@@ -14308,13 +14312,13 @@ ${body}
     if (!state.ready) return { ok: false, message: state.message };
     const path = str(audioPath).trim();
     const file = path && this.app.vault.getAbstractFileByPath ? this.app.vault.getAbstractFileByPath(path) : null;
-    if (!file) return { ok: false, message: `There is no file at ${path || "that path"}.` };
-    if (!note.isAudioPath(path)) return { ok: false, message: "That file is not an audio recording." };
+    if (!file) return { ok: false, message: t("plugin_0816", { path: path || t("plugin_0889") }) };
+    if (!note.isAudioPath(path)) return { ok: false, message: t("plugin_0817") };
     let bytes;
     try {
       bytes = await this.app.vault.readBinary(file);
     } catch (e) {
-      return { ok: false, message: "The recording could not be read." };
+      return { ok: false, message: t("plugin_0818") };
     }
     const decoded = await run.decodeRecording(bytes);
     if (!decoded.ok) return { ok: false, message: decoded.message };
@@ -14328,7 +14332,7 @@ ${body}
       fs.mkdirSync(workDir, { recursive: true });
       fs.writeFileSync(wavPath, Buffer.from(wav.encodeWavPcm16(decoded.samples, decoded.sampleRate)));
     } catch (e) {
-      return { ok: false, message: "The temporary audio file could not be written." };
+      return { ok: false, message: t("plugin_0819") };
     }
     const title = note.transcriptTitle(path);
     const notice = new Notice(t("plugin_0203", { title }), 0);
@@ -14377,12 +14381,12 @@ ${body}
         /* a locked temporary file is harmless */
       }
     }
-    if (result.cancelled) return { ok: false, cancelled: true, message: "Transcription cancelled. The recording is unchanged." };
+    if (result.cancelled) return { ok: false, cancelled: true, message: t("plugin_0820") };
     if (result.timedOut) {
-      return { ok: false, message: `whisper.cpp ran past ${Math.round(run.deadlineMs(decoded.seconds) / 1000)} seconds and was stopped. ${run.stderrTail(result.stderr)}`.trim() };
+      return { ok: false, message: t("plugin_0821", { seconds: Math.round(run.deadlineMs(decoded.seconds) / 1000), detail: run.stderrTail(result.stderr) }) };
     }
-    if (!result.ok) return { ok: false, message: `whisper.cpp stopped with code ${result.code === null ? "?" : result.code}. ${run.stderrTail(result.stderr)}`.trim() };
-    if (!segments.length) return { ok: false, message: "whisper.cpp finished but wrote no text. The recording may be silent." };
+    if (!result.ok) return { ok: false, message: t("plugin_0822", { code: result.code === null ? "?" : result.code, detail: run.stderrTail(result.stderr) }) };
+    if (!segments.length) return { ok: false, message: t("plugin_0823") };
     const built = note.buildTranscriptNote({
       audioPath: path,
       folder: settings.folder,
@@ -14394,9 +14398,9 @@ ${body}
       date: new Date(),
       course: note.courseFromPath(path, this.transcriptionCourseNames()),
     });
-    if (!built) return { ok: false, message: "The transcript note could not be built. Check the transcript folder in Settings > Read aloud." };
+    if (!built) return { ok: false, message: t("plugin_0824") };
     if (this.app.vault.getAbstractFileByPath(built.path)) {
-      return { ok: false, reason: "exists", message: `A transcript already exists at ${built.path}, so nothing was overwritten.` };
+      return { ok: false, reason: "exists", message: t("plugin_0825", { path: built.path }) };
     }
     const parent = built.path.slice(0, built.path.lastIndexOf("/"));
     if (parent && !this.app.vault.getAbstractFileByPath(parent)) {
@@ -14415,7 +14419,7 @@ ${body}
       model: state.entry.name,
       seconds: decoded.seconds,
       segments,
-      message: `Saved the transcript to ${built.path}.`,
+      message: t("plugin_0826", { path: built.path }),
     };
   }
 
@@ -14544,11 +14548,11 @@ ${body}
     if (platform && platform.isMobile) return false;
     let message = "";
     if (action === "next-cell" && settings.bindTab !== false) {
-      message = "Advanced Tables: Next cell also bound to tab. Possibly producing double actions. See Advanced Tables settings.";
+      message = t("plugin_0831");
     } else if (action === "previous-cell" && settings.bindTab !== false) {
-      message = "Advanced Tables: Previous cell also bound to shift+tab. Possibly producing double actions. See Advanced Tables settings.";
+      message = t("plugin_0832");
     } else if (action === "next-row" && settings.bindEnter !== false) {
-      message = "Advanced Tables: Next row also bound to enter. Possibly producing double actions. See Advanced Tables settings.";
+      message = t("plugin_0833");
     }
     if (!message) return false;
     new Notice(message);
@@ -14579,7 +14583,7 @@ ${body}
     }
     const context = this.activeTableContext();
     if (!context) {
-      const message = "Put the cursor in a table first.";
+      const message = t("plugin_0834");
       new Notice(message);
       return Promise.resolve({ ok: false, reason: "not-table", message });
     }
@@ -14595,7 +14599,7 @@ ${body}
       // Upstream's cursorIsInTableFormula offers evaluate-formulas on the TBLFM
       // line, where there is no cell; the table is still the one above it.
       if (id === "formulas") return this.updateTableFormulas(context.path, start, context.table);
-      const message = "Put the cursor in one of the table rows first.";
+      const message = t("plugin_0835");
       new Notice(message);
       return Promise.resolve({ ok: false, reason: "not-row", message });
     }
@@ -14619,7 +14623,7 @@ ${body}
     if (id === "sort-asc" || id === "sort-desc") return this.updateTableSort(context.path, start, context.table, id === "sort-asc" ? "asc" : "desc", column);
     if (id === "transpose") return this.updateTableTranspose(context.path, start, context.table);
     if (id === "formulas") return this.updateTableFormulas(context.path, start, context.table);
-    return Promise.resolve({ ok: false, reason: "action", message: "Unknown table action." });
+    return Promise.resolve({ ok: false, reason: "action", message: t("plugin_0836") });
   }
 
   /**
@@ -14764,7 +14768,7 @@ ${body}
     const result = await this.updateTableBlock(context.path, context.table.start, context.table, (current, startLine) =>
       tableEditor.formatTableAt(current, startLine, { pad: settings.padCells !== false })
     );
-    if (result && result.ok) new Notice(result.changed ? "Table formatted." : "The table is already formatted.");
+    if (result && result.ok) new Notice(result.changed ? t("plugin_0837") : t("plugin_0838"));
     else if (result && result.message) new Notice(result.message);
     return result;
   }
@@ -14773,7 +14777,7 @@ ${body}
   async formatAllTablesInNote() {
     const context = this.activeEditorContext();
     if (!context) {
-      const message = "Open a note with tables first.";
+      const message = t("plugin_0839");
       new Notice(message);
       return { ok: false, reason: "no-editor", message };
     }
@@ -14790,7 +14794,7 @@ ${body}
     const editor = context.editor;
     if (editor && typeof editor.setValue === "function") editor.setValue(result.text);
     else if (context.file && this.app.vault && typeof this.app.vault.modify === "function") await this.app.vault.modify(context.file, result.text);
-    else return { ok: false, reason: "write", message: "This note cannot be written." };
+    else return { ok: false, reason: "write", message: t("plugin_0840") };
     new Notice(tp("plugin_0548", result.tables));
     return result;
   }
@@ -14813,12 +14817,12 @@ ${body}
       await this.app.vault.modify(context.file, result.text);
       return result;
     }
-    return { ok: false, reason: "write", message: "This note cannot be written." };
+    return { ok: false, reason: "write", message: t("plugin_0840") };
   }
 
   /** Opens the CSV dialog for one table, with the header-row switch. */
   openTableCsv(table) {
-    if (!table || !Array.isArray(table.rows)) return { ok: false, reason: "table", message: "The table is no longer available." };
+    if (!table || !Array.isArray(table.rows)) return { ok: false, reason: "table", message: t("plugin_0844") };
     const modal = new TableCsvModal(this.app, table);
     modal.open();
     return { ok: true, modal };
@@ -15057,13 +15061,13 @@ ${body}
   async importTableCsv(sourcePath, sectionStart, table, mode) {
     const clipboard = typeof navigator !== "undefined" ? navigator.clipboard : null;
     if (!clipboard || typeof clipboard.readText !== "function") {
-      return { ok: false, reason: "clipboard", message: "Clipboard access is unavailable." };
+      return { ok: false, reason: "clipboard", message: t("plugin_0841") };
     }
     let input = "";
     try {
       input = str(await clipboard.readText());
     } catch (e) {
-      return { ok: false, reason: "clipboard", message: `Could not read the clipboard: ${str(e && e.message ? e.message : e)}` };
+      return { ok: false, reason: "clipboard", message: t("plugin_0853", { detail: str(e && e.message ? e.message : e) }) };
     }
     const result = await this.updateTableBlock(sourcePath, sectionStart, table, (current, startLine, expected) =>
       tableEditor.updateTableCsvImport(current, startLine, expected, input, mode)
@@ -15090,7 +15094,7 @@ ${body}
       tableEditor.updateTableHeader(current, startLine, expected)
     );
     if (result && result.ok) {
-      new Notice(result.header === "on" ? "Header row restored." : "Header row removed; its values are now the first body row.");
+      new Notice(result.header === "on" ? t("plugin_0854") : t("plugin_0855"));
     }
     return result;
   }
@@ -15105,11 +15109,11 @@ ${body}
   /** Copies the current table as CSV without changing the note. */
   async exportTableCsv(sourcePath, sectionStart, table) {
     const path = str(sourcePath).trim();
-    if (!path) return { ok: false, reason: "path", message: "The note path is unavailable." };
-    if (!table || !Array.isArray(table.rows)) return { ok: false, reason: "table", message: "The table is no longer available." };
+    if (!path) return { ok: false, reason: "path", message: t("plugin_0843") };
+    if (!table || !Array.isArray(table.rows)) return { ok: false, reason: "table", message: t("plugin_0844") };
     const task = async () => {
       const file = this.app.vault.getAbstractFileByPath ? this.app.vault.getAbstractFileByPath(path) : null;
-      if (!file) return { ok: false, reason: "file", message: `Could not find ${path}.` };
+      if (!file) return { ok: false, reason: "file", message: t("plugin_0846", { path }) };
       const active = this.app.workspace && this.app.workspace.activeEditor;
       const editor = active && active.file && active.file.path === path && active.editor ? active.editor : null;
       let current = "";
@@ -15118,7 +15122,7 @@ ${body}
         try {
           current = await this.app.vault.read(file);
         } catch (e) {
-          return { ok: false, reason: "read", message: `Could not read ${path}: ${str(e && e.message ? e.message : e)}` };
+          return { ok: false, reason: "read", message: t("plugin_0847", { path, detail: str(e && e.message ? e.message : e) }) };
         }
       }
       const startLine = Number.isFinite(Number(sectionStart)) ? Math.max(0, Math.round(Number(sectionStart))) : table.start;
@@ -15126,17 +15130,17 @@ ${body}
       try {
         result = tableEditor.tableCsvAt(current, startLine, table);
       } catch (e) {
-        return { ok: false, reason: "export", message: `Could not export ${path}: ${str(e && e.message ? e.message : e)}` };
+        return { ok: false, reason: "export", message: t("plugin_0851", { path, detail: str(e && e.message ? e.message : e) }) };
       }
-      if (!result || !result.ok) return result || { ok: false, reason: "export", message: "The table could not be exported." };
+      if (!result || !result.ok) return result || { ok: false, reason: "export", message: t("plugin_0852") };
       const clipboard = typeof navigator !== "undefined" ? navigator.clipboard : null;
       if (!clipboard || typeof clipboard.writeText !== "function") {
-        return { ok: false, reason: "clipboard", message: "Clipboard access is unavailable." };
+        return { ok: false, reason: "clipboard", message: t("plugin_0841") };
       }
       try {
         await clipboard.writeText(result.csv);
       } catch (e) {
-        return { ok: false, reason: "clipboard", message: `Could not copy the table as CSV: ${str(e && e.message ? e.message : e)}` };
+        return { ok: false, reason: "clipboard", message: t("plugin_0842", { detail: str(e && e.message ? e.message : e) }) };
       }
       new Notice(t("plugin_0208"));
       return { ok: true, csv: result.csv };
@@ -15148,12 +15152,12 @@ ${body}
 
   async updateTableBlock(sourcePath, sectionStart, table, update) {
     const path = str(sourcePath).trim();
-    if (!path) return { ok: false, reason: "path", message: "The note path is unavailable." };
-    if (!table || !Array.isArray(table.rows)) return { ok: false, reason: "table", message: "The table is no longer available." };
-    if (typeof update !== "function") return { ok: false, reason: "update", message: "The table change is unavailable." };
+    if (!path) return { ok: false, reason: "path", message: t("plugin_0843") };
+    if (!table || !Array.isArray(table.rows)) return { ok: false, reason: "table", message: t("plugin_0844") };
+    if (typeof update !== "function") return { ok: false, reason: "update", message: t("plugin_0845") };
     const task = async () => {
       const file = this.app.vault.getAbstractFileByPath ? this.app.vault.getAbstractFileByPath(path) : null;
-      if (!file) return { ok: false, reason: "file", message: `Could not find ${path}.` };
+      if (!file) return { ok: false, reason: "file", message: t("plugin_0846", { path }) };
       const active = this.app.workspace && this.app.workspace.activeEditor;
       const editor = active && active.file && active.file.path === path && active.editor ? active.editor : null;
       let current = "";
@@ -15162,7 +15166,7 @@ ${body}
         try {
           current = await this.app.vault.read(file);
         } catch (e) {
-          return { ok: false, reason: "read", message: `Could not read ${path}: ${str(e && e.message ? e.message : e)}` };
+          return { ok: false, reason: "read", message: t("plugin_0847", { path, detail: str(e && e.message ? e.message : e) }) };
         }
       }
       const startLine = Number.isFinite(Number(sectionStart)) ? Math.max(0, Math.round(Number(sectionStart))) : table.start;
@@ -15170,9 +15174,9 @@ ${body}
       try {
         result = update(current, startLine, table);
       } catch (e) {
-        return { ok: false, reason: "change", message: `Could not change ${path}: ${str(e && e.message ? e.message : e)}` };
+        return { ok: false, reason: "change", message: t("plugin_0848", { path, detail: str(e && e.message ? e.message : e) }) };
       }
-      if (!result || !result.ok || !result.changed) return result || { ok: false, reason: "change", message: "The table change was not available." };
+      if (!result || !result.ok || !result.changed) return result || { ok: false, reason: "change", message: t("plugin_0849") };
       const canUseEditor = editor && typeof editor.replaceRange === "function" && typeof editor.getLine === "function";
       if (canUseEditor) {
         const nextLine = editor.getLine(result.endLine + 1);
@@ -15187,7 +15191,7 @@ ${body}
         try {
           await this.app.vault.modify(file, result.text);
         } catch (e) {
-          return { ok: false, reason: "write", message: `Could not save ${path}: ${str(e && e.message ? e.message : e)}` };
+          return { ok: false, reason: "write", message: t("plugin_0850", { path, detail: str(e && e.message ? e.message : e) }) };
         }
       }
       return result;
@@ -15215,13 +15219,13 @@ ${body}
         if (typeof this.app.vault.read === "function") text = await this.app.vault.read(file);
         else if (this.app.vault.adapter && typeof this.app.vault.adapter.read === "function") text = await this.app.vault.adapter.read(path);
       } catch (e) {
-        return { ok: false, reason: "read", message: `Could not read ${path}: ${str(e && e.message ? e.message : e)}` };
+        return { ok: false, reason: "read", message: t("plugin_0847", { path, detail: str(e && e.message ? e.message : e) }) };
       }
       if (!text) missing.push(name);
       else found.push({ name, text });
     }
     if (missing.length) {
-      return { ok: false, reason: "missing", message: `No ${missing.join(", ")} in ${target}. Import the four WordNet data files first.` };
+      return { ok: false, reason: "missing", message: t("plugin_0856", { files: missing.join(", "), target }) };
     }
     const index = wordnet.buildWordNetIndex(found);
     if (!index.ok) return index;
@@ -15238,28 +15242,28 @@ ${body}
     for (const file of Array.isArray(files) ? files : []) {
       const name = str(file && file.name).trim().toLowerCase();
       if (!wordnet.DATA_FILES.includes(name)) {
-        return { ok: false, reason: "name", message: `Expected ${wordnet.DATA_FILES.join(", ")}; got ${name || "an unnamed file"}.` };
+        return { ok: false, reason: "name", message: t("plugin_0857", { files: wordnet.DATA_FILES.join(", "), name: name || t("plugin_0888") }) };
       }
       const text = str(file && file.text);
-      if (!text) return { ok: false, reason: "empty_file", message: `${name} is empty.` };
+      if (!text) return { ok: false, reason: "empty_file", message: t("plugin_0858", { name }) };
       provided.set(name, text);
     }
     const missing = wordnet.DATA_FILES.filter((name) => !provided.has(name));
     if (missing.length) {
-      return { ok: false, reason: "missing", message: `Select all four WordNet files. Missing: ${missing.join(", ")}.` };
+      return { ok: false, reason: "missing", message: t("plugin_0859", { files: missing.join(", ") }) };
     }
     const index = wordnet.buildWordNetIndex(wordnet.DATA_FILES.map((name) => ({ name, text: provided.get(name) })));
     if (!index.ok) return index;
     const paths = wordnet.DATA_FILES.map((name) => wordnet.filePath(target, name));
     const existing = paths.filter((path) => this.app.vault.getAbstractFileByPath(path));
     if (existing.length) {
-      return { ok: false, reason: "exists", message: `WordNet data already exists at ${existing[0]}. Move or delete it first, or change the data folder.` };
+      return { ok: false, reason: "exists", message: t("plugin_0860", { path: existing[0] }) };
     }
     try {
       await ensureFolder(this.app, target);
       for (const name of wordnet.DATA_FILES) await this.app.vault.create(wordnet.filePath(target, name), provided.get(name));
     } catch (e) {
-      return { ok: false, reason: "write", message: `Could not save the WordNet files: ${str(e && e.message ? e.message : e)}` };
+      return { ok: false, reason: "write", message: t("plugin_0861", { detail: str(e && e.message ? e.message : e) }) };
     }
     this.settings.wordNet = wordnet.normalizeWordNetSettings({ enabled: true, folder: target });
     await this.save();
@@ -16168,19 +16172,19 @@ ${body}
 
   async planBlockFromCalendarSlot(date, slot) {
     const draft = calendarPlanner.slotDraft(slot, date);
-    if (!draft) return { ok: false, reason: "slot", message: "That free slot has no usable start and end." };
-    if (!this.timeBlocksEnabled()) return { ok: false, reason: "disabled", message: "Turn on Time blocks first." };
+    if (!draft) return { ok: false, reason: "slot", message: t("plugin_0862") };
+    if (!this.timeBlocksEnabled()) return { ok: false, reason: "disabled", message: t("plugin_0863") };
     const block = await this.addTimeBlock(draft);
-    if (!block) return { ok: false, reason: "block", message: "Could not create that block." };
+    if (!block) return { ok: false, reason: "block", message: t("plugin_0864") };
     return { ok: true, block };
   }
 
   async planBlockAfterClass(date, item) {
     const draft = calendarPlanner.afterClassDraft(item, date);
-    if (!draft) return { ok: false, reason: "class", message: "There is no room after that class in the planning window." };
-    if (!this.timeBlocksEnabled()) return { ok: false, reason: "disabled", message: "Turn on Time blocks first." };
+    if (!draft) return { ok: false, reason: "class", message: t("plugin_0865") };
+    if (!this.timeBlocksEnabled()) return { ok: false, reason: "disabled", message: t("plugin_0863") };
     const block = await this.addTimeBlock(draft);
-    if (!block) return { ok: false, reason: "block", message: "Could not create that block." };
+    if (!block) return { ok: false, reason: "block", message: t("plugin_0864") };
     return { ok: true, block };
   }
 
@@ -16433,14 +16437,14 @@ ${body}
   async importTimeBlockRoutinesFile(path) {
     const current = this.timeBlocksSettings();
     const clean = str(path || current.routinesPath).trim().replace(/^\/+|\/+$/g, "");
-    if (!clean) return { ok: false, reason: "path", message: "Set a routines file path first." };
+    if (!clean) return { ok: false, reason: "path", message: t("plugin_0866") };
     const file = this.app.vault.getAbstractFileByPath(clean);
-    if (!file) return { ok: false, reason: "missing", path: clean, message: "No " + clean + " in this vault." };
+    if (!file) return { ok: false, reason: "missing", path: clean, message: t("plugin_0869", { path: clean }) };
     let markdown = "";
     try {
       markdown = await this.app.vault.read(file);
     } catch (e) {
-      return { ok: false, reason: "read", message: String((e && e.message) || "Could not read the routines file.") };
+      return { ok: false, reason: "read", message: String((e && e.message) || t("plugin_0870")) };
     }
     const parsed = timeBlocks.parseRoutinesMarkdown(markdown, { projects: current.projects });
     const keyOf = (routine) => [routine.title.toLowerCase(), routine.start, routine.end, routine.days.join(""), routine.monthlyDay].join("|");
@@ -16465,14 +16469,14 @@ ${body}
   async importTimeBlockBacklogFile(path) {
     const current = this.timeBlocksSettings();
     const clean = str(path || current.backlogPath).trim().replace(/^\/+|\/+$/g, "");
-    if (!clean) return { ok: false, reason: "path", message: "Set a backlog file path first." };
+    if (!clean) return { ok: false, reason: "path", message: t("plugin_0867") };
     const file = this.app.vault.getAbstractFileByPath(clean);
-    if (!file) return { ok: false, reason: "missing", path: clean, message: "No " + clean + " in this vault." };
+    if (!file) return { ok: false, reason: "missing", path: clean, message: t("plugin_0869", { path: clean }) };
     let markdown = "";
     try {
       markdown = await this.app.vault.read(file);
     } catch (e) {
-      return { ok: false, reason: "read", message: String((e && e.message) || "Could not read the backlog file.") };
+      return { ok: false, reason: "read", message: String((e && e.message) || t("plugin_0871")) };
     }
     const parsed = timeBlocks.parseBacklogMarkdown(markdown, { projects: current.projects });
     const keyOf = (item) => [item.title.toLowerCase(), item.projectId].join("|");
@@ -16498,7 +16502,7 @@ ${body}
     const current = this.timeBlocksSettings();
     const key = timeBlocks.dayValue(date) || timeBlocks.todayValue();
     const path = timeBlocks.dailyNotePath(key, current.dailyNoteFolder);
-    if (!path) return { ok: false, reason: "folder", message: "Set a Daily-note folder in Settings, Time blocks first." };
+    if (!path) return { ok: false, reason: "folder", message: t("plugin_0868") };
     const folder = path.split("/").slice(0, -1).join("/");
     const file = this.app.vault.getAbstractFileByPath(path);
     let markdown = "";
@@ -16506,7 +16510,7 @@ ${body}
       try {
         markdown = await this.app.vault.read(file);
       } catch (e) {
-        return { ok: false, reason: "read", message: String((e && e.message) || "Could not read the daily note.") };
+        return { ok: false, reason: "read", message: String((e && e.message) || t("plugin_0872")) };
       }
     }
     const heading = current.scheduleHeading;
@@ -16567,7 +16571,7 @@ ${body}
     const written = await this.writeTimeBlockTextFile(path || current.routinesPath, timeBlocks.routinesMarkdown(current.routines, { projects: current.projects }));
     return written
       ? { ok: true, path: written, routines: current.routines.length }
-      : { ok: false, reason: "path", message: "Set a routines file path first." };
+      : { ok: false, reason: "path", message: t("plugin_0866") };
   }
 
   async writeTimeBlockBacklogFile(path) {
@@ -16575,7 +16579,7 @@ ${body}
     const written = await this.writeTimeBlockTextFile(path || current.backlogPath, timeBlocks.backlogMarkdown(current.backlog, { projects: current.projects }));
     return written
       ? { ok: true, path: written, items: current.backlog.length }
-      : { ok: false, reason: "path", message: "Set a backlog file path first." };
+      : { ok: false, reason: "path", message: t("plugin_0867") };
   }
 
   /** Write one Markdown file per project/domain, keeping the user's body. */
@@ -16648,17 +16652,17 @@ ${body}
     const path = ".obsidian/plugins/kairos/data.json";
     const adapter = this.app.vault.adapter;
     if (!adapter || typeof adapter.read !== "function") {
-      return { ok: false, reason: "adapter", message: "This vault cannot read plugin settings directly." };
+      return { ok: false, reason: "adapter", message: t("plugin_0873") };
     }
     let raw = "";
     try {
       raw = await adapter.read(path);
     } catch (e) {
-      return { ok: false, reason: "missing", message: "No Kairos settings found at " + path + "." };
+      return { ok: false, reason: "missing", message: t("plugin_0874", { path }) };
     }
     const patch = timeBlocks.kairosSettingsPatch(raw);
     const applied = Object.keys(patch);
-    if (!applied.length) return { ok: false, reason: "empty", message: "No Kairos settings this planner can reuse." };
+    if (!applied.length) return { ok: false, reason: "empty", message: t("plugin_0875") };
     this.settings.timeBlocks = timeBlocks.normalizeTimeBlocks({ ...this.timeBlocksSettings(), ...patch });
     await this.save();
     this.refreshViews();
@@ -16808,17 +16812,17 @@ ${body}
 
   async importCitationFile(path) {
     const clean = str(path).trim();
-    if (!clean) return { ok: false, reason: "path", message: "Enter a vault path to a .bib file." };
+    if (!clean) return { ok: false, reason: "path", message: t("plugin_0876") };
     const file = this.app.vault.getAbstractFileByPath(clean);
-    if (!file) return { ok: false, reason: "missing", message: "No " + clean + " in this vault." };
+    if (!file) return { ok: false, reason: "missing", message: t("plugin_0869", { path: clean }) };
     let markdown = "";
     try {
       markdown = await this.app.vault.read(file);
     } catch (e) {
-      return { ok: false, reason: "read", message: String((e && e.message) || "Could not read the BibTeX file.") };
+      return { ok: false, reason: "read", message: String((e && e.message) || t("plugin_0878")) };
     }
     const parsed = citations.parseBibTeX(markdown);
-    if (!parsed.length) return { ok: false, reason: "empty", message: "No usable BibTeX entries found." };
+    if (!parsed.length) return { ok: false, reason: "empty", message: t("plugin_0877") };
     const current = this.citationsSettings();
     const seen = new Set(current.entries.map((entry) => entry.key.toLowerCase()));
     const added = [];
@@ -16846,11 +16850,11 @@ ${body}
   async createCitationNote(id) {
     const current = this.citationsSettings();
     const entry = current.entries.find((row) => row.id === id || row.key === id);
-    if (!entry) return { ok: false, reason: "missing", message: "That citation is gone." };
+    if (!entry) return { ok: false, reason: "missing", message: t("plugin_0879") };
     const folder = str(current.folder).trim().replace(/^\/+|\/+$/g, "") || citations.CITATION_FOLDER;
-    if (folder.split("/").some((part) => part === "..")) return { ok: false, reason: "path", message: "The citation folder is not safe." };
+    if (folder.split("/").some((part) => part === "..")) return { ok: false, reason: "path", message: t("plugin_0880") };
     const path = folder + "/" + citations.safeCitationName(entry) + ".md";
-    if (this.app.vault.getAbstractFileByPath(path)) return { ok: false, reason: "exists", path, message: path + " already exists; nothing was overwritten." };
+    if (this.app.vault.getAbstractFileByPath(path)) return { ok: false, reason: "exists", path, message: t("plugin_0881", { path }) };
     if (!this.app.vault.getAbstractFileByPath(folder)) {
       try {
         await this.app.vault.createFolder(folder);
@@ -16882,12 +16886,12 @@ ${body}
       return { ok: false, reason: "folder", date: key, message: "Set a Daily-note folder in Settings, Time blocks first." };
     }
     const file = this.app.vault.getAbstractFileByPath(path);
-    if (!file) return { ok: false, reason: "missing", date: key, path, message: "No " + path + " in this vault." };
+    if (!file) return { ok: false, reason: "missing", date: key, path, message: t("plugin_0869", { path }) };
     let markdown = "";
     try {
       markdown = await this.app.vault.read(file);
     } catch (e) {
-      return { ok: false, reason: "read", date: key, path, message: String((e && e.message) || "Could not read the daily note.") };
+      return { ok: false, reason: "read", date: key, path, message: String((e && e.message) || t("plugin_0872")) };
     }
     const existing = new Set(
       timeBlocks.blocksForDate(current.blocks, key).map((block) => [block.start, block.end, block.title.toLowerCase()].join("|"))

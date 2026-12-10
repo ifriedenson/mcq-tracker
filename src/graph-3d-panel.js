@@ -52,7 +52,7 @@ function announceThreeD(text) {
 }
 
 function failThreeD(error) {
-  const message = error && error.message ? error.message : "That 3D view could not be drawn.";
+  const message = error && error.message ? error.message : t("graph-3d-panel_0045");
   if (this.threeDErrorEl) this.threeDErrorEl.setText(message);
   announceThreeD.call(this, message);
   new Notice(message);
@@ -78,13 +78,13 @@ function applyThreeDCurve(text, tMin, tMax, color) {
   const end = Number(tMax);
   const hue = graph3d.normalizeCurveColor(color, "#ffd166");
   try {
-    if (!Number.isFinite(start) || !Number.isFinite(end) || !(end > start)) throw new Error("A 3D curve needs a finite start below its end.");
+    if (!Number.isFinite(start) || !Number.isFinite(end) || !(end > start)) throw new Error(t("graph-3d-panel_0047"));
     const curve = graph3d.compileCurve(source);
     graph3d.sampleCurve(curve, { tMin: start, tMax: end, samples: 8 });
   } catch (e) {
     return failThreeD.call(this, e);
   }
-  if (this.threeDCurves.length >= graph3d.MAX_CURVES) return failThreeD.call(this, new Error(`A 3D scene can have at most ${graph3d.MAX_CURVES} curves.`));
+  if (this.threeDCurves.length >= graph3d.MAX_CURVES) return failThreeD.call(this, new Error(t("graph-3d-panel_0048", { n: graph3d.MAX_CURVES })));
   this.threeDCurves.push({ text: source, tMin: start, tMax: end, color: hue });
   this.threeDCurveText = source;
   this.threeDCurveColor = hue;
@@ -97,7 +97,7 @@ function applyThreeDCurve(text, tMin, tMax, color) {
 
 function removeThreeDCurve(index) {
   const at = Math.round(Number(index));
-  if (!Number.isInteger(at) || at < 0 || at >= this.threeDCurves.length) return { ok: false, message: "That 3D curve no longer exists." };
+  if (!Number.isInteger(at) || at < 0 || at >= this.threeDCurves.length) return { ok: false, message: t("graph-3d-panel_0046") };
   this.threeDCurves.splice(at, 1);
   persistThreeDState.call(this);
   this.render();
@@ -146,7 +146,7 @@ function setThreeDBound(key, value) {
   const next = Object.assign({}, this.threeDBounds, { [key]: raw });
   if (!Number.isFinite(raw) || !(next.xMax > next.xMin) || !(next.yMax > next.yMin) || !(next.zMax > next.zMin)) {
     this.render();
-    return failThreeD.call(this, new Error("The 3D box needs six finite numbers with each minimum below its maximum."));
+    return failThreeD.call(this, new Error(t("graph-3d-panel_0049")));
   }
   this.threeDBounds = graph3d.normalizeBounds(next);
   persistThreeDState.call(this);
@@ -158,7 +158,7 @@ function setThreeDCamera(key, value) {
   const raw = Number(value);
   if (!Number.isFinite(raw)) {
     this.render();
-    return failThreeD.call(this, new Error("Camera values must be finite numbers."));
+    return failThreeD.call(this, new Error(t("graph-3d-panel_0050")));
   }
   this.threeDCamera = graph3d.normalizeCamera(Object.assign({}, this.threeDCamera, { [key]: raw }));
   persistThreeDState.call(this);
@@ -234,7 +234,7 @@ function renderThreeD(root) {
     input.value = formatThreeDNumber(this.threeDBounds[key]);
     input.addEventListener("change", () => this.setThreeDBound(key, input.value));
   };
-  for (const [key, label] of [["xMin", "min x"], ["xMax", "max x"], ["yMin", "min y"], ["yMax", "max y"], ["zMin", "min z"], ["zMax", "max z"]]) boundField(key, label);
+  for (const [key, label] of [["xMin", "graph-3d-panel_0082"], ["xMax", "graph-3d-panel_0083"], ["yMin", "graph-3d-panel_0084"], ["yMax", "graph-3d-panel_0085"], ["zMin", "graph-3d-panel_0086"], ["zMax", "graph-3d-panel_0087"]]) boundField(key, t(label)); // i18n-allow-dynamic: key is one of the labels above
 
   const pointsForm = root.createDiv({ cls: "qt-ref-geometry-form" });
   pointsForm.createDiv({ cls: "qt-ref-graph-data-head", text: t("graph-3d-panel_0012") });
@@ -259,18 +259,18 @@ function renderThreeD(root) {
     input.value = formatThreeDNumber(this.threeDCamera[key]);
     input.addEventListener("change", () => this.setThreeDCamera(key, input.value));
   };
-  cameraField("yaw", "yaw");
-  cameraField("pitch", "pitch");
-  cameraField("distance", "distance");
+  cameraField("yaw", t("graph-3d-panel_0088"));
+  cameraField("pitch", t("graph-3d-panel_0089"));
+  cameraField("distance", t("graph-3d-panel_0090"));
   const cameraActions = cameraForm.createDiv({ cls: "qt-row qt-ref-graph-view" });
   const orbitButton = (label, aria, action) => cameraActions.createEl("button", { text: label, attr: { type: "button", "aria-label": aria } }).addEventListener("click", action);
-  orbitButton("Orbit left", "Orbit the 3D camera left", () => this.orbitThreeD(-0.25, 0, 1));
-  orbitButton("Orbit right", "Orbit the 3D camera right", () => this.orbitThreeD(0.25, 0, 1));
-  orbitButton("Tilt up", "Tilt the 3D camera up", () => this.orbitThreeD(0, 0.15, 1));
-  orbitButton("Tilt down", "Tilt the 3D camera down", () => this.orbitThreeD(0, -0.15, 1));
-  orbitButton("Zoom in", "Zoom the 3D camera in", () => this.orbitThreeD(0, 0, 0.85));
-  orbitButton("Zoom out", "Zoom the 3D camera out", () => this.orbitThreeD(0, 0, 1.18));
-  orbitButton("Reset view", "Reset the 3D box and camera", () => this.resetThreeDView());
+  orbitButton(t("graph-3d-panel_0051"), t("graph-3d-panel_0052"), () => this.orbitThreeD(-0.25, 0, 1));
+  orbitButton(t("graph-3d-panel_0053"), t("graph-3d-panel_0054"), () => this.orbitThreeD(0.25, 0, 1));
+  orbitButton(t("graph-3d-panel_0055"), t("graph-3d-panel_0056"), () => this.orbitThreeD(0, 0.15, 1));
+  orbitButton(t("graph-3d-panel_0057"), t("graph-3d-panel_0058"), () => this.orbitThreeD(0, -0.15, 1));
+  orbitButton(t("graph-3d-panel_0059"), t("graph-3d-panel_0060"), () => this.orbitThreeD(0, 0, 0.85));
+  orbitButton(t("graph-3d-panel_0061"), t("graph-3d-panel_0062"), () => this.orbitThreeD(0, 0, 1.18));
+  orbitButton(t("graph-3d-panel_0063"), t("graph-3d-panel_0064"), () => this.resetThreeDView());
 
   const curveForm = root.createDiv({ cls: "qt-ref-geometry-form" });
   curveForm.createDiv({ cls: "qt-ref-graph-data-head", text: t("graph-3d-panel_0019") });
@@ -286,8 +286,8 @@ function renderThreeD(root) {
     input.value = value;
     return input;
   };
-  const curveMin = curveField("t from", "3D curve start", this.threeDCurveTMin);
-  const curveMax = curveField("to", "3D curve end", this.threeDCurveTMax);
+  const curveMin = curveField(t("graph-3d-panel_0065"), t("graph-3d-panel_0066"), this.threeDCurveTMin);
+  const curveMax = curveField(t("graph-3d-panel_0067"), t("graph-3d-panel_0068"), this.threeDCurveTMax);
   const curveColor = curveFields.createEl("label", { cls: "qt-ref-graph-bound" });
   curveColor.createSpan({ text: t("graph-3d-panel_0022") });
   const curveColorInput = curveColor.createEl("input", { cls: "qt-ref-amount", attr: { type: "color", "aria-label": t("graph-3d-panel_0023") } });
@@ -348,9 +348,9 @@ function drawThreeD() {
     });
   } catch (e) {
     this.threeDBuilt = null;
-    const message = e && e.message ? e.message : "That 3D surface could not be drawn.";
+    const message = e && e.message ? e.message : t("graph-3d-panel_0069");
     if (this.threeDErrorEl) this.threeDErrorEl.setText(message);
-    announceThreeD.call(this, "3D surface not drawn.");
+    announceThreeD.call(this, t("graph-3d-panel_0070"));
     return null;
   }
   this.threeDBuilt = image;
@@ -373,7 +373,7 @@ function drawThreeD() {
     try {
       compiledCurves.push(Object.assign({}, entry, { curve: graph3d.compileCurve(entry.text) }));
     } catch (e) {
-      curveError = e && e.message ? e.message : "A stored 3D curve could not be read.";
+      curveError = e && e.message ? e.message : t("graph-3d-panel_0071");
     }
   }
   const curveOverlay = graph3d.drawCurveOverlay(ctx, compiledCurves, this.threeDCamera, image.width, image.height, { samples: lod.samples });
@@ -382,22 +382,22 @@ function drawThreeD() {
   try {
     points = graph3d.parsePoints(this.threeDPointsText);
   } catch (e) {
-    pointError = e && e.message ? e.message : "The 3D points could not be read.";
+    pointError = e && e.message ? e.message : t("graph-3d-panel_0072");
   }
   const drawnPoints = graph3d.drawPointsOverlay(ctx, points, this.threeDCamera, image.width, image.height);
   this.threeDBuilt = Object.assign({}, image, { curves: curveOverlay.curves, points: drawnPoints, lod: lod.name });
   if (curveError || pointError) this.threeDErrorEl && this.threeDErrorEl.setText(curveError || pointError);
-  const pointText = points.length === 1 ? "1 point" : `${points.length} points`;
-  announceThreeD.call(this, `${image.summary} ${graph3d.curveSummary(this.threeDCurves, { lod: lod.name })} ${pointText}. ${lod.label} detail.`);
+  const pointText = tp("graph-3d-panel_0073", points.length);
+  announceThreeD.call(this, t("graph-3d-panel_0074", { summary: image.summary, curves: graph3d.curveSummary(this.threeDCurves, { lod: lod.name }), points: pointText, lod: lod.label }));
   return this.threeDBuilt;}
 
 async function saveThreeDImage() {
-  if (!this.threeDCanvas) return failThreeD.call(this, new Error("Open the 3D tab before saving an image."));
+  if (!this.threeDCanvas) return failThreeD.call(this, new Error(t("graph-3d-panel_0075")));
   try {
     const bytes = await canvasPngBytes(this.threeDCanvas);
     const path = `Exports/${exportFileName("3d", new Date(), "png")}`;
     await this.plugin.app.vault.createBinary(path, bytes);
-    announceThreeD.call(this, `Saved ${path}.`);
+    announceThreeD.call(this, t("graph-3d-panel_0002", { path }));
     new Notice(t("graph-3d-panel_0002", { path }));
     return { ok: true, path };
   } catch (e) {
@@ -406,11 +406,11 @@ async function saveThreeDImage() {
 }
 
 function printThreeDView() {
-  if (!this.threeDCanvas || typeof this.threeDCanvas.toDataURL !== "function") return failThreeD.call(this, new Error("This device did not provide a 3D canvas."));
+  if (!this.threeDCanvas || typeof this.threeDCanvas.toDataURL !== "function") return failThreeD.call(this, new Error(t("graph-3d-panel_0076")));
   let dataUrl;
   try { dataUrl = this.threeDCanvas.toDataURL("image/png"); } catch (e) { return failThreeD.call(this, e); }
   const expressions = [this.threeDSurface].concat(this.threeDCurves.map((entry) => entry.text));
-  const doc = graph3dExport.printDocument({ dataUrl, expressions, summary: this.threeDBuilt && this.threeDBuilt.summary, title: "MCQ Tracker 3D view" });
+  const doc = graph3dExport.printDocument({ dataUrl, expressions, summary: this.threeDBuilt && this.threeDBuilt.summary, title: t("graph-3d-panel_0077") });
   if (!doc.ok) return failThreeD.call(this, new Error(doc.message));
   let win = null;
   try { win = typeof window !== "undefined" ? window.open("", "_blank") : null; } catch (e) { win = null; }
@@ -418,15 +418,15 @@ function printThreeDView() {
     win.document.write(doc.html);
     win.document.close();
     if (typeof win.print === "function") win.print();
-    announceThreeD.call(this, "3D print sheet opened.");
+    announceThreeD.call(this, t("graph-3d-panel_0078"));
     return { ok: true, html: doc.html };
   }
-  return failThreeD.call(this, new Error("The print window was blocked; save the 3D PNG instead."));
+  return failThreeD.call(this, new Error(t("graph-3d-panel_0079")));
 }
 
 function playThreeDAudio() {
   const AudioCtor = typeof globalThis !== "undefined" ? globalThis.AudioContext || globalThis.webkitAudioContext : null;
-  if (!AudioCtor) return failThreeD.call(this, new Error("This device did not provide Web Audio."));
+  if (!AudioCtor) return failThreeD.call(this, new Error(t("graph-3d-panel_0080")));
   const curves = [];
   for (const entry of this.threeDCurves) {
     try {
@@ -445,7 +445,7 @@ function playThreeDAudio() {
   } catch (e) {
     return failThreeD.call(this, e);
   }
-  if (!this.threeDAudioHandle || !this.threeDAudioHandle.ok) return failThreeD.call(this, new Error((this.threeDAudioHandle && this.threeDAudioHandle.message) || "The audio trace could not be played."));
+  if (!this.threeDAudioHandle || !this.threeDAudioHandle.ok) return failThreeD.call(this, new Error((this.threeDAudioHandle && this.threeDAudioHandle.message) || t("graph-3d-panel_0081")));
   if (this.threeDAudioStatusEl) this.threeDAudioStatusEl.setText(trace.summary);
   announceThreeD.call(this, trace.summary);
   return trace;

@@ -28,7 +28,7 @@ function persistVectorFieldState() {
 }
 
 function failVectorField(error) {
-  const message = error && error.message ? error.message : "That vector field could not be drawn.";
+  const message = error && error.message ? error.message : t("vector-panel_0017");
   if (this.vectorFieldErrorEl) this.vectorFieldErrorEl.setText(message);
   if (this.vectorFieldStatusEl) this.vectorFieldStatusEl.setText(message);
   new Notice(message);
@@ -60,12 +60,12 @@ function applyVectorField(pText, qText, settings) {
 
 function setVectorFieldOption(key, value) {
   const allowed = new Set(["xMin", "xMax", "yMin", "yMax", "density", "scale", "normalize", "streamlines", "streamlineLength", "color"]);
-  if (!allowed.has(key)) return { ok: false, message: `Unknown vector field setting ${key}.` };
+  if (!allowed.has(key)) return { ok: false, message: t("vector-panel_0018", { key }) };
   const candidate = Object.assign({}, this.vectorFieldSettings, { [key]: value });
   const next = vectorField.normalizeSettings(candidate);
   if (["xMin", "xMax", "yMin", "yMax"].includes(key) && !(next.xMax > next.xMin && next.yMax > next.yMin)) {
     this.render();
-    return failVectorField.call(this, new Error("The vector field window needs finite minimums below its maximums."));
+    return failVectorField.call(this, new Error(t("vector-panel_0019")));
   }
   this.vectorFieldSettings = next;
   persistVectorFieldState.call(this);
@@ -81,7 +81,7 @@ function drawVectorField() {
   canvas.width = width;
   canvas.height = height;
   const ctx = canvas.getContext ? canvas.getContext("2d") : null;
-  if (!ctx) return failVectorField.call(this, new Error("This device did not provide a 2D canvas."));
+  if (!ctx) return failVectorField.call(this, new Error(t("vector-panel_0020")));
   let field;
   try {
     field = vectorField.compileField(this.vectorFieldP, this.vectorFieldQ);
@@ -92,7 +92,7 @@ function drawVectorField() {
   const built = vectorField.paintVectorField(ctx, field, this.vectorFieldSettings, width, height);
   this.vectorFieldBuilt = Object.assign({ field, width, height }, built || {});
   if (this.vectorFieldErrorEl) this.vectorFieldErrorEl.setText("");
-  announceVectorField.call(this, (built && built.summary) || "Vector field drawn.");
+  announceVectorField.call(this, (built && built.summary) || t("vector-panel_0021"));
   return this.vectorFieldBuilt;
 }
 
@@ -111,8 +111,8 @@ function renderVectorField(root) {
     input.value = value;
     return input;
   };
-  const pInput = textField("P(x, y)", "Vector field P", this.vectorFieldP);
-  const qInput = textField("Q(x, y)", "Vector field Q", this.vectorFieldQ);
+  const pInput = textField("P(x, y)", t("vector-panel_0022"), this.vectorFieldP);
+  const qInput = textField("Q(x, y)", t("vector-panel_0023"), this.vectorFieldQ);
   const color = fields.createEl("label", { cls: "qt-ref-graph-bound" });
   color.createSpan({ text: t("vector-panel_0003") });
   const colorInput = color.createEl("input", { cls: "qt-ref-amount", attr: { type: "color", "aria-label": t("vector-panel_0004") } });
@@ -126,7 +126,10 @@ function renderVectorField(root) {
     input.addEventListener("change", () => this.setVectorFieldOption(key, input.value));
     return input;
   };
-  for (const [key, label] of [["xMin", "min x"], ["xMax", "max x"], ["yMin", "min y"], ["yMax", "max y"]]) numberField(label, `Vector field ${label}`, this.vectorFieldSettings[key], key);
+  numberField(t("vector-panel_0024"), t("vector-panel_0028"), this.vectorFieldSettings.xMin, "xMin");
+  numberField(t("vector-panel_0025"), t("vector-panel_0029"), this.vectorFieldSettings.xMax, "xMax");
+  numberField(t("vector-panel_0026"), t("vector-panel_0030"), this.vectorFieldSettings.yMin, "yMin");
+  numberField(t("vector-panel_0027"), t("vector-panel_0031"), this.vectorFieldSettings.yMax, "yMax");
   const controls = form.createDiv({ cls: "qt-row qt-ref-geometry-fields" });
   const density = controls.createEl("label", { cls: "qt-ref-graph-bound" });
   density.createSpan({ text: t("vector-panel_0005") });
@@ -151,8 +154,8 @@ function renderVectorField(root) {
     input.addEventListener("change", () => this.setVectorFieldOption(key, input.checked));
     wrap.createSpan({ text: label });
   };
-  check("Normalize magnitude", "Normalize vector field magnitude", "normalize");
-  check("Show streamlines", "Show vector field streamlines", "streamlines");
+  check(t("vector-panel_0032"), t("vector-panel_0033"), "normalize");
+  check(t("vector-panel_0034"), t("vector-panel_0035"), "streamlines");
   form.createEl("button", { text: t("vector-panel_0011"), attr: { type: "button", "aria-label": t("vector-panel_0012") } })
     .addEventListener("click", () => this.applyVectorField(pInput.value, qInput.value, { color: colorInput.value }));
   form.createDiv({ cls: "qt-ref-matrix-hint", text: t("vector-panel_0013") });

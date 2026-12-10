@@ -24,7 +24,8 @@ const { describeFsrsRetentionFit } = require("./fsrs-fit");
 const courseIdentity = require("./course-identity");
 const { bookmarkLink, bookmarkPaths, chaptersFor, formatTimestamp, parseTimestamp } = require("./audio-bookmarks");
 const { STATUS_LABELS: READING_LABELS, bookProgress, librarySummary, shelfBooks } = require("./reading-library");
-const { t, tp } = require("./strings");
+const { t, tp, currentLanguage } = require("./strings");
+const { localeFor } = require("./date-format");
 
 /*
  * Section labels resolve through their stored key: TABS is built once at
@@ -601,7 +602,7 @@ class StudyWorkspaceView extends ItemView {
         }
       }
     }
-    const dates = card.createDiv({ cls: "qt-study-row-meta", text: t("study-workspace-view_0441", { date: new Date(session.createdAt || Date.now()).toLocaleDateString() }) });
+    const dates = card.createDiv({ cls: "qt-study-row-meta", text: t("study-workspace-view_0441", { date: new Intl.DateTimeFormat(localeFor(currentLanguage()), { dateStyle: "short" }).format(new Date(session.createdAt || Date.now())) }) });
   }
 
   readScores() {
@@ -1674,7 +1675,7 @@ class StudyWorkspaceView extends ItemView {
       if (report.custom) {
         buttons.createEl("button", { text: t("study-workspace-view_0142") }).addEventListener("click", async () => {
           await this.plugin.resetFsrsRetention(report.deck);
-          this.saveMessage(`${report.deck} now inherits the global target.`);
+          this.saveMessage(t("study-workspace-view_0948", { deck: report.deck }));
           this.render();
         });
       }
@@ -1805,11 +1806,11 @@ class StudyWorkspaceView extends ItemView {
         this.glossaryData = await this.plugin.scanGlossary();
         this.saveMessage(
           this.glossaryData.stats.terms
-            ? `Found ${this.glossaryData.stats.terms} term(s) in ${this.glossaryData.stats.files} note(s).`
-            : "No \"Term: definition\" lines found in this vault."
+            ? t("study-workspace-view_0956", { terms: this.glossaryData.stats.terms, files: this.glossaryData.stats.files })
+            : t("study-workspace-view_0957")
         );
       } catch (e) {
-        this.saveMessage(String((e && e.message) || "Could not read the vault glossary."));
+        this.saveMessage(String((e && e.message) || t("study-workspace-view_0949")));
       }
       this.render();
     });
@@ -2116,7 +2117,7 @@ class StudyWorkspaceView extends ItemView {
         const updated = await this.plugin.scoreFeynmanSessionAi(active.id);
         this.saveMessage(updated ? t("study-workspace-view_0662", { clarity: updated.aiScores.clarity, accuracy: updated.aiScores.accuracy, simplicity: updated.aiScores.simplicity }) : t("study-workspace-view_0670"));
       } catch (e) {
-        this.saveMessage(String((e && e.message) || "The AI request failed."));
+        this.saveMessage(String((e && e.message) || t("study-workspace-view_0950")));
       }
       this.render();
     });
@@ -2146,14 +2147,14 @@ class StudyWorkspaceView extends ItemView {
   timeBlockProjectOptions(data) {
     return [
       { value: "", label: t("study-workspace-view_0185") },
-      ...data.projects.map((project) => ({ value: project.id, label: project.kind === "domain" ? "Domain · " + project.name : project.name })),
+      ...data.projects.map((project) => ({ value: project.id, label: project.kind === "domain" ? t("study-workspace-view_0965", { name: project.name }) : project.name })),
     ];
   }
 
   timeBlockProjectName(data, id) {
     const project = data.projects.find((entry) => entry.id === id);
     if (!project) return "";
-    return project.kind === "domain" ? "Domain · " + project.name : project.name;
+    return project.kind === "domain" ? t("study-workspace-view_0965", { name: project.name }) : project.name;
   }
 
   timeBlockCalendar() {
@@ -2369,7 +2370,7 @@ class StudyWorkspaceView extends ItemView {
         if (!range) return;
         const updated = await this.plugin.updateTimeBlock(block.id, range);
         if (!updated) {
-          this.timelineMessage = "That change did not fit the day.";
+          this.timelineMessage = t("study-workspace-view_0958");
           this.focusTimelineBlock = block.id;
           this.render();
           return;
@@ -2496,7 +2497,7 @@ class StudyWorkspaceView extends ItemView {
         const path = await this.plugin.writeTimeBlockDay(this.timeBlockDate);
         this.saveMessage(t("study-workspace-view_0689", { path }));
       } catch (e) {
-        this.saveMessage(String((e && e.message) || "Could not write the day note."));
+        this.saveMessage(String((e && e.message) || t("study-workspace-view_0951")));
       }
       this.render();
     });
@@ -2554,8 +2555,8 @@ class StudyWorkspaceView extends ItemView {
     if (this.timeBlockTagFilter) blocks = timeBlocks.blocksForTag(blocks, this.timeBlockTagFilter);
     if (!blocks.length) {
       this.renderTabsEmpty(root, this.timeBlockTagFilter
-        ? "No block on this day carries #" + timeBlocks.normalizeTag(this.timeBlockTagFilter) + ". Clear the filter to see them all."
-        : "No blocks on this day. Add one above, then put the work inside it.");
+        ? t("study-workspace-view_0959", { tag: timeBlocks.normalizeTag(this.timeBlockTagFilter) })
+        : t("study-workspace-view_0960"));
       return;
     }
     const list = root.createDiv({ cls: "qt-study-list qt-time-blocks-day-list" });
@@ -2737,7 +2738,7 @@ class StudyWorkspaceView extends ItemView {
         if (key !== "ContextMenu" && !(key === "F10" && event.shiftKey)) return;
         if (typeof event.preventDefault === "function") event.preventDefault();
         await this.plugin.cancelTimeBlockTask(block.id, task.id);
-        this.timelineMessage = "Task cancelled: " + task.title + ".";
+        this.timelineMessage = t("study-workspace-view_0961", { title: task.title });
         this.render();
       });
       const label = row.createDiv({ cls: "qt-time-block-task-title" + (task.done ? " is-done" : ""), text: task.title });
@@ -3193,7 +3194,7 @@ class StudyWorkspaceView extends ItemView {
         const path = await this.plugin.writePdfAnnotationDigest(rows, "PDF annotations");
         this.saveMessage(path ? t("study-workspace-view_0771", { path }) : t("study-workspace-view_0772"));
       } catch (e) {
-        this.saveMessage(String((e && e.message) || "Could not export the annotations."));
+        this.saveMessage(String((e && e.message) || t("study-workspace-view_0952")));
       }
       this.render();
     });
@@ -3342,7 +3343,7 @@ class StudyWorkspaceView extends ItemView {
         this.saveMessage(result.ok ? t("study-workspace-view_0788", { path: result.path }) : result.message);
         this.render();
       });
-      const citationName = entry.title || entry.url || "this citation";
+      const citationName = entry.title || entry.url || t("study-workspace-view_0954");
       buttons.createEl("button", { text: t("study-workspace-view_0276"), cls: "qt-danger", attr: { "aria-label": t("study-workspace-view_0277", { citationName }) } }).addEventListener("click", async () => {
         await this.plugin.deleteWithUndo({ label: citationName, remove: () => this.plugin.removeCitation(entry.id), onChange: () => this.render() });
       });
@@ -3606,8 +3607,8 @@ class StudyWorkspaceView extends ItemView {
       this.lecturePreview = compiled;
       this.saveMessage(
         rows.length
-          ? `Preview built from ${lectures.length} lecture${lectures.length === 1 ? "" : "s"} and ${rows.length} transcript${rows.length === 1 ? "" : "s"}. Save it when it looks right.`
-          : "Preview built. Save it when it looks right."
+          ? tp("study-workspace-view_0963", lectures.length, { rows: tp("study-workspace-view_0966", rows.length) })
+          : t("study-workspace-view_0962")
       );
       this.render();
     });
@@ -3757,7 +3758,7 @@ class StudyWorkspaceView extends ItemView {
       this.voiceMemoStartedAt = Date.now();
       this.saveMessage(t("study-workspace-view_0834"));
     } catch (e) {
-      this.saveMessage(String((e && e.message) || "Could not start recording."));
+      this.saveMessage(String((e && e.message) || t("study-workspace-view_0953")));
     }
     this.render();
   }
@@ -3916,7 +3917,7 @@ class StudyWorkspaceView extends ItemView {
           this.readAloudPlaying = true;
           this.speakSentence(index);
         },
-        { label: `Read sentence ${index + 1} aloud` }
+        { label: t("study-workspace-view_0964", { n: index + 1 }) }
       );
     });
   }
@@ -3983,7 +3984,7 @@ class StudyWorkspaceView extends ItemView {
           this.render();
         });
         row.createEl("button", { text: t("study-workspace-view_0328"), cls: "qt-danger", attr: { "aria-label": t("study-workspace-view_0862", { title: chapter.title || chapter.label || t("study-workspace-view_0871") }) } }).addEventListener("click", async () => {
-          await this.plugin.deleteWithUndo({ label: chapter.title || chapter.label || "the bookmark", remove: () => this.plugin.removeAudioBookmark(chapter.id), onChange: () => this.render() });
+          await this.plugin.deleteWithUndo({ label: chapter.title || chapter.label || t("study-workspace-view_0955"), remove: () => this.plugin.removeAudioBookmark(chapter.id), onChange: () => this.render() });
         });
       }
     }

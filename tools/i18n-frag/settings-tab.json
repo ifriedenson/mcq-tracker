@@ -1874,5 +1874,366 @@
     "es": "Ningún ajuste de esta página coincide con esa búsqueda.",
     "ctx": "settings search empty (human)",
     "vars": []
+  },
+  "settings-tab_0297": {
+    "en": "A same-day FSRS result is stored as the next day because notes hold dates, not times.",
+    "ctx": "FSRS description tail",
+    "vars": [],
+    "es": "Un resultado FSRS del mismo día se guarda como el día siguiente porque las notas guardan fechas, no horas."
+  },
+  "settings-tab_0298": {
+    "en": "Simple ladder uses fixed intervals. FSRS schedules each question from an estimated memory state and your target recall. FSRS is optional and off by default; switching it on never rewrites an existing next review date until that question is next reviewed. {sameDay}",
+    "ctx": "scheduler description",
+    "vars": [
+      "sameDay"
+    ],
+    "es": "La escala simple usa intervalos fijos. FSRS programa cada pregunta desde un estado de memoria estimado y tu retención objetivo. FSRS es opcional y está desactivado por defecto; activarlo nunca reescribe una próxima fecha de repaso existente hasta que esa pregunta se repase de nuevo. {sameDay}"
+  },
+  "settings-tab_0299": {
+    "en": "Auto",
+    "ctx": "folder filter option",
+    "vars": [],
+    "es": "Auto"
+  },
+  "settings-tab_0300": {
+    "en": "Buttons",
+    "ctx": "folder filter option",
+    "vars": [],
+    "es": "Botones"
+  },
+  "settings-tab_0301": {
+    "en": "Search box",
+    "ctx": "folder filter option",
+    "vars": [],
+    "es": "Cuadro de búsqueda"
+  },
+  "settings-tab_0302": {
+    "en": "Flag only",
+    "ctx": "leech action option",
+    "vars": [],
+    "es": "Solo marcar"
+  },
+  "settings-tab_0303": {
+    "en": "Flag and suspend",
+    "ctx": "leech action option",
+    "vars": [],
+    "es": "Marcar y suspender"
+  },
+  "settings-tab_0304": {
+    "en": "Simple ladder (default)",
+    "ctx": "scheduler option",
+    "vars": [],
+    "es": "Escala simple (predeterminada)"
+  },
+  "settings-tab_0305": {
+    "en": "FSRS (memory model)",
+    "ctx": "scheduler option",
+    "vars": [],
+    "es": "FSRS (modelo de memoria)"
+  },
+  "settings-tab_0306": {
+    "en": "Use FSRS scheduling?",
+    "ctx": "confirm title",
+    "vars": [],
+    "es": "¿Usar la programación FSRS?"
+  },
+  "settings-tab_0307": {
+    "en": "FSRS is an optional memory-model scheduler. The first time a question is reviewed, its saved history is replayed to build an FSRS state. Existing next review dates are not changed until that review.\n\nSwitching back to the simple ladder is lossless: FSRS state is kept in the note and the ladder resumes from your streak.",
+    "ctx": "confirm body",
+    "vars": [],
+    "es": "FSRS es un programador opcional basado en un modelo de memoria. La primera vez que se repasa una pregunta, su historial guardado se reproduce para crear un estado FSRS. Las próximas fechas de repaso existentes no cambian hasta ese repaso.\n\nVolver a la escala simple no pierde nada: el estado FSRS se guarda en la nota y la escala continúa desde tu racha."
+  },
+  "settings-tab_0308": {
+    "en": "Use FSRS",
+    "ctx": "confirm button",
+    "vars": [],
+    "es": "Usar FSRS"
+  },
+  "settings-tab_0309": {
+    "en": "Study (show answers)",
+    "ctx": "exam block option",
+    "vars": [],
+    "es": "Estudio (mostrar respuestas)"
+  },
+  "settings-tab_0310": {
+    "en": "Answer (grade clicks)",
+    "ctx": "exam block option",
+    "vars": [],
+    "es": "Respuesta (calificar clics)"
+  },
+  "settings-tab_0311": {
+    "en": "Study agent",
+    "ctx": "card title",
+    "vars": [],
+    "es": "Agente de estudio"
+  },
+  "settings-tab_0312": {
+    "en": "Turn the assistant on, choose its default voice, and set the pace of a session.",
+    "ctx": "card description",
+    "vars": [],
+    "es": "Activa el asistente, elige su voz predeterminada y ajusta el ritmo de una sesión."
+  },
+  "settings-tab_0313": {
+    "en": "Commands and skills",
+    "ctx": "card title",
+    "vars": [],
+    "es": "Comandos y destrezas"
+  },
+  "settings-tab_0314": {
+    "en": "Reusable prompts and optional instructions the Study agent can load. All of these stay off until you use them.",
+    "ctx": "card description",
+    "vars": [],
+    "es": "Indicaciones reutilizables e instrucciones opcionales que el agente de estudio puede cargar. Todas siguen desactivadas hasta que las uses."
+  },
+  "settings-tab_0315": {
+    "en": "Session pacing and checks",
+    "ctx": "card title",
+    "vars": [],
+    "es": "Ritmo de sesión y comprobaciones"
+  },
+  "settings-tab_0316": {
+    "en": "Optional guardrails for how quickly a chat can send and how AI-written answers are checked.",
+    "ctx": "card description",
+    "vars": [],
+    "es": "Límites opcionales sobre la rapidez con que un chat puede enviar y cómo se comprueban las respuestas escritas por IA."
+  },
+  "settings-tab_0317": {
+    "en": "Context and privacy",
+    "ctx": "card title",
+    "vars": [],
+    "es": "Contexto y privacidad"
+  },
+  "settings-tab_0318": {
+    "en": "Choose which aggregate study signals the assistant may see. Nothing here includes note text, question text or answers.",
+    "ctx": "card description",
+    "vars": [],
+    "es": "Elige qué señales de estudio agregadas puede ver el asistente. Nada de esto incluye texto de notas, texto de preguntas ni respuestas."
+  },
+  "settings-tab_0319": {
+    "en": "Practice statistics",
+    "ctx": "context option",
+    "vars": [],
+    "es": "Estadísticas de práctica"
+  },
+  "settings-tab_0320": {
+    "en": "Question and attempt counts, accuracy and the weakest skill with at least three attempts.",
+    "ctx": "context option description",
+    "vars": [],
+    "es": "Recuentos de preguntas e intentos, precisión y la destreza más débil con al menos tres intentos."
+  },
+  "settings-tab_0321": {
+    "en": "Due work",
+    "ctx": "context option",
+    "vars": [],
+    "es": "Trabajo pendiente"
+  },
+  "settings-tab_0322": {
+    "en": "Due and unseen question counts, plus due and new card counts.",
+    "ctx": "context option description",
+    "vars": [],
+    "es": "Recuentos de preguntas pendientes y no vistas, más recuentos de tarjetas pendientes y nuevas."
+  },
+  "settings-tab_0323": {
+    "en": "Next exam",
+    "ctx": "context option",
+    "vars": [],
+    "es": "Próximo examen"
+  },
+  "settings-tab_0324": {
+    "en": "The next upcoming calendar exam, its date and countdown.",
+    "ctx": "context option description",
+    "vars": [],
+    "es": "El próximo examen del calendario, su fecha y la cuenta atrás."
+  },
+  "settings-tab_0325": {
+    "en": "Knowledge record",
+    "ctx": "card and context option",
+    "vars": [],
+    "es": "Registro de conocimiento"
+  },
+  "settings-tab_0326": {
+    "en": "Concept labels, coverage and error tags from the local knowledge record. This includes short concept names and last-miss notes, so it stays off until you build and enable the record.",
+    "ctx": "context option description",
+    "vars": [],
+    "es": "Etiquetas de conceptos, cobertura y marcas de error del registro de conocimiento local. Incluye nombres cortos de conceptos y notas de último fallo, así que sigue desactivado hasta que crees y actives el registro."
+  },
+  "settings-tab_0327": {
+    "en": "Build the local concept index that connects your notes to the questions you practise.",
+    "ctx": "card description",
+    "vars": [],
+    "es": "Crea el índice local de conceptos que conecta tus notas con las preguntas que practicas."
+  },
+  "settings-tab_0328": {
+    "en": "AI backend",
+    "ctx": "card title",
+    "vars": [],
+    "es": "Motor de IA"
+  },
+  "settings-tab_0329": {
+    "en": "OpenCode is the default on desktop: it can edit notes and runs on this computer. Direct API is a plain chat that also works on phones.",
+    "ctx": "card description",
+    "vars": [],
+    "es": "OpenCode es el predeterminado en el escritorio: puede editar notas y se ejecuta en este ordenador. La API directa es un chat simple que también funciona en teléfonos."
+  },
+  "settings-tab_0330": {
+    "en": "Desktop only. The plugin runs OpenCode in the background (reachable only from this computer) when you use the AI chat, and stops it when Obsidian closes. The first time you use it, the plugin sets OpenCode up for you (you'll be asked to confirm the download). Turn off to connect to a server you run yourself.",
+    "ctx": "setting description",
+    "vars": [],
+    "es": "Solo escritorio. El plugin ejecuta OpenCode en segundo plano (accesible solo desde este ordenador) cuando usas el chat de IA, y lo detiene al cerrar Obsidian. La primera vez que lo usas, el plugin configura OpenCode por ti (se te pedirá confirmar la descarga). Desactívalo para conectarte a un servidor que ejecutes tú."
+  },
+  "settings-tab_0331": {
+    "en": "Running on {url}.",
+    "ctx": "OpenCode status",
+    "vars": [
+      "url"
+    ],
+    "es": "En ejecución en {url}."
+  },
+  "settings-tab_0332": {
+    "en": "Running on {url} (v{version}).",
+    "ctx": "OpenCode status",
+    "vars": [
+      "url",
+      "version"
+    ],
+    "es": "En ejecución en {url} (v{version})."
+  },
+  "settings-tab_0333": {
+    "en": "Setting up OpenCode...",
+    "ctx": "OpenCode status",
+    "vars": [],
+    "es": "Configurando OpenCode..."
+  },
+  "settings-tab_0334": {
+    "en": "Setup didn't finish: {error} Press Download and install to try again.",
+    "ctx": "OpenCode status",
+    "vars": [
+      "error"
+    ],
+    "es": "La configuración no terminó: {error} Pulsa Descargar e instalar para intentarlo de nuevo."
+  },
+  "settings-tab_0335": {
+    "en": "Not set up. You said no to the automatic download, so it won't ask again. Press Download and install whenever you want it.",
+    "ctx": "OpenCode status",
+    "vars": [],
+    "es": "Sin configurar. Dijiste que no a la descarga automática, así que no volverá a preguntar. Pulsa Descargar e instalar cuando quieras."
+  },
+  "settings-tab_0336": {
+    "en": "Ready (v{version}). It starts when you use the AI chat.",
+    "ctx": "OpenCode status",
+    "vars": [
+      "version"
+    ],
+    "es": "Listo (v{version}). Se inicia cuando usas el chat de IA."
+  },
+  "settings-tab_0337": {
+    "en": "Ready. It starts when you use the AI chat.",
+    "ctx": "OpenCode status",
+    "vars": [],
+    "es": "Listo. Se inicia cuando usas el chat de IA."
+  },
+  "settings-tab_0338": {
+    "en": "Not set up yet.",
+    "ctx": "OpenCode status",
+    "vars": [],
+    "es": "Aún no está configurado."
+  },
+  "settings-tab_0339": {
+    "en": "Paste an API key and it is saved into OpenCode's own auth.json (merged with anything already there), not into your vault. Already connected through OpenCode itself? You can skip this.",
+    "ctx": "setting description",
+    "vars": [],
+    "es": "Pega una clave de API y se guarda en el auth.json propio de OpenCode (combinada con lo que ya haya), no en tu bóveda. ¿Ya estás conectado a través de OpenCode? Puedes saltarte esto."
+  },
+  "settings-tab_0340": {
+    "en": "Stored in Obsidian's Secret Storage, outside data.json. Secret Storage may be per device.",
+    "ctx": "secret row description",
+    "vars": [],
+    "es": "Guardada en el almacenamiento secreto de Obsidian, fuera de data.json. El almacenamiento secreto puede ser por dispositivo."
+  },
+  "settings-tab_0341": {
+    "en": "Secret Storage is not available in this Obsidian version. The password stays in memory for this session unless you explicitly allow saving it below.",
+    "ctx": "secret row description",
+    "vars": [],
+    "es": "El almacenamiento secreto no está disponible en esta versión de Obsidian. La contraseña permanece en memoria durante esta sesión salvo que permitas guardarla abajo."
+  },
+  "settings-tab_0342": {
+    "en": "Models and request limits",
+    "ctx": "card title",
+    "vars": [],
+    "es": "Modelos y límites de peticiones"
+  },
+  "settings-tab_0343": {
+    "en": "Per-feature models, local price estimates and the spending caps that apply to this device.",
+    "ctx": "card description",
+    "vars": [],
+    "es": "Modelos por función, estimaciones de precio locales y los límites de gasto que se aplican a este dispositivo."
+  },
+  "settings-tab_0344": {
+    "en": "Reply token cap",
+    "ctx": "limit row name",
+    "vars": [],
+    "es": "Límite de tokens por respuesta"
+  },
+  "settings-tab_0345": {
+    "en": "The most one reply may use. Features that ask for more are capped here. Default 4000.",
+    "ctx": "limit row description",
+    "vars": [],
+    "es": "Lo máximo que puede usar una respuesta. Las funciones que piden más se limitan aquí. Predeterminado 4000."
+  },
+  "settings-tab_0346": {
+    "en": "Daily request cap",
+    "ctx": "limit row name",
+    "vars": [],
+    "es": "Límite diario de peticiones"
+  },
+  "settings-tab_0347": {
+    "en": "Stop AI requests after this many in one local day. The conservative fresh-install default is 100; set 0 for no daily cap. Counts are per device and reset at local midnight.",
+    "ctx": "limit row description",
+    "vars": [],
+    "es": "Detén las peticiones de IA tras esta cantidad en un día local. El valor predeterminado prudente de una instalación nueva es 100; pon 0 para no tener límite diario. Los recuentos son por dispositivo y se reinician a medianoche local."
+  },
+  "settings-tab_0348": {
+    "en": "Per-run request cap",
+    "ctx": "limit row name",
+    "vars": [],
+    "es": "Límite de peticiones por ejecución"
+  },
+  "settings-tab_0349": {
+    "en": "Stop one burst of work after this many requests. The conservative fresh-install default is 20; set 0 for no cap. A run resets after 10 idle minutes, so the next import, chat or grading batch starts fresh.",
+    "ctx": "limit row description",
+    "vars": [],
+    "es": "Detén una ráfaga de trabajo tras esta cantidad de peticiones. El valor predeterminado prudente de una instalación nueva es 20; pon 0 para no tener límite. Una ejecución se reinicia tras 10 minutos inactivos, así que la siguiente importación, chat o lote de calificación empieza de nuevo."
+  },
+  "settings-tab_0350": {
+    "en": "provider default",
+    "ctx": "model placeholder",
+    "vars": [],
+    "es": "predeterminado del proveedor"
+  },
+  "settings-tab_0351": {
+    "en": "no filters",
+    "ctx": "preset description",
+    "vars": [],
+    "es": "sin filtros"
+  },
+  "settings-tab_0352": {
+    "en": "Rename preset",
+    "ctx": "modal title",
+    "vars": [],
+    "es": "Renombrar preajuste"
+  },
+  "settings-tab_0353": {
+    "en": "Version {version}.",
+    "ctx": "about description",
+    "vars": [
+      "version"
+    ],
+    "es": "Versión {version}."
+  },
+  "settings-tab_0354": {
+    "en": "Source code and issue tracker.",
+    "ctx": "about description fallback",
+    "vars": [],
+    "es": "Código fuente y seguimiento de incidencias."
   }
 }

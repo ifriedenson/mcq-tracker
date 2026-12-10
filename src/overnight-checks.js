@@ -3,6 +3,7 @@
  * second pass, a few at a time, with rate-limit backoff and a budget pause
  * instead of a failure. A sleep or reload resumes from the saved queue. */
 const { localDate, sleep, str } = require("./util");
+const { t } = require("./strings");
 const { addVerificationBanner, verificationFields } = require("./answer-verification");
 const { findAnswerKey } = require("./notes");
 const { parseNote } = require("./importer");
@@ -143,7 +144,7 @@ async function runCheckQueue(plugin, paths, opts) {
     }
     const draft = draftForNote(text);
     if (!draft) {
-      return { path, status: "skipped", ms: Date.now() - started, error: "This note has no stored answer to check." };
+      return { path, status: "skipped", ms: Date.now() - started, error: t("overnight-checks_0001") };
     }
     const drafts = [draft];
     for (let attempt = 0; attempt < MAX_BACKOFF_ATTEMPTS; attempt++) {
@@ -157,7 +158,7 @@ async function runCheckQueue(plugin, paths, opts) {
       const problem = current && current.status === "error" ? str(current.error) : "";
       if (problem && isCapMessage(problem)) return { path, status: "paused", ms: Date.now() - started, error: problem };
       if (problem && isRateLimitMessage(problem) && attempt + 1 < MAX_BACKOFF_ATTEMPTS) {
-        onNotice(`The provider is rate limited, so this check waits before trying again (note ${completed + 1} of ${list.length})...`);
+        onNotice(t("overnight-checks_0003", { n: completed + 1, total: list.length }));
         const ok = await interruptibleSleep(retryAfterMs(problem, attempt, retryBaseMs), shouldStop);
         if (!ok) return { path, status: "stopped", ms: Date.now() - started };
         continue;
@@ -170,7 +171,7 @@ async function runCheckQueue(plugin, paths, opts) {
         stopped = true;
         return { path, status: "stopped", ms: Date.now() - started };
       }
-      return { path, status: "error", ms: Date.now() - started, error: "The check returned nothing." };
+      return { path, status: "error", ms: Date.now() - started, error: t("overnight-checks_0002") };
     }
     if (done.status === "error") {
       if (isCapMessage(done.error)) return { path, status: "paused", ms: Date.now() - started, error: str(done.error) };

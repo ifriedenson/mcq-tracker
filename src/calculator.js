@@ -7,6 +7,7 @@
  */
 const { str } = require("./util");
 const { evaluateExpression } = require("./parameterized");
+const { t } = require("./strings");
 const complex = require("./complex");
 
 const CALCULATOR_MODES = ["basic", "scientific", "graphing"];
@@ -36,13 +37,13 @@ function evaluateComplexCalculator(expression) {
 
 function evaluateCalculator(expression) {
   const text = str(expression).trim();
-  if (!text) return { ok: false, value: null, text: "", error: "Enter a calculation." };
+  if (!text) return { ok: false, value: null, text: "", error: t("calculator_0001") };
   try {
     const value = evaluateExpression(text);
-    if (!Number.isFinite(value)) return { ok: false, value: null, text: "", error: "That result is not a finite number." };
+    if (!Number.isFinite(value)) return { ok: false, value: null, text: "", error: t("calculator_0002") };
     return { ok: true, value, text: formatCalculatorValue(value), error: "" };
   } catch (e) {
-    return { ok: false, value: null, text: "", error: str(e && e.message ? e.message : e) || "That expression is not valid." };
+    return { ok: false, value: null, text: "", error: str(e && e.message ? e.message : e) || t("calculator_0003") };
   }
 }
 
@@ -94,7 +95,7 @@ function plotPath(expression, options) {
     }
     if (Number.isFinite(y)) values.push({ x, y });
   }
-  if (!values.length) return Object.assign({}, empty, { error: "That expression cannot be plotted." });
+  if (!values.length) return Object.assign({}, empty, { error: t("calculator_0004") });
   let yMin = Math.min(...values.map((point) => point.y));
   let yMax = Math.max(...values.map((point) => point.y));
   if (yMax - yMin < 1) {

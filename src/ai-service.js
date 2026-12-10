@@ -13,40 +13,68 @@ const AI_USAGE_STORAGE_KEY = "question-tracker-ai-usage";
 const AI_FEATURES = [
   {
     id: "chat",
-    label: t("ai-service_0001"),
-    sends: "Your message, plus the current note or selection only while its switch is on for that chat.",
+    get label() {
+      return t("ai-service_0001");
+    },
+    get sends() {
+      return t("ai-service_0008");
+    },
   },
   {
     id: "generation",
-    label: t("ai-service_0002"),
-    sends: "The lecture, document text or source pages you choose, and the prompt.",
+    get label() {
+      return t("ai-service_0002");
+    },
+    get sends() {
+      return t("ai-service_0009");
+    },
   },
   {
     id: "verification",
-    label: t("ai-service_0003"),
-    sends: "The question and choices; never the stored answer key.",
+    get label() {
+      return t("ai-service_0003");
+    },
+    get sends() {
+      return t("ai-service_0010");
+    },
   },
   {
     id: "cardGrading",
-    label: t("ai-service_0004"),
-    sends: "The card front, stored answer, your typed answer and the strictness.",
+    get label() {
+      return t("ai-service_0004");
+    },
+    get sends() {
+      return t("ai-service_0011");
+    },
   },
   {
     id: "frqGrading",
-    label: t("ai-service_0005"),
-    sends: "The prompt, your rubric, the optional sample answer and your typed answer.",
+    get label() {
+      return t("ai-service_0005");
+    },
+    get sends() {
+      return t("ai-service_0012");
+    },
   },
   {
     id: "ocr",
-    label: t("ai-service_0006"),
+    get label() {
+      return t("ai-service_0006");
+    },
     requires: "vision",
-    sends: "The page images you choose.",
+    get sends() {
+      return t("ai-service_0013");
+    },
   },
   {
     id: "handwriting",
-    label: t("ai-service_0007"),
+    get label() {
+      return t("ai-service_0007");
+    },
     requires: "vision",
-    sends: "The one answer photo you choose, only when you press the button.",
+    get sends() {
+      return t("ai-service_0014");
+    },
   },
 ];
 
@@ -63,11 +91,20 @@ const AI_CAPABILITIES = {
   opencode: { vision: false, structured: true, streaming: true, tools: true },
 };
 
+/* Getters, so the Settings card reads the labels in the current language. */
 const CAPABILITY_LABELS = {
-  vision: "page images",
-  structured: "JSON replies",
-  streaming: "live progress",
-  tools: "file tools",
+  get vision() {
+    return t("ai-service_0015");
+  },
+  get structured() {
+    return t("ai-service_0016");
+  },
+  get streaming() {
+    return t("ai-service_0017");
+  },
+  get tools() {
+    return t("ai-service_0018");
+  },
 };
 
 function normalizeBackend(value) {
@@ -96,7 +133,11 @@ function featureSupport(feature, backend) {
   if (def.requires && !caps[def.requires]) {
     return {
       ok: false,
-      reason: `${def.label} needs ${CAPABILITY_LABELS[def.requires] || def.requires}, which ${normalizeBackend(backend) === "opencode" ? "OpenCode" : "this backend"} cannot receive. Use Direct AI for this feature.`,
+      reason: t("ai-service_0021", {
+        feature: def.label,
+        capability: CAPABILITY_LABELS[def.requires] || def.requires,
+        backend: normalizeBackend(backend) === "opencode" ? "OpenCode" : t("ai-service_0022"),
+      }),
     };
   }
   return { ok: true, reason: "" };
@@ -214,7 +255,7 @@ function budgetState(usage, limits, today) {
     cap,
     remaining,
     allowed: !cap || current.requests < cap,
-    message: cap && current.requests >= cap ? `The daily AI request cap (${cap}) has been reached. Raise it in Settings, MCQ Tracker, AI, or try again tomorrow.` : "",
+    message: cap && current.requests >= cap ? t("ai-service_0019", { cap }) : "",
   };
 }
 
@@ -229,7 +270,7 @@ function runBudgetState(run, limits, now) {
     cap,
     remaining: cap ? Math.max(0, cap - requests) : null,
     allowed: !cap || requests < cap,
-    message: cap && requests >= cap ? `This AI run has reached its request cap (${cap}). Finish this batch, or raise the cap in Settings, MCQ Tracker, AI.` : "",
+    message: cap && requests >= cap ? t("ai-service_0020", { cap }) : "",
   };
 }
 

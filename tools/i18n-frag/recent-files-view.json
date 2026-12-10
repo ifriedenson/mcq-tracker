@@ -86,5 +86,41 @@
     "es": "Fijar",
     "ctx": "pin verb (human)",
     "vars": []
+  },
+  "recent-files-view_0014": {
+    "en": "Pinned only",
+    "es": "Solo fijados",
+    "ctx": "recent files filter button",
+    "vars": []
+  },
+  "recent-files-view_0015": {
+    "en": "Show pinned",
+    "es": "Mostrar fijados",
+    "ctx": "recent files filter button",
+    "vars": []
+  },
+  "recent-files-view_0016": {
+    "en": "Only show pinned files",
+    "es": "Mostrar solo los archivos fijados",
+    "ctx": "recent files filter tooltip",
+    "vars": []
+  },
+  "recent-files-view_0017": {
+    "en": "No pinned files yet.",
+    "es": "Aún no hay archivos fijados.",
+    "ctx": "recent files empty state",
+    "vars": []
+  },
+  "recent-files-view_0018": {
+    "en": "No recent file matches that filter.",
+    "es": "Ningún archivo reciente coincide con ese filtro.",
+    "ctx": "recent files empty state",
+    "vars": []
+  },
+  "recent-files-view_0019": {
+    "en": "Open a note and it will appear here.",
+    "es": "Abre una nota y aparecerá aquí.",
+    "ctx": "recent files empty state",
+    "vars": []
   }
 }

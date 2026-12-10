@@ -1,1 +1,29 @@
-{}
+{
+  "computed-verification_0001": {
+    "en": "The parameterized variant could not be built.",
+    "es": "No se pudo crear la variante parametrizada.",
+    "ctx": "computed answer error",
+    "vars": []
+  },
+  "computed-verification_0002": {
+    "en": "The calculation could not be evaluated.",
+    "es": "No se pudo evaluar el cálculo.",
+    "ctx": "computed answer error",
+    "vars": []
+  },
+  "computed-verification_0003": {
+    "en": "Computed {value} from {expression}.",
+    "es": "Calculado {value} a partir de {expression}.",
+    "ctx": "verification reason",
+    "vars": [
+      "value",
+      "expression"
+    ]
+  },
+  "computed-verification_0004": {
+    "en": "The AI check disagreed with the calculated answer.",
+    "es": "La comprobación de IA no coincide con la respuesta calculada.",
+    "ctx": "verification mismatch",
+    "vars": []
+  }
+}

@@ -1,68 +1,134 @@
 {
   "tutor-presets_0001": {
     "en": "Private tutor",
-    "ctx": "prop label: @12",
+    "ctx": "tutor role name",
     "vars": [],
     "es": "Tutor privado"
   },
   "tutor-presets_0002": {
     "en": "Socratic tutor",
-    "ctx": "prop label: @20",
+    "ctx": "tutor role name",
     "vars": [],
     "es": "Tutor socrático"
   },
   "tutor-presets_0003": {
     "en": "Objective coach",
-    "ctx": "prop label: @28",
+    "ctx": "tutor role name",
     "vars": [],
     "es": "Entrenador objetivo"
   },
   "tutor-presets_0004": {
     "en": "Language partner",
-    "ctx": "prop label: @40",
+    "ctx": "tutor role name",
     "vars": [],
     "es": "Compañero de idiomas"
   },
   "tutor-presets_0005": {
     "en": "Guide",
-    "ctx": "prop label: @51",
+    "ctx": "tutor command name",
     "vars": [],
     "es": "Guía"
   },
   "tutor-presets_0006": {
     "en": "Quiz me",
-    "ctx": "prop label: @57",
+    "ctx": "tutor command name",
     "vars": [],
     "es": "Ponme a prueba"
   },
   "tutor-presets_0007": {
     "en": "Confuse me",
-    "ctx": "prop label: @63",
+    "ctx": "tutor command name",
     "vars": [],
     "es": "Confúndeme"
   },
   "tutor-presets_0008": {
     "en": "Find my gap",
-    "ctx": "prop label: @69",
+    "ctx": "tutor command name",
     "vars": [],
     "es": "Detecta mis lagunas"
   },
   "tutor-presets_0009": {
     "en": "Predict my mistake",
-    "ctx": "prop label: @75",
+    "ctx": "tutor command name",
     "vars": [],
     "es": "Predice mi error"
   },
   "tutor-presets_0010": {
     "en": "Feynman",
-    "ctx": "prop label: @81",
+    "ctx": "tutor command name",
     "vars": [],
     "es": "Feynman"
   },
   "tutor-presets_0011": {
     "en": "Mock exam",
-    "ctx": "prop label: @87",
+    "ctx": "tutor command name",
     "vars": [],
     "es": "Simulacro de examen"
+  },
+  "tutor-presets_0012": {
+    "en": "Patient explanations, worked examples and check-ins.",
+    "ctx": "privately tutored role description",
+    "vars": [],
+    "es": "Explicaciones pacientes, ejemplos resueltos y comprobaciones."
+  },
+  "tutor-presets_0013": {
+    "en": "Guides with questions instead of handing over the answer.",
+    "ctx": "socratic role description",
+    "vars": [],
+    "es": "Guía con preguntas en lugar de entregar la respuesta."
+  },
+  "tutor-presets_0014": {
+    "en": "Charts a note into objectives and teaches one at a time.",
+    "ctx": "objective coach role description",
+    "vars": [],
+    "es": "Divide una nota en objetivos y enseña uno a la vez."
+  },
+  "tutor-presets_0015": {
+    "en": "Conversation practice with gentle corrections.",
+    "ctx": "language partner role description",
+    "vars": [],
+    "es": "Práctica de conversación con correcciones amables."
+  },
+  "tutor-presets_0016": {
+    "en": "Walk me through it one step at a time.",
+    "ctx": "guide command description",
+    "vars": [],
+    "es": "Guíame paso a paso."
+  },
+  "tutor-presets_0017": {
+    "en": "One short question at a time.",
+    "ctx": "quiz command description",
+    "vars": [],
+    "es": "Una pregunta corta a la vez."
+  },
+  "tutor-presets_0018": {
+    "en": "Show a plausible misconception and ask me to fix it.",
+    "ctx": "confuse command description",
+    "vars": [],
+    "es": "Muestra un error conceptual plausible y pídeme que lo corrija."
+  },
+  "tutor-presets_0019": {
+    "en": "Name the smallest missing idea behind my mistake.",
+    "ctx": "gap command description",
+    "vars": [],
+    "es": "Nombra la idea más pequeña que falta detrás de mi error."
+  },
+  "tutor-presets_0020": {
+    "en": "Predict the next error I am likely to make.",
+    "ctx": "predict command description",
+    "vars": [],
+    "es": "Predice el próximo error que es probable que cometa."
+  },
+  "tutor-presets_0021": {
+    "en": "Make me teach it back in plain language.",
+    "ctx": "feynman command description",
+    "vars": [],
+    "es": "Haz que lo explique de vuelta con palabras sencillas."
+  },
+  "tutor-presets_0022": {
+    "en": "Run a short exam-style sequence.",
+    "ctx": "mock command description",
+    "vars": [],
+    "es": "Haz una secuencia corta de examen."
   }
 }

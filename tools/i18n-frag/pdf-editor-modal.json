@@ -546,6 +546,12 @@
       "n"
     ]
   },
+  "pdf-editor-modal_0090": {
+    "en": "Insert a blank page at this position",
+    "es": "Insertar una página en blanco en esta posición",
+    "ctx": "pass-2 conversion (human)",
+    "vars": []
+  },
   "pdf-editor-modal_0090.one": {
     "en": "{count} annotation can be drawn now, and undone like any other edit.",
     "es": "{count} anotación se puede dibujar ahora y deshacer como cualquier otro cambio.",
@@ -562,6 +568,14 @@
       "count"
     ]
   },
+  "pdf-editor-modal_0091": {
+    "en": "Select page {page} for extraction",
+    "es": "Seleccionar la página {page} para extraerla",
+    "ctx": "pass-2 conversion (human)",
+    "vars": [
+      "page"
+    ]
+  },
   "pdf-editor-modal_0091.one": {
     "en": "Burn {count} annotation into the copy",
     "es": "Fijar {count} anotación en la copia",
@@ -576,20 +590,6 @@
     "ctx": "burn label other",
     "vars": [
       "count"
-    ]
-  },
-  "pdf-editor-modal_0090": {
-    "en": "Insert a blank page at this position",
-    "es": "Insertar una página en blanco en esta posición",
-    "ctx": "pass-2 conversion (human)",
-    "vars": []
-  },
-  "pdf-editor-modal_0091": {
-    "en": "Select page {page} for extraction",
-    "es": "Seleccionar la página {page} para extraerla",
-    "ctx": "pass-2 conversion (human)",
-    "vars": [
-      "page"
     ]
   },
   "pdf-editor-modal_0092": {
@@ -711,6 +711,22 @@
     "es": "Página de la imagen",
     "ctx": "page picker aria",
     "vars": []
+  },
+  "pdf-editor-modal_0112": {
+    "en": "Crop {side}",
+    "es": "Recorte {side}",
+    "ctx": "crop label",
+    "vars": [
+      "side"
+    ]
+  },
+  "pdf-editor-modal_0113": {
+    "en": "Crop margin {side}",
+    "es": "Margen de recorte {side}",
+    "ctx": "crop aria",
+    "vars": [
+      "side"
+    ]
   },
   "pdf-editor-modal_0114": {
     "en": "top",
@@ -1606,40 +1622,6 @@
     "ctx": "field type option",
     "vars": []
   },
-  "pdf-editor-modal_0112": {
-    "en": "Crop {side}",
-    "es": "Recorte {side}",
-    "ctx": "crop label",
-    "vars": [
-      "side"
-    ]
-  },
-  "pdf-editor-modal_0113": {
-    "en": "Crop margin {side}",
-    "es": "Margen de recorte {side}",
-    "ctx": "crop aria",
-    "vars": [
-      "side"
-    ]
-  },
-  "pdf-editor-modal_opt_named": {
-    "en": "named",
-    "es": "con nombre",
-    "ctx": "link kind option",
-    "vars": []
-  },
-  "pdf-editor-modal_opt_launch": {
-    "en": "launch",
-    "es": "abrir",
-    "ctx": "link kind option",
-    "vars": []
-  },
-  "pdf-editor-modal_opt_remote": {
-    "en": "remote",
-    "es": "remoto",
-    "ctx": "link kind option",
-    "vars": []
-  },
   "pdf-editor-modal_0263": {
     "en": "Rotate page {n} counter-clockwise",
     "es": "Girar la página {n} a la izquierda",
@@ -1996,6 +1978,40 @@
     "ctx": "status",
     "vars": []
   },
+  "pdf-editor-modal_0317.one": {
+    "en": ", {count} form field",
+    "es": ", {count} campo de formulario",
+    "ctx": "status note (one)",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-editor-modal_0317.other": {
+    "en": ", {count} form fields",
+    "es": ", {count} campos de formulario",
+    "ctx": "status note (other)",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-editor-modal_0318.one": {
+    "en": "{count} page{fields}. Changes stay in this window until you save a copy.",
+    "es": "{count} página{fields}. Los cambios se quedan en esta ventana hasta guardar una copia.",
+    "ctx": "status (one)",
+    "vars": [
+      "count",
+      "fields"
+    ]
+  },
+  "pdf-editor-modal_0318.other": {
+    "en": "{count} pages{fields}. Changes stay in this window until you save a copy.",
+    "es": "{count} páginas{fields}. Los cambios se quedan en esta ventana hasta guardar una copia.",
+    "ctx": "status (other)",
+    "vars": [
+      "count",
+      "fields"
+    ]
+  },
   "pdf-editor-modal_0319": {
     "en": "Rotated page {n}. Nothing is written until you save a copy.",
     "es": "Página {n} girada. No se escribe nada hasta guardar una copia.",
@@ -2063,6 +2079,62 @@
       "n"
     ]
   },
+  "pdf-editor-modal_0328.one": {
+    "en": " ({count} live form field copied)",
+    "es": " ({count} campo de formulario activo copiado)",
+    "ctx": "status note (one)",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-editor-modal_0328.other": {
+    "en": " ({count} live form fields copied)",
+    "es": " ({count} campos de formulario activos copiados)",
+    "ctx": "status note (other)",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-editor-modal_0329.one": {
+    "en": "Added {count} page{note} from {path}.",
+    "es": "Página {count} añadida{note} de {path}.",
+    "ctx": "status (one)",
+    "vars": [
+      "count",
+      "note",
+      "path"
+    ]
+  },
+  "pdf-editor-modal_0329.other": {
+    "en": "Added {count} pages{note} from {path}.",
+    "es": "{count} páginas añadidas{note} de {path}.",
+    "ctx": "status (other)",
+    "vars": [
+      "count",
+      "note",
+      "path"
+    ]
+  },
+  "pdf-editor-modal_0330.one": {
+    "en": "Saved {count} page{note} to {path}.",
+    "es": "Página {count} guardada{note} en {path}.",
+    "ctx": "status (one)",
+    "vars": [
+      "count",
+      "note",
+      "path"
+    ]
+  },
+  "pdf-editor-modal_0330.other": {
+    "en": "Saved {count} pages{note} to {path}.",
+    "es": "{count} páginas guardadas{note} en {path}.",
+    "ctx": "status (other)",
+    "vars": [
+      "count",
+      "note",
+      "path"
+    ]
+  },
   "pdf-editor-modal_0331": {
     "en": " (form values baked into the pages)",
     "es": " (valores del formulario integrados en las páginas)",
@@ -2086,6 +2158,24 @@
       "to"
     ]
   },
+  "pdf-editor-modal_0334.one": {
+    "en": "Deleted “{name}” and {count} widget. Nothing is written until you save a copy.",
+    "es": "«{name}» eliminado y {count} widget. No se escribe nada hasta guardar una copia.",
+    "ctx": "status (one)",
+    "vars": [
+      "name",
+      "count"
+    ]
+  },
+  "pdf-editor-modal_0334.other": {
+    "en": "Deleted “{name}” and {count} widgets. Nothing is written until you save a copy.",
+    "es": "«{name}» eliminado y {count} widgets. No se escribe nada hasta guardar una copia.",
+    "ctx": "status (other)",
+    "vars": [
+      "name",
+      "count"
+    ]
+  },
   "pdf-editor-modal_0335": {
     "en": "Added the form field “{name}” on page {page}. Nothing is written until you save a copy.",
     "es": "Campo de formulario «{name}» añadido en la página {page}. No se escribe nada hasta guardar una copia.",
@@ -2100,6 +2190,24 @@
     "es": "Elige una imagen con Añadir imagen… primero.",
     "ctx": "status",
     "vars": []
+  },
+  "pdf-editor-modal_0337.one": {
+    "en": "Added {count} line of text to {pages}.",
+    "es": "Añadida {count} línea de texto a {pages}.",
+    "ctx": "status (one)",
+    "vars": [
+      "count",
+      "pages"
+    ]
+  },
+  "pdf-editor-modal_0337.other": {
+    "en": "Added {count} lines of text to {pages}.",
+    "es": "Añadidas {count} líneas de texto a {pages}.",
+    "ctx": "status (other)",
+    "vars": [
+      "count",
+      "pages"
+    ]
   },
   "pdf-editor-modal_0338": {
     "en": "{pages} page",
@@ -2117,6 +2225,54 @@
       "pages"
     ]
   },
+  "pdf-editor-modal_0340.one": {
+    "en": "Placed the image on {count} page.",
+    "es": "Imagen colocada en {count} página.",
+    "ctx": "status (one)",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-editor-modal_0340.other": {
+    "en": "Placed the image on {count} pages.",
+    "es": "Imagen colocada en {count} páginas.",
+    "ctx": "status (other)",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-editor-modal_0341.one": {
+    "en": "Cropped {count} page.",
+    "es": "Página {count} recortada.",
+    "ctx": "status (one)",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-editor-modal_0341.other": {
+    "en": "Cropped {count} pages.",
+    "es": "{count} páginas recortadas.",
+    "ctx": "status (other)",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-editor-modal_0342.one": {
+    "en": "Numbered {count} page.",
+    "es": "Página {count} numerada.",
+    "ctx": "status (one)",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-editor-modal_0342.other": {
+    "en": "Numbered {count} pages.",
+    "es": "{count} páginas numeradas.",
+    "ctx": "status (other)",
+    "vars": [
+      "count"
+    ]
+  },
   "pdf-editor-modal_0343": {
     "en": "Drew a {shape} on {pages}.",
     "es": "Dibujada una forma {shape} en {pages}.",
@@ -2132,6 +2288,46 @@
     "ctx": "status bit",
     "vars": [
       "n"
+    ]
+  },
+  "pdf-editor-modal_0345.one": {
+    "en": "Resized {count} page to {w} by {h} points{skipped}.",
+    "es": "Página {count} redimensionada a {w} por {h} puntos{skipped}.",
+    "ctx": "status (one)",
+    "vars": [
+      "count",
+      "w",
+      "h",
+      "skipped"
+    ]
+  },
+  "pdf-editor-modal_0345.other": {
+    "en": "Resized {count} pages to {w} by {h} points{skipped}.",
+    "es": "{count} páginas redimensionadas a {w} por {h} puntos{skipped}.",
+    "ctx": "status (other)",
+    "vars": [
+      "count",
+      "w",
+      "h",
+      "skipped"
+    ]
+  },
+  "pdf-editor-modal_0346.one": {
+    "en": "Linked {count} page {target}.",
+    "es": "Página {count} enlazada {target}.",
+    "ctx": "status (one)",
+    "vars": [
+      "count",
+      "target"
+    ]
+  },
+  "pdf-editor-modal_0346.other": {
+    "en": "Linked {count} pages {target}.",
+    "es": "{count} páginas enlazadas {target}.",
+    "ctx": "status (other)",
+    "vars": [
+      "count",
+      "target"
     ]
   },
   "pdf-editor-modal_0347": {
@@ -2183,6 +2379,26 @@
     "es": " en una página completa",
     "ctx": "status bit",
     "vars": []
+  },
+  "pdf-editor-modal_0354.one": {
+    "en": "Wrote {count} bookmark in {levels}{at}. Nothing is written until you save a copy.",
+    "es": "Marcador {count} escrito en {levels}{at}. No se escribe nada hasta guardar una copia.",
+    "ctx": "status (one)",
+    "vars": [
+      "count",
+      "levels",
+      "at"
+    ]
+  },
+  "pdf-editor-modal_0354.other": {
+    "en": "Wrote {count} bookmarks in {levels}{at}. Nothing is written until you save a copy.",
+    "es": "Marcadores {count} escritos en {levels}{at}. No se escribe nada hasta guardar una copia.",
+    "ctx": "status (other)",
+    "vars": [
+      "count",
+      "levels",
+      "at"
+    ]
   },
   "pdf-editor-modal_0355": {
     "en": "{levels} level",
@@ -2281,6 +2497,28 @@
       "instead"
     ]
   },
+  "pdf-editor-modal_0367.one": {
+    "en": "Removed {count} link{pages} {list}; {left} left. Nothing is written until you save a copy.",
+    "es": "Enlace {count} quitado{pages} {list}; quedan {left}. No se escribe nada hasta guardar una copia.",
+    "ctx": "status (one)",
+    "vars": [
+      "count",
+      "pages",
+      "list",
+      "left"
+    ]
+  },
+  "pdf-editor-modal_0367.other": {
+    "en": "Removed {count} links{pages} {list}; {left} left. Nothing is written until you save a copy.",
+    "es": "{count} enlaces quitados{pages} {list}; quedan {left}. No se escribe nada hasta guardar una copia.",
+    "ctx": "status (other)",
+    "vars": [
+      "count",
+      "pages",
+      "list",
+      "left"
+    ]
+  },
   "pdf-editor-modal_0368": {
     "en": " on page",
     "es": " en la página",
@@ -2292,6 +2530,24 @@
     "es": " en las páginas",
     "ctx": "count bit",
     "vars": []
+  },
+  "pdf-editor-modal_0371.one": {
+    "en": "Burned {count} annotation item into {pages}.",
+    "es": "Integrado {count} elemento de anotación en {pages}.",
+    "ctx": "status (one)",
+    "vars": [
+      "count",
+      "pages"
+    ]
+  },
+  "pdf-editor-modal_0371.other": {
+    "en": "Burned {count} annotation items into {pages}.",
+    "es": "Integrados {count} elementos de anotación en {pages}.",
+    "ctx": "status (other)",
+    "vars": [
+      "count",
+      "pages"
+    ]
   },
   "pdf-editor-modal_0372": {
     "en": "{pages} page",
@@ -2315,11 +2571,63 @@
     "ctx": "status",
     "vars": []
   },
+  "pdf-editor-modal_0375.one": {
+    "en": "Burned {count} annotation item into {pages}. Nothing is written until you save a copy.",
+    "es": "Integrado {count} elemento de anotación en {pages}. No se escribe nada hasta guardar una copia.",
+    "ctx": "status (one)",
+    "vars": [
+      "count",
+      "pages"
+    ]
+  },
+  "pdf-editor-modal_0375.other": {
+    "en": "Burned {count} annotation items into {pages}. Nothing is written until you save a copy.",
+    "es": "Integrados {count} elementos de anotación en {pages}. No se escribe nada hasta guardar una copia.",
+    "ctx": "status (other)",
+    "vars": [
+      "count",
+      "pages"
+    ]
+  },
   "pdf-editor-modal_0376": {
     "en": "The document properties are set for the copy you save. Nothing is written until you save a copy.",
     "es": "Las propiedades del documento quedan fijadas para la copia que se guarda. No se escribe nada hasta guardar una copia.",
     "ctx": "status",
     "vars": []
+  },
+  "pdf-editor-modal_0377.one": {
+    "en": "Added the watermark to {count} page.",
+    "es": "Marca de agua añadida a {count} página.",
+    "ctx": "status (one)",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-editor-modal_0377.other": {
+    "en": "Added the watermark to {count} pages.",
+    "es": "Marca de agua añadida a {count} páginas.",
+    "ctx": "status (other)",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-editor-modal_0378.one": {
+    "en": "Wrote {count} file: {paths}. The original PDF is unchanged.",
+    "es": "Archivo {count} escrito: {paths}. El PDF original queda intacto.",
+    "ctx": "status (one)",
+    "vars": [
+      "count",
+      "paths"
+    ]
+  },
+  "pdf-editor-modal_0378.other": {
+    "en": "Wrote {count} files: {paths}. The original PDF is unchanged.",
+    "es": "{count} archivos escritos: {paths}. El PDF original queda intacto.",
+    "ctx": "status (other)",
+    "vars": [
+      "count",
+      "paths"
+    ]
   },
   "pdf-editor-modal_0379": {
     "en": "No PDF chosen",
@@ -2332,6 +2640,22 @@
     "es": "Ninguna imagen elegida",
     "ctx": "empty state",
     "vars": []
+  },
+  "pdf-editor-modal_0381.one": {
+    "en": "{count} link; pick one by number.",
+    "es": "{count} enlace; elige uno por número.",
+    "ctx": "link hint (one)",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-editor-modal_0381.other": {
+    "en": "{count} links; pick one by number.",
+    "es": "{count} enlaces; elige uno por número.",
+    "ctx": "link hint (other)",
+    "vars": [
+      "count"
+    ]
   },
   "pdf-editor-modal_0382": {
     "en": "Link {index} opens {url}.",
@@ -2529,6 +2853,26 @@
       "page"
     ]
   },
+  "pdf-editor-modal_0406.one": {
+    "en": "{count} link: {shown}{more}.",
+    "es": "{count} enlace: {shown}{more}.",
+    "ctx": "links summary (one)",
+    "vars": [
+      "count",
+      "shown",
+      "more"
+    ]
+  },
+  "pdf-editor-modal_0406.other": {
+    "en": "{count} links: {shown}{more}.",
+    "es": "{count} enlaces: {shown}{more}.",
+    "ctx": "links summary (other)",
+    "vars": [
+      "count",
+      "shown",
+      "more"
+    ]
+  },
   "pdf-editor-modal_0407": {
     "en": "{w}pt {b} border",
     "es": "{w}pt borde {b}",
@@ -2652,368 +2996,6 @@
     "ctx": "status",
     "vars": []
   },
-  "pdf-editor-modal_0317.one": {
-    "en": ", {count} form field",
-    "es": ", {count} campo de formulario",
-    "ctx": "status note (one)",
-    "vars": [
-      "count"
-    ]
-  },
-  "pdf-editor-modal_0317.other": {
-    "en": ", {count} form fields",
-    "es": ", {count} campos de formulario",
-    "ctx": "status note (other)",
-    "vars": [
-      "count"
-    ]
-  },
-  "pdf-editor-modal_0318.one": {
-    "en": "{count} page{fields}. Changes stay in this window until you save a copy.",
-    "es": "{count} página{fields}. Los cambios se quedan en esta ventana hasta guardar una copia.",
-    "ctx": "status (one)",
-    "vars": [
-      "count",
-      "fields"
-    ]
-  },
-  "pdf-editor-modal_0318.other": {
-    "en": "{count} pages{fields}. Changes stay in this window until you save a copy.",
-    "es": "{count} páginas{fields}. Los cambios se quedan en esta ventana hasta guardar una copia.",
-    "ctx": "status (other)",
-    "vars": [
-      "count",
-      "fields"
-    ]
-  },
-  "pdf-editor-modal_0328.one": {
-    "en": " ({count} live form field copied)",
-    "es": " ({count} campo de formulario activo copiado)",
-    "ctx": "status note (one)",
-    "vars": [
-      "count"
-    ]
-  },
-  "pdf-editor-modal_0328.other": {
-    "en": " ({count} live form fields copied)",
-    "es": " ({count} campos de formulario activos copiados)",
-    "ctx": "status note (other)",
-    "vars": [
-      "count"
-    ]
-  },
-  "pdf-editor-modal_0329.one": {
-    "en": "Added {count} page{note} from {path}.",
-    "es": "Página {count} añadida{note} de {path}.",
-    "ctx": "status (one)",
-    "vars": [
-      "count",
-      "note",
-      "path"
-    ]
-  },
-  "pdf-editor-modal_0329.other": {
-    "en": "Added {count} pages{note} from {path}.",
-    "es": "{count} páginas añadidas{note} de {path}.",
-    "ctx": "status (other)",
-    "vars": [
-      "count",
-      "note",
-      "path"
-    ]
-  },
-  "pdf-editor-modal_0330.one": {
-    "en": "Saved {count} page{note} to {path}.",
-    "es": "Página {count} guardada{note} en {path}.",
-    "ctx": "status (one)",
-    "vars": [
-      "count",
-      "note",
-      "path"
-    ]
-  },
-  "pdf-editor-modal_0330.other": {
-    "en": "Saved {count} pages{note} to {path}.",
-    "es": "{count} páginas guardadas{note} en {path}.",
-    "ctx": "status (other)",
-    "vars": [
-      "count",
-      "note",
-      "path"
-    ]
-  },
-  "pdf-editor-modal_0334.one": {
-    "en": "Deleted “{name}” and {count} widget. Nothing is written until you save a copy.",
-    "es": "«{name}» eliminado y {count} widget. No se escribe nada hasta guardar una copia.",
-    "ctx": "status (one)",
-    "vars": [
-      "name",
-      "count"
-    ]
-  },
-  "pdf-editor-modal_0334.other": {
-    "en": "Deleted “{name}” and {count} widgets. Nothing is written until you save a copy.",
-    "es": "«{name}» eliminado y {count} widgets. No se escribe nada hasta guardar una copia.",
-    "ctx": "status (other)",
-    "vars": [
-      "name",
-      "count"
-    ]
-  },
-  "pdf-editor-modal_0337.one": {
-    "en": "Added {count} line of text to {pages}.",
-    "es": "Añadida {count} línea de texto a {pages}.",
-    "ctx": "status (one)",
-    "vars": [
-      "count",
-      "pages"
-    ]
-  },
-  "pdf-editor-modal_0337.other": {
-    "en": "Added {count} lines of text to {pages}.",
-    "es": "Añadidas {count} líneas de texto a {pages}.",
-    "ctx": "status (other)",
-    "vars": [
-      "count",
-      "pages"
-    ]
-  },
-  "pdf-editor-modal_0340.one": {
-    "en": "Placed the image on {count} page.",
-    "es": "Imagen colocada en {count} página.",
-    "ctx": "status (one)",
-    "vars": [
-      "count"
-    ]
-  },
-  "pdf-editor-modal_0340.other": {
-    "en": "Placed the image on {count} pages.",
-    "es": "Imagen colocada en {count} páginas.",
-    "ctx": "status (other)",
-    "vars": [
-      "count"
-    ]
-  },
-  "pdf-editor-modal_0341.one": {
-    "en": "Cropped {count} page.",
-    "es": "Página {count} recortada.",
-    "ctx": "status (one)",
-    "vars": [
-      "count"
-    ]
-  },
-  "pdf-editor-modal_0341.other": {
-    "en": "Cropped {count} pages.",
-    "es": "{count} páginas recortadas.",
-    "ctx": "status (other)",
-    "vars": [
-      "count"
-    ]
-  },
-  "pdf-editor-modal_0342.one": {
-    "en": "Numbered {count} page.",
-    "es": "Página {count} numerada.",
-    "ctx": "status (one)",
-    "vars": [
-      "count"
-    ]
-  },
-  "pdf-editor-modal_0342.other": {
-    "en": "Numbered {count} pages.",
-    "es": "{count} páginas numeradas.",
-    "ctx": "status (other)",
-    "vars": [
-      "count"
-    ]
-  },
-  "pdf-editor-modal_0345.one": {
-    "en": "Resized {count} page to {w} by {h} points{skipped}.",
-    "es": "Página {count} redimensionada a {w} por {h} puntos{skipped}.",
-    "ctx": "status (one)",
-    "vars": [
-      "count",
-      "w",
-      "h",
-      "skipped"
-    ]
-  },
-  "pdf-editor-modal_0345.other": {
-    "en": "Resized {count} pages to {w} by {h} points{skipped}.",
-    "es": "{count} páginas redimensionadas a {w} por {h} puntos{skipped}.",
-    "ctx": "status (other)",
-    "vars": [
-      "count",
-      "w",
-      "h",
-      "skipped"
-    ]
-  },
-  "pdf-editor-modal_0346.one": {
-    "en": "Linked {count} page {target}.",
-    "es": "Página {count} enlazada {target}.",
-    "ctx": "status (one)",
-    "vars": [
-      "count",
-      "target"
-    ]
-  },
-  "pdf-editor-modal_0346.other": {
-    "en": "Linked {count} pages {target}.",
-    "es": "{count} páginas enlazadas {target}.",
-    "ctx": "status (other)",
-    "vars": [
-      "count",
-      "target"
-    ]
-  },
-  "pdf-editor-modal_0354.one": {
-    "en": "Wrote {count} bookmark in {levels}{at}. Nothing is written until you save a copy.",
-    "es": "Marcador {count} escrito en {levels}{at}. No se escribe nada hasta guardar una copia.",
-    "ctx": "status (one)",
-    "vars": [
-      "count",
-      "levels",
-      "at"
-    ]
-  },
-  "pdf-editor-modal_0354.other": {
-    "en": "Wrote {count} bookmarks in {levels}{at}. Nothing is written until you save a copy.",
-    "es": "Marcadores {count} escritos en {levels}{at}. No se escribe nada hasta guardar una copia.",
-    "ctx": "status (other)",
-    "vars": [
-      "count",
-      "levels",
-      "at"
-    ]
-  },
-  "pdf-editor-modal_0367.one": {
-    "en": "Removed {count} link{pages} {list}; {left} left. Nothing is written until you save a copy.",
-    "es": "Enlace {count} quitado{pages} {list}; quedan {left}. No se escribe nada hasta guardar una copia.",
-    "ctx": "status (one)",
-    "vars": [
-      "count",
-      "pages",
-      "list",
-      "left"
-    ]
-  },
-  "pdf-editor-modal_0367.other": {
-    "en": "Removed {count} links{pages} {list}; {left} left. Nothing is written until you save a copy.",
-    "es": "{count} enlaces quitados{pages} {list}; quedan {left}. No se escribe nada hasta guardar una copia.",
-    "ctx": "status (other)",
-    "vars": [
-      "count",
-      "pages",
-      "list",
-      "left"
-    ]
-  },
-  "pdf-editor-modal_0371.one": {
-    "en": "Burned {count} annotation item into {pages}.",
-    "es": "Integrado {count} elemento de anotación en {pages}.",
-    "ctx": "status (one)",
-    "vars": [
-      "count",
-      "pages"
-    ]
-  },
-  "pdf-editor-modal_0371.other": {
-    "en": "Burned {count} annotation items into {pages}.",
-    "es": "Integrados {count} elementos de anotación en {pages}.",
-    "ctx": "status (other)",
-    "vars": [
-      "count",
-      "pages"
-    ]
-  },
-  "pdf-editor-modal_0375.one": {
-    "en": "Burned {count} annotation item into {pages}. Nothing is written until you save a copy.",
-    "es": "Integrado {count} elemento de anotación en {pages}. No se escribe nada hasta guardar una copia.",
-    "ctx": "status (one)",
-    "vars": [
-      "count",
-      "pages"
-    ]
-  },
-  "pdf-editor-modal_0375.other": {
-    "en": "Burned {count} annotation items into {pages}. Nothing is written until you save a copy.",
-    "es": "Integrados {count} elementos de anotación en {pages}. No se escribe nada hasta guardar una copia.",
-    "ctx": "status (other)",
-    "vars": [
-      "count",
-      "pages"
-    ]
-  },
-  "pdf-editor-modal_0377.one": {
-    "en": "Added the watermark to {count} page.",
-    "es": "Marca de agua añadida a {count} página.",
-    "ctx": "status (one)",
-    "vars": [
-      "count"
-    ]
-  },
-  "pdf-editor-modal_0377.other": {
-    "en": "Added the watermark to {count} pages.",
-    "es": "Marca de agua añadida a {count} páginas.",
-    "ctx": "status (other)",
-    "vars": [
-      "count"
-    ]
-  },
-  "pdf-editor-modal_0378.one": {
-    "en": "Wrote {count} file: {paths}. The original PDF is unchanged.",
-    "es": "Archivo {count} escrito: {paths}. El PDF original queda intacto.",
-    "ctx": "status (one)",
-    "vars": [
-      "count",
-      "paths"
-    ]
-  },
-  "pdf-editor-modal_0378.other": {
-    "en": "Wrote {count} files: {paths}. The original PDF is unchanged.",
-    "es": "{count} archivos escritos: {paths}. El PDF original queda intacto.",
-    "ctx": "status (other)",
-    "vars": [
-      "count",
-      "paths"
-    ]
-  },
-  "pdf-editor-modal_0381.one": {
-    "en": "{count} link; pick one by number.",
-    "es": "{count} enlace; elige uno por número.",
-    "ctx": "link hint (one)",
-    "vars": [
-      "count"
-    ]
-  },
-  "pdf-editor-modal_0381.other": {
-    "en": "{count} links; pick one by number.",
-    "es": "{count} enlaces; elige uno por número.",
-    "ctx": "link hint (other)",
-    "vars": [
-      "count"
-    ]
-  },
-  "pdf-editor-modal_0406.one": {
-    "en": "{count} link: {shown}{more}.",
-    "es": "{count} enlace: {shown}{more}.",
-    "ctx": "links summary (one)",
-    "vars": [
-      "count",
-      "shown",
-      "more"
-    ]
-  },
-  "pdf-editor-modal_0406.other": {
-    "en": "{count} links: {shown}{more}.",
-    "es": "{count} enlaces: {shown}{more}.",
-    "ctx": "links summary (other)",
-    "vars": [
-      "count",
-      "shown",
-      "more"
-    ]
-  },
   "pdf-editor-modal_0428": {
     "en": " with a custom dash ({pattern}{phase})",
     "es": " con un guion personalizado ({pattern}{phase})",
@@ -3027,6 +3009,36 @@
     "en": "https://example.com",
     "es": "https://example.com",
     "ctx": "link URL format example",
+    "vars": []
+  },
+  "pdf-editor-modal_0430": {
+    "en": "Type a position from 1 to one past the last page.",
+    "es": "Escribe una posición de 1 a una más allá de la última página.",
+    "ctx": "PDF editor move-page dialog validation",
+    "vars": []
+  },
+  "pdf-editor-modal_0431": {
+    "en": "The split files could not be written.",
+    "es": "No se pudieron escribir los archivos divididos.",
+    "ctx": "PDF editor split status",
+    "vars": []
+  },
+  "pdf-editor-modal_opt_launch": {
+    "en": "launch",
+    "es": "abrir",
+    "ctx": "link kind option",
+    "vars": []
+  },
+  "pdf-editor-modal_opt_named": {
+    "en": "named",
+    "es": "con nombre",
+    "ctx": "link kind option",
+    "vars": []
+  },
+  "pdf-editor-modal_opt_remote": {
+    "en": "remote",
+    "es": "remoto",
+    "ctx": "link kind option",
     "vars": []
   }
 }

@@ -1,1 +1,86 @@
-{}
+{
+  "canvas-map_0001": {
+    "en": "that card",
+    "ctx": "fallback card name in a message",
+    "vars": [],
+    "es": "esa tarjeta"
+  },
+  "canvas-map_0002": {
+    "en": "That canvas has no cards.",
+    "ctx": "tree resolve refusal",
+    "vars": [],
+    "es": "Ese lienzo no tiene tarjetas."
+  },
+  "canvas-map_0003": {
+    "en": "That canvas has no cards to arrange.",
+    "ctx": "tree resolve refusal",
+    "vars": [],
+    "es": "Ese lienzo no tiene tarjetas que ordenar."
+  },
+  "canvas-map_0004": {
+    "en": "That board has no tree.",
+    "ctx": "neighbour refusal",
+    "vars": [],
+    "es": "Ese tablero no tiene árbol."
+  },
+  "canvas-map_0005": {
+    "en": "That card is not on this board.",
+    "ctx": "neighbour refusal",
+    "vars": [],
+    "es": "Esa tarjeta no está en este tablero."
+  },
+  "canvas-map_0006": {
+    "en": "\"{direction}\" is not a mind-map direction.",
+    "ctx": "neighbour refusal",
+    "vars": [
+      "direction"
+    ],
+    "es": "\"{direction}\" no es una dirección de mapa mental."
+  },
+  "canvas-map_0007": {
+    "en": "\"{name}\" is the root of this board.",
+    "ctx": "parent edge refusal",
+    "vars": [
+      "name"
+    ],
+    "es": "\"{name}\" es la raíz de este tablero."
+  },
+  "canvas-map_0008": {
+    "en": "\"{name}\" has no child card.",
+    "ctx": "child edge refusal",
+    "vars": [
+      "name"
+    ],
+    "es": "\"{name}\" no tiene tarjeta hija."
+  },
+  "canvas-map_0009": {
+    "en": "\"{name}\" has no sibling card.",
+    "ctx": "sibling refusal",
+    "vars": [
+      "name"
+    ],
+    "es": "\"{name}\" no tiene tarjeta hermana."
+  },
+  "canvas-map_0010": {
+    "en": "\"{name}\" is the last card in its branch.",
+    "ctx": "next edge refusal",
+    "vars": [
+      "name"
+    ],
+    "es": "\"{name}\" es la última tarjeta de su rama."
+  },
+  "canvas-map_0011": {
+    "en": "\"{name}\" is the first card in its branch.",
+    "ctx": "prev edge refusal",
+    "vars": [
+      "name"
+    ],
+    "es": "\"{name}\" es la primera tarjeta de su rama."
+  },
+  "canvas-map_0012": {
+    "en": "That file is not JSON Canvas.",
+    "ctx": "layout parse refusal",
+    "vars": [],
+    "es": "Ese archivo no es JSON Canvas."
+  }
+}

@@ -16,5 +16,23 @@
     "ctx": "prop label: @25",
     "vars": [],
     "es": "Omitir"
+  },
+  "spaced-everything_0004": {
+    "en": "Good progress; bring it back soon.",
+    "es": "Buen progreso; vuelve a traerlo pronto.",
+    "ctx": "spaced-everything rating description",
+    "vars": []
+  },
+  "spaced-everything_0005": {
+    "en": "Limited progress; space it out further.",
+    "es": "Progreso limitado; espácialo más.",
+    "ctx": "spaced-everything rating description",
+    "vars": []
+  },
+  "spaced-everything_0006": {
+    "en": "A normal review; keep the current pace.",
+    "es": "Un repaso normal; mantén el ritmo actual.",
+    "ctx": "spaced-everything rating description",
+    "vars": []
   }
 }

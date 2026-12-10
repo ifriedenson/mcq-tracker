@@ -235,5 +235,127 @@
     "es": "Dificultad",
     "ctx": "pass-2 conversion (human)",
     "vars": []
+  },
+  "transcript-modal_0036": {
+    "en": "Could not read this note.",
+    "es": "No se pudo leer esta nota.",
+    "ctx": "note read error fallback",
+    "vars": []
+  },
+  "transcript-modal_0037": {
+    "en": "Generate practice from this note",
+    "es": "Generar práctica desde esta nota",
+    "ctx": "modal heading",
+    "vars": []
+  },
+  "transcript-modal_0038": {
+    "en": "Practice from this lecture",
+    "es": "Práctica desde esta clase",
+    "ctx": "modal heading",
+    "vars": []
+  },
+  "transcript-modal_0039": {
+    "en": "Flashcards (AI)",
+    "es": "Tarjetas (IA)",
+    "ctx": "practice mode option",
+    "vars": []
+  },
+  "transcript-modal_0040": {
+    "en": "Multiple-choice questions (AI)",
+    "es": "Preguntas de opción múltiple (IA)",
+    "ctx": "practice mode option",
+    "vars": []
+  },
+  "transcript-modal_0041": {
+    "en": "Multiple-choice questions (AI and MCQ Tracker are required)",
+    "es": "Preguntas de opción múltiple (se necesitan IA y MCQ Tracker)",
+    "ctx": "practice mode option when unavailable",
+    "vars": []
+  },
+  "transcript-modal_0042": {
+    "en": "Mixed",
+    "es": "Mixta",
+    "ctx": "question difficulty",
+    "vars": []
+  },
+  "transcript-modal_0043": {
+    "en": "Easy",
+    "es": "Fácil",
+    "ctx": "question difficulty",
+    "vars": []
+  },
+  "transcript-modal_0044": {
+    "en": "Medium",
+    "es": "Media",
+    "ctx": "question difficulty",
+    "vars": []
+  },
+  "transcript-modal_0045": {
+    "en": "Hard",
+    "es": "Difícil",
+    "ctx": "question difficulty",
+    "vars": []
+  },
+  "transcript-modal_0046": {
+    "en": "This reads headings, definition lines, tables and cloze marks already in the note. It sends nothing anywhere.",
+    "es": "Esto lee los encabezados, las líneas de definición, las tablas y las marcas de hueco que ya tiene la nota. No envía nada a ningún sitio.",
+    "ctx": "local extraction explanation",
+    "vars": []
+  },
+  "transcript-modal_0047": {
+    "en": "This sends the transcript text to your configured AI provider. Review the draft before anything is written.",
+    "es": "Esto envía el texto de la transcripción al proveedor de IA que tengas configurado. Revisa el borrador antes de que se escriba nada.",
+    "ctx": "AI extraction explanation",
+    "vars": []
+  },
+  "transcript-modal_0048": {
+    "en": "No usable study items were found in this note.",
+    "es": "No se encontraron elementos de estudio utilizables en esta nota.",
+    "ctx": "generation error fallback",
+    "vars": []
+  },
+  "transcript-modal_0049": {
+    "en": "Could not generate practice items.",
+    "es": "No se pudieron generar elementos de práctica.",
+    "ctx": "generation error fallback",
+    "vars": []
+  },
+  "transcript-modal_0050": {
+    "en": "Could not write the generated items.",
+    "es": "No se pudieron escribir los elementos generados.",
+    "ctx": "write error fallback",
+    "vars": []
+  },
+  "transcript-modal_0051": {
+    "en": "Nothing new was written.",
+    "es": "No se escribió nada nuevo.",
+    "ctx": "write notice when nothing was created",
+    "vars": []
+  },
+  "transcript-modal_0052": {
+    "en": "{chars} characters",
+    "es": "{chars} caracteres",
+    "ctx": "character count in the note meta line",
+    "vars": [
+      "chars"
+    ]
+  },
+  "transcript-modal_created.one": {
+    "en": "Created {count} {kind}.",
+    "es": "Se creó {count} {kind}.",
+    "ctx": "created notice",
+    "vars": [
+      "count",
+      "kind"
+    ]
+  },
+  "transcript-modal_created.other": {
+    "en": "Created {count} {kind}.",
+    "es": "Se crearon {count} {kind}.",
+    "ctx": "created notice",
+    "vars": [
+      "count",
+      "kind"
+    ]
   }
 }

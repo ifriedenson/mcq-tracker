@@ -9,7 +9,7 @@ const { t, tp } = require("./strings");
 
 const SORT_KEYS = { due: "review-sidebar_0050", title: "review-sidebar_0051", time: "review-sidebar_0052", priority: "review-sidebar_0053" };
 const FILTER_KEYS = { all: "review-sidebar_0054", due: "review-sidebar_0055", upcoming: "review-sidebar_0056", overdue: "review-sidebar_0057" };
-const GRADE_LABELS = [["again", "Again"], ["hard", "Hard"], ["good", "Good"], ["easy", "Easy"]];
+const GRADE_LABELS = [["again", "cards_0001"], ["hard", "cards_0002"], ["good", "cards_0003"], ["easy", "cards_0004"]];
 
 class ReviewSidebarView extends ItemView {
   constructor(leaf, plugin) {
@@ -312,8 +312,8 @@ class ReviewSidebarView extends ItemView {
     if (this.expandedPath === row.path) {
       const detail = item.createDiv({ cls: "qt-review-sidebar-row-detail" });
       const grades = detail.createDiv({ cls: "qt-review-sidebar-grades" });
-      for (const [grade, label] of GRADE_LABELS) {
-        const button = grades.createEl("button", { cls: `qt-review-sidebar-grade is-${grade}`, text: label });
+      for (const [grade, labelKey] of GRADE_LABELS) {
+        const button = grades.createEl("button", { cls: `qt-review-sidebar-grade is-${grade}`, text: t(labelKey) }); // i18n-allow-dynamic: labelKey always names a GRADE_LABELS literal
         button.addEventListener("click", (event) => {
           event.stopPropagation();
           this.grade(row.path, grade);
@@ -332,7 +332,7 @@ class ReviewSidebarView extends ItemView {
         this.remove(row.path);
       });
     }
-    makeKeyboardClickable(item, () => this.openPath(row.path), { label: `Open ${row.title}` });
+    makeKeyboardClickable(item, () => this.openPath(row.path), { label: t("review-sidebar_0028", { title: row.title }) });
   }
 
   algorithmFor(path) {
@@ -372,8 +372,10 @@ class ReviewSidebarView extends ItemView {
     this.claimFocus("focus:cal-next", next);
     this.claimFocus("focus:cal-today", today);
     const grid = card.createDiv({ cls: "qt-review-sidebar-calendar-grid" });
-    const labels = config.weekStartsOn === "sunday" ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] : ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-    for (const label of labels) grid.createDiv({ cls: "qt-review-sidebar-calendar-weekday", text: label });
+    const labels = config.weekStartsOn === "sunday"
+      ? ["calendar-model_0029", "calendar-model_0023", "calendar-model_0024", "calendar-model_0025", "calendar-model_0026", "calendar-model_0027", "calendar-model_0028"]
+      : ["calendar-model_0023", "calendar-model_0024", "calendar-model_0025", "calendar-model_0026", "calendar-model_0027", "calendar-model_0028", "calendar-model_0029"];
+    for (const labelKey of labels) grid.createDiv({ cls: "qt-review-sidebar-calendar-weekday", text: t(labelKey) }); // i18n-allow-dynamic: labelKey always names a weekday key from the list above
     for (const cell of monthCells(this.cursor.getUTCFullYear(), this.cursor.getUTCMonth(), config.weekStartsOn, new Date())) {
       const button = grid.createEl("button", { cls: "qt-review-sidebar-calendar-cell", attr: { "aria-label": formatDayLabel(cell.key, { weekday: "long", month: "long", day: "numeric" }) } });
       if (!cell.inMonth) button.addClass("is-other-month");
@@ -421,7 +423,7 @@ class ReviewSidebarView extends ItemView {
       this.expandedPath = "";
       this.render();
     } catch (error) {
-      new Notice(error && error.message ? error.message : "Could not record the review.");
+      new Notice(error && error.message ? error.message : t("review-sidebar_0065"));
     }
   }
 

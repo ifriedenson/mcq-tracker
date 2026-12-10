@@ -8,6 +8,7 @@
  */
 
 const { clamp } = require("./util");
+const { t, tp } = require("./strings");
 
 const MAX_EVENTS = 48;
 const DEFAULT_OPTIONS = {
@@ -63,7 +64,7 @@ function sampleCandidates(scene) {
 function buildAudioTrace(scene, options) {
   const opts = normalizeOptions(options);
   const candidates = sampleCandidates(scene);
-  if (!candidates.length) return { ok: false, reason: "empty", message: "Add a 3D curve or point before playing an audio trace.", events: [] };
+  if (!candidates.length) return { ok: false, reason: "empty", message: t("audio-trace_0001"), events: [] };
   const stride = Math.max(1, Math.ceil(candidates.length / opts.maxEvents));
   const chosen = candidates.filter((_point, index) => index % stride === 0).slice(0, opts.maxEvents);
   const zs = chosen.map((point) => point.z);
@@ -95,17 +96,17 @@ function buildAudioTrace(scene, options) {
     events,
     duration: Number((events.length * step).toFixed(4)),
     options: opts,
-    summary: `Audio trace with ${events.length} note${events.length === 1 ? "" : "s"} over ${(events.length * step).toFixed(1)} seconds.`,
+    summary: tp("audio-trace_0002", events.length, { seconds: (events.length * step).toFixed(1) }),
   };
 }
 
 /** Schedule a trace with a Web Audio-like context. Returns a stop function. */
 function playAudioTrace(context, trace, options) {
   if (!trace || !Array.isArray(trace.events) || !trace.events.length) {
-    return { ok: false, reason: "empty", message: "There is no audio trace to play." };
+    return { ok: false, reason: "empty", message: t("audio-trace_0003") };
   }
   if (!context || typeof context.createOscillator !== "function" || typeof context.createGain !== "function") {
-    return { ok: false, reason: "audio", message: "This device did not provide Web Audio." };
+    return { ok: false, reason: "audio", message: t("audio-trace_0004") };
   }
   const opts = normalizeOptions(Object.assign({}, trace.options || {}, options || {}));
   const now = Number.isFinite(context.currentTime) ? context.currentTime : 0;
@@ -140,7 +141,7 @@ function playAudioTrace(context, trace, options) {
     if (typeof oscillator.stop === "function") oscillator.stop(end + 0.02);
     nodes.push({ oscillator, gain, panner });
   }
-  if (!nodes.length) return { ok: false, reason: "audio", message: "The audio trace could not be scheduled." };
+  if (!nodes.length) return { ok: false, reason: "audio", message: t("audio-trace_0005") };
   let stopped = false;
   return {
     ok: true,

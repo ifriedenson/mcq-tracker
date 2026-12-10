@@ -1,1 +1,35 @@
-{}
+{
+  "whisper-run_0001": {
+    "en": "The recording is empty.",
+    "ctx": "message in decodeRecording",
+    "vars": [],
+    "es": "La grabación está vacía."
+  },
+  "whisper-run_0002": {
+    "en": "This device cannot decode audio, so the recording cannot be transcribed here.",
+    "ctx": "message in decodeRecording",
+    "vars": [],
+    "es": "Este dispositivo no puede decodificar audio, así que la grabación no se puede transcribir aquí."
+  },
+  "whisper-run_0003": {
+    "en": "This device could not open its audio decoder.",
+    "ctx": "message in decodeRecording",
+    "vars": [],
+    "es": "Este dispositivo no pudo abrir su decodificador de audio."
+  },
+  "whisper-run_0004": {
+    "en": "That recording could not be decoded. Convert it to WAV and try again.",
+    "ctx": "message in decodeRecording",
+    "vars": [],
+    "es": "Esa grabación no se pudo decodificar. Conviértela a WAV y vuelve a intentarlo."
+  },
+  "whisper-run_0005": {
+    "en": "That recording is {minutes} minutes long. Transcriptions over {hours} hours are refused so a run cannot fill the disk.",
+    "ctx": "tooLongResult message",
+    "vars": [
+      "minutes",
+      "hours"
+    ],
+    "es": "Esa grabación dura {minutes} minutos. Las transcripciones de más de {hours} horas se rechazan para que una ejecución no llene el disco."
+  }
+}

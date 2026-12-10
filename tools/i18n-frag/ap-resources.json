@@ -1,1 +1,134 @@
-{}
+{
+  "ap-resources_0001": {
+    "en": "{course} on AP Central",
+    "es": "{course} en AP Central",
+    "ctx": "AP resource link title",
+    "vars": []
+  },
+  "ap-resources_0002": {
+    "en": "Exam format and section weights",
+    "es": "Formato del examen y peso de las secciones",
+    "ctx": "AP resource link title",
+    "vars": []
+  },
+  "ap-resources_0003": {
+    "en": "Official section structure, timing, question counts, calculator rules and the exam date for this course.",
+    "es": "Estructura oficial de las secciones, tiempo, número de preguntas, reglas de calculadora y fecha del examen de este curso.",
+    "ctx": "AP resource description",
+    "vars": []
+  },
+  "ap-resources_0004": {
+    "en": "Released free-response questions",
+    "es": "Preguntas de respuesta libre publicadas",
+    "ctx": "AP resource link title",
+    "vars": []
+  },
+  "ap-resources_0005": {
+    "en": "Past free-response questions with scoring guidelines, sample student responses and reader commentary. Use these for timed practice and self-grading.",
+    "es": "Preguntas de respuesta libre de años anteriores con pautas de corrección, respuestas de estudiantes y comentarios. Úsalas para practicar con tiempo y autoevaluarte.",
+    "ctx": "AP resource description",
+    "vars": []
+  },
+  "ap-resources_0006": {
+    "en": "{course} on AP Students",
+    "es": "{course} en AP Students",
+    "ctx": "AP resource link title",
+    "vars": []
+  },
+  "ap-resources_0007": {
+    "en": "The student-facing course page with the exam date, registration and fee deadlines, and what to bring on exam day.",
+    "es": "La página del curso para estudiantes, con la fecha del examen, los plazos de inscripción y tasas, y qué llevar el día del examen.",
+    "ctx": "AP resource description",
+    "vars": []
+  },
+  "ap-resources_0008": {
+    "en": "AP Classroom and AP Videos",
+    "es": "AP Classroom y AP Videos",
+    "ctx": "AP resource link title",
+    "vars": []
+  },
+  "ap-resources_0009": {
+    "en": "Sign in with your own College Board account for AP Videos (formerly AP Daily), unit progress checks and the question bank. Account-gated; the plugin only opens the page.",
+    "es": "Inicia sesión con tu propia cuenta de College Board para ver AP Videos (antes AP Daily), las pruebas de progreso por unidad y el banco de preguntas. Requiere cuenta; el plugin solo abre la página.",
+    "ctx": "AP resource description",
+    "vars": []
+  },
+  "ap-resources_0010": {
+    "en": "AP exam calendar",
+    "es": "Calendario de exámenes AP",
+    "ctx": "AP resource link title",
+    "vars": []
+  },
+  "ap-resources_0011": {
+    "en": "Official dates for every AP exam, including late-testing windows. Check this before adding exam dates to the calendar.",
+    "es": "Fechas oficiales de todos los exámenes AP, incluidas las ventanas de examen tardío. Consúltalo antes de añadir fechas al calendario.",
+    "ctx": "AP resource description",
+    "vars": []
+  },
+  "ap-resources_0012": {
+    "en": "The official course home: course and exam description, unit guides, teacher resources and the current exam overview.",
+    "es": "La página oficial del curso: descripción del curso y del examen, guías por unidad, recursos para el profesorado y resumen del examen actual.",
+    "ctx": "AP resource description",
+    "vars": []
+  },
+  "ap-resources_0013": {
+    "en": "This is a link index, not a copy of AP material. Prompts, rubrics, videos and question banks stay on College Board's sites.",
+    "es": "Esto es un índice de enlaces, no una copia de material de AP. Las preguntas, rúbricas, vídeos y bancos de preguntas siguen en los sitios de College Board.",
+    "ctx": "AP resources policy line",
+    "vars": []
+  },
+  "ap-resources_0014": {
+    "en": "AP Classroom and AP Videos need your own College Board account. The plugin never signs in, scrapes or stores that content.",
+    "es": "AP Classroom y AP Videos necesitan tu propia cuenta de College Board. El plugin nunca inicia sesión, extrae ni guarda ese contenido.",
+    "ctx": "AP resources policy line",
+    "vars": []
+  },
+  "ap-resources_0015": {
+    "en": "AP is a trademark of the College Board. This plugin is not affiliated with or endorsed by the College Board.",
+    "es": "AP es una marca registrada de College Board. Este plugin no está afiliado ni respaldado por College Board.",
+    "ctx": "AP resources policy line",
+    "vars": []
+  },
+  "ap-resources_0016": {
+    "en": "Course page",
+    "es": "Página del curso",
+    "ctx": "AP resource type label",
+    "vars": []
+  },
+  "ap-resources_0017": {
+    "en": "Exam format",
+    "es": "Formato del examen",
+    "ctx": "AP resource type label",
+    "vars": []
+  },
+  "ap-resources_0018": {
+    "en": "Released FRQs",
+    "es": "FRQ publicadas",
+    "ctx": "AP resource type label",
+    "vars": []
+  },
+  "ap-resources_0019": {
+    "en": "Dates and registration",
+    "es": "Fechas e inscripción",
+    "ctx": "AP resource type label",
+    "vars": []
+  },
+  "ap-resources_0020": {
+    "en": "AP Classroom",
+    "es": "Aula virtual AP",
+    "ctx": "AP resource type label",
+    "vars": []
+  },
+  "ap-resources_0021": {
+    "en": "Exam calendar",
+    "es": "Calendario de exámenes",
+    "ctx": "AP resource type label",
+    "vars": []
+  },
+  "ap-resources_0022": {
+    "en": "Resource",
+    "es": "Recurso",
+    "ctx": "AP resource type fallback",
+    "vars": []
+  }
+}

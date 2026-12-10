@@ -228,5 +228,260 @@
     "es": " — recomendado",
     "ctx": "provider option suffix (human)",
     "vars": []
+  },
+  "ai-connection-form_0039": {
+    "en": "Working…",
+    "es": "Procesando…",
+    "ctx": "connection form busy status",
+    "vars": []
+  },
+  "ai-connection-form_0040": {
+    "en": "OpenCode is connected. Continue to import.",
+    "es": "OpenCode está conectado. Continúa para importar.",
+    "ctx": "connection form status",
+    "vars": []
+  },
+  "ai-connection-form_0041": {
+    "en": "Test OpenCode before continuing.",
+    "es": "Prueba OpenCode antes de continuar.",
+    "ctx": "connection form status",
+    "vars": []
+  },
+  "ai-connection-form_0042": {
+    "en": "Install OpenCode, then test it before continuing.",
+    "es": "Instala OpenCode y pruébalo antes de continuar.",
+    "ctx": "connection form status",
+    "vars": []
+  },
+  "ai-connection-form_0043": {
+    "en": "Connected. {model} is ready. Continue to import.",
+    "es": "Conectado. {model} está listo. Continúa para importar.",
+    "ctx": "connection form status",
+    "vars": []
+  },
+  "ai-connection-form_0044": {
+    "en": "Ready. Test the connection, then continue.",
+    "es": "Listo. Prueba la conexión y continúa.",
+    "ctx": "connection form status",
+    "vars": []
+  },
+  "ai-connection-form_0045": {
+    "en": "Paste your key, then press Fetch models.",
+    "es": "Pega tu clave y pulsa Buscar modelos.",
+    "ctx": "connection form status",
+    "vars": []
+  },
+  "ai-connection-form_0046": {
+    "en": "Press Fetch models and one is chosen for you.",
+    "es": "Pulsa Buscar modelos y se elegirá uno por ti.",
+    "ctx": "connection form status",
+    "vars": []
+  },
+  "ai-connection-form_0047": {
+    "en": "Press Test connection to check the key and model.",
+    "es": "Pulsa Probar conexión para comprobar la clave y el modelo.",
+    "ctx": "connection form status",
+    "vars": []
+  },
+  "ai-connection-form_0048": {
+    "en": "OpenCode (recommended)",
+    "es": "OpenCode (recomendado)",
+    "ctx": "connection path button",
+    "vars": []
+  },
+  "ai-connection-form_0049": {
+    "en": "Direct API key",
+    "es": "Clave de API directa",
+    "ctx": "connection path button",
+    "vars": []
+  },
+  "ai-connection-form_0050": {
+    "en": "{provider} is recommended for a first key setup: it works on desktop and phone, and Fetch models chooses one for you.",
+    "es": "{provider} es recomendable para una primera configuración: funciona en ordenador y móvil, y Buscar modelos elige uno por ti.",
+    "ctx": "provider hint",
+    "vars": [
+      "provider"
+    ]
+  },
+  "ai-connection-form_0051": {
+    "en": "{provider} uses the key from its own dashboard.",
+    "es": "{provider} usa la clave de su propio panel.",
+    "ctx": "provider hint",
+    "vars": [
+      "provider"
+    ]
+  },
+  "ai-connection-form_0052": {
+    "en": "Using a saved key — paste a new one to replace it",
+    "es": "Usando una clave guardada: pega otra para reemplazarla",
+    "ctx": "key field placeholder",
+    "vars": []
+  },
+  "ai-connection-form_0053": {
+    "en": "Paste your key",
+    "es": "Pega tu clave",
+    "ctx": "key field placeholder",
+    "vars": []
+  },
+  "ai-connection-form_0054": {
+    "en": "Saved in Obsidian's Secret Storage, outside data.json.",
+    "es": "Guardada en el almacén secreto de Obsidian, fuera de data.json.",
+    "ctx": "key storage hint",
+    "vars": []
+  },
+  "ai-connection-form_0055": {
+    "en": "Saved as plain text in this plugin's data.json, which syncs with your vault.",
+    "es": "Guardada como texto plano en data.json de este plugin, que se sincroniza con tu bóveda.",
+    "ctx": "key storage hint",
+    "vars": []
+  },
+  "ai-connection-form_0056": {
+    "en": "Choose a model",
+    "es": "Elige un modelo",
+    "ctx": "model select empty option",
+    "vars": []
+  },
+  "ai-connection-form_0057": {
+    "en": "No model yet — press Fetch models",
+    "es": "Sin modelo todavía: pulsa Buscar modelos",
+    "ctx": "model select empty option",
+    "vars": []
+  },
+  "ai-connection-form_0058": {
+    "en": "Chosen from the provider's list. You can change it, but the picked model is a safe default.",
+    "es": "Elegido de la lista del proveedor. Puedes cambiarlo, pero el modelo escogido es un valor seguro.",
+    "ctx": "model hint",
+    "vars": []
+  },
+  "ai-connection-form_0059": {
+    "en": "Fetch models fills this in from the provider.",
+    "es": "Buscar modelos lo rellena desde el proveedor.",
+    "ctx": "model hint",
+    "vars": []
+  },
+  "ai-connection-form_0060": {
+    "en": "Using the OpenCode server you configured at {url}.",
+    "es": "Usando el servidor de OpenCode que configuraste en {url}.",
+    "ctx": "OpenCode status",
+    "vars": [
+      "url"
+    ]
+  },
+  "ai-connection-form_0061": {
+    "en": "OpenCode is installed{version}.",
+    "es": "OpenCode está instalado{version}.",
+    "ctx": "OpenCode status",
+    "vars": [
+      "version"
+    ]
+  },
+  "ai-connection-form_0062": {
+    "en": "Provider key saved. Press Test OpenCode to start it and check the connection.",
+    "es": "Clave del proveedor guardada. Pulsa Probar OpenCode para iniciarlo y comprobar la conexión.",
+    "ctx": "OpenCode notice",
+    "vars": []
+  },
+  "ai-connection-form_0063": {
+    "en": "Preparing the OpenCode download…",
+    "es": "Preparando la descarga de OpenCode…",
+    "ctx": "OpenCode notice",
+    "vars": []
+  },
+  "ai-connection-form_0064": {
+    "en": "OpenCode is installed. Test it before continuing.",
+    "es": "OpenCode está instalado. Pruébalo antes de continuar.",
+    "ctx": "OpenCode notice",
+    "vars": []
+  },
+  "ai-connection-form_0065": {
+    "en": "OpenCode{version} installed. Test it before continuing.",
+    "es": "OpenCode{version} instalado. Pruébalo antes de continuar.",
+    "ctx": "OpenCode notice",
+    "vars": [
+      "version"
+    ]
+  },
+  "ai-connection-form_0066": {
+    "en": "Install OpenCode first.",
+    "es": "Instala OpenCode primero.",
+    "ctx": "OpenCode error",
+    "vars": []
+  },
+  "ai-connection-form_0067": {
+    "en": "Starting OpenCode and checking the connection…",
+    "es": "Iniciando OpenCode y comprobando la conexión…",
+    "ctx": "OpenCode notice",
+    "vars": []
+  },
+  "ai-connection-form_0068": {
+    "en": "Connected to OpenCode{version}. Continue to import.",
+    "es": "Conectado a OpenCode{version}. Continúa para importar.",
+    "ctx": "OpenCode notice",
+    "vars": [
+      "version"
+    ]
+  },
+  "ai-connection-form_0069": {
+    "en": "Finding models…",
+    "es": "Buscando modelos…",
+    "ctx": "model fetch notice",
+    "vars": []
+  },
+  "ai-connection-form_0070.one": {
+    "en": " Skipped {count} non-chat model.",
+    "es": " Se omitió {count} modelo que no es de chat.",
+    "ctx": "model fetch notice",
+    "vars": []
+  },
+  "ai-connection-form_0070.other": {
+    "en": " Skipped {count} non-chat models.",
+    "es": " Se omitieron {count} modelos que no son de chat.",
+    "ctx": "model fetch notice",
+    "vars": []
+  },
+  "ai-connection-form_0071.one": {
+    "en": "Found {count} chat model. Chose {model}.{skipped} Now test the connection.",
+    "es": "Encontré {count} modelo de chat. Elegí {model}.{skipped} Ahora prueba la conexión.",
+    "ctx": "model fetch notice",
+    "vars": []
+  },
+  "ai-connection-form_0071.other": {
+    "en": "Found {count} chat models. Chose {model}.{skipped} Now test the connection.",
+    "es": "Encontré {count} modelos de chat. Elegí {model}.{skipped} Ahora prueba la conexión.",
+    "ctx": "model fetch notice",
+    "vars": []
+  },
+  "ai-connection-form_0073": {
+    "en": "Paste your API key first, or use Create a key.",
+    "es": "Pega tu clave de API primero o usa Crear una clave.",
+    "ctx": "connection form error",
+    "vars": []
+  },
+  "ai-connection-form_0074": {
+    "en": "Checking the connection…",
+    "es": "Comprobando la conexión…",
+    "ctx": "connection form notice",
+    "vars": []
+  },
+  "ai-connection-form_0075": {
+    "en": "The provider returned an empty model list.",
+    "es": "El proveedor devolvió una lista de modelos vacía.",
+    "ctx": "connection form error",
+    "vars": []
+  },
+  "ai-connection-form_0076": {
+    "en": "Connected. {model} replied “{reply}”. Continue to import.",
+    "es": "Conectado. {model} respondió «{reply}». Continúa para importar.",
+    "ctx": "connection form notice",
+    "vars": [
+      "model",
+      "reply"
+    ]
+  },
+  "ai-connection-form_0077": {
+    "en": "Test the connection before continuing.",
+    "es": "Prueba la conexión antes de continuar.",
+    "ctx": "connection form error",
+    "vars": []
   }
 }

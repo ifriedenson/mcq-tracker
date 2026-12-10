@@ -19,7 +19,7 @@ const REPO = "ggml-org/whisper.cpp";
 const TAG = "v1.8.6";
 const DEFAULT_MODEL = "base.en-q5_1";
 const TRANSCRIPT_FOLDER = "Recordings/Transcripts";
-const DESKTOP_ONLY_MESSAGE = "Local transcription needs the desktop app (it isn't available on mobile yet).";
+const DESKTOP_ONLY_MESSAGE_KEY = "whisper-registry_0012";
 
 /*
  * Official binaries are published for Windows x64 only. macOS and Linux are
@@ -213,13 +213,18 @@ function isSha256(value) {
 }
 
 function unsupportedBinaryMessage(platform, arch) {
-  return `No official whisper.cpp build is published for ${str(platform) || "this system"}/${str(arch) || "unknown"}. Install whisper.cpp yourself (for example "brew install whisper-cpp" on macOS, or build it from source), then set the program path under Settings > Read aloud > Local transcription program.`;
+  const system = str(platform) || t("whisper-registry_0013");
+  const cpu = str(arch) || t("whisper-registry_0014");
+  return t("whisper-registry_0015", { platform: system, arch: cpu });
 }
 
 module.exports = {
   BINARY_ASSETS,
   DEFAULT_MODEL,
-  DESKTOP_ONLY_MESSAGE,
+  /** Read at call time so a live language switch shows the new language. */
+  get DESKTOP_ONLY_MESSAGE() {
+    return t(DESKTOP_ONLY_MESSAGE_KEY); // i18n-allow-dynamic: key is the literal above
+  },
   MODELS,
   REPO,
   TAG,

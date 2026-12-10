@@ -22,5 +22,1281 @@
     "ctx": "returned text @87",
     "vars": [],
     "es": "El motor de PDF informó de un problema desconocido."
+  },
+  "pdf-editor_0005": {
+    "en": "That file is empty.",
+    "es": "Ese archivo está vacío.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0006": {
+    "en": "That PDF is larger than {v1} MB.",
+    "es": "Ese PDF tiene más de {v1} MB.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0007": {
+    "en": "That PDF could not be opened: its page tree is missing or damaged.",
+    "es": "No se pudo abrir ese PDF: falta el árbol de páginas o está dañado.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0008": {
+    "en": "That PDF has no pages.",
+    "es": "Ese PDF no tiene páginas.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0009": {
+    "en": "That PDF has more than {v1} pages.",
+    "es": "Ese PDF tiene más de {v1} páginas.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0010": {
+    "en": "Page {v1} is not in this PDF.",
+    "es": "La página {v1} no está en este PDF.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0011": {
+    "en": "A page rotation has to be a multiple of 90 degrees.",
+    "es": "La rotación de una página debe ser múltiplo de 90 grados.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0012": {
+    "en": "That page could not be rotated: {v1}",
+    "es": "No se pudo girar esa página: {v1}",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0013": {
+    "en": "A PDF needs at least one page. Add a page before deleting this one.",
+    "es": "Un PDF necesita al menos una página. Añade una página antes de borrar esta.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0014": {
+    "en": "That page could not be removed: {v1}",
+    "es": "No se pudo quitar esa página: {v1}",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0015": {
+    "en": "Position {v1} is not in this PDF (1 to {v2}).",
+    "es": "La posición {v1} no está en este PDF (1 a {v2}).",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1",
+      "v2"
+    ]
+  },
+  "pdf-editor_0016": {
+    "en": "That page could not be moved: {v1}",
+    "es": "No se pudo mover esa página: {v1}",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0017": {
+    "en": "A document cannot exceed {v1} pages here.",
+    "es": "Un documento no puede superar {v1} páginas aquí.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0018": {
+    "en": "Duplicate-page cannot safely duplicate an XFA form. Flatten it first.",
+    "es": "Duplicar página no puede duplicar un formulario XFA de forma segura. Aplánalo primero.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0019": {
+    "en": "Duplicate-page could not read this form safely: {v1}",
+    "es": "Duplicar página no pudo leer este formulario de forma segura: {v1}",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0020": {
+    "en": "Duplicate-page cannot safely duplicate a widget annotation that is not registered in this PDF's AcroForm. Flatten it first.",
+    "es": "Duplicar página no puede duplicar una anotación de widget que no está registrada en el AcroForm de este PDF. Aplánalo primero.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0021": {
+    "en": "Duplicate-page cannot safely duplicate the “{v1}” button, signature or unsupported field. Flatten it first, or duplicate a page without it.",
+    "es": "Duplicar página no puede duplicar de forma segura el campo «{v1}» de botón, firma o tipo no admitido. Aplánalo primero o duplica una página sin él.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0022": {
+    "en": "That page could not be duplicated: {v1}",
+    "es": "No se pudo duplicar esa página: {v1}",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0023": {
+    "en": "Duplicate-page could not match the copied widgets to their form fields. Flatten the form first.",
+    "es": "Duplicar página no pudo asociar los widgets copiados con sus campos de formulario. Aplana el formulario primero.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0024": {
+    "en": "Duplicate-page could not copy this form safely: {v1}",
+    "es": "Duplicar página no pudo copiar este formulario de forma segura: {v1}",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0025": {
+    "en": "A blank page cannot go at position {v1} in a {v2}-page PDF.",
+    "es": "Una página en blanco no puede ir en la posición {v1} de un PDF de {v2} páginas.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1",
+      "v2"
+    ]
+  },
+  "pdf-editor_0026": {
+    "en": "A blank page could not be added: {v1}",
+    "es": "No se pudo añadir una página en blanco: {v1}",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0027": {
+    "en": "Add-pages cannot safely merge an XFA form. Flatten it first.",
+    "es": "Añadir páginas no puede combinar un formulario XFA de forma segura. Aplánalo primero.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0028": {
+    "en": "Add-pages cannot safely merge a widget annotation that is not registered in this PDF's AcroForm. Flatten it first.",
+    "es": "Añadir páginas no puede combinar una anotación de widget que no está registrada en el AcroForm de este PDF. Aplánalo primero.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0029": {
+    "en": "Add-pages cannot safely merge the “{v1}” button, signature or unsupported field. Flatten it first, or add a PDF without it.",
+    "es": "Añadir páginas no puede combinar de forma segura el campo «{v1}» de botón, firma o tipo no admitido. Aplánalo primero o añade un PDF sin él.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0030": {
+    "en": "Add-pages cannot safely merge live fields into an XFA target. Flatten it first.",
+    "es": "Añadir páginas no puede combinar campos activos en un destino XFA de forma segura. Aplánalo primero.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0031": {
+    "en": "Add-pages could not read a form safely: {v1}",
+    "es": "Añadir páginas no pudo leer un formulario de forma segura: {v1}",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0032": {
+    "en": "Those pages could not be added: {v1}",
+    "es": "No se pudieron añadir esas páginas: {v1}",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0033": {
+    "en": "Add-pages could not match the copied pages to their form fields. Flatten the form first.",
+    "es": "Añadir páginas no pudo asociar las páginas copiadas con sus campos de formulario. Aplana el formulario primero.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0034": {
+    "en": "Add-pages could not match the copied widgets to their form fields. Flatten the form first.",
+    "es": "Añadir páginas no pudo asociar los widgets copiados con sus campos de formulario. Aplana el formulario primero.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0035": {
+    "en": "Add-pages could not pair a copied widget with its field. Flatten the form first.",
+    "es": "Añadir páginas no pudo emparejar un widget copiado con su campo. Aplana el formulario primero.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0036": {
+    "en": "Add-pages could not copy this form safely: {v1}",
+    "es": "Añadir páginas no pudo copiar este formulario de forma segura: {v1}",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0037": {
+    "en": "This PDF has no form fields.",
+    "es": "Este PDF no tiene campos de formulario.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0038": {
+    "en": "Choose the field to delete.",
+    "es": "Elige el campo que quieres borrar.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0039": {
+    "en": "There is no form field named “{v1}”.",
+    "es": "No hay ningún campo de formulario llamado «{v1}».",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0040": {
+    "en": "“{v1}” is not a text, checkbox, radio or dropdown field, so it is not removed here.",
+    "es": "«{v1}» no es un campo de texto, casilla, botón de opción o lista desplegable, así que no se elimina aquí.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0041": {
+    "en": "“{v1}” could not be taken off its page: {v2}",
+    "es": "No se pudo quitar «{v1}» de su página: {v2}",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1",
+      "v2"
+    ]
+  },
+  "pdf-editor_0042": {
+    "en": "“{v1}” could not be removed from the form: {v2}",
+    "es": "No se pudo quitar «{v1}» del formulario: {v2}",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1",
+      "v2"
+    ]
+  },
+  "pdf-editor_0043": {
+    "en": "Choose the field to rename.",
+    "es": "Elige el campo que quieres renombrar.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0044": {
+    "en": "Type the new field name.",
+    "es": "Escribe el nuevo nombre del campo.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0045": {
+    "en": "“{v1}” already has that name.",
+    "es": "«{v1}» ya tiene ese nombre.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0046": {
+    "en": "A field named “{v1}” already exists.",
+    "es": "Ya existe un campo llamado «{v1}».",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0047": {
+    "en": "“{v1}” is not a text, checkbox, radio or dropdown field, so it is not renamed here.",
+    "es": "«{v1}» no es un campo de texto, casilla, botón de opción o lista desplegable, así que no se renombra aquí.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0048": {
+    "en": "“{v1}” could not be renamed: {v2}",
+    "es": "No se pudo renombrar «{v1}»: {v2}",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1",
+      "v2"
+    ]
+  },
+  "pdf-editor_0049": {
+    "en": "“{v1}” is read-only in this PDF.",
+    "es": "«{v1}» es de solo lectura en este PDF.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0050": {
+    "en": "Choose a value for “{v1}”.",
+    "es": "Elige un valor para «{v1}».",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0051": {
+    "en": "“{v1}” is not one of the choices for “{v2}”.",
+    "es": "«{v1}» no es una de las opciones de «{v2}».",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1",
+      "v2"
+    ]
+  },
+  "pdf-editor_0052": {
+    "en": "“{v1}” is a field type this editor cannot fill.",
+    "es": "«{v1}» es un tipo de campo que este editor no puede rellenar.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0053": {
+    "en": "“{v1}” could not be saved: {v2}",
+    "es": "No se pudo guardar «{v1}»: {v2}",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1",
+      "v2"
+    ]
+  },
+  "pdf-editor_0054": {
+    "en": "A new field must be a text field, a checkbox, a dropdown or a radio group.",
+    "es": "Un campo nuevo debe ser un campo de texto, una casilla, una lista desplegable o un grupo de botones de opción.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0055": {
+    "en": "A new field needs a label or a name.",
+    "es": "Un campo nuevo necesita una etiqueta o un nombre.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0056": {
+    "en": "Page {v1} does not exist in this PDF.",
+    "es": "La página {v1} no existe en este PDF.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0057": {
+    "en": "A new field needs a position and a size in points.",
+    "es": "Un campo nuevo necesita una posición y un tamaño en puntos.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0058": {
+    "en": "A new field must be at least {v1} by {v2} points.",
+    "es": "Un campo nuevo debe medir al menos {v1} por {v2} puntos.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1",
+      "v2"
+    ]
+  },
+  "pdf-editor_0059": {
+    "en": "A {v1} by {v2} field at {v3}, {v4} does not fit on page {v5}, whose visible area is {v6} by {v7} points starting at {v8}, {v9}.",
+    "es": "Un campo de {v1} por {v2} en {v3}, {v4} no cabe en la página {v5}, cuya área visible es de {v6} por {v7} puntos y empieza en {v8}, {v9}.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1",
+      "v2",
+      "v3",
+      "v4",
+      "v5",
+      "v6",
+      "v7",
+      "v8",
+      "v9"
+    ]
+  },
+  "pdf-editor_0060": {
+    "en": "This PDF already has a field named “{v1}”. Choose another name.",
+    "es": "Este PDF ya tiene un campo llamado «{v1}». Elige otro nombre.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0061": {
+    "en": "A dropdown or radio group needs at least one choice.",
+    "es": "Una lista desplegable o un grupo de botones de opción necesita al menos una opción.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0062": {
+    "en": "“{v1}” is listed twice. Every choice must be different.",
+    "es": "«{v1}» aparece dos veces. Cada opción debe ser distinta.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0063": {
+    "en": "A field can hold at most {v1} choices.",
+    "es": "Un campo puede tener como máximo {v1} opciones.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0064": {
+    "en": "“{v1}” is not one of the choices for this field.",
+    "es": "«{v1}» no es una de las opciones de este campo.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0065": {
+    "en": "{v1} choices need a box at least {v2} points tall, so each ring stays usable.",
+    "es": "{v1} opciones necesitan un cuadro de al menos {v2} puntos de alto para que cada anillo siga siendo usable.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1",
+      "v2"
+    ]
+  },
+  "pdf-editor_0066": {
+    "en": "That box leaves no room for the field's one-point border inside the visible page. Leave a point of margin on every side.",
+    "es": "Ese cuadro no deja espacio para el borde de un punto del campo dentro de la página visible. Deja un punto de margen en cada lado.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0067": {
+    "en": "The form field could not be added: {v1}",
+    "es": "No se pudo añadir el campo de formulario: {v1}",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0068": {
+    "en": "This PDF has no form fields to flatten.",
+    "es": "Este PDF no tiene campos de formulario que aplanar.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0069": {
+    "en": "This form has signature or button fields, which cannot be flattened safely.",
+    "es": "Este formulario tiene campos de firma o de botón, que no se pueden aplanar de forma segura.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0070": {
+    "en": "The form could not be flattened: {v1}",
+    "es": "No se pudo aplanar el formulario: {v1}",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0071": {
+    "en": "Annotation text needs a font that could not be embedded: {v1}",
+    "es": "El texto de la anotación necesita una fuente que no se pudo incrustar: {v1}",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0072": {
+    "en": "Type the text to add first.",
+    "es": "Escribe primero el texto que quieres añadir.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0073": {
+    "en": "That font could not be embedded: {v1}",
+    "es": "No se pudo incrustar esa fuente: {v1}",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0074": {
+    "en": "Page numbers need a font that could not be embedded: {v1}",
+    "es": "Los números de página necesitan una fuente que no se pudo incrustar: {v1}",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0075": {
+    "en": "Enter at least one crop margin.",
+    "es": "Introduce al menos un margen de recorte.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0076": {
+    "en": "A crop has to leave at least {v1} by {v2} points of page.",
+    "es": "Un recorte debe dejar al menos {v1} por {v2} puntos de página.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1",
+      "v2"
+    ]
+  },
+  "pdf-editor_0077": {
+    "en": "That page could not be cropped: {v1}",
+    "es": "No se pudo recortar esa página: {v1}",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0078": {
+    "en": "Choose an image first.",
+    "es": "Elige primero una imagen.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0079": {
+    "en": "That image is larger than 20 MB.",
+    "es": "Esa imagen supera los 20 MB.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0080": {
+    "en": "Images cannot be placed on a rotated page. Rotate it back first.",
+    "es": "No se pueden colocar imágenes en una página girada. Vuelve a girarla primero.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0081": {
+    "en": "Use a PNG or a JPEG image.",
+    "es": "Usa una imagen PNG o JPEG.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0082": {
+    "en": "That image could not be read: {v1}",
+    "es": "No se pudo leer esa imagen: {v1}",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0083": {
+    "en": "That image could not be placed: {v1}",
+    "es": "No se pudo colocar esa imagen: {v1}",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0084": {
+    "en": "Choose a rectangle, an ellipse or a line.",
+    "es": "Elige un rectángulo, una elipse o una línea.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0085": {
+    "en": "A shape has to be at least {v1} by {v2} points.",
+    "es": "Una forma debe medir al menos {v1} por {v2} puntos.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1",
+      "v2"
+    ]
+  },
+  "pdf-editor_0086": {
+    "en": "A shape cannot be larger than {v1} points a side.",
+    "es": "Una forma no puede medir más de {v1} puntos por lado.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0087": {
+    "en": "A shape needs an unrotated page. Rotate it back first.",
+    "es": "Una forma necesita una página sin girar. Vuelve a girarla primero.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0088": {
+    "en": "A {v1} by {v2} point shape does not fit on the {v3} by {v4} point page.",
+    "es": "Una forma de {v1} por {v2} puntos no cabe en la página de {v3} por {v4} puntos.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1",
+      "v2",
+      "v3",
+      "v4"
+    ]
+  },
+  "pdf-editor_0089": {
+    "en": "That shape could not be drawn: {v1}",
+    "es": "No se pudo dibujar esa forma: {v1}",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0090": {
+    "en": "A page has to be at least {v1} by {v2} points.",
+    "es": "Una página debe medir al menos {v1} por {v2} puntos.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1",
+      "v2"
+    ]
+  },
+  "pdf-editor_0091": {
+    "en": "A page cannot be larger than {v1} points a side.",
+    "es": "Una página no puede medir más de {v1} puntos por lado.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0092": {
+    "en": "A page has to be unrotated before it can be resized. Rotate it back first.",
+    "es": "Una página debe estar sin girar antes de cambiar su tamaño. Vuelve a girarla primero.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0093": {
+    "en": "A PDF with form fields cannot be resized. Flatten the form first.",
+    "es": "No se puede cambiar el tamaño de un PDF con campos de formulario. Aplana el formulario primero.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0094": {
+    "en": "That page could not be measured, so it was not resized.",
+    "es": "No se pudo medir esa página, así que no se cambió su tamaño.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0095": {
+    "en": "That page could not be resized: {v1}",
+    "es": "No se pudo cambiar el tamaño de esa página: {v1}",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0096": {
+    "en": "There is nothing to change in the document properties.",
+    "es": "No hay nada que cambiar en las propiedades del documento.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0097": {
+    "en": "The document properties could not be written: {v1}",
+    "es": "No se pudieron escribir las propiedades del documento: {v1}",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0098": {
+    "en": "Type the watermark text first.",
+    "es": "Escribe primero el texto de la marca de agua.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0099": {
+    "en": "A watermark needs an unrotated page. Rotate it back first.",
+    "es": "Una marca de agua necesita una página sin girar. Vuelve a girarla primero.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0100": {
+    "en": "The watermark could not be drawn: {v1}",
+    "es": "No se pudo dibujar la marca de agua: {v1}",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0101": {
+    "en": "Split needs a whole number of pages per file.",
+    "es": "Dividir necesita un número entero de páginas por archivo.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0102": {
+    "en": "A single-page PDF cannot be split.",
+    "es": "Un PDF de una sola página no se puede dividir.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0103": {
+    "en": "That would write more than {v1} files. Use more pages per file.",
+    "es": "Eso escribiría más de {v1} archivos. Usa más páginas por archivo.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0104": {
+    "en": "Type the address the link should open.",
+    "es": "Escribe la dirección que debe abrir el enlace.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0105": {
+    "en": "A link address cannot be longer than {v1} characters.",
+    "es": "Una dirección de enlace no puede tener más de {v1} caracteres.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0106": {
+    "en": "A link opens an http or https address only.",
+    "es": "Un enlace solo abre una dirección http o https.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0107": {
+    "en": "A link needs a left, a top, a width and a height.",
+    "es": "Un enlace necesita izquierda, arriba, ancho y alto.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0108": {
+    "en": "A link needs a width and a height.",
+    "es": "Un enlace necesita un ancho y un alto.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0109": {
+    "en": "A link area is too small to click. Make it at least 0.2% of the page each way.",
+    "es": "El área del enlace es demasiado pequeña para hacer clic. Haz que sea al menos el 0,2 % de la página en cada dirección.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0110": {
+    "en": "A link has to stay inside the page.",
+    "es": "Un enlace debe quedar dentro de la página.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0111": {
+    "en": "That link could not be added: {v1}",
+    "es": "No se pudo añadir ese enlace: {v1}",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0112": {
+    "en": "This PDF has no links to remove.",
+    "es": "Este PDF no tiene enlaces que quitar.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0113": {
+    "en": "This PDF has more than {v1} links; remove them one at a time.",
+    "es": "Este PDF tiene más de {v1} enlaces; quítalos de uno en uno.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0114": {
+    "en": "Link {v1} is not in this PDF (1 to {v2}).",
+    "es": "El enlace {v1} no está en este PDF (1 a {v2}).",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1",
+      "v2"
+    ]
+  },
+  "pdf-editor_0115": {
+    "en": "This PDF has no links to change.",
+    "es": "Este PDF no tiene enlaces que cambiar.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0116": {
+    "en": "That link could not be read back from this PDF.",
+    "es": "No se pudo volver a leer ese enlace de este PDF.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0117": {
+    "en": "Page {v1} is not in this PDF (1 to {v2}).",
+    "es": "La página {v1} no está en este PDF (1 a {v2}).",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1",
+      "v2"
+    ]
+  },
+  "pdf-editor_0118": {
+    "en": "Link {v1} is already on page {v2}. Pick a different page to move it to.",
+    "es": "El enlace {v1} ya está en la página {v2}. Elige otra página adonde moverlo.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1",
+      "v2"
+    ]
+  },
+  "pdf-editor_0119": {
+    "en": "A link area needs a left, a top, a width and a height.",
+    "es": "Un área de enlace necesita izquierda, arriba, ancho y alto.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0120": {
+    "en": "That link has no clickable area to carry to another page.",
+    "es": "Ese enlace no tiene área clicable para llevar a otra página.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0121": {
+    "en": "A link style needs a width, a border, a dash or a highlight mode.",
+    "es": "Un estilo de enlace necesita un ancho, un borde, un trazo o un modo de resaltado.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0122": {
+    "en": "A link border needs a width above 0 and at most {v1} points.",
+    "es": "El borde de un enlace necesita un ancho mayor que 0 y como máximo {v1} puntos.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0123": {
+    "en": "A link border style has to be solid, dashed, beveled, inset or underline.",
+    "es": "El estilo del borde de un enlace debe ser continuo, discontinuo, biselado, hundido o subrayado.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0124": {
+    "en": "A link dash has to be solid, dashed, dotted or custom.",
+    "es": "El trazo de un enlace debe ser continuo, discontinuo, punteado o personalizado.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0125": {
+    "en": "A custom dash needs 1 to {v1} lengths.",
+    "es": "Un trazo personalizado necesita de 1 a {v1} longitudes.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0126": {
+    "en": "A custom dash length has to be above 0 and at most {v1}.",
+    "es": "Una longitud de trazo personalizado debe ser mayor que 0 y como máximo {v1}.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0127": {
+    "en": "A dash phase has to be a single number from 0 to {v1}.",
+    "es": "La fase del trazo debe ser un solo número de 0 a {v1}.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0128": {
+    "en": "A link highlight has to be none, invert, outline or push.",
+    "es": "El resaltado de un enlace debe ser ninguno, invertir, contorno o empujar.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0129": {
+    "en": "Give the link a border width, a border style, a dash or a highlight mode.",
+    "es": "Dale al enlace un ancho de borde, un estilo de borde, un trazo o un modo de resaltado.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0130": {
+    "en": "A dash pattern only applies to a custom dash.",
+    "es": "Un patrón de trazo solo se aplica a un trazo personalizado.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0131": {
+    "en": "A custom dash needs a pattern of 1 to {v1} lengths above 0.",
+    "es": "Un trazo personalizado necesita un patrón de 1 a {v1} longitudes mayores que 0.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0132": {
+    "en": "A dash phase only applies to a custom dash.",
+    "es": "La fase del trazo solo se aplica a un trazo personalizado.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0133": {
+    "en": "A dash phase needs a custom dash with its lengths.",
+    "es": "La fase del trazo necesita un trazo personalizado con sus longitudes.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0134": {
+    "en": "Give the link a new area, a new address or a new style.",
+    "es": "Dale al enlace un área nueva, una dirección nueva o un estilo nuevo.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0135": {
+    "en": "A link can open an address, a page, a launch file or a named destination.",
+    "es": "Un enlace puede abrir una dirección, una página, un archivo de inicio o un destino con nombre.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0136": {
+    "en": "A file path only applies to a launch link.",
+    "es": "Una ruta de archivo solo se aplica a un enlace de inicio.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0137": {
+    "en": "A destination name only applies to a named destination.",
+    "es": "Un nombre de destino solo se aplica a un destino con nombre.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0138": {
+    "en": "A launch link takes a file path, not an address.",
+    "es": "Un enlace de inicio toma una ruta de archivo, no una dirección.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0139": {
+    "en": "A launch link takes a file path, not a page.",
+    "es": "Un enlace de inicio toma una ruta de archivo, no una página.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0140": {
+    "en": "A launch link takes a file path, not a destination name.",
+    "es": "Un enlace de inicio toma una ruta de archivo, no un nombre de destino.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0141": {
+    "en": "Type the file a launch link opens.",
+    "es": "Escribe el archivo que abre un enlace de inicio.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0142": {
+    "en": "A launch file path cannot be longer than {v1} characters.",
+    "es": "Una ruta de archivo de inicio no puede tener más de {v1} caracteres.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0143": {
+    "en": "A launch file path cannot contain a control character.",
+    "es": "Una ruta de archivo de inicio no puede contener un carácter de control.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0144": {
+    "en": "A named destination takes a name, not an address.",
+    "es": "Un destino con nombre toma un nombre, no una dirección.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0145": {
+    "en": "A named destination takes a name, not a page.",
+    "es": "Un destino con nombre toma un nombre, no una página.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0146": {
+    "en": "A named destination takes a name, not a file path.",
+    "es": "Un destino con nombre toma un nombre, no una ruta de archivo.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0147": {
+    "en": "Type the destination name this link opens.",
+    "es": "Escribe el nombre del destino que abre este enlace.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0148": {
+    "en": "A destination name cannot be longer than {v1} characters.",
+    "es": "Un nombre de destino no puede tener más de {v1} caracteres.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0149": {
+    "en": "A destination name cannot contain a control character.",
+    "es": "Un nombre de destino no puede contener un carácter de control.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0150": {
+    "en": "A destination name cannot contain a slash.",
+    "es": "Un nombre de destino no puede contener una barra.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0151": {
+    "en": "A remote go-to takes a file path and a destination, not an address.",
+    "es": "Un salto remoto toma una ruta de archivo y un destino, no una dirección.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0152": {
+    "en": "Type the file a remote go-to opens.",
+    "es": "Escribe el archivo que abre un salto remoto.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0153": {
+    "en": "A remote file path cannot be longer than {v1} characters.",
+    "es": "Una ruta de archivo remota no puede tener más de {v1} caracteres.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0154": {
+    "en": "A remote file path cannot contain a control character.",
+    "es": "Una ruta de archivo remota no puede contener un carácter de control.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0155": {
+    "en": "A remote go-to names either a page or a destination name, not both.",
+    "es": "Un salto remoto indica una página o un nombre de destino, no ambos.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0156": {
+    "en": "A remote page has to be a whole number from 1 to {v1}.",
+    "es": "Una página remota debe ser un número entero de 1 a {v1}.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0157": {
+    "en": "Type the page or destination name this remote link opens.",
+    "es": "Escribe la página o el nombre de destino que abre este enlace remoto.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0158": {
+    "en": "A remote destination name cannot be longer than {v1} characters.",
+    "es": "Un nombre de destino remoto no puede tener más de {v1} caracteres.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0159": {
+    "en": "A remote destination name cannot contain a control character.",
+    "es": "Un nombre de destino remoto no puede contener un carácter de control.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0160": {
+    "en": "That link could not be changed: {v1}",
+    "es": "No se pudo cambiar ese enlace: {v1}",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0161": {
+    "en": "Bookmarks need a list of entries.",
+    "es": "Los marcadores necesitan una lista de entradas.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0162": {
+    "en": "Keep the bookmarks to {v1} entries.",
+    "es": "Limita los marcadores a {v1} entradas.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0163": {
+    "en": "Bookmark zoom has to be between {v1}% and {v2}%.",
+    "es": "El zoom del marcador debe estar entre {v1} % y {v2} %.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1",
+      "v2"
+    ]
+  },
+  "pdf-editor_0164": {
+    "en": "A bookmark starts between 0% and 100% down the page.",
+    "es": "Un marcador empieza entre el 0 % y el 100 % de la página.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0165": {
+    "en": "Bookmark {v1} needs a title.",
+    "es": "El marcador {v1} necesita un título.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0166": {
+    "en": "Bookmark {v1} has a title longer than {v2} characters.",
+    "es": "El título del marcador {v1} tiene más de {v2} caracteres.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1",
+      "v2"
+    ]
+  },
+  "pdf-editor_0167": {
+    "en": "Bookmark {v1} points at page {v2}, which is not in this PDF.",
+    "es": "El marcador {v1} apunta a la página {v2}, que no está en este PDF.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1",
+      "v2"
+    ]
+  },
+  "pdf-editor_0168": {
+    "en": "Bookmark {v1} is nested too deeply; use at most {v2} levels.",
+    "es": "El marcador {v1} está anidado demasiado profundo; usa como máximo {v2} niveles.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1",
+      "v2"
+    ]
+  },
+  "pdf-editor_0169": {
+    "en": "The first bookmark has to be a top-level one.",
+    "es": "El primer marcador debe ser de primer nivel.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0170": {
+    "en": "Bookmark {v1} is nested under nothing; move it one level up.",
+    "es": "El marcador {v1} no está anidado bajo nada; súbelo un nivel.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0171": {
+    "en": "Keep the bookmarks to {v1} lines.",
+    "es": "Limita los marcadores a {v1} líneas.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0172": {
+    "en": "Bookmark line {v1} needs a page, like \"Introduction | 1\".",
+    "es": "La línea de marcador {v1} necesita una página, como «Introducción | 1».",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0173": {
+    "en": "Bookmark line {v1} needs a title before the |.",
+    "es": "La línea de marcador {v1} necesita un título antes del |.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0174": {
+    "en": "Bookmark line {v1} needs a whole page number after the |.",
+    "es": "La línea de marcador {v1} necesita un número de página entero después del |.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0175": {
+    "en": "The edited PDF could not be written: {v1}",
+    "es": "No se pudo escribir el PDF editado: {v1}",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0176": {
+    "en": "The form could not be flattened for the {v1}: {v2}",
+    "es": "No se pudo aplanar el formulario para {v1}: {v2}",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1",
+      "v2"
+    ]
+  },
+  "pdf-editor_0177": {
+    "en": "The form could not be prepared for the {v1}: {v2}",
+    "es": "No se pudo preparar el formulario para {v1}: {v2}",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1",
+      "v2"
+    ]
+  },
+  "pdf-editor_0178": {
+    "en": "Select at least one page to extract.",
+    "es": "Selecciona al menos una página para extraer.",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": []
+  },
+  "pdf-editor_0179": {
+    "en": "Those pages could not be extracted: {v1}",
+    "es": "No se pudieron extraer esas páginas: {v1}",
+    "ctx": "PDF editor status message (pdf-editor.js)",
+    "vars": [
+      "v1"
+    ]
+  },
+  "pdf-editor_0180": {
+    "en": "That PDF is encrypted, so it cannot be edited here. Remove its password first.",
+    "es": "Ese PDF está cifrado, así que no se puede editar aquí. Quita primero su contraseña.",
+    "ctx": "PDF editor load error",
+    "vars": []
+  },
+  "pdf-editor_0181": {
+    "en": "That PDF could not be opened: {v1}",
+    "es": "No se pudo abrir ese PDF: {v1}",
+    "ctx": "PDF editor load error",
+    "vars": [
+      "v1"
+    ]
   }
 }

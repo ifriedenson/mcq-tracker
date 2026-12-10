@@ -6,6 +6,7 @@
  * question notes; any linked question IDs still use the normal attempt path.
  */
 const { addDays, fmtDate, hashString, str } = require("./util");
+const { t } = require("./strings");
 
 const DEFAULT_SIMPLE_QUIZ = {
   stats: { days: {}, streak: 0, best: 0, lastCompleted: "" },
@@ -46,13 +47,13 @@ function cleanLines(value) {
 /** One card shape accepted by JSON and JavaScript blocks. */
 function normalizeSimpleCard(raw) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
-    return { error: "A card must be an object with question.left and question.right." };
+    return { error: t("simple-quiz_0001") };
   }
   const question = raw.question && typeof raw.question === "object" ? raw.question : {};
   const left = cleanLines(question.left !== undefined ? question.left : raw.left);
   const right = cleanLines(question.right !== undefined ? question.right : raw.right);
   if (!left.length || !right.length) {
-    return { error: "A card needs non-empty question.left and question.right text." };
+    return { error: t("simple-quiz_0002") };
   }
   const defaultSide = str(raw.defaultSide).toLowerCase() === "right" ? "right" : "left";
   const tags = Array.isArray(raw.tags) ? raw.tags.map((tag) => str(tag).trim()).filter(Boolean) : [];
@@ -79,27 +80,27 @@ function parseSimpleQuizCards(value) {
     try {
       data = JSON.parse(text);
     } catch (e) {
-      return { cards: [], issues: [`Quiz card JSON is invalid: ${str(e && e.message ? e.message : e)}`] };
+      return { cards: [], issues: [t("simple-quiz_0006", { detail: str(e && e.message ? e.message : e) })] };
     }
   }
-  if (!Array.isArray(data)) return { cards: [], issues: ["Quiz cards must be a JSON array."] };
+  if (!Array.isArray(data)) return { cards: [], issues: [t("simple-quiz_0003")] };
   const cards = [];
   const issues = [];
   const seen = new Set();
   data.slice(0, MAX_CARDS).forEach((raw, index) => {
     const normalized = normalizeSimpleCard(raw);
     if (!normalized.card) {
-      issues.push(`Card ${index + 1}: ${normalized.error}`);
+      issues.push(t("simple-quiz_0008", { number: index + 1, message: normalized.error }));
       return;
     }
     if (seen.has(normalized.card.id)) {
-      issues.push(`Card ${index + 1}: duplicate id "${normalized.card.id}" was skipped.`);
+      issues.push(t("simple-quiz_0009", { number: index + 1, id: normalized.card.id }));
       return;
     }
     seen.add(normalized.card.id);
     cards.push(normalized.card);
   });
-  if (data.length > MAX_CARDS) issues.push(`Only the first ${MAX_CARDS} cards were loaded.`);
+  if (data.length > MAX_CARDS) issues.push(t("simple-quiz_0010", { max: MAX_CARDS }));
   return { cards, issues };
 }
 
@@ -115,14 +116,14 @@ function parseSimpleQuizOptions(source) {
   try {
     value = JSON.parse(text);
   } catch (e) {
-    return { cards: [], options: {}, issues: [`Quiz block options are not valid JSON: ${str(e && e.message ? e.message : e)}`] };
+    return { cards: [], options: {}, issues: [t("simple-quiz_0007", { detail: str(e && e.message ? e.message : e) })] };
   }
   if (Array.isArray(value)) {
     const parsed = parseSimpleQuizCards(value);
     return { cards: parsed.cards, options: {}, issues: parsed.issues };
   }
   if (!value || typeof value !== "object") {
-    return { cards: [], options: {}, issues: ["Quiz block options must be a JSON object."] };
+    return { cards: [], options: {}, issues: [t("simple-quiz_0004")] };
   }
   const rawSources = Array.isArray(value.sources) ? value.sources : value.sources ? [value.sources] : [];
   const sources = rawSources.map((item) => str(item).trim()).filter(Boolean);
@@ -158,7 +159,7 @@ function extractSimpleQuizBlocks(text) {
 
 /** Message for a legacy `quizjs` block: it is never executed; migrate to `quizjson`. */
 function legacyQuizJsNotice() {
-  return "JavaScript quiz blocks are disabled. Convert them to quizjson.";
+  return t("simple-quiz_0005");
 }
 
 function normalizeQuizStats(value) {

@@ -71,16 +71,16 @@ function renderAiConnectionForm(container, options) {
   function statusText() {
     if (error) return error;
     if (notice) return notice;
-    if (busy) return "Working…";
+    if (busy) return t("ai-connection-form_0039");
     if (mode === "opencode") {
-      if (tested) return "OpenCode is connected. Continue to import.";
-      return openCodeInstalled(plugin) ? "Test OpenCode before continuing." : "Install OpenCode, then test it before continuing.";
+      if (tested) return t("ai-connection-form_0040");
+      return openCodeInstalled(plugin) ? t("ai-connection-form_0041") : t("ai-connection-form_0042");
     }
-    if (tested) return `Connected. ${currentModel()} is ready. Continue to import.`;
-    if (allowConfigured) return "Ready. Test the connection, then continue.";
-    if (!currentKey()) return "Paste your key, then press Fetch models.";
-    if (!currentModel()) return "Press Fetch models and one is chosen for you.";
-    return "Press Test connection to check the key and model.";
+    if (tested) return t("ai-connection-form_0043", { model: currentModel() });
+    if (allowConfigured) return t("ai-connection-form_0044");
+    if (!currentKey()) return t("ai-connection-form_0045");
+    if (!currentModel()) return t("ai-connection-form_0046");
+    return t("ai-connection-form_0047");
   }
 
   function draw() {
@@ -104,8 +104,8 @@ function renderAiConnectionForm(container, options) {
       button.disabled = busy;
       button.addEventListener("click", () => switchMode(id));
     };
-    add("opencode", "OpenCode (recommended)");
-    add("api", "Direct API key");
+    add("opencode", t("ai-connection-form_0048"));
+    add("api", t("ai-connection-form_0049"));
   }
 
   async function switchMode(next) {
@@ -150,8 +150,8 @@ function renderAiConnectionForm(container, options) {
     body.createDiv({
       cls: "qt-hint",
       text: isRecommendedProvider(provider)
-        ? `${providerLabelFor(provider)} is recommended for a first key setup: it works on desktop and phone, and Fetch models chooses one for you.`
-        : `${providerLabelFor(provider)} uses the key from its own dashboard.`,
+        ? t("ai-connection-form_0050", { provider: providerLabelFor(provider) })
+        : t("ai-connection-form_0051", { provider: providerLabelFor(provider) }),
     });
 
     const keyUrl = keyPageUrl(provider);
@@ -190,7 +190,7 @@ function renderAiConnectionForm(container, options) {
         type: "password",
         cls: "qt-fsearch",
         attr: {
-          placeholder: savedKey() ? "Using a saved key — paste a new one to replace it" : "Paste your key",
+          placeholder: savedKey() ? t("ai-connection-form_0052") : t("ai-connection-form_0053"),
           "aria-label": t("ai-connection-form_0010"),
         },
       });
@@ -207,8 +207,8 @@ function renderAiConnectionForm(container, options) {
       body.createDiv({
         cls: "qt-hint",
         text: hasSecretStorage(plugin.app)
-          ? "Saved in Obsidian's Secret Storage, outside data.json."
-          : "Saved as plain text in this plugin's data.json, which syncs with your vault.",
+          ? t("ai-connection-form_0054")
+          : t("ai-connection-form_0055"),
       });
     } else {
       body.createDiv({ cls: "qt-hint", text: t("ai-connection-form_0011") });
@@ -243,7 +243,7 @@ function renderAiConnectionForm(container, options) {
     for (const id of normalizeModelList(api.models)) add(id);
     modelSelect.createEl("option", {
       value: "",
-      text: currentModel() || ids.length ? "Choose a model" : "No model yet — press Fetch models",
+      text: currentModel() || ids.length ? t("ai-connection-form_0056") : t("ai-connection-form_0057"),
     });
     for (const id of ids) modelSelect.createEl("option", { value: id, text: id });
     modelSelect.createEl("option", { value: "__other__", text: t("ai-connection-form_0016") });
@@ -269,7 +269,7 @@ function renderAiConnectionForm(container, options) {
     });
     body.createDiv({
       cls: "qt-hint",
-      text: ids.length > 1 ? "Chosen from the provider's list. You can change it, but the picked model is a safe default." : "Fetch models fills this in from the provider.",
+      text: ids.length > 1 ? t("ai-connection-form_0058") : t("ai-connection-form_0059"),
     });
 
     if (otherVisible) {
@@ -331,8 +331,8 @@ function renderAiConnectionForm(container, options) {
       body.createDiv({
         cls: "qt-hint",
         text: manual
-          ? `Using the OpenCode server you configured at ${ai.url || "http://127.0.0.1:4096"}.`
-          : `OpenCode is installed${ai.installedVersion ? ` (v${ai.installedVersion})` : ""}.`,
+          ? t("ai-connection-form_0060", { url: ai.url || "http://127.0.0.1:4096" })
+          : t("ai-connection-form_0061", { version: ai.installedVersion ? ` (v${ai.installedVersion})` : "" }),
       });
 
       body.createDiv({ cls: "qt-label", text: t("ai-connection-form_0026") });
@@ -366,7 +366,7 @@ function renderAiConnectionForm(container, options) {
           saveOpenCodeProviderKey(plugin, ocProvider, ocKey);
           ocKey = "";
           tested = false;
-          notice = "Provider key saved. Press Test OpenCode to start it and check the connection.";
+          notice = t("ai-connection-form_0062");
           draw();
         } catch (e) {
           error = openCodeProblem(e, plugin);
@@ -413,7 +413,7 @@ function renderAiConnectionForm(container, options) {
     tested = false;
     allowConfigured = false;
     error = "";
-    notice = "Preparing the OpenCode download…";
+    notice = t("ai-connection-form_0063");
     draw();
     try {
       const result = await plugin.installOpenCodeFromWelcome(
@@ -424,7 +424,7 @@ function renderAiConnectionForm(container, options) {
         { enable: false }
       );
       const version = result && result.version ? ` v${result.version}` : "";
-      notice = result && result.already ? "OpenCode is installed. Test it before continuing." : `OpenCode${version} installed. Test it before continuing.`;
+      notice = result && result.already ? t("ai-connection-form_0064") : t("ai-connection-form_0065", { version });
     } catch (e) {
       error = openCodeProblem(e, plugin);
       notice = "";
@@ -436,7 +436,7 @@ function renderAiConnectionForm(container, options) {
 
   async function runOpenCodeTest() {
     if (!openCodeInstalled(plugin)) {
-      error = "Install OpenCode first.";
+      error = t("ai-connection-form_0066");
       notice = "";
       draw();
       return;
@@ -444,7 +444,7 @@ function renderAiConnectionForm(container, options) {
     busy = true;
     tested = false;
     error = "";
-    notice = "Starting OpenCode and checking the connection…";
+    notice = t("ai-connection-form_0067");
     draw();
     try {
       const result = await testOpenCode(plugin, {
@@ -455,7 +455,7 @@ function renderAiConnectionForm(container, options) {
       });
       const version = result && result.version ? ` ${result.version}` : "";
       tested = true;
-      notice = `Connected to OpenCode${version}. Continue to import.`;
+      notice = t("ai-connection-form_0068", { version });
     } catch (e) {
       tested = false;
       error = openCodeProblem(e, plugin);
@@ -468,7 +468,7 @@ function renderAiConnectionForm(container, options) {
 
   async function runFetch() {
     error = "";
-    notice = "Finding models…";
+    notice = t("ai-connection-form_0069");
     busy = true;
     draw();
     try {
@@ -476,8 +476,8 @@ function renderAiConnectionForm(container, options) {
       pendingKey = "";
       allowConfigured = false;
       tested = false;
-      const skipped = found.skipped ? ` Skipped ${found.skipped} non-chat model${found.skipped === 1 ? "" : "s"}.` : "";
-      notice = `Found ${found.models.length} chat model${found.models.length === 1 ? "" : "s"}. Chose ${found.model}.${skipped} Now test the connection.`;
+      const skipped = found.skipped ? tp("ai-connection-form_0070", found.skipped) : "";
+      notice = tp("ai-connection-form_0071", found.models.length, { model: found.model, skipped });
     } catch (e) {
       error = connectionProblem(e, api.provider);
       notice = "";
@@ -489,13 +489,13 @@ function renderAiConnectionForm(container, options) {
 
   async function runTest() {
     if (!currentKey()) {
-      error = "Paste your API key first, or use Create a key.";
+      error = t("ai-connection-form_0073");
       notice = "";
       draw();
       return;
     }
     error = "";
-    notice = "Checking the connection…";
+    notice = t("ai-connection-form_0074");
     busy = true;
     draw();
     try {
@@ -503,13 +503,13 @@ function renderAiConnectionForm(container, options) {
         const found = await fetchModels(plugin, { key: pendingKey, autoPick: true });
         pendingKey = "";
         allowConfigured = false;
-        if (!found.model) throw new Error("The provider returned an empty model list.");
+        if (!found.model) throw new Error(t("ai-connection-form_0075"));
       }
       const reply = await testConnection(plugin, { key: pendingKey });
       pendingKey = "";
       allowConfigured = false;
       tested = true;
-      notice = `Connected. ${currentModel()} replied “${reply.slice(0, 40) || "OK"}”. Continue to import.`;
+      notice = t("ai-connection-form_0076", { model: currentModel(), reply: reply.slice(0, 40) || "OK" });
     } catch (e) {
       tested = false;
       error = connectionProblem(e, api.provider);
@@ -522,7 +522,7 @@ function renderAiConnectionForm(container, options) {
 
   async function finish() {
     if (!canContinue()) {
-      error = mode === "opencode" ? "Test OpenCode before continuing." : !currentKey() ? "Paste your API key first, or use Create a key." : "Test the connection before continuing.";
+      error = mode === "opencode" ? t("ai-connection-form_0041") : !currentKey() ? t("ai-connection-form_0073") : t("ai-connection-form_0077");
       notice = "";
       draw();
       return;

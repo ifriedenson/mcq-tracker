@@ -89,7 +89,7 @@ test("the swept views keep the accessible names the review added", () => {
     ["practice-view.js", [/aria-label": t\("practice-view_0026"\)/, /aria-labelledby": "qt-practice-mode-label"/, /aria-label": t\("practice-view_0075"\)/, /aria-label": t\("practice-view_0078"\)/]],
     ["ai-connection-form.js", [/aria-label": t\("ai-connection-form_0003"\)/, /aria-label": t\("ai-connection-form_0010"\)/, /aria-label": t\("ai-connection-form_0015"\)/, /aria-label": t\("ai-connection-form_0019"\)/]],
     ["reference-view.js", [/qt-ref-punnett-field[\s\S]{0,200}"aria-label": label/, /aria-label": t\("reference-view_0186"\)/, /aria-label": t\("reference-view_0196"\)/, /aria-label": t\("reference-view_0202"\)/]],
-    ["study-workspace-view.js", [/aria-label": label/, /aria-label": t\(SCORE_LABELS\[dimension\]\)/, /label: `Read sentence \$\{index \+ 1\} aloud`/]],
+    ["study-workspace-view.js", [/aria-label": label/, /aria-label": t\(SCORE_LABELS\[dimension\]\)/, /label: t\("study-workspace-view_0964", \{ n: index \+ 1 \}\)/]],
     ["study-stats-view.js", [/aria-disabled", "true"/, /t\("study-stats-view_0028", \{ when \}\)/, /shortDay\(day\.date\)/, /t\("study-stats-view_0039", \{ day: shortDay\(this\.selectedHeatDay\) \}\)/]],
     ["assignments-view.js", [/t\("assignments-view_0028", \{ title: a\.title \}\)/, /t\("assignments-view_0024", \{ counts: counts\.join/, /Showing \$\{count\}/, /role: "status", "aria-live": "polite"/]],
     ["exam-view.js", [/t\("exam-view_0098", \{ n: i \+ 1 \}\)/, /aria-current", current/, /aria-live", "off"/, /role: "group", "aria-label": t\("exam-view_0014"\)/, /t\("exam-view_0124", \{ n: next \+ 1, total: this\.sections\.length, name: this\.sections\[next\]\.name \}\)/]],

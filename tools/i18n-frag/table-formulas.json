@@ -1,1 +1,304 @@
-{}
+{
+  "table-formulas_0001": {
+    "en": "Row {row} is outside the table.",
+    "ctx": "table-formulas error",
+    "vars": [
+      "row"
+    ],
+    "es": "La fila {row} está fuera de la tabla."
+  },
+  "table-formulas_0002": {
+    "en": "Column {column} is outside the table.",
+    "ctx": "table-formulas error",
+    "vars": [
+      "column"
+    ],
+    "es": "La columna {column} está fuera de la tabla."
+  },
+  "table-formulas_0003": {
+    "en": "The result is not a datetime.",
+    "ctx": "table-formulas error",
+    "vars": [],
+    "es": "El resultado no es una fecha y hora."
+  },
+  "table-formulas_0004": {
+    "en": "The result is not a duration.",
+    "ctx": "table-formulas error",
+    "vars": [],
+    "es": "El resultado no es una duración."
+  },
+  "table-formulas_0005": {
+    "en": "The result is not a finite number.",
+    "ctx": "table-formulas error",
+    "vars": [],
+    "es": "El resultado no es un número finito."
+  },
+  "table-formulas_0006": {
+    "en": "An empty formula was found.",
+    "ctx": "table-formulas error",
+    "vars": [],
+    "es": "Se encontró una fórmula vacía."
+  },
+  "table-formulas_0007": {
+    "en": "A table can have at most {max} formulas.",
+    "ctx": "table-formulas error",
+    "vars": [
+      "max"
+    ],
+    "es": "Una tabla puede tener como máximo {max} fórmulas."
+  },
+  "table-formulas_0008": {
+    "en": "The table is no longer available.",
+    "ctx": "table-formulas error",
+    "vars": [],
+    "es": "La tabla ya no está disponible."
+  },
+  "table-formulas_0009": {
+    "en": "A formula is longer than {max} characters.",
+    "ctx": "table-formulas error",
+    "vars": [
+      "max"
+    ],
+    "es": "Una fórmula tiene más de {max} caracteres."
+  },
+  "table-formulas_0010": {
+    "en": "That formula could not be read.",
+    "ctx": "table-formulas error",
+    "vars": [],
+    "es": "No se pudo leer esa fórmula."
+  },
+  "table-formulas_0011": {
+    "en": "Expected a row after @ (use @1, @<, @>, @I, @-1 or @+1).",
+    "ctx": "table-formulas parse error",
+    "vars": [],
+    "es": "Se esperaba una fila después de @ (usa @1, @<, @>, @I, @-1 o @+1)."
+  },
+  "table-formulas_0012": {
+    "en": "That row number is invalid.",
+    "ctx": "table-formulas parse error",
+    "vars": [],
+    "es": "Ese número de fila no es válido."
+  },
+  "table-formulas_0013": {
+    "en": "Table rows are numbered from 1.",
+    "ctx": "table-formulas parse error",
+    "vars": [],
+    "es": "Las filas de la tabla se numeran desde 1."
+  },
+  "table-formulas_0014": {
+    "en": "Expected a column after $ (use $1, $<, $>, $-1 or $+1).",
+    "ctx": "table-formulas parse error",
+    "vars": [],
+    "es": "Se esperaba una columna después de $ (usa $1, $<, $>, $-1 o $+1)."
+  },
+  "table-formulas_0015": {
+    "en": "That column number is invalid.",
+    "ctx": "table-formulas parse error",
+    "vars": [],
+    "es": "Ese número de columna no es válido."
+  },
+  "table-formulas_0016": {
+    "en": "Table columns are numbered from 1.",
+    "ctx": "table-formulas parse error",
+    "vars": [],
+    "es": "Las columnas de la tabla se numeran desde 1."
+  },
+  "table-formulas_0017": {
+    "en": "Expected a cell reference such as @2$3, @< or $>.",
+    "ctx": "table-formulas parse error",
+    "vars": [],
+    "es": "Se esperaba una referencia de celda como @2$3, @< o $>."
+  },
+  "table-formulas_0018": {
+    "en": "Expected a reference after the range dots.",
+    "ctx": "table-formulas parse error",
+    "vars": [],
+    "es": "Se esperaba una referencia después de los puntos del rango."
+  },
+  "table-formulas_0019": {
+    "en": "A formula reference points outside the table.",
+    "ctx": "table-formulas error",
+    "vars": [],
+    "es": "Una referencia de fórmula apunta fuera de la tabla."
+  },
+  "table-formulas_0020": {
+    "en": "A range cannot contain more than {max} cells.",
+    "ctx": "table-formulas error",
+    "vars": [
+      "max"
+    ],
+    "es": "Un rango no puede contener más de {max} celdas."
+  },
+  "table-formulas_0021": {
+    "en": "A range cannot go from a row to a column.",
+    "ctx": "table-formulas error",
+    "vars": [],
+    "es": "Un rango no puede ir de una fila a una columna."
+  },
+  "table-formulas_0022": {
+    "en": "The destination cannot use a relative reference.",
+    "ctx": "table-formulas error",
+    "vars": [],
+    "es": "El destino no puede usar una referencia relativa."
+  },
+  "table-formulas_0023": {
+    "en": "Choose a decimal precision from 0 to 20.",
+    "ctx": "table-formulas format error",
+    "vars": [],
+    "es": "Elige una precisión decimal de 0 a 20."
+  },
+  "table-formulas_0024": {
+    "en": "Unsupported TBLFM format \"{format}\". Use ;%.2f, ;%d, ;dt or ;hm.",
+    "ctx": "table-formulas format error",
+    "vars": [
+      "format"
+    ],
+    "es": "Formato TBLFM no compatible \"{format}\". Usa ;%.2f, ;%d, ;dt o ;hm."
+  },
+  "table-formulas_0025": {
+    "en": "A formula must look like \"DEST=SOURCE\".",
+    "ctx": "table-formulas parse error",
+    "vars": [],
+    "es": "Una fórmula debe tener la forma \"DEST=SOURCE\"."
+  },
+  "table-formulas_0026": {
+    "en": "A formula needs a source expression.",
+    "ctx": "table-formulas parse error",
+    "vars": [],
+    "es": "Una fórmula necesita una expresión de origen."
+  },
+  "table-formulas_0027": {
+    "en": "A range needs sum(), mean(), count(), min() or max().",
+    "ctx": "table-formulas error",
+    "vars": [],
+    "es": "Un rango necesita sum(), mean(), count(), min() o max()."
+  },
+  "table-formulas_0028": {
+    "en": "{message} (at character {character}).",
+    "ctx": "table-formulas error position",
+    "vars": [
+      "message",
+      "character"
+    ],
+    "es": "{message} (en el carácter {character})."
+  },
+  "table-formulas_0029": {
+    "en": "\"{value}\" is not a number.",
+    "ctx": "table-formulas error",
+    "vars": [
+      "value"
+    ],
+    "es": "\"{value}\" no es un número."
+  },
+  "table-formulas_0030": {
+    "en": "A function can take at most {max} arguments.",
+    "ctx": "table-formulas error",
+    "vars": [
+      "max"
+    ],
+    "es": "Una función puede tomar como máximo {max} argumentos."
+  },
+  "table-formulas_0031": {
+    "en": "Expected a comma or closing parenthesis.",
+    "ctx": "table-formulas parse error",
+    "vars": [],
+    "es": "Se esperaba una coma o un paréntesis de cierre."
+  },
+  "table-formulas_0032": {
+    "en": "Expected a number, cell reference or function.",
+    "ctx": "table-formulas parse error",
+    "vars": [],
+    "es": "Se esperaba un número, una referencia de celda o una función."
+  },
+  "table-formulas_0033": {
+    "en": "Expected a closing parenthesis.",
+    "ctx": "table-formulas parse error",
+    "vars": [],
+    "es": "Se esperaba un paréntesis de cierre."
+  },
+  "table-formulas_0034": {
+    "en": "Bad number.",
+    "ctx": "table-formulas parse error",
+    "vars": [],
+    "es": "Número incorrecto."
+  },
+  "table-formulas_0035": {
+    "en": "if() needs a condition, a true value and a false value.",
+    "ctx": "table-formulas parse error",
+    "vars": [],
+    "es": "if() necesita una condición, un valor verdadero y un valor falso."
+  },
+  "table-formulas_0036": {
+    "en": "round() needs a value and an optional digit count.",
+    "ctx": "table-formulas parse error",
+    "vars": [],
+    "es": "round() necesita un valor y un número de dígitos opcional."
+  },
+  "table-formulas_0037": {
+    "en": "Unknown function \"{name}\".",
+    "ctx": "table-formulas parse error",
+    "vars": [
+      "name"
+    ],
+    "es": "Función desconocida \"{name}\"."
+  },
+  "table-formulas_0038": {
+    "en": "Unexpected input.",
+    "ctx": "table-formulas parse error",
+    "vars": [],
+    "es": "Entrada inesperada."
+  },
+  "table-formulas_0039": {
+    "en": "A formula must produce one value.",
+    "ctx": "table-formulas error",
+    "vars": [],
+    "es": "Una fórmula debe producir un solo valor."
+  },
+  "table-formulas_0040": {
+    "en": "\"{value}\" cannot be formatted as a number.",
+    "ctx": "table-formulas error",
+    "vars": [
+      "value"
+    ],
+    "es": "\"{value}\" no se puede formatear como número."
+  },
+  "table-formulas_0041": {
+    "en": "No TBLFM formula follows this table.",
+    "ctx": "table-formulas error",
+    "vars": [],
+    "es": "Ninguna fórmula TBLFM sigue a esta tabla."
+  },
+  "table-formulas_0042": {
+    "en": "The destination has trailing text.",
+    "ctx": "table-formulas error",
+    "vars": [],
+    "es": "El destino tiene texto después."
+  },
+  "table-formulas_0043": {
+    "en": "The destination selects no cells.",
+    "ctx": "table-formulas error",
+    "vars": [],
+    "es": "El destino no selecciona ninguna celda."
+  },
+  "table-formulas_0044": {
+    "en": "Formula \"{formula}\": {message}",
+    "ctx": "table-formulas error",
+    "vars": [
+      "formula",
+      "message"
+    ],
+    "es": "Fórmula \"{formula}\": {message}"
+  },
+  "table-formulas_0045": {
+    "en": "could not be read.",
+    "ctx": "table-formulas error fragment",
+    "vars": [],
+    "es": "no se pudo leer."
+  },
+  "table-formulas_0046": {
+    "en": "could not be evaluated.",
+    "ctx": "table-formulas error fragment",
+    "vars": [],
+    "es": "no se pudo evaluar."
+  }
+}

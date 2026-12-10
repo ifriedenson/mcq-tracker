@@ -123,6 +123,8 @@ test("the study vocabulary stays consistent in Spanish", () => {
     "study-workspace-view_0579", "study-workspace-view_0580", "text2anki_0002",
     "cards-extract-modal_0021", "cards-extract-modal_0022",
     "welcome-modal_0014", "welcome-modal_0022",
+    // Canonical note headings and field paths stay verbatim so old notes read back.
+    "practice-view_0396", "simple-quiz_0001", "simple-quiz_0002",
   ]);
   const drift = [];
   for (const key of Object.keys(en)) {

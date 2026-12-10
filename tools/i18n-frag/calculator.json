@@ -1,1 +1,26 @@
-{}
+{
+  "calculator_0001": {
+    "en": "Enter a calculation.",
+    "es": "Escribe un cálculo.",
+    "ctx": "calculator error",
+    "vars": []
+  },
+  "calculator_0002": {
+    "en": "That result is not a finite number.",
+    "es": "Ese resultado no es un número finito.",
+    "ctx": "calculator error",
+    "vars": []
+  },
+  "calculator_0003": {
+    "en": "That expression is not valid.",
+    "es": "Esa expresión no es válida.",
+    "ctx": "calculator error",
+    "vars": []
+  },
+  "calculator_0004": {
+    "en": "That expression cannot be plotted.",
+    "es": "Esa expresión no se puede representar.",
+    "ctx": "calculator graph error",
+    "vars": []
+  }
+}

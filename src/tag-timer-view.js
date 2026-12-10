@@ -35,7 +35,7 @@ function tagSettings(plugin) {
 }
 
 function timerDetail(state) {
-  return state.kind === "countdown" ? (state.state === "stopped" ? "Elapsed" : "Time left") : "Elapsed";
+  return state.kind === "countdown" ? (state.state === "stopped" ? t("tag-timer-view_0009") : t("tag-timer-view_0010")) : t("tag-timer-view_0009");
 }
 
 class TagTimerBlock extends MarkdownRenderChild {
@@ -70,7 +70,7 @@ class TagTimerBlock extends MarkdownRenderChild {
 
   saveState() {
     return Promise.resolve(this.plugin.save()).catch(() => {
-      this.message = "Could not save timer state. Try again.";
+      this.message = t("tag-timer-view_0016");
       this.showMessage();
       return false;
     });
@@ -104,7 +104,7 @@ class TagTimerBlock extends MarkdownRenderChild {
       const recorded = recordTagSession(settings, state, this.now());
       state = recorded.state;
       if (recorded.session) {
-        this.message = `Countdown finished: logged ${formatTagDuration(recorded.session.seconds)} for ${entry.tag}.`;
+        this.message = t("tag-timer-view_0017", { duration: formatTagDuration(recorded.session.seconds), tag: entry.tag });
         this.needsSave = true;
       }
     }
@@ -117,7 +117,7 @@ class TagTimerBlock extends MarkdownRenderChild {
     const row = root.createDiv({ cls: "qt-tag-timer-row" });
     const head = row.createDiv({ cls: "qt-tag-timer-head" });
     head.createSpan({ cls: "qt-tag-timer-tag", text: entry.tag });
-    head.createSpan({ cls: "qt-tag-timer-kind", text: entry.kind === "countdown" ? "Countdown" : "Stopwatch" });
+    head.createSpan({ cls: "qt-tag-timer-kind", text: entry.kind === "countdown" ? t("tag-timer-view_0011") : t("tag-timer-view_0012") });
     const stateEl = head.createSpan({ cls: `qt-tag-timer-state is-${state.state}`, text: tagTimerStateLabel(state) });
 
     const clock = row.createDiv({ cls: "qt-tag-timer-clock" });
@@ -136,7 +136,7 @@ class TagTimerBlock extends MarkdownRenderChild {
     const actions = row.createDiv({ cls: "qt-tag-timer-actions" });
     const toggle = actions.createEl("button", {
       cls: "qt-tag-timer-toggle",
-      text: state.state === "running" ? "Pause" : state.state === "stopped" ? "Start again" : "Start",
+      text: state.state === "running" ? t("tag-timer-view_0013") : state.state === "stopped" ? t("tag-timer-view_0014") : t("tag-timer-view_0015"),
     });
     toggle.addEventListener("click", () => this.act(entry, "toggle").catch(() => {}));
     const stop = actions.createEl("button", { cls: "qt-tag-timer-stop", text: t("tag-timer-view_0001") });
@@ -207,7 +207,7 @@ class TagTimerBlock extends MarkdownRenderChild {
         state = recorded.state;
         tagSettings(this.plugin).timers[key] = state;
         if (recorded.session) {
-          this.message = `Countdown finished: logged ${formatTagDuration(recorded.session.seconds)} for ${row.entry.tag}.`;
+          this.message = t("tag-timer-view_0017", { duration: formatTagDuration(recorded.session.seconds), tag: row.entry.tag });
           this.needsSave = true;
         }
         repaint = true;
@@ -240,7 +240,7 @@ class TagTimerBlock extends MarkdownRenderChild {
       state = state.state === "running" ? pauseTagTimer(state, now) : startTagTimer(state, now);
     } else if (action === "stop") {
       if (state.state === "stopped") {
-        this.message = "This timer is already stopped.";
+        this.message = t("tag-timer-view_0018");
         this.showMessage();
         return;
       }
@@ -248,11 +248,11 @@ class TagTimerBlock extends MarkdownRenderChild {
       const recorded = recordTagSession(tagSettings(this.plugin), stopped, now);
       state = recorded.state;
       this.message = recorded.session
-        ? `Logged ${formatTagDuration(recorded.session.seconds)} for ${entry.tag}.`
-        : "Run the timer for at least one second before stopping it.";
+        ? t("tag-timer-view_0019", { duration: formatTagDuration(recorded.session.seconds), tag: entry.tag })
+        : t("tag-timer-view_0020");
     } else if (action === "reset") {
       state = resetTagTimer(state);
-      this.message = `Reset ${entry.tag}.`;
+      this.message = t("tag-timer-view_0021", { tag: entry.tag });
     }
     tagSettings(this.plugin).timers[tagTimerKey(this.ctx.sourcePath || "", entry.tag)] = state;
     await this.saveState();

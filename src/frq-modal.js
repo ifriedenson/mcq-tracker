@@ -218,9 +218,9 @@ class FrqGraderModal extends QtModal {
     photoInput.hidden = true;
     const support = this.plugin.handwritingPhotoSupport ? this.plugin.handwritingPhotoSupport() : { ok: false, reason: "" };
     const readPhoto = photoRow.createEl("button", {
-      text: this.transcribing ? this.photoProgress || "Reading photos..." : "Read photos of handwritten work...",
+      text: this.transcribing ? this.photoProgress || t("frq-modal_0091") : t("frq-modal_0092"),
       cls: "qt-grow",
-      attr: { title: `Sends each chosen photo to your configured vision model, one at a time, and appends its transcript to the answer box. Up to ${MAX_PHOTOS} pages.` },
+      attr: { title: t("frq-modal_0093", { MAX_PHOTOS }) },
     });
     readPhoto.disabled = this.transcribing || !support.ok;
     readPhoto.addEventListener("click", () => photoInput.click());
@@ -277,27 +277,27 @@ class FrqGraderModal extends QtModal {
       this.aiScores = {};
       this.secondResult = null;
       this.comparison = null;
-      this.message = "Self-grading. Change any score, then save the attempt.";
+      this.message = t("frq-modal_0079");
       this.result = this.computeResult();
       this.draw();
     });
     const ai = actions.createEl("button", {
-      text: this.grading ? "Grading…" : "AI grade",
+      text: this.grading ? t("frq-modal_0071") : t("frq-modal_0072"),
       cls: "qt-grow",
-      attr: { title: "Sends this prompt, rubric and answer to your configured AI provider." },
+      attr: { title: t("frq-modal_0073") },
     });
     ai.disabled = this.grading;
     ai.addEventListener("click", () => this.runAi());
     if (this.aiResult) {
       const second = actions.createEl("button", {
-        text: this.secondGrading ? "Second pass…" : "Second pass",
+        text: this.secondGrading ? t("frq-modal_0074") : t("frq-modal_0075"),
         cls: "qt-grow",
-        attr: { title: "Run an independent grading pass and flag every criterion the two passes score differently." },
+        attr: { title: t("frq-modal_0076") },
       });
       second.disabled = this.secondGrading || this.grading;
       second.addEventListener("click", () => this.runSecondPass());
     }
-    const save = actions.createEl("button", { text: this.saving ? "Saving…" : "Save attempt", cls: "mod-cta qt-grow" });
+    const save = actions.createEl("button", { text: this.saving ? t("frq-modal_0077") : t("frq-modal_0078"), cls: "mod-cta qt-grow" });
     save.disabled = this.saving || this.grading;
     save.addEventListener("click", () => this.save());
 
@@ -369,20 +369,20 @@ class FrqGraderModal extends QtModal {
     let failure = "";
     this.draw();
     for (let i = 0; i < chosen.length; i++) {
-      this.photoProgress = `Reading photo ${i + 1} of ${chosen.length}...`;
+      this.photoProgress = t("frq-modal_0094", { index: i + 1, total: chosen.length });
       this.draw();
       try {
         const image = await readImageFile(chosen[i]);
         const out = await this.plugin.transcribeHandwritingPhoto(image, { course: this.note.course, title: this.note.title });
         const text = str(out.text).trim();
-        if (!text) throw new Error(`${image.name} produced no text.`);
+        if (!text) throw new Error(t("frq-modal_0095", { name: image.name }));
         this.answer = str(this.answer).trim() ? `${str(this.answer).trim()}\n\n${text}` : text;
         this.answerSource = "photo";
         this.photoPages++;
         this.photoNames.push(image.name);
         if (out.model) models.push(str(out.model));
       } catch (error) {
-        failure = `Photo ${i + 1} of ${chosen.length} failed: ${str(error && error.message ? error.message : error)}`;
+        failure = t("frq-modal_0096", { index: i + 1, total: chosen.length, error: str(error && error.message ? error.message : error) });
         break;
       }
     }
@@ -391,16 +391,16 @@ class FrqGraderModal extends QtModal {
     this.photoName = this.photoNames.join(", ");
     this.photoModel = [...new Set(models)].join(", ");
     if (failure) {
-      this.message = this.photoPages
-        ? `${failure} The ${this.photoPages} page${this.photoPages === 1 ? "" : "s"} already read stay in the answer box, in order.`
-        : failure;
+      if (this.photoPages === 1) this.message = t("frq-modal_0097", { failure });
+      else if (this.photoPages > 1) this.message = t("frq-modal_0098", { failure, count: this.photoPages });
+      else this.message = failure;
+    } else if (this.photoPages === 1) {
+      this.message = t("frq-modal_0099");
     } else if (this.photoPages) {
-      this.message = this.photoPages === 1
-        ? "Photo read. The transcript is your answer now: correct it, then self-grade or AI grade as usual."
-        : `${this.photoPages} photos read in order and appended to the answer box. Correct anything the model misread, then grade.`;
+      this.message = tp("frq-modal_0100", this.photoPages);
     }
     if (!failure && all.length > MAX_PHOTOS) {
-      this.message += ` Only the first ${MAX_PHOTOS} photos were read; add the rest in a second pass.`;
+      this.message += " " + t("frq-modal_0101", { MAX_PHOTOS });
     }
     this.draw();
   }
@@ -484,7 +484,7 @@ class FrqGraderModal extends QtModal {
   async runAi() {
     if (!this.note || this.grading) return;
     if (!str(this.answer).trim()) {
-      this.message = "Write an answer before asking for AI feedback.";
+      this.message = t("frq-modal_0080");
       this.draw();
       return;
     }
@@ -499,7 +499,7 @@ class FrqGraderModal extends QtModal {
       this.secondResult = null;
       this.comparison = null;
       this.result = this.computeResult();
-      this.message = "AI draft ready. A human decides: check the quotes, change any score, then save the attempt.";
+      this.message = t("frq-modal_0081");
     } catch (error) {
       this.message = str(error && error.message ? error.message : error);
     }
@@ -511,7 +511,7 @@ class FrqGraderModal extends QtModal {
   async runSecondPass() {
     if (!this.note || !this.aiResult || this.secondGrading) return;
     if (!str(this.answer).trim()) {
-      this.message = "Write an answer before asking for a second pass.";
+      this.message = t("frq-modal_0082");
       this.draw();
       return;
     }
@@ -524,8 +524,8 @@ class FrqGraderModal extends QtModal {
       this.comparison = compareFrqPasses(this.aiResult, out, this.note.rubric);
       this.result = this.computeResult();
       this.message = this.comparison && this.comparison.agrees
-        ? `Second pass agrees with the first (${this.comparison.secondTotal}/${this.comparison.max}).`
-        : `Second pass disagrees on ${this.comparison ? this.comparison.disagreements.length : 0} criteria. Resolve the scores before saving.`;
+        ? t("frq-modal_0083", { total: this.comparison.secondTotal, max: this.comparison.max })
+        : t("frq-modal_0084", { count: this.comparison ? this.comparison.disagreements.length : 0 });
     } catch (error) {
       this.message = str(error && error.message ? error.message : error);
     }
@@ -536,13 +536,13 @@ class FrqGraderModal extends QtModal {
   async save() {
     if (!this.note || this.saving) return;
     if (!str(this.answer).trim()) {
-      this.message = "Write an answer before saving an attempt.";
+      this.message = t("frq-modal_0085");
       this.draw();
       return;
     }
     this.result = this.computeResult();
     if (!this.result || !this.result.max) {
-      this.message = "Add a rubric with at least one point before saving.";
+      this.message = t("frq-modal_0086");
       this.draw();
       return;
     }
@@ -560,7 +560,7 @@ class FrqGraderModal extends QtModal {
         secondPass: !!this.secondResult,
         disagreed: this.comparison ? this.comparison.disagreements.map((item) => item.label) : [],
       });
-      this.message = `Saved ${saved.path}`;
+      this.message = t("frq-modal_0087", { path: saved.path });
       this.attempts = await this.plugin.getFrqAttempts(this.note.path);
     } catch (error) {
       this.message = str(error && error.message ? error.message : error);
@@ -673,18 +673,18 @@ class NewFrqNoteModal extends QtModal {
 
     const actions = root.createDiv({ cls: "qt-row" });
     actions.createEl("button", { text: t("frq-modal_0051"), cls: "qt-grow" }).addEventListener("click", () => this.close());
-    const create = actions.createEl("button", { text: this.saving ? "Creating…" : "Create note", cls: "mod-cta qt-grow" });
+    const create = actions.createEl("button", { text: this.saving ? t("frq-modal_0088") : t("frq-modal_0002"), cls: "mod-cta qt-grow" });
     create.disabled = this.saving;
     create.addEventListener("click", async () => {
       if (this.saving) return;
       const parsed = parseRubric(rubric.value);
       const criteria = parsed.criteria.length ? parsed.criteria : presetFor(this.courseId, this.kind).criteria;
       if (!str(title.value).trim()) {
-        this.setError("Add a title.");
+        this.setError(t("frq-modal_0089"));
         return;
       }
       if (!str(prompt.value).trim()) {
-        this.setError("Paste the prompt.");
+        this.setError(t("frq-modal_0090"));
         return;
       }
       this.saving = true;

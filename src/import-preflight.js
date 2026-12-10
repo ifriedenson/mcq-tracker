@@ -6,8 +6,10 @@ const { t, tp } = require("./strings");
  * write. This module is pure: no Obsidian API and no network.
  */
 
-const OCR_HINT =
-  "Run it through text recognition (OCR) first, for example by opening it in Google Drive or Adobe, then try again.";
+/** The advice after a file with no readable text; read at call time so a switch follows. */
+function ocrHint() {
+  return t("import-preflight_0003");
+}
 
 /** A rough count of numbered question starts; the AI still does the real extraction. */
 function likelyQuestionCount(pages) {
@@ -28,9 +30,9 @@ function likelyQuestionCount(pages) {
 
 function unreadableMessage(kind, label) {
   if (kind === "pdf") {
-    return t("import-preflight_0001", { OCR_HINT });
+    return t("import-preflight_0001", { OCR_HINT: ocrHint() });
   }
-  return `This ${label || "document"} file has almost no readable text. If it is a scanned document, ${OCR_HINT}`;
+  return t("import-preflight_0004", { label: label || t("import-preflight_0005"), hint: ocrHint() });
 }
 
 /**
@@ -61,10 +63,10 @@ function summaryText(check) {
   const pages = check && check.pages ? check.pages : 0;
   const chars = check && check.chars ? check.chars : 0;
   const likely = check && check.likelyQuestions ? check.likelyQuestions : 0;
-  const pageText = `${pages} page${pages === 1 ? "" : "s"}`;
-  const charText = `${chars.toLocaleString()} character${chars === 1 ? "" : "s"}`;
+  const pageText = tp("import-preflight_pages", pages, { count: pages });
+  const charText = tp("import-preflight_chars", chars, { count: chars.toLocaleString() });
   if (likely > 0) {
-    return `Read ${pageText} (${charText}). About ${likely} question start${likely === 1 ? "" : "s"} spotted.`;
+    return tp("import-preflight_summary_questions", likely, { pageText, charText, count: likely });
   }
   return t("import-preflight_0002", { pageText, charText });
 }

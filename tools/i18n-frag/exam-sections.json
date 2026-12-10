@@ -1,1 +1,10 @@
-{}
+{
+  "exam-sections_0001": {
+    "en": "Section {n}",
+    "es": "Sección {n}",
+    "ctx": "default timed-test section name",
+    "vars": [
+      "n"
+    ]
+  }
+}

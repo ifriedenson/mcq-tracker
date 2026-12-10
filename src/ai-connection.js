@@ -57,9 +57,9 @@ function openCodeInstalled(plugin) {
 async function ensureOpenCodeClient(plugin, options) {
   const opts = options || {};
   const ai = (plugin && plugin.settings && plugin.settings.ai) || {};
-  if (!plugin || typeof plugin.openCode !== "function") throw new Error("OpenCode setup is not available on this device.");
+  if (!plugin || typeof plugin.openCode !== "function") throw new Error(t("ai-connection_0014"));
   if (ai.managed !== false) {
-    if (!plugin.manager || typeof plugin.manager.ensure !== "function") throw new Error("The OpenCode installer is not available.");
+    if (!plugin.manager || typeof plugin.manager.ensure !== "function") throw new Error(t("ai-connection_0015"));
     await plugin.manager.ensure(opts.progress);
   }
   return plugin.openCode();
@@ -84,7 +84,7 @@ async function testOpenCode(plugin, options) {
     providers = [];
   }
   if (providers.length === 0) {
-    throw new Error("OpenCode has no AI provider connected yet. Choose a provider and paste a key above, or add one in OpenCode.");
+    throw new Error(t("ai-connection_0016"));
   }
   return { version: str(ai.installedVersion), providers };
 }
@@ -93,10 +93,10 @@ async function testOpenCode(plugin, options) {
 function saveOpenCodeProviderKey(plugin, providerId, key) {
   const id = str(providerId).trim();
   const value = str(key).trim();
-  if (!value) throw new Error("Paste a provider key first.");
-  if (!PROVIDERS.some(([provider]) => provider === id)) throw new Error("Choose an OpenCode provider first.");
+  if (!value) throw new Error(t("ai-connection_0017"));
+  if (!PROVIDERS.some(([provider]) => provider === id)) throw new Error(t("ai-connection_0018"));
   if (!plugin || !plugin.manager || typeof plugin.manager.saveProviderKey !== "function") {
-    throw new Error("OpenCode setup is not available on this device.");
+    throw new Error(t("ai-connection_0014"));
   }
   return plugin.manager.saveProviderKey(id, value);
 }
@@ -128,9 +128,7 @@ async function openCodeStatus(plugin) {
     return { running: true, text: t("ai-connection_0002", { running }) };
   } catch (e) {
     const why = openCodeProblem(e, plugin);
-    const where = managed
-      ? "OpenCode is the small program this plugin starts for you; it is not answering right now."
-      : "OpenCode is the program this plugin talks to, and it is not answering right now.";
+    const where = managed ? t("ai-connection_0019") : t("ai-connection_0020");
     return {
       running: false,
       text: t("ai-connection_0003", { where, why }).trim(),
@@ -150,17 +148,17 @@ function openCodeProblem(error, plugin, url) {
   const friendly = endpoint ? friendlyError(error, endpoint) : raw;
   if (/no AI provider connected/i.test(raw)) return friendly;
   if (/isn't set up|isn't installed|Download and install/i.test(raw)) {
-    return `${friendly} Press Install OpenCode above, or choose Direct API key.`;
+    return t("ai-connection_0004", { friendly });
   }
   const unreachable = /ECONNREFUSED|ERR_CONNECTION|Failed to fetch|ENOTFOUND|net::|ETIMEDOUT/i.test(raw);
   if (unreachable && !endpoint && managed) {
-    return "The plugin-managed OpenCode server isn't reachable. Press Test again; if it still fails, switch AI backend to Direct API or paste questions instead.";
+    return t("ai-connection_0005");
   }
   if (/Can't reach OpenCode/i.test(friendly)) {
     if (managed) {
-      return `${friendly} Press Test again; the plugin manages this local server. If it still fails, switch AI backend to Direct API or paste questions instead.`;
+      return t("ai-connection_0006", { friendly });
     }
-    return `${friendly} Press Test OpenCode again; if it still fails, choose Direct API key or paste questions instead.`;
+    return t("ai-connection_0007", { friendly });
   }
   return friendly;
 }
@@ -236,7 +234,7 @@ function applyProvider(ai, provider) {
 async function fetchModels(plugin, options) {
   const opts = options || {};
   if (plugin.backend() !== "api") {
-    throw new Error("Runtime model discovery is available for Direct AI. Choose Direct API in the AI settings.");
+    throw new Error(t("ai-connection_0021"));
   }
   const ai = plugin.settings.ai;
   const api = ai.api || (ai.api = {});
@@ -260,7 +258,7 @@ async function fetchModels(plugin, options) {
 async function testConnection(plugin, options) {
   const opts = options || {};
   if (plugin.backend() !== "api") {
-    throw new Error("Test connection here checks Direct API. OpenCode has its own Test in AI settings.");
+    throw new Error(t("ai-connection_0022"));
   }
   const ai = plugin.settings.ai;
   const api = ai.api || {};
@@ -269,7 +267,7 @@ async function testConnection(plugin, options) {
     storeApiKey(plugin.app, api, api.provider, key);
     await plugin.save();
   }
-  if (!str(api.model).trim()) throw new Error("Choose a model first. Fetch models fills this in for you.");
+  if (!str(api.model).trim()) throw new Error(t("ai-connection_0023"));
   const reply = await new ApiClient(ai, plugin.app).chat(
     "You are a connection test.",
     [{ role: "user", content: "Reply with the single word OK." }],
@@ -287,19 +285,19 @@ function connectionProblem(error, provider) {
   const friendly = friendlyApiError(error);
   const canCreate = !!keyPageUrl(provider);
   if (/HTTP 401|HTTP 403|rejected the API key/i.test(raw)) {
-    return `${friendly} Check that the whole key was pasted${canCreate ? ", or create a new one with Create a key" : ""}.`;
+    return canCreate ? t("ai-connection_0008", { friendly }) : t("ai-connection_0009", { friendly });
   }
   if (/ENOTFOUND|ECONNREFUSED|Failed to fetch|net::|ETIMEDOUT|Couldn't reach the provider/i.test(raw)) {
-    return `${friendly} Paste questions instead (it works offline), or try again when you're back online.`;
+    return t("ai-connection_0010", { friendly });
   }
   if (/empty model list|only non-chat|did not expose a model list|not in a recognised format/i.test(raw)) {
-    return `${friendly} Try another provider, or paste questions instead (it works offline).`;
+    return t("ai-connection_0011", { friendly });
   }
   if (/Add your API key/i.test(raw)) {
-    return `${friendly} Create a key, then paste it above.`;
+    return t("ai-connection_0012", { friendly });
   }
   if (/Add a base URL/i.test(raw)) {
-    return `${friendly} Add the server's address above.`;
+    return t("ai-connection_0013", { friendly });
   }
   return friendly;
 }

@@ -77,5 +77,91 @@
       "today",
       "week"
     ]
+  },
+  "tag-timer-view_0009": {
+    "en": "Elapsed",
+    "ctx": "tag timer clock detail",
+    "vars": [],
+    "es": "Transcurrido"
+  },
+  "tag-timer-view_0010": {
+    "en": "Time left",
+    "ctx": "tag timer clock detail",
+    "vars": [],
+    "es": "Tiempo restante"
+  },
+  "tag-timer-view_0011": {
+    "en": "Countdown",
+    "ctx": "tag timer kind label",
+    "vars": [],
+    "es": "Cuenta atrás"
+  },
+  "tag-timer-view_0012": {
+    "en": "Stopwatch",
+    "ctx": "tag timer kind label",
+    "vars": [],
+    "es": "Cronómetro"
+  },
+  "tag-timer-view_0013": {
+    "en": "Pause",
+    "ctx": "tag timer toggle button",
+    "vars": [],
+    "es": "Pausar"
+  },
+  "tag-timer-view_0014": {
+    "en": "Start again",
+    "ctx": "tag timer toggle button",
+    "vars": [],
+    "es": "Empezar de nuevo"
+  },
+  "tag-timer-view_0015": {
+    "en": "Start",
+    "ctx": "tag timer toggle button",
+    "vars": [],
+    "es": "Empezar"
+  },
+  "tag-timer-view_0016": {
+    "en": "Could not save timer state. Try again.",
+    "ctx": "tag timer save error",
+    "vars": [],
+    "es": "No se pudo guardar el estado del temporizador. Inténtalo de nuevo."
+  },
+  "tag-timer-view_0017": {
+    "en": "Countdown finished: logged {duration} for {tag}.",
+    "ctx": "tag timer message",
+    "vars": [
+      "duration",
+      "tag"
+    ],
+    "es": "Cuenta atrás finalizada: registrado {duration} para {tag}."
+  },
+  "tag-timer-view_0018": {
+    "en": "This timer is already stopped.",
+    "ctx": "tag timer message",
+    "vars": [],
+    "es": "Este temporizador ya está detenido."
+  },
+  "tag-timer-view_0019": {
+    "en": "Logged {duration} for {tag}.",
+    "ctx": "tag timer message",
+    "vars": [
+      "duration",
+      "tag"
+    ],
+    "es": "Registrado {duration} para {tag}."
+  },
+  "tag-timer-view_0020": {
+    "en": "Run the timer for at least one second before stopping it.",
+    "ctx": "tag timer message",
+    "vars": [],
+    "es": "Deja el temporizador al menos un segundo en marcha antes de detenerlo."
+  },
+  "tag-timer-view_0021": {
+    "en": "Reset {tag}.",
+    "ctx": "tag timer message",
+    "vars": [
+      "tag"
+    ],
+    "es": "Restablecido {tag}."
   }
 }

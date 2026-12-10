@@ -1,1 +1,266 @@
-{}
+{
+  "reference-sheets_0001": {
+    "en": "Pythagorean",
+    "ctx": "trig identity group heading",
+    "vars": [],
+    "es": "Pitagóricas"
+  },
+  "reference-sheets_0002": {
+    "en": "Reciprocal and quotient",
+    "ctx": "trig identity group heading",
+    "vars": [],
+    "es": "Recíprocas y cociente"
+  },
+  "reference-sheets_0003": {
+    "en": "Sum and difference",
+    "ctx": "trig identity group heading",
+    "vars": [],
+    "es": "Suma y diferencia"
+  },
+  "reference-sheets_0004": {
+    "en": "Double angle",
+    "ctx": "trig identity group heading",
+    "vars": [],
+    "es": "Ángulo doble"
+  },
+  "reference-sheets_0005": {
+    "en": "Triangle rules",
+    "ctx": "trig identity group heading",
+    "vars": [],
+    "es": "Reglas del triángulo"
+  },
+  "reference-sheets_0006": {
+    "en": "Pythagorean identity",
+    "ctx": "trig identity name",
+    "vars": [],
+    "es": "Identidad pitagórica"
+  },
+  "reference-sheets_0007": {
+    "en": "With tangent",
+    "ctx": "trig identity name",
+    "vars": [],
+    "es": "Con tangente"
+  },
+  "reference-sheets_0008": {
+    "en": "With cotangent",
+    "ctx": "trig identity name",
+    "vars": [],
+    "es": "Con cotangente"
+  },
+  "reference-sheets_0009": {
+    "en": "Secant",
+    "ctx": "trig identity name",
+    "vars": [],
+    "es": "Secante"
+  },
+  "reference-sheets_0010": {
+    "en": "Cosecant",
+    "ctx": "trig identity name",
+    "vars": [],
+    "es": "Cosecante"
+  },
+  "reference-sheets_0011": {
+    "en": "Cotangent",
+    "ctx": "trig identity name",
+    "vars": [],
+    "es": "Cotangente"
+  },
+  "reference-sheets_0012": {
+    "en": "Tangent",
+    "ctx": "trig identity name",
+    "vars": [],
+    "es": "Tangente"
+  },
+  "reference-sheets_0013": {
+    "en": "Sine of a sum",
+    "ctx": "trig identity name",
+    "vars": [],
+    "es": "Seno de una suma"
+  },
+  "reference-sheets_0014": {
+    "en": "Sine of a difference",
+    "ctx": "trig identity name",
+    "vars": [],
+    "es": "Seno de una diferencia"
+  },
+  "reference-sheets_0015": {
+    "en": "Cosine of a sum",
+    "ctx": "trig identity name",
+    "vars": [],
+    "es": "Coseno de una suma"
+  },
+  "reference-sheets_0016": {
+    "en": "Cosine of a difference",
+    "ctx": "trig identity name",
+    "vars": [],
+    "es": "Coseno de una diferencia"
+  },
+  "reference-sheets_0017": {
+    "en": "Tangent of a sum",
+    "ctx": "trig identity name",
+    "vars": [],
+    "es": "Tangente de una suma"
+  },
+  "reference-sheets_0018": {
+    "en": "Sine",
+    "ctx": "trig identity name",
+    "vars": [],
+    "es": "Seno"
+  },
+  "reference-sheets_0019": {
+    "en": "Cosine",
+    "ctx": "trig identity name",
+    "vars": [],
+    "es": "Coseno"
+  },
+  "reference-sheets_0020": {
+    "en": "Law of sines",
+    "ctx": "trig identity name",
+    "vars": [],
+    "es": "Ley de los senos"
+  },
+  "reference-sheets_0021": {
+    "en": "Law of cosines",
+    "ctx": "trig identity name",
+    "vars": [],
+    "es": "Ley de los cosenos"
+  },
+  "reference-sheets_0022": {
+    "en": "Area of a triangle",
+    "ctx": "trig identity name",
+    "vars": [],
+    "es": "Área de un triángulo"
+  },
+  "reference-sheets_0023": {
+    "en": "Alanine",
+    "ctx": "amino acid name",
+    "vars": [],
+    "es": "Alanina"
+  },
+  "reference-sheets_0024": {
+    "en": "Arginine",
+    "ctx": "amino acid name",
+    "vars": [],
+    "es": "Arginina"
+  },
+  "reference-sheets_0025": {
+    "en": "Asparagine",
+    "ctx": "amino acid name",
+    "vars": [],
+    "es": "Asparragina"
+  },
+  "reference-sheets_0026": {
+    "en": "Aspartic acid",
+    "ctx": "amino acid name",
+    "vars": [],
+    "es": "Ácido aspártico"
+  },
+  "reference-sheets_0027": {
+    "en": "Cysteine",
+    "ctx": "amino acid name",
+    "vars": [],
+    "es": "Cisteína"
+  },
+  "reference-sheets_0028": {
+    "en": "Glutamine",
+    "ctx": "amino acid name",
+    "vars": [],
+    "es": "Glutamina"
+  },
+  "reference-sheets_0029": {
+    "en": "Glutamic acid",
+    "ctx": "amino acid name",
+    "vars": [],
+    "es": "Ácido glutámico"
+  },
+  "reference-sheets_0030": {
+    "en": "Glycine",
+    "ctx": "amino acid name",
+    "vars": [],
+    "es": "Glicina"
+  },
+  "reference-sheets_0031": {
+    "en": "Histidine",
+    "ctx": "amino acid name",
+    "vars": [],
+    "es": "Histidina"
+  },
+  "reference-sheets_0032": {
+    "en": "Isoleucine",
+    "ctx": "amino acid name",
+    "vars": [],
+    "es": "Isoleucina"
+  },
+  "reference-sheets_0033": {
+    "en": "Leucine",
+    "ctx": "amino acid name",
+    "vars": [],
+    "es": "Leucina"
+  },
+  "reference-sheets_0034": {
+    "en": "Lysine",
+    "ctx": "amino acid name",
+    "vars": [],
+    "es": "Lisina"
+  },
+  "reference-sheets_0035": {
+    "en": "Methionine",
+    "ctx": "amino acid name",
+    "vars": [],
+    "es": "Metionina"
+  },
+  "reference-sheets_0036": {
+    "en": "Phenylalanine",
+    "ctx": "amino acid name",
+    "vars": [],
+    "es": "Fenilalanina"
+  },
+  "reference-sheets_0037": {
+    "en": "Proline",
+    "ctx": "amino acid name",
+    "vars": [],
+    "es": "Prolina"
+  },
+  "reference-sheets_0038": {
+    "en": "Serine",
+    "ctx": "amino acid name",
+    "vars": [],
+    "es": "Serina"
+  },
+  "reference-sheets_0039": {
+    "en": "Threonine",
+    "ctx": "amino acid name",
+    "vars": [],
+    "es": "Treonina"
+  },
+  "reference-sheets_0040": {
+    "en": "Tryptophan",
+    "ctx": "amino acid name",
+    "vars": [],
+    "es": "Triptófano"
+  },
+  "reference-sheets_0041": {
+    "en": "Tyrosine",
+    "ctx": "amino acid name",
+    "vars": [],
+    "es": "Tirosina"
+  },
+  "reference-sheets_0042": {
+    "en": "Valine",
+    "ctx": "amino acid name",
+    "vars": [],
+    "es": "Valina"
+  },
+  "reference-sheets_0043": {
+    "en": "Stop",
+    "ctx": "stop codon label in the codon table",
+    "vars": [],
+    "es": "Parada"
+  },
+  "reference-sheets_0044": {
+    "en": "undefined",
+    "ctx": "unit circle tangent cell where tan is undefined",
+    "vars": [],
+    "es": "indefinida"
+  }
+}

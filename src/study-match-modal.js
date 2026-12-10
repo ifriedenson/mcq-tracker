@@ -93,14 +93,14 @@ class StudyMatchModal extends QtModal {
 
   async pick(id) {
     if (!this.selected) {
-      this.message = "Choose a question first.";
+      this.message = t("study-match-modal_0010");
       this.draw();
       return;
     }
     this.tries++;
     if (this.selected !== id) {
       this.wrong = id;
-      this.message = "Not that one. Try again.";
+      this.message = t("study-match-modal_0011");
       this.draw();
       return;
     }
@@ -110,7 +110,7 @@ class StudyMatchModal extends QtModal {
     this.selected = "";
     this.selectedAt = 0;
     this.wrong = "";
-    this.message = pair ? `Matched: ${pair.back}` : "Matched.";
+    this.message = pair ? t("study-match-modal_0012", { answer: pair.back }) : t("study-match-modal_0013");
     await this.record(pair, seconds);
     this.draw();
   }

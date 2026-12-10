@@ -1,8 +1,22 @@
 {
-  "note-review_0001": {
-    "en": "normal",
-    "ctx": "prop text : @18",
-    "vars": [],
-    "es": "normal"
+  "note-review_0002": {
+    "en": "Marked notes",
+    "es": "Notas marcadas",
+    "ctx": "review set name for marked notes",
+    "vars": []
+  },
+  "note-review_0003": {
+    "en": "Set {number}",
+    "es": "Conjunto {number}",
+    "ctx": "default note set name",
+    "vars": [
+      "number"
+    ]
+  },
+  "note-review_0004": {
+    "en": "Notes",
+    "es": "Notas",
+    "ctx": "default note set name",
+    "vars": []
   }
 }

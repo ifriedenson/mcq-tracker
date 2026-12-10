@@ -85,20 +85,22 @@ async function ensureFolder(app, folder) {
   return cur;
 }
 
-/* A day as people write it ("Oct 27"), with the ISO key only as the fallback. */
-const SHORT_DAY_FORMAT = (() => {
-  try {
-    return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" });
-  } catch (e) {
-    return null;
-  }
-})();
-
+/* A day as people write it ("Oct 27"), in the plugin's language, with the ISO
+ * key only as the fallback. Formatted at call time so a live language switch
+ * shows the new language without a reload. */
 function shortDay(value) {
   const text = String(value || "").slice(0, 10);
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
-  if (!match || !SHORT_DAY_FORMAT) return text;
-  return SHORT_DAY_FORMAT.format(new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
+  if (!match) return text;
+  try {
+    const { currentLanguage } = require("./strings");
+    const { localeFor } = require("./date-format");
+    return new Intl.DateTimeFormat(localeFor(currentLanguage()), { month: "short", day: "numeric" }).format(
+      new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]))
+    );
+  } catch (e) {
+    return text;
+  }
 }
 
 function localDate(value) {

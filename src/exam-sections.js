@@ -4,6 +4,7 @@
  * with their own count and timer; the question order stays in the picked pool.
  */
 const { str } = require("./util");
+const { t } = require("./strings");
 
 function clampInt(value, min, max, fallback) {
   const n = Math.round(Number(value));
@@ -25,13 +26,13 @@ function normalizeSections(raw, totalCount, totalMinutes) {
   let list = (Array.isArray(raw) ? raw : [])
     .filter((s) => s && typeof s === "object")
     .map((s, i) => ({
-      name: str(s.name).trim().slice(0, 60) || `Section ${i + 1}`,
+      name: str(s.name).trim().slice(0, 60) || t("exam-sections_0001", { n: i + 1 }),
       count: clampInt(s.count, 1, 200, 1),
       minutes: clampInt(s.minutes, 1, 300, 1),
     }));
-  if (!list.length) list = [{ name: "Section 1", count, minutes }];
+  if (!list.length) list = [{ name: t("exam-sections_0001", { n: 1 }), count, minutes }];
   while (list.length > count) list.pop();
-  if (!list.length) list = [{ name: "Section 1", count, minutes }];
+  if (!list.length) list = [{ name: t("exam-sections_0001", { n: 1 }), count, minutes }];
 
   let sum = list.reduce((n, s) => n + s.count, 0);
   if (sum > count) {

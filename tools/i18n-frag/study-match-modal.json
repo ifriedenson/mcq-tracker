@@ -70,5 +70,31 @@
     "es": "Todas las parejas emparejadas en {count} intento.",
     "ctx": "match complete, singular",
     "vars": []
+  },
+  "study-match-modal_0010": {
+    "en": "Choose a question first.",
+    "es": "Elige primero una pregunta.",
+    "ctx": "match mode message",
+    "vars": []
+  },
+  "study-match-modal_0011": {
+    "en": "Not that one. Try again.",
+    "es": "Esa no es. Inténtalo de nuevo.",
+    "ctx": "match mode message",
+    "vars": []
+  },
+  "study-match-modal_0012": {
+    "en": "Matched: {answer}",
+    "es": "Emparejado: {answer}",
+    "ctx": "match mode message",
+    "vars": [
+      "answer"
+    ]
+  },
+  "study-match-modal_0013": {
+    "en": "Matched.",
+    "es": "Emparejado.",
+    "ctx": "match mode message",
+    "vars": []
   }
 }

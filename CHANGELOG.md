@@ -1,3 +1,18 @@
+## 1.310.5 - 2026-12-10
+
+- **Spanish covers every screen.** The AI connection form, the PDF editor, the
+  table editor and formulas, the chat panel and study agent, the import window,
+  settings, calculators, matrices, graphs, Canvas boards, flashcards, timers and
+  diagnostics now read from the Spanish string table. Note headings written by
+  the FRQ tools are Spanish too (`## Pregunta`, `## Rúbrica`).
+- **Dates follow the plugin language everywhere.** Recent files, study tools,
+  the task list, the focus day, exam history, calendar sync and study sessions
+  format their dates in the chosen language, not the operating system's.
+- **The practice mode select has an accessible name** ("Practice mode" /
+  "Modo de práctica").
+- `main.js` is 4,909,985 bytes. No note format, setting key, review schedule,
+  command or network default changed.
+
 ## 1.310.4 - 2026-12-09
 
 - **The last English labels in Spanish.** The mastery note on Today and

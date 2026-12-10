@@ -40,5 +40,95 @@
     "ctx": "prop label: @46",
     "vars": [],
     "es": "Leer respuestas manuscritas"
+  },
+  "ai-service_0008": {
+    "en": "Your message, plus the current note or selection only while its switch is on for that chat.",
+    "es": "Tu mensaje y, solo mientras su interruptor esté activado en ese chat, la nota o selección actual.",
+    "ctx": "AI_FEATURES chat sends",
+    "vars": []
+  },
+  "ai-service_0009": {
+    "en": "The lecture, document text or source pages you choose, and the prompt.",
+    "es": "La clase, el texto del documento o las páginas de origen que elijas, y la instrucción.",
+    "ctx": "AI_FEATURES generation sends",
+    "vars": []
+  },
+  "ai-service_0010": {
+    "en": "The question and choices; never the stored answer key.",
+    "es": "La pregunta y las opciones; nunca la clave de respuestas guardada.",
+    "ctx": "AI_FEATURES verification sends",
+    "vars": []
+  },
+  "ai-service_0011": {
+    "en": "The card front, stored answer, your typed answer and the strictness.",
+    "es": "El anverso de la tarjeta, la respuesta guardada, tu respuesta escrita y el nivel de exigencia.",
+    "ctx": "AI_FEATURES cardGrading sends",
+    "vars": []
+  },
+  "ai-service_0012": {
+    "en": "The prompt, your rubric, the optional sample answer and your typed answer.",
+    "es": "El enunciado, tu rúbrica, la respuesta de ejemplo opcional y tu respuesta escrita.",
+    "ctx": "AI_FEATURES frqGrading sends",
+    "vars": []
+  },
+  "ai-service_0013": {
+    "en": "The page images you choose.",
+    "es": "Las imágenes de página que elijas.",
+    "ctx": "AI_FEATURES ocr sends",
+    "vars": []
+  },
+  "ai-service_0014": {
+    "en": "The one answer photo you choose, only when you press the button.",
+    "es": "La única foto de respuesta que elijas, solo al pulsar el botón.",
+    "ctx": "AI_FEATURES handwriting sends",
+    "vars": []
+  },
+  "ai-service_0015": {
+    "en": "page images",
+    "es": "imágenes de página",
+    "ctx": "CAPABILITY_LABELS vision",
+    "vars": []
+  },
+  "ai-service_0016": {
+    "en": "JSON replies",
+    "es": "respuestas JSON",
+    "ctx": "CAPABILITY_LABELS structured",
+    "vars": []
+  },
+  "ai-service_0017": {
+    "en": "live progress",
+    "es": "progreso en vivo",
+    "ctx": "CAPABILITY_LABELS streaming",
+    "vars": []
+  },
+  "ai-service_0018": {
+    "en": "file tools",
+    "es": "herramientas de archivo",
+    "ctx": "CAPABILITY_LABELS tools",
+    "vars": []
+  },
+  "ai-service_0019": {
+    "en": "The daily AI request cap ({cap}) has been reached. Raise it in Settings, MCQ Tracker, AI, or try again tomorrow.",
+    "es": "Se alcanzó el límite diario de solicitudes de IA ({cap}). Súbelo en Ajustes, MCQ Tracker, IA, o inténtalo mañana.",
+    "ctx": "budgetState message",
+    "vars": []
+  },
+  "ai-service_0020": {
+    "en": "This AI run has reached its request cap ({cap}). Finish this batch, or raise the cap in Settings, MCQ Tracker, AI.",
+    "es": "Esta tanda de IA alcanzó su límite de solicitudes ({cap}). Termina este lote o sube el límite en Ajustes, MCQ Tracker, IA.",
+    "ctx": "runBudgetState message",
+    "vars": []
+  },
+  "ai-service_0021": {
+    "en": "{feature} needs {capability}, which {backend} cannot receive. Use Direct AI for this feature.",
+    "es": "{feature} necesita {capability}, que {backend} no puede recibir. Usa IA directa para esta función.",
+    "ctx": "featureSupport reason",
+    "vars": []
+  },
+  "ai-service_0022": {
+    "en": "this backend",
+    "es": "este motor",
+    "ctx": "featureSupport backend name",
+    "vars": []
   }
 }

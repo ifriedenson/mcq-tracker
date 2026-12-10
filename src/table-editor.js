@@ -17,51 +17,51 @@ const MAX_CELL_LENGTH = 4000;
 
 /** Structural actions exposed by the table toolbar. */
 const TABLE_STRUCTURE_ACTIONS = [
-  { id: "row-insert-below", kind: "structure", short: "+ Row", label: t("table-editor_0001") },
-  { id: "row-insert-above", kind: "structure", short: "R↑", label: t("table-editor_0002") },
-  { id: "row-delete", kind: "structure", short: "− Row", label: t("table-editor_0003") },
-  { id: "row-move-up", kind: "structure", short: "↑ Row", label: t("table-editor_0004") },
-  { id: "row-move-down", kind: "structure", short: "↓ Row", label: t("table-editor_0005") },
-  { id: "column-insert-right", kind: "structure", short: "+ Col", label: t("table-editor_0006") },
-  { id: "column-insert-left", kind: "structure", short: "C←", label: t("table-editor_0007") },
-  { id: "column-delete", kind: "structure", short: "− Col", label: t("table-editor_0008") },
-  { id: "column-move-left", kind: "structure", short: "← Col", label: t("table-editor_0009") },
-  { id: "column-move-right", kind: "structure", short: "→ Col", label: t("table-editor_0010") },
+  { id: "row-insert-below", kind: "structure", get short() { return t("table-editor_0094"); }, get label() { return t("table-editor_0001"); } },
+  { id: "row-insert-above", kind: "structure", short: "R↑", get label() { return t("table-editor_0002"); } },
+  { id: "row-delete", kind: "structure", get short() { return t("table-editor_0095"); }, get label() { return t("table-editor_0003"); } },
+  { id: "row-move-up", kind: "structure", get short() { return t("table-editor_0096"); }, get label() { return t("table-editor_0004"); } },
+  { id: "row-move-down", kind: "structure", get short() { return t("table-editor_0097"); }, get label() { return t("table-editor_0005"); } },
+  { id: "column-insert-right", kind: "structure", short: "+ Col", get label() { return t("table-editor_0006"); } },
+  { id: "column-insert-left", kind: "structure", short: "C←", get label() { return t("table-editor_0007"); } },
+  { id: "column-delete", kind: "structure", short: "− Col", get label() { return t("table-editor_0008"); } },
+  { id: "column-move-left", kind: "structure", short: "← Col", get label() { return t("table-editor_0009"); } },
+  { id: "column-move-right", kind: "structure", short: "→ Col", get label() { return t("table-editor_0010"); } },
 ];
 
 /** Formatting and column-alignment actions exposed beside the structural ones. */
 const TABLE_FORMAT_ACTIONS = [
-  { id: "cell-bold", kind: "format", format: "bold", short: "B", label: t("table-editor_0011") },
-  { id: "cell-italic", kind: "format", format: "italic", short: "I", label: t("table-editor_0012") },
-  { id: "cell-code", kind: "format", format: "code", short: "Code", label: t("table-editor_0013") },
-  { id: "cell-strikethrough", kind: "format", format: "strikethrough", short: "S", label: t("table-editor_0014") },
-  { id: "column-align-left", kind: "align", align: "left", short: "L", label: t("table-editor_0015") },
-  { id: "column-align-center", kind: "align", align: "center", short: "C", label: t("table-editor_0016") },
-  { id: "column-align-right", kind: "align", align: "right", short: "R", label: t("table-editor_0017") },
-  { id: "column-align-default", kind: "align", align: "none", short: "Def", label: t("table-editor_0018") },
+  { id: "cell-bold", kind: "format", format: "bold", short: "B", get label() { return t("table-editor_0011"); } },
+  { id: "cell-italic", kind: "format", format: "italic", short: "I", get label() { return t("table-editor_0012"); } },
+  { id: "cell-code", kind: "format", format: "code", get short() { return t("table-editor_0092"); }, get label() { return t("table-editor_0013"); } },
+  { id: "cell-strikethrough", kind: "format", format: "strikethrough", short: "S", get label() { return t("table-editor_0014"); } },
+  { id: "column-align-left", kind: "align", align: "left", short: "L", get label() { return t("table-editor_0015"); } },
+  { id: "column-align-center", kind: "align", align: "center", short: "C", get label() { return t("table-editor_0016"); } },
+  { id: "column-align-right", kind: "align", align: "right", short: "R", get label() { return t("table-editor_0017"); } },
+  { id: "column-align-default", kind: "align", align: "none", get short() { return t("table-editor_0093"); }, get label() { return t("table-editor_0018"); } },
 ];
 
 const TABLE_SORT_ACTIONS = [
-  { id: "table-sort-asc", kind: "sort", direction: "asc", short: "↑", label: t("table-editor_0019") },
-  { id: "table-sort-desc", kind: "sort", direction: "desc", short: "↓", label: t("table-editor_0020") },
+  { id: "table-sort-asc", kind: "sort", direction: "asc", short: "↑", get label() { return t("table-editor_0019"); } },
+  { id: "table-sort-desc", kind: "sort", direction: "desc", short: "↓", get label() { return t("table-editor_0020"); } },
 ];
 
 const TABLE_FORMULA_ACTIONS = [
-  { id: "table-formulas", kind: "formula", short: "Σ", label: t("table-editor_0021") },
-  { id: "table-csv", kind: "export", short: "CSV", label: t("table-editor_0022") },
+  { id: "table-formulas", kind: "formula", short: "Σ", get label() { return t("table-editor_0021"); } },
+  { id: "table-csv", kind: "export", short: "CSV", get label() { return t("table-editor_0022"); } },
 ];
 
 /** CSV/TSV import: adding pasted rows, or replacing the whole body with them. */
 const TABLE_IMPORT_ACTIONS = [
-  { id: "table-import-append", kind: "import", mode: "append", short: "Paste", label: t("table-editor_0023") },
-  { id: "table-import-replace", kind: "import", mode: "replace", short: "Replace", label: t("table-editor_0024") },
+  { id: "table-import-append", kind: "import", mode: "append", get short() { return t("table-editor_0090"); }, get label() { return t("table-editor_0023"); } },
+  { id: "table-import-replace", kind: "import", mode: "replace", get short() { return t("table-editor_0091"); }, get label() { return t("table-editor_0024"); } },
 ];
 
 /** Whole-table actions: transpose, the header row, and the size readout. */
 const TABLE_DATA_ACTIONS = [
-  { id: "table-transpose", kind: "transpose", short: "T↔", label: t("table-editor_0025") },
-  { id: "table-header", kind: "header", short: "H", label: t("table-editor_0026") },
-  { id: "table-counts", kind: "count", short: "N×M", label: t("table-editor_0027") },
+  { id: "table-transpose", kind: "transpose", short: "T↔", get label() { return t("table-editor_0025"); } },
+  { id: "table-header", kind: "header", short: "H", get label() { return t("table-editor_0026"); } },
+  { id: "table-counts", kind: "count", short: "N×M", get label() { return t("table-editor_0027"); } },
 ];
 
 const TABLE_TOOLBAR_ACTIONS = TABLE_STRUCTURE_ACTIONS.concat(
@@ -293,7 +293,7 @@ function renderTable(table, options) {
  */
 function structureTable(table, action, row, column) {
   if (!table || !Array.isArray(table.rows) || !Array.isArray(table.align)) {
-    return { ok: false, reason: "table", message: "The table is no longer available." };
+    return { ok: false, reason: "table", message: t("table-editor_0029") };
   }
   const columns = Math.max(1, table.columns || table.align.length || 0);
   const rowCount = table.rows.length;
@@ -304,34 +304,34 @@ function structureTable(table, action, row, column) {
   const hasColumn = Number.isInteger(column) && column >= 0 && column < columns;
 
   if (action === "row-insert-below") {
-    if (!hasRow) return { ok: false, reason: "row", message: "That table row is no longer available." };
-    if (rowCount >= MAX_TABLE_ROWS) return { ok: false, reason: "limit", message: `A table cannot have more than ${MAX_TABLE_ROWS} rows.` };
+    if (!hasRow) return { ok: false, reason: "row", message: t("table-editor_0030") };
+    if (rowCount >= MAX_TABLE_ROWS) return { ok: false, reason: "limit", message: t("table-editor_0077", { rows: MAX_TABLE_ROWS }) };
     rows.splice(row + 1, 0, new Array(columns).fill(""));
   } else if (action === "row-delete") {
-    if (!hasRow) return { ok: false, reason: "row", message: "That table row is no longer available." };
-    if (row === 0) return { ok: false, reason: "header", message: "The header row cannot be deleted." };
+    if (!hasRow) return { ok: false, reason: "row", message: t("table-editor_0030") };
+    if (row === 0) return { ok: false, reason: "header", message: t("table-editor_0031") };
     rows.splice(row, 1);
   } else if (action === "row-move-up" || action === "row-move-down") {
-    if (!hasRow) return { ok: false, reason: "row", message: "That table row is no longer available." };
-    if (row === 0) return { ok: false, reason: "header", message: "The header row cannot be moved." };
+    if (!hasRow) return { ok: false, reason: "row", message: t("table-editor_0030") };
+    if (row === 0) return { ok: false, reason: "header", message: t("table-editor_0032") };
     const target = row + (action === "row-move-up" ? -1 : 1);
-    if (target < 1 || target >= rowCount) return { ok: false, reason: "boundary", message: `That row is already ${action === "row-move-up" ? "first" : "last"}.` };
+    if (target < 1 || target >= rowCount) return { ok: false, reason: "boundary", message: t(action === "row-move-up" ? "table-editor_0073" : "table-editor_0074") /* i18n-allow-dynamic */ };
     const [moved] = rows.splice(row, 1);
     rows.splice(target, 0, moved);
   } else if (action === "column-insert-right") {
-    if (!hasColumn) return { ok: false, reason: "column", message: "That table column is no longer available." };
-    if (columns >= MAX_TABLE_COLUMNS) return { ok: false, reason: "limit", message: `A table cannot have more than ${MAX_TABLE_COLUMNS} columns.` };
+    if (!hasColumn) return { ok: false, reason: "column", message: t("table-editor_0033") };
+    if (columns >= MAX_TABLE_COLUMNS) return { ok: false, reason: "limit", message: t("table-editor_0078", { columns: MAX_TABLE_COLUMNS }) };
     for (const cells of rows) cells.splice(column + 1, 0, "");
     align.splice(column + 1, 0, "none");
   } else if (action === "column-delete") {
-    if (!hasColumn) return { ok: false, reason: "column", message: "That table column is no longer available." };
-    if (columns <= 1) return { ok: false, reason: "limit", message: "A table needs at least one column." };
+    if (!hasColumn) return { ok: false, reason: "column", message: t("table-editor_0033") };
+    if (columns <= 1) return { ok: false, reason: "limit", message: t("table-editor_0034") };
     for (const cells of rows) cells.splice(column, 1);
     align.splice(column, 1);
   } else if (action === "column-move-left" || action === "column-move-right") {
-    if (!hasColumn) return { ok: false, reason: "column", message: "That table column is no longer available." };
+    if (!hasColumn) return { ok: false, reason: "column", message: t("table-editor_0033") };
     const target = column + (action === "column-move-left" ? -1 : 1);
-    if (target < 0 || target >= columns) return { ok: false, reason: "boundary", message: `That column is already ${action === "column-move-left" ? "leftmost" : "rightmost"}.` };
+    if (target < 0 || target >= columns) return { ok: false, reason: "boundary", message: t(action === "column-move-left" ? "table-editor_0075" : "table-editor_0076") /* i18n-allow-dynamic */ };
     for (const cells of rows) {
       const [moved] = cells.splice(column, 1);
       cells.splice(target, 0, moved);
@@ -339,17 +339,17 @@ function structureTable(table, action, row, column) {
     const [movedAlign] = align.splice(column, 1);
     align.splice(target, 0, movedAlign);
   } else if (action === "row-insert-above") {
-    if (!hasRow) return { ok: false, reason: "row", message: "That table row is no longer available." };
-    if (rowCount >= MAX_TABLE_ROWS) return { ok: false, reason: "limit", message: `A table cannot have more than ${MAX_TABLE_ROWS} rows.` };
+    if (!hasRow) return { ok: false, reason: "row", message: t("table-editor_0030") };
+    if (rowCount >= MAX_TABLE_ROWS) return { ok: false, reason: "limit", message: t("table-editor_0077", { rows: MAX_TABLE_ROWS }) };
     const at = row === 0 ? 1 : row;
     rows.splice(at, 0, new Array(columns).fill(""));
   } else if (action === "column-insert-left") {
-    if (!hasColumn) return { ok: false, reason: "column", message: "That table column is no longer available." };
-    if (columns >= MAX_TABLE_COLUMNS) return { ok: false, reason: "limit", message: `A table cannot have more than ${MAX_TABLE_COLUMNS} columns.` };
+    if (!hasColumn) return { ok: false, reason: "column", message: t("table-editor_0033") };
+    if (columns >= MAX_TABLE_COLUMNS) return { ok: false, reason: "limit", message: t("table-editor_0078", { columns: MAX_TABLE_COLUMNS }) };
     for (const cells of rows) cells.splice(column, 0, "");
     align.splice(column, 0, "none");
   } else {
-    return { ok: false, reason: "action", message: "Unknown table action." };
+    return { ok: false, reason: "action", message: t("table-editor_0035") };
   }
 
   const nextRows = rows.map((cells) => padRow(cells, align.length));
@@ -420,14 +420,14 @@ function markerRun(value, character, fromEnd) {
 function toggleCellFormat(value, format) {
   const base = text(value).trim();
   if (!base.replace(/[*_~`]/g, "").trim()) {
-    return { ok: false, reason: "empty", message: "That cell has no text to format." };
+    return { ok: false, reason: "empty", message: t("table-editor_0036") };
   }
   const spec = CELL_FORMATS[format];
-  if (!spec) return { ok: false, reason: "format", message: "Unknown table cell format." };
+  if (!spec) return { ok: false, reason: "format", message: t("table-editor_0037") };
   const leading = markerRun(base, spec.character, false);
   const trailing = markerRun(base, spec.character, true);
   if (leading !== trailing) {
-    return { ok: false, reason: "markers", message: "This cell has unmatched emphasis markers; edit it in source mode." };
+    return { ok: false, reason: "markers", message: t("table-editor_0038") };
   }
 
   let next = "";
@@ -436,15 +436,15 @@ function toggleCellFormat(value, format) {
   } else if (format === "italic") {
     if (leading === 1 || leading === 3) next = base.slice(1, -1);
     else if (leading === 0 || leading === 2) next = `*${base}*`;
-    else return { ok: false, reason: "markers", message: "This cell has complex emphasis; edit it in source mode." };
+    else return { ok: false, reason: "markers", message: t("table-editor_0039") };
   } else if (format === "code") {
     if (leading === 1) next = base.slice(1, -1);
     else if (leading === 0) next = `\`${base}\``;
-    else return { ok: false, reason: "markers", message: "This cell uses a multi-backtick code span; edit it in source mode." };
+    else return { ok: false, reason: "markers", message: t("table-editor_0040") };
   } else if (format === "strikethrough") {
     if (leading >= 2) next = base.slice(2, -2);
     else if (leading === 0) next = `~~${base}~~`;
-    else return { ok: false, reason: "markers", message: "This cell has unmatched emphasis markers; edit it in source mode." };
+    else return { ok: false, reason: "markers", message: t("table-editor_0038") };
   }
   return { ok: true, value: next, changed: next !== base };
 }
@@ -456,13 +456,13 @@ function hasColumn(table, column) {
 /** Toggles bold/italic/code/strikethrough on one source cell. */
 function formatTableCell(table, row, column, format) {
   if (!table || !Array.isArray(table.rows) || !Array.isArray(table.align)) {
-    return { ok: false, reason: "table", message: "The table is no longer available." };
+    return { ok: false, reason: "table", message: t("table-editor_0029") };
   }
   if (!Number.isInteger(row) || row < 0 || row >= table.rows.length) {
-    return { ok: false, reason: "row", message: "That table row is no longer available." };
+    return { ok: false, reason: "row", message: t("table-editor_0030") };
   }
   if (!hasColumn(table, column)) {
-    return { ok: false, reason: "column", message: "That table column is no longer available." };
+    return { ok: false, reason: "column", message: t("table-editor_0033") };
   }
   const source = table.rows[row][column] || "";
   const toggled = toggleCellFormat(source, format);
@@ -475,13 +475,13 @@ function formatTableCell(table, row, column, format) {
 /** Sets one column's delimiter alignment: left, center, right or default. */
 function alignTableColumn(table, column, alignment) {
   if (!table || !Array.isArray(table.align)) {
-    return { ok: false, reason: "table", message: "The table is no longer available." };
+    return { ok: false, reason: "table", message: t("table-editor_0029") };
   }
   if (!hasColumn(table, column)) {
-    return { ok: false, reason: "column", message: "That table column is no longer available." };
+    return { ok: false, reason: "column", message: t("table-editor_0033") };
   }
   if (!["left", "center", "right", "none"].includes(alignment)) {
-    return { ok: false, reason: "alignment", message: "Choose left, center, right or default alignment." };
+    return { ok: false, reason: "alignment", message: t("table-editor_0041") };
   }
   const align = table.align.slice();
   const changed = align[column] !== alignment;
@@ -523,7 +523,7 @@ function mergeMarker(value) {
  */
 function tableMerges(table) {
   if (!table || !Array.isArray(table.rows) || !table.rows.length) {
-    return { ok: false, reason: "table", message: "The table is no longer available." };
+    return { ok: false, reason: "table", message: t("table-editor_0029") };
   }
   const rows = table.rows;
   const owner = rows.map(() => []);
@@ -541,11 +541,11 @@ function tableMerges(table) {
       }
       if (marker === MERGE_LEFT) {
         if (column === 0) {
-          return { ok: false, reason: "merge", message: "A cell can only merge left when a cell sits to its left." };
+          return { ok: false, reason: "merge", message: t("table-editor_0042") };
         }
         const left = owner[row][column - 1];
         if (!left) {
-          return { ok: false, reason: "merge", message: "A merged cell needs a plain cell to its left." };
+          return { ok: false, reason: "merge", message: t("table-editor_0043") };
         }
         left.colspan += 1;
         owner[row][column] = left;
@@ -554,7 +554,7 @@ function tableMerges(table) {
       }
       const above = row > 0 ? owner[row - 1][column] : null;
       if (!above) {
-        return { ok: false, reason: "merge", message: "A cell can only merge up when a cell sits above it." };
+        return { ok: false, reason: "merge", message: t("table-editor_0044") };
       }
       above.rowspan += 1;
       owner[row][column] = above;
@@ -566,21 +566,21 @@ function tableMerges(table) {
 
 function sortTable(table, column, direction) {
   if (!table || !Array.isArray(table.rows) || !Array.isArray(table.align)) {
-    return { ok: false, reason: "table", message: "The table is no longer available." };
+    return { ok: false, reason: "table", message: t("table-editor_0029") };
   }
   if (!["asc", "desc"].includes(direction)) {
-    return { ok: false, reason: "direction", message: "Choose ascending or descending sort order." };
+    return { ok: false, reason: "direction", message: t("table-editor_0045") };
   }
   if (!hasColumn(table, column)) {
-    return { ok: false, reason: "column", message: "That table column is no longer available." };
+    return { ok: false, reason: "column", message: t("table-editor_0033") };
   }
   if (table.rows.length < 2) {
-    return { ok: false, reason: "no-rows", message: "A table needs at least one body row to sort." };
+    return { ok: false, reason: "no-rows", message: t("table-editor_0046") };
   }
   const valueAt = (cells) => text(cells[column] || "");
   const body = table.rows.slice(1).map((cells) => cells.slice());
   if (!body.some((cells) => valueAt(cells) !== "")) {
-    return { ok: false, reason: "empty", message: "This column has no values to sort." };
+    return { ok: false, reason: "empty", message: t("table-editor_0047") };
   }
   // Upstream decides numeric vs text once for the whole column, then strips
   // Markdown emphasis from text cells and compares them case-sensitively.
@@ -621,7 +621,7 @@ function sortTable(table, column, direction) {
  */
 function parseDelimitedTable(input) {
   const source = text(input).replace(/^\uFEFF/, "");
-  if (!source.trim()) return { ok: false, reason: "empty", message: "Paste CSV or TSV rows to import." };
+  if (!source.trim()) return { ok: false, reason: "empty", message: t("table-editor_0048") };
   const firstLine = source.split(/\r?\n/, 1)[0];
   const separator = firstLine.includes("\t") ? "\t" : ",";
   const rows = [];
@@ -667,22 +667,22 @@ function parseDelimitedTable(input) {
     closed = false;
     cell += character;
   }
-  if (quoted) return { ok: false, reason: "quote", message: "A quoted field in the pasted data is not closed." };
+  if (quoted) return { ok: false, reason: "quote", message: t("table-editor_0049") };
   row.push(cell);
   rows.push(row);
   if (/[\r\n]$/.test(source) && rows.length > 1) rows.pop();
   while (rows.length > 1 && rows[rows.length - 1].every((value) => text(value).trim() === "")) rows.pop();
 
   if (rows.length > MAX_TABLE_ROWS) {
-    return { ok: false, reason: "limit", message: `A table cannot have more than ${MAX_TABLE_ROWS} rows.` };
+    return { ok: false, reason: "limit", message: t("table-editor_0077", { rows: MAX_TABLE_ROWS }) };
   }
   for (const cells of rows) {
     if (cells.length > MAX_TABLE_COLUMNS) {
-      return { ok: false, reason: "limit", message: `A table cannot have more than ${MAX_TABLE_COLUMNS} columns.` };
+      return { ok: false, reason: "limit", message: t("table-editor_0078", { columns: MAX_TABLE_COLUMNS }) };
     }
     for (const value of cells) {
       if (text(value).length > MAX_CELL_LENGTH) {
-        return { ok: false, reason: "limit", message: `A table cell cannot be longer than ${MAX_CELL_LENGTH} characters.` };
+        return { ok: false, reason: "limit", message: t("table-editor_0079", { length: MAX_CELL_LENGTH }) };
       }
     }
   }
@@ -697,7 +697,7 @@ function headerRowState(table) {
 
 /** Row, body-row and column counts plus the header state, for the toolbar readout. */
 function tableCounts(table) {
-  if (!table || !Array.isArray(table.rows)) return { ok: false, reason: "table", message: "The table is no longer available." };
+  if (!table || !Array.isArray(table.rows)) return { ok: false, reason: "table", message: t("table-editor_0029") };
   const columns = Math.max(1, table.columns || (Array.isArray(table.align) ? table.align.length : 0) || 1);
   const rows = table.rows.length;
   const bodyRows = Math.max(0, rows - 1);
@@ -708,7 +708,7 @@ function tableCounts(table) {
     bodyRows,
     columns,
     header,
-    label: `${columns} ${columns === 1 ? "column" : "columns"}, ${bodyRows} body ${bodyRows === 1 ? "row" : "rows"}, header row ${header}`,
+    label: `${tp("table-editor_0084", columns)}, ${tp("table-editor_0086", bodyRows)}, ${t(header === "on" ? "table-editor_0088" : "table-editor_0089") /* i18n-allow-dynamic */}`,
   };
 }
 
@@ -720,11 +720,11 @@ function tableCounts(table) {
  */
 function importTableData(table, input, options) {
   if (!table || !Array.isArray(table.rows) || !Array.isArray(table.align)) {
-    return { ok: false, reason: "table", message: "The table is no longer available." };
+    return { ok: false, reason: "table", message: t("table-editor_0029") };
   }
   const mode = text(options && options.mode) || "replace";
   if (mode !== "append" && mode !== "replace") {
-    return { ok: false, reason: "mode", message: "Choose whether to add the pasted rows or replace the table with them." };
+    return { ok: false, reason: "mode", message: t("table-editor_0050") };
   }
   const parsed = parseDelimitedTable(input);
   if (!parsed.ok) return parsed;
@@ -737,11 +737,11 @@ function importTableData(table, input, options) {
   if (placeholder) {
     const width = Math.max(...imported.map((cells) => cells.length));
     if (width > MAX_TABLE_COLUMNS) {
-      return { ok: false, reason: "limit", message: `A table cannot have more than ${MAX_TABLE_COLUMNS} columns.` };
+      return { ok: false, reason: "limit", message: t("table-editor_0078", { columns: MAX_TABLE_COLUMNS }) };
     }
     const nextRows = imported.map((cells) => padRow(cells, width));
     if (nextRows.length > MAX_TABLE_ROWS) {
-      return { ok: false, reason: "limit", message: `A table cannot have more than ${MAX_TABLE_ROWS} rows.` };
+      return { ok: false, reason: "limit", message: t("table-editor_0077", { rows: MAX_TABLE_ROWS }) };
     }
     const align = nextRows[0].map(() => "none");
     const next = { ...table, columns: width, align, rows: nextRows, header: nextRows[0].slice() };
@@ -753,13 +753,13 @@ function importTableData(table, input, options) {
     return {
       ok: false,
       reason: "columns",
-      message: `This table has ${columns} ${columns === 1 ? "column" : "columns"}, but the pasted data has ${widest}.`,
+      message: tp("table-editor_0080", columns, { widest }),
     };
   }
   const body = imported.map((cells) => padRow(cells, columns));
   const nextRows = mode === "replace" ? [rows[0].slice(), ...body] : [...rows, ...body];
   if (nextRows.length > MAX_TABLE_ROWS) {
-    return { ok: false, reason: "limit", message: `A table cannot have more than ${MAX_TABLE_ROWS} rows.` };
+    return { ok: false, reason: "limit", message: t("table-editor_0077", { rows: MAX_TABLE_ROWS }) };
   }
   const next = { ...table, columns, align: table.align.slice(0, columns), rows: nextRows, header: nextRows[0].slice() };
   while (next.align.length < columns) next.align.push("none");
@@ -783,16 +783,16 @@ function sameRows(a, b, columns) {
  */
 function transposeTable(table) {
   if (!table || !Array.isArray(table.rows) || !Array.isArray(table.align)) {
-    return { ok: false, reason: "table", message: "The table is no longer available." };
+    return { ok: false, reason: "table", message: t("table-editor_0029") };
   }
   const columns = Math.max(1, table.columns || table.align.length || 1);
   const rows = table.rows.map((cells) => padRow(cells, columns));
-  if (rows.length < 2) return { ok: false, reason: "no-rows", message: "A table needs at least one body row to transpose." };
+  if (rows.length < 2) return { ok: false, reason: "no-rows", message: t("table-editor_0051") };
   if (rows.length > MAX_TABLE_COLUMNS) {
-    return { ok: false, reason: "limit", message: `A transposed table would have ${rows.length} columns, but a table cannot have more than ${MAX_TABLE_COLUMNS}.` };
+    return { ok: false, reason: "limit", message: t("table-editor_0082", { rows: rows.length, max: MAX_TABLE_COLUMNS }) };
   }
   if (columns > MAX_TABLE_ROWS) {
-    return { ok: false, reason: "limit", message: `A transposed table would have ${columns} rows, but a table cannot have more than ${MAX_TABLE_ROWS}.` };
+    return { ok: false, reason: "limit", message: t("table-editor_0083", { columns, max: MAX_TABLE_ROWS }) };
   }
   const nextRows = [rows.map((cells) => cells[0])];
   for (let column = 1; column < columns; column += 1) nextRows.push(rows.map((cells) => cells[column]));
@@ -813,12 +813,12 @@ function transposeTable(table) {
  */
 function toggleHeaderRow(table) {
   if (!table || !Array.isArray(table.rows) || !Array.isArray(table.align)) {
-    return { ok: false, reason: "table", message: "The table is no longer available." };
+    return { ok: false, reason: "table", message: t("table-editor_0029") };
   }
   const columns = Math.max(1, table.columns || table.align.length || 1);
   const rows = table.rows.map((cells) => padRow(cells, columns));
   if (headerRowState(table) === "off") {
-    if (rows.length < 2) return { ok: false, reason: "no-rows", message: "This table has no body row to use as its header." };
+    if (rows.length < 2) return { ok: false, reason: "no-rows", message: t("table-editor_0052") };
     const nextRows = rows.slice(1);
     const align = table.align.slice(0, columns);
     while (align.length < columns) align.push("none");
@@ -830,7 +830,7 @@ function toggleHeaderRow(table) {
     };
   }
   if (rows.length >= MAX_TABLE_ROWS) {
-    return { ok: false, reason: "limit", message: `A table cannot have more than ${MAX_TABLE_ROWS} rows.` };
+    return { ok: false, reason: "limit", message: t("table-editor_0077", { rows: MAX_TABLE_ROWS }) };
   }
   const align = table.align.slice(0, columns);
   while (align.length < columns) align.push("none");
@@ -950,7 +950,7 @@ function cellAtLine(markdown, line, ch) {
 function nextCellTarget(markdown, line, ch) {
   const source = text(markdown);
   const at = cellAtLine(source, line, ch);
-  if (!at) return { ok: false, reason: "not-table", message: "The cursor is not in a table." };
+  if (!at) return { ok: false, reason: "not-table", message: t("table-editor_0053") };
   const lines = source.split(/\r?\n/);
   if (at.column + 1 < at.table.columns) {
     const next = rowCellSpans(lines[line])[at.column + 1];
@@ -972,7 +972,7 @@ function nextCellTarget(markdown, line, ch) {
 function previousCellTarget(markdown, line, ch) {
   const source = text(markdown);
   const at = cellAtLine(source, line, ch);
-  if (!at) return { ok: false, reason: "not-table", message: "The cursor is not in a table." };
+  if (!at) return { ok: false, reason: "not-table", message: t("table-editor_0053") };
   const lines = source.split(/\r?\n/);
   if (at.column > 0) {
     const previous = rowCellSpans(lines[line])[at.column - 1];
@@ -984,14 +984,14 @@ function previousCellTarget(markdown, line, ch) {
     const last = spans[Math.min(spans.length, at.table.columns) - 1];
     return { ok: true, line: targetLine, ch: last ? last.start : 0 };
   }
-  return { ok: false, reason: "boundary", message: "The cursor is already in the first cell." };
+  return { ok: false, reason: "boundary", message: t("table-editor_0054") };
 }
 
 /** Same column on the next row, asking for a new row at the end of the table. */
 function nextRowTarget(markdown, line, ch) {
   const source = text(markdown);
   const at = cellAtLine(source, line, ch);
-  if (!at) return { ok: false, reason: "not-table", message: "The cursor is not in a table." };
+  if (!at) return { ok: false, reason: "not-table", message: t("table-editor_0053") };
   const lines = source.split(/\r?\n/);
   const row = at.row + 1;
   if (row < at.table.rows.length) {
@@ -1007,8 +1007,8 @@ function nextRowTarget(markdown, line, ch) {
 function previousRowTarget(markdown, line, ch) {
   const source = text(markdown);
   const at = cellAtLine(source, line, ch);
-  if (!at) return { ok: false, reason: "not-table", message: "The cursor is not in a table." };
-  if (at.row <= 0) return { ok: false, reason: "boundary", message: "The cursor is already in the first row." };
+  if (!at) return { ok: false, reason: "not-table", message: t("table-editor_0053") };
+  if (at.row <= 0) return { ok: false, reason: "boundary", message: t("table-editor_0055") };
   const lines = source.split(/\r?\n/);
   const targetLine = tableRowLine(at.table, at.row - 1);
   const spans = rowCellSpans(lines[targetLine]);
@@ -1020,7 +1020,7 @@ function previousRowTarget(markdown, line, ch) {
 function escapeTableTarget(markdown, line) {
   const source = text(markdown);
   const table = tableAtLine(source, line);
-  if (!table) return { ok: false, reason: "not-table", message: "The cursor is not in a table." };
+  if (!table) return { ok: false, reason: "not-table", message: t("table-editor_0053") };
   const lines = source.split(/\r?\n/);
   let end = table.end;
   while (end + 1 < lines.length && isFormulaLine(lines[end + 1])) end += 1;
@@ -1034,7 +1034,7 @@ function escapeTableTarget(markdown, line) {
 function appendTableRow(markdown, line) {
   const source = text(markdown);
   const table = tableAtLine(source, line);
-  if (!table) return { ok: false, reason: "not-table", message: "The cursor is not in a table." };
+  if (!table) return { ok: false, reason: "not-table", message: t("table-editor_0053") };
   const change = structureTable(table, "row-insert-below", table.rows.length - 1, 0);
   if (!change.ok) return change;
   const update = tableBlockUpdate(source, table, change.table);
@@ -1087,7 +1087,7 @@ function tableDraftAtLine(markdown, line) {
 function startTable(markdown, line, options) {
   const source = text(markdown);
   const draft = tableDraftAtLine(source, line);
-  if (!draft) return { ok: false, reason: "not-draft", message: "There is no table starting on this line." };
+  if (!draft) return { ok: false, reason: "not-draft", message: t("table-editor_0056") };
   const table = {
     start: draft.start,
     end: draft.end,
@@ -1114,7 +1114,7 @@ function startTable(markdown, line, options) {
 function addTableColumn(markdown, line, options) {
   const source = text(markdown);
   const table = tableAtLine(source, line);
-  if (!table) return { ok: false, reason: "not-table", message: "The cursor is not in a table." };
+  if (!table) return { ok: false, reason: "not-table", message: t("table-editor_0053") };
   const change = structureTable(table, "column-insert-right", 0, table.columns - 1);
   if (!change.ok) return change;
   const update = tableBlockUpdate(source, table, change.table, options);
@@ -1128,7 +1128,7 @@ function addTableColumn(markdown, line, options) {
 function formatTableAt(markdown, line, options) {
   const source = text(markdown);
   const table = tableAtLine(source, line);
-  if (!table) return { ok: false, reason: "not-table", message: "The cursor is not in a table." };
+  if (!table) return { ok: false, reason: "not-table", message: t("table-editor_0053") };
   const update = tableBlockUpdate(source, table, table, options);
   const original = source.split(/\r?\n/).slice(table.start, table.end + 1).join("\n");
   return { ...update, changed: update.replacement !== original, table };
@@ -1138,7 +1138,7 @@ function formatTableAt(markdown, line, options) {
 function formatAllTables(markdown, options) {
   const source = text(markdown);
   const allTables = parseTables(source);
-  if (!allTables.length) return { ok: false, reason: "none", message: "This note has no tables to format." };
+  if (!allTables.length) return { ok: false, reason: "none", message: t("table-editor_0057") };
   const tables = allTables.filter((table) => !tableEditBlocked(source, table));
   if (!tables.length) return { ok: true, text: source, changed: false, tables: 0, skipped: allTables.length };
   let next = source;
@@ -1151,7 +1151,7 @@ function formatAllTables(markdown, options) {
 /** CSV for one parsed table, optionally leaving the header row out. */
 function tableCsvFromTable(table, options) {
   if (!table || !Array.isArray(table.rows) || !table.rows.length) {
-    return { ok: false, reason: "table", message: "The table is no longer available." };
+    return { ok: false, reason: "table", message: t("table-editor_0029") };
   }
   const includeHeader = !(options && options.header === false);
   const delimiter = options && options.delimiter === "\t" ? "\t" : ",";
@@ -1267,12 +1267,12 @@ function updateTableText(markdown, startLine, row, column, value, expected) {
   const source = text(markdown);
   const lines = source.split(/\r?\n/);
   const table = tableForUpdate(lines, Number.isInteger(startLine) ? startLine : -1, expected);
-  if (!table) return { ok: false, reason: "not-found", message: "This table could not be matched to the note." };
+  if (!table) return { ok: false, reason: "not-found", message: t("table-editor_0058") };
   if (!Number.isInteger(row) || row < 0 || row >= table.rows.length) {
-    return { ok: false, reason: "row", message: "That table row is no longer available." };
+    return { ok: false, reason: "row", message: t("table-editor_0030") };
   }
   if (!Number.isInteger(column) || column < 0 || column >= table.columns) {
-    return { ok: false, reason: "column", message: "That table column is no longer available." };
+    return { ok: false, reason: "column", message: t("table-editor_0033") };
   }
 
   const nextRows = table.rows.map((cells) => cells.slice());
@@ -1288,7 +1288,7 @@ function updateTableStructure(markdown, startLine, expected, action, row, column
   const source = text(markdown);
   const lines = source.split(/\r?\n/);
   const table = tableForUpdate(lines, Number.isInteger(startLine) ? startLine : -1, expected);
-  if (!table) return { ok: false, reason: "not-found", message: "This table could not be matched to the note." };
+  if (!table) return { ok: false, reason: "not-found", message: t("table-editor_0058") };
   const change = structureTable(table, action, row, column);
   if (!change.ok) return change;
   return { ...tableBlockUpdate(source, table, change.table), changed: true };
@@ -1299,7 +1299,7 @@ function updateTableFormat(markdown, startLine, expected, row, column, format) {
   const source = text(markdown);
   const lines = source.split(/\r?\n/);
   const table = tableForUpdate(lines, Number.isInteger(startLine) ? startLine : -1, expected);
-  if (!table) return { ok: false, reason: "not-found", message: "This table could not be matched to the note." };
+  if (!table) return { ok: false, reason: "not-found", message: t("table-editor_0058") };
   const change = formatTableCell(table, row, column, format);
   if (!change.ok) return change;
   return { ...tableBlockUpdate(source, table, change.table), changed: change.changed };
@@ -1310,7 +1310,7 @@ function updateTableAlignment(markdown, startLine, expected, column, alignment) 
   const source = text(markdown);
   const lines = source.split(/\r?\n/);
   const table = tableForUpdate(lines, Number.isInteger(startLine) ? startLine : -1, expected);
-  if (!table) return { ok: false, reason: "not-found", message: "This table could not be matched to the note." };
+  if (!table) return { ok: false, reason: "not-found", message: t("table-editor_0058") };
   const change = alignTableColumn(table, column, alignment);
   if (!change.ok) return change;
   return { ...tableBlockUpdate(source, table, change.table), changed: change.changed };
@@ -1321,7 +1321,7 @@ function updateTableSort(markdown, startLine, expected, column, direction) {
   const source = text(markdown);
   const lines = source.split(/\r?\n/);
   const table = tableForUpdate(lines, Number.isInteger(startLine) ? startLine : -1, expected);
-  if (!table) return { ok: false, reason: "not-found", message: "This table could not be matched to the note." };
+  if (!table) return { ok: false, reason: "not-found", message: t("table-editor_0058") };
   const change = sortTable(table, column, direction);
   if (!change.ok) return change;
   return { ...tableBlockUpdate(source, table, change.table), changed: change.changed };
@@ -1332,7 +1332,7 @@ function updateTableFormulas(markdown, startLine, expected) {
   const source = text(markdown);
   const lines = source.split(/\r?\n/);
   const table = tableForUpdate(lines, Number.isInteger(startLine) ? startLine : -1, expected);
-  if (!table) return { ok: false, reason: "not-found", message: "This table could not be matched to the note." };
+  if (!table) return { ok: false, reason: "not-found", message: t("table-editor_0058") };
   const parsed = tableFormulas.parseTableFormulas(lines, table);
   if (!parsed.ok) return parsed;
   const applied = tableFormulas.applyTableFormulas(table, parsed.formulas, escapeCell);
@@ -1345,7 +1345,7 @@ function updateTableCsvImport(markdown, startLine, expected, input, mode) {
   const source = text(markdown);
   const lines = source.split(/\r?\n/);
   const table = tableForUpdate(lines, Number.isInteger(startLine) ? startLine : -1, expected);
-  if (!table) return { ok: false, reason: "not-found", message: "This table could not be matched to the note." };
+  if (!table) return { ok: false, reason: "not-found", message: t("table-editor_0058") };
   const change = importTableData(table, input, { mode });
   if (!change.ok) return change;
   return {
@@ -1361,7 +1361,7 @@ function updateTableTranspose(markdown, startLine, expected) {
   const source = text(markdown);
   const lines = source.split(/\r?\n/);
   const table = tableForUpdate(lines, Number.isInteger(startLine) ? startLine : -1, expected);
-  if (!table) return { ok: false, reason: "not-found", message: "This table could not be matched to the note." };
+  if (!table) return { ok: false, reason: "not-found", message: t("table-editor_0058") };
   const change = transposeTable(table);
   if (!change.ok) return change;
   return { ...tableBlockUpdate(source, table, change.table), changed: change.changed };
@@ -1372,7 +1372,7 @@ function updateTableHeader(markdown, startLine, expected) {
   const source = text(markdown);
   const lines = source.split(/\r?\n/);
   const table = tableForUpdate(lines, Number.isInteger(startLine) ? startLine : -1, expected);
-  if (!table) return { ok: false, reason: "not-found", message: "This table could not be matched to the note." };
+  if (!table) return { ok: false, reason: "not-found", message: t("table-editor_0058") };
   const change = toggleHeaderRow(table);
   if (!change.ok) return change;
   return { ...tableBlockUpdate(source, table, change.table), changed: change.changed, header: change.header };
@@ -1383,7 +1383,7 @@ function tableCsvAt(markdown, startLine, expected, options) {
   const source = text(markdown);
   const lines = source.split(/\r?\n/);
   const table = tableForUpdate(lines, Number.isInteger(startLine) ? startLine : -1, expected);
-  if (!table) return { ok: false, reason: "not-found", message: "This table could not be matched to the note." };
+  if (!table) return { ok: false, reason: "not-found", message: t("table-editor_0058") };
   const csv = tableCsvFromTable(table, options);
   if (!csv.ok) return csv;
   return { ok: true, csv: csv.csv, header: csv.header, table };
@@ -1515,7 +1515,7 @@ function decorateTable(tableEl, options) {
     try {
       pending = commit(row, column, value);
     } catch (error) {
-      fail(error && error.message ? error.message : "The table cell could not be saved.");
+      fail(error && error.message ? error.message : t("table-editor_0059"));
       return Promise.resolve({ ok: false, reason: "commit" });
     }
     return Promise.resolve(pending)
@@ -1523,14 +1523,14 @@ function decorateTable(tableEl, options) {
         if (result && result.ok === false) {
           cell.textContent = cell.__qtTableLastGood || "";
           cell.__qtTableOriginal = cell.textContent;
-          fail(result.message || "The table cell could not be saved.");
+          fail(result.message || t("table-editor_0059"));
           return result;
         }
         if (result && result.ok) cell.__qtTableLastGood = text(cell.textContent);
         return result || { ok: true };
       })
       .catch((error) => {
-        fail(error && error.message ? error.message : "The table cell could not be saved.");
+        fail(error && error.message ? error.message : t("table-editor_0059"));
         return { ok: false, reason: "commit" };
       });
   };
@@ -1546,15 +1546,15 @@ function decorateTable(tableEl, options) {
         return structure(action, at.row, at.column);
       })
       .then((result) => {
-        if (result && result.ok === false) fail(result.message || "The table could not be changed.");
+        if (result && result.ok === false) fail(result.message || t("table-editor_0060"));
       })
-      .catch((error) => fail(error && error.message ? error.message : "The table could not be changed."));
+      .catch((error) => fail(error && error.message ? error.message : t("table-editor_0060")));
   };
 
   const runFormat = (value) => {
     if (!format) return;
     if (!active) {
-      fail("Select a table cell before formatting its text.");
+      fail(t("table-editor_0061"));
       return Promise.resolve();
     }
     const at = active;
@@ -1564,15 +1564,15 @@ function decorateTable(tableEl, options) {
         return format(value, at.row, at.column);
       })
       .then((result) => {
-        if (result && result.ok === false) fail(result.message || "The table cell could not be formatted.");
+        if (result && result.ok === false) fail(result.message || t("table-editor_0062"));
       })
-      .catch((error) => fail(error && error.message ? error.message : "The table cell could not be formatted."));
+      .catch((error) => fail(error && error.message ? error.message : t("table-editor_0062")));
   };
 
   const runAlign = (value) => {
     if (!align) return;
     if (!active) {
-      fail("Select a table cell before choosing its column alignment.");
+      fail(t("table-editor_0063"));
       return Promise.resolve();
     }
     const at = active;
@@ -1582,15 +1582,15 @@ function decorateTable(tableEl, options) {
         return align(value, at.column);
       })
       .then((result) => {
-        if (result && result.ok === false) fail(result.message || "The column alignment could not be changed.");
+        if (result && result.ok === false) fail(result.message || t("table-editor_0064"));
       })
-      .catch((error) => fail(error && error.message ? error.message : "The column alignment could not be changed."));
+      .catch((error) => fail(error && error.message ? error.message : t("table-editor_0064")));
   };
 
   const runSort = (direction) => {
     if (!sort) return;
     if (!active) {
-      fail("Select a table cell in the column you want to sort.");
+      fail(t("table-editor_0065"));
       return Promise.resolve();
     }
     const at = active;
@@ -1600,9 +1600,9 @@ function decorateTable(tableEl, options) {
         return sort(direction, at.column);
       })
       .then((result) => {
-        if (result && result.ok === false) fail(result.message || "The table could not be sorted.");
+        if (result && result.ok === false) fail(result.message || t("table-editor_0066"));
       })
-      .catch((error) => fail(error && error.message ? error.message : "The table could not be sorted."));
+      .catch((error) => fail(error && error.message ? error.message : t("table-editor_0066")));
   };
 
   const runFormula = () => {
@@ -1613,9 +1613,9 @@ function decorateTable(tableEl, options) {
         return formula();
       })
       .then((result) => {
-        if (result && result.ok === false) fail(result.message || "The table formulas could not be evaluated.");
+        if (result && result.ok === false) fail(result.message || t("table-editor_0067"));
       })
-      .catch((error) => fail(error && error.message ? error.message : "The table formulas could not be evaluated."));
+      .catch((error) => fail(error && error.message ? error.message : t("table-editor_0067")));
   };
 
   const runExport = () => {
@@ -1626,9 +1626,9 @@ function decorateTable(tableEl, options) {
         return exportCsv();
       })
       .then((result) => {
-        if (result && result.ok === false) fail(result.message || "The table could not be copied as CSV.");
+        if (result && result.ok === false) fail(result.message || t("table-editor_0068"));
       })
-      .catch((error) => fail(error && error.message ? error.message : "The table could not be copied as CSV."));
+      .catch((error) => fail(error && error.message ? error.message : t("table-editor_0068")));
   };
 
   const runImport = (mode) => {
@@ -1639,9 +1639,9 @@ function decorateTable(tableEl, options) {
         return importData(mode);
       })
       .then((result) => {
-        if (result && result.ok === false) fail(result.message || "The pasted rows could not be imported.");
+        if (result && result.ok === false) fail(result.message || t("table-editor_0069"));
       })
-      .catch((error) => fail(error && error.message ? error.message : "The pasted rows could not be imported."));
+      .catch((error) => fail(error && error.message ? error.message : t("table-editor_0069")));
   };
 
   const runTranspose = () => {
@@ -1652,9 +1652,9 @@ function decorateTable(tableEl, options) {
         return transpose();
       })
       .then((result) => {
-        if (result && result.ok === false) fail(result.message || "The table could not be transposed.");
+        if (result && result.ok === false) fail(result.message || t("table-editor_0070"));
       })
-      .catch((error) => fail(error && error.message ? error.message : "The table could not be transposed."));
+      .catch((error) => fail(error && error.message ? error.message : t("table-editor_0070")));
   };
 
   const runHeader = () => {
@@ -1665,9 +1665,9 @@ function decorateTable(tableEl, options) {
         return toggleHeader();
       })
       .then((result) => {
-        if (result && result.ok === false) fail(result.message || "The header row could not be changed.");
+        if (result && result.ok === false) fail(result.message || t("table-editor_0071"));
       })
-      .catch((error) => fail(error && error.message ? error.message : "The header row could not be changed."));
+      .catch((error) => fail(error && error.message ? error.message : t("table-editor_0071")));
   };
 
   const runCounts = () => {
@@ -1675,9 +1675,9 @@ function decorateTable(tableEl, options) {
     return Promise.resolve()
       .then(() => counts())
       .then((result) => {
-        if (result && result.ok === false) fail(result.message || "The table size is unavailable.");
+        if (result && result.ok === false) fail(result.message || t("table-editor_0072"));
       })
-      .catch((error) => fail(error && error.message ? error.message : "The table size is unavailable."));
+      .catch((error) => fail(error && error.message ? error.message : t("table-editor_0072")));
   };
 
   const runAction = (action) => {

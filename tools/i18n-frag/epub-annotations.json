@@ -4,5 +4,99 @@
     "ctx": "returned text @224",
     "vars": [],
     "es": "Eso no es una anotación EPUB."
+  },
+  "epub-annotations_0002": {
+    "en": "The annotation block is missing its JSON body.",
+    "ctx": "damaged sidecar report",
+    "vars": [],
+    "es": "Al bloque de anotaciones le falta el cuerpo JSON."
+  },
+  "epub-annotations_0003": {
+    "en": "The annotation block is not valid JSON; no annotation was loaded from it.",
+    "ctx": "damaged sidecar report",
+    "vars": [],
+    "es": "El bloque de anotaciones no es JSON válido; no se cargó ninguna anotación de él."
+  },
+  "epub-annotations_0004": {
+    "en": "The annotation block is not a list.",
+    "ctx": "damaged sidecar report",
+    "vars": [],
+    "es": "El bloque de anotaciones no es una lista."
+  },
+  "epub-annotations_0005": {
+    "en": "Skipped an annotation that is not usable ({id}).",
+    "ctx": "damaged sidecar report",
+    "vars": [
+      "id"
+    ],
+    "es": "Se omitió una anotación que no se puede usar ({id})."
+  },
+  "epub-annotations_0006": {
+    "en": "no id",
+    "ctx": "missing annotation id",
+    "vars": [],
+    "es": "sin id"
+  },
+  "epub-annotations_0007": {
+    "en": "# EPUB annotations",
+    "ctx": "sidecar note heading",
+    "vars": [],
+    "es": "# Anotaciones de EPUB"
+  },
+  "epub-annotations_0008": {
+    "en": "Book: {book}",
+    "ctx": "sidecar book line",
+    "vars": [
+      "book"
+    ],
+    "es": "Libro: {book}"
+  },
+  "epub-annotations_0009": {
+    "en": "(unknown)",
+    "ctx": "sidecar with no epub path",
+    "vars": [],
+    "es": "(desconocido)"
+  },
+  "epub-annotations_0010": {
+    "en": "Select some text to annotate first.",
+    "ctx": "annotation refusal",
+    "vars": [],
+    "es": "Primero selecciona texto para anotar."
+  },
+  "epub-annotations_0011": {
+    "en": "That quote is not in this chapter's text, so it cannot be anchored.",
+    "ctx": "annotation refusal",
+    "vars": [],
+    "es": "Esa cita no está en el texto de este capítulo, así que no se puede anclar."
+  },
+  "epub-annotations_0012": {
+    "en": "An annotation needs a chapter.",
+    "ctx": "annotation refusal",
+    "vars": [],
+    "es": "Una anotación necesita un capítulo."
+  },
+  "epub-annotations_0013": {
+    "en": "That annotation has no usable range.",
+    "ctx": "annotation refusal",
+    "vars": [],
+    "es": "Esa anotación no tiene un rango usable."
+  },
+  "epub-annotations_0014": {
+    "en": "chapter {chapter}, “{quote}”",
+    "ctx": "annotation description",
+    "vars": [
+      "chapter",
+      "quote"
+    ],
+    "es": "capítulo {chapter}, «{quote}»"
+  },
+  "epub-annotations_0015": {
+    "en": "{base} — {note}",
+    "ctx": "annotation description with a note",
+    "vars": [
+      "base",
+      "note"
+    ],
+    "es": "{base} — {note}"
   }
 }

@@ -111,12 +111,12 @@ const MULTI_FUNCTIONS = {
       if (x < 0) return n % 2 === 1 ? -Math.pow(-x, 1 / n) : NaN;
       return Math.pow(x, 1 / n);
     },
-    validate: ([x, n]) => (Number.isInteger(n) && n >= 2 ? "" : "nthroot needs a whole root of 2 or more, like nthroot(8, 3)."),
+    validate: ([x, n]) => (Number.isInteger(n) && n >= 2 ? "" : t("reference-graph_0002")),
   },
   gcd: {
     arity: 2,
     fn: (a, b) => (wholeNumbers([a, b]) ? integerGcd(a, b) : NaN),
-    validate: ([a, b]) => (wholeNumbers([a, b]) ? "" : "gcd needs whole numbers, like gcd(12, 18)."),
+    validate: ([a, b]) => (wholeNumbers([a, b]) ? "" : t("reference-graph_0003")),
   },
   lcm: {
     arity: 2,
@@ -125,17 +125,17 @@ const MULTI_FUNCTIONS = {
       if (a === 0 || b === 0) return 0;
       return Math.abs((a / integerGcd(a, b)) * b);
     },
-    validate: ([a, b]) => (wholeNumbers([a, b]) ? "" : "lcm needs whole numbers, like lcm(4, 6)."),
+    validate: ([a, b]) => (wholeNumbers([a, b]) ? "" : t("reference-graph_0004")),
   },
   nCr: {
     arity: 2,
     fn: (n, r) => (validChoice(n, r) ? combinationCount(n, r) : NaN),
-    validate: ([n, r]) => (validChoice(n, r) ? "" : "nCr needs whole numbers with 0 ≤ r ≤ n, like nCr(5, 2)."),
+    validate: ([n, r]) => (validChoice(n, r) ? "" : t("reference-graph_0005")),
   },
   nPr: {
     arity: 2,
     fn: (n, r) => (validChoice(n, r) ? permutationCount(n, r) : NaN),
-    validate: ([n, r]) => (validChoice(n, r) ? "" : "nPr needs whole numbers with 0 ≤ r ≤ n, like nPr(5, 2)."),
+    validate: ([n, r]) => (validChoice(n, r) ? "" : t("reference-graph_0006")),
   },
 };
 
@@ -383,7 +383,7 @@ function tokenize(text, functionNames) {
       let j = i;
       while (j < src.length && /[0-9.]/.test(src[j])) j++;
       const raw = src.slice(i, j);
-      if (raw === "." || (raw.match(/\./g) || []).length > 1) throw new Error(`Bad number "${raw}".`);
+      if (raw === "." || (raw.match(/\./g) || []).length > 1) throw new Error(t("reference-graph_0050", { raw }));
       out.push({ type: "number", value: Number(raw) });
       i = j;
       continue;
@@ -410,7 +410,7 @@ function tokenize(text, functionNames) {
       i++;
       continue;
     }
-    throw new Error(`Unsupported character "${ch}".`);
+    throw new Error(t("reference-graph_0051", { char: ch }));
   }
   return insertImplicitMultiplication(out, functionNames);
 }
@@ -555,7 +555,7 @@ function compileScoped(text, scopeNames, environment, mode) {
         : (vals) => check(previous(vals), right(vals));
       left = right;
     }
-    if (!test) throw new Error("Expected a comparison such as x > 0.");
+    if (!test) throw new Error(t("reference-graph_0007"));
     return test;
   }
 
@@ -621,7 +621,7 @@ function compileScoped(text, scopeNames, environment, mode) {
 
   function primary() {
     const token = peek();
-    if (!token) throw new Error("The expression is incomplete.");
+    if (!token) throw new Error(t("reference-graph_0008"));
     if (token.type === "number") {
       at++;
       const n = token.value;
@@ -642,22 +642,22 @@ function compileScoped(text, scopeNames, environment, mode) {
         if (entry && Array.isArray(entry.params) && typeof entry.fn === "function") {
           const args = argumentList();
           if (args.length !== entry.params.length) {
-            throw new Error(`${name} takes ${entry.params.length} value${entry.params.length === 1 ? "" : "s"}.`);
+            throw new Error(tp("reference-graph_0052", entry.params.length, { name, count: entry.params.length }));
           }
           return (vals) => entry.fn(args.map((arg) => arg(vals)));
         }
-        throw new Error(`"${name}" is not a number.`);
+        throw new Error(t("reference-graph_0053", { name }));
       }
       if (has(FUNCTIONS, name)) {
         const args = argumentList();
         const fn = FUNCTIONS[name];
-        if (args.length !== 1) throw new Error(`${name} takes one value.`);
+        if (args.length !== 1) throw new Error(t("reference-graph_0054", { name }));
         return (vals) => fn(args[0](vals));
       }
       if (has(MULTI_FUNCTIONS, name)) {
         const spec = MULTI_FUNCTIONS[name];
         const args = argumentList();
-        if (args.length !== spec.arity) throw new Error(`${name} takes ${spec.arity} values.`);
+        if (args.length !== spec.arity) throw new Error(tp("reference-graph_0052", spec.arity, { name, count: spec.arity }));
         if (spec.validate) {
           let values = null;
           try {
@@ -673,7 +673,7 @@ function compileScoped(text, scopeNames, environment, mode) {
         return (vals) => spec.fn.apply(null, args.map((arg) => arg(vals)));
       }
       const known = scope.concat(["pi", "e"]);
-      throw new Error(`Unknown name "${name}". Use ${known.join(", ")} and the listed functions.`);
+      throw new Error(t("reference-graph_0055", { name, known: known.join(", ") }));
     }
     if (token.type === "{") return piecewise();
     if (token.type === "(") {
@@ -686,7 +686,7 @@ function compileScoped(text, scopeNames, environment, mode) {
   }
 
   const fn = mode === "condition" ? condition() : expression();
-  if (at !== tokens.length) throw new Error("Unexpected extra text after the expression.");
+  if (at !== tokens.length) throw new Error(t("reference-graph_0009"));
   return fn;
 }
 
@@ -795,9 +795,9 @@ function functionDefinition(lhs) {
   const params = inner ? inner.split(",").map((part) => part.trim()) : [];
   if (params.some((param) => !IDENT_NAME.test(param))) return null;
   if (isBuiltInName(name)) {
-    throw new Error(`"${name}" is already a built-in name. Pick another one, like f or g.`);
+    throw new Error(t("reference-graph_0056", { name }));
   }
-  if (new Set(params).size !== params.length) throw new Error("A function cannot use the same parameter name twice.");
+  if (new Set(params).size !== params.length) throw new Error(t("reference-graph_0010"));
   return { name, params };
 }
 
@@ -819,20 +819,20 @@ function parseGraphRow(text) {
       if (styleMatch) {
         markerStyle = styleMatch[2].toLowerCase();
         body = body.slice(0, body.length - styleMatch[0].length).trim();
-        if (!body) throw new Error('An "open" or "closed" row still needs a point, like (1, 2) open.');
+        if (!body) throw new Error(t("reference-graph_0011"));
         continue;
       }
       const labelMatch = /(^|\s)"([^"]*)"$/.exec(body);
       if (labelMatch) {
         label = labelMatch[2];
         body = body.slice(0, body.length - labelMatch[0].length).trim();
-        if (!body) throw new Error('A label still needs a point, like (1, 2) "A".');
+        if (!body) throw new Error(t("reference-graph_0012"));
         continue;
       }
       if (!fill && /(^|\s)fill$/i.test(body)) {
         fill = true;
         body = body.replace(/(^|\s)fill$/i, "").trim();
-        if (!body) throw new Error('A "fill" row still needs a curve, like (cos(t), sin(t)) fill.');
+        if (!body) throw new Error(t("reference-graph_0013"));
         continue;
       }
     }
@@ -844,14 +844,14 @@ function parseGraphRow(text) {
   const condition = restrictions.join(" and ");
   const pointList = splitPointList(body);
   if (pointList) {
-    if (fill) throw new Error("Fill needs a single closed curve, not a point list.");
+    if (fill) throw new Error(t("reference-graph_0014"));
     return { kind: "points", text: raw, pairs: pointList, style: markerStyle, label, condition };
   }
   const parametric = splitParametric(body);
   if (parametric) {
     const freeParameter = ["t", "theta"].some((name) => mentions(parametric.xBody, name) || mentions(parametric.yBody, name));
     if (!freeParameter) {
-      if (fill) throw new Error("Fill needs a curve, like (cos(t), sin(t)) fill.");
+      if (fill) throw new Error(t("reference-graph_0015"));
       return { kind: "point", text: raw, xBody: parametric.xBody, yBody: parametric.yBody, style: markerStyle, label, condition };
     }
     return {
@@ -866,7 +866,7 @@ function parseGraphRow(text) {
   }
   const comparison = splitComparison(body);
   if (comparison) {
-    if (!comparison.lhs || !comparison.rhs) throw new Error("Both sides of the comparison need an expression.");
+    if (!comparison.lhs || !comparison.rhs) throw new Error(t("reference-graph_0016"));
     return {
       kind: "inequality",
       text: raw,
@@ -879,21 +879,21 @@ function parseGraphRow(text) {
     };
   }
   const tildeParts = splitTopLevel(body, "~");
-  if (tildeParts.length > 2) throw new Error('Use a single "~" in each row.');
+  if (tildeParts.length > 2) throw new Error(t("reference-graph_0017"));
   if (tildeParts.length === 2) {
     const lhs = tildeParts[0].trim();
     const rhs = tildeParts[1].trim();
-    if (!lhs || !rhs) throw new Error('Both sides of "~" need an expression.');
-    if (splitTopLevelEquals(rhs).length > 1) throw new Error('Use either "=" or "~" in one row, not both.');
-    if (lhs !== "y" && lhs !== "y_1") throw new Error("A regression row starts with y ~ ..., like y ~ m x + b.");
+    if (!lhs || !rhs) throw new Error(t("reference-graph_0018"));
+    if (splitTopLevelEquals(rhs).length > 1) throw new Error(t("reference-graph_0019"));
+    if (lhs !== "y" && lhs !== "y_1") throw new Error(t("reference-graph_0020"));
     return { kind: "regression", text: raw, lhs, rhs: normalizeRegressionText(rhs), label: raw, condition };
   }
   const parts = splitTopLevelEquals(body);
-  if (parts.length > 2) throw new Error('Use a single "=" in each row.');
+  if (parts.length > 2) throw new Error(t("reference-graph_0021"));
   if (parts.length === 1) return { kind: "explicit", text: raw, body: parts[0].trim(), label: `y = ${parts[0].trim()}`, condition };
   const lhs = parts[0].trim();
   const rhs = parts[1].trim();
-  if (!lhs || !rhs) throw new Error('Both sides of "=" need an expression.');
+  if (!lhs || !rhs) throw new Error(t("reference-graph_0022"));
   const definition = functionDefinition(lhs);
   if (definition) {
     return { kind: "definition", text: raw, name: definition.name, params: definition.params, body: rhs, label: t("reference-graph_0001", { lhs, rhs }), condition };
@@ -903,10 +903,10 @@ function parseGraphRow(text) {
   }
   if (IDENT_NAME.test(lhs) && lhs !== "x" && lhs !== "y") {
     if (isBuiltInName(lhs)) {
-      throw new Error(`"${lhs}" is a built-in name. Pick another one, like a or k.`);
+      throw new Error(t("reference-graph_0057", { name: lhs }));
     }
     const value = numericLiteral(rhs);
-    if (value === null) throw new Error(`A parameter value must be a number, like ${lhs} = 2.`);
+    if (value === null) throw new Error(t("reference-graph_0058", { name: lhs }));
     return { kind: "parameter", text: raw, name: lhs, value, label: raw, condition };
   }
   if (lhs === "y" && !mentions(rhs, "y")) return { kind: "explicit", text: raw, body: rhs, label: raw, condition };
@@ -962,10 +962,10 @@ function splitParametric(text) {
   if (closeAt !== trimmed.length - 1) return null;
   const parts = splitTopLevel(trimmed.slice(1, -1), ",");
   if (parts.length === 1) return null;
-  if (parts.length !== 2) throw new Error("A parametric row needs exactly two expressions, like (cos(t), sin(t)).");
+  if (parts.length !== 2) throw new Error(t("reference-graph_0023"));
   const xBody = parts[0].trim();
   const yBody = parts[1].trim();
-  if (!xBody || !yBody) throw new Error("Both x and y in a parametric row need an expression, like (cos(t), sin(t)).");
+  if (!xBody || !yBody) throw new Error(t("reference-graph_0024"));
   return { xBody, yBody };
 }
 
@@ -977,10 +977,10 @@ function splitPointList(text) {
   if (!trimmed.startsWith("[")) return null;
   if (!trimmed.endsWith("]")) return null;
   const inner = trimmed.slice(1, -1).trim();
-  if (!inner) throw new Error("A point list needs at least one point, like [(1, 2), (3, 4)].");
+  if (!inner) throw new Error(t("reference-graph_0025"));
   return splitTopLevel(inner, ",").map((part) => {
     const pair = splitParametric(part.trim());
-    if (!pair) throw new Error("Each point in a list needs a pair, like (1, 2).");
+    if (!pair) throw new Error(t("reference-graph_0026"));
     return pair;
   });
 }
@@ -1027,7 +1027,7 @@ function parametricBound(text, definitions) {
   try {
     value = compileScoped(text, [], definitions)({});
   } catch (e) {
-    throw new Error(`A parametric bound must be a number, like {0 < t < 2pi}: ${e.message}`);
+    throw new Error(t("reference-graph_0059", { detail: e.message }));
   }
   if (!Number.isFinite(value)) throw new Error("A parametric bound must be a finite number, like {0 < t < 2pi}.");
   return value;
@@ -1043,7 +1043,7 @@ function parametricRange(condition, definitions) {
   if (!match) return null;
   const start = parametricBound(match[1], definitions);
   const end = parametricBound(match[2], definitions);
-  if (!(end > start)) throw new Error("The end of a parametric range must be larger than its start.");
+  if (!(end > start)) throw new Error(t("reference-graph_0027"));
   return { start, end };
 }
 
@@ -1080,15 +1080,15 @@ function sampleParametric(xFn, yFn, condition, bounds, samples) {
  */
 function parametricFillPolygon(points) {
   const drawn = points.filter((point) => point.y !== null);
-  if (drawn.length < 3) return { error: "Fill needs a closed curve with at least three points." };
-  if (drawn.length !== points.length) return { error: "Fill needs a continuous curve; this one has gaps where a coordinate is not a number." };
+  if (drawn.length < 3) return { error: t("reference-graph_0028") };
+  if (drawn.length !== points.length) return { error: t("reference-graph_0060") };
   const first = drawn[0];
   const last = drawn[drawn.length - 1];
   const xs = drawn.map((point) => point.x);
   const ys = drawn.map((point) => point.y);
   const span = Math.max(Math.max.apply(null, xs) - Math.min.apply(null, xs), Math.max.apply(null, ys) - Math.min.apply(null, ys), 1e-9);
   if (Math.hypot(first.x - last.x, first.y - last.y) > span * 0.05) {
-    return { error: "Fill needs a closed curve: make the parameter range end where it starts." };
+    return { error: t("reference-graph_0029") };
   }
   return { polygon: drawn.map((point) => ({ x: point.x, y: point.y })) };
 }
@@ -1494,7 +1494,7 @@ function readDataPoints(rows) {
     const x = Number(rawX);
     const y = Number(rawY);
     if (!Number.isFinite(x) || !Number.isFinite(y)) {
-      errors.push(`Data row ${i + 1} needs two numbers.`);
+      errors.push(t("reference-graph_0061", { row: i + 1 }));
       continue;
     }
     points.push({ x, y });
@@ -1516,7 +1516,7 @@ function regressionParameters(text, definitions) {
     if (token.type !== "ident") continue;
     const name = token.value;
     if (name === "x") continue;
-    if (name === "y" || name === "y_1") throw new Error('Use x on the right of "~" and y on the left, like y ~ m x + b.');
+    if (name === "y" || name === "y_1") throw new Error(t("reference-graph_0030"));
     if (Object.prototype.hasOwnProperty.call(CONSTANTS, name)) continue;
     if (isBuiltInName(name)) continue;
     if (Object.prototype.hasOwnProperty.call(known, name)) continue;
@@ -1528,7 +1528,7 @@ function regressionParameters(text, definitions) {
     const name = match[1];
     if (isBuiltInName(name)) continue;
     if (Object.prototype.hasOwnProperty.call(known, name)) continue;
-    throw new Error(`Unknown function "${name}". Define it in an earlier row or use the listed functions.`);
+    throw new Error(t("reference-graph_0062", { name }));
   }
   return names;
 }
@@ -1588,7 +1588,7 @@ function fitParameters(model, xs, ys, start, options) {
   };
   const sumSquares = (residuals) => residuals.reduce((sum, value) => sum + value * value, 0);
   let residuals = evaluate(params);
-  if (!residuals) throw new Error("That model does not give a number at every data point.");
+  if (!residuals) throw new Error(t("reference-graph_0031"));
   let cost = sumSquares(residuals);
   let lambda = 1e-3;
   for (let iteration = 0; iteration < maxIterations && cost > 1e-24; iteration++) {
@@ -1601,7 +1601,7 @@ function fitParameters(model, xs, ys, start, options) {
       minus[j] -= h;
       const up = evaluate(plus);
       const down = evaluate(minus);
-      if (!up || !down) throw new Error("That model does not give a number at every data point.");
+      if (!up || !down) throw new Error(t("reference-graph_0031"));
       for (let i = 0; i < xs.length; i++) jacobian[i][j] = (up[i] - down[i]) / (2 * h);
     }
     const normal = [];
@@ -1620,7 +1620,7 @@ function fitParameters(model, xs, ys, start, options) {
     }
     const damped = normal.map((row, j) => row.map((value, k) => (j === k ? value + lambda * (Math.abs(value) > 1e-12 ? Math.abs(value) : 1) : value)));
     const step = solveLinearSystem(damped, gradient.map((value) => -value));
-    if (!step) throw new Error("That model cannot be fitted to these points. Try a simpler form.");
+    if (!step) throw new Error(t("reference-graph_0032"));
     const candidate = params.map((value, j) => value + step[j]);
     const candidateResiduals = evaluate(candidate);
     if (candidateResiduals && sumSquares(candidateResiduals) < cost) {
@@ -1646,8 +1646,8 @@ function fitParameters(model, xs, ys, start, options) {
 function buildGraph(options) {
   const opts = options || {};
   const view = readView(opts);
-  if (!(view.xMax > view.xMin)) throw new Error("The maximum x must be larger than the minimum x.");
-  if (!(view.yMax > view.yMin)) throw new Error("The maximum y must be larger than the minimum y.");
+  if (!(view.xMax > view.xMin)) throw new Error(t("reference-graph_0033"));
+  if (!(view.yMax > view.yMin)) throw new Error(t("reference-graph_0034"));
   const rows = Array.isArray(opts.rows) ? opts.rows : [];
   const data = readDataPoints(opts.data);
   const parameterValues = opts.parameters && typeof opts.parameters === "object" ? opts.parameters : {};
@@ -1674,7 +1674,7 @@ function buildGraph(options) {
       row.kind = parsed.kind;
       row.label = parsed.label;
       if (parsed.condition && (parsed.kind === "definition" || parsed.kind === "parameter" || parsed.kind === "regression")) {
-        throw new Error("A restriction goes on an expression or equation, not on a definition, slider or regression.");
+        throw new Error(t("reference-graph_0035"));
       }
       const condition = parsed.condition && parsed.kind !== "polar" && parsed.kind !== "parametric" ? compileCondition(parsed.condition, ["x", "y"], definitions) : null;
       if (parsed.kind === "definition") {
@@ -1702,7 +1702,7 @@ function buildGraph(options) {
         const compiled = compileScoped(parsed.body, ["theta"], definitions);
         const polarCondition = parsed.condition ? compileCondition(parsed.condition, ["theta", "r"], definitions) : null;
         row.points = samplePolar((scope) => compiled(scope), polarCondition, samples * 2);
-        if (!row.points.some((point) => point.y !== null)) row.error = "That polar curve has no values in this window.";
+        if (!row.points.some((point) => point.y !== null)) row.error = t("reference-graph_0036");
       } else if (parsed.kind === "point" || parsed.kind === "points") {
         const pairs = parsed.kind === "points" ? parsed.pairs : [{ xBody: parsed.xBody, yBody: parsed.yBody }];
         const markers = [];
@@ -1710,7 +1710,7 @@ function buildGraph(options) {
           const x = compileScoped(pair.xBody, [], definitions)({});
           const y = compileScoped(pair.yBody, [], definitions)({});
           if (!Number.isFinite(x) || !Number.isFinite(y)) {
-            throw new Error("A point needs numeric coordinates, like (1, 2) or (a, b) with a slider.");
+            throw new Error(t("reference-graph_0037"));
           }
           if (condition && !condition({ x, y })) continue;
           const label = parsed.kind === "point" && parsed.label ? parsed.label : formatPointLabel(x, y);
@@ -1719,7 +1719,7 @@ function buildGraph(options) {
         row.markers = markers;
         row.style = parsed.style;
         row.label = parsed.label;
-        if (!markers.length) row.error = parsed.condition ? "No point matches that restriction." : "That point list is empty.";
+        if (!markers.length) row.error = parsed.condition ? t("reference-graph_0038") : t("reference-graph_0039");
       } else if (parsed.kind === "parametric") {
         const xCompiled = compileScoped(parsed.xBody, ["t", "theta"], definitions);
         const yCompiled = compileScoped(parsed.yBody, ["t", "theta"], definitions);
@@ -1730,7 +1730,7 @@ function buildGraph(options) {
         row.bounds = bounds;
         row.fill = parsed.fill === true;
         if (!row.points.some((point) => point.y !== null)) {
-          row.error = "That parametric curve has no values in this window.";
+          row.error = t("reference-graph_0040");
         } else if (row.fill) {
           const filled = parametricFillPolygon(row.points);
           if (filled.error) row.error = filled.error;
@@ -1749,16 +1749,16 @@ function buildGraph(options) {
         row.interest = findRowInterest(fn, row.points, view, i);
         curves.push({ index: i, fn, points: row.points });
         if (!row.points.some((point) => point.y !== null)) {
-          row.error = "That expression has no real values in this window.";
+          row.error = t("reference-graph_0041");
           row.interest = [];
         }
       } else if (parsed.kind === "regression") {
         const paramNames = regressionParameters(parsed.rhs, definitions);
-        if (!paramNames.length) throw new Error('Add a name to fit, like y ~ m x + b.');
-        if (paramNames.length > 8) throw new Error("A regression can fit at most 8 parameters.");
-        if (!data.points.length) throw new Error("Add data points (x, y) to fit this model.");
+        if (!paramNames.length) throw new Error(t("reference-graph_0042"));
+        if (paramNames.length > 8) throw new Error(t("reference-graph_0043"));
+        if (!data.points.length) throw new Error(t("reference-graph_0044"));
         if (data.points.length < paramNames.length) {
-          throw new Error(`Add at least ${paramNames.length} data points to fit ${paramNames.length} parameters.`);
+          throw new Error(t("reference-graph_0063", { count: paramNames.length }));
         }
         const xs = data.points.map((point) => point.x);
         const ys = data.points.map((point) => point.y);
@@ -1785,14 +1785,14 @@ function buildGraph(options) {
         row.interest = findRowInterest(sample, row.points, view, i);
         curves.push({ index: i, fn: sample, points: row.points });
         if (!row.points.some((point) => point.y !== null)) {
-          row.error = "That fit has no real values in this window.";
+          row.error = t("reference-graph_0045");
           row.interest = [];
         }
       } else if (parsed.kind === "implicit") {
         const relation = compileRelation(parsed.lhs, parsed.rhs, definitions);
         const fn = condition ? (x, y) => (condition({ x, y }) ? relation(x, y) : NaN) : relation;
         row.segments = traceImplicit(fn, view, resolution);
-        if (!row.segments.length) row.error = "That equation has no points in this window.";
+        if (!row.segments.length) row.error = t("reference-graph_0046");
       } else if (parsed.kind === "inequality") {
         const left = compileScoped(parsed.lhs, ["x", "y"], definitions);
         const right = compileScoped(parsed.rhs, ["x", "y"], definitions);
@@ -1807,11 +1807,11 @@ function buildGraph(options) {
         row.region = sampleRegion(inside, view, regionResolution);
         row.segments = traceImplicit(residual, view, resolution);
         if (!row.segments.length && !row.region.cells.some((cell) => cell)) {
-          row.error = "That inequality has no region in this window.";
+          row.error = t("reference-graph_0047");
         }
       }
     } catch (e) {
-      row.error = String((e && e.message) || e) || "That row is not valid.";
+      row.error = String((e && e.message) || e) || t("reference-graph_0048");
       if (row.kind === "empty") row.kind = "invalid";
     }
     out.push(row);
@@ -1845,7 +1845,7 @@ function buildPlot(text, options) {
   const fn = compileExpression(text);
   const xMin = numeric(opts.xMin, -10);
   const xMax = numeric(opts.xMax, 10);
-  if (!(xMax > xMin)) throw new Error("The maximum x must be larger than the minimum x.");
+  if (!(xMax > xMin)) throw new Error(t("reference-graph_0033"));
   const points = sampleExplicit(fn, { xMin, xMax }, Math.max(3, Math.min(1200, Math.round(Number(opts.samples) || 241))));
   let low = Infinity;
   let high = -Infinity;
@@ -1854,7 +1854,7 @@ function buildPlot(text, options) {
     low = Math.min(low, point.y);
     high = Math.max(high, point.y);
   }
-  if (low === Infinity) throw new Error("That expression has no real values in this range.");
+  if (low === Infinity) throw new Error(t("reference-graph_0049"));
   if (low === high) {
     low -= 1;
     high += 1;

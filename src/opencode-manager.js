@@ -1,6 +1,7 @@
 "use strict";
 const { Platform, requestUrl } = require("obsidian");
 const { fmtMB, sleep, str, withDeadline } = require("./util");
+const { t } = require("./strings");
 const { HEALTH_TIMEOUT_MS, OpenCodeClient } = require("./opencode-client");
 
 /*
@@ -21,11 +22,11 @@ const NODE_MODULES = {
 
 function nodeReq(name) {
   const load = NODE_MODULES[name];
-  if (!load) throw new Error("OpenCode auto-setup needs the desktop app (it isn't available on mobile yet).");
+  if (!load) throw new Error(t("opencode-manager_0001"));
   try {
     return load();
   } catch (e) {
-    throw new Error("OpenCode auto-setup needs the desktop app (it isn't available on mobile yet).");
+    throw new Error(t("opencode-manager_0001"));
   }
 }
 
@@ -67,8 +68,9 @@ const ENSURE_PING_TIMEOUT_MS = 10 * 1000;
 const STOPPED = Symbol("stopped");
 
 /** Shown when a Start was already in flight and the user pressed Stop. */
-const STOPPED_EARLY_MESSAGE =
-  "OpenCode was stopped before it finished starting. Start it again from Settings > Study agent > AI when you are ready.";
+function stoppedEarlyMessage() {
+  return t("opencode-manager_0053");
+}
 
 /** 2 from "2.2.0" or "v2.2.0"; 0 when the text has no version number. */
 function opencodeMajor(v) {
@@ -118,9 +120,9 @@ function mergeAuth(existingText, providerId, key) {
     try {
       obj = JSON.parse(existingText);
     } catch (e) {
-      throw new Error("OpenCode's auth.json isn't valid JSON, so I left it alone. Fix or delete it, then try again.");
+      throw new Error(t("opencode-manager_0002"));
     }
-    if (!obj || typeof obj !== "object" || Array.isArray(obj)) throw new Error("OpenCode's auth.json has an unexpected shape, so I left it alone.");
+    if (!obj || typeof obj !== "object" || Array.isArray(obj)) throw new Error(t("opencode-manager_0003"));
   }
   obj[providerId] = { type: "api", key };
   return JSON.stringify(obj, null, 2) + "\n";
@@ -171,7 +173,7 @@ function runCmd(cmd, args, opts) {
     if (limit) {
       timer = ((typeof activeWindow !== 'undefined' && activeWindow && typeof activeWindow.setTimeout === 'function') ? activeWindow : globalThis).setTimeout(() => {
         killTree(child);
-        finish(reject, new Error(`Timed out after ${Math.round(limit / 1000)} seconds.`));
+        finish(reject, new Error(t("opencode-manager_0004", { seconds: Math.round(limit / 1000) })));
       }, limit);
     }
   });
@@ -180,7 +182,7 @@ function runCmd(cmd, args, opts) {
 function downloadFile(url, dest, onProgress, hops) {
   hops = hops || 0;
   return new Promise((resolve, reject) => {
-    if (hops > 6) return reject(new Error("Too many redirects while downloading."));
+    if (hops > 6) return reject(new Error(t("opencode-manager_0005")));
     const u = new URL(url);
     const lib = nodeReq(u.protocol === "http:" ? "http" : "https");
     const fs = nodeReq("fs");
@@ -193,7 +195,7 @@ function downloadFile(url, dest, onProgress, hops) {
       }
       if (res.statusCode !== 200) {
         res.resume();
-        reject(new Error(`Download failed: HTTP ${res.statusCode}`));
+        reject(new Error(t("opencode-manager_0006", { status: res.statusCode })));
         return;
       }
       const total = Number(res.headers["content-length"]) || 0;
@@ -211,7 +213,7 @@ function downloadFile(url, dest, onProgress, hops) {
       res.pipe(out);
     });
     req.on("error", reject);
-    req.setTimeout(60000, () => req.destroy(new Error("Download timed out.")));
+    req.setTimeout(60000, () => req.destroy(new Error(t("opencode-manager_0007"))));
   });
 }
 
@@ -222,7 +224,7 @@ function assertExtractedTree(destDir) {
   try {
     root = fs.realpathSync(destDir);
   } catch (e) {
-    throw new Error("The downloaded archive could not be unpacked.");
+    throw new Error(t("opencode-manager_0008"));
   }
   const stack = [root];
   while (stack.length) {
@@ -231,19 +233,19 @@ function assertExtractedTree(destDir) {
     try {
       entries = fs.readdirSync(dir, { withFileTypes: true });
     } catch (e) {
-      throw new Error("The downloaded archive could not be verified after unpacking.");
+      throw new Error(t("opencode-manager_0009"));
     }
     for (const entry of entries) {
       const full = path.join(dir, entry.name);
-      if (entry.isSymbolicLink()) throw new Error("The downloaded archive contains a symbolic link and was rejected.");
+      if (entry.isSymbolicLink()) throw new Error(t("opencode-manager_0010"));
       let real;
       try {
         real = fs.realpathSync(full);
       } catch (e) {
-        throw new Error("The downloaded archive contains an unreadable path and was rejected.");
+        throw new Error(t("opencode-manager_0011"));
       }
       if (real !== root && !real.startsWith(root + path.sep)) {
-        throw new Error("The downloaded archive tried to write outside its install folder and was rejected.");
+        throw new Error(t("opencode-manager_0012"));
       }
       if (entry.isDirectory()) stack.push(full);
     }
@@ -260,7 +262,7 @@ async function extractArchive(archive, destDir) {
     return;
   } catch (first) {
     if (/Timed out/.test(first.message)) {
-      throw new Error("Unpacking took too long. Antivirus software is probably scanning the large file. Download it yourself from the GitHub releases page, unzip it, and choose opencode.exe under \"OpenCode program\" in settings.");
+      throw new Error(t("opencode-manager_0013"));
     }
     if (process.platform === "win32") {
       const q = (s) => s.replace(/'/g, "''");
@@ -372,7 +374,7 @@ class OpenCodeManager {
   }
 
   folderPathMessage(folder) {
-    return `The saved OpenCode program is a folder (${folder}), not opencode.exe. Choose the opencode.exe file under "OpenCode program" in settings, or press Download and install.`;
+    return t("opencode-manager_0014", { folder });
   }
 
   async version(bin, viaPath, ms) {
@@ -426,26 +428,30 @@ class OpenCodeManager {
 
   /** What to tell the user when the only OpenCode on the computer is a version this plugin can't use. */
   tooNewMessage() {
-    const t = this.tooNew;
-    const v = str(t && t.version).replace(/^v/i, "");
-    return `Found OpenCode ${v}, but this plugin works with OpenCode ${MAX_OPENCODE_MAJOR}.x (version ${opencodeMajor(v)} changed how apps talk to it). Press Download and install to get a compatible version, or switch AI backend to Direct API.`;
+    const info = this.tooNew;
+    const v = str(info && info.version).replace(/^v/i, "");
+    return t("opencode-manager_0015", { version: v, support: MAX_OPENCODE_MAJOR, found: opencodeMajor(v) });
   }
 
   async describe() {
-    if (!Platform.isDesktopApp) return "Auto-setup needs the desktop app.";
-    if (this.isRunning()) return `Running on ${this.conn.url}${this.ai.installedVersion ? ` (v${this.ai.installedVersion})` : ""}.`;
+    if (!Platform.isDesktopApp) return t("opencode-manager_0016");
+    if (this.isRunning()) {
+      return this.ai.installedVersion
+        ? t("opencode-manager_0017", { url: this.conn.url, version: this.ai.installedVersion })
+        : t("opencode-manager_0018", { url: this.conn.url });
+    }
     const work = (async () => {
       const bin = await this.findBinary();
       if (!bin && this.stalled) {
-        return `Found a program at ${this.stalled}, but it didn't answer in time. Antivirus may be scanning it, so wait a minute and press Check again. If it keeps failing, choose a different copy under "OpenCode program".`;
+        return t("opencode-manager_0019", { path: this.stalled });
       }
       if (!bin && this.invalidPath) return this.folderPathMessage(this.invalidPath);
       if (!bin && this.tooNew) return this.tooNewMessage();
-      if (!bin) return "Not installed. Press Download and install, or choose a copy you already have.";
-      return `Installed (v${this.lastVersion || "?"}) at ${bin}. Not running; it starts when you use the AI chat.`;
+      if (!bin) return t("opencode-manager_0020");
+      return t("opencode-manager_0021", { version: this.lastVersion || "?", path: bin });
     })();
     const slow = sleep(30000).then(
-      () => "Couldn't check in time. The program may be slow to start (antivirus often scans it the first time). Press Check again in a minute, or choose a different program below."
+      () => t("opencode-manager_0022")
     );
     return Promise.race([work, slow]);
   }
@@ -487,12 +493,12 @@ class OpenCodeManager {
         this.ai.managedBinary = existing;
         this.ai.installedVersion = v;
         await this.plugin.save();
-        if (progress) progress("Repaired the OpenCode install...");
+        if (progress) progress(t("opencode-manager_0054"));
         return existing;
       }
     }
 
-    if (progress) progress("Reinstalling OpenCode...");
+    if (progress) progress(t("opencode-manager_0055"));
     const result = await this.install(progress);
     return result && result.path ? result.path : "";
   }
@@ -532,11 +538,11 @@ class OpenCodeManager {
   }
 
   async plan() {
-    if (!Platform.isDesktopApp) throw new Error("OpenCode auto-setup needs the desktop app (it isn't available on mobile yet).");
+    if (!Platform.isDesktopApp) throw new Error(t("opencode-manager_0001"));
     const lookupMs = Number(this.releaseTimeoutMs) > 0 ? Number(this.releaseTimeoutMs) : RELEASE_LOOKUP_TIMEOUT_MS;
     const fs = nodeReq("fs");
     const tr = platformTriple(process.platform, process.arch, process.platform === "linux" && fs.existsSync("/etc/alpine-release"));
-    if (!tr) throw new Error(`Auto-install isn't available for ${process.platform}/${process.arch}. Install OpenCode yourself (npm i -g opencode-ai) and it will be found automatically.`);
+    if (!tr) throw new Error(t("opencode-manager_0023", { platform: process.platform, arch: process.arch }));
     // newest first; page on until a release this plugin supports turns up (the latest ones may all be a newer major version)
     let pick = null;
     for (let page = 1; page <= 5 && !pick; page++) {
@@ -554,38 +560,38 @@ class OpenCodeManager {
       } catch (e) {
         if (e && e.timedOut) {
           throw new Error(
-            `Couldn't look up OpenCode releases: GitHub did not answer within ${lookupMs >= 1000 ? Math.round(lookupMs / 1000) + "s" : lookupMs + "ms"}. Check your internet connection and press Download and install again, or install OpenCode yourself (npm i -g opencode-ai@${MAX_OPENCODE_MAJOR}).`
+            t("opencode-manager_0056", {
+              wait: lookupMs >= 1000 ? Math.round(lookupMs / 1000) + "s" : lookupMs + "ms",
+              major: MAX_OPENCODE_MAJOR,
+            })
           );
         }
-        throw new Error(`Couldn't look up OpenCode releases (${str(e && e.message ? e.message : e)}). Try again later, or install OpenCode yourself (npm i -g opencode-ai@${MAX_OPENCODE_MAJOR}).`);
+        throw new Error(t("opencode-manager_0057", { error: str(e && e.message ? e.message : e), major: MAX_OPENCODE_MAJOR }));
       }
-      if (r.status !== 200) throw new Error(`Couldn't look up OpenCode releases (GitHub returned ${r.status}). Try again later, or install OpenCode yourself (npm i -g opencode-ai@${MAX_OPENCODE_MAJOR}).`);
+      if (r.status !== 200) throw new Error(t("opencode-manager_0058", { status: r.status, major: MAX_OPENCODE_MAJOR }));
       if (!Array.isArray(r.json) || !r.json.length) break;
       pick = chooseRelease(r.json, candidateAssetNames(tr), MAX_OPENCODE_MAJOR);
     }
-    if (!pick) throw new Error(`No OpenCode ${MAX_OPENCODE_MAJOR}.x download matches ${tr.os}/${tr.arch}. Install OpenCode ${MAX_OPENCODE_MAJOR}.x yourself (npm i -g opencode-ai@${MAX_OPENCODE_MAJOR}) and it will be found automatically, or use the Direct API backend.`);
+    if (!pick) throw new Error(t("opencode-manager_0059", { major: MAX_OPENCODE_MAJOR, os: tr.os, arch: tr.arch }));
     return { tag: pick.tag, assets: pick.assets, size: pick.assets[0].size || 0 };
   }
 
   async install(progress, confirm) {
     progress = progress || (() => {});
-    progress("Looking up the latest OpenCode release...");
+    progress(t("opencode-manager_0024"));
     const plan = await this.plan();
     confirm =
       confirm ||
       ((pl) =>
         this.plugin.askConfirm(
-          "Download OpenCode?",
-          "OpenCode is a separate, free, open-source program (not part of this plugin) that powers the AI agent.\n\n" +
-            `This will download ${pl.tag} from github.com/${OPENCODE_REPO}${pl.size ? ` (about ${fmtMB(pl.size)})` : ""}, ` +
-            "check its SHA-256 checksum, and unpack it into a folder in your user profile, outside your vault:\n" +
-            `${this.installRoot()}\n\n` +
-            "It only runs while Obsidian is open, is reachable only from this computer, and contacts the AI provider you configure. " +
-            "In Agent mode it can read and edit files in your vault. You can delete that folder at any time.",
-          "Download and install"
+          t("opencode-manager_0025"),
+          pl.size
+            ? t("opencode-manager_0026", { tag: pl.tag, repo: OPENCODE_REPO, size: fmtMB(pl.size), root: this.installRoot() })
+            : t("opencode-manager_0027", { tag: pl.tag, repo: OPENCODE_REPO, root: this.installRoot() }),
+          t("opencode-manager_0028")
         ));
     if (!(await confirm(plan))) {
-      const err = new Error("OpenCode install cancelled.");
+      const err = new Error(t("opencode-manager_0029"));
       err.cancelled = true;
       throw err;
     }
@@ -612,20 +618,20 @@ class OpenCodeManager {
     try {
       const archive = path.join(tmp, asset.name);
       let lastPct = -2;
-      progress(`Downloading OpenCode ${tag}...`);
+      progress(t("opencode-manager_0030", { tag }));
       const res = await downloadFile(asset.browser_download_url, archive, (got, total) => {
         const pct = total ? Math.floor((got / total) * 100) : -1;
         if (pct !== lastPct) {
           lastPct = pct;
-          progress(total ? `Downloading OpenCode... ${pct}% (${fmtMB(got)} of ${fmtMB(total)})` : `Downloading OpenCode... ${fmtMB(got)}`);
+          progress(total ? t("opencode-manager_0031", { pct, got: fmtMB(got), total: fmtMB(total) }) : t("opencode-manager_0032", { got: fmtMB(got) }));
         }
       });
       const digest = str(asset.digest).replace(/^sha256:/i, "").toLowerCase();
       const verified = /^[0-9a-f]{64}$/.test(digest);
-      if (!verified) throw new Error("GitHub didn't publish a checksum for this download, so it was not installed. Install OpenCode yourself and choose it under \"OpenCode program\" in settings.");
-      if (digest !== res.sha256) throw new Error("The download failed its SHA-256 check, so it was discarded.");
+      if (!verified) throw new Error(t("opencode-manager_0035"));
+      if (digest !== res.sha256) throw new Error(t("opencode-manager_0036"));
 
-      progress("Unpacking...");
+      progress(t("opencode-manager_0033"));
       try {
         fs.rmSync(dest, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
       } catch (e) {
@@ -635,10 +641,10 @@ class OpenCodeManager {
       }
       await extractArchive(archive, dest);
       const bin = findBinaryIn(dest);
-      if (!bin) throw new Error("The download didn't contain an opencode program.");
+      if (!bin) throw new Error(t("opencode-manager_0037"));
       if (process.platform !== "win32") fs.chmodSync(bin, 0o755);
 
-      progress("Checking that it runs (the first run can take a minute while antivirus checks it)...");
+      progress(t("opencode-manager_0034"));
       let v = await this.version(bin, false, 120000);
       if (!v && process.platform === "darwin") {
         try {
@@ -648,7 +654,7 @@ class OpenCodeManager {
         }
         v = await this.version(bin, false, 120000);
       }
-      if (!v) throw new Error("The downloaded OpenCode didn't answer within two minutes. Antivirus may still be scanning it, so wait a minute and press Check again. If it keeps failing, download it yourself from the GitHub releases page and choose it under \"OpenCode program\".");
+      if (!v) throw new Error(t("opencode-manager_0038"));
 
       this.ai.managedBinary = bin;
       this.ai.installedVersion = v;
@@ -715,7 +721,7 @@ class OpenCodeManager {
     if (!bin) {
       const folder = this.invalidPath || this.directoryAt(found);
       if (folder) throw new Error(this.folderPathMessage(folder));
-      throw new Error("OpenCode isn't installed.");
+      throw new Error(t("opencode-manager_0039"));
     }
     // Tests pass hooks so the readiness/retry decision (including the
     // quarantine-and-retry recovery) can run without real timers or child
@@ -728,7 +734,7 @@ class OpenCodeManager {
     const os = nodeReq("os");
     const port = await (h.freePort || freePort)();
     const password = crypto.randomBytes(16).toString("hex");
-    progress("Starting OpenCode...");
+    progress(t("opencode-manager_0046"));
     try {
       nodeReq("fs").mkdirSync(this.dataHome(), { recursive: true });
     } catch (e) {
@@ -755,7 +761,7 @@ class OpenCodeManager {
         shell: bin === "opencode" && process.platform === "win32",
       });
     } catch (e) {
-      throw new Error(`OpenCode couldn't start from ${bin}: ${str(e && e.message ? e.message : e)}. If that path is a folder, choose the opencode.exe file under "OpenCode program" in settings.`);
+      throw new Error(t("opencode-manager_0040", { bin, message: str(e && e.message ? e.message : e) }));
     }
     const keep = (d) => (this.tail = (this.tail + d).slice(-1500));
     proc.stdout.on("data", keep);
@@ -777,17 +783,17 @@ class OpenCodeManager {
       if (!this.isRunning()) {
         const out = this.tail.replace(/\x1b\[[0-9;]*m/g, "").replace(/\[[0-9;]*m/g, "").trim();
         if (!retried && /Database is not empty|no session table/i.test(out) && this.quarantineDb()) {
-          progress("Repairing OpenCode's database...");
+          progress(t("opencode-manager_0045"));
           return this.start(progress, true, hooks);
         }
-        throw new Error(`OpenCode stopped right after starting. ${out.slice(-300)}`);
+        throw new Error(t("opencode-manager_0041", { output: out.slice(-300) }));
       }
       try {
         // OpenCode 1.19.5's /global/health stalls in Obsidian's request layer even
         // while the server answers it over HTTP. Providers is the same readiness
         // signal the importer uses, and it answers immediately.
         const found = await client.providers(HEALTH_TIMEOUT_MS);
-        if (!found || !Array.isArray(found.providers)) throw new Error("OpenCode returned an unexpected providers response.");
+        if (!found || !Array.isArray(found.providers)) throw new Error(t("opencode-manager_0042"));
         return;
       } catch (e) {
         if (/timed out/i.test(str(e && e.message))) timedOut = true;
@@ -798,27 +804,23 @@ class OpenCodeManager {
           this.terminate();
           await pause(1000);
           if (this.quarantineDb()) {
-            progress("Repairing OpenCode's database...");
+            progress(t("opencode-manager_0045"));
             return this.start(progress, true, hooks);
           }
-          throw new Error(
-            "OpenCode started, but its readiness check timed out. Press Test again; if it keeps happening, reinstall OpenCode or switch AI backend to Direct API."
-          );
+          throw new Error(t("opencode-manager_0043"));
         }
         if (i % 2 === 1) {
           const secs = Math.round((now() - t0) / 1000);
-          progress(secs > 10 ? `Starting OpenCode... ${secs}s (the first start is slow while antivirus checks the program)` : `Starting OpenCode... ${secs}s`);
+          progress(secs > 10 ? t("opencode-manager_0048", { seconds: secs }) : t("opencode-manager_0047", { seconds: secs }));
         }
         await pause(500);
       }
     }
     this.terminate();
     if (timedOut) {
-      throw new Error(
-        "OpenCode started, but its readiness check timed out. Press Test OpenCode again; if it keeps happening, reinstall OpenCode or switch AI backend to Direct API."
-      );
+      throw new Error(t("opencode-manager_0044"));
     }
-    throw new Error(`OpenCode didn't become ready within 90 seconds. ${this.tail.trim().slice(-300)}`);
+    throw new Error(t("opencode-manager_0049", { tail: this.tail.trim().slice(-300) }));
   }
 
   /** Stop the managed server because the user (or plugin unload) asked. */
@@ -886,7 +888,7 @@ class OpenCodeManager {
       });
       const unlessStopped = async (work) => {
         const result = await Promise.race([work, stoppedNow]);
-        if (result === STOPPED) throw new Error(STOPPED_EARLY_MESSAGE);
+        if (result === STOPPED) throw new Error(stoppedEarlyMessage());
         return result;
       };
       if (this.isRunning()) {
@@ -898,25 +900,25 @@ class OpenCodeManager {
         if (await unlessStopped(this.answering(client))) return;
         // Say something before the second try: this is the one moment where
         // the check can look frozen for ten seconds with nothing on screen.
-        say("OpenCode is running but didn't answer a quick check. Asking once more...");
+        say(t("opencode-manager_0050"));
         await unlessStopped(sleep(1500));
         if (await unlessStopped(this.answering(client))) return;
-        say("OpenCode was still running but stopped answering, so restarting it fresh...");
+        say(t("opencode-manager_0051"));
         this.terminate();
         await sleep(1000);
       }
-      if ((this.stopMark || 0) !== stopped) throw new Error(STOPPED_EARLY_MESSAGE);
-      if (!Platform.isDesktopApp) throw new Error("OpenCode auto-setup needs the desktop app (it isn't available on mobile yet).");
+      if ((this.stopMark || 0) !== stopped) throw new Error(stoppedEarlyMessage());
+      if (!Platform.isDesktopApp) throw new Error(t("opencode-manager_0001"));
       if (!(await this.findBinary())) {
         if (this.tooNew) throw new Error(this.tooNewMessage());
         if (this.invalidPath) {
           const repaired = await this.repairManaged(progress);
           if (!repaired) throw new Error(this.folderPathMessage(this.invalidPath));
         } else {
-          throw new Error("OpenCode isn't set up yet. Open Settings > Study agent > AI and the assistant and press Download and install, or choose a copy you already have.");
+          throw new Error(t("opencode-manager_0052"));
         }
       }
-      if ((this.stopMark || 0) !== stopped) throw new Error(STOPPED_EARLY_MESSAGE);
+      if ((this.stopMark || 0) !== stopped) throw new Error(stoppedEarlyMessage());
       await this.start(progress, undefined, h.client ? hooks : undefined);
     })().finally(() => {
       if (stopWaiter) this.stopWaiters = this.stopWaiters.filter((waiter) => waiter !== stopWaiter);

@@ -18,6 +18,7 @@
  */
 const canvasMarkdown = require("./canvas-markdown");
 const canvasMap = require("./canvas-map");
+const { t, tp } = require("./strings");
 
 const COLUMN_GAP = 80;
 const CARD_GAP = 24;
@@ -62,10 +63,10 @@ function byLeftEdge(a, b) {
  */
 function deriveColumns(canvas) {
   if (!canvas || !Array.isArray(canvas.nodes) || !canvas.nodes.length) {
-    return { ok: false, reason: "empty", message: "That canvas is empty." };
+    return { ok: false, reason: "empty", message: t("canvas-kanban_0001") };
   }
   const cards = canvas.nodes.filter((node) => node.type !== "group");
-  if (!cards.length) return { ok: false, reason: "cards", message: "That canvas has no cards to arrange." };
+  if (!cards.length) return { ok: false, reason: "cards", message: t("canvas-kanban_0002") };
   const frames = canvas.nodes.filter((node) => node.type === "group").sort(byLeftEdge);
   const columns = [];
   const unassigned = [];
@@ -75,7 +76,7 @@ function deriveColumns(canvas) {
     frames.forEach((frame, index) => {
       columns.push({
         id: frame.id,
-        title: (frame.label || "").trim() || "Column " + (index + 1),
+        title: (frame.label || "").trim() || t("canvas-kanban_0005", { number: index + 1 }),
         x: frame.x,
         y: frame.y,
         width: widthOf(frame),
@@ -95,7 +96,7 @@ function deriveColumns(canvas) {
     for (const card of ordered) {
       const last = columns[columns.length - 1];
       if (last && card.x - last.anchor <= COLUMN_SNAP) last.cards.push(card);
-      else columns.push({ id: "column-" + (columns.length + 1), title: "Column " + (columns.length + 1), anchor: card.x, cards: [card] });
+      else columns.push({ id: "column-" + (columns.length + 1), title: t("canvas-kanban_0005", { number: columns.length + 1 }), anchor: card.x, cards: [card] });
     }
     for (const column of columns) {
       column.x = Math.min(...column.cards.map((card) => card.x));
@@ -117,13 +118,13 @@ function deriveColumns(canvas) {
 }
 
 function describe(derived) {
-  const head = derived.columns.length + (derived.columns.length === 1 ? " column" : " columns")
-    + ", " + derived.stats.cards + (derived.stats.cards === 1 ? " card" : " cards");
-  const names = derived.columns.map((column) => column.title + " (" + column.cards.length + ")");
-  const tail = derived.unassigned.length
-    ? "; " + derived.unassigned.length + (derived.unassigned.length === 1 ? " card is" : " cards are") + " unassigned"
-    : "";
-  return head + ": " + names.join(", ") + tail + ".";
+  const head = t("canvas-kanban_0006", {
+    columns: tp("canvas-kanban_0007", derived.columns.length),
+    cards: tp("canvas-kanban_0008", derived.stats.cards),
+  });
+  const names = derived.columns.map((column) => t("canvas-kanban_0009", { name: column.title, count: column.cards.length }));
+  const tail = derived.unassigned.length ? tp("canvas-kanban_0010", derived.unassigned.length) : "";
+  return t("canvas-kanban_0011", { head, names: names.join(", "), tail });
 }
 
 /** The readable structure: every column with its cards, then the unassigned cards. */
@@ -160,7 +161,7 @@ function restackColumns(raw) {
   try {
     data = JSON.parse(raw);
   } catch (error) {
-    return { ok: false, reason: "json", message: "That file is not JSON Canvas." };
+    return { ok: false, reason: "json", message: t("canvas-kanban_0003") };
   }
 
   const target = new Map();

@@ -1,50 +1,194 @@
 {
   "service-import_0001": {
     "en": "Evernote",
-    "ctx": "prop label: @496",
+    "ctx": "detected service label",
     "vars": [],
     "es": "Evernote"
   },
   "service-import_0002": {
     "en": "Google Keep",
-    "ctx": "prop label: @497",
+    "ctx": "detected service label",
     "vars": [],
     "es": "Google Keep"
   },
   "service-import_0003": {
     "en": "Google Keep",
-    "ctx": "prop label: @503",
+    "ctx": "detected service label",
     "vars": [],
     "es": "Google Keep"
   },
   "service-import_0004": {
     "en": "Roam",
-    "ctx": "prop label: @506",
+    "ctx": "detected service label",
     "vars": [],
     "es": "Roam"
   },
   "service-import_0005": {
     "en": "Airtable",
-    "ctx": "prop label: @508",
+    "ctx": "detected service label",
     "vars": [],
     "es": "Airtable"
   },
   "service-import_0006": {
     "en": "Airtable or Notion CSV",
-    "ctx": "prop label: @515",
+    "ctx": "detected service label",
     "vars": [],
     "es": "Airtable o Notion CSV"
   },
   "service-import_0007": {
     "en": "Bear",
-    "ctx": "prop label: @519",
+    "ctx": "detected service label",
     "vars": [],
     "es": "Bear"
   },
   "service-import_0008": {
     "en": "Notion",
-    "ctx": "prop label: @521",
+    "ctx": "detected service label",
     "vars": [],
     "es": "Notion"
+  },
+  "service-import_0009": {
+    "en": "That file is not an Evernote .enex export: it has no <en-export> notes.",
+    "ctx": "import refusal: Evernote file has no export root",
+    "vars": [],
+    "es": "Ese archivo no es una exportación .enex de Evernote: no tiene notas <en-export>."
+  },
+  "service-import_0010": {
+    "en": "That Evernote export contains no notes with a title or body.",
+    "ctx": "import refusal: Evernote export had no usable notes",
+    "vars": [],
+    "es": "Esa exportación de Evernote no contiene notas con título ni cuerpo."
+  },
+  "service-import_0011": {
+    "en": "That Google Keep export is not valid JSON.",
+    "ctx": "import refusal: Keep JSON parse error",
+    "vars": [],
+    "es": "Esa exportación de Google Keep no es JSON válido."
+  },
+  "service-import_0012": {
+    "en": "That Google Keep JSON is not a list of notes.",
+    "ctx": "import refusal: Keep JSON shape",
+    "vars": [],
+    "es": "Ese JSON de Google Keep no es una lista de notas."
+  },
+  "service-import_0013": {
+    "en": "That Google Keep export contains no notes (archived and trashed notes are skipped).",
+    "ctx": "import refusal: Keep export had no usable notes",
+    "vars": [],
+    "es": "Esa exportación de Google Keep no contiene notas (las archivadas y las de la papelera se omiten)."
+  },
+  "service-import_0014": {
+    "en": "That Google Keep HTML page has no note content.",
+    "ctx": "import refusal: Keep HTML page had no note body",
+    "vars": [],
+    "es": "Esa página HTML de Google Keep no tiene contenido de nota."
+  },
+  "service-import_0015": {
+    "en": "That CSV export has no data rows: it needs a header row and at least one record.",
+    "ctx": "import refusal: CSV has only a header",
+    "vars": [],
+    "es": "Esa exportación CSV no tiene filas de datos: necesita una fila de encabezado y al menos un registro."
+  },
+  "service-import_0016": {
+    "en": "That CSV export contains no records.",
+    "ctx": "import refusal: CSV produced no records",
+    "vars": [],
+    "es": "Esa exportación CSV no contiene registros."
+  },
+  "service-import_0017": {
+    "en": "That Airtable export is not valid JSON.",
+    "ctx": "import refusal: Airtable JSON parse error",
+    "vars": [],
+    "es": "Esa exportación de Airtable no es JSON válido."
+  },
+  "service-import_0018": {
+    "en": "That Airtable JSON is not a list of records.",
+    "ctx": "import refusal: Airtable JSON shape",
+    "vars": [],
+    "es": "Ese JSON de Airtable no es una lista de registros."
+  },
+  "service-import_0019": {
+    "en": "That Airtable export contains no records.",
+    "ctx": "import refusal: Airtable export produced no records",
+    "vars": [],
+    "es": "Esa exportación de Airtable no contiene registros."
+  },
+  "service-import_0020": {
+    "en": "That file is not a Bear Markdown export: it has no \"# Title\" line.",
+    "ctx": "import refusal: Bear file has no top heading",
+    "vars": [],
+    "es": "Ese archivo no es una exportación Markdown de Bear: no tiene una línea «# Título»."
+  },
+  "service-import_0021": {
+    "en": "That Roam export is not valid JSON.",
+    "ctx": "import refusal: Roam JSON parse error",
+    "vars": [],
+    "es": "Esa exportación de Roam no es JSON válido."
+  },
+  "service-import_0022": {
+    "en": "That Roam JSON is not a list of pages.",
+    "ctx": "import refusal: Roam JSON shape",
+    "vars": [],
+    "es": "Ese JSON de Roam no es una lista de páginas."
+  },
+  "service-import_0023": {
+    "en": "That Roam export contains no pages.",
+    "ctx": "import refusal: Roam export had no pages",
+    "vars": [],
+    "es": "Esa exportación de Roam no contiene páginas."
+  },
+  "service-import_0024": {
+    "en": "Bear's .textbundle/.textpack bundles are not imported: they hold attachments and binary resources this importer does not copy. Export the notes as Markdown instead.",
+    "ctx": "import refusal: Bear binary bundle",
+    "vars": [],
+    "es": "Los paquetes .textbundle/.textpack de Bear no se importan: contienen adjuntos y recursos binarios que este importador no copia. Exporta las notas como Markdown."
+  },
+  "service-import_0025": {
+    "en": "That file starts like JSON but cannot be read as JSON.",
+    "ctx": "import refusal: detection could not parse JSON",
+    "vars": [],
+    "es": "Ese archivo empieza como JSON pero no se puede leer como JSON."
+  },
+  "service-import_0026": {
+    "en": "That HTML page is not a Google Keep Takeout note (no note content container).",
+    "ctx": "import refusal: unknown HTML page",
+    "vars": [],
+    "es": "Esa página HTML no es una nota de Google Keep Takeout (no tiene contenedor de contenido de nota)."
+  },
+  "service-import_0027": {
+    "en": "That export is not one of the supported formats (Evernote .enex, Google Keep JSON/HTML, Airtable JSON/CSV, Notion CSV/Markdown, Bear Markdown, Roam JSON).",
+    "ctx": "import refusal: unsupported export",
+    "vars": [],
+    "es": "Esa exportación no es de los formatos admitidos (Evernote .enex, Google Keep JSON/HTML, Airtable JSON/CSV, Notion CSV/Markdown, Bear Markdown, Roam JSON)."
+  },
+  "service-import_0028": {
+    "en": "That export is empty.",
+    "ctx": "import refusal: empty text",
+    "vars": [],
+    "es": "Esa exportación está vacía."
+  },
+  "service-import_0029": {
+    "en": "That export contains no notes.",
+    "ctx": "import refusal: parser returned no records",
+    "vars": [],
+    "es": "Esa exportación no contiene notas."
+  },
+  "service-import_0030": {
+    "en": "Untitled note",
+    "ctx": "default title and file name for a note with no title",
+    "vars": [],
+    "es": "Nota sin título"
+  },
+  "service-import_0031": {
+    "en": "Untitled record",
+    "ctx": "default title for a database record with no title",
+    "vars": [],
+    "es": "Registro sin título"
+  },
+  "service-import_0032": {
+    "en": "That export format is not supported.",
+    "ctx": "import refusal: parser fallback for an unknown kind",
+    "vars": [],
+    "es": "Ese formato de exportación no es compatible."
   }
 }

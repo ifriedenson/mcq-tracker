@@ -15,7 +15,8 @@ const {
   normalizeTermDate,
 } = require("./calendar-model");
 const { openExternal, renderSettingsTabs } = require("./settings-ui");
-const { t, tp } = require("./strings");
+const { t, tp, currentLanguage } = require("./strings");
+const { localeFor } = require("./date-format");
 
 const CALENDAR_TABS = [
   { id: "about", label: t("calendar-settings_0100"), icon: "sparkles" },
@@ -132,7 +133,7 @@ function renderSchedules(containerEl, plugin, redisplay) {
   for (const src of cal.sources) {
     new Setting(containerEl)
       .setName(src.name)
-      .setDesc(t("calendar-settings_0129", { where: src.type === "url" ? src.url : src.path, synced: src.lastSync ? t("calendar-settings_0130", { date: new Date(src.lastSync).toLocaleDateString() }) : "" }))
+      .setDesc(t("calendar-settings_0129", { where: src.type === "url" ? src.url : src.path, synced: src.lastSync ? t("calendar-settings_0130", { date: new Intl.DateTimeFormat(localeFor(currentLanguage()), { dateStyle: "short" }).format(new Date(src.lastSync)) }) : "" }))
       .addToggle((field) =>
         field.setValue(!src.hidden).onChange(async (v) => {
           src.hidden = !v;
@@ -323,7 +324,7 @@ function renderCourses(containerEl, plugin, redisplay) {
     const card = containerEl.createDiv({ cls: "qt-settings-card qt-course-row" });
     const heading = new Setting(card)
       .setName(course.name || course.code)
-      .setDesc([course.code, course.semester, course.instructor].filter(Boolean).join(" · ") || "Course details");
+      .setDesc([course.code, course.semester, course.instructor].filter(Boolean).join(" · ") || t("calendar-settings_0132"));
     heading.addButton((b) =>
       b.setButtonText(t("calendar-settings_0052")).setWarning().onClick(async () => {
         cal.courses = cal.courses.filter((row) => row.id !== course.id);

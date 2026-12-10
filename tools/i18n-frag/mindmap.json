@@ -10,5 +10,43 @@
     "ctx": "prop text: @91",
     "vars": [],
     "es": "Mapa mental"
+  },
+  "mindmap_0003": {
+    "en": "Mind map",
+    "ctx": "root text fallback for a board with no heading",
+    "vars": [],
+    "es": "Mapa mental"
+  },
+  "mindmap_0004": {
+    "en": "A node needs text.",
+    "ctx": "add/rename refusal",
+    "vars": [],
+    "es": "Un nodo necesita texto."
+  },
+  "mindmap_0005": {
+    "en": "There is no node named “{name}”.",
+    "ctx": "node lookup refusal",
+    "vars": [
+      "name"
+    ],
+    "es": "No hay ningún nodo llamado «{name}»."
+  },
+  "mindmap_0006": {
+    "en": "The central node cannot be removed.",
+    "ctx": "remove refusal",
+    "vars": [],
+    "es": "El nodo central no se puede eliminar."
+  },
+  "mindmap_0007": {
+    "en": "The central node cannot be moved.",
+    "ctx": "move refusal",
+    "vars": [],
+    "es": "El nodo central no se puede mover."
+  },
+  "mindmap_0008": {
+    "en": "A node cannot move inside itself.",
+    "ctx": "move refusal",
+    "vars": [],
+    "es": "Un nodo no se puede mover dentro de sí mismo."
   }
 }

@@ -9,7 +9,8 @@ const { ItemView, Notice } = require("obsidian");
 const { VIEW_TYPE_FOCUS_DAY } = require("./constants");
 const { dueChipLabel, extractTaskWhen } = require("./task-dates");
 const { phaseLabel } = require("./pomodoro");
-const { t, tp } = require("./strings");
+const { t, tp, currentLanguage } = require("./strings");
+const { localeFor } = require("./date-format");
 const {
   addFocusTask,
   deleteFocusTask,
@@ -29,7 +30,7 @@ function fullDateLabel(key) {
   const [year, month, day] = String(key || "").split("-").map(Number);
   if (!year || !month || !day) return String(key || "");
   try {
-    return new Intl.DateTimeFormat(undefined, { dateStyle: "full" }).format(new Date(year, month - 1, day));
+    return new Intl.DateTimeFormat(localeFor(currentLanguage()), { dateStyle: "full" }).format(new Date(year, month - 1, day));
   } catch (error) {
     return String(key);
   }
@@ -127,7 +128,7 @@ class FocusDayView extends ItemView {
       const day = grid.createEl("button", {
         cls: `qt-focus-date${cell.today ? " is-today" : ""}`,
         text: cell.label,
-        attr: { "aria-label": cell.today ? `${fullDateLabel(cell.key)}, today` : fullDateLabel(cell.key) },
+        attr: { "aria-label": cell.today ? t("focus-day-view_0035", { date: fullDateLabel(cell.key) }) : fullDateLabel(cell.key) },
       });
       if (cell.today) day.setAttr("aria-current", "date");
       day.addEventListener("click", () => this.openDay(cell.key));
@@ -143,11 +144,11 @@ class FocusDayView extends ItemView {
     try {
       const result = await this.plugin.openDailyNote(dateKey);
       if (!result) return null;
-      this.say(result.created ? `Created ${result.path}.` : `Opened ${result.path}.`);
+      this.say(result.created ? t("focus-day-view_0036", { path: result.path }) : t("focus-day-view_0037", { path: result.path }));
       this.clearDayMessageSoon();
       return result;
     } catch (error) {
-      this.say(`Could not open the daily note: ${error && error.message ? error.message : error}`);
+      this.say(t("focus-day-view_0038", { detail: error && error.message ? error.message : error }));
       return null;
     }
   }
@@ -218,7 +219,7 @@ class FocusDayView extends ItemView {
       await this.plugin.skipPomodoro();
       this.render("focus:skip");
     });
-    const adjust = actions.createEl("button", { text: this.adjusting ? "Close" : "Adjust" });
+    const adjust = actions.createEl("button", { text: this.adjusting ? t("focus-day-view_0039") : t("focus-day-view_0040") });
     adjust.addEventListener("click", () => {
       this.adjusting = !this.adjusting;
       this.render("focus:adjust");

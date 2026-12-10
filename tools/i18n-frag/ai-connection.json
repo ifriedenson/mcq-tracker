@@ -23,5 +23,125 @@
       "why"
     ],
     "es": "{where} {why}"
+  },
+  "ai-connection_0004": {
+    "en": "{friendly} Press Install OpenCode above, or choose Direct API key.",
+    "es": "{friendly} Pulsa Instalar OpenCode arriba o elige Clave de API directa.",
+    "ctx": "openCodeProblem append",
+    "vars": []
+  },
+  "ai-connection_0005": {
+    "en": "The plugin-managed OpenCode server isn't reachable. Press Test again; if it still fails, switch AI backend to Direct API or paste questions instead.",
+    "es": "No se puede acceder al servidor OpenCode gestionado por el plugin. Pulsa Probar otra vez; si sigue fallando, cambia el motor de IA a API directa o pega las preguntas.",
+    "ctx": "openCodeProblem unreachable",
+    "vars": []
+  },
+  "ai-connection_0006": {
+    "en": "{friendly} Press Test again; the plugin manages this local server. If it still fails, switch AI backend to Direct API or paste questions instead.",
+    "es": "{friendly} Pulsa Probar otra vez; el plugin gestiona este servidor local. Si sigue fallando, cambia el motor de IA a API directa o pega las preguntas.",
+    "ctx": "openCodeProblem managed",
+    "vars": []
+  },
+  "ai-connection_0007": {
+    "en": "{friendly} Press Test OpenCode again; if it still fails, choose Direct API key or paste questions instead.",
+    "es": "{friendly} Pulsa Probar OpenCode otra vez; si sigue fallando, elige Clave de API directa o pega las preguntas.",
+    "ctx": "openCodeProblem manual",
+    "vars": []
+  },
+  "ai-connection_0008": {
+    "en": "{friendly} Check that the whole key was pasted, or create a new one with Create a key.",
+    "es": "{friendly} Comprueba que se pegó la clave completa o crea una nueva con Crear una clave.",
+    "ctx": "connectionProblem 401 can create",
+    "vars": []
+  },
+  "ai-connection_0009": {
+    "en": "{friendly} Check that the whole key was pasted.",
+    "es": "{friendly} Comprueba que se pegó la clave completa.",
+    "ctx": "connectionProblem 401",
+    "vars": []
+  },
+  "ai-connection_0010": {
+    "en": "{friendly} Paste questions instead (it works offline), or try again when you're back online.",
+    "es": "{friendly} Pega las preguntas (funciona sin conexión) o inténtalo de nuevo cuando vuelvas a estar en línea.",
+    "ctx": "connectionProblem network",
+    "vars": []
+  },
+  "ai-connection_0011": {
+    "en": "{friendly} Try another provider, or paste questions instead (it works offline).",
+    "es": "{friendly} Prueba otro proveedor o pega las preguntas (funciona sin conexión).",
+    "ctx": "connectionProblem model list",
+    "vars": []
+  },
+  "ai-connection_0012": {
+    "en": "{friendly} Create a key, then paste it above.",
+    "es": "{friendly} Crea una clave y pégala arriba.",
+    "ctx": "connectionProblem no key",
+    "vars": []
+  },
+  "ai-connection_0013": {
+    "en": "{friendly} Add the server's address above.",
+    "es": "{friendly} Añade la dirección del servidor arriba.",
+    "ctx": "connectionProblem base url",
+    "vars": []
+  },
+  "ai-connection_0014": {
+    "en": "OpenCode setup is not available on this device.",
+    "es": "La configuración de OpenCode no está disponible en este dispositivo.",
+    "ctx": "ensureOpenCodeClient",
+    "vars": []
+  },
+  "ai-connection_0015": {
+    "en": "The OpenCode installer is not available.",
+    "es": "El instalador de OpenCode no está disponible.",
+    "ctx": "ensureOpenCodeClient",
+    "vars": []
+  },
+  "ai-connection_0016": {
+    "en": "OpenCode has no AI provider connected yet. Choose a provider and paste a key above, or add one in OpenCode.",
+    "es": "OpenCode aún no tiene ningún proveedor de IA conectado. Elige un proveedor y pega una clave arriba, o añade uno en OpenCode.",
+    "ctx": "testOpenCode",
+    "vars": []
+  },
+  "ai-connection_0017": {
+    "en": "Paste a provider key first.",
+    "es": "Pega primero una clave de proveedor.",
+    "ctx": "saveOpenCodeProviderKey",
+    "vars": []
+  },
+  "ai-connection_0018": {
+    "en": "Choose an OpenCode provider first.",
+    "es": "Elige primero un proveedor de OpenCode.",
+    "ctx": "saveOpenCodeProviderKey",
+    "vars": []
+  },
+  "ai-connection_0019": {
+    "en": "OpenCode is the small program this plugin starts for you; it is not answering right now.",
+    "es": "OpenCode es el pequeño programa que este plugin inicia por ti; ahora mismo no responde.",
+    "ctx": "openCodeStatus where managed",
+    "vars": []
+  },
+  "ai-connection_0020": {
+    "en": "OpenCode is the program this plugin talks to, and it is not answering right now.",
+    "es": "OpenCode es el programa con el que habla este plugin y ahora mismo no responde.",
+    "ctx": "openCodeStatus where manual",
+    "vars": []
+  },
+  "ai-connection_0021": {
+    "en": "Runtime model discovery is available for Direct AI. Choose Direct API in the AI settings.",
+    "es": "La búsqueda de modelos en tiempo de ejecución está disponible para IA directa. Elige API directa en los ajustes de IA.",
+    "ctx": "fetchModels",
+    "vars": []
+  },
+  "ai-connection_0022": {
+    "en": "Test connection here checks Direct API. OpenCode has its own Test in AI settings.",
+    "es": "Probar conexión aquí comprueba la API directa. OpenCode tiene su propia prueba en los ajustes de IA.",
+    "ctx": "testConnection",
+    "vars": []
+  },
+  "ai-connection_0023": {
+    "en": "Choose a model first. Fetch models fills this in for you.",
+    "es": "Elige primero un modelo. Buscar modelos lo rellena por ti.",
+    "ctx": "testConnection",
+    "vars": []
   }
 }

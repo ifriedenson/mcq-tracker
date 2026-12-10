@@ -161,5 +161,20 @@
     "es": "Examen CBT",
     "ctx": "default title",
     "vars": []
+  },
+  "cbt-exam_0023": {
+    "en": "General",
+    "es": "General",
+    "ctx": "default question topic",
+    "vars": []
+  },
+  "cbt-exam_0024": {
+    "en": "Question {n}: {issue}",
+    "es": "Pregunta {n}: {issue}",
+    "ctx": "CBT parse issue prefix",
+    "vars": [
+      "n",
+      "issue"
+    ]
   }
 }

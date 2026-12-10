@@ -1,8 +1,82 @@
 {
-  "study-bundle_0001": {
-    "en": "export",
-    "ctx": "prop text : @21",
+  "study-bundle_0002": {
+    "en": "# MCQ Tracker study bundle",
+    "ctx": "bundle README heading",
     "vars": [],
-    "es": "exportar"
+    "es": "# Paquete de estudio de MCQ Tracker"
+  },
+  "study-bundle_0003": {
+    "en": "Exported {date}{scope} with MCQ Tracker {version}.",
+    "ctx": "bundle README line",
+    "vars": [
+      "date",
+      "scope",
+      "version"
+    ],
+    "es": "Exportado el {date}{scope} con MCQ Tracker {version}."
+  },
+  "study-bundle_0004": {
+    "en": " from the `{folder}` folder",
+    "ctx": "bundle README scope",
+    "vars": [
+      "folder"
+    ],
+    "es": " desde la carpeta `{folder}`"
+  },
+  "study-bundle_0005": {
+    "en": "Every note is an unchanged Markdown copy, so its properties (including `history`, `next_review` and `srs`) are preserved.",
+    "ctx": "bundle README paragraph",
+    "vars": [],
+    "es": "Cada nota es una copia Markdown sin cambios, así que se conservan sus propiedades (incluidas `history`, `next_review` y `srs`)."
+  },
+  "study-bundle_0006": {
+    "en": "To restore, extract the folder back into a vault and rescan; the notes are ordinary question and card notes.",
+    "ctx": "bundle README paragraph",
+    "vars": [],
+    "es": "Para restaurar, extrae la carpeta de nuevo en un almacén y vuelve a escanear; las notas son notas de pregunta y de tarjeta normales."
+  },
+  "study-bundle_0007": {
+    "en": "`manifest.json` records each original vault path. Images, audio and PDFs stay in the vault and are not bundled.",
+    "ctx": "bundle README paragraph",
+    "vars": [],
+    "es": "`manifest.json` registra cada ruta original del almacén. Las imágenes, el audio y los PDF permanecen en el almacén y no se incluyen."
+  },
+  "study-bundle_readme_question.one": {
+    "en": "{count} question note under `questions/`",
+    "ctx": "bundle README bullet",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} nota de pregunta en `questions/`"
+  },
+  "study-bundle_readme_question.other": {
+    "en": "{count} question notes under `questions/`",
+    "ctx": "bundle README bullet",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} notas de pregunta en `questions/`"
+  },
+  "study-bundle_readme_card.one": {
+    "en": "{count} card note under `cards/`",
+    "ctx": "bundle README bullet",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} nota de tarjeta en `cards/`"
+  },
+  "study-bundle_readme_card.other": {
+    "en": "{count} card notes under `cards/`",
+    "ctx": "bundle README bullet",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} notas de tarjeta en `cards/`"
+  },
+  "study-bundle_0008": {
+    "en": "(development build)",
+    "ctx": "bundle README version fallback",
+    "vars": [],
+    "es": "(compilación de desarrollo)"
   }
 }

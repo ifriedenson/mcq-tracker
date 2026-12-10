@@ -532,5 +532,68 @@
     "es": "La práctica y el repaso funcionan en cuanto se activa MCQ Tracker. Las herramientas opcionales están agrupadas abajo para no estorbar.",
     "ctx": "overview copy (human)",
     "vars": []
+  },
+  "settings-global_0089": {
+    "en": "Study tools",
+    "ctx": "disclosure title",
+    "vars": [],
+    "es": "Herramientas de estudio"
+  },
+  "settings-global_0090": {
+    "en": "Optional tools with their own settings. Open one to turn it on or configure it.",
+    "ctx": "disclosure description",
+    "vars": [],
+    "es": "Herramientas opcionales con sus propios ajustes. Abre una para activarla o configurarla."
+  },
+  "settings-global_0091": {
+    "en": "Feedback and support",
+    "ctx": "disclosure title",
+    "vars": [],
+    "es": "Comentarios y soporte"
+  },
+  "settings-global_0092": {
+    "en": "Optional links and one feedback button. Nothing opens or is submitted automatically.",
+    "ctx": "disclosure description",
+    "vars": [],
+    "es": "Enlaces opcionales y un botón de comentarios. Nada se abre ni se envía automáticamente."
+  },
+  "settings-global_0093": {
+    "en": "Reminder details",
+    "ctx": "disclosure title",
+    "vars": [],
+    "es": "Detalles del recordatorio"
+  },
+  "settings-global_0094": {
+    "en": "Time, desktop delivery and today's dismissal.",
+    "ctx": "disclosure description",
+    "vars": [],
+    "es": "Hora, entrega en el escritorio y descarte de hoy."
+  },
+  "settings-global_0095": {
+    "en": "{on} of {total} on",
+    "ctx": "disclosure status",
+    "vars": [
+      "on",
+      "total"
+    ],
+    "es": "{on} de {total} activadas"
+  },
+  "settings-global_0096": {
+    "en": "Optional",
+    "ctx": "disclosure status",
+    "vars": [],
+    "es": "Opcional"
+  },
+  "settings-global_0097": {
+    "en": "On",
+    "ctx": "disclosure status",
+    "vars": [],
+    "es": "Activado"
+  },
+  "settings-global_0098": {
+    "en": "Off",
+    "ctx": "disclosure status",
+    "vars": [],
+    "es": "Desactivado"
   }
 }

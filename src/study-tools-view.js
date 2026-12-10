@@ -8,7 +8,8 @@ const { ItemView, Notice } = require("obsidian");
 const { VIEW_TYPE_STUDY_TOOLS } = require("./constants");
 const { localDate, str } = require("./util");
 const { cornellTemplate } = require("./cornell");
-const { t, tp } = require("./strings");
+const { t, tp, currentLanguage } = require("./strings");
+const { localeFor } = require("./date-format");
 
 /*
  * Section labels resolve through their stored key: TABS is built once at
@@ -107,7 +108,7 @@ class StudyToolsView extends ItemView {
     const [year, month, day] = String(key || "").split("-").map(Number);
     if (!year || !month || !day) return String(key || "");
     try {
-      return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", year: "numeric" }).format(new Date(year, month - 1, day));
+      return new Intl.DateTimeFormat(localeFor(currentLanguage()), { month: "short", day: "numeric", year: "numeric" }).format(new Date(year, month - 1, day));
     } catch (error) {
       return String(key);
     }
@@ -189,9 +190,9 @@ class StudyToolsView extends ItemView {
       card.createDiv({ cls: "qt-study-stat-value", text: String(value) });
       card.createDiv({ cls: "qt-study-stat-label", text: label });
     };
-    if (data.studyGoals.enabled) stat(summary.open, "open goals");
-    if (data.lectureLog.enabled) stat(lectures.length, "lectures logged");
-    if (data.cornellNotes.enabled) stat("Ready", "Cornell notes");
+    if (data.studyGoals.enabled) stat(summary.open, t("study-tools-view_0066"));
+    if (data.lectureLog.enabled) stat(lectures.length, t("study-tools-view_0067"));
+    if (data.cornellNotes.enabled) stat(t("study-tools-view_0068"), t("study-tools-view_0069"));
     if (!data.studyGoals.enabled && !data.lectureLog.enabled && !data.cornellNotes.enabled) {
       root.createDiv({ cls: "qt-study-empty", text: t("study-tools-view_0012") });
       return;
@@ -244,9 +245,9 @@ class StudyToolsView extends ItemView {
     guide.createEl("h3", { text: t("study-tools-view_0022") });
     const steps = guide.createDiv({ cls: "qt-study-guide-steps" });
     for (const [number, title, copy] of [
-      ["1", "Capture", "Log a lecture after class or set one concrete study goal."],
-      ["2", "Review", "Use Cornell cues in your notes to test recall instead of rereading."],
-      ["3", "Continue", "Today surfaces the next lecture and open goal so you know where to start."],
+      ["1", t("study-tools-view_0070"), t("study-tools-view_0071")],
+      ["2", t("study-tools-view_0072"), t("study-tools-view_0073")],
+      ["3", t("study-tools-view_0074"), t("study-tools-view_0075")],
     ]) {
       const step = steps.createDiv({ cls: "qt-study-step" });
       step.createDiv({ cls: "qt-study-step-number", text: number });
@@ -281,10 +282,10 @@ class StudyToolsView extends ItemView {
     const card = root.createDiv({ cls: "qt-study-card" });
     card.createEl("h3", { text: t("study-tools-view_0023") });
     const form = card.createDiv({ cls: "qt-study-form" });
-    const title = this.renderField(form, "Goal", "text", "Finish the biology unit 3 practice set");
-    const course = this.renderField(form, "Course", "text", "Biology");
-    const target = this.renderField(form, "Target minutes", "number", "60", "60");
-    const due = this.renderField(form, "Due date", "date", "", "");
+    const title = this.renderField(form, t("study-tools-view_0076"), "text", t("study-tools-view_0084"));
+    const course = this.renderField(form, t("study-tools-view_0077"), "text", t("study-tools-view_0085"));
+    const target = this.renderField(form, t("study-tools-view_0078"), "number", "60", "60");
+    const due = this.renderField(form, t("study-tools-view_0079"), "date", "", "");
     const actions = card.createDiv({ cls: "qt-row qt-study-actions" });
     const addGoal = actions.createEl("button", { text: t("study-tools-view_0024"), cls: "mod-cta" });
     addGoal.addEventListener("click", async () => {
@@ -295,11 +296,11 @@ class StudyToolsView extends ItemView {
         due: due.value,
       });
       if (!goal) {
-        this.saveMessage("Add a goal name first.");
+        this.saveMessage(t("study-tools-view_0088"));
         this.render("focus:goal-add");
         return;
       }
-      this.saveMessage("Goal added.");
+      this.saveMessage(t("study-tools-view_0089"));
       this.render("focus:goal-add");
     });
     this.claimFocus("focus:goal-add", addGoal);
@@ -309,7 +310,7 @@ class StudyToolsView extends ItemView {
         const goal = examGoalFromPlan(this.plugin.studyPlan(), localDate());
         if (!goal) return;
         await this.plugin.addStudyGoal(goal);
-        this.saveMessage("Exam goal added.");
+        this.saveMessage(t("study-tools-view_0090"));
         this.render("focus:goal-exam");
       });
       this.claimFocus("focus:goal-exam", exam);
@@ -384,10 +385,10 @@ class StudyToolsView extends ItemView {
     const addCard = root.createDiv({ cls: "qt-study-card" });
     addCard.createEl("h3", { text: t("study-tools-view_0032") });
     const form = addCard.createDiv({ cls: "qt-study-form" });
-    const course = this.renderField(form, "Course", "text", "Biology");
-    const date = this.renderField(form, "Date", "date", "", localDate());
-    const title = this.renderField(form, "Lecture", "text", "Cellular respiration");
-    const topics = this.renderField(form, "Topics", "text", "glycolysis, Krebs cycle");
+    const course = this.renderField(form, t("study-tools-view_0077"), "text", t("study-tools-view_0085"));
+    const date = this.renderField(form, t("study-tools-view_0080"), "date", "", localDate());
+    const title = this.renderField(form, t("study-tools-view_0081"), "text", t("study-tools-view_0086"));
+    const topics = this.renderField(form, t("study-tools-view_0082"), "text", t("study-tools-view_0087"));
     const actions = addCard.createDiv({ cls: "qt-row qt-study-actions" });
     const addLecture = actions.createEl("button", { text: t("study-tools-view_0033"), cls: "mod-cta" });
     addLecture.addEventListener("click", async () => {
@@ -398,11 +399,11 @@ class StudyToolsView extends ItemView {
         topics: topics.value,
       });
       if (!lecture) {
-        this.saveMessage("Add a course, a real date and a lecture title.");
+        this.saveMessage(t("study-tools-view_0091"));
         this.render("focus:lecture-add");
         return;
       }
-      this.saveMessage("Lecture added.");
+      this.saveMessage(t("study-tools-view_0092"));
       this.render("focus:lecture-add");
     });
     this.claimFocus("focus:lecture-add", addLecture);
@@ -419,13 +420,13 @@ class StudyToolsView extends ItemView {
       const parsed = parseLectureLines(textarea.value);
       if (!parsed.lectures.length) {
         this.issues = parsed.issues;
-        this.saveMessage("No lectures were added.");
+        this.saveMessage(t("study-tools-view_0093"));
         this.render("focus:lecture-bulk");
         return;
       }
       const added = await this.plugin.addStudyLectures(parsed.lectures);
       this.issues = parsed.issues;
-      this.saveMessage(`Added ${added} lecture${added === 1 ? "" : "s"}.`);
+      this.saveMessage(tp("study-tools-view_0094", added));
       this.render("focus:lecture-bulk");
     });
     this.claimFocus("focus:lecture-bulk", addBulk);
@@ -452,8 +453,8 @@ class StudyToolsView extends ItemView {
         ? this.plugin.lecturePracticeSummary(lecture.id)
         : { cards: 0, questions: 0 };
       const linked = [];
-      if (generated.cards) linked.push(`${generated.cards} card${generated.cards === 1 ? "" : "s"}`);
-      if (generated.questions) linked.push(`${generated.questions} question${generated.questions === 1 ? "" : "s"}`);
+      if (generated.cards) linked.push(tp("study-tools-view_0097", generated.cards));
+      if (generated.questions) linked.push(tp("study-tools-view_0098", generated.questions));
       main.createDiv({
         cls: "qt-study-row-meta",
         text: t("study-tools-view_0058", { course: lecture.course, date: this.dateLabel(lecture.date), topics: lecture.topics ? ` · ${lecture.topics}` : "", compiled: lecture.processed ? (lecture.processedOn ? t("study-tools-view_0055", { date: this.dateLabel(lecture.processedOn) }) : t("study-tools-view_0054")) : t("study-tools-view_0056"), linked: linked.length ? t("study-tools-view_0057", { items: linked.join(", ") }) : "" }),
@@ -475,19 +476,19 @@ class StudyToolsView extends ItemView {
     const card = root.createDiv({ cls: "qt-study-card" });
     card.createEl("h3", { text: t("study-tools-view_0042") });
     const form = card.createDiv({ cls: "qt-study-form" });
-    const title = this.renderField(form, "Title", "text", "Cellular respiration");
-    const course = this.renderField(form, "Course", "text", "Biology");
+    const title = this.renderField(form, t("study-tools-view_0083"), "text", t("study-tools-view_0086"));
+    const course = this.renderField(form, t("study-tools-view_0077"), "text", t("study-tools-view_0085"));
     const actions = card.createDiv({ cls: "qt-row qt-study-actions" });
     const create = actions.createEl("button", { text: t("study-tools-view_0043"), cls: "mod-cta" });
     create.addEventListener("click", async () => {
       if (!str(title.value).trim()) {
-        this.saveMessage("Add a title first.");
+        this.saveMessage(t("study-tools-view_0095"));
         this.render("focus:cornell-create");
         return;
       }
       try {
         const file = await this.plugin.createCornellNote({ title: title.value, course: course.value });
-        this.saveMessage(`Created ${file.path}.`);
+        this.saveMessage(t("study-tools-view_0096", { path: file.path }));
         this.render("focus:cornell-create");
       } catch (e) {
         new Notice(t("study-tools-view_0060", { detail: str(e && e.message ? e.message : e) }));
@@ -499,7 +500,7 @@ class StudyToolsView extends ItemView {
     guide.createEl("h3", { text: t("study-tools-view_0044") });
     guide.createDiv({ cls: "qt-hint", text: t("study-tools-view_0045") });
     const pre = guide.createEl("pre", { cls: "qt-study-template" });
-    pre.setText(cornellTemplate("Cellular respiration", "Biology"));
+    pre.setText(cornellTemplate(t("study-tools-view_0086"), t("study-tools-view_0085")));
   }
 }
 

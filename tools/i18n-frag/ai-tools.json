@@ -1,1 +1,147 @@
-{}
+{
+  "ai-tools_0001": {
+    "en": "A question needs at least five characters.",
+    "ctx": "proposal error",
+    "vars": [],
+    "es": "Una pregunta necesita al menos cinco caracteres."
+  },
+  "ai-tools_0002": {
+    "en": "A question needs at least two choices.",
+    "ctx": "proposal error",
+    "vars": [],
+    "es": "Una pregunta necesita al menos dos opciones."
+  },
+  "ai-tools_0003": {
+    "en": "A question needs an answer.",
+    "ctx": "proposal error",
+    "vars": [],
+    "es": "Una pregunta necesita una respuesta."
+  },
+  "ai-tools_0004": {
+    "en": "A card needs both a front and a back.",
+    "ctx": "proposal error",
+    "vars": [],
+    "es": "Una tarjeta necesita un anverso y un reverso."
+  },
+  "ai-tools_0005": {
+    "en": "update_section needs a Markdown note path.",
+    "ctx": "proposal error",
+    "vars": [],
+    "es": "update_section necesita una ruta de nota Markdown."
+  },
+  "ai-tools_0006": {
+    "en": "update_section needs content.",
+    "ctx": "proposal error",
+    "vars": [],
+    "es": "update_section necesita contenido."
+  },
+  "ai-tools_0007": {
+    "en": "A tool block was not valid JSON.",
+    "ctx": "parse error",
+    "vars": [],
+    "es": "Un bloque de herramienta no era JSON válido."
+  },
+  "ai-tools_0008": {
+    "en": "Unknown tool: {tool}.",
+    "ctx": "proposal error",
+    "vars": [
+      "tool"
+    ],
+    "es": "Herramienta desconocida: {tool}."
+  },
+  "ai-tools_0009": {
+    "en": "(missing)",
+    "ctx": "missing tool placeholder",
+    "vars": [],
+    "es": "(falta)"
+  },
+  "ai-tools_0010": {
+    "en": "Heading \"{heading}\" is not on the allowed list.",
+    "ctx": "proposal error",
+    "vars": [
+      "heading"
+    ],
+    "es": "El encabezado \"{heading}\" no está en la lista permitida."
+  },
+  "ai-tools_0011": {
+    "en": "Heading \"{name}\" is not allowed.",
+    "ctx": "replaceSection error",
+    "vars": [
+      "name"
+    ],
+    "es": "El encabezado \"{name}\" no está permitido."
+  },
+  "ai-tools_0012": {
+    "en": "This note has no \"## {name}\" section.",
+    "ctx": "replaceSection error",
+    "vars": [
+      "name"
+    ],
+    "es": "Esta nota no tiene una sección \"## {name}\"."
+  },
+  "ai-tools_0013": {
+    "en": "Question: {question}",
+    "ctx": "proposal preview",
+    "vars": [
+      "question"
+    ],
+    "es": "Pregunta: {question}"
+  },
+  "ai-tools_0014": {
+    "en": "  {letter}. {choice}",
+    "ctx": "proposal preview choice line",
+    "vars": [
+      "letter",
+      "choice"
+    ],
+    "es": "  {letter}. {choice}"
+  },
+  "ai-tools_0015": {
+    "en": "Answer: {answer}",
+    "ctx": "proposal preview",
+    "vars": [
+      "answer"
+    ],
+    "es": "Respuesta: {answer}"
+  },
+  "ai-tools_0016": {
+    "en": "Explanation: {explanation}",
+    "ctx": "proposal preview",
+    "vars": [
+      "explanation"
+    ],
+    "es": "Explicación: {explanation}"
+  },
+  "ai-tools_0017": {
+    "en": "Front: {front}",
+    "ctx": "proposal preview",
+    "vars": [
+      "front"
+    ],
+    "es": "Anverso: {front}"
+  },
+  "ai-tools_0018": {
+    "en": "Back: {back}",
+    "ctx": "proposal preview",
+    "vars": [
+      "back"
+    ],
+    "es": "Reverso: {back}"
+  },
+  "ai-tools_0019": {
+    "en": "Note: {path}",
+    "ctx": "proposal preview",
+    "vars": [
+      "path"
+    ],
+    "es": "Nota: {path}"
+  },
+  "ai-tools_0020": {
+    "en": "Section: {heading}",
+    "ctx": "proposal preview",
+    "vars": [
+      "heading"
+    ],
+    "es": "Sección: {heading}"
+  }
+}

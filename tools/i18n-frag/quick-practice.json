@@ -1,1 +1,30 @@
-{}
+{
+  "quick-practice_0001": {
+    "en": "Use either minutes= or count=, not both.",
+    "ctx": "quick practice shortcut error",
+    "vars": [],
+    "es": "Usa minutes= o count=, pero no ambos."
+  },
+  "quick-practice_0002": {
+    "en": "minutes must be one of {options}.",
+    "ctx": "quick practice shortcut error",
+    "vars": [
+      "options"
+    ],
+    "es": "minutes debe ser uno de {options}."
+  },
+  "quick-practice_0003": {
+    "en": "count must be one of {options}.",
+    "ctx": "quick practice shortcut error",
+    "vars": [
+      "options"
+    ],
+    "es": "count debe ser uno de {options}."
+  },
+  "quick-practice_0004": {
+    "en": "course must be 80 characters or fewer.",
+    "ctx": "quick practice shortcut error",
+    "vars": [],
+    "es": "course debe tener 80 caracteres o menos."
+  }
+}

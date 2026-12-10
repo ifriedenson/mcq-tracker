@@ -8,29 +8,33 @@
  */
 
 const { escapeHtml } = require("./util");
+const { t, tp, currentLanguage } = require("./strings");
 
 function printSummary(scene) {
   const curves = Array.isArray(scene && scene.curves) ? scene.curves.length : 0;
   const points = Array.isArray(scene && scene.points) ? scene.points.length : 0;
-  return `3D view with ${curves} curve${curves === 1 ? "" : "s"} and ${points} point${points === 1 ? "" : "s"}.`;
+  return t("graph-3d-export_0003", {
+    curves: `${curves} ${tp("graph-3d-export_0005", curves)}`,
+    points: `${points} ${tp("graph-3d-export_0006", points)}`,
+  });
 }
 
 function printDocument(scene) {
   const source = scene || {};
   const dataUrl = String(source.dataUrl || "");
   if (!/^data:image\/(png|jpeg);base64,/i.test(dataUrl)) {
-    return { ok: false, reason: "canvas", message: "The 3D canvas did not produce an image to print." };
+    return { ok: false, reason: "canvas", message: t("graph-3d-export_0001") };
   }
   const expressions = Array.isArray(source.expressions) ? source.expressions.map((text) => String(text || "").trim()).filter(Boolean) : [];
-  if (!expressions.length) return { ok: false, reason: "empty", message: "Add a surface or curve before printing the 3D view." };
-  const title = String(source.title || "MCQ Tracker 3D view");
+  if (!expressions.length) return { ok: false, reason: "empty", message: t("graph-3d-export_0002") };
+  const title = String(source.title || t("graph-3d-export_0004"));
   const summary = String(source.summary || printSummary(source));
   const list = expressions.map((text) => `<li><code>${escapeHtml(text)}</code></li>`).join("");
   return {
     ok: true,
     expressions,
     html: `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>${escapeHtml(title)}</title>
+<html lang="${currentLanguage() === "es" ? "es" : "en"}"><head><meta charset="utf-8"><title>${escapeHtml(title)}</title>
 <style>
 @page { margin: 16mm; }
 body { color: #111; font: 13px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; }
@@ -43,7 +47,7 @@ code { font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; white-spac
 </style></head><body>
 <h1>${escapeHtml(title)}</h1>
 <p>${escapeHtml(summary)}</p>
-<img src="${escapeHtml(dataUrl)}" alt="Rendered 3D scene">
+<img src="${escapeHtml(dataUrl)}" alt="${escapeHtml(t("graph-3d-export_0007"))}">
 <ul>${list}</ul>
 </body></html>`,
   };

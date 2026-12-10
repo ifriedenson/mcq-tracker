@@ -11,15 +11,30 @@
  * AP Classroom, so no separate AP Daily URL is shipped.
  */
 
+const { t } = require("./strings");
+
 const AP_RESOURCES_CHECKED_ON = "2026-10-29";
 
+/* Getters so a language switch is read at render time, not at load time. */
 const AP_RESOURCE_TYPES = {
-  course: "Course page",
-  exam: "Exam format",
-  practice: "Released FRQs",
-  students: "Dates and registration",
-  account: "AP Classroom",
-  calendar: "Exam calendar",
+  get course() {
+    return t("ap-resources_0016");
+  },
+  get exam() {
+    return t("ap-resources_0017");
+  },
+  get practice() {
+    return t("ap-resources_0018");
+  },
+  get students() {
+    return t("ap-resources_0019");
+  },
+  get account() {
+    return t("ap-resources_0020");
+  },
+  get calendar() {
+    return t("ap-resources_0021");
+  },
 };
 
 const AP_RESOURCE_COURSES = [
@@ -73,11 +88,10 @@ const AP_RESOURCE_COURSES = [
   },
 ];
 
-const AP_RESOURCE_POLICY = [
-  "This is a link index, not a copy of AP material. Prompts, rubrics, videos and question banks stay on College Board's sites.",
-  "AP Classroom and AP Videos need your own College Board account. The plugin never signs in, scrapes or stores that content.",
-  "AP is a trademark of the College Board. This plugin is not affiliated with or endorsed by the College Board.",
-];
+/** The three policy lines, read in the active language each time they are drawn. */
+function apResourcePolicy() {
+  return [t("ap-resources_0013"), t("ap-resources_0014"), t("ap-resources_0015")];
+}
 
 function apCentral(slug, suffix) {
   return `https://apcentral.collegeboard.org/courses/${slug}${suffix || ""}`;
@@ -97,43 +111,43 @@ function resourcesForCourse(courseId) {
       {
         id: "course-page",
         type: "course",
-        title: `${course.name} on AP Central`,
-        description: "The official course home: course and exam description, unit guides, teacher resources and the current exam overview.",
+        title: t("ap-resources_0001", { course: course.name }),
+        description: t("ap-resources_0012"),
         url: apCentral(course.slug),
       },
       {
         id: "exam-format",
         type: "exam",
-        title: "Exam format and section weights",
-        description: "Official section structure, timing, question counts, calculator rules and the exam date for this course.",
+        title: t("ap-resources_0002"),
+        description: t("ap-resources_0003"),
         url: apCentral(course.slug, "/exam"),
       },
       {
         id: "released-frqs",
         type: "practice",
-        title: "Released free-response questions",
-        description: "Past free-response questions with scoring guidelines, sample student responses and reader commentary. Use these for timed practice and self-grading.",
+        title: t("ap-resources_0004"),
+        description: t("ap-resources_0005"),
         url: apCentral(course.slug, "/exam/past-exam-questions"),
       },
       {
         id: "ap-students",
         type: "students",
-        title: `${course.name} on AP Students`,
-        description: "The student-facing course page with the exam date, registration and fee deadlines, and what to bring on exam day.",
+        title: t("ap-resources_0006", { course: course.name }),
+        description: t("ap-resources_0007"),
         url: apStudents(course.studentsSlug),
       },
       {
         id: "ap-classroom",
         type: "account",
-        title: "AP Classroom and AP Videos",
-        description: "Sign in with your own College Board account for AP Videos (formerly AP Daily), unit progress checks and the question bank. Account-gated; the plugin only opens the page.",
+        title: t("ap-resources_0008"),
+        description: t("ap-resources_0009"),
         url: "https://apclassroom.collegeboard.org/",
       },
       {
         id: "exam-calendar",
         type: "calendar",
-        title: "AP exam calendar",
-        description: "Official dates for every AP exam, including late-testing windows. Check this before adding exam dates to the calendar.",
+        title: t("ap-resources_0010"),
+        description: t("ap-resources_0011"),
         url: "https://apstudents.collegeboard.org/exam-calendar",
       },
     ],
@@ -155,15 +169,19 @@ function allResources() {
 }
 
 function resourceTypeLabel(type) {
-  return AP_RESOURCE_TYPES[type] || "Resource";
+  return AP_RESOURCE_TYPES[type] || t("ap-resources_0022");
 }
 
 module.exports = {
   AP_RESOURCES_CHECKED_ON,
   AP_RESOURCE_COURSES,
-  AP_RESOURCE_POLICY,
+  /* Kept for callers that read the list once (tests); the view calls the function. */
+  get AP_RESOURCE_POLICY() {
+    return apResourcePolicy();
+  },
   AP_RESOURCE_TYPES,
   allResources,
+  apResourcePolicy,
   resourceTypeLabel,
   resourcesForCourse,
 };

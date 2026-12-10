@@ -451,5 +451,81 @@
     "es": "Alta",
     "ctx": "task list (human)",
     "vars": []
+  },
+  "task-list-view_0064": {
+    "en": "Due date",
+    "ctx": "task list date field title",
+    "vars": [],
+    "es": "Fecha de vencimiento"
+  },
+  "task-list-view_0065": {
+    "en": "Tags, separated by commas",
+    "ctx": "task list tags field title",
+    "vars": [],
+    "es": "Etiquetas, separadas por comas"
+  },
+  "task-list-view_0066": {
+    "en": "Mark the next task high priority",
+    "ctx": "task list add priority title",
+    "vars": [],
+    "es": "Marcar la siguiente tarea como prioridad alta"
+  },
+  "task-list-view_0067": {
+    "en": "Show all tasks",
+    "ctx": "task list filter chip",
+    "vars": [],
+    "es": "Mostrar todas las tareas"
+  },
+  "task-list-view_0068": {
+    "en": "Show tasks tagged #{tag}",
+    "ctx": "task list filter chip",
+    "vars": [
+      "tag"
+    ],
+    "es": "Mostrar tareas con la etiqueta #{tag}"
+  },
+  "task-list-view_0069": {
+    "en": "Remove high priority from {title}",
+    "ctx": "task list star button name",
+    "vars": [
+      "title"
+    ],
+    "es": "Quitar la prioridad alta de {title}"
+  },
+  "task-list-view_0070": {
+    "en": "Mark {title} high priority",
+    "ctx": "task list star button name",
+    "vars": [
+      "title"
+    ],
+    "es": "Marcar {title} como prioridad alta"
+  },
+  "task-list-view_0071": {
+    "en": "High priority",
+    "ctx": "task list star button title",
+    "vars": [],
+    "es": "Prioridad alta"
+  },
+  "task-list-view_0072": {
+    "en": "Mark high priority",
+    "ctx": "task list star button title",
+    "vars": [],
+    "es": "Marcar prioridad alta"
+  },
+  "task-list-view_0073": {
+    "en": "Normal priority for “{title}”.",
+    "ctx": "task list undo description",
+    "vars": [
+      "title"
+    ],
+    "es": "Prioridad normal para “{title}”."
+  },
+  "task-list-view_0074": {
+    "en": "High priority for “{title}”.",
+    "ctx": "task list undo description",
+    "vars": [
+      "title"
+    ],
+    "es": "Prioridad alta para “{title}”."
   }
 }

@@ -1,1 +1,124 @@
-{}
+{
+  "smiles_0001": {
+    "en": "An atom bracket is not closed.",
+    "es": "Un corchete de átomo no está cerrado.",
+    "ctx": "smiles parse error",
+    "vars": []
+  },
+  "smiles_0002": {
+    "en": "Unsupported bracket atom: [{atom}].",
+    "es": "Átomo entre corchetes no admitido: [{atom}].",
+    "ctx": "smiles parse error",
+    "vars": [
+      "atom"
+    ]
+  },
+  "smiles_0003": {
+    "en": "Unexpected character \"{char}\".",
+    "es": "Carácter inesperado: \"{char}\".",
+    "ctx": "smiles parse error",
+    "vars": [
+      "char"
+    ]
+  },
+  "smiles_0004": {
+    "en": "A structure is limited to {max} atoms.",
+    "es": "Una estructura está limitada a {max} átomos.",
+    "ctx": "smiles parse error",
+    "vars": [
+      "max"
+    ]
+  },
+  "smiles_0005": {
+    "en": "A bond is missing an atom.",
+    "es": "A un enlace le falta un átomo.",
+    "ctx": "smiles parse error",
+    "vars": []
+  },
+  "smiles_0006": {
+    "en": "A bond cannot connect an atom to itself.",
+    "es": "Un enlace no puede conectar un átomo consigo mismo.",
+    "ctx": "smiles parse error",
+    "vars": []
+  },
+  "smiles_0007": {
+    "en": "Enter a SMILES string.",
+    "es": "Escribe una cadena SMILES.",
+    "ctx": "smiles parse error",
+    "vars": []
+  },
+  "smiles_0008": {
+    "en": "SMILES cannot contain whitespace.",
+    "es": "SMILES no puede contener espacios.",
+    "ctx": "smiles parse error",
+    "vars": []
+  },
+  "smiles_0009": {
+    "en": "A branch cannot start before an atom.",
+    "es": "Una rama no puede empezar antes de un átomo.",
+    "ctx": "smiles parse error",
+    "vars": []
+  },
+  "smiles_0010": {
+    "en": "Branches are nested too deeply.",
+    "es": "Las ramas están anidadas demasiado.",
+    "ctx": "smiles parse error",
+    "vars": []
+  },
+  "smiles_0011": {
+    "en": "A branch closes without opening.",
+    "es": "Una rama se cierra sin abrirse.",
+    "ctx": "smiles parse error",
+    "vars": []
+  },
+  "smiles_0012": {
+    "en": "A ring label needs an atom.",
+    "es": "Una etiqueta de anillo necesita un átomo.",
+    "ctx": "smiles parse error",
+    "vars": []
+  },
+  "smiles_0013": {
+    "en": "A % ring label needs two digits.",
+    "es": "Una etiqueta de anillo % necesita dos dígitos.",
+    "ctx": "smiles parse error",
+    "vars": []
+  },
+  "smiles_0014": {
+    "en": "Too many open ring labels.",
+    "es": "Demasiadas etiquetas de anillo abiertas.",
+    "ctx": "smiles parse error",
+    "vars": []
+  },
+  "smiles_0015": {
+    "en": "A branch is not closed.",
+    "es": "Una rama no está cerrada.",
+    "ctx": "smiles parse error",
+    "vars": []
+  },
+  "smiles_0016.one": {
+    "en": "Unclosed ring label.",
+    "es": "Etiqueta de anillo sin cerrar.",
+    "ctx": "smiles parse error, one",
+    "vars": []
+  },
+  "smiles_0016.other": {
+    "en": "Unclosed ring labels.",
+    "es": "Etiquetas de anillo sin cerrar.",
+    "ctx": "smiles parse error, many",
+    "vars": []
+  },
+  "smiles_0017": {
+    "en": "No atoms were found.",
+    "es": "No se encontró ningún átomo.",
+    "ctx": "smiles parse error",
+    "vars": []
+  },
+  "smiles_0018": {
+    "en": "Chemical structure: {smiles}",
+    "es": "Estructura química: {smiles}",
+    "ctx": "smiles svg accessible name",
+    "vars": [
+      "smiles"
+    ]
+  }
+}

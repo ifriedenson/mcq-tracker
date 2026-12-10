@@ -76,7 +76,7 @@ function moveNoticeToMain(notice, doc) {
 function importErrorText(e, fallback) {
   const m = str(e && e.message ? e.message : e).trim();
   if (m && !/^error:?$/i.test(m)) return m;
-  return str(fallback).trim() || "Import failed without an error message. Check that OpenCode is running with a connected provider (or switch to Direct AI in Settings > Study agent > AI) and try again.";
+  return str(fallback).trim() || t("import-modal_0210");
 }
 
 /** Notice.hide() is the supported API; remove the moved element as a fallback. */
@@ -232,16 +232,14 @@ function assistantErrorText(info) {
   const data = error.data && typeof error.data === "object" ? error.data : {};
   const text = str(data.message || error.message || data.error || error.name || "").trim();
   if (!text) return t("import-modal_0096");
-  return /^(APIError|UnknownError|ProviderError)$/i.test(text) ? "OpenCode reported a provider error." : text.slice(0, 300);
+  return /^(APIError|UnknownError|ProviderError)$/i.test(text) ? t("import-modal_0211") : text.slice(0, 300);
 }
 
 /** A plain reason for a file the provider refused to write. */
 function agentFailureText(message, lastLines) {
   const seen = Array.isArray(lastLines) && lastLines.length ? ` It was last doing: ${str(lastLines[lastLines.length - 1]).slice(0, 160)}.` : "";
   const rate = /rate|quota|429|too many|limit|capacity|overloaded|usage|subscribe|free tier|free model/i.test(message);
-  const advice = rate
-    ? "That is a rate or usage limit, so waiting a few minutes and importing this file again usually works. Files already imported are kept."
-    : "Check the AI setup in Settings, Study agent, AI (backend, model and key), then import this file again. Files already imported are kept.";
+  const advice = rate ? t("import-modal_0212") : t("import-modal_0213");
   return t("import-modal_0097", { message, seen, advice });
 }
 
@@ -386,7 +384,7 @@ class PdfImportModal extends QtModal {
       if (found && typeof found.arrayBuffer !== "function") {
         resolved.push(found);
         goodPaths.push(path);
-      } else if (run) this.plugin.recordOvernightFile(run, path, { status: "error", error: "That file is not in the vault any more. Choose it again." });
+      } else if (run) this.plugin.recordOvernightFile(run, path, { status: "error", error: t("import-modal_0208") });
     }
     if (resolved.length) this.files = this.files.concat(resolved);
     this.unattendedKeys = pickedKeys.concat(goodPaths);
@@ -537,7 +535,7 @@ class PdfImportModal extends QtModal {
   }
 
   cancelledImportError() {
-    const error = new Error("Import stopped.");
+    const error = new Error(t("import-modal_0260"));
     error.code = "import-stopped";
     return error;
   }
@@ -681,19 +679,19 @@ class PdfImportModal extends QtModal {
     const job = this.batchJobs[this.batchIndex] || {};
     if (job.file && job.file.name) return job.file.name;
     if (this.vaultDoc) return String(this.vaultDoc).replace(/^.*\//, "");
-    return "File";
+    return t("import-modal_0243");
   }
 
   fileSummary() {
     const names = this.files.map((file) => file && file.name).filter(Boolean);
-    if (!names.length) return this.vaultDoc || "No file chosen";
+    if (!names.length) return this.vaultDoc || t("import-modal_0214");
     if (names.length <= 3) return names.join(", ");
-    return names.length + " files chosen";
+    return tp("import-modal_0215", names.length);
   }
 
   modelLabel() {
     const api = this.plugin.settings.ai.api || {};
-    return `${api.model || "your AI model"}${api.provider ? ` (${api.provider})` : ""}`;
+    return `${api.model || t("import-modal_0216")}${api.provider ? ` (${api.provider})` : ""}`;
   }
 
   autoFolder(name) {
@@ -713,10 +711,9 @@ class PdfImportModal extends QtModal {
   confirmExistingFolder(path) {
     if (typeof this.plugin.askConfirm !== "function") return Promise.resolve(false);
     return this.plugin.askConfirm(
-      "Add to this existing folder?",
-      `"${path}" already has files in it. Add the imported questions to it?\n\n` +
-        "Existing notes stay as they are. New note names, the copied original file and any pictures are given a free name, and the agent is told not to overwrite existing notes.",
-      "Add to this folder"
+      t("import-modal_0217"),
+      t("import-modal_0218", { path }),
+      t("import-modal_0219")
     );
   }
 
@@ -769,7 +766,7 @@ class PdfImportModal extends QtModal {
     this.pdfPassword = "";
     if (picked && typeof picked.setDesc === "function") picked.setDesc(this.fileSummary());
     if (this.preflightStatus && typeof this.preflightStatus.setText === "function") {
-      this.preflightStatus.setText(list.length > 1 ? "Ready to check " + list.length + " files." : "Ready to check this file.");
+      this.preflightStatus.setText(list.length > 1 ? t("import-modal_0221", { count: list.length }) : t("import-modal_0220"));
     }
     if (typeof onChange === "function") onChange(list.map((file) => file.name), list.length);
     return list.length;
@@ -817,10 +814,10 @@ class PdfImportModal extends QtModal {
     const status = (message) => {
       if (this.preflightStatus && !this.closed) this.preflightStatus.setText(message);
     };
-    status("Reading the file...");
+    status(t("import-modal_0222"));
     try {
       const src = await this.readSource();
-      if (!src.kind) throw new Error(`This plugin can't read ${src.ext ? `.${src.ext}` : "that kind of"} files.`);
+      if (!src.kind) throw new Error(src.ext ? t("import-modal_0225", { ext: src.ext }) : t("import-modal_0226"));
       this.pdfFile = this.file || this.vaultDoc || null;
       this.pdfPassword = this.pdfPasswords.get(this.pdfFile) || "";
       let read;
@@ -833,7 +830,7 @@ class PdfImportModal extends QtModal {
           const password = await this.askPdfPassword(e, this.pdfFile);
           if (this.closed) return;
           if (password === null) {
-            this.showPreflightError("No password was entered. Nothing was added to your vault.");
+            this.showPreflightError(t("import-modal_0223"));
             return;
           }
           this.pdfPassword = password;
@@ -866,10 +863,10 @@ class PdfImportModal extends QtModal {
     try {
       for (let i = 0; i < this.files.length; i++) {
         const file = this.files[i];
-        status("Checking " + (i + 1) + " of " + this.files.length + ": " + file.name + "...");
+        status(t("import-modal_0224", { index: i + 1, total: this.files.length, name: file.name }));
         try {
           const src = await this.readSourceFor({ file, vaultDoc: "" });
-          if (!src.kind) throw new Error("This plugin can't read " + (src.ext ? "." + src.ext : "that kind of") + " files.");
+          if (!src.kind) throw new Error(src.ext ? t("import-modal_0225", { ext: src.ext }) : t("import-modal_0226"));
           this.pdfFile = file;
           this.pdfPassword = this.pdfPasswords.get(file) || "";
           let read = null;
@@ -882,7 +879,7 @@ class PdfImportModal extends QtModal {
               const password = await this.askPdfPassword(e, file);
               if (this.closed) return;
               if (password === null) {
-                results.push({ file, name: file.name, ok: false, message: "No password was entered. This file was skipped.", preflight: null });
+                results.push({ file, name: file.name, ok: false, message: t("import-modal_0209"), preflight: null });
                 break;
               }
               this.pdfPassword = password;
@@ -897,7 +894,7 @@ class PdfImportModal extends QtModal {
         }
       }
       const good = results.filter((entry) => entry.ok);
-      if (!good.length) { this.showPreflightError(results[0] ? results[0].message : "No file could be read."); return; }
+      if (!good.length) { this.showPreflightError(results[0] ? results[0].message : t("import-modal_0227")); return; }
       this.files = good.map((entry) => entry.file);
       this.preflights = good.map((entry) => entry.preflight);
       this.preflight = this.preflights[0] || null;
@@ -914,7 +911,7 @@ class PdfImportModal extends QtModal {
       const el = this.contentEl;
       el.empty();
       el.createEl("h3", { text: t("import-modal_0032") });
-      el.createDiv({ cls: "qt-error", text: error && error.message ? error.message : "This PDF is password-protected." });
+      el.createDiv({ cls: "qt-error", text: error && error.message ? error.message : t("import-modal_0228") });
       el.createEl("p", {
         cls: "qt-hint",
         text: file && file.name ? t("import-modal_0098", { name: file.name }) : t("import-modal_0099"),
@@ -1330,8 +1327,10 @@ class PdfImportModal extends QtModal {
     this.refreshBatchLabels();
     const total = this.batchJobs.length;
     new Notice(
-      "Added " + jobs.length + " file" + (jobs.length === 1 ? "" : "s") + " to the queue. " +
-        total + " file" + (total === 1 ? "" : "s") + " in this import.",
+      t("import-modal_0232", {
+        added: tp("import-modal_0230", jobs.length),
+        total: tp("import-modal_0231", total),
+      }),
       7000
     );
     return jobs.length;
@@ -1352,7 +1351,7 @@ class PdfImportModal extends QtModal {
     const total = this.batchJobs.length;
     if (!total) return;
     const job = this.batchJobs[this.batchIndex];
-    const name = job && job.file ? job.file.name : this.file ? this.file.name : "File";
+    const name = job && job.file ? job.file.name : this.file ? this.file.name : t("import-modal_0243");
     this.progressLabel = t("import-modal_0159", { index: this.batchIndex + 1, total, name });
     if (this.progress) {
       this.progress.total = total;
@@ -1474,7 +1473,7 @@ class PdfImportModal extends QtModal {
     // Keep the picked file so the summary can offer "Retry skipped" with the same input.
     const kept = this.batchPicked && this.batchPicked.has(this.file) ? this.file : null;
     this.batchResults.push({
-      name: this.file ? this.file.name : "File",
+      name: this.file ? this.file.name : t("import-modal_0243"),
       folder,
       made: Number(result.made) || 0,
       skipped: Array.isArray(result.skipped) ? result.skipped.slice(0, 20) : [],
@@ -1518,12 +1517,16 @@ class PdfImportModal extends QtModal {
     const failed = this.batchResults.filter((row) => row.error).length;
     const current = this.batchResults[this.batchResults.length - 1];
     const currentFailed = !!(current && current.error);
-    const failureText = failed ? " " + failed + " file" + (failed === 1 ? "" : "s") + " failed." : "";
+    const failureText = failed ? " " + tp("import-modal_0234", failed) : "";
     const summary = undo
-      ? "Import undone. Removed " + removed + " file" + (removed === 1 ? "" : "s") + " from this import."
+      ? tp("import-modal_0233", removed)
       : made
-        ? "Imported " + made + " question note" + (made === 1 ? "" : "s") + " from " + files + " file" + (files === 1 ? "" : "s") + "." + failureText
-        : "No question notes were imported." + failureText;
+        ? t("import-modal_0237", {
+            notes: tp("import-modal_0235", made),
+            files: tp("import-modal_0236", files),
+            failure: failureText,
+          })
+        : t("import-modal_0238", { failure: failureText });
     if (this.progress) { this.progress.finish(summary); this.progress = null; }
     const options = {
       folder: this.batchParent,
@@ -1544,10 +1547,8 @@ class PdfImportModal extends QtModal {
     this.finishedBatch = true;
     const undo = this.stopMode === "undo";
     const removed = undo ? (this.attemptRemoved || 0) + (await this.removeSessionArtifacts()) : 0;
-    const result = { name: this.file ? this.file.name : "File", folder: this.folder, made: 0, skipped: [reason], error: "" };
-    const summary = undo
-      ? "Import undone. Removed " + removed + " file" + (removed === 1 ? "" : "s") + " from this import."
-      : "No question notes were imported. Stopped before this file finished.";
+    const result = { name: this.file ? this.file.name : t("import-modal_0243"), folder: this.folder, made: 0, skipped: [reason], error: "" };
+    const summary = undo ? tp("import-modal_0233", removed) : t("import-modal_0240");
     if (this.progress) { this.progress.finish(summary); this.progress = null; }
     this.close();
     new ImportCompleteModal(this.app, this.plugin, {
@@ -1653,7 +1654,7 @@ class PdfImportModal extends QtModal {
     this.running = true;
     try {
       const src = await this.readSource();
-      if (!src.kind) throw new Error(`This plugin can't read ${src.ext ? `.${src.ext}` : "that kind of"} files.`);
+      if (!src.kind) throw new Error(src.ext ? t("import-modal_0225", { ext: src.ext }) : t("import-modal_0226"));
       this.source = src.name;
       this.pdfFile = this.pdfFile || this.file || this.vaultDoc || null;
       this.pdfPassword = this.pdfPasswords.get(this.pdfFile) || this.pdfPassword || "";
@@ -1704,7 +1705,7 @@ class PdfImportModal extends QtModal {
       await vault.createBinary(sourcePath, src.buf);
       this.throwIfCancelled();
       if (this.opts.capture && src.kind !== "pdf") {
-        this.warnings.push("Pictures are only captured from PDFs, so this import uses the text of the file.");
+        this.warnings.push(t("import-modal_0241"));
       }
       let pages = precheck.pages;
       let figCount = precheck.figCount;
@@ -1742,12 +1743,12 @@ class PdfImportModal extends QtModal {
         if (this.batchMode) {
           if (this.unattended) {
             this.unattendedArtifacts = this.artifacts ? { files: [...this.artifacts.files], folders: [...this.artifacts.folders] } : { files: [], folders: [] };
-            this.snapshotUnattendedFile({ made: 0, skipped: ["Stopped before this file finished"], stopped: true, paths: [] }, this.folder);
+            this.snapshotUnattendedFile({ made: 0, skipped: [t("import-modal_0242")], stopped: true, paths: [] }, this.folder);
           }
-          this.recordBatchResult({ made: 0, skipped: ["Stopped before this file finished"] }, this.folder);
+          this.recordBatchResult({ made: 0, skipped: [t("import-modal_0242")] }, this.folder);
           await this.finishBatch("stopped");
         } else if (!this.closed) {
-          await this.finishSingleStop("Stopped before this file finished");
+          await this.finishSingleStop(t("import-modal_0242"));
         }
         return;
       }
@@ -1864,7 +1865,7 @@ class PdfImportModal extends QtModal {
     this.status(t("import-modal_0172"));
     await this.awaitCancellable(sleep(1500));
     this.throwIfCancelled();
-    const model2 = str(this.importModel).trim() || str(ai.model).trim() || modelFromMessages(msgs) || "the AI model set up in OpenCode";
+    const model2 = str(this.importModel).trim() || str(ai.model).trim() || modelFromMessages(msgs) || t("import-modal_0244");
     const result = await this.awaitCancellable(this.finishAgentNotes(folder, sourceName, {
       model: model2,
       date: localDate(),
@@ -1881,12 +1882,20 @@ class PdfImportModal extends QtModal {
     this.agentVaultBefore = null;
     if (contained.removed.length) {
       result.warnings = (result.warnings || []).concat([
-        `Removed ${contained.removed.length} note${contained.removed.length === 1 ? "" : "s"} the agent wrote outside ${folder} (moved to the trash): ${contained.removed.slice(0, 3).join(", ")}${contained.removed.length > 3 ? ", …" : ""}.`,
+        t("import-modal_0245", {
+          notes: tp("import-modal_0246", contained.removed.length),
+          folder,
+          paths: contained.removed.slice(0, 3).join(", ") + (contained.removed.length > 3 ? ", …" : ""),
+        }),
       ]);
     }
     if (contained.changed.length) {
       result.warnings = (result.warnings || []).concat([
-        `The agent changed note${contained.changed.length === 1 ? "" : "s"} outside ${folder}: ${contained.changed.slice(0, 3).join(", ")}${contained.changed.length > 3 ? ", …" : ""}. Check those notes; an imported document is untrusted.`,
+        t("import-modal_0247", {
+          notes: tp("import-modal_0246", contained.changed.length),
+          folder,
+          paths: contained.changed.slice(0, 3).join(", ") + (contained.changed.length > 3 ? ", …" : ""),
+        }),
       ]);
     }
     for (const path of await this.listNotes(folder)) {
@@ -2001,7 +2010,7 @@ class PdfImportModal extends QtModal {
   async dispatchAgentPrompt(oc, sid, body) {
     if (typeof oc.promptAsync === "function") {
       try {
-        await this.awaitCancellable(this.requestWithTimeout(oc.promptAsync(sid, body), 15000, "OpenCode did not accept the prompt."));
+        await this.awaitCancellable(this.requestWithTimeout(oc.promptAsync(sid, body), 15000, t("import-modal_0248")));
         return;
       } catch (e) {
         if (this.isStopError(e)) throw e;
@@ -2024,7 +2033,7 @@ class PdfImportModal extends QtModal {
       // Keep the timeout referenced: if it is the only pending work (as in a
       // CLI-style test process), an unref'd timer is dropped and the request
       // never times out. The timer is cleared as soon as the race settles.
-      timer = setTimeout(() => reject(new Error(message || "OpenCode did not respond.")), ms);
+      timer = setTimeout(() => reject(new Error(message || t("import-modal_0249"))), ms);
     });
     try {
       return await Promise.race([promise, timeout]);
@@ -2154,7 +2163,7 @@ class PdfImportModal extends QtModal {
     if (this.closed) return null;
     try {
       const client = this.plugin.openCode();
-      const msgs = await this.awaitCancellable(this.requestWithTimeout(client.messages(sid), 8000, "OpenCode did not return its messages."));
+      const msgs = await this.awaitCancellable(this.requestWithTimeout(client.messages(sid), 8000, t("import-modal_0250")));
       const assistant = [...(msgs || [])].reverse().find((m) => m && m.info && m.info.role === "assistant");
       const lines = partsToTurns(msgs).flatMap((t) => t.tools).slice(-6);
       const n = (await this.awaitCancellable(this.listNotes(folder))).length;
@@ -2176,7 +2185,7 @@ class PdfImportModal extends QtModal {
       // the quiet time restarts instead of counting against a slow model.
       const status = this.agentStatus;
       const retry = status && status.type === "retry";
-      const providerError = this.agentStatusError || (retry ? status.message || "The provider is retrying this request." : "");
+      const providerError = this.agentStatusError || (retry ? status.message || t("import-modal_0251") : "");
       // No parts and no error, on a message the provider has finished: the
       // request was accepted and nothing came back. A message that is still
       // open is a model reading a long prompt, not an empty answer.
@@ -2307,7 +2316,7 @@ class PdfImportModal extends QtModal {
       if (!r.made && (!r.skipped || !r.skipped.length)) {
         for (const w of (this.warnings || []).slice(0, 5)) r.skipped.push(w);
         if (!r.skipped.length) {
-          r.skipped.push("No notes were written. If the agent was waiting to be allowed to create files, allow file edits for this vault in your OpenCode permissions and try again.");
+          r.skipped.push(t("import-modal_0252"));
         }
       }
       this.commitArtifacts();
@@ -2329,10 +2338,10 @@ class PdfImportModal extends QtModal {
     el.empty();
     el.createEl("h3", {
       text: r.made
-        ? `Created ${r.made} note${r.made === 1 ? "" : "s"}`
+        ? tp("import-modal_0253", r.made)
         : r.trashedRepeats
-          ? `Moved ${r.trashedRepeats} repeat${r.trashedRepeats === 1 ? "" : "s"} to the trash`
-          : "No notes were created",
+          ? tp("import-modal_0254", r.trashedRepeats)
+          : t("import-modal_0255"),
     });
     // The running bar is rebuilt away with the running screen, so the finished
     // screen carries its own completion reading: full, and saying so.
@@ -2345,7 +2354,7 @@ class PdfImportModal extends QtModal {
           "aria-valuemin": "0",
           "aria-valuemax": "100",
           "aria-valuenow": "100",
-          "aria-valuetext": "Import complete.",
+          "aria-valuetext": t("import-modal_0256"),
         },
       });
       doneWrap.createDiv({ cls: "qt-import-bar-fill", attr: { "aria-hidden": "true" } });
@@ -2518,13 +2527,13 @@ class PdfImportModal extends QtModal {
    */
   acceptUnattendedItems() {
     if (!this.items.length) {
-      this.recordBatchResult({ made: 0, skipped: ["No questions found"] }, this.target);
+      this.recordBatchResult({ made: 0, skipped: [t("import-modal_0156")] }, this.target);
       if (this.unattended) {
         this.unattendedArtifacts = this.artifacts ? { files: [...this.artifacts.files], folders: [...this.artifacts.folders] } : { files: [], folders: [] };
         const causes = (this.warnings || []).slice(0, 3).join(" ");
-        const reason = "No questions found in " + this.currentFileName() + "." + (causes ? " " + causes : "");
+        const reason = t("import-modal_0258", { name: this.currentFileName(), causes: causes ? " " + causes : "" });
         if (this.pauseUnattendedForCap(reason)) return;
-        this.snapshotUnattendedFile({ made: 0, skipped: ["No questions found"], error: reason, paths: [] }, this.target);
+        this.snapshotUnattendedFile({ made: 0, skipped: [t("import-modal_0156")], error: reason, paths: [] }, this.target);
       }
       return this.advanceBatch();
     }
@@ -2674,7 +2683,7 @@ class PdfImportModal extends QtModal {
       el.createEl("p", { cls: "qt-hint", text: t("import-modal_0077") });
       el.createEl("button", { text: t("import-modal_0078"), cls: "qt-modal-btn" }).addEventListener("click", () => this.showSetup());
       if (this.batchMode) {
-        this.recordBatchResult({ made: 0, skipped: ["No questions found"] }, this.target);
+        this.recordBatchResult({ made: 0, skipped: [t("import-modal_0156")] }, this.target);
         if (this.batchStopped) this.finishBatch("stopped");
         else if (this.batchIndex + 1 < this.batchJobs.length) this.scheduleNextBatch();
         else this.finishBatch();
@@ -2804,7 +2813,7 @@ class PdfImportModal extends QtModal {
       result.issues = await this.auditNotes(folder, result.paths);
       if (this.closed) return;
       if (result.made === 0) await this.cleanupArtifacts();
-      if (result.made > 0) this.finishProgress("Import complete.");
+      if (result.made > 0) this.finishProgress(t("import-modal_0256"));
       this.showAgentDone(result, folder);
       this.commitArtifacts();
     } catch (e) {
@@ -2813,15 +2822,15 @@ class PdfImportModal extends QtModal {
         if (this.batchMode) {
           if (this.unattended) {
             this.unattendedArtifacts = this.artifacts ? { files: [...this.artifacts.files], folders: [...this.artifacts.folders] } : { files: [], folders: [] };
-            this.snapshotUnattendedFile({ made: 0, skipped: ["Stopped before this file finished"], stopped: true, paths: [] }, this.folder);
+            this.snapshotUnattendedFile({ made: 0, skipped: [t("import-modal_0242")], stopped: true, paths: [] }, this.folder);
           }
-          this.recordBatchResult({ made: 0, skipped: ["Stopped before this file finished"] }, this.folder);
+          this.recordBatchResult({ made: 0, skipped: [t("import-modal_0242")] }, this.folder);
           await this.finishBatch("stopped");
         } else if (!this.closed) {
-          await this.finishSingleStop("Stopped before this file finished");
+          await this.finishSingleStop(t("import-modal_0242"));
         }
       } else if (!this.closed) {
-        this.showError(`Some notes may have been created before this stopped. ${importErrorText(e)}`);
+        this.showError(t("import-modal_0259", { detail: importErrorText(e) }));
       }
     } finally {
       this.running = false;

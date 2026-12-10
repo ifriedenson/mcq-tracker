@@ -1,4 +1,5 @@
 "use strict";
+const { t, tp } = require("./strings");
 /*
  * Query groups for JSON Canvas 1.0 boards.
  *
@@ -150,29 +151,29 @@ function matchesQuery(node, parsed) {
 
 function summarise(resolved) {
   const stats = resolved.stats;
-  const bits = [stats.queries + (stats.queries === 1 ? " query group" : " query groups")];
-  if (stats.matched) bits.push(stats.matched + (stats.matched === 1 ? " card matched" : " cards matched"));
-  else bits.push("no card matched");
-  if (stats.strays) bits.push(stats.strays + (stats.strays === 1 ? " card sits inside a group" : " cards sit inside a group") + " without matching and stays put");
-  if (stats.unsupported) bits.push(stats.unsupported + " with unsupported syntax");
-  if (stats.unfitted) bits.push(stats.unfitted + " not fitted");
-  if (stats.groupsSkipped) bits.push(stats.groupsSkipped + " beyond the " + MAX_QUERIES + "-query limit");
-  if (stats.membersDropped) bits.push(stats.membersDropped + " beyond the " + MAX_MEMBERS + "-member limit");
-  if (stats.termsDropped) bits.push(stats.termsDropped + " term" + (stats.termsDropped === 1 ? "" : "s") + " beyond the " + MAX_TERMS + "-term limit");
-  if (stats.textTruncated) bits.push(stats.textTruncated + " query text cut at " + MAX_QUERY_TEXT + " characters");
+  const bits = [tp("canvas-query-summary_queries", stats.queries)];
+  if (stats.matched) bits.push(tp("canvas-query-summary_matched", stats.matched));
+  else bits.push(t("canvas-query-summary_none"));
+  if (stats.strays) bits.push(tp("canvas-query-summary_strays", stats.strays));
+  if (stats.unsupported) bits.push(t("canvas-query-summary_unsupported", { count: stats.unsupported }));
+  if (stats.unfitted) bits.push(t("canvas-query-summary_unfitted", { count: stats.unfitted }));
+  if (stats.groupsSkipped) bits.push(t("canvas-query-summary_groups_skipped", { count: stats.groupsSkipped, max: MAX_QUERIES }));
+  if (stats.membersDropped) bits.push(t("canvas-query-summary_members_dropped", { count: stats.membersDropped, max: MAX_MEMBERS }));
+  if (stats.termsDropped) bits.push(tp("canvas-query-summary_terms_dropped", stats.termsDropped, { max: MAX_TERMS }));
+  if (stats.textTruncated) bits.push(t("canvas-query-summary_text_truncated", { count: stats.textTruncated, max: MAX_QUERY_TEXT }));
   return bits.join("; ") + ".";
 }
 
 /** Resolve every query group on one validated board. Nothing is written here. */
 function resolveQueries(canvas) {
   if (!canvas || !Array.isArray(canvas.nodes) || !canvas.nodes.length) {
-    return { ok: false, reason: "empty", message: "That canvas has no cards." };
+    return { ok: false, reason: "empty", message: t("canvas-query_0001") };
   }
   const nodes = canvas.nodes.slice();
   const frames = nodes.filter((node) => node.type === "group").sort(canvasMap.boardOrder);
   const queryFrames = frames.filter((frame) => parseQuery(frame.label).isQuery);
   if (!queryFrames.length) {
-    return { ok: false, reason: "queries", message: 'That board has no query group. Label a frame "query: …" first.' };
+    return { ok: false, reason: "queries", message: t("canvas-query_0002") };
   }
   const queryIds = new Set(queryFrames.map((frame) => frame.id));
   const stats = {
@@ -205,14 +206,14 @@ function resolveQueries(canvas) {
     };
     if (parsed.unsupported.length) {
       group.reason = "syntax";
-      group.message = "Unsupported query term: " + parsed.unsupported.join(", ") + ".";
+      group.message = t("canvas-query_0003", { terms: parsed.unsupported.join(", ") });
       stats.unsupported += 1;
       groups.push(group);
       continue;
     }
     if (!parsed.terms.length) {
       group.reason = "terms";
-      group.message = "That query names nothing to look for.";
+      group.message = t("canvas-query_0004");
       stats.unsupported += 1;
       groups.push(group);
       continue;
@@ -238,7 +239,7 @@ function resolveQueries(canvas) {
     stats.strays += inside.length;
     if (!members.length) {
       group.reason = "empty";
-      group.message = "No card on this board matches that query.";
+      group.message = t("canvas-query_0005");
       stats.unfitted += 1;
       groups.push(group);
       continue;
@@ -249,7 +250,7 @@ function resolveQueries(canvas) {
     const bottom = Math.max(...members.map((node) => Number(node.y) + heightOf(node)));
     if (right - left > MAX_FRAME_SPAN || bottom - top > MAX_FRAME_SPAN) {
       group.reason = "span";
-      group.message = "Those matches are more than " + MAX_FRAME_SPAN + " px apart, so the frame was not fitted.";
+      group.message = t("canvas-query_0006", { max: MAX_FRAME_SPAN });
       stats.unfitted += 1;
       groups.push(group);
       continue;
@@ -310,7 +311,7 @@ function applyQueries(raw) {
   try {
     data = JSON.parse(raw);
   } catch (error) {
-    return { ok: false, reason: "json", message: "That file is not JSON Canvas." };
+    return { ok: false, reason: "json", message: t("canvas-query_0007") };
   }
   const fits = new Map();
   for (const group of resolved.groups) if (group.fit) fits.set(group.id, group.fit);
@@ -318,7 +319,7 @@ function applyQueries(raw) {
     return {
       ok: false,
       reason: "fit",
-      message: "No query group on that board could be fitted.",
+      message: t("canvas-query_0008"),
       groups: resolved.groups,
       stats: resolved.stats,
       summary: resolved.summary,

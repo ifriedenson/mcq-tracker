@@ -16,5 +16,47 @@
     "ctx": "prop text: @90",
     "vars": [],
     "es": "Cuenta el tiempo de lectura. No cambia el historial de estudio."
+  },
+  "text-timer-view_0004": {
+    "en": "Pause",
+    "ctx": "text timer toggle button",
+    "vars": [],
+    "es": "Pausar"
+  },
+  "text-timer-view_0005": {
+    "en": "Pause the text timer",
+    "ctx": "text timer toggle accessible name",
+    "vars": [],
+    "es": "Pausar el temporizador de texto"
+  },
+  "text-timer-view_0006": {
+    "en": "Start the text timer",
+    "ctx": "text timer toggle accessible name",
+    "vars": [],
+    "es": "Empezar el temporizador de texto"
+  },
+  "text-timer-view_0007": {
+    "en": "Could not save the timer. Try again.",
+    "ctx": "text timer save error",
+    "vars": [],
+    "es": "No se pudo guardar el temporizador. Inténtalo de nuevo."
+  },
+  "text-timer-view_0008": {
+    "en": "Timer started.",
+    "ctx": "text timer message",
+    "vars": [],
+    "es": "Temporizador iniciado."
+  },
+  "text-timer-view_0009": {
+    "en": "Timer paused.",
+    "ctx": "text timer message",
+    "vars": [],
+    "es": "Temporizador en pausa."
+  },
+  "text-timer-view_0010": {
+    "en": "Timer reset.",
+    "ctx": "text timer message",
+    "vars": [],
+    "es": "Temporizador restablecido."
   }
 }

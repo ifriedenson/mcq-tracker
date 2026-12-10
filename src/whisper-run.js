@@ -9,6 +9,7 @@
  * stderr tail without a model or a microphone.
  */
 const { str } = require("./util");
+const { t } = require("./strings");
 const wav = require("./whisper-wav");
 
 const MIN_DEADLINE_MS = 2 * 60 * 1000;
@@ -235,7 +236,7 @@ function startWhisper(options) {
 function tooLongResult(seconds) {
   return {
     ok: false,
-    message: `That recording is ${Math.round(seconds / 60)} minutes long. Transcriptions over ${wav.MAX_SECONDS / 3600} hours are refused so a run cannot fill the disk.`,
+    message: t("whisper-run_0005", { minutes: Math.round(seconds / 60), hours: wav.MAX_SECONDS / 3600 }),
   };
 }
 
@@ -248,10 +249,10 @@ function tooLongResult(seconds) {
  */
 async function decodeRecording(bytes, options) {
   const opts = options && typeof options === "object" ? options : {};
-  if (!bytes || typeof bytes.byteLength !== "number" || !bytes.byteLength) return { ok: false, message: "The recording is empty." };
+  if (!bytes || typeof bytes.byteLength !== "number" || !bytes.byteLength) return { ok: false, message: t("whisper-run_0001") };
   const direct = wav.decodePcm16Wav(bytes);
   if (direct) {
-    if (!(direct.seconds > 0)) return { ok: false, message: "The recording is empty." };
+    if (!(direct.seconds > 0)) return { ok: false, message: t("whisper-run_0001") };
     if (direct.seconds > wav.MAX_SECONDS) return tooLongResult(direct.seconds);
     const samples = wav.resampleLinear(wav.downmix(direct.channels), direct.sampleRate, wav.SAMPLE_RATE);
     return { ok: true, samples, sampleRate: wav.SAMPLE_RATE, seconds: samples.length / wav.SAMPLE_RATE };
@@ -259,19 +260,19 @@ async function decodeRecording(bytes, options) {
   const Ctx =
     opts.audioContext ||
     (typeof window !== "undefined" ? window.AudioContext || window.webkitAudioContext : typeof AudioContext === "undefined" ? null : AudioContext);
-  if (!Ctx) return { ok: false, message: "This device cannot decode audio, so the recording cannot be transcribed here." };
+  if (!Ctx) return { ok: false, message: t("whisper-run_0002") };
   let context;
   try {
     context = new Ctx();
   } catch (e) {
-    return { ok: false, message: "This device could not open its audio decoder." };
+    return { ok: false, message: t("whisper-run_0003") };
   }
   let buffer;
   try {
     const copy = bytes.buffer instanceof ArrayBuffer ? bytes.buffer.slice(bytes.byteOffset || 0, (bytes.byteOffset || 0) + bytes.byteLength) : bytes;
     buffer = await context.decodeAudioData(copy);
   } catch (e) {
-    return { ok: false, message: "That recording could not be decoded. Convert it to WAV and try again." };
+    return { ok: false, message: t("whisper-run_0004") };
   } finally {
     try {
       if (context.close) context.close();
@@ -279,7 +280,7 @@ async function decodeRecording(bytes, options) {
       /* a decoder that was never opened */
     }
   }
-  if (!buffer) return { ok: false, message: "That recording could not be decoded. Convert it to WAV and try again." };
+  if (!buffer) return { ok: false, message: t("whisper-run_0004") };
   const channels = [];
   const count = Math.max(1, Math.round(Number(buffer.numberOfChannels) || 1));
   for (let i = 0; i < count; i += 1) {
@@ -287,7 +288,7 @@ async function decodeRecording(bytes, options) {
   }
   const rate = Number(buffer.sampleRate) || wav.SAMPLE_RATE;
   const seconds = Number(buffer.duration) || wav.durationOf(channels[0] || [], rate);
-  if (!(seconds > 0)) return { ok: false, message: "The recording is empty." };
+  if (!(seconds > 0)) return { ok: false, message: t("whisper-run_0001") };
   if (seconds > wav.MAX_SECONDS) return tooLongResult(seconds);
   const samples = wav.resampleLinear(wav.downmix(channels), rate, wav.SAMPLE_RATE);
   return { ok: true, samples, sampleRate: wav.SAMPLE_RATE, seconds: samples.length / wav.SAMPLE_RATE };

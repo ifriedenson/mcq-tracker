@@ -6,6 +6,7 @@
  * optional `studyTasks` values the task list already keeps.
  */
 const { str } = require("./util");
+const { t, tp } = require("./strings");
 const studyWorkspace = require("./study-workspace");
 
 const MAX_USAGE = 40;
@@ -47,10 +48,10 @@ function planTagRename(tasks, from, to) {
   const list = Array.isArray(tasks) ? tasks : [];
   const source = studyWorkspace.tagValue(from);
   const target = studyWorkspace.tagValue(to);
-  if (!source) return { ok: false, reason: "from", message: "Type the tag to rename." };
-  if (!target) return { ok: false, reason: "to", message: "Type the new tag name." };
+  if (!source) return { ok: false, reason: "from", message: t("task-tags_0001") };
+  if (!target) return { ok: false, reason: "to", message: t("task-tags_0002") };
   if (source.toLowerCase() === target.toLowerCase()) {
-    return { ok: false, reason: "same", message: "The new tag is the same as the old one." };
+    return { ok: false, reason: "same", message: t("task-tags_0003") };
   }
   const key = source.toLowerCase();
   let changed = 0;
@@ -65,7 +66,7 @@ function planTagRename(tasks, from, to) {
     const replaced = tags.map((tag, position) => (position === index ? target : tag));
     return Object.assign({}, task, { tags: studyWorkspace.tagList(replaced) });
   });
-  if (!changed) return { ok: false, reason: "none", message: `No task uses #${source}.` };
+  if (!changed) return { ok: false, reason: "none", message: t("task-tags_0004", { source }) };
   return { ok: true, tasks: next, changed, merged, from: source, to: target };
 }
 
@@ -73,9 +74,9 @@ function planTagRename(tasks, from, to) {
 function renameSummary(result) {
   const source = asObject(result);
   if (source.ok === false || !source.ok) return str(source.message);
-  const base = `Renamed #${source.from} to #${source.to} on ${source.changed} task${source.changed === 1 ? "" : "s"}.`;
+  const base = tp("task-tags_0005", source.changed, { from: source.from, to: source.to });
   if (!source.merged) return base;
-  return `${base} ${source.merged} task${source.merged === 1 ? " already had" : "s already had"} #${source.to} and ${source.merged === 1 ? "was" : "were"} merged.`;
+  return `${base} ${tp("task-tags_0006", source.merged, { tag: source.to })}`;
 }
 
 module.exports = {

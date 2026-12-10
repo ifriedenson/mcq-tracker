@@ -1202,6 +1202,22 @@
       "count"
     ]
   },
+  "chat-panel_0168.one": {
+    "en": "And {count} more action.",
+    "es": "Y {count} acción más.",
+    "ctx": "proposal more plural one (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "chat-panel_0168.other": {
+    "en": "And {count} more actions.",
+    "es": "Y {count} acciones más.",
+    "ctx": "proposal more plural other (human)",
+    "vars": [
+      "count"
+    ]
+  },
   "chat-panel_0169.one": {
     "en": "{count} note changed: {added} added, {modified} modified, {deleted} deleted.",
     "es": "{count} nota cambiada: {added} añadidas, {modified} modificadas, {deleted} eliminadas.",
@@ -1254,22 +1270,6 @@
     "ctx": "error: no provider (human)",
     "vars": []
   },
-  "chat-panel_0168.one": {
-    "en": "And {count} more action.",
-    "es": "Y {count} acción más.",
-    "ctx": "proposal more plural one (human)",
-    "vars": [
-      "count"
-    ]
-  },
-  "chat-panel_0168.other": {
-    "en": "And {count} more actions.",
-    "es": "Y {count} acciones más.",
-    "ctx": "proposal more plural other (human)",
-    "vars": [
-      "count"
-    ]
-  },
   "chat-panel_0173": {
     "en": "Show the proposed change to {path} in its note",
     "es": "Mostrar el cambio propuesto de {path} en su nota",
@@ -1309,5 +1309,751 @@
     "es": "Descartado. Tus notas no han cambiado.",
     "ctx": "proposal status note (human)",
     "vars": []
+  },
+  "chat-panel_0179": {
+    "en": "A plain-language walkthrough of the note you have open, with one worked example.",
+    "ctx": "suggestion detail",
+    "vars": [],
+    "es": "Un recorrido en lenguaje sencillo por la nota que tienes abierta, con un ejemplo resuelto."
+  },
+  "chat-panel_0180": {
+    "en": "One question at a time, using the note or course you are studying.",
+    "ctx": "suggestion detail",
+    "vars": [],
+    "es": "Una pregunta a la vez, usando la nota o el curso que estás estudiando."
+  },
+  "chat-panel_0181": {
+    "en": "A short study plan built from what is due and what you want to finish.",
+    "ctx": "suggestion detail",
+    "vars": [],
+    "es": "Un plan de estudio corto basado en lo que tienes pendiente y lo que quieres terminar."
+  },
+  "chat-panel_0182": {
+    "en": "Direct API agent: it can propose new practice questions, cards and one safe body-section edit. Nothing is written until you review and apply the proposals.",
+    "ctx": "hint",
+    "vars": [],
+    "es": "Agente de API directa: puede proponer preguntas de práctica nuevas, tarjetas y una edición segura del cuerpo. No se escribe nada hasta que revises y apliques las propuestas."
+  },
+  "chat-panel_0183": {
+    "en": "Direct API tutor: it can see this question, but has no access to your files.",
+    "ctx": "hint",
+    "vars": [],
+    "es": "Tutor de API directa: puede ver esta pregunta, pero no tiene acceso a tus archivos."
+  },
+  "chat-panel_0184": {
+    "en": "Agent mode: OpenCode may read and edit files immediately. Edit review is turned off in settings. Shell commands are off unless you enable them.",
+    "ctx": "hint",
+    "vars": [],
+    "es": "Modo agente: OpenCode puede leer y editar archivos de inmediato. La revisión de ediciones está desactivada en los ajustes. Los comandos de shell están desactivados salvo que los actives."
+  },
+  "chat-panel_0185": {
+    "en": "Agent mode: OpenCode can read the vault. Edits to your question, card and deck notes, plus the current note, are paused for your review before they are applied. Other files and shell commands are not covered by that review. Shell commands are off unless you enable them.",
+    "ctx": "hint",
+    "vars": [],
+    "es": "Modo agente: OpenCode puede leer el vault. Las ediciones de tus notas de pregunta, tarjeta y mazo, y de la nota actual, se pausan para tu revisión antes de aplicarse. Los demás archivos y los comandos de shell no están cubiertos por esa revisión. Los comandos de shell están desactivados salvo que los actives."
+  },
+  "chat-panel_0186": {
+    "en": "Tutor mode: file-editing tools are switched off for this chat.",
+    "ctx": "hint",
+    "vars": [],
+    "es": "Modo tutor: las herramientas de edición de archivos están desactivadas en este chat."
+  },
+  "chat-panel_0187": {
+    "en": "Role: {role}.",
+    "ctx": "hint suffix",
+    "vars": [
+      "role"
+    ],
+    "es": "Rol: {role}."
+  },
+  "chat-panel_0188": {
+    "en": "Read file",
+    "ctx": "tool title",
+    "vars": [],
+    "es": "Leer archivo"
+  },
+  "chat-panel_0189": {
+    "en": "Listed files",
+    "ctx": "tool title",
+    "vars": [],
+    "es": "Listar archivos"
+  },
+  "chat-panel_0190": {
+    "en": "Searched files",
+    "ctx": "tool title",
+    "vars": [],
+    "es": "Buscar archivos"
+  },
+  "chat-panel_0191": {
+    "en": "Searched notes",
+    "ctx": "tool title",
+    "vars": [],
+    "es": "Buscar notas"
+  },
+  "chat-panel_0192": {
+    "en": "Edited file",
+    "ctx": "tool title",
+    "vars": [],
+    "es": "Editar archivo"
+  },
+  "chat-panel_0193": {
+    "en": "Wrote file",
+    "ctx": "tool title",
+    "vars": [],
+    "es": "Escribir archivo"
+  },
+  "chat-panel_0194": {
+    "en": "Patched file",
+    "ctx": "tool title",
+    "vars": [],
+    "es": "Parchear archivo"
+  },
+  "chat-panel_0195": {
+    "en": "Ran command",
+    "ctx": "tool title",
+    "vars": [],
+    "es": "Ejecutar comando"
+  },
+  "chat-panel_0196": {
+    "en": "Fetched page",
+    "ctx": "tool title",
+    "vars": [],
+    "es": "Obtener página"
+  },
+  "chat-panel_0197": {
+    "en": "Updated plan",
+    "ctx": "tool title",
+    "vars": [],
+    "es": "Actualizar plan"
+  },
+  "chat-panel_0198": {
+    "en": "Read plan",
+    "ctx": "tool title",
+    "vars": [],
+    "es": "Leer plan"
+  },
+  "chat-panel_0199": {
+    "en": "Started task",
+    "ctx": "tool title",
+    "vars": [],
+    "es": "Iniciar tarea"
+  },
+  "chat-panel_0200": {
+    "en": "Tutor or agent",
+    "ctx": "mode select tooltip",
+    "vars": [],
+    "es": "Tutor o agente"
+  },
+  "chat-panel_0201": {
+    "en": "Attach a note or folder",
+    "ctx": "button tooltip",
+    "vars": [],
+    "es": "Adjuntar una nota o carpeta"
+  },
+  "chat-panel_0202": {
+    "en": "Insert a tutor command",
+    "ctx": "button tooltip",
+    "vars": [],
+    "es": "Insertar un comando de tutor"
+  },
+  "chat-panel_0203": {
+    "en": "Insert a study command",
+    "ctx": "button tooltip",
+    "vars": [],
+    "es": "Insertar un comando de estudio"
+  },
+  "chat-panel_0204": {
+    "en": "Model for this chat",
+    "ctx": "select tooltip",
+    "vars": [],
+    "es": "Modelo para este chat"
+  },
+  "chat-panel_0205": {
+    "en": "Settings",
+    "ctx": "chat control button",
+    "vars": [],
+    "es": "Ajustes"
+  },
+  "chat-panel_0206": {
+    "en": "Save chat",
+    "ctx": "chat control button",
+    "vars": [],
+    "es": "Guardar chat"
+  },
+  "chat-panel_0207": {
+    "en": "Expand",
+    "ctx": "chat control button",
+    "vars": [],
+    "es": "Ampliar"
+  },
+  "chat-panel_0208": {
+    "en": "Exit full screen",
+    "ctx": "fullscreen button",
+    "vars": [],
+    "es": "Salir de pantalla completa"
+  },
+  "chat-panel_0209": {
+    "en": "Exit full-screen chat",
+    "ctx": "fullscreen aria-label",
+    "vars": [],
+    "es": "Salir del chat en pantalla completa"
+  },
+  "chat-panel_0210": {
+    "en": "Open the chat full screen",
+    "ctx": "fullscreen aria-label",
+    "vars": [],
+    "es": "Abrir el chat en pantalla completa"
+  },
+  "chat-panel_0211": {
+    "en": "Include current note",
+    "ctx": "context chip",
+    "vars": [],
+    "es": "Incluir la nota actual"
+  },
+  "chat-panel_0212": {
+    "en": "Include selection",
+    "ctx": "context chip",
+    "vars": [],
+    "es": "Incluir la selección"
+  },
+  "chat-panel_0213": {
+    "en": "Include mentioned notes",
+    "ctx": "context chip",
+    "vars": [],
+    "es": "Incluir las notas mencionadas"
+  },
+  "chat-panel_0214": {
+    "en": "Include skills",
+    "ctx": "context chip",
+    "vars": [],
+    "es": "Incluir habilidades"
+  },
+  "chat-panel_0215": {
+    "en": "Include memory",
+    "ctx": "context chip",
+    "vars": [],
+    "es": "Incluir memoria"
+  },
+  "chat-panel_0216": {
+    "en": "could not be read",
+    "ctx": "missing mention reason",
+    "vars": [],
+    "es": "no se pudo leer"
+  },
+  "chat-panel_0217": {
+    "en": "Memory: no saved facts yet.",
+    "ctx": "memory line",
+    "vars": [],
+    "es": "Memoria: aún no hay datos guardados."
+  },
+  "chat-panel_0218.one": {
+    "en": "Memory: {count} saved fact on this device.",
+    "ctx": "memory line.one",
+    "vars": [
+      "count"
+    ],
+    "es": "Memoria: {count} dato guardado en este dispositivo."
+  },
+  "chat-panel_0218.other": {
+    "en": "Memory: {count} saved facts on this device.",
+    "ctx": "memory line.other",
+    "vars": [
+      "count"
+    ],
+    "es": "Memoria: {count} datos guardados en este dispositivo."
+  },
+  "chat-panel_0219": {
+    "en": "Nothing was sent: PDF attachment is unavailable in this view.",
+    "ctx": "PDF refusal",
+    "vars": [],
+    "es": "No se envió nada: el adjunto PDF no está disponible en esta vista."
+  },
+  "chat-panel_0220": {
+    "en": "Reading the PDF...",
+    "ctx": "PDF progress",
+    "vars": [],
+    "es": "Leyendo el PDF…"
+  },
+  "chat-panel_0221": {
+    "en": "[Some PDF text was omitted to stay inside the local attachment limit.]",
+    "ctx": "PDF note",
+    "vars": [],
+    "es": "[Se omitió parte del texto del PDF para no superar el límite local de adjuntos.]"
+  },
+  "chat-panel_0222": {
+    "en": "Nothing was sent: {path} could not be read ({detail}). Remove it or restore the file, then try again.",
+    "ctx": "PDF refusal",
+    "vars": [
+      "path",
+      "detail"
+    ],
+    "es": "No se envió nada: no se pudo leer {path} ({detail}). Quítalo o restaura el archivo e inténtalo de nuevo."
+  },
+  "chat-panel_0223": {
+    "en": "[{path} was omitted because the local attachment limit was reached.]",
+    "ctx": "PDF note",
+    "vars": [
+      "path"
+    ],
+    "es": "[{path} se omitió porque se alcanzó el límite local de adjuntos.]"
+  },
+  "chat-panel_0224": {
+    "en": "Select some text in a note first.",
+    "ctx": "context status",
+    "vars": [],
+    "es": "Selecciona primero texto en una nota."
+  },
+  "chat-panel_0225": {
+    "en": "Working... You can type a follow-up and queue it.",
+    "ctx": "status",
+    "vars": [],
+    "es": "Trabajando… Puedes escribir un seguimiento y ponerlo en cola."
+  },
+  "chat-panel_0226": {
+    "en": "Stopped waiting for the reply.",
+    "ctx": "status",
+    "vars": [],
+    "es": "Se dejó de esperar la respuesta."
+  },
+  "chat-panel_0227": {
+    "en": "Stopped. The partial reply was kept.",
+    "ctx": "status",
+    "vars": [],
+    "es": "Detenido. Se conservó la respuesta parcial."
+  },
+  "chat-panel_0228": {
+    "en": "Hide archived",
+    "ctx": "library toggle",
+    "vars": [],
+    "es": "Ocultar archivados"
+  },
+  "chat-panel_0229": {
+    "en": "This chat:",
+    "ctx": "library field",
+    "vars": [],
+    "es": "Este chat:"
+  },
+  "chat-panel_0230": {
+    "en": "Filter:",
+    "ctx": "library field",
+    "vars": [],
+    "es": "Filtrar:"
+  },
+  "chat-panel_0231": {
+    "en": "No conversation matches that search.",
+    "ctx": "library empty",
+    "vars": [],
+    "es": "Ninguna conversación coincide con esa búsqueda."
+  },
+  "chat-panel_0232": {
+    "en": "No conversation in this project yet.",
+    "ctx": "library empty",
+    "vars": [],
+    "es": "Aún no hay conversaciones en este proyecto."
+  },
+  "chat-panel_0233": {
+    "en": "No saved conversations yet.",
+    "ctx": "library empty",
+    "vars": [],
+    "es": "Aún no hay conversaciones guardadas."
+  },
+  "chat-panel_0234": {
+    "en": "No project",
+    "ctx": "project option",
+    "vars": [],
+    "es": "Sin proyecto"
+  },
+  "chat-panel_0235": {
+    "en": "New project...",
+    "ctx": "project option",
+    "vars": [],
+    "es": "Proyecto nuevo…"
+  },
+  "chat-panel_0236": {
+    "en": "All projects",
+    "ctx": "project option",
+    "vars": [],
+    "es": "Todos los proyectos"
+  },
+  "chat-panel_0237": {
+    "en": "Unassigned",
+    "ctx": "project option",
+    "vars": [],
+    "es": "Sin asignar"
+  },
+  "chat-panel_0238": {
+    "en": "Type a title first.",
+    "ctx": "rename status",
+    "vars": [],
+    "es": "Escribe primero un título."
+  },
+  "chat-panel_0239": {
+    "en": "Clipboard is not available here.",
+    "ctx": "clipboard error",
+    "vars": [],
+    "es": "El portapapeles no está disponible aquí."
+  },
+  "chat-panel_0240": {
+    "en": "Study agent chat",
+    "ctx": "transcript title",
+    "vars": [],
+    "es": "Chat del Agente de estudio"
+  },
+  "chat-panel_0241": {
+    "en": "Explain the key ideas in this note and how they connect. Cite the note.",
+    "ctx": "default prompt",
+    "vars": [],
+    "es": "Explica las ideas clave de esta nota y cómo se relacionan. Cita la nota."
+  },
+  "chat-panel_0242": {
+    "en": "/compact folds the Direct API conversation stored in settings. OpenCode keeps its own server-side history, so there is nothing local to compact.",
+    "ctx": "compact refusal",
+    "vars": [],
+    "es": "/compact condensa la conversación de API directa guardada en los ajustes. OpenCode mantiene su propio historial en el servidor, así que no hay nada local que condensar."
+  },
+  "chat-panel_0243": {
+    "en": "Bookmark removed.",
+    "ctx": "bookmark status",
+    "vars": [],
+    "es": "Marcador eliminado."
+  },
+  "chat-panel_0244": {
+    "en": "Bookmarked. Copy link to reopen this message later.",
+    "ctx": "bookmark status",
+    "vars": [],
+    "es": "Marcador guardado. Copia el enlace para volver a este mensaje más tarde."
+  },
+  "chat-panel_0245": {
+    "en": "OpenCode did not return a session id.",
+    "ctx": "error",
+    "vars": [],
+    "es": "OpenCode no devolvió un identificador de sesión."
+  },
+  "chat-panel_0246": {
+    "en": "The step request failed.",
+    "ctx": "error",
+    "vars": [],
+    "es": "Falló la solicitud del paso."
+  },
+  "chat-panel_0247": {
+    "en": "Running...",
+    "ctx": "plan button",
+    "vars": [],
+    "es": "Ejecutando…"
+  },
+  "chat-panel_0248": {
+    "en": "Run approved",
+    "ctx": "plan button",
+    "vars": [],
+    "es": "Ejecutar aprobados"
+  },
+  "chat-panel_0249": {
+    "en": "Step approved. Run approved steps when you are ready.",
+    "ctx": "plan status",
+    "vars": [],
+    "es": "Paso aprobado. Ejecuta los pasos aprobados cuando quieras."
+  },
+  "chat-panel_0250": {
+    "en": "Step skipped. Nothing runs for it.",
+    "ctx": "plan status",
+    "vars": [],
+    "es": "Paso omitido. No se ejecuta nada para él."
+  },
+  "chat-panel_0251": {
+    "en": "Plan cleared.",
+    "ctx": "plan status",
+    "vars": [],
+    "es": "Plan borrado."
+  },
+  "chat-panel_0252": {
+    "en": "Turn on AI features before asking for a plan.",
+    "ctx": "plan status",
+    "vars": [],
+    "es": "Activa las funciones de IA antes de pedir un plan."
+  },
+  "chat-panel_0253": {
+    "en": "Wait for the current reply or plan run to finish.",
+    "ctx": "plan status",
+    "vars": [],
+    "es": "Espera a que termine la respuesta actual o la ejecución del plan."
+  },
+  "chat-panel_0254": {
+    "en": "Type a goal first.",
+    "ctx": "plan status",
+    "vars": [],
+    "es": "Escribe primero un objetivo."
+  },
+  "chat-panel_0255": {
+    "en": "The plan request failed.",
+    "ctx": "plan error",
+    "vars": [],
+    "es": "Falló la solicitud del plan."
+  },
+  "chat-panel_0256": {
+    "en": "The request was not sent.",
+    "ctx": "plan error",
+    "vars": [],
+    "es": "La solicitud no se envió."
+  },
+  "chat-panel_0257": {
+    "en": "Wait for the current reply to finish before running the plan.",
+    "ctx": "plan status",
+    "vars": [],
+    "es": "Espera a que termine la respuesta actual antes de ejecutar el plan."
+  },
+  "chat-panel_0258": {
+    "en": "Approve at least one step first. Nothing was run.",
+    "ctx": "plan status",
+    "vars": [],
+    "es": "Aprueba primero al menos un paso. No se ejecutó nada."
+  },
+  "chat-panel_0259": {
+    "en": "Another reply was still running, so this step was not sent.",
+    "ctx": "plan error",
+    "vars": [],
+    "es": "Otra respuesta seguía en curso, así que este paso no se envió."
+  },
+  "chat-panel_0260": {
+    "en": "The proposed writes were not applied.",
+    "ctx": "plan status",
+    "vars": [],
+    "es": "Las escrituras propuestas no se aplicaron."
+  },
+  "chat-panel_0261": {
+    "en": "That step had no text, so nothing was sent.",
+    "ctx": "plan refusal",
+    "vars": [],
+    "es": "Ese paso no tenía texto, así que no se envió nada."
+  },
+  "chat-panel_0262": {
+    "en": "The step could not be sent.",
+    "ctx": "plan refusal",
+    "vars": [],
+    "es": "El paso no se pudo enviar."
+  },
+  "chat-panel_0263": {
+    "en": "No plan is running.",
+    "ctx": "plan status",
+    "vars": [],
+    "es": "No hay ningún plan en ejecución."
+  },
+  "chat-panel_0264": {
+    "en": "Plan stopped. No later step was run.",
+    "ctx": "plan status",
+    "vars": [],
+    "es": "Plan detenido. No se ejecutó ningún paso posterior."
+  },
+  "chat-panel_0265": {
+    "en": "The provider returned an empty reply.",
+    "ctx": "error",
+    "vars": [],
+    "es": "El proveedor devolvió una respuesta vacía."
+  },
+  "chat-panel_0266": {
+    "en": "The plan request returned no text.",
+    "ctx": "plan error",
+    "vars": [],
+    "es": "La solicitud del plan no devolvió texto."
+  },
+  "chat-panel_0267": {
+    "en": "Full-screen chat. Press Escape or Exit to return.",
+    "ctx": "status",
+    "vars": [],
+    "es": "Chat en pantalla completa. Pulsa Escape o Salir para volver."
+  },
+  "chat-panel_0268": {
+    "en": "Add to My Notes",
+    "ctx": "message action",
+    "vars": [],
+    "es": "Añadir a mis notas"
+  },
+  "chat-panel_0269": {
+    "en": "Reply interrupted",
+    "ctx": "error title",
+    "vars": [],
+    "es": "Respuesta interrumpida"
+  },
+  "chat-panel_0270": {
+    "en": "That reply did not finish",
+    "ctx": "error title",
+    "vars": [],
+    "es": "Esa respuesta no terminó"
+  },
+  "chat-panel_0271": {
+    "en": "Rewind",
+    "ctx": "message action",
+    "vars": [],
+    "es": "Rebobinar"
+  },
+  "chat-panel_0272": {
+    "en": "Fork",
+    "ctx": "message action",
+    "vars": [],
+    "es": "Bifurcar"
+  },
+  "chat-panel_0273": {
+    "en": "Copy",
+    "ctx": "message action",
+    "vars": [],
+    "es": "Copiar"
+  },
+  "chat-panel_0274": {
+    "en": "Regenerate",
+    "ctx": "message action",
+    "vars": [],
+    "es": "Regenerar"
+  },
+  "chat-panel_0275": {
+    "en": "Skip",
+    "ctx": "plan step button",
+    "vars": [],
+    "es": "Omitir"
+  },
+  "chat-panel_0276": {
+    "en": "Skipped",
+    "ctx": "plan step button",
+    "vars": [],
+    "es": "Omitido"
+  },
+  "chat-panel_0277": {
+    "en": "Explain the note I have open in plain language, with one worked example.",
+    "ctx": "suggestion prompt",
+    "vars": [],
+    "es": "Explica en lenguaje sencillo la nota que tengo abierta, con un ejemplo resuelto."
+  },
+  "chat-panel_0278": {
+    "en": "Quiz me on the note I have open. Ask one question at a time and wait for my answer.",
+    "ctx": "suggestion prompt",
+    "vars": [],
+    "es": "Ponme a prueba sobre la nota que tengo abierta. Haz una pregunta a la vez y espera mi respuesta."
+  },
+  "chat-panel_0279": {
+    "en": "Plan the next hour of study from what is due.",
+    "ctx": "suggestion prompt",
+    "vars": [],
+    "es": "Planifica la próxima hora de estudio según lo que tengo pendiente."
+  },
+  "chat-panel_0280": {
+    "en": "Nothing was sent: the estimated {tokens}-token context is over the local {limit}-token chat budget. Remove a mention or PDF attachment, or shorten the message.",
+    "ctx": "budget refusal",
+    "vars": [
+      "tokens",
+      "limit"
+    ],
+    "es": "No se envió nada: el contexto estimado de {tokens} tokens supera el presupuesto local de {limit} tokens del chat. Quita una mención o un adjunto PDF, o acorta el mensaje."
+  },
+  "chat-panel_0281": {
+    "en": "Queued message could not be sent: {detail}. It was not retried.",
+    "ctx": "queue error",
+    "vars": [
+      "detail"
+    ],
+    "es": "No se pudo enviar el mensaje en cola: {detail}. No se reintentó."
+  },
+  "chat-panel_0282": {
+    "en": "the composer refused it",
+    "ctx": "queue error detail",
+    "vars": [],
+    "es": "el compositor lo rechazó"
+  },
+  "chat-panel_0283": {
+    "en": "Queued message could not be sent: {detail}",
+    "ctx": "queue error",
+    "vars": [
+      "detail"
+    ],
+    "es": "No se pudo enviar el mensaje en cola: {detail}"
+  },
+  "chat-panel_0284": {
+    "en": "Chat default",
+    "ctx": "model option",
+    "vars": [],
+    "es": "Predeterminado del chat"
+  },
+  "chat-panel_0285": {
+    "en": "Chat default ({model})",
+    "ctx": "model option",
+    "vars": [
+      "model"
+    ],
+    "es": "Predeterminado del chat ({model})"
+  },
+  "chat-panel_0286": {
+    "en": "Model for this chat · default {model}",
+    "ctx": "model select tooltip",
+    "vars": [
+      "model"
+    ],
+    "es": "Modelo para este chat · predeterminado {model}"
+  },
+  "chat-panel_0287": {
+    "en": "Nothing was sent: {names} is no longer available. Remove that mention or restore it, then try again.",
+    "ctx": "mention refusal",
+    "vars": [
+      "names"
+    ],
+    "es": "No se envió nada: {names} ya no está disponible. Quita esa mención o restáurala e inténtalo de nuevo."
+  },
+  "chat-panel_0288": {
+    "en": "Could not prepare the agent edit review, so nothing was sent. {detail}",
+    "ctx": "error",
+    "vars": [
+      "detail"
+    ],
+    "es": "No se pudo preparar la revisión de ediciones del agente, así que no se envió nada. {detail}"
+  },
+  "chat-panel_0289.one": {
+    "en": "Plan ready: {count} step. Approve the steps you want, then Run approved.",
+    "ctx": "plan status.one",
+    "vars": [
+      "count"
+    ],
+    "es": "Plan listo: {count} paso. Aprueba los pasos que quieras y luego Ejecutar aprobados."
+  },
+  "chat-panel_0289.other": {
+    "en": "Plan ready: {count} steps. Approve the steps you want, then Run approved.",
+    "ctx": "plan status.other",
+    "vars": [
+      "count"
+    ],
+    "es": "Plan listo: {count} pasos. Aprueba los pasos que quieras y luego Ejecutar aprobados."
+  },
+  "chat-panel_0290": {
+    "en": "Bookmarked",
+    "es": "Guardado",
+    "ctx": "chat message bookmark button, saved state",
+    "vars": []
+  },
+  "chat-panel_0290.one": {
+    "en": "Applied {applied} proposed action; {declined} declined.",
+    "ctx": "plan step note.one",
+    "vars": [
+      "applied",
+      "declined"
+    ],
+    "es": "Se aplicó {applied} acción propuesta; {declined} rechazadas."
+  },
+  "chat-panel_0290.other": {
+    "en": "Applied {applied} proposed actions; {declined} declined.",
+    "ctx": "plan step note.other",
+    "vars": [
+      "applied",
+      "declined"
+    ],
+    "es": "Se aplicaron {applied} acciones propuestas; {declined} rechazadas."
+  },
+  "chat-panel_0291": {
+    "en": "Bookmark",
+    "es": "Guardar",
+    "ctx": "chat message bookmark button",
+    "vars": []
+  },
+  "chat-panel_0292": {
+    "en": "Nothing was sent: {path} has no extractable text layer. Remove it or OCR it first.",
+    "ctx": "PDF refusal",
+    "vars": [
+      "path"
+    ],
+    "es": "No se envió nada: {path} no tiene una capa de texto extraíble. Quítalo o pásalo por OCR primero."
   }
 }

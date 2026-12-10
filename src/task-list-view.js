@@ -5,7 +5,8 @@ const { localDate, str } = require("./util");
 const { formatTaskTime, previewTaskEntry } = require("./task-dates");
 const { agendaSections, compareStudyTasks, isHighPriority, normalizeStudyTasks, taskSummary } = require("./study-workspace");
 const { taskIcon, paintStarButton, iconPill } = require("./view-helpers");
-const { t, tp } = require("./strings");
+const { t, tp, currentLanguage } = require("./strings");
+const { localeFor } = require("./date-format");
 
 /*
  * The sidebar task list: the same local `studyTasks` rows the Study Workspace
@@ -58,7 +59,7 @@ class TaskListView extends ItemView {
     const [year, month, day] = String(key || "").split("-").map(Number);
     if (!year || !month || !day) return String(key || "");
     try {
-      return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(new Date(year, month - 1, day));
+      return new Intl.DateTimeFormat(localeFor(currentLanguage()), { month: "short", day: "numeric" }).format(new Date(year, month - 1, day));
     } catch (error) {
       return String(key);
     }
@@ -154,12 +155,12 @@ class TaskListView extends ItemView {
     const due = addRow.createEl("input", {
       type: "date",
       cls: "qt-input qt-task-list-date",
-      attr: { "aria-label": t("task-list-view_0012"), title: "Due date", name: "qt-task-due" },
+      attr: { "aria-label": t("task-list-view_0012"), title: t("task-list-view_0064"), name: "qt-task-due" },
     });
     const tags = addRow.createEl("input", {
       type: "text",
       cls: "qt-input qt-task-list-new-tags",
-      attr: { placeholder: t("task-list-view_0013"), "aria-label": t("task-list-view_0014"), title: "Tags, separated by commas", name: "qt-task-tags", autocomplete: "off" },
+      attr: { placeholder: t("task-list-view_0013"), "aria-label": t("task-list-view_0014"), title: t("task-list-view_0065"), name: "qt-task-tags", autocomplete: "off" },
     });
     // The add row can make the next task high priority; normal stays the default.
     let addHigh = false;
@@ -168,7 +169,7 @@ class TaskListView extends ItemView {
       attr: {
         "aria-label": t("task-list-view_0015"),
         "aria-pressed": "false",
-        title: "Mark the next task high priority",
+        title: t("task-list-view_0066"),
       },
     });
     const paintAddPriority = (active) => {
@@ -258,11 +259,11 @@ class TaskListView extends ItemView {
         const chip = filters.createEl("button", {
         cls: "qt-task-chip qt-task-filter",
         text: t("task-list-view_0019", { tag }),
-        attr: { "aria-label": tag === this.tagFilter ? "Show all tasks" : `Show tasks tagged #${tag}` },
+        attr: { "aria-label": tag === this.tagFilter ? t("task-list-view_0067") : t("task-list-view_0068", { tag }) },
       });
         if (tag === this.tagFilter) chip.addClass("is-active");
         chip.setAttr("aria-pressed", tag === this.tagFilter ? "true" : "false");
-        chip.setAttr("title", tag === this.tagFilter ? "Show all tasks" : `Show tasks tagged #${tag}`);
+        chip.setAttr("title", tag === this.tagFilter ? t("task-list-view_0067") : t("task-list-view_0068", { tag }));
         chip.addEventListener("click", () => {
           this.tagFilter = this.tagFilter === tag ? "" : tag;
           this.render();
@@ -387,8 +388,8 @@ class TaskListView extends ItemView {
     const star = actions.createEl("button", {
       cls: "qt-task-list-star",
       attr: {
-        "aria-label": isHighPriority(task) ? `Remove high priority from ${task.title}` : `Mark ${task.title} high priority`,
-        title: isHighPriority(task) ? "High priority" : "Mark high priority",
+        "aria-label": isHighPriority(task) ? t("task-list-view_0069", { title: task.title }) : t("task-list-view_0070", { title: task.title }),
+        title: isHighPriority(task) ? t("task-list-view_0071") : t("task-list-view_0072"),
       },
     });
     paintStarButton(star, isHighPriority(task));
@@ -398,7 +399,7 @@ class TaskListView extends ItemView {
         task.id,
         { priority: high ? "" : "high" },
         () => this.render(),
-        high ? `Normal priority for \u201c${task.title}\u201d.` : `High priority for \u201c${task.title}\u201d.`
+        high ? t("task-list-view_0073", { title: task.title }) : t("task-list-view_0074", { title: task.title })
       );
     });
     const repeatName2 = task.repeat === "daily" ? "daily" : task.repeat === "weekday" ? "weekdays" : task.repeat === "weekly" ? "weekly" : "off";

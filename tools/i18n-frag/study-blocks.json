@@ -128,5 +128,131 @@
     "es": "próximos {count} días",
     "ctx": "pass-2 conversion (human)",
     "vars": []
+  },
+  "study-blocks_0020": {
+    "en": "Add at least one expression after the optional settings block.",
+    "es": "Añade al menos una expresión después del bloque de ajustes opcional.",
+    "ctx": "desmos graph block error",
+    "vars": []
+  },
+  "study-blocks_0021": {
+    "en": "That graph block is not valid.",
+    "es": "Ese bloque de gráfica no es válido.",
+    "ctx": "desmos graph fallback error",
+    "vars": []
+  },
+  "study-blocks_0022": {
+    "en": "That graph could not be drawn.",
+    "es": "No se pudo dibujar esa gráfica.",
+    "ctx": "desmos graph fallback error",
+    "vars": []
+  },
+  "study-blocks_0023": {
+    "en": "Nothing to draw. Add a complete expression, point, curve or inequality.",
+    "es": "No hay nada que dibujar. Añade una expresión, un punto, una curva o una inecuación completa.",
+    "ctx": "desmos graph empty",
+    "vars": []
+  },
+  "study-blocks_0024": {
+    "en": "Expand branch",
+    "es": "Expandir rama",
+    "ctx": "mindmap toggle name",
+    "vars": []
+  },
+  "study-blocks_0025": {
+    "en": "Collapse branch",
+    "es": "Contraer rama",
+    "ctx": "mindmap toggle name",
+    "vars": []
+  },
+  "study-blocks_0026": {
+    "en": "Untitled",
+    "es": "Sin título",
+    "ctx": "mindmap node fallback",
+    "vars": []
+  },
+  "study-blocks_0027": {
+    "en": "The vault is unavailable.",
+    "es": "El almacén no está disponible.",
+    "ctx": "mindmap source error",
+    "vars": []
+  },
+  "study-blocks_0028": {
+    "en": "Could not find {target}. Use a vault path or a [[link]].",
+    "es": "No se encontró {target}. Usa una ruta del almacén o un [[enlace]].",
+    "ctx": "mindmap source error",
+    "vars": [
+      "target"
+    ]
+  },
+  "study-blocks_0029": {
+    "en": "Could not read that map note.",
+    "es": "No se pudo leer esa nota de mapa.",
+    "ctx": "mindmap read error",
+    "vars": []
+  },
+  "study-blocks_0030": {
+    "en": "Mind map",
+    "es": "Mapa mental",
+    "ctx": "mindmap title fallback",
+    "vars": []
+  },
+  "study-blocks_0031": {
+    "en": "Define “{term}”.",
+    "es": "Define «{term}».",
+    "ctx": "grill question",
+    "vars": [
+      "term"
+    ]
+  },
+  "study-blocks_0032": {
+    "en": "What is “{term}” in this note?",
+    "es": "¿Qué es “{term}” en esta nota?",
+    "ctx": "grill question",
+    "vars": [
+      "term"
+    ]
+  },
+  "study-blocks_0033": {
+    "en": "Summarize this note.",
+    "es": "Resume esta nota.",
+    "ctx": "grill fallback question",
+    "vars": []
+  },
+  "study-blocks_0034": {
+    "en": "Could not read that note.",
+    "es": "No se pudo leer esa nota.",
+    "ctx": "grill read error",
+    "vars": []
+  },
+  "study-blocks_0035": {
+    "en": "Grill session",
+    "es": "Sesión de repaso",
+    "ctx": "grill title fallback",
+    "vars": []
+  },
+  "study-blocks_0036": {
+    "en": "Definition",
+    "es": "Definición",
+    "ctx": "grill kind label",
+    "vars": []
+  },
+  "study-blocks_0037": {
+    "en": "Explain",
+    "es": "Explicar",
+    "ctx": "grill kind label",
+    "vars": []
+  },
+  "study-blocks_0038": {
+    "en": "Key term",
+    "es": "Término clave",
+    "ctx": "grill kind label",
+    "vars": []
+  },
+  "study-blocks_0039": {
+    "en": "Recall",
+    "es": "Recuerdo",
+    "ctx": "grill kind label",
+    "vars": []
   }
 }

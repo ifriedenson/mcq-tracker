@@ -1,1 +1,59 @@
-{}
+{
+  "graph-3d-export_0001": {
+    "en": "The 3D canvas did not produce an image to print.",
+    "es": "El lienzo 3D no produjo una imagen para imprimir.",
+    "ctx": "print sheet refusal",
+    "vars": []
+  },
+  "graph-3d-export_0002": {
+    "en": "Add a surface or curve before printing the 3D view.",
+    "es": "Añade una superficie o una curva antes de imprimir la vista 3D.",
+    "ctx": "print sheet refusal",
+    "vars": []
+  },
+  "graph-3d-export_0003": {
+    "en": "3D view with {curves} and {points}.",
+    "es": "Vista 3D con {curves} y {points}.",
+    "ctx": "print sheet summary",
+    "vars": [
+      "curves",
+      "points"
+    ]
+  },
+  "graph-3d-export_0004": {
+    "en": "MCQ Tracker 3D view",
+    "es": "Vista 3D de MCQ Tracker",
+    "ctx": "print sheet default title",
+    "vars": []
+  },
+  "graph-3d-export_0005.one": {
+    "en": "curve",
+    "es": "curva",
+    "ctx": "print sheet summary noun",
+    "vars": []
+  },
+  "graph-3d-export_0005.other": {
+    "en": "curves",
+    "es": "curvas",
+    "ctx": "print sheet summary noun",
+    "vars": []
+  },
+  "graph-3d-export_0006.one": {
+    "en": "point",
+    "es": "punto",
+    "ctx": "print sheet summary noun",
+    "vars": []
+  },
+  "graph-3d-export_0006.other": {
+    "en": "points",
+    "es": "puntos",
+    "ctx": "print sheet summary noun",
+    "vars": []
+  },
+  "graph-3d-export_0007": {
+    "en": "Rendered 3D scene",
+    "es": "Escena 3D renderizada",
+    "ctx": "print sheet image description",
+    "vars": []
+  }
+}

@@ -57,9 +57,7 @@ class AiImportHelpModal extends QtModal {
     el.createEl("h3", { text: t("ai-import-modal_0001") });
     el.createEl("p", {
       cls: "qt-hint",
-      text:
-        "Turning a PDF, PowerPoint or Word file into question notes is the one everyday step that needs AI. " +
-        "Practice, timed tests, review and Today, flashcards, the calendar, assignments, and the reference and AP tools all work without it.",
+      text: t("ai-import-modal_0005"),
     });
     if (this.options.preflight) {
       const checked = this.options.preflight;
@@ -71,9 +69,7 @@ class AiImportHelpModal extends QtModal {
     }
     el.createEl("p", {
       cls: "qt-hint",
-      text:
-        "Direct AI uses your own provider key. OpenCode is the recommended desktop setup and can be installed right here; " +
-        "it keeps its own provider login and also works on phones through Direct AI. The file's text is sent to that provider, which may charge for long files.",
+      text: t("ai-import-modal_0006"),
     });
 
     const form = el.createDiv({ cls: "qt-onboard-form" });
@@ -89,9 +85,7 @@ class AiImportHelpModal extends QtModal {
 
     el.createEl("p", {
       cls: "qt-hint",
-      text:
-        "There is no offline PDF-to-question converter. Paste questions instead — Quick add works offline — " +
-        "or import ready-made flashcards (Quizlet, Kahoot, Moodle, QTI, GIFT, CSV or Markdown). Both stay local.",
+      text: t("ai-import-modal_0007"),
     });
     el.createEl("button", { text: t("ai-import-modal_0002") }).addEventListener("click", () => this.close());
   }

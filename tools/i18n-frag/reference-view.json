@@ -1276,895 +1276,6 @@
     "vars": [],
     "es": "Dibujo de estructura, sin estructura"
   },
-  "reference-view_example_parabola": {
-    "en": "Parabola",
-    "es": "Parábola",
-    "ctx": "graph example name",
-    "vars": []
-  },
-  "reference-view_example_trig": {
-    "en": "Sine and cosine",
-    "es": "Seno y coseno",
-    "ctx": "graph example name",
-    "vars": []
-  },
-  "reference-view_example_polar": {
-    "en": "Polar rose",
-    "es": "Rosa polar",
-    "ctx": "graph example name",
-    "vars": []
-  },
-  "reference-view_example_parametric": {
-    "en": "Parametric circle",
-    "es": "Circunferencia paramétrica",
-    "ctx": "graph example name",
-    "vars": []
-  },
-  "reference-view_example_inequality": {
-    "en": "Inequality region",
-    "es": "Región de desigualdad",
-    "ctx": "graph example name",
-    "vars": []
-  },
-  "reference-view_example_points": {
-    "en": "Point list",
-    "es": "Lista de puntos",
-    "ctx": "graph example name",
-    "vars": []
-  },
-  "reference-view_example_piecewise": {
-    "en": "Piecewise",
-    "es": "Definida a trozos",
-    "ctx": "graph example name",
-    "vars": []
-  },
-  "reference-view_gallery_example": {
-    "en": "Load example: {name}",
-    "es": "Cargar ejemplo: {name}",
-    "ctx": "example button aria-label",
-    "vars": [
-      "name"
-    ]
-  },
-  "reference-view_element_match.one": {
-    "en": "{count} element matches",
-    "es": "{count} elemento coincide",
-    "ctx": "status line",
-    "vars": [
-      "count"
-    ]
-  },
-  "reference-view_element_match.other": {
-    "en": "{count} elements match",
-    "es": "{count} elementos coinciden",
-    "ctx": "status line",
-    "vars": [
-      "count"
-    ]
-  },
-  "reference-view_element_nomatch": {
-    "en": "No elements match that search.",
-    "es": "Ningún elemento coincide con esa búsqueda.",
-    "ctx": "status line",
-    "vars": []
-  },
-  "reference-view_element_cell": {
-    "en": "{name}, atomic number {z}",
-    "es": "{name}, número atómico {z}",
-    "ctx": "gridcell aria-label",
-    "vars": [
-      "name",
-      "z"
-    ]
-  },
-  "reference-view_element_title": {
-    "en": "{symbol} - {name}",
-    "es": "{symbol} - {name}",
-    "ctx": "detail heading",
-    "vars": [
-      "symbol",
-      "name"
-    ]
-  },
-  "reference-view_element_mass": {
-    "en": "mass {mass}",
-    "es": "masa {mass}",
-    "ctx": "detail note",
-    "vars": [
-      "mass"
-    ]
-  },
-  "reference-view_element_nomass": {
-    "en": "mass not listed on the AP table",
-    "es": "masa no incluida en la tabla AP",
-    "ctx": "detail note",
-    "vars": []
-  },
-  "reference-view_element_detail": {
-    "en": "Atomic number {z} - {mass} - {category}",
-    "es": "Número atómico {z} - {mass} - {category}",
-    "ctx": "detail note",
-    "vars": [
-      "z",
-      "mass",
-      "category"
-    ]
-  },
-  "reference-view_element_fblock": {
-    "en": "Period {period}, {category}, f-block.",
-    "es": "Periodo {period}, {category}, bloque f.",
-    "ctx": "detail note",
-    "vars": [
-      "period",
-      "category"
-    ]
-  },
-  "reference-view_element_placement": {
-    "en": "Period {period}, group {group}, {block}-block.",
-    "es": "Periodo {period}, grupo {group}, bloque {block}.",
-    "ctx": "detail note",
-    "vars": [
-      "period",
-      "group",
-      "block"
-    ]
-  },
-  "reference-view_formula_match.one": {
-    "en": "{count} formula matches",
-    "es": "{count} fórmula coincide",
-    "ctx": "status line",
-    "vars": [
-      "count"
-    ]
-  },
-  "reference-view_formula_match.other": {
-    "en": "{count} formulas match",
-    "es": "{count} fórmulas coinciden",
-    "ctx": "status line",
-    "vars": [
-      "count"
-    ]
-  },
-  "reference-view_formula_nomatch": {
-    "en": "No formulas match that search.",
-    "es": "Ninguna fórmula coincide con esa búsqueda.",
-    "ctx": "status line",
-    "vars": []
-  },
-  "reference-view_calc_basic": {
-    "en": "Basic",
-    "es": "Básica",
-    "ctx": "calculator mode button",
-    "vars": []
-  },
-  "reference-view_calc_scientific": {
-    "en": "Scientific",
-    "es": "Científica",
-    "ctx": "calculator mode button",
-    "vars": []
-  },
-  "reference-view_unit_from": {
-    "en": "From unit",
-    "es": "Unidad de origen",
-    "ctx": "select aria-label",
-    "vars": []
-  },
-  "reference-view_unit_to": {
-    "en": "To unit",
-    "es": "Unidad de destino",
-    "ctx": "select aria-label",
-    "vars": []
-  },
-  "reference-view_constant_match.one": {
-    "en": "{count} constant matches",
-    "es": "{count} constante coincide",
-    "ctx": "status line",
-    "vars": [
-      "count"
-    ]
-  },
-  "reference-view_constant_match.other": {
-    "en": "{count} constants match",
-    "es": "{count} constantes coinciden",
-    "ctx": "status line",
-    "vars": [
-      "count"
-    ]
-  },
-  "reference-view_constant_nomatch": {
-    "en": "No constants match that search.",
-    "es": "Ninguna constante coincide con esa búsqueda.",
-    "ctx": "status line",
-    "vars": []
-  },
-  "reference-view_ap_stale": {
-    "en": "Stale{extra}",
-    "es": "Desactualizado{extra}",
-    "ctx": "saved-row badge",
-    "vars": [
-      "extra"
-    ]
-  },
-  "reference-view_ap_age.one": {
-    "en": "{count} day old",
-    "es": "hace {count} día",
-    "ctx": "saved-row badge",
-    "vars": [
-      "count"
-    ]
-  },
-  "reference-view_ap_age.other": {
-    "en": "{count} days old",
-    "es": "hace {count} días",
-    "ctx": "saved-row badge",
-    "vars": [
-      "count"
-    ]
-  },
-  "reference-view_ap_saved": {
-    "en": "{count} saved{extra}",
-    "es": "{count} guardados{extra}",
-    "ctx": "saved summary",
-    "vars": [
-      "count",
-      "extra"
-    ]
-  },
-  "reference-view_ap_saved_stale": {
-    "en": " · {stale} stale",
-    "es": " · {stale} desactualizados",
-    "ctx": "saved summary",
-    "vars": [
-      "stale"
-    ]
-  },
-  "reference-view_ap_checked": {
-    "en": "{course}{unit} · checked {checked}",
-    "es": "{course}{unit} · revisado {checked}",
-    "ctx": "saved-row hint",
-    "vars": [
-      "course",
-      "unit",
-      "checked"
-    ]
-  },
-  "reference-view_ap_unit": {
-    "en": " · {unit}",
-    "es": " · {unit}",
-    "ctx": "saved-row hint",
-    "vars": [
-      "unit"
-    ]
-  },
-  "reference-view_ap_unknown": {
-    "en": "unknown",
-    "es": "desconocida",
-    "ctx": "saved-row hint (checked date)",
-    "vars": []
-  },
-  "reference-view_ap_attached": {
-    "en": "Attached to exam: {exam}",
-    "es": "Vinculado al examen: {exam}",
-    "ctx": "saved-row hint",
-    "vars": [
-      "exam"
-    ]
-  },
-  "reference-view_ap_an_exam": {
-    "en": "an exam",
-    "es": "un examen",
-    "ctx": "saved-row hint fallback",
-    "vars": []
-  },
-  "reference-view_ap_studyblock": {
-    "en": "Study block: {date}{start}{subject}",
-    "es": "Bloque de estudio: {date}{start}{subject}",
-    "ctx": "saved-row hint",
-    "vars": [
-      "date",
-      "start",
-      "subject"
-    ]
-  },
-  "reference-view_ap_subject": {
-    "en": " · {subject}",
-    "es": " · {subject}",
-    "ctx": "saved-row hint",
-    "vars": [
-      "subject"
-    ]
-  },
-  "reference-view_geom_first": {
-    "en": "first point",
-    "es": "primer punto",
-    "ctx": "select label",
-    "vars": []
-  },
-  "reference-view_geom_first_aria": {
-    "en": "Geometry first point",
-    "es": "Primer punto de geometría",
-    "ctx": "select aria-label",
-    "vars": []
-  },
-  "reference-view_geom_second": {
-    "en": "second point",
-    "es": "segundo punto",
-    "ctx": "select label",
-    "vars": []
-  },
-  "reference-view_geom_second_aria": {
-    "en": "Geometry second point",
-    "es": "Segundo punto de geometría",
-    "ctx": "select aria-label",
-    "vars": []
-  },
-  "reference-view_geom_third": {
-    "en": "third point",
-    "es": "tercer punto",
-    "ctx": "select label",
-    "vars": []
-  },
-  "reference-view_geom_third_aria": {
-    "en": "Geometry third point",
-    "es": "Tercer punto de geometría",
-    "ctx": "select aria-label",
-    "vars": []
-  },
-  "reference-view_geom_source_a": {
-    "en": "source A",
-    "es": "origen A",
-    "ctx": "select label",
-    "vars": []
-  },
-  "reference-view_geom_source_a_aria": {
-    "en": "Geometry source A",
-    "es": "Origen A de geometría",
-    "ctx": "select aria-label",
-    "vars": []
-  },
-  "reference-view_geom_source_b": {
-    "en": "source B",
-    "es": "origen B",
-    "ctx": "select label",
-    "vars": []
-  },
-  "reference-view_geom_source_b_aria": {
-    "en": "Geometry source B",
-    "es": "Origen B de geometría",
-    "ctx": "select aria-label",
-    "vars": []
-  },
-  "reference-view_geom_option": {
-    "en": "{type} {name}",
-    "es": "{name} ({type})",
-    "ctx": "option text",
-    "vars": [
-      "type",
-      "name"
-    ]
-  },
-  "reference-view_geom_remove": {
-    "en": "Remove {type} {name}",
-    "es": "Quitar {name} ({type})",
-    "ctx": "button aria-label",
-    "vars": [
-      "type",
-      "name"
-    ]
-  },
-  "reference-view_geom_point": {
-    "en": "point",
-    "es": "punto",
-    "ctx": "geometry type",
-    "vars": []
-  },
-  "reference-view_geom_segment": {
-    "en": "segment",
-    "es": "segmento",
-    "ctx": "geometry type",
-    "vars": []
-  },
-  "reference-view_geom_line": {
-    "en": "line",
-    "es": "recta",
-    "ctx": "geometry type",
-    "vars": []
-  },
-  "reference-view_geom_ray": {
-    "en": "ray",
-    "es": "semirrecta",
-    "ctx": "geometry type",
-    "vars": []
-  },
-  "reference-view_geom_circle": {
-    "en": "circle",
-    "es": "circunferencia",
-    "ctx": "geometry type",
-    "vars": []
-  },
-  "reference-view_geom_polygon": {
-    "en": "polygon",
-    "es": "polígono",
-    "ctx": "geometry type",
-    "vars": []
-  },
-  "reference-view_geom_midpoint": {
-    "en": "midpoint",
-    "es": "punto medio",
-    "ctx": "geometry type",
-    "vars": []
-  },
-  "reference-view_geom_intersection": {
-    "en": "intersection",
-    "es": "intersección",
-    "ctx": "geometry type",
-    "vars": []
-  },
-  "reference-view_geom_parallel": {
-    "en": "parallel",
-    "es": "paralela",
-    "ctx": "geometry type",
-    "vars": []
-  },
-  "reference-view_geom_perpendicular": {
-    "en": "perpendicular",
-    "es": "perpendicular",
-    "ctx": "geometry type",
-    "vars": []
-  },
-  "reference-view_geom_perpbis": {
-    "en": "perpendicularBisector",
-    "es": "mediatriz",
-    "ctx": "geometry type",
-    "vars": []
-  },
-  "reference-view_geom_anglebis": {
-    "en": "angleBisector",
-    "es": "bisectriz",
-    "ctx": "geometry type",
-    "vars": []
-  },
-  "reference-view_geom_circumcircle": {
-    "en": "circumcircle",
-    "es": "circunferencia circunscrita",
-    "ctx": "geometry type",
-    "vars": []
-  },
-  "reference-view_bound_min": {
-    "en": "min",
-    "es": "mínimo",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": []
-  },
-  "reference-view_bound_max": {
-    "en": "max",
-    "es": "máximo",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": []
-  },
-  "reference-view_bound_step": {
-    "en": "step",
-    "es": "paso",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": []
-  },
-  "reference-view_matrix_cell": {
-    "en": "{label} row {row} column {col}",
-    "es": "{label}, fila {row}, columna {col}",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "label",
-      "row",
-      "col"
-    ]
-  },
-  "reference-view_graph_expression": {
-    "en": "Graph expression {n}",
-    "es": "Expresión del gráfico {n}",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "n"
-    ]
-  },
-  "reference-view_graph_remove_expr": {
-    "en": "Remove expression {n}",
-    "es": "Quitar la expresión {n}",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "n"
-    ]
-  },
-  "reference-view_graph_copy_expr": {
-    "en": "Copy expression {n}",
-    "es": "Copiar la expresión {n}",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "n"
-    ]
-  },
-  "reference-view_graph_dup_expr": {
-    "en": "Duplicate expression {n}",
-    "es": "Duplicar la expresión {n}",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "n"
-    ]
-  },
-  "reference-view_table_remove_col": {
-    "en": "Remove table column {name}",
-    "es": "Quitar la columna {name}",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "name"
-    ]
-  },
-  "reference-view_table_data_cell": {
-    "en": "Data {name} row {row}",
-    "es": "Dato {name}, fila {row}",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "name",
-      "row"
-    ]
-  },
-  "reference-view_table_remove_point": {
-    "en": "Remove data point {n}",
-    "es": "Quitar el punto {n}",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "n"
-    ]
-  },
-  "reference-view_stats_aria": {
-    "en": "Statistics {stat}",
-    "es": "Estadísticas: {stat}",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "stat"
-    ]
-  },
-  "reference-view_stats_values": {
-    "en": "Values",
-    "es": "Valores",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": []
-  },
-  "reference-view_stats_xvalues": {
-    "en": "x values",
-    "es": "valores de x",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": []
-  },
-  "reference-view_stats_yvalues": {
-    "en": "y values",
-    "es": "valores de y",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": []
-  },
-  "reference-view_graph_pause": {
-    "en": "Pause",
-    "es": "Pausar",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": []
-  },
-  "reference-view_graph_play": {
-    "en": "Play",
-    "es": "Reproducir",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": []
-  },
-  "reference-view_graph_pause_aria": {
-    "en": "Pause {name}",
-    "es": "Pausar {name}",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "name"
-    ]
-  },
-  "reference-view_graph_animate_aria": {
-    "en": "Animate {name}",
-    "es": "Animar {name}",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "name"
-    ]
-  },
-  "reference-view_slider_bound": {
-    "en": "{name} {bound}",
-    "es": "{name} {bound}",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "name",
-      "bound"
-    ]
-  },
-  "reference-view_slider_for": {
-    "en": "{name} for expression {n}",
-    "es": "{name} para la expresión {n}",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "name",
-      "n"
-    ]
-  },
-  "reference-view_slider_dashed": {
-    "en": "Dashed line for expression {n}",
-    "es": "Línea discontinua para la expresión {n}",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "n"
-    ]
-  },
-  "reference-view_folder_toggle": {
-    "en": "{action} folder {name}",
-    "es": "{action} la carpeta {name}",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "action",
-      "name"
-    ]
-  },
-  "reference-view_folder_expand": {
-    "en": "Expand",
-    "es": "Expandir",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": []
-  },
-  "reference-view_folder_collapse": {
-    "en": "Collapse",
-    "es": "Contraer",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": []
-  },
-  "reference-view_ap_saved_notice": {
-    "en": "Saved {path}.",
-    "es": "Guardado: {path}.",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "path"
-    ]
-  },
-  "reference-view_ap_trend": {
-    "en": "{count} saved · average {avg}%",
-    "es": "{count} guardados · media {avg} %",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "count",
-      "avg"
-    ]
-  },
-  "reference-view_ap_frq_change": {
-    "en": " · {sign}{delta} {w} points vs previous",
-    "es": " · {sign}{delta} puntos de {w} respecto al anterior",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "sign",
-      "delta",
-      "w"
-    ]
-  },
-  "reference-view_ap_frq_avg": {
-    "en": " · {label} avg {avg}%{change}",
-    "es": " · {label}: media {avg} %{change}",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "label",
-      "avg",
-      "change"
-    ]
-  },
-  "reference-view_ap_points_vs": {
-    "en": "{sign}{delta} points vs previous",
-    "es": "{sign}{delta} puntos respecto al anterior",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "sign",
-      "delta"
-    ]
-  },
-  "reference-view_ap_section_delta": {
-    "en": " ({sign}{delta})",
-    "es": " ({sign}{delta})",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "sign",
-      "delta"
-    ]
-  },
-  "reference-view_ap_section_avg": {
-    "en": "{label} {avg}%{change}",
-    "es": "{label}: {avg} %{change}",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "label",
-      "avg",
-      "change"
-    ]
-  },
-  "reference-view_ap_taken": {
-    "en": "{date} · {course}",
-    "es": "{date} · {course}",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "date",
-      "course"
-    ]
-  },
-  "reference-view_ap_undated": {
-    "en": "Undated",
-    "es": "Sin fecha",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": []
-  },
-  "reference-view_ap_entry_frq": {
-    "en": " · {label} {earned}/{max} ({percent}%)",
-    "es": " · {label}: {earned}/{max} ({percent} %)",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "label",
-      "earned",
-      "max",
-      "percent"
-    ]
-  },
-  "reference-view_ap_entry_sections": {
-    "en": " · {list}",
-    "es": " · {list}",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "list"
-    ]
-  },
-  "reference-view_ap_entry_section": {
-    "en": "{label} {earned}/{max}",
-    "es": "{label}: {earned}/{max}",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "label",
-      "earned",
-      "max"
-    ]
-  },
-  "reference-view_ap_composite": {
-    "en": "{composite}% composite · estimated {estimated}{range}{frq}{sections}",
-    "es": "{composite} % compuesto · estimado {estimated}{range}{frq}{sections}",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "composite",
-      "estimated",
-      "range",
-      "frq",
-      "sections"
-    ]
-  },
-  "reference-view_ap_range": {
-    "en": "({low}-{high})",
-    "es": "({low}-{high})",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "low",
-      "high"
-    ]
-  },
-  "reference-view_ap_detached_exam": {
-    "en": "Detached the exam from {path}.",
-    "es": "Examen desvinculado de {path}.",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "path"
-    ]
-  },
-  "reference-view_ap_detached_block": {
-    "en": "Detached the study block from {path}.",
-    "es": "Bloque de estudio desvinculado de {path}.",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "path"
-    ]
-  },
-  "reference-view_ap_checked_notice": {
-    "en": "Checked {path}.",
-    "es": "Comprobado: {path}.",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "path"
-    ]
-  },
-  "reference-view_punnett_genotypes": {
-    "en": "Genotypes {aa} AA : {ab} Aa : {bb} aa (ratio {ratio}).",
-    "es": "Genotipos: {aa} AA : {ab} Aa : {bb} aa (proporción {ratio}).",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "aa",
-      "ab",
-      "bb",
-      "ratio"
-    ]
-  },
-  "reference-view_punnett_summary": {
-    "en": "{dominant} of {total} offspring show the dominant trait and {recessive} show the recessive trait.",
-    "es": "{dominant} de {total} descendientes muestran el rasgo dominante y {recessive} el recesivo.",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "dominant",
-      "total",
-      "recessive"
-    ]
-  },
-  "reference-view_policy_checked": {
-    "en": "Checked {date}. Links can move; report a stale link rather than copying the page into your vault.",
-    "es": "Revisado el {date}. Los enlaces pueden cambiar; avisa de un enlace obsoleto en lugar de copiar la página en tu vault.",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "date"
-    ]
-  },
-  "reference-view_ap_weight": {
-    "en": "{pct}% of exam",
-    "es": "{pct} % del examen",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "pct"
-    ]
-  },
-  "reference-view_ap_correct": {
-    "en": "Correct (out of {max})",
-    "es": "Correctas (de {max})",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "max"
-    ]
-  },
-  "reference-view_ap_input": {
-    "en": "{section}: {part}",
-    "es": "{section}: {part}",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "section",
-      "part"
-    ]
-  },
-  "reference-view_ap_estimated": {
-    "en": "Estimated AP score: {score}",
-    "es": "Nota AP estimada: {score}",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "score"
-    ]
-  },
-  "reference-view_ap_weighted": {
-    "en": "{composite}% weighted",
-    "es": "{composite} % ponderado",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "composite"
-    ]
-  },
-  "reference-view_ap_target": {
-    "en": "To reach a {target} (cutoff {cutoff}%)",
-    "es": "Para llegar a un {target} (corte {cutoff} %)",
-    "ctx": "recovered from pre-i18n original (human)",
-    "vars": [
-      "target",
-      "cutoff"
-    ]
-  },
-  "reference-view_folder_count.one": {
-    "en": "{count} expression",
-    "es": "{count} expresión",
-    "ctx": "recovered (human)",
-    "vars": [
-      "count"
-    ]
-  },
-  "reference-view_folder_count.other": {
-    "en": "{count} expressions",
-    "es": "{count} expresiones",
-    "ctx": "recovered (human)",
-    "vars": [
-      "count"
-    ]
-  },
   "reference-view_0211": {
     "en": "Table column {index} name",
     "es": "Nombre de la columna {index} de la tabla",
@@ -2424,6 +1535,1477 @@
     "en": "AP resources",
     "es": "Recursos AP",
     "ctx": "section tab (human)",
+    "vars": []
+  },
+  "reference-view_0373": {
+    "en": "Untitled folder",
+    "es": "Carpeta sin título",
+    "ctx": "graph folder fallback name",
+    "vars": []
+  },
+  "reference-view_0374": {
+    "en": "Matrix A",
+    "es": "Matriz A",
+    "ctx": "matrix grid name",
+    "vars": []
+  },
+  "reference-view_0375": {
+    "en": "Matrix B",
+    "es": "Matriz B",
+    "ctx": "matrix grid name",
+    "vars": []
+  },
+  "reference-view_0376": {
+    "en": "Add matrix A and matrix B",
+    "es": "Sumar la matriz A y la matriz B",
+    "ctx": "matrix operation name",
+    "vars": []
+  },
+  "reference-view_0377": {
+    "en": "Subtract matrix B from matrix A",
+    "es": "Restar la matriz B a la matriz A",
+    "ctx": "matrix operation name",
+    "vars": []
+  },
+  "reference-view_0378": {
+    "en": "Multiply matrix A by matrix B",
+    "es": "Multiplicar la matriz A por la matriz B",
+    "ctx": "matrix operation name",
+    "vars": []
+  },
+  "reference-view_0379": {
+    "en": "Multiply matrix A by the scalar",
+    "es": "Multiplicar la matriz A por el escalar",
+    "ctx": "matrix operation name",
+    "vars": []
+  },
+  "reference-view_0380": {
+    "en": "Multiply matrix B by the scalar",
+    "es": "Multiplicar la matriz B por el escalar",
+    "ctx": "matrix operation name",
+    "vars": []
+  },
+  "reference-view_0381": {
+    "en": "Transpose matrix A",
+    "es": "Trasponer la matriz A",
+    "ctx": "matrix operation name",
+    "vars": []
+  },
+  "reference-view_0382": {
+    "en": "Transpose matrix B",
+    "es": "Trasponer la matriz B",
+    "ctx": "matrix operation name",
+    "vars": []
+  },
+  "reference-view_0383": {
+    "en": "Determinant of matrix A",
+    "es": "Determinante de la matriz A",
+    "ctx": "matrix operation name",
+    "vars": []
+  },
+  "reference-view_0384": {
+    "en": "Determinant of matrix B",
+    "es": "Determinante de la matriz B",
+    "ctx": "matrix operation name",
+    "vars": []
+  },
+  "reference-view_0385": {
+    "en": "Inverse of matrix A",
+    "es": "Inversa de la matriz A",
+    "ctx": "matrix operation name",
+    "vars": []
+  },
+  "reference-view_0386": {
+    "en": "Inverse of matrix B",
+    "es": "Inversa de la matriz B",
+    "ctx": "matrix operation name",
+    "vars": []
+  },
+  "reference-view_0387": {
+    "en": "Reduced row-echelon form of matrix A",
+    "es": "Forma escalonada reducida por filas de la matriz A",
+    "ctx": "matrix operation name",
+    "vars": []
+  },
+  "reference-view_0388": {
+    "en": "Reduced row-echelon form of matrix B",
+    "es": "Forma escalonada reducida por filas de la matriz B",
+    "ctx": "matrix operation name",
+    "vars": []
+  },
+  "reference-view_0389": {
+    "en": "Solve A x = b using the first column of B",
+    "es": "Resolver A x = b con la primera columna de B",
+    "ctx": "matrix operation name",
+    "vars": []
+  },
+  "reference-view_0390": {
+    "en": "Choose an operation.",
+    "es": "Elige una operación.",
+    "ctx": "matrix result placeholder",
+    "vars": []
+  },
+  "reference-view_0391": {
+    "en": "Choose a matrix operation.",
+    "es": "Elige una operación de matriz.",
+    "ctx": "matrix refusal",
+    "vars": []
+  },
+  "reference-view_0392": {
+    "en": "That matrix operation could not be completed.",
+    "es": "No se pudo completar esa operación de matriz.",
+    "ctx": "matrix refusal",
+    "vars": []
+  },
+  "reference-view_0393": {
+    "en": "New point x",
+    "es": "Coordenada x del punto nuevo",
+    "ctx": "geometry field name",
+    "vars": []
+  },
+  "reference-view_0394": {
+    "en": "New point y",
+    "es": "Coordenada y del punto nuevo",
+    "ctx": "geometry field name",
+    "vars": []
+  },
+  "reference-view_0395": {
+    "en": "Unlock view",
+    "es": "Desbloquear vista",
+    "ctx": "graph view button",
+    "vars": []
+  },
+  "reference-view_0396": {
+    "en": "Lock view",
+    "es": "Bloquear vista",
+    "ctx": "graph view button",
+    "vars": []
+  },
+  "reference-view_0397": {
+    "en": "Unlock the viewport",
+    "es": "Desbloquear el área de dibujo",
+    "ctx": "graph view button name",
+    "vars": []
+  },
+  "reference-view_0398": {
+    "en": "Lock the viewport",
+    "es": "Bloquear el área de dibujo",
+    "ctx": "graph view button name",
+    "vars": []
+  },
+  "reference-view_0399": {
+    "en": "Minor gridlines",
+    "es": "Líneas de cuadrícula menores",
+    "ctx": "graph display toggle",
+    "vars": []
+  },
+  "reference-view_0400": {
+    "en": "Axis labels",
+    "es": "Etiquetas de los ejes",
+    "ctx": "graph display toggle",
+    "vars": []
+  },
+  "reference-view_0401": {
+    "en": "Pi ticks",
+    "es": "Marcas en π",
+    "ctx": "graph display toggle",
+    "vars": []
+  },
+  "reference-view_0402": {
+    "en": "Radians",
+    "es": "Radianes",
+    "ctx": "graph angle option",
+    "vars": []
+  },
+  "reference-view_0403": {
+    "en": "Degrees",
+    "es": "Grados",
+    "ctx": "graph angle option",
+    "vars": []
+  },
+  "reference-view_0404": {
+    "en": "Calculus expression",
+    "es": "Expresión del cálculo",
+    "ctx": "calculus field name",
+    "vars": []
+  },
+  "reference-view_0405": {
+    "en": "Calculus lower bound",
+    "es": "Límite inferior del cálculo",
+    "ctx": "calculus field name",
+    "vars": []
+  },
+  "reference-view_0406": {
+    "en": "Calculus upper bound",
+    "es": "Límite superior del cálculo",
+    "ctx": "calculus field name",
+    "vars": []
+  },
+  "reference-view_0407": {
+    "en": "Derivative at a",
+    "es": "Derivada en a",
+    "ctx": "calculus button",
+    "vars": []
+  },
+  "reference-view_0408": {
+    "en": "Integral a to b",
+    "es": "Integral de a a b",
+    "ctx": "calculus button",
+    "vars": []
+  },
+  "reference-view_0409": {
+    "en": "Sum a to b",
+    "es": "Suma de a a b",
+    "ctx": "calculus button",
+    "vars": []
+  },
+  "reference-view_0410": {
+    "en": "Product a to b",
+    "es": "Producto de a a b",
+    "ctx": "calculus button",
+    "vars": []
+  },
+  "reference-view_0411": {
+    "en": "Calculate derivative",
+    "es": "Calcular la derivada",
+    "ctx": "calculus button name",
+    "vars": []
+  },
+  "reference-view_0412": {
+    "en": "Calculate integral",
+    "es": "Calcular la integral",
+    "ctx": "calculus button name",
+    "vars": []
+  },
+  "reference-view_0413": {
+    "en": "Calculate sum",
+    "es": "Calcular la suma",
+    "ctx": "calculus button name",
+    "vars": []
+  },
+  "reference-view_0414": {
+    "en": "Calculate product",
+    "es": "Calcular el producto",
+    "ctx": "calculus button name",
+    "vars": []
+  },
+  "reference-view_0415": {
+    "en": "Line width",
+    "es": "Grosor de la línea",
+    "ctx": "graph style field",
+    "vars": []
+  },
+  "reference-view_0416": {
+    "en": "Fill opacity",
+    "es": "Opacidad del relleno",
+    "ctx": "graph style field",
+    "vars": []
+  },
+  "reference-view_0417": {
+    "en": "Point size",
+    "es": "Tamaño del punto",
+    "ctx": "graph style field",
+    "vars": []
+  },
+  "reference-view_0418": {
+    "en": "Folder",
+    "es": "Carpeta",
+    "ctx": "graph folder default name",
+    "vars": []
+  },
+  "reference-view_0419": {
+    "en": "Enter an expression in x.",
+    "es": "Escribe una expresión en x.",
+    "ctx": "calculus refusal",
+    "vars": []
+  },
+  "reference-view_0420": {
+    "en": "That expression could not be parsed.",
+    "es": "No se pudo interpretar esa expresión.",
+    "ctx": "calculus refusal",
+    "vars": []
+  },
+  "reference-view_0421": {
+    "en": "Choose derivative, integral, sum or product.",
+    "es": "Elige derivada, integral, suma o producto.",
+    "ctx": "calculus refusal",
+    "vars": []
+  },
+  "reference-view_0422": {
+    "en": "Image point 1",
+    "es": "Punto 1 de la imagen",
+    "ctx": "graph image point name",
+    "vars": []
+  },
+  "reference-view_0423": {
+    "en": "Image point 2",
+    "es": "Punto 2 de la imagen",
+    "ctx": "graph image point name",
+    "vars": []
+  },
+  "reference-view_0424": {
+    "en": "across",
+    "es": "horizontal",
+    "ctx": "graph image field suffix",
+    "vars": []
+  },
+  "reference-view_0425": {
+    "en": "down",
+    "es": "vertical",
+    "ctx": "graph image field suffix",
+    "vars": []
+  },
+  "reference-view_0426": {
+    "en": "graph x",
+    "es": "x del gráfico",
+    "ctx": "graph image field suffix",
+    "vars": []
+  },
+  "reference-view_0427": {
+    "en": "graph y",
+    "es": "y del gráfico",
+    "ctx": "graph image field suffix",
+    "vars": []
+  },
+  "reference-view_0428": {
+    "en": "This device cannot load a background image.",
+    "es": "Este dispositivo no puede cargar una imagen de fondo.",
+    "ctx": "graph image status",
+    "vars": []
+  },
+  "reference-view_0429": {
+    "en": "Background image {path} loaded.",
+    "es": "Imagen de fondo {path} cargada.",
+    "ctx": "graph image status",
+    "vars": []
+  },
+  "reference-view_0430": {
+    "en": "Could not load {path}. Check the vault image path.",
+    "es": "No se pudo cargar {path}. Comprueba la ruta de la imagen en el cofre.",
+    "ctx": "graph image status",
+    "vars": []
+  },
+  "reference-view_0431": {
+    "en": "Enter a vault image path first.",
+    "es": "Escribe primero la ruta de una imagen del cofre.",
+    "ctx": "graph image refusal",
+    "vars": []
+  },
+  "reference-view_0432": {
+    "en": "Background image removed.",
+    "es": "Imagen de fondo eliminada.",
+    "ctx": "graph image status",
+    "vars": []
+  },
+  "reference-view_0433": {
+    "en": "Inserted background image {path}.",
+    "es": "Imagen de fondo {path} insertada.",
+    "ctx": "graph image status",
+    "vars": []
+  },
+  "reference-view_0434": {
+    "en": "Function defined",
+    "es": "Función definida",
+    "ctx": "graph row status",
+    "vars": []
+  },
+  "reference-view_0435": {
+    "en": "That complex expression could not be drawn.",
+    "es": "No se pudo dibujar esa expresión compleja.",
+    "ctx": "graph row error",
+    "vars": []
+  },
+  "reference-view_0436": {
+    "en": "Add an expression that draws something before printing.",
+    "es": "Añade una expresión que dibuje algo antes de imprimir.",
+    "ctx": "graph print refusal",
+    "vars": []
+  },
+  "reference-view_0437": {
+    "en": "This device cannot prepare a print sheet.",
+    "es": "Este dispositivo no puede preparar una hoja para imprimir.",
+    "ctx": "graph print refusal",
+    "vars": []
+  },
+  "reference-view_0438": {
+    "en": "The graph image could not be prepared for printing.",
+    "es": "No se pudo preparar la imagen del gráfico para imprimir.",
+    "ctx": "graph print refusal",
+    "vars": []
+  },
+  "reference-view_0439": {
+    "en": "Graph",
+    "es": "Gráfico",
+    "ctx": "graph print sheet title",
+    "vars": []
+  },
+  "reference-view_0440": {
+    "en": "Could not save this practice exam.",
+    "es": "No se pudo guardar este examen de práctica.",
+    "ctx": "practice exam notice",
+    "vars": []
+  },
+  "reference-view_0441": {
+    "en": "Could not save this resource.",
+    "es": "No se pudo guardar este recurso.",
+    "ctx": "AP resource notice",
+    "vars": []
+  },
+  "reference-view_0442": {
+    "en": "Saved {path}.",
+    "es": "Guardado en {path}.",
+    "ctx": "AP resource notice",
+    "vars": []
+  },
+  "reference-view_0443": {
+    "en": "Already saved at {path}.",
+    "es": "Ya estaba guardado en {path}.",
+    "ctx": "AP resource notice",
+    "vars": []
+  },
+  "reference-view_0444": {
+    "en": "Could not detach that resource.",
+    "es": "No se pudo desvincular ese recurso.",
+    "ctx": "AP resource notice",
+    "vars": []
+  },
+  "reference-view_0445": {
+    "en": "Could not update the checked date.",
+    "es": "No se pudo actualizar la fecha de comprobación.",
+    "ctx": "AP resource notice",
+    "vars": []
+  },
+  "reference-view_0446": {
+    "en": "Unit circle",
+    "es": "Círculo unitario",
+    "ctx": "reference sheet tab",
+    "vars": []
+  },
+  "reference-view_0447": {
+    "en": "Trig identities",
+    "es": "Identidades trigonométricas",
+    "ctx": "reference sheet tab",
+    "vars": []
+  },
+  "reference-view_0448": {
+    "en": "Codon table",
+    "es": "Tabla de codones",
+    "ctx": "reference sheet tab",
+    "vars": []
+  },
+  "reference-view_0449": {
+    "en": "Punnett square",
+    "es": "Cuadro de Punnett",
+    "ctx": "reference sheet tab",
+    "vars": []
+  },
+  "reference-view_0450": {
+    "en": "Degrees",
+    "es": "Grados",
+    "ctx": "unit circle column",
+    "vars": []
+  },
+  "reference-view_0451": {
+    "en": "Radians",
+    "es": "Radianes",
+    "ctx": "unit circle column",
+    "vars": []
+  },
+  "reference-view_0452": {
+    "en": "Codon",
+    "es": "Codón",
+    "ctx": "codon table column",
+    "vars": []
+  },
+  "reference-view_0453": {
+    "en": "Code",
+    "es": "Código",
+    "ctx": "codon table column",
+    "vars": []
+  },
+  "reference-view_0454": {
+    "en": "Amino acid",
+    "es": "Aminoácido",
+    "ctx": "codon table column",
+    "vars": []
+  },
+  "reference-view_0455": {
+    "en": "Stop",
+    "es": "Parada",
+    "ctx": "codon stop code",
+    "vars": []
+  },
+  "reference-view_0456": {
+    "en": "Open course page",
+    "es": "Abrir la página del curso",
+    "ctx": "AP resource action",
+    "vars": []
+  },
+  "reference-view_0457": {
+    "en": "Open exam format",
+    "es": "Abrir el formato del examen",
+    "ctx": "AP resource action",
+    "vars": []
+  },
+  "reference-view_0458": {
+    "en": "Open released FRQs",
+    "es": "Abrir las FRQ publicadas",
+    "ctx": "AP resource action",
+    "vars": []
+  },
+  "reference-view_0459": {
+    "en": "Open dates and registration",
+    "es": "Abrir fechas e inscripción",
+    "ctx": "AP resource action",
+    "vars": []
+  },
+  "reference-view_0460": {
+    "en": "Open AP Classroom",
+    "es": "Abrir AP Classroom",
+    "ctx": "AP resource action",
+    "vars": []
+  },
+  "reference-view_0461": {
+    "en": "Open exam calendar",
+    "es": "Abrir el calendario de exámenes",
+    "ctx": "AP resource action",
+    "vars": []
+  },
+  "reference-view_0462": {
+    "en": "Open link",
+    "es": "Abrir enlace",
+    "ctx": "AP resource action fallback",
+    "vars": []
+  },
+  "reference-view_0463": {
+    "en": "{matrix}\nrank {rank}",
+    "es": "{matrix}\nrango {rank}",
+    "ctx": "matrix result",
+    "vars": []
+  },
+  "reference-view_0464": {
+    "en": "Derivative at {x} = {value}",
+    "es": "Derivada en {x} = {value}",
+    "ctx": "calculus result",
+    "vars": []
+  },
+  "reference-view_0465": {
+    "en": "Integral from {a} to {b} = {value}",
+    "es": "Integral de {a} a {b} = {value}",
+    "ctx": "calculus result",
+    "vars": []
+  },
+  "reference-view_0466": {
+    "en": "Sum from {a} to {b} = {value}",
+    "es": "Suma de {a} a {b} = {value}",
+    "ctx": "calculus result",
+    "vars": []
+  },
+  "reference-view_0467": {
+    "en": "Product from {a} to {b} = {value}",
+    "es": "Producto de {a} a {b} = {value}",
+    "ctx": "calculus result",
+    "vars": []
+  },
+  "reference-view_0468": {
+    "en": "Enter a complex expression in z.",
+    "es": "Escribe una expresión compleja en z.",
+    "ctx": "complex graph refusal",
+    "vars": []
+  },
+  "reference-view_0469": {
+    "en": "No expression.",
+    "es": "Ninguna expresión.",
+    "ctx": "complex graph row detail",
+    "vars": []
+  },
+  "reference-view_ap_age.one": {
+    "en": "{count} day old",
+    "es": "hace {count} día",
+    "ctx": "saved-row badge",
+    "vars": [
+      "count"
+    ]
+  },
+  "reference-view_ap_age.other": {
+    "en": "{count} days old",
+    "es": "hace {count} días",
+    "ctx": "saved-row badge",
+    "vars": [
+      "count"
+    ]
+  },
+  "reference-view_ap_an_exam": {
+    "en": "an exam",
+    "es": "un examen",
+    "ctx": "saved-row hint fallback",
+    "vars": []
+  },
+  "reference-view_ap_attached": {
+    "en": "Attached to exam: {exam}",
+    "es": "Vinculado al examen: {exam}",
+    "ctx": "saved-row hint",
+    "vars": [
+      "exam"
+    ]
+  },
+  "reference-view_ap_checked": {
+    "en": "{course}{unit} · checked {checked}",
+    "es": "{course}{unit} · revisado {checked}",
+    "ctx": "saved-row hint",
+    "vars": [
+      "course",
+      "unit",
+      "checked"
+    ]
+  },
+  "reference-view_ap_checked_notice": {
+    "en": "Checked {path}.",
+    "es": "Comprobado: {path}.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "path"
+    ]
+  },
+  "reference-view_ap_composite": {
+    "en": "{composite}% composite · estimated {estimated}{range}{frq}{sections}",
+    "es": "{composite} % compuesto · estimado {estimated}{range}{frq}{sections}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "composite",
+      "estimated",
+      "range",
+      "frq",
+      "sections"
+    ]
+  },
+  "reference-view_ap_correct": {
+    "en": "Correct (out of {max})",
+    "es": "Correctas (de {max})",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "max"
+    ]
+  },
+  "reference-view_ap_detached_block": {
+    "en": "Detached the study block from {path}.",
+    "es": "Bloque de estudio desvinculado de {path}.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "path"
+    ]
+  },
+  "reference-view_ap_detached_exam": {
+    "en": "Detached the exam from {path}.",
+    "es": "Examen desvinculado de {path}.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "path"
+    ]
+  },
+  "reference-view_ap_entry_frq": {
+    "en": " · {label} {earned}/{max} ({percent}%)",
+    "es": " · {label}: {earned}/{max} ({percent} %)",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "label",
+      "earned",
+      "max",
+      "percent"
+    ]
+  },
+  "reference-view_ap_entry_section": {
+    "en": "{label} {earned}/{max}",
+    "es": "{label}: {earned}/{max}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "label",
+      "earned",
+      "max"
+    ]
+  },
+  "reference-view_ap_entry_sections": {
+    "en": " · {list}",
+    "es": " · {list}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "list"
+    ]
+  },
+  "reference-view_ap_estimated": {
+    "en": "Estimated AP score: {score}",
+    "es": "Nota AP estimada: {score}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "score"
+    ]
+  },
+  "reference-view_ap_frq_avg": {
+    "en": " · {label} avg {avg}%{change}",
+    "es": " · {label}: media {avg} %{change}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "label",
+      "avg",
+      "change"
+    ]
+  },
+  "reference-view_ap_frq_change": {
+    "en": " · {sign}{delta} {w} points vs previous",
+    "es": " · {sign}{delta} puntos de {w} respecto al anterior",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "sign",
+      "delta",
+      "w"
+    ]
+  },
+  "reference-view_ap_input": {
+    "en": "{section}: {part}",
+    "es": "{section}: {part}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "section",
+      "part"
+    ]
+  },
+  "reference-view_ap_points_vs": {
+    "en": "{sign}{delta} points vs previous",
+    "es": "{sign}{delta} puntos respecto al anterior",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "sign",
+      "delta"
+    ]
+  },
+  "reference-view_ap_range": {
+    "en": "({low}-{high})",
+    "es": "({low}-{high})",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "low",
+      "high"
+    ]
+  },
+  "reference-view_ap_saved": {
+    "en": "{count} saved{extra}",
+    "es": "{count} guardados{extra}",
+    "ctx": "saved summary",
+    "vars": [
+      "count",
+      "extra"
+    ]
+  },
+  "reference-view_ap_saved_notice": {
+    "en": "Saved {path}.",
+    "es": "Guardado: {path}.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "path"
+    ]
+  },
+  "reference-view_ap_saved_stale": {
+    "en": " · {stale} stale",
+    "es": " · {stale} desactualizados",
+    "ctx": "saved summary",
+    "vars": [
+      "stale"
+    ]
+  },
+  "reference-view_ap_section_avg": {
+    "en": "{label} {avg}%{change}",
+    "es": "{label}: {avg} %{change}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "label",
+      "avg",
+      "change"
+    ]
+  },
+  "reference-view_ap_section_delta": {
+    "en": " ({sign}{delta})",
+    "es": " ({sign}{delta})",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "sign",
+      "delta"
+    ]
+  },
+  "reference-view_ap_stale": {
+    "en": "Stale{extra}",
+    "es": "Desactualizado{extra}",
+    "ctx": "saved-row badge",
+    "vars": [
+      "extra"
+    ]
+  },
+  "reference-view_ap_studyblock": {
+    "en": "Study block: {date}{start}{subject}",
+    "es": "Bloque de estudio: {date}{start}{subject}",
+    "ctx": "saved-row hint",
+    "vars": [
+      "date",
+      "start",
+      "subject"
+    ]
+  },
+  "reference-view_ap_subject": {
+    "en": " · {subject}",
+    "es": " · {subject}",
+    "ctx": "saved-row hint",
+    "vars": [
+      "subject"
+    ]
+  },
+  "reference-view_ap_taken": {
+    "en": "{date} · {course}",
+    "es": "{date} · {course}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "date",
+      "course"
+    ]
+  },
+  "reference-view_ap_target": {
+    "en": "To reach a {target} (cutoff {cutoff}%)",
+    "es": "Para llegar a un {target} (corte {cutoff} %)",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "target",
+      "cutoff"
+    ]
+  },
+  "reference-view_ap_trend": {
+    "en": "{count} saved · average {avg}%",
+    "es": "{count} guardados · media {avg} %",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "count",
+      "avg"
+    ]
+  },
+  "reference-view_ap_undated": {
+    "en": "Undated",
+    "es": "Sin fecha",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "reference-view_ap_unit": {
+    "en": " · {unit}",
+    "es": " · {unit}",
+    "ctx": "saved-row hint",
+    "vars": [
+      "unit"
+    ]
+  },
+  "reference-view_ap_unknown": {
+    "en": "unknown",
+    "es": "desconocida",
+    "ctx": "saved-row hint (checked date)",
+    "vars": []
+  },
+  "reference-view_ap_weight": {
+    "en": "{pct}% of exam",
+    "es": "{pct} % del examen",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "pct"
+    ]
+  },
+  "reference-view_ap_weighted": {
+    "en": "{composite}% weighted",
+    "es": "{composite} % ponderado",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "composite"
+    ]
+  },
+  "reference-view_bound_max": {
+    "en": "max",
+    "es": "máximo",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "reference-view_bound_min": {
+    "en": "min",
+    "es": "mínimo",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "reference-view_bound_step": {
+    "en": "step",
+    "es": "paso",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "reference-view_calc_basic": {
+    "en": "Basic",
+    "es": "Básica",
+    "ctx": "calculator mode button",
+    "vars": []
+  },
+  "reference-view_calc_scientific": {
+    "en": "Scientific",
+    "es": "Científica",
+    "ctx": "calculator mode button",
+    "vars": []
+  },
+  "reference-view_constant_match.one": {
+    "en": "{count} constant matches",
+    "es": "{count} constante coincide",
+    "ctx": "status line",
+    "vars": [
+      "count"
+    ]
+  },
+  "reference-view_constant_match.other": {
+    "en": "{count} constants match",
+    "es": "{count} constantes coinciden",
+    "ctx": "status line",
+    "vars": [
+      "count"
+    ]
+  },
+  "reference-view_constant_nomatch": {
+    "en": "No constants match that search.",
+    "es": "Ninguna constante coincide con esa búsqueda.",
+    "ctx": "status line",
+    "vars": []
+  },
+  "reference-view_element_cell": {
+    "en": "{name}, atomic number {z}",
+    "es": "{name}, número atómico {z}",
+    "ctx": "gridcell aria-label",
+    "vars": [
+      "name",
+      "z"
+    ]
+  },
+  "reference-view_element_detail": {
+    "en": "Atomic number {z} - {mass} - {category}",
+    "es": "Número atómico {z} - {mass} - {category}",
+    "ctx": "detail note",
+    "vars": [
+      "z",
+      "mass",
+      "category"
+    ]
+  },
+  "reference-view_element_fblock": {
+    "en": "Period {period}, {category}, f-block.",
+    "es": "Periodo {period}, {category}, bloque f.",
+    "ctx": "detail note",
+    "vars": [
+      "period",
+      "category"
+    ]
+  },
+  "reference-view_element_mass": {
+    "en": "mass {mass}",
+    "es": "masa {mass}",
+    "ctx": "detail note",
+    "vars": [
+      "mass"
+    ]
+  },
+  "reference-view_element_match.one": {
+    "en": "{count} element matches",
+    "es": "{count} elemento coincide",
+    "ctx": "status line",
+    "vars": [
+      "count"
+    ]
+  },
+  "reference-view_element_match.other": {
+    "en": "{count} elements match",
+    "es": "{count} elementos coinciden",
+    "ctx": "status line",
+    "vars": [
+      "count"
+    ]
+  },
+  "reference-view_element_nomass": {
+    "en": "mass not listed on the AP table",
+    "es": "masa no incluida en la tabla AP",
+    "ctx": "detail note",
+    "vars": []
+  },
+  "reference-view_element_nomatch": {
+    "en": "No elements match that search.",
+    "es": "Ningún elemento coincide con esa búsqueda.",
+    "ctx": "status line",
+    "vars": []
+  },
+  "reference-view_element_placement": {
+    "en": "Period {period}, group {group}, {block}-block.",
+    "es": "Periodo {period}, grupo {group}, bloque {block}.",
+    "ctx": "detail note",
+    "vars": [
+      "period",
+      "group",
+      "block"
+    ]
+  },
+  "reference-view_element_title": {
+    "en": "{symbol} - {name}",
+    "es": "{symbol} - {name}",
+    "ctx": "detail heading",
+    "vars": [
+      "symbol",
+      "name"
+    ]
+  },
+  "reference-view_example_inequality": {
+    "en": "Inequality region",
+    "es": "Región de desigualdad",
+    "ctx": "graph example name",
+    "vars": []
+  },
+  "reference-view_example_parabola": {
+    "en": "Parabola",
+    "es": "Parábola",
+    "ctx": "graph example name",
+    "vars": []
+  },
+  "reference-view_example_parametric": {
+    "en": "Parametric circle",
+    "es": "Circunferencia paramétrica",
+    "ctx": "graph example name",
+    "vars": []
+  },
+  "reference-view_example_piecewise": {
+    "en": "Piecewise",
+    "es": "Definida a trozos",
+    "ctx": "graph example name",
+    "vars": []
+  },
+  "reference-view_example_points": {
+    "en": "Point list",
+    "es": "Lista de puntos",
+    "ctx": "graph example name",
+    "vars": []
+  },
+  "reference-view_example_polar": {
+    "en": "Polar rose",
+    "es": "Rosa polar",
+    "ctx": "graph example name",
+    "vars": []
+  },
+  "reference-view_example_trig": {
+    "en": "Sine and cosine",
+    "es": "Seno y coseno",
+    "ctx": "graph example name",
+    "vars": []
+  },
+  "reference-view_folder_collapse": {
+    "en": "Collapse",
+    "es": "Contraer",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "reference-view_folder_count.one": {
+    "en": "{count} expression",
+    "es": "{count} expresión",
+    "ctx": "recovered (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "reference-view_folder_count.other": {
+    "en": "{count} expressions",
+    "es": "{count} expresiones",
+    "ctx": "recovered (human)",
+    "vars": [
+      "count"
+    ]
+  },
+  "reference-view_folder_expand": {
+    "en": "Expand",
+    "es": "Expandir",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "reference-view_folder_toggle": {
+    "en": "{action} folder {name}",
+    "es": "{action} la carpeta {name}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "action",
+      "name"
+    ]
+  },
+  "reference-view_formula_match.one": {
+    "en": "{count} formula matches",
+    "es": "{count} fórmula coincide",
+    "ctx": "status line",
+    "vars": [
+      "count"
+    ]
+  },
+  "reference-view_formula_match.other": {
+    "en": "{count} formulas match",
+    "es": "{count} fórmulas coinciden",
+    "ctx": "status line",
+    "vars": [
+      "count"
+    ]
+  },
+  "reference-view_formula_nomatch": {
+    "en": "No formulas match that search.",
+    "es": "Ninguna fórmula coincide con esa búsqueda.",
+    "ctx": "status line",
+    "vars": []
+  },
+  "reference-view_gallery_example": {
+    "en": "Load example: {name}",
+    "es": "Cargar ejemplo: {name}",
+    "ctx": "example button aria-label",
+    "vars": [
+      "name"
+    ]
+  },
+  "reference-view_geom_anglebis": {
+    "en": "angleBisector",
+    "es": "bisectriz",
+    "ctx": "geometry type",
+    "vars": []
+  },
+  "reference-view_geom_circle": {
+    "en": "circle",
+    "es": "circunferencia",
+    "ctx": "geometry type",
+    "vars": []
+  },
+  "reference-view_geom_circumcircle": {
+    "en": "circumcircle",
+    "es": "circunferencia circunscrita",
+    "ctx": "geometry type",
+    "vars": []
+  },
+  "reference-view_geom_first": {
+    "en": "first point",
+    "es": "primer punto",
+    "ctx": "select label",
+    "vars": []
+  },
+  "reference-view_geom_first_aria": {
+    "en": "Geometry first point",
+    "es": "Primer punto de geometría",
+    "ctx": "select aria-label",
+    "vars": []
+  },
+  "reference-view_geom_intersection": {
+    "en": "intersection",
+    "es": "intersección",
+    "ctx": "geometry type",
+    "vars": []
+  },
+  "reference-view_geom_line": {
+    "en": "line",
+    "es": "recta",
+    "ctx": "geometry type",
+    "vars": []
+  },
+  "reference-view_geom_midpoint": {
+    "en": "midpoint",
+    "es": "punto medio",
+    "ctx": "geometry type",
+    "vars": []
+  },
+  "reference-view_geom_option": {
+    "en": "{type} {name}",
+    "es": "{name} ({type})",
+    "ctx": "option text",
+    "vars": [
+      "type",
+      "name"
+    ]
+  },
+  "reference-view_geom_parallel": {
+    "en": "parallel",
+    "es": "paralela",
+    "ctx": "geometry type",
+    "vars": []
+  },
+  "reference-view_geom_perpbis": {
+    "en": "perpendicularBisector",
+    "es": "mediatriz",
+    "ctx": "geometry type",
+    "vars": []
+  },
+  "reference-view_geom_perpendicular": {
+    "en": "perpendicular",
+    "es": "perpendicular",
+    "ctx": "geometry type",
+    "vars": []
+  },
+  "reference-view_geom_point": {
+    "en": "point",
+    "es": "punto",
+    "ctx": "geometry type",
+    "vars": []
+  },
+  "reference-view_geom_polygon": {
+    "en": "polygon",
+    "es": "polígono",
+    "ctx": "geometry type",
+    "vars": []
+  },
+  "reference-view_geom_ray": {
+    "en": "ray",
+    "es": "semirrecta",
+    "ctx": "geometry type",
+    "vars": []
+  },
+  "reference-view_geom_remove": {
+    "en": "Remove {type} {name}",
+    "es": "Quitar {name} ({type})",
+    "ctx": "button aria-label",
+    "vars": [
+      "type",
+      "name"
+    ]
+  },
+  "reference-view_geom_second": {
+    "en": "second point",
+    "es": "segundo punto",
+    "ctx": "select label",
+    "vars": []
+  },
+  "reference-view_geom_second_aria": {
+    "en": "Geometry second point",
+    "es": "Segundo punto de geometría",
+    "ctx": "select aria-label",
+    "vars": []
+  },
+  "reference-view_geom_segment": {
+    "en": "segment",
+    "es": "segmento",
+    "ctx": "geometry type",
+    "vars": []
+  },
+  "reference-view_geom_source_a": {
+    "en": "source A",
+    "es": "origen A",
+    "ctx": "select label",
+    "vars": []
+  },
+  "reference-view_geom_source_a_aria": {
+    "en": "Geometry source A",
+    "es": "Origen A de geometría",
+    "ctx": "select aria-label",
+    "vars": []
+  },
+  "reference-view_geom_source_b": {
+    "en": "source B",
+    "es": "origen B",
+    "ctx": "select label",
+    "vars": []
+  },
+  "reference-view_geom_source_b_aria": {
+    "en": "Geometry source B",
+    "es": "Origen B de geometría",
+    "ctx": "select aria-label",
+    "vars": []
+  },
+  "reference-view_geom_third": {
+    "en": "third point",
+    "es": "tercer punto",
+    "ctx": "select label",
+    "vars": []
+  },
+  "reference-view_geom_third_aria": {
+    "en": "Geometry third point",
+    "es": "Tercer punto de geometría",
+    "ctx": "select aria-label",
+    "vars": []
+  },
+  "reference-view_graph_animate_aria": {
+    "en": "Animate {name}",
+    "es": "Animar {name}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "name"
+    ]
+  },
+  "reference-view_graph_copy_expr": {
+    "en": "Copy expression {n}",
+    "es": "Copiar la expresión {n}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "n"
+    ]
+  },
+  "reference-view_graph_dup_expr": {
+    "en": "Duplicate expression {n}",
+    "es": "Duplicar la expresión {n}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "n"
+    ]
+  },
+  "reference-view_graph_expression": {
+    "en": "Graph expression {n}",
+    "es": "Expresión del gráfico {n}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "n"
+    ]
+  },
+  "reference-view_graph_pause": {
+    "en": "Pause",
+    "es": "Pausar",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "reference-view_graph_pause_aria": {
+    "en": "Pause {name}",
+    "es": "Pausar {name}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "name"
+    ]
+  },
+  "reference-view_graph_play": {
+    "en": "Play",
+    "es": "Reproducir",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "reference-view_graph_remove_expr": {
+    "en": "Remove expression {n}",
+    "es": "Quitar la expresión {n}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "n"
+    ]
+  },
+  "reference-view_matrix_cell": {
+    "en": "{label} row {row} column {col}",
+    "es": "{label}, fila {row}, columna {col}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "label",
+      "row",
+      "col"
+    ]
+  },
+  "reference-view_policy_checked": {
+    "en": "Checked {date}. Links can move; report a stale link rather than copying the page into your vault.",
+    "es": "Revisado el {date}. Los enlaces pueden cambiar; avisa de un enlace obsoleto en lugar de copiar la página en tu vault.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "date"
+    ]
+  },
+  "reference-view_punnett_genotypes": {
+    "en": "Genotypes {aa} AA : {ab} Aa : {bb} aa (ratio {ratio}).",
+    "es": "Genotipos: {aa} AA : {ab} Aa : {bb} aa (proporción {ratio}).",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "aa",
+      "ab",
+      "bb",
+      "ratio"
+    ]
+  },
+  "reference-view_punnett_summary": {
+    "en": "{dominant} of {total} offspring show the dominant trait and {recessive} show the recessive trait.",
+    "es": "{dominant} de {total} descendientes muestran el rasgo dominante y {recessive} el recesivo.",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "dominant",
+      "total",
+      "recessive"
+    ]
+  },
+  "reference-view_slider_bound": {
+    "en": "{name} {bound}",
+    "es": "{name} {bound}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "name",
+      "bound"
+    ]
+  },
+  "reference-view_slider_dashed": {
+    "en": "Dashed line for expression {n}",
+    "es": "Línea discontinua para la expresión {n}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "n"
+    ]
+  },
+  "reference-view_slider_for": {
+    "en": "{name} for expression {n}",
+    "es": "{name} para la expresión {n}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "name",
+      "n"
+    ]
+  },
+  "reference-view_stats_aria": {
+    "en": "Statistics {stat}",
+    "es": "Estadísticas: {stat}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "stat"
+    ]
+  },
+  "reference-view_stats_values": {
+    "en": "Values",
+    "es": "Valores",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "reference-view_stats_xvalues": {
+    "en": "x values",
+    "es": "valores de x",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "reference-view_stats_yvalues": {
+    "en": "y values",
+    "es": "valores de y",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": []
+  },
+  "reference-view_table_data_cell": {
+    "en": "Data {name} row {row}",
+    "es": "Dato {name}, fila {row}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "name",
+      "row"
+    ]
+  },
+  "reference-view_table_remove_col": {
+    "en": "Remove table column {name}",
+    "es": "Quitar la columna {name}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "name"
+    ]
+  },
+  "reference-view_table_remove_point": {
+    "en": "Remove data point {n}",
+    "es": "Quitar el punto {n}",
+    "ctx": "recovered from pre-i18n original (human)",
+    "vars": [
+      "n"
+    ]
+  },
+  "reference-view_unit_from": {
+    "en": "From unit",
+    "es": "Unidad de origen",
+    "ctx": "select aria-label",
+    "vars": []
+  },
+  "reference-view_unit_to": {
+    "en": "To unit",
+    "es": "Unidad de destino",
+    "ctx": "select aria-label",
     "vars": []
   }
 }

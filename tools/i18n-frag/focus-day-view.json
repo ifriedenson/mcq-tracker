@@ -251,5 +251,49 @@
     "vars": [
       "task"
     ]
+  },
+  "focus-day-view_0035": {
+    "en": "{date}, today",
+    "es": "{date}, hoy",
+    "ctx": "day cell accessible name",
+    "vars": [
+      "date"
+    ]
+  },
+  "focus-day-view_0036": {
+    "en": "Created {path}.",
+    "es": "Se creó {path}.",
+    "ctx": "daily note confirmation",
+    "vars": [
+      "path"
+    ]
+  },
+  "focus-day-view_0037": {
+    "en": "Opened {path}.",
+    "es": "Se abrió {path}.",
+    "ctx": "daily note confirmation",
+    "vars": [
+      "path"
+    ]
+  },
+  "focus-day-view_0038": {
+    "en": "Could not open the daily note: {detail}",
+    "es": "No se pudo abrir la nota diaria: {detail}",
+    "ctx": "daily note error",
+    "vars": [
+      "detail"
+    ]
+  },
+  "focus-day-view_0039": {
+    "en": "Close",
+    "es": "Cerrar",
+    "ctx": "adjust form toggle",
+    "vars": []
+  },
+  "focus-day-view_0040": {
+    "en": "Adjust",
+    "es": "Ajustar",
+    "ctx": "adjust form toggle",
+    "vars": []
   }
 }

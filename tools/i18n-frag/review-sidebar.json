@@ -398,5 +398,11 @@
     "es": "Notas nuevas y notas que vencen hoy",
     "ctx": "stat explanation (human)",
     "vars": []
+  },
+  "review-sidebar_0065": {
+    "en": "Could not record the review.",
+    "es": "No se pudo registrar el repaso.",
+    "ctx": "review grade error",
+    "vars": []
   }
 }

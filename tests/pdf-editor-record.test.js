@@ -90,8 +90,16 @@ test("the editor refuses what the record says it refuses", async () => {
   assert.equal(damaged.ok, false, "a damaged file is refused");
   assert.match(String(damaged.message), /could not be opened/, "the refusal explains itself");
   const source = fs.readFileSync(path.join(root, "src", "pdf-editor.js"), "utf8");
-  for (const claim of ["hasXFA", "Remove its password first", "page tree is missing or damaged"]) {
-    assert.ok(source.includes(claim), `the code still carries the ${claim} refusal`);
+  assert.ok(source.includes("hasXFA"), "the code still carries the hasXFA refusal");
+  // The refusal sentences live in the language catalogue now, so the code
+  // carries the key and the catalogue carries the words.
+  const catalogue = require("../src/i18n-en.js");
+  for (const [key, claim] of [
+    ["pdf-editor_0180", "Remove its password first"],
+    ["pdf-editor_0007", "page tree is missing or damaged"],
+  ]) {
+    assert.ok(String(catalogue[key]).includes(claim), `the catalogue still carries the ${claim} refusal`);
+    assert.ok(source.includes(`t("${key}"`) || source.includes(`"${key}"`), `the code still calls the ${key} refusal`);
   }
   for (const gate of [
     "XFA forms", "Encrypted PDFs", "Rewording existing page text",

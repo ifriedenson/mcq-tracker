@@ -793,5 +793,11 @@
     "vars": [
       "detail"
     ]
+  },
+  "calendar-settings_0132": {
+    "en": "Course details",
+    "es": "Detalles del curso",
+    "ctx": "course card description fallback",
+    "vars": []
   }
 }

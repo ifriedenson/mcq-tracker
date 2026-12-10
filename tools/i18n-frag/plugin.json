@@ -5340,5 +5340,673 @@
     "es": "Preguntas generadas por IA",
     "ctx": "AI write record summary default",
     "vars": []
+  },
+  "plugin_0734": {
+    "en": "Tables: go to the next cell",
+    "es": "Tablas: ir a la celda siguiente"
+  },
+  "plugin_0735": {
+    "en": "Tables: go to the previous cell",
+    "es": "Tablas: ir a la celda anterior"
+  },
+  "plugin_0736": {
+    "en": "Tables: go to the next row",
+    "es": "Tablas: ir a la fila siguiente"
+  },
+  "plugin_0737": {
+    "en": "Tables: move the cursor out of the table",
+    "es": "Tablas: sacar el cursor de la tabla"
+  },
+  "plugin_0738": {
+    "en": "Tables: format the table under the cursor",
+    "es": "Tablas: dar formato a la tabla bajo el cursor"
+  },
+  "plugin_0739": {
+    "en": "Tables: insert a row above",
+    "es": "Tablas: insertar una fila encima"
+  },
+  "plugin_0740": {
+    "en": "Tables: insert a row below",
+    "es": "Tablas: insertar una fila debajo"
+  },
+  "plugin_0741": {
+    "en": "Tables: insert a column to the left",
+    "es": "Tablas: insertar una columna a la izquierda"
+  },
+  "plugin_0742": {
+    "en": "Tables: insert a column to the right",
+    "es": "Tablas: insertar una columna a la derecha"
+  },
+  "plugin_0743": {
+    "en": "Tables: delete the row",
+    "es": "Tablas: eliminar la fila"
+  },
+  "plugin_0744": {
+    "en": "Tables: delete the column",
+    "es": "Tablas: eliminar la columna"
+  },
+  "plugin_0745": {
+    "en": "Tables: move the row up",
+    "es": "Tablas: subir la fila"
+  },
+  "plugin_0746": {
+    "en": "Tables: move the row down",
+    "es": "Tablas: bajar la fila"
+  },
+  "plugin_0747": {
+    "en": "Tables: move the column left",
+    "es": "Tablas: mover la columna a la izquierda"
+  },
+  "plugin_0748": {
+    "en": "Tables: move the column right",
+    "es": "Tablas: mover la columna a la derecha"
+  },
+  "plugin_0749": {
+    "en": "Tables: align the column left",
+    "es": "Tablas: alinear la columna a la izquierda"
+  },
+  "plugin_0750": {
+    "en": "Tables: align the column center",
+    "es": "Tablas: alinear la columna al centro"
+  },
+  "plugin_0751": {
+    "en": "Tables: align the column right",
+    "es": "Tablas: alinear la columna a la derecha"
+  },
+  "plugin_0752": {
+    "en": "Tables: clear the column alignment",
+    "es": "Tablas: quitar la alineación de la columna"
+  },
+  "plugin_0753": {
+    "en": "Tables: sort rows ascending",
+    "es": "Tablas: ordenar las filas de forma ascendente"
+  },
+  "plugin_0754": {
+    "en": "Tables: sort rows descending",
+    "es": "Tablas: ordenar las filas de forma descendente"
+  },
+  "plugin_0755": {
+    "en": "Tables: transpose",
+    "es": "Tablas: transponer"
+  },
+  "plugin_0756": {
+    "en": "Tables: evaluate formulas",
+    "es": "Tablas: evaluar las fórmulas"
+  },
+  "plugin_0757": {
+    "en": "Tables: export as CSV",
+    "es": "Tablas: exportar como CSV"
+  },
+  "plugin_0758": {
+    "en": "That file was chosen from the device, so it can't be re-read. Import it again by hand.",
+    "es": "Ese archivo se eligió desde el dispositivo, así que no se puede releer. Impórtalo de nuevo a mano."
+  },
+  "plugin_0759": {
+    "en": "Mind map: \"{card}\" is the root card.",
+    "es": "Mapa mental: «{card}» es la tarjeta raíz."
+  },
+  "plugin_0760": {
+    "en": "Mind map: focused \"{card}\".",
+    "es": "Mapa mental: enfocado «{card}»."
+  },
+  "plugin_0761": {
+    "en": "That board is already arranged ({cards} cards).",
+    "es": "Ese tablero ya está organizado ({cards} tarjetas)."
+  },
+  "plugin_0762": {
+    "en": "Arranged {placed} cards.",
+    "es": "Organizadas {placed} tarjetas."
+  },
+  "plugin_0763.one": {
+    "en": "Arranged {placed} cards and {count} loose card beside it.",
+    "es": "Organizadas {placed} tarjetas y {count} tarjeta suelta junto a ellas."
+  },
+  "plugin_0763.other": {
+    "en": "Arranged {placed} cards and {count} loose cards beside it.",
+    "es": "Organizadas {placed} tarjetas y {count} tarjetas sueltas junto a ellas."
+  },
+  "plugin_0764": {
+    "en": "Those columns are already stacked ({cards} cards).",
+    "es": "Esas columnas ya están apiladas ({cards} tarjetas)."
+  },
+  "plugin_0765.one": {
+    "en": "Stacked {cards} cards into {count} column.",
+    "es": "Apiladas {cards} tarjetas en {count} columna."
+  },
+  "plugin_0765.other": {
+    "en": "Stacked {cards} cards into {count} columns.",
+    "es": "Apiladas {cards} tarjetas en {count} columnas."
+  },
+  "plugin_0766": {
+    "en": "No new links; that board is already linked ({cards} cards).",
+    "es": "Sin enlaces nuevos; ese tablero ya está enlazado ({cards} tarjetas)."
+  },
+  "plugin_0767.one": {
+    "en": "Added {count} link; {summary}.",
+    "es": "Añadido {count} enlace; {summary}."
+  },
+  "plugin_0767.other": {
+    "en": "Added {count} links; {summary}.",
+    "es": "Añadidos {count} enlaces; {summary}."
+  },
+  "plugin_0768": {
+    "en": "Those query groups already fit their matches ({queries}).",
+    "es": "Esos grupos de consulta ya encajan con sus coincidencias ({queries})."
+  },
+  "plugin_0769.one": {
+    "en": "Fitted {count} query group around {matched} {cards}; {summary}",
+    "es": "Ajustó {count} grupo de consulta alrededor de {matched} {cards}; {summary}",
+    "vars": [
+      "count",
+      "matched",
+      "cards",
+      "summary"
+    ]
+  },
+  "plugin_0769.other": {
+    "en": "Fitted {count} query groups around {matched} {cards}; {summary}",
+    "es": "Ajustó {count} grupos de consulta alrededor de {matched} {cards}; {summary}",
+    "vars": [
+      "count",
+      "matched",
+      "cards",
+      "summary"
+    ]
+  },
+  "plugin_0770.one": {
+    "en": "card",
+    "es": "tarjeta"
+  },
+  "plugin_0770.other": {
+    "en": "cards",
+    "es": "tarjetas"
+  },
+  "plugin_0771": {
+    "en": "Open a canvas first.",
+    "es": "Abre primero un lienzo."
+  },
+  "plugin_0772": {
+    "en": "Weak spot: {value}",
+    "es": "Punto débil: {value}"
+  },
+  "plugin_0773.one": {
+    "en": "Read {count} question from the clipboard. Review the preview, then press Create.",
+    "es": "Se leyó {count} pregunta del portapapeles. Revisa la vista previa y pulsa Crear."
+  },
+  "plugin_0773.other": {
+    "en": "Read {count} questions from the clipboard. Review the preview, then press Create.",
+    "es": "Se leyeron {count} preguntas del portapapeles. Revisa la vista previa y pulsa Crear."
+  },
+  "plugin_0774": {
+    "en": "Study plan: {course}",
+    "es": "Plan de estudio: {course}"
+  },
+  "plugin_0775": {
+    "en": "Cram: {course}",
+    "es": "Repaso intensivo: {course}"
+  },
+  "plugin_0776": {
+    "en": "CouchDB sync is off.",
+    "es": "La sincronización con CouchDB está desactivada."
+  },
+  "plugin_0777": {
+    "en": "That node is not in this map.",
+    "es": "Ese nodo no está en este mapa."
+  },
+  "plugin_0778": {
+    "en": "Add to review schedule",
+    "es": "Añadir al programa de repaso"
+  },
+  "plugin_0779": {
+    "en": "Practice this folder",
+    "es": "Practicar esta carpeta"
+  },
+  "plugin_0780": {
+    "en": "Add PDF annotation",
+    "es": "Añadir anotación PDF"
+  },
+  "plugin_0781": {
+    "en": "Calendar: mark attended",
+    "es": "Calendario: marcar como asistida"
+  },
+  "plugin_0782": {
+    "en": "Quick Ask about this selection",
+    "es": "Pregunta rápida sobre esta selección"
+  },
+  "plugin_0783": {
+    "en": "Checking answer {n} of {total}...",
+    "es": "Comprobando la respuesta {n} de {total}…"
+  },
+  "plugin_0784": {
+    "en": "Woke up — making sure OpenCode is still there...",
+    "es": "Ya está despierto: comprobando que OpenCode sigue ahí…"
+  },
+  "plugin_0785": {
+    "en": "# Overnight import log",
+    "es": "# Registro de importación nocturna"
+  },
+  "plugin_0786": {
+    "en": "## Files",
+    "es": "## Archivos"
+  },
+  "plugin_0787": {
+    "en": "| File | Notes | Matched | Flagged | Status |",
+    "es": "| Archivo | Notas | Coinciden | Marcadas | Estado |"
+  },
+  "plugin_0788": {
+    "en": "## Flagged answers",
+    "es": "## Respuestas marcadas"
+  },
+  "plugin_0789": {
+    "en": "None — every checked answer matched.",
+    "es": "Ninguna: todas las respuestas comprobadas coincidieron."
+  },
+  "plugin_0790": {
+    "en": "## Partial files",
+    "es": "## Archivos parciales"
+  },
+  "plugin_0791": {
+    "en": "These did not finish writing. Look inside, keep what you want, then delete the folder:",
+    "es": "Estos no terminaron de escribirse. Mira dentro, conserva lo que quieras y borra la carpeta:"
+  },
+  "plugin_0792": {
+    "en": "Run {id} · {date} · status: {status}",
+    "es": "Ejecución {id} · {date} · estado: {status}"
+  },
+  "plugin_0793": {
+    "en": "Paused: {reason}",
+    "es": "En pausa: {reason}"
+  },
+  "plugin_0794": {
+    "en": "Files: {files} ({done} done) · Notes: {notes} · Matched: {matched} · Flagged: {flagged} · Check errors: {errored}",
+    "es": "Archivos: {files} ({done} hechos) · Notas: {notes} · Coinciden: {matched} · Marcadas: {flagged} · Errores de comprobación: {errored}"
+  },
+  "plugin_0795": {
+    "en": "Nothing was recorded.",
+    "es": "No se grabó nada."
+  },
+  "plugin_0796": {
+    "en": "Set a safe memo folder in the Read aloud settings.",
+    "es": "Configura una carpeta segura para notas de voz en los ajustes de Lectura en voz alta."
+  },
+  "plugin_0797": {
+    "en": "A recording with that name already exists.",
+    "es": "Ya existe una grabación con ese nombre."
+  },
+  "plugin_0798": {
+    "en": "This vault cannot save audio files.",
+    "es": "Este vault no puede guardar archivos de audio."
+  },
+  "plugin_0799": {
+    "en": "Local transcription is off. Turn it on in Settings > Read aloud under Local transcription (Whisper).",
+    "es": "La transcripción local está desactivada. Actívala en Ajustes > Lectura en voz alta, en Transcripción local (Whisper)."
+  },
+  "plugin_0800": {
+    "en": "whisper.cpp isn't installed yet. Run Audio: set up local transcription…",
+    "es": "whisper.cpp aún no está instalado. Ejecuta Audio: configurar la transcripción local…"
+  },
+  "plugin_0801": {
+    "en": "whisper.cpp is a separate, free, open-source speech recogniser (MIT) that runs on this computer. It is not part of this plugin, and no audio is uploaded.",
+    "es": "whisper.cpp es un reconocedor de voz independiente, gratuito y de código abierto (MIT) que se ejecuta en este ordenador. No forma parte de este plugin y no se sube ningún audio."
+  },
+  "plugin_0802": {
+    "en": "Release: {tag} (github.com/{repo})",
+    "es": "Versión: {tag} (github.com/{repo})"
+  },
+  "plugin_0803": {
+    "en": "Program: {name}, {size}",
+    "es": "Programa: {name}, {size}"
+  },
+  "plugin_0804": {
+    "en": "Program: install whisper.cpp yourself; no official build is published for this system.",
+    "es": "Programa: instala whisper.cpp tú mismo; no hay una compilación oficial publicada para este sistema."
+  },
+  "plugin_0805": {
+    "en": "Model: {name}, {size} (huggingface.co/ggerganov/whisper.cpp)",
+    "es": "Modelo: {name}, {size} (huggingface.co/ggerganov/whisper.cpp)"
+  },
+  "plugin_0806": {
+    "en": "SHA-256: {hash}",
+    "es": "SHA-256: {hash}"
+  },
+  "plugin_0807": {
+    "en": "Both files go into this plugin's own data folder, outside your notes. Nothing is downloaded until you confirm, and a file that does not match its recorded hash is deleted instead of run.",
+    "es": "Ambos archivos van a la carpeta de datos propia de este plugin, fuera de tus notas. No se descarga nada hasta que confirmes, y un archivo que no coincide con su hash registrado se borra en lugar de ejecutarse."
+  },
+  "plugin_0808": {
+    "en": "Download local transcription files?",
+    "es": "¿Descargar los archivos de transcripción local?"
+  },
+  "plugin_0809": {
+    "en": "Download",
+    "es": "Descargar"
+  },
+  "plugin_0810": {
+    "en": "Setup cancelled. Nothing was downloaded.",
+    "es": "Configuración cancelada. No se descargó nada."
+  },
+  "plugin_0811": {
+    "en": "Remove the local transcription files?",
+    "es": "¿Eliminar los archivos de transcripción local?"
+  },
+  "plugin_0812": {
+    "en": "This deletes the whisper.cpp program, every downloaded model and the install receipt from this plugin's data folder. Your recordings and transcript notes are not touched.",
+    "es": "Esto borra el programa whisper.cpp, todos los modelos descargados y el recibo de instalación de la carpeta de datos de este plugin. Tus grabaciones y notas de transcripción no se tocan."
+  },
+  "plugin_0813": {
+    "en": "Remove files",
+    "es": "Eliminar archivos"
+  },
+  "plugin_0814": {
+    "en": "Nothing was removed.",
+    "es": "No se eliminó nada."
+  },
+  "plugin_0815": {
+    "en": "A transcription is already running. Wait for it to finish, or press Cancel first.",
+    "es": "Ya hay una transcripción en marcha. Espera a que termine o pulsa Cancelar primero."
+  },
+  "plugin_0816": {
+    "en": "There is no file at {path}.",
+    "es": "No hay ningún archivo en {path}."
+  },
+  "plugin_0817": {
+    "en": "That file is not an audio recording.",
+    "es": "Ese archivo no es una grabación de audio."
+  },
+  "plugin_0818": {
+    "en": "The recording could not be read.",
+    "es": "No se pudo leer la grabación."
+  },
+  "plugin_0819": {
+    "en": "The temporary audio file could not be written.",
+    "es": "No se pudo escribir el archivo de audio temporal."
+  },
+  "plugin_0820": {
+    "en": "Transcription cancelled. The recording is unchanged.",
+    "es": "Transcripción cancelada. La grabación no cambió."
+  },
+  "plugin_0821": {
+    "en": "whisper.cpp ran past {seconds} seconds and was stopped. {detail}",
+    "es": "whisper.cpp superó los {seconds} segundos y se detuvo. {detail}"
+  },
+  "plugin_0822": {
+    "en": "whisper.cpp stopped with code {code}. {detail}",
+    "es": "whisper.cpp se detuvo con el código {code}. {detail}"
+  },
+  "plugin_0823": {
+    "en": "whisper.cpp finished but wrote no text. The recording may be silent.",
+    "es": "whisper.cpp terminó pero no escribió texto. Puede que la grabación esté en silencio."
+  },
+  "plugin_0824": {
+    "en": "The transcript note could not be built. Check the transcript folder in Settings > Read aloud.",
+    "es": "No se pudo crear la nota de transcripción. Comprueba la carpeta de transcripciones en Ajustes > Lectura en voz alta."
+  },
+  "plugin_0825": {
+    "en": "A transcript already exists at {path}, so nothing was overwritten.",
+    "es": "Ya existe una transcripción en {path}, así que no se sobrescribió nada."
+  },
+  "plugin_0826": {
+    "en": "Saved the transcript to {path}.",
+    "es": "Transcripción guardada en {path}."
+  },
+  "plugin_0827": {
+    "en": "Local transcription is ready: whisper.cpp {tag} and {model}.",
+    "es": "La transcripción local está lista: whisper.cpp {tag} y {model}."
+  },
+  "plugin_0828": {
+    "en": "The {model} model is ready. The program was left as it was.",
+    "es": "El modelo {model} está listo. El programa quedó como estaba."
+  },
+  "plugin_0829": {
+    "en": "The {model} model is ready. Set the whisper.cpp program path in Settings > Read aloud.",
+    "es": "El modelo {model} está listo. Configura la ruta del programa whisper.cpp en Ajustes > Lectura en voz alta."
+  },
+  "plugin_0830": {
+    "en": "Local transcription setup failed: {detail}",
+    "es": "Falló la configuración de la transcripción local: {detail}"
+  },
+  "plugin_0831": {
+    "en": "Advanced Tables: Next cell also bound to tab. Possibly producing double actions. See Advanced Tables settings.",
+    "es": "Tablas avanzadas: «Celda siguiente» también está en tab. Puede que las acciones se dupliquen. Revisa los ajustes de Tablas avanzadas."
+  },
+  "plugin_0832": {
+    "en": "Advanced Tables: Previous cell also bound to shift+tab. Possibly producing double actions. See Advanced Tables settings.",
+    "es": "Tablas avanzadas: «Celda anterior» también está en Mayús+Tab. Puede que las acciones se dupliquen. Revisa los ajustes de Tablas avanzadas."
+  },
+  "plugin_0833": {
+    "en": "Advanced Tables: Next row also bound to enter. Possibly producing double actions. See Advanced Tables settings.",
+    "es": "Tablas avanzadas: «Fila siguiente» también está en Intro. Puede que las acciones se dupliquen. Revisa los ajustes de Tablas avanzadas."
+  },
+  "plugin_0834": {
+    "en": "Put the cursor in a table first.",
+    "es": "Coloca primero el cursor en una tabla."
+  },
+  "plugin_0835": {
+    "en": "Put the cursor in one of the table rows first.",
+    "es": "Coloca primero el cursor en una de las filas de la tabla."
+  },
+  "plugin_0836": {
+    "en": "Unknown table action.",
+    "es": "Acción de tabla desconocida."
+  },
+  "plugin_0837": {
+    "en": "Table formatted.",
+    "es": "Tabla con formato aplicado."
+  },
+  "plugin_0838": {
+    "en": "The table is already formatted.",
+    "es": "La tabla ya tiene formato."
+  },
+  "plugin_0839": {
+    "en": "Open a note with tables first.",
+    "es": "Abre primero una nota con tablas."
+  },
+  "plugin_0840": {
+    "en": "This note cannot be written.",
+    "es": "No se puede escribir en esta nota."
+  },
+  "plugin_0841": {
+    "en": "Clipboard access is unavailable.",
+    "es": "El acceso al portapapeles no está disponible."
+  },
+  "plugin_0842": {
+    "en": "Could not copy the table as CSV: {detail}",
+    "es": "No se pudo copiar la tabla como CSV: {detail}"
+  },
+  "plugin_0843": {
+    "en": "The note path is unavailable.",
+    "es": "La ruta de la nota no está disponible."
+  },
+  "plugin_0844": {
+    "en": "The table is no longer available.",
+    "es": "La tabla ya no está disponible."
+  },
+  "plugin_0845": {
+    "en": "The table change is unavailable.",
+    "es": "El cambio de la tabla no está disponible."
+  },
+  "plugin_0846": {
+    "en": "Could not find {path}.",
+    "es": "No se encontró {path}."
+  },
+  "plugin_0847": {
+    "en": "Could not read {path}: {detail}",
+    "es": "No se pudo leer {path}: {detail}"
+  },
+  "plugin_0848": {
+    "en": "Could not change {path}: {detail}",
+    "es": "No se pudo cambiar {path}: {detail}"
+  },
+  "plugin_0849": {
+    "en": "The table change was not available.",
+    "es": "El cambio de la tabla no estaba disponible."
+  },
+  "plugin_0850": {
+    "en": "Could not save {path}: {detail}",
+    "es": "No se pudo guardar {path}: {detail}"
+  },
+  "plugin_0851": {
+    "en": "Could not export {path}: {detail}",
+    "es": "No se pudo exportar {path}: {detail}"
+  },
+  "plugin_0852": {
+    "en": "The table could not be exported.",
+    "es": "No se pudo exportar la tabla."
+  },
+  "plugin_0853": {
+    "en": "Could not read the clipboard: {detail}",
+    "es": "No se pudo leer el portapapeles: {detail}"
+  },
+  "plugin_0854": {
+    "en": "Header row restored.",
+    "es": "Fila de encabezado restaurada."
+  },
+  "plugin_0855": {
+    "en": "Header row removed; its values are now the first body row.",
+    "es": "Fila de encabezado eliminada; sus valores ahora son la primera fila del cuerpo."
+  },
+  "plugin_0856": {
+    "en": "No {files} in {target}. Import the four WordNet data files first.",
+    "es": "No hay {files} en {target}. Importa primero los cuatro archivos de datos de WordNet."
+  },
+  "plugin_0857": {
+    "en": "Expected {files}; got {name}.",
+    "es": "Se esperaba {files}; llegó {name}."
+  },
+  "plugin_0858": {
+    "en": "{name} is empty.",
+    "es": "{name} está vacío."
+  },
+  "plugin_0859": {
+    "en": "Select all four WordNet files. Missing: {files}.",
+    "es": "Selecciona los cuatro archivos de WordNet. Faltan: {files}."
+  },
+  "plugin_0860": {
+    "en": "WordNet data already exists at {path}. Move or delete it first, or change the data folder.",
+    "es": "Los datos de WordNet ya existen en {path}. Muévelos o bórralos primero, o cambia la carpeta de datos."
+  },
+  "plugin_0861": {
+    "en": "Could not save the WordNet files: {detail}",
+    "es": "No se pudieron guardar los archivos de WordNet: {detail}"
+  },
+  "plugin_0862": {
+    "en": "That free slot has no usable start and end.",
+    "es": "Ese hueco libre no tiene un inicio y un final utilizables."
+  },
+  "plugin_0863": {
+    "en": "Turn on Time blocks first.",
+    "es": "Activa primero los bloques de tiempo."
+  },
+  "plugin_0864": {
+    "en": "Could not create that block.",
+    "es": "No se pudo crear ese bloque."
+  },
+  "plugin_0865": {
+    "en": "There is no room after that class in the planning window.",
+    "es": "No hay sitio después de esa clase en la ventana de planificación."
+  },
+  "plugin_0866": {
+    "en": "Set a routines file path first.",
+    "es": "Configura primero una ruta de archivo de rutinas."
+  },
+  "plugin_0867": {
+    "en": "Set a backlog file path first.",
+    "es": "Configura primero una ruta de archivo de pendientes."
+  },
+  "plugin_0868": {
+    "en": "Set a Daily-note folder in Settings, Time blocks first.",
+    "es": "Configura primero una carpeta de nota diaria en Ajustes, Bloques de tiempo."
+  },
+  "plugin_0869": {
+    "en": "No {path} in this vault.",
+    "es": "No hay {path} en este vault."
+  },
+  "plugin_0870": {
+    "en": "Could not read the routines file.",
+    "es": "No se pudo leer el archivo de rutinas."
+  },
+  "plugin_0871": {
+    "en": "Could not read the backlog file.",
+    "es": "No se pudo leer el archivo de pendientes."
+  },
+  "plugin_0872": {
+    "en": "Could not read the daily note.",
+    "es": "No se pudo leer la nota diaria."
+  },
+  "plugin_0873": {
+    "en": "This vault cannot read plugin settings directly.",
+    "es": "Este vault no puede leer los ajustes del plugin directamente."
+  },
+  "plugin_0874": {
+    "en": "No Kairos settings found at {path}.",
+    "es": "No se encontraron ajustes de Kairos en {path}."
+  },
+  "plugin_0875": {
+    "en": "No Kairos settings this planner can reuse.",
+    "es": "No hay ajustes de Kairos que este planificador pueda reutilizar."
+  },
+  "plugin_0876": {
+    "en": "Enter a vault path to a .bib file.",
+    "es": "Escribe una ruta del vault a un archivo .bib."
+  },
+  "plugin_0877": {
+    "en": "No usable BibTeX entries found.",
+    "es": "No se encontraron entradas BibTeX utilizables."
+  },
+  "plugin_0878": {
+    "en": "Could not read the BibTeX file.",
+    "es": "No se pudo leer el archivo BibTeX."
+  },
+  "plugin_0879": {
+    "en": "That citation is gone.",
+    "es": "Esa cita ya no existe."
+  },
+  "plugin_0880": {
+    "en": "The citation folder is not safe.",
+    "es": "La carpeta de citas no es segura."
+  },
+  "plugin_0881": {
+    "en": "{path} already exists; nothing was overwritten.",
+    "es": "{path} ya existe; no se sobrescribió nada."
+  },
+  "plugin_0882": {
+    "en": "No file was given.",
+    "es": "No se indicó ningún archivo."
+  },
+  "plugin_0883": {
+    "en": "No card was given.",
+    "es": "No se indicó ninguna tarjeta."
+  },
+  "plugin_0884": {
+    "en": "Pick a file that is in the vault.",
+    "es": "Elige un archivo que esté en el vault."
+  },
+  "plugin_0885": {
+    "en": "No import folder was given.",
+    "es": "No se indicó ninguna carpeta de importación."
+  },
+  "plugin_0886": {
+    "en": "Refusing to delete the whole {root} folder. Delete single import subfolders instead.",
+    "es": "No se borra toda la carpeta {root}. Borra subcarpetas de importación individuales."
+  },
+  "plugin_0887": {
+    "en": "That note is not in the vault.",
+    "es": "Esa nota no está en el vault."
+  },
+  "plugin_0888": {
+    "en": "an unnamed file",
+    "es": "un archivo sin nombre"
+  },
+  "plugin_0889": {
+    "en": "that path",
+    "es": "esa ruta"
+  },
+  "plugin_0890": {
+    "en": "Draw on PDF",
+    "es": "Dibujar en el PDF"
+  },
+  "plugin_0891": {
+    "en": "Calendar: mark absent",
+    "es": "Calendario: marcar como ausente"
   }
 }

@@ -17,7 +17,7 @@ function addGeometryPoint(x, y) {
     this.geometryA = this.geometryA || point.id;
     this.geometryB = this.geometryB || point.id;
     this.render();
-    this.announceGeometry(`Point ${point.id} added.`);
+    this.announceGeometry(t("geometry-panel_0022", { id: point.id }));
     return { ok: true, point };
   } catch (e) {
     return this.failGeometry(e);
@@ -41,7 +41,7 @@ function addGeometryObject(type, first, second, polygonText, third, sourceA, sou
     else object = geometry.addSegment(this.geometryModel, first, second);
     this.persistGeometryState();
     this.render();
-    this.announceGeometry(`${object.type} added.`);
+    this.announceGeometry(t("geometry-panel_0023", { type: object.type }));
     return { ok: true, object };
   } catch (e) {
     return this.failGeometry(e);
@@ -58,7 +58,7 @@ function renderTransformForm(view, root) {
   const kindWrap = form.createEl("label", { cls: "qt-ref-graph-bound" });
   kindWrap.createSpan({ text: t("geometry-panel_0004") });
   const kind = kindWrap.createEl("select", { cls: "qt-ref-amount", attr: { "aria-label": t("geometry-panel_0005") } });
-  for (const [value, label] of [["translate", "translate"], ["rotate", "rotate"], ["reflectX", "reflect x-axis"], ["reflectY", "reflect y-axis"], ["dilate", "dilate"]]) kind.createEl("option", { text: label, value });
+  for (const [value, label] of [["translate", t("geometry-panel_0009")], ["rotate", t("geometry-panel_0010")], ["reflectX", t("geometry-panel_0011")], ["reflectY", t("geometry-panel_0012")], ["dilate", t("geometry-panel_0013")]]) kind.createEl("option", { text: label, value });
   const fields = form.createDiv({ cls: "qt-row qt-ref-geometry-fields" });
   const field = (label, aria, defaultValue) => {
     const wrap = fields.createEl("label", { cls: "qt-ref-graph-bound" });
@@ -67,10 +67,10 @@ function renderTransformForm(view, root) {
     input.value = String(defaultValue);
     return input;
   };
-  const dx = field("dx", "Transformation dx", 0);
-  const dy = field("dy", "Transformation dy", 0);
-  const degrees = field("degrees", "Transformation angle", 0);
-  const factor = field("factor", "Transformation factor", 2);
+  const dx = field("dx", t("geometry-panel_0014"), 0);
+  const dy = field("dy", t("geometry-panel_0015"), 0);
+  const degrees = field("degrees", t("geometry-panel_0016"), 0);
+  const factor = field("factor", t("geometry-panel_0017"), 2);
   form.createEl("button", { text: t("geometry-panel_0006"), attr: { type: "button", "aria-label": t("geometry-panel_0007") } })
     .addEventListener("click", () => view.addGeometryTransform(source.value, kind.value, dx.value, dy.value, degrees.value, factor.value));
 }
@@ -83,7 +83,7 @@ function addGeometryTransform(source, kind, dx, dy, degrees, factor) {
     const object = geometry.addTransform(this.geometryModel, source, kind, params);
     this.persistGeometryState();
     this.render();
-    this.announceGeometry(`${object.kind} transform added.`);
+    this.announceGeometry(t("geometry-panel_0018", { kind: object.kind }));
     return { ok: true, object };
   } catch (e) {
     return this.failGeometry(e);
@@ -94,12 +94,12 @@ function removeGeometryObject(id) {
   const result = geometry.removeObject(this.geometryModel, id);
   this.persistGeometryState();
   this.render();
-  this.announceGeometry(result.ok ? `Removed ${result.removed} geometry object${result.removed === 1 ? "" : "s"}.` : "That geometry object no longer exists.");
+  this.announceGeometry(result.ok ? tp("geometry-panel_0019", result.removed) : t("geometry-panel_0020"));
   return result;
 }
 
 function failGeometry(error) {
-  const message = error && error.message ? error.message : "That geometry object could not be created.";
+  const message = error && error.message ? error.message : t("geometry-panel_0021");
   if (this.geometryStatusEl) this.geometryStatusEl.setText(message);
   new Notice(message);
   return { ok: false, message };

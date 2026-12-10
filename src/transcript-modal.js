@@ -43,7 +43,7 @@ class TranscriptPracticeModal extends QtModal {
       this.mode = this.plugin.settings.ai.enabled ? "cards" : "local";
       this.count = this.mode === "questions" ? 5 : 8;
     } catch (e) {
-      this.error = str(e && e.message ? e.message : e) || "Could not read this note.";
+      this.error = str(e && e.message ? e.message : e) || t("transcript-modal_0036");
     }
     this.render();
   }
@@ -51,7 +51,7 @@ class TranscriptPracticeModal extends QtModal {
   render() {
     const el = this.contentEl;
     el.empty();
-    el.createEl("h3", { text: this.force ? "Generate practice from this note" : "Practice from this lecture" });
+    el.createEl("h3", { text: this.force ? t("transcript-modal_0037") : t("transcript-modal_0038") });
     if (this.error) {
       el.createEl("p", { cls: "qt-error", text: this.error });
       if (!this.info) {
@@ -73,7 +73,7 @@ class TranscriptPracticeModal extends QtModal {
     meta.createDiv({ cls: "qt-transcript-title", text: this.info.title });
     meta.createDiv({
       cls: "qt-hint",
-      text: [this.info.course, `${this.info.chars.toLocaleString()} characters`].filter(Boolean).join(" · "),
+      text: [this.info.course, t("transcript-modal_0052", { chars: this.info.chars.toLocaleString() })].filter(Boolean).join(" · "),
     });
 
     if (this.generated && this.generated.items.length) return this.renderPreview(el);
@@ -89,10 +89,10 @@ class TranscriptPracticeModal extends QtModal {
     modeWrap.createEl("label", { text: t("transcript-modal_0005") });
     const mode = modeWrap.createEl("select", { cls: "qt-select" });
     mode.setAttribute("aria-label", t("transcript-modal_0033"));
-    mode.createEl("option", { value: "cards", text: ai ? "Flashcards (AI)" : "Flashcards from headings (no AI)" });
+    mode.createEl("option", { value: "cards", text: ai ? t("transcript-modal_0039") : t("transcript-modal_0006") });
     mode.createEl("option", {
       value: "questions",
-      text: canQuestions ? "Multiple-choice questions (AI)" : "Multiple-choice questions (AI and MCQ Tracker are required)",
+      text: canQuestions ? t("transcript-modal_0040") : t("transcript-modal_0041"),
     });
     mode.createEl("option", { value: "local", text: t("transcript-modal_0006") });
     mode.value = this.mode;
@@ -115,8 +115,8 @@ class TranscriptPracticeModal extends QtModal {
       diffWrap.createEl("label", { text: t("transcript-modal_0009") });
       const diff = diffWrap.createEl("select", { cls: "qt-select" });
       diff.setAttribute("aria-label", t("transcript-modal_0035"));
-      for (const [value, label] of [["mixed", "Mixed"], ["easy", "Easy"], ["medium", "Medium"], ["hard", "Hard"]]) {
-        diff.createEl("option", { value, text: label });
+      for (const [value, key] of [["mixed", "transcript-modal_0042"], ["easy", "transcript-modal_0043"], ["medium", "transcript-modal_0044"], ["hard", "transcript-modal_0045"]]) {
+        diff.createEl("option", { value, text: t(key) /* i18n-allow-dynamic */ });
       }
       diff.value = this.difficulty;
       diff.addEventListener("change", () => (this.difficulty = diff.value));
@@ -140,8 +140,8 @@ class TranscriptPracticeModal extends QtModal {
       cls: "qt-hint",
       text:
         this.mode === "local"
-          ? "This reads headings, definition lines, tables and cloze marks already in the note. It sends nothing anywhere."
-          : "This sends the transcript text to your configured AI provider. Review the draft before anything is written.",
+          ? t("transcript-modal_0046")
+          : t("transcript-modal_0047"),
     });
     el.createDiv({
       cls: "qt-hint",
@@ -210,10 +210,10 @@ class TranscriptPracticeModal extends QtModal {
       });
       this.generated = result;
       if (!result.items.length) {
-        this.error = result.errors && result.errors.length ? result.errors[0] : "No usable study items were found in this note.";
+        this.error = result.errors && result.errors.length ? result.errors[0] : t("transcript-modal_0048");
       }
     } catch (e) {
-      this.error = str(e && e.message ? e.message : e) || "Could not generate practice items.";
+      this.error = str(e && e.message ? e.message : e) || t("transcript-modal_0049");
     }
     this.busy = false;
     this.render();
@@ -229,11 +229,14 @@ class TranscriptPracticeModal extends QtModal {
         folder: this.folder,
       });
       const made = result.created || 0;
-      new Notice(made ? `Created ${made} ${this.generated.kind === "questions" ? "question" : "card"}${made === 1 ? "" : "s"}.` : "Nothing new was written.", 6000);
+      const kind = made === 1
+        ? (this.generated.kind === "questions" ? t("transcript-modal_0025") : t("transcript-modal_0026"))
+        : (this.generated.kind === "questions" ? t("transcript-modal_0031") : t("transcript-modal_0032"));
+      new Notice(made ? tp("transcript-modal_created", made, { count: made, kind }) : t("transcript-modal_0051"), 6000);
       this.close();
       this.onDone(result);
     } catch (e) {
-      this.error = str(e && e.message ? e.message : e) || "Could not write the generated items.";
+      this.error = str(e && e.message ? e.message : e) || t("transcript-modal_0050");
       this.busy = false;
       this.render();
     }

@@ -7,5 +7,33 @@
       "body"
     ],
     "es": "{:version {MOCHI_VERSION}, :decks [{body}]}\\n"
+  },
+  "mochi-export_0002": {
+    "en": "Card",
+    "es": "Tarjeta",
+    "ctx": "mochi card name fallback",
+    "vars": []
+  },
+  "mochi-export_0003": {
+    "en": "Cards",
+    "es": "Tarjetas",
+    "ctx": "mochi deck name fallback",
+    "vars": []
+  },
+  "mochi-export_0004.one": {
+    "en": "{count} card references images or audio. The .mochi file contains text only; add those files in Mochi if you need them.",
+    "es": "{count} tarjeta hace referencia a imágenes o audio. El archivo .mochi solo contiene texto; añade esos archivos en Mochi si los necesitas.",
+    "ctx": "mochi media warning",
+    "vars": [
+      "count"
+    ]
+  },
+  "mochi-export_0004.other": {
+    "en": "{count} cards reference images or audio. The .mochi file contains text only; add those files in Mochi if you need them.",
+    "es": "{count} tarjetas hacen referencia a imágenes o audio. El archivo .mochi solo contiene texto; añade esos archivos en Mochi si los necesitas.",
+    "ctx": "mochi media warning",
+    "vars": [
+      "count"
+    ]
   }
 }

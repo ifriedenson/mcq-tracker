@@ -1,1 +1,225 @@
-{}
+{
+  "wordnet_0001": {
+    "en": "The WordNet files are larger than the {mb} MB import limit.",
+    "es": "Los archivos de WordNet superan el límite de importación de {mb} MB.",
+    "ctx": "WordNet import refusal",
+    "vars": [
+      "mb"
+    ]
+  },
+  "wordnet_0002": {
+    "en": "{file} is larger than the {mb} MB per-file limit.",
+    "es": "{file} supera el límite de {mb} MB por archivo.",
+    "ctx": "WordNet import refusal",
+    "vars": [
+      "file",
+      "mb"
+    ]
+  },
+  "wordnet_0003": {
+    "en": "No WordNet synsets were found. Add data.noun, data.verb, data.adj and data.adv from a WordNet 3.x database.",
+    "es": "No se encontraron synsets de WordNet. Añade data.noun, data.verb, data.adj y data.adv de una base de datos WordNet 3.x.",
+    "ctx": "WordNet import refusal",
+    "vars": []
+  },
+  "wordnet_0004": {
+    "en": "Import or load a WordNet database first.",
+    "es": "Importa o carga primero una base de datos WordNet.",
+    "ctx": "WordNet lookup refusal",
+    "vars": []
+  },
+  "wordnet_0005": {
+    "en": "Type a word to look up.",
+    "es": "Escribe una palabra para buscar.",
+    "ctx": "WordNet lookup refusal",
+    "vars": []
+  },
+  "wordnet_0006": {
+    "en": "No WordNet entry for “{word}”.",
+    "es": "No hay entrada de WordNet para «{word}».",
+    "ctx": "WordNet lookup refusal",
+    "vars": [
+      "word"
+    ]
+  },
+  "wordnet_0007": {
+    "en": "Antonym",
+    "es": "Antónimo",
+    "ctx": "WordNet relation label",
+    "vars": []
+  },
+  "wordnet_0008": {
+    "en": "Hypernym",
+    "es": "Hiperónimo",
+    "ctx": "WordNet relation label",
+    "vars": []
+  },
+  "wordnet_0009": {
+    "en": "Instance hypernym",
+    "es": "Hiperónimo de instancia",
+    "ctx": "WordNet relation label",
+    "vars": []
+  },
+  "wordnet_0010": {
+    "en": "Hyponym",
+    "es": "Hipónimo",
+    "ctx": "WordNet relation label",
+    "vars": []
+  },
+  "wordnet_0011": {
+    "en": "Instance hyponym",
+    "es": "Hipónimo de instancia",
+    "ctx": "WordNet relation label",
+    "vars": []
+  },
+  "wordnet_0012": {
+    "en": "Member holonym",
+    "es": "Holónimo de miembro",
+    "ctx": "WordNet relation label",
+    "vars": []
+  },
+  "wordnet_0013": {
+    "en": "Substance holonym",
+    "es": "Holónimo de sustancia",
+    "ctx": "WordNet relation label",
+    "vars": []
+  },
+  "wordnet_0014": {
+    "en": "Part holonym",
+    "es": "Holónimo de parte",
+    "ctx": "WordNet relation label",
+    "vars": []
+  },
+  "wordnet_0015": {
+    "en": "Member meronym",
+    "es": "Merónimo de miembro",
+    "ctx": "WordNet relation label",
+    "vars": []
+  },
+  "wordnet_0016": {
+    "en": "Substance meronym",
+    "es": "Merónimo de sustancia",
+    "ctx": "WordNet relation label",
+    "vars": []
+  },
+  "wordnet_0017": {
+    "en": "Part meronym",
+    "es": "Merónimo de parte",
+    "ctx": "WordNet relation label",
+    "vars": []
+  },
+  "wordnet_0018": {
+    "en": "Attribute",
+    "es": "Atributo",
+    "ctx": "WordNet relation label",
+    "vars": []
+  },
+  "wordnet_0019": {
+    "en": "Derivationally related",
+    "es": "Relacionado por derivación",
+    "ctx": "WordNet relation label",
+    "vars": []
+  },
+  "wordnet_0020": {
+    "en": "Domain topic",
+    "es": "Tema de dominio",
+    "ctx": "WordNet relation label",
+    "vars": []
+  },
+  "wordnet_0021": {
+    "en": "Domain region",
+    "es": "Región de dominio",
+    "ctx": "WordNet relation label",
+    "vars": []
+  },
+  "wordnet_0022": {
+    "en": "Domain usage",
+    "es": "Uso de dominio",
+    "ctx": "WordNet relation label",
+    "vars": []
+  },
+  "wordnet_0023": {
+    "en": "Domain topic",
+    "es": "Tema de dominio",
+    "ctx": "WordNet relation label",
+    "vars": []
+  },
+  "wordnet_0024": {
+    "en": "Domain region",
+    "es": "Región de dominio",
+    "ctx": "WordNet relation label",
+    "vars": []
+  },
+  "wordnet_0025": {
+    "en": "Domain usage",
+    "es": "Uso de dominio",
+    "ctx": "WordNet relation label",
+    "vars": []
+  },
+  "wordnet_0026": {
+    "en": "Entailment",
+    "es": "Implicación",
+    "ctx": "WordNet relation label",
+    "vars": []
+  },
+  "wordnet_0027": {
+    "en": "Cause",
+    "es": "Causa",
+    "ctx": "WordNet relation label",
+    "vars": []
+  },
+  "wordnet_0028": {
+    "en": "Also see",
+    "es": "Véase también",
+    "ctx": "WordNet relation label",
+    "vars": []
+  },
+  "wordnet_0029": {
+    "en": "Verb group",
+    "es": "Grupo verbal",
+    "ctx": "WordNet relation label",
+    "vars": []
+  },
+  "wordnet_0030": {
+    "en": "Similar to",
+    "es": "Similar a",
+    "ctx": "WordNet relation label",
+    "vars": []
+  },
+  "wordnet_0031": {
+    "en": "Participle",
+    "es": "Participio",
+    "ctx": "WordNet relation label",
+    "vars": []
+  },
+  "wordnet_0032": {
+    "en": "Pertainym",
+    "es": "Pertenencia",
+    "ctx": "WordNet relation label",
+    "vars": []
+  },
+  "wordnet_0033": {
+    "en": "Noun",
+    "es": "Sustantivo",
+    "ctx": "WordNet part of speech label",
+    "vars": []
+  },
+  "wordnet_0034": {
+    "en": "Verb",
+    "es": "Verbo",
+    "ctx": "WordNet part of speech label",
+    "vars": []
+  },
+  "wordnet_0035": {
+    "en": "Adjective",
+    "es": "Adjetivo",
+    "ctx": "WordNet part of speech label",
+    "vars": []
+  },
+  "wordnet_0036": {
+    "en": "Adverb",
+    "es": "Adverbio",
+    "ctx": "WordNet part of speech label",
+    "vars": []
+  }
+}

@@ -1,1 +1,28 @@
-{}
+{
+  "statistics_0001": {
+    "en": "Enter at least one number.",
+    "es": "Introduce al menos un número.",
+    "ctx": "statistics input error",
+    "vars": []
+  },
+  "statistics_0002": {
+    "en": "“{token}” is not a finite number.",
+    "es": "«{token}» no es un número finito.",
+    "ctx": "statistics input error",
+    "vars": [
+      "token"
+    ]
+  },
+  "statistics_0003": {
+    "en": "The x and y lists must have the same number of values.",
+    "es": "Las listas x e y deben tener el mismo número de valores.",
+    "ctx": "statistics correlation error",
+    "vars": []
+  },
+  "statistics_0004": {
+    "en": "Correlation needs at least two values and variation in each list.",
+    "es": "La correlación necesita al menos dos valores y variación en cada lista.",
+    "ctx": "statistics correlation error",
+    "vars": []
+  }
+}

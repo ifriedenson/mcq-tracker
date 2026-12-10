@@ -7,6 +7,7 @@
  * bounded local list of finished session times in the plugin's own settings.
  */
 const { str } = require("./util");
+const { t } = require("./strings");
 
 const MAX_SESSIONS = 200;
 const MAX_PATH = 400;
@@ -83,8 +84,8 @@ function startWritingSession(current, input, now) {
   const state = normalizeWritingSession(current);
   const source = asObject(input);
   const path = str(source.path).trim().slice(0, MAX_PATH);
-  if (!path) return { ok: false, reason: "path", message: "Open a note before starting a writing session." };
-  if (state.startedAt) return { ok: false, reason: "running", message: "A writing session is already running. Finish or cancel it first." };
+  if (!path) return { ok: false, reason: "path", message: t("writing-sessions_0001") };
+  if (state.startedAt) return { ok: false, reason: "running", message: t("writing-sessions_0002") };
   const stamp = Math.max(0, Math.round(number(now, Date.now())));
   return {
     ok: true,
@@ -100,7 +101,7 @@ function startWritingSession(current, input, now) {
 /** Stop counting, record the added words and keep the newest bounded sessions. */
 function finishWritingSession(current, text, now) {
   const state = normalizeWritingSession(current);
-  if (!state.startedAt) return { ok: false, reason: "idle", message: "No writing session is running." };
+  if (!state.startedAt) return { ok: false, reason: "idle", message: t("writing-sessions_0003") };
   const stamp = Math.max(state.startedAt, Math.round(number(now, Date.now())));
   const session = sessionRow({
     path: state.path,

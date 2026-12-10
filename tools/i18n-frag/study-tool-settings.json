@@ -1698,5 +1698,328 @@
     "vars": [
       "label"
     ]
+  },
+  "study-tool-settings_0284": {
+    "en": "Off: rendered tables keep Obsidian's normal read-only behaviour.",
+    "ctx": "table editor note",
+    "vars": [],
+    "es": "Desactivado: las tablas renderizadas mantienen el comportamiento de solo lectura normal de Obsidian."
+  },
+  "study-tool-settings_0285": {
+    "en": "The block is read-only: it does not write attempts, history or a schedule.",
+    "ctx": "FRQ note",
+    "vars": [],
+    "es": "El bloque es de solo lectura: no escribe intentos, historial ni programación."
+  },
+  "study-tool-settings_0286": {
+    "en": "Attempt history stays in plugin data. The binary .vce converter is not included.",
+    "ctx": "note",
+    "vars": [],
+    "es": "El historial de intentos se guarda en los datos del plugin. El conversor binario .vce no está incluido."
+  },
+  "study-tool-settings_0287": {
+    "en": "Setup downloads whisper.cpp and its model into this plugin's own data folder after a confirmation, verifies their SHA-256 and records what was installed. Nothing is uploaded and no transcript is graded.",
+    "ctx": "note",
+    "vars": [],
+    "es": "La configuración descarga whisper.cpp y su modelo en la carpeta de datos del plugin tras una confirmación, verifica su SHA-256 y registra lo instalado. No se sube nada y no se califica ninguna transcripción."
+  },
+  "study-tool-settings_0288": {
+    "en": "This module has no key of its own: it uses the existing AI settings and makes a request only on an explicit button press.",
+    "ctx": "note",
+    "vars": [],
+    "es": "Este módulo no tiene clave propia: usa los ajustes de IA existentes y solo hace una solicitud al pulsar un botón."
+  },
+  "study-tool-settings_0289": {
+    "en": "A vault-search block can override the count with Limit:.",
+    "ctx": "note",
+    "vars": [],
+    "es": "Un bloque de búsqueda en el vault puede cambiar el recuento con Límite:."
+  },
+  "study-tool-settings_0290": {
+    "en": "Run Flashcards: export a portable archive and Flashcards: import a portable archive from the command palette.",
+    "ctx": "note",
+    "vars": [],
+    "es": "Ejecuta Tarjetas: exportar un archivo portátil y Tarjetas: importar un archivo portátil desde la paleta de comandos."
+  },
+  "study-tool-settings_0291": {
+    "en": "The reminder can also be delivered as a desktop notification under MCQ Tracker, Review.",
+    "ctx": "note",
+    "vars": [],
+    "es": "El recordatorio también puede entregarse como notificación de escritorio en MCQ Tracker, Repaso."
+  },
+  "study-tool-settings_0292": {
+    "en": "Study tool",
+    "ctx": "heading",
+    "vars": [],
+    "es": "Herramienta de estudio"
+  },
+  "study-tool-settings_0293": {
+    "en": "This study tool has no settings page.",
+    "ctx": "empty state",
+    "vars": [],
+    "es": "Esta herramienta de estudio no tiene página de ajustes."
+  },
+  "study-tool-settings_0294": {
+    "en": "The data for this tool could not be read right now.",
+    "ctx": "status",
+    "vars": [],
+    "es": "Los datos de esta herramienta no se pudieron leer ahora mismo."
+  },
+  "study-tool-settings_0295": {
+    "en": "{blocks}, {projects} and {backlog}",
+    "ctx": "data counts join",
+    "vars": [
+      "blocks",
+      "projects",
+      "backlog"
+    ],
+    "es": "{blocks}, {projects} y {backlog}"
+  },
+  "study-tool-settings_0296.one": {
+    "en": "{count} block",
+    "ctx": "data count.one",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} bloque"
+  },
+  "study-tool-settings_0296.other": {
+    "en": "{count} blocks",
+    "ctx": "data count.other",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} bloques"
+  },
+  "study-tool-settings_0297.one": {
+    "en": "{count} project",
+    "ctx": "data count.one",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} proyecto"
+  },
+  "study-tool-settings_0297.other": {
+    "en": "{count} projects",
+    "ctx": "data count.other",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} proyectos"
+  },
+  "study-tool-settings_0298.one": {
+    "en": "{count} backlog item",
+    "ctx": "data count.one",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} elemento de backlog"
+  },
+  "study-tool-settings_0298.other": {
+    "en": "{count} backlog items",
+    "ctx": "data count.other",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} elementos de backlog"
+  },
+  "study-tool-settings_0299.one": {
+    "en": "{count} citation in the local library.",
+    "ctx": "citation count.one",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} cita en la biblioteca local."
+  },
+  "study-tool-settings_0299.other": {
+    "en": "{count} citations in the local library.",
+    "ctx": "citation count.other",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} citas en la biblioteca local."
+  },
+  "study-tool-settings_0300": {
+    "en": "Off keeps its settings and your notes; it only hides the view, ribbon entry and command.",
+    "ctx": "disabled hint",
+    "vars": [],
+    "es": "Desactivado conserva tus ajustes y tus notas; solo oculta la vista, la entrada de la cinta y el comando."
+  },
+  "study-tool-settings_0301.one": {
+    "en": "Cornell blocks render in any Markdown note. {count} Markdown note can use a block.",
+    "ctx": "status.one",
+    "vars": [
+      "count"
+    ],
+    "es": "Los bloques Cornell se renderizan en cualquier nota Markdown. {count} nota Markdown puede usar un bloque."
+  },
+  "study-tool-settings_0301.other": {
+    "en": "Cornell blocks render in any Markdown note. {count} Markdown notes can use a block.",
+    "ctx": "status.other",
+    "vars": [
+      "count"
+    ],
+    "es": "Los bloques Cornell se renderizan en cualquier nota Markdown. {count} notas Markdown pueden usar un bloque."
+  },
+  "study-tool-settings_0302.one": {
+    "en": "{count} lecture logged.",
+    "ctx": "status.one",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} clase registrada."
+  },
+  "study-tool-settings_0302.other": {
+    "en": "{count} lectures logged.",
+    "ctx": "status.other",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} clases registradas."
+  },
+  "study-tool-settings_0303.one": {
+    "en": "{count} lecture logged; next: {title} on {date}.",
+    "ctx": "status.one",
+    "vars": [
+      "count",
+      "title",
+      "date"
+    ],
+    "es": "{count} clase registrada; siguiente: {title} el {date}."
+  },
+  "study-tool-settings_0303.other": {
+    "en": "{count} lectures logged; next: {title} on {date}.",
+    "ctx": "status.other",
+    "vars": [
+      "count",
+      "title",
+      "date"
+    ],
+    "es": "{count} clases registradas; siguiente: {title} el {date}."
+  },
+  "study-tool-settings_0304.one": {
+    "en": "{count} open goal of {total}.",
+    "ctx": "status.one",
+    "vars": [
+      "count",
+      "total"
+    ],
+    "es": "{count} objetivo abierto de {total}."
+  },
+  "study-tool-settings_0304.other": {
+    "en": "{count} open goals of {total}.",
+    "ctx": "status.other",
+    "vars": [
+      "count",
+      "total"
+    ],
+    "es": "{count} objetivos abiertos de {total}."
+  },
+  "study-tool-settings_0305.one": {
+    "en": "{count} saved cycle.",
+    "ctx": "status.one",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} ciclo guardado."
+  },
+  "study-tool-settings_0305.other": {
+    "en": "{count} saved cycles.",
+    "ctx": "status.other",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} ciclos guardados."
+  },
+  "study-tool-settings_0306": {
+    "en": "{inbox} in the inbox, {reviewed} reviewed, {understood} understood.",
+    "ctx": "status",
+    "vars": [
+      "inbox",
+      "reviewed",
+      "understood"
+    ],
+    "es": "{inbox} en la bandeja, {reviewed} revisadas, {understood} entendidas."
+  },
+  "study-tool-settings_0307.one": {
+    "en": "{count} grade chip.",
+    "ctx": "status.one",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} chip de nota."
+  },
+  "study-tool-settings_0307.other": {
+    "en": "{count} grade chips.",
+    "ctx": "status.other",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} chips de nota."
+  },
+  "study-tool-settings_0308": {
+    "en": "{count} due today of {total}.",
+    "ctx": "status",
+    "vars": [
+      "count",
+      "total"
+    ],
+    "es": "{count} para hoy de {total}."
+  },
+  "study-tool-settings_0309.one": {
+    "en": "{count} saved selection.",
+    "ctx": "status.one",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} selección guardada."
+  },
+  "study-tool-settings_0309.other": {
+    "en": "{count} saved selections.",
+    "ctx": "status.other",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} selecciones guardadas."
+  },
+  "study-tool-settings_0310": {
+    "en": "Adds in-place cell editing, keyboard navigation, formatting, column alignment, body-row sorting, local TBLFM formulas, CSV copy and row/column controls to rendered Markdown tables. Off by default; no note changes happen until you edit a cell or use the toolbar.",
+    "ctx": "table editor description",
+    "vars": [],
+    "es": "Añade edición de celdas en el sitio, navegación por teclado, formato, alineación de columnas, ordenación de filas del cuerpo, fórmulas TBLFM locales, copia CSV y controles de fila y columna a las tablas Markdown renderizadas. Desactivado por defecto; no cambia ninguna nota hasta que edites una celda o uses la barra de herramientas."
+  },
+  "study-tool-settings_0311": {
+    "en": "Editable cells, formatting, alignment, body-row sorting, formula evaluation, CSV copy and row/column controls in reading view, plus the Tables: commands and the docked panel; the note keeps padded, valid Markdown table rows.",
+    "ctx": "table editor enabled description",
+    "vars": [],
+    "es": "Celdas editables, formato, alineación, ordenación de filas del cuerpo, evaluación de fórmulas, copia CSV y controles de fila y columna en la vista de lectura, además de los comandos Tablas: y el panel acoplado; la nota conserva filas Markdown válidas y alineadas."
+  },
+  "study-tool-settings_0312.one": {
+    "en": "{count} recorded attempt note group.",
+    "ctx": "status.one",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} grupo de notas de intentos registrado."
+  },
+  "study-tool-settings_0312.other": {
+    "en": "{count} recorded attempt note groups.",
+    "ctx": "status.other",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} grupos de notas de intentos registrados."
+  },
+  "study-tool-settings_0313": {
+    "en": "Apply and Reset live in Settings -> MCQ Tracker -> Scheduler; the Retention tab links there. Weights are never trained.",
+    "ctx": "note",
+    "vars": [],
+    "es": "Aplicar y Restablecer están en Ajustes -> MCQ Tracker -> Planificador; la pestaña Retención enlaza allí. Los pesos nunca se entrenan."
+  },
+  "study-tool-settings_0314": {
+    "en": "These options are the defaults for new study-map blocks; a block can override them with Terms: and Depth:.",
+    "ctx": "note",
+    "vars": [],
+    "es": "Estas opciones son los valores por defecto de los bloques de mapa de estudio nuevos; un bloque puede cambiarlos con Términos: y Profundidad:."
   }
 }

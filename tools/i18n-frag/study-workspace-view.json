@@ -219,6 +219,37 @@
       "score"
     ]
   },
+  "study-workspace-view_0036-course": {
+    "en": "{course} · ",
+    "es": "{course} · ",
+    "ctx": "course prefix (rebuilt, human)",
+    "vars": [
+      "course"
+    ]
+  },
+  "study-workspace-view_0036-done": {
+    "en": "Complete",
+    "es": "Completo",
+    "ctx": "session done (rebuilt, human)",
+    "vars": []
+  },
+  "study-workspace-view_0036-score": {
+    "en": " · {average}/5",
+    "es": " · {average}/5",
+    "ctx": "session score (rebuilt, human)",
+    "vars": [
+      "average"
+    ]
+  },
+  "study-workspace-view_0036-step": {
+    "en": "Step {step} of {total}",
+    "es": "Paso {step} de {total}",
+    "ctx": "session step (rebuilt, human)",
+    "vars": [
+      "step",
+      "total"
+    ]
+  },
   "study-workspace-view_0037": {
     "en": "Delete",
     "ctx": "prop text: @501",
@@ -688,6 +719,58 @@
       "rep"
     ]
   },
+  "study-workspace-view_0112-course": {
+    "en": "{course} · ",
+    "es": "{course} · ",
+    "ctx": "course prefix (rebuilt, human)",
+    "vars": [
+      "course"
+    ]
+  },
+  "study-workspace-view_0112-done": {
+    "en": "Done",
+    "es": "Hecho",
+    "ctx": "task button (rebuilt, human)",
+    "vars": []
+  },
+  "study-workspace-view_0112-exam": {
+    "en": " · exam plan",
+    "es": " · plan de examen",
+    "ctx": "exam source (rebuilt, human)",
+    "vars": []
+  },
+  "study-workspace-view_0112-nodate": {
+    "en": "No due date",
+    "es": "Sin fecha de vencimiento",
+    "ctx": "no due date (rebuilt, human)",
+    "vars": []
+  },
+  "study-workspace-view_0112-reopen": {
+    "en": "Reopen",
+    "es": "Volver a abrir",
+    "ctx": "task button (rebuilt, human)",
+    "vars": []
+  },
+  "study-workspace-view_0112-rep": {
+    "en": " {rep}",
+    "es": " {rep}",
+    "ctx": "repeat rule (rebuilt, human)",
+    "vars": [
+      "rep"
+    ]
+  },
+  "study-workspace-view_0112-repeat": {
+    "en": " · repeats",
+    "es": " · se repite",
+    "ctx": "repeat source (rebuilt, human)",
+    "vars": []
+  },
+  "study-workspace-view_0112-weekdays": {
+    "en": "weekdays",
+    "es": "entre semana",
+    "ctx": "weekday rule (rebuilt, human)",
+    "vars": []
+  },
   "study-workspace-view_0113": {
     "en": "Delete",
     "ctx": "prop text: @1295",
@@ -781,6 +864,29 @@
       "state"
     ]
   },
+  "study-workspace-view_0127-course": {
+    "en": "{course} · ",
+    "es": "{course} · ",
+    "ctx": "course prefix (rebuilt, human)",
+    "vars": [
+      "course"
+    ]
+  },
+  "study-workspace-view_0127-done": {
+    "en": "Complete",
+    "es": "Completo",
+    "ctx": "session done (rebuilt, human)",
+    "vars": []
+  },
+  "study-workspace-view_0127-step": {
+    "en": "Step {step} of {total}",
+    "es": "Paso {step} de {total}",
+    "ctx": "session step (rebuilt, human)",
+    "vars": [
+      "step",
+      "total"
+    ]
+  },
   "study-workspace-view_0128": {
     "en": "Delete",
     "ctx": "prop text: @1427",
@@ -850,6 +956,42 @@
       "state",
       "reviews"
     ]
+  },
+  "study-workspace-view_0138-course": {
+    "en": "{course} · ",
+    "es": "{course} · ",
+    "ctx": "course prefix (rebuilt, human)",
+    "vars": [
+      "course"
+    ]
+  },
+  "study-workspace-view_0138-new": {
+    "en": "New",
+    "es": "Nueva",
+    "ctx": "new card (rebuilt, human)",
+    "vars": []
+  },
+  "study-workspace-view_0138-reviews.one": {
+    "en": " · {n} review",
+    "es": " · {n} repaso",
+    "ctx": "reviews plural one (rebuilt, human)",
+    "vars": [
+      "n"
+    ]
+  },
+  "study-workspace-view_0138-reviews.other": {
+    "en": " · {n} reviews",
+    "es": " · {n} repasos",
+    "ctx": "reviews plural other (rebuilt, human)",
+    "vars": [
+      "n"
+    ]
+  },
+  "study-workspace-view_0138-scheduled": {
+    "en": "Scheduled",
+    "es": "Programada",
+    "ctx": "scheduled card (rebuilt, human)",
+    "vars": []
   },
   "study-workspace-view_0139": {
     "en": "Open",
@@ -936,6 +1078,14 @@
     "vars": [
       "lang",
       "stats"
+    ]
+  },
+  "study-workspace-view_0152-lang": {
+    "en": "{lang} · ",
+    "es": "{lang} · ",
+    "ctx": "language prefix (rebuilt, human)",
+    "vars": [
+      "lang"
     ]
   },
   "study-workspace-view_0153": {
@@ -1449,17 +1599,81 @@
       "over"
     ]
   },
+  "study-workspace-view_0236-course": {
+    "en": "{course} · ",
+    "es": "{course} · ",
+    "ctx": "course prefix (rebuilt, human)",
+    "vars": [
+      "course"
+    ]
+  },
+  "study-workspace-view_0236-due": {
+    "en": "due {due}",
+    "es": "vence {due}",
+    "ctx": "due date (rebuilt, human)",
+    "vars": [
+      "due"
+    ]
+  },
+  "study-workspace-view_0236-nodate": {
+    "en": "no due date",
+    "es": "sin fecha de vencimiento",
+    "ctx": "no due date (rebuilt, human)",
+    "vars": []
+  },
+  "study-workspace-view_0236-overdue": {
+    "en": " · overdue",
+    "es": " · atrasada",
+    "ctx": "overdue flag (rebuilt, human)",
+    "vars": []
+  },
   "study-workspace-view_0237": {
     "en": "Schedule",
     "ctx": "prop text: @2861",
     "vars": [],
     "es": "Programar"
   },
+  "study-workspace-view_0237.one": {
+    "en": "Wrote {n} item to {path}.",
+    "es": "{n} elemento escrito en {path}.",
+    "ctx": "backlog write plural one (rebuilt, human)",
+    "vars": [
+      "n",
+      "path"
+    ]
+  },
+  "study-workspace-view_0237.other": {
+    "en": "Wrote {n} items to {path}.",
+    "es": "{n} elementos escritos en {path}.",
+    "ctx": "backlog write plural other (rebuilt, human)",
+    "vars": [
+      "n",
+      "path"
+    ]
+  },
   "study-workspace-view_0238": {
     "en": "Schedule",
     "ctx": "prop text: @2873",
     "vars": [],
     "es": "Programar"
+  },
+  "study-workspace-view_0238.one": {
+    "en": "Wrote {n} routine to {path}.",
+    "es": "{n} rutina escrita en {path}.",
+    "ctx": "routine write plural one (rebuilt, human)",
+    "vars": [
+      "n",
+      "path"
+    ]
+  },
+  "study-workspace-view_0238.other": {
+    "en": "Wrote {n} routines to {path}.",
+    "es": "{n} rutinas escritas en {path}.",
+    "ctx": "routine write plural other (rebuilt, human)",
+    "vars": [
+      "n",
+      "path"
+    ]
   },
   "study-workspace-view_0239": {
     "en": "Delete",
@@ -1842,6 +2056,14 @@
       "added"
     ]
   },
+  "study-workspace-view_0300-page": {
+    "en": "page {page} · ",
+    "es": "página {page} · ",
+    "ctx": "page prefix (rebuilt, human)",
+    "vars": [
+      "page"
+    ]
+  },
   "study-workspace-view_0301": {
     "en": "Remove",
     "ctx": "prop text: @3378",
@@ -2009,228 +2231,6 @@
     "ctx": "prop text: @3842",
     "vars": [],
     "es": "Eliminar"
-  },
-  "study-workspace-view_0036-course": {
-    "en": "{course} · ",
-    "es": "{course} · ",
-    "ctx": "course prefix (rebuilt, human)",
-    "vars": [
-      "course"
-    ]
-  },
-  "study-workspace-view_0036-done": {
-    "en": "Complete",
-    "es": "Completo",
-    "ctx": "session done (rebuilt, human)",
-    "vars": []
-  },
-  "study-workspace-view_0036-step": {
-    "en": "Step {step} of {total}",
-    "es": "Paso {step} de {total}",
-    "ctx": "session step (rebuilt, human)",
-    "vars": [
-      "step",
-      "total"
-    ]
-  },
-  "study-workspace-view_0036-score": {
-    "en": " · {average}/5",
-    "es": " · {average}/5",
-    "ctx": "session score (rebuilt, human)",
-    "vars": [
-      "average"
-    ]
-  },
-  "study-workspace-view_0112-course": {
-    "en": "{course} · ",
-    "es": "{course} · ",
-    "ctx": "course prefix (rebuilt, human)",
-    "vars": [
-      "course"
-    ]
-  },
-  "study-workspace-view_0112-nodate": {
-    "en": "No due date",
-    "es": "Sin fecha de vencimiento",
-    "ctx": "no due date (rebuilt, human)",
-    "vars": []
-  },
-  "study-workspace-view_0112-exam": {
-    "en": " · exam plan",
-    "es": " · plan de examen",
-    "ctx": "exam source (rebuilt, human)",
-    "vars": []
-  },
-  "study-workspace-view_0112-repeat": {
-    "en": " · repeats",
-    "es": " · se repite",
-    "ctx": "repeat source (rebuilt, human)",
-    "vars": []
-  },
-  "study-workspace-view_0112-rep": {
-    "en": " {rep}",
-    "es": " {rep}",
-    "ctx": "repeat rule (rebuilt, human)",
-    "vars": [
-      "rep"
-    ]
-  },
-  "study-workspace-view_0112-weekdays": {
-    "en": "weekdays",
-    "es": "entre semana",
-    "ctx": "weekday rule (rebuilt, human)",
-    "vars": []
-  },
-  "study-workspace-view_0112-reopen": {
-    "en": "Reopen",
-    "es": "Volver a abrir",
-    "ctx": "task button (rebuilt, human)",
-    "vars": []
-  },
-  "study-workspace-view_0112-done": {
-    "en": "Done",
-    "es": "Hecho",
-    "ctx": "task button (rebuilt, human)",
-    "vars": []
-  },
-  "study-workspace-view_0127-course": {
-    "en": "{course} · ",
-    "es": "{course} · ",
-    "ctx": "course prefix (rebuilt, human)",
-    "vars": [
-      "course"
-    ]
-  },
-  "study-workspace-view_0127-done": {
-    "en": "Complete",
-    "es": "Completo",
-    "ctx": "session done (rebuilt, human)",
-    "vars": []
-  },
-  "study-workspace-view_0127-step": {
-    "en": "Step {step} of {total}",
-    "es": "Paso {step} de {total}",
-    "ctx": "session step (rebuilt, human)",
-    "vars": [
-      "step",
-      "total"
-    ]
-  },
-  "study-workspace-view_0138-course": {
-    "en": "{course} · ",
-    "es": "{course} · ",
-    "ctx": "course prefix (rebuilt, human)",
-    "vars": [
-      "course"
-    ]
-  },
-  "study-workspace-view_0138-new": {
-    "en": "New",
-    "es": "Nueva",
-    "ctx": "new card (rebuilt, human)",
-    "vars": []
-  },
-  "study-workspace-view_0138-scheduled": {
-    "en": "Scheduled",
-    "es": "Programada",
-    "ctx": "scheduled card (rebuilt, human)",
-    "vars": []
-  },
-  "study-workspace-view_0138-reviews.one": {
-    "en": " · {n} review",
-    "es": " · {n} repaso",
-    "ctx": "reviews plural one (rebuilt, human)",
-    "vars": [
-      "n"
-    ]
-  },
-  "study-workspace-view_0138-reviews.other": {
-    "en": " · {n} reviews",
-    "es": " · {n} repasos",
-    "ctx": "reviews plural other (rebuilt, human)",
-    "vars": [
-      "n"
-    ]
-  },
-  "study-workspace-view_0152-lang": {
-    "en": "{lang} · ",
-    "es": "{lang} · ",
-    "ctx": "language prefix (rebuilt, human)",
-    "vars": [
-      "lang"
-    ]
-  },
-  "study-workspace-view_0236-course": {
-    "en": "{course} · ",
-    "es": "{course} · ",
-    "ctx": "course prefix (rebuilt, human)",
-    "vars": [
-      "course"
-    ]
-  },
-  "study-workspace-view_0236-due": {
-    "en": "due {due}",
-    "es": "vence {due}",
-    "ctx": "due date (rebuilt, human)",
-    "vars": [
-      "due"
-    ]
-  },
-  "study-workspace-view_0236-nodate": {
-    "en": "no due date",
-    "es": "sin fecha de vencimiento",
-    "ctx": "no due date (rebuilt, human)",
-    "vars": []
-  },
-  "study-workspace-view_0236-overdue": {
-    "en": " · overdue",
-    "es": " · atrasada",
-    "ctx": "overdue flag (rebuilt, human)",
-    "vars": []
-  },
-  "study-workspace-view_0237.one": {
-    "en": "Wrote {n} item to {path}.",
-    "es": "{n} elemento escrito en {path}.",
-    "ctx": "backlog write plural one (rebuilt, human)",
-    "vars": [
-      "n",
-      "path"
-    ]
-  },
-  "study-workspace-view_0237.other": {
-    "en": "Wrote {n} items to {path}.",
-    "es": "{n} elementos escritos en {path}.",
-    "ctx": "backlog write plural other (rebuilt, human)",
-    "vars": [
-      "n",
-      "path"
-    ]
-  },
-  "study-workspace-view_0238.one": {
-    "en": "Wrote {n} routine to {path}.",
-    "es": "{n} rutina escrita en {path}.",
-    "ctx": "routine write plural one (rebuilt, human)",
-    "vars": [
-      "n",
-      "path"
-    ]
-  },
-  "study-workspace-view_0238.other": {
-    "en": "Wrote {n} routines to {path}.",
-    "es": "{n} rutinas escritas en {path}.",
-    "ctx": "routine write plural other (rebuilt, human)",
-    "vars": [
-      "n",
-      "path"
-    ]
-  },
-  "study-workspace-view_0300-page": {
-    "en": "page {page} · ",
-    "es": "página {page} · ",
-    "ctx": "page prefix (rebuilt, human)",
-    "vars": [
-      "page"
-    ]
   },
   "study-workspace-view_0329": {
     "en": "Start with one concept",
@@ -3136,6 +3136,24 @@
       "date"
     ]
   },
+  "study-workspace-view_0471.one": {
+    "en": "{passes} of {target} passes · {count} buffer day",
+    "es": "{passes} de {target} pasadas · {count} día de margen",
+    "ctx": "exam plan buffer plural one (human)",
+    "vars": [
+      "passes",
+      "target"
+    ]
+  },
+  "study-workspace-view_0471.other": {
+    "en": "{passes} of {target} passes · {count} buffer days",
+    "es": "{passes} de {target} pasadas · {count} días de margen",
+    "ctx": "exam plan buffer plural other (human)",
+    "vars": [
+      "passes",
+      "target"
+    ]
+  },
   "study-workspace-view_0472": {
     "en": "Next allocation: {date} — {topics}",
     "es": "Próxima asignación: {date} — {topics}",
@@ -3364,6 +3382,39 @@
     "ctx": "field placeholder",
     "vars": []
   },
+  "study-workspace-view_0506": {
+    "en": "Found {quizzes} with {questions}.",
+    "es": "Se encontraron {quizzes} con {questions}.",
+    "ctx": "quiz index found (human)",
+    "vars": [
+      "quizzes",
+      "questions"
+    ]
+  },
+  "study-workspace-view_0506-questions.one": {
+    "en": "{count} question",
+    "es": "{count} pregunta",
+    "ctx": "question count plural one (human)",
+    "vars": []
+  },
+  "study-workspace-view_0506-questions.other": {
+    "en": "{count} questions",
+    "es": "{count} preguntas",
+    "ctx": "question count plural other (human)",
+    "vars": []
+  },
+  "study-workspace-view_0506-quizzes.one": {
+    "en": "{count} quiz",
+    "es": "{count} cuestionario",
+    "ctx": "quiz count plural one (human)",
+    "vars": []
+  },
+  "study-workspace-view_0506-quizzes.other": {
+    "en": "{count} quizzes",
+    "es": "{count} cuestionarios",
+    "ctx": "quiz count plural other (human)",
+    "vars": []
+  },
   "study-workspace-view_0507": {
     "en": "Could not scan quizzes: {detail}",
     "es": "No se pudieron analizar los cuestionarios: {detail}",
@@ -3541,6 +3592,40 @@
     "en": "No grades",
     "es": "Sin notas",
     "ctx": "grade chip",
+    "vars": []
+  },
+  "study-workspace-view_0533": {
+    "en": "{lectures} · {absences}{folder}",
+    "es": "{lectures} · {absences}{folder}",
+    "ctx": "meta (human)",
+    "vars": [
+      "lectures",
+      "absences",
+      "folder"
+    ]
+  },
+  "study-workspace-view_0533-absences.one": {
+    "en": "{count} absence",
+    "es": "{count} falta",
+    "ctx": "meta (human)",
+    "vars": []
+  },
+  "study-workspace-view_0533-absences.other": {
+    "en": "{count} absences",
+    "es": "{count} faltas",
+    "ctx": "meta (human)",
+    "vars": []
+  },
+  "study-workspace-view_0533-lectures.one": {
+    "en": "{count} lecture",
+    "es": "{count} clase",
+    "ctx": "meta (human)",
+    "vars": []
+  },
+  "study-workspace-view_0533-lectures.other": {
+    "en": "{count} lectures",
+    "es": "{count} clases",
+    "ctx": "meta (human)",
     "vars": []
   },
   "study-workspace-view_0534": {
@@ -3771,6 +3856,24 @@
     "ctx": "title",
     "vars": []
   },
+  "study-workspace-view_0565.one": {
+    "en": "Mirrored {count} open task to {path}.",
+    "es": "Se reflejó {count} tarea abierta en {path}.",
+    "ctx": "save message plural one",
+    "vars": [
+      "count",
+      "path"
+    ]
+  },
+  "study-workspace-view_0565.other": {
+    "en": "Mirrored {count} open tasks to {path}.",
+    "es": "Se reflejaron {count} tareas abiertas en {path}.",
+    "ctx": "save message plural other",
+    "vars": [
+      "count",
+      "path"
+    ]
+  },
   "study-workspace-view_0566": {
     "en": "Could not mirror the tasks.",
     "es": "No se pudieron reflejar las tareas.",
@@ -3985,6 +4088,40 @@
     "ctx": "fallback",
     "vars": []
   },
+  "study-workspace-view_0598": {
+    "en": "{reports} · {ready} with enough reviews · {suggestions}",
+    "es": "{reports} · {ready} con suficientes repasos · {suggestions}",
+    "ctx": "course-health meta with nested plurals (human)",
+    "vars": [
+      "reports",
+      "ready",
+      "suggestions"
+    ]
+  },
+  "study-workspace-view_0598-reports.one": {
+    "en": "{count} deck",
+    "es": "{count} mazo",
+    "ctx": "nested plural one (human)",
+    "vars": []
+  },
+  "study-workspace-view_0598-reports.other": {
+    "en": "{count} decks",
+    "es": "{count} mazos",
+    "ctx": "nested plural other (human)",
+    "vars": []
+  },
+  "study-workspace-view_0598-suggestions.one": {
+    "en": "{count} suggestion",
+    "es": "{count} sugerencia",
+    "ctx": "nested plural one (human)",
+    "vars": []
+  },
+  "study-workspace-view_0598-suggestions.other": {
+    "en": "{count} suggestions",
+    "es": "{count} sugerencias",
+    "ctx": "nested plural other (human)",
+    "vars": []
+  },
   "study-workspace-view_0599": {
     "en": "Apply {value}",
     "es": "Aplicar {value}",
@@ -4018,6 +4155,41 @@
     "en": "Passes",
     "es": "Pasadas",
     "ctx": "field label",
+    "vars": []
+  },
+  "study-workspace-view_0604": {
+    "en": "{reviews} · {cards} · current {current}{custom}",
+    "es": "{reviews} · {cards} · actual {current}{custom}",
+    "ctx": "meta with nested plurals (human)",
+    "vars": [
+      "reviews",
+      "cards",
+      "current",
+      "custom"
+    ]
+  },
+  "study-workspace-view_0604-cards.one": {
+    "en": "{count} card",
+    "es": "{count} tarjeta",
+    "ctx": "nested plural one (human)",
+    "vars": []
+  },
+  "study-workspace-view_0604-cards.other": {
+    "en": "{count} cards",
+    "es": "{count} tarjetas",
+    "ctx": "nested plural other (human)",
+    "vars": []
+  },
+  "study-workspace-view_0604-reviews.one": {
+    "en": "{count} review",
+    "es": "{count} repaso",
+    "ctx": "nested plural one (human)",
+    "vars": []
+  },
+  "study-workspace-view_0604-reviews.other": {
+    "en": "{count} reviews",
+    "es": "{count} repasos",
+    "ctx": "nested plural other (human)",
     "vars": []
   },
   "study-workspace-view_0605": {
@@ -4109,6 +4281,22 @@
     "es": "Aún no hay palabras. Añade una arriba o abre la lista en bloque cuando tengas varias listas.",
     "ctx": "empty copy",
     "vars": []
+  },
+  "study-workspace-view_0620.one": {
+    "en": "Imported {count} word.{issues}",
+    "es": "Se importó {count} palabra.{issues}",
+    "ctx": "word import plural one (human)",
+    "vars": [
+      "issues"
+    ]
+  },
+  "study-workspace-view_0620.other": {
+    "en": "Imported {count} words.{issues}",
+    "es": "Se importaron {count} palabras.{issues}",
+    "ctx": "word import plural other (human)",
+    "vars": [
+      "issues"
+    ]
   },
   "study-workspace-view_0621": {
     "en": "No valid lines. Use term | definition.",
@@ -4266,6 +4454,22 @@
     "ctx": "save message",
     "vars": []
   },
+  "study-workspace-view_0643.one": {
+    "en": "{count} sense for “{word}”.",
+    "es": "{count} sentido de «{word}».",
+    "ctx": "gloss sense plural one (human)",
+    "vars": [
+      "word"
+    ]
+  },
+  "study-workspace-view_0643.other": {
+    "en": "{count} senses for “{word}”.",
+    "es": "{count} sentidos de «{word}».",
+    "ctx": "gloss sense plural other (human)",
+    "vars": [
+      "word"
+    ]
+  },
   "study-workspace-view_0644": {
     "en": "Synonyms: {list}",
     "es": "Sinónimos: {list}",
@@ -4389,12 +4593,6 @@
     "ctx": "empty copy",
     "vars": []
   },
-  "study-workspace-view_0670": {
-    "en": "This explanation has no answers to score yet.",
-    "es": "Esta explicación aún no tiene respuestas que puntuar.",
-    "ctx": "save message",
-    "vars": []
-  },
   "study-workspace-view_0662": {
     "en": "Scored: clarity {clarity}/5, accuracy {accuracy}/5, simplicity {simplicity}/5.",
     "es": "Puntuado: claridad {clarity}/5, precisión {accuracy}/5, simplicidad {simplicity}/5.",
@@ -4464,6 +4662,46 @@
     "ctx": "meta suffix",
     "vars": []
   },
+  "study-workspace-view_0670": {
+    "en": "This explanation has no answers to score yet.",
+    "es": "Esta explicación aún no tiene respuestas que puntuar.",
+    "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0671": {
+    "en": "{events} · {busy} booked{conflicts}",
+    "es": "{events} · {busy} reservado{conflicts}",
+    "ctx": "meta (human)",
+    "vars": [
+      "events",
+      "busy",
+      "conflicts"
+    ]
+  },
+  "study-workspace-view_0671-events.one": {
+    "en": "{count} event",
+    "es": "{count} evento",
+    "ctx": "meta (human)",
+    "vars": []
+  },
+  "study-workspace-view_0671-events.other": {
+    "en": "{count} events",
+    "es": "{count} eventos",
+    "ctx": "meta (human)",
+    "vars": []
+  },
+  "study-workspace-view_0672.one": {
+    "en": "{count} block overlap",
+    "es": "{count} bloque se solapa",
+    "ctx": "meta (human)",
+    "vars": []
+  },
+  "study-workspace-view_0672.other": {
+    "en": "{count} blocks overlap",
+    "es": "{count} bloques se solapan",
+    "ctx": "meta (human)",
+    "vars": []
+  },
   "study-workspace-view_0673": {
     "en": "Overlaps: {list}",
     "es": "Solapamientos: {list}",
@@ -4519,6 +4757,56 @@
     "es": "Línea de tiempo",
     "ctx": "nav label",
     "vars": []
+  },
+  "study-workspace-view_0682": {
+    "en": "{blocks} · {busy} planned · {open}",
+    "es": "{blocks} · {busy} planificados · {open}",
+    "ctx": "meta (human)",
+    "vars": [
+      "blocks",
+      "busy",
+      "open"
+    ]
+  },
+  "study-workspace-view_0682-blocks.one": {
+    "en": "{count} block",
+    "es": "{count} bloque",
+    "ctx": "meta (human)",
+    "vars": []
+  },
+  "study-workspace-view_0682-blocks.other": {
+    "en": "{count} blocks",
+    "es": "{count} bloques",
+    "ctx": "meta (human)",
+    "vars": []
+  },
+  "study-workspace-view_0682-open.one": {
+    "en": "{count} open task on this day",
+    "es": "{count} tarea abierta en este día",
+    "ctx": "meta (human)",
+    "vars": []
+  },
+  "study-workspace-view_0682-open.other": {
+    "en": "{count} open tasks on this day",
+    "es": "{count} tareas abiertas en este día",
+    "ctx": "meta (human)",
+    "vars": []
+  },
+  "study-workspace-view_0683.one": {
+    "en": "{count} block · {busy} planned",
+    "es": "{count} bloque · {busy} planificados",
+    "ctx": "meta (human)",
+    "vars": [
+      "busy"
+    ]
+  },
+  "study-workspace-view_0683.other": {
+    "en": "{count} blocks · {busy} planned",
+    "es": "{count} bloques · {busy} planificados",
+    "ctx": "meta (human)",
+    "vars": [
+      "busy"
+    ]
   },
   "study-workspace-view_0684": {
     "en": "Colour for {course}",
@@ -4702,6 +4990,24 @@
       "path"
     ]
   },
+  "study-workspace-view_0712.one": {
+    "en": "{count} line · {new} new · {dups} already planned",
+    "es": "{count} línea · {new} nuevas · {dups} ya planificadas",
+    "ctx": "plan preview plural one (human)",
+    "vars": [
+      "new",
+      "dups"
+    ]
+  },
+  "study-workspace-view_0712.other": {
+    "en": "{count} lines · {new} new · {dups} already planned",
+    "es": "{count} líneas · {new} nuevas · {dups} ya planificadas",
+    "ctx": "plan preview plural other (human)",
+    "vars": [
+      "new",
+      "dups"
+    ]
+  },
   "study-workspace-view_0713.one": {
     "en": "Add {count} block",
     "es": "Añadir {count} bloque",
@@ -4746,6 +5052,18 @@
     "en": "Nothing new to add.",
     "es": "Nada nuevo que añadir.",
     "ctx": "save message",
+    "vars": []
+  },
+  "study-workspace-view_0717.one": {
+    "en": "Unscheduled · {count} task",
+    "es": "Sin programar · {count} tarea",
+    "ctx": "unscheduled plural one (human)",
+    "vars": []
+  },
+  "study-workspace-view_0717.other": {
+    "en": "Unscheduled · {count} tasks",
+    "es": "Sin programar · {count} tareas",
+    "ctx": "unscheduled plural other (human)",
     "vars": []
   },
   "study-workspace-view_0718": {
@@ -5408,6 +5726,28 @@
     "ctx": "empty copy",
     "vars": []
   },
+  "study-workspace-view_0811.one": {
+    "en": "{total} courses · {good} good · {watch} to watch · {atRisk} at risk · {count} warning",
+    "es": "{total} asignaturas · {good} bien · {watch} en seguimiento · {atRisk} en riesgo · {count} aviso",
+    "ctx": "course-health summary plural one (human)",
+    "vars": [
+      "total",
+      "good",
+      "watch",
+      "atRisk"
+    ]
+  },
+  "study-workspace-view_0811.other": {
+    "en": "{total} courses · {good} good · {watch} to watch · {atRisk} at risk · {count} warnings",
+    "es": "{total} asignaturas · {good} bien · {watch} en seguimiento · {atRisk} en riesgo · {count} avisos",
+    "ctx": "course-health summary plural other (human)",
+    "vars": [
+      "total",
+      "good",
+      "watch",
+      "atRisk"
+    ]
+  },
   "study-workspace-view_0812": {
     "en": "At risk",
     "es": "En riesgo",
@@ -5434,6 +5774,40 @@
       "name",
       "status"
     ]
+  },
+  "study-workspace-view_0816": {
+    "en": "{lectures} · {absences}{attendance}",
+    "es": "{lectures} · {absences}{attendance}",
+    "ctx": "meta (human)",
+    "vars": [
+      "lectures",
+      "absences",
+      "attendance"
+    ]
+  },
+  "study-workspace-view_0816-absences.one": {
+    "en": "{count} absence",
+    "es": "{count} falta",
+    "ctx": "meta (human)",
+    "vars": []
+  },
+  "study-workspace-view_0816-absences.other": {
+    "en": "{count} absences",
+    "es": "{count} faltas",
+    "ctx": "meta (human)",
+    "vars": []
+  },
+  "study-workspace-view_0816-lectures.one": {
+    "en": "{count} lecture",
+    "es": "{count} clase",
+    "ctx": "meta (human)",
+    "vars": []
+  },
+  "study-workspace-view_0816-lectures.other": {
+    "en": "{count} lectures",
+    "es": "{count} clases",
+    "ctx": "meta (human)",
+    "vars": []
   },
   "study-workspace-view_0817": {
     "en": " · {pct}% attendance",
@@ -5665,6 +6039,22 @@
     "ctx": "save message",
     "vars": []
   },
+  "study-workspace-view_0849.one": {
+    "en": "Reading {count} sentence · about {duration}.",
+    "es": "Leyendo {count} frase · unos {duration}.",
+    "ctx": "reading progress plural one (human)",
+    "vars": [
+      "duration"
+    ]
+  },
+  "study-workspace-view_0849.other": {
+    "en": "Reading {count} sentences · about {duration}.",
+    "es": "Leyendo {count} frases · unos {duration}.",
+    "ctx": "reading progress plural other (human)",
+    "vars": [
+      "duration"
+    ]
+  },
   "study-workspace-view_0850": {
     "en": "Load a note or paste text above to build a speaking plan. Nothing is uploaded and no voice settings leave this device.",
     "es": "Carga una nota o pega texto arriba para crear un plan de lectura. Nada se sube y ningún ajuste de voz sale de este dispositivo.",
@@ -5819,24 +6209,6 @@
     "ctx": "fallback",
     "vars": []
   },
-  "study-workspace-view_0565.one": {
-    "en": "Mirrored {count} open task to {path}.",
-    "es": "Se reflejó {count} tarea abierta en {path}.",
-    "ctx": "save message plural one",
-    "vars": [
-      "count",
-      "path"
-    ]
-  },
-  "study-workspace-view_0565.other": {
-    "en": "Mirrored {count} open tasks to {path}.",
-    "es": "Se reflejaron {count} tareas abiertas en {path}.",
-    "ctx": "save message plural other",
-    "vars": [
-      "count",
-      "path"
-    ]
-  },
   "study-workspace-view_0872": {
     "en": "Delete explanation {topic}",
     "es": "Eliminar explicación {topic}",
@@ -5853,6 +6225,24 @@
       "score"
     ]
   },
+  "study-workspace-view_0874.one": {
+    "en": "{count} session · {minutes} min · +{words} words",
+    "es": "{count} sesión · {minutes} min · +{words} palabras",
+    "ctx": "study summary plural one (human)",
+    "vars": [
+      "minutes",
+      "words"
+    ]
+  },
+  "study-workspace-view_0874.other": {
+    "en": "{count} sessions · {minutes} min · +{words} words",
+    "es": "{count} sesiones · {minutes} min · +{words} palabras",
+    "ctx": "study summary plural other (human)",
+    "vars": [
+      "minutes",
+      "words"
+    ]
+  },
   "study-workspace-view_0875": {
     "en": "Delete grade {title}",
     "es": "Eliminar nota {title}",
@@ -5860,6 +6250,54 @@
     "vars": [
       "title"
     ]
+  },
+  "study-workspace-view_0876": {
+    "en": "{lectures} · {absences} · {projects}{attendance}{folder}",
+    "es": "{lectures} · {absences} · {projects}{attendance}{folder}",
+    "ctx": "meta (human)",
+    "vars": [
+      "lectures",
+      "absences",
+      "projects",
+      "attendance",
+      "folder"
+    ]
+  },
+  "study-workspace-view_0876-absences.one": {
+    "en": "{count} absence",
+    "es": "{count} falta",
+    "ctx": "meta (human)",
+    "vars": []
+  },
+  "study-workspace-view_0876-absences.other": {
+    "en": "{count} absences",
+    "es": "{count} faltas",
+    "ctx": "meta (human)",
+    "vars": []
+  },
+  "study-workspace-view_0876-lectures.one": {
+    "en": "{count} lecture",
+    "es": "{count} clase",
+    "ctx": "meta (human)",
+    "vars": []
+  },
+  "study-workspace-view_0876-lectures.other": {
+    "en": "{count} lectures",
+    "es": "{count} clases",
+    "ctx": "meta (human)",
+    "vars": []
+  },
+  "study-workspace-view_0876-projects.one": {
+    "en": "{count} open project",
+    "es": "{count} proyecto abierto",
+    "ctx": "meta (human)",
+    "vars": []
+  },
+  "study-workspace-view_0876-projects.other": {
+    "en": "{count} open projects",
+    "es": "{count} proyectos abiertos",
+    "ctx": "meta (human)",
+    "vars": []
   },
   "study-workspace-view_0877": {
     "en": " · {pct}% attendance",
@@ -5953,6 +6391,24 @@
     "ctx": "empty copy",
     "vars": []
   },
+  "study-workspace-view_0888.one": {
+    "en": "{count} lecture in the log{transcripts} · saves to {folder}",
+    "es": "{count} clase en el registro{transcripts} · se guarda en {folder}",
+    "ctx": "meta (human)",
+    "vars": [
+      "transcripts",
+      "folder"
+    ]
+  },
+  "study-workspace-view_0888.other": {
+    "en": "{count} lectures in the log{transcripts} · saves to {folder}",
+    "es": "{count} clases en el registro{transcripts} · se guardan en {folder}",
+    "ctx": "meta (human)",
+    "vars": [
+      "transcripts",
+      "folder"
+    ]
+  },
   "study-workspace-view_0889": {
     "en": " · transcript notes are included when they exist",
     "es": " · se incluyen notas de transcripción cuando existen",
@@ -6000,462 +6456,6 @@
     "es": "Colores de asignaturas",
     "ctx": "subject colours disclosure title (human)",
     "vars": []
-  },
-  "study-workspace-view_0811.one": {
-    "en": "{total} courses · {good} good · {watch} to watch · {atRisk} at risk · {count} warning",
-    "es": "{total} asignaturas · {good} bien · {watch} en seguimiento · {atRisk} en riesgo · {count} aviso",
-    "ctx": "course-health summary plural one (human)",
-    "vars": [
-      "total",
-      "good",
-      "watch",
-      "atRisk"
-    ]
-  },
-  "study-workspace-view_0811.other": {
-    "en": "{total} courses · {good} good · {watch} to watch · {atRisk} at risk · {count} warnings",
-    "es": "{total} asignaturas · {good} bien · {watch} en seguimiento · {atRisk} en riesgo · {count} avisos",
-    "ctx": "course-health summary plural other (human)",
-    "vars": [
-      "total",
-      "good",
-      "watch",
-      "atRisk"
-    ]
-  },
-  "study-workspace-view_0598": {
-    "en": "{reports} · {ready} with enough reviews · {suggestions}",
-    "es": "{reports} · {ready} con suficientes repasos · {suggestions}",
-    "ctx": "course-health meta with nested plurals (human)",
-    "vars": [
-      "reports",
-      "ready",
-      "suggestions"
-    ]
-  },
-  "study-workspace-view_0598-reports.one": {
-    "en": "{count} deck",
-    "es": "{count} mazo",
-    "ctx": "nested plural one (human)",
-    "vars": []
-  },
-  "study-workspace-view_0598-reports.other": {
-    "en": "{count} decks",
-    "es": "{count} mazos",
-    "ctx": "nested plural other (human)",
-    "vars": []
-  },
-  "study-workspace-view_0598-suggestions.one": {
-    "en": "{count} suggestion",
-    "es": "{count} sugerencia",
-    "ctx": "nested plural one (human)",
-    "vars": []
-  },
-  "study-workspace-view_0598-suggestions.other": {
-    "en": "{count} suggestions",
-    "es": "{count} sugerencias",
-    "ctx": "nested plural other (human)",
-    "vars": []
-  },
-  "study-workspace-view_0604": {
-    "en": "{reviews} · {cards} · current {current}{custom}",
-    "es": "{reviews} · {cards} · actual {current}{custom}",
-    "ctx": "meta with nested plurals (human)",
-    "vars": [
-      "reviews",
-      "cards",
-      "current",
-      "custom"
-    ]
-  },
-  "study-workspace-view_0604-reviews.one": {
-    "en": "{count} review",
-    "es": "{count} repaso",
-    "ctx": "nested plural one (human)",
-    "vars": []
-  },
-  "study-workspace-view_0604-reviews.other": {
-    "en": "{count} reviews",
-    "es": "{count} repasos",
-    "ctx": "nested plural other (human)",
-    "vars": []
-  },
-  "study-workspace-view_0604-cards.one": {
-    "en": "{count} card",
-    "es": "{count} tarjeta",
-    "ctx": "nested plural one (human)",
-    "vars": []
-  },
-  "study-workspace-view_0604-cards.other": {
-    "en": "{count} cards",
-    "es": "{count} tarjetas",
-    "ctx": "nested plural other (human)",
-    "vars": []
-  },
-  "study-workspace-view_0471.one": {
-    "en": "{passes} of {target} passes · {count} buffer day",
-    "es": "{passes} de {target} pasadas · {count} día de margen",
-    "ctx": "exam plan buffer plural one (human)",
-    "vars": [
-      "passes",
-      "target"
-    ]
-  },
-  "study-workspace-view_0471.other": {
-    "en": "{passes} of {target} passes · {count} buffer days",
-    "es": "{passes} de {target} pasadas · {count} días de margen",
-    "ctx": "exam plan buffer plural other (human)",
-    "vars": [
-      "passes",
-      "target"
-    ]
-  },
-  "study-workspace-view_0874.one": {
-    "en": "{count} session · {minutes} min · +{words} words",
-    "es": "{count} sesión · {minutes} min · +{words} palabras",
-    "ctx": "study summary plural one (human)",
-    "vars": [
-      "minutes",
-      "words"
-    ]
-  },
-  "study-workspace-view_0874.other": {
-    "en": "{count} sessions · {minutes} min · +{words} words",
-    "es": "{count} sesiones · {minutes} min · +{words} palabras",
-    "ctx": "study summary plural other (human)",
-    "vars": [
-      "minutes",
-      "words"
-    ]
-  },
-  "study-workspace-view_0506-quizzes.one": {
-    "en": "{count} quiz",
-    "es": "{count} cuestionario",
-    "ctx": "quiz count plural one (human)",
-    "vars": []
-  },
-  "study-workspace-view_0506-quizzes.other": {
-    "en": "{count} quizzes",
-    "es": "{count} cuestionarios",
-    "ctx": "quiz count plural other (human)",
-    "vars": []
-  },
-  "study-workspace-view_0506-questions.one": {
-    "en": "{count} question",
-    "es": "{count} pregunta",
-    "ctx": "question count plural one (human)",
-    "vars": []
-  },
-  "study-workspace-view_0506-questions.other": {
-    "en": "{count} questions",
-    "es": "{count} preguntas",
-    "ctx": "question count plural other (human)",
-    "vars": []
-  },
-  "study-workspace-view_0620.one": {
-    "en": "Imported {count} word.{issues}",
-    "es": "Se importó {count} palabra.{issues}",
-    "ctx": "word import plural one (human)",
-    "vars": [
-      "issues"
-    ]
-  },
-  "study-workspace-view_0620.other": {
-    "en": "Imported {count} words.{issues}",
-    "es": "Se importaron {count} palabras.{issues}",
-    "ctx": "word import plural other (human)",
-    "vars": [
-      "issues"
-    ]
-  },
-  "study-workspace-view_0643.one": {
-    "en": "{count} sense for “{word}”.",
-    "es": "{count} sentido de «{word}».",
-    "ctx": "gloss sense plural one (human)",
-    "vars": [
-      "word"
-    ]
-  },
-  "study-workspace-view_0643.other": {
-    "en": "{count} senses for “{word}”.",
-    "es": "{count} sentidos de «{word}».",
-    "ctx": "gloss sense plural other (human)",
-    "vars": [
-      "word"
-    ]
-  },
-  "study-workspace-view_0712.one": {
-    "en": "{count} line · {new} new · {dups} already planned",
-    "es": "{count} línea · {new} nuevas · {dups} ya planificadas",
-    "ctx": "plan preview plural one (human)",
-    "vars": [
-      "new",
-      "dups"
-    ]
-  },
-  "study-workspace-view_0712.other": {
-    "en": "{count} lines · {new} new · {dups} already planned",
-    "es": "{count} líneas · {new} nuevas · {dups} ya planificadas",
-    "ctx": "plan preview plural other (human)",
-    "vars": [
-      "new",
-      "dups"
-    ]
-  },
-  "study-workspace-view_0717.one": {
-    "en": "Unscheduled · {count} task",
-    "es": "Sin programar · {count} tarea",
-    "ctx": "unscheduled plural one (human)",
-    "vars": []
-  },
-  "study-workspace-view_0717.other": {
-    "en": "Unscheduled · {count} tasks",
-    "es": "Sin programar · {count} tareas",
-    "ctx": "unscheduled plural other (human)",
-    "vars": []
-  },
-  "study-workspace-view_0849.one": {
-    "en": "Reading {count} sentence · about {duration}.",
-    "es": "Leyendo {count} frase · unos {duration}.",
-    "ctx": "reading progress plural one (human)",
-    "vars": [
-      "duration"
-    ]
-  },
-  "study-workspace-view_0849.other": {
-    "en": "Reading {count} sentences · about {duration}.",
-    "es": "Leyendo {count} frases · unos {duration}.",
-    "ctx": "reading progress plural other (human)",
-    "vars": [
-      "duration"
-    ]
-  },
-  "study-workspace-view_0506": {
-    "en": "Found {quizzes} with {questions}.",
-    "es": "Se encontraron {quizzes} con {questions}.",
-    "ctx": "quiz index found (human)",
-    "vars": [
-      "quizzes",
-      "questions"
-    ]
-  },
-  "study-workspace-view_0533": {
-    "en": "{lectures} · {absences}{folder}",
-    "es": "{lectures} · {absences}{folder}",
-    "ctx": "meta (human)",
-    "vars": [
-      "lectures",
-      "absences",
-      "folder"
-    ]
-  },
-  "study-workspace-view_0533-lectures.one": {
-    "en": "{count} lecture",
-    "es": "{count} clase",
-    "ctx": "meta (human)",
-    "vars": []
-  },
-  "study-workspace-view_0533-lectures.other": {
-    "en": "{count} lectures",
-    "es": "{count} clases",
-    "ctx": "meta (human)",
-    "vars": []
-  },
-  "study-workspace-view_0533-absences.one": {
-    "en": "{count} absence",
-    "es": "{count} falta",
-    "ctx": "meta (human)",
-    "vars": []
-  },
-  "study-workspace-view_0533-absences.other": {
-    "en": "{count} absences",
-    "es": "{count} faltas",
-    "ctx": "meta (human)",
-    "vars": []
-  },
-  "study-workspace-view_0671": {
-    "en": "{events} · {busy} booked{conflicts}",
-    "es": "{events} · {busy} reservado{conflicts}",
-    "ctx": "meta (human)",
-    "vars": [
-      "events",
-      "busy",
-      "conflicts"
-    ]
-  },
-  "study-workspace-view_0671-events.one": {
-    "en": "{count} event",
-    "es": "{count} evento",
-    "ctx": "meta (human)",
-    "vars": []
-  },
-  "study-workspace-view_0671-events.other": {
-    "en": "{count} events",
-    "es": "{count} eventos",
-    "ctx": "meta (human)",
-    "vars": []
-  },
-  "study-workspace-view_0672.one": {
-    "en": "{count} block overlap",
-    "es": "{count} bloque se solapa",
-    "ctx": "meta (human)",
-    "vars": []
-  },
-  "study-workspace-view_0672.other": {
-    "en": "{count} blocks overlap",
-    "es": "{count} bloques se solapan",
-    "ctx": "meta (human)",
-    "vars": []
-  },
-  "study-workspace-view_0682": {
-    "en": "{blocks} · {busy} planned · {open}",
-    "es": "{blocks} · {busy} planificados · {open}",
-    "ctx": "meta (human)",
-    "vars": [
-      "blocks",
-      "busy",
-      "open"
-    ]
-  },
-  "study-workspace-view_0682-blocks.one": {
-    "en": "{count} block",
-    "es": "{count} bloque",
-    "ctx": "meta (human)",
-    "vars": []
-  },
-  "study-workspace-view_0682-blocks.other": {
-    "en": "{count} blocks",
-    "es": "{count} bloques",
-    "ctx": "meta (human)",
-    "vars": []
-  },
-  "study-workspace-view_0682-open.one": {
-    "en": "{count} open task on this day",
-    "es": "{count} tarea abierta en este día",
-    "ctx": "meta (human)",
-    "vars": []
-  },
-  "study-workspace-view_0682-open.other": {
-    "en": "{count} open tasks on this day",
-    "es": "{count} tareas abiertas en este día",
-    "ctx": "meta (human)",
-    "vars": []
-  },
-  "study-workspace-view_0683.one": {
-    "en": "{count} block · {busy} planned",
-    "es": "{count} bloque · {busy} planificados",
-    "ctx": "meta (human)",
-    "vars": [
-      "busy"
-    ]
-  },
-  "study-workspace-view_0683.other": {
-    "en": "{count} blocks · {busy} planned",
-    "es": "{count} bloques · {busy} planificados",
-    "ctx": "meta (human)",
-    "vars": [
-      "busy"
-    ]
-  },
-  "study-workspace-view_0816": {
-    "en": "{lectures} · {absences}{attendance}",
-    "es": "{lectures} · {absences}{attendance}",
-    "ctx": "meta (human)",
-    "vars": [
-      "lectures",
-      "absences",
-      "attendance"
-    ]
-  },
-  "study-workspace-view_0816-lectures.one": {
-    "en": "{count} lecture",
-    "es": "{count} clase",
-    "ctx": "meta (human)",
-    "vars": []
-  },
-  "study-workspace-view_0816-lectures.other": {
-    "en": "{count} lectures",
-    "es": "{count} clases",
-    "ctx": "meta (human)",
-    "vars": []
-  },
-  "study-workspace-view_0816-absences.one": {
-    "en": "{count} absence",
-    "es": "{count} falta",
-    "ctx": "meta (human)",
-    "vars": []
-  },
-  "study-workspace-view_0816-absences.other": {
-    "en": "{count} absences",
-    "es": "{count} faltas",
-    "ctx": "meta (human)",
-    "vars": []
-  },
-  "study-workspace-view_0876": {
-    "en": "{lectures} · {absences} · {projects}{attendance}{folder}",
-    "es": "{lectures} · {absences} · {projects}{attendance}{folder}",
-    "ctx": "meta (human)",
-    "vars": [
-      "lectures",
-      "absences",
-      "projects",
-      "attendance",
-      "folder"
-    ]
-  },
-  "study-workspace-view_0876-lectures.one": {
-    "en": "{count} lecture",
-    "es": "{count} clase",
-    "ctx": "meta (human)",
-    "vars": []
-  },
-  "study-workspace-view_0876-lectures.other": {
-    "en": "{count} lectures",
-    "es": "{count} clases",
-    "ctx": "meta (human)",
-    "vars": []
-  },
-  "study-workspace-view_0876-absences.one": {
-    "en": "{count} absence",
-    "es": "{count} falta",
-    "ctx": "meta (human)",
-    "vars": []
-  },
-  "study-workspace-view_0876-absences.other": {
-    "en": "{count} absences",
-    "es": "{count} faltas",
-    "ctx": "meta (human)",
-    "vars": []
-  },
-  "study-workspace-view_0876-projects.one": {
-    "en": "{count} open project",
-    "es": "{count} proyecto abierto",
-    "ctx": "meta (human)",
-    "vars": []
-  },
-  "study-workspace-view_0876-projects.other": {
-    "en": "{count} open projects",
-    "es": "{count} proyectos abiertos",
-    "ctx": "meta (human)",
-    "vars": []
-  },
-  "study-workspace-view_0888.one": {
-    "en": "{count} lecture in the log{transcripts} · saves to {folder}",
-    "es": "{count} clase en el registro{transcripts} · se guarda en {folder}",
-    "ctx": "meta (human)",
-    "vars": [
-      "transcripts",
-      "folder"
-    ]
-  },
-  "study-workspace-view_0888.other": {
-    "en": "{count} lectures in the log{transcripts} · saves to {folder}",
-    "es": "{count} clases en el registro{transcripts} · se guardan en {folder}",
-    "ctx": "meta (human)",
-    "vars": [
-      "transcripts",
-      "folder"
-    ]
   },
   "study-workspace-view_0896": {
     "en": "Search quotes, questions and sources",
@@ -6677,25 +6677,41 @@
     "en": "{count} review · {correct} correct · streak {streak}{lapse} · due {due}",
     "es": "{count} repaso · {correct} correctas · racha {streak}{lapse} · vence {due}",
     "ctx": "vocab stats line one (human)",
-    "vars": ["count", "correct", "streak", "lapse", "due"]
+    "vars": [
+      "count",
+      "correct",
+      "streak",
+      "lapse",
+      "due"
+    ]
   },
   "study-workspace-view_0932.other": {
     "en": "{count} reviews · {correct} correct · streak {streak}{lapse} · due {due}",
     "es": "{count} repasos · {correct} correctas · racha {streak}{lapse} · vence {due}",
     "ctx": "vocab stats line other (human)",
-    "vars": ["count", "correct", "streak", "lapse", "due"]
+    "vars": [
+      "count",
+      "correct",
+      "streak",
+      "lapse",
+      "due"
+    ]
   },
   "study-workspace-view_0933.one": {
     "en": " · {count} lapse",
     "es": " · {count} lapso",
     "ctx": "vocab lapse bit one (human)",
-    "vars": ["count"]
+    "vars": [
+      "count"
+    ]
   },
   "study-workspace-view_0933.other": {
     "en": " · {count} lapses",
     "es": " · {count} lapsos",
     "ctx": "vocab lapse bit other (human)",
-    "vars": ["count"]
+    "vars": [
+      "count"
+    ]
   },
   "study-workspace-view_0934": {
     "en": "now",
@@ -6713,25 +6729,39 @@
     "en": "{title}, {start} to {end}. Arrow keys move it, Shift plus the arrow keys resizes it, Enter opens its editor.",
     "es": "{title}, de {start} a {end}. Las flechas lo mueven, Mayús más las flechas lo redimensiona, Enter abre el editor.",
     "ctx": "time block bar aria (human)",
-    "vars": ["title", "start", "end"]
+    "vars": [
+      "title",
+      "start",
+      "end"
+    ]
   },
   "study-workspace-view_0937": {
     "en": "{name} on {date}, {duration} planned",
     "es": "{name} el {date}, {duration} planificado",
     "ctx": "grid cell aria with work (human)",
-    "vars": ["name", "date", "duration"]
+    "vars": [
+      "name",
+      "date",
+      "duration"
+    ]
   },
   "study-workspace-view_0938": {
     "en": "{name} on {date}, nothing planned",
     "es": "{name} el {date}, nada planificado",
     "ctx": "grid cell aria empty (human)",
-    "vars": ["name", "date"]
+    "vars": [
+      "name",
+      "date"
+    ]
   },
   "study-workspace-view_0939": {
     "en": "{date}: {duration} planned",
     "es": "{date}: {duration} planificado",
     "ctx": "week bar title with work (human)",
-    "vars": ["date", "duration"]
+    "vars": [
+      "date",
+      "duration"
+    ]
   },
   "study-workspace-view_0940": {
     "en": "Sun",
@@ -6779,6 +6809,157 @@
     "en": "{day} {date}",
     "es": "{day} {date}",
     "ctx": "weekday date heading composition (human)",
-    "vars": ["day", "date"]
+    "vars": [
+      "day",
+      "date"
+    ]
+  },
+  "study-workspace-view_0948": {
+    "en": "{deck} now inherits the global target.",
+    "es": "{deck} ahora hereda el objetivo global.",
+    "ctx": "FSRS reset message",
+    "vars": [
+      "deck"
+    ]
+  },
+  "study-workspace-view_0949": {
+    "en": "Could not read the vault glossary.",
+    "es": "No se pudo leer el glosario del vault.",
+    "ctx": "glossary error fallback",
+    "vars": []
+  },
+  "study-workspace-view_0950": {
+    "en": "The AI request failed.",
+    "es": "La solicitud a la IA falló.",
+    "ctx": "AI error fallback",
+    "vars": []
+  },
+  "study-workspace-view_0951": {
+    "en": "Could not write the day note.",
+    "es": "No se pudo escribir la nota del día.",
+    "ctx": "day note error fallback",
+    "vars": []
+  },
+  "study-workspace-view_0952": {
+    "en": "Could not export the annotations.",
+    "es": "No se pudieron exportar las anotaciones.",
+    "ctx": "annotation export error fallback",
+    "vars": []
+  },
+  "study-workspace-view_0953": {
+    "en": "Could not start recording.",
+    "es": "No se pudo iniciar la grabación.",
+    "ctx": "voice memo error fallback",
+    "vars": []
+  },
+  "study-workspace-view_0954": {
+    "en": "this citation",
+    "es": "esta cita",
+    "ctx": "citation delete fallback name",
+    "vars": []
+  },
+  "study-workspace-view_0955": {
+    "en": "the bookmark",
+    "es": "el marcador",
+    "ctx": "bookmark delete fallback name",
+    "vars": []
+  },
+  "study-workspace-view_0956": {
+    "en": "Found {terms} term(s) in {files} note(s).",
+    "es": "Se encontraron {terms} término(s) en {files} nota(s).",
+    "ctx": "glossary scan result",
+    "vars": [
+      "terms",
+      "files"
+    ]
+  },
+  "study-workspace-view_0957": {
+    "en": "No \"Term: definition\" lines found in this vault.",
+    "es": "No se encontraron líneas «Término: definición» en este vault.",
+    "ctx": "glossary scan result",
+    "vars": []
+  },
+  "study-workspace-view_0958": {
+    "en": "That change did not fit the day.",
+    "es": "Ese cambio no cabía en el día.",
+    "ctx": "timeline move message",
+    "vars": []
+  },
+  "study-workspace-view_0959": {
+    "en": "No block on this day carries #{tag}. Clear the filter to see them all.",
+    "es": "Ningún bloque de este día lleva #{tag}. Borra el filtro para verlos todos.",
+    "ctx": "empty time block list",
+    "vars": [
+      "tag"
+    ]
+  },
+  "study-workspace-view_0960": {
+    "en": "No blocks on this day. Add one above, then put the work inside it.",
+    "es": "No hay bloques este día. Añade uno arriba y pon el trabajo dentro.",
+    "ctx": "empty time block list",
+    "vars": []
+  },
+  "study-workspace-view_0961": {
+    "en": "Task cancelled: {title}.",
+    "es": "Tarea cancelada: {title}.",
+    "ctx": "timeline task message",
+    "vars": [
+      "title"
+    ]
+  },
+  "study-workspace-view_0962": {
+    "en": "Preview built. Save it when it looks right.",
+    "es": "Vista previa creada. Guárdala cuando esté bien.",
+    "ctx": "lecture compiler preview",
+    "vars": []
+  },
+  "study-workspace-view_0963.one": {
+    "en": "Preview built from 1 lecture and {rows}. Save it when it looks right.",
+    "es": "Vista previa creada a partir de 1 clase y {rows}. Guárdala cuando esté bien.",
+    "ctx": "lecture compiler preview",
+    "vars": [
+      "rows"
+    ]
+  },
+  "study-workspace-view_0963.other": {
+    "en": "Preview built from {count} lectures and {rows}. Save it when it looks right.",
+    "es": "Vista previa creada a partir de {count} clases y {rows}. Guárdala cuando esté bien.",
+    "ctx": "lecture compiler preview",
+    "vars": [
+      "count",
+      "rows"
+    ]
+  },
+  "study-workspace-view_0964": {
+    "en": "Read sentence {n} aloud",
+    "es": "Leer la frase {n} en voz alta",
+    "ctx": "read aloud sentence button",
+    "vars": [
+      "n"
+    ]
+  },
+  "study-workspace-view_0965": {
+    "en": "Domain · {name}",
+    "es": "Dominio · {name}",
+    "ctx": "project kind label",
+    "vars": [
+      "name"
+    ]
+  },
+  "study-workspace-view_0966.one": {
+    "en": "{count} transcript",
+    "es": "{count} transcripción",
+    "ctx": "preview transcript count",
+    "vars": [
+      "count"
+    ]
+  },
+  "study-workspace-view_0966.other": {
+    "en": "{count} transcripts",
+    "es": "{count} transcripciones",
+    "ctx": "preview transcript count",
+    "vars": [
+      "count"
+    ]
   }
 }

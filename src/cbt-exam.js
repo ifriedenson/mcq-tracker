@@ -23,7 +23,8 @@
  *   ```
  */
 const { hashString, str } = require("./util");
-const { t, tp } = require("./strings");
+const { t, tp, currentLanguage } = require("./strings");
+const { localeFor } = require("./date-format");
 
 const MAX_QUESTIONS = 300;
 const MAX_HISTORY_KEYS = 200;
@@ -167,7 +168,7 @@ function parseCbtExamBlock(source) {
       choices: normalizedChoices,
       answer,
       why: clean(why),
-      topic: topic || "General",
+      topic: topic || t("cbt-exam_0023"),
       valid: issues.length === 0,
       issues,
     });
@@ -179,7 +180,7 @@ function parseCbtExamBlock(source) {
     title: title || t("cbt-exam_0022"),
     minutes,
     questions,
-    issues: blockIssues.concat(questions.flatMap((question, index) => question.issues.map((issue) => `Question ${index + 1}: ${issue}`))),
+    issues: blockIssues.concat(questions.flatMap((question, index) => question.issues.map((issue) => t("cbt-exam_0024", { n: index + 1, issue })))),
   };
 }
 
@@ -198,7 +199,7 @@ function summarizeCbtAttempt(exam, answers, options) {
   let score = 0;
   for (const question of questions) {
     const graded = gradeCbtQuestion(question, byId[question.id]);
-    const topic = question.topic || "General";
+    const topic = question.topic || t("cbt-exam_0023");
     if (!topics[topic]) topics[topic] = { correct: 0, total: 0 };
     topics[topic].total += 1;
     if (graded.correct) {
@@ -374,7 +375,9 @@ function renderCbtExamBlock(plugin, source, el, ctx) {
     const attempts = prior.slice(-5).reverse();
     if (!attempts.length) historyCard.createDiv({ cls: "qt-cbt-exam-history-empty", text: t("cbt-exam_0008") });
     for (const attempt of attempts) {
-      const when = attempt.at ? new Date(attempt.at).toLocaleString() : t("cbt-exam_0017");
+      const when = attempt.at
+        ? new Intl.DateTimeFormat(localeFor(currentLanguage()), { dateStyle: "medium", timeStyle: "short" }).format(new Date(attempt.at))
+        : t("cbt-exam_0017");
       historyCard.createDiv({ cls: "qt-cbt-exam-history-row", text: `${when} · ${attemptLabel(attempt)}` });
     }
   };

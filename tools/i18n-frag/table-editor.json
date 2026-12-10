@@ -166,5 +166,445 @@
     "es": "Controles de tabla",
     "ctx": "pass-2 conversion (human)",
     "vars": []
+  },
+  "table-editor_0029": {
+    "en": "The table is no longer available.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "La tabla ya no está disponible."
+  },
+  "table-editor_0030": {
+    "en": "That table row is no longer available.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "Esa fila de la tabla ya no está disponible."
+  },
+  "table-editor_0031": {
+    "en": "The header row cannot be deleted.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "La fila de encabezado no se puede eliminar."
+  },
+  "table-editor_0032": {
+    "en": "The header row cannot be moved.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "La fila de encabezado no se puede mover."
+  },
+  "table-editor_0033": {
+    "en": "That table column is no longer available.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "Esa columna de la tabla ya no está disponible."
+  },
+  "table-editor_0034": {
+    "en": "A table needs at least one column.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "Una tabla necesita al menos una columna."
+  },
+  "table-editor_0035": {
+    "en": "Unknown table action.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "Acción de tabla desconocida."
+  },
+  "table-editor_0036": {
+    "en": "That cell has no text to format.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "Esa celda no tiene texto que formatear."
+  },
+  "table-editor_0037": {
+    "en": "Unknown table cell format.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "Formato de celda de tabla desconocido."
+  },
+  "table-editor_0038": {
+    "en": "This cell has unmatched emphasis markers; edit it in source mode.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "Esta celda tiene marcadores de énfasis sin cerrar; edítala en modo fuente."
+  },
+  "table-editor_0039": {
+    "en": "This cell has complex emphasis; edit it in source mode.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "Esta celda tiene énfasis complejo; edítala en modo fuente."
+  },
+  "table-editor_0040": {
+    "en": "This cell uses a multi-backtick code span; edit it in source mode.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "Esta celda usa un bloque de código con varias comillas invertidas; edítala en modo fuente."
+  },
+  "table-editor_0041": {
+    "en": "Choose left, center, right or default alignment.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "Elige alineación izquierda, centrada, derecha o predeterminada."
+  },
+  "table-editor_0042": {
+    "en": "A cell can only merge left when a cell sits to its left.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "Solo se puede combinar una celda hacia la izquierda cuando hay una celda a su izquierda."
+  },
+  "table-editor_0043": {
+    "en": "A merged cell needs a plain cell to its left.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "Una celda combinada necesita una celda normal a su izquierda."
+  },
+  "table-editor_0044": {
+    "en": "A cell can only merge up when a cell sits above it.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "Solo se puede combinar una celda hacia arriba cuando hay una celda encima."
+  },
+  "table-editor_0045": {
+    "en": "Choose ascending or descending sort order.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "Elige orden ascendente o descendente."
+  },
+  "table-editor_0046": {
+    "en": "A table needs at least one body row to sort.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "Una tabla necesita al menos una fila de cuerpo para ordenar."
+  },
+  "table-editor_0047": {
+    "en": "This column has no values to sort.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "Esta columna no tiene valores que ordenar."
+  },
+  "table-editor_0048": {
+    "en": "Paste CSV or TSV rows to import.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "Pega filas CSV o TSV para importar."
+  },
+  "table-editor_0049": {
+    "en": "A quoted field in the pasted data is not closed.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "Un campo entre comillas de los datos pegados no está cerrado."
+  },
+  "table-editor_0050": {
+    "en": "Choose whether to add the pasted rows or replace the table with them.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "Elige si añadir las filas pegadas o reemplazar la tabla con ellas."
+  },
+  "table-editor_0051": {
+    "en": "A table needs at least one body row to transpose.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "Una tabla necesita al menos una fila de cuerpo para transponer."
+  },
+  "table-editor_0052": {
+    "en": "This table has no body row to use as its header.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "Esta tabla no tiene fila de cuerpo para usar como encabezado."
+  },
+  "table-editor_0053": {
+    "en": "The cursor is not in a table.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "El cursor no está en una tabla."
+  },
+  "table-editor_0054": {
+    "en": "The cursor is already in the first cell.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "El cursor ya está en la primera celda."
+  },
+  "table-editor_0055": {
+    "en": "The cursor is already in the first row.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "El cursor ya está en la primera fila."
+  },
+  "table-editor_0056": {
+    "en": "There is no table starting on this line.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "No hay ninguna tabla que empiece en esta línea."
+  },
+  "table-editor_0057": {
+    "en": "This note has no tables to format.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "Esta nota no tiene tablas que formatear."
+  },
+  "table-editor_0058": {
+    "en": "This table could not be matched to the note.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "No se pudo emparejar esta tabla con la nota."
+  },
+  "table-editor_0059": {
+    "en": "The table cell could not be saved.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "No se pudo guardar la celda de la tabla."
+  },
+  "table-editor_0060": {
+    "en": "The table could not be changed.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "No se pudo cambiar la tabla."
+  },
+  "table-editor_0061": {
+    "en": "Select a table cell before formatting its text.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "Selecciona una celda de la tabla antes de formatear su texto."
+  },
+  "table-editor_0062": {
+    "en": "The table cell could not be formatted.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "No se pudo formatear la celda de la tabla."
+  },
+  "table-editor_0063": {
+    "en": "Select a table cell before choosing its column alignment.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "Selecciona una celda de la tabla antes de elegir la alineación de su columna."
+  },
+  "table-editor_0064": {
+    "en": "The column alignment could not be changed.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "No se pudo cambiar la alineación de la columna."
+  },
+  "table-editor_0065": {
+    "en": "Select a table cell in the column you want to sort.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "Selecciona una celda de la tabla en la columna que quieres ordenar."
+  },
+  "table-editor_0066": {
+    "en": "The table could not be sorted.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "No se pudo ordenar la tabla."
+  },
+  "table-editor_0067": {
+    "en": "The table formulas could not be evaluated.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "No se pudieron evaluar las fórmulas de la tabla."
+  },
+  "table-editor_0068": {
+    "en": "The table could not be copied as CSV.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "No se pudo copiar la tabla como CSV."
+  },
+  "table-editor_0069": {
+    "en": "The pasted rows could not be imported.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "No se pudieron importar las filas pegadas."
+  },
+  "table-editor_0070": {
+    "en": "The table could not be transposed.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "No se pudo transponer la tabla."
+  },
+  "table-editor_0071": {
+    "en": "The header row could not be changed.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "No se pudo cambiar la fila de encabezado."
+  },
+  "table-editor_0072": {
+    "en": "The table size is unavailable.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "El tamaño de la tabla no está disponible."
+  },
+  "table-editor_0073": {
+    "en": "That row is already first.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "Esa fila ya es la primera."
+  },
+  "table-editor_0074": {
+    "en": "That row is already last.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "Esa fila ya es la última."
+  },
+  "table-editor_0075": {
+    "en": "That column is already leftmost.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "Esa columna ya es la primera por la izquierda."
+  },
+  "table-editor_0076": {
+    "en": "That column is already rightmost.",
+    "ctx": "table-editor status message",
+    "vars": [],
+    "es": "Esa columna ya es la última por la derecha."
+  },
+  "table-editor_0077": {
+    "en": "A table cannot have more than {rows} rows.",
+    "ctx": "table-editor limit message",
+    "vars": [
+      "rows"
+    ],
+    "es": "Una tabla no puede tener más de {rows} filas."
+  },
+  "table-editor_0078": {
+    "en": "A table cannot have more than {columns} columns.",
+    "ctx": "table-editor limit message",
+    "vars": [
+      "columns"
+    ],
+    "es": "Una tabla no puede tener más de {columns} columnas."
+  },
+  "table-editor_0079": {
+    "en": "A table cell cannot be longer than {length} characters.",
+    "ctx": "table-editor limit message",
+    "vars": [
+      "length"
+    ],
+    "es": "Una celda de tabla no puede tener más de {length} caracteres."
+  },
+  "table-editor_0080.one": {
+    "en": "This table has {count} column, but the pasted data has {widest}.",
+    "ctx": "table-editor import width message",
+    "vars": [
+      "count",
+      "widest"
+    ],
+    "es": "Esta tabla tiene {count} columna, pero los datos pegados tienen {widest}."
+  },
+  "table-editor_0080.other": {
+    "en": "This table has {count} columns, but the pasted data has {widest}.",
+    "ctx": "table-editor import width message",
+    "vars": [
+      "count",
+      "widest"
+    ],
+    "es": "Esta tabla tiene {count} columnas, pero los datos pegados tienen {widest}."
+  },
+  "table-editor_0082": {
+    "en": "A transposed table would have {rows} columns, but a table cannot have more than {max}.",
+    "ctx": "table-editor limit message",
+    "vars": [
+      "rows",
+      "max"
+    ],
+    "es": "Una tabla transpuesta tendría {rows} columnas, pero una tabla no puede tener más de {max}."
+  },
+  "table-editor_0083": {
+    "en": "A transposed table would have {columns} rows, but a table cannot have more than {max}.",
+    "ctx": "table-editor limit message",
+    "vars": [
+      "columns",
+      "max"
+    ],
+    "es": "Una tabla transpuesta tendría {columns} filas, pero una tabla no puede tener más de {max}."
+  },
+  "table-editor_0084.one": {
+    "en": "{count} column",
+    "ctx": "table-editor counts label",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} columna"
+  },
+  "table-editor_0084.other": {
+    "en": "{count} columns",
+    "ctx": "table-editor counts label",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} columnas"
+  },
+  "table-editor_0086.one": {
+    "en": "{count} body row",
+    "ctx": "table-editor counts label",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} fila de cuerpo"
+  },
+  "table-editor_0086.other": {
+    "en": "{count} body rows",
+    "ctx": "table-editor counts label",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} filas de cuerpo"
+  },
+  "table-editor_0088": {
+    "en": "header row on",
+    "ctx": "table-editor counts label",
+    "vars": [],
+    "es": "fila de encabezado activada"
+  },
+  "table-editor_0089": {
+    "en": "header row off",
+    "ctx": "table-editor counts label",
+    "vars": [],
+    "es": "fila de encabezado desactivada"
+  },
+  "table-editor_0090": {
+    "en": "Paste",
+    "ctx": "table-editor toolbar short label",
+    "vars": [],
+    "es": "Pegar"
+  },
+  "table-editor_0091": {
+    "en": "Replace",
+    "ctx": "table-editor toolbar short label",
+    "vars": [],
+    "es": "Reempl."
+  },
+  "table-editor_0092": {
+    "en": "Code",
+    "ctx": "table-editor toolbar short label",
+    "vars": [],
+    "es": "Cód."
+  },
+  "table-editor_0093": {
+    "en": "Def",
+    "ctx": "table-editor toolbar short label",
+    "vars": [],
+    "es": "Pred."
+  },
+  "table-editor_0094": {
+    "en": "+ Row",
+    "ctx": "table-editor toolbar short label",
+    "vars": [],
+    "es": "+ Fila"
+  },
+  "table-editor_0095": {
+    "en": "− Row",
+    "ctx": "table-editor toolbar short label",
+    "vars": [],
+    "es": "− Fila"
+  },
+  "table-editor_0096": {
+    "en": "↑ Row",
+    "ctx": "table-editor toolbar short label",
+    "vars": [],
+    "es": "↑ Fila"
+  },
+  "table-editor_0097": {
+    "en": "↓ Row",
+    "ctx": "table-editor toolbar short label",
+    "vars": [],
+    "es": "↓ Fila"
   }
 }

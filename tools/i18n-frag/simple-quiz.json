@@ -1,1 +1,74 @@
-{}
+{
+  "simple-quiz_0001": {
+    "en": "A card must be an object with question.left and question.right.",
+    "ctx": "simple quiz card validation",
+    "vars": [],
+    "es": "Una tarjeta debe ser un objeto con question.left y question.right."
+  },
+  "simple-quiz_0002": {
+    "en": "A card needs non-empty question.left and question.right text.",
+    "ctx": "simple quiz card validation",
+    "vars": [],
+    "es": "Una tarjeta necesita texto no vacío en question.left y question.right."
+  },
+  "simple-quiz_0003": {
+    "en": "Quiz cards must be a JSON array.",
+    "ctx": "simple quiz parse error",
+    "vars": [],
+    "es": "Las tarjetas del cuestionario deben ser un array JSON."
+  },
+  "simple-quiz_0004": {
+    "en": "Quiz block options must be a JSON object.",
+    "ctx": "simple quiz parse error",
+    "vars": [],
+    "es": "Las opciones del bloque de cuestionario deben ser un objeto JSON."
+  },
+  "simple-quiz_0005": {
+    "en": "JavaScript quiz blocks are disabled. Convert them to quizjson.",
+    "ctx": "legacy quizjs notice",
+    "vars": [],
+    "es": "Los bloques de cuestionario en JavaScript están desactivados. Conviértelos a quizjson."
+  },
+  "simple-quiz_0006": {
+    "en": "Quiz card JSON is invalid: {detail}",
+    "ctx": "simple quiz parse error",
+    "vars": [
+      "detail"
+    ],
+    "es": "El JSON de las tarjetas del cuestionario no es válido: {detail}"
+  },
+  "simple-quiz_0007": {
+    "en": "Quiz block options are not valid JSON: {detail}",
+    "ctx": "simple quiz parse error",
+    "vars": [
+      "detail"
+    ],
+    "es": "Las opciones del bloque de cuestionario no son JSON válido: {detail}"
+  },
+  "simple-quiz_0008": {
+    "en": "Card {number}: {message}",
+    "ctx": "simple quiz card issue",
+    "vars": [
+      "number",
+      "message"
+    ],
+    "es": "Tarjeta {number}: {message}"
+  },
+  "simple-quiz_0009": {
+    "en": "Card {number}: duplicate id \"{id}\" was skipped.",
+    "ctx": "simple quiz card issue",
+    "vars": [
+      "number",
+      "id"
+    ],
+    "es": "Tarjeta {number}: se omitió el id duplicado \"{id}\"."
+  },
+  "simple-quiz_0010": {
+    "en": "Only the first {max} cards were loaded.",
+    "ctx": "simple quiz card issue",
+    "vars": [
+      "max"
+    ],
+    "es": "Solo se cargaron las primeras {max} tarjetas."
+  }
+}

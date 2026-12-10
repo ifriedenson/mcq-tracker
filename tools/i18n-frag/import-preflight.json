@@ -15,5 +15,78 @@
       "charText"
     ],
     "es": "Leído {pageText} ({charText}). Aún no se detecta ningún inicio de pregunta numerada."
+  },
+  "import-preflight_0003": {
+    "en": "Run it through text recognition (OCR) first, for example by opening it in Google Drive or Adobe, then try again.",
+    "es": "Pásalo antes por reconocimiento de texto (OCR), por ejemplo abriéndolo en Google Drive o Adobe, y vuelve a intentarlo.",
+    "ctx": "scanned-file advice",
+    "vars": []
+  },
+  "import-preflight_0004": {
+    "en": "This {label} file has almost no readable text. If it is a scanned document, {hint}",
+    "es": "Este archivo {label} casi no tiene texto legible. Si es un documento escaneado, {hint}",
+    "ctx": "unreadable file message",
+    "vars": [
+      "label",
+      "hint"
+    ]
+  },
+  "import-preflight_0005": {
+    "en": "document",
+    "es": "de tipo documento",
+    "ctx": "generic document label",
+    "vars": []
+  },
+  "import-preflight_pages.one": {
+    "en": "{count} page",
+    "es": "{count} página",
+    "ctx": "page count in the preflight summary",
+    "vars": [
+      "count"
+    ]
+  },
+  "import-preflight_pages.other": {
+    "en": "{count} pages",
+    "es": "{count} páginas",
+    "ctx": "page count in the preflight summary",
+    "vars": [
+      "count"
+    ]
+  },
+  "import-preflight_chars.one": {
+    "en": "{count} character",
+    "es": "{count} carácter",
+    "ctx": "character count in the preflight summary",
+    "vars": [
+      "count"
+    ]
+  },
+  "import-preflight_chars.other": {
+    "en": "{count} characters",
+    "es": "{count} caracteres",
+    "ctx": "character count in the preflight summary",
+    "vars": [
+      "count"
+    ]
+  },
+  "import-preflight_summary_questions.one": {
+    "en": "Read {pageText} ({charText}). About {count} question start spotted.",
+    "es": "Leído {pageText} ({charText}). Se detecta {count} inicio de pregunta.",
+    "ctx": "preflight summary with question starts",
+    "vars": [
+      "pageText",
+      "charText",
+      "count"
+    ]
+  },
+  "import-preflight_summary_questions.other": {
+    "en": "Read {pageText} ({charText}). About {count} question starts spotted.",
+    "es": "Leído {pageText} ({charText}). Se detectan {count} inicios de pregunta.",
+    "ctx": "preflight summary with question starts",
+    "vars": [
+      "pageText",
+      "charText",
+      "count"
+    ]
   }
 }

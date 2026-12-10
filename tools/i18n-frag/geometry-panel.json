@@ -49,5 +49,111 @@
       "type",
       "label"
     ]
+  },
+  "geometry-panel_0009": {
+    "en": "translate",
+    "es": "trasladar",
+    "ctx": "geometry transform option",
+    "vars": []
+  },
+  "geometry-panel_0010": {
+    "en": "rotate",
+    "es": "rotar",
+    "ctx": "geometry transform option",
+    "vars": []
+  },
+  "geometry-panel_0011": {
+    "en": "reflect x-axis",
+    "es": "reflejar en el eje x",
+    "ctx": "geometry transform option",
+    "vars": []
+  },
+  "geometry-panel_0012": {
+    "en": "reflect y-axis",
+    "es": "reflejar en el eje y",
+    "ctx": "geometry transform option",
+    "vars": []
+  },
+  "geometry-panel_0013": {
+    "en": "dilate",
+    "es": "dilatar",
+    "ctx": "geometry transform option",
+    "vars": []
+  },
+  "geometry-panel_0014": {
+    "en": "Transformation dx",
+    "es": "Transformación dx",
+    "ctx": "geometry field accessible name",
+    "vars": []
+  },
+  "geometry-panel_0015": {
+    "en": "Transformation dy",
+    "es": "Transformación dy",
+    "ctx": "geometry field accessible name",
+    "vars": []
+  },
+  "geometry-panel_0016": {
+    "en": "Transformation angle",
+    "es": "Ángulo de transformación",
+    "ctx": "geometry field accessible name",
+    "vars": []
+  },
+  "geometry-panel_0017": {
+    "en": "Transformation factor",
+    "es": "Factor de transformación",
+    "ctx": "geometry field accessible name",
+    "vars": []
+  },
+  "geometry-panel_0018": {
+    "en": "{kind} transform added.",
+    "es": "Transformación añadida: {kind}.",
+    "ctx": "geometry status",
+    "vars": [
+      "kind"
+    ]
+  },
+  "geometry-panel_0019.one": {
+    "en": "Removed {count} geometry object.",
+    "es": "Se eliminó {count} objeto geométrico.",
+    "ctx": "geometry status",
+    "vars": [
+      "count"
+    ]
+  },
+  "geometry-panel_0019.other": {
+    "en": "Removed {count} geometry objects.",
+    "es": "Se eliminaron {count} objetos geométricos.",
+    "ctx": "geometry status",
+    "vars": [
+      "count"
+    ]
+  },
+  "geometry-panel_0020": {
+    "en": "That geometry object no longer exists.",
+    "es": "Ese objeto geométrico ya no existe.",
+    "ctx": "geometry status",
+    "vars": []
+  },
+  "geometry-panel_0021": {
+    "en": "That geometry object could not be created.",
+    "es": "No se pudo crear ese objeto geométrico.",
+    "ctx": "geometry error fallback",
+    "vars": []
+  },
+  "geometry-panel_0022": {
+    "en": "Point {id} added.",
+    "es": "Punto {id} añadido.",
+    "ctx": "geometry status",
+    "vars": [
+      "id"
+    ]
+  },
+  "geometry-panel_0023": {
+    "en": "{type} added.",
+    "es": "{type} añadido.",
+    "ctx": "geometry status",
+    "vars": [
+      "type"
+    ]
   }
 }

@@ -7,17 +7,18 @@
  * interpolation between order statistics, Pearson's r) so the numbers match the formulas named in
  * the plan row without copying an implementation.
  */
+const { t } = require("./strings");
 
 /** Splits on commas, semicolons and whitespace; rejects tokens that are not finite numbers. */
 function parseNumberList(text) {
   const raw = text === null || text === undefined ? "" : String(text);
   const tokens = raw.split(/[\s,;]+/).filter((token) => token.length > 0);
-  if (!tokens.length) return { ok: false, reason: "empty", message: "Enter at least one number." };
+  if (!tokens.length) return { ok: false, reason: "empty", message: t("statistics_0001") };
   const values = [];
   for (const token of tokens) {
     const value = Number(token);
     if (!Number.isFinite(value)) {
-      return { ok: false, reason: "invalid", message: `“${token}” is not a finite number.`, token };
+      return { ok: false, reason: "invalid", message: t("statistics_0002", { token }), token };
     }
     values.push(value);
   }
@@ -117,10 +118,10 @@ function statisticsReport(valuesText, xText, yText) {
     if (!xList.ok) correlationError = xList.message;
     else if (!yList.ok) correlationError = yList.message;
     else if (xList.values.length !== yList.values.length) {
-      correlationError = "The x and y lists must have the same number of values.";
+      correlationError = t("statistics_0003");
     } else {
       coefficient = correlation(xList.values, yList.values);
-      if (coefficient === null) correlationError = "Correlation needs at least two values and variation in each list.";
+      if (coefficient === null) correlationError = t("statistics_0004");
     }
   }
   return { ok: true, stats, correlation: coefficient, correlationError };

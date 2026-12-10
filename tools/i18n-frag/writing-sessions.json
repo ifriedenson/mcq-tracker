@@ -1,1 +1,20 @@
-{}
+{
+  "writing-sessions_0001": {
+    "en": "Open a note before starting a writing session.",
+    "es": "Abre una nota antes de iniciar una sesión de escritura.",
+    "ctx": "writing session refusal",
+    "vars": []
+  },
+  "writing-sessions_0002": {
+    "en": "A writing session is already running. Finish or cancel it first.",
+    "es": "Ya hay una sesión de escritura en curso. Termínala o cancélala primero.",
+    "ctx": "writing session refusal",
+    "vars": []
+  },
+  "writing-sessions_0003": {
+    "en": "No writing session is running.",
+    "es": "No hay ninguna sesión de escritura en curso.",
+    "ctx": "writing session refusal",
+    "vars": []
+  }
+}

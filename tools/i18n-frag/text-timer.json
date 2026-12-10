@@ -1,1 +1,14 @@
-{}
+{
+  "text-timer_0001": {
+    "en": "Text timer",
+    "es": "Cronómetro de texto",
+    "ctx": "text timer default title",
+    "vars": []
+  },
+  "text-timer_0002": {
+    "en": "Add the passage you want to time below the optional title line.",
+    "es": "Añade el texto que quieres cronometrar debajo de la línea de título opcional.",
+    "ctx": "text timer block issue",
+    "vars": []
+  }
+}

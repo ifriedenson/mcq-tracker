@@ -241,7 +241,7 @@ class AgentView extends ItemView {
 
   tabOptions(tab) {
     return {
-      title: tab.title || "Study agent",
+      title: tab.title || t("agent-view_0062"),
       sourcePath: "",
       getModel: () => tab.model,
       setModel: (value) => this.updateTab(tab, { model: str(value).trim().slice(0, 200) }),
@@ -280,7 +280,7 @@ class AgentView extends ItemView {
       canBranch: () => this.canBranch(),
       loadSkills: () => this.loadSkills(),
       onSaveNote: (text) => this.insertReply(text),
-      saveNoteLabel: "Insert into active note",
+      saveNoteLabel: t("agent-view_0063"),
       onSaveChat: (markdown) => this.saveChat(markdown),
       getLibrary: (options) => this.getLibrary(options),
       onResumeChat: (id) => this.resumeChat(id),
@@ -292,18 +292,18 @@ class AgentView extends ItemView {
       quick: [
         {
           label: t("agent-view_0034"),
-          detail: "A plain-language walkthrough of the note you have open, with one worked example.",
+          detail: t("agent-view_0064"),
           run: () => tab.panel.askAboutActiveNote(),
         },
         {
           label: t("agent-view_0035"),
-          detail: "The key ideas in your notes, with citations.",
-          prompt: "Summarize the most important ideas in my notes and cite the notes you use.",
+          detail: t("agent-view_0065"),
+          prompt: t("agent-view_0066"),
         },
         {
           label: t("agent-view_0036"),
-          detail: "Turn the key ideas in your notes into flashcards for review.",
-          prompt: "Turn the key ideas in my notes into flashcards. Propose them for my review.",
+          detail: t("agent-view_0067"),
+          prompt: t("agent-view_0068"),
         },
       ],
     };
@@ -672,7 +672,7 @@ class AgentView extends ItemView {
     const add = this.tabBar.createEl("button", {
       cls: "qt-chat-tab-new",
       text: "",
-      attr: { "aria-label": t("agent-view_0040"), title: "New conversation tab" },
+      attr: { "aria-label": t("agent-view_0040"), title: t("agent-view_0069") },
     });
     setIcon(add.createSpan({ cls: "qt-ic" }), "plus");
     add.disabled = this.chatTabs.length >= MAX_TABS;
@@ -1181,7 +1181,7 @@ class AgentView extends ItemView {
   /** Write the transcript as a Markdown note; never overwrites an existing chat. */
   async saveChat(markdown) {
     const text = str(markdown).trim();
-    if (!text) throw new Error("There is nothing to save yet.");
+    if (!text) throw new Error(t("agent-view_0070"));
     const vault = this.app.vault;
     const folder = "Study agent chats";
     if (!vault.getAbstractFileByPath(folder) && typeof vault.createFolder === "function") {

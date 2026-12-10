@@ -11,6 +11,7 @@
 const { str } = require("./util");
 const { evaluateExpression, buildVariant, formatVariantNumber } = require("./parameterized");
 const { parseQuantity, gradeNumeric } = require("./numeric-grading");
+const { t } = require("./strings");
 
 function expressionFrom(fm) {
   for (const key of ["calculation", "answer_calculation", "answer_formula"]) {
@@ -48,7 +49,7 @@ function computeAnswer(fm) {
       // draw. The note's formula is the authority.
       const seed = fm.variant_seed === undefined || fm.variant_seed === null ? 1 : fm.variant_seed;
       const variant = buildVariant(fm, seed);
-      if (!variant.ok) throw new Error(variant.error || "The parameterized variant could not be built.");
+      if (!variant.ok) throw new Error(variant.error || t("computed-verification_0001"));
       variables = variant.values;
     }
   }
@@ -85,7 +86,7 @@ function computedVerification(fm, options) {
       status: "error",
       match: null,
       answer: "",
-      error: str(e && e.message ? e.message : e) || "The calculation could not be evaluated.",
+      error: str(e && e.message ? e.message : e) || t("computed-verification_0002"),
     };
   }
   if (!computed) return null;
@@ -95,7 +96,7 @@ function computedVerification(fm, options) {
       status: "match",
       match: true,
       answer: computed.text,
-      reason: `Computed ${computed.text} from ${computed.expression}.`,
+      reason: t("computed-verification_0003", { value: computed.text, expression: computed.expression }),
       expression: computed.expression,
     };
   }
@@ -107,7 +108,7 @@ function computedVerification(fm, options) {
     status: graded.correct ? "match" : "mismatch",
     match: graded.correct,
     answer: computed.text,
-    reason: `Computed ${computed.text} from ${computed.expression}. ${graded.reason}`,
+    reason: `${t("computed-verification_0003", { value: computed.text, expression: computed.expression })} ${graded.reason}`,
     expression: computed.expression,
     interpreted: graded.interpreted,
   };
@@ -132,7 +133,7 @@ function mergeVerification(ai, computed) {
       ...out,
       status: "review",
       match: false,
-      error: "The AI check disagreed with the calculated answer.",
+      error: t("computed-verification_0004"),
       drop: false,
     };
   }

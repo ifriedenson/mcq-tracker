@@ -1,1 +1,92 @@
-{}
+{
+  "cornell_0001": {
+    "en": "Add a Cue: line before each Note: line.",
+    "es": "Añade una línea Cue: antes de cada línea Note:.",
+    "ctx": "cornell parse issue",
+    "vars": []
+  },
+  "cornell_0002": {
+    "en": "Add a Cue: line before each Margin: line.",
+    "es": "Añade una línea Cue: antes de cada línea Margin:.",
+    "ctx": "cornell parse issue",
+    "vars": []
+  },
+  "cornell_0003": {
+    "en": "Could not read \"{line}\". Use Title, Course, Cue, Note, Margin or Summary.",
+    "es": "No se pudo leer \"{line}\". Usa Title, Course, Cue, Note, Margin o Summary.",
+    "ctx": "cornell parse issue",
+    "vars": [
+      "line"
+    ]
+  },
+  "cornell_0004": {
+    "en": "Cue {index} is empty.",
+    "es": "La pauta {index} está vacía.",
+    "ctx": "cornell parse issue",
+    "vars": [
+      "index"
+    ]
+  },
+  "cornell_0005": {
+    "en": "Cue {index} has no Note.",
+    "es": "La pauta {index} no tiene nota.",
+    "ctx": "cornell parse issue",
+    "vars": [
+      "index"
+    ]
+  },
+  "cornell_0006": {
+    "en": "Add at least one Cue: and Note: pair.",
+    "es": "Añade al menos un par de Cue: y Note:.",
+    "ctx": "cornell parse issue",
+    "vars": []
+  },
+  "cornell_0007": {
+    "en": "Add a Title: line.",
+    "es": "Añade una línea Title:.",
+    "ctx": "cornell parse issue",
+    "vars": []
+  },
+  "cornell_0008": {
+    "en": "Untitled Cornell note",
+    "es": "Nota Cornell sin título",
+    "ctx": "cornell title fallback",
+    "vars": []
+  },
+  "cornell_0009": {
+    "en": "What is the main idea?",
+    "es": "¿Cuál es la idea principal?",
+    "ctx": "cornell template cue",
+    "vars": []
+  },
+  "cornell_0010": {
+    "en": "Write the answer here after class.",
+    "es": "Escribe aquí la respuesta después de clase.",
+    "ctx": "cornell template note",
+    "vars": []
+  },
+  "cornell_0011": {
+    "en": "Add a key term or page number.",
+    "es": "Añade un término clave o un número de página.",
+    "ctx": "cornell template margin",
+    "vars": []
+  },
+  "cornell_0012": {
+    "en": "What detail is easy to confuse?",
+    "es": "¿Qué detalle se confunde con facilidad?",
+    "ctx": "cornell template cue",
+    "vars": []
+  },
+  "cornell_0013": {
+    "en": "Add the distinction or example.",
+    "es": "Añade la distinción o el ejemplo.",
+    "ctx": "cornell template note",
+    "vars": []
+  },
+  "cornell_0014": {
+    "en": "Summarise the note in two or three sentences.",
+    "es": "Resume la nota en dos o tres frases.",
+    "ctx": "cornell template summary",
+    "vars": []
+  }
+}

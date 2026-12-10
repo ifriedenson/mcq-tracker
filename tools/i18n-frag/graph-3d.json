@@ -54,5 +54,61 @@
     "es": "Una curva 3D necesita un inicio finito menor que su final.",
     "ctx": "throw site",
     "vars": []
+  },
+  "graph-3d_image_too_large": {
+    "en": "That 3D image is too large; the limit is {limit} pixels.",
+    "es": "Esa imagen 3D es demasiado grande; el límite es {limit} píxeles.",
+    "ctx": "3D surface renderer size guard",
+    "vars": [
+      "limit"
+    ]
+  },
+  "graph-3d_summary_explicit": {
+    "en": "3D explicit surface {expression} with {samples} visible samples at {width} by {height}.",
+    "es": "Superficie 3D explícita {expression} con {samples} muestras visibles a {width} por {height}.",
+    "ctx": "render summary read aloud",
+    "vars": [
+      "expression",
+      "samples",
+      "width",
+      "height"
+    ]
+  },
+  "graph-3d_summary_implicit": {
+    "en": "3D implicit surface {expression} with {samples} visible samples at {width} by {height}.",
+    "es": "Superficie 3D implícita {expression} con {samples} muestras visibles a {width} por {height}.",
+    "ctx": "render summary read aloud",
+    "vars": [
+      "expression",
+      "samples",
+      "width",
+      "height"
+    ]
+  },
+  "graph-3d_point_coords": {
+    "en": "Point \"{point}\" needs three finite coordinates.",
+    "es": "El punto \"{point}\" necesita tres coordenadas finitas.",
+    "ctx": "point list parse error",
+    "vars": [
+      "point"
+    ]
+  },
+  "graph-3d_curve_summary.one": {
+    "en": "{count} 3D curve at {detail} detail.",
+    "es": "{count} curva 3D con detalle {detail}.",
+    "ctx": "curve overlay summary",
+    "vars": [
+      "count",
+      "detail"
+    ]
+  },
+  "graph-3d_curve_summary.other": {
+    "en": "{count} 3D curves at {detail} detail.",
+    "es": "{count} curvas 3D con detalle {detail}.",
+    "ctx": "curve overlay summary",
+    "vars": [
+      "count",
+      "detail"
+    ]
   }
 }

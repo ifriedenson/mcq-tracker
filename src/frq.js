@@ -38,12 +38,12 @@ const HISTORY_DBQ = {
   label: t("frq_0001"),
   max: 7,
   criteria: [
-    { label: t("frq_0002"), points: 1, description: "States a defensible thesis that answers the prompt." },
-    { label: t("frq_0003"), points: 1, description: "Places the argument in a broader historical context." },
-    { label: t("frq_0004"), points: 2, description: "Uses at least four documents to support the argument; two or three documents earn one point." },
-    { label: t("frq_0005"), points: 1, description: "Adds specific evidence from outside the document set." },
-    { label: t("frq_0006"), points: 1, description: "Explains the point of view, purpose, situation or audience of at least two documents." },
-    { label: t("frq_0007"), points: 1, description: "Explains a nuance, contradiction or limitation in the argument." },
+    { label: t("frq_0002"), points: 1, description: t("frq_0047") },
+    { label: t("frq_0003"), points: 1, description: t("frq_0048") },
+    { label: t("frq_0004"), points: 2, description: t("frq_0049") },
+    { label: t("frq_0005"), points: 1, description: t("frq_0050") },
+    { label: t("frq_0006"), points: 1, description: t("frq_0051") },
+    { label: t("frq_0007"), points: 1, description: t("frq_0052") },
   ],
 };
 
@@ -52,11 +52,11 @@ const HISTORY_LEQ = {
   label: t("frq_0008"),
   max: 6,
   criteria: [
-    { label: t("frq_0009"), points: 1, description: "States a defensible thesis that answers the prompt." },
-    { label: t("frq_0010"), points: 1, description: "Places the argument in a broader historical context." },
-    { label: t("frq_0011"), points: 2, description: "Supports the argument with specific, relevant examples." },
-    { label: t("frq_0012"), points: 1, description: "Uses the required historical reasoning skill consistently." },
-    { label: t("frq_0013"), points: 1, description: "Explains a nuance, contradiction or limitation in the argument." },
+    { label: t("frq_0009"), points: 1, description: t("frq_0047") },
+    { label: t("frq_0010"), points: 1, description: t("frq_0048") },
+    { label: t("frq_0011"), points: 2, description: t("frq_0053") },
+    { label: t("frq_0012"), points: 1, description: t("frq_0054") },
+    { label: t("frq_0013"), points: 1, description: t("frq_0052") },
   ],
 };
 
@@ -65,9 +65,9 @@ const HISTORY_SAQ = {
   label: t("frq_0014"),
   max: 3,
   criteria: [
-    { label: t("frq_0015"), points: 1, description: "Answers part A accurately and specifically." },
-    { label: t("frq_0016"), points: 1, description: "Answers part B accurately and specifically." },
-    { label: t("frq_0017"), points: 1, description: "Answers part C accurately and specifically." },
+    { label: t("frq_0015"), points: 1, description: t("frq_0055", { part: "A" }) },
+    { label: t("frq_0016"), points: 1, description: t("frq_0055", { part: "B" }) },
+    { label: t("frq_0017"), points: 1, description: t("frq_0055", { part: "C" }) },
   ],
 };
 
@@ -76,10 +76,10 @@ const CHEMISTRY_LONG = {
   label: t("frq_0018"),
   max: 10,
   criteria: [
-    { label: t("frq_0019"), points: 3, description: "Identifies the correct principle, equation or model and sets the problem up correctly." },
-    { label: t("frq_0020"), points: 4, description: "Carries out the numerical work correctly and consistently with the setup." },
-    { label: t("frq_0021"), points: 2, description: "Explains why the result follows, using the evidence, data or model." },
-    { label: t("frq_0022"), points: 1, description: "Reports units and significant figures correctly." },
+    { label: t("frq_0019"), points: 3, description: t("frq_0056") },
+    { label: t("frq_0020"), points: 4, description: t("frq_0057") },
+    { label: t("frq_0021"), points: 2, description: t("frq_0058") },
+    { label: t("frq_0022"), points: 1, description: t("frq_0059") },
   ],
 };
 
@@ -88,9 +88,9 @@ const CHEMISTRY_SHORT = {
   label: t("frq_0023"),
   max: 4,
   criteria: [
-    { label: t("frq_0024"), points: 1, description: "Chooses the correct relationship or setup." },
-    { label: t("frq_0025"), points: 2, description: "Gives the correct numerical or chemical answer." },
-    { label: t("frq_0026"), points: 1, description: "Reports units and significant figures correctly." },
+    { label: t("frq_0024"), points: 1, description: t("frq_0060") },
+    { label: t("frq_0025"), points: 2, description: t("frq_0061") },
+    { label: t("frq_0026"), points: 1, description: t("frq_0059") },
   ],
 };
 
@@ -99,10 +99,10 @@ const CALCULUS_FRQ = {
   label: t("frq_0027"),
   max: 9,
   criteria: [
-    { label: t("frq_0028"), points: 2, description: "Sets up the derivative, integral, limit or model correctly." },
-    { label: t("frq_0029"), points: 4, description: "Shows correct work and the justification the question requires." },
-    { label: t("frq_0030"), points: 2, description: "States the final answer with correct notation." },
-    { label: t("frq_0031"), points: 1, description: "Includes units or interprets the answer when the context requires it." },
+    { label: t("frq_0028"), points: 2, description: t("frq_0062") },
+    { label: t("frq_0029"), points: 4, description: t("frq_0063") },
+    { label: t("frq_0030"), points: 2, description: t("frq_0064") },
+    { label: t("frq_0031"), points: 1, description: t("frq_0065") },
   ],
 };
 
@@ -111,10 +111,10 @@ const STATISTICS_FRQ = {
   label: t("frq_0032"),
   max: 10,
   criteria: [
-    { label: t("frq_0033"), points: 3, description: "Names and sets up the correct procedure or model." },
-    { label: t("frq_0034"), points: 2, description: "Checks the conditions or assumptions the procedure requires." },
-    { label: t("frq_0035"), points: 3, description: "Carries out the computation correctly." },
-    { label: t("frq_0036"), points: 2, description: "States the conclusion in context, supported by the result." },
+    { label: t("frq_0033"), points: 3, description: t("frq_0066") },
+    { label: t("frq_0034"), points: 2, description: t("frq_0067") },
+    { label: t("frq_0035"), points: 3, description: t("frq_0068") },
+    { label: t("frq_0036"), points: 2, description: t("frq_0069") },
   ],
 };
 
@@ -286,11 +286,11 @@ function parseRubric(text) {
     if (/^\|/.test(trimmed)) {
       const cells = trimmed.replace(/^\|/, "").replace(/\|$/, "").split("|").map((cell) => cell.trim());
       if (cells.length < 2) continue;
-      if (/^(criterion|criteria|point|points|description|item)$/i.test(cells[0])) continue;
+      if (/^(criterion|criteria|point|points|description|item|criterio|criterios|punto|puntos|descripción|descripcion|elemento)$/i.test(cells[0])) continue;
       if (cells.every((cell) => /^:?-{2,}:?$/.test(cell))) continue;
       const pointIndex = cells.findIndex((cell, index) => index > 0 && /^\d+(?:\.\d+)?$/.test(cell));
       if (pointIndex < 1) continue;
-      const label = cells.slice(0, pointIndex).join(" ").trim() || `Criterion ${criteria.length + 1}`;
+      const label = cells.slice(0, pointIndex).join(" ").trim() || t("frq_0071", { number: criteria.length + 1 });
       const points = Number(cells[pointIndex]);
       const description = cells.slice(pointIndex + 1).join(" ").trim();
       criteria.push({ id: slugId(label, used), label, points, description });
@@ -311,13 +311,13 @@ function parseRubric(text) {
       criteria.push({ id: slugId(parts.label, used), label: parts.label, points: Number(match[1]), description: parts.description });
       continue;
     }
-    match = body.match(/^(\d+(?:\.\d+)?)\s*(?:points?|pts?)\s*[:–—-]\s*(.+)$/i);
+    match = body.match(/^(\d+(?:\.\d+)?)\s*(?:points?|pts?|puntos?)\s*[:–—-]\s*(.+)$/i);
     if (match) {
       const parts = splitCriterion(match[2]);
       criteria.push({ id: slugId(parts.label, used), label: parts.label, points: Number(match[1]), description: parts.description });
       continue;
     }
-    match = body.match(/^(.+?)\s*\((\d+(?:\.\d+)?)\s*(?:points?|pts?)\)\s*$/i);
+    match = body.match(/^(.+?)\s*\((\d+(?:\.\d+)?)\s*(?:points?|pts?|puntos?)\)\s*$/i);
     if (match) {
       const parts = splitCriterion(match[1]);
       criteria.push({ id: slugId(parts.label, used), label: parts.label, points: Number(match[2]), description: parts.description });
@@ -327,7 +327,7 @@ function parseRubric(text) {
     // visible and say so rather than inventing a total.
     const parts = splitCriterion(body);
     criteria.push({ id: slugId(parts.label, used), label: parts.label, points: 1, description: parts.description });
-    warnings.push(`"${parts.label}" had no point value, so it starts at 1 point.`);
+    warnings.push(t("frq_0072", { label: parts.label }));
   }
   return {
     criteria: criteria.map((criterion) => ({
@@ -347,7 +347,7 @@ function normalizeRubric(criteria) {
   return (Array.isArray(criteria) ? criteria : [])
     .filter((criterion) => criterion && (str(criterion.label).trim() || Number(criterion.points) > 0))
     .map((criterion, index) => {
-      const label = str(criterion.label).trim() || `Criterion ${index + 1}`;
+      const label = str(criterion.label).trim() || t("frq_0071", { number: index + 1 });
       return {
         id: str(criterion.id).trim() || slugId(label, used),
         label,
@@ -368,17 +368,17 @@ function isFrqNote(fm) {
 function parseFrqNote(text, fm, path) {
   const frontmatter = fm && typeof fm === "object" ? fm : {};
   const sections = headingSections(text);
-  const prompt = firstSection(sections, ["question", "prompt", "frq prompt", "task"]);
-  const stimulus = firstSection(sections, ["stimulus", "source", "sources", "documents"]);
-  const rubricText = firstSection(sections, ["rubric", "scoring rubric", "scoring guidelines", "criteria"]);
-  const sampleAnswer = firstSection(sections, ["sample answer", "model answer", "sample response", "answer", "scoring notes"]);
+  const prompt = firstSection(sections, ["question", "prompt", "frq prompt", "task", "pregunta", "enunciado", "tarea"]);
+  const stimulus = firstSection(sections, ["stimulus", "source", "sources", "documents", "estímulo", "estimulo", "texto base", "fuente", "fuentes", "documentos"]);
+  const rubricText = firstSection(sections, ["rubric", "scoring rubric", "scoring guidelines", "criteria", "rúbrica", "rubrica", "criterios", "pautas de puntuación"]);
+  const sampleAnswer = firstSection(sections, ["sample answer", "model answer", "sample response", "answer", "scoring notes", "respuesta modelo", "respuesta de ejemplo", "respuesta", "notas de puntuación"]);
   const parsed = parseRubric(rubricText);
   let criteria = parsed.criteria;
   const warnings = parsed.warnings.slice();
   if (!criteria.length) {
     const max = Number(frontmatter.max_points);
-    criteria = [{ id: "overall", label: t("frq_0046"), points: Number.isFinite(max) && max > 0 ? max : 0, description: "Add a ## Rubric section to score criterion by criterion.", category: "other" }];
-    if (!(Number.isFinite(max) && max > 0)) warnings.push("No rubric and no max_points property: add a rubric before grading.");
+    criteria = [{ id: "overall", label: t("frq_0046"), points: Number.isFinite(max) && max > 0 ? max : 0, description: t("frq_0070"), category: "other" }];
+    if (!(Number.isFinite(max) && max > 0)) warnings.push(t("frq_0073"));
   }
   const courseId = str(frontmatter.ap_course).trim() || FRQ_COURSES[0].id;
   const course = courseById(courseId);
@@ -507,18 +507,18 @@ function parseFrqGradeReply(reply, rubric) {
     .replace(/\s*```$/, "");
   const start = text.indexOf("{");
   const end = text.lastIndexOf("}");
-  if (start < 0) throw new Error("The AI grader did not return JSON.");
-  if (end <= start) throw new Error("The AI grader returned malformed JSON, or the reply was cut off before it finished." + AI_REPLY_CUT_OFF_HINT);
+  if (start < 0) throw new Error(t("frq_0074"));
+  if (end <= start) throw new Error(t("frq_0075") + AI_REPLY_CUT_OFF_HINT);
   let data;
   try {
     data = JSON.parse(text.slice(start, end + 1));
   } catch (e) {
-    throw new Error("The AI grader returned malformed JSON, or the reply was cut off before it finished." + AI_REPLY_CUT_OFF_HINT);
+    throw new Error(t("frq_0075") + AI_REPLY_CUT_OFF_HINT);
   }
   const list = data && Array.isArray(data.criteria) ? data.criteria : null;
-  if (!list) throw new Error("The AI grader did not score the rubric criteria.");
+  if (!list) throw new Error(t("frq_0076"));
   const criteria = normalizeRubric(rubric);
-  if (!criteria.length) throw new Error("Add at least one rubric criterion before grading.");
+  if (!criteria.length) throw new Error(t("frq_0077"));
   const byId = new Map();
   for (const item of list) {
     const id = str(item && item.id).trim();
@@ -531,7 +531,7 @@ function parseFrqGradeReply(reply, rubric) {
   let lowest = 1;
   for (const criterion of criteria) {
     const item = byId.get(criterion.id);
-    if (!item) throw new Error(`The AI grader skipped the rubric criterion "${criterion.label}".`);
+    if (!item) throw new Error(t("frq_0078", { label: criterion.label }));
     const awarded = item.awarded !== undefined ? item.awarded : item.points !== undefined ? item.points : item.score;
     const value = clampPoints(awarded, criterion.points);
     scores[criterion.id] = value;
@@ -553,8 +553,8 @@ function parseFrqGradeReply(reply, rubric) {
 }
 
 async function gradeFrqWithAi(client, note, answer) {
-  if (!client || typeof client.chat !== "function") throw new Error("AI grading is not configured.");
-  if (!str(answer).trim()) throw new Error("Write an answer before grading.");
+  if (!client || typeof client.chat !== "function") throw new Error(t("frq_0079"));
+  if (!str(answer).trim()) throw new Error(t("frq_0080"));
   const reply = await client.chat(GRADER_SYSTEM, [{ role: "user", content: buildFrqPrompt(note, answer) }], { maxTokens: 1600 });
   return parseFrqGradeReply(reply, note && note.rubric);
 }
@@ -640,7 +640,7 @@ function buildFrqNote(input) {
   const course = courseById(str(o.courseId).trim());
   const rubric = normalizeRubric(Array.isArray(o.rubric) && o.rubric.length ? o.rubric : presetFor(course.id, o.kind).criteria);
   if (!rubric.length) return null;
-  const title = safeFilePart(o.title) || "Untitled FRQ";
+  const title = safeFilePart(o.title) || t("frq_0081");
   const createdOn = normalizeDate(o.createdOn) || localDate();
   const maxPoints = rubricTotal(rubric);
   const rubricSource = str(o.rubricSource).trim().toLowerCase() === "official" ? "official" : "user";
@@ -664,17 +664,13 @@ function buildFrqNote(input) {
   }
   lines.push("---", "");
   lines.push(`# ${title}`, "");
-  lines.push(
-    rubricSource === "official"
-      ? "> A user-supplied free-response item. The rubric below is a pasted official or teacher-supplied rubric, marked as such by the learner. The plugin does not bundle it."
-      : "> A user-supplied free-response item. The rubric below is your own scoring guide, not an official College Board rubric.",
-  );
+  lines.push(rubricSource === "official" ? t("frq_0082") : t("frq_0083"));
   lines.push("");
-  lines.push("## Question", "", str(o.prompt).trim() || "Paste the free-response prompt here.", "");
-  if (str(o.stimulus).trim()) lines.push("## Stimulus", "", str(o.stimulus).trim(), "");
-  lines.push("## Rubric", "", rubricMarkdown(rubric), "");
-  if (str(o.sampleAnswer).trim()) lines.push("## Sample Answer", "", str(o.sampleAnswer).trim(), "");
-  lines.push("## My Notes", "", "");
+  lines.push(t("frq_0085"), "", str(o.prompt).trim() || t("frq_0084"), "");
+  if (str(o.stimulus).trim()) lines.push(t("frq_0086"), "", str(o.stimulus).trim(), "");
+  lines.push(t("frq_0087"), "", rubricMarkdown(rubric), "");
+  if (str(o.sampleAnswer).trim()) lines.push(t("frq_0088"), "", str(o.sampleAnswer).trim(), "");
+  lines.push(t("frq_0089"), "", "");
   const path = `${FRQ_FOLDER}/${safeFilePart(course.name)}/${title}.md`;
   return {
     path,
@@ -729,29 +725,34 @@ function buildFrqAttemptNote(note, attempt, date) {
     else lines.push(`${key}: ${yamlScalar(value)}`);
   }
   lines.push("---", "");
-  lines.push(`# AP FRQ attempt: ${note.title}`, "");
-  lines.push("> Practice feedback against your own rubric. Not a College Board score.");
+  lines.push(t("frq_0094", { title: note.title }), "");
+  lines.push(t("frq_0095"));
   lines.push("");
-  lines.push(`- **Course:** ${note.course}`);
-  lines.push(`- **Date:** ${takenOn}`);
-  lines.push(`- **Score:** ${round1(fm.earned)} / ${round1(fm.max_points)} (${round1(fm.percent)}%)`);
-  lines.push(`- **Graded by:** ${fm.graded_by}`);
+  lines.push(t("frq_0096", { course: note.course }));
+  lines.push(t("frq_0097", { date: takenOn }));
+  lines.push(t("frq_0098", { earned: round1(fm.earned), max: round1(fm.max_points), percent: round1(fm.percent) }));
+  lines.push(t("frq_0099", { grader: fm.graded_by }));
   if (answerSource === "photo") {
-    const pages = answerPages > 1 ? `${answerPages} photos` : "photo";
-    lines.push(`- **Answer source:** ${pages} of handwritten work, read by ${str(attempt.answerModel).trim() || "the configured vision model"}. Check the transcript against the ${answerPages > 1 ? "pages" : "page"}.`);
+    const pages = answerPages > 1 ? t("frq_photo_unit.other", { count: answerPages }) : t("frq_photo_unit.one");
+    const model = str(attempt.answerModel).trim() || t("frq_0102");
+    const source =
+      answerPages > 1
+        ? t("frq_photo_source.other", { pages, model })
+        : t("frq_photo_source.one", { pages, model });
+    lines.push(t("frq_0100", { source }));
   }
-  lines.push(`- **Prompt note:** [[${note.path.replace(/\.md$/i, "")}]]`);
+  lines.push(t("frq_0101", { path: note.path.replace(/\.md$/i, "") }));
   lines.push("");
-  lines.push("## Rubric result", "");
-  lines.push("| Criterion | Awarded | Max | Evidence or note |");
+  lines.push(t("frq_0090"), "");
+  lines.push(t("frq_0093"));
   lines.push("| --- | ---: | ---: | --- |");
   for (const criterion of attempt.criteria || []) {
     const evidence = [criterion.evidence, criterion.comment].filter(Boolean).join(" — ").replace(/\|/g, "\\|").replace(/\n/g, " ");
     lines.push(`| ${criterion.label} | ${criterion.awarded} | ${criterion.max} | ${evidence || "—"} |`);
   }
   lines.push("");
-  if (str(attempt.overall)) lines.push("## Overall feedback", "", str(attempt.overall).trim(), "");
-  lines.push("## Answer", "", str(attempt.answer).trim() || "_No answer saved._", "");
+  if (str(attempt.overall)) lines.push(t("frq_0091"), "", str(attempt.overall).trim(), "");
+  lines.push(t("frq_0092"), "", str(attempt.answer).trim() || t("frq_0103"), "");
   const path = `${FRQ_ATTEMPT_FOLDER}/${safeFilePart(`${takenOn} ${note.course} ${fm.percent}`)}.md`;
   return { path, text: lines.join("\n"), frontmatter: fm, entry: entryFromAttemptFrontmatter(fm, path) };
 }
@@ -824,7 +825,7 @@ function frqKnowledge(entries) {
     const key = entry.courseId || entry.course || "frq";
     const row = rows.get(key) || {
       courseId: entry.courseId,
-      course: entry.course || entry.courseId || "Free response",
+      course: entry.course || entry.courseId || t("frq_0104"),
       attempts: 0,
       credit: 0,
       latest: null,

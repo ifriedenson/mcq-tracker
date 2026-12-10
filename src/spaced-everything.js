@@ -21,9 +21,9 @@ const DEFAULT_SPACED_EVERYTHING = {
 };
 
 const SPACED_RATINGS = [
-  { id: "fruitful", label: t("spaced-everything_0001"), score: 1, description: "Good progress; bring it back soon." },
-  { id: "unfruitful", label: t("spaced-everything_0002"), score: 5, description: "Limited progress; space it out further." },
-  { id: "ignore", label: t("spaced-everything_0003"), score: 3, description: "A normal review; keep the current pace." },
+  { id: "fruitful", get label() { return t("spaced-everything_0001"); }, score: 1, get description() { return t("spaced-everything_0004"); } },
+  { id: "unfruitful", get label() { return t("spaced-everything_0002"); }, score: 5, get description() { return t("spaced-everything_0005"); } },
+  { id: "ignore", get label() { return t("spaced-everything_0003"); }, score: 3, get description() { return t("spaced-everything_0006"); } },
 ];
 
 const DAY_MS = 24 * 60 * 60 * 1000;

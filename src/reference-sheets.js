@@ -6,6 +6,7 @@
  * third-party dataset is bundled. Everything is local and works offline.
  */
 const { str } = require("./util");
+const { t } = require("./strings");
 
 /* --------------------------------------------------------------- unit circle */
 
@@ -14,7 +15,15 @@ const UNIT_CIRCLE = [
   { degrees: 30, radians: "π/6", sin: "1/2", cos: "√3/2", tan: "√3/3" },
   { degrees: 45, radians: "π/4", sin: "√2/2", cos: "√2/2", tan: "1" },
   { degrees: 60, radians: "π/3", sin: "√3/2", cos: "1/2", tan: "√3" },
-  { degrees: 90, radians: "π/2", sin: "1", cos: "0", tan: "undefined" },
+  {
+    degrees: 90,
+    radians: "π/2",
+    sin: "1",
+    cos: "0",
+    get tan() {
+      return t("reference-sheets_0044");
+    },
+  },
   { degrees: 120, radians: "2π/3", sin: "√3/2", cos: "−1/2", tan: "−√3" },
   { degrees: 135, radians: "3π/4", sin: "√2/2", cos: "−√2/2", tan: "−1" },
   { degrees: 150, radians: "5π/6", sin: "1/2", cos: "−√3/2", tan: "−√3/3" },
@@ -22,7 +31,15 @@ const UNIT_CIRCLE = [
   { degrees: 210, radians: "7π/6", sin: "−1/2", cos: "−√3/2", tan: "√3/3" },
   { degrees: 225, radians: "5π/4", sin: "−√2/2", cos: "−√2/2", tan: "1" },
   { degrees: 240, radians: "4π/3", sin: "−√3/2", cos: "−1/2", tan: "√3" },
-  { degrees: 270, radians: "3π/2", sin: "−1", cos: "0", tan: "undefined" },
+  {
+    degrees: 270,
+    radians: "3π/2",
+    sin: "−1",
+    cos: "0",
+    get tan() {
+      return t("reference-sheets_0044");
+    },
+  },
   { degrees: 300, radians: "5π/3", sin: "−√3/2", cos: "1/2", tan: "−√3" },
   { degrees: 315, radians: "7π/4", sin: "−√2/2", cos: "√2/2", tan: "−1" },
   { degrees: 330, radians: "11π/6", sin: "−1/2", cos: "√3/2", tan: "−√3/3" },
@@ -30,76 +47,75 @@ const UNIT_CIRCLE = [
 
 /* ----------------------------------------------------------- trig identities */
 
+/* Labels are getters, so a language switch applies without a reload. */
+const identity = (key, formula) => ({
+  get name() {
+    return t(key); // i18n-allow-dynamic
+  },
+  formula,
+});
+const group = (key, items) => ({
+  get group() {
+    return t(key); // i18n-allow-dynamic
+  },
+  items,
+});
+
 const TRIG_IDENTITIES = [
-  {
-    group: "Pythagorean",
-    items: [
-      { name: "Pythagorean identity", formula: "sin²θ + cos²θ = 1" },
-      { name: "With tangent", formula: "1 + tan²θ = sec²θ" },
-      { name: "With cotangent", formula: "1 + cot²θ = csc²θ" },
-    ],
-  },
-  {
-    group: "Reciprocal and quotient",
-    items: [
-      { name: "Secant", formula: "sec θ = 1 / cos θ" },
-      { name: "Cosecant", formula: "csc θ = 1 / sin θ" },
-      { name: "Cotangent", formula: "cot θ = 1 / tan θ = cos θ / sin θ" },
-      { name: "Tangent", formula: "tan θ = sin θ / cos θ" },
-    ],
-  },
-  {
-    group: "Sum and difference",
-    items: [
-      { name: "Sine of a sum", formula: "sin(α + β) = sin α cos β + cos α sin β" },
-      { name: "Sine of a difference", formula: "sin(α − β) = sin α cos β − cos α sin β" },
-      { name: "Cosine of a sum", formula: "cos(α + β) = cos α cos β − sin α sin β" },
-      { name: "Cosine of a difference", formula: "cos(α − β) = cos α cos β + sin α sin β" },
-      { name: "Tangent of a sum", formula: "tan(α + β) = (tan α + tan β) / (1 − tan α tan β)" },
-    ],
-  },
-  {
-    group: "Double angle",
-    items: [
-      { name: "Sine", formula: "sin 2θ = 2 sin θ cos θ" },
-      { name: "Cosine", formula: "cos 2θ = cos²θ − sin²θ = 1 − 2 sin²θ = 2 cos²θ − 1" },
-      { name: "Tangent", formula: "tan 2θ = 2 tan θ / (1 − tan²θ)" },
-    ],
-  },
-  {
-    group: "Triangle rules",
-    items: [
-      { name: "Law of sines", formula: "a / sin A = b / sin B = c / sin C" },
-      { name: "Law of cosines", formula: "c² = a² + b² − 2ab cos C" },
-      { name: "Area of a triangle", formula: "Area = ½ ab sin C" },
-    ],
-  },
+  group("reference-sheets_0001", [
+    identity("reference-sheets_0006", "sin²θ + cos²θ = 1"),
+    identity("reference-sheets_0007", "1 + tan²θ = sec²θ"),
+    identity("reference-sheets_0008", "1 + cot²θ = csc²θ"),
+  ]),
+  group("reference-sheets_0002", [
+    identity("reference-sheets_0009", "sec θ = 1 / cos θ"),
+    identity("reference-sheets_0010", "csc θ = 1 / sin θ"),
+    identity("reference-sheets_0011", "cot θ = 1 / tan θ = cos θ / sin θ"),
+    identity("reference-sheets_0012", "tan θ = sin θ / cos θ"),
+  ]),
+  group("reference-sheets_0003", [
+    identity("reference-sheets_0013", "sin(α + β) = sin α cos β + cos α sin β"),
+    identity("reference-sheets_0014", "sin(α − β) = sin α cos β − cos α sin β"),
+    identity("reference-sheets_0015", "cos(α + β) = cos α cos β − sin α sin β"),
+    identity("reference-sheets_0016", "cos(α − β) = cos α cos β + sin α sin β"),
+    identity("reference-sheets_0017", "tan(α + β) = (tan α + tan β) / (1 − tan α tan β)"),
+  ]),
+  group("reference-sheets_0004", [
+    identity("reference-sheets_0018", "sin 2θ = 2 sin θ cos θ"),
+    identity("reference-sheets_0019", "cos 2θ = cos²θ − sin²θ = 1 − 2 sin²θ = 2 cos²θ − 1"),
+    identity("reference-sheets_0012", "tan 2θ = 2 tan θ / (1 − tan²θ)"),
+  ]),
+  group("reference-sheets_0005", [
+    identity("reference-sheets_0020", "a / sin A = b / sin B = c / sin C"),
+    identity("reference-sheets_0021", "c² = a² + b² − 2ab cos C"),
+    identity("reference-sheets_0022", "Area = ½ ab sin C"),
+  ]),
 ];
 
 /* ------------------------------------------------------------ codon table */
 
-const AMINO_ACID_NAMES = {
-  A: "Alanine",
-  R: "Arginine",
-  N: "Asparagine",
-  D: "Aspartic acid",
-  C: "Cysteine",
-  Q: "Glutamine",
-  E: "Glutamic acid",
-  G: "Glycine",
-  H: "Histidine",
-  I: "Isoleucine",
-  L: "Leucine",
-  K: "Lysine",
-  M: "Methionine",
-  F: "Phenylalanine",
-  P: "Proline",
-  S: "Serine",
-  T: "Threonine",
-  W: "Tryptophan",
-  Y: "Tyrosine",
-  V: "Valine",
-  "*": "Stop",
+const AMINO_ACID_KEYS = {
+  A: "reference-sheets_0023",
+  R: "reference-sheets_0024",
+  N: "reference-sheets_0025",
+  D: "reference-sheets_0026",
+  C: "reference-sheets_0027",
+  Q: "reference-sheets_0028",
+  E: "reference-sheets_0029",
+  G: "reference-sheets_0030",
+  H: "reference-sheets_0031",
+  I: "reference-sheets_0032",
+  L: "reference-sheets_0033",
+  K: "reference-sheets_0034",
+  M: "reference-sheets_0035",
+  F: "reference-sheets_0036",
+  P: "reference-sheets_0037",
+  S: "reference-sheets_0038",
+  T: "reference-sheets_0039",
+  W: "reference-sheets_0040",
+  Y: "reference-sheets_0041",
+  V: "reference-sheets_0042",
+  "*": "reference-sheets_0043",
 };
 
 const CODON_CODES = {
@@ -128,7 +144,14 @@ const CODON_TABLE = CODON_BASES.flatMap((first) =>
     CODON_BASES.map((third) => {
       const codon = `${first}${second}${third}`;
       const code = CODON_CODES[codon];
-      return { codon, code, aminoAcid: AMINO_ACID_NAMES[code], stop: code === "*" };
+      return {
+        codon,
+        code,
+        get aminoAcid() {
+          return t(AMINO_ACID_KEYS[code]); // i18n-allow-dynamic
+        },
+        stop: code === "*",
+      };
     })
   )
 );

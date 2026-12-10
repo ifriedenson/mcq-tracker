@@ -2588,5 +2588,304 @@
     "es": "Tipo de error",
     "ctx": "filter field header (human)",
     "vars": []
+  },
+  "practice-view_0396": {
+    "en": "*No `## Question` section found in this note.*",
+    "ctx": "study card fallback",
+    "vars": [],
+    "es": "*No se encontró la sección `## Question` en esta nota.*"
+  },
+  "practice-view_0397": {
+    "en": "Choose one, then submit. Answers and scores appear at the end.",
+    "ctx": "study card hint",
+    "vars": [],
+    "es": "Elige una opción y envía. Las respuestas y la puntuación aparecen al final."
+  },
+  "practice-view_0398": {
+    "en": "Choose one, then reveal the answer.",
+    "ctx": "study card hint",
+    "vars": [],
+    "es": "Elige una opción y muestra la respuesta."
+  },
+  "practice-view_0399": {
+    "en": "Adaptive length is on, but you chose your own length for this session.",
+    "ctx": "quick practice recommendation",
+    "vars": [],
+    "es": "La duración adaptativa está activada, pero has elegido tu propia duración para esta sesión."
+  },
+  "practice-view_0400": {
+    "en": "Adaptive length is off. Turn it on under Settings, MCQ Tracker, Practice to size sessions from recent recall.",
+    "ctx": "quick practice recommendation",
+    "vars": [],
+    "es": "La duración adaptativa está desactivada. Actívala en Ajustes, MCQ Tracker, Práctica para ajustar la duración de las sesiones según tu memoria reciente."
+  },
+  "practice-view_0401": {
+    "en": "Recommended: {value} {unit} ({band}). {reason}",
+    "ctx": "quick practice recommendation",
+    "vars": [
+      "value",
+      "unit",
+      "band",
+      "reason"
+    ],
+    "es": "Recomendado: {value} {unit} ({band}). {reason}"
+  },
+  "practice-view_0402": {
+    "en": "minutes",
+    "ctx": "quick practice unit",
+    "vars": [],
+    "es": "minutos"
+  },
+  "practice-view_0403": {
+    "en": "questions",
+    "ctx": "quick practice unit",
+    "vars": [],
+    "es": "preguntas"
+  },
+  "practice-view_0404": {
+    "en": "stretch",
+    "ctx": "adaptive band",
+    "vars": [],
+    "es": "ampliación"
+  },
+  "practice-view_0405": {
+    "en": "warm-up",
+    "ctx": "adaptive band",
+    "vars": [],
+    "es": "calentamiento"
+  },
+  "practice-view_0406": {
+    "en": "steady",
+    "ctx": "adaptive band",
+    "vars": [],
+    "es": "estable"
+  },
+  "practice-view_0407": {
+    "en": "Using your chosen length.",
+    "ctx": "recommendation reason",
+    "vars": [],
+    "es": "Usando la duración que elegiste."
+  },
+  "practice-view_0408.one": {
+    "en": "{n} minute",
+    "ctx": "session length option.one",
+    "vars": [
+      "n"
+    ],
+    "es": "{n} minuto"
+  },
+  "practice-view_0408.other": {
+    "en": "{n} minutes",
+    "ctx": "session length option.other",
+    "vars": [
+      "n"
+    ],
+    "es": "{n} minutos"
+  },
+  "practice-view_0409.one": {
+    "en": "{n} question",
+    "ctx": "session length option.one",
+    "vars": [
+      "n"
+    ],
+    "es": "{n} pregunta"
+  },
+  "practice-view_0409.other": {
+    "en": "{n} questions",
+    "ctx": "session length option.other",
+    "vars": [
+      "n"
+    ],
+    "es": "{n} preguntas"
+  },
+  "practice-view_0410": {
+    "en": "Choose how sure you are to enable Submit.",
+    "ctx": "submit gate",
+    "vars": [],
+    "es": "Indica tu seguridad para activar Enviar."
+  },
+  "practice-view_0411": {
+    "en": "Select text in the passage or question, then highlight it here.",
+    "ctx": "highlights panel",
+    "vars": [],
+    "es": "Selecciona texto del pasaje o de la pregunta y resáltalo aquí."
+  },
+  "practice-view_0412": {
+    "en": "Selected: “{quote}”",
+    "ctx": "highlights panel",
+    "vars": [
+      "quote"
+    ],
+    "es": "Seleccionado: «{quote}»"
+  },
+  "practice-view_0413": {
+    "en": "Submit answer",
+    "ctx": "study card button",
+    "vars": [],
+    "es": "Enviar respuesta"
+  },
+  "practice-view_0414": {
+    "en": "Show answer",
+    "ctx": "study card button",
+    "vars": [],
+    "es": "Mostrar respuesta"
+  },
+  "practice-view_0415": {
+    "en": "Practice mode",
+    "ctx": "practice mode select aria-label",
+    "vars": [],
+    "es": "Modo de práctica"
+  },
+  "practice-view_0416": {
+    "en": "A short, specific plan built from what is due and what you want to finish.",
+    "ctx": "AI prompt detail",
+    "vars": [],
+    "es": "Un plan corto y concreto basado en lo que tienes pendiente y lo que quieres terminar."
+  },
+  "practice-view_0417": {
+    "en": "Using the study context, tell me what to study next and why. Be specific and brief.",
+    "ctx": "AI prompt",
+    "vars": [],
+    "es": "Con el contexto de estudio, dime qué estudiar a continuación y por qué. Sé concreto y breve."
+  },
+  "practice-view_0418": {
+    "en": "A practical week of study around due work and your next exam.",
+    "ctx": "AI prompt detail",
+    "vars": [],
+    "es": "Una semana de estudio práctica en torno al trabajo pendiente y tu próximo examen."
+  },
+  "practice-view_0419": {
+    "en": "Using the study context, plan my next week of study around my due work and next exam. Keep it practical and short.",
+    "ctx": "AI prompt",
+    "vars": [],
+    "es": "Con el contexto de estudio, planifica mi próxima semana de estudio en torno a mi trabajo pendiente y mi próximo examen. Que sea práctico y breve."
+  },
+  "practice-view_0420": {
+    "en": "Your weakest skills and mistake patterns, turned into concrete next steps.",
+    "ctx": "AI prompt detail",
+    "vars": [],
+    "es": "Tus temas más débiles y patrones de error, convertidos en próximos pasos concretos."
+  },
+  "practice-view_0421": {
+    "en": "Using the study context, turn my weakest skills and mistake patterns into a short study guide with concrete next steps.",
+    "ctx": "AI prompt",
+    "vars": [],
+    "es": "Con el contexto de estudio, convierte mis temas más débiles y patrones de error en una guía de estudio breve con próximos pasos concretos."
+  },
+  "practice-view_0422": {
+    "en": "List the question notes whose answer property is empty or missing.",
+    "ctx": "AI prompt",
+    "vars": [],
+    "es": "Enumera las notas de pregunta cuya propiedad de respuesta esté vacía o falte."
+  },
+  "practice-view_0423": {
+    "en": "Look at my question notes' attempts and correct_count and tell me which skills I am weakest at.",
+    "ctx": "AI prompt",
+    "vars": [],
+    "es": "Revisa los intentos y correct_count de mis notas de pregunta y dime en qué temas soy más débil."
+  },
+  "practice-view_0424": {
+    "en": "I will paste a question with its choices, answer and rationale. Create a correctly formatted question note for it in the vault.",
+    "ctx": "AI prompt",
+    "vars": [],
+    "es": "Voy a pegar una pregunta con sus opciones, respuesta y justificación. Crea en el vault una nota de pregunta con el formato correcto."
+  },
+  "practice-view_0425": {
+    "en": "A walkthrough of the correct answer and why each other choice is wrong.",
+    "ctx": "AI prompt detail",
+    "vars": [],
+    "es": "Un recorrido por la respuesta correcta y por qué las demás opciones son incorrectas."
+  },
+  "practice-view_0426": {
+    "en": "Explain why the correct answer is right and why the other choices are wrong.",
+    "ctx": "AI prompt",
+    "vars": [],
+    "es": "Explica por qué la respuesta correcta es correcta y por qué las demás opciones son incorrectas."
+  },
+  "practice-view_0427": {
+    "en": "What likely went wrong, and how to get it right next time.",
+    "ctx": "AI prompt detail",
+    "vars": [],
+    "es": "Qué falló probablemente y cómo acertarlo la próxima vez."
+  },
+  "practice-view_0428": {
+    "en": "I got this wrong. Explain what I likely misunderstood and how to get it right next time.",
+    "ctx": "AI prompt",
+    "vars": [],
+    "es": "Me he equivocado. Explica qué es probable que haya entendido mal y cómo acertarlo la próxima vez."
+  },
+  "practice-view_0429": {
+    "en": "The question and its solution in plain language.",
+    "ctx": "AI prompt detail",
+    "vars": [],
+    "es": "La pregunta y su solución en lenguaje sencillo."
+  },
+  "practice-view_0430": {
+    "en": "Explain this question and its solution in simple terms.",
+    "ctx": "AI prompt",
+    "vars": [],
+    "es": "Explica esta pregunta y su solución en términos sencillos."
+  },
+  "practice-view_0431": {
+    "en": "Write one new, original practice question testing the same skill, with four choices. Do not give the answer yet.",
+    "ctx": "AI prompt",
+    "vars": [],
+    "es": "Escribe una pregunta de práctica nueva y original que evalúe el mismo tema, con cuatro opciones. No des la respuesta todavía."
+  },
+  "practice-view_0432": {
+    "en": "Ask me one short question to check I understand the concept behind this question.",
+    "ctx": "AI prompt",
+    "vars": [],
+    "es": "Hazme una pregunta corta para comprobar que entiendo el concepto que hay detrás de esta pregunta."
+  },
+  "practice-view_0433": {
+    "en": "Give me a single sentence rule of thumb I can remember for this kind of question.",
+    "ctx": "AI prompt",
+    "vars": [],
+    "es": "Dame una regla de oro de una sola frase que pueda recordar para este tipo de pregunta."
+  },
+  "practice-view_0434": {
+    "en": "Preset name",
+    "ctx": "preset input",
+    "vars": [],
+    "es": "Nombre del preajuste"
+  },
+  "practice-view_0435": {
+    "en": "Hide hint",
+    "ctx": "hint toggle",
+    "vars": [],
+    "es": "Ocultar pista"
+  },
+  "practice-view_0436": {
+    "en": "Show hint",
+    "ctx": "hint toggle",
+    "vars": [],
+    "es": "Mostrar pista"
+  },
+  "practice-view_0437": {
+    "en": "Hide explanation",
+    "ctx": "explanation toggle",
+    "vars": [],
+    "es": "Ocultar explicación"
+  },
+  "practice-view_0438": {
+    "en": "Show explanation",
+    "ctx": "explanation toggle",
+    "vars": [],
+    "es": "Mostrar explicación"
+  },
+  "practice-view_0439": {
+    "en": "MCQ Tracker assistant",
+    "ctx": "AI panel title",
+    "vars": [],
+    "es": "Asistente de MCQ Tracker"
+  },
+  "practice-view_0440": {
+    "en": "**Correct answer: {key}**",
+    "ctx": "study answer fallback",
+    "vars": [
+      "key"
+    ],
+    "es": "**Respuesta correcta: {key}**"
   }
 }

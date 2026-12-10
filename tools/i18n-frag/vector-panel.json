@@ -94,5 +94,121 @@
     "ctx": "prop \"aria-label\": @161",
     "vars": [],
     "es": "Representación del campo vectorial. Cambia P, Q o la ventana para redibujarlo."
+  },
+  "vector-panel_0017": {
+    "en": "That vector field could not be drawn.",
+    "es": "No se pudo dibujar ese campo vectorial.",
+    "ctx": "vector field error fallback",
+    "vars": []
+  },
+  "vector-panel_0018": {
+    "en": "Unknown vector field setting {key}.",
+    "es": "Ajuste de campo vectorial desconocido: {key}.",
+    "ctx": "vector field option error",
+    "vars": [
+      "key"
+    ]
+  },
+  "vector-panel_0019": {
+    "en": "The vector field window needs finite minimums below its maximums.",
+    "es": "La ventana del campo vectorial necesita mínimos finitos por debajo de sus máximos.",
+    "ctx": "vector field bounds error",
+    "vars": []
+  },
+  "vector-panel_0020": {
+    "en": "This device did not provide a 2D canvas.",
+    "es": "Este dispositivo no proporcionó un lienzo 2D.",
+    "ctx": "vector field canvas error",
+    "vars": []
+  },
+  "vector-panel_0021": {
+    "en": "Vector field drawn.",
+    "es": "Campo vectorial dibujado.",
+    "ctx": "vector field status",
+    "vars": []
+  },
+  "vector-panel_0022": {
+    "en": "Vector field P",
+    "es": "Campo vectorial P",
+    "ctx": "vector field accessible name",
+    "vars": []
+  },
+  "vector-panel_0023": {
+    "en": "Vector field Q",
+    "es": "Campo vectorial Q",
+    "ctx": "vector field accessible name",
+    "vars": []
+  },
+  "vector-panel_0024": {
+    "en": "min x",
+    "es": "x mín.",
+    "ctx": "vector field axis label",
+    "vars": []
+  },
+  "vector-panel_0025": {
+    "en": "max x",
+    "es": "x máx.",
+    "ctx": "vector field axis label",
+    "vars": []
+  },
+  "vector-panel_0026": {
+    "en": "min y",
+    "es": "y mín.",
+    "ctx": "vector field axis label",
+    "vars": []
+  },
+  "vector-panel_0027": {
+    "en": "max y",
+    "es": "y máx.",
+    "ctx": "vector field axis label",
+    "vars": []
+  },
+  "vector-panel_0028": {
+    "en": "Vector field min x",
+    "es": "Campo vectorial, x mín.",
+    "ctx": "vector field accessible name",
+    "vars": []
+  },
+  "vector-panel_0029": {
+    "en": "Vector field max x",
+    "es": "Campo vectorial, x máx.",
+    "ctx": "vector field accessible name",
+    "vars": []
+  },
+  "vector-panel_0030": {
+    "en": "Vector field min y",
+    "es": "Campo vectorial, y mín.",
+    "ctx": "vector field accessible name",
+    "vars": []
+  },
+  "vector-panel_0031": {
+    "en": "Vector field max y",
+    "es": "Campo vectorial, y máx.",
+    "ctx": "vector field accessible name",
+    "vars": []
+  },
+  "vector-panel_0032": {
+    "en": "Normalize magnitude",
+    "es": "Normalizar la magnitud",
+    "ctx": "vector field checkbox",
+    "vars": []
+  },
+  "vector-panel_0033": {
+    "en": "Normalize vector field magnitude",
+    "es": "Normalizar la magnitud del campo vectorial",
+    "ctx": "vector field accessible name",
+    "vars": []
+  },
+  "vector-panel_0034": {
+    "en": "Show streamlines",
+    "es": "Mostrar líneas de flujo",
+    "ctx": "vector field checkbox",
+    "vars": []
+  },
+  "vector-panel_0035": {
+    "en": "Show vector field streamlines",
+    "es": "Mostrar las líneas de flujo del campo vectorial",
+    "ctx": "vector field accessible name",
+    "vars": []
   }
 }

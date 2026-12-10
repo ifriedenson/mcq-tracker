@@ -7,5 +7,415 @@
       "rhs"
     ],
     "es": "{lhs} = {rhs}"
+  },
+  "reference-graph_0002": {
+    "en": "nthroot needs a whole root of 2 or more, like nthroot(8, 3).",
+    "ctx": "function validation",
+    "vars": [],
+    "es": "nthroot necesita una raíz entera de 2 o más, como nthroot(8, 3)."
+  },
+  "reference-graph_0003": {
+    "en": "gcd needs whole numbers, like gcd(12, 18).",
+    "ctx": "function validation",
+    "vars": [],
+    "es": "gcd necesita números enteros, como gcd(12, 18)."
+  },
+  "reference-graph_0004": {
+    "en": "lcm needs whole numbers, like lcm(4, 6).",
+    "ctx": "function validation",
+    "vars": [],
+    "es": "lcm necesita números enteros, como lcm(4, 6)."
+  },
+  "reference-graph_0005": {
+    "en": "nCr needs whole numbers with 0 ≤ r ≤ n, like nCr(5, 2).",
+    "ctx": "function validation",
+    "vars": [],
+    "es": "nCr necesita números enteros con 0 ≤ r ≤ n, como nCr(5, 2)."
+  },
+  "reference-graph_0006": {
+    "en": "nPr needs whole numbers with 0 ≤ r ≤ n, like nPr(5, 2).",
+    "ctx": "function validation",
+    "vars": [],
+    "es": "nPr necesita números enteros con 0 ≤ r ≤ n, como nPr(5, 2)."
+  },
+  "reference-graph_0007": {
+    "en": "Expected a comparison such as x > 0.",
+    "ctx": "parse error",
+    "vars": [],
+    "es": "Se esperaba una comparación como x > 0."
+  },
+  "reference-graph_0008": {
+    "en": "The expression is incomplete.",
+    "ctx": "parse error",
+    "vars": [],
+    "es": "La expresión está incompleta."
+  },
+  "reference-graph_0009": {
+    "en": "Unexpected extra text after the expression.",
+    "ctx": "parse error",
+    "vars": [],
+    "es": "Hay texto adicional inesperado después de la expresión."
+  },
+  "reference-graph_0010": {
+    "en": "A function cannot use the same parameter name twice.",
+    "ctx": "parse error",
+    "vars": [],
+    "es": "Una función no puede usar el mismo nombre de parámetro dos veces."
+  },
+  "reference-graph_0011": {
+    "en": "An \"open\" or \"closed\" row still needs a point, like (1, 2) open.",
+    "ctx": "parse error",
+    "vars": [],
+    "es": "Una fila \"open\" o \"closed\" aún necesita un punto, como (1, 2) open."
+  },
+  "reference-graph_0012": {
+    "en": "A label still needs a point, like (1, 2) \"A\".",
+    "ctx": "parse error",
+    "vars": [],
+    "es": "Una etiqueta aún necesita un punto, como (1, 2) \"A\"."
+  },
+  "reference-graph_0013": {
+    "en": "A \"fill\" row still needs a curve, like (cos(t), sin(t)) fill.",
+    "ctx": "parse error",
+    "vars": [],
+    "es": "Una fila \"fill\" aún necesita una curva, como (cos(t), sin(t)) fill."
+  },
+  "reference-graph_0014": {
+    "en": "Fill needs a single closed curve, not a point list.",
+    "ctx": "parse error",
+    "vars": [],
+    "es": "El relleno necesita una única curva cerrada, no una lista de puntos."
+  },
+  "reference-graph_0015": {
+    "en": "Fill needs a curve, like (cos(t), sin(t)) fill.",
+    "ctx": "parse error",
+    "vars": [],
+    "es": "El relleno necesita una curva, como (cos(t), sin(t)) fill."
+  },
+  "reference-graph_0016": {
+    "en": "Both sides of the comparison need an expression.",
+    "ctx": "parse error",
+    "vars": [],
+    "es": "Ambos lados de la comparación necesitan una expresión."
+  },
+  "reference-graph_0017": {
+    "en": "Use a single \"~\" in each row.",
+    "ctx": "parse error",
+    "vars": [],
+    "es": "Usa un único \"~\" en cada fila."
+  },
+  "reference-graph_0018": {
+    "en": "Both sides of \"~\" need an expression.",
+    "ctx": "parse error",
+    "vars": [],
+    "es": "Ambos lados de \"~\" necesitan una expresión."
+  },
+  "reference-graph_0019": {
+    "en": "Use either \"=\" or \"~\" in one row, not both.",
+    "ctx": "parse error",
+    "vars": [],
+    "es": "Usa \"=\" o \"~\" en una fila, no ambos."
+  },
+  "reference-graph_0020": {
+    "en": "A regression row starts with y ~ ..., like y ~ m x + b.",
+    "ctx": "parse error",
+    "vars": [],
+    "es": "Una fila de regresión empieza por y ~ ..., como y ~ m x + b."
+  },
+  "reference-graph_0021": {
+    "en": "Use a single \"=\" in each row.",
+    "ctx": "parse error",
+    "vars": [],
+    "es": "Usa un único \"=\" en cada fila."
+  },
+  "reference-graph_0022": {
+    "en": "Both sides of \"=\" need an expression.",
+    "ctx": "parse error",
+    "vars": [],
+    "es": "Ambos lados de \"=\" necesitan una expresión."
+  },
+  "reference-graph_0023": {
+    "en": "A parametric row needs exactly two expressions, like (cos(t), sin(t)).",
+    "ctx": "parse error",
+    "vars": [],
+    "es": "Una fila paramétrica necesita exactamente dos expresiones, como (cos(t), sin(t))."
+  },
+  "reference-graph_0024": {
+    "en": "Both x and y in a parametric row need an expression, like (cos(t), sin(t)).",
+    "ctx": "parse error",
+    "vars": [],
+    "es": "Tanto x como y en una fila paramétrica necesitan una expresión, como (cos(t), sin(t))."
+  },
+  "reference-graph_0025": {
+    "en": "A point list needs at least one point, like [(1, 2), (3, 4)].",
+    "ctx": "parse error",
+    "vars": [],
+    "es": "Una lista de puntos necesita al menos un punto, como [(1, 2), (3, 4)]."
+  },
+  "reference-graph_0026": {
+    "en": "Each point in a list needs a pair, like (1, 2).",
+    "ctx": "parse error",
+    "vars": [],
+    "es": "Cada punto de una lista necesita un par, como (1, 2)."
+  },
+  "reference-graph_0027": {
+    "en": "The end of a parametric range must be larger than its start.",
+    "ctx": "parse error",
+    "vars": [],
+    "es": "El final de un rango paramétrico debe ser mayor que su inicio."
+  },
+  "reference-graph_0028": {
+    "en": "Fill needs a closed curve with at least three points.",
+    "ctx": "error",
+    "vars": [],
+    "es": "El relleno necesita una curva cerrada con al menos tres puntos."
+  },
+  "reference-graph_0029": {
+    "en": "Fill needs a closed curve: make the parameter range end where it starts.",
+    "ctx": "error",
+    "vars": [],
+    "es": "El relleno necesita una curva cerrada: haz que el rango del parámetro termine donde empieza."
+  },
+  "reference-graph_0030": {
+    "en": "Use x on the right of \"~\" and y on the left, like y ~ m x + b.",
+    "ctx": "parse error",
+    "vars": [],
+    "es": "Usa x a la derecha de \"~\" e y a la izquierda, como y ~ m x + b."
+  },
+  "reference-graph_0031": {
+    "en": "That model does not give a number at every data point.",
+    "ctx": "fit error",
+    "vars": [],
+    "es": "Ese modelo no da un número en todos los puntos de datos."
+  },
+  "reference-graph_0032": {
+    "en": "That model cannot be fitted to these points. Try a simpler form.",
+    "ctx": "fit error",
+    "vars": [],
+    "es": "Ese modelo no se puede ajustar a estos puntos. Prueba una forma más sencilla."
+  },
+  "reference-graph_0033": {
+    "en": "The maximum x must be larger than the minimum x.",
+    "ctx": "view error",
+    "vars": [],
+    "es": "El máximo de x debe ser mayor que el mínimo de x."
+  },
+  "reference-graph_0034": {
+    "en": "The maximum y must be larger than the minimum y.",
+    "ctx": "view error",
+    "vars": [],
+    "es": "El máximo de y debe ser mayor que el mínimo de y."
+  },
+  "reference-graph_0035": {
+    "en": "A restriction goes on an expression or equation, not on a definition, slider or regression.",
+    "ctx": "parse error",
+    "vars": [],
+    "es": "Una restricción se aplica a una expresión o ecuación, no a una definición, un deslizador o una regresión."
+  },
+  "reference-graph_0036": {
+    "en": "That polar curve has no values in this window.",
+    "ctx": "row error",
+    "vars": [],
+    "es": "Esa curva polar no tiene valores en esta ventana."
+  },
+  "reference-graph_0037": {
+    "en": "A point needs numeric coordinates, like (1, 2) or (a, b) with a slider.",
+    "ctx": "parse error",
+    "vars": [],
+    "es": "Un punto necesita coordenadas numéricas, como (1, 2) o (a, b) con un deslizador."
+  },
+  "reference-graph_0038": {
+    "en": "No point matches that restriction.",
+    "ctx": "row error",
+    "vars": [],
+    "es": "Ningún punto coincide con esa restricción."
+  },
+  "reference-graph_0039": {
+    "en": "That point list is empty.",
+    "ctx": "row error",
+    "vars": [],
+    "es": "Esa lista de puntos está vacía."
+  },
+  "reference-graph_0040": {
+    "en": "That parametric curve has no values in this window.",
+    "ctx": "row error",
+    "vars": [],
+    "es": "Esa curva paramétrica no tiene valores en esta ventana."
+  },
+  "reference-graph_0041": {
+    "en": "That expression has no real values in this window.",
+    "ctx": "row error",
+    "vars": [],
+    "es": "Esa expresión no tiene valores reales en esta ventana."
+  },
+  "reference-graph_0042": {
+    "en": "Add a name to fit, like y ~ m x + b.",
+    "ctx": "parse error",
+    "vars": [],
+    "es": "Añade un nombre que ajustar, como y ~ m x + b."
+  },
+  "reference-graph_0043": {
+    "en": "A regression can fit at most 8 parameters.",
+    "ctx": "parse error",
+    "vars": [],
+    "es": "Una regresión puede ajustar como máximo 8 parámetros."
+  },
+  "reference-graph_0044": {
+    "en": "Add data points (x, y) to fit this model.",
+    "ctx": "parse error",
+    "vars": [],
+    "es": "Añade puntos de datos (x, y) para ajustar este modelo."
+  },
+  "reference-graph_0045": {
+    "en": "That fit has no real values in this window.",
+    "ctx": "row error",
+    "vars": [],
+    "es": "Ese ajuste no tiene valores reales en esta ventana."
+  },
+  "reference-graph_0046": {
+    "en": "That equation has no points in this window.",
+    "ctx": "row error",
+    "vars": [],
+    "es": "Esa ecuación no tiene puntos en esta ventana."
+  },
+  "reference-graph_0047": {
+    "en": "That inequality has no region in this window.",
+    "ctx": "row error",
+    "vars": [],
+    "es": "Esa inecuación no tiene región en esta ventana."
+  },
+  "reference-graph_0048": {
+    "en": "That row is not valid.",
+    "ctx": "row error",
+    "vars": [],
+    "es": "Esa fila no es válida."
+  },
+  "reference-graph_0049": {
+    "en": "That expression has no real values in this range.",
+    "ctx": "error",
+    "vars": [],
+    "es": "Esa expresión no tiene valores reales en este rango."
+  },
+  "reference-graph_0050": {
+    "en": "Bad number \"{raw}\".",
+    "ctx": "parse error",
+    "vars": [
+      "raw"
+    ],
+    "es": "Número no válido \"{raw}\"."
+  },
+  "reference-graph_0051": {
+    "en": "Unsupported character \"{char}\".",
+    "ctx": "parse error",
+    "vars": [
+      "char"
+    ],
+    "es": "Carácter no admitido \"{char}\"."
+  },
+  "reference-graph_0052.one": {
+    "en": "{name} takes {count} value.",
+    "ctx": "parse error.one",
+    "vars": [
+      "name",
+      "count"
+    ],
+    "es": "{name} necesita {count} valor."
+  },
+  "reference-graph_0052.other": {
+    "en": "{name} takes {count} values.",
+    "ctx": "parse error.other",
+    "vars": [
+      "name",
+      "count"
+    ],
+    "es": "{name} necesita {count} valores."
+  },
+  "reference-graph_0053": {
+    "en": "\"{name}\" is not a number.",
+    "ctx": "parse error",
+    "vars": [
+      "name"
+    ],
+    "es": "\"{name}\" no es un número."
+  },
+  "reference-graph_0054": {
+    "en": "{name} takes one value.",
+    "ctx": "parse error",
+    "vars": [
+      "name"
+    ],
+    "es": "{name} necesita un valor."
+  },
+  "reference-graph_0055": {
+    "en": "Unknown name \"{name}\". Use {known} and the listed functions.",
+    "ctx": "parse error",
+    "vars": [
+      "name",
+      "known"
+    ],
+    "es": "Nombre desconocido \"{name}\". Usa {known} y las funciones de la lista."
+  },
+  "reference-graph_0056": {
+    "en": "\"{name}\" is already a built-in name. Pick another one, like f or g.",
+    "ctx": "parse error",
+    "vars": [
+      "name"
+    ],
+    "es": "\"{name}\" ya es un nombre integrado. Elige otro, como f o g."
+  },
+  "reference-graph_0057": {
+    "en": "\"{name}\" is a built-in name. Pick another one, like a or k.",
+    "ctx": "parse error",
+    "vars": [
+      "name"
+    ],
+    "es": "\"{name}\" es un nombre integrado. Elige otro, como a o k."
+  },
+  "reference-graph_0058": {
+    "en": "A parameter value must be a number, like {name} = 2.",
+    "ctx": "parse error",
+    "vars": [
+      "name"
+    ],
+    "es": "El valor de un parámetro debe ser un número, como {name} = 2."
+  },
+  "reference-graph_0059": {
+    "en": "A parametric bound must be a number, like {0 < t < 2pi}: {detail}",
+    "ctx": "parse error",
+    "vars": [
+      "detail"
+    ],
+    "es": "Un límite paramétrico debe ser un número, como {0 < t < 2pi}: {detail}"
+  },
+  "reference-graph_0060": {
+    "en": "Fill needs a continuous curve; this one has gaps where a coordinate is not a number.",
+    "ctx": "error",
+    "vars": [],
+    "es": "El relleno necesita una curva continua; esta tiene huecos donde una coordenada no es un número."
+  },
+  "reference-graph_0061": {
+    "en": "Data row {row} needs two numbers.",
+    "ctx": "parse error",
+    "vars": [
+      "row"
+    ],
+    "es": "La fila de datos {row} necesita dos números."
+  },
+  "reference-graph_0062": {
+    "en": "Unknown function \"{name}\". Define it in an earlier row or use the listed functions.",
+    "ctx": "parse error",
+    "vars": [
+      "name"
+    ],
+    "es": "Función desconocida \"{name}\". Defínela en una fila anterior o usa las funciones de la lista."
+  },
+  "reference-graph_0063": {
+    "en": "Add at least {count} data points to fit {count} parameters.",
+    "ctx": "parse error",
+    "vars": [
+      "count",
+      "count"
+    ],
+    "es": "Añade al menos {count} puntos de datos para ajustar {count} parámetros."
   }
 }

@@ -913,5 +913,210 @@
       "total",
       "name"
     ]
+  },
+  "exam-view_0125": {
+    "en": "Match every item.",
+    "es": "Empareja todos los elementos.",
+    "ctx": "matching question hint",
+    "vars": []
+  },
+  "exam-view_0126": {
+    "en": "Section {n}",
+    "es": "Sección {n}",
+    "ctx": "default section name on the exam plan",
+    "vars": [
+      "n"
+    ]
+  },
+  "exam-view_0127": {
+    "en": "Saving your results...",
+    "es": "Guardando tus resultados...",
+    "ctx": "exam view",
+    "vars": []
+  },
+  "exam-view_0128": {
+    "en": "Getting your questions ready...",
+    "es": "Preparando tus preguntas...",
+    "ctx": "exam view",
+    "vars": []
+  },
+  "exam-view_0129": {
+    "en": "Save test blueprint",
+    "es": "Guardar el plan del test",
+    "ctx": "exam view",
+    "vars": []
+  },
+  "exam-view_0130": {
+    "en": "{section} · Question {n} of {total}",
+    "es": "{section} · Pregunta {n} de {total}",
+    "ctx": "exam bar section meta",
+    "vars": [
+      "section",
+      "n",
+      "total"
+    ]
+  },
+  "exam-view_0131": {
+    "en": "Question {n} of {total}",
+    "es": "Pregunta {n} de {total}",
+    "ctx": "exam bar meta",
+    "vars": [
+      "n",
+      "total"
+    ]
+  },
+  "exam-view_0132": {
+    "en": "Marked for review",
+    "es": "Marcada para repasar",
+    "ctx": "exam view",
+    "vars": []
+  },
+  "exam-view_0133": {
+    "en": "Next",
+    "es": "Siguiente",
+    "ctx": "exam view",
+    "vars": []
+  },
+  "exam-view_0134": {
+    "en": "Next section",
+    "es": "Siguiente sección",
+    "ctx": "exam view",
+    "vars": []
+  },
+  "exam-view_0135": {
+    "en": "Finish the test?",
+    "es": "¿Terminar la prueba?",
+    "ctx": "exam view",
+    "vars": []
+  },
+  "exam-view_0136.one": {
+    "en": "{count} item has no answer. Blank objective items count as wrong and are not logged as attempts; blank written responses stay ungraded.",
+    "es": "{count} elemento no tiene respuesta. Los elementos objetivos en blanco cuentan como fallo y no se registran como intentos; las respuestas escritas en blanco quedan sin calificar.",
+    "ctx": "exam view",
+    "vars": []
+  },
+  "exam-view_0136.other": {
+    "en": "{count} items have no answer. Blank objective items count as wrong and are not logged as attempts; blank written responses stay ungraded.",
+    "es": "{count} elementos no tienen respuesta. Los elementos objetivos en blanco cuentan como fallo y no se registran como intentos; las respuestas escritas en blanco quedan sin calificar.",
+    "ctx": "exam view",
+    "vars": []
+  },
+  "exam-view_0137": {
+    "en": "Submit?",
+    "es": "¿Enviar?",
+    "ctx": "exam view",
+    "vars": []
+  },
+  "exam-view_0138": {
+    "en": "All {count} are answered.",
+    "es": "Los {count} están respondidos.",
+    "ctx": "exam view",
+    "vars": [
+      "count"
+    ]
+  },
+  "exam-view_0139": {
+    "en": "Keep going",
+    "es": "Seguir",
+    "ctx": "exam view",
+    "vars": []
+  },
+  "exam-view_0140": {
+    "en": "Test misses",
+    "es": "Fallos de la prueba",
+    "ctx": "exam view",
+    "vars": []
+  },
+  "exam-view_0141": {
+    "en": "Time's up",
+    "es": "Se acabó el tiempo",
+    "ctx": "exam view",
+    "vars": []
+  },
+  "exam-view_0142": {
+    "en": "Test finished",
+    "es": "Prueba terminada",
+    "ctx": "exam view",
+    "vars": []
+  },
+  "exam-view_0143": {
+    "en": "{correct} of {total} objective correct ({pct})",
+    "es": "{correct} de {total} objetivos correctos ({pct})",
+    "ctx": "exam view",
+    "vars": [
+      "correct",
+      "total",
+      "pct"
+    ]
+  },
+  "exam-view_0144": {
+    "en": "No objective items",
+    "es": "Sin elementos objetivos",
+    "ctx": "exam view",
+    "vars": []
+  },
+  "exam-view_0145.one": {
+    "en": "{count} written response to grade",
+    "es": "{count} respuesta escrita por calificar",
+    "ctx": "exam view",
+    "vars": []
+  },
+  "exam-view_0145.other": {
+    "en": "{count} written responses to grade",
+    "es": "{count} respuestas escritas por calificar",
+    "ctx": "exam view",
+    "vars": []
+  },
+  "exam-view_0146": {
+    "en": "Pass mark {score}% · {result}",
+    "es": "Nota de aprobado {score}% · {result}",
+    "ctx": "exam view",
+    "vars": [
+      "score",
+      "result"
+    ]
+  },
+  "exam-view_0147": {
+    "en": "Passed",
+    "es": "Aprobado",
+    "ctx": "exam view",
+    "vars": []
+  },
+  "exam-view_0148": {
+    "en": "Not passed",
+    "es": "No aprobado",
+    "ctx": "exam view",
+    "vars": []
+  },
+  "exam-view_0149": {
+    "en": "Answered {count}",
+    "es": "Respondidas {count}",
+    "ctx": "exam view",
+    "vars": [
+      "count"
+    ]
+  },
+  "exam-view_0150": {
+    "en": "+ {count} written",
+    "es": "+ {count} escritas",
+    "ctx": "exam view",
+    "vars": [
+      "count"
+    ]
+  },
+  "exam-view_0151": {
+    "en": "{used} used of {allowed}",
+    "es": "{used} usados de {allowed}",
+    "ctx": "exam view",
+    "vars": [
+      "used",
+      "allowed"
+    ]
+  },
+  "exam-view_0152": {
+    "en": "Finish",
+    "es": "Terminar",
+    "ctx": "exam view",
+    "vars": []
   }
 }

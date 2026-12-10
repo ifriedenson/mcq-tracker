@@ -123,34 +123,6 @@
     "vars": [],
     "es": "OpenCode no dio respuesta a la comprobación."
   },
-  "import-complete-modal_opencode_running": {
-    "en": "OpenCode is running",
-    "ctx": "manual",
-    "vars": [],
-    "es": "OpenCode se está ejecutando"
-  },
-  "import-complete-modal_opencode_retry": {
-    "en": "Check OpenCode again",
-    "ctx": "manual",
-    "vars": [],
-    "es": "Volver a comprobar OpenCode"
-  },
-  "import-complete-modal_opencode_failed": {
-    "en": "OpenCode could not be checked: {detail}",
-    "ctx": "manual",
-    "vars": [
-      "detail"
-    ],
-    "es": "No se pudo comprobar OpenCode: {detail}"
-  },
-  "import-complete-modal_delete_failed": {
-    "en": "Could not delete: {detail}.",
-    "ctx": "manual",
-    "vars": [
-      "detail"
-    ],
-    "es": "No se pudo eliminar: {detail}."
-  },
   "import-complete-modal_0021": {
     "en": "Retry skipped ({count})",
     "es": "Reintentar omitidas ({count})",
@@ -166,5 +138,223 @@
     "vars": [
       "detail"
     ]
+  },
+  "import-complete-modal_0023": {
+    "en": "Import undone",
+    "es": "Importación deshecha",
+    "ctx": "import summary heading",
+    "vars": []
+  },
+  "import-complete-modal_0024": {
+    "en": "Import stopped",
+    "es": "Importación detenida",
+    "ctx": "import summary heading",
+    "vars": []
+  },
+  "import-complete-modal_0025": {
+    "en": "Import finished with problems",
+    "es": "La importación terminó con problemas",
+    "ctx": "import summary heading",
+    "vars": []
+  },
+  "import-complete-modal_0026": {
+    "en": "Import complete",
+    "es": "Importación completada",
+    "ctx": "import summary heading",
+    "vars": []
+  },
+  "import-complete-modal_0027.one": {
+    "en": " {count} file failed.",
+    "es": " {count} archivo falló.",
+    "ctx": "import summary sentence",
+    "vars": [
+      "count"
+    ]
+  },
+  "import-complete-modal_0027.other": {
+    "en": " {count} files failed.",
+    "es": " {count} archivos fallaron.",
+    "ctx": "import summary sentence",
+    "vars": [
+      "count"
+    ]
+  },
+  "import-complete-modal_0028.one": {
+    "en": " {count} file produced no notes.",
+    "es": " {count} archivo no produjo notas.",
+    "ctx": "import summary sentence",
+    "vars": [
+      "count"
+    ]
+  },
+  "import-complete-modal_0028.other": {
+    "en": " {count} files produced no notes.",
+    "es": " {count} archivos no produjeron notas.",
+    "ctx": "import summary sentence",
+    "vars": [
+      "count"
+    ]
+  },
+  "import-complete-modal_0029.one": {
+    "en": "Undo removed {count} file from this import. No imported notes were kept.",
+    "es": "Deshacer eliminó {count} archivo de esta importación. No se conservó ninguna nota importada.",
+    "ctx": "import summary sentence",
+    "vars": [
+      "count"
+    ]
+  },
+  "import-complete-modal_0029.other": {
+    "en": "Undo removed {count} files from this import. No imported notes were kept.",
+    "es": "Deshacer eliminó {count} archivos de esta importación. No se conservó ninguna nota importada.",
+    "ctx": "import summary sentence",
+    "vars": [
+      "count"
+    ]
+  },
+  "import-complete-modal_0030.one": {
+    "en": "{count} question note imported from {files}.",
+    "es": "{count} nota de pregunta importada desde {files}.",
+    "ctx": "import summary",
+    "vars": [
+      "count",
+      "files"
+    ]
+  },
+  "import-complete-modal_0030.other": {
+    "en": "{count} question notes imported from {files}.",
+    "es": "{count} notas de pregunta importadas desde {files}.",
+    "ctx": "import summary",
+    "vars": [
+      "count",
+      "files"
+    ]
+  },
+  "import-complete-modal_0031": {
+    "en": "No question notes were imported.",
+    "es": "No se importó ninguna nota de pregunta.",
+    "ctx": "import summary sentence",
+    "vars": []
+  },
+  "import-complete-modal_0032": {
+    "en": "Could not import",
+    "es": "No se pudo importar",
+    "ctx": "import file state",
+    "vars": []
+  },
+  "import-complete-modal_0033": {
+    "en": "Removed by Undo",
+    "es": "Eliminado por Deshacer",
+    "ctx": "import file state",
+    "vars": []
+  },
+  "import-complete-modal_0034.one": {
+    "en": "{count} note",
+    "es": "{count} nota",
+    "ctx": "import file state",
+    "vars": [
+      "count"
+    ]
+  },
+  "import-complete-modal_0034.other": {
+    "en": "{count} notes",
+    "es": "{count} notas",
+    "ctx": "import file state",
+    "vars": [
+      "count"
+    ]
+  },
+  "import-complete-modal_0035": {
+    "en": "Stopped",
+    "es": "Detenido",
+    "ctx": "import file state",
+    "vars": []
+  },
+  "import-complete-modal_0036": {
+    "en": "No questions found",
+    "es": "No se encontraron preguntas",
+    "ctx": "import file state",
+    "vars": []
+  },
+  "import-complete-modal_0037": {
+    "en": "File",
+    "es": "Archivo",
+    "ctx": "import file name fallback",
+    "vars": []
+  },
+  "import-complete-modal_0038": {
+    "en": "Delete the source PDF copy, pictures and question notes saved under this import folder.",
+    "es": "Elimina la copia del PDF de origen, las imágenes y las notas de pregunta guardadas en esta carpeta de importación.",
+    "ctx": "import delete button tooltip",
+    "vars": []
+  },
+  "import-complete-modal_0039.one": {
+    "en": "Deleted {count} file under {folder}.",
+    "es": "Se eliminó {count} archivo en {folder}.",
+    "ctx": "import delete notice",
+    "vars": [
+      "count",
+      "folder"
+    ]
+  },
+  "import-complete-modal_0039.other": {
+    "en": "Deleted {count} files under {folder}.",
+    "es": "Se eliminaron {count} archivos en {folder}.",
+    "ctx": "import delete notice",
+    "vars": [
+      "count",
+      "folder"
+    ]
+  },
+  "import-complete-modal_0040": {
+    "en": "Deleted {folder}.",
+    "es": "Se eliminó {folder}.",
+    "ctx": "import delete notice",
+    "vars": [
+      "folder"
+    ]
+  },
+  "import-complete-modal_0041.one": {
+    "en": "1 file",
+    "es": "1 archivo",
+    "ctx": "file count",
+    "vars": [
+      "count"
+    ]
+  },
+  "import-complete-modal_0041.other": {
+    "en": "{count} files",
+    "es": "{count} archivos",
+    "ctx": "file count",
+    "vars": [
+      "count"
+    ]
+  },
+  "import-complete-modal_delete_failed": {
+    "en": "Could not delete: {detail}.",
+    "ctx": "manual",
+    "vars": [
+      "detail"
+    ],
+    "es": "No se pudo eliminar: {detail}."
+  },
+  "import-complete-modal_opencode_failed": {
+    "en": "OpenCode could not be checked: {detail}",
+    "ctx": "manual",
+    "vars": [
+      "detail"
+    ],
+    "es": "No se pudo comprobar OpenCode: {detail}"
+  },
+  "import-complete-modal_opencode_retry": {
+    "en": "Check OpenCode again",
+    "ctx": "manual",
+    "vars": [],
+    "es": "Volver a comprobar OpenCode"
+  },
+  "import-complete-modal_opencode_running": {
+    "en": "OpenCode is running",
+    "ctx": "manual",
+    "vars": [],
+    "es": "OpenCode se está ejecutando"
   }
 }

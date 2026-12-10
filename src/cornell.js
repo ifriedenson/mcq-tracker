@@ -15,6 +15,7 @@
  * The block is read-only. Recall mode only hides notes in the current view.
  */
 const { str } = require("./util");
+const { t } = require("./strings");
 
 function clean(value) {
   return str(value).replace(/\s+/g, " ").trim();
@@ -60,7 +61,7 @@ function parseCornellNote(source) {
     const noteMatch = line.match(/^(?:note|notes)\s*[:=]\s*(.*)$/i);
     if (noteMatch) {
       if (!current) {
-        issues.push("Add a Cue: line before each Note: line.");
+        issues.push(t("cornell_0001"));
         field = "";
         continue;
       }
@@ -71,7 +72,7 @@ function parseCornellNote(source) {
     const marginMatch = line.match(/^(?:margin|margin-note|aside)\s*[:=]\s*(.*)$/i);
     if (marginMatch) {
       if (!current) {
-        issues.push("Add a Cue: line before each Margin: line.");
+        issues.push(t("cornell_0002"));
         field = "";
         continue;
       }
@@ -91,19 +92,19 @@ function parseCornellNote(source) {
     else if (field === "cue" && current) append(current.cue, line);
     else if (field === "note" && current) append(current.note, line);
     else if (field === "margin" && current) append(current.margin, line);
-    else issues.push(`Could not read "${line.slice(0, 60)}". Use Title, Course, Cue, Note, Margin or Summary.`);
+    else issues.push(t("cornell_0003", { line: line.slice(0, 60) }));
   }
 
   const rows = cues.map((row, index) => {
     const cue = clean(row.cue.join(" "));
     const note = clean(row.note.join(" "));
     const margin = clean(row.margin.join(" "));
-    if (!cue) issues.push(`Cue ${index + 1} is empty.`);
-    if (!note) issues.push(`Cue ${index + 1} has no Note.`);
+    if (!cue) issues.push(t("cornell_0004", { index: index + 1 }));
+    if (!note) issues.push(t("cornell_0005", { index: index + 1 }));
     return { cue, note, margin };
   });
-  if (!rows.length) issues.push("Add at least one Cue: and Note: pair.");
-  if (!title.length) issues.push("Add a Title: line.");
+  if (!rows.length) issues.push(t("cornell_0006"));
+  if (!title.length) issues.push(t("cornell_0007"));
 
   return {
     title: clean(title.join(" ")),
@@ -118,7 +119,7 @@ function parseCornellNote(source) {
 function buildCornellBlockSource(input) {
   const data = input && typeof input === "object" ? input : {};
   const cues = Array.isArray(data.cues) ? data.cues : [];
-  const lines = [`Title: ${clean(data.title) || "Untitled Cornell note"}`];
+  const lines = [`Title: ${clean(data.title) || t("cornell_0008")}`];
   if (clean(data.course)) lines.push(`Course: ${clean(data.course)}`);
   for (const row of cues) {
     if (!row || (!clean(row.cue) && !clean(row.note))) continue;
@@ -132,20 +133,20 @@ function buildCornellBlockSource(input) {
 
 function cornellTemplate(title, course) {
   return buildCornellBlockSource({
-    title: clean(title) || "Untitled Cornell note",
+    title: clean(title) || t("cornell_0008"),
     course: clean(course),
     cues: [
-      { cue: "What is the main idea?", note: "Write the answer here after class.", margin: "Add a key term or page number." },
-      { cue: "What detail is easy to confuse?", note: "Add the distinction or example." },
+      { cue: t("cornell_0009"), note: t("cornell_0010"), margin: t("cornell_0011") },
+      { cue: t("cornell_0012"), note: t("cornell_0013") },
     ],
-    summary: "Summarise the note in two or three sentences.",
+    summary: t("cornell_0014"),
   });
 }
 
 function buildCornellNote(title, course, now) {
   const date = now instanceof Date ? now : new Date();
   const day = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
-  const heading = clean(title) || "Untitled Cornell note";
+  const heading = clean(title) || t("cornell_0008");
   return [
     "---",
     "cornell: true",

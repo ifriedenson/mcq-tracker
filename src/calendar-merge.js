@@ -12,12 +12,13 @@ const studyWorkspace = require("./study-workspace");
 const timeBlocks = require("./time-blocks");
 const { t, tp } = require("./strings");
 
+/* Labels read at paint time, so a language switch is live. */
 const LAYERS = [
-  { id: "classes", label: t("calendar-merge_0001"), ariaKey: "calendar-merge_0006" },
-  { id: "planned", label: t("calendar-merge_0002"), ariaKey: "calendar-merge_0007" },
-  { id: "events", label: t("calendar-merge_0003"), ariaKey: "calendar-merge_0008" },
-  { id: "review", label: t("calendar-merge_0004"), ariaKey: "calendar-merge_0009" },
-  { id: "tasks", label: t("calendar-merge_0005"), ariaKey: "calendar-merge_0010" },
+  { id: "classes", get label() { return t("calendar-merge_0001"); }, ariaKey: "calendar-merge_0006" },
+  { id: "planned", get label() { return t("calendar-merge_0002"); }, ariaKey: "calendar-merge_0007" },
+  { id: "events", get label() { return t("calendar-merge_0003"); }, ariaKey: "calendar-merge_0008" },
+  { id: "review", get label() { return t("calendar-merge_0004"); }, ariaKey: "calendar-merge_0009" },
+  { id: "tasks", get label() { return t("calendar-merge_0005"); }, ariaKey: "calendar-merge_0010" },
 ];
 
 const LAYER_IDS = LAYERS.map((layer) => layer.id);

@@ -147,7 +147,7 @@ function renderSurface(surface, options) {
   const opts = options || {};
   const width = clamp(Math.round(Number(opts.width) || 240), 32, 640);
   const height = clamp(Math.round(Number(opts.height) || 150), 24, 420);
-  if (width * height > MAX_PIXELS) throw new Error(`That 3D image is too large; the limit is ${MAX_PIXELS} pixels.`);
+  if (width * height > MAX_PIXELS) throw new Error(t("graph-3d_image_too_large", { limit: MAX_PIXELS }));
   const bounds = normalizeBounds(opts.bounds);
   const camera = normalizeCamera(opts.camera);
   const basis = cameraBasis(camera);
@@ -206,7 +206,12 @@ function renderSurface(surface, options) {
     hits,
     mode: surface.mode,
     expression: surface.text,
-    summary: `3D ${surface.mode} surface ${surface.text} with ${hits} visible samples at ${width} by ${height}.`,
+    summary: t(/* i18n-allow-dynamic */ surface.mode === "implicit" ? "graph-3d_summary_implicit" : "graph-3d_summary_explicit", {
+      expression: surface.text,
+      samples: hits,
+      width,
+      height,
+    }),
   };
 }
 
@@ -228,15 +233,15 @@ function parsePoints(text) {
   if (!source) return [];
   return source.split(/[;\n]+/).map((entry) => entry.trim()).filter(Boolean).map((entry) => {
     const parts = entry.split(/[,\s]+/).map(Number);
-    if (parts.length !== 3 || parts.some((value) => !Number.isFinite(value))) throw new Error(`Point "${entry}" needs three finite coordinates.`);
+    if (parts.length !== 3 || parts.some((value) => !Number.isFinite(value))) throw new Error(t("graph-3d_point_coords", { point: entry }));
     return { x: parts[0], y: parts[1], z: parts[2] };
   });
 }
 
 const LOD_LEVELS = {
-  draft: { label: t("graph-3d_0001"), steps: 36, samples: 60 },
-  balanced: { label: t("graph-3d_0002"), steps: 64, samples: 160 },
-  high: { label: t("graph-3d_0003"), steps: 120, samples: 300 },
+  draft: { get label() { return t("graph-3d_0001"); }, steps: 36, samples: 60 },
+  balanced: { get label() { return t("graph-3d_0002"); }, steps: 64, samples: 160 },
+  high: { get label() { return t("graph-3d_0003"); }, steps: 120, samples: 300 },
 };
 const MAX_CURVES = 8;
 const MAX_CURVE_SAMPLES = 400;
@@ -370,7 +375,7 @@ function drawPointsOverlay(ctx, points, camera, width, height) {
 function curveSummary(curves, options) {
   const count = Array.isArray(curves) ? curves.length : 0;
   const lod = lodSettings((options || {}).lod);
-  return `${count} 3D curve${count === 1 ? "" : "s"} at ${lod.label.toLowerCase()} detail.`;
+  return tp("graph-3d_curve_summary", count, { count, detail: lod.label.toLowerCase() });
 }
 
 module.exports = {

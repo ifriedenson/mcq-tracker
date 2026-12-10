@@ -7,6 +7,7 @@
  * bundled subset. No provider, network request or package dependency is used.
  */
 const { str } = require("./util");
+const { t } = require("./strings");
 
 const DATA_FILES = ["data.noun", "data.verb", "data.adj", "data.adv"];
 const DEFAULT_FOLDER = "WordNet";
@@ -18,40 +19,49 @@ const MAX_RESULTS = 40;
 const MAX_FILE_CHARS = 64 * 1024 * 1024;
 const MAX_TOTAL_CHARS = 128 * 1024 * 1024;
 
-const POS_LABELS = { n: "Noun", v: "Verb", a: "Adjective", r: "Adverb" };
+/** Labels read at use time, so a language switch is live. */
+function keyedLabels(keys) {
+  const labels = {};
+  for (const [symbol, key] of Object.entries(keys)) {
+    Object.defineProperty(labels, symbol, { enumerable: true, get: () => t(key) }); // i18n-allow-dynamic: key comes from the keyed table literal
+  }
+  return labels;
+}
+
+const POS_LABELS = keyedLabels({ n: "wordnet_0033", v: "wordnet_0034", a: "wordnet_0035", r: "wordnet_0036" });
 const POS_ORDER = { n: 0, v: 1, a: 2, r: 3 };
 
 /* Pointer symbols used by the WordNet data files. An unknown symbol is shown
    as-is rather than hidden, so a new database version cannot silently lose a
    relationship. */
-const RELATION_LABELS = {
-  "!": "Antonym",
-  "@": "Hypernym",
-  "@i": "Instance hypernym",
-  "~": "Hyponym",
-  "~i": "Instance hyponym",
-  "#m": "Member holonym",
-  "#s": "Substance holonym",
-  "#p": "Part holonym",
-  "%m": "Member meronym",
-  "%s": "Substance meronym",
-  "%p": "Part meronym",
-  "=": "Attribute",
-  "+": "Derivationally related",
-  ";c": "Domain topic",
-  ";r": "Domain region",
-  ";u": "Domain usage",
-  "-c": "Domain topic",
-  "-r": "Domain region",
-  "-u": "Domain usage",
-  "*": "Entailment",
-  ">": "Cause",
-  "^": "Also see",
-  "$": "Verb group",
-  "&": "Similar to",
-  "<": "Participle",
-  "\\": "Pertainym",
-};
+const RELATION_LABELS = keyedLabels({
+  "!": "wordnet_0007",
+  "@": "wordnet_0008",
+  "@i": "wordnet_0009",
+  "~": "wordnet_0010",
+  "~i": "wordnet_0011",
+  "#m": "wordnet_0012",
+  "#s": "wordnet_0013",
+  "#p": "wordnet_0014",
+  "%m": "wordnet_0015",
+  "%s": "wordnet_0016",
+  "%p": "wordnet_0017",
+  "=": "wordnet_0018",
+  "+": "wordnet_0019",
+  ";c": "wordnet_0020",
+  ";r": "wordnet_0021",
+  ";u": "wordnet_0022",
+  "-c": "wordnet_0023",
+  "-r": "wordnet_0024",
+  "-u": "wordnet_0025",
+  "*": "wordnet_0026",
+  ">": "wordnet_0027",
+  "^": "wordnet_0028",
+  "$": "wordnet_0029",
+  "&": "wordnet_0030",
+  "<": "wordnet_0031",
+  "\\": "wordnet_0032",
+});
 
 function asObject(value) {
   return value && typeof value === "object" && !Array.isArray(value) ? value : {};
@@ -180,11 +190,11 @@ function buildWordNetIndex(input) {
   for (const file of files) {
     if (!file.text) continue;
     if (characters + file.text.length > MAX_TOTAL_CHARS) {
-      return { ok: false, reason: "too_large", message: `The WordNet files are larger than the ${Math.round(MAX_TOTAL_CHARS / 1048576)} MB import limit.` };
+      return { ok: false, reason: "too_large", message: t("wordnet_0001", { mb: Math.round(MAX_TOTAL_CHARS / 1048576) }) };
     }
     characters += file.text.length;
     if (file.text.length > MAX_FILE_CHARS) {
-      return { ok: false, reason: "too_large", message: `${file.name} is larger than the ${Math.round(MAX_FILE_CHARS / 1048576)} MB per-file limit.` };
+      return { ok: false, reason: "too_large", message: t("wordnet_0002", { file: file.name, mb: Math.round(MAX_FILE_CHARS / 1048576) }) };
     }
     if (file.name && !seenFiles.has(file.name)) {
       seenFiles.add(file.name);
@@ -226,7 +236,7 @@ function buildWordNetIndex(input) {
     return {
       ok: false,
       reason: "empty",
-      message: "No WordNet synsets were found. Add data.noun, data.verb, data.adj and data.adv from a WordNet 3.x database.",
+      message: t("wordnet_0003"),
     };
   }
 
@@ -236,13 +246,11 @@ function buildWordNetIndex(input) {
     for (const pointer of synset.pointers) {
       const target = synsets.get(`${pointer.targetPos}:${pointer.target}`);
       if (!target || target.key === synset.key) continue;
-      const label = RELATION_LABELS[pointer.symbol] || pointer.symbol;
-      const signature = `${label}|${target.words.join("|")}`;
+      const signature = `${pointer.symbol}|${target.words.join("|")}`;
       if (seen.has(signature)) continue;
       seen.add(signature);
       synset.relations.push({
         symbol: pointer.symbol,
-        label,
         words: target.words.slice(0, 12),
         gloss: target.gloss,
       });
@@ -306,7 +314,7 @@ function resolveSense(index, ref) {
     gloss: synset.gloss,
     synonyms: synset.words.slice(),
     relations: synset.relations.map((relation) => ({
-      label: relation.label,
+      label: RELATION_LABELS[relation.symbol] || relation.symbol,
       words: relation.words.slice(),
       gloss: relation.gloss,
     })),
@@ -319,10 +327,10 @@ function resolveSense(index, ref) {
  */
 function lookupWord(index, query, limit) {
   if (!index || !index.ok) {
-    return { ok: false, reason: "not_loaded", message: "Import or load a WordNet database first." };
+    return { ok: false, reason: "not_loaded", message: t("wordnet_0004") };
   }
   const word = normalizeWord(query);
-  if (!word) return { ok: false, reason: "query", message: "Type a word to look up." };
+  if (!word) return { ok: false, reason: "query", message: t("wordnet_0005") };
   const refs = index.entries.get(word);
   if (!refs || !refs.length) {
     return {
@@ -330,7 +338,7 @@ function lookupWord(index, query, limit) {
       reason: "missing",
       word,
       suggestions: searchWords(index, word, 8),
-      message: `No WordNet entry for "${word}".`,
+      message: t("wordnet_0006", { word }),
     };
   }
   const max = Math.max(1, Math.min(MAX_RESULTS, Math.round(Number(limit) || 20)));

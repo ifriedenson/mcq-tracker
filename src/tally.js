@@ -6,6 +6,7 @@
  * current session.
  */
 const { hashString, str } = require("./util");
+const { t } = require("./strings");
 
 const MAX_SESSIONS = 300;
 const MAX_COUNT = 1000000;
@@ -28,7 +29,7 @@ function cleanLabel(value, fallback) {
 function parseStep(value, issues, lineNo, key) {
   const number = Number(str(value).trim());
   if (!Number.isInteger(number) || number < 1 || number > MAX_STEP) {
-    issues.push(`Line ${lineNo}: ${key} must be a whole number from 1 to ${MAX_STEP}.`);
+    issues.push(t("tally_0004", { line: lineNo, key, max: MAX_STEP }));
     return null;
   }
   return number;
@@ -37,9 +38,9 @@ function parseStep(value, issues, lineNo, key) {
 /** Parse the optional `key: value` header. Labels are plain text, never HTML. */
 function parseTallyBlock(source) {
   const parsed = {
-    title: "Tally",
-    correct: "Correct",
-    incorrect: "Incorrect",
+    title: t("tally_0001"),
+    correct: t("tally_0002"),
+    incorrect: t("tally_0003"),
     steps: DEFAULT_STEPS.slice(),
     step: DEFAULT_STEP,
     id: "",
@@ -55,20 +56,20 @@ function parseTallyBlock(source) {
     if (!line || line.startsWith("//")) continue;
     const match = line.match(/^([A-Za-z][A-Za-z-]*)\s*:\s*(.*)$/);
     if (!match) {
-      parsed.issues.push(`Line ${lineNo}: use "key: value", or remove this line.`);
+      parsed.issues.push(t("tally_0005", { line: lineNo }));
       continue;
     }
     const key = match[1].toLowerCase();
     const value = match[2].trim();
     if (key === "title") {
-      parsed.title = cleanLabel(value, "Tally");
-      if (!value) parsed.issues.push(`Line ${lineNo}: title cannot be empty.`);
+      parsed.title = cleanLabel(value, t("tally_0001"));
+      if (!value) parsed.issues.push(t("tally_0006", { line: lineNo }));
     } else if (key === "correct") {
-      parsed.correct = cleanLabel(value, "Correct");
-      if (!value) parsed.issues.push(`Line ${lineNo}: correct label cannot be empty.`);
+      parsed.correct = cleanLabel(value, t("tally_0002"));
+      if (!value) parsed.issues.push(t("tally_0007", { line: lineNo }));
     } else if (key === "incorrect") {
-      parsed.incorrect = cleanLabel(value, "Incorrect");
-      if (!value) parsed.issues.push(`Line ${lineNo}: incorrect label cannot be empty.`);
+      parsed.incorrect = cleanLabel(value, t("tally_0003"));
+      if (!value) parsed.issues.push(t("tally_0008", { line: lineNo }));
     } else if (key === "step") {
       explicitStep = parseStep(value, parsed.issues, lineNo, "step");
     } else if (key === "steps") {
@@ -78,22 +79,22 @@ function parseTallyBlock(source) {
         const step = parseStep(item, parsed.issues, lineNo, "steps");
         if (step !== null && !steps.includes(step)) steps.push(step);
       }
-      if (!steps.length) parsed.issues.push(`Line ${lineNo}: add at least one step from 1 to ${MAX_STEP}.`);
+      if (!steps.length) parsed.issues.push(t("tally_0009", { line: lineNo, max: MAX_STEP }));
       else if (steps.length > MAX_STEPS) {
-        parsed.issues.push(`Line ${lineNo}: use at most ${MAX_STEPS} step sizes.`);
+        parsed.issues.push(t("tally_0010", { line: lineNo, max: MAX_STEPS }));
         explicitSteps = steps.slice(0, MAX_STEPS);
       } else explicitSteps = steps;
     } else if (key === "id") {
       parsed.id = str(value).trim().slice(0, 80);
-      if (!parsed.id) parsed.issues.push(`Line ${lineNo}: id cannot be empty.`);
+      if (!parsed.id) parsed.issues.push(t("tally_0011", { line: lineNo }));
     } else {
-      parsed.issues.push(`Line ${lineNo}: "${match[1]}" is not a tally setting. Use title, correct, incorrect, step, steps or id.`);
+      parsed.issues.push(t("tally_0012", { line: lineNo, key: match[1] }));
     }
   }
   if (explicitSteps && explicitSteps.length) parsed.steps = explicitSteps;
   if (explicitStep !== null) {
     if (!parsed.steps.includes(explicitStep)) {
-      if (parsed.steps.length >= MAX_STEPS) parsed.issues.push(`Add at most ${MAX_STEPS} step sizes, including the default step.`);
+      if (parsed.steps.length >= MAX_STEPS) parsed.issues.push(t("tally_0013", { max: MAX_STEPS }));
       else parsed.steps.push(explicitStep);
     }
     parsed.step = explicitStep;

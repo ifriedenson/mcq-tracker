@@ -10,17 +10,17 @@ const { t, tp } = require("./strings");
 /* ---------------------------------------------- Direct API chat (works on phones) */
 
 const API_PRESETS = {
-  anthropic: { label: t("api-client_0001"), kind: "anthropic", base: "https://api.anthropic.com", defaultModel: "claude-sonnet-5-5" },
-  openai: { label: t("api-client_0002"), kind: "openai", base: "https://api.openai.com/v1", defaultModel: "" },
-  openrouter: { label: t("api-client_0003"), kind: "openai", base: "https://openrouter.ai/api/v1", defaultModel: "" },
-  together: { label: t("api-client_0004"), kind: "openai", base: "https://api.together.xyz/v1", defaultModel: "" },
-  google: { label: t("api-client_0005"), kind: "openai", base: "https://generativelanguage.googleapis.com/v1beta/openai", defaultModel: "" },
-  qwen: { label: t("api-client_0006"), kind: "openai", base: "https://dashscope-intl.aliyuncs.com/compatible-mode/v1", defaultModel: "qwen-plus" },
-  ollama: { label: t("api-client_0007"), kind: "openai", base: "http://localhost:11434/v1", defaultModel: "", noKey: true, local: true },
-  lmstudio: { label: t("api-client_0008"), kind: "openai", base: "http://localhost:1234/v1", defaultModel: "", noKey: true, local: true },
-  llamacpp: { label: t("api-client_0009"), kind: "openai", base: "http://localhost:9931/v1", defaultModel: "", noKey: true, local: true },
-  jan: { label: t("api-client_0010"), kind: "openai", base: "http://127.0.0.1:1337/v1", defaultModel: "", noKey: true, local: true },
-  custom: { label: t("api-client_0011"), kind: "openai", base: "", defaultModel: "" },
+  anthropic: { get label() { return t("api-client_0001"); }, kind: "anthropic", base: "https://api.anthropic.com", defaultModel: "claude-sonnet-5-5" },
+  openai: { get label() { return t("api-client_0002"); }, kind: "openai", base: "https://api.openai.com/v1", defaultModel: "" },
+  openrouter: { get label() { return t("api-client_0003"); }, kind: "openai", base: "https://openrouter.ai/api/v1", defaultModel: "" },
+  together: { get label() { return t("api-client_0004"); }, kind: "openai", base: "https://api.together.xyz/v1", defaultModel: "" },
+  google: { get label() { return t("api-client_0005"); }, kind: "openai", base: "https://generativelanguage.googleapis.com/v1beta/openai", defaultModel: "" },
+  qwen: { get label() { return t("api-client_0006"); }, kind: "openai", base: "https://dashscope-intl.aliyuncs.com/compatible-mode/v1", defaultModel: "qwen-plus" },
+  ollama: { get label() { return t("api-client_0007"); }, kind: "openai", base: "http://localhost:11434/v1", defaultModel: "", noKey: true, local: true },
+  lmstudio: { get label() { return t("api-client_0008"); }, kind: "openai", base: "http://localhost:1234/v1", defaultModel: "", noKey: true, local: true },
+  llamacpp: { get label() { return t("api-client_0009"); }, kind: "openai", base: "http://localhost:9931/v1", defaultModel: "", noKey: true, local: true },
+  jan: { get label() { return t("api-client_0010"); }, kind: "openai", base: "http://127.0.0.1:1337/v1", defaultModel: "", noKey: true, local: true },
+  custom: { get label() { return t("api-client_0011"); }, kind: "openai", base: "", defaultModel: "" },
 };
 
 function friendlyApiError(e) {

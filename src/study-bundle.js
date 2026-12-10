@@ -19,7 +19,8 @@ const FOLDER_PREFIX = "mcq-folder";
 
 function safeDay(value) {
   const text = str(value).trim();
-  return /^\d{4}-\d{2}-\d{2}$/.test(text) ? text : t("study-bundle_0001");
+  // A file-name segment stays English in both languages, like the bundle prefix.
+  return /^\d{4}-\d{2}-\d{2}$/.test(text) ? text : "export";
 }
 
 function bundleFileName(date) {
@@ -65,19 +66,25 @@ function bundleNotePath(prefix, vaultPath, used, extension) {
 
 function bundleReadme(manifest) {
   const counts = manifest.counts || {};
-  const scope = str(manifest.folder).trim() ? ` from the \`${manifest.folder}\` folder` : "";
+  const questions = Number(counts.questions) || 0;
+  const cards = Number(counts.cards) || 0;
+  const scope = str(manifest.folder).trim() ? t("study-bundle_0004", { folder: manifest.folder }) : "";
   return [
-    "# MCQ Tracker study bundle",
+    t("study-bundle_0002"),
     "",
-    `Exported ${manifest.exported}${scope} with MCQ Tracker ${manifest.plugin_version || "(development build)"}.`,
+    t("study-bundle_0003", {
+      date: manifest.exported,
+      scope,
+      version: manifest.plugin_version || t("study-bundle_0008"),
+    }),
     "",
-    `- ${counts.questions} question note${counts.questions === 1 ? "" : "s"} under \`questions/\``,
-    `- ${counts.cards} card note${counts.cards === 1 ? "" : "s"} under \`cards/\``,
+    `- ${tp("study-bundle_readme_question", questions, { count: questions })}`,
+    `- ${tp("study-bundle_readme_card", cards, { count: cards })}`,
     "",
-    "Every note is an unchanged Markdown copy, so its properties (including `history`, `next_review` and `srs`) are preserved.",
-    "To restore, extract the folder back into a vault and rescan; the notes are ordinary question and card notes.",
+    t("study-bundle_0005"),
+    t("study-bundle_0006"),
     "",
-    "`manifest.json` records each original vault path. Images, audio and PDFs stay in the vault and are not bundled.",
+    t("study-bundle_0007"),
     "",
   ].join("\n");
 }

@@ -473,5 +473,235 @@
     "es": "Biología | 2026-11-02 | Respiración celular | glucólisis, ciclo de Krebs",
     "ctx": "pass-2 conversion (human)",
     "vars": []
+  },
+  "study-tools-view_0066": {
+    "en": "open goals",
+    "es": "objetivos abiertos",
+    "ctx": "overview stat label",
+    "vars": []
+  },
+  "study-tools-view_0067": {
+    "en": "lectures logged",
+    "es": "clases registradas",
+    "ctx": "overview stat label",
+    "vars": []
+  },
+  "study-tools-view_0068": {
+    "en": "Ready",
+    "es": "Listo",
+    "ctx": "overview stat value",
+    "vars": []
+  },
+  "study-tools-view_0069": {
+    "en": "Cornell notes",
+    "es": "Notas Cornell",
+    "ctx": "overview stat label",
+    "vars": []
+  },
+  "study-tools-view_0070": {
+    "en": "Capture",
+    "es": "Captura",
+    "ctx": "guide step title",
+    "vars": []
+  },
+  "study-tools-view_0071": {
+    "en": "Log a lecture after class or set one concrete study goal.",
+    "es": "Registra una clase después de la lección o fija un objetivo concreto.",
+    "ctx": "guide step copy",
+    "vars": []
+  },
+  "study-tools-view_0072": {
+    "en": "Review",
+    "es": "Repasa",
+    "ctx": "guide step title",
+    "vars": []
+  },
+  "study-tools-view_0073": {
+    "en": "Use Cornell cues in your notes to test recall instead of rereading.",
+    "es": "Usa las pistas Cornell de tus notas para comprobar la memoria en lugar de releer.",
+    "ctx": "guide step copy",
+    "vars": []
+  },
+  "study-tools-view_0074": {
+    "en": "Continue",
+    "es": "Continúa",
+    "ctx": "guide step title",
+    "vars": []
+  },
+  "study-tools-view_0075": {
+    "en": "Today surfaces the next lecture and open goal so you know where to start.",
+    "es": "Hoy muestra la próxima clase y el objetivo abierto para que sepas por dónde empezar.",
+    "ctx": "guide step copy",
+    "vars": []
+  },
+  "study-tools-view_0076": {
+    "en": "Goal",
+    "es": "Objetivo",
+    "ctx": "goal form field label",
+    "vars": []
+  },
+  "study-tools-view_0077": {
+    "en": "Course",
+    "es": "Curso",
+    "ctx": "form field label",
+    "vars": []
+  },
+  "study-tools-view_0078": {
+    "en": "Target minutes",
+    "es": "Minutos objetivo",
+    "ctx": "goal form field label",
+    "vars": []
+  },
+  "study-tools-view_0079": {
+    "en": "Due date",
+    "es": "Fecha límite",
+    "ctx": "goal form field label",
+    "vars": []
+  },
+  "study-tools-view_0080": {
+    "en": "Date",
+    "es": "Fecha",
+    "ctx": "lecture form field label",
+    "vars": []
+  },
+  "study-tools-view_0081": {
+    "en": "Lecture",
+    "es": "Clase",
+    "ctx": "lecture form field label",
+    "vars": []
+  },
+  "study-tools-view_0082": {
+    "en": "Topics",
+    "es": "Temas",
+    "ctx": "lecture form field label",
+    "vars": []
+  },
+  "study-tools-view_0083": {
+    "en": "Title",
+    "es": "Título",
+    "ctx": "Cornell form field label",
+    "vars": []
+  },
+  "study-tools-view_0084": {
+    "en": "Finish the biology unit 3 practice set",
+    "es": "Terminar la serie de práctica de la unidad 3 de biología",
+    "ctx": "goal title example",
+    "vars": []
+  },
+  "study-tools-view_0085": {
+    "en": "Biology",
+    "es": "Biología",
+    "ctx": "course example",
+    "vars": []
+  },
+  "study-tools-view_0086": {
+    "en": "Cellular respiration",
+    "es": "Respiración celular",
+    "ctx": "lecture title example",
+    "vars": []
+  },
+  "study-tools-view_0087": {
+    "en": "glycolysis, Krebs cycle",
+    "es": "glucólisis, ciclo de Krebs",
+    "ctx": "lecture topics example",
+    "vars": []
+  },
+  "study-tools-view_0088": {
+    "en": "Add a goal name first.",
+    "es": "Primero añade un nombre de objetivo.",
+    "ctx": "goal form message",
+    "vars": []
+  },
+  "study-tools-view_0089": {
+    "en": "Goal added.",
+    "es": "Objetivo añadido.",
+    "ctx": "goal form message",
+    "vars": []
+  },
+  "study-tools-view_0090": {
+    "en": "Exam goal added.",
+    "es": "Objetivo de examen añadido.",
+    "ctx": "goal form message",
+    "vars": []
+  },
+  "study-tools-view_0091": {
+    "en": "Add a course, a real date and a lecture title.",
+    "es": "Añade un curso, una fecha real y un título de clase.",
+    "ctx": "lecture form message",
+    "vars": []
+  },
+  "study-tools-view_0092": {
+    "en": "Lecture added.",
+    "es": "Clase añadida.",
+    "ctx": "lecture form message",
+    "vars": []
+  },
+  "study-tools-view_0093": {
+    "en": "No lectures were added.",
+    "es": "No se añadió ninguna clase.",
+    "ctx": "bulk lecture message",
+    "vars": []
+  },
+  "study-tools-view_0094.one": {
+    "en": "Added {count} lecture.",
+    "es": "Se añadió {count} clase.",
+    "ctx": "bulk lecture message",
+    "vars": [
+      "count"
+    ]
+  },
+  "study-tools-view_0094.other": {
+    "en": "Added {count} lectures.",
+    "es": "Se añadieron {count} clases.",
+    "ctx": "bulk lecture message",
+    "vars": [
+      "count"
+    ]
+  },
+  "study-tools-view_0095": {
+    "en": "Add a title first.",
+    "es": "Primero añade un título.",
+    "ctx": "Cornell form message",
+    "vars": []
+  },
+  "study-tools-view_0096": {
+    "en": "Created {path}.",
+    "es": "Se creó {path}.",
+    "ctx": "Cornell note message",
+    "vars": [
+      "path"
+    ]
+  },
+  "study-tools-view_0097.one": {
+    "en": "{count} card",
+    "es": "{count} tarjeta",
+    "ctx": "generated card count",
+    "vars": [
+      "count"
+    ]
+  },
+  "study-tools-view_0097.other": {
+    "en": "{count} cards",
+    "es": "{count} tarjetas",
+    "ctx": "generated card count",
+    "vars": [
+      "count"
+    ]
+  },
+  "study-tools-view_0098.one": {
+    "en": "{count} question",
+    "es": "{count} pregunta",
+    "ctx": "generated question count",
+    "vars": [
+      "count"
+    ]
+  },
+  "study-tools-view_0098.other": {
+    "en": "{count} questions",
+    "es": "{count} preguntas",
+    "ctx": "generated question count",
+    "vars": [
+      "count"
+    ]
   }
 }

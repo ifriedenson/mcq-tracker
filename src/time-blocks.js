@@ -35,13 +35,13 @@ const DEFAULT_DROP_TITLE = "New block";
 
 /** The guided tour's copy. Original text: no Kairos prose is reused. */
 const TIME_BLOCK_TOUR = [
-  { title: "Start in Day", body: "Time blocks opens on Day. A block owns a span of time and the work you put inside it lives as tasks." },
-  { title: "Draw a block", body: "Press empty timeline space and drag down, with a mouse or a finger. Times snap to 15 minutes; release to create the block." },
-  { title: "Move and resize", body: "Drag a block to shift it, or drag its bottom edge to make it longer or shorter. In Week, drag a block or a task onto another day to move it there. Without a mouse, open Edit on the block or on the task row and type the day; Undo puts it back the same way a drag does." },
-  { title: "Cycle a task", body: "Click a task box to move it through open, half-done and done. Right-click, or long-press on touch, to cancel it instead." },
-  { title: "Let routines help", body: "A routine is an offer, not an automatic write. Add the day's missing routines, and regenerate the day when its plan changes." },
-  { title: "Park work in the Backlog", body: "Put an intention in the Backlog, then place it on a date. Open study tasks you already have appear there too." },
-  { title: "Keep it as Markdown", body: "Write the day's Schedule, Routines.md, Backlog.md or project files. They stay plain Markdown and YAML that you can edit by hand." },
+  { get title() { return t("time-blocks_0015"); }, get body() { return t("time-blocks_0022"); } },
+  { get title() { return t("time-blocks_0016"); }, get body() { return t("time-blocks_0023"); } },
+  { get title() { return t("time-blocks_0017"); }, get body() { return t("time-blocks_0024"); } },
+  { get title() { return t("time-blocks_0018"); }, get body() { return t("time-blocks_0025"); } },
+  { get title() { return t("time-blocks_0019"); }, get body() { return t("time-blocks_0026"); } },
+  { get title() { return t("time-blocks_0020"); }, get body() { return t("time-blocks_0027"); } },
+  { get title() { return t("time-blocks_0021"); }, get body() { return t("time-blocks_0028"); } },
 ];
 
 function objectValue(value) {
@@ -631,7 +631,7 @@ function calendarDaySummary(events, date, blocks) {
           .map((block) => ({ id: block.id, title: block.title, start: block.start, end: block.end }));
     return {
       id: str(event.uid || event.id).trim() || idFor("tbc", [key, str(event.summary), start, index]),
-      title: boundedText(event.summary, MAX_TITLE) || "Untitled event",
+      title: boundedText(event.summary, MAX_TITLE) || t("time-blocks_0029"),
       start,
       end,
       allDay,
@@ -794,7 +794,7 @@ function projectTimeline(blocks, projects, days, endDate) {
       byDay: {},
     });
   }
-  rows.push({ id: "", name: "Unassigned", kind: "domain", color: "#8a8a8a", status: "", intensity: null, minutes: 0, byDay: {} });
+  rows.push({ id: "", name: t("time-blocks_0030"), kind: "domain", color: "#8a8a8a", status: "", intensity: null, minutes: 0, byDay: {} });
   const index = new Map(rows.map((row) => [row.id, row]));
   for (const block of blocksInRange(blocks, start, end)) {
     const row = index.get(block.projectId) || index.get("");
@@ -1125,7 +1125,7 @@ function parseRoutineRule(value) {
 // that parseRoutineRule() reads back with English patterns, so this stays
 // English in both languages (a Spanish heading would not reparse).
 function routineRuleLabel(routine) {
-  if (routine.monthlyDay) return `Monthly on ${routine.monthlyDay}`;
+  if (routine.monthlyDay) return t("time-blocks_0031", { day: routine.monthlyDay });
   const days = Array.isArray(routine.days) ? routine.days : [];
   if (days.length === 7) return "Daily";
   if (days.length === 5 && days.every((day) => day >= 1 && day <= 5)) return "Weekdays";

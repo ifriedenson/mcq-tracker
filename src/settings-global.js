@@ -175,9 +175,9 @@ function renderModules(containerEl, plugin, redisplay, openModule) {
 
     const tools = studyToolOverview(plugin);
     const toolsBody = renderDisclosure(containerEl, {
-      title: "Study tools",
-      description: "Optional tools with their own settings. Open one to turn it on or configure it.",
-      status: `${tools.filter((tool) => tool.enabled).length} of ${tools.length} on`,
+      title: t("settings-global_0089"),
+      description: t("settings-global_0090"),
+      status: t("settings-global_0095", { on: tools.filter((tool) => tool.enabled).length, total: tools.length }),
     });
     renderStudyToolIndex(toolsBody, plugin, openModule, tools);
   } else {
@@ -212,9 +212,9 @@ function renderGlobalAbout(containerEl, plugin, redisplay) {
     .addButton((b) => b.setButtonText(t("settings-global_0026")).onClick(() => openExternal("https://github.com/ifriedenson/mcq-tracker#readme")));
 
   const feedback = renderDisclosure(containerEl, {
-    title: "Feedback and support",
-    description: "Optional links and one feedback button. Nothing opens or is submitted automatically.",
-    status: "Optional",
+    title: t("settings-global_0091"),
+    description: t("settings-global_0092"),
+    status: t("settings-global_0096"),
   });
   const st = plugin.settings;
   const support = normalizeSupport(st.support);
@@ -381,9 +381,9 @@ function renderGeneral(containerEl, plugin, redisplay) {
     );
 
   const details = renderDisclosure(containerEl, {
-    title: "Reminder details",
-    description: "Time, desktop delivery and today's dismissal.",
-    status: reminder.enabled === true ? "On" : "Off",
+    title: t("settings-global_0093"),
+    description: t("settings-global_0094"),
+    status: reminder.enabled === true ? t("settings-global_0097") : t("settings-global_0098"),
   });
   new Setting(details)
     .setName(t("settings-global_0057"))

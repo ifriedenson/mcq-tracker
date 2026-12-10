@@ -5,6 +5,8 @@
  * this reads and writes plain JSON Canvas 1.0 and keeps every card's text.
  * A "page" is simply a root card, so pages become headings.
  */
+const { t } = require("./strings");
+
 const MAX_NODES = 2000;
 const MAX_TEXT = 20000;
 const NODE_WIDTH = 280;
@@ -17,23 +19,23 @@ function text(value) {
 }
 
 function parseCanvas(raw) {
-  if (typeof raw !== "string" || !raw.trim()) return { ok: false, reason: "empty", message: "That canvas is empty." };
+  if (typeof raw !== "string" || !raw.trim()) return { ok: false, reason: "empty", message: t("canvas-markdown_0001") };
   let data;
   try {
     data = JSON.parse(raw);
   } catch (e) {
-    return { ok: false, reason: "json", message: "That file is not JSON Canvas." };
+    return { ok: false, reason: "json", message: t("canvas-markdown_0002") };
   }
-  if (!data || !Array.isArray(data.nodes)) return { ok: false, reason: "shape", message: "That canvas has no cards list." };
-  if (!data.nodes.length) return { ok: false, reason: "empty", message: "That canvas has no cards." };
-  if (data.nodes.length > MAX_NODES) return { ok: false, reason: "size", message: `That canvas has more than ${MAX_NODES} cards.` };
+  if (!data || !Array.isArray(data.nodes)) return { ok: false, reason: "shape", message: t("canvas-markdown_0003") };
+  if (!data.nodes.length) return { ok: false, reason: "empty", message: t("canvas-markdown_0004") };
+  if (data.nodes.length > MAX_NODES) return { ok: false, reason: "size", message: t("canvas-markdown_0005", { max: MAX_NODES }) };
   const nodes = [];
   const seen = new Set();
   for (const node of data.nodes) {
-    if (!node || typeof node.id !== "string" || !node.id) return { ok: false, reason: "node", message: "A card has no id." };
-    if (seen.has(node.id)) return { ok: false, reason: "node", message: `Card ${node.id} appears twice.` };
-    if (!["text", "file", "link", "group"].includes(node.type)) return { ok: false, reason: "node", message: `Card ${node.id} has an unknown type.` };
-    if (text(node.text).length > MAX_TEXT) return { ok: false, reason: "text", message: `Card ${node.id} is too long.` };
+    if (!node || typeof node.id !== "string" || !node.id) return { ok: false, reason: "node", message: t("canvas-markdown_0006") };
+    if (seen.has(node.id)) return { ok: false, reason: "node", message: t("canvas-markdown_0007", { id: node.id }) };
+    if (!["text", "file", "link", "group"].includes(node.type)) return { ok: false, reason: "node", message: t("canvas-markdown_0008", { id: node.id }) };
+    if (text(node.text).length > MAX_TEXT) return { ok: false, reason: "text", message: t("canvas-markdown_0009", { id: node.id }) };
     seen.add(node.id);
     nodes.push({
       id: node.id,
@@ -59,9 +61,9 @@ function byPosition(a, b) {
 }
 
 function labelOf(node) {
-  if (node.type === "file") return node.file ? `![[${node.file}]]` : "(file)";
-  if (node.type === "link") return node.url ? `[${node.text || node.url}](${node.url})` : "(link)";
-  return node.text.trim().split(/\r?\n/)[0] || "(untitled)";
+  if (node.type === "file") return node.file ? `![[${node.file}]]` : t("canvas-markdown_0013");
+  if (node.type === "link") return node.url ? `[${node.text || node.url}](${node.url})` : t("canvas-markdown_0014");
+  return node.text.trim().split(/\r?\n/)[0] || t("canvas-markdown_0015");
 }
 
 /** Roots become headings (one per page), their branches nested bullets. */
@@ -69,7 +71,7 @@ function canvasToOutline(canvas, options) {
   const opts = options || {};
   const level = Math.min(6, Math.max(1, Number(opts.headingLevel) || 1));
   const nodes = canvas.nodes || [];
-  if (!nodes.length) return { ok: false, reason: "empty", message: "That canvas has no cards." };
+  if (!nodes.length) return { ok: false, reason: "empty", message: t("canvas-markdown_0004") };
   const byId = new Map(nodes.map((node) => [node.id, node]));
   const parent = new Map();
   for (const edge of canvas.edges || []) {
@@ -117,7 +119,7 @@ const BULLET = /^(\s*)[-*+]\s+(.+?)\s*$/;
 /** A heading/bullet outline becomes cards with the same parent/child shape. */
 function outlineToCanvas(markdown) {
   const source = text(markdown);
-  if (!source.trim()) return { ok: false, reason: "empty", message: "That note has no outline." };
+  if (!source.trim()) return { ok: false, reason: "empty", message: t("canvas-markdown_0010") };
   const nodes = [];
   const edges = [];
   const stack = [];
@@ -148,9 +150,9 @@ function outlineToCanvas(markdown) {
       stack.length = 0;
       stack.push({ depth, node });
     }
-    if (nodes.length > MAX_NODES) return { ok: false, reason: "size", message: `That outline has more than ${MAX_NODES} lines.` };
+    if (nodes.length > MAX_NODES) return { ok: false, reason: "size", message: t("canvas-markdown_0011", { max: MAX_NODES }) };
   }
-  if (!nodes.length) return { ok: false, reason: "empty", message: "That note has no headings or bullets." };
+  if (!nodes.length) return { ok: false, reason: "empty", message: t("canvas-markdown_0012") };
   const kids = new Map();
   for (const edge of edges) {
     if (!kids.has(edge.fromNode)) kids.set(edge.fromNode, []);

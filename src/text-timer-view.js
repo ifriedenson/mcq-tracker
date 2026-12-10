@@ -45,7 +45,7 @@ class TextTimerBlock extends MarkdownRenderChild {
 
   saveState() {
     return Promise.resolve(this.plugin.save()).catch(() => {
-      this.message = "Could not save the timer. Try again.";
+      this.message = t("text-timer-view_0007");
       if (this.messageEl) this.messageEl.setText(this.message);
       return false;
     });
@@ -67,8 +67,8 @@ class TextTimerBlock extends MarkdownRenderChild {
   paint() {
     if (this.clockEl) this.clockEl.setText(formatTextTimerClock(currentTextTimerElapsed(this.state, this.now())));
     if (this.toggleEl) {
-      this.toggleEl.setText(this.state.state === "running" ? "Pause" : "Start");
-      this.toggleEl.setAttr("aria-label", this.state.state === "running" ? "Pause the text timer" : "Start the text timer");
+      this.toggleEl.setText(this.state.state === "running" ? t("text-timer-view_0004") : t("text-timer-view_0001"));
+      this.toggleEl.setAttr("aria-label", this.state.state === "running" ? t("text-timer-view_0005") : t("text-timer-view_0006"));
     }
     if (this.messageEl) this.messageEl.setText(this.message);
   }
@@ -102,7 +102,7 @@ class TextTimerBlock extends MarkdownRenderChild {
     const now = this.now();
     this.state = this.state.state === "running" ? pauseTextTimer(this.state, now) : startTextTimer(this.state, now);
     this.settings.timers[this.key] = this.state;
-    this.message = this.state.state === "running" ? "Timer started." : "Timer paused.";
+    this.message = this.state.state === "running" ? t("text-timer-view_0008") : t("text-timer-view_0009");
     this.paint();
     this.syncTicker();
     await this.saveState();
@@ -111,7 +111,7 @@ class TextTimerBlock extends MarkdownRenderChild {
   async reset() {
     this.state = resetTextTimer(this.state);
     this.settings.timers[this.key] = this.state;
-    this.message = "Timer reset.";
+    this.message = t("text-timer-view_0010");
     this.stopTicker();
     this.paint();
     await this.saveState();

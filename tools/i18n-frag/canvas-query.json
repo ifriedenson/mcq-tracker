@@ -1,1 +1,134 @@
-{}
+{
+  "canvas-query-summary_groups_skipped": {
+    "en": "{count} beyond the {max}-query limit",
+    "es": "{count} por encima del límite de {max} consultas",
+    "ctx": "canvas query summary",
+    "vars": []
+  },
+  "canvas-query-summary_matched.one": {
+    "en": "{count} card matched",
+    "es": "{count} tarjeta coincide",
+    "ctx": "canvas query summary",
+    "vars": []
+  },
+  "canvas-query-summary_matched.other": {
+    "en": "{count} cards matched",
+    "es": "{count} tarjetas coinciden",
+    "ctx": "canvas query summary",
+    "vars": []
+  },
+  "canvas-query-summary_members_dropped": {
+    "en": "{count} beyond the {max}-member limit",
+    "es": "{count} por encima del límite de {max} miembros",
+    "ctx": "canvas query summary",
+    "vars": []
+  },
+  "canvas-query-summary_none": {
+    "en": "no card matched",
+    "es": "ninguna tarjeta coincide",
+    "ctx": "canvas query summary",
+    "vars": []
+  },
+  "canvas-query-summary_queries.one": {
+    "en": "{count} query group",
+    "es": "{count} grupo de consulta",
+    "ctx": "canvas query summary",
+    "vars": []
+  },
+  "canvas-query-summary_queries.other": {
+    "en": "{count} query groups",
+    "es": "{count} grupos de consulta",
+    "ctx": "canvas query summary",
+    "vars": []
+  },
+  "canvas-query-summary_strays.one": {
+    "en": "{count} card sits inside a group without matching and stays put",
+    "es": "{count} tarjeta está dentro de un grupo sin coincidir y se queda en su sitio",
+    "ctx": "canvas query summary",
+    "vars": []
+  },
+  "canvas-query-summary_strays.other": {
+    "en": "{count} cards sit inside a group without matching and stay put",
+    "es": "{count} tarjetas están dentro de un grupo sin coincidir y se quedan en su sitio",
+    "ctx": "canvas query summary",
+    "vars": []
+  },
+  "canvas-query-summary_terms_dropped.one": {
+    "en": "{count} term beyond the {max}-term limit",
+    "es": "{count} término por encima del límite de {max} términos",
+    "ctx": "canvas query summary",
+    "vars": []
+  },
+  "canvas-query-summary_terms_dropped.other": {
+    "en": "{count} terms beyond the {max}-term limit",
+    "es": "{count} términos por encima del límite de {max} términos",
+    "ctx": "canvas query summary",
+    "vars": []
+  },
+  "canvas-query-summary_text_truncated": {
+    "en": "{count} query text cut at {max} characters",
+    "es": "{count} texto de consulta recortado a {max} caracteres",
+    "ctx": "canvas query summary",
+    "vars": []
+  },
+  "canvas-query-summary_unfitted": {
+    "en": "{count} not fitted",
+    "es": "{count} sin ajustar",
+    "ctx": "canvas query summary",
+    "vars": []
+  },
+  "canvas-query-summary_unsupported": {
+    "en": "{count} with unsupported syntax",
+    "es": "{count} con sintaxis no admitida",
+    "ctx": "canvas query summary",
+    "vars": []
+  },
+  "canvas-query_0001": {
+    "en": "That canvas has no cards.",
+    "es": "Ese lienzo no tiene tarjetas.",
+    "ctx": "query refusal",
+    "vars": []
+  },
+  "canvas-query_0002": {
+    "en": "That board has no query group. Label a frame \"query: …\" first.",
+    "es": "Ese tablero no tiene ningún grupo de consulta. Etiqueta primero un marco como \"query: …\".",
+    "ctx": "query refusal",
+    "vars": []
+  },
+  "canvas-query_0003": {
+    "en": "Unsupported query term: {terms}.",
+    "es": "Término de consulta no admitido: {terms}.",
+    "ctx": "query refusal",
+    "vars": []
+  },
+  "canvas-query_0004": {
+    "en": "That query names nothing to look for.",
+    "es": "Esa consulta no indica nada que buscar.",
+    "ctx": "query refusal",
+    "vars": []
+  },
+  "canvas-query_0005": {
+    "en": "No card on this board matches that query.",
+    "es": "Ninguna tarjeta de este tablero coincide con esa consulta.",
+    "ctx": "query refusal",
+    "vars": []
+  },
+  "canvas-query_0006": {
+    "en": "Those matches are more than {max} px apart, so the frame was not fitted.",
+    "es": "Esas coincidencias están a más de {max} px, así que el marco no se ajustó.",
+    "ctx": "query refusal",
+    "vars": []
+  },
+  "canvas-query_0007": {
+    "en": "That file is not JSON Canvas.",
+    "es": "Ese archivo no es un JSON Canvas.",
+    "ctx": "query refusal",
+    "vars": []
+  },
+  "canvas-query_0008": {
+    "en": "No query group on that board could be fitted.",
+    "es": "No se pudo ajustar ningún grupo de consulta de ese tablero.",
+    "ctx": "query refusal",
+    "vars": []
+  }
+}

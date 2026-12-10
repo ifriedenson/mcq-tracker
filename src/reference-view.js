@@ -55,7 +55,7 @@ const { focusFingerprint, focusMatches } = require("./view-helpers");
 const { AP_PROFILES, DEFAULT_CUTOFFS, calculateApScore, profileById, requiredForTarget } = require("./ap-score");
 const {
   AP_RESOURCE_COURSES,
-  AP_RESOURCE_POLICY,
+  apResourcePolicy,
   resourceTypeLabel,
   resourcesForCourse,
 } = require("./ap-resources");
@@ -187,7 +187,7 @@ class ReferenceView extends ItemView {
       const restored = storedGraph.rows
         .filter((row) => row && typeof row === "object")
         .map((row) => (typeof row.folder === "string"
-          ? { folder: normalizeFolderName(row.folder) || "Untitled folder", collapsed: row.collapsed === true }
+          ? { folder: normalizeFolderName(row.folder) || t("reference-view_0373"), collapsed: row.collapsed === true }
           : {
             text: String(row.text || ""),
             hidden: row.hidden === true,
@@ -668,8 +668,8 @@ class ReferenceView extends ItemView {
       section.createDiv({ cls: "qt-ref-matrix-dimensions", text: rows.length + " × " + columns });
     };
 
-    gridSection("a", "Matrix A");
-    gridSection("b", "Matrix B");
+    gridSection("a", t("reference-view_0374"));
+    gridSection("b", t("reference-view_0375"));
 
     const scalarRow = root.createDiv({ cls: "qt-row qt-ref-matrix-scalar" });
     const scalarLabel = scalarRow.createEl("label", { cls: "qt-ref-graph-bound" });
@@ -688,20 +688,20 @@ class ReferenceView extends ItemView {
       operations.createEl("button", { text: label, attr: { type: "button", "aria-label": aria } })
         .addEventListener("click", run);
     };
-    operation("A + B", "Add matrix A and matrix B", () => this.runMatrix("add"));
-    operation("A − B", "Subtract matrix B from matrix A", () => this.runMatrix("subtract"));
-    operation("A × B", "Multiply matrix A by matrix B", () => this.runMatrix("multiply"));
-    operation("scalar × A", "Multiply matrix A by the scalar", () => this.runMatrix("scaleA"));
-    operation("scalar × B", "Multiply matrix B by the scalar", () => this.runMatrix("scaleB"));
-    operation("transpose A", "Transpose matrix A", () => this.runMatrix("transposeA"));
-    operation("transpose B", "Transpose matrix B", () => this.runMatrix("transposeB"));
-    operation("determinant A", "Determinant of matrix A", () => this.runMatrix("detA"));
-    operation("determinant B", "Determinant of matrix B", () => this.runMatrix("detB"));
-    operation("inverse A", "Inverse of matrix A", () => this.runMatrix("inverseA"));
-    operation("inverse B", "Inverse of matrix B", () => this.runMatrix("inverseB"));
-    operation("RREF A", "Reduced row-echelon form of matrix A", () => this.runMatrix("rrefA"));
-    operation("RREF B", "Reduced row-echelon form of matrix B", () => this.runMatrix("rrefB"));
-    operation("solve A x = b", "Solve A x = b using the first column of B", () => this.runMatrix("solve"));
+    operation("A + B", t("reference-view_0376"), () => this.runMatrix("add"));
+    operation("A − B", t("reference-view_0377"), () => this.runMatrix("subtract"));
+    operation("A × B", t("reference-view_0378"), () => this.runMatrix("multiply"));
+    operation("scalar × A", t("reference-view_0379"), () => this.runMatrix("scaleA"));
+    operation("scalar × B", t("reference-view_0380"), () => this.runMatrix("scaleB"));
+    operation("transpose A", t("reference-view_0381"), () => this.runMatrix("transposeA"));
+    operation("transpose B", t("reference-view_0382"), () => this.runMatrix("transposeB"));
+    operation("determinant A", t("reference-view_0383"), () => this.runMatrix("detA"));
+    operation("determinant B", t("reference-view_0384"), () => this.runMatrix("detB"));
+    operation("inverse A", t("reference-view_0385"), () => this.runMatrix("inverseA"));
+    operation("inverse B", t("reference-view_0386"), () => this.runMatrix("inverseB"));
+    operation("RREF A", t("reference-view_0387"), () => this.runMatrix("rrefA"));
+    operation("RREF B", t("reference-view_0388"), () => this.runMatrix("rrefB"));
+    operation("solve A x = b", t("reference-view_0389"), () => this.runMatrix("solve"));
 
     const resultSection = root.createDiv({ cls: "qt-ref-matrix-result" });
     resultSection.createDiv({ cls: "qt-ref-graph-data-head", text: t("reference-view_0056") });
@@ -709,7 +709,7 @@ class ReferenceView extends ItemView {
       cls: "qt-ref-matrix-output",
       attr: { "aria-live": "polite", "aria-label": t("reference-view_0057") },
     });
-    this.matrixResultEl.setText(this.matrixError || this.matrixResult || "Choose an operation.");
+    this.matrixResultEl.setText(this.matrixError || this.matrixResult || t("reference-view_0390"));
     root.createDiv({ cls: "qt-ref-matrix-hint", text: t("reference-view_0058") });
   }
 
@@ -747,8 +747,8 @@ class ReferenceView extends ItemView {
       return { ok: false, message };
     };
     try {
-      const a = matrixMath.grid(this.matrixState.a, "Matrix A");
-      const b = matrixMath.grid(this.matrixState.b, "Matrix B");
+      const a = matrixMath.grid(this.matrixState.a, t("reference-view_0374"));
+      const b = matrixMath.grid(this.matrixState.b, t("reference-view_0375"));
       let value;
       if (operation === "add") value = matrixMath.add(a, b);
       else if (operation === "subtract") value = matrixMath.subtract(a, b);
@@ -764,16 +764,16 @@ class ReferenceView extends ItemView {
       else if (operation === "rrefA") value = matrixMath.rref(a);
       else if (operation === "rrefB") value = matrixMath.rref(b);
       else if (operation === "solve") value = matrixMath.solve(a, b.map((row) => [row[0]]));
-      else return fail("Choose a matrix operation.");
+      else return fail(t("reference-view_0391"));
       this.persistMatrixState();
       this.matrixError = "";
       if (typeof value === "number") this.matrixResult = matrixMath.formatNumber(value);
       else if (Array.isArray(value)) this.matrixResult = matrixMath.formatMatrix(value);
-      else this.matrixResult = `${matrixMath.formatMatrix(value.matrix)}\nrank ${value.rank}`;
+      else this.matrixResult = t("reference-view_0463", { matrix: matrixMath.formatMatrix(value.matrix), rank: value.rank });
       if (this.matrixResultEl) this.matrixResultEl.setText(this.matrixResult);
       return { ok: true, value: this.matrixResult };
     } catch (e) {
-      return fail(e && e.message ? e.message : "That matrix operation could not be completed.");
+      return fail(e && e.message ? e.message : t("reference-view_0392"));
     }
   }
 
@@ -810,8 +810,8 @@ class ReferenceView extends ItemView {
       input.value = "0";
       return input;
     };
-    const xInput = field("x", "New point x");
-    const yInput = field("y", "New point y");
+    const xInput = field("x", t("reference-view_0393"));
+    const yInput = field("y", t("reference-view_0394"));
     pointForm.createEl("button", { text: t("reference-view_0061"), attr: { type: "button", "aria-label": t("reference-view_0062") } })
       .addEventListener("click", () => this.addGeometryPoint(xInput.value, yInput.value));
 
@@ -950,10 +950,10 @@ class ReferenceView extends ItemView {
     viewActions.createEl("button", { text: t("reference-view_0084"), attr: { type: "button", "aria-label": t("reference-view_0085") } })
       .addEventListener("click", () => this.resetGraphView());
     viewActions.createEl("button", {
-      text: this.graphLocked ? "Unlock view" : "Lock view",
+      text: this.graphLocked ? t("reference-view_0395") : t("reference-view_0396"),
       attr: {
         type: "button",
-        "aria-label": this.graphLocked ? "Unlock the viewport" : "Lock the viewport",
+        "aria-label": this.graphLocked ? t("reference-view_0397") : t("reference-view_0398"),
         "aria-pressed": String(this.graphLocked),
       },
     }).addEventListener("click", () => {
@@ -974,13 +974,13 @@ class ReferenceView extends ItemView {
       });
       field.createSpan({ text: label.toLowerCase() });
     };
-    displayBox("minorGrid", "Minor gridlines");
-    displayBox("axisLabels", "Axis labels");
-    displayBox("piTicks", "Pi ticks");
+    displayBox("minorGrid", t("reference-view_0399"));
+    displayBox("axisLabels", t("reference-view_0400"));
+    displayBox("piTicks", t("reference-view_0401"));
     const angleField = displayActions.createEl("label", { cls: "qt-ref-graph-polar" });
     angleField.createSpan({ text: t("reference-view_0086") });
     const angleSelect = angleField.createEl("select", { cls: "qt-ref-amount", attr: { "aria-label": t("reference-view_0087") } });
-    for (const [value, label] of [["radians", "Radians"], ["degrees", "Degrees"]]) {
+    for (const [value, label] of [["radians", t("reference-view_0402")], ["degrees", t("reference-view_0403")]]) {
       const option = angleSelect.createEl("option", { text: label });
       option.value = value;
       option.selected = this.graphDisplay.angle === value;
@@ -1299,15 +1299,15 @@ class ReferenceView extends ItemView {
       });
       return input;
     };
-    calculusField("expression", "f(x)", "Calculus expression", "x^2");
-    calculusField("a", "from / at", "Calculus lower bound", "0");
-    calculusField("b", "to", "Calculus upper bound", "1");
+    calculusField("expression", "f(x)", t("reference-view_0404"), "x^2");
+    calculusField("a", "from / at", t("reference-view_0405"), "0");
+    calculusField("b", "to", t("reference-view_0406"), "1");
     const calculusActions = calculusSection.createDiv({ cls: "qt-row qt-ref-graph-calculus-actions" });
     for (const [operation, label, aria] of [
-      ["derivative", "Derivative at a", "Calculate derivative"],
-      ["integral", "Integral a to b", "Calculate integral"],
-      ["sum", "Sum a to b", "Calculate sum"],
-      ["product", "Product a to b", "Calculate product"],
+      ["derivative", t("reference-view_0407"), t("reference-view_0411")],
+      ["integral", t("reference-view_0408"), t("reference-view_0412")],
+      ["sum", t("reference-view_0409"), t("reference-view_0413")],
+      ["product", t("reference-view_0410"), t("reference-view_0414")],
     ]) {
       calculusActions.createEl("button", { text: label, attr: { type: "button", "aria-label": aria } })
         .addEventListener("click", () => this.calculateGraphCalculus(operation));
@@ -1551,7 +1551,7 @@ class ReferenceView extends ItemView {
         this.drawGraph();
       });
     };
-    if (strokes) numberField("width", "Line width", STYLE_LIMITS.minWidth, STYLE_LIMITS.maxWidth, 0.5);
+    if (strokes) numberField("width", t("reference-view_0415"), STYLE_LIMITS.minWidth, STYLE_LIMITS.maxWidth, 0.5);
     if (strokes) {
       const field = wrap.createEl("label", { cls: "qt-ref-graph-polar" });
       const box = field.createEl("input", { attr: { type: "checkbox", "aria-label": t("reference-view_slider_dashed", { n: index + 1 }) } });
@@ -1563,8 +1563,8 @@ class ReferenceView extends ItemView {
       });
       field.createSpan({ text: t("reference-view_0133") });
     }
-    if (filled) numberField("fillOpacity", "Fill opacity", 0, 1, 0.05);
-    if (points) numberField("pointSize", "Point size", STYLE_LIMITS.minPoint, STYLE_LIMITS.maxPoint, 0.5);
+    if (filled) numberField("fillOpacity", t("reference-view_0416"), 0, 1, 0.05);
+    if (points) numberField("pointSize", t("reference-view_0417"), STYLE_LIMITS.minPoint, STYLE_LIMITS.maxPoint, 0.5);
   }
 
   renderGraphFolder(list, row, index) {
@@ -1601,7 +1601,7 @@ class ReferenceView extends ItemView {
 
   addGraphFolder() {
     this.recordGraphChange();
-    this.graphRows.push({ folder: "Folder", collapsed: false });
+    this.graphRows.push({ folder: t("reference-view_0418"), collapsed: false });
     this.graphRows.push({ text: "", hidden: false, styling: resolveRowStyle(null) });
     this.persistGraphState();
     this.render();
@@ -1676,7 +1676,7 @@ class ReferenceView extends ItemView {
       return report;
     };
     const text = String(state.expression || "").trim();
-    if (!text) return fail({ ok: false, reason: "function", message: "Enter an expression in x." });
+    if (!text) return fail({ ok: false, reason: "function", message: t("reference-view_0419") });
     let fn;
     try {
       const bindings = Object.fromEntries(
@@ -1684,7 +1684,7 @@ class ReferenceView extends ItemView {
       );
       fn = compileExpression(text, bindings);
     } catch (e) {
-      return fail({ ok: false, reason: "expression", message: e && e.message ? e.message : "That expression could not be parsed." });
+      return fail({ ok: false, reason: "expression", message: e && e.message ? e.message : t("reference-view_0420") });
     }
     const first = parseScalar(state.a);
     if (!first.ok) return fail(first);
@@ -1697,17 +1697,17 @@ class ReferenceView extends ItemView {
       if (operation === "integral") report = definiteIntegral(fn, first.value, second.value);
       else if (operation === "sum") report = summation(fn, first.value, second.value);
       else if (operation === "product") report = productOver(fn, first.value, second.value);
-      else report = { ok: false, reason: "operation", message: "Choose derivative, integral, sum or product." };
+      else report = { ok: false, reason: "operation", message: t("reference-view_0421") };
     }
     if (!report.ok) return fail(report);
     const shown = formatReferenceNumber(report.value);
     const low = formatReferenceNumber(first.value);
     const high = formatReferenceNumber(Number(state.b));
     const labels = {
-      derivative: `Derivative at ${low} = ${shown}`,
-      integral: `Integral from ${low} to ${high} = ${shown}`,
-      sum: `Sum from ${low} to ${high} = ${shown}`,
-      product: `Product from ${low} to ${high} = ${shown}`,
+      derivative: t("reference-view_0464", { x: low, value: shown }),
+      integral: t("reference-view_0465", { a: low, b: high, value: shown }),
+      sum: t("reference-view_0466", { a: low, b: high, value: shown }),
+      product: t("reference-view_0467", { a: low, b: high, value: shown }),
     };
     state.result = labels[operation] || shown;
     if (this.graphCalculusEl) this.graphCalculusEl.setText(state.result);
@@ -2045,10 +2045,10 @@ class ReferenceView extends ItemView {
     pathRow.createEl("button", { text: t("reference-view_0143"), attr: { type: "button", "aria-label": t("reference-view_0144") } })
       .addEventListener("click", () => this.removeGraphImage());
     const points = section.createDiv({ cls: "qt-ref-graph-image-points" });
-    for (const [key, label] of [["pointA", "Image point 1"], ["pointB", "Image point 2"]]) {
+    for (const [key, label] of [["pointA", t("reference-view_0422")], ["pointB", t("reference-view_0423")]]) {
       const row = points.createDiv({ cls: "qt-ref-graph-image-point" });
       row.createSpan({ cls: "qt-ref-graph-image-point-name", text: label });
-      for (const [field, suffix] of [["imageX", "across"], ["imageY", "down"], ["graphX", "graph x"], ["graphY", "graph y"]]) {
+      for (const [field, suffix] of [["imageX", t("reference-view_0424")], ["imageY", t("reference-view_0425")], ["graphX", t("reference-view_0426")], ["graphY", t("reference-view_0427")]]) {
         const fieldWrap = row.createEl("label", { cls: "qt-ref-graph-bound" });
         fieldWrap.createSpan({ text: suffix });
         const input = fieldWrap.createEl("input", {
@@ -2094,7 +2094,7 @@ class ReferenceView extends ItemView {
     if (this.graphImage && this.graphImagePath === state.path) return { ok: true, path: state.path };
     const ImageCtor = typeof Image !== "undefined" ? Image : null;
     if (!ImageCtor) {
-      this.announceGraphImage("This device cannot load a background image.");
+      this.announceGraphImage(t("reference-view_0428"));
       return { ok: false, reason: "image" };
     }
     const image = new ImageCtor();
@@ -2103,20 +2103,20 @@ class ReferenceView extends ItemView {
       this.graphImage = image;
       this.graphImagePath = state.path;
       this.graphImageLoading = false;
-      this.announceGraphImage(`Background image ${state.path} loaded.`);
+      this.announceGraphImage(t("reference-view_0429", { path: state.path }));
       this.drawGraph();
     };
     image.onerror = () => {
       this.graphImage = null;
       this.graphImagePath = "";
       this.graphImageLoading = false;
-      this.announceGraphImage(`Could not load ${state.path}. Check the vault image path.`);
+      this.announceGraphImage(t("reference-view_0430", { path: state.path }));
     };
     try {
       image.src = this.graphImageSource(state.path);
     } catch (error) {
       this.graphImageLoading = false;
-      this.announceGraphImage(`Could not load ${state.path}. Check the vault image path.`);
+      this.announceGraphImage(t("reference-view_0430", { path: state.path }));
       return { ok: false, reason: "image" };
     }
     return { ok: true, path: state.path };
@@ -2125,7 +2125,7 @@ class ReferenceView extends ItemView {
   insertGraphImage(path) {
     const next = normalizeImageState(Object.assign({}, this.graphImageState, { path: String(path === null || path === undefined ? "" : path).trim() }));
     if (!next.path) {
-      this.announceGraphImage("Enter a vault image path first.");
+      this.announceGraphImage(t("reference-view_0431"));
       new Notice(t("reference-view_0006"));
       return { ok: false, reason: "path" };
     }
@@ -2135,7 +2135,7 @@ class ReferenceView extends ItemView {
     this.persistGraphState();
     this.render();
     this.loadGraphImage();
-    this.announceGraphImage(`Inserted background image ${next.path}.`);
+    this.announceGraphImage(t("reference-view_0433", { path: next.path }));
     return { ok: true, path: next.path };
   }
 
@@ -2145,7 +2145,7 @@ class ReferenceView extends ItemView {
     this.graphImagePath = "";
     this.persistGraphState();
     this.render();
-    this.announceGraphImage("Background image removed.");
+    this.announceGraphImage(t("reference-view_0432"));
     return { ok: true };
   }
 
@@ -2230,7 +2230,7 @@ class ReferenceView extends ItemView {
     this.graphBuilt = graph;
     for (const row of graph.rows) {
       const statusEl = this.graphRowErrorEls[row.index];
-      if (statusEl) statusEl.setText(row.error || (row.kind === "definition" ? "Function defined" : ""));
+      if (statusEl) statusEl.setText(row.error || (row.kind === "definition" ? t("reference-view_0434") : ""));
       const fitEl = this.graphFitEls[row.index];
       if (fitEl) {
         if (row.parameters && row.parameters.length) {
@@ -2270,7 +2270,7 @@ class ReferenceView extends ItemView {
       rows: [],
     };
     if (!active) {
-      graph.rows.push({ index: 0, text: "", kind: "complex", error: "Enter a complex expression in z.", detail: "No expression." });
+      graph.rows.push({ index: 0, text: "", kind: "complex", error: t("reference-view_0468"), detail: t("reference-view_0469") });
     } else {
       try {
         const image = renderDomain(active.text, {
@@ -2285,7 +2285,7 @@ class ReferenceView extends ItemView {
         graph.rows.push({ index: activeIndex, text: active.text, kind: "complex", error: "", detail: image.summary });
         if (this.graphRowErrorEls[activeIndex]) this.graphRowErrorEls[activeIndex].setText(t("reference-view_0007"));
       } catch (e) {
-        const message = e && e.message ? e.message : "That complex expression could not be drawn.";
+        const message = e && e.message ? e.message : t("reference-view_0435");
         graph.rows.push({ index: activeIndex, text: active.text, kind: "complex", error: message, detail: message });
         if (this.graphRowErrorEls[activeIndex]) this.graphRowErrorEls[activeIndex].setText(message);
       }
@@ -2386,12 +2386,12 @@ class ReferenceView extends ItemView {
     const graph = this.graphBuilt;
     if (!graph || !hasDrawableContent(graph)) {
       this.graphPrintStatus(t("reference-view_0344"));
-      return { ok: false, reason: "empty", message: "Add an expression that draws something before printing." };
+      return { ok: false, reason: "empty", message: t("reference-view_0436") };
     }
     const doc = this.graphExportDocument();
     if (!doc || typeof doc.createElement !== "function") {
       this.graphPrintStatus(t("reference-view_0345"));
-      return { ok: false, reason: "canvas", message: "This device cannot prepare a print sheet." };
+      return { ok: false, reason: "canvas", message: t("reference-view_0437") };
     }
     const ratio = exportScale(typeof window !== "undefined" && window.devicePixelRatio ? window.devicePixelRatio : 1);
     const width = this.graphWidth || 640;
@@ -2410,7 +2410,7 @@ class ReferenceView extends ItemView {
     }
     if (!canvas || !ctx) {
       this.graphPrintStatus(t("reference-view_0345"));
-      return { ok: false, reason: "canvas", message: "This device cannot prepare a print sheet." };
+      return { ok: false, reason: "canvas", message: t("reference-view_0437") };
     }
     if (typeof ctx.scale === "function") ctx.scale(ratio, ratio);
     this.paintGraphScene(ctx, graph, width, height);
@@ -2422,11 +2422,11 @@ class ReferenceView extends ItemView {
     }
     if (!imageDataUrl) {
       this.graphPrintStatus(t("reference-view_0346"));
-      return { ok: false, reason: "canvas", message: "The graph image could not be prepared for printing." };
+      return { ok: false, reason: "canvas", message: t("reference-view_0438") };
     }
     const table = tableExport(this.graphColumns, this.graphData);
     const built = printDocument({
-      title: "Graph",
+      title: t("reference-view_0439"),
       imageDataUrl,
       expressions: this.graphRows.map((row) => (isFolderRow(row) ? "" : row.text)),
       window: this.graphViewport,
@@ -2604,7 +2604,7 @@ class ReferenceView extends ItemView {
 
   graphRowState() {
     return this.graphRows.map((row) => (isFolderRow(row)
-      ? { folder: normalizeFolderName(row.folder) || "Untitled folder", collapsed: row.collapsed === true }
+      ? { folder: normalizeFolderName(row.folder) || t("reference-view_0373"), collapsed: row.collapsed === true }
       : {
         text: String(row.text || ""),
         hidden: row.hidden === true,
@@ -3240,7 +3240,7 @@ class ReferenceView extends ItemView {
       new Notice(t("reference-view_ap_saved_notice", { path: saved.path }));
       await this.loadApHistory(saved.entry);
     } catch (err) {
-      new Notice(err && err.message ? err.message : "Could not save this practice exam.");
+      new Notice(err && err.message ? err.message : t("reference-view_0440"));
     } finally {
       this.apSaving = false;
       if (button) button.disabled = false;
@@ -3317,10 +3317,10 @@ class ReferenceView extends ItemView {
     if (button) button.disabled = true;
     try {
       const saved = await this.plugin.saveApResourceNote(course, resource, this.apResourceUnit);
-      new Notice(saved.created ? `Saved ${saved.path}.` : `Already saved at ${saved.path}.`);
+      new Notice(saved.created ? t("reference-view_0442", { path: saved.path }) : t("reference-view_0443", { path: saved.path }));
       await this.loadApResourceNotes(saved.entry);
     } catch (err) {
-      new Notice(err && err.message ? err.message : "Could not save this resource.");
+      new Notice(err && err.message ? err.message : t("reference-view_0441"));
     } finally {
       this.apResourceSaving = false;
       if (button) button.disabled = false;
@@ -3391,7 +3391,7 @@ class ReferenceView extends ItemView {
       new Notice(kind === "exam" ? t("reference-view_ap_detached_exam", { path: updated.path }) : t("reference-view_ap_detached_block", { path: updated.path }));
       await this.loadApResourceNotes(updated);
     } catch (err) {
-      new Notice(err && err.message ? err.message : "Could not detach that resource.");
+      new Notice(err && err.message ? err.message : t("reference-view_0444"));
     }
   }
 
@@ -3406,7 +3406,7 @@ class ReferenceView extends ItemView {
       new Notice(t("reference-view_ap_checked_notice", { path: updated.path }));
       await this.loadApResourceNotes(updated);
     } catch (err) {
-      new Notice(err && err.message ? err.message : "Could not update the checked date.");
+      new Notice(err && err.message ? err.message : t("reference-view_0445"));
     }
   }
 
@@ -3419,10 +3419,10 @@ class ReferenceView extends ItemView {
     });
     const sub = root.createDiv({ cls: "qt-row qt-small-row qt-ref-subjects" });
     for (const [id, label] of [
-      ["unit-circle", "Unit circle"],
-      ["identities", "Trig identities"],
-      ["codons", "Codon table"],
-      ["punnett", "Punnett square"],
+      ["unit-circle", t("reference-view_0446")],
+      ["identities", t("reference-view_0447")],
+      ["codons", t("reference-view_0448")],
+      ["punnett", t("reference-view_0449")],
     ]) {
       const button = sub.createEl("button", { text: label, cls: "qt-ref-subject" });
       if (this.sheet === id) button.addClass("mod-cta");
@@ -3445,7 +3445,7 @@ class ReferenceView extends ItemView {
     const wrap = root.createDiv({ cls: "qt-ref-table-wrap" });
     const table = wrap.createEl("table", { cls: "qt-ref-table" });
     const head = table.createEl("thead").createEl("tr");
-    for (const label of ["Degrees", "Radians", "sin θ", "cos θ", "tan θ"]) head.createEl("th", { text: label });
+    for (const label of [t("reference-view_0450"), t("reference-view_0451"), "sin θ", "cos θ", "tan θ"]) head.createEl("th", { text: label });
     const body = table.createEl("tbody");
     for (const row of UNIT_CIRCLE) {
       const tr = body.createEl("tr");
@@ -3491,12 +3491,12 @@ class ReferenceView extends ItemView {
     }
     const table = wrap.createEl("table", { cls: "qt-ref-table" });
     const head = table.createEl("thead").createEl("tr");
-    for (const label of ["Codon", "Code", "Amino acid"]) head.createEl("th", { text: label });
+    for (const label of [t("reference-view_0452"), t("reference-view_0453"), t("reference-view_0454")]) head.createEl("th", { text: label });
     const body = table.createEl("tbody");
     for (const row of rows) {
       const tr = body.createEl("tr");
       tr.createEl("td", { text: row.codon });
-      tr.createEl("td", { text: row.code === "*" ? "Stop" : row.code });
+      tr.createEl("td", { text: row.code === "*" ? t("reference-view_0455") : row.code });
       tr.createEl("td", { text: row.aminoAcid });
     }
   }
@@ -3573,12 +3573,12 @@ class ReferenceView extends ItemView {
 
     const list = root.createDiv({ cls: "qt-ap-resource-list" });
     const actionLabels = {
-      course: "Open course page",
-      exam: "Open exam format",
-      practice: "Open released FRQs",
-      students: "Open dates and registration",
-      account: "Open AP Classroom",
-      calendar: "Open exam calendar",
+      course: t("reference-view_0456"),
+      exam: t("reference-view_0457"),
+      practice: t("reference-view_0458"),
+      students: t("reference-view_0459"),
+      account: t("reference-view_0460"),
+      calendar: t("reference-view_0461"),
     };
     for (const resource of pack.resources) {
       const card = list.createDiv({ cls: "qt-ap-resource" });
@@ -3589,13 +3589,13 @@ class ReferenceView extends ItemView {
       const actions = card.createDiv({ cls: "qt-row qt-ap-resource-actions" });
       const save = actions.createEl("button", { text: t("reference-view_0191"), cls: "qt-link" });
       save.addEventListener("click", () => this.saveApResource(pack.course, resource, save));
-      actions.createEl("button", { text: actionLabels[resource.type] || "Open link", cls: "qt-link" }).addEventListener("click", () =>
+      actions.createEl("button", { text: actionLabels[resource.type] || t("reference-view_0462"), cls: "qt-link" }).addEventListener("click", () =>
         openExternal(resource.url),
       );
     }
 
     const policy = root.createDiv({ cls: "qt-ap-policy" });
-    for (const line of AP_RESOURCE_POLICY) policy.createDiv({ cls: "qt-hint", text: line });
+    for (const line of apResourcePolicy()) policy.createDiv({ cls: "qt-hint", text: line });
     policy.createDiv({ cls: "qt-hint", text: t("reference-view_policy_checked", { date: pack.checkedOn }) });
 
     const saved = root.createDiv({ cls: "qt-ap-saved" });

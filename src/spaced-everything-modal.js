@@ -36,7 +36,7 @@ class SpacedEverythingCaptureModal extends QtModal {
     this.box.addEventListener("input", () => (this.text = this.box.value));
     if (this.error) el.createDiv({ cls: "qt-error", text: this.error });
     const row = el.createDiv({ cls: "qt-row" });
-    const create = row.createEl("button", { text: this.busy ? "Creating…" : "Create thought", cls: "mod-cta" });
+    const create = row.createEl("button", { text: this.busy ? t("spaced-everything-modal_0008") : t("spaced-everything-modal_0009"), cls: "mod-cta" });
     create.disabled = this.busy;
     create.addEventListener("click", () => this.create());
     row.createEl("button", { text: t("spaced-everything-modal_0005") }).addEventListener("click", () => this.close());
@@ -46,7 +46,7 @@ class SpacedEverythingCaptureModal extends QtModal {
     if (this.busy) return;
     const thought = str(this.text).trim();
     if (!thought) {
-      this.error = "Write a thought first.";
+      this.error = t("spaced-everything-modal_0010");
       this.draw();
       return;
     }

@@ -5,6 +5,8 @@
  * pins and formats. It never reads a file or stores anything on disk.
  */
 const { str } = require("./util");
+const { t, currentLanguage } = require("./strings");
+const { localeFor } = require("./date-format");
 
 const DEFAULT_RECENT_FILES = {
   enabled: true,
@@ -32,7 +34,7 @@ function cleanPath(value) {
 }
 
 function nameOf(path) {
-  return cleanPath(path).split("/").pop() || "Untitled";
+  return cleanPath(path).split("/").pop() || t("recent-files_0001");
 }
 
 function folderOf(path) {
@@ -54,7 +56,8 @@ function relativeTime(then, now) {
   if (!Number.isFinite(date.getTime())) return "";
   const seconds = Math.max(0, Math.round((current - past) / 1000));
   try {
-    const relative = new Intl.RelativeTimeFormat(undefined, { numeric: "auto" });
+    const locale = localeFor(currentLanguage());
+    const relative = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
     if (seconds < 60) return relative.format(0, "second");
     const minutes = Math.round(seconds / 60);
     if (minutes < 60) return relative.format(-minutes, "minute");
@@ -62,7 +65,7 @@ function relativeTime(then, now) {
     if (hours < 24) return relative.format(-hours, "hour");
     const days = Math.round(hours / 24);
     if (days < 14) return relative.format(-days, "day");
-    return new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(date);
+    return new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(date);
   } catch (error) {
     return date.toISOString().slice(0, 10);
   }

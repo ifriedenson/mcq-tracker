@@ -28,37 +28,37 @@ const { t, tp } = require("./strings");
 const SUGGESTION_ROTATE_MS = 7000;
 const DEFAULT_SUGGESTIONS = [
   {
-    label: t("chat-panel_0020"),
-    title: "Explain this note",
-    detail: "A plain-language walkthrough of the note you have open, with one worked example.",
-    prompt: "Explain the note I have open in plain language, with one worked example.",
+    get label() { return t("chat-panel_0020"); },
+    get title() { return t("chat-panel_0020"); },
+    get detail() { return t("chat-panel_0179"); },
+    get prompt() { return t("chat-panel_0277"); },
   },
   {
-    label: t("chat-panel_0021"),
-    title: "Quiz me on it",
-    detail: "One question at a time, using the note or course you are studying.",
-    prompt: "Quiz me on the note I have open. Ask one question at a time and wait for my answer.",
+    get label() { return t("chat-panel_0021"); },
+    get title() { return t("chat-panel_0021"); },
+    get detail() { return t("chat-panel_0180"); },
+    get prompt() { return t("chat-panel_0278"); },
   },
   {
-    label: t("chat-panel_0022"),
-    title: "Plan my next hour",
-    detail: "A short study plan built from what is due and what you want to finish.",
-    prompt: "Plan the next hour of study from what is due.",
+    get label() { return t("chat-panel_0022"); },
+    get title() { return t("chat-panel_0022"); },
+    get detail() { return t("chat-panel_0181"); },
+    get prompt() { return t("chat-panel_0279"); },
   },
 ];
 const TOOL_TITLES = {
-  read: "Read file",
-  list: "Listed files",
-  glob: "Searched files",
-  grep: "Searched notes",
-  edit: "Edited file",
-  write: "Wrote file",
-  patch: "Patched file",
-  bash: "Ran command",
-  webfetch: "Fetched page",
-  todowrite: "Updated plan",
-  todoread: "Read plan",
-  task: "Started task",
+  read: t("chat-panel_0188"),
+  list: t("chat-panel_0189"),
+  glob: t("chat-panel_0190"),
+  grep: t("chat-panel_0191"),
+  edit: t("chat-panel_0192"),
+  write: t("chat-panel_0193"),
+  patch: t("chat-panel_0194"),
+  bash: t("chat-panel_0195"),
+  webfetch: t("chat-panel_0196"),
+  todowrite: t("chat-panel_0197"),
+  todoread: t("chat-panel_0198"),
+  task: t("chat-panel_0199"),
 };
 const PROPOSAL_TOOL_LABELS = {
   create_question: "chat-panel_0156",
@@ -98,7 +98,10 @@ function isConfigError(error) {
 }
 
 function budgetRefusal(budget) {
-  return `Nothing was sent: the estimated ${chatBudget.formatTokenCount(budget.tokens)}-token context is over the local ${chatBudget.formatTokenCount(budget.limit)}-token chat budget. Remove a mention or PDF attachment, or shorten the message.`;
+  return t("chat-panel_0280", {
+    tokens: chatBudget.formatTokenCount(budget.tokens),
+    limit: chatBudget.formatTokenCount(budget.limit),
+  });
 }
 
 function toolsForMode(mode, agentShell) {
@@ -284,7 +287,7 @@ class ChatPanel {
     const modes = controls.createDiv({ cls: "qt-agent-control-modes" });
     const modeSel = modes.createEl("select", {
       cls: "qt-select qt-agent-mode",
-      attr: { "aria-label": t("chat-panel_0026"), title: "Tutor or agent" },
+      attr: { "aria-label": t("chat-panel_0026"), title: t("chat-panel_0200") },
     });
     modeSel.createEl("option", { value: "tutor", text: t("chat-panel_0027") });
     modeSel.createEl("option", {
@@ -300,7 +303,7 @@ class ChatPanel {
     });
     const role = modes.createEl("select", {
       cls: "qt-select qt-agent-role",
-      attr: { "aria-label": t("chat-panel_0029"), title: "Tutor role" },
+      attr: { "aria-label": t("chat-panel_0029"), title: t("chat-panel_0029") },
     });
     // The full role names are in the option titles and Settings. A short
     // selected label keeps the persona visible in a 320 px leaf instead of
@@ -332,22 +335,22 @@ class ChatPanel {
       });
       return button;
     };
-    const nc = controlButton("New chat", "+");
+    const nc = controlButton(t("agent-view_0058"), "+");
     nc.addEventListener("click", () => this.newChat());
-    const chats = controlButton("Chats", "☰", "qt-agent-history");
+    const chats = controlButton(t("chat-panel_0291"), "☰", "qt-agent-history");
     chats.setAttr("aria-expanded", "false");
     chats.setAttr("aria-controls", "qt-agent-library");
     this.libraryButton = chats;
     chats.addEventListener("click", () => this.toggleLibrary());
     if (typeof this.view.plugin.openSettings === "function") {
-      const settings = controlButton("Settings", "⚙");
+      const settings = controlButton(t("chat-panel_0205"), "⚙");
       settings.addEventListener("click", () => this.view.plugin.openSettings("mcq-ai"));
     }
     if (this.opts.onSaveChat) {
-      const save = controlButton("Save chat", "↓");
+      const save = controlButton(t("chat-panel_0206"), "↓");
       save.addEventListener("click", () => this.saveChat());
     }
-    this.fullscreenBtn = controlButton("Expand", "⤢", "qt-agent-expand");
+    this.fullscreenBtn = controlButton(t("chat-panel_0207"), "⤢", "qt-agent-expand");
     this.fullscreenBtn.setAttr("aria-pressed", "false");
     this.fullscreenBtn.addEventListener("click", () => this.toggleFullscreen());
 
@@ -377,7 +380,7 @@ class ChatPanel {
       attr: {
         rows: "2",
         placeholder: t("chat-panel_0033"),
-        title: "Enter to send · Shift+Enter for a new line",
+        title: t("chat-panel_0035"),
         name: "study-agent-message",
         autocomplete: "off",
         "aria-label": t("chat-panel_0034"),
@@ -424,7 +427,7 @@ class ChatPanel {
     this.atBtn = tools.createEl("button", {
       cls: "qt-agent-tool qt-agent-iconbtn",
       text: t("chat-panel_0036"),
-      attr: { "aria-label": t("chat-panel_0037"), title: "Attach a note or folder", "data-glyph": "+" },
+      attr: { "aria-label": t("chat-panel_0037"), title: t("chat-panel_0201"), "data-glyph": "+" },
     });
     this.atBtn.addEventListener("click", () => {
       const prefix = this.input.value && !/\s$/.test(this.input.value) ? " " : "";
@@ -435,12 +438,12 @@ class ChatPanel {
     this.pdfBtn = tools.createEl("button", {
       cls: "qt-agent-tool qt-agent-iconbtn",
       text: t("chat-panel_0038"),
-      attr: { "aria-label": t("chat-panel_0039"), title: "Attach a PDF", "data-glyph": "PDF" },
+      attr: { "aria-label": t("chat-panel_0039"), title: t("chat-panel_0039"), "data-glyph": "PDF" },
     });
     this.pdfBtn.addEventListener("click", () => this.attachPdf());
     const command = tools.createEl("select", {
       cls: "qt-select qt-agent-command",
-      attr: { "aria-label": t("chat-panel_0040"), title: "Insert a tutor command" },
+      attr: { "aria-label": t("chat-panel_0040"), title: t("chat-panel_0202") },
     });
     command.createEl("option", { value: "", text: t("chat-panel_0041") });
     for (const item of TUTOR_COMMANDS) command.createEl("option", { value: item.id, text: t("chat-panel_0098", { id: item.id, label: item.label }) });
@@ -456,7 +459,7 @@ class ChatPanel {
     if (savedCommands.length) {
       const saved = tools.createEl("select", {
         cls: "qt-select qt-agent-saved-command",
-        attr: { "aria-label": t("chat-panel_0042"), title: "Insert a study command" },
+        attr: { "aria-label": t("chat-panel_0042"), title: t("chat-panel_0203") },
       });
       saved.createEl("option", { value: "", text: t("chat-panel_0043") });
       for (const item of savedCommands) saved.createEl("option", { value: item.id, text: t("chat-panel_0099", { id: item.id, name: item.name }) });
@@ -471,7 +474,7 @@ class ChatPanel {
     }
     this.modelSelect = tools.createEl("select", {
       cls: "qt-select qt-agent-model",
-      attr: { "aria-label": t("chat-panel_0044"), title: "Model for this chat" },
+      attr: { "aria-label": t("chat-panel_0044"), title: t("chat-panel_0204") },
     });
     this.renderModelSelect();
     this.modelSelect.addEventListener("change", () => {
@@ -484,13 +487,13 @@ class ChatPanel {
     this.stopBtn = sendGroup.createEl("button", {
       text: t("chat-panel_0045"),
       cls: "qt-agent-send-btn qt-agent-stop-btn qt-hidden",
-      attr: { "aria-label": t("chat-panel_0046"), title: "Stop generating", "data-glyph": "■" },
+      attr: { "aria-label": t("chat-panel_0046"), title: t("chat-panel_0046"), "data-glyph": "■" },
     });
     this.stopBtn.addEventListener("click", () => this.stop());
     this.sendBtn = sendGroup.createEl("button", {
       text: t("chat-panel_0047"),
       cls: "mod-cta qt-agent-send-btn",
-      attr: { "aria-label": t("chat-panel_0048"), title: "Send message", "data-glyph": "↑" },
+      attr: { "aria-label": t("chat-panel_0048"), title: t("chat-panel_0048"), "data-glyph": "↑" },
     });
     this.sendBtn.addEventListener("click", () => this.send(this.input.value));
 
@@ -599,14 +602,14 @@ class ChatPanel {
       .then(() => this.send(text))
       .then((started) => {
         if (started === false) {
-          const message = `Queued message could not be sent: ${this.error || "the composer refused it"}. It was not retried.`;
+          const message = t("chat-panel_0281", { detail: this.error || t("chat-panel_0282") });
           this.setError(message);
           if (this.status) this.status.setText(message);
           this.draw();
         }
       })
       .catch((e) => {
-        this.setError(`Queued message could not be sent: ${str(e && e.message ? e.message : e)}`);
+        this.setError(t("chat-panel_0283", { detail: str(e && e.message ? e.message : e) }));
         if (this.status) this.status.setText(this.error);
         this.draw();
       })
@@ -631,21 +634,21 @@ class ChatPanel {
     const role = tutorRole(this.currentRole());
     // The command list lives in the toolbar dropdown; repeating it here made
     // the hint bar four lines tall in a narrow sidebar.
-    const suffix = ` Role: ${role.label}.`;
+    const suffix = ` ${t("chat-panel_0187", { role: role.label })}`;
     if (this.view.plugin.backend() === "api") {
       this.hint.setText(
         (this.ai.mode === "agent"
-          ? "Direct API agent: it can propose new practice questions, cards and one safe body-section edit. Nothing is written until you review and apply the proposals."
-          : "Direct API tutor: it can see this question, but has no access to your files.") + suffix
+          ? t("chat-panel_0182")
+          : t("chat-panel_0183")) + suffix
       );
       return;
     }
     this.hint.setText(
       (this.ai.mode === "agent"
         ? this.ai.reviewAgentEdits === false
-          ? "Agent mode: OpenCode may read and edit files immediately. Edit review is turned off in settings. Shell commands are off unless you enable them."
-          : "Agent mode: OpenCode can read the vault. Edits to your question, card and deck notes, plus the current note, are paused for your review before they are applied. Other files and shell commands are not covered by that review. Shell commands are off unless you enable them."
-        : "Tutor mode: file-editing tools are switched off for this chat.") + suffix
+          ? t("chat-panel_0184")
+          : t("chat-panel_0185")
+        : t("chat-panel_0186")) + suffix
     );
   }
 
@@ -664,8 +667,8 @@ class ChatPanel {
       return button;
     };
     if (this.opts.readNoteContext) {
-      this.noteChip = chip("Note", "Include current note");
-      this.selectionChip = chip("Selection", "Include selection");
+      this.noteChip = chip("Note", t("chat-panel_0211"));
+      this.selectionChip = chip("Selection", t("chat-panel_0212"));
       this.noteChip.addEventListener("click", () => {
         this.includeNote = !this.includeNote;
         this.currentNoteContext = "";
@@ -679,14 +682,14 @@ class ChatPanel {
         this.refreshContextPreview();
       });
     }
-    this.mentionChip = chip("Mentions", "Include mentioned notes");
+    this.mentionChip = chip("Mentions", t("chat-panel_0213"));
     this.mentionChip.addEventListener("click", () => {
       this.includeMentions = !this.includeMentions;
       this.paintContext();
       this.refreshContextPreview();
     });
     if (typeof this.opts.loadSkills === "function") {
-      this.skillChip = chip("Skills", "Include skills");
+      this.skillChip = chip("Skills", t("chat-panel_0214"));
       this.skillChip.addEventListener("click", async () => {
         this.includeSkills = !this.includeSkills;
         if (this.includeSkills) await this.refreshSkills();
@@ -699,7 +702,7 @@ class ChatPanel {
         this.refreshTokenFooter();
       });
     }
-    this.memoryChip = chip("Memory", "Include memory");
+    this.memoryChip = chip("Memory", t("chat-panel_0215"));
     this.memoryChip.addEventListener("click", () => {
       this.includeMemory = !this.includeMemory;
       this.paintContext();
@@ -845,7 +848,7 @@ class ChatPanel {
       try {
         result = await chatMentions.resolveMentionsFromApp(this.view.app, targets);
       } catch (e) {
-        result = { ...chatMentions.emptyMentionResult(), missing: targets.map((target) => ({ ...target, reason: "could not be read" })) };
+        result = { ...chatMentions.emptyMentionResult(), missing: targets.map((target) => ({ ...target, reason: t("chat-panel_0216") })) };
       }
     }
     if (seq !== this.previewSeq) return;
@@ -898,13 +901,13 @@ class ChatPanel {
     select.createEl("option", {
       value: "",
       text: t("chat-panel_0054"),
-      attr: { title: globalModel ? `Chat default (${globalModel})` : "Chat default" },
+      attr: { title: globalModel ? t("chat-panel_0285", { model: globalModel }) : t("chat-panel_0284") },
     });
     for (const model of this.chatModelChoices()) {
       select.createEl("option", { value: model, text: model });
     }
     select.value = this.chatModel();
-    select.setAttr("title", globalModel ? `Model for this chat · default ${globalModel}` : "Model for this chat");
+    select.setAttr("title", globalModel ? t("chat-panel_0286", { model: globalModel }) : t("chat-panel_0204"));
   }
 
   historyText() {
@@ -1076,9 +1079,7 @@ class ChatPanel {
       const facts = chatMemory.normalizeFacts(this.ai.chatMemory);
       const row = this.budgetEl.createDiv({ cls: "qt-row qt-small-row qt-chat-memory-line" });
       row.createSpan({
-        text: facts.length
-          ? `Memory: ${facts.length} saved fact${facts.length === 1 ? "" : "s"} on this device.`
-          : "Memory: no saved facts yet.",
+        text: facts.length ? tp("chat-panel_0218", facts.length, { count: facts.length }) : t("chat-panel_0217"),
       });
       const manage = row.createEl("button", { text: t("chat-panel_0061") });
       manage.addEventListener("click", () => {
@@ -1124,7 +1125,7 @@ class ChatPanel {
       } catch (e) {
         mention = {
           ...chatMentions.emptyMentionResult(),
-          missing: targets.map((target) => ({ ...target, reason: "could not be read" })),
+          missing: targets.map((target) => ({ ...target, reason: t("chat-panel_0216") })),
         };
       }
       this.mentionResult = mention;
@@ -1140,7 +1141,7 @@ class ChatPanel {
         ok: false,
         context: "",
         mention,
-        error: `Nothing was sent: ${names} is no longer available. Remove that mention or restore it, then try again.`,
+        error: t("chat-panel_0287", { names }),
       };
     }
     const note = this.opts.readNoteContext && (this.includeNote || this.includeSelection)
@@ -1293,14 +1294,14 @@ class ChatPanel {
   async resolvePdfBlock() {
     if (!this.pdfs.length) return { ok: true, block: "" };
     if (typeof this.opts.readPdf !== "function") {
-      return { ok: false, error: "Nothing was sent: PDF attachment is unavailable in this view." };
+      return { ok: false, error: t("chat-panel_0219") };
     }
     const blocks = [];
     let remaining = chatPdf.MAX_TOTAL_CHARS;
     let used = 0;
     for (const attachment of this.pdfs) {
       if (remaining <= 200 && blocks.length) {
-        blocks.push(`[${attachment.path} was omitted because the local attachment limit was reached.]`);
+        blocks.push(t("chat-panel_0223", { path: attachment.path }));
         break;
       }
       const id = chatPdf.key(attachment);
@@ -1308,12 +1309,15 @@ class ChatPanel {
       if (!result) {
         try {
           result = await this.opts.readPdf(attachment, (message) => {
-            if (this.status) this.status.setText(str(message) || "Reading the PDF...");
+            if (this.status) this.status.setText(str(message) || t("chat-panel_0220"));
           });
         } catch (e) {
           return {
             ok: false,
-            error: `Nothing was sent: ${attachment.path} could not be read (${str(e && e.message ? e.message : e) || "unknown error"}). Remove it or restore the file, then try again.`,
+            error: t("chat-panel_0222", {
+              path: attachment.path,
+              detail: str(e && e.message ? e.message : e) || t("plugin_0543"),
+            }),
           };
         }
         this.pdfCache.set(id, result);
@@ -1324,7 +1328,7 @@ class ChatPanel {
       if (!built.ok) {
         return {
           ok: false,
-          error: `Nothing was sent: ${attachment.path} has no extractable text layer. Remove it or OCR it first.`,
+          error: t("chat-panel_0292", { path: attachment.path }),
         };
       }
       blocks.push(built.text);
@@ -1333,7 +1337,7 @@ class ChatPanel {
       if (remaining <= 0) break;
     }
     if (used > 0 && remaining < 0) {
-      blocks.push("[Some PDF text was omitted to stay inside the local attachment limit.]");
+      blocks.push(t("chat-panel_0221"));
     }
     return { ok: true, block: blocks.join("\n\n") };
   }
@@ -1356,7 +1360,7 @@ class ChatPanel {
       selection: this.includeSelection,
     });
     if (!this.currentNoteContext && this.status) {
-      this.status.setText(this.includeSelection && !this.includeNote ? "Select some text in a note first." : "Open a note first.");
+      this.status.setText(this.includeSelection && !this.includeNote ? t("chat-panel_0224") : t("chat-panel_0014"));
     }
     return this.currentNoteContext;
   }
@@ -1369,7 +1373,7 @@ class ChatPanel {
     this.stopBtn.toggleClass("qt-hidden", !b);
     this.sendBtn.toggleClass("qt-hidden", b);
     this.sendBtn.disabled = this.thinkFirstRemaining() > 0;
-    this.status.setText(b ? "Working... You can type a follow-up and queue it." : "");
+    this.status.setText(b ? t("chat-panel_0225") : "");
   }
 
   /** Stop a Direct API reply mid-stream; the partial reply is kept once. */
@@ -1397,9 +1401,9 @@ class ChatPanel {
     this.streamText = "";
     this.keepPartial = "";
     this.pending = "";
-    this.setError(partial ? "" : "Stopped waiting for the reply.");
+    this.setError(partial ? "" : t("chat-panel_0226"));
     this.setBusy(false);
-    if (this.status) this.status.setText(partial ? "Stopped. The partial reply was kept." : "Stopped waiting for the reply.");
+    if (this.status) this.status.setText(partial ? t("chat-panel_0227") : t("chat-panel_0226"));
     this.draw();
     if (!wasPlan && this.queueItems().length) this.drainQueue();
   }
@@ -1500,23 +1504,23 @@ class ChatPanel {
       this.showArchived = !this.showArchived;
       this.archivedToggle.toggleClass("is-selected", this.showArchived);
       this.archivedToggle.setAttr("aria-pressed", this.showArchived ? "true" : "false");
-      this.archivedToggle.setText(this.showArchived ? "Hide archived" : "Show archived");
+      this.archivedToggle.setText(this.showArchived ? t("chat-panel_0228") : t("chat-panel_0068"));
       this.refreshLibrary();
     });
     const projectRow = this.libraryWrap.createDiv({ cls: "qt-row qt-small-row qt-chat-library-project" });
     // Each label stays with its select, so a narrow pane wraps whole fields
-    // instead of leaving "Filter:" stranded beside the first dropdown.
+    // instead of leaving t("chat-panel_0230") stranded beside the first dropdown.
     const projectField = (label) => {
       const field = projectRow.createDiv({ cls: "qt-chat-project-field" });
       field.createSpan({ text: label });
       return field;
     };
-    this.projectAssign = projectField("This chat:").createEl("select", {
+    this.projectAssign = projectField(t("chat-panel_0229")).createEl("select", {
       cls: "dropdown",
       attr: { "aria-label": t("chat-panel_0069") },
     });
     this.projectAssign.addEventListener("change", () => this.applyProjectSelection());
-    this.projectSelect = projectField("Filter:").createEl("select", {
+    this.projectSelect = projectField(t("chat-panel_0230")).createEl("select", {
       cls: "dropdown",
       attr: { "aria-label": t("chat-panel_0070") },
     });
@@ -1570,10 +1574,10 @@ class ChatPanel {
       this.libraryList.createDiv({
         cls: "qt-hint",
         text: str(this.libraryQuery).trim()
-          ? "No conversation matches that search."
+          ? t("chat-panel_0231")
           : this.libraryProject
-            ? "No conversation in this project yet."
-            : "No saved conversations yet.",
+            ? t("chat-panel_0232")
+            : t("chat-panel_0233"),
       });
       return;
     }
@@ -1636,9 +1640,9 @@ class ChatPanel {
       const selected = rows.some((project) => str(project.id) === current) ? current : "";
       fill(
         this.projectAssign,
-        [["", "No project"]]
+        [["", t("chat-panel_0234")]]
           .concat(rows.map((project) => [str(project.id), str(project.name)]))
-          .concat([["__new", "New project..."]]),
+          .concat([["__new", t("chat-panel_0235")]]),
         selected
       );
     }
@@ -1650,7 +1654,7 @@ class ChatPanel {
       if (!known) this.libraryProject = "";
       fill(
         this.projectSelect,
-        [["", "All projects"], ["none", "Unassigned"]].concat(rows.map((project) => [str(project.id), str(project.name)])),
+        [["", t("chat-panel_0236")], ["none", t("chat-panel_0237")]].concat(rows.map((project) => [str(project.id), str(project.name)])),
         this.libraryProject
       );
     }
@@ -1737,7 +1741,7 @@ class ChatPanel {
     const row = this.activeLibraryRow();
     const title = str(this.libraryTitle && this.libraryTitle.value).trim();
     if (!row || !title) {
-      if (this.status) this.status.setText(row ? "Type a title first." : "Open a conversation first.");
+      if (this.status) this.status.setText(row ? t("chat-panel_0238") : t("chat-panel_0009"));
       return;
     }
     if (typeof this.opts.onRenameChat === "function") this.opts.onRenameChat(row.id, title);
@@ -1765,7 +1769,7 @@ class ChatPanel {
       } else {
         const nav = typeof navigator === "undefined" ? null : navigator;
         if (!nav || !nav.clipboard || typeof nav.clipboard.writeText !== "function") {
-          throw new Error("Clipboard is not available here.");
+          throw new Error(t("chat-panel_0239"));
         }
         await nav.clipboard.writeText(value);
       }
@@ -1787,7 +1791,7 @@ class ChatPanel {
   transcriptMarkdown() {
     return chatMarkdown(
       this.turns.concat(this.pending ? [{ role: "user", texts: [this.pending], tools: [] }] : []),
-      { title: this.opts.title || "Study agent chat" }
+      { title: this.opts.title || t("chat-panel_0240") }
     );
   }
 
@@ -1877,7 +1881,7 @@ class ChatPanel {
     this.includeNote = true;
     this.includeSelection = false;
     this.paintContext();
-    return this.send(prompt || "Explain the key ideas in this note and how they connect. Cite the note.");
+    return this.send(prompt || t("chat-panel_0241"));
   }
 
   studyCommands() {
@@ -1917,7 +1921,7 @@ class ChatPanel {
     if (this.busy) return false;
     if (this.view.plugin.backend() !== "api") {
       const reason =
-        "/compact folds the Direct API conversation stored in settings. OpenCode keeps its own server-side history, so there is nothing local to compact.";
+        t("chat-panel_0242");
       this.setError(reason);
       if (this.status) this.status.setText(reason);
       this.draw();
@@ -1971,7 +1975,7 @@ class ChatPanel {
     const wasSaved = chatBookmarks.isBookmarked(this.bookmarks, bookmark);
     this.bookmarks = chatBookmarks.toggleBookmark(this.bookmarks, bookmark);
     if (typeof this.opts.saveBookmarks === "function") this.opts.saveBookmarks(this.bookmarks.slice());
-    if (this.status) this.status.setText(wasSaved ? "Bookmark removed." : "Bookmarked. Copy link to reopen this message later.");
+    if (this.status) this.status.setText(wasSaved ? t("chat-panel_0243") : t("chat-panel_0244"));
     this.sig = "";
     this.draw();
     return this.bookmarks;
@@ -2066,7 +2070,7 @@ class ChatPanel {
       try {
         baseline = await plugin.captureAgentBaseline([this.opts.sourcePath, active && active.path]);
       } catch (e) {
-        this.setError(`Could not prepare the agent edit review, so nothing was sent. ${str(e && e.message ? e.message : e)}`);
+        this.setError(t("chat-panel_0288", { detail: str(e && e.message ? e.message : e) }));
         this.draw();
         return false;
       }
@@ -2098,7 +2102,7 @@ class ChatPanel {
       if (!sid) {
         const s = await oc.createSession(this.opts.title || "MCQ Tracker");
         sid = s && s.id;
-        if (!sid) throw new Error("OpenCode did not return a session id.");
+        if (!sid) throw new Error(t("chat-panel_0245"));
         this.opts.setSessionId(sid);
       }
       this.status.setText(t("chat-panel_0018"));
@@ -2133,7 +2137,7 @@ class ChatPanel {
       const stopped = this.cancelled || (e && (e.name === "AbortError" || (this.streamingController && this.streamingController.signal && this.streamingController.signal.aborted)));
       if (stopped) this.keepPartial = this.streamText.trim();
       else this.setError(friendlyError(e, plugin.openCode().base()), e);
-      stepOutcome = { kind: stopped ? "aborted" : "error", message: this.error || "The step request failed." };
+      stepOutcome = { kind: stopped ? "aborted" : "error", message: this.error || t("chat-panel_0246") };
     } finally {
       if (timer) activeWindow.clearInterval(timer);
       if (guard && typeof plugin.restoreProtectedState === "function") {
@@ -2232,13 +2236,13 @@ class ChatPanel {
       const approve = actions.createEl("button", { text: step.status === "approved" ? "Approved" : "Approve" });
       approve.disabled = locked;
       approve.addEventListener("click", () => this.approvePlanStep(index));
-      const skip = actions.createEl("button", { text: step.status === "skipped" ? "Skipped" : "Skip" });
+      const skip = actions.createEl("button", { text: step.status === "skipped" ? t("chat-panel_0276") : t("chat-panel_0275") });
       skip.disabled = locked;
       skip.addEventListener("click", () => this.skipPlanStep(index));
     });
     const actions = this.planEl.createDiv({ cls: "qt-row qt-small-row qt-chat-plan-actions" });
     const run = actions.createEl("button", {
-      text: plan.status === "running" ? "Running..." : "Run approved",
+      text: plan.status === "running" ? t("chat-panel_0247") : t("chat-panel_0248"),
       cls: "mod-cta",
     });
     run.disabled = plan.status === "running" || !chatPlan.approvedIndexes(plan).length;
@@ -2264,7 +2268,7 @@ class ChatPanel {
     const next = chatPlan.approveStep(this.plan, index);
     if (!next) return false;
     this.setPlan(next);
-    this.planStatus("Step approved. Run approved steps when you are ready.");
+    this.planStatus(t("chat-panel_0249"));
     return true;
   }
 
@@ -2273,14 +2277,14 @@ class ChatPanel {
     const next = chatPlan.skipStep(this.plan, index);
     if (!next) return false;
     this.setPlan(next);
-    this.planStatus("Step skipped. Nothing runs for it.");
+    this.planStatus(t("chat-panel_0250"));
     return true;
   }
 
   clearPlan() {
     if (!this.plan || this.plan.status === "running") return false;
     this.setPlan(null);
-    this.planStatus("Plan cleared.");
+    this.planStatus(t("chat-panel_0251"));
     return true;
   }
 
@@ -2290,16 +2294,16 @@ class ChatPanel {
    */
   async startPlan(goal) {
     if (!this.ai.enabled) {
-      this.planStatus("Turn on AI features before asking for a plan.");
+      this.planStatus(t("chat-panel_0252"));
       return false;
     }
     if (this.busy || this.planRequest || this.planRunToken) {
-      this.planStatus("Wait for the current reply or plan run to finish.");
+      this.planStatus(t("chat-panel_0253"));
       return false;
     }
     const prompt = chatPlan.planPrompt(goal);
     if (!prompt) {
-      this.planStatus("Type a goal first.");
+      this.planStatus(t("chat-panel_0254"));
       return false;
     }
     const previous = this.plan;
@@ -2312,10 +2316,10 @@ class ChatPanel {
     try {
       sent = await this.send(prompt);
     } catch (e) {
-      this.settlePlanRequest({ kind: "error", message: str(e && e.message ? e.message : e) || "The plan request failed." });
+      this.settlePlanRequest({ kind: "error", message: str(e && e.message ? e.message : e) || t("chat-panel_0255") });
       sent = true;
     }
-    if (sent === false) this.settlePlanRequest({ kind: "refused", message: this.error || "The request was not sent." });
+    if (sent === false) this.settlePlanRequest({ kind: "refused", message: this.error || t("chat-panel_0256") });
     const outcome = await done;
     if (outcome.kind !== "reply") {
       this.setPlan(previous);
@@ -2344,7 +2348,7 @@ class ChatPanel {
     }
     this.setPlan(next);
     this.planStatus(
-      `Plan ready: ${next.steps.length} step${next.steps.length === 1 ? "" : "s"}. Approve the steps you want, then Run approved.`
+      tp("chat-panel_0289", next.steps.length, { count: next.steps.length })
     );
     return true;
   }
@@ -2353,12 +2357,12 @@ class ChatPanel {
   async runApprovedPlan() {
     if (!this.plan || this.plan.status === "running" || this.planRunToken) return false;
     if (this.busy) {
-      this.planStatus("Wait for the current reply to finish before running the plan.");
+      this.planStatus(t("chat-panel_0257"));
       return false;
     }
     const approved = chatPlan.approvedIndexes(this.plan);
     if (!approved.length) {
-      this.planStatus("Approve at least one step first. Nothing was run.");
+      this.planStatus(t("chat-panel_0258"));
       return false;
     }
     const token = (this.planRunToken = (this.planRunToken || 0) + 1);
@@ -2371,7 +2375,7 @@ class ChatPanel {
           break;
         }
         if (this.busy) {
-          stopped = { reason: "error", index, message: "Another reply was still running, so this step was not sent." };
+          stopped = { reason: "error", index, message: t("chat-panel_0259") };
           break;
         }
         const step = this.plan && this.plan.steps[index];
@@ -2393,13 +2397,13 @@ class ChatPanel {
           continue;
         }
         if (outcome.kind === "partial") {
-          const note = `Applied ${outcome.applied} proposed action${outcome.applied === 1 ? "" : "s"}; ${outcome.declined} declined.`;
+          const note = tp("chat-panel_0290", outcome.applied, { applied: outcome.applied, declined: outcome.declined });
           this.setPlan(chatPlan.markStep(this.plan, index, "failed", note));
           stopped = { reason: "partial", index, message: note };
           break;
         }
         if (outcome.kind === "declined") {
-          this.setPlan(chatPlan.markStep(this.plan, index, "declined", "The proposed writes were not applied."));
+          this.setPlan(chatPlan.markStep(this.plan, index, "declined", t("chat-panel_0260")));
           stopped = { reason: "declined", index };
           break;
         }
@@ -2434,7 +2438,7 @@ class ChatPanel {
 
   async runPlanStep(prompt) {
     const text = str(prompt).trim();
-    if (!text) return { kind: "refused", message: "That step had no text, so nothing was sent." };
+    if (!text) return { kind: "refused", message: t("chat-panel_0261") };
     let resolve;
     const done = new Promise((r) => {
       resolve = r;
@@ -2444,10 +2448,10 @@ class ChatPanel {
     try {
       sent = await this.send(text);
     } catch (e) {
-      this.settlePlanStep({ kind: "error", message: str(e && e.message ? e.message : e) || "The step request failed." });
+      this.settlePlanStep({ kind: "error", message: str(e && e.message ? e.message : e) || t("chat-panel_0246") });
       return done;
     }
-    if (sent === false) this.settlePlanStep({ kind: "refused", message: this.error || "The step could not be sent." });
+    if (sent === false) this.settlePlanStep({ kind: "refused", message: this.error || t("chat-panel_0262") });
     return done;
   }
 
@@ -2471,7 +2475,7 @@ class ChatPanel {
   stopPlan() {
     const active = Boolean(this.plan && this.plan.status === "running") || Boolean(this.planRequest);
     if (!active) {
-      this.planStatus("No plan is running.");
+      this.planStatus(t("chat-panel_0263"));
       return false;
     }
     this.planRunToken = 0;
@@ -2493,7 +2497,7 @@ class ChatPanel {
       const next = index >= 0 ? chatPlan.markStep(plan, index, "approved") : plan;
       this.setPlan(chatPlan.pausePlan(next, "aborted", index));
     }
-    this.planStatus("Plan stopped. No later step was run.");
+    this.planStatus(t("chat-panel_0264"));
     return true;
   }
 
@@ -2550,7 +2554,7 @@ class ChatPanel {
       });
       if (token !== this.apiCancelToken) return;
       const finalText = str(reply).trim() || partial.trim();
-      if (!finalText) throw new Error("The provider returned an empty reply.");
+      if (!finalText) throw new Error(t("chat-panel_0265"));
       if (planning) planningReply = finalText;
       hist.push(...(resend ? [] : [{ role: "user", content: text }]), { role: "assistant", content: finalText });
       this.persistApiHistory();
@@ -2565,7 +2569,7 @@ class ChatPanel {
       if (token !== this.apiCancelToken) return;
       const stopped = e && (e.name === "AbortError" || (controller && controller.signal && controller.signal.aborted));
       const kept = partial.trim();
-      stoppedNote = stopped ? (kept ? "Stopped. The partial reply was kept." : "Stopped.") : "";
+      stoppedNote = stopped ? (kept ? t("chat-panel_0227") : "Stopped.") : "";
       if (kept) {
         if (!resend) hist.push({ role: "user", content: text });
         else if (!hist.length || hist[hist.length - 1].role !== "user") hist.push({ role: "user", content: text });
@@ -2577,7 +2581,7 @@ class ChatPanel {
       this.streamText = "";
       if (stopped) this.clearError();
       else this.setError(friendlyApiError(e), e);
-      stepOutcome = { kind: stopped ? "aborted" : "error", message: this.error || "The step request failed." };
+      stepOutcome = { kind: stopped ? "aborted" : "error", message: this.error || t("chat-panel_0246") };
       if (planning) this.settlePlanRequest(stepOutcome);
       if (!stopped && !kept) this.input.value = text;
     } finally {
@@ -2619,7 +2623,7 @@ class ChatPanel {
         this.settlePlanRequest(
           planningReply
             ? { kind: "reply", text: planningReply }
-            : stepOutcome || { kind: "error", message: "The plan request returned no text." }
+            : stepOutcome || { kind: "error", message: t("chat-panel_0266") }
         );
       }
     }
@@ -2691,13 +2695,13 @@ class ChatPanel {
     this.fullscreen = next;
     if (this.root && typeof this.root.toggleClass === "function") this.root.toggleClass("qt-agent-fullscreen", next);
     if (this.fullscreenBtn) {
-      this.fullscreenBtn.setText(next ? "Exit full screen" : "Expand");
+      this.fullscreenBtn.setText(next ? t("chat-panel_0208") : t("chat-panel_0207"));
       this.fullscreenBtn.setAttr("aria-pressed", next ? "true" : "false");
-      this.fullscreenBtn.setAttr("aria-label", next ? "Exit full-screen chat" : "Open the chat full screen");
+      this.fullscreenBtn.setAttr("aria-label", next ? t("chat-panel_0209") : t("chat-panel_0210"));
       this.fullscreenBtn.setAttr("data-glyph", next ? "⤡" : "⤢");
     }
     if (this.status && !this.busy) {
-      this.status.setText(next ? "Full-screen chat. Press Escape or Exit to return." : "");
+      this.status.setText(next ? t("chat-panel_0267") : "");
     }
     return next;
   }
@@ -3074,22 +3078,22 @@ class ChatPanel {
       return { card, body, message };
     };
 
-    this.turns.forEach((t, index) => {
-      if (t.role === "user") userSeen += 1;
-      const { body, message } = turnRow(t.role);
-      if (t.role === "assistant") lastAssistantStack = body;
+    this.turns.forEach((entry, index) => {
+      if (entry.role === "user") userSeen += 1;
+      const { body, message } = turnRow(entry.role);
+      if (entry.role === "assistant") lastAssistantStack = body;
       this.turnEls[index] = message;
-      if (t.role === "assistant") this.renderReasoning(message, t.reasoning);
-      for (const text of t.texts) {
+      if (entry.role === "assistant") this.renderReasoning(message, entry.reasoning);
+      for (const text of entry.texts) {
         const textEl = message.createDiv({ cls: "qt-msg-text markdown-rendered" });
         this.view.md(text, textEl, this.opts.sourcePath || "");
       }
-      if (t.role === "assistant") this.renderSources(message, this.citationPaths(t.texts));
-      for (const line of t.tools) this.renderToolCard(message, line);
-      const bookmark = chatBookmarks.makeBookmark(t, index);
-      const assistantActions = t.role === "assistant" && t.texts.length && !this.busy;
+      if (entry.role === "assistant") this.renderSources(message, this.citationPaths(entry.texts));
+      for (const line of entry.tools) this.renderToolCard(message, line);
+      const bookmark = chatBookmarks.makeBookmark(entry, index);
+      const assistantActions = entry.role === "assistant" && entry.texts.length && !this.busy;
       const branchable =
-        t.role === "user" &&
+        entry.role === "user" &&
         !this.busy &&
         typeof this.opts.onRewindTurn === "function" &&
         typeof this.opts.onForkTurn === "function" &&
@@ -3100,27 +3104,27 @@ class ChatPanel {
         const saved = chatBookmarks.isBookmarked(this.bookmarks, bookmark);
         this.actionButton(
           actions,
-          saved ? "Bookmarked" : "Bookmark",
+          saved ? t("chat-panel_0290") : t("chat-panel_0291"),
           saved ? "⚑" : "⚐",
           `qt-msg-bookmark${saved ? " is-bookmarked" : ""}`,
-          () => this.toggleBookmark(index, t)
+          () => this.toggleBookmark(index, entry)
         );
         if (saved) {
-          this.actionButton(actions, "Copy link", "⛓", "qt-msg-bookmark-link", () => this.copyBookmarkLink(index, t));
+          this.actionButton(actions, t("study-workspace-view_0327"), "⛓", "qt-msg-bookmark-link", () => this.copyBookmarkLink(index, entry));
         }
       }
       if (branchable) {
-        const turn = userSeen;
-        this.actionButton(actions, "Rewind", "↺", "", () => this.opts.onRewindTurn(turn));
-        this.actionButton(actions, "Fork", "⑂", "", () => this.opts.onForkTurn(turn));
+        const userTurn = userSeen;
+        this.actionButton(actions, t("chat-panel_0271"), "↺", "", () => this.opts.onRewindTurn(userTurn));
+        this.actionButton(actions, t("chat-panel_0272"), "⑂", "", () => this.opts.onForkTurn(userTurn));
       }
       if (assistantActions) {
-        this.actionButton(actions, "Copy", "⧉", "", () => this.copyText(t.texts.join("\n\n")));
+        this.actionButton(actions, t("chat-panel_0273"), "⧉", "", () => this.copyText(entry.texts.join("\n\n")));
         if (this.opts.onSaveNote) {
-          this.actionButton(actions, this.opts.saveNoteLabel || "Add to My Notes", "↧", "qt-save-note", () => this.opts.onSaveNote(t.texts.join("\n\n")));
+          this.actionButton(actions, this.opts.saveNoteLabel || t("chat-panel_0268"), "↧", "qt-save-note", () => this.opts.onSaveNote(entry.texts.join("\n\n")));
         }
-        if (t === lastAssistant) {
-          this.actionButton(actions, "Regenerate", "↻", "", () => this.regenerate());
+        if (entry === lastAssistant) {
+          this.actionButton(actions, t("chat-panel_0274"), "↻", "", () => this.regenerate());
         }
       }
     });
@@ -3150,7 +3154,7 @@ class ChatPanel {
       head.createDiv({ cls: "qt-agent-error-mark", text: "!", attr: { "aria-hidden": "true" } });
       head.createDiv({
         cls: "qt-agent-error-title",
-        text: this.busy ? "Reply interrupted" : "That reply did not finish",
+        text: this.busy ? t("chat-panel_0269") : t("chat-panel_0270"),
       });
       boxed.createDiv({ cls: "qt-agent-error-text", text: this.error });
       const canRetry = this.lastSent && !this.busy;

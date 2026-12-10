@@ -70,7 +70,7 @@ function parseDesmosBlock(source) {
     inSettings = false;
     rows.push(parseDesmosRow(raw));
   }
-  if (!rows.length) throw new Error("Add at least one expression after the optional settings block.");
+  if (!rows.length) throw new Error(t("study-blocks_0020"));
   return { settings, rows };
 }
 
@@ -297,18 +297,18 @@ function renderDesmosBlock(source, el) {
   try {
     block = parseDesmosBlock(source);
   } catch (error) {
-    shell.createDiv({ cls: "qt-desmos-error", text: error && error.message ? error.message : "That graph block is not valid." });
+    shell.createDiv({ cls: "qt-desmos-error", text: error && error.message ? error.message : t("study-blocks_0021") });
     return { ok: false, error: block };
   }
   let graph;
   try {
     graph = buildDesmosGraph(block);
   } catch (error) {
-    shell.createDiv({ cls: "qt-desmos-error", text: error && error.message ? error.message : "That graph could not be drawn." });
+    shell.createDiv({ cls: "qt-desmos-error", text: error && error.message ? error.message : t("study-blocks_0022") });
     return { ok: false, error: graph };
   }
   if (!hasDrawingContent(graph)) {
-    const message = graph.rows.map((row) => row.error).filter(Boolean)[0] || "Nothing to draw. Add a complete expression, point, curve or inequality.";
+    const message = graph.rows.map((row) => row.error).filter(Boolean)[0] || t("study-blocks_0023");
     shell.createDiv({ cls: "qt-desmos-error", text: message });
     return { ok: false, block, graph };
   }
@@ -392,7 +392,7 @@ function renderMindmapNode(parent, node, depth) {
     const paintToggle = () => {
       const collapsed = list.hasClass("is-collapsed");
       paintIcon(toggleIc, collapsed ? "plus" : "minus");
-      toggle.setAttr("aria-label", collapsed ? "Expand branch" : "Collapse branch");
+      toggle.setAttr("aria-label", collapsed ? t("study-blocks_0024") : t("study-blocks_0025"));
     };
     paintToggle();
     toggle.addEventListener("click", () => {
@@ -401,7 +401,7 @@ function renderMindmapNode(parent, node, depth) {
     });
     renderMindmapNodes(list, node.children, depth + 1);
   }
-  head.createSpan({ cls: "qt-mindmap-label", text: node.text || "Untitled" });
+  head.createSpan({ cls: "qt-mindmap-label", text: node.text || t("study-blocks_0026") });
   return item;
 }
 
@@ -413,7 +413,7 @@ async function readMindmapSource(plugin, source, ctx) {
   const target = cleanText(source);
   if (!target) return "";
   const app = plugin && plugin.app;
-  if (!app) throw new Error("The vault is unavailable.");
+  if (!app) throw new Error(t("study-blocks_0027"));
   let file = null;
   if (app.metadataCache && typeof app.metadataCache.getFirstLinkpathDest === "function") {
     file = app.metadataCache.getFirstLinkpathDest(target, ctx && ctx.sourcePath ? ctx.sourcePath : "");
@@ -421,7 +421,7 @@ async function readMindmapSource(plugin, source, ctx) {
   if (!file && app.vault && typeof app.vault.getAbstractFileByPath === "function") {
     file = app.vault.getAbstractFileByPath(target.endsWith(".md") ? target : `${target}.md`);
   }
-  if (!file) throw new Error(`Could not find ${target}. Use a vault path or a [[link]].`);
+  if (!file) throw new Error(t("study-blocks_0028", { target }));
   return app.vault.cachedRead ? app.vault.cachedRead(file) : app.vault.read(file);
 }
 
@@ -434,7 +434,7 @@ async function renderMindmapBlock(plugin, source, el, ctx) {
     try {
       text = await readMindmapSource(plugin, block.settings.source.replace(/^\[\[|\]\]$/g, ""), ctx);
     } catch (error) {
-      shell.createDiv({ cls: "qt-mindmap-error", text: error && error.message ? error.message : "Could not read that map note." });
+      shell.createDiv({ cls: "qt-mindmap-error", text: error && error.message ? error.message : t("study-blocks_0029") });
       return { ok: false };
     }
   }
@@ -444,7 +444,7 @@ async function renderMindmapBlock(plugin, source, el, ctx) {
   }
   const root = mindmapTree(text, { title: block.settings.title });
   const header = shell.createDiv({ cls: "qt-mindmap-header" });
-  header.createEl("strong", { text: root.text || block.settings.title || "Mind map" });
+  header.createEl("strong", { text: root.text || block.settings.title || t("study-blocks_0030") });
   if (block.settings.source) header.createSpan({ cls: "qt-mindmap-note", text: block.settings.source });
   const tree = shell.createEl("ul", { cls: `qt-mindmap-tree is-${block.settings.layout}` });
   renderMindmapNode(tree, root, 0);
@@ -532,7 +532,7 @@ function grillQuestions(text, options) {
       if (definition) {
         const term = cleanText(definition[1]);
         const answer = plainSentence(definition[2], 340);
-        if (term && answer.length >= 8 && !/^https?$/i.test(term)) rows.push({ question: `Define “${term}”.`, answer, kind: "definition" });
+        if (term && answer.length >= 8 && !/^https?$/i.test(term)) rows.push({ question: t("study-blocks_0031", { term }), answer, kind: "definition" });
       }
     }
   }
@@ -543,7 +543,7 @@ function grillQuestions(text, options) {
       if (!term || /^\d+$/.test(term)) continue;
       const start = Math.max(0, match.index - 160);
       const context = plainSentence(source.slice(start, match.index + term.length + 280), 300);
-      if (context.length >= 20) rows.push({ question: `What is “${term}” in this note?`, answer: context, kind: "term" });
+      if (context.length >= 20) rows.push({ question: t("study-blocks_0032", { term }), answer: context, kind: "term" });
     }
   }
 
@@ -558,9 +558,17 @@ function grillQuestions(text, options) {
   const shuffled = unique.slice(0, count);
   if (!shuffled.length) {
     const fallback = plainSentence(source, 360);
-    if (fallback.length >= 20) shuffled.push({ question: "Summarize this note.", answer: fallback, kind: "summary" });
+    if (fallback.length >= 20) shuffled.push({ question: t("study-blocks_0033"), answer: fallback, kind: "summary" });
   }
   return shuffled;
+}
+
+/** The short label above a grill question: its kind in the reader's language. */
+function grillKindLabel(kind) {
+  if (kind === "definition") return t("study-blocks_0036");
+  if (kind === "heading") return t("study-blocks_0037");
+  if (kind === "term") return t("study-blocks_0038");
+  return t("study-blocks_0039");
 }
 
 async function renderGrillBlock(plugin, source, el, ctx) {
@@ -572,7 +580,7 @@ async function renderGrillBlock(plugin, source, el, ctx) {
     try {
       text = await readMindmapSource(plugin, block.settings.source.replace(/^\[\[|\]\]$/g, ""), ctx);
     } catch (error) {
-      shell.createDiv({ cls: "qt-grill-error", text: error && error.message ? error.message : "Could not read that note." });
+      shell.createDiv({ cls: "qt-grill-error", text: error && error.message ? error.message : t("study-blocks_0034") });
       return { ok: false };
     }
   }
@@ -581,7 +589,7 @@ async function renderGrillBlock(plugin, source, el, ctx) {
     shell.createDiv({ cls: "qt-grill-error", text: t("study-blocks_0007") });
     return { ok: false };
   }
-  const title = shell.createDiv({ cls: "qt-grill-title", text: block.settings.title || "Grill session" });
+  const title = shell.createDiv({ cls: "qt-grill-title", text: block.settings.title || t("study-blocks_0035") });
   const progress = shell.createDiv({ cls: "qt-grill-progress" });
   const card = shell.createDiv({ cls: "qt-grill-card" });
   let index = 0;
@@ -609,7 +617,7 @@ async function renderGrillBlock(plugin, source, el, ctx) {
     const q = questions[index];
     progress.setText(t("study-blocks_0018", { index: index + 1, total: questions.length }));
     card.createDiv({ cls: "qt-grill-question", text: q.question });
-    card.createDiv({ cls: "qt-grill-kind", text: q.kind === "definition" ? "Definition" : q.kind === "heading" ? "Explain" : q.kind === "term" ? "Key term" : "Recall" });
+    card.createDiv({ cls: "qt-grill-kind", text: grillKindLabel(q.kind) });
     if (!revealed) {
       card.createEl("button", { cls: "mod-cta qt-grill-reveal", text: t("study-blocks_0010") }).addEventListener("click", () => {
         revealed = true;

@@ -40,5 +40,53 @@
     "ctx": "prop label: @46",
     "vars": [],
     "es": "Plan de estudio"
+  },
+  "quick-ask_0008": {
+    "en": "Explain the selected material in plain language. Give one concrete example and name one common misconception.",
+    "es": "Explica el material seleccionado con palabras sencillas. Da un ejemplo concreto y menciona un error común.",
+    "ctx": "Quick Ask prompt",
+    "vars": []
+  },
+  "quick-ask_0009": {
+    "en": "Rewrite the selected material more simply for a beginner. Keep the meaning, but shorten it and define any necessary term.",
+    "es": "Reescribe el material seleccionado de forma más simple para principiantes. Conserva el significado, pero acórtalo y define cualquier término necesario.",
+    "ctx": "Quick Ask prompt",
+    "vars": []
+  },
+  "quick-ask_0010": {
+    "en": "Ask me three short questions, one at a time, about the selected material. Wait for each answer before moving on.",
+    "es": "Hazme tres preguntas cortas, de una en una, sobre el material seleccionado. Espera cada respuesta antes de seguir.",
+    "ctx": "Quick Ask prompt",
+    "vars": []
+  },
+  "quick-ask_0011": {
+    "en": "Read the selected material and name the two ideas a learner is most likely to confuse. Give one short check question for each.",
+    "es": "Lee el material seleccionado y señala las dos ideas que un estudiante confunde más. Da una pregunta corta de comprobación para cada una.",
+    "ctx": "Quick Ask prompt",
+    "vars": []
+  },
+  "quick-ask_0012": {
+    "en": "Rewrite the selected material clearly and concisely for a learner. Keep the original meaning and do not add facts.",
+    "es": "Reescribe el material seleccionado de forma clara y concisa para un estudiante. Conserva el significado original y no añadas datos.",
+    "ctx": "Quick Ask prompt",
+    "vars": []
+  },
+  "quick-ask_0013": {
+    "en": "Turn the selected material into five concise flashcards. Write Front and Back for each card.",
+    "es": "Convierte el material seleccionado en cinco tarjetas breves. Escribe Anverso y Reverso para cada tarjeta.",
+    "ctx": "Quick Ask prompt",
+    "vars": []
+  },
+  "quick-ask_0014": {
+    "en": "Turn the selected material into a focused 25-minute study plan with three steps and one way to check my understanding.",
+    "es": "Convierte el material seleccionado en un plan de estudio centrado de 25 minutos con tres pasos y una forma de comprobar mi comprensión.",
+    "ctx": "Quick Ask prompt",
+    "vars": []
+  },
+  "quick-ask_0015": {
+    "en": "Ask me a question about the selected material.",
+    "es": "Plantéame una pregunta sobre el material seleccionado.",
+    "ctx": "Quick Ask default question",
+    "vars": []
   }
 }

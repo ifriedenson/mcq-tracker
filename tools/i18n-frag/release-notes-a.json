@@ -478,5 +478,29 @@
     "ctx": "release title 1.308.1",
     "vars": [],
     "es": "Un solo sitio para enviar comentarios"
+  },
+  "release-notes_1_310_5_title": {
+    "en": "Spanish covers every screen",
+    "es": "El español cubre todas las pantallas",
+    "ctx": "bundled release note, 1.310.5",
+    "vars": []
+  },
+  "release-notes_1_310_5_b1": {
+    "en": "The AI setup form, the PDF editor, the chat panel and settings now read in Spanish.",
+    "es": "El formulario de IA, el editor de PDF, el panel de chat y los ajustes ya se leen en español.",
+    "ctx": "bundled release note, 1.310.5",
+    "vars": []
+  },
+  "release-notes_1_310_5_b2": {
+    "en": "Dates on recent files, study tools, tasks and exam history follow the language you chose.",
+    "es": "Las fechas de archivos recientes, herramientas de estudio, tareas e historial siguen el idioma que elegiste.",
+    "ctx": "bundled release note, 1.310.5",
+    "vars": []
+  },
+  "release-notes_1_310_5_b3": {
+    "en": "The practice mode select has a name, so a screen reader reads it.",
+    "es": "El selector de modo de práctica tiene nombre, así que un lector de pantalla lo lee.",
+    "ctx": "bundled release note, 1.310.5",
+    "vars": []
   }
 }

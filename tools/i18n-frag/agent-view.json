@@ -407,5 +407,59 @@
     "es": "La búsqueda falló.",
     "ctx": "search failure fallback (human)",
     "vars": []
+  },
+  "agent-view_0062": {
+    "en": "Study agent",
+    "es": "Agente de estudio",
+    "ctx": "study agent tab title fallback",
+    "vars": []
+  },
+  "agent-view_0063": {
+    "en": "Insert into active note",
+    "es": "Insertar en la nota activa",
+    "ctx": "save reply button",
+    "vars": []
+  },
+  "agent-view_0064": {
+    "en": "A plain-language walkthrough of the note you have open, with one worked example.",
+    "es": "Un recorrido en lenguaje sencillo por la nota que tienes abierta, con un ejemplo resuelto.",
+    "ctx": "quick suggestion detail",
+    "vars": []
+  },
+  "agent-view_0065": {
+    "en": "The key ideas in your notes, with citations.",
+    "es": "Las ideas clave de tus notas, con citas.",
+    "ctx": "quick suggestion detail",
+    "vars": []
+  },
+  "agent-view_0066": {
+    "en": "Summarize the most important ideas in my notes and cite the notes you use.",
+    "es": "Resume las ideas más importantes de mis notas y cita las notas que uses.",
+    "ctx": "quick suggestion prompt",
+    "vars": []
+  },
+  "agent-view_0067": {
+    "en": "Turn the key ideas in your notes into flashcards for review.",
+    "es": "Convierte las ideas clave de tus notas en tarjetas para repasar.",
+    "ctx": "quick suggestion detail",
+    "vars": []
+  },
+  "agent-view_0068": {
+    "en": "Turn the key ideas in my notes into flashcards. Propose them for my review.",
+    "es": "Convierte las ideas clave de mis notas en tarjetas. Propónmelas para repasarlas.",
+    "ctx": "quick suggestion prompt",
+    "vars": []
+  },
+  "agent-view_0069": {
+    "en": "New conversation tab",
+    "es": "Pestaña de conversación nueva",
+    "ctx": "new tab tooltip",
+    "vars": []
+  },
+  "agent-view_0070": {
+    "en": "There is nothing to save yet.",
+    "es": "Todavía no hay nada que guardar.",
+    "ctx": "save chat error",
+    "vars": []
   }
 }

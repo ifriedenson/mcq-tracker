@@ -5,7 +5,7 @@ plugin's registered commands, not from prose. Each row names the exports a group
 and the test files that cite that group; `tests/capability-inventory.test.js` re-derives
 the table and fails if a group, export count, command or citing test drifts.
 
-**Modules:** 479 groups, 3377 exports. **Commands:** 256. **Gaps:** 3 groups and 0 commands with no citing test (listed at the end).
+**Modules:** 479 groups, 3378 exports. **Commands:** 256. **Gaps:** 3 groups and 0 commands with no citing test (listed at the end).
 
 ## Modules
 
@@ -122,7 +122,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `apExamHistory` | 12 | `tests/ap-exam-history.test.js` |
 | `apExamResources` | 8 | `tests/ap-exam-resources.test.js` |
 | `apResourceNotes` | 19 | `tests/ap-resource-notes.test.js` |
-| `apResources` | 7 | `tests/ap-resource-notes.test.js` |
+| `apResources` | 8 | `tests/ap-resource-notes.test.js` |
 | `apScore` | 10 | `tests/ap-exam-history.test.js`, `tests/ap-score.test.js`, `tests/frq.test.js` |
 | `apiTurns` | 0 | `tests/feature-surfaces.test.js` |
 | `apkg` | 7 | `tests/apkg.test.js`, `tests/security-hardening.test.js` |
@@ -549,7 +549,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `pdf-edit` | PDF: open the editor (pages and forms) | `openActivePdfEditor` | `tests/a11y-labels.test.js`, `tests/pdf-editor-history.test.js`, `tests/pdf-editor-record.test.js`, `tests/pdf-editor-window.test.js`, `tests/pdf-editor.test.js`, `tests/pdf-reader-page-ops.test.js`, `tests/security-inventory.test.js`, `tests/ui-layout.test.js` |
 | `pdf-export-notes` | PDF: export annotations to Markdown | `exportActivePdfAnnotations` | `tests/pdf-annotator.test.js` |
 | `pdf-open-annotations` | PDF: open annotations | `openPdfAnnotations` | `tests/command-effects.test.js` |
-| `practice-folder` | Practice a folder... | `getQuestions` | `tests/ai-context.test.js`, `tests/cards-extract.test.js`, `tests/command-effects.test.js`, `tests/core-values.test.js`, `tests/import-batch-window.test.js`, `tests/import-existing-folder.test.js`, `tests/import-preflight.test.js`, `tests/import-properties.test.js`, `tests/parameterized.test.js`, `tests/plain-cards.test.js`, `tests/plugin.test.js`, `tests/study-modes.test.js`, `tests/study-skin.test.js`, `tests/study-status.test.js`, `tests/today.test.js`, `tests/views.test.js`, `tests/welcome.test.js` |
+| `practice-folder` | Practice a folder... | `getQuestions` | `tests/ai-context.test.js`, `tests/cards-extract.test.js`, `tests/command-effects.test.js`, `tests/core-values.test.js`, `tests/import-batch-window.test.js`, `tests/import-existing-folder.test.js`, `tests/import-preflight.test.js`, `tests/import-properties.test.js`, `tests/parameterized.test.js`, `tests/plain-cards.test.js`, `tests/plugin.test.js`, `tests/question-index-resolved.test.js`, `tests/study-modes.test.js`, `tests/study-skin.test.js`, `tests/study-status.test.js`, `tests/today.test.js`, `tests/views.test.js`, `tests/welcome.test.js` |
 | `practice-current-folder` | Practice the folder of this note | `folderHasQuestions` | `tests/plugin.test.js` |
 | `timed-test` | Start a timed test | `activateTest` | `tests/modules.test.js`, `tests/plugin.test.js`, `tests/views.test.js` |
 | `open-today` | Open Today | `activateToday` | `tests/capability-map.test.js`, `tests/plugin.test.js` |
@@ -716,7 +716,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `knowledge-record` | Open the knowledge record | `activateInsights` | `tests/knowledge-commands.test.js`, `tests/knowledge-store.test.js`, `tests/modules.test.js`, `tests/views.test.js` |
 | `rebuild-knowledge-record` | Knowledge record: rebuild from notes | `rebuildKnowledgeRecord` | `tests/knowledge-commands.test.js`, `tests/knowledge-record-scenario.test.js`, `tests/knowledge-view.test.js` |
 | `copy-learner-digest` | Knowledge record: copy learner digest | `copyLearnerDigest` | `tests/knowledge-commands.test.js`, `tests/knowledge-view.test.js` |
-| `find-question` | Find a question by ID | `getQuestions` | `tests/ai-context.test.js`, `tests/cards-extract.test.js`, `tests/command-effects.test.js`, `tests/core-values.test.js`, `tests/import-batch-window.test.js`, `tests/import-existing-folder.test.js`, `tests/import-preflight.test.js`, `tests/import-properties.test.js`, `tests/parameterized.test.js`, `tests/plain-cards.test.js`, `tests/plugin.test.js`, `tests/study-modes.test.js`, `tests/study-skin.test.js`, `tests/study-status.test.js`, `tests/today.test.js`, `tests/views.test.js`, `tests/welcome.test.js` |
+| `find-question` | Find a question by ID | `getQuestions` | `tests/ai-context.test.js`, `tests/cards-extract.test.js`, `tests/command-effects.test.js`, `tests/core-values.test.js`, `tests/import-batch-window.test.js`, `tests/import-existing-folder.test.js`, `tests/import-preflight.test.js`, `tests/import-properties.test.js`, `tests/parameterized.test.js`, `tests/plain-cards.test.js`, `tests/plugin.test.js`, `tests/question-index-resolved.test.js`, `tests/study-modes.test.js`, `tests/study-skin.test.js`, `tests/study-status.test.js`, `tests/today.test.js`, `tests/views.test.js`, `tests/welcome.test.js` |
 | `rename-source-id` | Rename old source_question_id properties to official_question_id | `migrateOfficialIds` | `tests/plugin.test.js` |
 | `open-ai-assistant` | Open AI assistant (OpenCode) | `activateView` | `tests/calendar.test.js`, `tests/cards-extract.test.js`, `tests/daily-quiz.test.js`, `tests/import-batch-window.test.js`, `tests/modules.test.js`, `tests/plugin.test.js`, `tests/quick-practice-uri.test.js`, `tests/today.test.js`, `tests/views.test.js` |
 | `next-question` | Next question (from current filters) | `activateView` | `tests/calendar.test.js`, `tests/cards-extract.test.js`, `tests/daily-quiz.test.js`, `tests/import-batch-window.test.js`, `tests/modules.test.js`, `tests/plugin.test.js`, `tests/quick-practice-uri.test.js`, `tests/today.test.js`, `tests/views.test.js` |

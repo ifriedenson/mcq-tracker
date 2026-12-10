@@ -1492,5 +1492,437 @@
     "es": "figura ausente",
     "ctx": "review tag (human)",
     "vars": []
+  },
+  "import-modal_0208": {
+    "en": "That file is not in the vault any more. Choose it again.",
+    "ctx": "overnight import file error",
+    "vars": [],
+    "es": "Ese archivo ya no está en la bóveda. Elígelo de nuevo."
+  },
+  "import-modal_0209": {
+    "en": "No password was entered. This file was skipped.",
+    "ctx": "encrypted file without a password",
+    "vars": [],
+    "es": "No se introdujo ninguna contraseña. Se omitió este archivo."
+  },
+  "import-modal_0210": {
+    "en": "Import failed without an error message. Check that OpenCode is running with a connected provider (or switch to Direct AI in Settings > Study agent > AI) and try again.",
+    "ctx": "fallback import error",
+    "vars": [],
+    "es": "La importación falló sin mensaje de error. Comprueba que OpenCode se ejecuta con un proveedor conectado (o cambia a API directa en Ajustes > Agente de estudio > IA) e inténtalo de nuevo."
+  },
+  "import-modal_0211": {
+    "en": "OpenCode reported a provider error.",
+    "ctx": "provider error with no detail",
+    "vars": [],
+    "es": "OpenCode informó de un error del proveedor."
+  },
+  "import-modal_0212": {
+    "en": "That is a rate or usage limit, so waiting a few minutes and importing this file again usually works. Files already imported are kept.",
+    "ctx": "agent failure advice",
+    "vars": [],
+    "es": "Es un límite de frecuencia o de uso, así que esperar unos minutos e importar este archivo otra vez suele funcionar. Los archivos ya importados se conservan."
+  },
+  "import-modal_0213": {
+    "en": "Check the AI setup in Settings, Study agent, AI (backend, model and key), then import this file again. Files already imported are kept.",
+    "ctx": "agent failure advice",
+    "vars": [],
+    "es": "Revisa la configuración de IA en Ajustes, Agente de estudio, IA (backend, modelo y clave) e importa este archivo otra vez. Los archivos ya importados se conservan."
+  },
+  "import-modal_0214": {
+    "en": "No file chosen",
+    "ctx": "source summary with no file",
+    "vars": [],
+    "es": "Ningún archivo elegido"
+  },
+  "import-modal_0215.one": {
+    "en": "{count} file chosen",
+    "ctx": "source summary with several files",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} archivo elegido"
+  },
+  "import-modal_0215.other": {
+    "en": "{count} files chosen",
+    "ctx": "source summary with several files",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} archivos elegidos"
+  },
+  "import-modal_0216": {
+    "en": "your AI model",
+    "ctx": "model label fallback",
+    "vars": [],
+    "es": "tu modelo de IA"
+  },
+  "import-modal_0217": {
+    "en": "Add to this existing folder?",
+    "ctx": "confirm dialog title",
+    "vars": [],
+    "es": "¿Añadir a esta carpeta existente?"
+  },
+  "import-modal_0218": {
+    "en": "\"{path}\" already has files in it. Add the imported questions to it?\n\nExisting notes stay as they are. New note names, the copied original file and any pictures are given a free name, and the agent is told not to overwrite existing notes.",
+    "ctx": "confirm dialog body",
+    "vars": [
+      "path"
+    ],
+    "es": "«{path}» ya contiene archivos. ¿Añadir las preguntas importadas?\n\nLas notas existentes no cambian. Los nombres de las notas nuevas, el archivo original copiado y las imágenes reciben un nombre libre, y al agente se le indica que no sobrescriba notas existentes."
+  },
+  "import-modal_0219": {
+    "en": "Add to this folder",
+    "ctx": "confirm dialog button",
+    "vars": [],
+    "es": "Añadir a esta carpeta"
+  },
+  "import-modal_0220": {
+    "en": "Ready to check this file.",
+    "ctx": "preflight status",
+    "vars": [],
+    "es": "Listo para comprobar este archivo."
+  },
+  "import-modal_0221": {
+    "en": "Ready to check {count} files.",
+    "ctx": "preflight status",
+    "vars": [
+      "count"
+    ],
+    "es": "Listo para comprobar {count} archivos."
+  },
+  "import-modal_0222": {
+    "en": "Reading the file...",
+    "ctx": "preflight status",
+    "vars": [],
+    "es": "Leyendo el archivo..."
+  },
+  "import-modal_0223": {
+    "en": "No password was entered. Nothing was added to your vault.",
+    "ctx": "password skipped",
+    "vars": [],
+    "es": "No se introdujo ninguna contraseña. No se añadió nada a tu bóveda."
+  },
+  "import-modal_0224": {
+    "en": "Checking {index} of {total}: {name}...",
+    "ctx": "batch preflight status",
+    "vars": [
+      "index",
+      "total",
+      "name"
+    ],
+    "es": "Comprobando {index} de {total}: {name}..."
+  },
+  "import-modal_0225": {
+    "en": "This plugin can't read .{ext} files.",
+    "ctx": "unreadable source",
+    "vars": [
+      "ext"
+    ],
+    "es": "Este plugin no puede leer archivos .{ext}."
+  },
+  "import-modal_0226": {
+    "en": "This plugin can't read that kind of file.",
+    "ctx": "unreadable source",
+    "vars": [],
+    "es": "Este plugin no puede leer ese tipo de archivo."
+  },
+  "import-modal_0227": {
+    "en": "No file could be read.",
+    "ctx": "batch preflight failure",
+    "vars": [],
+    "es": "No se pudo leer ningún archivo."
+  },
+  "import-modal_0228": {
+    "en": "This PDF is password-protected.",
+    "ctx": "password screen error",
+    "vars": [],
+    "es": "Este PDF está protegido con contraseña."
+  },
+  "import-modal_0230.one": {
+    "en": "{count} file",
+    "ctx": "queued file count",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} archivo"
+  },
+  "import-modal_0230.other": {
+    "en": "{count} files",
+    "ctx": "queued file count",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} archivos"
+  },
+  "import-modal_0231.one": {
+    "en": "{count} file",
+    "ctx": "total file count",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} archivo"
+  },
+  "import-modal_0231.other": {
+    "en": "{count} files",
+    "ctx": "total file count",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} archivos"
+  },
+  "import-modal_0232": {
+    "en": "Added {added} to the queue. {total} in this import.",
+    "ctx": "queue notice",
+    "vars": [
+      "added",
+      "total"
+    ],
+    "es": "Se añadieron {added} a la cola. {total} en esta importación."
+  },
+  "import-modal_0233.one": {
+    "en": "Import undone. Removed {count} file from this import.",
+    "ctx": "batch summary after undo",
+    "vars": [
+      "count"
+    ],
+    "es": "Importación deshecha. Se eliminó {count} archivo de esta importación."
+  },
+  "import-modal_0233.other": {
+    "en": "Import undone. Removed {count} files from this import.",
+    "ctx": "batch summary after undo",
+    "vars": [
+      "count"
+    ],
+    "es": "Importación deshecha. Se eliminaron {count} archivos de esta importación."
+  },
+  "import-modal_0234.one": {
+    "en": "{count} file failed.",
+    "ctx": "batch summary failure count",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} archivo falló."
+  },
+  "import-modal_0234.other": {
+    "en": "{count} files failed.",
+    "ctx": "batch summary failure count",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} archivos fallaron."
+  },
+  "import-modal_0235.one": {
+    "en": "{count} question note",
+    "ctx": "imported note count",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} nota de pregunta"
+  },
+  "import-modal_0235.other": {
+    "en": "{count} question notes",
+    "ctx": "imported note count",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} notas de pregunta"
+  },
+  "import-modal_0236.one": {
+    "en": "{count} file",
+    "ctx": "source file count",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} archivo"
+  },
+  "import-modal_0236.other": {
+    "en": "{count} files",
+    "ctx": "source file count",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} archivos"
+  },
+  "import-modal_0237": {
+    "en": "Imported {notes} from {files}.{failure}",
+    "ctx": "batch summary",
+    "vars": [
+      "notes",
+      "files",
+      "failure"
+    ],
+    "es": "Se importaron {notes} de {files}.{failure}"
+  },
+  "import-modal_0238": {
+    "en": "No question notes were imported.{failure}",
+    "ctx": "batch summary",
+    "vars": [
+      "failure"
+    ],
+    "es": "No se importó ninguna nota de pregunta.{failure}"
+  },
+  "import-modal_0240": {
+    "en": "No question notes were imported. Stopped before this file finished.",
+    "ctx": "single-file stop summary",
+    "vars": [],
+    "es": "No se importó ninguna nota de pregunta. Se detuvo antes de terminar este archivo."
+  },
+  "import-modal_0241": {
+    "en": "Pictures are only captured from PDFs, so this import uses the text of the file.",
+    "ctx": "capture warning for a non-PDF",
+    "vars": [],
+    "es": "Las imágenes solo se capturan de PDF, así que esta importación usa el texto del archivo."
+  },
+  "import-modal_0242": {
+    "en": "Stopped before this file finished",
+    "ctx": "skipped reason",
+    "vars": [],
+    "es": "Se detuvo antes de terminar este archivo"
+  },
+  "import-modal_0243": {
+    "en": "File",
+    "ctx": "fallback file name",
+    "vars": [],
+    "es": "Archivo"
+  },
+  "import-modal_0244": {
+    "en": "the AI model set up in OpenCode",
+    "ctx": "model label fallback",
+    "vars": [],
+    "es": "el modelo de IA configurado en OpenCode"
+  },
+  "import-modal_0245": {
+    "en": "Removed {notes} the agent wrote outside {folder} (moved to the trash): {paths}.",
+    "ctx": "containment warning",
+    "vars": [
+      "notes",
+      "folder",
+      "paths"
+    ],
+    "es": "Se eliminaron {notes} que el agente escribió fuera de {folder} (movidas a la papelera): {paths}."
+  },
+  "import-modal_0246.one": {
+    "en": "{count} note",
+    "ctx": "note count",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} nota"
+  },
+  "import-modal_0246.other": {
+    "en": "{count} notes",
+    "ctx": "note count",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} notas"
+  },
+  "import-modal_0247": {
+    "en": "The agent changed {notes} outside {folder}: {paths}. Check those notes; an imported document is untrusted.",
+    "ctx": "containment warning",
+    "vars": [
+      "notes",
+      "folder",
+      "paths"
+    ],
+    "es": "El agente cambió {notes} fuera de {folder}: {paths}. Revisa esas notas; un documento importado no es de confianza."
+  },
+  "import-modal_0248": {
+    "en": "OpenCode did not accept the prompt.",
+    "ctx": "request timeout",
+    "vars": [],
+    "es": "OpenCode no aceptó la instrucción."
+  },
+  "import-modal_0249": {
+    "en": "OpenCode did not respond.",
+    "ctx": "request timeout",
+    "vars": [],
+    "es": "OpenCode no respondió."
+  },
+  "import-modal_0250": {
+    "en": "OpenCode did not return its messages.",
+    "ctx": "request timeout",
+    "vars": [],
+    "es": "OpenCode no devolvió sus mensajes."
+  },
+  "import-modal_0251": {
+    "en": "The provider is retrying this request.",
+    "ctx": "provider retry status",
+    "vars": [],
+    "es": "El proveedor está reintentando esta solicitud."
+  },
+  "import-modal_0252": {
+    "en": "No notes were written. If the agent was waiting to be allowed to create files, allow file edits for this vault in your OpenCode permissions and try again.",
+    "ctx": "batch skipped reason",
+    "vars": [],
+    "es": "No se escribió ninguna nota. Si el agente esperaba permiso para crear archivos, permite editar archivos en esta bóveda en los permisos de OpenCode e inténtalo de nuevo."
+  },
+  "import-modal_0253.one": {
+    "en": "Created {count} note",
+    "ctx": "done screen heading",
+    "vars": [
+      "count"
+    ],
+    "es": "Se creó {count} nota"
+  },
+  "import-modal_0253.other": {
+    "en": "Created {count} notes",
+    "ctx": "done screen heading",
+    "vars": [
+      "count"
+    ],
+    "es": "Se crearon {count} notas"
+  },
+  "import-modal_0254.one": {
+    "en": "Moved {count} repeat to the trash",
+    "ctx": "done screen heading",
+    "vars": [
+      "count"
+    ],
+    "es": "Se movió {count} duplicado a la papelera"
+  },
+  "import-modal_0254.other": {
+    "en": "Moved {count} repeats to the trash",
+    "ctx": "done screen heading",
+    "vars": [
+      "count"
+    ],
+    "es": "Se movieron {count} duplicados a la papelera"
+  },
+  "import-modal_0255": {
+    "en": "No notes were created",
+    "ctx": "done screen heading",
+    "vars": [],
+    "es": "No se creó ninguna nota"
+  },
+  "import-modal_0256": {
+    "en": "Import complete.",
+    "ctx": "completion reading",
+    "vars": [],
+    "es": "Importación completa."
+  },
+  "import-modal_0258": {
+    "en": "No questions found in {name}.{causes}",
+    "ctx": "unattended pause reason",
+    "vars": [
+      "name",
+      "causes"
+    ],
+    "es": "No se encontraron preguntas en {name}.{causes}"
+  },
+  "import-modal_0259": {
+    "en": "Some notes may have been created before this stopped. {detail}",
+    "ctx": "error after a partial run",
+    "vars": [
+      "detail"
+    ],
+    "es": "Puede que se crearan algunas notas antes de detenerse. {detail}"
+  },
+  "import-modal_0260": {
+    "en": "Import stopped.",
+    "ctx": "cancelled import error",
+    "vars": [],
+    "es": "Importación detenida."
   }
 }

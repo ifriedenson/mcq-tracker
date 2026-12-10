@@ -16,6 +16,12 @@ const WHATS_NEW_STORAGE_KEY = "mcqTrackerWhatsNew";
 
 const RELEASES = [
   {
+    version: "1.310.5",
+    date: "2026-12-10",
+    titleKey: "release-notes_1_310_5_title",
+    bulletKeys: ["release-notes_1_310_5_b1", "release-notes_1_310_5_b2", "release-notes_1_310_5_b3"],
+  },
+  {
     version: "1.310.4",
     date: "2026-12-09",
     titleKey: "release-notes_1_310_4_title",

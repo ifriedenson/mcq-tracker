@@ -1,1 +1,50 @@
-{}
+{
+  "study-commands_0001": {
+    "en": "Explain simply",
+    "es": "Explicar de forma sencilla",
+    "ctx": "starter study command name",
+    "vars": []
+  },
+  "study-commands_0002": {
+    "en": "Explain {} in plain language. Give one concrete example, then ask me one short check question.",
+    "es": "Explica {} en lenguaje sencillo. Da un ejemplo concreto y luego hazme una pregunta breve de comprobación.",
+    "ctx": "starter study command prompt",
+    "vars": []
+  },
+  "study-commands_0003": {
+    "en": "Quiz me",
+    "es": "Ponme a prueba",
+    "ctx": "starter study command name",
+    "vars": []
+  },
+  "study-commands_0004": {
+    "en": "Write three short questions about {}. Do not reveal the answers until I ask for them.",
+    "es": "Escribe tres preguntas breves sobre {}. No reveles las respuestas hasta que te las pida.",
+    "ctx": "starter study command prompt",
+    "vars": []
+  },
+  "study-commands_0005": {
+    "en": "Make flashcards",
+    "es": "Crear tarjetas",
+    "ctx": "starter study command name",
+    "vars": []
+  },
+  "study-commands_0006": {
+    "en": "Turn {} into five flashcards. For each, write Front and Back on its own line. Keep the wording concise.",
+    "es": "Convierte {} en cinco tarjetas. Para cada una, escribe Front y Back en su propia línea. Usa una redacción concisa.",
+    "ctx": "starter study command prompt",
+    "vars": []
+  },
+  "study-commands_0007": {
+    "en": "Find gaps",
+    "es": "Buscar lagunas",
+    "ctx": "starter study command name",
+    "vars": []
+  },
+  "study-commands_0008": {
+    "en": "Read {}. Name the two ideas a learner is most likely to confuse, then give one check question for each.",
+    "es": "Lee {}. Señala las dos ideas que un estudiante confunde más probablemente y luego da una pregunta de comprobación para cada una.",
+    "ctx": "starter study command prompt",
+    "vars": []
+  }
+}

@@ -7,6 +7,7 @@
  * the caller, the operators + - * / ^, parentheses, and a small function table.
  * It is shared by the Calculator tab and the later complex graph mode.
  */
+const { t } = require("./strings");
 
 const EPSILON = 1e-12;
 
@@ -217,7 +218,7 @@ function tokenize(source) {
       index++;
       continue;
     }
-    throw new Error(`Unsupported character "${ch}".`);
+    throw new Error(t("complex_0001", { ch }));
   }
   tokens.push({ type: "end" });
   return tokens;
@@ -243,7 +244,7 @@ function compileComplex(source, options) {
 
   function take(type) {
     const token = tokens[index];
-    if (token.type !== type) throw new Error(`Expected ${type === ")" ? "a closing parenthesis" : type}.`);
+    if (token.type !== type) throw new Error(type === ")" ? t("complex_0002") : t("complex_0003", { type }));
     index++;
     return token;
   }
@@ -265,7 +266,7 @@ function compileComplex(source, options) {
       const name = token.value;
       if (peek().type === "(") {
         const fn = FUNCTIONS[name];
-        if (!fn) throw new Error(`Unknown function "${name}".`);
+        if (!fn) throw new Error(t("complex_0004", { name }));
         index++;
         const argument = parseExpression();
         take(")");
@@ -278,9 +279,9 @@ function compileComplex(source, options) {
       if (variables.has(name)) {
         return (scope) => from(scope && scope[name] !== undefined ? scope[name] : 0);
       }
-      throw new Error(`Unknown name "${name}".`);
+      throw new Error(t("complex_0005", { name }));
     }
-    throw new Error("Expected a number, name or opening parenthesis.");
+    throw new Error(t("complex_0006"));
   }
 
   function parsePower() {
@@ -344,19 +345,19 @@ function compileComplex(source, options) {
   }
 
   const evaluate = parseExpression();
-  if (peek().type !== "end") throw new Error("That expression has extra characters.");
+  if (peek().type !== "end") throw new Error(t("complex_0007"));
   return evaluate;
 }
 
 function evaluateComplexText(expression, options) {
   const text = String(expression || "").trim();
-  if (!text) return { ok: false, value: null, text: "", error: "Enter a calculation." };
+  if (!text) return { ok: false, value: null, text: "", error: t("complex_0008") };
   try {
     const value = compileComplex(text, options)({});
-    if (!finite(value)) return { ok: false, value: null, text: "", error: "That result is not a finite complex number." };
+    if (!finite(value)) return { ok: false, value: null, text: "", error: t("complex_0009") };
     return { ok: true, value, text: format(value), error: "" };
   } catch (e) {
-    return { ok: false, value: null, text: "", error: e && e.message ? e.message : "That expression is not valid." };
+    return { ok: false, value: null, text: "", error: e && e.message ? e.message : t("complex_0010") };
   }
 }
 

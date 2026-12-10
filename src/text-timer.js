@@ -5,13 +5,14 @@
  * scheduler. State is keyed by source path + block content or an optional id.
  */
 const { hashString, str } = require("./util");
+const { t } = require("./strings");
 
 const MAX_TIMERS = 300;
 const MAX_ELAPSED_MS = 24 * 60 * 60 * 1000;
 const MAX_TITLE = 80;
 
 function cleanTitle(value) {
-  return str(value).replace(/\s+/g, " ").trim().slice(0, MAX_TITLE) || "Text timer";
+  return str(value).replace(/\s+/g, " ").trim().slice(0, MAX_TITLE) || t("text-timer_0001");
 }
 
 /**
@@ -20,7 +21,7 @@ function cleanTitle(value) {
  */
 function parseTextTimerBlock(source) {
   const lines = str(source).replace(/\r\n?/g, "\n").split("\n");
-  let title = "Text timer";
+  let title = t("text-timer_0001");
   let id = "";
   let index = 0;
   for (; index < lines.length; index++) {
@@ -36,7 +37,7 @@ function parseTextTimerBlock(source) {
     title,
     id,
     body,
-    issues: body ? [] : ["Add the passage you want to time below the optional title line."],
+    issues: body ? [] : [t("text-timer_0002")],
     valid: !!body,
   };
 }

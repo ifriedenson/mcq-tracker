@@ -142,5 +142,233 @@
     "ctx": "prop label: @83",
     "vars": [],
     "es": "Preguntar al tutor"
+  },
+  "capability-map_0025": {
+    "en": "Answer questions",
+    "ctx": "group title practice",
+    "vars": [],
+    "es": "Preguntas y respuestas"
+  },
+  "capability-map_0026": {
+    "en": "Work through the questions in your vault and see what you still get wrong.",
+    "ctx": "group plain practice",
+    "vars": [],
+    "es": "Avanza por las preguntas de tu bóveda y descubre qué sigues fallando."
+  },
+  "capability-map_0027": {
+    "en": "Get questions in",
+    "ctx": "group title notes",
+    "vars": [],
+    "es": "Añadir preguntas"
+  },
+  "capability-map_0028": {
+    "en": "Your questions live in ordinary notes. There are several ways to make them.",
+    "ctx": "group plain notes",
+    "vars": [],
+    "es": "Tus preguntas viven en notas normales. Hay varias formas de crearlas."
+  },
+  "capability-map_0029": {
+    "en": "Remember things",
+    "ctx": "group title remember",
+    "vars": [],
+    "es": "Recordar cosas"
+  },
+  "capability-map_0030": {
+    "en": "Flashcards and mixed review repeat what you have already met.",
+    "ctx": "group plain remember",
+    "vars": [],
+    "es": "Las tarjetas y el repaso mixto repiten lo que ya has visto."
+  },
+  "capability-map_0031": {
+    "en": "Plan your week",
+    "ctx": "group title plan",
+    "vars": [],
+    "es": "Planificar la semana"
+  },
+  "capability-map_0032": {
+    "en": "Classes, exams, study time and what is due today in one place.",
+    "ctx": "group plain plan",
+    "vars": [],
+    "es": "Clases, exámenes, tiempo de estudio y lo que vence hoy en un solo lugar."
+  },
+  "capability-map_0033": {
+    "en": "Keep track of grades",
+    "ctx": "group title grades",
+    "vars": [],
+    "es": "Llevar las notas"
+  },
+  "capability-map_0034": {
+    "en": "A local gradebook for the courses you are taking.",
+    "ctx": "group plain grades",
+    "vars": [],
+    "es": "Un libro de notas local para los cursos que estás haciendo."
+  },
+  "capability-map_0035": {
+    "en": "Look things up",
+    "ctx": "group title lookup",
+    "vars": [],
+    "es": "Consultar cosas"
+  },
+  "capability-map_0036": {
+    "en": "Reference material that works without an account or a network.",
+    "ctx": "group plain lookup",
+    "vars": [],
+    "es": "Material de consulta que funciona sin cuenta ni red."
+  },
+  "capability-map_0037": {
+    "en": "Ask for help",
+    "ctx": "group title help",
+    "vars": [],
+    "es": "Pedir ayuda"
+  },
+  "capability-map_0038": {
+    "en": "The guide and the tutor chat, when you want them.",
+    "ctx": "group plain help",
+    "vars": [],
+    "es": "La guía y el chat del tutor, cuando los quieras."
+  },
+  "capability-map_0039": {
+    "en": "Choose what to practise, then work through it one question at a time.",
+    "ctx": "item plain practice",
+    "vars": [],
+    "es": "Elige qué practicar y avanza pregunta a pregunta."
+  },
+  "capability-map_0040": {
+    "en": "Start a short session straight away, with nothing to set up.",
+    "ctx": "item plain quick",
+    "vars": [],
+    "es": "Empieza una sesión corta ahora mismo, sin configurar nada."
+  },
+  "capability-map_0041": {
+    "en": "Answer a set of questions against a clock, the way an exam works.",
+    "ctx": "item plain timed",
+    "vars": [],
+    "es": "Da respuestas a una serie de preguntas contra un reloj, como en un examen."
+  },
+  "capability-map_0042": {
+    "en": "The questions and skills your own answers say you get wrong most.",
+    "ctx": "item plain weak",
+    "vars": [],
+    "es": "Las preguntas y destrezas que tus propias respuestas dicen que fallas más."
+  },
+  "capability-map_0043": {
+    "en": "Every answer you marked with a reason for missing it.",
+    "ctx": "item plain errors",
+    "vars": [],
+    "es": "Cada respuesta que marcaste con un motivo por el que la fallaste."
+  },
+  "capability-map_0044": {
+    "en": "Type or paste a question you already have; no AI is needed.",
+    "ctx": "item plain paste",
+    "vars": [],
+    "es": "Escribe o pega una pregunta que ya tengas; no hace falta IA."
+  },
+  "capability-map_0045": {
+    "en": "The file's text is sent to your own AI provider, or to the OpenCode agent on desktop.",
+    "ctx": "item plain file",
+    "vars": [],
+    "es": "El texto del archivo se envía a tu propio proveedor de IA o al agente OpenCode en el escritorio."
+  },
+  "capability-map_0046": {
+    "en": "Copy a quiz from a page or document and paste it in.",
+    "ctx": "item plain clipboard",
+    "vars": [],
+    "es": "Copia un cuestionario de una página o documento y pégalo."
+  },
+  "capability-map_0047": {
+    "en": "Quizlet, Kahoot, Moodle, QTI, CSV, Markdown and .apkg files, all read on this computer.",
+    "ctx": "item plain cards",
+    "vars": [],
+    "es": "Archivos Quizlet, Kahoot, Moodle, QTI, CSV, Markdown y .apkg, todos leídos en este ordenador."
+  },
+  "capability-map_0048": {
+    "en": "Cards, vocabulary and cloze deletions scheduled for today.",
+    "ctx": "item plain flashcards",
+    "vars": [],
+    "es": "Tarjetas, vocabulario y borrados cloze programados para hoy."
+  },
+  "capability-map_0049": {
+    "en": "One session that draws from both.",
+    "ctx": "item plain mixed",
+    "vars": [],
+    "es": "Una sesión que toma de ambos."
+  },
+  "capability-map_0050": {
+    "en": "Front, back, deck; a normal note you can edit later.",
+    "ctx": "item plain card",
+    "vars": [],
+    "es": "Anverso, reverso, mazo; una nota normal que puedes editar después."
+  },
+  "capability-map_0051": {
+    "en": "Your notes become new questions; this needs AI turned on.",
+    "ctx": "item plain quiz",
+    "vars": [],
+    "es": "Tus notas se convierten en preguntas nuevas; esto necesita la IA activada."
+  },
+  "capability-map_0052": {
+    "en": "What is due, what is new and what is next.",
+    "ctx": "item plain today",
+    "vars": [],
+    "es": "Qué vence, qué es nuevo y qué viene después."
+  },
+  "capability-map_0053": {
+    "en": "Classes and exams from a schedule file you import.",
+    "ctx": "item plain calendar",
+    "vars": [],
+    "es": "Clases y exámenes desde un archivo de horario que importas."
+  },
+  "capability-map_0054": {
+    "en": "Study tasks with due dates, beside your notes.",
+    "ctx": "item plain tasks",
+    "vars": [],
+    "es": "Tareas de estudio con fechas de vencimiento, junto a tus notas."
+  },
+  "capability-map_0055": {
+    "en": "Blocks of time on a day, with tasks inside them.",
+    "ctx": "item plain planner",
+    "vars": [],
+    "es": "Bloques de tiempo en un día, con tareas dentro."
+  },
+  "capability-map_0056": {
+    "en": "Weighted course grades, a final-score estimate and a GPA.",
+    "ctx": "item plain assignments",
+    "vars": [],
+    "es": "Notas de curso ponderadas, una estimación de nota final y un GPA."
+  },
+  "capability-map_0057": {
+    "en": "A name, a course, a score and a weight.",
+    "ctx": "item plain assignment",
+    "vars": [],
+    "es": "Un nombre, un curso, una puntuación y un peso."
+  },
+  "capability-map_0058": {
+    "en": "Formulas, constants, units, graphs and the periodic table.",
+    "ctx": "item plain reference",
+    "vars": [],
+    "es": "Fórmulas, constantes, unidades, gráficos y la tabla periódica."
+  },
+  "capability-map_0059": {
+    "en": "Course pages, exam formats and released questions for eight AP courses.",
+    "ctx": "item plain ap",
+    "vars": [],
+    "es": "Páginas de curso, formatos de examen y preguntas publicadas de ocho cursos AP."
+  },
+  "capability-map_0060": {
+    "en": "The short tour: what a vault is, one example question, then stop for the day.",
+    "ctx": "item plain guide",
+    "vars": [],
+    "es": "El recorrido corto: qué es una bóveda, una pregunta de ejemplo y luego para hoy."
+  },
+  "capability-map_0061": {
+    "en": "The same guide as a note you can keep, edit or delete.",
+    "ctx": "item plain note",
+    "vars": [],
+    "es": "La misma guía como una nota que puedes guardar, editar o borrar."
+  },
+  "capability-map_0062": {
+    "en": "Chat about a note or a question; this needs AI turned on.",
+    "ctx": "item plain tutor",
+    "vars": [],
+    "es": "Chatea sobre una nota o una pregunta; esto necesita la IA activada."
   }
 }

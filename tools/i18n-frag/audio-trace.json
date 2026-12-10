@@ -1,1 +1,44 @@
-{}
+{
+  "audio-trace_0001": {
+    "en": "Add a 3D curve or point before playing an audio trace.",
+    "ctx": "empty scene refusal",
+    "vars": [],
+    "es": "Añade una curva o un punto 3D antes de reproducir una traza de audio."
+  },
+  "audio-trace_0002.one": {
+    "en": "Audio trace with {count} note over {seconds} seconds.",
+    "ctx": "trace summary",
+    "vars": [
+      "count",
+      "seconds"
+    ],
+    "es": "Traza de audio con {count} nota durante {seconds} segundos."
+  },
+  "audio-trace_0002.other": {
+    "en": "Audio trace with {count} notes over {seconds} seconds.",
+    "ctx": "trace summary",
+    "vars": [
+      "count",
+      "seconds"
+    ],
+    "es": "Traza de audio con {count} notas durante {seconds} segundos."
+  },
+  "audio-trace_0003": {
+    "en": "There is no audio trace to play.",
+    "ctx": "play refusal",
+    "vars": [],
+    "es": "No hay ninguna traza de audio que reproducir."
+  },
+  "audio-trace_0004": {
+    "en": "This device did not provide Web Audio.",
+    "ctx": "play refusal",
+    "vars": [],
+    "es": "Este dispositivo no ofrece Web Audio."
+  },
+  "audio-trace_0005": {
+    "en": "The audio trace could not be scheduled.",
+    "ctx": "play refusal",
+    "vars": [],
+    "es": "No se pudo programar la traza de audio."
+  }
+}

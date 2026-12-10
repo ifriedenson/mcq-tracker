@@ -19,89 +19,90 @@ const { t, tp } = require("./strings");
 
 /* ---------------------------------------------------------------- catalogue */
 
+/* Getter labels so a language switch reaches a panel that is already drawn. */
 const BLUEBOOK_TOOLS = [
   {
     id: "timer",
-    label: t("practice-tools_0001"),
-    short: "Timer",
-    description: t("practice-tools_desc_timer"),
+    get label() { return t("practice-tools_0001"); },
+    get short() { return t("practice-tools_short_timer"); },
+    get description() { return t("practice-tools_desc_timer"); },
     icon: "timer",
   },
   {
     id: "eliminator",
-    label: t("practice-tools_0002"),
-    short: "Cross out",
-    description: t("practice-tools_desc_eliminator"),
+    get label() { return t("practice-tools_0002"); },
+    get short() { return t("practice-tools_short_eliminator"); },
+    get description() { return t("practice-tools_desc_eliminator"); },
     icon: "strikethrough",
   },
   {
     id: "highlights",
-    label: t("practice-tools_0003"),
-    short: "Highlight",
-    description: t("practice-tools_desc_highlights"),
+    get label() { return t("practice-tools_0003"); },
+    get short() { return t("practice-tools_short_highlights"); },
+    get description() { return t("practice-tools_desc_highlights"); },
     icon: "highlighter",
   },
   {
     id: "lineReader",
-    label: t("practice-tools_0004"),
-    short: "Line reader",
-    description: t("practice-tools_desc_linereader"),
+    get label() { return t("practice-tools_0004"); },
+    get short() { return t("practice-tools_short_linereader"); },
+    get description() { return t("practice-tools_desc_linereader"); },
     icon: "scan-line",
   },
   {
     id: "calculator",
-    label: t("practice-tools_0005"),
-    short: "Calculator",
-    description: t("practice-tools_desc_calculator"),
+    get label() { return t("practice-tools_0005"); },
+    get short() { return t("practice-tools_short_calculator"); },
+    get description() { return t("practice-tools_desc_calculator"); },
     icon: "calculator",
   },
   {
     id: "reference",
-    label: t("practice-tools_0006"),
-    short: "Reference",
-    description: t("practice-tools_desc_reference"),
+    get label() { return t("practice-tools_0006"); },
+    get short() { return t("practice-tools_short_reference"); },
+    get description() { return t("practice-tools_desc_reference"); },
     icon: "book-open",
   },
   {
     id: "review",
-    label: t("practice-tools_0007"),
-    short: "Flag",
-    description: t("practice-tools_desc_flag"),
+    get label() { return t("practice-tools_0007"); },
+    get short() { return t("practice-tools_short_flag"); },
+    get description() { return t("practice-tools_desc_flag"); },
     icon: "bookmark",
   },
   {
     id: "navigator",
-    label: t("practice-tools_0008"),
-    short: "Questions",
-    description: t("practice-tools_desc_questions"),
+    get label() { return t("practice-tools_0008"); },
+    get short() { return t("practice-tools_short_questions"); },
+    get description() { return t("practice-tools_desc_questions"); },
     icon: "list",
   },
   {
     id: "zoom",
-    label: t("practice-tools_0009"),
-    short: "Zoom",
-    description: t("practice-tools_desc_zoom"),
+    get label() { return t("practice-tools_0009"); },
+    get short() { return t("practice-tools_short_zoom"); },
+    get description() { return t("practice-tools_desc_zoom"); },
     icon: "zoom-in",
   },
   {
     id: "contrast",
-    label: t("practice-tools_0010"),
-    short: "Contrast",
-    description: t("practice-tools_desc_contrast"),
+    get label() { return t("practice-tools_0010"); },
+    get short() { return t("practice-tools_short_contrast"); },
+    get description() { return t("practice-tools_desc_contrast"); },
     icon: "contrast",
   },
   {
     id: "expand",
-    label: t("practice-tools_0011"),
-    short: "Expand",
-    description: t("practice-tools_desc_expand"),
+    get label() { return t("practice-tools_0011"); },
+    get short() { return t("practice-tools_short_expand"); },
+    get description() { return t("practice-tools_desc_expand"); },
     icon: "maximize-2",
   },
   {
     id: "help",
-    label: t("practice-tools_0012"),
-    short: "Help",
-    description: t("practice-tools_desc_help"),
+    get label() { return t("practice-tools_0012"); },
+    get short() { return t("practice-tools_short_help"); },
+    get description() { return t("practice-tools_desc_help"); },
     icon: "help-circle",
   },
 ];
@@ -112,19 +113,19 @@ const TOOL_IDS = BLUEBOOK_TOOLS.map((tool) => tool.id).concat(["shortcuts", "ass
 
 /** Keycaps as they read in the help panel; `practiceToolShortcut` matches them. */
 const TOOL_SHORTCUTS = [
-  { keys: "F1", action: "help", label: t("practice-tools_0013") },
-  { keys: "Ctrl/⌘ + Alt + C", action: "calculator", label: t("practice-tools_0014") },
-  { keys: "Ctrl/⌘ + Alt + R", action: "reference", label: t("practice-tools_0015") },
-  { keys: "Ctrl/⌘ + Alt + G", action: "navigator", label: t("practice-tools_0016") },
-  { keys: "Ctrl/⌘ + Alt + Shift + D", action: "help", label: t("practice-tools_0017") },
-  { keys: "Ctrl/⌘ + Alt + T", action: "timer", label: t("practice-tools_0018") },
-  { keys: "Ctrl/⌘ + Alt + V", action: "review", label: t("practice-tools_0019") },
-  { keys: "Ctrl/⌘ + Alt + O", action: "eliminator", label: t("practice-tools_0020") },
-  { keys: "Ctrl/⌘ + L", action: "line-reader", label: t("practice-tools_0021") },
-  { keys: "Ctrl/⌘ + H", action: "highlights", label: t("practice-tools_0022") },
-  { keys: "Ctrl/⌘ + Plus", action: "zoom-in", label: t("practice-tools_0023") },
-  { keys: "Ctrl/⌘ + Minus", action: "zoom-out", label: t("practice-tools_0024") },
-  { keys: "Ctrl/⌘ + 0", action: "zoom-reset", label: t("practice-tools_0025") },
+  { keys: "F1", action: "help", get label() { return t("practice-tools_0013"); } },
+  { keys: "Ctrl/⌘ + Alt + C", action: "calculator", get label() { return t("practice-tools_0014"); } },
+  { keys: "Ctrl/⌘ + Alt + R", action: "reference", get label() { return t("practice-tools_0015"); } },
+  { keys: "Ctrl/⌘ + Alt + G", action: "navigator", get label() { return t("practice-tools_0016"); } },
+  { keys: "Ctrl/⌘ + Alt + Shift + D", action: "help", get label() { return t("practice-tools_0017"); } },
+  { keys: "Ctrl/⌘ + Alt + T", action: "timer", get label() { return t("practice-tools_0018"); } },
+  { keys: "Ctrl/⌘ + Alt + V", action: "review", get label() { return t("practice-tools_0019"); } },
+  { keys: "Ctrl/⌘ + Alt + O", action: "eliminator", get label() { return t("practice-tools_0020"); } },
+  { keys: "Ctrl/⌘ + L", action: "line-reader", get label() { return t("practice-tools_0021"); } },
+  { keys: "Ctrl/⌘ + H", action: "highlights", get label() { return t("practice-tools_0022"); } },
+  { keys: "Ctrl/⌘ + Plus", action: "zoom-in", get label() { return t("practice-tools_0023"); } },
+  { keys: "Ctrl/⌘ + Minus", action: "zoom-out", get label() { return t("practice-tools_0024"); } },
+  { keys: "Ctrl/⌘ + 0", action: "zoom-reset", get label() { return t("practice-tools_0025"); } },
 ];
 
 /** Modifier-free keys that belong to the question itself, never to a tool. */
@@ -244,10 +245,10 @@ function eliminatedLetters(letters) {
 /* --------------------------------------------------------------- highlights */
 
 const HIGHLIGHT_COLORS = [
-  { id: "yellow", label: t("practice-tools_0026"), value: "#f6df6b" },
-  { id: "green", label: t("practice-tools_0027"), value: "#8fe3a6" },
-  { id: "blue", label: t("practice-tools_0028"), value: "#9fd2ff" },
-  { id: "pink", label: t("practice-tools_0029"), value: "#f7b2cf" },
+  { id: "yellow", get label() { return t("practice-tools_0026"); }, value: "#f6df6b" },
+  { id: "green", get label() { return t("practice-tools_0027"); }, value: "#8fe3a6" },
+  { id: "blue", get label() { return t("practice-tools_0028"); }, value: "#9fd2ff" },
+  { id: "pink", get label() { return t("practice-tools_0029"); }, value: "#f7b2cf" },
 ];
 
 const HIGHLIGHT_STYLES = ["highlight", "underline"];
@@ -407,90 +408,94 @@ function navigatorSummary(items) {
  * The standard formulas listed on the SAT math reference sheet, grouped the
  * way students look them up. Written for this plugin from standard mathematics.
  */
-const SAT_REFERENCE_SHEET = [
-  {
-    group: "Area and circumference",
-    items: [
-      { name: "Area of a circle", formula: "A = πr²" },
-      { name: "Circumference of a circle", formula: "C = 2πr" },
-      { name: "Area of a rectangle", formula: "A = ℓw" },
-      { name: "Area of a triangle", formula: "A = ½bh" },
-      { name: "Area of a trapezoid", formula: "A = ½(b₁ + b₂)h" },
-      { name: "Arc length", formula: "s = (θ/360) · 2πr" },
-      { name: "Area of a sector", formula: "A = (θ/360) · πr²" },
-    ],
-  },
-  {
-    group: "Volume",
-    items: [
-      { name: "Rectangular solid", formula: "V = ℓwh" },
-      { name: "Cylinder", formula: "V = πr²h" },
-      { name: "Sphere", formula: "V = (4/3)πr³" },
-      { name: "Cone", formula: "V = (1/3)πr²h" },
-      { name: "Pyramid", formula: "V = (1/3)Bh" },
-    ],
-  },
-  {
-    group: "Right triangles",
-    items: [
-      { name: "Pythagorean theorem", formula: "a² + b² = c²" },
-      { name: "45°–45°–90° sides", formula: "x, x, x√2" },
-      { name: "30°–60°–90° sides", formula: "x, x√3, 2x" },
-    ],
-  },
-  {
-    group: "Angles",
-    items: [
-      { name: "Angles in a triangle", formula: "180°" },
-      { name: "Angles in a circle", formula: "360° = 2π radians" },
-      { name: "Degrees to radians", formula: "radians = degrees · π/180" },
-    ],
-  },
-  {
-    group: "Quadratics",
-    items: [
-      { name: "Quadratic formula", formula: "x = (−b ± √(b² − 4ac)) / 2a" },
-      { name: "Discriminant", formula: "b² − 4ac" },
-      { name: "Vertex x-value", formula: "x = −b / 2a" },
-    ],
-  },
-  {
-    group: "Exponents and growth",
-    items: [
-      { name: "Product rule", formula: "xᵃ · xᵇ = xᵃ⁺ᵇ" },
-      { name: "Power rule", formula: "(xᵃ)ᵇ = xᵃᵇ" },
-      { name: "Exponential growth", formula: "y = a(1 + r)ᵗ" },
-      { name: "Exponential decay", formula: "y = a(1 − r)ᵗ" },
-    ],
-  },
-  {
-    group: "Statistics",
-    items: [
-      { name: "Mean", formula: "sum of values ÷ number of values" },
-      { name: "Probability", formula: "favorable outcomes ÷ total outcomes" },
-      { name: "Rate", formula: "distance = rate · time" },
-    ],
-  },
-];
+function satReferenceSheet() {
+  return [
+    {
+      group: t("practice-tools_group_area"),
+      items: [
+        { name: t("practice-tools_name_circle_area"), formula: "A = πr²" },
+        { name: t("practice-tools_name_circumference"), formula: "C = 2πr" },
+        { name: t("practice-tools_name_rectangle"), formula: "A = ℓw" },
+        { name: t("practice-tools_name_triangle"), formula: "A = ½bh" },
+        { name: t("practice-tools_name_trapezoid"), formula: "A = ½(b₁ + b₂)h" },
+        { name: t("practice-tools_name_arc"), formula: "s = (θ/360) · 2πr" },
+        { name: t("practice-tools_name_sector"), formula: "A = (θ/360) · πr²" },
+      ],
+    },
+    {
+      group: t("practice-tools_group_volume"),
+      items: [
+        { name: t("practice-tools_name_rectsolid"), formula: "V = ℓwh" },
+        { name: t("practice-tools_name_cylinder"), formula: "V = πr²h" },
+        { name: t("practice-tools_name_sphere"), formula: "V = (4/3)πr³" },
+        { name: t("practice-tools_name_cone"), formula: "V = (1/3)πr²h" },
+        { name: t("practice-tools_name_pyramid"), formula: "V = (1/3)Bh" },
+      ],
+    },
+    {
+      group: t("practice-tools_group_triangles"),
+      items: [
+        { name: t("practice-tools_name_pythagoras"), formula: "a² + b² = c²" },
+        { name: t("practice-tools_name_triangle45"), formula: "x, x, x√2" },
+        { name: t("practice-tools_name_triangle30"), formula: "x, x√3, 2x" },
+      ],
+    },
+    {
+      group: t("practice-tools_group_angles"),
+      items: [
+        { name: t("practice-tools_name_angle_triangle"), formula: "180°" },
+        { name: t("practice-tools_name_angle_circle"), formula: t("practice-tools_formula_angle_circle") },
+        { name: t("practice-tools_name_degrees"), formula: t("practice-tools_formula_degrees") },
+      ],
+    },
+    {
+      group: t("practice-tools_group_quadratics"),
+      items: [
+        { name: t("practice-tools_name_quadratic"), formula: "x = (−b ± √(b² − 4ac)) / 2a" },
+        { name: t("practice-tools_name_discriminant"), formula: "b² − 4ac" },
+        { name: t("practice-tools_name_vertex"), formula: "x = −b / 2a" },
+      ],
+    },
+    {
+      group: t("practice-tools_group_growth"),
+      items: [
+        { name: t("practice-tools_name_product"), formula: "xᵃ · xᵇ = xᵃ⁺ᵇ" },
+        { name: t("practice-tools_name_power"), formula: "(xᵃ)ᵇ = xᵃᵇ" },
+        { name: t("practice-tools_name_growth"), formula: "y = a(1 + r)ᵗ" },
+        { name: t("practice-tools_name_decay"), formula: "y = a(1 − r)ᵗ" },
+      ],
+    },
+    {
+      group: t("practice-tools_group_statistics"),
+      items: [
+        { name: t("practice-tools_name_mean"), formula: t("practice-tools_formula_mean") },
+        { name: t("practice-tools_name_probability"), formula: t("practice-tools_formula_probability") },
+        { name: t("practice-tools_name_rate"), formula: t("practice-tools_formula_rate") },
+      ],
+    },
+  ];
+}
 
 /* --------------------------------------------------------------- directions */
 
-const PRACTICE_TOOL_DIRECTIONS = [
-  "Mark a question with the bookmark when you want to come back to it. The question menu lists every flagged and skipped question in this session.",
-  "The option eliminator crosses out wrong choices. Click a crossed-out choice again to bring it back, and clear them all from the tool panel.",
-  "Highlights & notes keeps the text you select, a colour and your note for this question. It is stored in this practice session only.",
-  "The line reader shadows the passage except for the band under your pointer. The timer can be hidden, and it returns five minutes before a Quick Practice session ends.",
-  "The calculator and reference sheet are local: no network request, no account and no College Board code.",
-];
+function practiceToolDirections() {
+  return [
+    t("practice-tools_dir_flag"),
+    t("practice-tools_dir_eliminator"),
+    t("practice-tools_dir_highlights"),
+    t("practice-tools_dir_linereader"),
+    t("practice-tools_dir_local"),
+  ];
+}
 
 module.exports = {
   BLUEBOOK_TOOLS,
   TOOL_IDS,
   TOOL_SHORTCUTS,
-  PRACTICE_TOOL_DIRECTIONS,
+  get PRACTICE_TOOL_DIRECTIONS() { return practiceToolDirections(); },
   HIGHLIGHT_COLORS,
   HIGHLIGHT_STYLES,
-  SAT_REFERENCE_SHEET,
+  get SAT_REFERENCE_SHEET() { return satReferenceSheet(); },
   TIMER_WARNING_SECONDS,
   ZOOM_LEVELS,
   ZOOM_MAX,

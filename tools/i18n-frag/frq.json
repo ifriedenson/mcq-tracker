@@ -274,5 +274,409 @@
     "ctx": "prop label: @379",
     "vars": [],
     "es": "Global"
+  },
+  "frq_0047": {
+    "en": "States a defensible thesis that answers the prompt.",
+    "ctx": "criterion description (DBQ/LEQ)",
+    "vars": [],
+    "es": "Formula una tesis defendible que da respuesta al enunciado."
+  },
+  "frq_0048": {
+    "en": "Places the argument in a broader historical context.",
+    "ctx": "criterion description (DBQ/LEQ)",
+    "vars": [],
+    "es": "Sitúa el argumento en un contexto histórico más amplio."
+  },
+  "frq_0049": {
+    "en": "Uses at least four documents to support the argument; two or three documents earn one point.",
+    "ctx": "criterion description (DBQ)",
+    "vars": [],
+    "es": "Usa al menos cuatro documentos para apoyar el argumento; dos o tres documentos obtienen un punto."
+  },
+  "frq_0050": {
+    "en": "Adds specific evidence from outside the document set.",
+    "ctx": "criterion description (DBQ)",
+    "vars": [],
+    "es": "Añade pruebas específicas externas al conjunto de documentos."
+  },
+  "frq_0051": {
+    "en": "Explains the point of view, purpose, situation or audience of at least two documents.",
+    "ctx": "criterion description (DBQ)",
+    "vars": [],
+    "es": "Explica el punto de vista, el propósito, la situación o el público de al menos dos documentos."
+  },
+  "frq_0052": {
+    "en": "Explains a nuance, contradiction or limitation in the argument.",
+    "ctx": "criterion description (DBQ/LEQ)",
+    "vars": [],
+    "es": "Explica un matiz, una contradicción o una limitación del argumento."
+  },
+  "frq_0053": {
+    "en": "Supports the argument with specific, relevant examples.",
+    "ctx": "criterion description (LEQ)",
+    "vars": [],
+    "es": "Apoya el argumento con ejemplos específicos y pertinentes."
+  },
+  "frq_0054": {
+    "en": "Uses the required historical reasoning skill consistently.",
+    "ctx": "criterion description (LEQ)",
+    "vars": [],
+    "es": "Usa de forma constante la habilidad de razonamiento histórico requerida."
+  },
+  "frq_0055": {
+    "en": "Answers part {part} accurately and specifically.",
+    "ctx": "criterion description (SAQ); part is a letter",
+    "vars": [
+      "part"
+    ],
+    "es": "Da una respuesta precisa y concreta a la parte {part}."
+  },
+  "frq_0056": {
+    "en": "Identifies the correct principle, equation or model and sets the problem up correctly.",
+    "ctx": "criterion description (chemistry)",
+    "vars": [],
+    "es": "Identifica el principio, la ecuación o el modelo correctos y plantea bien el problema."
+  },
+  "frq_0057": {
+    "en": "Carries out the numerical work correctly and consistently with the setup.",
+    "ctx": "criterion description (chemistry)",
+    "vars": [],
+    "es": "Realiza los cálculos numéricos correctamente y de forma coherente con el planteamiento."
+  },
+  "frq_0058": {
+    "en": "Explains why the result follows, using the evidence, data or model.",
+    "ctx": "criterion description (chemistry)",
+    "vars": [],
+    "es": "Explica por qué se sigue el resultado, usando las pruebas, los datos o el modelo."
+  },
+  "frq_0059": {
+    "en": "Reports units and significant figures correctly.",
+    "ctx": "criterion description (chemistry)",
+    "vars": [],
+    "es": "Indica correctamente las unidades y las cifras significativas."
+  },
+  "frq_0060": {
+    "en": "Chooses the correct relationship or setup.",
+    "ctx": "criterion description (chemistry short)",
+    "vars": [],
+    "es": "Elige la relación o el planteamiento correctos."
+  },
+  "frq_0061": {
+    "en": "Gives the correct numerical or chemical answer.",
+    "ctx": "criterion description (chemistry short)",
+    "vars": [],
+    "es": "Da la respuesta numérica o química correcta."
+  },
+  "frq_0062": {
+    "en": "Sets up the derivative, integral, limit or model correctly.",
+    "ctx": "criterion description (calculus)",
+    "vars": [],
+    "es": "Plantea correctamente la derivada, la integral, el límite o el modelo."
+  },
+  "frq_0063": {
+    "en": "Shows correct work and the justification the question requires.",
+    "ctx": "criterion description (calculus)",
+    "vars": [],
+    "es": "Muestra el desarrollo correcto y la justificación que pide la pregunta."
+  },
+  "frq_0064": {
+    "en": "States the final answer with correct notation.",
+    "ctx": "criterion description (calculus)",
+    "vars": [],
+    "es": "Expresa la respuesta final con la notación correcta."
+  },
+  "frq_0065": {
+    "en": "Includes units or interprets the answer when the context requires it.",
+    "ctx": "criterion description (calculus)",
+    "vars": [],
+    "es": "Incluye las unidades o interpreta la respuesta cuando el contexto lo requiere."
+  },
+  "frq_0066": {
+    "en": "Names and sets up the correct procedure or model.",
+    "ctx": "criterion description (statistics)",
+    "vars": [],
+    "es": "Nombra y plantea el procedimiento o el modelo correctos."
+  },
+  "frq_0067": {
+    "en": "Checks the conditions or assumptions the procedure requires.",
+    "ctx": "criterion description (statistics)",
+    "vars": [],
+    "es": "Comprueba las condiciones o los supuestos que requiere el procedimiento."
+  },
+  "frq_0068": {
+    "en": "Carries out the computation correctly.",
+    "ctx": "criterion description (statistics)",
+    "vars": [],
+    "es": "Realiza el cálculo correctamente."
+  },
+  "frq_0069": {
+    "en": "States the conclusion in context, supported by the result.",
+    "ctx": "criterion description (statistics)",
+    "vars": [],
+    "es": "Expresa la conclusión en contexto, apoyada en el resultado."
+  },
+  "frq_0070": {
+    "en": "Add a ## Rubric section to score criterion by criterion.",
+    "ctx": "fallback rubric description; the heading name is part of the note format",
+    "vars": [],
+    "es": "Añade una sección ## Rúbrica para puntuar criterio por criterio."
+  },
+  "frq_0071": {
+    "en": "Criterion {number}",
+    "ctx": "fallback rubric label",
+    "vars": [
+      "number"
+    ],
+    "es": "Criterio {number}"
+  },
+  "frq_0072": {
+    "en": "\"{label}\" had no point value, so it starts at 1 point.",
+    "ctx": "rubric warning",
+    "vars": [
+      "label"
+    ],
+    "es": "\"{label}\" no tenía valor de puntos, así que empieza con 1 punto."
+  },
+  "frq_0073": {
+    "en": "No rubric and no max_points property: add a rubric before grading.",
+    "ctx": "rubric warning",
+    "vars": [],
+    "es": "No hay rúbrica ni propiedad max_points: añade una rúbrica antes de calificar."
+  },
+  "frq_0074": {
+    "en": "The AI grader did not return JSON.",
+    "ctx": "AI grading error",
+    "vars": [],
+    "es": "El calificador de IA no devolvió JSON."
+  },
+  "frq_0075": {
+    "en": "The AI grader returned malformed JSON, or the reply was cut off before it finished.",
+    "ctx": "AI grading error",
+    "vars": [],
+    "es": "El calificador de IA devolvió JSON mal formado o la respuesta se cortó antes de terminar."
+  },
+  "frq_0076": {
+    "en": "The AI grader did not score the rubric criteria.",
+    "ctx": "AI grading error",
+    "vars": [],
+    "es": "El calificador de IA no puntuó los criterios de la rúbrica."
+  },
+  "frq_0077": {
+    "en": "Add at least one rubric criterion before grading.",
+    "ctx": "AI grading error",
+    "vars": [],
+    "es": "Añade al menos un criterio de rúbrica antes de calificar."
+  },
+  "frq_0078": {
+    "en": "The AI grader skipped the rubric criterion \"{label}\".",
+    "ctx": "AI grading error",
+    "vars": [
+      "label"
+    ],
+    "es": "El calificador de IA omitió el criterio de rúbrica \"{label}\"."
+  },
+  "frq_0079": {
+    "en": "AI grading is not configured.",
+    "ctx": "AI grading error",
+    "vars": [],
+    "es": "La calificación por IA no está configurada."
+  },
+  "frq_0080": {
+    "en": "Write an answer before grading.",
+    "ctx": "AI grading error",
+    "vars": [],
+    "es": "Escribe una respuesta antes de calificar."
+  },
+  "frq_0081": {
+    "en": "Untitled FRQ",
+    "ctx": "fallback note title",
+    "vars": [],
+    "es": "FRQ sin título"
+  },
+  "frq_0082": {
+    "en": "> A user-supplied free-response item. The rubric below is a pasted official or teacher-supplied rubric, marked as such by the learner. The plugin does not bundle it.",
+    "ctx": "note intro quote (official rubric)",
+    "vars": [],
+    "es": "> Elemento de respuesta libre aportado por el usuario. La rúbrica siguiente es una rúbrica oficial o del profesor pegada, marcada como tal por el alumno. El plugin no la incluye."
+  },
+  "frq_0083": {
+    "en": "> A user-supplied free-response item. The rubric below is your own scoring guide, not an official College Board rubric.",
+    "ctx": "note intro quote (own rubric)",
+    "vars": [],
+    "es": "> Elemento de respuesta libre aportado por el usuario. La rúbrica siguiente es tu propia guía de puntuación, no una rúbrica oficial del College Board."
+  },
+  "frq_0084": {
+    "en": "Paste the free-response prompt here.",
+    "ctx": "fallback prompt text written into a new note",
+    "vars": [],
+    "es": "Pega aquí el enunciado de respuesta libre."
+  },
+  "frq_0085": {
+    "en": "## Question",
+    "ctx": "note heading written into a new FRQ note",
+    "vars": [],
+    "es": "## Pregunta"
+  },
+  "frq_0086": {
+    "en": "## Stimulus",
+    "ctx": "note heading written into a new FRQ note",
+    "vars": [],
+    "es": "## Estímulo"
+  },
+  "frq_0087": {
+    "en": "## Rubric",
+    "ctx": "note heading written into a new FRQ note",
+    "vars": [],
+    "es": "## Rúbrica"
+  },
+  "frq_0088": {
+    "en": "## Sample Answer",
+    "ctx": "note heading written into a new FRQ note",
+    "vars": [],
+    "es": "## Respuesta modelo"
+  },
+  "frq_0089": {
+    "en": "## My Notes",
+    "ctx": "note heading written into a new FRQ note",
+    "vars": [],
+    "es": "## Mis notas"
+  },
+  "frq_0090": {
+    "en": "## Rubric result",
+    "ctx": "note heading written into an attempt note",
+    "vars": [],
+    "es": "## Resultado de la rúbrica"
+  },
+  "frq_0091": {
+    "en": "## Overall feedback",
+    "ctx": "note heading written into an attempt note",
+    "vars": [],
+    "es": "## Comentarios generales"
+  },
+  "frq_0092": {
+    "en": "## Answer",
+    "ctx": "note heading written into an attempt note",
+    "vars": [],
+    "es": "## Respuesta"
+  },
+  "frq_0093": {
+    "en": "| Criterion | Awarded | Max | Evidence or note |",
+    "ctx": "attempt note table header",
+    "vars": [],
+    "es": "| Criterio | Obtenido | Máximo | Evidencia o nota |"
+  },
+  "frq_0094": {
+    "en": "# AP FRQ attempt: {title}",
+    "ctx": "attempt note title line",
+    "vars": [
+      "title"
+    ],
+    "es": "# Intento de FRQ AP: {title}"
+  },
+  "frq_0095": {
+    "en": "> Practice feedback against your own rubric. Not a College Board score.",
+    "ctx": "attempt note intro quote",
+    "vars": [],
+    "es": "> Comentarios de práctica contra tu propia rúbrica. No es una puntuación del College Board."
+  },
+  "frq_0096": {
+    "en": "- **Course:** {course}",
+    "ctx": "attempt note bullet",
+    "vars": [
+      "course"
+    ],
+    "es": "- **Asignatura:** {course}"
+  },
+  "frq_0097": {
+    "en": "- **Date:** {date}",
+    "ctx": "attempt note bullet",
+    "vars": [
+      "date"
+    ],
+    "es": "- **Fecha:** {date}"
+  },
+  "frq_0098": {
+    "en": "- **Score:** {earned} / {max} ({percent}%)",
+    "ctx": "attempt note bullet",
+    "vars": [
+      "earned",
+      "max",
+      "percent"
+    ],
+    "es": "- **Puntuación:** {earned} / {max} ({percent} %)"
+  },
+  "frq_0099": {
+    "en": "- **Graded by:** {grader}",
+    "ctx": "attempt note bullet",
+    "vars": [
+      "grader"
+    ],
+    "es": "- **Calificado por:** {grader}"
+  },
+  "frq_0100": {
+    "en": "- **Answer source:** {source}",
+    "ctx": "attempt note bullet",
+    "vars": [
+      "source"
+    ],
+    "es": "- **Origen de la respuesta:** {source}"
+  },
+  "frq_0101": {
+    "en": "- **Prompt note:** [[{path}]]",
+    "ctx": "attempt note bullet",
+    "vars": [
+      "path"
+    ],
+    "es": "- **Nota del enunciado:** [[{path}]]"
+  },
+  "frq_photo_unit.one": {
+    "en": "photo",
+    "ctx": "photo source unit, one",
+    "vars": [],
+    "es": "foto"
+  },
+  "frq_photo_unit.other": {
+    "en": "{count} photos",
+    "ctx": "photo source unit, many",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} fotos"
+  },
+  "frq_photo_source.one": {
+    "en": "{pages} of handwritten work, read by {model}. Check the transcript against the page.",
+    "ctx": "attempt note answer source, one page",
+    "vars": [
+      "pages",
+      "model"
+    ],
+    "es": "{pages} de trabajo manuscrito, leída por {model}. Comprueba la transcripción con la página."
+  },
+  "frq_photo_source.other": {
+    "en": "{pages} of handwritten work, read by {model}. Check the transcript against the pages.",
+    "ctx": "attempt note answer source, many pages",
+    "vars": [
+      "pages",
+      "model"
+    ],
+    "es": "{pages} de trabajo manuscrito, leídas por {model}. Comprueba la transcripción con las páginas."
+  },
+  "frq_0102": {
+    "en": "the configured vision model",
+    "ctx": "fallback vision model name in an attempt note",
+    "vars": [],
+    "es": "el modelo de visión configurado"
+  },
+  "frq_0103": {
+    "en": "_No answer saved._",
+    "ctx": "attempt note empty answer",
+    "vars": [],
+    "es": "_No se guardó ninguna respuesta._"
+  },
+  "frq_0104": {
+    "en": "Free response",
+    "ctx": "fallback course name in knowledge rows",
+    "vars": [],
+    "es": "Respuesta libre"
   }
 }

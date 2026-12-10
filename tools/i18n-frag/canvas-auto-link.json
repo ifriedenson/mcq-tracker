@@ -1,1 +1,122 @@
-{}
+{
+  "canvas-auto-link-summary_ambiguous.one": {
+    "en": "{count} ambiguous",
+    "es": "{count} ambiguo",
+    "ctx": "auto-link summary",
+    "vars": []
+  },
+  "canvas-auto-link-summary_ambiguous.other": {
+    "en": "{count} ambiguous",
+    "es": "{count} ambiguos",
+    "ctx": "auto-link summary",
+    "vars": []
+  },
+  "canvas-auto-link-summary_existing.one": {
+    "en": "{count} already linked",
+    "es": "{count} ya enlazado",
+    "ctx": "auto-link summary",
+    "vars": []
+  },
+  "canvas-auto-link-summary_existing.other": {
+    "en": "{count} already linked",
+    "es": "{count} ya enlazados",
+    "ctx": "auto-link summary",
+    "vars": []
+  },
+  "canvas-auto-link-summary_limits": {
+    "en": "work limits reached",
+    "es": "límites de trabajo alcanzados",
+    "ctx": "auto-link summary",
+    "vars": []
+  },
+  "canvas-auto-link-summary_mentions.one": {
+    "en": "{count} mention",
+    "es": "{count} mención",
+    "ctx": "auto-link summary",
+    "vars": []
+  },
+  "canvas-auto-link-summary_mentions.other": {
+    "en": "{count} mentions",
+    "es": "{count} menciones",
+    "ctx": "auto-link summary",
+    "vars": []
+  },
+  "canvas-auto-link-summary_none": {
+    "en": "No new links",
+    "es": "Ningún enlace nuevo",
+    "ctx": "auto-link summary",
+    "vars": []
+  },
+  "canvas-auto-link-summary_proposed.one": {
+    "en": "{count} link proposed ({wikilinks}, {mentions})",
+    "es": "{count} enlace propuesto ({wikilinks}, {mentions})",
+    "ctx": "auto-link summary",
+    "vars": []
+  },
+  "canvas-auto-link-summary_proposed.other": {
+    "en": "{count} links proposed ({wikilinks}, {mentions})",
+    "es": "{count} enlaces propuestos ({wikilinks}, {mentions})",
+    "ctx": "auto-link summary",
+    "vars": []
+  },
+  "canvas-auto-link-summary_self.one": {
+    "en": "{count} self",
+    "es": "{count} propio",
+    "ctx": "auto-link summary",
+    "vars": []
+  },
+  "canvas-auto-link-summary_self.other": {
+    "en": "{count} self",
+    "es": "{count} propios",
+    "ctx": "auto-link summary",
+    "vars": []
+  },
+  "canvas-auto-link-summary_unresolved.one": {
+    "en": "{count} unresolved",
+    "es": "{count} sin resolver",
+    "ctx": "auto-link summary",
+    "vars": []
+  },
+  "canvas-auto-link-summary_unresolved.other": {
+    "en": "{count} unresolved",
+    "es": "{count} sin resolver",
+    "ctx": "auto-link summary",
+    "vars": []
+  },
+  "canvas-auto-link-summary_wikilinks.one": {
+    "en": "{count} wikilink",
+    "es": "{count} wikienlace",
+    "ctx": "auto-link summary",
+    "vars": []
+  },
+  "canvas-auto-link-summary_wikilinks.other": {
+    "en": "{count} wikilinks",
+    "es": "{count} wikienlaces",
+    "ctx": "auto-link summary",
+    "vars": []
+  },
+  "canvas-auto-link_0001": {
+    "en": "That canvas has no cards.",
+    "es": "Ese lienzo no tiene tarjetas.",
+    "ctx": "auto-link refusal",
+    "vars": []
+  },
+  "canvas-auto-link_0002": {
+    "en": "That file is not JSON Canvas.",
+    "es": "Ese archivo no es un JSON Canvas.",
+    "ctx": "auto-link refusal",
+    "vars": []
+  },
+  "canvas-auto-link_0003": {
+    "en": "the text links [[{title}]]",
+    "es": "el texto enlaza [[{title}]]",
+    "ctx": "auto-link proposal reason",
+    "vars": []
+  },
+  "canvas-auto-link_0004": {
+    "en": "the text names \"{title}\"",
+    "es": "el texto nombra \"{title}\"",
+    "ctx": "auto-link proposal reason",
+    "vars": []
+  }
+}

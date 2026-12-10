@@ -16,7 +16,7 @@ const PRIORITIES = ["high", "normal", "low"];
 
 function normalizePriority(value) {
   const text = str(value).trim().toLowerCase();
-  return PRIORITIES.includes(text) ? text : t("note-review_0001");
+  return PRIORITIES.includes(text) ? text : "normal";
 }
 
 /** One set per line: Name | folders | tags | priority. Blank fields mean "any". */
@@ -26,7 +26,7 @@ function parseNoteSets(text) {
     const line = raw.trim();
     if (!line || line.startsWith("#")) continue;
     const parts = line.split("|").map((part) => part.trim());
-    const name = parts[0] || `Set ${sets.length + 1}`;
+    const name = parts[0] || t("note-review_0003", { number: sets.length + 1 });
     const folders = (parts[1] || "")
       .split(",")
       .map((value) => value.trim().replace(/^\/+|\/+$/g, ""))
@@ -52,7 +52,7 @@ function normalizeNoteReview(value) {
     ? src.sets
         .filter((set) => set && typeof set === "object")
         .map((set) => ({
-          name: str(set.name).trim() || "Notes",
+          name: str(set.name).trim() || t("note-review_0004"),
           folders: (Array.isArray(set.folders) ? set.folders : []).map((folder) => str(folder).trim().replace(/^\/+|\/+$/g, "")).filter(Boolean),
           tags: (Array.isArray(set.tags) ? set.tags : []).map((tag) => str(tag).trim().replace(/^#/, "")).filter(Boolean),
           priority: normalizePriority(set.priority),
@@ -92,7 +92,7 @@ function noteSetFor(note, sets) {
   }
   // An explicitly marked note joins the queue even when sets exist, so the
   // "Add this note to review" action works without editing a set by hand.
-  if (note && note.fm && note.fm.note_review === true) return { name: "Marked notes", folders: [], tags: [], priority: "normal" };
+  if (note && note.fm && note.fm.note_review === true) return { name: t("note-review_0002"), folders: [], tags: [], priority: "normal" };
   return null;
 }
 

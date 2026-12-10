@@ -1,1 +1,356 @@
-{}
+{
+  "opencode-manager_0001": {
+    "en": "OpenCode auto-setup needs the desktop app (it isn't available on mobile yet).",
+    "es": "La configuración automática de OpenCode necesita la aplicación de escritorio (aún no está disponible en móvil).",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0002": {
+    "en": "OpenCode's auth.json isn't valid JSON, so I left it alone. Fix or delete it, then try again.",
+    "es": "El auth.json de OpenCode no es JSON válido, así que no lo he tocado. Corrígelo o bórralo y vuelve a intentarlo.",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0003": {
+    "en": "OpenCode's auth.json has an unexpected shape, so I left it alone.",
+    "es": "El auth.json de OpenCode tiene una forma inesperada, así que no lo he tocado.",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0004": {
+    "en": "Timed out after {seconds} seconds.",
+    "es": "Se agotó el tiempo tras {seconds} segundos.",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0005": {
+    "en": "Too many redirects while downloading.",
+    "es": "Demasiadas redirecciones durante la descarga.",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0006": {
+    "en": "Download failed: HTTP {status}",
+    "es": "La descarga falló: HTTP {status}",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0007": {
+    "en": "Download timed out.",
+    "es": "La descarga agotó el tiempo de espera.",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0008": {
+    "en": "The downloaded archive could not be unpacked.",
+    "es": "No se pudo descomprimir el archivo descargado.",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0009": {
+    "en": "The downloaded archive could not be verified after unpacking.",
+    "es": "No se pudo verificar el archivo descargado después de descomprimirlo.",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0010": {
+    "en": "The downloaded archive contains a symbolic link and was rejected.",
+    "es": "El archivo descargado contiene un enlace simbólico y se ha rechazado.",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0011": {
+    "en": "The downloaded archive contains an unreadable path and was rejected.",
+    "es": "El archivo descargado contiene una ruta ilegible y se ha rechazado.",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0012": {
+    "en": "The downloaded archive tried to write outside its install folder and was rejected.",
+    "es": "El archivo descargado intentó escribir fuera de su carpeta de instalación y se ha rechazado.",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0013": {
+    "en": "Unpacking took too long. Antivirus software is probably scanning the large file. Download it yourself from the GitHub releases page, unzip it, and choose opencode.exe under \"OpenCode program\" in settings.",
+    "es": "La descompresión tardó demasiado. Es probable que el antivirus esté analizando el archivo grande. Descárgalo tú mismo desde la página de versiones de GitHub, descomprímelo y elige opencode.exe en «Programa de OpenCode» en los ajustes.",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0014": {
+    "en": "The saved OpenCode program is a folder ({folder}), not opencode.exe. Choose the opencode.exe file under \"OpenCode program\" in settings, or press Download and install.",
+    "es": "El programa de OpenCode guardado es una carpeta ({folder}), no opencode.exe. Elige el archivo opencode.exe en «Programa de OpenCode» en los ajustes o pulsa Descargar e instalar.",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0015": {
+    "en": "Found OpenCode {version}, but this plugin works with OpenCode {support}.x (version {found} changed how apps talk to it). Press Download and install to get a compatible version, or switch AI backend to Direct API.",
+    "es": "Se encontró OpenCode {version}, pero este plugin funciona con OpenCode {support}.x (la versión {found} cambió la forma en que las aplicaciones hablan con él). Pulsa Descargar e instalar para obtener una versión compatible o cambia el motor de IA a API directa.",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0016": {
+    "en": "Auto-setup needs the desktop app.",
+    "es": "La configuración automática necesita la aplicación de escritorio.",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0017": {
+    "en": "Running on {url} (v{version}).",
+    "es": "En ejecución en {url} (v{version}).",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0018": {
+    "en": "Running on {url}.",
+    "es": "En ejecución en {url}.",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0019": {
+    "en": "Found a program at {path}, but it didn't answer in time. Antivirus may be scanning it, so wait a minute and press Check again. If it keeps failing, choose a different copy under \"OpenCode program\".",
+    "es": "Se encontró un programa en {path}, pero no dio respuesta a tiempo. Puede que el antivirus lo esté analizando, así que espera un minuto y pulsa Comprobar de nuevo. Si sigue fallando, elige otra copia en «Programa de OpenCode».",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0020": {
+    "en": "Not installed. Press Download and install, or choose a copy you already have.",
+    "es": "No instalado. Pulsa Descargar e instalar o elige una copia que ya tengas.",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0021": {
+    "en": "Installed (v{version}) at {path}. Not running; it starts when you use the AI chat.",
+    "es": "Instalado (v{version}) en {path}. No está en ejecución; se inicia cuando usas el chat de IA.",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0022": {
+    "en": "Couldn't check in time. The program may be slow to start (antivirus often scans it the first time). Press Check again in a minute, or choose a different program below.",
+    "es": "No se pudo comprobar a tiempo. Puede que el programa tarde en iniciarse (el antivirus suele analizarlo la primera vez). Pulsa Comprobar de nuevo en un minuto o elige otro programa abajo.",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0023": {
+    "en": "Auto-install isn't available for {platform}/{arch}. Install OpenCode yourself (npm i -g opencode-ai) and it will be found automatically.",
+    "es": "La instalación automática no está disponible para {platform}/{arch}. Instala OpenCode tú mismo (npm i -g opencode-ai) y se encontrará automáticamente.",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0024": {
+    "en": "Looking up the latest OpenCode release...",
+    "es": "Buscando la última versión de OpenCode...",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0025": {
+    "en": "Download OpenCode?",
+    "es": "¿Descargar OpenCode?",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0026": {
+    "en": "OpenCode is a separate, free, open-source program (not part of this plugin) that powers the AI agent.\n\nThis will download {tag} from github.com/{repo} (about {size}), check its SHA-256 checksum, and unpack it into a folder in your user profile, outside your vault:\n{root}\n\nIt only runs while Obsidian is open, is reachable only from this computer, and contacts the AI provider you configure. In Agent mode it can read and edit files in your vault. You can delete that folder at any time.",
+    "es": "OpenCode es un programa independiente, gratuito y de código abierto (no forma parte de este plugin) que impulsa el agente de IA.\n\nEsto descargará {tag} de github.com/{repo} (unos {size}), comprobará su suma SHA-256 y lo descomprimirá en una carpeta de tu perfil de usuario, fuera de tu bóveda:\n{root}\n\nSolo se ejecuta mientras Obsidian está abierto, solo es accesible desde este ordenador y contacta con el proveedor de IA que configures. En modo agente puede leer y editar archivos de tu bóveda. Puedes borrar esa carpeta cuando quieras.",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0027": {
+    "en": "OpenCode is a separate, free, open-source program (not part of this plugin) that powers the AI agent.\n\nThis will download {tag} from github.com/{repo}, check its SHA-256 checksum, and unpack it into a folder in your user profile, outside your vault:\n{root}\n\nIt only runs while Obsidian is open, is reachable only from this computer, and contacts the AI provider you configure. In Agent mode it can read and edit files in your vault. You can delete that folder at any time.",
+    "es": "OpenCode es un programa independiente, gratuito y de código abierto (no forma parte de este plugin) que impulsa el agente de IA.\n\nEsto descargará {tag} de github.com/{repo}, comprobará su suma SHA-256 y lo descomprimirá en una carpeta de tu perfil de usuario, fuera de tu bóveda:\n{root}\n\nSolo se ejecuta mientras Obsidian está abierto, solo es accesible desde este ordenador y contacta con el proveedor de IA que configures. En modo agente puede leer y editar archivos de tu bóveda. Puedes borrar esa carpeta cuando quieras.",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0028": {
+    "en": "Download and install",
+    "es": "Descargar e instalar",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0029": {
+    "en": "OpenCode install cancelled.",
+    "es": "Instalación de OpenCode cancelada.",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0030": {
+    "en": "Downloading OpenCode {tag}...",
+    "es": "Descargando OpenCode {tag}...",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0031": {
+    "en": "Downloading OpenCode... {pct}% ({got} of {total})",
+    "es": "Descargando OpenCode... {pct}% ({got} de {total})",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0032": {
+    "en": "Downloading OpenCode... {got}",
+    "es": "Descargando OpenCode... {got}",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0033": {
+    "en": "Unpacking...",
+    "es": "Descomprimiendo...",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0034": {
+    "en": "Checking that it runs (the first run can take a minute while antivirus checks it)...",
+    "es": "Comprobando que se ejecuta (la primera vez puede tardar un minuto mientras el antivirus lo analiza)...",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0035": {
+    "en": "GitHub didn't publish a checksum for this download, so it was not installed. Install OpenCode yourself and choose it under \"OpenCode program\" in settings.",
+    "es": "GitHub no publicó una suma de comprobación para esta descarga, así que no se instaló. Instala OpenCode tú mismo y elígelo en «Programa de OpenCode» en los ajustes.",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0036": {
+    "en": "The download failed its SHA-256 check, so it was discarded.",
+    "es": "La descarga no superó la comprobación SHA-256, así que se descartó.",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0037": {
+    "en": "The download didn't contain an opencode program.",
+    "es": "La descarga no contenía un programa opencode.",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0038": {
+    "en": "The downloaded OpenCode didn't answer within two minutes. Antivirus may still be scanning it, so wait a minute and press Check again. If it keeps failing, download it yourself from the GitHub releases page and choose it under \"OpenCode program\".",
+    "es": "El OpenCode descargado no dio respuesta en dos minutos. Puede que el antivirus siga analizándolo, así que espera un minuto y pulsa Comprobar de nuevo. Si sigue fallando, descárgalo tú mismo desde la página de versiones de GitHub y elígelo en «Programa de OpenCode».",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0039": {
+    "en": "OpenCode isn't installed.",
+    "es": "OpenCode no está instalado.",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0040": {
+    "en": "OpenCode couldn't start from {bin}: {message}. If that path is a folder, choose the opencode.exe file under \"OpenCode program\" in settings.",
+    "es": "OpenCode no pudo iniciarse desde {bin}: {message}. Si esa ruta es una carpeta, elige el archivo opencode.exe en «Programa de OpenCode» en los ajustes.",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0041": {
+    "en": "OpenCode stopped right after starting. {output}",
+    "es": "OpenCode se detuvo justo después de iniciarse. {output}",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0042": {
+    "en": "OpenCode returned an unexpected providers response.",
+    "es": "OpenCode devolvió una respuesta de proveedores inesperada.",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0043": {
+    "en": "OpenCode started, but its readiness check timed out. Press Test again; if it keeps happening, reinstall OpenCode or switch AI backend to Direct API.",
+    "es": "OpenCode se inició, pero su comprobación de disponibilidad agotó el tiempo. Pulsa Probar otra vez; si sigue ocurriendo, reinstala OpenCode o cambia el motor de IA a API directa.",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0044": {
+    "en": "OpenCode started, but its readiness check timed out. Press Test OpenCode again; if it keeps happening, reinstall OpenCode or switch AI backend to Direct API.",
+    "es": "OpenCode se inició, pero su comprobación de disponibilidad agotó el tiempo. Pulsa Probar OpenCode otra vez; si sigue ocurriendo, reinstala OpenCode o cambia el motor de IA a API directa.",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0045": {
+    "en": "Repairing OpenCode's database...",
+    "es": "Reparando la base de datos de OpenCode...",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0046": {
+    "en": "Starting OpenCode...",
+    "es": "Iniciando OpenCode...",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0047": {
+    "en": "Starting OpenCode... {seconds}s",
+    "es": "Iniciando OpenCode... {seconds}s",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0048": {
+    "en": "Starting OpenCode... {seconds}s (the first start is slow while antivirus checks the program)",
+    "es": "Iniciando OpenCode... {seconds}s (el primer inicio es lento mientras el antivirus comprueba el programa)",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0049": {
+    "en": "OpenCode didn't become ready within 90 seconds. {tail}",
+    "es": "OpenCode no estuvo listo en 90 segundos. {tail}",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0050": {
+    "en": "OpenCode is running but didn't answer a quick check. Asking once more...",
+    "es": "OpenCode está en ejecución pero no dio respuesta a una comprobación rápida. Preguntando una vez más...",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0051": {
+    "en": "OpenCode was still running but stopped answering, so restarting it fresh...",
+    "es": "OpenCode seguía en ejecución pero dejó de responder, así que se reinicia de nuevo...",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0052": {
+    "en": "OpenCode isn't set up yet. Open Settings > Study agent > AI and the assistant and press Download and install, or choose a copy you already have.",
+    "es": "OpenCode aún no está configurado. Abre Ajustes > Agente de estudio > IA y el asistente y pulsa Descargar e instalar, o elige una copia que ya tengas.",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0053": {
+    "en": "OpenCode was stopped before it finished starting. Start it again from Settings > Study agent > AI when you are ready.",
+    "es": "OpenCode se detuvo antes de terminar de iniciarse. Inícialo de nuevo desde Ajustes > Agente de estudio > IA cuando quieras.",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0054": {
+    "en": "Repaired the OpenCode install...",
+    "es": "Se reparó la instalación de OpenCode...",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0055": {
+    "en": "Reinstalling OpenCode...",
+    "es": "Reinstalando OpenCode...",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0056": {
+    "en": "Couldn't look up OpenCode releases: GitHub did not answer within {wait}. Check your internet connection and press Download and install again, or install OpenCode yourself (npm i -g opencode-ai@{major}).",
+    "es": "No se pudieron consultar las versiones de OpenCode: GitHub no dio respuesta en {wait}. Comprueba tu conexión a internet y pulsa Descargar e instalar de nuevo, o instala OpenCode tú mismo (npm i -g opencode-ai@{major}).",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0057": {
+    "en": "Couldn't look up OpenCode releases ({error}). Try again later, or install OpenCode yourself (npm i -g opencode-ai@{major}).",
+    "es": "No se pudieron consultar las versiones de OpenCode ({error}). Inténtalo más tarde o instala OpenCode tú mismo (npm i -g opencode-ai@{major}).",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0058": {
+    "en": "Couldn't look up OpenCode releases (GitHub returned {status}). Try again later, or install OpenCode yourself (npm i -g opencode-ai@{major}).",
+    "es": "No se pudieron consultar las versiones de OpenCode (GitHub devolvió {status}). Inténtalo más tarde o instala OpenCode tú mismo (npm i -g opencode-ai@{major}).",
+    "ctx": "opencode-manager",
+    "vars": []
+  },
+  "opencode-manager_0059": {
+    "en": "No OpenCode {major}.x download matches {os}/{arch}. Install OpenCode {major}.x yourself (npm i -g opencode-ai@{major}) and it will be found automatically, or use the Direct API backend.",
+    "es": "Ninguna descarga de OpenCode {major}.x coincide con {os}/{arch}. Instala OpenCode {major}.x tú mismo (npm i -g opencode-ai@{major}) y se encontrará automáticamente, o usa el motor de API directa.",
+    "ctx": "opencode-manager",
+    "vars": []
+  }
+}

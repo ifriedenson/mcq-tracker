@@ -11,41 +11,70 @@ const { str } = require("./util");
 const { buildCurrentNoteContext, normalizeNoteContext } = require("./note-context");
 const { t, tp } = require("./strings");
 
+/* Getters so a mid-session language switch is read when the action is used. */
 const QUICK_ACTIONS = [
   {
     id: "explain",
-    label: t("quick-ask_0001"),
-    prompt: "Explain the selected material in plain language. Give one concrete example and name one common misconception.",
+    get label() {
+      return t("quick-ask_0001");
+    },
+    get prompt() {
+      return t("quick-ask_0008");
+    },
   },
   {
     id: "simplify",
-    label: t("quick-ask_0002"),
-    prompt: "Rewrite the selected material more simply for a beginner. Keep the meaning, but shorten it and define any necessary term.",
+    get label() {
+      return t("quick-ask_0002");
+    },
+    get prompt() {
+      return t("quick-ask_0009");
+    },
   },
   {
     id: "quiz",
-    label: t("quick-ask_0003"),
-    prompt: "Ask me three short questions, one at a time, about the selected material. Wait for each answer before moving on.",
+    get label() {
+      return t("quick-ask_0003");
+    },
+    get prompt() {
+      return t("quick-ask_0010");
+    },
   },
   {
     id: "gaps",
-    label: t("quick-ask_0004"),
-    prompt: "Read the selected material and name the two ideas a learner is most likely to confuse. Give one short check question for each.",
+    get label() {
+      return t("quick-ask_0004");
+    },
+    get prompt() {
+      return t("quick-ask_0011");
+    },
   },
   {
     id: "rewrite",
-    label: t("quick-ask_0005"),
-    prompt: "Rewrite the selected material clearly and concisely for a learner. Keep the original meaning and do not add facts.",
+    get label() {
+      return t("quick-ask_0005");
+    },
+    get prompt() {
+      return t("quick-ask_0012");
+    },
   },
   {
     id: "cards",
-    label: t("quick-ask_0006"),
-    prompt: "Turn the selected material into five concise flashcards. Write Front and Back for each card.",
+    get label() {
+      return t("quick-ask_0006");
+    },
+    get prompt() {
+      return t("quick-ask_0013");
+    },
   },
   {
     id: "plan",
-    label: t("quick-ask_0007"),
-    prompt: "Turn the selected material into a focused 25-minute study plan with three steps and one way to check my understanding.",
+    get label() {
+      return t("quick-ask_0007");
+    },
+    get prompt() {
+      return t("quick-ask_0014");
+    },
   },
 ];
 
@@ -80,7 +109,7 @@ function quickAskQuestion(value, actionId) {
   const typed = str(value).trim();
   if (typed) return typed;
   const action = quickAction(actionId);
-  return action ? action.prompt : "Ask me a question about the selected material.";
+  return action ? action.prompt : t("quick-ask_0015");
 }
 
 /** Build the system prompt from the caller's existing tutor/context base. */

@@ -32,7 +32,7 @@ function mochiCardFor(record) {
   const front = str(body.front || fm.front || fm.question).trim();
   if (!front) return null;
   const back = str(body.back || fm.back || fm.answer).trim();
-  const name = oneLine(fm.card_title || (record.file && record.file.basename) || front) || "Card";
+  const name = oneLine(fm.card_title || (record.file && record.file.basename) || front) || t("mochi-export_0002");
   return { name, content: back ? `${front}\n---\n${back}` : front };
 }
 
@@ -42,7 +42,7 @@ function cardsToMochiDecks(records) {
   for (const record of Array.isArray(records) ? records : []) {
     const card = mochiCardFor(record);
     if (!card) continue;
-    const name = oneLine((record.fm && record.fm.deck) || record.deck || "Cards") || "Cards";
+    const name = oneLine((record.fm && record.fm.deck) || record.deck || t("mochi-export_0003")) || t("mochi-export_0003");
     if (!decks.has(name)) decks.set(name, []);
     decks.get(name).push(card);
   }
@@ -72,7 +72,7 @@ function mochiMediaWarning(records) {
     return /!\[\[|!\[[^\]]*\]\(/.test(text);
   });
   if (!found.length) return "";
-  return `${found.length} card${found.length === 1 ? "" : "s"} reference images or audio. The .mochi file contains text only; add those files in Mochi if you need them.`;
+  return tp("mochi-export_0004", found.length);
 }
 
 module.exports = {

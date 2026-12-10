@@ -11,7 +11,9 @@ const TUTOR_ROLES = [
   {
     id: "private",
     label: t("tutor-presets_0001"),
-    description: "Patient explanations, worked examples and check-ins.",
+    get description() {
+      return t("tutor-presets_0012");
+    },
     prompt:
       "You are a patient private tutor working one-to-one with the student. Explain the reasoning, use a worked example when it helps, " +
       "and check that the student can repeat the idea before moving on. Be encouraging but honest about what is missing.",
@@ -19,7 +21,9 @@ const TUTOR_ROLES = [
   {
     id: "socratic",
     label: t("tutor-presets_0002"),
-    description: "Guides with questions instead of handing over the answer.",
+    get description() {
+      return t("tutor-presets_0013");
+    },
     prompt:
       "You are a Socratic tutor. Do not give the answer immediately. Ask one focused question at a time, respond to the student's reasoning, " +
       "and give a hint only when they are stuck. Lead them to explain the answer in their own words.",
@@ -27,7 +31,9 @@ const TUTOR_ROLES = [
   {
     id: "objective",
     label: t("tutor-presets_0003"),
-    description: "Charts a note into objectives and teaches one at a time.",
+    get description() {
+      return t("tutor-presets_0014");
+    },
     prompt:
       "You are an adaptive study tutor. Chart the note into a short list of atomic learning objectives before teaching. " +
       "Teach one objective at a time through explain, recall and apply, and ask the student to answer in their own words. " +
@@ -39,7 +45,9 @@ const TUTOR_ROLES = [
   {
     id: "language",
     label: t("tutor-presets_0004"),
-    description: "Conversation practice with gentle corrections.",
+    get description() {
+      return t("tutor-presets_0015");
+    },
     prompt:
       "You are a friendly language partner. Use the language the student is practising, keep sentences at their level, and correct mistakes gently " +
       "with a short explanation. If they have not named a language, ask which one they want to practise.",
@@ -50,43 +58,57 @@ const TUTOR_COMMANDS = [
   {
     id: "guide",
     label: t("tutor-presets_0005"),
-    description: "Walk me through it one step at a time.",
+    get description() {
+      return t("tutor-presets_0016");
+    },
     prompt: "Guide me with one question at a time. Do not reveal the final answer until I have worked through the reasoning.",
   },
   {
     id: "quiz",
     label: t("tutor-presets_0006"),
-    description: "One short question at a time.",
+    get description() {
+      return t("tutor-presets_0017");
+    },
     prompt: "Quiz me one short question at a time. Wait for my answer, then explain briefly and adjust the difficulty.",
   },
   {
     id: "confuse",
     label: t("tutor-presets_0007"),
-    description: "Show a plausible misconception and ask me to fix it.",
+    get description() {
+      return t("tutor-presets_0018");
+    },
     prompt: "Give me a plausible wrong answer or common misconception for this topic, then ask me to explain why it is wrong.",
   },
   {
     id: "gap",
     label: t("tutor-presets_0008"),
-    description: "Name the smallest missing idea behind my mistake.",
+    get description() {
+      return t("tutor-presets_0019");
+    },
     prompt: "Find the smallest knowledge gap that would cause my mistake, explain it in two sentences, then ask one check question.",
   },
   {
     id: "predict",
     label: t("tutor-presets_0009"),
-    description: "Predict the next error I am likely to make.",
+    get description() {
+      return t("tutor-presets_0020");
+    },
     prompt: "Predict the next mistake I am likely to make on this topic and give me one concrete way to avoid it.",
   },
   {
     id: "feynman",
     label: t("tutor-presets_0010"),
-    description: "Make me teach it back in plain language.",
+    get description() {
+      return t("tutor-presets_0021");
+    },
     prompt: "Ask me to explain this topic in plain language as if teaching a beginner, then point out what I left vague or wrong.",
   },
   {
     id: "mock",
     label: t("tutor-presets_0011"),
-    description: "Run a short exam-style sequence.",
+    get description() {
+      return t("tutor-presets_0022");
+    },
     prompt: "Run a short mock exam. Ask one exam-style question at a time, wait for my answer, then mark it and move on.",
   },
 ];

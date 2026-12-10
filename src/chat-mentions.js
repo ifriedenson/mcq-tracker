@@ -184,38 +184,38 @@ async function resolveMentions(targets, io) {
     wanted.push(target);
     if (wanted.length >= MAX_MENTION_TARGETS) break;
   }
-  if (wanted.length > MAX_MENTION_TARGETS) result.warnings.push(`Only the first ${MAX_MENTION_TARGETS} mentions are attached.`);
+  if (wanted.length > MAX_MENTION_TARGETS) result.warnings.push(t("chat-mentions_0002", { max: MAX_MENTION_TARGETS }));
 
   const readOne = async (path, via) => {
     if (result.chars >= MAX_MENTION_TOTAL_CHARS) {
-      result.warnings.push(`The attached-note limit is ${MAX_MENTION_TOTAL_CHARS.toLocaleString()} characters; remaining notes were skipped.`);
+      result.warnings.push(t("chat-mentions_0003", { limit: MAX_MENTION_TOTAL_CHARS.toLocaleString() }));
       return;
     }
     if (!readNote) {
-      result.missing.push({ kind: "note", path, reason: "reading is unavailable" });
+      result.missing.push({ kind: "note", path, reason: t("chat-mentions_0009") });
       return;
     }
     let text = "";
     try {
       text = str(await readNote(path));
     } catch (e) {
-      result.missing.push({ kind: "note", path, reason: str(e && e.message ? e.message : e) || "not found or unreadable" });
+      result.missing.push({ kind: "note", path, reason: str(e && e.message ? e.message : e) || t("chat-mentions_0007") });
       return;
     }
     let truncated = false;
     if (text.length > MAX_MENTION_NOTE_CHARS) {
       text = text.slice(0, MAX_MENTION_NOTE_CHARS);
       truncated = true;
-      result.warnings.push(`${path} was truncated to ${MAX_MENTION_NOTE_CHARS.toLocaleString()} characters.`);
+      result.warnings.push(t("chat-mentions_0004", { path, limit: MAX_MENTION_NOTE_CHARS.toLocaleString() }));
     }
     const available = MAX_MENTION_TOTAL_CHARS - result.chars;
     if (text.length > available) {
       text = text.slice(0, Math.max(0, available));
       truncated = true;
-      result.warnings.push(`The ${MAX_MENTION_TOTAL_CHARS.toLocaleString()}-character attachment limit was reached.`);
+      result.warnings.push(t("chat-mentions_0005", { limit: MAX_MENTION_TOTAL_CHARS.toLocaleString() }));
     }
     if (!text) {
-      result.warnings.push(`${path} had no readable text.`);
+      result.warnings.push(t("chat-mentions_0006", { path }));
       return;
     }
     result.entries.push({ path, text, chars: text.length, truncated, via });
@@ -225,14 +225,14 @@ async function resolveMentions(targets, io) {
   for (const target of wanted) {
     if (target.kind === "folder") {
       if (!listNotes) {
-        result.missing.push({ kind: "folder", path: target.path, reason: "folder listing is unavailable" });
+        result.missing.push({ kind: "folder", path: target.path, reason: t("chat-mentions_0010") });
         continue;
       }
       let names = [];
       try {
         names = await listNotes(target.path);
       } catch (e) {
-        result.missing.push({ kind: "folder", path: target.path, reason: str(e && e.message ? e.message : e) || "not found or unreadable" });
+        result.missing.push({ kind: "folder", path: target.path, reason: str(e && e.message ? e.message : e) || t("chat-mentions_0007") });
         continue;
       }
       const notes = (Array.isArray(names) ? names : [])
@@ -240,7 +240,7 @@ async function resolveMentions(targets, io) {
         .filter((path) => path && !path.endsWith("/") && /\.md$/i.test(path))
         .slice(0, MAX_FOLDER_NOTES);
       if (!notes.length) {
-        result.missing.push({ kind: "folder", path: target.path, reason: "no Markdown notes found" });
+        result.missing.push({ kind: "folder", path: target.path, reason: t("chat-mentions_0011") });
         continue;
       }
       for (const path of notes) await readOne(path, target.path);
@@ -280,7 +280,7 @@ function resolveMentionsFromApp(app, targets) {
       const file = app && app.vault && typeof app.vault.getAbstractFileByPath === "function"
         ? app.vault.getAbstractFileByPath(path)
         : null;
-      if (!file || !markdown.has(path)) throw new Error("not found or no longer in the vault");
+      if (!file || !markdown.has(path)) throw new Error(t("chat-mentions_0008"));
       return app.vault.cachedRead(file);
     },
     listNotes: async (folder) => {

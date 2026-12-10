@@ -44,5 +44,96 @@
     "es": "'{ \"schema\": 1, \"cards\": [ { \"path\": \"Cards/…md\", \"text\": \"…\" } ] }'",
     "ctx": "technical format sample, identical by design",
     "vars": []
+  },
+  "card-archive_0008": {
+    "en": "That is not JSON: {detail}",
+    "es": "Eso no es JSON: {detail}",
+    "ctx": "card archive parse error",
+    "vars": [
+      "detail"
+    ]
+  },
+  "card-archive_0009": {
+    "en": "The archive needs a cards array.",
+    "es": "El archivo necesita una lista de tarjetas.",
+    "ctx": "card archive parse error",
+    "vars": []
+  },
+  "card-archive_0010": {
+    "en": "Unsupported archive schema {schema}; expected {expected}.",
+    "es": "Esquema de archivo no compatible: {schema}; se esperaba {expected}.",
+    "ctx": "card archive parse error",
+    "vars": [
+      "schema",
+      "expected"
+    ]
+  },
+  "card-archive_0011": {
+    "en": "Skipped an archive entry without a safe .md path: {path}",
+    "es": "Se omitió una entrada del archivo sin una ruta .md segura: {path}",
+    "ctx": "card archive import issue",
+    "vars": [
+      "path"
+    ]
+  },
+  "card-archive_0012": {
+    "en": "Skipped {path}: no note text.",
+    "es": "Se omitió {path}: no hay texto de nota.",
+    "ctx": "card archive import issue",
+    "vars": [
+      "path"
+    ]
+  },
+  "card-archive_0013": {
+    "en": "Only the first {count} cards are archived.",
+    "es": "Solo se archivan las primeras {count} tarjetas.",
+    "ctx": "card archive export issue",
+    "vars": [
+      "count"
+    ]
+  },
+  "card-archive_0014": {
+    "en": "Skipped a card without a safe .md path: {path}",
+    "es": "Se omitió una tarjeta sin una ruta .md segura: {path}",
+    "ctx": "card archive export issue",
+    "vars": [
+      "path"
+    ]
+  },
+  "card-archive_0015": {
+    "en": "Skip existing notes",
+    "es": "Omitir las notas existentes",
+    "ctx": "card archive merge option",
+    "vars": []
+  },
+  "card-archive_0016": {
+    "en": "Overwrite existing notes",
+    "es": "Sobrescribir las notas existentes",
+    "ctx": "card archive merge option",
+    "vars": []
+  },
+  "card-archive_0017": {
+    "en": "Importing…",
+    "es": "Importando…",
+    "ctx": "card archive button while busy",
+    "vars": []
+  },
+  "card-archive_0018": {
+    "en": "Import",
+    "es": "Importar",
+    "ctx": "card archive button",
+    "vars": []
+  },
+  "card-archive_0019": {
+    "en": "Could not import the archive.",
+    "es": "No se pudo importar el archivo.",
+    "ctx": "card archive fallback error",
+    "vars": []
+  },
+  "card-archive_0020": {
+    "en": "none",
+    "es": "ninguno",
+    "ctx": "fallback when a card archive has no schema value",
+    "vars": []
   }
 }

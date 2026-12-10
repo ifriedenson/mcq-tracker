@@ -726,7 +726,7 @@ class PdfEditorModal extends QtModal {
     const position = Math.round(Number(this.content.insertAt));
     return this.runMutation(t("pdf-editor-modal_0287"), () => {
       if (!Number.isInteger(position) || position < 1) {
-        return { ok: false, reason: "index", message: "Type a position from 1 to one past the last page." };
+        return { ok: false, reason: "index", message: t("pdf-editor-modal_0430") };
       }
       const result = addBlankPage(this.doc, position - 1);
       if (result.ok) {
@@ -1765,7 +1765,7 @@ class PdfEditorModal extends QtModal {
       }
       this.setStatus(paths.length
         ? tp("pdf-editor-modal_0378", paths.length, { paths: paths.join(", ") })
-        : "The split files could not be written.");
+        : t("pdf-editor-modal_0431"));
     } catch (error) {
       this.setStatus(str(error && error.message ? error.message : error));
     } finally {

@@ -100,7 +100,7 @@ function cleanTitle(value, fallback) {
     .replace(/[*_`>]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
-  return (text || fallback || "Untitled note").slice(0, MAX_TITLE);
+  return (text || fallback || t("service-import_0030")).slice(0, MAX_TITLE);
 }
 
 function titleFromBody(body, fallback) {
@@ -146,7 +146,7 @@ function serviceOf(kind) {
 function parseEvernote(text) {
   const source = str(text);
   if (!/<en-export[\s>]/i.test(source) && !/<note[\s>]/i.test(source)) {
-    return { records: [], error: "That file is not an Evernote .enex export: it has no <en-export> notes." };
+    return { records: [], error: t("service-import_0009") };
   }
   const records = [];
   let skipped = 0;
@@ -173,7 +173,7 @@ function parseEvernote(text) {
     });
     if (records.length >= MAX_NOTES) break;
   }
-  if (!records.length) return { records: [], error: "That Evernote export contains no notes with a title or body." };
+  if (!records.length) return { records: [], error: t("service-import_0010") };
   return { records, skipped, total: records.length + skipped };
 }
 
@@ -198,10 +198,10 @@ function parseKeepJson(text) {
   try {
     data = JSON.parse(str(text));
   } catch (e) {
-    return { records: [], error: "That Google Keep export is not valid JSON." };
+    return { records: [], error: t("service-import_0011") };
   }
   const list = Array.isArray(data) ? data : Array.isArray(data && data.notes) ? data.notes : null;
-  if (!list) return { records: [], error: "That Google Keep JSON is not a list of notes." };
+  if (!list) return { records: [], error: t("service-import_0012") };
   const records = [];
   let skipped = 0;
   for (const note of list) {
@@ -226,7 +226,7 @@ function parseKeepJson(text) {
     });
     if (records.length >= MAX_NOTES) break;
   }
-  if (!records.length) return { records: [], error: "That Google Keep export contains no notes (archived and trashed notes are skipped)." };
+  if (!records.length) return { records: [], error: t("service-import_0013") };
   return { records, skipped, total: records.length + skipped };
 }
 
@@ -237,7 +237,7 @@ function parseKeepHtml(text) {
   const titleMatch = /<h1[^>]*class="[^"]*\btitle\b[^"]*"[^>]*>([\s\S]*?)<\/h1>/i.exec(source);
   const labelBlock = /<ul[^>]*class="[^"]*\blabels\b[^"]*"[^>]*>([\s\S]*?)<\/ul>/i.exec(source);
   const tags = labelBlock ? [...labelBlock[1].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi)].map((entry) => htmlToText(entry[1])) : [];
-  if (!body && !titleMatch) return { records: [], error: "That Google Keep HTML page has no note content." };
+  if (!body && !titleMatch) return { records: [], error: t("service-import_0014") };
   return {
     records: [
       {
@@ -315,7 +315,7 @@ function recordFromRow(row, columns, service) {
     sections.push(`## ${str(column).trim()}\n${value}`);
   });
   return {
-    title: cleanTitle(title, "Untitled record"),
+    title: cleanTitle(title, t("service-import_0031")),
     body: clampBody(sections.join("\n\n")),
     tags,
     created,
@@ -327,7 +327,7 @@ function recordFromRow(row, columns, service) {
 function parseDatabaseCsv(text, service) {
   const rows = parseCsv(text);
   if (rows.length < 2) {
-    return { records: [], error: "That CSV export has no data rows: it needs a header row and at least one record." };
+    return { records: [], error: t("service-import_0015") };
   }
   const columns = rows[0];
   const records = [];
@@ -335,7 +335,7 @@ function parseDatabaseCsv(text, service) {
     if (records.length >= MAX_NOTES) break;
     records.push(recordFromRow(row, columns, service));
   }
-  if (!records.length) return { records: [], error: "That CSV export contains no records." };
+  if (!records.length) return { records: [], error: t("service-import_0016") };
   return { records, skipped: 0, total: records.length };
 }
 
@@ -346,10 +346,10 @@ function parseAirtableJson(text) {
   try {
     data = JSON.parse(str(text));
   } catch (e) {
-    return { records: [], error: "That Airtable export is not valid JSON." };
+    return { records: [], error: t("service-import_0017") };
   }
   const list = Array.isArray(data) ? data : Array.isArray(data && data.records) ? data.records : null;
-  if (!list) return { records: [], error: "That Airtable JSON is not a list of records." };
+  if (!list) return { records: [], error: t("service-import_0018") };
   const records = [];
   for (const entry of list) {
     if (records.length >= MAX_NOTES) break;
@@ -374,7 +374,7 @@ function parseAirtableJson(text) {
       })
       .filter(Boolean);
     records.push({
-      title: cleanTitle(title, "Untitled record"),
+      title: cleanTitle(title, t("service-import_0031")),
       body: clampBody(sections.join("\n\n")),
       tags,
       created,
@@ -382,7 +382,7 @@ function parseAirtableJson(text) {
       url: pick(["url", "link"]),
     });
   }
-  if (!records.length) return { records: [], error: "That Airtable export contains no records." };
+  if (!records.length) return { records: [], error: t("service-import_0019") };
   return { records, skipped: 0, total: records.length };
 }
 
@@ -409,7 +409,7 @@ function parseNotionMarkdown(text, filename) {
 function parseBearMarkdown(text, filename) {
   const source = str(text).replace(/\r\n?/g, "\n");
   const heading = /^#[ \t]+(.+)$/m.exec(source);
-  if (!heading) return { records: [], error: "That file is not a Bear Markdown export: it has no \"# Title\" line." };
+  if (!heading) return { records: [], error: t("service-import_0020") };
   const firstLine = heading[1];
   const tagPattern = /(^|\s)#([A-Za-z][A-Za-z0-9/_-]*)/g;
   const tags = [];
@@ -421,7 +421,7 @@ function parseBearMarkdown(text, filename) {
   return {
     records: [
       {
-        title: cleanTitle(title, str(filename).replace(/\.md$/i, "") || "Untitled note"),
+        title: cleanTitle(title, str(filename).replace(/\.md$/i, "") || t("service-import_0030")),
         body: clampBody(body),
         tags: normalizeTags(tags),
         created: "",
@@ -454,10 +454,10 @@ function parseRoamJson(text) {
   try {
     data = JSON.parse(str(text));
   } catch (e) {
-    return { records: [], error: "That Roam export is not valid JSON." };
+    return { records: [], error: t("service-import_0021") };
   }
   const list = Array.isArray(data) ? data : Array.isArray(data && data.pages) ? data.pages : null;
-  if (!list) return { records: [], error: "That Roam JSON is not a list of pages." };
+  if (!list) return { records: [], error: t("service-import_0022") };
   const records = [];
   for (const page of list) {
     if (records.length >= MAX_NOTES) break;
@@ -473,7 +473,7 @@ function parseRoamJson(text) {
     if (!title && !body) continue;
     records.push({ title, body: clampBody(body), tags, created, service: "Roam", url: "" });
   }
-  if (!records.length) return { records: [], error: "That Roam export contains no pages." };
+  if (!records.length) return { records: [], error: t("service-import_0023") };
   return { records, skipped: 0, total: records.length };
 }
 
@@ -491,7 +491,7 @@ function detectServiceExport(text, filename) {
   if (/\.textbundle$/i.test(lower) || /\.textpack$/i.test(lower)) {
     return {
       ok: false,
-      error: "Bear's .textbundle/.textpack bundles are not imported: they hold attachments and binary resources this importer does not copy. Export the notes as Markdown instead.",
+      error: t("service-import_0024"),
     };
   }
   if (/\.enex$/i.test(lower) || /<en-export[\s>]/i.test(source)) return { ok: true, kind: "evernote", service: "Evernote", label: t("service-import_0001") };
@@ -508,7 +508,7 @@ function detectServiceExport(text, filename) {
       }
       if (data && Array.isArray(data.records)) return { ok: true, kind: "airtable", service: "Airtable", label: t("service-import_0005") };
     } catch (e) {
-      return { ok: false, error: "That file starts like JSON but cannot be read as JSON." };
+      return { ok: false, error: t("service-import_0025") };
     }
   }
   const sniff = source.replace(/\r\n?/g, "\n");
@@ -521,8 +521,8 @@ function detectServiceExport(text, filename) {
     }
     return { ok: true, kind: "notion", service: "Notion", label: t("service-import_0008") };
   }
-  if (/<html[\s>]/i.test(source)) return { ok: false, error: "That HTML page is not a Google Keep Takeout note (no note content container)." };
-  return { ok: false, error: "That export is not one of the supported formats (Evernote .enex, Google Keep JSON/HTML, Airtable JSON/CSV, Notion CSV/Markdown, Bear Markdown, Roam JSON)." };
+  if (/<html[\s>]/i.test(source)) return { ok: false, error: t("service-import_0026") };
+  return { ok: false, error: t("service-import_0027") };
 }
 
 /** Parses an export of a known kind. Returns `{ ok, records, total, skipped, error }`. */
@@ -530,7 +530,7 @@ function parseServiceExport(text, options) {
   const settings = options && typeof options === "object" ? options : {};
   const kind = str(settings.kind) || detectServiceExport(text, settings.filename).kind;
   const filename = str(settings.filename);
-  if (!str(text).trim()) return { ok: false, kind, records: [], total: 0, error: "That export is empty." };
+  if (!str(text).trim()) return { ok: false, kind, records: [], total: 0, error: t("service-import_0028") };
   let parsed;
   if (kind === "evernote") parsed = parseEvernote(text);
   else if (kind === "keep") parsed = /^\s*[[{]/.test(text) ? parseKeepJson(text) : parseKeepHtml(text);
@@ -539,9 +539,9 @@ function parseServiceExport(text, options) {
   else if (kind === "bear") parsed = parseBearMarkdown(text, filename);
   else if (kind === "notion") parsed = /\.csv$/i.test(filename) || !/^#{1,3}[ \t]+\S/m.test(text) ? parseDatabaseCsv(text, "Notion") : parseNotionMarkdown(text, filename);
   else if (kind === "database") parsed = parseDatabaseCsv(text, "Airtable or Notion CSV");
-  else parsed = { records: [], error: detectServiceExport(text, filename).error || "That export format is not supported." };
+  else parsed = { records: [], error: detectServiceExport(text, filename).error || t("service-import_0032") };
   if (parsed.error) return { ok: false, kind, records: [], total: 0, error: parsed.error };
-  if (!parsed.records.length) return { ok: false, kind, records: [], total: 0, error: "That export contains no notes." };
+  if (!parsed.records.length) return { ok: false, kind, records: [], total: 0, error: t("service-import_0029") };
   return { ok: true, kind, service: serviceOf(kind), records: parsed.records, total: parsed.total || parsed.records.length, skipped: parsed.skipped || 0 };
 }
 
@@ -577,7 +577,7 @@ function noteFileName(title) {
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, 120);
-  return `${base || "Untitled note"}.md`;
+  return `${base || t("service-import_0030")}.md`;
 }
 
 /** `Folder/Title.md`, then `Folder/Title (2).md` … when the name is taken. */

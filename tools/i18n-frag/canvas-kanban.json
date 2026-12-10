@@ -1,1 +1,104 @@
-{}
+{
+  "canvas-kanban_0001": {
+    "en": "That canvas is empty.",
+    "ctx": "columns refusal",
+    "vars": [],
+    "es": "Ese lienzo está vacío."
+  },
+  "canvas-kanban_0002": {
+    "en": "That canvas has no cards to arrange.",
+    "ctx": "columns refusal",
+    "vars": [],
+    "es": "Ese lienzo no tiene tarjetas que ordenar."
+  },
+  "canvas-kanban_0003": {
+    "en": "That file is not JSON Canvas.",
+    "ctx": "restack parse refusal",
+    "vars": [],
+    "es": "Ese archivo no es JSON Canvas."
+  },
+  "canvas-kanban_0005": {
+    "en": "Column {number}",
+    "ctx": "column title for a frame with no label",
+    "vars": [
+      "number"
+    ],
+    "es": "Columna {number}"
+  },
+  "canvas-kanban_0006": {
+    "en": "{columns}, {cards}",
+    "ctx": "column/card count head",
+    "vars": [
+      "columns",
+      "cards"
+    ],
+    "es": "{columns}, {cards}"
+  },
+  "canvas-kanban_0007.one": {
+    "en": "{count} column",
+    "ctx": "column count",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} columna"
+  },
+  "canvas-kanban_0007.other": {
+    "en": "{count} columns",
+    "ctx": "column count",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} columnas"
+  },
+  "canvas-kanban_0008.one": {
+    "en": "{count} card",
+    "ctx": "card count",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} tarjeta"
+  },
+  "canvas-kanban_0008.other": {
+    "en": "{count} cards",
+    "ctx": "card count",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} tarjetas"
+  },
+  "canvas-kanban_0009": {
+    "en": "{name} ({count})",
+    "ctx": "column name with its card count",
+    "vars": [
+      "name",
+      "count"
+    ],
+    "es": "{name} ({count})"
+  },
+  "canvas-kanban_0010.one": {
+    "en": "; {count} card is unassigned",
+    "ctx": "unassigned tail",
+    "vars": [
+      "count"
+    ],
+    "es": "; {count} tarjeta está sin asignar"
+  },
+  "canvas-kanban_0010.other": {
+    "en": "; {count} cards are unassigned",
+    "ctx": "unassigned tail",
+    "vars": [
+      "count"
+    ],
+    "es": "; {count} tarjetas están sin asignar"
+  },
+  "canvas-kanban_0011": {
+    "en": "{head}: {names}{tail}.",
+    "ctx": "kanban summary sentence",
+    "vars": [
+      "head",
+      "names",
+      "tail"
+    ],
+    "es": "{head}: {names}{tail}."
+  }
+}

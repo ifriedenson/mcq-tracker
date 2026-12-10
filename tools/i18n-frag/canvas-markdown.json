@@ -1,1 +1,92 @@
-{}
+{
+  "canvas-markdown_0001": {
+    "en": "That canvas is empty.",
+    "es": "Ese lienzo está vacío.",
+    "ctx": "canvas to markdown refusal",
+    "vars": []
+  },
+  "canvas-markdown_0002": {
+    "en": "That file is not JSON Canvas.",
+    "es": "Ese archivo no es un JSON Canvas.",
+    "ctx": "canvas refusal",
+    "vars": []
+  },
+  "canvas-markdown_0003": {
+    "en": "That canvas has no cards list.",
+    "es": "Ese lienzo no tiene una lista de tarjetas.",
+    "ctx": "canvas refusal",
+    "vars": []
+  },
+  "canvas-markdown_0004": {
+    "en": "That canvas has no cards.",
+    "es": "Ese lienzo no tiene tarjetas.",
+    "ctx": "canvas refusal",
+    "vars": []
+  },
+  "canvas-markdown_0005": {
+    "en": "That canvas has more than {max} cards.",
+    "es": "Ese lienzo tiene más de {max} tarjetas.",
+    "ctx": "canvas refusal",
+    "vars": []
+  },
+  "canvas-markdown_0006": {
+    "en": "A card has no id.",
+    "es": "Una tarjeta no tiene id.",
+    "ctx": "canvas refusal",
+    "vars": []
+  },
+  "canvas-markdown_0007": {
+    "en": "Card {id} appears twice.",
+    "es": "La tarjeta {id} aparece dos veces.",
+    "ctx": "canvas refusal",
+    "vars": []
+  },
+  "canvas-markdown_0008": {
+    "en": "Card {id} has an unknown type.",
+    "es": "La tarjeta {id} tiene un tipo desconocido.",
+    "ctx": "canvas refusal",
+    "vars": []
+  },
+  "canvas-markdown_0009": {
+    "en": "Card {id} is too long.",
+    "es": "La tarjeta {id} es demasiado larga.",
+    "ctx": "canvas refusal",
+    "vars": []
+  },
+  "canvas-markdown_0010": {
+    "en": "That note has no outline.",
+    "es": "Esa nota no tiene esquema.",
+    "ctx": "outline to canvas refusal",
+    "vars": []
+  },
+  "canvas-markdown_0011": {
+    "en": "That outline has more than {max} lines.",
+    "es": "Ese esquema tiene más de {max} líneas.",
+    "ctx": "outline to canvas refusal",
+    "vars": []
+  },
+  "canvas-markdown_0012": {
+    "en": "That note has no headings or bullets.",
+    "es": "Esa nota no tiene encabezados ni viñetas.",
+    "ctx": "outline to canvas refusal",
+    "vars": []
+  },
+  "canvas-markdown_0013": {
+    "en": "(file)",
+    "es": "(archivo)",
+    "ctx": "canvas card label fallback",
+    "vars": []
+  },
+  "canvas-markdown_0014": {
+    "en": "(link)",
+    "es": "(enlace)",
+    "ctx": "canvas card label fallback",
+    "vars": []
+  },
+  "canvas-markdown_0015": {
+    "en": "(untitled)",
+    "es": "(sin título)",
+    "ctx": "canvas card label fallback",
+    "vars": []
+  }
+}

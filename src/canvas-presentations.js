@@ -1,4 +1,5 @@
 "use strict";
+const { t, tp } = require("./strings");
 /*
  * Presentations for JSON Canvas 1.0 boards.
  *
@@ -94,13 +95,15 @@ function bodyOf(node) {
 
 function summarise(derived) {
   const bits = [];
-  bits.push(derived.stats.slides + (derived.stats.slides === 1 ? " slide" : " slides")
-    + " from " + derived.stats.cards + (derived.stats.cards === 1 ? " card" : " cards")
-    + (derived.mode === "frames" ? " in " + derived.stats.groups + (derived.stats.groups === 1 ? " frame" : " frames") : ""));
-  if (derived.unplaced.length) bits.push(derived.unplaced.length + (derived.unplaced.length === 1 ? " card is" : " cards are") + " not on a slide");
-  if (derived.stats.slidesSkipped) bits.push(derived.stats.slidesSkipped + " beyond the " + MAX_SLIDES + "-slide limit");
-  if (derived.stats.cardsDropped) bits.push(derived.stats.cardsDropped + " beyond the " + MAX_SLIDE_CARDS + "-card limit");
-  if (derived.stats.linksDropped) bits.push(derived.stats.linksDropped + " beyond the " + MAX_SLIDE_LINKS + "-link limit");
+  const slides = tp("canvas-presentations-summary_slides", derived.stats.slides);
+  const cards = tp("canvas-presentations-summary_cards", derived.stats.cards);
+  bits.push(derived.mode === "frames"
+    ? t("canvas-presentations-summary_from_frames", { slides, cards, groups: tp("canvas-presentations-summary_frames", derived.stats.groups) })
+    : t("canvas-presentations-summary_from", { slides, cards }));
+  if (derived.unplaced.length) bits.push(tp("canvas-presentations-summary_unplaced", derived.unplaced.length));
+  if (derived.stats.slidesSkipped) bits.push(t("canvas-presentations-summary_slides_skipped", { count: derived.stats.slidesSkipped, max: MAX_SLIDES }));
+  if (derived.stats.cardsDropped) bits.push(t("canvas-presentations-summary_cards_dropped", { count: derived.stats.cardsDropped, max: MAX_SLIDE_CARDS }));
+  if (derived.stats.linksDropped) bits.push(t("canvas-presentations-summary_links_dropped", { count: derived.stats.linksDropped, max: MAX_SLIDE_LINKS }));
   return bits.join("; ") + ".";
 }
 
@@ -136,7 +139,7 @@ function slideFrom(spec) {
 /** Derive the ordered deck for one validated board. Nothing is written here. */
 function deriveSlides(canvas) {
   if (!canvas || !Array.isArray(canvas.nodes) || !canvas.nodes.length) {
-    return { ok: false, reason: "empty", message: "That canvas has no cards." };
+    return { ok: false, reason: "empty", message: t("canvas-presentations_0001") };
   }
   const nodes = canvas.nodes.slice();
   const cards = nodes.filter((node) => node.type !== "group");
@@ -246,10 +249,10 @@ function presentationReport(raw) {
  */
 function moveSlide(plan, index, delta) {
   if (!plan || !Array.isArray(plan.slides) || !plan.slides.length) {
-    return { ok: false, reason: "slides", message: "That presentation has no slides." };
+    return { ok: false, reason: "slides", message: t("canvas-presentations_0002") };
   }
   if (!Number.isInteger(delta)) {
-    return { ok: false, reason: "direction", message: "A slide step has to be a whole number." };
+    return { ok: false, reason: "direction", message: t("canvas-presentations_0003") };
   }
   const total = plan.slides.length;
   const from = Number.isInteger(index) ? Math.min(Math.max(index, 0), total - 1) : 0;

@@ -252,7 +252,7 @@ function apkgMediaWarning(records) {
     return /!\[\[|!\[[^\]]*\]\(/.test(text);
   });
   if (!found.length) return "";
-  return `${found.length} card${found.length === 1 ? "" : "s"} reference images or audio. The .apkg export is text only; add those files in Anki if you need them.`;
+  return tp("apkg-export_0003", found.length);
 }
 
 function apkgExportHint() {

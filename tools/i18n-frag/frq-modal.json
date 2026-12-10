@@ -473,5 +473,226 @@
     "es": "Fuente de la rúbrica",
     "ctx": "pass-2 conversion (human)",
     "vars": []
+  },
+  "frq-modal_0071": {
+    "en": "Grading…",
+    "ctx": "AI grade button, busy",
+    "vars": [],
+    "es": "Calificando…"
+  },
+  "frq-modal_0072": {
+    "en": "AI grade",
+    "ctx": "AI grade button",
+    "vars": [],
+    "es": "Calificar con IA"
+  },
+  "frq-modal_0073": {
+    "en": "Sends this prompt, rubric and answer to your configured AI provider.",
+    "ctx": "AI grade button title",
+    "vars": [],
+    "es": "Envía este enunciado, la rúbrica y la respuesta a tu proveedor de IA configurado."
+  },
+  "frq-modal_0074": {
+    "en": "Second pass…",
+    "ctx": "second pass button, busy",
+    "vars": [],
+    "es": "Segunda pasada…"
+  },
+  "frq-modal_0075": {
+    "en": "Second pass",
+    "ctx": "second pass button",
+    "vars": [],
+    "es": "Segunda pasada"
+  },
+  "frq-modal_0076": {
+    "en": "Run an independent grading pass and flag every criterion the two passes score differently.",
+    "ctx": "second pass button title",
+    "vars": [],
+    "es": "Ejecuta una pasada de calificación independiente y marca cada criterio que las dos pasadas puntúan de forma distinta."
+  },
+  "frq-modal_0077": {
+    "en": "Saving…",
+    "ctx": "save attempt button, busy",
+    "vars": [],
+    "es": "Guardando…"
+  },
+  "frq-modal_0078": {
+    "en": "Save attempt",
+    "ctx": "save attempt button",
+    "vars": [],
+    "es": "Guardar intento"
+  },
+  "frq-modal_0079": {
+    "en": "Self-grading. Change any score, then save the attempt.",
+    "ctx": "self-grade message",
+    "vars": [],
+    "es": "Autocalificación. Cambia cualquier puntuación y luego guarda el intento."
+  },
+  "frq-modal_0080": {
+    "en": "Write an answer before asking for AI feedback.",
+    "ctx": "validation message",
+    "vars": [],
+    "es": "Escribe una respuesta antes de pedir comentarios a la IA."
+  },
+  "frq-modal_0081": {
+    "en": "AI draft ready. A human decides: check the quotes, change any score, then save the attempt.",
+    "ctx": "AI draft message",
+    "vars": [],
+    "es": "Borrador de la IA listo. Decide una persona: revisa las citas, cambia cualquier puntuación y luego guarda el intento."
+  },
+  "frq-modal_0082": {
+    "en": "Write an answer before asking for a second pass.",
+    "ctx": "validation message",
+    "vars": [],
+    "es": "Escribe una respuesta antes de pedir una segunda pasada."
+  },
+  "frq-modal_0083": {
+    "en": "Second pass agrees with the first ({total}/{max}).",
+    "ctx": "second pass result",
+    "vars": [
+      "total",
+      "max"
+    ],
+    "es": "La segunda pasada coincide con la primera ({total}/{max})."
+  },
+  "frq-modal_0084": {
+    "en": "Second pass disagrees on {count} criteria. Resolve the scores before saving.",
+    "ctx": "second pass result",
+    "vars": [
+      "count"
+    ],
+    "es": "La segunda pasada no coincide en {count} criterios. Resuelve las puntuaciones antes de guardar."
+  },
+  "frq-modal_0085": {
+    "en": "Write an answer before saving an attempt.",
+    "ctx": "validation message",
+    "vars": [],
+    "es": "Escribe una respuesta antes de guardar un intento."
+  },
+  "frq-modal_0086": {
+    "en": "Add a rubric with at least one point before saving.",
+    "ctx": "validation message",
+    "vars": [],
+    "es": "Añade una rúbrica con al menos un punto antes de guardar."
+  },
+  "frq-modal_0087": {
+    "en": "Saved {path}",
+    "ctx": "saved attempt notice",
+    "vars": [
+      "path"
+    ],
+    "es": "Guardado {path}"
+  },
+  "frq-modal_0088": {
+    "en": "Creating…",
+    "ctx": "create note button, busy",
+    "vars": [],
+    "es": "Creando…"
+  },
+  "frq-modal_0089": {
+    "en": "Add a title.",
+    "ctx": "new note validation",
+    "vars": [],
+    "es": "Añade un título."
+  },
+  "frq-modal_0090": {
+    "en": "Paste the prompt.",
+    "ctx": "new note validation",
+    "vars": [],
+    "es": "Pega el enunciado."
+  },
+  "frq-modal_0091": {
+    "en": "Reading photos...",
+    "ctx": "photo button, busy",
+    "vars": [],
+    "es": "Leyendo fotos..."
+  },
+  "frq-modal_0092": {
+    "en": "Read photos of handwritten work...",
+    "ctx": "photo button",
+    "vars": [],
+    "es": "Leer fotos de trabajo manuscrito..."
+  },
+  "frq-modal_0093": {
+    "en": "Sends each chosen photo to your configured vision model, one at a time, and appends its transcript to the answer box. Up to {MAX_PHOTOS} pages.",
+    "ctx": "photo button title",
+    "vars": [
+      "MAX_PHOTOS"
+    ],
+    "es": "Envía cada foto elegida a tu modelo de visión configurado, de una en una, y añade su transcripción al cuadro de respuesta. Hasta {MAX_PHOTOS} páginas."
+  },
+  "frq-modal_0094": {
+    "en": "Reading photo {index} of {total}...",
+    "ctx": "photo progress",
+    "vars": [
+      "index",
+      "total"
+    ],
+    "es": "Leyendo la foto {index} de {total}..."
+  },
+  "frq-modal_0095": {
+    "en": "{name} produced no text.",
+    "ctx": "photo read error",
+    "vars": [
+      "name"
+    ],
+    "es": "{name} no produjo texto."
+  },
+  "frq-modal_0096": {
+    "en": "Photo {index} of {total} failed: {error}",
+    "ctx": "photo read error",
+    "vars": [
+      "index",
+      "total",
+      "error"
+    ],
+    "es": "La foto {index} de {total} falló: {error}"
+  },
+  "frq-modal_0097": {
+    "en": "{failure} The 1 page already read stay in the answer box, in order.",
+    "ctx": "photo read partial failure, one page",
+    "vars": [
+      "failure"
+    ],
+    "es": "{failure} La página ya leída permanece en el cuadro de respuesta, en orden."
+  },
+  "frq-modal_0098": {
+    "en": "{failure} The {count} pages already read stay in the answer box, in order.",
+    "ctx": "photo read partial failure, many pages",
+    "vars": [
+      "failure",
+      "count"
+    ],
+    "es": "{failure} Las {count} páginas ya leídas permanecen en el cuadro de respuesta, en orden."
+  },
+  "frq-modal_0099": {
+    "en": "Photo read. The transcript is your answer now: correct it, then self-grade or AI grade as usual.",
+    "ctx": "photo read success, one page",
+    "vars": [],
+    "es": "Foto leída. La transcripción es ahora tu respuesta: corrígela y luego autocalifica o califica con IA como siempre."
+  },
+  "frq-modal_0100.one": {
+    "en": "{count} photo read in order and appended to the answer box. Correct anything the model misread, then grade.",
+    "ctx": "photo read success, many pages",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} foto leída en orden y añadida al cuadro de respuesta. Corrige lo que el modelo haya leído mal y luego califica."
+  },
+  "frq-modal_0100.other": {
+    "en": "{count} photos read in order and appended to the answer box. Correct anything the model misread, then grade.",
+    "ctx": "photo read success, many pages",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} fotos leídas en orden y añadidas al cuadro de respuesta. Corrige lo que el modelo haya leído mal y luego califica."
+  },
+  "frq-modal_0101": {
+    "en": "Only the first {MAX_PHOTOS} photos were read; add the rest in a second pass.",
+    "ctx": "photo read success, extra files skipped",
+    "vars": [
+      "MAX_PHOTOS"
+    ],
+    "es": "Solo se leyeron las primeras {MAX_PHOTOS} fotos; añade el resto en una segunda pasada."
   }
 }

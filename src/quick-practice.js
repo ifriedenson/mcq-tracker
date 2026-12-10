@@ -2,6 +2,7 @@
 
 const { pickQuestion } = require("./filters");
 const { str } = require("./util");
+const { t } = require("./strings");
 
 const QUICK_TIME_OPTIONS = [2, 5, 10];
 const QUICK_COUNT_OPTIONS = [5, 10, 20];
@@ -102,25 +103,25 @@ function parseQuickPracticeUri(params) {
   const p = params || {};
   const hasMinutes = Object.prototype.hasOwnProperty.call(p, "minutes");
   const hasCount = Object.prototype.hasOwnProperty.call(p, "count");
-  if (hasMinutes && hasCount) return { error: "Use either minutes= or count=, not both." };
+  if (hasMinutes && hasCount) return { error: t("quick-practice_0001") };
   let kind = "time";
   let value = null;
   if (hasMinutes) {
     const raw = String(p.minutes == null ? "" : p.minutes).trim();
     if (!/^\d+$/.test(raw) || !QUICK_TIME_OPTIONS.includes(Number(raw))) {
-      return { error: `minutes must be one of ${QUICK_TIME_OPTIONS.join(", ")}.` };
+      return { error: t("quick-practice_0002", { options: QUICK_TIME_OPTIONS.join(", ") }) };
     }
     value = Number(raw);
   } else if (hasCount) {
     const raw = String(p.count == null ? "" : p.count).trim();
     if (!/^\d+$/.test(raw) || !QUICK_COUNT_OPTIONS.includes(Number(raw))) {
-      return { error: `count must be one of ${QUICK_COUNT_OPTIONS.join(", ")}.` };
+      return { error: t("quick-practice_0003", { options: QUICK_COUNT_OPTIONS.join(", ") }) };
     }
     kind = "count";
     value = Number(raw);
   }
   const course = str(p.course).trim();
-  if (course.length > 80) return { error: "course must be 80 characters or fewer." };
+  if (course.length > 80) return { error: t("quick-practice_0004") };
   return { kind, value, course };
 }
 

@@ -1,1 +1,23 @@
-{}
+{
+  "overnight-checks_0001": {
+    "en": "This note has no stored answer to check.",
+    "es": "Esta nota no tiene una respuesta guardada que comprobar.",
+    "ctx": "overnight check skip reason",
+    "vars": []
+  },
+  "overnight-checks_0002": {
+    "en": "The check returned nothing.",
+    "es": "La comprobación no devolvió nada.",
+    "ctx": "overnight check failure",
+    "vars": []
+  },
+  "overnight-checks_0003": {
+    "en": "The provider is rate limited, so this check waits before trying again (note {n} of {total})…",
+    "es": "El proveedor tiene límite de peticiones, así que esta comprobación espera antes de reintentar (nota {n} de {total})…",
+    "ctx": "overnight check rate-limit notice",
+    "vars": [
+      "n",
+      "total"
+    ]
+  }
+}
