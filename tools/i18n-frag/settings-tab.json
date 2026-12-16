@@ -1893,7 +1893,7 @@
     "en": "Auto",
     "ctx": "folder filter option",
     "vars": [],
-    "es": "Auto"
+    "es": "Automático"
   },
   "settings-tab_0300": {
     "en": "Buttons",
@@ -2235,5 +2235,29 @@
     "ctx": "about description fallback",
     "vars": [],
     "es": "Código fuente y seguimiento de incidencias."
+  },
+  "settings-tab_0355": {
+    "en": "Optional. Pick from the models this device already knows so a name cannot be mistyped. The extra checks use these in order and repeat the list when there are more checks than models, so a disagreement is not settled by copies of one AI. Same as the first check keeps the model chosen for Check AI-written answers, which the first check always uses.",
+    "es": "Opcional. Elige entre los modelos que este dispositivo ya conoce para que un nombre no se escriba mal. Las comprobaciones adicionales los usan en este orden y repiten la lista cuando hay más comprobaciones que modelos, así que un desacuerdo no queda resuelto por copias de una misma IA. «Igual que la primera comprobación» mantiene el modelo elegido para Comprobar respuestas escritas por IA, que la primera comprobación siempre usa.",
+    "ctx": "verification panel model description @1011",
+    "vars": []
+  },
+  "settings-tab_0356": {
+    "en": "Stop",
+    "es": "Detener",
+    "ctx": "OpenCode server status button @1344",
+    "vars": []
+  },
+  "settings-tab_0357": {
+    "en": "Start",
+    "es": "Iniciar",
+    "ctx": "OpenCode server status button @1344",
+    "vars": []
+  },
+  "settings-tab_0358": {
+    "en": " or ",
+    "es": " o ",
+    "ctx": "saved preset filter values join @1658",
+    "vars": []
   }
 }

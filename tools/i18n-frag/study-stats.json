@@ -4,5 +4,23 @@
     "ctx": "prop label: @176",
     "vars": [],
     "es": "Todos los repasos"
+  },
+  "study-stats_0002": {
+    "en": "Learning (<1d)",
+    "es": "Aprendizaje (<1d)",
+    "ctx": "maturity label @17",
+    "vars": []
+  },
+  "study-stats_0003": {
+    "en": "Young (<21d)",
+    "es": "Joven (<21d)",
+    "ctx": "maturity label @18",
+    "vars": []
+  },
+  "study-stats_0004": {
+    "en": "Mature (21d+)",
+    "es": "Madura (21d+)",
+    "ctx": "maturity label @19",
+    "vars": []
   }
 }

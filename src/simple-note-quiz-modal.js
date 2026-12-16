@@ -172,7 +172,7 @@ class SimpleNoteQuizModal extends QtModal {
     });
     if (this.error) el.createDiv({ cls: "qt-error", text: this.error });
     const row = el.createDiv({ cls: "qt-row qt-simple-note-quiz-actions" });
-    const save = row.createEl("button", { text: this.busy ? "Saving…" : "Save marks", cls: "mod-cta" });
+    const save = row.createEl("button", { text: this.busy ? t("simple-note-quiz-modal_0031") : t("simple-note-quiz-modal_0032"), cls: "mod-cta" });
     save.disabled = this.busy;
     save.addEventListener("click", () => this.saveMarks());
     row.createEl("button", { text: t("simple-note-quiz-modal_0014") }).addEventListener("click", () => {
@@ -195,7 +195,7 @@ class SimpleNoteQuizModal extends QtModal {
       this.close();
     } catch (e) {
       this.busy = false;
-      this.error = str(e && e.message ? e.message : e) || "Could not save the marks.";
+      this.error = str(e && e.message ? e.message : e) || t("simple-note-quiz-modal_0033");
       this.draw();
     }
   }
@@ -213,7 +213,7 @@ class SimpleNoteQuizModal extends QtModal {
       new Notice(tp("simple-note-quiz-modal_0030", clearedChanged), 5000);
     } catch (e) {
       this.busy = false;
-      this.error = str(e && e.message ? e.message : e) || "Could not clear the marks.";
+      this.error = str(e && e.message ? e.message : e) || t("simple-note-quiz-modal_0034");
       this.draw();
     }
   }

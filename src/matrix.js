@@ -1,4 +1,5 @@
 "use strict";
+const { t } = require("./strings");
 /*
  * Local matrix arithmetic for the Reference panel.
  *
@@ -16,26 +17,26 @@ function refuse(message) {
 }
 
 function grid(value, label) {
-  if (!Array.isArray(value) || !value.length) refuse(`${label} must have at least one row.`);
-  if (value.length > MAX_SIZE) refuse(`${label} can have at most ${MAX_SIZE} rows.`);
+  if (!Array.isArray(value) || !value.length) refuse(t("matrix_0001", { label }));
+  if (value.length > MAX_SIZE) refuse(t("matrix_0002", { label, max: MAX_SIZE }));
   const rows = value.map((row, index) => {
-    if (!Array.isArray(row) || !row.length) refuse(`${label} row ${index + 1} must have at least one value.`);
-    if (row.length > MAX_SIZE) refuse(`${label} can have at most ${MAX_SIZE} columns.`);
+    if (!Array.isArray(row) || !row.length) refuse(t("matrix_0003", { label, row: index + 1 }));
+    if (row.length > MAX_SIZE) refuse(t("matrix_0004", { label, max: MAX_SIZE }));
     return row.map((cell, column) => {
       const number = Number(cell);
       if (cell === "" || cell === null || cell === undefined || !Number.isFinite(number)) {
-        refuse(`${label} row ${index + 1}, column ${column + 1} must be a finite number.`);
+        refuse(t("matrix_0005", { label, row: index + 1, column: column + 1 }));
       }
       return Object.is(number, -0) ? 0 : number;
     });
   });
   const width = rows[0].length;
-  if (rows.some((row) => row.length !== width)) refuse(`${label} rows must all have the same number of columns.`);
+  if (rows.some((row) => row.length !== width)) refuse(t("matrix_0006", { label }));
   return rows;
 }
 
 function dimensions(matrix, label) {
-  const rows = grid(matrix, label || "Matrix");
+  const rows = grid(matrix, label || t("matrix_0007"));
   return { rows: rows.length, columns: rows[0].length };
 }
 
@@ -52,36 +53,36 @@ function zero(rows, columns) {
 }
 
 function identity(size) {
-  if (!Number.isInteger(size) || size < 1 || size > MAX_SIZE) refuse(`Identity size must be a whole number from 1 to ${MAX_SIZE}.`);
+  if (!Number.isInteger(size) || size < 1 || size > MAX_SIZE) refuse(t("matrix_0011", { max: MAX_SIZE }));
   return Array.from({ length: size }, (_, row) => Array.from({ length: size }, (_, column) => (row === column ? 1 : 0)));
 }
 
 function add(a, b) {
-  const left = grid(a, "Matrix A");
-  const right = grid(b, "Matrix B");
-  if (!sameSize(left, right)) refuse("Matrix addition needs the same number of rows and columns.");
+  const left = grid(a, t("matrix_0008"));
+  const right = grid(b, t("matrix_0009"));
+  if (!sameSize(left, right)) refuse(t("matrix_0012"));
   return left.map((row, r) => row.map((value, c) => value + right[r][c]));
 }
 
 function subtract(a, b) {
-  const left = grid(a, "Matrix A");
-  const right = grid(b, "Matrix B");
-  if (!sameSize(left, right)) refuse("Matrix subtraction needs the same number of rows and columns.");
+  const left = grid(a, t("matrix_0008"));
+  const right = grid(b, t("matrix_0009"));
+  if (!sameSize(left, right)) refuse(t("matrix_0013"));
   return left.map((row, r) => row.map((value, c) => value - right[r][c]));
 }
 
 function scalarMultiply(matrix, scalar) {
-  const source = grid(matrix, "Matrix");
+  const source = grid(matrix, t("matrix_0007"));
   const factor = Number(scalar);
-  if (!Number.isFinite(factor)) refuse("The scalar must be a finite number.");
+  if (!Number.isFinite(factor)) refuse(t("matrix_0014"));
   return source.map((row) => row.map((value) => value * factor));
 }
 
 function multiply(a, b) {
-  const left = grid(a, "Matrix A");
-  const right = grid(b, "Matrix B");
+  const left = grid(a, t("matrix_0008"));
+  const right = grid(b, t("matrix_0009"));
   if (left[0].length !== right.length) {
-    refuse("Matrix multiplication needs the columns in A to equal the rows in B.");
+    refuse(t("matrix_0015"));
   }
   const result = zero(left.length, right[0].length);
   for (let r = 0; r < left.length; r++) {
@@ -95,7 +96,7 @@ function multiply(a, b) {
 }
 
 function transpose(matrix) {
-  const source = grid(matrix, "Matrix");
+  const source = grid(matrix, t("matrix_0007"));
   return source[0].map((_, column) => source.map((row) => row[column]));
 }
 
@@ -106,8 +107,8 @@ function pivotScale(matrix) {
 }
 
 function determinant(matrix, options) {
-  const source = clone(grid(matrix, "Matrix"));
-  if (source.length !== source[0].length) refuse("A determinant needs a square matrix.");
+  const source = clone(grid(matrix, t("matrix_0007")));
+  if (source.length !== source[0].length) refuse(t("matrix_0016"));
   const tolerance = Number((options && options.tolerance) || TOLERANCE);
   const scale = pivotScale(source);
   let result = 1;
@@ -135,7 +136,7 @@ function determinant(matrix, options) {
 
 /** Reduced row-echelon form with pivot columns. */
 function rref(matrix, options) {
-  const source = clone(grid(matrix, "Matrix"));
+  const source = clone(grid(matrix, t("matrix_0007")));
   const tolerance = Number((options && options.tolerance) || TOLERANCE);
   const scale = pivotScale(source);
   const pivots = [];
@@ -171,31 +172,31 @@ function rref(matrix, options) {
 }
 
 function inverse(matrix, options) {
-  const source = grid(matrix, "Matrix");
-  if (source.length !== source[0].length) refuse("An inverse needs a square matrix.");
+  const source = grid(matrix, t("matrix_0007"));
+  if (source.length !== source[0].length) refuse(t("matrix_0017"));
   const size = source.length;
-  if (rref(source, options).rank < size) refuse("Matrix is singular; it has no inverse.");
+  if (rref(source, options).rank < size) refuse(t("matrix_0018"));
   const augmented = source.map((row, index) => row.concat(identity(size)[index]));
   const reduced = rref(augmented, options);
   return reduced.matrix.map((row) => row.slice(size));
 }
 
 function solve(a, b, options) {
-  const left = grid(a, "Matrix A");
-  const right = grid(b, "Vector b");
-  if (left.length !== left[0].length) refuse("Solving A x = b needs a square matrix A.");
+  const left = grid(a, t("matrix_0008"));
+  const right = grid(b, t("matrix_0010"));
+  if (left.length !== left[0].length) refuse(t("matrix_0019"));
   if (right.length !== left.length || right[0].length !== 1) {
-    refuse("Vector b must have one value for each row of A.");
+    refuse(t("matrix_0020"));
   }
   const augmented = left.map((row, index) => row.concat(right[index][0]));
   const reduced = rref(augmented, options);
   const size = left.length;
   for (const row of reduced.matrix) {
     if (row.slice(0, size).every((value) => value === 0) && row[size] !== 0) {
-      refuse("This system has no solution.");
+      refuse(t("matrix_0021"));
     }
   }
-  if (reduced.pivots.length < size) refuse("This system has infinitely many solutions.");
+  if (reduced.pivots.length < size) refuse(t("matrix_0022"));
   const solution = Array.from({ length: size }, () => 0);
   reduced.pivots.forEach((column, row) => {
     solution[column] = reduced.matrix[row][size];
@@ -215,7 +216,7 @@ function formatNumber(value) {
 }
 
 function formatMatrix(matrix) {
-  return grid(matrix, "Matrix").map((row) => `[ ${row.map(formatNumber).join("  ")} ]`).join("\n");
+  return grid(matrix, t("matrix_0007")).map((row) => `[ ${row.map(formatNumber).join("  ")} ]`).join("\n");
 }
 
 function normalizeGrid(value, rows, columns) {

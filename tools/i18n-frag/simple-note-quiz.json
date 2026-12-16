@@ -1,1 +1,19 @@
-{}
+{
+  "simple-note-quiz_0001": {
+    "en": "Only the first {max} questions were loaded.",
+    "es": "Solo se cargaron las primeras {max} preguntas.",
+    "ctx": "simple-note-quiz",
+    "vars": [
+      "max"
+    ]
+  },
+  "simple-note-quiz_0002": {
+    "en": "Line {line}: “{question}” has no answer; skipped.",
+    "es": "Línea {line}: «{question}» no tiene respuesta; se omite.",
+    "ctx": "simple-note-quiz",
+    "vars": [
+      "line",
+      "question"
+    ]
+  }
+}

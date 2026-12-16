@@ -25,15 +25,15 @@ async function noteIssues(text, exists) {
   // A free-response note has no single key: its "## Answer" section holds a
   // model response, and marking that as unanswered was wrong.
   const modelAnswer = str(sec.answer).replace(/^\s*>\s?\[!answer\][^\n]*/im, "").replace(/^\s*>\s?/gm, "").trim();
-  if (!ans && !modelAnswer) out.push("No answer");
+  if (!ans && !modelAnswer) out.push(t("importer_0002"));
   // Only a letter key without its choices is a real defect; a free-response
   // note is meant to have none.
-  if (!sec.choices.length && /^[A-Ha-h]$/.test(str(ans).trim())) out.push("No answer choices");
+  if (!sec.choices.length && /^[A-Ha-h]$/.test(str(ans).trim())) out.push(t("importer_0003"));
   let missing = /\[Figure not captured\]/i.test(body);
   for (const path of figureEmbeds(body)) {
     if (!(await exists(path))) missing = true;
   }
-  if (missing) out.push("Missing figure");
+  if (missing) out.push(t("importer_0004"));
   return out;
 }
 
@@ -50,15 +50,15 @@ function cacheIssues(fm, headings) {
   const heads = new Set((headings || []).map(headName));
   const has = (names) => names.some((n) => heads.has(n));
   const out = [];
-  if (!str(fm.question_id).trim()) out.push("No question ID");
+  if (!str(fm.question_id).trim()) out.push(t("importer_0005"));
   // A matching note carries its answers in the Pairs section, not in `answer`.
   if (/match|pair/i.test(str(fm.question_type)) && has(HEAD_ALIASES.pairs)) return out;
   const prop = ANSWER_PROPS.map((k) => str(fm[k]).trim()).find(Boolean) || "";
   const answered = !!prop || has(HEAD_ALIASES.answer);
-  if (!answered) out.push("No answer");
+  if (!answered) out.push(t("importer_0002"));
   const hasChoices = Number(fm.choices) > 0 || has(HEAD_ALIASES.choices);
   // Same rule as noteIssues: only a letter key without its choices is a defect.
-  if (!hasChoices && /^[A-Ha-h]$/.test(prop)) out.push("No answer choices");
+  if (!hasChoices && /^[A-Ha-h]$/.test(prop)) out.push(t("importer_0003"));
   return out;
 }
 
@@ -80,18 +80,18 @@ function groupIssues(issues) {
 }
 
 function buildReportMarkdown(folder, issues, dupes, date) {
-  const lines = [`# Import report`, "", `Folder: ${folder}`, `Date: ${date}`, ""];
+  const lines = [`# ${t("importer_0006")}`, "", t("importer_0007", { folder }), t("importer_0008", { date }), ""];
   const groups = groupIssues(issues);
   const link = (p) => `- [[${p.replace(/\.md$/i, "")}|${p.replace(/^.*\//, "").replace(/\.md$/i, "")}]]`;
   for (const [problem, paths] of Object.entries(groups)) {
     lines.push(`## ${problem} (${paths.length})`, "", ...paths.map(link), "");
   }
   if (dupes && dupes.length) {
-    lines.push(`## Same question ID as another note (${dupes.length})`, "");
-    for (const d of dupes) lines.push(`${link(d.path)} (ID ${d.id}, also in [[${str(d.other).replace(/\.md$/i, "")}]])`);
+    lines.push(`## ${t("importer_0009", { count: dupes.length })}`, "");
+    for (const d of dupes) lines.push(t("importer_0010", { link: link(d.path), id: d.id, other: str(d.other).replace(/\.md$/i, "") }));
     lines.push("");
   }
-  if (lines.length <= 5) lines.push("Nothing needs a look.");
+  if (lines.length <= 5) lines.push(t("importer_0011"));
   return lines.join("\n").trimEnd() + "\n";
 }
 
@@ -525,16 +525,16 @@ function finalizeNote(text, meta, qid, stamp) {
   fillDefaults(fm);
 
   let cleaned = body
-    .replace(/^\s*> \[!warning\] AI-generated[^\n]*(?:\n>[^\n]*)*\n+/i, "")
+    .replace(/^\s*> \[!warning\] (?:AI-generated|Generado por IA)[^\n]*(?:\n>[^\n]*)*\n+/i, "")
     .replace(/^> \[!warning\] Answer check (?:failed|did not finish)[^\n]*(?:\n>[^\n]*)*\n*/m, "")
     .trim();
   if (echo) cleaned = withoutStimulusSection(cleaned);
   let notice = "";
   if (ai) {
-    const what = f.aiAnswer && f.aiExp ? "answer and explanation" : f.aiAnswer ? "answer" : "explanation";
+    const what = f.aiAnswer && f.aiExp ? t("importer_0014") : f.aiAnswer ? t("importer_0015") : t("importer_0016");
     notice =
-      `> [!warning] AI-generated ${what}\n` +
-      `> Written by ${stamp.model} on ${stamp.date}${f.aiAnswer ? ", because the document did not show the answer" : ""}. Check it before you rely on it.\n\n`;
+      `> [!warning] ${t("importer_0012", { what })}\n` +
+      `> ${t("importer_0013", { model: stamp.model, date: stamp.date, why: f.aiAnswer ? t("importer_0017") : "" })}\n\n`;
   }
   const check = merged ? verificationBanner(merged) : "";
   return `---\n${stringifyYaml(fm).trimEnd()}\n---\n\n${notice}${check}${cleaned}\n`;

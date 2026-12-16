@@ -1,1 +1,120 @@
-{}
+{
+ "polynomial_0001": {
+  "en": "The expression is empty.",
+  "es": "La expresión está vacía.",
+  "ctx": "polynomial message",
+  "vars": []
+ },
+ "polynomial_0002": {
+  "en": "Bad number near \"{near}\".",
+  "es": "Número incorrecto cerca de «{near}».",
+  "ctx": "polynomial message",
+  "vars": [
+   "near"
+  ]
+ },
+ "polynomial_0003": {
+  "en": "The expression contains a number that is too large.",
+  "es": "La expresión contiene un número demasiado grande.",
+  "ctx": "polynomial message",
+  "vars": []
+ },
+ "polynomial_0004": {
+  "en": "Unsupported character \"{char}\" in the expression.",
+  "es": "Carácter no admitido «{char}» en la expresión.",
+  "ctx": "polynomial message",
+  "vars": [
+   "char"
+  ]
+ },
+ "polynomial_0005": {
+  "en": "The expression uses a power outside the supported 0-12 range.",
+  "es": "La expresión usa una potencia fuera del rango admitido de 0 a 12.",
+  "ctx": "polynomial message",
+  "vars": []
+ },
+ "polynomial_0006": {
+  "en": "The expression contains a coefficient that is not finite.",
+  "es": "La expresión contiene un coeficiente que no es finito.",
+  "ctx": "polynomial message",
+  "vars": []
+ },
+ "polynomial_0007": {
+  "en": "The expression has too many terms.",
+  "es": "La expresión tiene demasiados términos.",
+  "ctx": "polynomial message",
+  "vars": []
+ },
+ "polynomial_0008": {
+  "en": "The expanded expression is above degree {max}.",
+  "es": "La expresión expandida supera el grado {max}.",
+  "ctx": "polynomial message",
+  "vars": [
+   "max"
+  ]
+ },
+ "polynomial_0009": {
+  "en": "The expanded expression has too many terms.",
+  "es": "La expresión expandida tiene demasiados términos.",
+  "ctx": "polynomial message",
+  "vars": []
+ },
+ "polynomial_0010": {
+  "en": "Division by an expression containing x is not supported.",
+  "es": "No se admite la división entre una expresión que contiene x.",
+  "ctx": "polynomial message",
+  "vars": []
+ },
+ "polynomial_0011": {
+  "en": "Division by zero is not supported.",
+  "es": "No se admite la división entre cero.",
+  "ctx": "polynomial message",
+  "vars": []
+ },
+ "polynomial_0012": {
+  "en": "The exponent must be a constant whole number.",
+  "es": "El exponente debe ser un número entero constante.",
+  "ctx": "polynomial message",
+  "vars": []
+ },
+ "polynomial_0013": {
+  "en": "The exponent must be a non-negative whole number.",
+  "es": "El exponente debe ser un número entero no negativo.",
+  "ctx": "polynomial message",
+  "vars": []
+ },
+ "polynomial_0014": {
+  "en": "The exponent must be between 0 and {max}.",
+  "es": "El exponente debe estar entre 0 y {max}.",
+  "ctx": "polynomial message",
+  "vars": [
+   "max"
+  ]
+ },
+ "polynomial_0015": {
+  "en": "The expression is incomplete.",
+  "es": "La expresión está incompleta.",
+  "ctx": "polynomial message",
+  "vars": []
+ },
+ "polynomial_0016": {
+  "en": "A closing parenthesis is missing.",
+  "es": "Falta un paréntesis de cierre.",
+  "ctx": "polynomial message",
+  "vars": []
+ },
+ "polynomial_0017": {
+  "en": "Unexpected \"{token}\" in the expression.",
+  "es": "Elemento inesperado «{token}» en la expresión.",
+  "ctx": "polynomial message",
+  "vars": [
+   "token"
+  ]
+ },
+ "polynomial_0018": {
+  "en": "Unexpected extra text after the expression.",
+  "es": "Hay texto adicional inesperado después de la expresión.",
+  "ctx": "polynomial message",
+  "vars": []
+ }
+}

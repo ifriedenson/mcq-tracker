@@ -1935,5 +1935,196 @@
     "es": "Repasar tarjetas",
     "ctx": "empty action (human)",
     "vars": []
+  },
+  "insights-view_0225.one": {
+    "en": "{count} attempt over {questions}",
+    "es": "{count} intento en {questions}",
+    "ctx": "adaptive focus facts",
+    "vars": [
+      "count",
+      "questions"
+    ]
+  },
+  "insights-view_0225.other": {
+    "en": "{count} attempts over {questions}",
+    "es": "{count} intentos en {questions}",
+    "ctx": "adaptive focus facts",
+    "vars": [
+      "count",
+      "questions"
+    ]
+  },
+  "insights-view_0226.one": {
+    "en": "{count} question",
+    "es": "{count} pregunta",
+    "ctx": "adaptive focus facts",
+    "vars": [
+      "count"
+    ]
+  },
+  "insights-view_0226.other": {
+    "en": "{count} questions",
+    "es": "{count} preguntas",
+    "ctx": "adaptive focus facts",
+    "vars": [
+      "count"
+    ]
+  },
+  "insights-view_0227": {
+    "en": "{count} skipped",
+    "es": "{count} omitidas",
+    "ctx": "adaptive focus facts",
+    "vars": [
+      "count"
+    ]
+  },
+  "insights-view_0228": {
+    "en": "{pct}% of target time",
+    "es": "{pct}% del tiempo objetivo",
+    "ctx": "adaptive focus facts",
+    "vars": [
+      "pct"
+    ]
+  },
+  "insights-view_0229": {
+    "en": "Answer a few questions and the areas Adaptive mastery would target appear here.",
+    "es": "Da respuesta a unas preguntas y aquí aparecerán las áreas que el dominio adaptativo quiere reforzar.",
+    "ctx": "adaptive focus empty state",
+    "vars": []
+  },
+  "insights-view_0230": {
+    "en": "No questions in this scope yet.",
+    "es": "Aún no hay preguntas en este ámbito.",
+    "ctx": "adaptive focus empty state",
+    "vars": []
+  },
+  "insights-view_0231": {
+    "en": " · steady lately",
+    "es": " · estable últimamente",
+    "ctx": "trend hint suffix",
+    "vars": []
+  },
+  "insights-view_0232": {
+    "en": " · up {points} points in the last 2 weeks",
+    "es": " · sube {points} puntos en las últimas 2 semanas",
+    "ctx": "trend hint suffix",
+    "vars": [
+      "points"
+    ]
+  },
+  "insights-view_0233": {
+    "en": " · down {points} points in the last 2 weeks",
+    "es": " · baja {points} puntos en las últimas 2 semanas",
+    "ctx": "trend hint suffix",
+    "vars": [
+      "points"
+    ]
+  },
+  "insights-view_0234.one": {
+    "en": "{count} note",
+    "es": "{count} nota",
+    "ctx": "breakdown row facts",
+    "vars": [
+      "count"
+    ]
+  },
+  "insights-view_0234.other": {
+    "en": "{count} notes",
+    "es": "{count} notas",
+    "ctx": "breakdown row facts",
+    "vars": [
+      "count"
+    ]
+  },
+  "insights-view_0235": {
+    "en": "{seen} tried · {avg} on average",
+    "es": "{seen} intentadas · {avg} de media",
+    "ctx": "breakdown row facts",
+    "vars": [
+      "seen",
+      "avg"
+    ]
+  },
+  "insights-view_0236": {
+    "en": "not tried yet",
+    "es": "aún sin probar",
+    "ctx": "breakdown row facts",
+    "vars": []
+  },
+  "insights-view_0237": {
+    "en": "Week of {start}: {pct} of {attempts} attempts",
+    "es": "Semana del {start}: {pct} de {attempts} intentos",
+    "ctx": "weekly chart tooltip",
+    "vars": [
+      "start",
+      "pct",
+      "attempts"
+    ]
+  },
+  "insights-view_0238": {
+    "en": "Week of {start}: no attempts",
+    "es": "Semana del {start}: sin intentos",
+    "ctx": "weekly chart tooltip",
+    "vars": [
+      "start"
+    ]
+  },
+  "insights-view_0239.one": {
+    "en": "{count} minute",
+    "es": "{count} minuto",
+    "ctx": "study time per course",
+    "vars": [
+      "count"
+    ]
+  },
+  "insights-view_0239.other": {
+    "en": "{count} minutes",
+    "es": "{count} minutos",
+    "ctx": "study time per course",
+    "vars": [
+      "count"
+    ]
+  },
+  "insights-view_0240": {
+    "en": "No course",
+    "es": "Sin asignatura",
+    "ctx": "display name for the uncategorized course bucket",
+    "vars": []
+  },
+  "insights-view_0241": {
+    "en": "Topic",
+    "es": "Tema",
+    "ctx": "adaptive facet label (topic)",
+    "vars": []
+  },
+  "insights-view_0242": {
+    "en": "Subtopic",
+    "es": "Subtema",
+    "ctx": "adaptive facet label (subtopic)",
+    "vars": []
+  },
+  "insights-view_0243": {
+    "en": "Exam",
+    "es": "Examen",
+    "ctx": "adaptive facet label (exam)",
+    "vars": []
+  },
+  "insights-view_0244": {
+    "en": "Tag",
+    "es": "Etiqueta",
+    "ctx": "adaptive facet label (tags)",
+    "vars": []
+  },
+  "insights-view_0245": {
+    "en": "Review flashcards",
+    "es": "Repasar tarjetas",
+    "ctx": "quick action button when cards are due",
+    "vars": []
+  },
+  "insights-view_0246": {
+    "en": "Open flashcards",
+    "es": "Abrir tarjetas",
+    "ctx": "quick action button when cards exist",
+    "vars": []
   }
 }

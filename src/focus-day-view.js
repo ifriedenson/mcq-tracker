@@ -10,15 +10,13 @@ const { VIEW_TYPE_FOCUS_DAY } = require("./constants");
 const { dueChipLabel, extractTaskWhen } = require("./task-dates");
 const { phaseLabel } = require("./pomodoro");
 const { t, tp, currentLanguage } = require("./strings");
-const { localeFor } = require("./date-format");
+const { formatMonthYear, localeFor, shortWeekdayLabels } = require("./date-format");
 const {
   addFocusTask,
   deleteFocusTask,
   focusDailyNotePath,
   focusMonthGrid,
-  focusMonthLabel,
   focusTodayKey,
-  focusWeekdayLabels,
   normalizeFocusTasks,
   shiftFocusMonth,
   toggleFocusTask,
@@ -104,7 +102,7 @@ class FocusDayView extends ItemView {
       this.month = earlier.month;
       this.render("focus:month-prev");
     });
-    nav.createDiv({ cls: "qt-focus-month", text: focusMonthLabel(this.year, this.month) });
+    nav.createDiv({ cls: "qt-focus-month", text: formatMonthYear(new Date(this.year, this.month, 1)) });
     const next = nav.createEl("button", { text: t("focus-day-view_0006"), attr: { "aria-label": t("focus-day-view_0007") } });
     next.addEventListener("click", () => {
       const later = shiftFocusMonth(this.year, this.month, 1);
@@ -117,8 +115,8 @@ class FocusDayView extends ItemView {
     // A month of day buttons is a labelled group, not an ARIA grid: a grid
     // needs rows and gridcells, and the weekday strip only repeats what each
     // button's full-date name already says.
-    const grid = card.createDiv({ cls: "qt-focus-grid", attr: { role: "group", "aria-label": focusMonthLabel(this.year, this.month) } });
-    for (const name of focusWeekdayLabels()) grid.createDiv({ cls: "qt-focus-dow", text: name, attr: { "aria-hidden": "true" } });
+    const grid = card.createDiv({ cls: "qt-focus-grid", attr: { role: "group", "aria-label": formatMonthYear(new Date(this.year, this.month, 1)) } });
+    for (const name of shortWeekdayLabels("monday")) grid.createDiv({ cls: "qt-focus-dow", text: name, attr: { "aria-hidden": "true" } });
     const today = focusTodayKey();
     for (const cell of focusMonthGrid(this.year, this.month, today)) {
       if (cell.blank) {

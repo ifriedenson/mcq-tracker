@@ -25,5 +25,13 @@
       "count",
       "names"
     ]
+  },
+  "capability-map-view_0005": {
+    "en": "{label} (needs AI)",
+    "es": "{label} (necesita IA)",
+    "ctx": "render @63",
+    "vars": [
+      "label"
+    ]
   }
 }

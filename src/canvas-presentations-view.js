@@ -9,6 +9,18 @@ const { Modal } = require("obsidian");
 const presentations = require("./canvas-presentations");
 const { t, tp } = require("./strings");
 
+const KIND_LABEL_KEYS = {
+  frame: "canvas-presentations-view_0015",
+  root: "canvas-presentations-view_0016",
+  card: "canvas-presentations-view_0017",
+};
+
+/** Display name of a slide kind; stored kind ids stay English. */
+function kindLabel(kind) {
+  const key = KIND_LABEL_KEYS[kind];
+  return key ? t(key) : String(kind); // i18n-allow-dynamic: key comes from the fixed KIND_LABEL_KEYS table
+}
+
 class PresentationPlanModal extends QtModal {
   constructor(app, report) {
     super(app);
@@ -26,14 +38,14 @@ class PresentationPlanModal extends QtModal {
     }
     for (const slide of this.report.slides) {
       const section = contentEl.createDiv({ cls: "qt-presentation-step" });
-      section.createEl("h4", { text: slide.number + ". " + slide.title + " (" + slide.kind + ")" });
+      section.createEl("h4", { text: slide.number + ". " + slide.title + " (" + kindLabel(slide.kind) + ")" });
       if (!slide.members.length) {
         section.createDiv({ cls: "qt-hint", text: t("canvas-presentations-view_0003") });
       } else {
         const list = section.createEl("ul", { cls: "qt-presentation-cards" });
         for (const member of slide.members) list.createEl("li", { text: member });
         if (slide.more) {
-          section.createDiv({ cls: "qt-hint", text: slide.more + " more card" + (slide.more === 1 ? "" : "s") + " beyond the limit." });
+          section.createDiv({ cls: "qt-hint", text: tp("canvas-presentations-view_0013", slide.more) });
         }
       }
       if (slide.body) section.createEl("p", { cls: "qt-presentation-body", text: slide.body });
@@ -97,7 +109,7 @@ class PresentationModal extends QtModal {
       const list = contentEl.createEl("ul", { cls: "qt-presentation-cards" });
       for (const member of slide.members) list.createEl("li", { text: member.label });
       if (slide.more) {
-        contentEl.createDiv({ cls: "qt-hint", text: slide.more + " more card" + (slide.more === 1 ? "" : "s") + "." });
+        contentEl.createDiv({ cls: "qt-hint", text: tp("canvas-presentations-view_0014", slide.more) });
       }
     }
     if (slide.body) contentEl.createEl("p", { cls: "qt-presentation-body", text: slide.body });

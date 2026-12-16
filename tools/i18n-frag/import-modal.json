@@ -1924,5 +1924,93 @@
     "ctx": "cancelled import error",
     "vars": [],
     "es": "Importación detenida."
+  },
+  "import-modal_0261.one": {
+    "en": "about {count} minute left",
+    "es": "queda aproximadamente {count} minuto",
+    "ctx": "eta @estimateRemainingText",
+    "vars": [
+      "count"
+    ]
+  },
+  "import-modal_0261.other": {
+    "en": "about {count} minutes left",
+    "es": "quedan aproximadamente {count} minutos",
+    "ctx": "eta @estimateRemainingText",
+    "vars": [
+      "count"
+    ]
+  },
+  "import-modal_0262": {
+    "en": "It was last doing: {line}.",
+    "es": "Lo último que estaba haciendo: {line}.",
+    "ctx": "agentFailureText seen @agentFailureText",
+    "vars": [
+      "line"
+    ]
+  },
+  "import-modal_0263": {
+    "en": "It was last seen: {line}.",
+    "es": "Lo último que se vio: {line}.",
+    "ctx": "agentStalledError seen @agentStalledError",
+    "vars": [
+      "line"
+    ]
+  },
+  "import-modal_0264": {
+    "en": "Skipped {name}: the existing folder was not confirmed.",
+    "es": "Se omitió {name}: no se confirmó la carpeta existente.",
+    "ctx": "batch skip error @claimTarget",
+    "vars": [
+      "name"
+    ]
+  },
+  "import-modal_0265": {
+    "en": "{base}: no \"## Question\" section",
+    "es": "{base}: falta la sección «## Question»",
+    "ctx": "skipped note message @importNotes",
+    "vars": [
+      "base"
+    ]
+  },
+  "import-modal_0266": {
+    "en": "{base}: answer check failed",
+    "es": "{base}: falló la comprobación de la respuesta",
+    "ctx": "skipped note message @importNotes",
+    "vars": [
+      "base"
+    ]
+  },
+  "import-modal_0267": {
+    "en": "Asking the AI to read pages {range} (batch {i} of {total}). {found} questions found so far.",
+    "es": "Pidiendo a la IA que lea las páginas {range} (lote {i} de {total}). {found} preguntas encontradas hasta ahora.",
+    "ctx": "status @apiImport",
+    "vars": [
+      "range",
+      "i",
+      "total",
+      "found"
+    ]
+  },
+  "import-modal_0268": {
+    "en": "Pages {range}: {message}",
+    "es": "Páginas {range}: {message}",
+    "ctx": "warning @apiImport",
+    "vars": [
+      "range",
+      "message"
+    ]
+  },
+  "import-modal_0269": {
+    "en": "this file",
+    "es": "este archivo",
+    "ctx": "failed name fallback @renderError",
+    "vars": []
+  },
+  "import-modal_0270": {
+    "en": "File",
+    "es": "Archivo",
+    "ctx": "folder name fallback @folderBase",
+    "vars": []
   }
 }

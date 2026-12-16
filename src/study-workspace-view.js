@@ -843,7 +843,7 @@ class StudyWorkspaceView extends ItemView {
     else add.createEl("h3", { text: t("study-workspace-view_0065") });
     add.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0066") });
     const form = add.createDiv({ cls: "qt-study-form" });
-    const source = this.renderField(form, t("study-workspace-view_0482"), "text", "Readings/biology.pdf");
+    const source = this.renderField(form, t("study-workspace-view_0482"), "text", t("study-workspace-view_0973"));
     const quote = this.renderTextarea(form, t("study-workspace-view_0483"), t("study-workspace-view_0484"), "", 4);
     const understanding = this.renderTextarea(form, t("study-workspace-view_0485"), t("study-workspace-view_0486"), "", 3);
     const cardDraft = this.renderTextarea(form, t("study-workspace-view_0487"), t("study-workspace-view_0488"), "", 2);
@@ -1215,7 +1215,7 @@ class StudyWorkspaceView extends ItemView {
     const title = this.renderField(form, t("study-workspace-view_0547"), "text", t("study-workspace-view_0548"));
     const course = this.renderField(form, t("study-workspace-view_0416"), "text", t("study-workspace-view_0417"));
     const due = this.renderField(form, t("study-workspace-view_0549"), "date", "", localDate());
-    const tagField = this.renderField(form, t("study-workspace-view_0550"), "text", "#math, exam");
+    const tagField = this.renderField(form, t("study-workspace-view_0550"), "text", t("study-workspace-view_0974"));
     const addActions = add.createDiv({ cls: "qt-row qt-study-actions" });
     addActions.createEl("button", { text: t("study-workspace-view_0096"), cls: "mod-cta" }).addEventListener("click", async () => {
       const task = await this.plugin.addStudyTask({ title: title.value, course: course.value, due: due.value, tags: tagField.value });
@@ -1239,8 +1239,8 @@ class StudyWorkspaceView extends ItemView {
         : t("study-workspace-view_0554"),
     });
     const tagForm = tagCard.createDiv({ cls: "qt-study-form" });
-    const tagFrom = this.renderField(tagForm, t("study-workspace-view_0555"), "text", tagUsage.length ? `#${tagUsage[0].tag}` : "#math");
-    const tagTo = this.renderField(tagForm, t("study-workspace-view_0556"), "text", "#maths");
+    const tagFrom = this.renderField(tagForm, t("study-workspace-view_0555"), "text", tagUsage.length ? `#${tagUsage[0].tag}` : t("study-workspace-view_0975"));
+    const tagTo = this.renderField(tagForm, t("study-workspace-view_0556"), "text", t("study-workspace-view_0976"));
     const tagActions = tagCard.createDiv({ cls: "qt-row qt-study-actions" });
     tagActions.createEl("button", { text: t("study-workspace-view_0099") }).addEventListener("click", async () => {
       const result = await this.plugin.renameStudyTaskTag(tagFrom.value, tagTo.value);
@@ -1373,7 +1373,7 @@ class StudyWorkspaceView extends ItemView {
     add.createEl("h3", { text: t("study-workspace-view_0114") });
     add.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0115") });
     const form = add.createDiv({ cls: "qt-study-form" });
-    const sourcePath = this.renderField(form, t("study-workspace-view_0482"), "text", "Biology/Cells.md");
+    const sourcePath = this.renderField(form, t("study-workspace-view_0482"), "text", t("study-workspace-view_0977"));
     const quote = this.renderTextarea(form, t("study-workspace-view_0568"), t("study-workspace-view_0569"), "", 4);
     const question = this.renderTextarea(form, t("study-workspace-view_0570"), t("study-workspace-view_0571"), "", 2);
     const answer = this.renderTextarea(form, t("study-workspace-view_0572"), t("study-workspace-view_0573"), "", 3);
@@ -1696,7 +1696,7 @@ class StudyWorkspaceView extends ItemView {
     const definition = this.renderTextarea(form, t("study-workspace-view_0611"), t("study-workspace-view_0612"), "", 2);
     const example = this.renderTextarea(form, t("study-workspace-view_0613"), t("study-workspace-view_0614"), "", 2);
     const language = this.renderField(form, t("study-workspace-view_0615"), "text", t("study-workspace-view_0417"));
-    const media = this.renderField(form, t("study-workspace-view_0616"), "text", "![[diagram.png]]");
+    const media = this.renderField(form, t("study-workspace-view_0616"), "text", t("study-workspace-view_0978"));
     const actions = add.createDiv({ cls: "qt-row qt-study-actions" });
     actions.createEl("button", { text: t("study-workspace-view_0146"), cls: "mod-cta" }).addEventListener("click", async () => {
       const word = await this.plugin.addVocabWord({ term: term.value, definition: definition.value, example: example.value, language: language.value, media: media.value });
@@ -1939,7 +1939,7 @@ class StudyWorkspaceView extends ItemView {
     add.createEl("h3", { text: t("study-workspace-view_0164") });
     const form = add.createDiv({ cls: "qt-study-form" });
     const name = this.renderField(form, t("study-workspace-view_0645"), "text", t("study-workspace-view_0417"));
-    const folder = this.renderField(form, t("study-workspace-view_0646"), "text", "Courses/Biology");
+    const folder = this.renderField(form, t("study-workspace-view_0646"), "text", t("study-workspace-view_0979"));
     const color = this.renderField(form, t("study-workspace-view_0647"), "text", "#7c9cf5");
     const actions = add.createDiv({ cls: "qt-row qt-study-actions" });
     actions.createEl("button", { text: t("study-workspace-view_0165"), cls: "mod-cta" }).addEventListener("click", async () => {
@@ -2072,7 +2072,7 @@ class StudyWorkspaceView extends ItemView {
       row
         .createEl("button", { text: t("study-workspace-view_0178"), cls: "qt-danger", attr: { "aria-label": t("study-workspace-view_0660", { subject: absence.subject, date: absence.date }) } })
         .addEventListener("click", async () => {
-          await this.plugin.deleteWithUndo({ label: `${absence.subject} on ${absence.date}`, remove: () => this.plugin.removeStudyAbsence(absence.id), onChange: () => this.render() });
+          await this.plugin.deleteWithUndo({ label: t("study-workspace-view_0967", { subject: absence.subject, date: absence.date }), remove: () => this.plugin.removeStudyAbsence(absence.id), onChange: () => this.render() });
         });
     }
   }
@@ -2129,7 +2129,7 @@ class StudyWorkspaceView extends ItemView {
         .createEl("button", { text: t("study-workspace-view_0183"), cls: "qt-danger", attr: { "aria-label": t("study-workspace-view_0664", { topic: active.topic }) } })
         .addEventListener("click", async () => {
           await this.plugin.deleteWithUndo({
-            label: `AI feedback for ${active.topic}`,
+            label: t("study-workspace-view_0968", { topic: active.topic }),
             remove: () => this.plugin.clearFeynmanAiFeedback(active.id),
             onChange: () => {
               this.saveMessage(t("study-workspace-view_0665"));
@@ -2381,7 +2381,7 @@ class StudyWorkspaceView extends ItemView {
       };
       const openEditor = () => {
         this.timeBlockEditId = block.id;
-        this.timelineMessage = "Editing " + block.title + ".";
+        this.timelineMessage = t("study-workspace-view_0969", { title: block.title });
         this.focusTimelineBlock = block.id;
         this.render();
       };
@@ -2404,7 +2404,7 @@ class StudyWorkspaceView extends ItemView {
         const source = { start: block.start, end: block.end };
         const range = event.shiftKey ? timeBlocks.resizeBlockTimes(source, "end", delta) : timeBlocks.shiftBlockTimes(source, delta);
         if (!range) return;
-        await commitTimeline(range, `${block.title} now ${range.start} to ${range.end}.`);
+        await commitTimeline(range, t("study-workspace-view_0970", { title: block.title, start: range.start, end: range.end }));
       });
       resize.addEventListener("keydown", async (event) => {
         if (!event || event.altKey || event.ctrlKey || event.metaKey) return;
@@ -2413,7 +2413,7 @@ class StudyWorkspaceView extends ItemView {
         if (typeof event.preventDefault === "function") event.preventDefault();
         const range = timeBlocks.resizeBlockTimes({ start: block.start, end: block.end }, "end", key === "ArrowUp" ? -15 : 15);
         if (!range) return;
-        await commitTimeline(range, `${block.title} now ends at ${range.end}.`);
+        await commitTimeline(range, t("study-workspace-view_0971", { title: block.title, end: range.end }));
       });
       bar.addEventListener("pointerdown", (event) => {
         if (event.target === resize) return;
@@ -2881,7 +2881,7 @@ class StudyWorkspaceView extends ItemView {
             this.timeBlockView = "day";
             this.render();
           },
-          { label: `${block.title} on ${day.date}` }
+          { label: t("study-workspace-view_0972", { title: block.title, date: day.date }) }
         );
       }
       column.createEl("button", { text: t("study-workspace-view_0227"), cls: "qt-link" }).addEventListener("click", () => {
@@ -3293,7 +3293,7 @@ class StudyWorkspaceView extends ItemView {
     card.createEl("h3", { text: t("study-workspace-view_0271") });
     card.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0272") });
     const form = card.createDiv({ cls: "qt-study-form" });
-    const path = this.renderField(form, t("study-workspace-view_0781"), "text", "References/library.bib");
+    const path = this.renderField(form, t("study-workspace-view_0781"), "text", t("study-workspace-view_0980"));
     const actions = card.createDiv({ cls: "qt-row qt-study-actions" });
     actions.createEl("button", { text: t("study-workspace-view_0273"), cls: "mod-cta" }).addEventListener("click", async () => {
       const result = await this.plugin.importCitationFile(path.value);
@@ -3381,9 +3381,9 @@ class StudyWorkspaceView extends ItemView {
     else add.createEl("h3", { text: t("study-workspace-view_0280") });
     add.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0281") });
     const form = add.createDiv({ cls: "qt-study-form" });
-    const title = this.renderField(form, t("study-workspace-view_0865"), "text", "Deep Work");
+    const title = this.renderField(form, t("study-workspace-view_0865"), "text", t("study-workspace-view_0981"));
     const author = this.renderField(form, t("study-workspace-view_0866"), "text", "Cal Newport");
-    const bookCourse = this.renderField(form, t("study-workspace-view_0704"), "text", "Econ 101");
+    const bookCourse = this.renderField(form, t("study-workspace-view_0704"), "text", t("study-workspace-view_0982"));
     const bookDue = this.renderField(form, t("study-workspace-view_0867"), "date", "");
     const pages = this.renderField(form, t("study-workspace-view_0868"), "number", "300");
     const status = this.renderSelect(form, t("study-workspace-view_0886"), [
@@ -3930,7 +3930,7 @@ class StudyWorkspaceView extends ItemView {
     card.createEl("h3", { text: t("study-workspace-view_0323") });
     card.createDiv({ cls: "qt-hint", text: t("study-workspace-view_0324") });
     const form = card.createDiv({ cls: "qt-study-form" });
-    const path = this.renderField(form, t("study-workspace-view_0853"), "text", "Recordings/lecture-01.mp3", this.bookmarkPath);
+    const path = this.renderField(form, t("study-workspace-view_0853"), "text", t("study-workspace-view_0983"), this.bookmarkPath);
     path.addEventListener("input", () => (this.bookmarkPath = path.value));
     const at = this.renderField(form, t("study-workspace-view_0854"), "text", "12:30", this.bookmarkAt);
     at.addEventListener("input", () => (this.bookmarkAt = at.value));

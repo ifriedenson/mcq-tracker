@@ -18,15 +18,157 @@
     "es": "Verdadero / falso"
   },
   "quiz-generator_0004": {
-    "en": "notes",
-    "ctx": "prop text : @58",
-    "vars": [],
-    "es": "notas"
+    "en": "English",
+    "es": "Inglés",
+    "ctx": "quiz-generator",
+    "vars": []
   },
   "quiz-generator_0005": {
-    "en": "English",
-    "ctx": "prop text : @81",
-    "vars": [],
-    "es": "inglés"
+    "en": "Spanish",
+    "es": "Español",
+    "ctx": "quiz-generator",
+    "vars": []
+  },
+  "quiz-generator_0006": {
+    "en": "French",
+    "es": "Francés",
+    "ctx": "quiz-generator",
+    "vars": []
+  },
+  "quiz-generator_0007": {
+    "en": "German",
+    "es": "Alemán",
+    "ctx": "quiz-generator",
+    "vars": []
+  },
+  "quiz-generator_0008": {
+    "en": "Italian",
+    "es": "Italiano",
+    "ctx": "quiz-generator",
+    "vars": []
+  },
+  "quiz-generator_0009": {
+    "en": "Portuguese",
+    "es": "Portugués",
+    "ctx": "quiz-generator",
+    "vars": []
+  },
+  "quiz-generator_0010": {
+    "en": "Dutch",
+    "es": "Neerlandés",
+    "ctx": "quiz-generator",
+    "vars": []
+  },
+  "quiz-generator_0011": {
+    "en": "Polish",
+    "es": "Polaco",
+    "ctx": "quiz-generator",
+    "vars": []
+  },
+  "quiz-generator_0012": {
+    "en": "Turkish",
+    "es": "Turco",
+    "ctx": "quiz-generator",
+    "vars": []
+  },
+  "quiz-generator_0013": {
+    "en": "Russian",
+    "es": "Ruso",
+    "ctx": "quiz-generator",
+    "vars": []
+  },
+  "quiz-generator_0014": {
+    "en": "Ukrainian",
+    "es": "Ucraniano",
+    "ctx": "quiz-generator",
+    "vars": []
+  },
+  "quiz-generator_0015": {
+    "en": "Arabic",
+    "es": "Árabe",
+    "ctx": "quiz-generator",
+    "vars": []
+  },
+  "quiz-generator_0016": {
+    "en": "Hebrew",
+    "es": "Hebreo",
+    "ctx": "quiz-generator",
+    "vars": []
+  },
+  "quiz-generator_0017": {
+    "en": "Hindi",
+    "es": "Hindi",
+    "ctx": "quiz-generator",
+    "vars": []
+  },
+  "quiz-generator_0018": {
+    "en": "Bengali",
+    "es": "Bengalí",
+    "ctx": "quiz-generator",
+    "vars": []
+  },
+  "quiz-generator_0019": {
+    "en": "Chinese (Simplified)",
+    "es": "Chino (simplificado)",
+    "ctx": "quiz-generator",
+    "vars": []
+  },
+  "quiz-generator_0020": {
+    "en": "Chinese (Traditional)",
+    "es": "Chino (tradicional)",
+    "ctx": "quiz-generator",
+    "vars": []
+  },
+  "quiz-generator_0021": {
+    "en": "Japanese",
+    "es": "Japonés",
+    "ctx": "quiz-generator",
+    "vars": []
+  },
+  "quiz-generator_0022": {
+    "en": "Korean",
+    "es": "Coreano",
+    "ctx": "quiz-generator",
+    "vars": []
+  },
+  "quiz-generator_0023": {
+    "en": "Vietnamese",
+    "es": "Vietnamita",
+    "ctx": "quiz-generator",
+    "vars": []
+  },
+  "quiz-generator_0024": {
+    "en": "Indonesian",
+    "es": "Indonesio",
+    "ctx": "quiz-generator",
+    "vars": []
+  },
+  "quiz-generator_0025": {
+    "en": "Thai",
+    "es": "Tailandés",
+    "ctx": "quiz-generator",
+    "vars": []
+  },
+  "quiz-generator_0026": {
+    "en": "question",
+    "es": "pregunta",
+    "ctx": "quiz-generator",
+    "vars": []
+  },
+  "quiz-generator_0027": {
+    "en": "Skipped a malformed {type} item.",
+    "es": "Se omitió un elemento {type} mal formado.",
+    "ctx": "quiz-generator",
+    "vars": [
+      "type"
+    ]
+  },
+  "quiz-generator_0028": {
+    "en": "Skipped a {type} item with an unusable answer.",
+    "es": "Se omitió un elemento {type} con una respuesta no válida.",
+    "ctx": "quiz-generator",
+    "vars": [
+      "type"
+    ]
   }
 }

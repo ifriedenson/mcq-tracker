@@ -6,6 +6,7 @@
  * parser; nothing is extracted to disk, and no new dependency is added.
  */
 const { str } = require("./util");
+const { t } = require("./strings");
 const { readZipEntries } = require("./apkg");
 const { parseQtiXml } = require("./cards-import");
 
@@ -17,7 +18,7 @@ function parseQtiArchive(input, options) {
   const names = [...entries.keys()].filter(
     (name) => /\.xml$/i.test(name) && !/(^|\/)imsmanifest\.xml$/i.test(name)
   );
-  if (!names.length) throw new Error("That QTI archive has no quiz .xml file inside it.");
+  if (!names.length) throw new Error(t("qti-archive_0001"));
   const cards = [];
   const errors = [];
   let skipped = 0;
@@ -30,7 +31,7 @@ function parseQtiArchive(input, options) {
     skipped += Math.max(0, Number(parsed.skipped) || 0);
     if (Array.isArray(parsed.errors)) errors.push(...parsed.errors);
   }
-  if (!cards.length) errors.push("No QTI questions with a correct answer were found in that archive.");
+  if (!cards.length) errors.push(t("qti-archive_0002"));
   return { cards, skipped, errors, source, format: "qti" };
 }
 

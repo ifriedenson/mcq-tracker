@@ -2887,5 +2887,49 @@
       "key"
     ],
     "es": "**Respuesta correcta: {key}**"
+  },
+  "practice-view_0441": {
+    "en": "Missed",
+    "es": "Fallada",
+    "ctx": "study test result mark",
+    "vars": []
+  },
+  "practice-view_0442": {
+    "en": "Passage",
+    "es": "Texto",
+    "ctx": "mobile tab label",
+    "vars": []
+  },
+  "practice-view_0443": {
+    "en": "Question",
+    "es": "Pregunta",
+    "ctx": "mobile tab label",
+    "vars": []
+  },
+  "practice-view_0444": {
+    "en": "Graphing",
+    "es": "Gráfica",
+    "ctx": "calculator mode button",
+    "vars": []
+  },
+  "practice-view_0445": {
+    "en": "Evaluate",
+    "es": "Evaluar",
+    "ctx": "calculator equals key aria-label",
+    "vars": []
+  },
+  "practice-view_0446": {
+    "en": "Highlight",
+    "es": "Resaltado",
+    "ctx": "highlight style button",
+    "vars": []
+  },
+  "practice-view_0447": {
+    "en": "Review: {name}",
+    "es": "Repaso: {name}",
+    "ctx": "AI review chat title",
+    "vars": [
+      "name"
+    ]
   }
 }

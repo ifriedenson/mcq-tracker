@@ -85,5 +85,41 @@
       "pages",
       "pdfs"
     ]
+  },
+  "chat-pdf-modal_0015": {
+    "en": "No matching PDFs",
+    "es": "Ningún PDF coincide",
+    "ctx": "empty PDF select",
+    "vars": []
+  },
+  "chat-pdf-modal_0016": {
+    "en": "No PDFs found in this vault",
+    "es": "No se encontraron PDF en este vault",
+    "ctx": "empty PDF select",
+    "vars": []
+  },
+  "chat-pdf-modal_0017": {
+    "en": "No PDF matches that search.",
+    "es": "Ningún PDF coincide con esa búsqueda.",
+    "ctx": "empty PDF search hint",
+    "vars": []
+  },
+  "chat-pdf-modal_0018": {
+    "en": "Add a PDF to the vault first.",
+    "es": "Añade primero un PDF al vault.",
+    "ctx": "empty PDF search hint",
+    "vars": []
+  },
+  "chat-pdf-modal_0019": {
+    "en": "Could not read that PDF.",
+    "es": "No se pudo leer ese PDF.",
+    "ctx": "PDF read failure",
+    "vars": []
+  },
+  "chat-pdf-modal_0020": {
+    "en": "Could not attach that PDF.",
+    "es": "No se pudo adjuntar ese PDF.",
+    "ctx": "PDF attach failure",
+    "vars": []
   }
 }

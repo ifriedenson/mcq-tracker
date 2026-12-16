@@ -65,7 +65,7 @@ class PomodoroView extends ItemView {
     const percent = data.phaseSeconds ? Math.round((elapsed / data.phaseSeconds) * 1000) / 10 : 0;
     refs.phase.setText(t(PHASE_KEYS[data.phase] || PHASE_KEYS.work)); // i18n-allow-dynamic: phase key comes from PHASE_KEYS above
     refs.clock.setText(data.display);
-    refs.progress.setAttr("aria-label", t("pomodoro-view_0011", { label: data.label }));
+    refs.progress.setAttr("aria-label", t("pomodoro-view_0011", { label: t(PHASE_KEYS[data.phase] || PHASE_KEYS.work) })); // i18n-allow-dynamic: phase key comes from PHASE_KEYS above
     refs.progress.setAttr("aria-valuemin", "0");
     refs.progress.setAttr("aria-valuemax", String(data.phaseSeconds));
     refs.progress.setAttr("aria-valuenow", String(elapsed));
@@ -118,7 +118,7 @@ class PomodoroView extends ItemView {
     const announce = card.createDiv({ cls: "qt-sr-only", attr: { role: "status" } });
     const actions = card.createDiv({ cls: "qt-row qt-pomodoro-actions" });
     const primary = actions.createEl("button", {
-      text: data.running ? "Pause" : data.remaining < data.phaseSeconds ? "Resume" : "Start",
+      text: data.running ? t("pomodoro-view_0016") : data.remaining < data.phaseSeconds ? t("pomodoro-view_0017") : t("pomodoro-view_0018"),
       cls: "mod-cta",
     });
     primary.addEventListener("click", () => {
@@ -135,7 +135,7 @@ class PomodoroView extends ItemView {
       this.plugin.skipPomodoro().catch(() => {});
       this.render("focus:skip");
     });
-    const adjust = actions.createEl("button", { text: this.adjusting ? "Close" : "Adjust", cls: "qt-pomodoro-secondary" });
+    const adjust = actions.createEl("button", { text: this.adjusting ? t("pomodoro-view_0025") : t("pomodoro-view_0024"), cls: "qt-pomodoro-secondary" });
     adjust.addEventListener("click", () => {
       this.adjusting = !this.adjusting;
       this.render("focus:adjust");

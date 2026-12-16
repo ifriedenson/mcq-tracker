@@ -38,7 +38,7 @@ class DocumentReviewModal extends QtModal {
       text: t("document-review-modal_0008"),
     });
     const docs = this.app.vault.getFiles().filter((f) => documentKind(f.path || f.name));
-    const picked = new Setting(el).setName(t("document-review-modal_0002")).setDesc(this.file ? this.file.name : this.vaultDoc || "No file chosen");
+    const picked = new Setting(el).setName(t("document-review-modal_0002")).setDesc(this.file ? this.file.name : this.vaultDoc || t("document-review-modal_0009"));
     const input = createEl("input", { type: "file", attr: { accept: DOCUMENT_EXTENSIONS.map((e) => `.${e}`).join(",") } });
     input.hidden = true;
     input.addEventListener("change", () => {

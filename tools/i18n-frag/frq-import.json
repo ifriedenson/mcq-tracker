@@ -1,1 +1,56 @@
-{}
+{
+  "frq-import_0001": {
+    "en": "No text layer was found in that PDF.",
+    "es": "No se encontró capa de texto en ese PDF.",
+    "ctx": "frq-import",
+    "vars": []
+  },
+  "frq-import_0002": {
+    "en": "Only the first {max} candidate items were kept.",
+    "es": "Solo se conservaron los primeros {max} elementos candidatos.",
+    "ctx": "frq-import",
+    "vars": [
+      "max"
+    ]
+  },
+  "frq-import_0003": {
+    "en": "No prompt text was found for this item.",
+    "es": "No se encontró texto de enunciado para este elemento.",
+    "ctx": "frq-import",
+    "vars": []
+  },
+  "frq-import_0004": {
+    "en": "No rubric text was found for this item.",
+    "es": "No se encontró texto de rúbrica para este elemento.",
+    "ctx": "frq-import",
+    "vars": []
+  },
+  "frq-import_0005": {
+    "en": "The rubric text did not contain recognizable criteria.",
+    "es": "El texto de la rúbrica no contenía criterios reconocibles.",
+    "ctx": "frq-import",
+    "vars": []
+  },
+  "frq-import_0006": {
+    "en": "Question {number}",
+    "es": "Pregunta {number}",
+    "ctx": "frq-import",
+    "vars": [
+      "number"
+    ]
+  },
+  "frq-import_0007": {
+    "en": "Imported FRQ {number}",
+    "es": "FRQ importada {number}",
+    "ctx": "frq-import",
+    "vars": [
+      "number"
+    ]
+  },
+  "frq-import_0008": {
+    "en": "No free-response prompts were found in that PDF.",
+    "es": "No se encontraron enunciados de respuesta libre en ese PDF.",
+    "ctx": "frq-import",
+    "vars": []
+  }
+}

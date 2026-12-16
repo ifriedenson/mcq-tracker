@@ -116,7 +116,6 @@ class TodayView extends ItemView {
     const hidden = questions.length - visible.length;
     const due = visible.filter((q) => isDue(q.fm, today));
     const fresh = visible.filter((q) => !Number(q.fm.attempts));
-    const hiddenText = hidden ? ` · ${hidden} hidden` : "";
 
     const header = root.createDiv({ cls: "qt-today-header" });
     this.liveDay = today;
@@ -260,7 +259,6 @@ class TodayView extends ItemView {
     const hidden = questions.length - visible.length;
     const due = visible.filter((q) => isDue(q.fm, today));
     const fresh = visible.filter((q) => !Number(q.fm.attempts));
-    const hiddenText = hidden ? ` · ${hidden} hidden` : "";
     if (this.countEl) {
       const hiddenRefresh = hidden ? t("today-view_0079-hidden", { count: hidden }) : "";
       this.countEl.setText(tp("today-view_0079", visible.length, { due: due.length, fresh: fresh.length, hidden: hiddenRefresh }));

@@ -83,5 +83,47 @@
     "es": "{count} enlaces más.",
     "ctx": "pass-2 conversion (human)",
     "vars": []
+  },
+  "canvas-presentations-view_0013.one": {
+    "en": "{count} more card beyond the limit.",
+    "es": "{count} tarjeta más fuera del límite.",
+    "ctx": "plan slide hint @36",
+    "vars": []
+  },
+  "canvas-presentations-view_0013.other": {
+    "en": "{count} more cards beyond the limit.",
+    "es": "{count} tarjetas más fuera del límite.",
+    "ctx": "plan slide hint @36",
+    "vars": []
+  },
+  "canvas-presentations-view_0014.one": {
+    "en": "{count} more card.",
+    "es": "{count} tarjeta más.",
+    "ctx": "walkthrough slide hint @100",
+    "vars": []
+  },
+  "canvas-presentations-view_0014.other": {
+    "en": "{count} more cards.",
+    "es": "{count} tarjetas más.",
+    "ctx": "walkthrough slide hint @100",
+    "vars": []
+  },
+  "canvas-presentations-view_0015": {
+    "en": "frame",
+    "es": "marco",
+    "ctx": "slide kind frame @36",
+    "vars": []
+  },
+  "canvas-presentations-view_0016": {
+    "en": "root",
+    "es": "raíz",
+    "ctx": "slide kind root @36",
+    "vars": []
+  },
+  "canvas-presentations-view_0017": {
+    "en": "card",
+    "es": "tarjeta",
+    "ctx": "slide kind card @36",
+    "vars": []
   }
 }

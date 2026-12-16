@@ -575,5 +575,297 @@
       "warning",
       "backlinks"
     ]
+  },
+  "pdf-ink-modal_0088": {
+    "en": "No text under that drag. Use Highlight for a free area, or drag across a line of text.",
+    "es": "No hay texto bajo ese arrastre. Usa Resaltado para un área libre o arrastra sobre una línea de texto.",
+    "ctx": "status @pointerup",
+    "vars": []
+  },
+  "pdf-ink-modal_0089": {
+    "en": "Drag across text to quote it.",
+    "es": "Arrastra sobre el texto para citarlo.",
+    "ctx": "status @pointerup",
+    "vars": []
+  },
+  "pdf-ink-modal_0090": {
+    "en": "Drag across an area to mark it.",
+    "es": "Arrastra sobre un área para marcarla.",
+    "ctx": "status @pointerup",
+    "vars": []
+  },
+  "pdf-ink-modal_0091": {
+    "en": "Opened {summary}.",
+    "es": "Abierto {summary}.",
+    "ctx": "status @openBacklink",
+    "vars": [
+      "summary"
+    ]
+  },
+  "pdf-ink-modal_0092": {
+    "en": "Could not open {summary}.",
+    "es": "No se pudo abrir {summary}.",
+    "ctx": "status @openBacklink",
+    "vars": [
+      "summary"
+    ]
+  },
+  "pdf-ink-modal_0093": {
+    "en": "Drag across text with Select text first, then copy the selection link.",
+    "es": "Arrastra primero sobre el texto con Seleccionar texto y luego copia el enlace de selección.",
+    "ctx": "status @copySelectionLink",
+    "vars": []
+  },
+  "pdf-ink-modal_0094": {
+    "en": "That selection could not be turned into a link.",
+    "es": "No se pudo convertir esa selección en un enlace.",
+    "ctx": "status @copySelectionLink",
+    "vars": []
+  },
+  "pdf-ink-modal_0095": {
+    "en": "Could not copy {link} in this view.",
+    "es": "No se pudo copiar {link} en esta vista.",
+    "ctx": "status @copySelectionLink/copyPageLink",
+    "vars": [
+      "link"
+    ]
+  },
+  "pdf-ink-modal_0096": {
+    "en": "Saved a quote on page {page}.",
+    "es": "Cita guardada en la página {page}.",
+    "ctx": "status @saveQuote",
+    "vars": [
+      "page"
+    ]
+  },
+  "pdf-ink-modal_0097": {
+    "en": "Saved a quote with a note on page {page}.",
+    "es": "Cita guardada con una nota en la página {page}.",
+    "ctx": "status @saveQuote",
+    "vars": [
+      "page"
+    ]
+  },
+  "pdf-ink-modal_0098": {
+    "en": "Link: {link}",
+    "es": "Enlace: {link}",
+    "ctx": "status link suffix @saveQuote",
+    "vars": [
+      "link"
+    ]
+  },
+  "pdf-ink-modal_0099": {
+    "en": "Copied {link}.",
+    "es": "Copiado {link}.",
+    "ctx": "status @copyPageLink",
+    "vars": [
+      "link"
+    ]
+  },
+  "pdf-ink-modal_0100": {
+    "en": "Export is unavailable in this version.",
+    "es": "La exportación no está disponible en esta versión.",
+    "ctx": "status @exportNotes",
+    "vars": []
+  },
+  "pdf-ink-modal_0101": {
+    "en": "Wrote {path}.",
+    "es": "Escrito en {path}.",
+    "ctx": "status @exportNotes",
+    "vars": [
+      "path"
+    ]
+  },
+  "pdf-ink-modal_0102": {
+    "en": "No annotations to export yet.",
+    "es": "Aún no hay anotaciones que exportar.",
+    "ctx": "status @exportNotes",
+    "vars": []
+  },
+  "pdf-ink-modal_0103": {
+    "en": "That page has no selectable text. Use a quote annotation or OCR first.",
+    "es": "Esa página no tiene texto seleccionable. Usa primero una anotación de cita o el OCR.",
+    "ctx": "status @askPage",
+    "vars": []
+  },
+  "pdf-ink-modal_0104": {
+    "en": "Annotation sidebar shown.",
+    "es": "Barra lateral de anotaciones mostrada.",
+    "ctx": "status @toggleSidebar",
+    "vars": []
+  },
+  "pdf-ink-modal_0105": {
+    "en": "Annotation sidebar hidden.",
+    "es": "Barra lateral de anotaciones oculta.",
+    "ctx": "status @toggleSidebar",
+    "vars": []
+  },
+  "pdf-ink-modal_0106": {
+    "en": "Selected the {type} on page {page}.",
+    "es": "Seleccionado: {type}, página {page}.",
+    "ctx": "status @selectAnnotation",
+    "vars": [
+      "type",
+      "page"
+    ]
+  },
+  "pdf-ink-modal_0107": {
+    "en": "Saved the note on page {page}.",
+    "es": "Nota guardada en la página {page}.",
+    "ctx": "status @saveSidebarNote",
+    "vars": [
+      "page"
+    ]
+  },
+  "pdf-ink-modal_0108": {
+    "en": "Saved tags on page {page}.",
+    "es": "Etiquetas guardadas en la página {page}.",
+    "ctx": "status @saveSidebarTags",
+    "vars": [
+      "page"
+    ]
+  },
+  "pdf-ink-modal_0109": {
+    "en": "That annotation is no longer in the sidecar.",
+    "es": "Esa anotación ya no está en el archivo de anotaciones.",
+    "ctx": "status @saveSidebarNote/saveSidebarTags",
+    "vars": []
+  },
+  "pdf-ink-modal_0110": {
+    "en": "Nothing was deleted.",
+    "es": "No se eliminó nada.",
+    "ctx": "status @deleteSidebarAnnotation",
+    "vars": []
+  },
+  "pdf-ink-modal_0111": {
+    "en": "Deleted the annotation; {left} left in this PDF.",
+    "es": "Anotación eliminada; quedan {left} en este PDF.",
+    "ctx": "status @deleteSidebarAnnotation",
+    "vars": [
+      "left"
+    ]
+  },
+  "pdf-ink-modal_0112": {
+    "en": "Draw something, add a text box or highlight an area first.",
+    "es": "Dibuja algo, añade un cuadro de texto o resalta un área primero.",
+    "ctx": "status @save",
+    "vars": []
+  },
+  "pdf-ink-modal_0113": {
+    "en": "Saving…",
+    "es": "Guardando…",
+    "ctx": "status @save",
+    "vars": []
+  },
+  "pdf-ink-modal_0114.one": {
+    "en": "{count} stroke",
+    "es": "{count} trazo",
+    "ctx": "save summary @save",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-ink-modal_0114.other": {
+    "en": "{count} strokes",
+    "es": "{count} trazos",
+    "ctx": "save summary @save",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-ink-modal_0115.one": {
+    "en": "{count} text box",
+    "es": "{count} cuadro de texto",
+    "ctx": "save summary @save",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-ink-modal_0115.other": {
+    "en": "{count} text boxes",
+    "es": "{count} cuadros de texto",
+    "ctx": "save summary @save",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-ink-modal_0116.one": {
+    "en": "{count} mark",
+    "es": "{count} marca",
+    "ctx": "save summary @save",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-ink-modal_0116.other": {
+    "en": "{count} marks",
+    "es": "{count} marcas",
+    "ctx": "save summary @save",
+    "vars": [
+      "count"
+    ]
+  },
+  "pdf-ink-modal_0117": {
+    "en": "page {page}",
+    "es": "la página {page}",
+    "ctx": "save page ref @save",
+    "vars": [
+      "page"
+    ]
+  },
+  "pdf-ink-modal_0118": {
+    "en": "pages {pages}",
+    "es": "las páginas {pages}",
+    "ctx": "save page ref @save",
+    "vars": [
+      "pages"
+    ]
+  },
+  "pdf-ink-modal_0119": {
+    "en": "and",
+    "es": "y",
+    "ctx": "list joiner @save",
+    "vars": []
+  },
+  "pdf-ink-modal_0120": {
+    "en": "Saved {bits} on {pages}.",
+    "es": "Guardado {bits} en {pages}.",
+    "ctx": "save summary @save",
+    "vars": [
+      "bits",
+      "pages"
+    ]
+  },
+  "pdf-ink-modal_0121": {
+    "en": "Removed the overlay from {pages}.",
+    "es": "Se quitó la capa de {pages}.",
+    "ctx": "save summary @save",
+    "vars": [
+      "pages"
+    ]
+  },
+  "pdf-ink-modal_0122": {
+    "en": "quote",
+    "es": "cita",
+    "ctx": "annotation type label @annotationTypeLabel",
+    "vars": []
+  },
+  "pdf-ink-modal_0123": {
+    "en": "form",
+    "es": "formulario",
+    "ctx": "annotation type label @annotationTypeLabel",
+    "vars": []
+  },
+  "pdf-ink-modal_0124": {
+    "en": "note",
+    "es": "nota",
+    "ctx": "annotation type label @annotationTypeLabel",
+    "vars": []
+  },
+  "pdf-ink-modal_0125": {
+    "en": "Draw something, add a text box or highlight an area first.",
+    "es": "Dibuja algo, añade un cuadro de texto o resalta una zona primero.",
+    "ctx": "save status when nothing drawn @1455",
+    "vars": []
   }
 }

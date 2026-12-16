@@ -36,6 +36,7 @@
  */
 const { str } = require("./util");
 const { formatChoiceSet, parseChoiceSet } = require("./answer-types");
+const { t } = require("./strings");
 
 const LETTERS = "ABCDEFGH";
 const DEFAULT_PASS = 80;
@@ -329,41 +330,41 @@ function parseQuizBlock(text) {
       question.sharedOptions = true;
     }
     question.choices = question.choices.filter((choice) => clean(choice.text));
-    if (!question.question) question.issues.push(`Question ${index + 1} has no text.`);
+    if (!question.question) question.issues.push(t("quiz-block_0001", { number: index + 1 }));
     if (question.type === "choice") {
-      if (question.choices.length < 2) question.issues.push(`Question ${index + 1} needs at least two choices.`);
-      if (!question.answer) question.issues.push(`Question ${index + 1} has no Answer line.`);
+      if (question.choices.length < 2) question.issues.push(t("quiz-block_0002", { number: index + 1 }));
+      if (!question.answer) question.issues.push(t("quiz-block_0003", { number: index + 1 }));
       else {
         const key = resolveAnswer(question.answer, question.choices);
-        if (!key) question.issues.push(`Question ${index + 1}: "${question.answer.slice(0, 30)}" is not one of its choices.`);
+        if (!key) question.issues.push(t("quiz-block_0004", { number: index + 1, answer: question.answer.slice(0, 30) }));
         question.answer = key;
       }
     } else if (question.type === "reorder") {
-      if (question.choices.length < 2) question.issues.push(`Question ${index + 1} needs at least two items.`);
-      if (!question.answer) question.issues.push(`Question ${index + 1} has no Answer line.`);
+      if (question.choices.length < 2) question.issues.push(t("quiz-block_0005", { number: index + 1 }));
+      if (!question.answer) question.issues.push(t("quiz-block_0003", { number: index + 1 }));
       else {
         const key = resolveOrder(question.answer, question.choices);
-        if (!key) question.issues.push(`Question ${index + 1}: Answer must list every item letter once.`);
+        if (!key) question.issues.push(t("quiz-block_0006", { number: index + 1 }));
         question.answer = key;
       }
     } else if (question.type === "numeric") {
       const answer = number(question.answer, NaN);
-      if (!Number.isFinite(answer)) question.issues.push(`Question ${index + 1} needs a numeric Answer.`);
-      if (question.minSet && question.maxSet && !(question.min < question.max)) question.issues.push(`Question ${index + 1} needs Min smaller than Max.`);
-      if (Number.isFinite(answer) && question.minSet && answer < question.min) question.issues.push(`Question ${index + 1}: the Answer is below Min.`);
-      if (Number.isFinite(answer) && question.maxSet && answer > question.max) question.issues.push(`Question ${index + 1}: the Answer is above Max.`);
+      if (!Number.isFinite(answer)) question.issues.push(t("quiz-block_0007", { number: index + 1 }));
+      if (question.minSet && question.maxSet && !(question.min < question.max)) question.issues.push(t("quiz-block_0008", { number: index + 1 }));
+      if (Number.isFinite(answer) && question.minSet && answer < question.min) question.issues.push(t("quiz-block_0009", { number: index + 1 }));
+      if (Number.isFinite(answer) && question.maxSet && answer > question.max) question.issues.push(t("quiz-block_0010", { number: index + 1 }));
       question.answer = Number.isFinite(answer) ? String(answer) : "";
     } else if (question.type === "slider") {
-      if (!Number.isFinite(number(question.answer, NaN))) question.issues.push(`Question ${index + 1} needs a numeric Answer for its slider.`);
-      if (!(question.min < question.max)) question.issues.push(`Question ${index + 1} needs Min smaller than Max.`);
-      if (!(question.step > 0)) question.issues.push(`Question ${index + 1} needs a Step greater than 0.`);
+      if (!Number.isFinite(number(question.answer, NaN))) question.issues.push(t("quiz-block_0011", { number: index + 1 }));
+      if (!(question.min < question.max)) question.issues.push(t("quiz-block_0008", { number: index + 1 }));
+      if (!(question.step > 0)) question.issues.push(t("quiz-block_0012", { number: index + 1 }));
       const answer = number(question.answer, NaN);
       if (Number.isFinite(answer) && (answer < question.min || answer > question.max)) {
-        question.issues.push(`Question ${index + 1}: the slider Answer is outside Min-Max.`);
+        question.issues.push(t("quiz-block_0013", { number: index + 1 }));
       }
       question.answer = Number.isFinite(answer) ? String(answer) : "";
     } else if (!question.answer) {
-      question.issues.push(`Question ${index + 1} has no Answer line.`);
+      question.issues.push(t("quiz-block_0003", { number: index + 1 }));
     }
     question.pass = pass;
     question.imprecise = imprecise;
@@ -592,7 +593,7 @@ function parseQuizAiEvaluation(text) {
   }
   const score = obj && typeof obj === "object" ? obj.score : (raw.match(/(?:score|percent(?:age)?)\D{0,12}(\d{1,3})/i) || [])[1];
   const value = clampScore(score);
-  if (value === null) throw new Error("The AI did not return a score from 0 to 100.");
+  if (value === null) throw new Error(t("quiz-block_0014"));
   return {
     score: value,
     explanation: str((obj && (obj.explanation || obj.feedback || obj.reason)) || "").trim().slice(0, 1000),

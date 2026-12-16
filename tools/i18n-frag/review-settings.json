@@ -428,5 +428,53 @@
     "vars": [
       "count"
     ]
+  },
+  "review-settings_0067": {
+    "en": "Note review",
+    "es": "Repaso de notas",
+    "ctx": "page heading @21",
+    "vars": []
+  },
+  "review-settings_0068": {
+    "en": "A grading bar docked under the open note. It reuses the whole-note queue and the same ladder, FSRS or SM-2 scheduler as the review modal; no second schedule is kept.",
+    "es": "Una barra de calificación acoplada bajo la nota abierta. Reutiliza la cola de notas completas y la misma escala, el programador FSRS o SM-2, que el diálogo de repaso; no se guarda una segunda programación.",
+    "ctx": "page heading description @22",
+    "vars": []
+  },
+  "review-settings_0069": {
+    "en": "Review calendar",
+    "es": "Calendario de repaso",
+    "ctx": "page heading @131",
+    "vars": []
+  },
+  "review-settings_0070": {
+    "en": "A due-date calendar and next-7-day workload estimate for whole notes and cards. It reads next_review; imported .ics classes and exam-aware question scheduling are not involved.",
+    "es": "Un calendario de fechas de repaso y una estimación de carga para los próximos 7 días de notas completas y tarjetas. Lee next_review; las clases .ics importadas y la programación de preguntas según exámenes no participan.",
+    "ctx": "page heading description @132",
+    "vars": []
+  },
+  "review-settings_0071": {
+    "en": "Study statistics",
+    "es": "Estadísticas de estudio",
+    "ctx": "page heading @207",
+    "vars": []
+  },
+  "review-settings_0072": {
+    "en": "An Anki-style, read-only dashboard: true retention by card maturity, memory-now, interval/ease/stability/difficulty distributions, weekday rhythm, day detail and leeches.",
+    "es": "Un panel de solo lectura al estilo Anki: retención real por madurez de tarjeta, memoria actual, distribuciones de intervalo, facilidad, estabilidad y dificultad, ritmo semanal, detalle del día y tarjetas difíciles.",
+    "ctx": "page heading description @208",
+    "vars": []
+  },
+  "review-settings_0073": {
+    "en": "Local events",
+    "es": "Eventos locales",
+    "ctx": "page heading @282",
+    "vars": []
+  },
+  "review-settings_0074": {
+    "en": "Your own calendar events, stored in plugin data. They are separate from imported .ics feeds and read-only Full Calendar notes; recurrence is expanded locally and no network request is made.",
+    "es": "Tus propios eventos de calendario, guardados en los datos del plugin. Están separados de las fuentes .ics importadas y de las notas de Full Calendar de solo lectura; la repetición se expande en local y no se hace ninguna petición de red.",
+    "ctx": "page heading description @283",
+    "vars": []
   }
 }

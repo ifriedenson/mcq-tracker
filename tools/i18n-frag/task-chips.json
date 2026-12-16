@@ -1,1 +1,96 @@
-{}
+{
+  "task-chips_0001": {
+    "en": "Repeats daily",
+    "es": "Se repite a diario",
+    "ctx": "repeat chip, day @103",
+    "vars": []
+  },
+  "task-chips_0002": {
+    "en": "Repeats weekdays",
+    "es": "Se repite los días laborables",
+    "ctx": "repeat chip, weekday @104",
+    "vars": []
+  },
+  "task-chips_0003": {
+    "en": "Repeats weekly",
+    "es": "Se repite cada semana",
+    "ctx": "repeat chip, week @105",
+    "vars": []
+  },
+  "task-chips_0004": {
+    "en": "Due {date}",
+    "es": "Vence: {date}",
+    "ctx": "due chip label @115",
+    "vars": [
+      "date"
+    ]
+  },
+  "task-chips_0005": {
+    "en": "Starts {date}",
+    "es": "Empieza: {date}",
+    "ctx": "start chip label @117",
+    "vars": [
+      "date"
+    ]
+  },
+  "task-chips_0006": {
+    "en": "Scheduled {date}",
+    "es": "Programada: {date}",
+    "ctx": "scheduled chip label @118",
+    "vars": [
+      "date"
+    ]
+  },
+  "task-chips_0007": {
+    "en": "Repeats {repeat}",
+    "es": "Se repite: {repeat}",
+    "ctx": "repeat chip fallback @119",
+    "vars": [
+      "repeat"
+    ]
+  },
+  "task-chips_0008": {
+    "en": "High priority",
+    "es": "Prioridad alta",
+    "ctx": "priority chip label @120",
+    "vars": []
+  },
+  "task-chips_0009": {
+    "en": "daily",
+    "es": "diaria",
+    "ctx": "repeatLabel day @34",
+    "vars": []
+  },
+  "task-chips_0010": {
+    "en": "weekdays",
+    "es": "días laborables",
+    "ctx": "repeatLabel weekday @35",
+    "vars": []
+  },
+  "task-chips_0011": {
+    "en": "weekly",
+    "es": "semanal",
+    "ctx": "repeatLabel week @36",
+    "vars": []
+  },
+  "task-chips_0012": {
+    "en": "Pick a date",
+    "es": "Elegir una fecha",
+    "ctx": "due chip title @174",
+    "vars": []
+  },
+  "task-chips_0013": {
+    "en": "Step priority",
+    "es": "Cambiar prioridad",
+    "ctx": "priority chip title/aria @174",
+    "vars": []
+  },
+  "task-chips_0014": {
+    "en": "Change due date, currently {value}",
+    "es": "Cambiar la fecha de vencimiento; ahora es {value}",
+    "ctx": "due chip aria-label @175",
+    "vars": [
+      "value"
+    ]
+  }
+}

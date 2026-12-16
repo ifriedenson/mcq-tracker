@@ -1,5 +1,6 @@
 "use strict";
 /* A dependency-free Pomodoro state machine. The view and status bar are only consumers. */
+const { t } = require("./strings");
 
 const PHASES = ["work", "short", "long"];
 const MAX_MINUTES = 180;
@@ -49,7 +50,9 @@ function phaseSeconds(settings, phase) {
 }
 
 function phaseLabel(phase) {
-  return phase === "short" ? "Short break" : phase === "long" ? "Long break" : "Focus";
+  if (phase === "short") return t("pomodoro-view_phase_short");
+  if (phase === "long") return t("pomodoro-view_phase_long");
+  return t("pomodoro-view_phase_work");
 }
 
 function nextPhase(settings, phase, workSessions) {

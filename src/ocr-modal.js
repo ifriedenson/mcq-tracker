@@ -23,7 +23,7 @@ function bytesToBase64(buf) {
   }
   if (typeof btoa === "function") return btoa(binary);
   if (typeof Buffer !== "undefined") return Buffer.from(bytes).toString("base64");
-  throw new Error("This device cannot encode page images for the vision model.");
+  throw new Error(t("ocr-modal_0038"));
 }
 
 class OcrModal extends QtModal {
@@ -64,7 +64,7 @@ class OcrModal extends QtModal {
       text: t("ocr-modal_0015"),
     });
     const docs = this.app.vault.getFiles().filter((f) => /\.pdf$/i.test(f.path || f.name));
-    const picked = new Setting(el).setName(t("ocr-modal_0002")).setDesc(this.file ? this.file.name : this.vaultDoc || "No file chosen");
+    const picked = new Setting(el).setName(t("ocr-modal_0002")).setDesc(this.file ? this.file.name : this.vaultDoc || t("ocr-modal_0039"));
     const input = createEl("input", { type: "file", attr: { accept: ".pdf,application/pdf" } });
     input.hidden = true;
     input.addEventListener("change", () => {
@@ -105,7 +105,7 @@ class OcrModal extends QtModal {
       .addText((t) => t.setValue(this.title).onChange((v) => (this.title = v)));
     new Setting(el)
       .setName(t("ocr-modal_0012"))
-      .setDesc(this.canRun() ? `Provider: ${this.plugin.aiModelLabel("ocr")}.` : "Turn on AI features and use Direct AI to enable this.")
+      .setDesc(this.canRun() ? t("ocr-modal_0040", { provider: this.plugin.aiModelLabel("ocr") }) : t("ocr-modal_0041"))
       .addToggle((t) =>
         t.setValue(this.consent).onChange((v) => {
           this.consent = v;
@@ -130,19 +130,19 @@ class OcrModal extends QtModal {
       file: this.file,
       vaultDoc: this.vaultDoc,
       pdfOnly: true,
-      missingMessage: "I couldn't find that PDF in your vault.",
-      emptyMessage: "Choose a PDF first.",
-      notPdfMessage: "Choose a PDF first.",
+      missingMessage: t("ocr-modal_0042"),
+      emptyMessage: t("ocr-modal_0043"),
+      notPdfMessage: t("ocr-modal_0043"),
     });
   }
 
   async start() {
     if (!this.consent) {
-      this.renderError("Tick the disclosure first.");
+      this.renderError(t("ocr-modal_0044"));
       return;
     }
     if (!this.canRun()) {
-      this.renderError("Turn on AI features and choose Direct AI before using vision OCR.");
+      this.renderError(t("ocr-modal_0045"));
       return;
     }
     const el = this.contentEl;
@@ -152,7 +152,7 @@ class OcrModal extends QtModal {
     try {
       const src = await this.readSource();
       const rendered = await renderPdfPagesAsPng(src.buf, this.pages, (message) => status.setText(message), 1.5);
-      if (!rendered.pages.length) throw new Error("No pages were selected.");
+      if (!rendered.pages.length) throw new Error(t("ocr-modal_0046"));
       const results = [];
       this.engineLabel = this.plugin.aiModelLabel("ocr");
       for (let i = 0; i < rendered.pages.length; i++) {
@@ -165,7 +165,7 @@ class OcrModal extends QtModal {
       this.results = results;
       this.renderResults();
     } catch (e) {
-      this.renderError(str(e && e.message) || "The pages could not be read.");
+      this.renderError(str(e && e.message) || t("ocr-modal_0047"));
     }
   }
 
@@ -193,7 +193,7 @@ class OcrModal extends QtModal {
   async save() {
     const pages = (this.results || []).filter((page) => str(page.text).trim());
     if (!pages.length) {
-      this.renderError("There is no OCR text to save.");
+      this.renderError(t("ocr-modal_0048"));
       return;
     }
     const el = this.contentEl;
@@ -216,7 +216,7 @@ class OcrModal extends QtModal {
       this.showDone(path, pages.length);
       if (this.onDone) this.onDone({ path, pages: pages.length });
     } catch (e) {
-      this.renderError(str(e && e.message) || "The OCR note could not be saved.");
+      this.renderError(str(e && e.message) || t("ocr-modal_0049"));
     }
   }
 

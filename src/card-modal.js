@@ -2,7 +2,7 @@
 const { QtModal } = require("./a11y");
 const { Modal, Notice } = require("obsidian");
 const { errorDetail, str } = require("./util");
-const { CARD_TYPES } = require("./cards");
+const { CARD_TYPES, CARD_TYPE_LABELS } = require("./cards");
 const { t, tp } = require("./strings");
 
 /** Create a basic, reversed, cloze, or vocabulary note in a chosen deck. */
@@ -29,7 +29,7 @@ class CardModal extends QtModal {
     const { contentEl } = this;
     const p = this.plugin;
     contentEl.empty();
-    contentEl.createEl("h3", { text: this.sourceQuote ? "New source-anchored recall" : "New card" });
+    contentEl.createEl("h3", { text: this.sourceQuote ? t("card-modal_0059") : t("card-modal_0060") });
 
     const kindWrap = contentEl.createDiv({ cls: "qt-field" });
     kindWrap.createEl("label", { text: t("card-modal_0002") });
@@ -149,8 +149,8 @@ class CardModal extends QtModal {
 
     const applyKind = () => {
       const vocab = this.kind === "vocab";
-      frontLabel.setText(vocab ? "Term" : "Front");
-      backLabel.setText(vocab ? "Definition" : "Back");
+      frontLabel.setText(vocab ? t("card-modal_0057") : t("card-modal_0028"));
+      backLabel.setText(vocab ? t("card-modal_0058") : t("card-modal_0031"));
       exampleWrap.toggleClass("qt-hidden", !vocab);
       metaWrap.toggleClass("qt-hidden", !vocab);
       typeWrap.toggleClass("qt-hidden", vocab);
@@ -225,12 +225,12 @@ class CardModal extends QtModal {
 /** A small, dependency-free preview of the note the dialog will create. */
 function cardPreview(input) {
   const data = input || {};
-  const front = str(data.front).trim() || "(front)";
-  const back = str(data.back).trim() || "(back)";
-  if (data.kind === "vocab") return `**Term**\n\n${front}\n\n**Definition**\n\n${back}`;
-  if (data.cardType === "cloze") return `**Cloze**\n\n${front}\n\n> The back is used for the answer side.`;
-  const reverse = data.cardType === "reversed" ? "\n\n**Also reviewed in reverse**" : "";
-  return `**Front**\n\n${front}\n\n---\n\n**Back**\n\n${back}${reverse}`;
+  const front = str(data.front).trim() || t("card-modal_0061");
+  const back = str(data.back).trim() || t("card-modal_0062");
+  if (data.kind === "vocab") return `${t("card-modal_0065")}\n\n${front}\n\n${t("card-modal_0066")}\n\n${back}`;
+  if (data.cardType === "cloze") return `${t("card-modal_0067")}\n\n${front}\n\n> ${t("card-modal_0068")}`;
+  const reverse = data.cardType === "reversed" ? `\n\n${t("card-modal_0069")}` : "";
+  return `${t("card-modal_0063")}\n\n${front}\n\n---\n\n${t("card-modal_0064")}\n\n${back}${reverse}`;
 }
 
 function contentDiv(parent, cls) {
@@ -242,7 +242,7 @@ function cardTypeOptions(select) {
   for (const type of CARD_TYPES) {
     // Image occlusion needs an image and mask fields, so it has its own dialog.
     if (type === "image-occlusion") continue;
-    select.createEl("option", { text: type[0].toUpperCase() + type.slice(1), value: type });
+    select.createEl("option", { text: CARD_TYPE_LABELS[type], value: type });
   }
 }
 

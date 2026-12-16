@@ -22,5 +22,53 @@
     "ctx": "prop label: @35",
     "vars": [],
     "es": "Fácil"
+  },
+  "cards_0005": {
+    "en": "Basic",
+    "es": "Básica",
+    "ctx": "card type label @22",
+    "vars": []
+  },
+  "cards_0006": {
+    "en": "Reversed",
+    "es": "Invertida",
+    "ctx": "card type label @23",
+    "vars": []
+  },
+  "cards_0007": {
+    "en": "Cloze",
+    "es": "Cloze",
+    "ctx": "card type label @24",
+    "vars": []
+  },
+  "cards_0008": {
+    "en": "Image occlusion",
+    "es": "Oclusión de imagen",
+    "ctx": "card type label @25",
+    "vars": []
+  },
+  "cards_0009": {
+    "en": "Hidden label",
+    "es": "Etiqueta oculta",
+    "ctx": "occlusion fallback label @445",
+    "vars": []
+  },
+  "cards_0010": {
+    "en": "What is hidden in the highlighted area?",
+    "es": "¿Qué oculta la zona resaltada?",
+    "ctx": "occlusion fallback prompt @446",
+    "vars": []
+  },
+  "cards_0011": {
+    "en": "Vocabulary",
+    "es": "Vocabulario",
+    "ctx": "vocab note title fallback @541",
+    "vars": []
+  },
+  "cards_0012": {
+    "en": "Card",
+    "es": "Tarjeta",
+    "ctx": "card title fallback @519",
+    "vars": []
   }
 }

@@ -4,5 +4,13 @@
     "es": "sin trabajo",
     "ctx": "zero-minutes workload (human)",
     "vars": []
+  },
+  "review-calendar_0002": {
+    "en": "Folder: {folder}",
+    "ctx": "folder review set name @224",
+    "vars": [
+      "folder"
+    ],
+    "es": "Carpeta: {folder}"
   }
 }

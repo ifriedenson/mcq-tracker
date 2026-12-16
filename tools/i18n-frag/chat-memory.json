@@ -1,1 +1,34 @@
-{}
+{
+  "chat-memory_0001": {
+    "en": "Type a short fact first.",
+    "es": "Escribe primero un dato breve.",
+    "ctx": "empty fact",
+    "vars": []
+  },
+  "chat-memory_0002": {
+    "en": "That fact is already saved.",
+    "es": "Ese dato ya está guardado.",
+    "ctx": "duplicate fact",
+    "vars": []
+  },
+  "chat-memory_0003": {
+    "en": "Memory holds at most {max} facts. Remove one first.",
+    "es": "La memoria guarda como máximo {max} datos. Quita uno primero.",
+    "ctx": "memory full",
+    "vars": [
+      "max"
+    ]
+  },
+  "chat-memory_0004": {
+    "en": "That fact is no longer saved.",
+    "es": "Ese dato ya no está guardado.",
+    "ctx": "missing fact",
+    "vars": []
+  },
+  "chat-memory_0005": {
+    "en": "That fact could not be saved.",
+    "es": "No se pudo guardar ese dato.",
+    "ctx": "fact save failure",
+    "vars": []
+  }
+}

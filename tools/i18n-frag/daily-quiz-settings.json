@@ -245,5 +245,35 @@
       "cards",
       "quizzes"
     ]
+  },
+  "daily-quiz-settings_0038.one": {
+    "en": "Today's set would use {count} question ({band}).",
+    "es": "La serie de hoy usaría {count} pregunta ({band}).",
+    "ctx": "adaptive daily description, singular @57",
+    "vars": [
+      "count",
+      "band"
+    ]
+  },
+  "daily-quiz-settings_0038.other": {
+    "en": "Today's set would use {count} questions ({band}).",
+    "es": "La serie de hoy usaría {count} preguntas ({band}).",
+    "ctx": "adaptive daily description, plural @57",
+    "vars": [
+      "count",
+      "band"
+    ]
+  },
+  "daily-quiz-settings_0040": {
+    "en": "The configured maximum still applies.",
+    "es": "Sigue aplicándose el máximo configurado.",
+    "ctx": "adaptive daily reason fallback @57",
+    "vars": []
+  },
+  "daily-quiz-settings_0041": {
+    "en": "Use the same recent-recall signal as Quick Practice to warm up or stretch the daily set. Off by default.",
+    "es": "Usar la misma señal de recuerdo reciente que la Práctica rápida para acortar o alargar la serie diaria. Desactivado por defecto.",
+    "ctx": "adaptive daily description, off @58",
+    "vars": []
   }
 }

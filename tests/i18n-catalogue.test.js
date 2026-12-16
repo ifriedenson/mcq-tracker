@@ -125,6 +125,12 @@ test("the study vocabulary stays consistent in Spanish", () => {
     "welcome-modal_0014", "welcome-modal_0022",
     // Canonical note headings and field paths stay verbatim so old notes read back.
     "practice-view_0396", "simple-quiz_0001", "simple-quiz_0002",
+    // Quizlet's own Flashcard/Test view names stay verbatim in the instructions.
+    "cards-import_0181", "cards-import_0184",
+    // Network wording: an HTTP server "answers" with "respondió", not "respuesta".
+    "couchdb-sync_0004", "couchdb-sync_0006",
+    // Canonical Markdown heading the importer reads back.
+    "import-modal_0265",
   ]);
   const drift = [];
   for (const key of Object.keys(en)) {

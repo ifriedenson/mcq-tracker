@@ -493,5 +493,150 @@
     "es": "Mostrar",
     "ctx": "study statistics UI (human)",
     "vars": []
+  },
+  "study-stats-view_0053": {
+    "en": "Reviews",
+    "es": "Repasos",
+    "ctx": "stat card label",
+    "vars": []
+  },
+  "study-stats-view_0054": {
+    "en": "Card reviews",
+    "es": "Repasos de tarjetas",
+    "ctx": "stat card label",
+    "vars": []
+  },
+  "study-stats-view_0055": {
+    "en": "Study days",
+    "es": "Días de estudio",
+    "ctx": "stat card label",
+    "vars": []
+  },
+  "study-stats-view_0056": {
+    "en": "Memory now",
+    "es": "Memoria actual",
+    "ctx": "stat card label",
+    "vars": []
+  },
+  "study-stats-view_0057": {
+    "en": "Leeches",
+    "es": "Tarjetas difíciles",
+    "ctx": "stat card label",
+    "vars": []
+  },
+  "study-stats-view_0058": {
+    "en": "{rating} reviews",
+    "es": "Repasos: {rating}",
+    "ctx": "answer mix bar aria-label",
+    "vars": [
+      "rating"
+    ]
+  },
+  "study-stats-view_0059": {
+    "en": "Maturity",
+    "es": "Madurez",
+    "ctx": "table column header",
+    "vars": []
+  },
+  "study-stats-view_0060": {
+    "en": "Rated",
+    "es": "Calificados",
+    "ctx": "table column header",
+    "vars": []
+  },
+  "study-stats-view_0061": {
+    "en": "Again",
+    "es": "Otra vez",
+    "ctx": "table column header",
+    "vars": []
+  },
+  "study-stats-view_0062": {
+    "en": "Again rate",
+    "es": "Tasa de «Otra vez»",
+    "ctx": "table column header",
+    "vars": []
+  },
+  "study-stats-view_0063": {
+    "en": "Deck",
+    "es": "Mazo",
+    "ctx": "table column header",
+    "vars": []
+  },
+  "study-stats-view_0064": {
+    "en": "Cards",
+    "es": "Tarjetas",
+    "ctx": "table column header",
+    "vars": []
+  },
+  "study-stats-view_0065": {
+    "en": "Retention",
+    "es": "Retención",
+    "ctx": "table column header",
+    "vars": []
+  },
+  "study-stats-view_0066": {
+    "en": "Avg interval",
+    "es": "Intervalo medio",
+    "ctx": "table column header",
+    "vars": []
+  },
+  "study-stats-view_0067": {
+    "en": "All reviews",
+    "es": "Todos los repasos",
+    "ctx": "retention table total row",
+    "vars": []
+  },
+  "study-stats-view_0068": {
+    "en": "{label} retention",
+    "es": "Retención de {label}",
+    "ctx": "retention bar aria-label",
+    "vars": [
+      "label"
+    ]
+  },
+  "study-stats-view_0069": {
+    "en": "Chance of recall now",
+    "es": "Probabilidad de recuerdo ahora",
+    "ctx": "memory bar aria-label",
+    "vars": []
+  },
+  "study-stats-view_0070": {
+    "en": "Answer time",
+    "es": "Tiempo de respuesta",
+    "ctx": "distribution title",
+    "vars": []
+  },
+  "study-stats-view_0071": {
+    "en": "Interval",
+    "es": "Intervalo",
+    "ctx": "distribution title",
+    "vars": []
+  },
+  "study-stats-view_0072": {
+    "en": "Ease",
+    "es": "Facilidad",
+    "ctx": "distribution title",
+    "vars": []
+  },
+  "study-stats-view_0073": {
+    "en": "FSRS stability",
+    "es": "Estabilidad FSRS",
+    "ctx": "distribution title",
+    "vars": []
+  },
+  "study-stats-view_0074": {
+    "en": "FSRS difficulty",
+    "es": "Dificultad FSRS",
+    "ctx": "distribution title",
+    "vars": []
+  },
+  "study-stats-view_0075": {
+    "en": "{label}: {bucket}",
+    "es": "{label}: {bucket}",
+    "ctx": "distribution bar aria-label",
+    "vars": [
+      "label",
+      "bucket"
+    ]
   }
 }

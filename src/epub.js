@@ -149,7 +149,7 @@ async function readEpub(input) {
     }
     chapters.push({
       n: chapters.length + 1,
-      title: chapterHeading(html) || `Chapter ${chapters.length + 1}`,
+      title: chapterHeading(html) || t("epub_0007", { n: chapters.length + 1 }),
       href,
       text,
     });

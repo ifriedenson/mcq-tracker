@@ -6008,5 +6008,1694 @@
   "plugin_0891": {
     "en": "Calendar: mark absent",
     "es": "Calendario: marcar como ausente"
+  },
+  "plugin_0892": {
+    "en": "Open PDF annotations",
+    "es": "Abrir anotaciones del PDF",
+    "ctx": "src/plugin.js @1281",
+    "vars": []
+  },
+  "plugin_0893": {
+    "en": "Extract flashcards from this note",
+    "es": "Extraer tarjetas de esta nota",
+    "ctx": "src/plugin.js @1307",
+    "vars": []
+  },
+  "plugin_0894": {
+    "en": "the address in Settings",
+    "es": "la dirección de Ajustes",
+    "ctx": "src/plugin.js @1777",
+    "vars": []
+  },
+  "plugin_0895": {
+    "en": "OpenCode at {where} isn't answering. Start it and import this file again, or switch the AI backend to Direct API in Settings.",
+    "es": "OpenCode en {where} no responde. Inícialo e importa este archivo otra vez, o cambia el backend de IA a API directa en Ajustes.",
+    "ctx": "src/plugin.js @1777",
+    "vars": [
+      "where"
+    ]
+  },
+  "plugin_0896": {
+    "en": "This workspace cannot open notes.",
+    "es": "Este espacio de trabajo no puede abrir notas.",
+    "ctx": "src/plugin.js @2447",
+    "vars": []
+  },
+  "plugin_0897": {
+    "en": "Could not find a free filename for the example question.",
+    "es": "No se encontró un nombre libre para la pregunta de ejemplo.",
+    "ctx": "src/plugin.js @2477",
+    "vars": []
+  },
+  "plugin_0898": {
+    "en": "OpenCode auto-install is available on desktop only. On mobile, add a Direct API provider key in Settings.",
+    "es": "La instalación automática de OpenCode solo está disponible en escritorio. En móvil, añade una clave de proveedor de API directa en Ajustes.",
+    "ctx": "src/plugin.js @2490",
+    "vars": []
+  },
+  "plugin_0899": {
+    "en": "The OpenCode installer is not available.",
+    "es": "El instalador de OpenCode no está disponible.",
+    "ctx": "src/plugin.js @2493",
+    "vars": []
+  },
+  "plugin_0902": {
+    "en": "Overnight import finished: {files}, {notes}, {failed} failed — {error}.",
+    "es": "Importación nocturna terminada: {files}, {notes}, {failed} fallidos — {error}.",
+    "ctx": "src/plugin.js @2872",
+    "vars": [
+      "error",
+      "failed",
+      "files",
+      "notes"
+    ]
+  },
+  "plugin_0903": {
+    "en": "Overnight import finished: {files}, {notes}.",
+    "es": "Importación nocturna terminada: {files}, {notes}.",
+    "ctx": "src/plugin.js @2872",
+    "vars": [
+      "files",
+      "notes"
+    ]
+  },
+  "plugin_0904": {
+    "en": ", {count} check errors",
+    "es": ", {count} errores de comprobación",
+    "ctx": "src/plugin.js @2882",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0905": {
+    "en": ", {count} failed — {error}",
+    "es": ", {count} fallidos — {error}",
+    "ctx": "src/plugin.js @2883",
+    "vars": [
+      "count",
+      "error"
+    ]
+  },
+  "plugin_0906": {
+    "en": "Overnight import paused — resume it to continue the checks: {notes} from {done} of {files}, {matched} matched, {flagged} flagged for review{errors}{failed}.",
+    "es": "Importación nocturna en pausa — reanúdala para continuar las comprobaciones: {notes} de {done} de {files}, {matched} coincidencias, {flagged} marcadas para revisar{errors}{failed}.",
+    "ctx": "src/plugin.js @2881",
+    "vars": [
+      "done",
+      "errors",
+      "failed",
+      "files",
+      "flagged",
+      "matched",
+      "notes"
+    ]
+  },
+  "plugin_0907": {
+    "en": "Overnight import stopped: {notes} from {done} of {files}, {matched} matched, {flagged} flagged for review{errors}{failed}.",
+    "es": "Importación nocturna detenida: {notes} de {done} de {files}, {matched} coincidencias, {flagged} marcadas para revisar{errors}{failed}.",
+    "ctx": "src/plugin.js @2881",
+    "vars": [
+      "done",
+      "errors",
+      "failed",
+      "files",
+      "flagged",
+      "matched",
+      "notes"
+    ]
+  },
+  "plugin_0908": {
+    "en": "Overnight import finished: {notes} from {done} of {files}, {matched} matched, {flagged} flagged for review{errors}{failed}.",
+    "es": "Importación nocturna terminada: {notes} de {done} de {files}, {matched} coincidencias, {flagged} marcadas para revisar{errors}{failed}.",
+    "ctx": "src/plugin.js @2881",
+    "vars": [
+      "done",
+      "errors",
+      "failed",
+      "files",
+      "flagged",
+      "matched",
+      "notes"
+    ]
+  },
+  "plugin_0909": {
+    "en": "- {path}: the note says {key}, the check chose {answer}{votes} · {model} · {date}",
+    "es": "- {path}: la nota dice {key}, la comprobación eligió {answer}{votes} · {model} · {date}",
+    "ctx": "src/plugin.js @2909",
+    "vars": [
+      "answer",
+      "date",
+      "key",
+      "model",
+      "path",
+      "votes"
+    ]
+  },
+  "plugin_0910": {
+    "en": "That note could not be moved to trash. Check the vault's trash setting.",
+    "es": "No se pudo mover esa nota a la papelera. Revisa el ajuste de papelera del vault.",
+    "ctx": "src/plugin.js @3078",
+    "vars": []
+  },
+  "plugin_0911.one": {
+    "en": "Deleted {count} flashcard",
+    "ctx": "src/plugin.js @3105",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} tarjeta eliminada"
+  },
+  "plugin_0911.other": {
+    "en": "Deleted {count} flashcards",
+    "ctx": "src/plugin.js @3105",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} tarjetas eliminadas"
+  },
+  "plugin_0913": {
+    "en": "Review this question and write the answer in your own words.",
+    "es": "Repasa esta pregunta y escribe la respuesta con tus palabras.",
+    "ctx": "src/plugin.js @3188",
+    "vars": []
+  },
+  "plugin_0914": {
+    "en": "{path} is not an EPUB; open an .epub file.",
+    "es": "{path} no es un EPUB; abre un archivo .epub.",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "path"
+    ]
+  },
+  "plugin_0915": {
+    "en": "Chapter {chapter} is not in {book} (1 to {total}).",
+    "es": "El capítulo {chapter} no está en {book} (1 a {total}).",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "book",
+      "chapter",
+      "total"
+    ]
+  },
+  "plugin_0916": {
+    "en": "Annotations — {label}",
+    "es": "Anotaciones — {label}",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "label"
+    ]
+  },
+  "plugin_0917": {
+    "en": "that calendar feed",
+    "es": "esa fuente de calendario",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0918": {
+    "en": "that calendar address",
+    "es": "esa dirección de calendario",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0919": {
+    "en": "Couldn't reach {what} within {allowance}. Check the address and your internet connection, then try again.",
+    "es": "No se pudo conectar con {what} en {allowance}. Revisa la dirección y tu conexión a internet, e inténtalo de nuevo.",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "allowance",
+      "what"
+    ]
+  },
+  "plugin_0920": {
+    "en": "Couldn't reach {what}. Check the address and your internet connection, then try again.{detail}",
+    "es": "No se pudo conectar con {what}. Revisa la dirección y tu conexión a internet, e inténtalo de nuevo.{detail}",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "detail",
+      "what"
+    ]
+  },
+  "plugin_0921": {
+    "en": "{what} returned no response. Check the address, then try again.",
+    "es": "{what} no devolvió respuesta. Revisa la dirección e inténtalo de nuevo.",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "what"
+    ]
+  },
+  "plugin_0922": {
+    "en": "{what} answered HTTP {status}. Check the calendar URL is still shared publicly, then try again.",
+    "es": "{what} respondió HTTP {status}. Comprueba que la URL del calendario siga siendo pública e inténtalo de nuevo.",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "status",
+      "what"
+    ]
+  },
+  "plugin_0923": {
+    "en": "That address did not return an iCalendar feed. Use the public .ics link from the calendar's share menu.",
+    "es": "Esa dirección no devolvió una fuente iCalendar. Usa el enlace .ics público del menú de compartir del calendario.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0924": {
+    "en": "That calendar did not return an iCalendar feed. Check the share link is still public, then add it again.",
+    "es": "Ese calendario no devolvió una fuente iCalendar. Comprueba que el enlace para compartir siga siendo público y añádelo otra vez.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0925": {
+    "en": "That file is not an iCalendar (.ics) file.",
+    "es": "Ese archivo no es un archivo iCalendar (.ics).",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0926": {
+    "en": "That file is not in the vault.",
+    "es": "Ese archivo no está en el vault.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0927": {
+    "en": "Enter every section before saving a practice exam.",
+    "es": "Completa todas las secciones antes de guardar un examen de práctica.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0928": {
+    "en": "That resource is missing an official link.",
+    "es": "A ese recurso le falta un enlace oficial.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0929": {
+    "en": "Turn on the Reference module under Settings, Global, Modules to use the AP score calculator.",
+    "es": "Activa el módulo Referencia en Ajustes, Global, Módulos para usar la calculadora de puntuación AP.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0930": {
+    "en": "Turn on the Reference module under Settings, Global, Modules to use AP resources.",
+    "es": "Activa el módulo Referencia en Ajustes, Global, Módulos para usar los recursos AP.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0931": {
+    "en": "No free-response prompts and rubrics were found in that PDF.",
+    "es": "No se encontraron preguntas de respuesta libre ni rúbricas en ese PDF.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0932": {
+    "en": "Add a title, prompt and at least one rubric criterion.",
+    "es": "Añade un título, un enunciado y al menos un criterio de rúbrica.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0933": {
+    "en": "Score at least one rubric criterion before saving.",
+    "es": "Puntúa al menos un criterio de rúbrica antes de guardar.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0934": {
+    "en": "Turn on AI features to read a photo of handwritten work.",
+    "es": "Activa las funciones de IA para leer la foto de un trabajo manuscrito.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0935": {
+    "en": "Choose a photo of your handwritten answer first.",
+    "es": "Elige primero una foto de tu respuesta manuscrita.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0936": {
+    "en": "The model returned no readable answer. Try a sharper, well-lit photo.",
+    "es": "El modelo no devolvió ninguna respuesta legible. Prueba con una foto más nítida y bien iluminada.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0937": {
+    "en": "Anki returned a card without both sides; it was left unchanged.",
+    "es": "Anki devolvió una tarjeta sin las dos caras; no se modificó.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0938": {
+    "en": "The existing card has no closing frontmatter fence.",
+    "es": "La tarjeta existente no tiene el cierre del bloque de frontmatter.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0939": {
+    "en": "{path}: could not find {name} in the vault; the text was sent without it.",
+    "es": "{path}: no se encontró {name} en el vault; el texto se envió sin él.",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "name",
+      "path"
+    ]
+  },
+  "plugin_0940": {
+    "en": "{path}: media filename conflict for \"{name}\": {previous} was selected for upload, so {resolved} will not be. Rename one of the files to sync both.",
+    "es": "{path}: conflicto de nombre de archivo multimedia para «{name}»: {previous} se eligió para subir, así que {resolved} no se subirá. Cambia el nombre de uno de los archivos para sincronizar los dos.",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "name",
+      "path",
+      "previous",
+      "resolved"
+    ]
+  },
+  "plugin_0941": {
+    "en": "{path}: could not read {name}; the text was sent without it.",
+    "es": "{path}: no se pudo leer {name}; el texto se envió sin él.",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "name",
+      "path"
+    ]
+  },
+  "plugin_0942": {
+    "en": "Media upload failed: {detail}. The text was sent without it.",
+    "es": "Falló la subida de multimedia: {detail}. El texto se envió sin él.",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "detail"
+    ]
+  },
+  "plugin_0943": {
+    "en": "Turn on the Cards module first.",
+    "es": "Activa primero el módulo Tarjetas.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0944": {
+    "en": "Turn on AnkiConnect sync under Settings, Cards, Sync first.",
+    "es": "Activa primero la sincronización con AnkiConnect en Ajustes, Tarjetas, Sincronizar.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0945": {
+    "en": "No card notes were found in the vault.",
+    "es": "No se encontró ninguna nota de tarjeta en el vault.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0946": {
+    "en": "No cards match the current deck and course filter.",
+    "es": "Ninguna tarjeta coincide con el filtro actual de mazo y asignatura.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0947": {
+    "en": "The selected card notes were not found.",
+    "es": "No se encontraron las notas de tarjeta seleccionadas.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0948": {
+    "en": "{path}: skipped because {reason}.",
+    "es": "{path}: omitida porque {reason}.",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "path",
+      "reason"
+    ]
+  },
+  "plugin_0949": {
+    "en": "The local note is gone; this Anki note will be deleted only after you apply.",
+    "es": "La nota local ya no está; esta nota de Anki solo se borrará después de aplicar.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0950": {
+    "en": "Anki no longer has this note; the local card is kept.",
+    "es": "Anki ya no tiene esta nota; la tarjeta local se conserva.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0951": {
+    "en": "Anki no longer has this note; the local Anki link will be cleared after you apply.",
+    "es": "Anki ya no tiene esta nota; el enlace local de Anki se borrará después de aplicar.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0952": {
+    "en": "Local content goes to Anki.",
+    "es": "El contenido local se envía a Anki.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0953": {
+    "en": "Anki returned an empty card; the local card is kept.",
+    "es": "Anki devolvió una tarjeta vacía; la tarjeta local se conserva.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0954": {
+    "en": "Changed in both places; your conflict setting decides.",
+    "es": "Cambió en los dos sitios; decide tu ajuste de conflictos.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0955": {
+    "en": "Obsidian owns card content; Anki keeps its schedule.",
+    "es": "Obsidian es dueño del contenido de la tarjeta; Anki conserva su programación.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0956": {
+    "en": "Local edit goes to Anki.",
+    "es": "La edición local se envía a Anki.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0957": {
+    "en": "Anki edit comes into the note.",
+    "es": "La edición de Anki entra en la nota.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0958": {
+    "en": "Nothing in this filter can be sent to Anki yet.",
+    "es": "Nada de este filtro se puede enviar a Anki todavía.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0959": {
+    "en": "{path}: the Anki note {note} was not found; the local Anki link was cleared.",
+    "es": "{path}: no se encontró la nota de Anki {note}; se borró el enlace local de Anki.",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "note",
+      "path"
+    ]
+  },
+  "plugin_0960": {
+    "en": "{path}: could not clear the local Anki link: {detail}",
+    "es": "{path}: no se pudo borrar el enlace local de Anki: {detail}",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "detail",
+      "path"
+    ]
+  },
+  "plugin_0961": {
+    "en": "{path}: the Anki note {note} was not found.",
+    "es": "{path}: no se encontró la nota de Anki {note}.",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "note",
+      "path"
+    ]
+  },
+  "plugin_0962": {
+    "en": "{path}: Anki returned an empty card and it was left unchanged.",
+    "es": "{path}: Anki devolvió una tarjeta vacía y no se modificó.",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "path"
+    ]
+  },
+  "plugin_0963": {
+    "en": "{path}: changed in both Obsidian and Anki; kept the local card.",
+    "es": "{path}: cambió en Obsidian y en Anki; se conservó la tarjeta local.",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "path"
+    ]
+  },
+  "plugin_0964": {
+    "en": "Anki deletion failed: {detail}",
+    "es": "Falló el borrado en Anki: {detail}",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "detail"
+    ]
+  },
+  "plugin_0965": {
+    "en": "Turn on AI features under Settings, Global, Modules first.",
+    "es": "Activa primero las funciones de IA en Ajustes, Global, Módulos.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0966": {
+    "en": "Answer at least one question first so the plugin can find a weak spot.",
+    "es": "Da al menos una respuesta a una pregunta para que el plugin pueda encontrar un punto débil.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0967": {
+    "en": "Turn on MCQ Tracker to create practice questions.",
+    "es": "Activa MCQ Tracker para crear preguntas de práctica.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0968": {
+    "en": "Turn on Flashcards to create flashcards.",
+    "es": "Activa Tarjetas para crear tarjetas.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0969": {
+    "en": "Turn on Flashcards to work with flashcards.",
+    "es": "Activa Tarjetas para trabajar con tarjetas.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0970": {
+    "en": "The provider stopped answering, so this answer is being asked one more time...",
+    "es": "El proveedor dejó de responder, así que se vuelve a pedir esta respuesta una vez más…",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0971": {
+    "en": "OpenCode stopped answering, so it is being restarted, and then this same answer is asked again...",
+    "es": "OpenCode dejó de responder, así que se reinicia y luego se vuelve a pedir esta misma respuesta…",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0972": {
+    "en": "OpenCode stopped answering, so this same answer is asked again...",
+    "es": "OpenCode dejó de responder, así que se vuelve a pedir esta misma respuesta…",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0973": {
+    "en": "The check is taking a while, so it gets more time; OpenCode is still answering.",
+    "es": "La comprobación está tardando, así que recibe más tiempo; OpenCode sigue respondiendo.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0974": {
+    "en": "This item has no answer to check.",
+    "es": "Este elemento no tiene respuesta que comprobar.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0975": {
+    "en": "The stored answer does not match the choices.",
+    "es": "La respuesta guardada no coincide con las opciones.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0976": {
+    "en": "The AI did not return a usable answer set.",
+    "es": "La IA no devolvió un conjunto de respuestas utilizable.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0977": {
+    "en": "The AI did not return a usable answer letter.",
+    "es": "La IA no devolvió una letra de respuesta utilizable.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0978": {
+    "en": "Only multiple-choice, true/false, multi-select or numeric answers can be checked.",
+    "es": "Solo se pueden comprobar respuestas de opción múltiple, verdadero/falso, selección múltiple o numéricas.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0979": {
+    "en": "The AI did not return a usable numeric answer.",
+    "es": "La IA no devolvió una respuesta numérica utilizable.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0980": {
+    "en": "Only question notes can be verified.",
+    "es": "Solo se pueden verificar notas de pregunta.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0981": {
+    "en": "This note has no stored answer to compare.",
+    "es": "Esta nota no tiene una respuesta guardada para comparar.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0982": {
+    "en": "This note has no numeric calculation or answer formula to check.",
+    "es": "Esta nota no tiene cálculo numérico ni fórmula de respuesta que comprobar.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0983": {
+    "en": "Choose a Markdown note.",
+    "es": "Elige una nota Markdown.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0984": {
+    "en": "OpenCode is not running",
+    "es": "OpenCode no está en marcha",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0985": {
+    "en": "Open AI settings",
+    "es": "Abrir ajustes de IA",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0986": {
+    "en": "Choose a model from the fetched list, or type a model name.",
+    "es": "Elige un modelo de la lista obtenida o escribe el nombre de un modelo.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0987": {
+    "en": "This note does not look like a lecture transcript. Add `transcript: true` or use Generate practice from this note.",
+    "es": "Esta nota no parece una transcripción de clase. Añade `transcript: true` o usa la opción de generar práctica desde esta nota.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0988": {
+    "en": "Could not create the questions.",
+    "es": "No se pudieron crear las preguntas.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0989": {
+    "en": "Turn on MCQ Tracker to import questions.",
+    "es": "Activa MCQ Tracker para importar preguntas.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0990": {
+    "en": "This build cannot read the clipboard. Copy the generated Markdown and use Quick add questions instead.",
+    "es": "Esta versión no puede leer el portapapeles. Copia el Markdown generado y usa la opción de añadir preguntas en su lugar.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0991": {
+    "en": "The clipboard is empty. Copy the generated Markdown first.",
+    "es": "El portapapeles está vacío. Copia primero el Markdown generado.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0992": {
+    "en": "No note-quiz blocks were found on the clipboard.",
+    "es": "No se encontraron bloques de cuestionario de nota en el portapapeles.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0993": {
+    "en": "No study bundle was found at the vault root.",
+    "es": "No se encontró ningún paquete de estudio en la raíz del vault.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0994": {
+    "en": "That .apkg file is not in the vault.",
+    "es": "Ese archivo .apkg no está en el vault.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0995": {
+    "en": "That PDF is not in the vault. Choose it from this device instead, or add it to the vault.",
+    "es": "Ese PDF no está en el vault. Elígelo desde este dispositivo o añádelo al vault.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0996": {
+    "en": "That QTI archive is not in the vault.",
+    "es": "Ese archivo QTI no está en el vault.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_0997": {
+    "en": "OpenCode could not be restarted: {detail}",
+    "es": "No se pudo reiniciar OpenCode: {detail}",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "detail"
+    ]
+  },
+  "plugin_0998": {
+    "en": "Could not create the card \"{front}\".",
+    "es": "No se pudo crear la tarjeta «{front}».",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "front"
+    ]
+  },
+  "plugin_0999": {
+    "en": "\"{path}\" is not in the vault.",
+    "es": "«{path}» no está en el vault.",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "path"
+    ]
+  },
+  "plugin_1000": {
+    "en": "Could not edit {path}.",
+    "es": "No se pudo editar {path}.",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "path"
+    ]
+  },
+  "plugin_1001": {
+    "en": "The clipboard could not be read ({detail}). Copy the generated Markdown and try again.",
+    "es": "No se pudo leer el portapapeles ({detail}). Copia el Markdown generado e inténtalo de nuevo.",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "detail"
+    ]
+  },
+  "plugin_1002": {
+    "en": "That study bundle could not be read.",
+    "es": "No se pudo leer ese paquete de estudio.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1003": {
+    "en": "Open the deck in Anki and use File → Export → Notes in Plain Text; .apkg files are not opened by this plugin.",
+    "es": "Abre el mazo en Anki y usa Archivo → Exportar → Notas en texto sin formato; este plugin no abre archivos .apkg.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1004": {
+    "en": "This Obsidian build cannot read binary files from the vault.",
+    "es": "Esta versión de Obsidian no puede leer archivos binarios del vault.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1005": {
+    "en": "Choose the .apkg file exported by Anki.",
+    "es": "Elige el archivo .apkg exportado por Anki.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1006": {
+    "en": "Save the Moodle export as GIFT text (.txt or .gift); this plugin does not read that file type.",
+    "es": "Guarda la exportación de Moodle como texto GIFT (.txt o .gift); este plugin no lee ese tipo de archivo.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1007": {
+    "en": "Choose the .json file exported by CrowdAnki.",
+    "es": "Elige el archivo .json exportado por CrowdAnki.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1008": {
+    "en": "Choose the .xml or .zip file exported by your QTI quiz bank.",
+    "es": "Elige el archivo .xml o .zip exportado por tu banco de preguntas QTI.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1009": {
+    "en": "Choose the .xml file exported by Moodle.",
+    "es": "Elige el archivo .xml exportado por Moodle.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1010": {
+    "en": "Choose the .txt or .md FlashQuiz export.",
+    "es": "Elige la exportación de FlashQuiz en .txt o .md.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1011": {
+    "en": "Choose the .json QuizPort export.",
+    "es": "Elige la exportación de QuizPort en .json.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1012": {
+    "en": "Choose the .md Markdown quiz note.",
+    "es": "Elige la nota de cuestionario Markdown en .md.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1013": {
+    "en": "Choose the .pdf file printed from Quizlet.",
+    "es": "Elige el archivo .pdf impreso desde Quizlet.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1014": {
+    "en": "Choose a .md or .markdown file with a Markdown table.",
+    "es": "Elige un archivo .md o .markdown con una tabla Markdown.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1015": {
+    "en": "Choose a .csv, .tsv or .txt file. Spreadsheet and PDF files are not read directly.",
+    "es": "Elige un archivo .csv, .tsv o .txt. Las hojas de cálculo y los PDF no se leen directamente.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1016": {
+    "en": "Save the spreadsheet as CSV first; .xlsx, .xls, PDF and Word files are not read by this plugin.",
+    "es": "Guarda primero la hoja de cálculo como CSV; este plugin no lee archivos .xlsx, .xls, PDF ni Word.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1017": {
+    "en": "Nothing in this filter has front text to export to Mochi.",
+    "es": "Nada de este filtro tiene texto en el anverso para exportar a Mochi.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1018": {
+    "en": "Nothing in this filter can be exported in that format yet.",
+    "es": "Todavía no se puede exportar nada de este filtro en ese formato.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1019": {
+    "en": "none",
+    "es": "ninguno",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1020": {
+    "en": "Not quite. Correct answer: {answers}",
+    "es": "Casi. Respuesta correcta: {answers}",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "answers"
+    ]
+  },
+  "plugin_1021": {
+    "en": "Unsupported export format: {kind}.",
+    "es": "Formato de exportación no compatible: {kind}.",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "kind"
+    ]
+  },
+  "plugin_1022": {
+    "en": "Unsupported import format: {kind}.",
+    "es": "Formato de importación no compatible: {kind}.",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "kind"
+    ]
+  },
+  "plugin_1023": {
+    "en": "Unsupported LMS format: {kind}.",
+    "es": "Formato LMS no compatible: {kind}.",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "kind"
+    ]
+  },
+  "plugin_1024": {
+    "en": "Unsupported question-set format: {kind}.",
+    "es": "Formato de conjunto de preguntas no compatible: {kind}.",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "kind"
+    ]
+  },
+  "plugin_1025": {
+    "en": "Quiz source \"{source}\" was not found in the vault.",
+    "es": "No se encontró en el vault la fuente del cuestionario «{source}».",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "source"
+    ]
+  },
+  "plugin_1026": {
+    "en": "Quiz source note \"{path}\" was not found.",
+    "es": "No se encontró la nota de origen del cuestionario «{path}».",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "path"
+    ]
+  },
+  "plugin_1027": {
+    "en": "{path}: the note could not be read.",
+    "es": "{path}: no se pudo leer la nota.",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "path"
+    ]
+  },
+  "plugin_1028": {
+    "en": "{path}: duplicate card id \"{id}\" was skipped.",
+    "es": "{path}: se omitió el id de tarjeta duplicado «{id}».",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "id",
+      "path"
+    ]
+  },
+  "plugin_1029": {
+    "en": "{path}: no front/back separator found",
+    "es": "{path}: no se encontró separador entre anverso y reverso",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "path"
+    ]
+  },
+  "plugin_1030": {
+    "en": "{path} has no answer and was skipped.",
+    "es": "{path} no tiene respuesta y se omitió.",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "path"
+    ]
+  },
+  "plugin_1031.one": {
+    "en": "{count} QTI item had no usable answer",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} elemento QTI no tenía una respuesta utilizable"
+  },
+  "plugin_1031.other": {
+    "en": "{count} QTI items had no usable answer",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} elementos QTI no tenían una respuesta utilizable"
+  },
+  "plugin_1032.one": {
+    "en": "{count} printed question had no answer key",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} pregunta impresa no tenía clave de respuestas"
+  },
+  "plugin_1032.other": {
+    "en": "{count} printed questions had no answer key",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} preguntas impresas no tenían clave de respuestas"
+  },
+  "plugin_1033.one": {
+    "en": "{count} card had no front text and was skipped.",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} tarjeta no tenía texto en el anverso y se omitió."
+  },
+  "plugin_1033.other": {
+    "en": "{count} cards had no front text and was skipped.",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} tarjetas no tenían texto en el anverso y se omitieron."
+  },
+  "plugin_1034": {
+    "en": "Choose at least one PDF, or switch to another source.",
+    "es": "Elige al menos un PDF o cambia a otra fuente.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1035": {
+    "en": "could not be read",
+    "es": "no se pudo leer",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1036": {
+    "en": "Paste some source text first.",
+    "es": "Pega primero algo de texto de origen.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1037": {
+    "en": "Pasted text",
+    "es": "Texto pegado",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1038": {
+    "en": "No readable notes matched those folders. Choose a prompt, a PDF or pasted text instead.",
+    "es": "Ninguna nota legible coincide con esas carpetas. Elige un enunciado, un PDF o texto pegado.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1039": {
+    "en": "Write a question brief first, for example “10 SAT-style reading questions on social science”.",
+    "es": "Escribe primero un enunciado de las preguntas, por ejemplo «10 preguntas de lectura estilo SAT sobre ciencias sociales».",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1040": {
+    "en": "The AI returned no usable questions. Try a different brief, source or fewer types.",
+    "es": "La IA no devolvió preguntas utilizables. Prueba con otro enunciado, otra fuente o menos tipos.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1041": {
+    "en": "Select some text in the note first, or choose the whole note.",
+    "es": "Selecciona primero algo de texto en la nota o elige la nota completa.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1042": {
+    "en": "That note has no readable text to turn into cards.",
+    "es": "Esa nota no tiene texto legible para convertir en tarjetas.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1043": {
+    "en": "The AI returned no usable cards. Try a different prompt or source.",
+    "es": "La IA no devolvió tarjetas utilizables. Prueba con otro enunciado u otra fuente.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1044": {
+    "en": "There are no cards to insert.",
+    "es": "No hay tarjetas que insertar.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1045": {
+    "en": "Keep that note open in the editor to insert cards into it.",
+    "es": "Mantén esa nota abierta en el editor para insertar tarjetas en ella.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1046": {
+    "en": "The open editor cannot be read.",
+    "es": "No se puede leer el editor abierto.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1047": {
+    "en": "The open editor cannot be changed.",
+    "es": "No se puede cambiar el editor abierto.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1048": {
+    "en": "Turn on Flashcards to save a Spaced Repetition quiz.",
+    "es": "Activa Tarjetas para guardar un cuestionario de repetición espaciada.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1049": {
+    "en": "There are no usable cards to save as a Spaced Repetition quiz.",
+    "es": "No hay tarjetas utilizables para guardar como cuestionario de repetición espaciada.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1050": {
+    "en": "The Spaced Repetition quiz did not round-trip cleanly; nothing was written.",
+    "es": "El cuestionario de repetición espaciada no se reconstruyó correctamente; no se escribió nada.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1051": {
+    "en": "Text2Anki could not send the selection.",
+    "es": "Text2Anki no pudo enviar la selección.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1052": {
+    "en": "That source has no readable text to turn into cards.",
+    "es": "Esa fuente no tiene texto legible para convertir en tarjetas.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1053": {
+    "en": "The AI returned no usable cards. Try a different note or selection.",
+    "es": "La IA no devolvió tarjetas utilizables. Prueba con otra nota u otra selección.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1054": {
+    "en": "The generated cards could not be written to the vault.",
+    "es": "No se pudieron escribir las tarjetas generadas en el vault.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1055": {
+    "en": "Choose Fruitful, Unfruitful or Ignore.",
+    "es": "Elige Fructífero, Infructífero u Omitir.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1056": {
+    "en": "Write a thought first.",
+    "es": "Escribe primero un pensamiento.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1057": {
+    "en": "The whole-note review bar is shown.",
+    "es": "La barra de repaso de nota completa está visible.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1058": {
+    "en": "The whole-note review bar is hidden.",
+    "es": "La barra de repaso de nota completa está oculta.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1059": {
+    "en": "There are no items to write.",
+    "es": "No hay elementos que escribir.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1060": {
+    "en": "invalid choices",
+    "es": "opciones no válidas",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1061": {
+    "en": "This note is already a card; extract from a lecture or source note instead.",
+    "es": "Esta nota ya es una tarjeta; extrae de una nota de clase o de una fuente en su lugar.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1062": {
+    "en": "This note has `flashcards: false`, so nothing will be extracted. Change that property to true or remove it first.",
+    "es": "Esta nota tiene la propiedad `flashcards: false`, así que no se extraerá ninguna tarjeta. Cambia esa propiedad a true o quítala primero.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1063": {
+    "en": "Cards are off.",
+    "es": "Las tarjetas están desactivadas.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1064": {
+    "en": "{path} is not a PDF.",
+    "es": "{path} no es un PDF.",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "path"
+    ]
+  },
+  "plugin_1065": {
+    "en": "No selected PDF has enough readable text. {reasons}",
+    "es": "Ningún PDF seleccionado tiene suficiente texto legible. {reasons}",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "reasons"
+    ]
+  },
+  "plugin_1066": {
+    "en": "Folder: {name}",
+    "es": "Carpeta: {name}",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "name"
+    ]
+  },
+  "plugin_1067": {
+    "en": "course \"{course}\"",
+    "es": "asignatura «{course}»",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "course"
+    ]
+  },
+  "plugin_1068.one": {
+    "en": " {count} linked note added in traversal order.",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "count"
+    ],
+    "es": " Se añadió {count} nota vinculada en orden de recorrido."
+  },
+  "plugin_1068.other": {
+    "en": " {count} linked notes added in traversal order.",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "count"
+    ],
+    "es": " Se añadieron {count} notas vinculadas en orden de recorrido."
+  },
+  "plugin_1069": {
+    "en": "Parent node",
+    "es": "Nodo padre",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1070": {
+    "en": "New child",
+    "es": "Nuevo hijo",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1071": {
+    "en": "Node to rename",
+    "es": "Nodo a renombrar",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1072": {
+    "en": "New text",
+    "es": "Texto nuevo",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1073": {
+    "en": "Node to remove",
+    "es": "Nodo a eliminar",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1074": {
+    "en": "Node to move",
+    "es": "Nodo a mover",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1075": {
+    "en": "New parent",
+    "es": "Nuevo padre",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1076": {
+    "en": "Turn on Flashcards first.",
+    "es": "Activa primero Tarjetas.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1077": {
+    "en": "Turn on AI features in the plugin settings first.",
+    "es": "Activa primero las funciones de IA en los ajustes del plugin.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1078": {
+    "en": "Turn on AI features before converting handwriting.",
+    "es": "Activa las funciones de IA antes de convertir escritura a mano.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1079": {
+    "en": "OpenCode returned an empty reply.",
+    "es": "OpenCode devolvió una respuesta vacía.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1080": {
+    "en": "Unknown mind-map action.",
+    "es": "Acción de mapa mental desconocida.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1081": {
+    "en": "Choose an image in your vault first.",
+    "es": "Elige primero una imagen de tu vault.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1082": {
+    "en": "Add at least one mask: x, y, width, height, label.",
+    "es": "Añade al menos una máscara: x, y, width, height, label.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1083": {
+    "en": "What is hidden in the highlighted area?",
+    "es": "¿Qué está oculto en la zona resaltada?",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1084": {
+    "en": "Add at least one mask with a label.",
+    "es": "Añade al menos una máscara con una etiqueta.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1085": {
+    "en": "Could not log this skip.",
+    "es": "No se pudo registrar esta omisión.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1086": {
+    "en": "Marked high priority.",
+    "es": "Marcada como prioridad alta.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1087": {
+    "en": "Back to normal priority.",
+    "es": "De vuelta a prioridad normal.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1088": {
+    "en": "Table formulas evaluated.",
+    "es": "Fórmulas de la tabla evaluadas.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1089": {
+    "en": "Table formulas are already up to date.",
+    "es": "Las fórmulas de la tabla ya están al día.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1090": {
+    "en": "Turn on Flashcards before exporting a card archive.",
+    "es": "Activa Tarjetas antes de exportar un archivo de tarjetas.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1091": {
+    "en": "Open today",
+    "es": "Abrir Hoy",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1092": {
+    "en": "Repair review counters?",
+    "es": "¿Reparar los contadores de repaso?",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1093": {
+    "en": "This recalculates attempts, correct count, total time, streak and the latest-attempt fields from each note's append-only history. The next review date is not changed. Use it after a sync conflict or if the counters look wrong.",
+    "es": "Esto recalcula los intentos, el número de aciertos, el tiempo total, la racha y los campos del último intento a partir del historial de solo añadidos de cada nota. La próxima fecha de repaso no cambia. Úsalo tras un conflicto de sincronización o si los contadores parecen incorrectos.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1094": {
+    "en": "Repair counters",
+    "es": "Reparar contadores",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1095.one": {
+    "en": " after misses on {count} different day",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "count"
+    ],
+    "es": " tras fallos en {count} día distinto"
+  },
+  "plugin_1095.other": {
+    "en": " after misses on {count} different days",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "count"
+    ],
+    "es": " tras fallos en {count} días distintos"
+  },
+  "plugin_1096": {
+    "en": "Mark this question fixed?",
+    "es": "¿Marcar esta pregunta como arreglada?",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1097": {
+    "en": " since {when}",
+    "es": " desde {when}",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "when"
+    ]
+  },
+  "plugin_1098": {
+    "en": "This clears the needs-fixing flag{detail}{since}. Attempts, history and scheduling are unchanged.",
+    "es": "Esto quita la marca de necesita arreglo{detail}{since}. Los intentos, el historial y la programación no cambian.",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "detail",
+      "since"
+    ]
+  },
+  "plugin_1099": {
+    "en": "Mark fixed",
+    "es": "Marcar arreglada",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1100": {
+    "en": "Absence log",
+    "es": "Registro de ausencias",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1101": {
+    "en": "Course grades",
+    "es": "Notas de asignaturas",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1102": {
+    "en": "Lecture log",
+    "es": "Registro de clases",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1103": {
+    "en": "Reading library",
+    "es": "Biblioteca de lectura",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1104": {
+    "en": "Study goals",
+    "es": "Objetivos de estudio",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1105": {
+    "en": "Subject manager",
+    "es": "Gestor de asignaturas",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1106": {
+    "en": "Topic plans",
+    "es": "Planes de temas",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1107": {
+    "en": "The {model} model isn't downloaded yet. Run Audio: set up local transcription…",
+    "es": "El modelo {model} aún no está descargado. Ejecuta Audio: configurar la transcripción local…",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "model"
+    ]
+  },
+  "plugin_1108": {
+    "en": "Transcribing {title}... {elapsed} of {total}",
+    "es": "Transcribiendo {title}… {elapsed} de {total}",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "elapsed",
+      "title",
+      "total"
+    ]
+  },
+  "plugin_1109": {
+    "en": "column {n}",
+    "es": "columna {n}",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "n"
+    ]
+  },
+  "plugin_1110": {
+    "en": "{badge}. Open Today.",
+    "es": "{badge}. Abrir Hoy.",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "badge"
+    ]
+  },
+  "plugin_1111": {
+    "en": "Deleted “{name}”.",
+    "es": "Se eliminó «{name}».",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "name"
+    ]
+  },
+  "plugin_1112": {
+    "en": "Deleted it.",
+    "es": "Se eliminó.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1113": {
+    "en": "Updated “{name}”.",
+    "es": "Se actualizó «{name}».",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "name"
+    ]
+  },
+  "plugin_1114": {
+    "en": "{reason} The card changed after this answer was queued; this grade uses the stored answer from that time.",
+    "es": "{reason} La tarjeta cambió después de encolar esta respuesta; esta nota usa la respuesta guardada de ese momento.",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "reason"
+    ]
+  },
+  "plugin_1115": {
+    "en": "Turn on AI features under Settings, Global, Modules. Without AI, use the heading-based card option.",
+    "es": "Activa las funciones de IA en Ajustes, Global, Módulos. Sin IA, usa la opción de tarjetas basada en encabezados.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1116": {
+    "en": "\"{path}\" is not a folder inside the vault.",
+    "es": "«{path}» no es una carpeta dentro del vault.",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "path"
+    ]
+  },
+  "plugin_1117": {
+    "en": "the whole vault",
+    "es": "todo el vault",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1118": {
+    "en": "Settings backup needs the vault adapter, which is not available here.",
+    "es": "La copia de ajustes necesita el adaptador del vault, que no está disponible aquí.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1119": {
+    "en": "Choose a backup to restore.",
+    "es": "Elige una copia para restaurar.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1120": {
+    "en": "Settings restore needs the vault adapter, which is not available here.",
+    "es": "Restaurar los ajustes necesita el adaptador del vault, que no está disponible aquí.",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1121": {
+    "en": "Restore settings backup",
+    "es": "Restaurar copia de ajustes",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1122": {
+    "en": "Replace the current settings with {target}? A backup of the current settings is taken first.",
+    "es": "¿Sustituir los ajustes actuales por {target}? Primero se guarda una copia de los ajustes actuales.",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "target"
+    ]
+  },
+  "plugin_1123": {
+    "en": "Restore",
+    "es": "Restaurar",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1124": {
+    "en": "Duplicate import key",
+    "es": "Clave de importación duplicada",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1125": {
+    "en": "{source}: {reason}",
+    "es": "{source}: {reason}",
+    "ctx": "src/plugin.js",
+    "vars": [
+      "reason",
+      "source"
+    ]
+  },
+  "plugin_1126": {
+    "en": "import",
+    "es": "importación",
+    "ctx": "src/plugin.js",
+    "vars": []
+  },
+  "plugin_1127": {
+    "en": "Flagged",
+    "es": "Marcada",
+    "ctx": "src/plugin.js @1382",
+    "vars": []
+  },
+  "plugin_1128": {
+    "en": "Unflagged",
+    "es": "Desmarcada",
+    "ctx": "src/plugin.js @1382",
+    "vars": []
+  },
+  "plugin_1129": {
+    "en": "Calendar class",
+    "es": "Clase del calendario",
+    "ctx": "src/plugin.js @11156",
+    "vars": []
+  },
+  "plugin_1130": {
+    "en": "min {n}",
+    "es": "mín {n}",
+    "ctx": "src/plugin.js @8755",
+    "vars": [
+      "n"
+    ]
+  },
+  "plugin_1131": {
+    "en": "max {n}",
+    "es": "máx {n}",
+    "ctx": "src/plugin.js @8755",
+    "vars": [
+      "n"
+    ]
+  },
+  "plugin_1132": {
+    "en": "Clipboard unavailable.",
+    "es": "Portapapeles no disponible.",
+    "ctx": "src/plugin.js @2311",
+    "vars": []
+  },
+  "plugin_0900.one": {
+    "en": "{count} file",
+    "es": "{count} archivo",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0900.other": {
+    "en": "{count} files",
+    "es": "{count} archivos",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0901.one": {
+    "en": "{count} note",
+    "es": "{count} nota",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
+  },
+  "plugin_0901.other": {
+    "en": "{count} notes",
+    "es": "{count} notas",
+    "ctx": "plural",
+    "vars": [
+      "count"
+    ]
   }
 }

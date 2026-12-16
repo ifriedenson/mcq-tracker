@@ -1,1 +1,144 @@
-{}
+{
+ "calculus_0001": {
+  "en": "Enter a number.",
+  "es": "Escribe un número.",
+  "ctx": "calculus message",
+  "vars": []
+ },
+ "calculus_0002": {
+  "en": "“{raw}” is not a finite number.",
+  "es": "«{raw}» no es un número finito.",
+  "ctx": "calculus message",
+  "vars": [
+   "raw"
+  ]
+ },
+ "calculus_0003": {
+  "en": "Enter an expression to differentiate.",
+  "es": "Escribe una expresión para derivar.",
+  "ctx": "calculus message",
+  "vars": []
+ },
+ "calculus_0004": {
+  "en": "The point must be a finite number.",
+  "es": "El punto debe ser un número finito.",
+  "ctx": "calculus message",
+  "vars": []
+ },
+ "calculus_0005": {
+  "en": "The step must be a positive finite number.",
+  "es": "El paso debe ser un número finito positivo.",
+  "ctx": "calculus message",
+  "vars": []
+ },
+ "calculus_0006": {
+  "en": "The expression is not finite around {point}.",
+  "es": "La expresión no es finita cerca de {point}.",
+  "ctx": "calculus message",
+  "vars": [
+   "point"
+  ]
+ },
+ "calculus_0007": {
+  "en": "The slope at {point} is not finite.",
+  "es": "La pendiente en {point} no es finita.",
+  "ctx": "calculus message",
+  "vars": [
+   "point"
+  ]
+ },
+ "calculus_0008": {
+  "en": "Enter an expression to integrate.",
+  "es": "Escribe una expresión para integrar.",
+  "ctx": "calculus message",
+  "vars": []
+ },
+ "calculus_0009": {
+  "en": "Both bounds must be finite numbers.",
+  "es": "Ambos límites deben ser números finitos.",
+  "ctx": "calculus message",
+  "vars": []
+ },
+ "calculus_0010": {
+  "en": "The tolerance must be a positive finite number.",
+  "es": "La tolerancia debe ser un número finito positivo.",
+  "ctx": "calculus message",
+  "vars": []
+ },
+ "calculus_0011": {
+  "en": "The integral needed more samples than allowed.",
+  "es": "La integral necesitó más muestras de las permitidas.",
+  "ctx": "calculus message",
+  "vars": []
+ },
+ "calculus_0012": {
+  "en": "The expression is not finite between {low} and {high}.",
+  "es": "La expresión no es finita entre {low} y {high}.",
+  "ctx": "calculus message",
+  "vars": [
+   "high",
+   "low"
+  ]
+ },
+ "calculus_0013": {
+  "en": "{label} bounds must be whole numbers.",
+  "es": "Los límites de {label} deben ser números enteros.",
+  "ctx": "calculus message",
+  "vars": [
+   "label"
+  ]
+ },
+ "calculus_0014": {
+  "en": "That range has {terms} terms; the limit is {limit}.",
+  "es": "Ese rango tiene {terms} términos; el límite es {limit}.",
+  "ctx": "calculus message",
+  "vars": [
+   "limit",
+   "terms"
+  ]
+ },
+ "calculus_0015": {
+  "en": "Enter an expression to sum.",
+  "es": "Escribe una expresión para sumar.",
+  "ctx": "calculus message",
+  "vars": []
+ },
+ "calculus_0016": {
+  "en": "The expression is not finite at {x}.",
+  "es": "La expresión no es finita en {x}.",
+  "ctx": "calculus message",
+  "vars": [
+   "x"
+  ]
+ },
+ "calculus_0017": {
+  "en": "The sum is not finite.",
+  "es": "La suma no es finita.",
+  "ctx": "calculus message",
+  "vars": []
+ },
+ "calculus_0018": {
+  "en": "Enter an expression to multiply.",
+  "es": "Escribe una expresión para multiplicar.",
+  "ctx": "calculus message",
+  "vars": []
+ },
+ "calculus_0019": {
+  "en": "The product is not finite.",
+  "es": "El producto no es finito.",
+  "ctx": "calculus message",
+  "vars": []
+ },
+ "calculus_0020": {
+  "en": "Sum",
+  "es": "Suma",
+  "ctx": "calculus message",
+  "vars": []
+ },
+ "calculus_0021": {
+  "en": "Product",
+  "es": "Producto",
+  "ctx": "calculus message",
+  "vars": []
+ }
+}

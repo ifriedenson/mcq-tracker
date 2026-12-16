@@ -199,5 +199,59 @@
     "vars": [
       "path"
     ]
+  },
+  "paper-scanner_0032": {
+    "en": "That file is not a JPEG image.",
+    "es": "Ese archivo no es una imagen JPEG.",
+    "ctx": "thrown error @jpegSize",
+    "vars": []
+  },
+  "paper-scanner_0033": {
+    "en": "I couldn't read the JPEG dimensions.",
+    "es": "No se pudieron leer las dimensiones del JPEG.",
+    "ctx": "thrown error @jpegSize",
+    "vars": []
+  },
+  "paper-scanner_0034": {
+    "en": "Add at least one photo first.",
+    "es": "Añade primero al menos una foto.",
+    "ctx": "thrown error @buildPdf",
+    "vars": []
+  },
+  "paper-scanner_0035": {
+    "en": "An image is missing its width or height.",
+    "es": "A una imagen le falta el ancho o el alto.",
+    "ctx": "thrown error @buildPdf",
+    "vars": []
+  },
+  "paper-scanner_0036": {
+    "en": "That photo could not be opened.",
+    "es": "No se pudo abrir esa foto.",
+    "ctx": "thrown error @loadImage",
+    "vars": []
+  },
+  "paper-scanner_0037": {
+    "en": "This device cannot convert photos to JPEG.",
+    "es": "Este dispositivo no puede convertir fotos a JPEG.",
+    "ctx": "thrown error @toJpeg",
+    "vars": []
+  },
+  "paper-scanner_0038": {
+    "en": "The photo could not be converted.",
+    "es": "No se pudo convertir la foto.",
+    "ctx": "thrown error @toJpeg",
+    "vars": []
+  },
+  "paper-scanner_0039": {
+    "en": "Photo",
+    "es": "Foto",
+    "ctx": "photo name fallback @details",
+    "vars": []
+  },
+  "paper-scanner_0040": {
+    "en": "The photos could not be converted.",
+    "es": "No se pudieron convertir las fotos.",
+    "ctx": "error text @render",
+    "vars": []
   }
 }

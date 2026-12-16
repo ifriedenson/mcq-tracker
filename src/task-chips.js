@@ -7,6 +7,8 @@
  * line. Nothing here touches the vault; the plugin supplies the line edits.
  */
 const { str } = require("./util");
+const { t } = require("./strings");
+const { activeLocale } = require("./date-format");
 
 const TOKEN_PATTERNS = [
   { field: "due", re: /📅\s*(\d{4}-\d{2}-\d{2})/u },
@@ -43,20 +45,28 @@ function validDay(value) {
   return str(value);
 }
 
-/** "2026-11-19" -> "Nov 19"; anything else is shown as-is. */
+/** "2026-11-19" -> "Nov 19" in English, "19 nov" in Spanish; anything else is shown as-is. */
 function formatChipDate(value) {
   const key = validDay(value);
   if (!key) return str(value);
   const [year, month, day] = key.split("-").map(Number);
   const now = new Date();
   const sameYear = year === now.getFullYear();
-  return `${MONTHS[month - 1]} ${day}${sameYear ? "" : `, ${year}`}`;
+  try {
+    return new Intl.DateTimeFormat(activeLocale(), {
+      month: "short",
+      day: "numeric",
+      ...(sameYear ? {} : { year: "numeric" }),
+    }).format(new Date(year, month - 1, day, 12));
+  } catch (error) {
+    return `${MONTHS[month - 1]} ${day}${sameYear ? "" : `, ${year}`}`;
+  }
 }
 
 function repeatLabel(value) {
-  if (value === "day") return "daily";
-  if (value === "weekday") return "weekdays";
-  if (value === "week") return "weekly";
+  if (value === "day") return t("task-chips_0009");
+  if (value === "weekday") return t("task-chips_0010");
+  if (value === "week") return t("task-chips_0011");
   return str(value);
 }
 
@@ -81,12 +91,17 @@ function parseTaskLine(text) {
 }
 
 function chipLabel(field, value) {
-  if (field === "due") return `Due ${formatChipDate(value)}`;
+  if (field === "due") return t("task-chips_0004", { date: formatChipDate(value) });
   if (field === "time") return str(value);
-  if (field === "start") return `Starts ${formatChipDate(value)}`;
-  if (field === "scheduled") return `Scheduled ${formatChipDate(value)}`;
-  if (field === "repeat") return `Repeats ${repeatLabel(value)}`;
-  if (field === "priority") return "High priority";
+  if (field === "start") return t("task-chips_0005", { date: formatChipDate(value) });
+  if (field === "scheduled") return t("task-chips_0006", { date: formatChipDate(value) });
+  if (field === "repeat") {
+    if (value === "day") return t("task-chips_0001");
+    if (value === "weekday") return t("task-chips_0002");
+    if (value === "week") return t("task-chips_0003");
+    return t("task-chips_0007", { repeat: str(value) });
+  }
+  if (field === "priority") return t("task-chips_0008");
   return str(value);
 }
 
@@ -184,8 +199,8 @@ function decorateTaskLine(li, actions) {
     const chip = doc.createElement("button");
     chip.setAttribute("type", "button");
     chip.setAttribute("class", `qt-task-chip is-${token.field}`);
-    chip.setAttribute("title", token.field === "due" ? "Pick a date" : token.field === "priority" ? "Step priority" : chipLabel(token.field, token.value));
-    chip.setAttribute("aria-label", token.field === "due" ? `Change due date, currently ${token.value}` : token.field === "priority" ? "Step priority" : chipLabel(token.field, token.value));
+    chip.setAttribute("title", token.field === "due" ? t("task-chips_0012") : token.field === "priority" ? t("task-chips_0013") : chipLabel(token.field, token.value));
+    chip.setAttribute("aria-label", token.field === "due" ? t("task-chips_0014", { value: token.value }) : token.field === "priority" ? t("task-chips_0013") : chipLabel(token.field, token.value));
     chip.textContent = chipLabel(token.field, token.value);
     if (token.field === "due" && typeof actions.onDate === "function") {
       chip.addEventListener("click", () => actions.onDate());

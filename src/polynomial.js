@@ -1,4 +1,5 @@
 "use strict";
+const { t } = require("./strings");
 /*
  * Conservative polynomial equivalence for numeric/free-response answers.
  *
@@ -31,7 +32,7 @@ function normalize(text) {
 
 function tokenize(text) {
   const src = normalize(text);
-  if (!src) throw new Error("The expression is empty.");
+  if (!src) throw new Error(t("polynomial_0001"));
   const out = [];
   let i = 0;
   while (i < src.length) {
@@ -42,9 +43,9 @@ function tokenize(text) {
     }
     if (/[0-9.]/.test(ch)) {
       const match = NUMBER_RE.exec(src.slice(i));
-      if (!match) throw new Error(`Bad number near "${src.slice(i, i + 12)}".`);
+      if (!match) throw new Error(t("polynomial_0002", { near: src.slice(i, i + 12) }));
       const value = Number(match[0]);
-      if (!Number.isFinite(value)) throw new Error("The expression contains a number that is too large.");
+      if (!Number.isFinite(value)) throw new Error(t("polynomial_0003"));
       out.push({ type: "number", value });
       i += match[0].length;
       continue;
@@ -59,7 +60,7 @@ function tokenize(text) {
       i++;
       continue;
     }
-    throw new Error(`Unsupported character "${ch}" in the expression.`);
+    throw new Error(t("polynomial_0004", { char: ch }));
   }
   return insertImplicitMultiplication(out);
 }
@@ -67,7 +68,7 @@ function tokenize(text) {
 function insertImplicitMultiplication(tokens) {
   const out = [];
   const endsValue = (t) => !!t && (t.type === "number" || t.type === "variable" || t.type === ")");
-  const startsValue = (t) => !!t && (t.type === "number" || t.type === "variable" || t.type === "(");
+  const startsValue = (tok) => !!tok && (tok.type === "number" || tok.type === "variable" || tok.type === "(");
   for (const token of tokens) {
     if (endsValue(out[out.length - 1]) && startsValue(token)) out.push({ type: "*" });
     out.push(token);
@@ -81,13 +82,13 @@ function polynomial(terms) {
   for (const [exponent, coefficient] of terms || []) {
     const e = Number(exponent);
     const c = Number(coefficient);
-    if (!Number.isInteger(e) || e < 0 || e > MAX_DEGREE) throw new Error("The expression uses a power outside the supported 0-12 range.");
-    if (!Number.isFinite(c)) throw new Error("The expression contains a coefficient that is not finite.");
+    if (!Number.isInteger(e) || e < 0 || e > MAX_DEGREE) throw new Error(t("polynomial_0005"));
+    if (!Number.isFinite(c)) throw new Error(t("polynomial_0006"));
     const next = (map.get(e) || 0) + c;
     if (Math.abs(next) > EPSILON) map.set(e, next);
     else map.delete(e);
   }
-  if (map.size > MAX_TERMS) throw new Error("The expression has too many terms.");
+  if (map.size > MAX_TERMS) throw new Error(t("polynomial_0007"));
   return map;
 }
 
@@ -114,28 +115,28 @@ function multiply(a, b) {
   for (const [ea, ca] of a) {
     for (const [eb, cb] of b) {
       const exponent = ea + eb;
-      if (exponent > MAX_DEGREE) throw new Error(`The expanded expression is above degree ${MAX_DEGREE}.`);
+      if (exponent > MAX_DEGREE) throw new Error(t("polynomial_0008", { max: MAX_DEGREE }));
       const next = (out.get(exponent) || 0) + ca * cb;
       if (Math.abs(next) > EPSILON) out.set(exponent, next);
       else out.delete(exponent);
     }
-    if (out.size > MAX_TERMS) throw new Error("The expanded expression has too many terms.");
+    if (out.size > MAX_TERMS) throw new Error(t("polynomial_0009"));
   }
   return polynomial(out);
 }
 
 function divideByConstant(a, b) {
-  if (b.size !== 1 || !b.has(0)) throw new Error("Division by an expression containing x is not supported.");
+  if (b.size !== 1 || !b.has(0)) throw new Error(t("polynomial_0010"));
   const divisor = b.get(0);
-  if (!divisor) throw new Error("Division by zero is not supported.");
+  if (!divisor) throw new Error(t("polynomial_0011"));
   return polynomial([...a].map(([exponent, coefficient]) => [exponent, coefficient / divisor]));
 }
 
 function power(base, exponent) {
-  if (exponent.size !== 1 || !exponent.has(0)) throw new Error("The exponent must be a constant whole number.");
+  if (exponent.size !== 1 || !exponent.has(0)) throw new Error(t("polynomial_0012"));
   const n = exponent.get(0);
-  if (!Number.isInteger(n) || n < 0) throw new Error("The exponent must be a non-negative whole number.");
-  if (n > MAX_DEGREE) throw new Error(`The exponent must be between 0 and ${MAX_DEGREE}.`);
+  if (!Number.isInteger(n) || n < 0) throw new Error(t("polynomial_0013"));
+  if (n > MAX_DEGREE) throw new Error(t("polynomial_0014", { max: MAX_DEGREE }));
   let result = constant(1);
   for (let i = 0; i < n; i++) result = multiply(result, base);
   return result;
@@ -185,7 +186,7 @@ function parse(text) {
 
   function primary() {
     const token = peek();
-    if (!token) throw new Error("The expression is incomplete.");
+    if (!token) throw new Error(t("polynomial_0015"));
     if (token.type === "number") {
       at++;
       return constant(token.value);
@@ -197,15 +198,15 @@ function parse(text) {
     if (token.type === "(") {
       at++;
       const inner = expression();
-      if (!peek() || peek().type !== ")") throw new Error("A closing parenthesis is missing.");
+      if (!peek() || peek().type !== ")") throw new Error(t("polynomial_0016"));
       at++;
       return inner;
     }
-    throw new Error(`Unexpected "${token.type}" in the expression.`);
+    throw new Error(t("polynomial_0017", { token: token.type }));
   }
 
   const result = expression();
-  if (at !== tokens.length) throw new Error("Unexpected extra text after the expression.");
+  if (at !== tokens.length) throw new Error(t("polynomial_0018"));
   return result;
 }
 

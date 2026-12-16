@@ -9,6 +9,18 @@ const { shortDay, str } = require("./util");
 const { makeKeyboardClickable } = require("./view-helpers");
 const { t, tp } = require("./strings");
 
+/* Weekday labels are the calendar's own catalogue keys (Mon..Sun). */
+function weekdayLabel(name) {
+  if (name === "Mon") return t("calendar-model_0023");
+  if (name === "Tue") return t("calendar-model_0024");
+  if (name === "Wed") return t("calendar-model_0025");
+  if (name === "Thu") return t("calendar-model_0026");
+  if (name === "Fri") return t("calendar-model_0027");
+  if (name === "Sat") return t("calendar-model_0028");
+  if (name === "Sun") return t("calendar-model_0029");
+  return name;
+}
+
 function pct(value) {
   return value === null || value === undefined ? "—" : `${Math.round(Number(value) * 100)}%`;
 }
@@ -115,11 +127,11 @@ class StudyStatsView extends ItemView {
       card.createDiv({ cls: "qt-study-stat-value", text: String(value) });
       card.createDiv({ cls: "qt-study-stat-label", text: label });
     };
-    stat(data.totals.reviews, "Reviews");
-    stat(data.totals.cardReviews, "Card reviews");
-    stat(data.totals.studyDays, "Study days");
-    stat(data.metrics.memoryNow === null ? "—" : pct(data.metrics.memoryNow), "Memory now");
-    stat(data.leeches.length, "Leeches");
+    stat(data.totals.reviews, t("study-stats-view_0053"));
+    stat(data.totals.cardReviews, t("study-stats-view_0054"));
+    stat(data.totals.studyDays, t("study-stats-view_0055"));
+    stat(data.metrics.memoryNow === null ? "—" : pct(data.metrics.memoryNow), t("study-stats-view_0056"));
+    stat(data.leeches.length, t("study-stats-view_0057"));
 
     this.renderButtonMix(root, data);
     this.renderDurability(root, data);
@@ -152,22 +164,28 @@ class StudyStatsView extends ItemView {
     for (const bucket of mix.buckets) {
       const row = card.createDiv({ cls: "qt-study-stats-dist-row" });
       row.createSpan({ cls: "qt-study-stats-dist-label", text: bucket.rating.charAt(0).toUpperCase() + bucket.rating.slice(1) });
-      bar(row, bucket.count, max, `is-${bucket.rating}`, `${bucket.rating} reviews`);
+      bar(row, bucket.count, max, `is-${bucket.rating}`, t("study-stats-view_0058", { rating: bucket.rating }));
       row.createSpan({ cls: "qt-study-stats-dist-count", text: t("study-stats-view_0029", { count: bucket.count, share: pct(bucket.share) }) });
     }
     card.createDiv({ cls: "qt-hint", text: tp("study-stats-view_0030", mix.total, { rate: pct(mix.againRate) }) });
     const split = data.buttonMixByMaturity;
     if (split) {
       card.createDiv({ cls: "qt-study-stats-dist-title", text: t("study-stats-view_0008") });
-      const table = statsTable(card, "Again rate by maturity");
-      statsTableHead(table, ["Maturity", "Rated", "Again", "Again rate"]);
+      const table = statsTable(card, t("study-stats-view_0008"));
+      const labels = {
+        maturity: t("study-stats-view_0059"),
+        rated: t("study-stats-view_0060"),
+        again: t("study-stats-view_0061"),
+        rate: t("study-stats-view_0062"),
+      };
+      statsTableHead(table, [labels.maturity, labels.rated, labels.again, labels.rate]);
       for (const maturity of MATURITY_ORDER) {
         const bucket = split.byMaturity[maturity];
         const line = statsTableRow(table, "qt-study-stats-row is-mix");
-        labeledCell(line, "Maturity", data.retention.byMaturity[maturity].label, "", "rowheader");
-        labeledCell(line, "Rated", bucket.total);
-        labeledCell(line, "Again", bucket.again);
-        labeledCell(line, "Again rate", pct(bucket.againRate));
+        labeledCell(line, labels.maturity, data.retention.byMaturity[maturity].label, "", "rowheader");
+        labeledCell(line, labels.rated, bucket.total);
+        labeledCell(line, labels.again, bucket.again);
+        labeledCell(line, labels.rate, pct(bucket.againRate));
       }
     }
   }
@@ -220,7 +238,7 @@ class StudyStatsView extends ItemView {
     const head = grid.createDiv({ cls: "qt-study-stats-heatmap-head" });
     head.setAttr("role", "row");
     for (const label of ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]) {
-      head.createDiv({ text: label, attr: { role: "columnheader" } });
+      head.createDiv({ text: weekdayLabel(label), attr: { role: "columnheader" } });
     }
     for (const week of map.weeks) {
       const column = grid.createDiv({ cls: "qt-study-stats-heatmap-week" });
@@ -268,8 +286,14 @@ class StudyStatsView extends ItemView {
       card.createDiv({ cls: "qt-study-empty", text: t("study-stats-view_0014") });
       return;
     }
-    const table = statsTable(card, "Per-deck breakdown");
-    const labels = ["Deck", "Cards", "Reviews", "Retention", "Avg interval"];
+    const table = statsTable(card, t("study-stats-view_0013"));
+    const labels = [
+      t("study-stats-view_0063"),
+      t("study-stats-view_0064"),
+      t("study-stats-view_0053"),
+      t("study-stats-view_0065"),
+      t("study-stats-view_0066"),
+    ];
     statsTableHead(table, labels);
     for (const deck of data.decks) {
       const line = statsTableRow(table, "qt-study-stats-row");
@@ -287,21 +311,26 @@ class StudyStatsView extends ItemView {
   renderRetention(root, data) {
     const card = root.createDiv({ cls: "qt-study-card" });
     card.createEl("h3", { text: t("study-stats-view_0015") });
-    const table = statsTable(card, "True retention by maturity");
-    statsTableHead(table, ["Maturity", "Reviews", "Retention"]);
+    const table = statsTable(card, t("study-stats-view_0015"));
+    const labels = {
+      maturity: t("study-stats-view_0059"),
+      reviews: t("study-stats-view_0053"),
+      retention: t("study-stats-view_0065"),
+    };
+    statsTableHead(table, [labels.maturity, labels.reviews, labels.retention]);
     for (const id of MATURITY_ORDER) {
       const row = data.retention.byMaturity[id];
       const line = statsTableRow(table, "qt-study-stats-row");
-      labeledCell(line, "Maturity", row.label, "", "rowheader");
-      labeledCell(line, "Reviews", row.attempts);
-      const value = labeledCell(line, "Retention", undefined, "qt-study-stats-retention");
+      labeledCell(line, labels.maturity, row.label, "", "rowheader");
+      labeledCell(line, labels.reviews, row.attempts);
+      const value = labeledCell(line, labels.retention, undefined, "qt-study-stats-retention");
       value.createSpan({ text: pct(row.retention) });
-      bar(value, row.retention === null ? 0 : row.retention * 100, 100, "is-retention", `${row.label} retention`);
+      bar(value, row.retention === null ? 0 : row.retention * 100, 100, "is-retention", t("study-stats-view_0068", { label: row.label }));
     }
     const total = statsTableRow(table, "qt-study-stats-row is-total");
-    labeledCell(total, "Maturity", "All reviews", "", "rowheader");
-    labeledCell(total, "Reviews", data.retention.all.attempts);
-    labeledCell(total, "Retention", pct(data.retention.all.retention), "qt-study-stats-retention");
+    labeledCell(total, labels.maturity, t("study-stats-view_0067"), "", "rowheader");
+    labeledCell(total, labels.reviews, data.retention.all.attempts);
+    labeledCell(total, labels.retention, pct(data.retention.all.retention), "qt-study-stats-retention");
   }
 
   renderMemory(root, data) {
@@ -314,7 +343,7 @@ class StudyStatsView extends ItemView {
     const line = card.createDiv({ cls: "qt-study-stats-memory" });
     line.createDiv({ cls: "qt-study-stats-big", text: pct(data.metrics.memoryNow) });
     line.createDiv({ cls: "qt-study-row-meta", text: tp("study-stats-view_0042", data.metrics.memoryCards) });
-    bar(card, data.metrics.memoryNow * 100, 100, "is-memory", "Chance of recall now");
+    bar(card, data.metrics.memoryNow * 100, 100, "is-memory", t("study-stats-view_0069"));
   }
 
   renderDistributions(root, data) {
@@ -322,11 +351,11 @@ class StudyStatsView extends ItemView {
     card.createEl("h3", { text: t("study-stats-view_0018") });
     const grid = card.createDiv({ cls: "qt-study-stats-grid" });
     for (const [key, label] of [
-      ["seconds", "Answer time"],
-      ["intervals", "Interval"],
-      ["ease", "Ease"],
-      ["stability", "FSRS stability"],
-      ["difficulty", "FSRS difficulty"],
+      ["seconds", t("study-stats-view_0070")],
+      ["intervals", t("study-stats-view_0071")],
+      ["ease", t("study-stats-view_0072")],
+      ["stability", t("study-stats-view_0073")],
+      ["difficulty", t("study-stats-view_0074")],
     ]) {
       const block = grid.createDiv({ cls: "qt-study-stats-dist" });
       block.createDiv({ cls: "qt-study-stats-dist-title", text: label });
@@ -342,7 +371,7 @@ class StudyStatsView extends ItemView {
       for (const bucket of dist.buckets) {
         const row = block.createDiv({ cls: "qt-study-stats-dist-row" });
         row.createSpan({ cls: "qt-study-stats-dist-label", text: bucket.label });
-        bar(row, bucket.count, max, "is-dist", `${label}: ${bucket.label}`);
+        bar(row, bucket.count, max, "is-dist", t("study-stats-view_0075", { label, bucket: bucket.label }));
         row.createSpan({ cls: "qt-study-stats-dist-count", text: String(bucket.count) });
       }
     }
@@ -377,7 +406,7 @@ class StudyStatsView extends ItemView {
       const track = block.createDiv({ cls: "qt-study-stats-weekday-track" });
       const fill = track.createDiv({ cls: "qt-study-stats-weekday-fill" });
       if (fill.style) fill.style.height = `${Math.round((day.attempts / max) * 100)}%`;
-      block.createDiv({ cls: "qt-study-stats-weekday-label", text: day.label });
+      block.createDiv({ cls: "qt-study-stats-weekday-label", text: weekdayLabel(day.label) });
       block.createDiv({ cls: "qt-study-row-meta", text: pct(day.accuracy) });
     }
   }

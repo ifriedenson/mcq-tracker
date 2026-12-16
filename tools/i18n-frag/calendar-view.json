@@ -1035,13 +1035,21 @@
   "calendar-view_0162": {
     "en": "{action} {label}{suffix}",
     "ctx": "class event card aria-label composition",
-    "vars": ["action", "label", "suffix"],
+    "vars": [
+      "action",
+      "label",
+      "suffix"
+    ],
     "es": "{action} {label}{suffix}"
   },
   "calendar-view_0163": {
     "en": "{day}{term}{classes}",
     "ctx": "month day cell aria-label composition",
-    "vars": ["day", "term", "classes"],
+    "vars": [
+      "day",
+      "term",
+      "classes"
+    ],
     "es": "{day}{term}{classes}"
   },
   "calendar-view_0164": {
@@ -1071,13 +1079,19 @@
   "calendar-view_0168": {
     "en": "{count} {layer}",
     "ctx": "day dot title with layer count",
-    "vars": ["count", "layer"],
+    "vars": [
+      "count",
+      "layer"
+    ],
     "es": "{count} {layer}"
   },
   "calendar-view_0169": {
     "en": "{base}, {extra} more",
     "ctx": "day cell aria-label with overflow layer count",
-    "vars": ["base", "extra"],
+    "vars": [
+      "base",
+      "extra"
+    ],
     "es": "{base}, {extra} más"
   },
   "calendar-view_0170": {
@@ -1085,5 +1099,13 @@
     "ctx": "planner block meta when it overlaps a class",
     "vars": [],
     "es": "se solapa con una clase"
+  },
+  "calendar-view_0171": {
+    "en": "W{n}",
+    "es": "S{n}",
+    "ctx": "month cell week badge",
+    "vars": [
+      "n"
+    ]
   }
 }

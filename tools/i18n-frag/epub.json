@@ -36,5 +36,13 @@
     "ctx": "thrown error @156",
     "vars": [],
     "es": "Ese EPUB no tiene capítulos legibles."
+  },
+  "epub_0007": {
+    "en": "Chapter {n}",
+    "es": "Capítulo {n}",
+    "ctx": "chapter fallback title @153",
+    "vars": [
+      "n"
+    ]
   }
 }

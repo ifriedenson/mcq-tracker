@@ -1370,5 +1370,233 @@
     "vars": [
       "count"
     ]
+  },
+  "cards-import_0168": {
+    "en": "Front / term / question",
+    "es": "Anverso / término / pregunta",
+    "ctx": "generic mapping label @283",
+    "vars": []
+  },
+  "cards-import_0169": {
+    "en": "Back / definition / answer",
+    "es": "Reverso / definición / respuesta",
+    "ctx": "generic mapping label @284",
+    "vars": []
+  },
+  "cards-import_0170": {
+    "en": "Deck",
+    "es": "Mazo",
+    "ctx": "generic mapping label @285",
+    "vars": []
+  },
+  "cards-import_0171": {
+    "en": "Course",
+    "es": "Asignatura",
+    "ctx": "generic mapping label @286",
+    "vars": []
+  },
+  "cards-import_0172": {
+    "en": "Tags",
+    "es": "Etiquetas",
+    "ctx": "generic mapping label @287",
+    "vars": []
+  },
+  "cards-import_0173": {
+    "en": "Notes",
+    "es": "Notas",
+    "ctx": "generic mapping label @288",
+    "vars": []
+  },
+  "cards-import_0174": {
+    "en": "Card type",
+    "es": "Tipo de tarjeta",
+    "ctx": "generic mapping label @289",
+    "vars": []
+  },
+  "cards-import_0175": {
+    "en": "Column {n}",
+    "es": "Columna {n}",
+    "ctx": "column fallback header @394",
+    "vars": [
+      "n"
+    ]
+  },
+  "cards-import_0176": {
+    "en": "No Markdown table found. Add a header row and a | --- | separator row.",
+    "es": "No se encontró ninguna tabla Markdown. Añade una fila de encabezado y una fila separadora | --- |.",
+    "ctx": "parse error @539",
+    "vars": []
+  },
+  "cards-import_0177": {
+    "en": "{format} export",
+    "es": "exportación de {format}",
+    "ctx": "default source name @177",
+    "vars": [
+      "format"
+    ]
+  },
+  "cards-import_0178": {
+    "en": "Choices: {choices}",
+    "es": "Opciones: {choices}",
+    "ctx": "card notes @257",
+    "vars": [
+      "choices"
+    ]
+  },
+  "cards-import_0179": {
+    "en": "Question {number}: choices were found but no answer key entry.",
+    "es": "Pregunta {number}: se encontraron opciones, pero no hay entrada en la clave de respuestas.",
+    "ctx": "warning @1886",
+    "vars": [
+      "number"
+    ]
+  },
+  "cards-import_0180.one": {
+    "en": "Found {count} numbered question with choices, but no readable answer key. Print the Test view with the answer key included, or import the text export.",
+    "es": "Se encontró {count} pregunta numerada con opciones, pero no hay una clave de respuestas legible. Imprime la vista Test con la clave de respuestas incluida o importa la exportación de texto.",
+    "ctx": "quizlet error @2084",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-import_0180.other": {
+    "en": "Found {count} numbered questions with choices, but no readable answer key. Print the Test view with the answer key included, or import the text export.",
+    "es": "Se encontraron {count} preguntas numeradas con opciones, pero no hay una clave de respuestas legible. Imprime la vista Test con la clave de respuestas incluida o importa la exportación de texto.",
+    "ctx": "quizlet error @2084",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-import_0181": {
+    "en": "No term/definition pairs or answered questions were found. In Quizlet choose Print, then use the Flashcard or Test view with the answer key included, or import the text export instead.",
+    "es": "No se encontraron pares término/definición ni preguntas respondidas. En Quizlet elige Imprimir y luego usa la vista Flashcard o Test con la clave de respuestas incluida, o importa la exportación de texto.",
+    "ctx": "quizlet error @2089",
+    "vars": []
+  },
+  "cards-import_0182": {
+    "en": "No cards found.",
+    "es": "No se encontraron tarjetas.",
+    "ctx": "preview note @2456",
+    "vars": []
+  },
+  "cards-import_0183": {
+    "en": "Could not read that file.",
+    "es": "No se pudo leer ese archivo.",
+    "ctx": "preview note @2460",
+    "vars": []
+  },
+  "cards-import_0184": {
+    "en": " A PDF printed from Quizlet is also read from its text layer: choose Print, use the Flashcard or Test view with the answer key included, then pick the PDF from the vault or use Choose PDF from device. Scanned PDFs must be OCR'd first.",
+    "es": " Un PDF impreso desde Quizlet también se lee desde su capa de texto: elige Imprimir, usa la vista Flashcard o Test con la clave de respuestas incluida, luego elige el PDF del vault o usa Elegir PDF del dispositivo. Los PDF escaneados deben pasar antes por OCR.",
+    "ctx": "quizlet help suffix @2473",
+    "vars": []
+  },
+  "cards-import_0185": {
+    "en": " To bring in a whole package with its notes and basic scheduling metadata, choose Anki package (.apkg) instead.",
+    "es": " Para importar un paquete completo con sus notas y metadatos básicos de programación, elige en su lugar Paquete de Anki (.apkg).",
+    "ctx": "anki help suffix @2486",
+    "vars": []
+  },
+  "cards-import_0186": {
+    "en": "{count} created",
+    "es": "{count} creadas",
+    "ctx": "import summary @2508",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-import_0187": {
+    "en": "{count} media not imported",
+    "es": "{count} elementos multimedia no importados",
+    "ctx": "import summary @2510",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-import_0188.one": {
+    "en": " · {count} duplicate",
+    "es": " · {count} duplicada",
+    "ctx": "preview duplicates @2625",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-import_0188.other": {
+    "en": " · {count} duplicates",
+    "es": " · {count} duplicadas",
+    "ctx": "preview duplicates @2625",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-import_0189.one": {
+    "en": " · {count} issue",
+    "es": " · {count} problema",
+    "ctx": "preview issues @2626",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-import_0189.other": {
+    "en": " · {count} issues",
+    "es": " · {count} problemas",
+    "ctx": "preview issues @2626",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-import_0190.one": {
+    "en": "{count} card ready{duplicates}{issues}. Choose a duplicate mode, then import.",
+    "es": "{count} tarjeta lista{duplicates}{issues}. Elige un modo para duplicados y luego importa.",
+    "ctx": "preview ready @2627",
+    "vars": [
+      "count",
+      "duplicates",
+      "issues"
+    ]
+  },
+  "cards-import_0190.other": {
+    "en": "{count} cards ready{duplicates}{issues}. Choose a duplicate mode, then import.",
+    "es": "{count} tarjetas listas{duplicates}{issues}. Elige un modo para duplicados y luego importa.",
+    "ctx": "preview ready @2627",
+    "vars": [
+      "count",
+      "duplicates",
+      "issues"
+    ]
+  },
+  "cards-import_0191": {
+    "en": "Could not preview that import.",
+    "es": "No se pudo previsualizar esa importación.",
+    "ctx": "preview error @2630",
+    "vars": []
+  },
+  "cards-import_0192": {
+    "en": "Export failed.",
+    "es": "La exportación falló.",
+    "ctx": "export error @2784",
+    "vars": []
+  },
+  "cards-import_0193": {
+    "en": "That PDF could not be read.",
+    "es": "No se pudo leer ese PDF.",
+    "ctx": "device PDF read error @2580",
+    "vars": []
+  },
+  "cards-import_0194.one": {
+    "en": "Previewing {count} card.",
+    "es": "Vista previa de {count} tarjeta.",
+    "ctx": "preview note @2456",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-import_0194.other": {
+    "en": "Previewing {count} cards.",
+    "es": "Vista previa de {count} tarjetas.",
+    "ctx": "preview note @2456",
+    "vars": [
+      "count"
+    ]
   }
 }

@@ -207,5 +207,41 @@
       "good",
       "easy"
     ]
+  },
+  "mixed-review_0032": {
+    "en": "Question",
+    "es": "Pregunta",
+    "ctx": "mixed-review",
+    "vars": []
+  },
+  "mixed-review_0033": {
+    "en": "Vocabulary",
+    "es": "Vocabulario",
+    "ctx": "mixed-review",
+    "vars": []
+  },
+  "mixed-review_0034": {
+    "en": "Flashcard",
+    "es": "Tarjeta",
+    "ctx": "mixed-review",
+    "vars": []
+  },
+  "mixed-review_0035": {
+    "en": "Definition",
+    "es": "Definición",
+    "ctx": "mixed-review",
+    "vars": []
+  },
+  "mixed-review_0036": {
+    "en": "*This card has no front.*",
+    "es": "*Esta tarjeta no tiene anverso.*",
+    "ctx": "mixed-review",
+    "vars": []
+  },
+  "mixed-review_0037": {
+    "en": "*This card has no answer.*",
+    "es": "*Esta tarjeta no tiene respuesta.*",
+    "ctx": "mixed-review",
+    "vars": []
   }
 }

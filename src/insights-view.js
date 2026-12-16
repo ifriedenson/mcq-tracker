@@ -18,21 +18,47 @@ const { t, tp } = require("./strings");
 
 /* ------------------------------------------- weak spots and error log */
 
-const ADAPTIVE_FACET_LABELS = {
-  skill: "Skill",
-  unit: "Unit",
-  topic: "Topic",
-  subtopic: "Subtopic",
-  test: "Test",
-  exam: "Exam",
-  course: "Course",
-  section: "Section",
-  tags: "Tag",
+/* Catalogue keys for the adaptive facet kinds (shared with Practice). */
+const ADAPTIVE_FACET_KEYS = {
+  skill: "practice-view_0392",
+  unit: "practice-view_0393",
+  topic: "insights-view_0241",
+  subtopic: "insights-view_0242",
+  test: "practice-view_0389",
+  exam: "insights-view_0243",
+  course: "practice-view_0388",
+  section: "practice-view_0390",
+  tags: "insights-view_0244",
 };
+
+/** Display name for one adaptive facet kind in the live language. */
+function adaptiveFacetLabel(kind) {
+  const key = ADAPTIVE_FACET_KEYS[kind];
+  return key ? t(key) : kind; // i18n-allow-dynamic: key comes from the table above
+}
+
+/* Default English confidence labels stored in settings; the display shows the
+   translated default while any custom label the learner typed stays as typed. */
+const CONFIDENCE_DEFAULT_KEYS = {
+  "Guessing": "analytics_conf_1",
+  "Probably Right": "analytics_conf_2",
+  "Confident": "analytics_conf_3",
+};
+
+/** The dashboard calibration with the default confidence labels in the live language. */
+function localizedCalibration(data) {
+  const calibration = data && data.calibration;
+  if (!calibration || !Array.isArray(calibration.buckets)) return data;
+  const buckets = calibration.buckets.map((bucket) => {
+    const key = CONFIDENCE_DEFAULT_KEYS[bucket.label];
+    return key ? Object.assign({}, bucket, { label: t(key) }) : bucket; // i18n-allow-dynamic: key comes from CONFIDENCE_DEFAULT_KEYS above
+  });
+  return Object.assign({}, data, { calibration: Object.assign({}, calibration, { buckets }) });
+}
 
 /** A ranked facet as a readable row name, with its course when it has one. */
 function adaptiveFacetName(row) {
-  const label = ADAPTIVE_FACET_LABELS[row.kind] || row.kind;
+  const label = adaptiveFacetLabel(row.kind);
   const scope = row.scopeLabel || row.scope;
   return scope && row.kind !== "course" ? `${label}: ${row.value} · ${scope}` : `${label}: ${row.value}`;
 }
@@ -57,7 +83,7 @@ function adaptiveFocusRows(questions, scoped, limit) {
     .slice(0, Math.max(1, Number(limit) || 6))
     .map((row) => ({
       ...row,
-      label: ADAPTIVE_FACET_LABELS[row.kind] || row.kind,
+      label: adaptiveFacetLabel(row.kind),
       scopeLabel: courseNames.get(row.scope) || row.scope,
       pool: scoped.filter((question) =>
         facetsOf(question).some((facet) => facet.kind === row.kind && facet.value === row.value && facet.scope === row.scope)
@@ -438,7 +464,7 @@ class InsightsView extends ItemView {
     for (let i = 0; i < 5; i++) legend.createSpan({ cls: `qt-dash-day is-level-${i}` });
     legend.createSpan({ cls: "qt-hint", text: t("insights-view_0016") });
 
-    renderCalibration(root, data);
+    renderCalibration(root, localizedCalibration(data));
     renderRetention(root, data);
 
     const chips = root.createDiv({ cls: "qt-chips", attr: { role: "group", "aria-label": t("insights-view_0017") } });
@@ -470,7 +496,7 @@ class InsightsView extends ItemView {
           pct: Math.round((minutes / max) * 100),
           band: "is-high",
           label: t("insights-view_0019", { course }),
-          valueText: `${minutes} minute${minutes === 1 ? "" : "s"}`,
+          valueText: tp("insights-view_0239", minutes),
         });
       }
     }
@@ -732,7 +758,8 @@ class InsightsView extends ItemView {
       for (const row of progress.courses) {
         const line = list.createDiv({ cls: "qt-ins-row qt-dash-course" });
         const main = line.createDiv({ cls: "qt-ins-main" });
-        main.createDiv({ cls: "qt-ins-name", text: row.course });
+        const courseName = row.course === "No course" ? t("insights-view_0240") : row.course;
+        main.createDiv({ cls: "qt-ins-name", text: courseName });
         main.createDiv({
           cls: "qt-hint",
           text: row.attempts
@@ -743,7 +770,7 @@ class InsightsView extends ItemView {
         paintMeter(line, {
           pct: Math.round((row.accuracy || 0) * 100),
           band,
-          label: t("insights-view_0184", { course: row.course }),
+          label: t("insights-view_0184", { course: courseName }),
           text: fmtPct(row.accuracy),
           valueText: row.accuracy === null ? t("insights-view_0185") : fmtPct(row.accuracy),
         });
@@ -798,7 +825,7 @@ class InsightsView extends ItemView {
     const row = box.createDiv({ cls: "qt-row qt-small-row" });
     if (next.due) row.createEl("button", { text: t("insights-view_0108", { due: next.due }), cls: "mod-cta" }).addEventListener("click", () => p.practiceWith({}, "due"));
     if (next.fresh) row.createEl("button", { text: t("insights-view_0109", { fresh: next.fresh }) }).addEventListener("click", () => p.practiceWith({}, "unseen"));
-    if (cards.length) row.createEl("button", { text: next.dueCards ? "Review flashcards" : "Open flashcards" }).addEventListener("click", () => p.activateCards());
+    if (cards.length) row.createEl("button", { text: next.dueCards ? t("insights-view_0245") : t("insights-view_0246") }).addEventListener("click", () => p.activateCards());
 
     root.createDiv({ cls: "qt-hint qt-dash-privacy", text: t("insights-view_0049") });
   }
@@ -819,8 +846,8 @@ class InsightsView extends ItemView {
       root.createDiv({
         cls: "qt-hint",
         text: scoped.length
-          ? "Answer a few questions and the areas Adaptive mastery would target appear here."
-          : "No questions in this scope yet.",
+          ? t("insights-view_0229")
+          : t("insights-view_0230"),
       });
       return;
     }
@@ -830,10 +857,10 @@ class InsightsView extends ItemView {
       const main = line.createDiv({ cls: "qt-ins-main" });
       main.createDiv({ cls: "qt-ins-name", text: adaptiveFacetName(row) });
       const facts = [
-        `${row.attempts} attempt${row.attempts === 1 ? "" : "s"} over ${row.questions} question${row.questions === 1 ? "" : "s"}`,
+        tp("insights-view_0225", row.attempts, { questions: tp("insights-view_0226", row.questions) }),
       ];
-      if (row.skipped) facts.push(`${row.skipped} skipped`);
-      if (row.pace !== null && row.pace !== undefined) facts.push(`${Math.round(row.pace * 100)}% of target time`);
+      if (row.skipped) facts.push(t("insights-view_0227", { count: row.skipped }));
+      if (row.pace !== null && row.pace !== undefined) facts.push(t("insights-view_0228", { pct: Math.round(row.pace * 100) }));
       main.createDiv({ cls: "qt-hint", text: facts.join(" · ") });
       const band = row.effective < 0.6 ? "is-low" : row.effective < 0.8 ? "is-mid" : "is-high";
       paintMeter(line, {
@@ -910,12 +937,12 @@ class InsightsView extends ItemView {
       const name = this.field === "folder" ? folderLabel(r.value, st.questionFolder) : r.value;
       main.createDiv({ cls: "qt-ins-name", text: name });
       const delta = trendDelta(trends.get(r.value));
-      const trendText = delta === null ? "" : delta === 0 ? " · steady lately" : ` · ${delta > 0 ? "up" : "down"} ${Math.abs(delta)} points in the last 2 weeks`;
+      const trendText = delta === null ? "" : delta === 0 ? t("insights-view_0231") : delta > 0 ? t("insights-view_0232", { points: Math.abs(delta) }) : t("insights-view_0233", { points: Math.abs(delta) });
       main.createDiv({
         cls: "qt-hint",
         text: r.attempts
-          ? `${r.notes} note${r.notes === 1 ? "" : "s"} · ${r.seen} tried · ${fmtClock(Math.round(r.avgSeconds))} on average${trendText}`
-          : `${r.notes} note${r.notes === 1 ? "" : "s"} · not tried yet`,
+          ? `${tp("insights-view_0234", r.notes)} · ${t("insights-view_0235", { seen: r.seen, avg: fmtClock(Math.round(r.avgSeconds)) })}${trendText}`
+          : `${tp("insights-view_0234", r.notes)} · ${t("insights-view_0236")}`,
       });
       const band = r.accuracy === null ? "" : r.accuracy < 0.6 ? "is-low" : r.accuracy < 0.8 ? "is-mid" : "is-high";
       paintMeter(row, {
@@ -923,7 +950,7 @@ class InsightsView extends ItemView {
         band,
         label: t("insights-view_0056", { name }),
         text: fmtPct(r.accuracy),
-        valueText: r.accuracy === null ? "not tried yet" : fmtPct(r.accuracy),
+        valueText: r.accuracy === null ? t("insights-view_0236") : fmtPct(r.accuracy),
       });
       const go = row.createEl("button", { text: t("insights-view_0057") });
       go.addEventListener("click", () => p.practiceWith({ [this.field]: [r.value] }, "smart"));
@@ -1141,7 +1168,7 @@ class InsightsView extends ItemView {
     const chart = root.createDiv({ cls: "qt-trend" });
     for (const w of weeks) {
       const col = chart.createDiv({ cls: "qt-trend-col" });
-      col.setAttr("title", w.attempts ? `Week of ${w.start}: ${fmtPct(w.accuracy)} of ${w.attempts} attempts` : `Week of ${w.start}: no attempts`);
+      col.setAttr("title", w.attempts ? t("insights-view_0237", { start: w.start, pct: fmtPct(w.accuracy), attempts: w.attempts }) : t("insights-view_0238", { start: w.start }));
       const bar = col.createDiv({ cls: "qt-trend-bar" });
       const band = w.accuracy === null ? "" : w.accuracy < 0.6 ? "is-low" : w.accuracy < 0.8 ? "is-mid" : "is-high";
       bar.createDiv({ cls: `qt-meter-fill ${band}` }).setCssProps({ "--qt-pct": `${Math.round((w.accuracy || 0) * 100)}%` });

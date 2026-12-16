@@ -48,10 +48,10 @@
     "es": "Lee el texto del documento en local, sugiere si es de opción múltiple, respuesta libre, tarjetas o notas de clase, y explica por qué. No se envía nada a ningún sitio ni se escribe nada hasta que elijas un importador."
   },
   "document-review-modal_0009": {
-    "en": "Image-only scans need OCR before this step. If the PDF has no text layer, this will stop and say so instead of guessing.",
-    "ctx": "prop text: @66",
-    "vars": [],
-    "es": "Los escaneos solo de imagen necesitan OCR antes de este paso. Si el PDF no tiene capa de texto, el proceso se detendrá y lo indicará en lugar de adivinar."
+    "en": "No file chosen",
+    "es": "Ningún archivo elegido",
+    "ctx": "file picker default @41",
+    "vars": []
   },
   "document-review-modal_0010": {
     "en": "Cancel",

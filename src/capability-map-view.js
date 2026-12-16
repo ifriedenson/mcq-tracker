@@ -60,7 +60,7 @@ class CapabilityMapView extends ItemView {
       const list = section.createEl("ul", { cls: "qt-capability-list" });
       for (const item of group.items) {
         const row = list.createEl("li", { cls: "qt-capability-row" });
-        const label = item.needsAi ? `${item.label} (needs AI)` : item.label;
+        const label = item.needsAi ? t("capability-map-view_0005", { label: item.label }) : item.label;
         const button = row.createEl("button", { cls: "qt-capability-item", text: label, attr: { type: "button" } });
         button.addEventListener("click", () => this.runItem(item));
         row.createDiv({ cls: "qt-capability-plain", text: item.plain });

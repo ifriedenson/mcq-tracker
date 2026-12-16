@@ -1,1 +1,49 @@
-{}
+{
+  "quiz-clipboard_0001": {
+    "en": "No note-quiz blocks were found on the clipboard. Copy the Markdown your AI generated, including the ```note-quiz fences, then try again.",
+    "es": "No se encontraron bloques note-quiz en el portapapeles. Copia el Markdown que generó tu IA, incluidas las vallas ```note-quiz, e inténtalo de nuevo.",
+    "ctx": "quiz-clipboard",
+    "vars": []
+  },
+  "quiz-clipboard_0002": {
+    "en": "Block {number} has no question. Add question: \"…\".",
+    "es": "El bloque {number} no tiene pregunta. Añade question: «…».",
+    "ctx": "quiz-clipboard",
+    "vars": [
+      "number"
+    ]
+  },
+  "quiz-clipboard_0003": {
+    "en": "Block {number} has an unsupported type \"{type}\". Use choice or text.",
+    "es": "El bloque {number} tiene un tipo no admitido «{type}». Usa choice o text.",
+    "ctx": "quiz-clipboard",
+    "vars": [
+      "number",
+      "type"
+    ]
+  },
+  "quiz-clipboard_0004": {
+    "en": "Block {number} needs at least two options.",
+    "es": "El bloque {number} necesita al menos dos opciones.",
+    "ctx": "quiz-clipboard",
+    "vars": [
+      "number"
+    ]
+  },
+  "quiz-clipboard_0005": {
+    "en": "Block {number} has no answer that matches one of its options.",
+    "es": "El bloque {number} no tiene una respuesta que coincida con alguna de sus opciones.",
+    "ctx": "quiz-clipboard",
+    "vars": [
+      "number"
+    ]
+  },
+  "quiz-clipboard_0006": {
+    "en": "Block {number} has no answers. Add answers: or answer:.",
+    "es": "El bloque {number} no tiene respuestas. Añade answers: o answer:.",
+    "ctx": "quiz-clipboard",
+    "vars": [
+      "number"
+    ]
+  }
+}

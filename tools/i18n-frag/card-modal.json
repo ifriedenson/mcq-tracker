@@ -336,5 +336,83 @@
     "es": "¿Qué debe preguntar la tarjeta?",
     "ctx": "pass-2 conversion (human)",
     "vars": []
+  },
+  "card-modal_0057": {
+    "en": "Term",
+    "es": "Término",
+    "ctx": "vocab front label @152",
+    "vars": []
+  },
+  "card-modal_0058": {
+    "en": "Definition",
+    "es": "Definición",
+    "ctx": "vocab back label @153",
+    "vars": []
+  },
+  "card-modal_0059": {
+    "en": "New source-anchored recall",
+    "es": "Nuevo recuerdo anclado a una fuente",
+    "ctx": "modal title @32",
+    "vars": []
+  },
+  "card-modal_0060": {
+    "en": "New card",
+    "es": "Tarjeta nueva",
+    "ctx": "modal title @32",
+    "vars": []
+  },
+  "card-modal_0061": {
+    "en": "(front)",
+    "es": "(anverso)",
+    "ctx": "preview placeholder @228",
+    "vars": []
+  },
+  "card-modal_0062": {
+    "en": "(back)",
+    "es": "(reverso)",
+    "ctx": "preview placeholder @229",
+    "vars": []
+  },
+  "card-modal_0063": {
+    "en": "**Front**",
+    "es": "**Anverso**",
+    "ctx": "preview heading @233",
+    "vars": []
+  },
+  "card-modal_0064": {
+    "en": "**Back**",
+    "es": "**Reverso**",
+    "ctx": "preview heading @233",
+    "vars": []
+  },
+  "card-modal_0065": {
+    "en": "**Term**",
+    "es": "**Término**",
+    "ctx": "preview heading @230",
+    "vars": []
+  },
+  "card-modal_0066": {
+    "en": "**Definition**",
+    "es": "**Definición**",
+    "ctx": "preview heading @230",
+    "vars": []
+  },
+  "card-modal_0067": {
+    "en": "**Cloze**",
+    "es": "**Cloze**",
+    "ctx": "preview heading @231",
+    "vars": []
+  },
+  "card-modal_0068": {
+    "en": "The back is used for the answer side.",
+    "es": "El reverso se usa como respuesta.",
+    "ctx": "preview quote @231",
+    "vars": []
+  },
+  "card-modal_0069": {
+    "en": "Also reviewed in reverse",
+    "es": "También se repasa al revés",
+    "ctx": "preview note @232",
+    "vars": []
   }
 }

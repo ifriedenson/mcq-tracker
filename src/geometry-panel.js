@@ -41,7 +41,7 @@ function addGeometryObject(type, first, second, polygonText, third, sourceA, sou
     else object = geometry.addSegment(this.geometryModel, first, second);
     this.persistGeometryState();
     this.render();
-    this.announceGeometry(t("geometry-panel_0023", { type: object.type }));
+    this.announceGeometry(t("geometry-panel_0023", { type: geometry.typeLabel(object.type) }));
     return { ok: true, object };
   } catch (e) {
     return this.failGeometry(e);
@@ -54,7 +54,7 @@ function renderTransformForm(view, root) {
   const sourceWrap = form.createEl("label", { cls: "qt-ref-graph-bound" });
   sourceWrap.createSpan({ text: t("geometry-panel_0002") });
   const source = sourceWrap.createEl("select", { cls: "qt-ref-amount", attr: { "aria-label": t("geometry-panel_0003") } });
-  for (const object of view.geometryModel.objects) source.createEl("option", { text: t("geometry-panel_0008", { type: object.type, label: object.label || object.id }), value: object.id });
+  for (const object of view.geometryModel.objects) source.createEl("option", { text: t("geometry-panel_0008", { type: geometry.typeLabel(object.type), label: object.label || object.id }), value: object.id });
   const kindWrap = form.createEl("label", { cls: "qt-ref-graph-bound" });
   kindWrap.createSpan({ text: t("geometry-panel_0004") });
   const kind = kindWrap.createEl("select", { cls: "qt-ref-amount", attr: { "aria-label": t("geometry-panel_0005") } });
@@ -75,6 +75,19 @@ function renderTransformForm(view, root) {
     .addEventListener("click", () => view.addGeometryTransform(source.value, kind.value, dx.value, dy.value, degrees.value, factor.value));
 }
 
+const TRANSFORM_KIND_KEYS = {
+  translate: "geometry-panel_0024",
+  rotate: "geometry-panel_0025",
+  reflectX: "geometry-panel_0026",
+  reflectY: "geometry-panel_0027",
+  dilate: "geometry-panel_0028",
+};
+
+function transformKindLabel(kind) {
+  const key = TRANSFORM_KIND_KEYS[kind];
+  return key ? t(key) : String(kind); // i18n-allow-dynamic: kind selects its shipped label key
+}
+
 function addGeometryTransform(source, kind, dx, dy, degrees, factor) {
   try {
     const params = kind === "translate"
@@ -83,7 +96,7 @@ function addGeometryTransform(source, kind, dx, dy, degrees, factor) {
     const object = geometry.addTransform(this.geometryModel, source, kind, params);
     this.persistGeometryState();
     this.render();
-    this.announceGeometry(t("geometry-panel_0018", { kind: object.kind }));
+    this.announceGeometry(t("geometry-panel_0018", { kind: transformKindLabel(object.kind) }));
     return { ok: true, object };
   } catch (e) {
     return this.failGeometry(e);

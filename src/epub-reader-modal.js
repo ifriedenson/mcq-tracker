@@ -14,6 +14,20 @@ const epubAnnotations = require("./epub-annotations");
 const { errorDetail, str } = require("./util");
 const { t, tp } = require("./strings");
 
+const COLOR_LABEL_KEYS = {
+  yellow: "epub-reader-modal_0012",
+  green: "epub-reader-modal_0013",
+  blue: "epub-reader-modal_0014",
+  red: "epub-reader-modal_0015",
+  purple: "epub-reader-modal_0016",
+};
+
+/** Display name of a highlight colour; stored colour ids stay English. */
+function colourLabel(color) {
+  const key = COLOR_LABEL_KEYS[color];
+  return key ? t(key) : String(color); // i18n-allow-dynamic: key comes from the fixed COLOR_LABEL_KEYS table
+}
+
 class EpubReaderModal extends QtModal {
   qtDialogLabel() {
     return t("epub-reader-modal_0007");
@@ -88,7 +102,7 @@ class EpubReaderModal extends QtModal {
       paragraph.createDiv({ cls: "qt-epub-text", text: row.text });
       for (const note of row.notes) paragraph.createDiv({ cls: "qt-epub-note", text: note });
       const actions = paragraph.createDiv({ cls: "qt-epub-actions" });
-      const mark = actions.createEl("button", { text: row.ids.length ? "Update highlight" : "Highlight" });
+      const mark = actions.createEl("button", { text: row.ids.length ? t("epub-reader-modal_0010") : t("epub-reader-modal_0011") });
       mark.onclick = () => this.mark(row);
       for (const annotation of row.annotations) {
         const remove = actions.createEl("button", { text: t("epub-reader-modal_0005") });
@@ -98,7 +112,7 @@ class EpubReaderModal extends QtModal {
     new Setting(el)
       .setName(t("epub-reader-modal_0001"))
       .addDropdown((dropdown) => {
-        for (const color of epubAnnotations.COLORS) dropdown.addOption(color, color);
+        for (const color of epubAnnotations.COLORS) dropdown.addOption(color, colourLabel(color));
         dropdown.setValue(this.color);
         dropdown.onChange((value) => {
           this.color = value;

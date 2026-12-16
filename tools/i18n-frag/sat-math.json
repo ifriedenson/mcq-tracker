@@ -1,30 +1,489 @@
 {
-  "sat-math_0001": {
-    "en": "SAT Math is off. Turn it on in Settings, Global, Modules.",
-    "ctx": "prop text: @363",
-    "vars": [],
-    "es": "SAT Math está desactivado. Actívalo en Ajustes, Global, Módulos."
-  },
-  "sat-math_0002": {
-    "en": "SAT Math · step by step",
-    "ctx": "prop text: @368",
-    "vars": [],
-    "es": "SAT Math · paso a paso"
-  },
-  "sat-math_0003.one": {
-    "en": "{count} problem · local solver · no score estimate",
-    "es": "{count} problema · solucionador local · sin estimación de nota",
-    "ctx": "parse summary one (human)",
-    "vars": [
-      "count"
-    ]
-  },
-  "sat-math_0003.other": {
-    "en": "{count} problems · local solver · no score estimate",
-    "es": "{count} problemas · solucionador local · sin estimación de nota",
-    "ctx": "parse summary other (human)",
-    "vars": [
-      "count"
-    ]
-  }
+ "sat-math_0001": {
+  "en": "SAT Math is off. Turn it on in Settings, Global, Modules.",
+  "ctx": "prop text: @363",
+  "vars": [],
+  "es": "SAT Math está desactivado. Actívalo en Ajustes, Global, Módulos."
+ },
+ "sat-math_0002": {
+  "en": "SAT Math · step by step",
+  "ctx": "prop text: @368",
+  "vars": [],
+  "es": "SAT Math · paso a paso"
+ },
+ "sat-math_0003.one": {
+  "en": "{count} problem · local solver · no score estimate",
+  "es": "{count} problema · solucionador local · sin estimación de nota",
+  "ctx": "parse summary one (human)",
+  "vars": [
+   "count"
+  ]
+ },
+ "sat-math_0003.other": {
+  "en": "{count} problems · local solver · no score estimate",
+  "es": "{count} problemas · solucionador local · sin estimación de nota",
+  "ctx": "parse summary other (human)",
+  "vars": [
+   "count"
+  ]
+ },
+ "sat-math_0004": {
+  "en": "Linear equation",
+  "es": "Ecuación lineal",
+  "ctx": "sat-math display",
+  "vars": []
+ },
+ "sat-math_0005": {
+  "en": "Quadratic equation",
+  "es": "Ecuación cuadrática",
+  "ctx": "sat-math display",
+  "vars": []
+ },
+ "sat-math_0006": {
+  "en": "System of equations",
+  "es": "Sistema de ecuaciones",
+  "ctx": "sat-math display",
+  "vars": []
+ },
+ "sat-math_0007": {
+  "en": "Inequality",
+  "es": "Desigualdad",
+  "ctx": "sat-math display",
+  "vars": []
+ },
+ "sat-math_0008": {
+  "en": "Line",
+  "es": "Recta",
+  "ctx": "sat-math display",
+  "vars": []
+ },
+ "sat-math_0009": {
+  "en": "Percent",
+  "es": "Porcentaje",
+  "ctx": "sat-math display",
+  "vars": []
+ },
+ "sat-math_0010": {
+  "en": "Ratio",
+  "es": "Razón",
+  "ctx": "sat-math display",
+  "vars": []
+ },
+ "sat-math_0011": {
+  "en": "Every value of x works.",
+  "es": "Cualquier valor de x funciona.",
+  "ctx": "sat-math display",
+  "vars": []
+ },
+ "sat-math_0012": {
+  "en": "No solution.",
+  "es": "Sin solución.",
+  "ctx": "sat-math display",
+  "vars": []
+ },
+ "sat-math_0013": {
+  "en": "Start: {prompt}.",
+  "es": "Inicio: {prompt}.",
+  "ctx": "sat-math display",
+  "vars": [
+   "prompt"
+  ]
+ },
+ "sat-math_0014": {
+  "en": "The x terms cancel and the constants are equal, so the equation is an identity.",
+  "es": "Los términos en x se cancelan y las constantes son iguales, así que la ecuación es una identidad.",
+  "ctx": "sat-math display",
+  "vars": []
+ },
+ "sat-math_0015": {
+  "en": "The x terms cancel and the constants disagree, so no x can satisfy the equation.",
+  "es": "Los términos en x se cancelan y las constantes no coinciden, así que ningún valor de x puede satisfacer la ecuación.",
+  "ctx": "sat-math display",
+  "vars": []
+ },
+ "sat-math_0016": {
+  "en": "Collect the x terms: {a}x = {b}.",
+  "es": "Agrupa los términos en x: {a}x = {b}.",
+  "ctx": "sat-math display",
+  "vars": [
+   "a",
+   "b"
+  ]
+ },
+ "sat-math_0017": {
+  "en": "Divide both sides by {a}: x = {x}.",
+  "es": "Divide ambos lados entre {a}: x = {x}.",
+  "ctx": "sat-math display",
+  "vars": [
+   "a",
+   "x"
+  ]
+ },
+ "sat-math_0018": {
+  "en": "Read off the solution: x = {x}.",
+  "es": "Lee la solución: x = {x}.",
+  "ctx": "sat-math display",
+  "vars": [
+   "x"
+  ]
+ },
+ "sat-math_0019": {
+  "en": "Use one equals sign, for example 2x + 3 = 11.",
+  "es": "Usa un solo signo igual, por ejemplo 2x + 3 = 11.",
+  "ctx": "sat-math display",
+  "vars": []
+ },
+ "sat-math_0020": {
+  "en": "Use only numbers, x, +, - and multiplication, with no powers or division.",
+  "es": "Usa solo números, x, +, - y multiplicación, sin potencias ni división.",
+  "ctx": "sat-math display",
+  "vars": []
+ },
+ "sat-math_0021": {
+  "en": "Use an inequality sign such as <, <=, > or >=.",
+  "es": "Usa un signo de desigualdad como <, <=, > o >=.",
+  "ctx": "sat-math display",
+  "vars": []
+ },
+ "sat-math_0022": {
+  "en": "Collect the x terms: {a}x {op} {b}.",
+  "es": "Agrupa los términos en x: {a}x {op} {b}.",
+  "ctx": "sat-math display",
+  "vars": [
+   "a",
+   "b",
+   "op"
+  ]
+ },
+ "sat-math_0023": {
+  "en": "The x terms cancel, leaving 0 {op} {b}, which is {holds}.",
+  "es": "Los términos en x se cancelan y queda 0 {op} {b}, que es {holds}.",
+  "ctx": "sat-math display",
+  "vars": [
+   "b",
+   "holds",
+   "op"
+  ]
+ },
+ "sat-math_0024": {
+  "en": "Every real value of x works.",
+  "es": "Cualquier valor real de x funciona.",
+  "ctx": "sat-math display",
+  "vars": []
+ },
+ "sat-math_0025": {
+  "en": "Divide by a negative number and flip the inequality sign.",
+  "es": "Divide entre un número negativo y cambia el signo de la desigualdad.",
+  "ctx": "sat-math display",
+  "vars": []
+ },
+ "sat-math_0026": {
+  "en": "Divide both sides by {a}: x {op} {x}.",
+  "es": "Divide ambos lados entre {a}: x {op} {x}.",
+  "ctx": "sat-math display",
+  "vars": [
+   "a",
+   "op",
+   "x"
+  ]
+ },
+ "sat-math_0027": {
+  "en": "Use two points like (1, 2) and (3, 6).",
+  "es": "Usa dos puntos como (1, 2) y (3, 6).",
+  "ctx": "sat-math display",
+  "vars": []
+ },
+ "sat-math_0028": {
+  "en": "Use two different points.",
+  "es": "Usa dos puntos diferentes.",
+  "ctx": "sat-math display",
+  "vars": []
+ },
+ "sat-math_0029": {
+  "en": "The x-values are equal ({x}), so the line is vertical and the slope is undefined.",
+  "es": "Los valores de x son iguales ({x}), así que la recta es vertical y la pendiente no está definida.",
+  "ctx": "sat-math display",
+  "vars": [
+   "x"
+  ]
+ },
+ "sat-math_0030": {
+  "en": "Slope = (y2 - y1) / (x2 - x1) = ({y2} - {y1}) / ({x2} - {x1}) = {slope}.",
+  "es": "Pendiente = (y2 - y1) / (x2 - x1) = ({y2} - {y1}) / ({x2} - {x1}) = {slope}.",
+  "ctx": "sat-math display",
+  "vars": [
+   "slope",
+   "x1",
+   "x2",
+   "y1",
+   "y2"
+  ]
+ },
+ "sat-math_0031": {
+  "en": "Use y = mx + b at ({x}, {y}): b = {y} - ({slope})({x}) = {intercept}.",
+  "es": "Usa y = mx + b en ({x}, {y}): b = {y} - ({slope})({x}) = {intercept}.",
+  "ctx": "sat-math display",
+  "vars": [
+   "intercept",
+   "slope",
+   "x",
+   "y"
+  ]
+ },
+ "sat-math_0032": {
+  "en": "The line is {equation}.",
+  "es": "La recta es {equation}.",
+  "ctx": "sat-math display",
+  "vars": [
+   "equation"
+  ]
+ },
+ "sat-math_0033": {
+  "en": "Use one equals sign, for example x^2 - 5x + 6 = 0.",
+  "es": "Usa un solo signo igual, por ejemplo x^2 - 5x + 6 = 0.",
+  "ctx": "sat-math display",
+  "vars": []
+ },
+ "sat-math_0034": {
+  "en": "Use only x^2, x, numbers, +, - and multiplication.",
+  "es": "Usa solo x^2, x, números, +, - y multiplicación.",
+  "ctx": "sat-math display",
+  "vars": []
+ },
+ "sat-math_0035": {
+  "en": "Write it as ax^2 + bx + c = 0 with a = {a}, b = {b}, c = {c}.",
+  "es": "Escríbela como ax^2 + bx + c = 0 con a = {a}, b = {b}, c = {c}.",
+  "ctx": "sat-math display",
+  "vars": [
+   "a",
+   "b",
+   "c"
+  ]
+ },
+ "sat-math_0036": {
+  "en": "Discriminant: b^2 - 4ac = {b}^2 - 4({a})({c}) = {d}.",
+  "es": "Discriminante: b^2 - 4ac = {b}^2 - 4({a})({c}) = {d}.",
+  "ctx": "sat-math display",
+  "vars": [
+   "a",
+   "b",
+   "c",
+   "d"
+  ]
+ },
+ "sat-math_0037": {
+  "en": "A negative discriminant means there are no real solutions.",
+  "es": "Un discriminante negativo significa que no hay soluciones reales.",
+  "ctx": "sat-math display",
+  "vars": []
+ },
+ "sat-math_0038": {
+  "en": "No real solutions.",
+  "es": "Sin soluciones reales.",
+  "ctx": "sat-math display",
+  "vars": []
+ },
+ "sat-math_0039": {
+  "en": "One repeated root: x = -b / (2a) = {root}.",
+  "es": "Una raíz repetida: x = -b / (2a) = {root}.",
+  "ctx": "sat-math display",
+  "vars": [
+   "root"
+  ]
+ },
+ "sat-math_0040": {
+  "en": "Use x = (-b ± √D) / (2a): x = ({negB} ± √{d}) / {twoA}.",
+  "es": "Usa x = (-b ± √D) / (2a): x = ({negB} ± √{d}) / {twoA}.",
+  "ctx": "sat-math display",
+  "vars": [
+   "d",
+   "negB",
+   "twoA"
+  ]
+ },
+ "sat-math_0041": {
+  "en": "The two roots are {root1} and {root2}.",
+  "es": "Las dos raíces son {root1} y {root2}.",
+  "ctx": "sat-math display",
+  "vars": [
+   "root1",
+   "root2"
+  ]
+ },
+ "sat-math_0042": {
+  "en": "x = {root1} or x = {root2}",
+  "es": "x = {root1} o x = {root2}",
+  "ctx": "sat-math display",
+  "vars": [
+   "root1",
+   "root2"
+  ]
+ },
+ "sat-math_0043": {
+  "en": "Write exactly two equations separated by a semicolon.",
+  "es": "Escribe exactamente dos ecuaciones separadas por un punto y coma.",
+  "ctx": "sat-math display",
+  "vars": []
+ },
+ "sat-math_0044": {
+  "en": "Could not read \"{equation}\". Use one equals sign per equation.",
+  "es": "No se pudo leer «{equation}». Usa un signo igual por ecuación.",
+  "ctx": "sat-math display",
+  "vars": [
+   "equation"
+  ]
+ },
+ "sat-math_0045": {
+  "en": "Could not read \"{equation}\". Use only x, y, numbers, +, - and multiplication.",
+  "es": "No se pudo leer «{equation}». Usa solo x, y, números, +, - y multiplicación.",
+  "ctx": "sat-math display",
+  "vars": [
+   "equation"
+  ]
+ },
+ "sat-math_0046": {
+  "en": "Equation 1: {equation}.",
+  "es": "Ecuación 1: {equation}.",
+  "ctx": "sat-math display",
+  "vars": [
+   "equation"
+  ]
+ },
+ "sat-math_0047": {
+  "en": "Equation 2: {equation}.",
+  "es": "Ecuación 2: {equation}.",
+  "ctx": "sat-math display",
+  "vars": [
+   "equation"
+  ]
+ },
+ "sat-math_0048": {
+  "en": "Determinant: ({a1})({b2}) - ({a2})({b1}) = {det}.",
+  "es": "Determinante: ({a1})({b2}) - ({a2})({b1}) = {det}.",
+  "ctx": "sat-math display",
+  "vars": [
+   "a1",
+   "a2",
+   "b1",
+   "b2",
+   "det"
+  ]
+ },
+ "sat-math_0049": {
+  "en": "A zero determinant means the lines are parallel or identical, so there is no unique solution.",
+  "es": "Un determinante cero significa que las rectas son paralelas o idénticas, así que no hay solución única.",
+  "ctx": "sat-math display",
+  "vars": []
+ },
+ "sat-math_0050": {
+  "en": "No unique solution.",
+  "es": "Sin solución única.",
+  "ctx": "sat-math display",
+  "vars": []
+ },
+ "sat-math_0051": {
+  "en": "x = (c1·b2 - c2·b1) / D = {x}.",
+  "es": "x = (c1·b2 - c2·b1) / D = {x}.",
+  "ctx": "sat-math display",
+  "vars": [
+   "x"
+  ]
+ },
+ "sat-math_0052": {
+  "en": "y = (a1·c2 - a2·c1) / D = {y}.",
+  "es": "y = (a1·c2 - a2·c1) / D = {y}.",
+  "ctx": "sat-math display",
+  "vars": [
+   "y"
+  ]
+ },
+ "sat-math_0053": {
+  "en": "Use a phrase like 15% of 80.",
+  "es": "Usa una frase como 15% de 80.",
+  "ctx": "sat-math display",
+  "vars": []
+ },
+ "sat-math_0054": {
+  "en": "Use a proportion like 3:4 = 9:x.",
+  "es": "Usa una proporción como 3:4 = 9:x.",
+  "ctx": "sat-math display",
+  "vars": []
+ },
+ "sat-math_0055": {
+  "en": "Include one x in the proportion.",
+  "es": "Incluye una x en la proporción.",
+  "ctx": "sat-math display",
+  "vars": []
+ },
+ "sat-math_0056": {
+  "en": "Use exactly one x.",
+  "es": "Usa exactamente una x.",
+  "ctx": "sat-math display",
+  "vars": []
+ },
+ "sat-math_0057": {
+  "en": "Use numbers and one x.",
+  "es": "Usa números y una x.",
+  "ctx": "sat-math display",
+  "vars": []
+ },
+ "sat-math_0058": {
+  "en": "The cross-multiplied coefficient is zero, so x cannot be isolated.",
+  "es": "El coeficiente tras multiplicar en cruz es cero, así que no se puede despejar x.",
+  "ctx": "sat-math display",
+  "vars": []
+ },
+ "sat-math_0059": {
+  "en": "Cross-multiply: {a} × {d} = {b} × {c}.",
+  "es": "Multiplica en cruz: {a} × {d} = {b} × {c}.",
+  "ctx": "sat-math display",
+  "vars": [
+   "a",
+   "b",
+   "c",
+   "d"
+  ]
+ },
+ "sat-math_0060": {
+  "en": "Solve: {coefficient}x = {constant}, so x = {x}.",
+  "es": "Resuelve: {coefficient}x = {constant}, así que x = {x}.",
+  "ctx": "sat-math display",
+  "vars": [
+   "coefficient",
+   "constant",
+   "x"
+  ]
+ },
+ "sat-math_0061": {
+  "en": "Add an expression after the command.",
+  "es": "Añade una expresión después del comando.",
+  "ctx": "sat-math display",
+  "vars": []
+ },
+ "sat-math_0062": {
+  "en": "Could not read \"{text}\". Start each problem with Solve:, Inequality:, Line:, System:, Quadratic:, Percent: or Ratio:.",
+  "es": "No se pudo leer «{text}». Empieza cada problema con Solve:, Inequality:, Line:, System:, Quadratic:, Percent: o Ratio:.",
+  "ctx": "sat-math display",
+  "vars": [
+   "text"
+  ]
+ },
+ "sat-math_0063": {
+  "en": "Add a Solve: line with an equation, for example Solve: 2x + 3 = 11.",
+  "es": "Añade una línea Solve: con una ecuación, por ejemplo Solve: 2x + 3 = 11.",
+  "ctx": "sat-math display",
+  "vars": []
+ },
+ "sat-math_0065": {
+  "en": "true",
+  "es": "verdadero",
+  "ctx": "sat-math display",
+  "vars": []
+ },
+ "sat-math_0066": {
+  "en": "false",
+  "es": "falso",
+  "ctx": "sat-math display",
+  "vars": []
+ }
 }

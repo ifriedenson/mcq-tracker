@@ -181,5 +181,17 @@
     "es": "Descanso largo",
     "ctx": "phase name (human)",
     "vars": []
+  },
+  "pomodoro-view_0024": {
+    "en": "Adjust",
+    "es": "Ajustar",
+    "ctx": "toggle button that opens the duration form",
+    "vars": []
+  },
+  "pomodoro-view_0025": {
+    "en": "Close",
+    "es": "Cerrar",
+    "ctx": "toggle button that closes the duration form",
+    "vars": []
   }
 }

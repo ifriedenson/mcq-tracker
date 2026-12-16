@@ -14,6 +14,7 @@ const { escapeHtml } = require("./util");
 const { renderSmilesSvg } = require("./smiles");
 const { safeSvg } = require("./svg-safety");
 const { codonEntry } = require("./reference-sheets");
+const { t, tp } = require("./strings");
 
 const MAX_SOURCE = 6000;
 const MAX_CHEM_SPECIES = 8;
@@ -23,7 +24,7 @@ const MAX_CIRCUIT_COMPONENTS = 40;
 const MAX_CIRCUIT_NODES = 24;
 
 function errorResult(message) {
-  return { ok: false, error: String(message || "The diagram could not be read.") };
+  return { ok: false, error: String(message || t("stem-diagrams_0001")) };
 }
 
 /* --------------------------------------------------------------- chemistry */
@@ -98,7 +99,7 @@ function renderChemistryStructure(source) {
   const result = renderSmilesSvg(source);
   if (!result.ok) return errorResult(`SMILES: ${result.error}`);
   const svg = safeSvg(result.svg);
-  if (!svg) return errorResult("The structure renderer produced an unsafe SVG.");
+  if (!svg) return errorResult(t("stem-diagrams_0003"));
   return {
     ok: true,
     kind: "structure",
@@ -114,29 +115,29 @@ function renderChemistryStructure(source) {
  */
 function renderChemistryDiagram(source) {
   const text = String(source || "").replace(/\r\n?/g, "\n").trim();
-  if (!text) return errorResult("Add a SMILES structure or a chemical equation.");
-  if (text.length > MAX_SOURCE) return errorResult(`A chemistry diagram is limited to ${MAX_SOURCE} characters.`);
+  if (!text) return errorResult(t("stem-diagrams_0004"));
+  if (text.length > MAX_SOURCE) return errorResult(t("stem-diagrams_0005", { max: MAX_SOURCE }));
 
   const lines = text.split("\n").map((line) => line.trim()).filter((line) => line && !line.startsWith("#") && !line.startsWith("//"));
-  if (!lines.length) return errorResult("Add a SMILES structure or a chemical equation.");
+  if (!lines.length) return errorResult(t("stem-diagrams_0004"));
   const smilesLine = lines.findIndex((line) => /^(smiles?|structure)\s*:/i.test(line));
   if (smilesLine >= 0) {
-    if (smilesLine !== 0) return errorResult("Put a SMILES structure on the first line.");
+    if (smilesLine !== 0) return errorResult(t("stem-diagrams_0006"));
     const first = lines[0].replace(/^(smiles?|structure)\s*:/i, "").trim();
     const rest = lines.slice(1).join("");
     return renderChemistryStructure(`${first}${rest}`);
   }
 
-  if (lines.length > MAX_CHEM_LINES) return errorResult(`A chemistry block is limited to ${MAX_CHEM_LINES} equations.`);
+  if (lines.length > MAX_CHEM_LINES) return errorResult(t("stem-diagrams_0007", { max: MAX_CHEM_LINES }));
   const equations = [];
   for (const rawLine of lines) {
     const line = rawLine.replace(/^(reaction|equation)\s*:\s*/i, "").trim();
     if (!line) continue;
     const parts = line.split(CHEM_ARROW);
-    if (parts.length > 3) return errorResult("Use one reaction arrow per equation.");
+    if (parts.length > 3) return errorResult(t("stem-diagrams_0008"));
     if (parts.length === 1) {
       const side = parseChemicalSide(parts[0]);
-      if (!side) return errorResult(`Unsupported chemical formula in "${rawLine}".`);
+      if (!side) return errorResult(t("stem-diagrams_0009", { line: rawLine }));
       const plain = chemistrySidePlain(side);
       equations.push({
         html: `<div class="qt-chem-equation" role="img" aria-label="${escapeHtml(plain)}"><span class="qt-chem-side">${chemistrySideHtml(side)}</span></div>`,
@@ -146,16 +147,16 @@ function renderChemistryDiagram(source) {
     }
     const left = parseChemicalSide(parts[0]);
     const right = parseChemicalSide(parts[2]);
-    if (!left || !right) return errorResult(`Unsupported chemical formula in "${rawLine}".`);
+    if (!left || !right) return errorResult(t("stem-diagrams_0009", { line: rawLine }));
     const arrow = CHEM_ARROWS[parts[1]];
-    if (!arrow) return errorResult(`Unsupported reaction arrow "${parts[1]}".`);
+    if (!arrow) return errorResult(t("stem-diagrams_0010", { arrow: parts[1] }));
     const plain = `${chemistrySidePlain(left)} ${arrow} ${chemistrySidePlain(right)}`;
     equations.push({
       html: `<div class="qt-chem-equation" role="img" aria-label="${escapeHtml(plain)}"><span class="qt-chem-side">${chemistrySideHtml(left)}</span><span class="qt-chem-arrow" aria-hidden="true">${arrow}</span><span class="qt-chem-side">${chemistrySideHtml(right)}</span></div>`,
       plain,
     });
   }
-  if (!equations.length) return errorResult("Add a chemical equation.");
+  if (!equations.length) return errorResult(t("stem-diagrams_0011"));
   const plain = equations.map((item) => item.plain).join(" · ");
   return {
     ok: true,
@@ -186,6 +187,12 @@ function complementSequence(sequence, type) {
   return [...sequence].map((base) => map[base] || base).join("");
 }
 
+function bioTypeLabel(type) {
+  if (type === "dna") return t("stem-diagrams_0056");
+  if (type === "rna") return t("stem-diagrams_0057");
+  return String(type || "").toUpperCase();
+}
+
 function nucleotideCodons(sequence, type) {
   const rows = [];
   let stopped = false;
@@ -193,13 +200,13 @@ function nucleotideCodons(sequence, type) {
     const bases = sequence.slice(i, i + 3);
     let entry = bases.length === 3 ? codonEntry(bases) : null;
     let code = "?";
-    let aminoAcid = "Incomplete codon";
+    let aminoAcid = t("stem-diagrams_0012");
     if (bases.includes("-")) {
-      aminoAcid = "Gap";
+      aminoAcid = t("stem-diagrams_0013");
     } else if (!entry && /[^ACGTU]/.test(bases)) {
-      aminoAcid = "Ambiguous base";
+      aminoAcid = t("stem-diagrams_0014");
     } else if (entry && stopped) {
-      aminoAcid = "After stop";
+      aminoAcid = t("stem-diagrams_0015");
     } else if (entry) {
       code = entry.code;
       aminoAcid = entry.aminoAcid;
@@ -239,8 +246,8 @@ function proteinTrackHtml(sequence) {
  */
 function renderBiologyDiagram(source) {
   const text = String(source || "").replace(/\r\n?/g, "\n").trim();
-  if (!text) return errorResult("Add a DNA, RNA or protein sequence.");
-  if (text.length > MAX_SOURCE) return errorResult(`A biology diagram is limited to ${MAX_SOURCE} characters.`);
+  if (!text) return errorResult(t("stem-diagrams_0016"));
+  if (text.length > MAX_SOURCE) return errorResult(t("stem-diagrams_0017", { max: MAX_SOURCE }));
   const options = {};
   const rawParts = [];
   for (const rawLine of text.split("\n")) {
@@ -265,40 +272,40 @@ function renderBiologyDiagram(source) {
   }
   let sequence = String(options.sequence || options.seq || rawParts.join("")).toUpperCase();
   sequence = sequence.replace(/\s+/g, "").replace(/^5['′]?/, "").replace(/3['′]?$/, "");
-  if (!sequence) return errorResult("Add a DNA, RNA or protein sequence.");
-  if (sequence.length > MAX_SEQUENCE) return errorResult(`A sequence is limited to ${MAX_SEQUENCE} characters.`);
+  if (!sequence) return errorResult(t("stem-diagrams_0016"));
+  if (sequence.length > MAX_SEQUENCE) return errorResult(t("stem-diagrams_0018", { max: MAX_SEQUENCE }));
 
   let type = String(options.type || "").toLowerCase();
-  if (type && !["dna", "rna", "protein"].includes(type)) return errorResult(`Unknown sequence type "${options.type}".`);
+  if (type && !["dna", "rna", "protein"].includes(type)) return errorResult(t("stem-diagrams_0019", { type: options.type }));
   if (!type) {
     if (sequence.includes("U")) type = "rna";
     else if (sequence.includes("T")) type = "dna";
     else if (NUCLEOTIDE.test(sequence)) type = "dna";
     else type = "protein";
   }
-  if (type === "protein" && !PROTEIN.test(sequence)) return errorResult("A protein sequence can only use the standard amino-acid letters, *, X or -.");
+  if (type === "protein" && !PROTEIN.test(sequence)) return errorResult(t("stem-diagrams_0020"));
   if (type !== "protein" && !NUCLEOTIDE.test(sequence)) {
-    return errorResult(`${type.toUpperCase()} sequences can only use IUPAC nucleotide letters, U/T or -.`);
+    return errorResult(t("stem-diagrams_0021", { type: bioTypeLabel(type) }));
   }
-  if (type === "dna" && sequence.includes("U")) return errorResult("A DNA sequence cannot contain U; use RNA or replace U with T.");
+  if (type === "dna" && sequence.includes("U")) return errorResult(t("stem-diagrams_0022"));
   if (type === "rna") sequence = sequence.replace(/T/g, "U");
 
   const translateOption = parseBoolean(options.translate, type !== "protein");
   const complementOption = parseBoolean(options.complement, type === "dna");
-  if (translateOption === null) return errorResult("translate must be true or false.");
-  if (complementOption === null) return errorResult("complement must be true or false.");
+  if (translateOption === null) return errorResult(t("stem-diagrams_0023"));
+  if (complementOption === null) return errorResult(t("stem-diagrams_0024"));
   const label = String(options.name || options.label || "").trim();
   const title = label ? `<div class="qt-bio-name">${escapeHtml(label)}</div>` : "";
 
   if (type === "protein") {
-    const html = `<div class="qt-bio qt-bio-protein" role="group" aria-label="${escapeHtml(label || `Protein sequence, ${sequence.length} residues`)}">${title}<div class="qt-bio-meta">Protein · ${sequence.length} residues</div><div class="qt-bio-protein-track">${proteinTrackHtml(sequence)}</div></div>`;
+    const html = `<div class="qt-bio qt-bio-protein" role="group" aria-label="${escapeHtml(label || t("stem-diagrams_0025", { count: sequence.length }))}">${title}<div class="qt-bio-meta">${escapeHtml(t("stem-diagrams_0026", { count: sequence.length }))}</div><div class="qt-bio-protein-track">${proteinTrackHtml(sequence)}</div></div>`;
     return { ok: true, kind: "protein", type, sequence, protein: sequence, html, length: sequence.length };
   }
 
   const complement = complementOption ? complementSequence(sequence, type) : "";
   const translated = nucleotideCodons(sequence, type);
   const codons = translated.rows.length;
-  const preamble = `${type.toUpperCase()} · ${sequence.length} nt · ${codons} codon${codons === 1 ? "" : "s"}`;
+  const preamble = tp("stem-diagrams_0028", codons, { type: bioTypeLabel(type), length: sequence.length, count: codons });
   const rows = [
     `<div class="qt-bio-strand"><span class="qt-bio-end">5'</span><span class="qt-bio-track">${nucleotideTrackHtml(sequence)}</span><span class="qt-bio-end">3'</span></div>`,
   ];
@@ -307,7 +314,7 @@ function renderBiologyDiagram(source) {
   }
   if (translateOption) {
     const aa = translated.rows.map((row) => `<span class="qt-bio-codon"><span class="qt-bio-aa${row.stop ? " qt-bio-stop" : ""}" title="${escapeHtml(row.aminoAcid)}">${escapeHtml(row.code)}</span></span>`).join("");
-    rows.push(`<div class="qt-bio-translation"><span class="qt-bio-end">Protein</span><span class="qt-bio-track">${aa}</span></div>`);
+    rows.push(`<div class="qt-bio-translation"><span class="qt-bio-end">${escapeHtml(t("stem-diagrams_0027"))}</span><span class="qt-bio-track">${aa}</span></div>`);
   }
   const description = label ? `${label}: ${preamble}` : preamble;
   return {
@@ -355,17 +362,17 @@ const CIRCUIT_TYPES = {
 };
 
 const CIRCUIT_LABELS = {
-  battery: "Battery",
-  resistor: "Resistor",
-  lamp: "Lamp",
-  led: "LED",
-  switch: "Switch",
-  capacitor: "Capacitor",
-  inductor: "Inductor",
-  motor: "Motor",
-  diode: "Diode",
-  wire: "Wire",
-  ground: "Ground",
+  get battery() { return t("stem-diagrams_0045"); },
+  get resistor() { return t("stem-diagrams_0046"); },
+  get lamp() { return t("stem-diagrams_0047"); },
+  get led() { return t("stem-diagrams_0048"); },
+  get switch() { return t("stem-diagrams_0049"); },
+  get capacitor() { return t("stem-diagrams_0050"); },
+  get inductor() { return t("stem-diagrams_0051"); },
+  get motor() { return t("stem-diagrams_0052"); },
+  get diode() { return t("stem-diagrams_0053"); },
+  get wire() { return t("stem-diagrams_0054"); },
+  get ground() { return t("stem-diagrams_0055"); },
 };
 
 function typeFromId(id) {
@@ -385,8 +392,8 @@ function typeFromId(id) {
 
 function parseCircuit(source) {
   const text = String(source || "").replace(/\r\n?/g, "\n").trim();
-  if (!text) return errorResult("Add a circuit netlist.");
-  if (text.length > MAX_SOURCE) return errorResult(`A circuit is limited to ${MAX_SOURCE} characters.`);
+  if (!text) return errorResult(t("stem-diagrams_0029"));
+  if (text.length > MAX_SOURCE) return errorResult(t("stem-diagrams_0030", { max: MAX_SOURCE }));
   const components = [];
   const nodes = [];
   const nodeSet = new Set();
@@ -402,14 +409,14 @@ function parseCircuit(source) {
     return true;
   };
   const add = (component) => {
-    if (components.length >= MAX_CIRCUIT_COMPONENTS) throw new Error(`A circuit is limited to ${MAX_CIRCUIT_COMPONENTS} components.`);
-    if (!component.id || component.id.length > 32 || /[\s,;]/.test(component.id)) throw new Error("Every component needs a short ID.");
-    if (ids.has(component.id.toLowerCase())) throw new Error(`Duplicate component ID "${component.id}".`);
+    if (components.length >= MAX_CIRCUIT_COMPONENTS) throw new Error(t("stem-diagrams_0031", { max: MAX_CIRCUIT_COMPONENTS }));
+    if (!component.id || component.id.length > 32 || /[\s,;]/.test(component.id)) throw new Error(t("stem-diagrams_0032"));
+    if (ids.has(component.id.toLowerCase())) throw new Error(t("stem-diagrams_0033", { id: component.id }));
     ids.add(component.id.toLowerCase());
     if (component.type !== "ground") {
-      if (!addNode(component.a) || !addNode(component.b)) throw new Error(`Component "${component.id}" needs two valid nodes.`);
+      if (!addNode(component.a) || !addNode(component.b)) throw new Error(t("stem-diagrams_0034", { id: component.id }));
     } else if (!addNode(component.a)) {
-      throw new Error(`Ground "${component.id}" needs a valid node.`);
+      throw new Error(t("stem-diagrams_0035", { id: component.id }));
     }
     components.push(component);
   };
@@ -444,7 +451,7 @@ function parseCircuit(source) {
       } else {
         id = tokens[0];
         const inferred = typeFromId(id);
-        if (!inferred) throw new Error(`Unknown component type or ID prefix in "${rawLine}".`);
+        if (!inferred) throw new Error(t("stem-diagrams_0036", { line: rawLine }));
         type = inferred;
         if (type === "ground") {
           a = tokens[1];
@@ -455,19 +462,19 @@ function parseCircuit(source) {
           value = tokens.slice(3).join(" ");
         }
       }
-      if (!id || !a || (type !== "ground" && !b)) throw new Error(`Component "${id || "?"}" is missing its nodes.`);
+      if (!id || !a || (type !== "ground" && !b)) throw new Error(t("stem-diagrams_0037", { id: id || "?" }));
       add({ id, type, a, b, value: value || "" });
     }
   } catch (e) {
     return errorResult(e && e.message ? e.message : String(e));
   }
 
-  if (!components.length) return errorResult("Add at least one component.");
-  if (!nodes.length) return errorResult("Add at least one node.");
-  if (nodes.length > MAX_CIRCUIT_NODES) return errorResult(`A circuit is limited to ${MAX_CIRCUIT_NODES} nodes.`);
+  if (!components.length) return errorResult(t("stem-diagrams_0038"));
+  if (!nodes.length) return errorResult(t("stem-diagrams_0039"));
+  if (nodes.length > MAX_CIRCUIT_NODES) return errorResult(t("stem-diagrams_0040", { max: MAX_CIRCUIT_NODES }));
   const wired = components.filter((component) => component.type !== "ground");
-  if (!wired.length) return errorResult("Add a component between two nodes, not only ground.");
-  if (nodes.length < 2) return errorResult("A circuit needs at least two nodes.");
+  if (!wired.length) return errorResult(t("stem-diagrams_0041"));
+  if (nodes.length < 2) return errorResult(t("stem-diagrams_0042"));
   return { ok: true, components, nodes, title };
 }
 
@@ -662,10 +669,10 @@ function renderCircuitDiagram(source) {
     lines.push(`<g transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})"><line x1="0" y1="4" x2="0" y2="18" stroke="currentColor" stroke-width="1.8"/><line x1="-12" y1="18" x2="12" y2="18" stroke="currentColor" stroke-width="1.8"/><line x1="-8" y1="22" x2="8" y2="22" stroke="currentColor" stroke-width="1.8"/><line x1="-4" y1="26" x2="4" y2="26" stroke="currentColor" stroke-width="1.8"/></g>`);
     if (component.value) labels.push(`<text x="${p.x.toFixed(1)}" y="${(p.y + 40).toFixed(1)}" text-anchor="middle" font-size="10" fill="var(--text-muted, currentColor)">${escapeHtml(component.value)}</text>`);
   }
-  const labelText = title || "Circuit diagram";
+  const labelText = title || t("stem-diagrams_0044");
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" class="qt-circuit-svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="${escapeHtml(labelText)}">${lines.join("")}${symbols.join("")}${labels.join("")}</svg>`;
   const safe = safeSvg(svg);
-  if (!safe) return errorResult("The circuit renderer produced an unsafe SVG.");
+  if (!safe) return errorResult(t("stem-diagrams_0043"));
   return {
     ok: true,
     kind: "circuit",

@@ -174,7 +174,7 @@ function parseQuestionSetText(text, options) {
   const opts = options || {};
   const format = str(opts.format).toLowerCase();
   if (!QUESTION_SET_TYPES.includes(format)) throw new Error(t("cards-import_bad_format", { format: format || t("cards-import_no_format") }));
-  const source = str(opts.sourcePath || `${format} export`);
+  const source = str(opts.sourcePath || t("cards-import_0177", { format }));
   const deck = str(opts.deck).trim() || t("cards-import_imported_deck");
   const body = str(text).replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n").trim();
   const cards = [];
@@ -254,7 +254,7 @@ function parseQuestionSetText(text, options) {
       deck,
       front: question,
       back: answers.join(" · "),
-      notes: choices.length > 1 ? `Choices: ${choices.map((choice, i) => `${String.fromCharCode(65 + i)}. ${choice}`).join("; ")}` : "",
+      notes: choices.length > 1 ? t("cards-import_0178", { choices: choices.map((choice, i) => `${String.fromCharCode(65 + i)}. ${choice}`).join("; ") }) : "",
       tags: [],
       questionSet: format,
       choices,
@@ -280,13 +280,13 @@ const GENERIC_FIELDS = [
 ];
 
 const GENERIC_LABELS = {
-  front: "Front / term / question",
-  back: "Back / definition / answer",
-  deck: "Deck",
-  course: "Course",
-  tags: "Tags",
-  notes: "Notes",
-  type: "Card type",
+  get front() { return t("cards-import_0168"); },
+  get back() { return t("cards-import_0169"); },
+  get deck() { return t("cards-import_0170"); },
+  get course() { return t("cards-import_0171"); },
+  get tags() { return t("cards-import_0172"); },
+  get notes() { return t("cards-import_0173"); },
+  get type() { return t("cards-import_0174"); },
 };
 
 /** Pick the separator from the first non-empty row. */
@@ -391,8 +391,8 @@ function parseGenericCsv(text, options) {
   const autoHeader = genericLooksLikeHeader(rows[0]);
   const hasHeader = opts.hasHeader === undefined ? autoHeader : !!opts.hasHeader;
   const headers = hasHeader
-    ? rows[0].map((cell, i) => genericCell(cell) || `Column ${i + 1}`).concat(Array.from({ length: Math.max(0, width - rows[0].length) }, (_, i) => `Column ${rows[0].length + i + 1}`))
-    : Array.from({ length: width }, (_, i) => `Column ${i + 1}`);
+    ? rows[0].map((cell, i) => genericCell(cell) || t("cards-import_0175", { n: i + 1 })).concat(Array.from({ length: Math.max(0, width - rows[0].length) }, (_, i) => t("cards-import_0175", { n: rows[0].length + i + 1 })))
+    : Array.from({ length: width }, (_, i) => t("cards-import_0175", { n: i + 1 }));
   const dataRows = hasHeader ? rows.slice(1) : rows;
   const detected = hasHeader
     ? detectGenericMapping(headers)
@@ -536,7 +536,7 @@ function parseMarkdownTable(text, options) {
     preview: [],
     skippedDetails: [],
   });
-  if (start < 0) return empty("No Markdown table found. Add a header row and a | --- | separator row.");
+  if (start < 0) return empty(t("cards-import_0176"));
 
   const headers = markdownTableCells(lines[start]);
   const dataRows = [];
@@ -547,7 +547,7 @@ function parseMarkdownTable(text, options) {
     dataRows.push(markdownTableCells(line));
   }
   const width = Math.max(headers.length, ...dataRows.map((row) => row.length));
-  const paddedHeaders = headers.concat(Array.from({ length: Math.max(0, width - headers.length) }, (_, i) => `Column ${headers.length + i + 1}`));
+  const paddedHeaders = headers.concat(Array.from({ length: Math.max(0, width - headers.length) }, (_, i) => t("cards-import_0175", { n: headers.length + i + 1 })));
   const detected = detectGenericMapping(paddedHeaders);
   if (detected.front < 0 && width > 0) detected.front = 0;
   if (detected.back < 0 && width > 1) detected.back = 1;
@@ -563,7 +563,7 @@ function parseMarkdownTable(text, options) {
   const sample = dataRows.slice(0, 5).map(previewRow);
   if (mapping.front < 0 || mapping.back < 0) {
     return {
-      ...empty("Choose a Front column and a Back column before importing."),
+      ...empty(t("cards-import_pick_columns")),
       headers: paddedHeaders,
       hasHeader: true,
       mapping,
@@ -1883,7 +1883,7 @@ function parsePdfQuestion(number, first, lines, answers) {
 
   if (choices.length >= 2) {
     if (correct < 0) {
-      return { skipped: 1, warning: `Question ${number}: choices were found but no answer key entry.` };
+      return { skipped: 1, warning: t("cards-import_0179", { number }) };
     }
     return {
       card: {
@@ -2081,12 +2081,12 @@ function parseQuizletPdf(pages, options) {
 
   if (!cards.length && questions.choiceCount) {
     errors.push(
-      `Found ${questions.found} numbered question${questions.found === 1 ? "" : "s"} with choices, but no readable answer key. Print the Test view with the answer key included, or import the text export.`
+      tp("cards-import_0180", questions.found, { count: questions.found })
     );
   }
   if (!cards.length && !questions.choiceCount) {
     errors.push(
-      "No term/definition pairs or answered questions were found. In Quizlet choose Print, then use the Flashcard or Test view with the answer key included, or import the text export instead."
+      t("cards-import_0181")
     );
   }
   return {
@@ -2453,11 +2453,11 @@ class CardImportModal extends QtModal {
         renderDiffPreview(parsed);
         toggleCsvControls();
         if (!o.quiet) {
-          note.setText(parsed.cards.length ? `Previewing ${parsed.cards.length} card${parsed.cards.length === 1 ? "" : "s"}.` : parsed.errors[0] || "No cards found.");
+          note.setText(parsed.cards.length ? tp("cards-import_0194", parsed.cards.length, { count: parsed.cards.length }) : parsed.errors[0] || t("cards-import_0182"));
         }
         return parsed;
       } catch (e) {
-        note.setText(str(e && e.message) || "Could not read that file.");
+        note.setText(str(e && e.message) || t("cards-import_0183"));
         return null;
       }
     };
@@ -2470,7 +2470,7 @@ class CardImportModal extends QtModal {
     const help = contentEl.createEl("p", { cls: "setting-item-description" });
     const helpText = () => {
       if (this.type === "quizlet") {
-        return quizletExportHint() + " A PDF printed from Quizlet is also read from its text layer: choose Print, use the Flashcard or Test view with the answer key included, then pick the PDF from the vault or use Choose PDF from device. Scanned PDFs must be OCR'd first.";
+        return quizletExportHint() + t("cards-import_0184");
       }
       if (this.type === "mochi") return t("cards-import_0083");
       if (this.type === "learnkit") return t("cards-import_0084");
@@ -2483,7 +2483,7 @@ class CardImportModal extends QtModal {
       if (this.type === "mdquiz") return t("cards-import_0090");
       if (this.type === "mdtable") return t("cards-import_0091");
       if (this.type === "csv") return t("cards-import_0092");
-      if (this.type === "anki") return ankiExportHint() + " To bring in a whole package with its notes and basic scheduling metadata, choose Anki package (.apkg) instead.";
+      if (this.type === "anki") return ankiExportHint() + t("cards-import_0185");
       if (this.type === "apkg") return t("cards-import_0093");
       if (QUESTION_SET_TYPES.includes(this.type)) {
         return t("cards-import_0094");
@@ -2505,9 +2505,9 @@ class CardImportModal extends QtModal {
       const rows = Array.isArray(result.rows) ? result.rows : [];
       const failures = rows.filter((item) => item.status === "failed");
       const skipped = rows.filter((item) => item.status === "skipped");
-      const summary = [`${result.created || 0} created`, `${result.updated || 0} updated`, `${result.copied || 0} copied`, `${result.skipped || 0} skipped`];
-      if (failures.length) summary.push(`${failures.length} failed`);
-      if (result.media && result.media.total) summary.push(`${result.media.total} media not imported`);
+      const summary = [t("cards-import_0186", { count: result.created || 0 }), t("cards-import_0162", { count: result.updated || 0 }), t("cards-import_0163", { count: result.copied || 0 }), t("cards-import_0164", { count: result.skipped || 0 })];
+      if (failures.length) summary.push(t("cards-import_0165", { count: failures.length }));
+      if (result.media && result.media.total) summary.push(t("cards-import_0187", { count: result.media.total }));
       resultBox.createDiv({ cls: "qt-hint", text: summary.join(" · ") });
       if (rows.length) {
         const list = resultBox.createEl("ul", { cls: "qt-import-rows" });
@@ -2577,7 +2577,7 @@ class CardImportModal extends QtModal {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => resolve(reader.result);
-        reader.onerror = () => reject(reader.error || new Error("That PDF could not be read."));
+        reader.onerror = () => reject(reader.error || new Error(t("cards-import_0193")));
         reader.readAsArrayBuffer(this.devicePdf);
       });
     };
@@ -2622,12 +2622,12 @@ class CardImportModal extends QtModal {
         this.reviewedUpdates = false;
         renderDiffPreview(parsed);
         renderCardPreview(parsed);
-        const duplicateText = parsed.duplicates ? ` · ${parsed.duplicates} duplicate${parsed.duplicates === 1 ? "" : "s"}` : "";
-        const errorText = parsed.errors && parsed.errors.length ? ` · ${parsed.errors.length} issue${parsed.errors.length === 1 ? "" : "s"}` : "";
-        const message = `${parsed.total} card${parsed.total === 1 ? "" : "s"} ready${duplicateText}${errorText}. Choose a duplicate mode, then import.`;
+        const duplicateText = parsed.duplicates ? tp("cards-import_0188", parsed.duplicates, { count: parsed.duplicates }) : "";
+        const errorText = parsed.errors && parsed.errors.length ? tp("cards-import_0189", parsed.errors.length, { count: parsed.errors.length }) : "";
+        const message = tp("cards-import_0190", parsed.total, { count: parsed.total, duplicates: duplicateText, issues: errorText });
         note.setText(parsed.errors && parsed.errors.length ? `${message} ${parsed.errors[0]}` : message);
       } catch (e) {
-        note.setText(str(e && e.message) || "Could not preview that import.");
+        note.setText(str(e && e.message) || t("cards-import_0191"));
       } finally {
         preview.disabled = false;
       }
@@ -2781,7 +2781,7 @@ class CardExportModal extends QtModal {
         if (this.onDone) this.onDone(result);
       } catch (e) {
         go.disabled = false;
-        note.setText(str(e && e.message) || "Export failed.");
+        note.setText(str(e && e.message) || t("cards-import_0192"));
       }
     });
   }

@@ -6,12 +6,20 @@
  * rating into the same attempt object that normal practice writes.
  */
 const { str } = require("./util");
+const { t } = require("./strings");
 
 const STUDY_SKINS = ["off", "flip", "choice"];
+// Display names read the catalogue at call time so a language switch is live.
 const STUDY_SKIN_LABELS = {
-  off: "Off",
-  flip: "Flip cards",
-  choice: "Choice cards",
+  get off() {
+    return t("study-skin_0001");
+  },
+  get flip() {
+    return t("study-skin_0002");
+  },
+  get choice() {
+    return t("study-skin_0003");
+  },
 };
 
 function normalizeStudySkin(value) {
@@ -72,10 +80,18 @@ function studyProgress(index, total) {
 
 const STUDY_MODES = ["cards", "learn", "test", "match"];
 const STUDY_MODE_LABELS = {
-  cards: "Flashcards",
-  learn: "Learn",
-  test: "Test",
-  match: "Match",
+  get cards() {
+    return t("study-skin_0004");
+  },
+  get learn() {
+    return t("study-skin_0005");
+  },
+  get test() {
+    return t("study-skin_0006");
+  },
+  get match() {
+    return t("study-skin_0007");
+  },
 };
 
 function normalizeStudyMode(value) {

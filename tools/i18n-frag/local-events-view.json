@@ -200,5 +200,145 @@
     "es": "Todo el día",
     "ctx": "all-day event fallback",
     "vars": []
+  },
+  "local-events-view_0034": {
+    "en": " · repeats {repeat}",
+    "ctx": "event meta repeat @28",
+    "vars": [
+      "repeat"
+    ],
+    "es": " · repetición: {repeat}"
+  },
+  "local-events-view_0035": {
+    "en": " until {until}",
+    "ctx": "event meta repeat-until @29",
+    "vars": [
+      "until"
+    ],
+    "es": " hasta {until}"
+  },
+  "local-events-view_0036": {
+    "en": "Does not repeat",
+    "ctx": "repeat option @90",
+    "vars": [],
+    "es": "No se repite"
+  },
+  "local-events-view_0037": {
+    "en": "Daily",
+    "ctx": "repeat option @90",
+    "vars": [],
+    "es": "Diario"
+  },
+  "local-events-view_0038": {
+    "en": "Weekly",
+    "ctx": "repeat option @90",
+    "vars": [],
+    "es": "Semanal"
+  },
+  "local-events-view_0039": {
+    "en": "Monthly",
+    "ctx": "repeat option @90",
+    "vars": [],
+    "es": "Mensual"
+  },
+  "local-events-view_0040": {
+    "en": "Yearly",
+    "ctx": "repeat option @90",
+    "vars": [],
+    "es": "Anual"
+  },
+  "local-events-view_0041": {
+    "en": "Edit event",
+    "ctx": "modal heading @68",
+    "vars": [],
+    "es": "Editar evento"
+  },
+  "local-events-view_0042": {
+    "en": "Title",
+    "ctx": "event form field @82",
+    "vars": [],
+    "es": "Título"
+  },
+  "local-events-view_0043": {
+    "en": "Study group",
+    "ctx": "event title placeholder @82",
+    "vars": [],
+    "es": "Grupo de estudio"
+  },
+  "local-events-view_0044": {
+    "en": "Date",
+    "ctx": "event form field @83",
+    "vars": [],
+    "es": "Fecha"
+  },
+  "local-events-view_0045": {
+    "en": "Start time",
+    "ctx": "event form field @84",
+    "vars": [],
+    "es": "Hora de inicio"
+  },
+  "local-events-view_0046": {
+    "en": "End time",
+    "ctx": "event form field @85",
+    "vars": [],
+    "es": "Hora de fin"
+  },
+  "local-events-view_0047": {
+    "en": "Location",
+    "ctx": "event form field @86",
+    "vars": [],
+    "es": "Lugar"
+  },
+  "local-events-view_0048": {
+    "en": "Library room 2",
+    "ctx": "location placeholder @86",
+    "vars": [],
+    "es": "Sala 2 de la biblioteca"
+  },
+  "local-events-view_0049": {
+    "en": "Repeat every",
+    "ctx": "event form field @93",
+    "vars": [],
+    "es": "Repetir cada"
+  },
+  "local-events-view_0050": {
+    "en": "Repeat until",
+    "ctx": "event form field @96",
+    "vars": [],
+    "es": "Repetir hasta"
+  },
+  "local-events-view_0051": {
+    "en": "Event",
+    "ctx": "event chip fallback label @320",
+    "vars": [],
+    "es": "Evento"
+  },
+  "local-events-view_0052.one": {
+    "en": "{count} event",
+    "ctx": "mobile day subtitle @387",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} evento"
+  },
+  "local-events-view_0052.other": {
+    "en": "{count} events",
+    "ctx": "mobile day subtitle @387",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} eventos"
+  },
+  "local-events-view_0053": {
+    "en": "No events",
+    "ctx": "mobile day subtitle empty @387",
+    "vars": [],
+    "es": "Sin eventos"
+  },
+  "local-events-view_0054": {
+    "en": "All",
+    "ctx": "category filter chip @260",
+    "vars": [],
+    "es": "Todos"
   }
 }

@@ -34,5 +34,29 @@
       "MAX_PAGES"
     ],
     "es": "Elige como máximo {MAX_PAGES} páginas por PDF."
+  },
+  "chat-pdf_0006": {
+    "en": "pages {pages}",
+    "es": "páginas {pages}",
+    "ctx": "attachment description",
+    "vars": [
+      "pages"
+    ]
+  },
+  "chat-pdf_0007": {
+    "en": "first {MAX_PAGES} pages",
+    "es": "primeras {MAX_PAGES} páginas",
+    "ctx": "attachment description",
+    "vars": [
+      "MAX_PAGES"
+    ]
+  },
+  "chat-pdf_0008": {
+    "en": "~{chars} chars",
+    "es": "~{chars} caracteres",
+    "ctx": "attachment description",
+    "vars": [
+      "chars"
+    ]
   }
 }

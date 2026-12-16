@@ -1677,5 +1677,169 @@
     "es": "Tarjeta",
     "ctx": "kind singular @607",
     "vars": []
+  },
+  "cards-view_0214": {
+    "en": "Microphone access was denied. Allow microphone access for Obsidian, or type the answer instead.",
+    "es": "Se denegó el acceso al micrófono. Permite el acceso al micrófono para Obsidian o escribe la respuesta.",
+    "ctx": "speech error @57",
+    "vars": []
+  },
+  "cards-view_0215": {
+    "en": "No microphone was found. Type the answer instead.",
+    "es": "No se encontró ningún micrófono. Escribe la respuesta.",
+    "ctx": "speech error @59",
+    "vars": []
+  },
+  "cards-view_0216": {
+    "en": "Speech recognition could not reach its speech service. Check your connection, or type the answer instead.",
+    "es": "El reconocimiento de voz no pudo conectarse a su servicio de voz. Comprueba tu conexión o escribe la respuesta.",
+    "ctx": "speech error @60",
+    "vars": []
+  },
+  "cards-view_0217": {
+    "en": "No speech was heard. Try the microphone again, or type the answer instead.",
+    "es": "No se oyó voz. Prueba el micrófono de nuevo o escribe la respuesta.",
+    "ctx": "speech error @61",
+    "vars": []
+  },
+  "cards-view_0218": {
+    "en": "This device does not support speech recognition for its current language. Type the answer instead.",
+    "es": "Este dispositivo no admite el reconocimiento de voz para su idioma actual. Escribe la respuesta.",
+    "ctx": "speech error @62",
+    "vars": []
+  },
+  "cards-view_0219": {
+    "en": "The microphone could not transcribe that. Try again, or type the answer instead.",
+    "es": "El micrófono no pudo transcribir eso. Inténtalo de nuevo o escribe la respuesta.",
+    "ctx": "speech error @63",
+    "vars": []
+  },
+  "cards-view_0220": {
+    "en": "Speech recognition is not available in this Obsidian environment. Type the answer instead; the local check still works.",
+    "es": "El reconocimiento de voz no está disponible en este entorno de Obsidian. Escribe la respuesta; la comprobación local sigue funcionando.",
+    "ctx": "speech unavailable @220",
+    "vars": []
+  },
+  "cards-view_0221": {
+    "en": "Transcript ready. Edit it if needed, then check your answer. Audio is not recorded or uploaded by this plugin.",
+    "es": "Transcripción lista. Edítala si hace falta y luego comprueba tu respuesta. El plugin no graba ni sube el audio.",
+    "ctx": "dictation hint @339",
+    "vars": []
+  },
+  "cards-view_0222": {
+    "en": "No speech was heard. Try the microphone again, or type the answer.",
+    "es": "No se oyó voz. Prueba el micrófono de nuevo o escribe la respuesta.",
+    "ctx": "dictation hint @340",
+    "vars": []
+  },
+  "cards-view_0224": {
+    "en": "Tick flashcards for a bulk action.",
+    "es": "Marca tarjetas para una acción en lote.",
+    "ctx": "bulk bar hint @677",
+    "vars": []
+  },
+  "cards-view_0225": {
+    "en": "All decks",
+    "es": "Todos los mazos",
+    "ctx": "deck chip @859",
+    "vars": []
+  },
+  "cards-view_0226": {
+    "en": "All courses",
+    "es": "Todas las asignaturas",
+    "ctx": "course chip @880",
+    "vars": []
+  },
+  "cards-view_0228": {
+    "en": "this card",
+    "es": "esta tarjeta",
+    "ctx": "pending name fallback @972",
+    "vars": []
+  },
+  "cards-view_0229": {
+    "en": "AI fallback is on for cards, but AI features are off. The local check above is still usable; turn on AI features under Settings, Global, Modules if you want a second opinion.",
+    "es": "El modo alternativo de IA de tarjetas está activado, pero las funciones de IA están desactivadas. La comprobación local de arriba sigue sirviendo; activa las funciones de IA en Ajustes, Global, Módulos si quieres una segunda opinión.",
+    "ctx": "AI error @1158",
+    "vars": []
+  },
+  "cards-view_0230": {
+    "en": "No AI provider credentials are configured. The local check above is still usable; compare it with the stored answer and rate the card yourself.",
+    "es": "No hay credenciales de proveedor de IA configuradas. La comprobación local de arriba sigue sirviendo; compárala con la respuesta guardada y califica la tarjeta tú mismo.",
+    "ctx": "AI error @1163",
+    "vars": []
+  },
+  "cards-view_0231": {
+    "en": "The AI grader is unavailable.",
+    "es": "El calificador de IA no está disponible.",
+    "ctx": "AI error @1177",
+    "vars": []
+  },
+  "cards-view_0232": {
+    "en": "Exclude this card?",
+    "es": "¿Excluir esta tarjeta?",
+    "ctx": "confirm title @1275",
+    "vars": []
+  },
+  "cards-view_0233": {
+    "en": "It will be skipped by card reviews and the due queue. The note stays in your vault, and you can restore it from Settings, MCQ Tracker, Review, Manage known and excluded items.",
+    "es": "Se omitirá en los repasos de tarjetas y en la cola de pendientes. La nota sigue en tu vault y puedes restaurarla desde Ajustes, MCQ Tracker, Repaso, Gestionar elementos conocidos y excluidos.",
+    "ctx": "confirm body @1276",
+    "vars": []
+  },
+  "cards-view_0234": {
+    "en": "*This card has no front.*",
+    "es": "*Esta tarjeta no tiene anverso.*",
+    "ctx": "front fallback @1346",
+    "vars": []
+  },
+  "cards-view_0235": {
+    "en": "*This card has no answer.*",
+    "es": "*Esta tarjeta no tiene respuesta.*",
+    "ctx": "back fallback @1441",
+    "vars": []
+  },
+  "cards-view_0236": {
+    "en": "Review in context",
+    "es": "Repasar en contexto",
+    "ctx": "source button @1452",
+    "vars": []
+  },
+  "cards-view_0237": {
+    "en": "Reread source",
+    "es": "Releer la fuente",
+    "ctx": "source button @1452",
+    "vars": []
+  },
+  "cards-view_0223.one": {
+    "en": "{count} selected",
+    "es": "{count} seleccionada",
+    "ctx": "bulk bar count @677",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-view_0223.other": {
+    "en": "{count} selected",
+    "es": "{count} seleccionadas",
+    "ctx": "bulk bar count @677",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-view_0227.one": {
+    "en": "{count} pending AI grade",
+    "es": "{count} calificación de IA pendiente",
+    "ctx": "pending AI grades title @888",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-view_0227.other": {
+    "en": "{count} pending AI grades",
+    "es": "{count} calificaciones de IA pendientes",
+    "ctx": "pending AI grades title @888",
+    "vars": [
+      "count"
+    ]
   }
 }

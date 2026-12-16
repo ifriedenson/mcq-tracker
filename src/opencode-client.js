@@ -72,8 +72,8 @@ function emptyAssistant(msgs) {
 function providerErrorText(error) {
   const data = error && error.data && typeof error.data === "object" ? error.data : {};
   const text = str(data.message || (error && error.message) || data.error || (error && error.name) || "").trim();
-  if (!text) return "OpenCode reported an error with no details.";
-  return /^(APIError|UnknownError|ProviderError)$/i.test(text) ? "OpenCode reported a provider error." : text.slice(0, 300);
+  if (!text) return t("opencode-client_0003");
+  return /^(APIError|UnknownError|ProviderError)$/i.test(text) ? t("opencode-client_0004") : text.slice(0, 300);
 }
 
 function sessionFailure(msgs) {
@@ -82,8 +82,8 @@ function sessionFailure(msgs) {
   const info = last.info || {};
   if (info.error) {
     const raw = info.error.data && info.error.data.message;
-    const text = str(raw) || str(info.error.message) || str(info.error.name) || "the provider rejected the request";
-    return "OpenCode's provider failed: " + text;
+    const text = str(raw) || str(info.error.message) || str(info.error.name) || t("opencode-client_0005");
+    return t("opencode-client_0006", { detail: text });
   }
   const parts = Array.isArray(last.parts) ? last.parts : [];
   const running = parts.some(
@@ -91,10 +91,7 @@ function sessionFailure(msgs) {
   );
   const completed = !!(info.time && info.time.completed !== undefined && info.time.completed !== null);
   if (!parts.length && completed && !running && info.finish !== "tool-calls") {
-    return (
-      "OpenCode's provider sent no reply at all: the request was accepted and the answer was empty. " +
-      "That is usually a usage limit, a rejected key or an unavailable model."
-    );
+    return t("opencode-client_0007");
   }
   return "";
 }
@@ -109,12 +106,12 @@ function modelFromString(s) {
 function friendlyError(e, url) {
   const m = str(e && e.message ? e.message : e);
   if (/ECONNREFUSED|ERR_CONNECTION|Failed to fetch|ENOTFOUND|net::|ETIMEDOUT/i.test(m)) {
-    return `Can't reach OpenCode at ${url}. Start it in a terminal with: opencode serve`;
+    return t("opencode-client_0008", { url });
   }
-  if (/401|unauthori[sz]ed/i.test(m)) return "OpenCode rejected the username or password. Check the plugin settings.";
+  if (/401|unauthori[sz]ed/i.test(m)) return t("opencode-client_0009");
   // An empty Error (or a bare "Error") carries no information; say what failed instead.
   if (!m || /^error:?$/i.test(m.trim())) {
-    return `OpenCode didn't finish the request at ${url}. Check that OpenCode is running and a provider is connected, then try again.`;
+    return t("opencode-client_0010", { url });
   }
   return m;
 }
@@ -254,7 +251,7 @@ class OpenCodeClient {
     });
     // 0 means "the caller watches this request itself" (a blocking agent send).
     const ms = Number(timeoutMs) > 0 ? Number(timeoutMs) : 0;
-    const r = ms ? await bounded(work, ms, `OpenCode ${method} ${path}`) : await work;
+    const r = ms ? await bounded(work, ms, t("opencode-client_0016", { method, path })) : await work;
     if (r.status === 401) {
       const error = new Error("401 unauthorized");
       error.aiConfig = true;
@@ -262,8 +259,9 @@ class OpenCodeClient {
       throw error;
     }
     if (r.status >= 400) {
-      const hint = r.status === 404 || r.status === 405 ? " This usually means the OpenCode version doesn't match the plugin (it works with OpenCode 1.x). In the plugin settings press Download and install, or switch AI backend to Direct API." : "";
-      const error = new Error(`OpenCode returned ${r.status} for ${method} ${path}${str(r.text).trim() ? `: ${str(r.text).slice(0, 300)}` : "."}${hint}`);
+      const hint = r.status === 404 || r.status === 405 ? " " + t("opencode-client_0012") : "";
+      const detail = str(r.text).trim() ? `: ${str(r.text).slice(0, 300)}` : ".";
+      const error = new Error(t("opencode-client_0011", { status: r.status, method, path, detail }) + hint);
       if (hint) {
         error.aiConfig = true;
         error.code = "ai-config";
@@ -278,7 +276,7 @@ class OpenCodeClient {
   }
   health(timeoutMs) {
     const ms = Number(timeoutMs) > 0 ? Number(timeoutMs) : HEALTH_TIMEOUT_MS;
-    return bounded(this.req("GET", "/global/health", undefined, 0), ms, "OpenCode health check");
+    return bounded(this.req("GET", "/global/health", undefined, 0), ms, t("opencode-client_0014"));
   }
   agents() {
     return this.req("GET", "/agent", undefined, this.timeoutMs);
@@ -286,7 +284,7 @@ class OpenCodeClient {
   providers(timeoutMs) {
     const req = this.req("GET", "/config/providers", undefined, this.timeoutMs);
     const ms = Number(timeoutMs) > 0 ? Number(timeoutMs) : 0;
-    return ms ? bounded(req, ms, "OpenCode providers check") : req;
+    return ms ? bounded(req, ms, t("opencode-client_0015")) : req;
   }
   createSession(title) {
     return this.req("POST", "/session", { title }, this.timeoutMs);
@@ -338,7 +336,7 @@ class OpenCodeClient {
         if (event.type !== "session.status") return;
         const status = props.status || {};
         busy = status.type === "busy";
-        if (status.type === "retry") providerError = str(status.message).trim() || "The provider is retrying this request.";
+        if (status.type === "retry") providerError = str(status.message).trim() || t("opencode-client_0013");
       });
     } catch (e) {
       stopWatch = () => {};
@@ -386,10 +384,7 @@ class OpenCodeClient {
             } catch (abortError) {
               /* the abort is cleanup; the empty answer is the error */
             }
-            throw new Error(
-              "OpenCode's provider sent no reply at all: the request was accepted and the answer was empty. " +
-                "That is usually a usage limit, a rejected key or an unavailable model."
-            );
+            throw new Error(t("opencode-client_0007"));
           }
         } else {
           emptySince = 0;

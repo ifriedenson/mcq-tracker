@@ -1,1 +1,128 @@
-{}
+{
+ "parameterized_0001": {
+  "en": "Bad number near \"{near}\".",
+  "es": "Número incorrecto cerca de «{near}».",
+  "ctx": "parameterized message",
+  "vars": [
+   "near"
+  ]
+ },
+ "parameterized_0002": {
+  "en": "Unsupported character \"{char}\" in the formula.",
+  "es": "Carácter no admitido «{char}» en la fórmula.",
+  "ctx": "parameterized message",
+  "vars": [
+   "char"
+  ]
+ },
+ "parameterized_0003": {
+  "en": "Expected {what}.",
+  "es": "Se esperaba {what}.",
+  "ctx": "parameterized message",
+  "vars": [
+   "what"
+  ]
+ },
+ "parameterized_0004": {
+  "en": "a closing parenthesis",
+  "es": "un paréntesis de cierre",
+  "ctx": "parameterized message",
+  "vars": []
+ },
+ "parameterized_0005": {
+  "en": "The answer formula is incomplete.",
+  "es": "La fórmula de respuesta está incompleta.",
+  "ctx": "parameterized message",
+  "vars": []
+ },
+ "parameterized_0006": {
+  "en": "The function {name} takes {arity} value(s).",
+  "es": "La función {name} toma {arity} valor(es).",
+  "ctx": "parameterized message",
+  "vars": [
+   "arity",
+   "name"
+  ]
+ },
+ "parameterized_0007": {
+  "en": "Unknown variable \"{name}\". Add it under variables.",
+  "es": "Variable desconocida «{name}». Añádela en variables.",
+  "ctx": "parameterized message",
+  "vars": [
+   "name"
+  ]
+ },
+ "parameterized_0008": {
+  "en": "Unexpected \"{token}\" in the formula.",
+  "es": "Elemento inesperado «{token}» en la fórmula.",
+  "ctx": "parameterized message",
+  "vars": [
+   "token"
+  ]
+ },
+ "parameterized_0009": {
+  "en": "Unexpected extra text after the formula.",
+  "es": "Hay texto adicional inesperado después de la fórmula.",
+  "ctx": "parameterized message",
+  "vars": []
+ },
+ "parameterized_0010": {
+  "en": "The formula did not produce a real number.",
+  "es": "La fórmula no produjo un número real.",
+  "ctx": "parameterized message",
+  "vars": []
+ },
+ "parameterized_0011": {
+  "en": "\"{name}\" is not a valid variable name.",
+  "es": "«{name}» no es un nombre de variable válido.",
+  "ctx": "parameterized message",
+  "vars": [
+   "name"
+  ]
+ },
+ "parameterized_0012": {
+  "en": "\"{name}\" is reserved for a function or constant.",
+  "es": "«{name}» está reservado para una función o constante.",
+  "ctx": "parameterized message",
+  "vars": [
+   "name"
+  ]
+ },
+ "parameterized_0013": {
+  "en": "Could not read the range for \"{name}\".",
+  "es": "No se pudo leer el rango de «{name}».",
+  "ctx": "parameterized message",
+  "vars": [
+   "name"
+  ]
+ },
+ "parameterized_0014": {
+  "en": "Could not read variable \"{text}\". Use name=range.",
+  "es": "No se pudo leer la variable «{text}». Usa nombre=rango.",
+  "ctx": "parameterized message",
+  "vars": [
+   "text"
+  ]
+ },
+ "parameterized_0015": {
+  "en": "Variables must be an object, a list, or name=range pairs.",
+  "es": "Las variables deben ser un objeto, una lista o pares nombre=rango.",
+  "ctx": "parameterized message",
+  "vars": []
+ },
+ "parameterized_0016": {
+  "en": "The answer formula could not be evaluated.",
+  "es": "No se pudo evaluar la fórmula de respuesta.",
+  "ctx": "parameterized message",
+  "vars": []
+ },
+ "parameterized_0017": {
+  "en": "{min} to {max}",
+  "es": "{min} a {max}",
+  "ctx": "function arity range",
+  "vars": [
+   "min",
+   "max"
+  ]
+ }
+}

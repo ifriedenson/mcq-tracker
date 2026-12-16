@@ -12,31 +12,33 @@ const { stringifyYaml } = require("obsidian");
 const { t, tp } = require("./strings");
 const courseIdentity = require("./course-identity");
 
+// Labels are getters so a language switch changes them live; the ids and the
+// stored settings values stay canonical.
 const ASSIGNMENT_TYPES = [
-  { id: "homework", label: t("assignments_0001"), category: "homework" },
-  { id: "quiz", label: t("assignments_0002"), category: "quiz" },
-  { id: "test", label: t("assignments_0003"), category: "test" },
-  { id: "exam", label: t("assignments_0004"), category: "exam" },
-  { id: "project", label: t("assignments_0005"), category: "project" },
-  { id: "other", label: t("assignments_0006"), category: "other" },
+  { id: "homework", get label() { return t("assignments_0001"); }, category: "homework" },
+  { id: "quiz", get label() { return t("assignments_0002"); }, category: "quiz" },
+  { id: "test", get label() { return t("assignments_0003"); }, category: "test" },
+  { id: "exam", get label() { return t("assignments_0004"); }, category: "exam" },
+  { id: "project", get label() { return t("assignments_0005"); }, category: "project" },
+  { id: "other", get label() { return t("assignments_0006"); }, category: "other" },
 ];
 
 const ASSIGNMENT_CATEGORIES = [
-  { id: "homework", label: t("assignments_0007"), weight: 25 },
-  { id: "quiz", label: t("assignments_0008"), weight: 20 },
-  { id: "test", label: t("assignments_0009"), weight: 25 },
-  { id: "exam", label: t("assignments_0010"), weight: 20 },
-  { id: "project", label: t("assignments_0011"), weight: 10 },
-  { id: "other", label: t("assignments_0012"), weight: 0 },
+  { id: "homework", get label() { return t("assignments_0007"); }, weight: 25 },
+  { id: "quiz", get label() { return t("assignments_0008"); }, weight: 20 },
+  { id: "test", get label() { return t("assignments_0009"); }, weight: 25 },
+  { id: "exam", get label() { return t("assignments_0010"); }, weight: 20 },
+  { id: "project", get label() { return t("assignments_0011"); }, weight: 10 },
+  { id: "other", get label() { return t("assignments_0012"); }, weight: 0 },
 ];
 
 const ASSIGNMENT_STATUSES = [
-  { id: "todo", label: t("assignments_0013") },
-  { id: "in-progress", label: t("assignments_0014") },
-  { id: "submitted", label: t("assignments_0015") },
-  { id: "graded", label: t("assignments_0016") },
-  { id: "missing", label: t("assignments_0017") },
-  { id: "excused", label: t("assignments_0018") },
+  { id: "todo", get label() { return t("assignments_0013"); } },
+  { id: "in-progress", get label() { return t("assignments_0014"); } },
+  { id: "submitted", get label() { return t("assignments_0015"); } },
+  { id: "graded", get label() { return t("assignments_0016"); } },
+  { id: "missing", get label() { return t("assignments_0017"); } },
+  { id: "excused", get label() { return t("assignments_0018"); } },
 ];
 
 const DEFAULT_ASSIGNMENT_SETTINGS = {
@@ -383,7 +385,7 @@ function parseAssignment(file, fm, text, settings) {
   const type = typeId(source.type || source.assignment_type);
   const status = normalizeStatus(source.status, task && task.checked);
   const due = normalizeDate(source.due || source.due_date || source.deadline || (task && task.due));
-  const title = str(source.title || source.name).trim() || (task && task.title) || (file && file.basename) || "Assignment";
+  const title = str(source.title || source.name).trim() || (task && task.title) || (file && file.basename) || t("assignments_0026");
   const score = scoreOf(source);
   const graded = status === "missing" || (status !== "excused" && score.percent !== null);
   const percent = status === "missing" ? 0 : graded ? score.percent : null;
@@ -571,7 +573,7 @@ function dueState(assignment, today) {
   if (!assignment || !assignment.due) return { id: "no-date", label: t("assignments_0021"), days: null };
   const days = dayDiff(today, assignment.due);
   if (days === null) return { id: "no-date", label: assignment.due, days: null };
-  if (days < 0) return { id: "overdue", label: `${Math.abs(days)} day${Math.abs(days) === 1 ? "" : "s"} overdue`, days };
+  if (days < 0) return { id: "overdue", label: tp("assignments_0025", Math.abs(days), { count: Math.abs(days) }), days };
   if (days === 0) return { id: "today", label: t("assignments_0022"), days };
   if (days === 1) return { id: "soon", label: t("assignments_0023"), days };
   if (days <= 7) return { id: "soon", label: t("assignments_0024", { days }), days };
@@ -631,7 +633,7 @@ function safeName(value) {
 }
 
 function taskMarkdown(title, due, estimate) {
-  const clean = stripTaskMeta(safeName(title)) || "Assignment";
+  const clean = stripTaskMeta(safeName(title)) || t("assignments_0026");
   const mins = estimateMinutes(estimate);
   return `- [ ] ${clean}${due ? ` 📅 ${due}` : ""}${mins ? ` ⏱️ ${formatEstimate(mins)}` : ""}`;
 }
@@ -639,7 +641,7 @@ function taskMarkdown(title, due, estimate) {
 function assignmentMarkdown(data, now) {
   const opts = data || {};
   const date = now instanceof Date && !isNaN(now.getTime()) ? now : new Date();
-  const title = safeName(opts.title) || "Assignment";
+  const title = safeName(opts.title) || t("assignments_0026");
   const type = typeId(opts.type);
   const due = normalizeDate(opts.due);    const estimate = estimateMinutes(opts.estimate);
     const status = normalizeStatus(opts.status, false);
@@ -664,7 +666,7 @@ function assignmentMarkdown(data, now) {
   if (examTime) fm.exam_time = examTime;
   if (estimate) fm.estimate = estimate;
   if (status === "submitted" || status === "graded") fm.submitted = fmtDate(date);
-  return `---\n${stringifyYaml(fm)}---\n\n# ${title}\n\n${taskMarkdown(title, due, estimate)}\n\n## Notes\n\n`;
+  return `---\n${stringifyYaml(fm)}---\n\n# ${title}\n\n${taskMarkdown(title, due, estimate)}\n\n## ${t("assignments_0027")}\n\n`;
 }
 
 function updateTaskCheckbox(text, checked) {
@@ -709,7 +711,7 @@ function statusAfterCheckbox(status, checked) {
 /** Assignment naming reads the folder from settings and asks a callback, not a vault; see the shared uniquePath(). */
 function uniquePath(settings, title, exists) {
   const folder = str(settings.folder).trim().replace(/^\/+|\/+$/g, "");
-  const base = safeName(title) || "Assignment";
+  const base = safeName(title) || t("assignments_0026");
   const has = typeof exists === "function" ? exists : () => false;
   let candidate = `${folder ? folder + "/" : ""}${base}.md`;
   let n = 2;

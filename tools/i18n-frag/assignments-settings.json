@@ -226,5 +226,37 @@
     "es": "El cálculo final supone que tu nota actual se mantiene en el resto del trabajo no final. Es una estimación, no una promesa del libro de calificaciones de tu centro.",
     "ctx": "prop text: @236",
     "vars": []
+  },
+  "assignments-settings_0039": {
+    "en": "Default target grade",
+    "es": "Nota objetivo predeterminada",
+    "ctx": "numberSetting name @85",
+    "vars": []
+  },
+  "assignments-settings_0040": {
+    "en": "The course grade you are aiming for. A course can override it on the Courses tab.",
+    "es": "La nota de la asignatura que buscas. Cada asignatura puede cambiarla en la pestaña Asignaturas.",
+    "ctx": "numberSetting description @86",
+    "vars": []
+  },
+  "assignments-settings_0041": {
+    "en": "Default final weight",
+    "es": "Peso final predeterminado",
+    "ctx": "numberSetting name @98",
+    "vars": []
+  },
+  "assignments-settings_0042": {
+    "en": "How much the final is worth, as a percentage of the course. Used for the “what do I need on the final” calculation.",
+    "es": "Cuánto vale el examen final, como porcentaje de la asignatura. Se usa para el cálculo de «qué necesito en el final».",
+    "ctx": "numberSetting description @99",
+    "vars": []
+  },
+  "assignments-settings_0043": {
+    "en": "Percentage of the course grade. The {category} category is currently set by this value.",
+    "es": "Porcentaje de la nota de la asignatura. La categoría {category} usa ahora este valor.",
+    "ctx": "category weight description @111",
+    "vars": [
+      "category"
+    ]
   }
 }

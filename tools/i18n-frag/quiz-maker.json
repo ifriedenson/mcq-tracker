@@ -127,5 +127,74 @@
     "vars": [
       "key"
     ]
+  },
+  "quiz-maker_0021": {
+    "en": "Add a Type: assertion, correction, evidence or branch line.",
+    "es": "Añade una línea Type: assertion, correction, evidence o branch.",
+    "ctx": "quiz-maker",
+    "vars": []
+  },
+  "quiz-maker_0022": {
+    "en": "Add a question, assertion, statement or scenario.",
+    "es": "Añade una pregunta, afirmación, enunciado o escenario.",
+    "ctx": "quiz-maker",
+    "vars": []
+  },
+  "quiz-maker_0023": {
+    "en": "Add an Answer line: explains, true-no-explain, assertion-only, reason-only or both-false.",
+    "es": "Añade una línea de respuesta (Answer): explains, true-no-explain, assertion-only, reason-only o both-false.",
+    "ctx": "quiz-maker",
+    "vars": []
+  },
+  "quiz-maker_0024": {
+    "en": "Assertion questions need a Reason line.",
+    "es": "Las preguntas de afirmación necesitan una línea Reason.",
+    "ctx": "quiz-maker",
+    "vars": []
+  },
+  "quiz-maker_0025": {
+    "en": "Correction questions need an Answer line with the correction.",
+    "es": "Las preguntas de corrección necesitan una línea de respuesta (Answer) con la corrección.",
+    "ctx": "quiz-maker",
+    "vars": []
+  },
+  "quiz-maker_0026": {
+    "en": "Evidence questions need at least two lettered choices.",
+    "es": "Las preguntas de evidencia necesitan al menos dos opciones con letra.",
+    "ctx": "quiz-maker",
+    "vars": []
+  },
+  "quiz-maker_0027": {
+    "en": "Evidence answers need the letter of a listed choice.",
+    "es": "Las respuestas de evidencia necesitan la letra de una opción de la lista.",
+    "ctx": "quiz-maker",
+    "vars": []
+  },
+  "quiz-maker_0028": {
+    "en": "Branching scenarios need at least one lettered choice.",
+    "es": "Los escenarios con ramificaciones necesitan al menos una opción con letra.",
+    "ctx": "quiz-maker",
+    "vars": []
+  },
+  "quiz-maker_0029": {
+    "en": "Add at least one question separated by ---.",
+    "es": "Añade al menos una pregunta separada por ---.",
+    "ctx": "quiz-maker",
+    "vars": []
+  },
+  "quiz-maker_0030": {
+    "en": "Quiz Maker pack",
+    "es": "Paquete de Quiz Maker",
+    "ctx": "quiz-maker",
+    "vars": []
+  },
+  "quiz-maker_0031": {
+    "en": "Question {number}: {issue}",
+    "es": "Pregunta {number}: {issue}",
+    "ctx": "quiz-maker",
+    "vars": [
+      "number",
+      "issue"
+    ]
   }
 }

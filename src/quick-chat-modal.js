@@ -73,7 +73,7 @@ class QuickChatModal extends QtModal {
       const pending = this.plugin.quickChat(text);
       if (pending && typeof pending.catch === "function") {
         pending.catch((e) => {
-          new Notice(str(e && e.message ? e.message : e) || "Quick Chat could not send.", 8000);
+          new Notice(str(e && e.message ? e.message : e) || t("quick-chat-modal_0009"), 8000);
         });
       }
       this.close();
@@ -81,7 +81,7 @@ class QuickChatModal extends QtModal {
     } catch (e) {
       this.submitted = false;
       if (this.sendBtn) this.sendBtn.disabled = false;
-      if (this.status) this.status.setText(str(e && e.message ? e.message : e) || "Quick Chat could not send.");
+      if (this.status) this.status.setText(str(e && e.message ? e.message : e) || t("quick-chat-modal_0009"));
       return false;
     }
   }

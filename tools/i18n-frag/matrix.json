@@ -1,1 +1,153 @@
-{}
+{
+ "matrix_0001": {
+  "en": "{label} must have at least one row.",
+  "es": "{label} debe tener al menos una fila.",
+  "ctx": "matrix message",
+  "vars": [
+   "label"
+  ]
+ },
+ "matrix_0002": {
+  "en": "{label} can have at most {max} rows.",
+  "es": "{label} puede tener como máximo {max} filas.",
+  "ctx": "matrix message",
+  "vars": [
+   "label",
+   "max"
+  ]
+ },
+ "matrix_0003": {
+  "en": "{label} row {row} must have at least one value.",
+  "es": "La fila {row} de {label} debe tener al menos un valor.",
+  "ctx": "matrix message",
+  "vars": [
+   "label",
+   "row"
+  ]
+ },
+ "matrix_0004": {
+  "en": "{label} can have at most {max} columns.",
+  "es": "{label} puede tener como máximo {max} columnas.",
+  "ctx": "matrix message",
+  "vars": [
+   "label",
+   "max"
+  ]
+ },
+ "matrix_0005": {
+  "en": "{label} row {row}, column {column} must be a finite number.",
+  "es": "La fila {row}, columna {column} de {label} debe ser un número finito.",
+  "ctx": "matrix message",
+  "vars": [
+   "column",
+   "label",
+   "row"
+  ]
+ },
+ "matrix_0006": {
+  "en": "{label} rows must all have the same number of columns.",
+  "es": "Todas las filas de {label} deben tener el mismo número de columnas.",
+  "ctx": "matrix message",
+  "vars": [
+   "label"
+  ]
+ },
+ "matrix_0007": {
+  "en": "Matrix",
+  "es": "Matriz",
+  "ctx": "matrix message",
+  "vars": []
+ },
+ "matrix_0008": {
+  "en": "Matrix A",
+  "es": "Matriz A",
+  "ctx": "matrix message",
+  "vars": []
+ },
+ "matrix_0009": {
+  "en": "Matrix B",
+  "es": "Matriz B",
+  "ctx": "matrix message",
+  "vars": []
+ },
+ "matrix_0010": {
+  "en": "Vector b",
+  "es": "Vector columna b",
+  "ctx": "matrix message",
+  "vars": []
+ },
+ "matrix_0011": {
+  "en": "Identity size must be a whole number from 1 to {max}.",
+  "es": "El tamaño de la identidad debe ser un número entero de 1 a {max}.",
+  "ctx": "matrix message",
+  "vars": [
+   "max"
+  ]
+ },
+ "matrix_0012": {
+  "en": "Matrix addition needs the same number of rows and columns.",
+  "es": "La suma de matrices necesita el mismo número de filas y columnas.",
+  "ctx": "matrix message",
+  "vars": []
+ },
+ "matrix_0013": {
+  "en": "Matrix subtraction needs the same number of rows and columns.",
+  "es": "La resta de matrices necesita el mismo número de filas y columnas.",
+  "ctx": "matrix message",
+  "vars": []
+ },
+ "matrix_0014": {
+  "en": "The scalar must be a finite number.",
+  "es": "El escalar debe ser un número finito.",
+  "ctx": "matrix message",
+  "vars": []
+ },
+ "matrix_0015": {
+  "en": "Matrix multiplication needs the columns in A to equal the rows in B.",
+  "es": "La multiplicación de matrices necesita que las columnas de A coincidan con las filas de B.",
+  "ctx": "matrix message",
+  "vars": []
+ },
+ "matrix_0016": {
+  "en": "A determinant needs a square matrix.",
+  "es": "El determinante necesita una matriz cuadrada.",
+  "ctx": "matrix message",
+  "vars": []
+ },
+ "matrix_0017": {
+  "en": "An inverse needs a square matrix.",
+  "es": "La inversa necesita una matriz cuadrada.",
+  "ctx": "matrix message",
+  "vars": []
+ },
+ "matrix_0018": {
+  "en": "Matrix is singular; it has no inverse.",
+  "es": "La matriz es singular; no tiene inversa.",
+  "ctx": "matrix message",
+  "vars": []
+ },
+ "matrix_0019": {
+  "en": "Solving A x = b needs a square matrix A.",
+  "es": "Resolver A x = b necesita una matriz cuadrada A.",
+  "ctx": "matrix message",
+  "vars": []
+ },
+ "matrix_0020": {
+  "en": "Vector b must have one value for each row of A.",
+  "es": "El vector b debe tener un valor por cada fila de A.",
+  "ctx": "matrix message",
+  "vars": []
+ },
+ "matrix_0021": {
+  "en": "This system has no solution.",
+  "es": "Este sistema no tiene solución.",
+  "ctx": "matrix message",
+  "vars": []
+ },
+ "matrix_0022": {
+  "en": "This system has infinitely many solutions.",
+  "es": "Este sistema tiene infinitas soluciones.",
+  "ctx": "matrix message",
+  "vars": []
+ }
+}

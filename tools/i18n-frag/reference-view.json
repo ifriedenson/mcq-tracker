@@ -982,7 +982,7 @@
     "en": "Search formulas (e.g. quadratic)",
     "ctx": "prop placeholder: @3022",
     "vars": [],
-    "es": "Buscar fórmulas (p. ej., quadratic)"
+    "es": "Buscar fórmulas (p. ej., cuadrática)"
   },
   "reference-view_0162": {
     "en": "Search formulas",
@@ -3007,5 +3007,271 @@
     "es": "Unidad de destino",
     "ctx": "select aria-label",
     "vars": []
+  },
+  "reference-view_0470": {
+    "en": "scalar × A",
+    "es": "escalar × A",
+    "ctx": "matrix button label",
+    "vars": []
+  },
+  "reference-view_0471": {
+    "en": "scalar × B",
+    "es": "escalar × B",
+    "ctx": "matrix button label",
+    "vars": []
+  },
+  "reference-view_0472": {
+    "en": "transpose A",
+    "es": "trasponer A",
+    "ctx": "matrix button label",
+    "vars": []
+  },
+  "reference-view_0473": {
+    "en": "transpose B",
+    "es": "trasponer B",
+    "ctx": "matrix button label",
+    "vars": []
+  },
+  "reference-view_0474": {
+    "en": "determinant A",
+    "es": "determinante A",
+    "ctx": "matrix button label",
+    "vars": []
+  },
+  "reference-view_0475": {
+    "en": "determinant B",
+    "es": "determinante B",
+    "ctx": "matrix button label",
+    "vars": []
+  },
+  "reference-view_0476": {
+    "en": "inverse A",
+    "es": "inversa A",
+    "ctx": "matrix button label",
+    "vars": []
+  },
+  "reference-view_0477": {
+    "en": "inverse B",
+    "es": "inversa B",
+    "ctx": "matrix button label",
+    "vars": []
+  },
+  "reference-view_0478": {
+    "en": "RREF A",
+    "es": "escalonada A",
+    "ctx": "matrix button label",
+    "vars": []
+  },
+  "reference-view_0479": {
+    "en": "RREF B",
+    "es": "escalonada B",
+    "ctx": "matrix button label",
+    "vars": []
+  },
+  "reference-view_0480": {
+    "en": "solve A x = b",
+    "es": "resolver A x = b",
+    "ctx": "matrix button label",
+    "vars": []
+  },
+  "reference-view_0481": {
+    "en": "min x",
+    "es": "mín x",
+    "ctx": "graph axis bound label",
+    "vars": []
+  },
+  "reference-view_0482": {
+    "en": "max x",
+    "es": "máx x",
+    "ctx": "graph axis bound label",
+    "vars": []
+  },
+  "reference-view_0483": {
+    "en": "min y",
+    "es": "mín y",
+    "ctx": "graph axis bound label",
+    "vars": []
+  },
+  "reference-view_0484": {
+    "en": "max y",
+    "es": "máx y",
+    "ctx": "graph axis bound label",
+    "vars": []
+  },
+  "reference-view_0485": {
+    "en": "regression x",
+    "es": "regresión x",
+    "ctx": "graph data regression label",
+    "vars": []
+  },
+  "reference-view_0486": {
+    "en": "regression y",
+    "es": "regresión y",
+    "ctx": "graph data regression label",
+    "vars": []
+  },
+  "reference-view_0487": {
+    "en": "from / at",
+    "es": "desde / en",
+    "ctx": "graph calculus bound label",
+    "vars": []
+  },
+  "reference-view_0488": {
+    "en": "to",
+    "es": "hasta",
+    "ctx": "graph calculus bound label",
+    "vars": []
+  },
+  "reference-view_0489": {
+    "en": "Show expression {index}",
+    "es": "Mostrar expresión {index}",
+    "ctx": "toggle expression visibility",
+    "vars": [
+      "index"
+    ]
+  },
+  "reference-view_0490": {
+    "en": "Hide expression {index}",
+    "es": "Ocultar expresión {index}",
+    "ctx": "toggle expression visibility",
+    "vars": [
+      "index"
+    ]
+  },
+  "reference-view_0491": {
+    "en": "Graph expression {index}: {error}",
+    "es": "Expresión del gráfico {index}: {error}",
+    "ctx": "graph row error announcement",
+    "vars": [
+      "error",
+      "index"
+    ]
+  },
+  "reference-view_0492": {
+    "en": "Background image opacity {opacity}.",
+    "es": "Opacidad de la imagen de fondo: {opacity}.",
+    "ctx": "graph image opacity announcement",
+    "vars": [
+      "opacity"
+    ]
+  },
+  "reference-view_0493": {
+    "en": "Parent 1",
+    "es": "Progenitor 1",
+    "ctx": "punnett square parent label",
+    "vars": []
+  },
+  "reference-view_0494": {
+    "en": "Parent 2",
+    "es": "Progenitor 2",
+    "ctx": "punnett square parent label",
+    "vars": []
+  },
+  "reference-view_0495": {
+    "en": "Not entered · max {max}",
+    "es": "Sin introducir · máx {max}",
+    "ctx": "AP score breakdown",
+    "vars": [
+      "max"
+    ]
+  },
+  "reference-view_0496": {
+    "en": "{label}: already enough at the scores entered.",
+    "es": "{label}: ya basta con las puntuaciones introducidas.",
+    "ctx": "AP reverse score plan",
+    "vars": [
+      "label"
+    ]
+  },
+  "reference-view_0497": {
+    "en": "{label}: not possible with the other scores entered.",
+    "es": "{label}: no es posible con las otras puntuaciones introducidas.",
+    "ctx": "AP reverse score plan",
+    "vars": [
+      "label"
+    ]
+  },
+  "reference-view_0498": {
+    "en": "{label}: {percent}% · {points} / {max} points.",
+    "es": "{label}: {percent}% · {points} / {max} puntos.",
+    "ctx": "AP reverse score plan",
+    "vars": [
+      "label",
+      "max",
+      "percent",
+      "points"
+    ]
+  },
+  "reference-view_0499": {
+    "en": "n {value}",
+    "es": "n {value}",
+    "ctx": "graph statistics summary",
+    "vars": [
+      "value"
+    ]
+  },
+  "reference-view_0500": {
+    "en": "mean {value}",
+    "es": "media {value}",
+    "ctx": "graph statistics summary",
+    "vars": [
+      "value"
+    ]
+  },
+  "reference-view_0501": {
+    "en": "median {value}",
+    "es": "mediana {value}",
+    "ctx": "graph statistics summary",
+    "vars": [
+      "value"
+    ]
+  },
+  "reference-view_0502": {
+    "en": "stdev {value}",
+    "es": "desv. típ. {value}",
+    "ctx": "graph statistics summary",
+    "vars": [
+      "value"
+    ]
+  },
+  "reference-view_0503": {
+    "en": "Q1 {value}",
+    "es": "Q1 {value}",
+    "ctx": "graph statistics summary",
+    "vars": [
+      "value"
+    ]
+  },
+  "reference-view_0504": {
+    "en": "Q3 {value}",
+    "es": "Q3 {value}",
+    "ctx": "graph statistics summary",
+    "vars": [
+      "value"
+    ]
+  },
+  "reference-view_0505": {
+    "en": "min {value}",
+    "es": "mín {value}",
+    "ctx": "graph statistics summary",
+    "vars": [
+      "value"
+    ]
+  },
+  "reference-view_0506": {
+    "en": "max {value}",
+    "es": "máx {value}",
+    "ctx": "graph statistics summary",
+    "vars": [
+      "value"
+    ]
+  },
+  "reference-view_0507": {
+    "en": "r {value}",
+    "es": "r {value}",
+    "ctx": "graph statistics summary",
+    "vars": [
+      "value"
+    ]
   }
 }

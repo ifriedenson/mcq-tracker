@@ -12,28 +12,29 @@ const {
   MAX_PASTE_CHARS,
   MAX_PDF_SOURCES,
   normalizeQuizGenerator,
+  quizLanguageLabel,
 } = require("./quiz-generator");
 
 const SOURCE_OPTIONS = [
   {
     id: "notes",
-    label: t("quiz-generator-modal_0001"),
-    hint: t("quiz-generator-modal_hint_notes"),
+    get label() { return t("quiz-generator-modal_0001"); },
+    get hint() { return t("quiz-generator-modal_hint_notes"); },
   },
   {
     id: "prompt",
-    label: t("quiz-generator-modal_0002"),
-    hint: t("quiz-generator-modal_hint_prompt"),
+    get label() { return t("quiz-generator-modal_0002"); },
+    get hint() { return t("quiz-generator-modal_hint_prompt"); },
   },
   {
     id: "pdfs",
-    label: t("quiz-generator-modal_0003"),
-    hint: t("quiz-generator-modal_hint_pdfs"),
+    get label() { return t("quiz-generator-modal_0003"); },
+    get hint() { return t("quiz-generator-modal_hint_pdfs"); },
   },
   {
     id: "paste",
-    label: t("quiz-generator-modal_0004"),
-    hint: t("quiz-generator-modal_hint_paste"),
+    get label() { return t("quiz-generator-modal_0004"); },
+    get hint() { return t("quiz-generator-modal_hint_paste"); },
   },
 ];
 
@@ -117,7 +118,7 @@ class QuizGeneratorModal extends QtModal {
     if (this.error) el.createEl("p", { cls: "qt-error", text: this.error });
     if (this.generated && this.generated.items.length) return this.renderPreview(el);
     if (this.busy) {
-      el.createEl("p", { cls: "qt-hint", text: this.busyLabel || t("quiz-generator-modal_0050", { language: this.language }) });
+      el.createEl("p", { cls: "qt-hint", text: this.busyLabel || t("quiz-generator-modal_0050", { language: quizLanguageLabel(this.language) }) });
       return;
     }
     if (this.prepared) return this.renderEstimate(el);
@@ -175,7 +176,7 @@ class QuizGeneratorModal extends QtModal {
     languageWrap.createEl("label", { text: t("quiz-generator-modal_0018") });
     const language = languageWrap.createEl("select", { cls: "qt-select" });
     language.setAttribute("aria-label", t("quiz-generator-modal_0038"));
-    for (const name of QUIZ_LANGUAGES) language.createEl("option", { value: name, text: name });
+    for (const name of QUIZ_LANGUAGES) language.createEl("option", { value: name, text: quizLanguageLabel(name) });
     language.value = this.language;
     language.addEventListener("change", () => (this.language = language.value));
 
@@ -302,7 +303,7 @@ class QuizGeneratorModal extends QtModal {
       list.createEl("li", { text: t("quiz-generator-modal_draft_item", { question: item.question, type, answer: item.answer }) });
     }
     if (g.items.length > 20) el.createEl("p", { cls: "qt-hint", text: t("quiz-generator-modal_more", { rest: g.items.length - 20 }) });
-    el.createDiv({ cls: "qt-hint", text: t("quiz-generator-modal_drafted", { source: sourceSummary(g.source), language: g.language }) });
+    el.createDiv({ cls: "qt-hint", text: t("quiz-generator-modal_drafted", { source: sourceSummary(g.source), language: quizLanguageLabel(g.language) }) });
     const check = g.verification || {};
     if (Number(check.checked) > 0) {
       const parts = [tp("quiz-generator-modal_checks", Number(check.checked), { n: Number(check.checked) })];
@@ -369,7 +370,7 @@ class QuizGeneratorModal extends QtModal {
   async send() {
     if (this.busy || !this.prepared) return;
     this.busy = true;
-    this.busyLabel = t("quiz-generator-modal_0050", { language: this.language });
+    this.busyLabel = t("quiz-generator-modal_0050", { language: quizLanguageLabel(this.language) });
     this.error = "";
     this.render();
     try {

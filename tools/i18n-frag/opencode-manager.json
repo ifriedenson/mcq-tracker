@@ -352,5 +352,11 @@
     "es": "Ninguna descarga de OpenCode {major}.x coincide con {os}/{arch}. Instala OpenCode {major}.x tú mismo (npm i -g opencode-ai@{major}) y se encontrará automáticamente, o usa el motor de API directa.",
     "ctx": "opencode-manager",
     "vars": []
+  },
+  "opencode-manager_0060": {
+    "en": "The OpenCode release list",
+    "es": "La lista de versiones de OpenCode",
+    "ctx": "release lookup timeout label",
+    "vars": []
   }
 }

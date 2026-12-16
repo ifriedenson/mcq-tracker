@@ -9,6 +9,7 @@
  */
 const { str } = require("./util");
 const diagnostics = require("./diagnostics");
+const { t } = require("./strings");
 
 const MAX_FACTS = 50;
 const MAX_FACT = 240;
@@ -106,11 +107,11 @@ function factBlock(facts) {
 }
 
 function reasonText(reason) {
-  if (reason === "empty") return "Type a short fact first.";
-  if (reason === "duplicate") return "That fact is already saved.";
-  if (reason === "full") return `Memory holds at most ${MAX_FACTS} facts. Remove one first.`;
-  if (reason === "missing") return "That fact is no longer saved.";
-  return "That fact could not be saved.";
+  if (reason === "empty") return t("chat-memory_0001");
+  if (reason === "duplicate") return t("chat-memory_0002");
+  if (reason === "full") return t("chat-memory_0003", { max: MAX_FACTS });
+  if (reason === "missing") return t("chat-memory_0004");
+  return t("chat-memory_0005");
 }
 
 module.exports = {

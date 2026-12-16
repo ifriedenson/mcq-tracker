@@ -182,5 +182,85 @@
       "label",
       "total"
     ]
+  },
+  "review-calendar-view_0029": {
+    "en": "Due this day",
+    "ctx": "mobile selected-day heading @220",
+    "vars": [],
+    "es": "Para este día"
+  },
+  "review-calendar-view_0030.one": {
+    "en": "{count} item · {load}",
+    "ctx": "mobile day subtitle",
+    "vars": [
+      "count",
+      "load"
+    ],
+    "es": "{count} pendiente · {load}"
+  },
+  "review-calendar-view_0030.other": {
+    "en": "{count} items · {load}",
+    "ctx": "mobile day subtitle",
+    "vars": [
+      "count",
+      "load"
+    ],
+    "es": "{count} pendientes · {load}"
+  },
+  "review-calendar-view_0031": {
+    "en": "No work due",
+    "ctx": "mobile day subtitle empty @222",
+    "vars": [],
+    "es": "Sin trabajo pendiente"
+  },
+  "review-calendar-view_0032": {
+    "en": "notes due",
+    "ctx": "stats label @176",
+    "vars": [],
+    "es": "notas pendientes"
+  },
+  "review-calendar-view_0033": {
+    "en": "cards due",
+    "ctx": "stats label @177",
+    "vars": [],
+    "es": "tarjetas pendientes"
+  },
+  "review-calendar-view_0034": {
+    "en": "next 7 days",
+    "ctx": "stats label @178",
+    "vars": [],
+    "es": "próximos 7 días"
+  },
+  "review-calendar-view_0035": {
+    "en": "estimated work",
+    "ctx": "stats label @179",
+    "vars": [],
+    "es": "trabajo estimado"
+  },
+  "review-calendar-view_0036.one": {
+    "en": "{label}: {count} item due.",
+    "ctx": "screen-reader day announcement",
+    "vars": [
+      "label",
+      "count"
+    ],
+    "es": "{label}: {count} pendiente."
+  },
+  "review-calendar-view_0036.other": {
+    "en": "{label}: {count} items due.",
+    "ctx": "screen-reader day announcement",
+    "vars": [
+      "label",
+      "count"
+    ],
+    "es": "{label}: {count} pendientes."
+  },
+  "review-calendar-view_0037": {
+    "en": "{label}: nothing due.",
+    "ctx": "screen-reader day announcement empty",
+    "vars": [
+      "label"
+    ],
+    "es": "{label}: nada pendiente."
   }
 }

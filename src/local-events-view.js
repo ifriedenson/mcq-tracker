@@ -4,32 +4,38 @@ const { QtModal } = require("./a11y");
 const { ItemView, Modal, Notice, Platform } = require("obsidian");
 const { VIEW_TYPE_LOCAL_EVENTS } = require("./constants");
 const { LOCAL_EVENT_CATEGORIES, addDaysKey, eventsInRange, eventsOnDate, monthCells, todayKey } = require("./local-events");
+const { formatMonthYear, formatWeekdayDate, shortWeekdayLabels } = require("./date-format");
 const { errorDetail, str } = require("./util");
 const { makeKeyboardClickable, focusFingerprint, focusMatches } = require("./view-helpers");
 const { t, tp } = require("./strings");
 
-const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-const WEEK_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+/** Display word for a stored repeat id ("none", "daily", "weekly", ...). */
+function repeatLabel(value) {
+  if (value === "daily") return t("local-events-view_0037");
+  if (value === "weekly") return t("local-events-view_0038");
+  if (value === "monthly") return t("local-events-view_0039");
+  if (value === "yearly") return t("local-events-view_0040");
+  return t("local-events-view_0036");
+}
 
-/** Weekday labels for a Monday-first or Sunday-first week, in the app's language. */
-function weekLabels(weekStartsOn) {
-  if (weekStartsOn !== "sunday") return WEEK_LABELS;
-  return [WEEK_LABELS[6], ...WEEK_LABELS.slice(0, 6)];
+/** Display word for a stored category id, lowercased for the meta line. */
+function categoryText(id) {
+  const found = LOCAL_EVENT_CATEGORIES.find((item) => item.id === id);
+  return found ? found.label.toLowerCase() : str(id);
 }
 
 function eventMeta(event) {
   const time = event.startTime ? `${event.startTime}${event.endTime ? `–${event.endTime}` : ""} · ` : "";
   const location = event.location ? ` · ${event.location}` : "";
-  const repeat = event.repeat !== "none" ? ` · repeats ${event.repeat}` : "";
-  const until = event.repeatUntil ? ` until ${event.repeatUntil}` : "";
-  return `${time}${event.category}${location}${repeat}${until}`;
+  const repeat = event.repeat !== "none" ? t("local-events-view_0034", { repeat: repeatLabel(event.repeat).toLowerCase() }) : "";
+  const until = event.repeatUntil ? t("local-events-view_0035", { until: event.repeatUntil }) : "";
+  return `${time}${categoryText(event.category)}${location}${repeat}${until}`;
 }
 
 function dayLabel(key) {
   const date = new Date(`${key}T12:00:00`);
   if (isNaN(date.getTime())) return key;
-  return `${DAY_NAMES[date.getDay()]}, ${MONTHS[date.getMonth()]} ${date.getDate()}`;
+  return formatWeekdayDate(date);
 }
 
 function startOfWeek(key, weekStartsOn) {
@@ -50,7 +56,7 @@ class LocalEventModal extends QtModal {
   onOpen() {
     const el = this.contentEl;
     el.empty();
-    el.createEl("h2", { text: this.event ? "Edit event" : "New event" });
+    el.createEl("h2", { text: this.event ? t("local-events-view_0041") : t("local-events-view_0016") });
     const form = el.createDiv({ cls: "qt-local-event-form" });
     const field = (label, type, value, placeholder) => {
       const row = form.createDiv({ cls: "qt-study-field" });
@@ -62,11 +68,11 @@ class LocalEventModal extends QtModal {
       return input;
     };
     const current = this.event || {};
-    const title = field("Title", "text", current.title, "Study group");
-    const date = field("Date", "date", current.date || todayKey(new Date()));
-    const start = field("Start time", "time", current.startTime);
-    const end = field("End time", "time", current.endTime);
-    const location = field("Location", "text", current.location, "Library room 2");
+    const title = field(t("local-events-view_0042"), "text", current.title, t("local-events-view_0043"));
+    const date = field(t("local-events-view_0044"), "date", current.date || todayKey(new Date()));
+    const start = field(t("local-events-view_0045"), "time", current.startTime);
+    const end = field(t("local-events-view_0046"), "time", current.endTime);
+    const location = field(t("local-events-view_0047"), "text", current.location, t("local-events-view_0048"));
     const categoryRow = form.createDiv({ cls: "qt-study-field" });
     categoryRow.createEl("label", { text: t("local-events-view_0001") });
     const category = categoryRow.createEl("select", { cls: "dropdown", attr: { "aria-label": t("local-events-view_0002") } });
@@ -80,14 +86,14 @@ class LocalEventModal extends QtModal {
     const repeatRow = form.createDiv({ cls: "qt-study-field" });
     repeatRow.createEl("label", { text: t("local-events-view_0005") });
     const repeat = repeatRow.createEl("select", { cls: "dropdown", attr: { "aria-label": t("local-events-view_0006") } });
-    for (const [value, label] of [["none", "Does not repeat"], ["daily", "Daily"], ["weekly", "Weekly"], ["monthly", "Monthly"], ["yearly", "Yearly"]]) {
-      repeat.createEl("option", { value, text: label });
+    for (const value of ["none", "daily", "weekly", "monthly", "yearly"]) {
+      repeat.createEl("option", { value, text: repeatLabel(value) });
     }
     repeat.value = current.repeat || "none";
-    const every = field("Repeat every", "number", String(current.repeatEvery || 1));
+    const every = field(t("local-events-view_0049"), "number", String(current.repeatEvery || 1));
     every.min = "1";
     every.max = "365";
-    const until = field("Repeat until", "date", current.repeatUntil);
+    const until = field(t("local-events-view_0050"), "date", current.repeatUntil);
     const notesRow = form.createDiv({ cls: "qt-study-field qt-study-field-wide" });
     notesRow.createEl("label", { text: t("local-events-view_0007") });
     const notes = notesRow.createEl("textarea", { cls: "qt-study-bulk", attr: { "aria-label": t("local-events-view_0008") } });
@@ -257,7 +263,7 @@ class LocalEventsView extends ItemView {
     }
 
     const tabs = root.createDiv({ cls: "qt-local-events-tabs", attr: { role: "group", "aria-label": t("local-events-view_0021") } });
-    for (const [id, label] of [["all", "All"], ...LOCAL_EVENT_CATEGORIES.map((item) => [item.id, item.label])]) {
+    for (const [id, label] of [["all", t("local-events-view_0054")], ...LOCAL_EVENT_CATEGORIES.map((item) => [item.id, item.label])]) {
       const button = tabs.createEl("button", { cls: "qt-local-events-tab", text: label });
       if (this.filter === id) button.addClass("is-active");
       button.setAttr("aria-pressed", this.filter === id ? "true" : "false");
@@ -282,10 +288,10 @@ class LocalEventsView extends ItemView {
     }
 
     const card = root.createDiv({ cls: "qt-study-card" });
-    card.createEl("h3", { text: `${MONTHS[this.cursor.getMonth()]} ${this.cursor.getFullYear()}` });
+    card.createEl("h3", { text: formatMonthYear(new Date(this.cursor.getFullYear(), this.cursor.getMonth(), 1)) });
     const grid = card.createDiv({ cls: "qt-local-events-grid" });
     const weekStartsOn = settings.weekStartsOn === "sunday" ? "sunday" : "monday";
-    const labels = weekStartsOn === "sunday" ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] : ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    const labels = shortWeekdayLabels(weekStartsOn);
     for (const label of labels) grid.createDiv({ cls: "qt-local-events-weekday", text: label });
     const cells = monthCells(this.cursor.getFullYear(), this.cursor.getMonth(), weekStartsOn, new Date());
     const keys = cells.map((cell) => cell.key);
@@ -307,7 +313,7 @@ class LocalEventsView extends ItemView {
             if (ev && ev.stopPropagation) ev.stopPropagation();
             this.openEdit(event.id);
           },
-          { label: event.title || "Event" }
+          { label: event.title || t("local-events-view_0051") }
         );
       }
       makeKeyboardClickable(day, () => this.selectDay(cell.key, `day:${cell.key}`), { label: dayLabel(cell.key) });
@@ -355,11 +361,11 @@ class LocalEventsView extends ItemView {
     title.createDiv({ cls: "qt-day-agenda-date", text: dayLabel(this.selected) });
     title.createDiv({
       cls: "qt-day-agenda-sub",
-      text: selectedEvents.length ? `${selectedEvents.length} event${selectedEvents.length === 1 ? "" : "s"}` : "No events",
+      text: selectedEvents.length ? tp("local-events-view_0052", selectedEvents.length) : t("local-events-view_0053"),
     });
     nav.createEl("button", { cls: "qt-day-agenda-step", text: t("local-events-view_0026") }).addEventListener("click", () => this.shiftDay(1));
 
-    const labels = weekLabels(settings.weekStartsOn);
+    const labels = shortWeekdayLabels(settings.weekStartsOn);
     const week = agenda.createDiv({ cls: "qt-day-agenda-week" });
     for (let index = 0; index < 7; index++) {
       const key = addDaysKey(weekStart, index);

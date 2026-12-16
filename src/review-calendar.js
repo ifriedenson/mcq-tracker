@@ -221,7 +221,7 @@ function addFolderSet(sets, folder, name) {
   if (list.some((set) => (set.folders || []).includes(clean))) return { sets: list, added: false };
   return {
     sets: list.concat({
-      name: str(name).trim() || `Folder: ${clean}`,
+      name: str(name).trim() || t("review-calendar_0002", { folder: clean }),
       folders: [clean],
       tags: [],
       priority: "normal",

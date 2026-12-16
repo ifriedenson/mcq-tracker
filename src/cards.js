@@ -19,10 +19,10 @@ const { t, tp } = require("./strings");
 
 const CARD_TYPES = ["basic", "reversed", "cloze", "image-occlusion"];
 const CARD_TYPE_LABELS = {
-  basic: "Basic",
-  reversed: "Reversed",
-  cloze: "Cloze",
-  "image-occlusion": "Image occlusion",
+  get basic() { return t("cards_0005"); },
+  get reversed() { return t("cards_0006"); },
+  get cloze() { return t("cards_0007"); },
+  get "image-occlusion"() { return t("cards_0008"); },
 };
 const CARD_GRADES = ["again", "hard", "good", "easy"];
 const CARD_ITEM_TYPES = ["card", "flashcard", "vocab", "vocabulary"];
@@ -442,8 +442,8 @@ function parseCardBody(text, fm) {
   if (cardType === "image-occlusion") {
     const body = cleanBody(text);
     const image = cleanImageLink(fm.image || fm.image_path || fm.diagram || firstImage(body) || firstSection(h, ["image", "diagram"]));
-    const label = str(fm.mask_label || fm.back || fm.answer).trim() || back || "Hidden label";
-    const prompt = front || str(fm.prompt || fm.occlusion_prompt).trim() || "What is hidden in the highlighted area?";
+    const label = str(fm.mask_label || fm.back || fm.answer).trim() || back || t("cards_0009");
+    const prompt = front || str(fm.prompt || fm.occlusion_prompt).trim() || t("cards_0010");
     const mask = normalizeMask({
       x: fm.mask_x,
       y: fm.mask_y,
@@ -516,7 +516,7 @@ function slugify(text, fallback) {
     .trim()
     .slice(0, 60)
     .replace(/[. ]+$/g, "");
-  return s || fallback || "Card";
+  return s || fallback || t("cards_0012");
 }
 
 function newCardId(now) {
@@ -536,9 +536,9 @@ function cardNote(input, now) {
   const occluded = kind !== "vocab" && cardType === "image-occlusion";
   const mask = occluded ? normalizeMask(data.mask || data) : null;
   const image = occluded ? cleanImageLink(data.image || data.image_path) : "";
-  const front = str(occluded ? data.front || data.prompt || "What is hidden in the highlighted area?" : data.front).trim();
+  const front = str(occluded ? data.front || data.prompt || t("cards_0010") : data.front).trim();
   const back = str(occluded ? data.back || data.label || (mask && mask.label) : data.back).trim();
-  const title = slugify(str(data.title).trim() || (occluded ? back : front), kind === "vocab" ? "Vocabulary" : "Card");
+  const title = slugify(str(data.title).trim() || (occluded ? back : front), kind === "vocab" ? t("cards_0011") : t("cards_0012"));
   const lines = [
     "---",
     `card_id: ${yamlString(data.id || newCardId(now))}`,

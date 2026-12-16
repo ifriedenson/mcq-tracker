@@ -12,7 +12,7 @@ function criteriaText(criteria) {
 }
 
 function itemTitle(item) {
-  return str(item.title).trim() || "Question";
+  return str(item.title).trim() || t("frq-import-modal_0025");
 }
 
 /*
@@ -66,7 +66,7 @@ class FrqImportPreviewModal extends QtModal {
     courseRow.createEl("label", { text: t("frq-import-modal_0004") });
     const course = courseRow.createEl("select", { cls: "dropdown" });
     course.setAttribute("aria-label", t("frq-import-modal_0015"));
-    for (const item of FRQ_COURSES) course.createEl("option", { text: item.name, value: item.id });
+    for (const item of FRQ_COURSES) course.createEl("option", { text: item.label, value: item.id });
     course.value = this.courseId;
     course.addEventListener("change", () => {
       this.courseId = course.value;
@@ -100,7 +100,7 @@ class FrqImportPreviewModal extends QtModal {
         this.draw();
       });
       head.createEl("strong", { text: itemTitle(item) });
-      head.createDiv({ cls: "qt-hint", text: item.page ? `page ${item.page}` : "" });
+      head.createDiv({ cls: "qt-hint", text: item.page ? t("frq-import-modal_0026", { page: item.page }) : "" });
 
       card.createEl("label", { text: t("frq-import-modal_0007") });
       const title = card.createEl("input", { type: "text", cls: "qt-modal-input" });
@@ -142,7 +142,7 @@ class FrqImportPreviewModal extends QtModal {
     actions.createEl("button", { text: t("frq-import-modal_0012"), cls: "qt-grow" }).addEventListener("click", () => this.close());
     const count = this.selectedItems().length;
     const create = actions.createEl("button", {
-      text: this.saving ? "Creating…" : `Create ${count} note${count === 1 ? "" : "s"}`,
+      text: this.saving ? t("frq-import-modal_0027") : tp("frq-import-modal_0028", count, { count }),
       cls: "mod-cta qt-grow",
     });
     create.disabled = this.saving || count === 0;
@@ -167,12 +167,12 @@ class FrqImportPreviewModal extends QtModal {
       const parsed = parseRubric(item.rubricText);
       const label = itemTitle(item);
       if (!str(item.title).trim() || !str(item.prompt).trim()) {
-        this.error = `${label} needs a title and a prompt.`;
+        this.error = t("frq-import-modal_0029", { label });
         this.draw();
         return false;
       }
       if (!parsed.criteria.length) {
-        this.error = `${label} needs at least one recognizable rubric criterion.`;
+        this.error = t("frq-import-modal_0030", { label });
         this.draw();
         return false;
       }
@@ -185,7 +185,7 @@ class FrqImportPreviewModal extends QtModal {
         rubricSource: "user",
       };
       if (!buildFrqNote(input)) {
-        this.error = `${label} could not be turned into an FRQ note.`;
+        this.error = t("frq-import-modal_0031", { label });
         this.draw();
         return false;
       }

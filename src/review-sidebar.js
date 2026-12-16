@@ -6,6 +6,24 @@ const { normalizeReviewSidebarSettings, buildReviewSidebar, adjacentPath, worklo
 const { monthCells, monthLabel, addUtcDays, todayKey, validDayKey, formatDayLabel } = require("./utc-dates");
 const { makeKeyboardClickable } = require("./view-helpers");
 const { t, tp } = require("./strings");
+const { activeLocale } = require("./date-format");
+
+/* Pomodoro phase names come from the same catalogue keys the Pomodoro view uses. */
+const POMODORO_PHASE_KEYS = { work: "pomodoro-view_phase_work", short: "pomodoro-view_phase_short", long: "pomodoro-view_phase_long" };
+
+function pomodoroPhaseLabel(data) {
+  const key = POMODORO_PHASE_KEYS[data && data.phase] || POMODORO_PHASE_KEYS.work;
+  return t(key); // i18n-allow-dynamic: phase key comes from POMODORO_PHASE_KEYS above
+}
+
+/** "December 2026" in the plugin language (UTC month index, 0-based). */
+function monthTitle(year, month) {
+  try {
+    return new Intl.DateTimeFormat(activeLocale(), { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(Date.UTC(year, month, 1)));
+  } catch (error) {
+    return monthLabel(year, month);
+  }
+}
 
 const SORT_KEYS = { due: "review-sidebar_0050", title: "review-sidebar_0051", time: "review-sidebar_0052", priority: "review-sidebar_0053" };
 const FILTER_KEYS = { all: "review-sidebar_0054", due: "review-sidebar_0055", upcoming: "review-sidebar_0056", overdue: "review-sidebar_0057" };
@@ -38,7 +56,7 @@ class ReviewSidebarView extends ItemView {
     if (!this.plugin.pomodoroEnabled()) return;
     const data = this.plugin.pomodoroSnapshot();
     if (!data) return;
-    refs.label.setText(data.label);
+    refs.label.setText(pomodoroPhaseLabel(data));
     refs.clock.setText(data.display);
     refs.start.setText(data.running ? t("review-sidebar_0037") : data.remaining < data.phaseSeconds ? t("review-sidebar_0038") : t("review-sidebar_0039"));
     refs.start.setAttr("aria-pressed", data.running ? "true" : "false");
@@ -154,7 +172,7 @@ class ReviewSidebarView extends ItemView {
     this.renderToolbar(panel);
     if (this.selectedDay) {
       const selected = panel.createDiv({ cls: "qt-review-sidebar-selected" });
-      selected.createSpan({ text: formatDayLabel(this.selectedDay, { weekday: "short", month: "short", day: "numeric" }) });
+      selected.createSpan({ text: formatDayLabel(this.selectedDay, { weekday: "short", month: "short", day: "numeric", locale: activeLocale() }) });
       selected.createEl("button", { cls: "qt-link", text: t("review-sidebar_0011") }).addEventListener("click", () => {
         this.selectedDay = "";
         this.render();
@@ -357,7 +375,7 @@ class ReviewSidebarView extends ItemView {
     const prev = head.createEl("button", { cls: "qt-icon-button", attr: { "aria-label": t("review-sidebar_0023") } });
     setIcon(prev, "chevron-left");
     prev.addEventListener("click", () => this.shiftMonth(-1, "focus:cal-prev"));
-    head.createEl("h3", { text: monthLabel(this.cursor.getUTCFullYear(), this.cursor.getUTCMonth()) });
+    head.createEl("h3", { text: monthTitle(this.cursor.getUTCFullYear(), this.cursor.getUTCMonth()) });
     const next = head.createEl("button", { cls: "qt-icon-button", attr: { "aria-label": t("review-sidebar_0024") } });
     setIcon(next, "chevron-right");
     next.addEventListener("click", () => this.shiftMonth(1, "focus:cal-next"));
@@ -377,7 +395,7 @@ class ReviewSidebarView extends ItemView {
       : ["calendar-model_0023", "calendar-model_0024", "calendar-model_0025", "calendar-model_0026", "calendar-model_0027", "calendar-model_0028", "calendar-model_0029"];
     for (const labelKey of labels) grid.createDiv({ cls: "qt-review-sidebar-calendar-weekday", text: t(labelKey) }); // i18n-allow-dynamic: labelKey always names a weekday key from the list above
     for (const cell of monthCells(this.cursor.getUTCFullYear(), this.cursor.getUTCMonth(), config.weekStartsOn, new Date())) {
-      const button = grid.createEl("button", { cls: "qt-review-sidebar-calendar-cell", attr: { "aria-label": formatDayLabel(cell.key, { weekday: "long", month: "long", day: "numeric" }) } });
+      const button = grid.createEl("button", { cls: "qt-review-sidebar-calendar-cell", attr: { "aria-label": formatDayLabel(cell.key, { weekday: "long", month: "long", day: "numeric", locale: activeLocale() }) } });
       if (!cell.inMonth) button.addClass("is-other-month");
       if (cell.isToday) button.addClass("is-today");
       if (cell.key === this.selectedDay) button.addClass("is-selected");

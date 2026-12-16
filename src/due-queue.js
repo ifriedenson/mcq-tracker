@@ -25,7 +25,7 @@ function titleOf(type, source) {
 
 function metaOf(type, source) {
   const fm = source.fm || {};
-  const bits = [type === "vocab" ? "Vocabulary" : type === "card" ? "Flashcard" : "Question"];
+  const bits = [type === "vocab" ? t("due-queue_0018") : type === "card" ? t("due-queue_0019") : t("due-queue_0020")];
   if (source.course || fm.course) bits.push(source.course || fm.course);
   if (source.deck) bits.push(source.deck);
   return bits.join(" · ");

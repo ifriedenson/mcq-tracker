@@ -68,11 +68,16 @@ class AssignmentsView extends ItemView {
     } else {
       const line = head.createDiv({ cls: "qt-assignment-summary qt-screen-subtitle" });
       const counts = [];
+      const summaryLabels = {
+        open: t("assignments-view_0036"),
+        overdue: t("assignments-view_0037"),
+        graded: t("assignments-view_0038"),
+      };
       for (const [value, label, mod] of [
-        [summary.open, "open", ""],
-        [summary.overdue, "overdue", summary.overdue ? " is-alert" : ""],
-        [summary.graded, "graded", ""],
-        [stats.courses.length, `course${stats.courses.length === 1 ? "" : "s"}`, ""],
+        [summary.open, summaryLabels.open, ""],
+        [summary.overdue, summaryLabels.overdue, summary.overdue ? " is-alert" : ""],
+        [summary.graded, summaryLabels.graded, ""],
+        [stats.courses.length, tp("assignments-view_0039", stats.courses.length), ""],
       ]) {
         counts.push(`${value} ${label}`);
         const item = line.createSpan({ cls: `qt-assignment-summary-item${mod}` });
@@ -109,9 +114,9 @@ class AssignmentsView extends ItemView {
           box.createDiv({ cls: "qt-assignment-workload-value", text: value });
           box.createDiv({ cls: "qt-assignment-workload-label", text: label });
         };
-        stat("Today", formatEstimate(work.todayMinutes) || "0m", false);
-        stat("Next 7 days", formatEstimate(work.weekMinutes) || "0m", false);
-        stat("Overdue", work.overdueMinutes ? formatEstimate(work.overdueMinutes) : "None", work.overdueMinutes > 0);
+        stat(t("assignments-view_0040"), formatEstimate(work.todayMinutes) || "0m", false);
+        stat(t("assignments-view_0041"), formatEstimate(work.weekMinutes) || "0m", false);
+        stat(t("assignments-view_0042"), work.overdueMinutes ? formatEstimate(work.overdueMinutes) : t("assignments-view_0043"), work.overdueMinutes > 0);
         cards++;
       }
       if (showGpa) {
@@ -123,8 +128,8 @@ class AssignmentsView extends ItemView {
           cls: "qt-today-meta",
           text:
             stats.gpa === null
-              ? "No graded work yet. Add a score to an assignment to calculate GPA."
-              : `${stats.gradedCourses} graded course${stats.gradedCourses === 1 ? "" : "s"} · ${stats.credits} credits · unweighted ${stats.unweightedGpa.toFixed(2)}`,
+              ? t("assignments-view_0044")
+              : `${tp("assignments-view_0045", stats.gradedCourses)} · ${t("assignments-view_0046", { credits: stats.credits, gpa: stats.unweightedGpa.toFixed(2) })}`,
         });
         cards++;
       }
@@ -157,9 +162,9 @@ class AssignmentsView extends ItemView {
     });
     const steps = card.createDiv({ cls: "qt-assignment-onboarding-steps" });
     for (const [number, title, copy] of [
-      ["01", "Capture the work", "Add a course, due date and estimate for each assignment."],
-      ["02", "Record the score", "A scored assignment feeds the course grade and GPA immediately."],
-      ["03", "Set the target", "Add credits and a final weight under Assignment settings to plan the final."],
+      ["01", t("assignments-view_0047"), t("assignments-view_0048")],
+      ["02", t("assignments-view_0049"), t("assignments-view_0050")],
+      ["03", t("assignments-view_0051"), t("assignments-view_0052")],
     ]) {
       const step = steps.createDiv({ cls: "qt-assignment-onboarding-step" });
       step.createSpan({ cls: "qt-assignment-onboarding-step-number", text: number });
@@ -173,7 +178,7 @@ class AssignmentsView extends ItemView {
       cls: "qt-row qt-small-row qt-assignment-filters qt-segmented",
       attr: { role: "group", "aria-label": t("assignments-view_0018") },
     });
-    for (const [id, label] of [["open", "Open"], ["all", "All"], ["graded", "Graded"]]) {
+    for (const [id, label] of [["open", t("assignments-view_0053")], ["all", t("assignments-view_0054")], ["graded", t("assignments-view_0055")]]) {
       const button = row.createEl("button", { text: label, cls: this.filter === id ? "is-active" : "" });
       button.setAttr("aria-pressed", this.filter === id ? "true" : "false");
       button.addEventListener("click", () => {
@@ -205,12 +210,12 @@ class AssignmentsView extends ItemView {
     let targetText = t("assignments-view_0034", { target: course.target, finalWeight: course.finalWeight });
     let targetClass = "qt-assignment-target";
     if (course.current !== null && course.neededFinal === null) {
-      targetText = `Target ${course.target}% · set a final weight below 100% to calculate the final score.`;
+      targetText = t("assignments-view_0056", { target: course.target });
     } else if (course.neededFinal !== null && course.neededFinal <= 0) {
-      targetText = `Target ${course.target}% already secured. Current ${numberText(course.current)} with a final worth ${course.finalWeight}%.`;
+      targetText = t("assignments-view_0057", { target: course.target, current: numberText(course.current), finalWeight: course.finalWeight });
       targetClass += " is-secured";
     } else if (course.neededFinal !== null) {
-      targetText = `Target ${course.target}% · final worth ${course.finalWeight}% · you need ${numberText(course.neededFinal)} on the final.`;
+      targetText = t("assignments-view_0058", { target: course.target, finalWeight: course.finalWeight, needed: numberText(course.neededFinal) });
       if (course.neededFinal > 100) targetClass += " is-hard";
     }
     card.createDiv({ cls: targetClass, text: targetText });
@@ -223,10 +228,14 @@ class AssignmentsView extends ItemView {
   }
 
   announceFilter(count) {
-    const noun = this.filter === "all" ? "assignment" : `${this.filter} assignment`;
-    const text = count
-      ? `Showing ${count} ${noun}${count === 1 ? "" : "s"}.`
-      : `No ${this.filter} assignments.`;
+    let text;
+    if (count) {
+      if (this.filter === "graded") text = tp("assignments-view_0060", count);
+      else if (this.filter === "open") text = tp("assignments-view_0059", count);
+      else text = tp("assignments-view_0061", count);
+    } else if (this.filter === "graded") text = t("assignments-view_0063");
+    else if (this.filter === "open") text = t("assignments-view_0062");
+    else text = t("assignments-view_0064");
     if (text === this.announceText) return;
     this.announceText = text;
     if (this.announceEl) this.announceEl.setText(text);
@@ -244,7 +253,7 @@ class AssignmentsView extends ItemView {
     if (typeof announce === "function") announce(rows.length);
     if (!rows.length) {
       const card = root.createDiv({ cls: "qt-assignment-empty" });
-      card.createDiv({ cls: "qt-today-meta", text: this.filter === "graded" ? "No graded assignments yet." : "No open tasks. Add an assignment or switch to All." });
+      card.createDiv({ cls: "qt-today-meta", text: this.filter === "graded" ? t("assignments-view_0065") : t("assignments-view_0066") });
       return;
     }
     const list = root.createDiv({ cls: "qt-assignment-tasks" });

@@ -15,5 +15,103 @@
     "vars": [
       "duration"
     ]
+  },
+  "opencode-client_0003": {
+    "en": "OpenCode reported an error with no details.",
+    "es": "OpenCode informó de un error sin detalles.",
+    "ctx": "provider error without text",
+    "vars": []
+  },
+  "opencode-client_0004": {
+    "en": "OpenCode reported a provider error.",
+    "es": "OpenCode informó de un error del proveedor.",
+    "ctx": "generic provider error",
+    "vars": []
+  },
+  "opencode-client_0005": {
+    "en": "the provider rejected the request",
+    "es": "el proveedor rechazó la solicitud",
+    "ctx": "fallback provider error text",
+    "vars": []
+  },
+  "opencode-client_0006": {
+    "en": "OpenCode's provider failed: {detail}",
+    "es": "El proveedor de OpenCode falló: {detail}",
+    "ctx": "session failure",
+    "vars": [
+      "detail"
+    ]
+  },
+  "opencode-client_0007": {
+    "en": "OpenCode's provider sent no reply at all: the request was accepted and the answer was empty. That is usually a usage limit, a rejected key or an unavailable model.",
+    "es": "El proveedor de OpenCode no envió ninguna respuesta: la petición se aceptó y la respuesta llegó vacía. Suele ser un límite de uso, una clave rechazada o un modelo no disponible.",
+    "ctx": "empty provider reply",
+    "vars": []
+  },
+  "opencode-client_0008": {
+    "en": "Can't reach OpenCode at {url}. Start it in a terminal with: opencode serve",
+    "es": "No se puede conectar con OpenCode en {url}. Inícialo en una terminal con: opencode serve",
+    "ctx": "connection error",
+    "vars": [
+      "url"
+    ]
+  },
+  "opencode-client_0009": {
+    "en": "OpenCode rejected the username or password. Check the plugin settings.",
+    "es": "OpenCode rechazó el usuario o la contraseña. Comprueba los ajustes del plugin.",
+    "ctx": "HTTP 401",
+    "vars": []
+  },
+  "opencode-client_0010": {
+    "en": "OpenCode didn't finish the request at {url}. Check that OpenCode is running and a provider is connected, then try again.",
+    "es": "OpenCode no terminó la solicitud en {url}. Comprueba que OpenCode esté en ejecución y que haya un proveedor conectado e inténtalo de nuevo.",
+    "ctx": "empty error fallback",
+    "vars": [
+      "url"
+    ]
+  },
+  "opencode-client_0011": {
+    "en": "OpenCode returned {status} for {method} {path}{detail}",
+    "es": "OpenCode devolvió {status} para {method} {path}{detail}",
+    "ctx": "HTTP error line",
+    "vars": [
+      "status",
+      "method",
+      "path",
+      "detail"
+    ]
+  },
+  "opencode-client_0012": {
+    "en": "This usually means the OpenCode version doesn't match the plugin (it works with OpenCode 1.x). In the plugin settings press Download and install, or switch AI backend to Direct API.",
+    "es": "Esto suele significar que la versión de OpenCode no coincide con el plugin (funciona con OpenCode 1.x). En los ajustes del plugin pulsa Descargar e instalar, o cambia el backend de IA a API directa.",
+    "ctx": "version mismatch hint",
+    "vars": []
+  },
+  "opencode-client_0013": {
+    "en": "The provider is retrying this request.",
+    "es": "El proveedor está reintentando esta solicitud.",
+    "ctx": "retry status message",
+    "vars": []
+  },
+  "opencode-client_0014": {
+    "en": "OpenCode health check",
+    "es": "La comprobación de estado de OpenCode",
+    "ctx": "timeout label",
+    "vars": []
+  },
+  "opencode-client_0015": {
+    "en": "OpenCode providers check",
+    "es": "La comprobación de proveedores de OpenCode",
+    "ctx": "timeout label",
+    "vars": []
+  },
+  "opencode-client_0016": {
+    "en": "OpenCode {method} {path}",
+    "es": "Solicitud OpenCode {method} {path}",
+    "ctx": "timeout label",
+    "vars": [
+      "method",
+      "path"
+    ]
   }
 }

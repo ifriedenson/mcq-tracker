@@ -1148,7 +1148,7 @@ class PracticeView extends ItemView {
       const list = root.createDiv({ cls: "qt-study-results" });
       for (const item of st.results) {
         const row = list.createDiv({ cls: "qt-study-result" });
-        row.createSpan({ cls: "qt-study-result-mark", text: item.correct ? "Correct" : "Missed" });
+        row.createSpan({ cls: "qt-study-result-mark", text: item.correct ? t("practice-view_0355") : t("practice-view_0441") });
         row.createSpan({ cls: "qt-hint", text: item.question });
         row.createDiv({ cls: "qt-hint", text: t("practice-view_0219", { picked: item.picked || "—", key: item.key || "—" }) });
       }
@@ -1452,7 +1452,7 @@ class PracticeView extends ItemView {
           btn.setAttr("tabindex", on ? "0" : "-1");
         }
       };
-      for (const [id, label] of [["passage", "Passage"], ["question", "Question"]]) {
+      for (const [id, label] of [["passage", t("practice-view_0442")], ["question", t("practice-view_0443")]]) {
         const btn = tabs.createEl("button", {
           cls: "qt-m-tab",
           text: label,
@@ -2531,7 +2531,7 @@ class PracticeView extends ItemView {
     const modeRow = panel.createDiv({ cls: "qt-row qt-small-row" });
     for (const mode of calculator.CALCULATOR_MODES) {
       const button = modeRow.createEl("button", {
-        text: mode === "basic" ? "Basic" : mode === "scientific" ? "Scientific" : "Graphing",
+        text: mode === "basic" ? t("reference-view_calc_basic") : mode === "scientific" ? t("reference-view_calc_scientific") : t("practice-view_0444"),
         cls: `qt-calc-mode${calc.mode === mode ? " is-selected" : ""}`,
       });
       button.setAttr("aria-pressed", String(calc.mode === mode));
@@ -2568,7 +2568,7 @@ class PracticeView extends ItemView {
         const key = pad.createEl("button", {
           text: token,
           cls: `qt-calc-key${token === "=" ? " mod-cta" : ""}`,
-          attr: { "aria-label": token === "=" ? "Evaluate" : token },
+          attr: { "aria-label": token === "=" ? t("practice-view_0445") : token },
         });
         key.addEventListener("click", () => {
           if (token === "=") {
@@ -2728,7 +2728,7 @@ class PracticeView extends ItemView {
     bar.createSpan({ cls: "qt-hl-bar-sep" });
     const noteBtn = bar.createEl("button", {
       cls: `qt-hl-bar-btn qt-hl-bar-note${this.highlightNoteOpen ? " is-active" : ""}`,
-      attr: { "aria-label": t("practice-view_0135"), title: "Note", "aria-pressed": String(this.highlightNoteOpen) },
+      attr: { "aria-label": t("practice-view_0135"), title: t("practice-view_0136"), "aria-pressed": String(this.highlightNoteOpen) },
     });
     setIcon(noteBtn, "sticky-note");
     noteBtn.disabled = !target;
@@ -2793,7 +2793,7 @@ class PracticeView extends ItemView {
     const styles = panel.createDiv({ cls: "qt-row qt-small-row" });
     for (const style of practiceTools.HIGHLIGHT_STYLES) {
       const button = styles.createEl("button", {
-        text: style === "underline" ? "Underline" : "Highlight",
+        text: style === "underline" ? t("practice-view_0339") : t("practice-view_0446"),
         cls: this.highlightStyle === style ? "is-selected" : "",
       });
       button.setAttr("aria-pressed", String(this.highlightStyle === style));
@@ -2835,7 +2835,7 @@ class PracticeView extends ItemView {
       }
       const underline = highlight.style === "underline";
       const style = actions.createEl("button", {
-        text: underline ? "Highlight" : "Underline",
+        text: underline ? t("practice-view_0446") : t("practice-view_0339"),
         cls: "qt-hl-style",
         attr: { "aria-label": underline ? t("practice-view_0342") : t("practice-view_0343") },
       });
@@ -3372,7 +3372,7 @@ class PracticeView extends ItemView {
     }
     if (r.mode === "multi") {
       const keyText = formatChoiceSet(parseChoiceSet(r.key)) || r.key;
-      const mineText = formatChoiceSet(parseChoiceSet(r.chosen)) || r.chosen || "(blank)";
+      const mineText = formatChoiceSet(parseChoiceSet(r.chosen)) || r.chosen || blankWord;
       rv.createDiv({ cls: "qt-hint", text: t("practice-view_0167", { keyText, mineText }) });
     }
     if (r.mode === "tf" && !r.sections.choices.length) {
@@ -3440,7 +3440,7 @@ class PracticeView extends ItemView {
 
     const aiWrap = root.createDiv({ cls: "qt-ai" });
     new ChatPanel(this, aiWrap.createDiv(), {
-      title: `Review: ${r.file.basename}`,
+      title: t("practice-view_0447", { name: r.file.basename }),
       sourcePath: path,
       getSessionId: () => r.aiSession,
       setSessionId: (id) => (r.aiSession = id),
@@ -3585,7 +3585,7 @@ class PracticeView extends ItemView {
           btn.setAttr("tabindex", on ? "0" : "-1");
         }
       };
-      for (const [id, label] of [["review", "Review"], ["passage", "Passage"]]) {
+      for (const [id, label] of [["review", t("practice-view_0384")], ["passage", t("practice-view_0442")]]) {
         const btn = tabs.createEl("button", {
           cls: "qt-m-tab",
           text: label,

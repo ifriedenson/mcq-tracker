@@ -1,1 +1,40 @@
-{}
+{
+  "adaptive-session_0001": {
+    "en": "Not enough recent attempts to adapt yet; using your chosen length.",
+    "es": "Aún no hay suficientes intentos recientes para adaptar; se usa la duración que elegiste.",
+    "ctx": "adaptive session reason @117",
+    "vars": []
+  },
+  "adaptive-session_0002.one": {
+    "en": " and {count} logged skip",
+    "es": " y {count} omisión registrada",
+    "ctx": "adaptive session reason suffix @137",
+    "vars": [
+      "count"
+    ]
+  },
+  "adaptive-session_0002.other": {
+    "en": " and {count} logged skips",
+    "es": " y {count} omisiones registradas",
+    "ctx": "adaptive session reason suffix @137",
+    "vars": [
+      "count"
+    ]
+  },
+  "adaptive-session_0003": {
+    "en": ", {pace}% of target time",
+    "es": ", {pace}% del tiempo objetivo",
+    "ctx": "adaptive session reason suffix @138",
+    "vars": [
+      "pace"
+    ]
+  },
+  "adaptive-session_0004": {
+    "en": "{accuracy}% recent accuracy",
+    "es": "{accuracy}% de precisión reciente",
+    "ctx": "adaptive session reason @139",
+    "vars": [
+      "accuracy"
+    ]
+  }
+}

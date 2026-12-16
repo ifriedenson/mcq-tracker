@@ -555,7 +555,7 @@ class OpenCodeManager {
             throw: false,
           }),
           lookupMs,
-          "The OpenCode release list"
+          t("opencode-manager_0060")
         );
       } catch (e) {
         if (e && e.timedOut) {

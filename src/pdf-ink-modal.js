@@ -14,6 +14,22 @@ const { formFields, loadEditorDocument } = require("./pdf-editor");
 const { t, tp } = require("./strings");
 
 const TOOL_LABELS = { pen: "pdf-ink-modal_0051", highlighter: "pdf-ink-modal_0052", text: "pdf-ink-modal_0013", highlight: "pdf-ink-modal_0053", underline: "pdf-ink-modal_0054", strike: "pdf-ink-modal_0055", box: "pdf-ink-modal_0056", select: "pdf-ink-modal_0057", eraser: "pdf-ink-modal_0058" };
+// Annotation type ids stay canonical; only the spoken status line shows a translated word.
+const ANNOTATION_TYPE_KEYS = {
+  highlight: "pdf-ink-modal_0053",
+  underline: "pdf-ink-modal_0054",
+  strike: "pdf-ink-modal_0055",
+  box: "pdf-ink-modal_0056",
+  quote: "pdf-ink-modal_0122",
+  note: "pdf-ink-modal_0124",
+  text: "pdf-ink-modal_0013",
+  form: "pdf-ink-modal_0123",
+  pen: "pdf-ink-modal_0051",
+}; // i18n-allow-dynamic: values are always the literal keys above
+function annotationTypeLabel(type) {
+  const key = ANNOTATION_TYPE_KEYS[type];
+  return key ? t(key) : String(type); // i18n-allow-dynamic: key comes from the literal map above
+}
 const MARK_TOOLS = ["highlight", "underline", "strike", "box", "select"];
 const COLOR_LABELS = { yellow: "pdf-ink-modal_0082", green: "pdf-ink-modal_0083", blue: "pdf-ink-modal_0084", red: "pdf-ink-modal_0085", purple: "pdf-ink-modal_0086", gray: "pdf-ink-modal_0087" };
 const SIZE_PRESETS = {
@@ -646,7 +662,7 @@ class PdfInkModal extends QtModal {
       }
       this.stageEl.createDiv({ cls: "qt-pdf-ink-page-number", text: t("pdf-ink-modal_0037", { n }) });
       const image = wrap.createEl("img", { cls: "qt-pdf-ink-page" });
-      image.alt = `Page ${n}`;
+      image.alt = t("pdf-ink-modal_0037", { n });
       let url = "";
       try {
         if (typeof Blob !== "undefined" && typeof URL !== "undefined" && typeof URL.createObjectURL === "function") {
@@ -935,7 +951,7 @@ class PdfInkModal extends QtModal {
       if (selecting) {
         const picked = textInArea(this.textItems, rect);
         if (!picked.quote) {
-          this.setStatus("No text under that drag. Use Highlight for a free area, or drag across a line of text.");
+          this.setStatus(t("pdf-ink-modal_0088"));
           this.redraw();
           return;
         }
@@ -974,7 +990,7 @@ class PdfInkModal extends QtModal {
     }
     const hit = areaAt(this.highlights, endPoint);
     if (hit) this.editHighlightNote(hit);
-    else this.setStatus(selecting ? "Drag across text to quote it." : "Drag across an area to mark it.");
+    else this.setStatus(selecting ? t("pdf-ink-modal_0089") : t("pdf-ink-modal_0090"));
     this.redraw();
   }
 
@@ -996,7 +1012,7 @@ class PdfInkModal extends QtModal {
   async openBacklink(row) {
     if (!row || !this.plugin || typeof this.plugin.openPdfBacklink !== "function") return false;
     const opened = await this.plugin.openPdfBacklink(row);
-    this.setStatus(opened ? "Opened " + backlinkSummary(row) + "." : "Could not open " + backlinkSummary(row) + ".");
+    this.setStatus(opened ? t("pdf-ink-modal_0091", { summary: backlinkSummary(row) }) : t("pdf-ink-modal_0092", { summary: backlinkSummary(row) }));
     return opened;
   }
 
@@ -1004,12 +1020,12 @@ class PdfInkModal extends QtModal {
   async copySelectionLink() {
     const selection = this.lastSelection;
     if (!selection || selection.page !== Number(this.page) || !selection.selection) {
-      this.setStatus("Drag across text with Select text first, then copy the selection link.");
+      this.setStatus(t("pdf-ink-modal_0093"));
       return false;
     }
     const link = formatPdfDeepLink(this.pdfPath, this.page, { selection: selection.selection, color: this.color });
     if (!link) {
-      this.setStatus("That selection could not be turned into a link.");
+      this.setStatus(t("pdf-ink-modal_0094"));
       return false;
     }
     try {
@@ -1017,10 +1033,10 @@ class PdfInkModal extends QtModal {
         throw new Error(t("pdf-ink-modal_0042"));
       }
       await navigator.clipboard.writeText(link);
-      this.setStatus("Copied " + link);
+      this.setStatus(t("pdf-ink-modal_0046", { link }));
       return true;
     } catch (e) {
-      this.setStatus("Could not copy " + link + " in this view.");
+      this.setStatus(t("pdf-ink-modal_0095", { link }));
       return false;
     }
   }
@@ -1049,7 +1065,7 @@ class PdfInkModal extends QtModal {
       await this.refreshAnnotations();
       const last = this.quotes[this.quotes.length - 1];
       const link = annotationLink(this.pdfPath, this.page, last ? last.id : "", selectionBounds(last ? last.areas : []));
-      this.setStatus(`Saved a quote${input.note ? " with a note" : ""} on page ${this.page}.${link ? ` Link: ${link}` : ""}`);
+      this.setStatus((input.note ? t("pdf-ink-modal_0097", { page: this.page }) : t("pdf-ink-modal_0096", { page: this.page })) + (link ? " " + t("pdf-ink-modal_0098", { link }) : ""));
       this.touch();
       this.redraw();
       return true;
@@ -1066,20 +1082,20 @@ class PdfInkModal extends QtModal {
     try {
       if (typeof navigator === "undefined" || !navigator.clipboard) throw new Error(t("pdf-ink-modal_0044"));
       await navigator.clipboard.writeText(link);
-      this.setStatus(`Copied ${link}.`);
+      this.setStatus(t("pdf-ink-modal_0099", { link }));
     } catch (e) {
-      this.setStatus(`Could not copy ${link} in this view.`);
+      this.setStatus(t("pdf-ink-modal_0095", { link }));
     }
   }
 
   async exportNotes() {
     if (!this.plugin.exportPdfAnnotations) {
-      this.setStatus("Export is unavailable in this version.");
+      this.setStatus(t("pdf-ink-modal_0100"));
       return;
     }
     try {
       const path = await this.plugin.exportPdfAnnotations(this.pdfPath);
-      this.setStatus(path ? `Wrote ${path}.` : "No annotations to export yet.");
+      this.setStatus(path ? t("pdf-ink-modal_0101", { path }) : t("pdf-ink-modal_0102"));
     } catch (e) {
       this.setStatus(e && e.message ? e.message : String(e));
     }
@@ -1148,7 +1164,7 @@ class PdfInkModal extends QtModal {
   async askPage() {
     const quote = pageTextFromItems(this.textItems);
     if (!quote) {
-      this.setStatus("That page has no selectable text. Use a quote annotation or OCR first.");
+      this.setStatus(t("pdf-ink-modal_0103"));
       new Notice(t("pdf-ink-modal_0012"));
       return false;
     }
@@ -1230,7 +1246,7 @@ class PdfInkModal extends QtModal {
       else this.sidebarEl.addClass("is-collapsed");
     }
     this.renderSidebarPanel();
-    this.setStatus(this.sidebarOpen ? "Annotation sidebar shown." : "Annotation sidebar hidden.");
+    this.setStatus(this.sidebarOpen ? t("pdf-ink-modal_0104") : t("pdf-ink-modal_0105"));
   }
 
   /** Handles the A shortcut, but never while the reader is typing in a field. */
@@ -1253,21 +1269,21 @@ class PdfInkModal extends QtModal {
     this.renderSidebarPanel();
     if (rowPage(row) !== Number(this.page)) await this.goToPage(rowPage(row));
     else this.redraw();
-    this.setStatus(`Selected the ${row.type} on page ${row.page}.`);
+    this.setStatus(t("pdf-ink-modal_0106", { type: annotationTypeLabel(row.type), page: row.page }));
   }
 
   async saveSidebarNote(id, text) {
     const updated = await this.plugin.updatePdfAnnotationNote(this.pdfPath, id, text);
     this.editingNoteId = "";
     await this.refreshAnnotations();
-    this.setStatus(updated ? `Saved the note on page ${updated.page}.` : "That annotation is no longer in the sidecar.");
+    this.setStatus(updated ? t("pdf-ink-modal_0107", { page: updated.page }) : t("pdf-ink-modal_0109"));
   }
 
   async saveSidebarTags(id, text) {
     const updated = await this.plugin.updatePdfAnnotationTags(this.pdfPath, id, tagInput(text));
     this.editingTagsId = "";
     await this.refreshAnnotations();
-    this.setStatus(updated ? `Saved tags on page ${updated.page}.` : "That annotation is no longer in the sidecar.");
+    this.setStatus(updated ? t("pdf-ink-modal_0108", { page: updated.page }) : t("pdf-ink-modal_0109"));
   }
 
   /** Deletes without leaving the page: the page index is never part of the write. */
@@ -1280,7 +1296,7 @@ class PdfInkModal extends QtModal {
     if (this.editingTagsId === id) this.editingTagsId = "";
     await this.loadSidecar();
     await this.refreshAnnotations();
-    this.setStatus(left === before ? "Nothing was deleted." : `Deleted the annotation; ${left} left in this PDF.`);
+    this.setStatus(left === before ? t("pdf-ink-modal_0110") : t("pdf-ink-modal_0111", { left }));
   }
 
   /** A jump is an explicit scroll; the indicator is updated immediately. */
@@ -1290,7 +1306,7 @@ class PdfInkModal extends QtModal {
     if (target !== Number(this.page)) this.activatePage(target, { silent: true, force: true });
     if (this.pageInputEl) this.pageInputEl.value = String(target);
     if (opts.scroll !== false) this.scrollPageIntoView(target);
-    if (!opts.silent) this.setStatus(`Page ${target} of ${this.total || "?"}.`);
+    if (!opts.silent) this.setStatus(t("pdf-ink-modal_0073", { page: target, total: this.total || "?" }));
     if (this.plugin.rememberPdfPage) this.plugin.rememberPdfPage(this.pdfPath, target);
     return target;
   }
@@ -1366,12 +1382,12 @@ class PdfInkModal extends QtModal {
     this.storePageAnnotations();
     const pages = [...this.dirtyPages].map(Number).sort((a, b) => a - b);
     if (!pages.length) {
-      this.setStatus("Draw something, add a text box or highlight an area first.");
+      this.setStatus(t("pdf-ink-modal_0112"));
       return false;
     }
     const sequences = new Map(pages.map((page) => [page, Number(this.pageLayer(page).editSeq) || 0]));
     this.busy = true;
-    this.setStatus("Saving…");
+    this.setStatus(t("pdf-ink-modal_0113"));
     try {
       const file = this.app.vault.getAbstractFileByPath(this.pdfPath);
       if (!file || !(file instanceof TFile)) throw new Error(t("pdf-ink-modal_0045"));
@@ -1436,7 +1452,7 @@ class PdfInkModal extends QtModal {
       if (!counts.pages.length) {
         this.dirtyPages.clear();
         this.dirty = false;
-        this.setStatus("Draw something, add a text box or highlight an area first.");
+        this.setStatus(t("pdf-ink-modal_0125"));
         return false;
       }
       if (nextText !== oldText) {
@@ -1453,13 +1469,13 @@ class PdfInkModal extends QtModal {
       this.dirty = this.dirtyPages.size > 0;
       this.applyPageAnnotations(this.page);
       const bits = [];
-      if (counts.strokes) bits.push(`${counts.strokes} stroke${counts.strokes === 1 ? "" : "s"}`);
-      if (counts.boxes) bits.push(`${counts.boxes} text box${counts.boxes === 1 ? "" : "es"}`);
-      if (counts.marks) bits.push(`${counts.marks} mark${counts.marks === 1 ? "" : "s"}`);
+      if (counts.strokes) bits.push(tp("pdf-ink-modal_0114", counts.strokes, { count: counts.strokes }));
+      if (counts.boxes) bits.push(tp("pdf-ink-modal_0115", counts.boxes, { count: counts.boxes }));
+      if (counts.marks) bits.push(tp("pdf-ink-modal_0116", counts.marks, { count: counts.marks }));
       const pageText = counts.pages.length === 1
-        ? `page ${counts.pages[0]}`
-        : `pages ${counts.pages.slice(0, -1).join(", ")} and ${counts.pages[counts.pages.length - 1]}`;
-      this.setStatus(bits.length ? `Saved ${bits.join(" and ")} on ${pageText}.` : `Removed the overlay from ${pageText}.`);
+        ? t("pdf-ink-modal_0117", { page: counts.pages[0] })
+        : t("pdf-ink-modal_0118", { pages: counts.pages.slice(0, -1).join(", ") + ` ${t("pdf-ink-modal_0119")} ` + counts.pages[counts.pages.length - 1] });
+      this.setStatus(bits.length ? t("pdf-ink-modal_0120", { bits: bits.join(` ${t("pdf-ink-modal_0119")} `), pages: pageText }) : t("pdf-ink-modal_0121", { pages: pageText }));
       if (opts.close && !this.dirty) this.close();
       return true;
     } catch (e) {

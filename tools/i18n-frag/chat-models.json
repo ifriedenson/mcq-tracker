@@ -1,1 +1,44 @@
-{}
+{
+  "chat-models_0001": {
+    "en": "no model name",
+    "es": "sin nombre de modelo",
+    "ctx": "missing model reason",
+    "vars": []
+  },
+  "chat-models_0002": {
+    "en": "OpenCode models must be written provider/model",
+    "es": "Los modelos de OpenCode deben escribirse proveedor/modelo",
+    "ctx": "OpenCode model format reason",
+    "vars": []
+  },
+  "chat-models_0003": {
+    "en": "not in the provider's fetched model list",
+    "es": "no está en la lista de modelos obtenida del proveedor",
+    "ctx": "unknown model reason",
+    "vars": []
+  },
+  "chat-models_0004": {
+    "en": "chat override",
+    "es": "modelo del chat",
+    "ctx": "model source label",
+    "vars": []
+  },
+  "chat-models_0005": {
+    "en": "command override",
+    "es": "modelo del comando",
+    "ctx": "model source label",
+    "vars": []
+  },
+  "chat-models_0006": {
+    "en": "global chat model",
+    "es": "modelo global del chat",
+    "ctx": "model source label",
+    "vars": []
+  },
+  "chat-models_0007": {
+    "en": "provider default",
+    "es": "modelo predeterminado del proveedor",
+    "ctx": "model source label",
+    "vars": []
+  }
+}

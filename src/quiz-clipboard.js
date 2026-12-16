@@ -17,6 +17,7 @@
  *   ```
  */
 const { str } = require("./util");
+const { t } = require("./strings");
 
 const LETTERS = "ABCDEFGH";
 
@@ -124,8 +125,7 @@ function noteQuizToQuickAdd(text) {
       issues: [
         {
           index: 0,
-          message:
-            "No note-quiz blocks were found on the clipboard. Copy the Markdown your AI generated, including the ```note-quiz fences, then try again.",
+          message: t("quiz-clipboard_0001"),
         },
       ],
       format: "note-quiz",
@@ -140,11 +140,11 @@ function noteQuizToQuickAdd(text) {
     const explanation = cleanText(data.explanation);
     const type = typeOf(data.type);
     if (!question) {
-      issues.push({ index, message: `Block ${index + 1} has no question. Add question: "…".` });
+      issues.push({ index, message: t("quiz-clipboard_0002", { number: index + 1 }) });
       return;
     }
     if (!type) {
-      issues.push({ index, message: `Block ${index + 1} has an unsupported type "${str(data.type)}". Use choice or text.` });
+      issues.push({ index, message: t("quiz-clipboard_0003", { number: index + 1, type: str(data.type) }) });
       return;
     }
 
@@ -152,12 +152,12 @@ function noteQuizToQuickAdd(text) {
     if (type === "choice") {
       const options = (data.options || []).map(cleanText).filter(Boolean);
       if (options.length < 2) {
-        issues.push({ index, message: `Block ${index + 1} needs at least two options.` });
+        issues.push({ index, message: t("quiz-clipboard_0004", { number: index + 1 }) });
         return;
       }
       const key = choiceLetter(data.answer, options);
       if (!key) {
-        issues.push({ index, message: `Block ${index + 1} has no answer that matches one of its options.` });
+        issues.push({ index, message: t("quiz-clipboard_0005", { number: index + 1 }) });
         return;
       }
       options.forEach((option, at) => lines.push(`${LETTERS[at]}. ${option}`));
@@ -169,7 +169,7 @@ function noteQuizToQuickAdd(text) {
         if (answer && !answers.some((seen) => seen.toLowerCase() === answer.toLowerCase())) answers.push(answer);
       }
       if (!answers.length) {
-        issues.push({ index, message: `Block ${index + 1} has no answers. Add answers: or answer:.` });
+        issues.push({ index, message: t("quiz-clipboard_0006", { number: index + 1 }) });
         return;
       }
       lines.push(`Answer: ${answers[0]}`);

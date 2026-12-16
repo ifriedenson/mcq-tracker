@@ -1,3 +1,17 @@
+## 1.310.6 - 2026-12-16
+
+- **Spanish reaches the last screens.** Quiz generator, FRQ writing, Cornell
+  and course templates, import and OCR, PDF ink, reference and geometry tools,
+  chat, CouchDB, Read aloud, EPUB and Canvas views now read from the Spanish
+  string table. Label tables are getters, so a language switch updates them
+  without a restart.
+- **Commands appear once in the palette.** The command wrapper no longer
+  doubles the `mcq-tracker:` prefix on a language refresh.
+- **Small fixes.** Study-stats plural, "Automático" option, "Español" label,
+  Find a question dialog name and Whisper model labels.
+- `main.js` is 4,980,141 bytes. No note format, setting key, review schedule,
+  command or network default changed.
+
 ## 1.310.5 - 2026-12-10
 
 - **Spanish covers every screen.** The AI connection form, the PDF editor, the

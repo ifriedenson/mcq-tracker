@@ -1,1 +1,44 @@
-{}
+{
+  "study-skin_0001": {
+    "en": "Off",
+    "es": "Desactivado",
+    "ctx": "study skin option @13",
+    "vars": []
+  },
+  "study-skin_0002": {
+    "en": "Flip cards",
+    "es": "Tarjetas de volteo",
+    "ctx": "study skin option @14",
+    "vars": []
+  },
+  "study-skin_0003": {
+    "en": "Choice cards",
+    "es": "Tarjetas de opciones",
+    "ctx": "study skin option @15",
+    "vars": []
+  },
+  "study-skin_0004": {
+    "en": "Flashcards",
+    "es": "Tarjetas",
+    "ctx": "study mode option @76",
+    "vars": []
+  },
+  "study-skin_0005": {
+    "en": "Learn",
+    "es": "Aprender",
+    "ctx": "study mode option @77",
+    "vars": []
+  },
+  "study-skin_0006": {
+    "en": "Test",
+    "es": "Examen",
+    "ctx": "study mode option @78",
+    "vars": []
+  },
+  "study-skin_0007": {
+    "en": "Match",
+    "es": "Emparejar",
+    "ctx": "study mode option @79",
+    "vars": []
+  }
+}

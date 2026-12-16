@@ -35,26 +35,26 @@ function renderPomodoroSettings(containerEl, plugin, redisplay) {
         redisplay();
       })
     );
-  numberSetting(containerEl, "Focus minutes", "Length of one work phase.", st.pomodoro.workMinutes, 1, 180, async (v) => {
+  numberSetting(containerEl, t("pomodoro-settings_0014"), t("pomodoro-settings_0015"), st.pomodoro.workMinutes, 1, 180, async (v) => {
     st.pomodoro.workMinutes = v;
     st.pomodoro = normalizePomodoroSettings(st.pomodoro);
     plugin.resetPomodoro(false);
     await plugin.save();
     plugin.refreshPomodoro();
   });
-  numberSetting(containerEl, "Short break minutes", "Break after a normal focus session.", st.pomodoro.shortBreakMinutes, 1, 60, async (v) => {
+  numberSetting(containerEl, t("pomodoro-settings_0016"), t("pomodoro-settings_0017"), st.pomodoro.shortBreakMinutes, 1, 60, async (v) => {
     st.pomodoro.shortBreakMinutes = v;
     st.pomodoro = normalizePomodoroSettings(st.pomodoro);
     await plugin.save();
     plugin.refreshPomodoro();
   });
-  numberSetting(containerEl, "Long break minutes", "Break after the configured number of focus sessions.", st.pomodoro.longBreakMinutes, 1, 120, async (v) => {
+  numberSetting(containerEl, t("pomodoro-settings_0018"), t("pomodoro-settings_0019"), st.pomodoro.longBreakMinutes, 1, 120, async (v) => {
     st.pomodoro.longBreakMinutes = v;
     st.pomodoro = normalizePomodoroSettings(st.pomodoro);
     await plugin.save();
     plugin.refreshPomodoro();
   });
-  numberSetting(containerEl, "Long break every", "Focus sessions before a long break.", st.pomodoro.longBreakEvery, 2, 12, async (v) => {
+  numberSetting(containerEl, t("pomodoro-settings_0020"), t("pomodoro-settings_0021"), st.pomodoro.longBreakEvery, 2, 12, async (v) => {
     st.pomodoro.longBreakEvery = v;
     st.pomodoro = normalizePomodoroSettings(st.pomodoro);
     await plugin.save();

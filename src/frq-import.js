@@ -6,6 +6,7 @@
  */
 const { parseRubric } = require("./frq");
 const { str } = require("./util");
+const { t } = require("./strings");
 
 const MAX_PROMPT_CHARS = 20000;
 const MAX_RUBRIC_CHARS = 12000;
@@ -94,14 +95,14 @@ function cleanRubric(lines) {
 function splitFrqItems(pages) {
   const entries = pageEntries(pages);
   const warnings = [];
-  if (!entries.length) return { items: [], warnings: ["No text layer was found in that PDF."] };
+  if (!entries.length) return { items: [], warnings: [t("frq-import_0001")] };
 
   const starts = [];
   entries.forEach((entry, index) => {
     if (isQuestionStart(entry.text)) starts.push(index);
   });
   if (!starts.length) starts.push(0);
-  if (starts.length > MAX_ITEMS) warnings.push(`Only the first ${MAX_ITEMS} candidate items were kept.`);
+  if (starts.length > MAX_ITEMS) warnings.push(t("frq-import_0002", { max: MAX_ITEMS }));
 
   const items = [];
   for (let index = 0; index < Math.min(starts.length, MAX_ITEMS); index++) {
@@ -128,11 +129,11 @@ function splitFrqItems(pages) {
     const rubricText = cleanRubric(rubricLines.map((entry) => entry.text));
     const parsed = parseRubric(rubricText);
     const itemWarnings = parsed.warnings.slice();
-    if (!prompt) itemWarnings.push("No prompt text was found for this item.");
-    if (!rubricText) itemWarnings.push("No rubric text was found for this item.");
-    else if (!parsed.criteria.length) itemWarnings.push("The rubric text did not contain recognizable criteria.");
+    if (!prompt) itemWarnings.push(t("frq-import_0003"));
+    if (!rubricText) itemWarnings.push(t("frq-import_0004"));
+    else if (!parsed.criteria.length) itemWarnings.push(t("frq-import_0005"));
     const itemPages = [...new Set(chunk.map((entry) => entry.page))];
-    const title = number ? `Question ${number}` : fallbackTitle || `Imported FRQ ${items.length + 1}`;
+    const title = number ? t("frq-import_0006", { number }) : fallbackTitle || t("frq-import_0007", { number: items.length + 1 });
 
     items.push({
       id: `frq-import-${items.length + 1}`,
@@ -147,7 +148,7 @@ function splitFrqItems(pages) {
     });
   }
 
-  if (!items.length) warnings.push("No free-response prompts were found in that PDF.");
+  if (!items.length) warnings.push(t("frq-import_0008"));
   return { items, warnings };
 }
 

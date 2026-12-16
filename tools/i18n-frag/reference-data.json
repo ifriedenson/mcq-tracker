@@ -1582,5 +1582,101 @@
     "ctx": "constant unit",
     "vars": [],
     "es": "a 25 °C"
+  },
+  "reference-data_ftext_001": {
+    "en": "P(A | B) = P(A and B) / P(B)",
+    "es": "P(A | B) = P(A y B) / P(B)",
+    "ctx": "conditional probability formula @134",
+    "vars": []
+  },
+  "reference-data_ftext_002": {
+    "en": "s = sqrt(sum((x - mean)^2) / (n - 1))",
+    "es": "s = sqrt(suma((x - media)^2) / (n - 1))",
+    "ctx": "standard deviation formula @148",
+    "vars": []
+  },
+  "reference-data_ftext_003": {
+    "en": "z = (x - mean) / standard deviation",
+    "es": "z = (x - media) / desviación típica",
+    "ctx": "z-score formula @155",
+    "vars": []
+  },
+  "reference-data_ftext_004": {
+    "en": "1 volt = 1 joule/coulomb",
+    "es": "1 voltio = 1 julio/culombio",
+    "ctx": "AP unit volt formula @307",
+    "vars": []
+  },
+  "reference-data_ftext_005": {
+    "en": "1 ampere = 1 coulomb/second",
+    "es": "1 amperio = 1 culombio/segundo",
+    "ctx": "AP unit ampere formula @314",
+    "vars": []
+  },
+  "reference-data_ftext_006": {
+    "en": "M = n_solute / L_solution",
+    "es": "M = n_soluto / L_disolución",
+    "ctx": "molarity formula @391",
+    "vars": []
+  },
+  "reference-data_ftext_007": {
+    "en": "K_w = [H3O+][OH-] = 1.0 x 10^-14 at 25 °C",
+    "es": "K_w = [H3O+][OH-] = 1.0 x 10^-14 a 25 °C",
+    "ctx": "water ion-product formula @447",
+    "vars": []
+  },
+  "reference-data_ftext_008": {
+    "en": "pK_w = 14 = pH + pOH at 25 °C",
+    "es": "pK_w = 14 = pH + pOH a 25 °C",
+    "ctx": "pKw formula @454",
+    "vars": []
+  },
+  "reference-data_ftext_009": {
+    "en": "ΔH°_reaction = Σ ΔH°_f products - Σ ΔH°_f reactants",
+    "es": "ΔH°_reacción = Σ ΔH°_f productos - Σ ΔH°_f reactivos",
+    "ctx": "enthalpy of reaction formula @517",
+    "vars": []
+  },
+  "reference-data_ftext_010": {
+    "en": "ΔS°_reaction = Σ S° products - Σ S° reactants",
+    "es": "ΔS°_reacción = Σ S° productos - Σ S° reactivos",
+    "ctx": "entropy of reaction formula @524",
+    "vars": []
+  },
+  "reference-data_ftext_011": {
+    "en": "ΔG°_reaction = Σ ΔG°_f products - Σ ΔG°_f reactants",
+    "es": "ΔG°_reacción = Σ ΔG°_f productos - Σ ΔG°_f reactivos",
+    "ctx": "Gibbs free energy of reaction formula @531",
+    "vars": []
+  },
+  "reference-data_ftext_012": {
+    "en": "% yield = (actual / theoretical) x 100",
+    "es": "% rendimiento = (real / teórico) x 100",
+    "ctx": "percent yield formula @573",
+    "vars": []
+  },
+  "reference-data_ftext_013": {
+    "en": "% element = (mass of element / molar mass) x 100",
+    "es": "% elemento = (masa del elemento / masa molar) x 100",
+    "ctx": "percent composition formula @580",
+    "vars": []
+  },
+  "reference-data_ftext_014": {
+    "en": "magnification = image size / actual size",
+    "es": "aumento = tamaño de la imagen / tamaño real",
+    "ctx": "magnification formula @603",
+    "vars": []
+  },
+  "reference-data_ftext_015": {
+    "en": "ratio = surface area / volume",
+    "es": "razón = superficie / volumen",
+    "ctx": "surface area to volume formula @610",
+    "vars": []
+  },
+  "reference-data_ftext_016": {
+    "en": "CO = heart rate x stroke volume",
+    "es": "CO = frecuencia cardíaca x volumen sistólico",
+    "ctx": "cardiac output formula @617",
+    "vars": []
   }
 }

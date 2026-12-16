@@ -450,14 +450,14 @@ function parseApkg(input, options) {
   const cards = [];
   const errors = [];
   const skippedDetails = [];
-  const warnings = mediaCount ? [`${mediaCount} media file${mediaCount === 1 ? "" : "s"} were not imported; images and audio stay in Anki.`] : [];
+  const warnings = mediaCount ? [tp("apkg_0034", mediaCount, { count: mediaCount })] : [];
   let skipped = 0;
   for (const note of noteRows) {
     const fields = noteFields(note.flds);
     const rawFront = str(fields[0]).trim();
     if (!rawFront) {
       skipped++;
-      skippedDetails.push({ row: str(note.id) || `note ${skipped}`, reason: "No front field" });
+      skippedDetails.push({ row: str(note.id) || t("apkg_0038", { n: skipped }), reason: t("apkg_0035") });
       continue;
     }
     const model = models[str(note.mid)] || {};
@@ -468,7 +468,7 @@ function parseApkg(input, options) {
     const answers = cloze ? parseCloze(basicFront).answers : [];
     if (cloze && !answers.length) {
       skipped++;
-      skippedDetails.push({ row: str(note.id) || `note ${skipped}`, reason: "No cloze answer" });
+      skippedDetails.push({ row: str(note.id) || t("apkg_0038", { n: skipped }), reason: t("apkg_0036") });
       continue;
     }
     const noteCards = cardsByNote.get(str(note.id)) || [{}];
@@ -490,7 +490,7 @@ function parseApkg(input, options) {
       }
       if (!front || !back) {
         skipped++;
-        skippedDetails.push({ row: str(note.id) || `note ${skipped}`, card: str(card.id), reason: "Missing front or back" });
+        skippedDetails.push({ row: str(note.id) || t("apkg_0038", { n: skipped }), card: str(card.id), reason: t("apkg_0037") });
         continue;
       }
       const deck = str((decks[str(card.did)] || {}).name).trim() || fallbackDeck;
@@ -522,7 +522,7 @@ function parseApkg(input, options) {
       });
     }
   }
-  if (!cards.length && !skipped) errors.push("No notes were found in that .apkg.");
+  if (!cards.length && !skipped) errors.push(t("apkg_0039"));
   return { cards, skipped, errors, warnings, source, format: "apkg", skippedDetails, media: { total: mediaCount, imported: 0, names: mediaNames.slice(0, 50) } };
 }
 module.exports = {

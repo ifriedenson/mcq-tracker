@@ -46,5 +46,11 @@
     "ctx": "prop text: @49",
     "vars": [],
     "es": "Cerrar"
+  },
+  "quick-chat-modal_0009": {
+    "en": "Quick Chat could not send.",
+    "es": "El chat rápido no pudo enviar.",
+    "ctx": "send failure fallback",
+    "vars": []
   }
 }

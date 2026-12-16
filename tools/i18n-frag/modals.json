@@ -25,5 +25,11 @@
       "label",
       "count"
     ]
+  },
+  "modals_0005": {
+    "en": "Find a question",
+    "es": "Buscar una pregunta",
+    "ctx": "aria label of the find question modal @122",
+    "vars": []
   }
 }

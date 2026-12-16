@@ -502,5 +502,29 @@
     "es": "El selector de modo de práctica tiene nombre, así que un lector de pantalla lo lee.",
     "ctx": "bundled release note, 1.310.5",
     "vars": []
+  },
+  "release-notes_1_310_6_title": {
+    "en": "Spanish reaches the last screens",
+    "es": "El español llega a las últimas pantallas",
+    "ctx": "bundled release note, 1.310.6",
+    "vars": []
+  },
+  "release-notes_1_310_6_b1": {
+    "en": "Quizzes, FRQ writing, imports and chat now read in Spanish.",
+    "es": "Cuestionarios, redacción FRQ, importaciones y chat ya se leen en español.",
+    "ctx": "bundled release note, 1.310.6",
+    "vars": []
+  },
+  "release-notes_1_310_6_b2": {
+    "en": "Calendar, study stats, reference, Canvas views and settings finish the Spanish pass.",
+    "es": "Calendario, estadísticas, referencia, vistas de Canvas y ajustes completan el español.",
+    "ctx": "bundled release note, 1.310.6",
+    "vars": []
+  },
+  "release-notes_1_310_6_b3": {
+    "en": "Commands show once in the palette, in the language you chose.",
+    "es": "Los comandos aparecen una vez en la paleta y en tu idioma.",
+    "ctx": "bundled release note, 1.310.6",
+    "vars": []
   }
 }

@@ -5,7 +5,7 @@ plugin's registered commands, not from prose. Each row names the exports a group
 and the test files that cite that group; `tests/capability-inventory.test.js` re-derives
 the table and fails if a group, export count, command or citing test drifts.
 
-**Modules:** 479 groups, 3378 exports. **Commands:** 256. **Gaps:** 3 groups and 0 commands with no citing test (listed at the end).
+**Modules:** 479 groups, 3380 exports. **Commands:** 256. **Gaps:** 3 groups and 0 commands with no citing test (listed at the end).
 
 ## Modules
 
@@ -255,7 +255,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `fsrs` | 14 | `tests/analytics.test.js`, `tests/cards.test.js`, `tests/feature-engines.test.js`, `tests/fsrs-fit.test.js`, `tests/fsrs.test.js`, `tests/progress.test.js` |
 | `fsrsFit` | 6 | `tests/fsrs-fit.test.js` |
 | `fsrsTrain` | 11 | `tests/feature-engines.test.js` |
-| `geometry` | 35 | `tests/feature-surfaces.test.js`, `tests/geometry.test.js` |
+| `geometry` | 36 | `tests/feature-surfaces.test.js`, `tests/geometry.test.js` |
 | `geometryPanel` | 9 | `tests/feature-surfaces.test.js` |
 | `glossary` | 10 | `tests/glossary.test.js` |
 | `gradeAnswer` | 0 | `tests/grading.test.js`, `tests/matching.test.js`, `tests/numeric-grading.test.js`, `tests/question-types.test.js` |
@@ -373,7 +373,7 @@ the table and fails if a group, export count, command or citing test drifts.
 | `quizBlock` | 18 | `tests/numeric-quiz.test.js`, `tests/quiz-bind.test.js`, `tests/quiz-block.test.js`, `tests/quiz-note-gate.test.js`, `tests/quiz-results.test.js`, `tests/reorder.test.js`, `tests/shared-choice.test.js` |
 | `quizClipboard` | 2 | `tests/note-quiz-clipboard.test.js` |
 | `quizDedup` | 2 | `tests/quiz-dedup.test.js` |
-| `quizGenerator` | 19 | `tests/quiz-generator.test.js` |
+| `quizGenerator` | 20 | `tests/quiz-generator.test.js` |
 | `quizMaker` | 8 | `tests/quiz-maker.test.js` |
 | `quizNoteGate` | 2 | `tests/quiz-note-gate.test.js` |
 | `quizport` | 7 | `tests/quizport.test.js` |

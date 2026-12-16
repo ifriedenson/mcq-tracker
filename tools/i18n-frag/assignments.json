@@ -144,5 +144,33 @@
       "days"
     ],
     "es": "Vence en {days} días"
+  },
+  "assignments_0025.one": {
+    "en": "{count} day overdue",
+    "ctx": "dueState overdue label @574",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} día de retraso"
+  },
+  "assignments_0025.other": {
+    "en": "{count} days overdue",
+    "ctx": "dueState overdue label @574",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} días de retraso"
+  },
+  "assignments_0026": {
+    "en": "Assignment",
+    "ctx": "default assignment title @386,638,648,709",
+    "vars": [],
+    "es": "Tarea"
+  },
+  "assignments_0027": {
+    "en": "Notes",
+    "ctx": "assignment note section heading @667",
+    "vars": [],
+    "es": "Notas"
   }
 }

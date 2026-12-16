@@ -1270,5 +1270,75 @@
     "vars": [
       "version"
     ]
+  },
+  "cards-settings_0211.one": {
+    "en": "Found {count} plain Markdown card.",
+    "es": "Se encontró {count} tarjeta en Markdown simple.",
+    "ctx": "plain card rescan notice, plural one",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-settings_0211.other": {
+    "en": "Found {count} plain Markdown cards.",
+    "es": "Se encontraron {count} tarjetas en Markdown simple.",
+    "ctx": "plain card rescan notice, plural other",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-settings_0212": {
+    "en": "No plain Markdown cards found in that folder.",
+    "es": "No se encontraron tarjetas en Markdown simple en esa carpeta.",
+    "ctx": "plain card rescan notice, none",
+    "vars": []
+  },
+  "cards-settings_0213.one": {
+    "en": "{count} card",
+    "es": "{count} tarjeta",
+    "ctx": "deck summary, plural one",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-settings_0213.other": {
+    "en": "{count} cards",
+    "es": "{count} tarjetas",
+    "ctx": "deck summary, plural other",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-settings_0214.one": {
+    "en": "{count} due",
+    "es": "{count} pendiente",
+    "ctx": "deck summary, plural one",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-settings_0214.other": {
+    "en": "{count} due",
+    "es": "{count} pendientes",
+    "ctx": "deck summary, plural other",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-settings_0215.one": {
+    "en": "{count} new",
+    "es": "{count} nueva",
+    "ctx": "deck summary, plural one",
+    "vars": [
+      "count"
+    ]
+  },
+  "cards-settings_0215.other": {
+    "en": "{count} new",
+    "es": "{count} nuevas",
+    "ctx": "deck summary, plural other",
+    "vars": [
+      "count"
+    ]
   }
 }

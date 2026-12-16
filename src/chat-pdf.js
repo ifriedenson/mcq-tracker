@@ -87,7 +87,7 @@ function pagesLabel(attachment) {
 }
 
 function pagesDescription(attachment) {
-  return attachment && attachment.pages ? `pages ${attachment.pages}` : `first ${MAX_PAGES} pages`;
+  return attachment && attachment.pages ? t("chat-pdf_0006", { pages: attachment.pages }) : t("chat-pdf_0007", { MAX_PAGES: MAX_PAGES });
 }
 
 function key(attachment) {
@@ -132,7 +132,7 @@ function totalChars(attachments) {
 function describeAttachment(attachment) {
   const item = normalizeAttachment(attachment);
   if (!item) return "PDF";
-  const size = item.chars ? ` · ~${item.chars} chars` : "";
+  const size = item.chars ? ` · ${t("chat-pdf_0008", { chars: item.chars })}` : "";
   return `${item.title}.pdf · ${pagesDescription(item)}${size}`;
 }
 

@@ -1,1 +1,113 @@
-{}
+{
+  "quiz-block_0001": {
+    "en": "Question {number} has no text.",
+    "es": "La pregunta {number} no tiene texto.",
+    "ctx": "quiz-block",
+    "vars": [
+      "number"
+    ]
+  },
+  "quiz-block_0002": {
+    "en": "Question {number} needs at least two choices.",
+    "es": "La pregunta {number} necesita al menos dos opciones.",
+    "ctx": "quiz-block",
+    "vars": [
+      "number"
+    ]
+  },
+  "quiz-block_0003": {
+    "en": "Question {number} has no Answer line.",
+    "es": "La pregunta {number} no tiene línea de respuesta (Answer).",
+    "ctx": "quiz-block",
+    "vars": [
+      "number"
+    ]
+  },
+  "quiz-block_0004": {
+    "en": "Question {number}: \"{answer}\" is not one of its choices.",
+    "es": "La pregunta {number}: «{answer}» no es una de sus opciones.",
+    "ctx": "quiz-block",
+    "vars": [
+      "number",
+      "answer"
+    ]
+  },
+  "quiz-block_0005": {
+    "en": "Question {number} needs at least two items.",
+    "es": "La pregunta {number} necesita al menos dos elementos.",
+    "ctx": "quiz-block",
+    "vars": [
+      "number"
+    ]
+  },
+  "quiz-block_0006": {
+    "en": "Question {number}: Answer must list every item letter once.",
+    "es": "La pregunta {number}: la respuesta (Answer) debe enumerar cada letra de elemento una sola vez.",
+    "ctx": "quiz-block",
+    "vars": [
+      "number"
+    ]
+  },
+  "quiz-block_0007": {
+    "en": "Question {number} needs a numeric Answer.",
+    "es": "La pregunta {number} necesita una respuesta numérica (Answer).",
+    "ctx": "quiz-block",
+    "vars": [
+      "number"
+    ]
+  },
+  "quiz-block_0008": {
+    "en": "Question {number} needs Min smaller than Max.",
+    "es": "La pregunta {number} necesita que Min sea menor que Max.",
+    "ctx": "quiz-block",
+    "vars": [
+      "number"
+    ]
+  },
+  "quiz-block_0009": {
+    "en": "Question {number}: the Answer is below Min.",
+    "es": "La pregunta {number}: la respuesta (Answer) está por debajo de Min.",
+    "ctx": "quiz-block",
+    "vars": [
+      "number"
+    ]
+  },
+  "quiz-block_0010": {
+    "en": "Question {number}: the Answer is above Max.",
+    "es": "La pregunta {number}: la respuesta (Answer) está por encima de Max.",
+    "ctx": "quiz-block",
+    "vars": [
+      "number"
+    ]
+  },
+  "quiz-block_0011": {
+    "en": "Question {number} needs a numeric Answer for its slider.",
+    "es": "La pregunta {number} necesita una respuesta numérica (Answer) para su control deslizante.",
+    "ctx": "quiz-block",
+    "vars": [
+      "number"
+    ]
+  },
+  "quiz-block_0012": {
+    "en": "Question {number} needs a Step greater than 0.",
+    "es": "La pregunta {number} necesita un Step mayor que 0.",
+    "ctx": "quiz-block",
+    "vars": [
+      "number"
+    ]
+  },
+  "quiz-block_0013": {
+    "en": "Question {number}: the slider Answer is outside Min-Max.",
+    "es": "La pregunta {number}: la respuesta (Answer) del control deslizante está fuera de Min-Max.",
+    "ctx": "quiz-block",
+    "vars": [
+      "number"
+    ]
+  },
+  "quiz-block_0014": {
+    "en": "The AI did not return a score from 0 to 100.",
+    "es": "La IA no devolvió una puntuación de 0 a 100.",
+    "ctx": "quiz-block",
+    "vars": []
+  }
+}

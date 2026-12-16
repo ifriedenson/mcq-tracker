@@ -1,4 +1,5 @@
 "use strict";
+const { t } = require("./strings");
 /*
  * Numeric calculus for the Reference graph: a central-difference derivative, adaptive Simpson
  * quadrature, and integer summation/product.
@@ -16,9 +17,9 @@ function bad(reason, message) {
 /** One finite scalar from user text. */
 function parseScalar(text) {
   const raw = text === null || text === undefined ? "" : String(text).trim();
-  if (!raw) return bad("empty", "Enter a number.");
+  if (!raw) return bad("empty", t("calculus_0001"));
   const value = Number(raw);
-  if (!Number.isFinite(value)) return bad("invalid", `“${raw}” is not a finite number.`);
+  if (!Number.isFinite(value)) return bad("invalid", t("calculus_0002", { raw }));
   return { ok: true, value };
 }
 
@@ -33,19 +34,19 @@ function sampleFinite(fn, x) {
 
 /** Central difference with a small step scaled by the point; a flat function gives exactly 0. */
 function numericDerivative(fn, x, options) {
-  if (typeof fn !== "function") return bad("function", "Enter an expression to differentiate.");
+  if (typeof fn !== "function") return bad("function", t("calculus_0003"));
   const point = Number(x);
-  if (!Number.isFinite(point)) return bad("point", "The point must be a finite number.");
+  if (!Number.isFinite(point)) return bad("point", t("calculus_0004"));
   const settings = options || {};
   const step = settings.step === undefined ? 1e-6 * Math.max(1, Math.abs(point)) : Number(settings.step);
-  if (!Number.isFinite(step) || step <= 0) return bad("step", "The step must be a positive finite number.");
+  if (!Number.isFinite(step) || step <= 0) return bad("step", t("calculus_0005"));
   const ahead = sampleFinite(fn, point + step);
   const behind = sampleFinite(fn, point - step);
   if (ahead === null || behind === null) {
-    return bad("undefined", `The expression is not finite around ${point}.`);
+    return bad("undefined", t("calculus_0006", { point }));
   }
   const value = (ahead - behind) / (2 * step);
-  if (!Number.isFinite(value)) return bad("undefined", `The slope at ${point} is not finite.`);
+  if (!Number.isFinite(value)) return bad("undefined", t("calculus_0007", { point }));
   return { ok: true, value };
 }
 
@@ -54,16 +55,16 @@ function numericDerivative(fn, x, options) {
  * of the forward integral); a non-finite sample anywhere the scheme touches stops with "undefined".
  */
 function definiteIntegral(fn, a, b, options) {
-  if (typeof fn !== "function") return bad("function", "Enter an expression to integrate.");
+  if (typeof fn !== "function") return bad("function", t("calculus_0008"));
   const first = Number(a);
   const second = Number(b);
   if (!Number.isFinite(first) || !Number.isFinite(second)) {
-    return bad("bounds", "Both bounds must be finite numbers.");
+    return bad("bounds", t("calculus_0009"));
   }
   const settings = options || {};
   const tolerance = settings.tolerance === undefined ? 1e-8 : Number(settings.tolerance);
   if (!Number.isFinite(tolerance) || tolerance <= 0) {
-    return bad("tolerance", "The tolerance must be a positive finite number.");
+    return bad("tolerance", t("calculus_0010"));
   }
   const sampleBudget = Number.isFinite(Number(settings.samples)) ? Math.max(32, Math.floor(Number(settings.samples))) : 20000;
   const reversed = second < first;
@@ -107,13 +108,13 @@ function definiteIntegral(fn, a, b, options) {
   const fm = evaluate(middle);
   const fb = evaluate(high);
   if (failure || !Number.isFinite(fa) || !Number.isFinite(fm) || !Number.isFinite(fb)) {
-    if (failure === "budget") return bad("budget", "The integral needed more samples than allowed.");
-    return bad("undefined", `The expression is not finite between ${low} and ${high}.`);
+    if (failure === "budget") return bad("budget", t("calculus_0011"));
+    return bad("undefined", t("calculus_0012", { low, high }));
   }
   const total = recurse(low, high, fa, fm, fb, simpson(low, high, fa, fm, fb), tolerance, 18);
-  if (failure === "budget") return bad("budget", "The integral needed more samples than allowed.");
+  if (failure === "budget") return bad("budget", t("calculus_0011"));
   if (failure || !Number.isFinite(total)) {
-    return bad("undefined", `The expression is not finite between ${low} and ${high}.`);
+    return bad("undefined", t("calculus_0012", { low, high }));
   }
   return { ok: true, value: reversed ? -total : total, samples: evaluations };
 }
@@ -122,10 +123,10 @@ function integerBounds(from, to, limit, label) {
   const low = Number(from);
   const high = Number(to);
   if (!Number.isFinite(low) || !Number.isFinite(high) || !Number.isInteger(low) || !Number.isInteger(high)) {
-    return bad("range", `${label} bounds must be whole numbers.`);
+    return bad("range", t("calculus_0013", { label }));
   }
   const terms = high < low ? 0 : high - low + 1;
-  if (terms > limit) return bad("range", `That range has ${terms} terms; the limit is ${limit}.`);
+  if (terms > limit) return bad("range", t("calculus_0014", { terms, limit }));
   return { ok: true, low, high, terms };
 }
 
@@ -136,32 +137,32 @@ function rangeOptions(options) {
 
 /** Sum over the whole-number range; an empty range sums to 0. */
 function summation(fn, from, to, options) {
-  if (typeof fn !== "function") return bad("function", "Enter an expression to sum.");
-  const bounds = integerBounds(from, to, rangeOptions(options), "Sum");
+  if (typeof fn !== "function") return bad("function", t("calculus_0015"));
+  const bounds = integerBounds(from, to, rangeOptions(options), t("calculus_0020"));
   if (!bounds.ok) return bounds;
   if (!bounds.terms) return { ok: true, value: 0, terms: 0 };
   let total = 0;
   for (let x = bounds.low; x <= bounds.high; x += 1) {
     const value = sampleFinite(fn, x);
-    if (value === null) return bad("undefined", `The expression is not finite at ${x}.`);
+    if (value === null) return bad("undefined", t("calculus_0016", { x }));
     total += value;
-    if (!Number.isFinite(total)) return bad("undefined", "The sum is not finite.");
+    if (!Number.isFinite(total)) return bad("undefined", t("calculus_0017"));
   }
   return { ok: true, value: total, terms: bounds.terms };
 }
 
 /** Product over the whole-number range; an empty range multiplies to 1. */
 function productOver(fn, from, to, options) {
-  if (typeof fn !== "function") return bad("function", "Enter an expression to multiply.");
-  const bounds = integerBounds(from, to, rangeOptions(options), "Product");
+  if (typeof fn !== "function") return bad("function", t("calculus_0018"));
+  const bounds = integerBounds(from, to, rangeOptions(options), t("calculus_0021"));
   if (!bounds.ok) return bounds;
   if (!bounds.terms) return { ok: true, value: 1, terms: 0 };
   let total = 1;
   for (let x = bounds.low; x <= bounds.high; x += 1) {
     const value = sampleFinite(fn, x);
-    if (value === null) return bad("undefined", `The expression is not finite at ${x}.`);
+    if (value === null) return bad("undefined", t("calculus_0016", { x }));
     total *= value;
-    if (!Number.isFinite(total)) return bad("undefined", "The product is not finite.");
+    if (!Number.isFinite(total)) return bad("undefined", t("calculus_0019"));
   }
   return { ok: true, value: total, terms: bounds.terms };
 }

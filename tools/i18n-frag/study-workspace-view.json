@@ -6961,5 +6961,124 @@
     "vars": [
       "count"
     ]
+  },
+  "study-workspace-view_0967": {
+    "en": "{subject} on {date}",
+    "es": "{subject} el {date}",
+    "ctx": "absence delete label @2075",
+    "vars": [
+      "subject",
+      "date"
+    ]
+  },
+  "study-workspace-view_0968": {
+    "en": "AI feedback for {topic}",
+    "es": "Comentarios de IA de {topic}",
+    "ctx": "AI feedback delete label @2132",
+    "vars": [
+      "topic"
+    ]
+  },
+  "study-workspace-view_0969": {
+    "en": "Editing {title}.",
+    "es": "Editando {title}.",
+    "ctx": "timeline edit status @2384",
+    "vars": [
+      "title"
+    ]
+  },
+  "study-workspace-view_0970": {
+    "en": "{title} now {start} to {end}.",
+    "es": "{title}: ahora de {start} a {end}.",
+    "ctx": "timeline move status @2407",
+    "vars": [
+      "title",
+      "start",
+      "end"
+    ]
+  },
+  "study-workspace-view_0971": {
+    "en": "{title} now ends at {end}.",
+    "es": "{title}: ahora termina a las {end}.",
+    "ctx": "timeline resize status @2416",
+    "vars": [
+      "title",
+      "end"
+    ]
+  },
+  "study-workspace-view_0972": {
+    "en": "{title} on {date}",
+    "es": "{title} el {date}",
+    "ctx": "week block aria label @2884",
+    "vars": [
+      "title",
+      "date"
+    ]
+  },
+  "study-workspace-view_0973": {
+    "en": "Readings/biology.pdf",
+    "es": "Lecturas/biologia.pdf",
+    "ctx": "flow excerpt source placeholder @846",
+    "vars": []
+  },
+  "study-workspace-view_0974": {
+    "en": "#math, exam",
+    "es": "#mates, examen",
+    "ctx": "task tags placeholder @1218",
+    "vars": []
+  },
+  "study-workspace-view_0975": {
+    "en": "#math",
+    "es": "#mates",
+    "ctx": "tag rename from placeholder @1242",
+    "vars": []
+  },
+  "study-workspace-view_0976": {
+    "en": "#maths",
+    "es": "#matematicas",
+    "ctx": "tag rename to placeholder @1243",
+    "vars": []
+  },
+  "study-workspace-view_0977": {
+    "en": "Biology/Cells.md",
+    "es": "Biología/Células.md",
+    "ctx": "annotation source placeholder @1376",
+    "vars": []
+  },
+  "study-workspace-view_0978": {
+    "en": "![[diagram.png]]",
+    "es": "![[diagrama.png]]",
+    "ctx": "deep notes image placeholder @1699",
+    "vars": []
+  },
+  "study-workspace-view_0979": {
+    "en": "Courses/Biology",
+    "es": "Asignaturas/Biología",
+    "ctx": "subject folder placeholder @1942",
+    "vars": []
+  },
+  "study-workspace-view_0980": {
+    "en": "References/library.bib",
+    "es": "Referencias/biblioteca.bib",
+    "ctx": "citation file placeholder @3296",
+    "vars": []
+  },
+  "study-workspace-view_0981": {
+    "en": "Deep Work",
+    "es": "Trabajo profundo",
+    "ctx": "reading title placeholder @3384",
+    "vars": []
+  },
+  "study-workspace-view_0982": {
+    "en": "Econ 101",
+    "es": "Economía 101",
+    "ctx": "reading course placeholder @3386",
+    "vars": []
+  },
+  "study-workspace-view_0983": {
+    "en": "Recordings/lecture-01.mp3",
+    "es": "Grabaciones/clase-01.mp3",
+    "ctx": "audio bookmark path placeholder @3933",
+    "vars": []
   }
 }

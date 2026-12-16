@@ -1,4 +1,5 @@
 "use strict";
+const { t } = require("./strings");
 /*
  * Local Euclidean geometry model for the Reference Geometry tab.
  *
@@ -9,9 +10,40 @@
 
 const MAX_OBJECTS = 200;
 
+const TYPE_KEYS = {
+  point: ["geometry_name_point", "geometry_count_point.one", "geometry_count_point.other"],
+  segment: ["geometry_name_segment", "geometry_count_segment.one", "geometry_count_segment.other"],
+  line: ["geometry_name_line", "geometry_count_line.one", "geometry_count_line.other"],
+  ray: ["geometry_name_ray", "geometry_count_ray.one", "geometry_count_ray.other"],
+  circle: ["geometry_name_circle", "geometry_count_circle.one", "geometry_count_circle.other"],
+  polygon: ["geometry_name_polygon", "geometry_count_polygon.one", "geometry_count_polygon.other"],
+  midpoint: ["geometry_name_midpoint", "geometry_count_midpoint.one", "geometry_count_midpoint.other"],
+  intersection: ["geometry_name_intersection", "geometry_count_intersection.one", "geometry_count_intersection.other"],
+  circumcircle: ["geometry_name_circumcircle", "geometry_count_circumcircle.one", "geometry_count_circumcircle.other"],
+  parallel: ["geometry_name_parallel", "geometry_count_parallel.one", "geometry_count_parallel.other"],
+  perpendicular: ["geometry_name_perpendicular", "geometry_count_perpendicular.one", "geometry_count_perpendicular.other"],
+  perpendicularBisector: ["geometry_name_perpendicular_bisector", "geometry_count_perpendicular_bisector.one", "geometry_count_perpendicular_bisector.other"],
+  angleBisector: ["geometry_name_angle_bisector", "geometry_count_angle_bisector.one", "geometry_count_angle_bisector.other"],
+  transform: ["geometry_name_transform", "geometry_count_transform.one", "geometry_count_transform.other"],
+};
+
+/** Display name of a geometry object type in the current language. */
+function typeLabel(type) {
+  const entry = TYPE_KEYS[type];
+  return entry ? t(entry[0]) : String(type || ""); // i18n-allow-dynamic: type selects its shipped name key
+}
+
+/** A counted object type, e.g. "2 points" / "2 puntos". */
+function typeCount(type, count) {
+  const entry = TYPE_KEYS[type];
+  if (!entry) return `${count} ${type}`;
+  const key = count === 1 ? entry[1] : entry[2];
+  return t(key, { count }); // i18n-allow-dynamic: type selects its shipped count key
+}
+
 function finite(value, label) {
   const number = Number(value);
-  if (!Number.isFinite(number)) throw new Error(`${label} must be a finite number.`);
+  if (!Number.isFinite(number)) throw new Error(t("geometry_0001", { label }));
   return number;
 }
 
@@ -32,12 +64,12 @@ function nextId(model, prefix) {
 }
 
 function addObject(model, object) {
-  if (!model || !Array.isArray(model.objects)) throw new Error("The geometry model is not available.");
-  if (model.objects.length >= MAX_OBJECTS) throw new Error(`A geometry drawing can have at most ${MAX_OBJECTS} objects.`);
-  if (!object || typeof object !== "object") throw new Error("Add a geometry object first.");
+  if (!model || !Array.isArray(model.objects)) throw new Error(t("geometry_0004"));
+  if (model.objects.length >= MAX_OBJECTS) throw new Error(t("geometry_0005", { max: MAX_OBJECTS }));
+  if (!object || typeof object !== "object") throw new Error(t("geometry_0006"));
   const copy = Object.assign({}, object);
   if (!copy.id) copy.id = nextId(model, copy.type === "point" ? "p" : "g");
-  if (objectById(model, copy.id)) throw new Error(`The geometry object id ${copy.id} is already used.`);
+  if (objectById(model, copy.id)) throw new Error(t("geometry_0007", { id: copy.id }));
   model.objects.push(copy);
   return copy;
 }
@@ -45,65 +77,65 @@ function addObject(model, object) {
 function addPoint(model, x, y, label) {
   return addObject(model, {
     type: "point",
-    x: finite(x, "Point x"),
-    y: finite(y, "Point y"),
+    x: finite(x, t("geometry_0002")),
+    y: finite(y, t("geometry_0003")),
     label: String(label || "").trim(),
   });
 }
 
 function requirePoint(model, id, label) {
   const object = objectById(model, id);
-  if (!object || object.type !== "point") throw new Error(`${label || "The object"} must be an existing point.`);
+  if (!object || object.type !== "point") throw new Error(t("geometry_0008", { label: label || t("geometry_0009") }));
   return object;
 }
 
 function addSegment(model, a, b, label) {
-  requirePoint(model, a, "The first endpoint");
-  requirePoint(model, b, "The second endpoint");
-  if (a === b) throw new Error("A segment needs two different points.");
+  requirePoint(model, a, t("geometry_0010"));
+  requirePoint(model, b, t("geometry_0011"));
+  if (a === b) throw new Error(t("geometry_0012"));
   return addObject(model, { type: "segment", points: [a, b], label: String(label || "").trim() });
 }
 
 function addLine(model, a, b, label) {
-  requirePoint(model, a, "The first line point");
-  requirePoint(model, b, "The second line point");
-  if (a === b) throw new Error("A line needs two different points.");
+  requirePoint(model, a, t("geometry_0013"));
+  requirePoint(model, b, t("geometry_0014"));
+  if (a === b) throw new Error(t("geometry_0015"));
   return addObject(model, { type: "line", points: [a, b], label: String(label || "").trim() });
 }
 
 function addRay(model, origin, through, label) {
-  requirePoint(model, origin, "The ray origin");
-  requirePoint(model, through, "The ray direction point");
-  if (origin === through) throw new Error("A ray needs a different direction point.");
+  requirePoint(model, origin, t("geometry_0016"));
+  requirePoint(model, through, t("geometry_0017"));
+  if (origin === through) throw new Error(t("geometry_0018"));
   return addObject(model, { type: "ray", points: [origin, through], label: String(label || "").trim() });
 }
 
 function addCircle(model, center, through, label) {
-  requirePoint(model, center, "The circle centre");
-  requirePoint(model, through, "The circle radius point");
+  requirePoint(model, center, t("geometry_0019"));
+  requirePoint(model, through, t("geometry_0020"));
   const c = pointOf(model, center);
   const p = pointOf(model, through);
-  if (c.x === p.x && c.y === p.y) throw new Error("A circle needs a radius point away from its centre.");
+  if (c.x === p.x && c.y === p.y) throw new Error(t("geometry_0021"));
   return addObject(model, { type: "circle", points: [center, through], label: String(label || "").trim() });
 }
 
 function addPolygon(model, pointIds, label) {
   const ids = Array.isArray(pointIds) ? pointIds.map(String) : [];
-  if (ids.length < 3) throw new Error("A polygon needs at least three points.");
-  if (new Set(ids).size !== ids.length) throw new Error("A polygon cannot repeat a point.");
-  for (const id of ids) requirePoint(model, id, "Every polygon vertex");
+  if (ids.length < 3) throw new Error(t("geometry_0022"));
+  if (new Set(ids).size !== ids.length) throw new Error(t("geometry_0023"));
+  for (const id of ids) requirePoint(model, id, t("geometry_0024"));
   return addObject(model, { type: "polygon", points: ids, label: String(label || "").trim() });
 }
 
 function addMidpoint(model, a, b, label) {
-  requirePoint(model, a, "The first midpoint point");
-  requirePoint(model, b, "The second midpoint point");
-  if (a === b) throw new Error("A midpoint needs two different points.");
+  requirePoint(model, a, t("geometry_0025"));
+  requirePoint(model, b, t("geometry_0026"));
+  if (a === b) throw new Error(t("geometry_0027"));
   return addObject(model, { type: "midpoint", points: [a, b], label: String(label || "").trim() });
 }
 
 function addIntersection(model, first, second, label) {
-  if (!intersectionPoints(model, first, second).length) throw new Error("These objects do not intersect.");
+  if (!intersectionPoints(model, first, second).length) throw new Error(t("geometry_0028"));
   return addObject(model, { type: "intersection", sources: [first, second], label: String(label || "").trim() });
 }
 
@@ -112,49 +144,49 @@ function directionOf(model, lineId) {
   const dx = line.b.x - line.a.x;
   const dy = line.b.y - line.a.y;
   const length = Math.hypot(dx, dy);
-  if (!(length > 0)) throw new Error("A constructed line needs two different points.");
+  if (!(length > 0)) throw new Error(t("geometry_0029"));
   return { x: dx / length, y: dy / length };
 }
 
 function addParallel(model, pointId, lineId, label) {
-  requirePoint(model, pointId, "The parallel point");
+  requirePoint(model, pointId, t("geometry_0030"));
   const point = pointOf(model, pointId);
   const direction = directionOf(model, lineId);
   return addObject(model, { type: "parallel", points: [pointId], line: lineId, direction, label: String(label || "").trim() });
 }
 
 function addPerpendicular(model, pointId, lineId, label) {
-  requirePoint(model, pointId, "The perpendicular point");
+  requirePoint(model, pointId, t("geometry_0031"));
   const direction = directionOf(model, lineId);
   return addObject(model, { type: "perpendicular", points: [pointId], line: lineId, direction: { x: -direction.y, y: direction.x }, label: String(label || "").trim() });
 }
 
 function addPerpendicularBisector(model, a, b, label) {
-  requirePoint(model, a, "The first bisector point");
-  requirePoint(model, b, "The second bisector point");
+  requirePoint(model, a, t("geometry_0032"));
+  requirePoint(model, b, t("geometry_0033"));
   const first = pointOf(model, a);
   const second = pointOf(model, b);
   const center = midpoint(first, second);
   const dx = second.x - first.x;
   const dy = second.y - first.y;
   const length = Math.hypot(dx, dy);
-  if (!(length > 0)) throw new Error("A perpendicular bisector needs two different points.");
+  if (!(length > 0)) throw new Error(t("geometry_0034"));
   return addObject(model, { type: "perpendicularBisector", points: [a, b], through: center, direction: { x: -dy / length, y: dx / length }, label: String(label || "").trim() });
 }
 
 function addAngleBisector(model, vertex, a, b, label) {
-  requirePoint(model, vertex, "The angle vertex");
-  requirePoint(model, a, "The first angle point");
-  requirePoint(model, b, "The second angle point");
+  requirePoint(model, vertex, t("geometry_0035"));
+  requirePoint(model, a, t("geometry_0036"));
+  requirePoint(model, b, t("geometry_0037"));
   const v = pointOf(model, vertex);
   const first = pointOf(model, a);
   const second = pointOf(model, b);
   const firstLength = distance(v, first);
   const secondLength = distance(v, second);
-  if (!(firstLength > 0) || !(secondLength > 0)) throw new Error("An angle bisector needs two points away from the vertex.");
+  if (!(firstLength > 0) || !(secondLength > 0)) throw new Error(t("geometry_0038"));
   const direction = { x: (first.x - v.x) / firstLength + (second.x - v.x) / secondLength, y: (first.y - v.y) / firstLength + (second.y - v.y) / secondLength };
   const length = Math.hypot(direction.x, direction.y);
-  if (!(length > 1e-10)) throw new Error("The angle is straight; its bisector is not unique.");
+  if (!(length > 1e-10)) throw new Error(t("geometry_0039"));
   return addObject(model, { type: "angleBisector", points: [vertex, a, b], through: v, direction: { x: direction.x / length, y: direction.y / length }, label: String(label || "").trim() });
 }
 
@@ -169,34 +201,34 @@ function transformPoint(point, kind, params) {
   if (kind === "reflectY") return { x: -point.x, y: point.y };
   if (kind === "dilate") {
     const factor = Number(p.factor);
-    if (!Number.isFinite(factor) || factor === 0) throw new Error("A dilation needs a non-zero finite factor.");
+    if (!Number.isFinite(factor) || factor === 0) throw new Error(t("geometry_0040"));
     return { x: point.x * factor, y: point.y * factor };
   }
-  throw new Error(`Unknown transformation ${kind}.`);
+  throw new Error(t("geometry_0041", { kind }));
 }
 
 function addTransform(model, source, kind, params, label) {
-  if (!objectById(model, source)) throw new Error("Choose an existing object to transform.");
-  if (!["translate", "rotate", "reflectX", "reflectY", "dilate"].includes(kind)) throw new Error("Choose a translation, rotation, reflection or dilation.");
+  if (!objectById(model, source)) throw new Error(t("geometry_0042"));
+  if (!["translate", "rotate", "reflectX", "reflectY", "dilate"].includes(kind)) throw new Error(t("geometry_0043"));
   const p = {};
-  if (kind === "translate") { p.dx = finite((params || {}).dx, "Translation x"); p.dy = finite((params || {}).dy, "Translation y"); }
-  if (kind === "rotate") p.degrees = finite((params || {}).degrees, "Rotation angle");
-  if (kind === "dilate") { p.factor = finite((params || {}).factor, "Dilation factor"); if (p.factor === 0) throw new Error("A dilation cannot use a factor of 0."); }
+  if (kind === "translate") { p.dx = finite((params || {}).dx, t("geometry_0044")); p.dy = finite((params || {}).dy, t("geometry_0045")); }
+  if (kind === "rotate") p.degrees = finite((params || {}).degrees, t("geometry_0046"));
+  if (kind === "dilate") { p.factor = finite((params || {}).factor, t("geometry_0047")); if (p.factor === 0) throw new Error(t("geometry_0048")); }
   // Resolve once so an invalid source shape is rejected before it is stored.
   const resolved = resolveObject(model, objectById(model, source));
-  if (!resolved) throw new Error("That source object cannot be transformed.");
+  if (!resolved) throw new Error(t("geometry_0049"));
   return addObject(model, { type: "transform", source, kind, params: p, label: String(label || "").trim() });
 }
 
 function addCircumcircle(model, a, b, c, label) {
-  requirePoint(model, a, "The first circle point");
-  requirePoint(model, b, "The second circle point");
-  requirePoint(model, c, "The third circle point");
+  requirePoint(model, a, t("geometry_0050"));
+  requirePoint(model, b, t("geometry_0051"));
+  requirePoint(model, c, t("geometry_0052"));
   const first = pointOf(model, a);
   const second = pointOf(model, b);
   const third = pointOf(model, c);
   const determinant = 2 * (first.x * (second.y - third.y) + second.x * (third.y - first.y) + third.x * (first.y - second.y));
-  if (Math.abs(determinant) < 1e-10) throw new Error("Those three points are collinear; there is no circle through them.");
+  if (Math.abs(determinant) < 1e-10) throw new Error(t("geometry_0053"));
   const firstSq = first.x * first.x + first.y * first.y;
   const secondSq = second.x * second.x + second.y * second.y;
   const thirdSq = third.x * third.x + third.y * third.y;
@@ -209,7 +241,7 @@ function addCircumcircle(model, a, b, c, label) {
 
 function lineOf(model, id) {
   const object = objectById(model, id);
-  if (!object || !["segment", "line", "ray"].includes(object.type)) throw new Error(`${id || "The object"} must be a line, ray or segment.`);
+  if (!object || !["segment", "line", "ray"].includes(object.type)) throw new Error(t("geometry_0054", { id: id || t("geometry_0009") }));
   return { a: pointOf(model, object.points[0]), b: pointOf(model, object.points[1]) };
 }
 
@@ -268,9 +300,9 @@ function intersectionPoints(model, firstId, secondId) {
 /** Resolve any point-like object, including dependent constructions. */
 function pointOf(model, id, seen) {
   const object = objectById(model, id);
-  if (!object) throw new Error(`The point ${id} does not exist.`);
+  if (!object) throw new Error(t("geometry_0055", { id }));
   const trail = seen || new Set();
-  if (trail.has(id)) throw new Error("A geometry construction cannot depend on itself.");
+  if (trail.has(id)) throw new Error(t("geometry_0056"));
   trail.add(id);
   if (object.type === "point") return { x: object.x, y: object.y };
   if (object.type === "midpoint") {
@@ -280,14 +312,14 @@ function pointOf(model, id, seen) {
   }
   if (object.type === "intersection") {
     const hits = intersectionPoints(model, object.sources[0], object.sources[1]);
-    if (!hits.length) throw new Error("These objects do not intersect.");
+    if (!hits.length) throw new Error(t("geometry_0028"));
     return hits[0];
   }
   if (object.type === "transform") {
     const resolved = resolveObject(model, object);
     if (resolved && resolved.type === "point") return resolved.point;
   }
-  throw new Error(`${object.type} is not a point.`);
+  throw new Error(t("geometry_0057", { type: typeLabel(object.type) }));
 }
 
 function resolveObject(model, object) {
@@ -389,9 +421,9 @@ function angleAt(a, vertex, c) {
 }
 
 function formatNumber(value) {
-  if (value === null || value === undefined) return "undefined";
+  if (value === null || value === undefined) return t("geometry_0058");
   const number = Number(value);
-  if (!Number.isFinite(number)) return "undefined";
+  if (!Number.isFinite(number)) return t("geometry_0058");
   const rounded = Number(number.toPrecision(8));
   return String(Object.is(rounded, -0) ? 0 : rounded);
 }
@@ -399,27 +431,27 @@ function formatNumber(value) {
 function measure(model, object) {
   const resolved = resolveObject(model, object);
   if (!resolved) return [];
-  if (resolved.type === "point") return [`x ${formatNumber(resolved.point.x)}`, `y ${formatNumber(resolved.point.y)}`];
+  if (resolved.type === "point") return [t("geometry_0059", { value: formatNumber(resolved.point.x) }), t("geometry_0060", { value: formatNumber(resolved.point.y) })];
   if (resolved.type === "segment") {
     return [
-      `length ${formatNumber(distance(resolved.a, resolved.b))}`,
-      `slope ${formatNumber(slope(resolved.a, resolved.b))}`,
-      `midpoint (${formatNumber(midpoint(resolved.a, resolved.b).x)}, ${formatNumber(midpoint(resolved.a, resolved.b).y)})`,
+      t("geometry_0061", { value: formatNumber(distance(resolved.a, resolved.b)) }),
+      t("geometry_0062", { value: formatNumber(slope(resolved.a, resolved.b)) }),
+      t("geometry_0063", { x: formatNumber(midpoint(resolved.a, resolved.b).x), y: formatNumber(midpoint(resolved.a, resolved.b).y) }),
     ];
   }
-  if (resolved.type === "line" || resolved.type === "ray") return [`slope ${formatNumber(slope(resolved.a, resolved.b))}`];
+  if (resolved.type === "line" || resolved.type === "ray") return [t("geometry_0062", { value: formatNumber(slope(resolved.a, resolved.b)) })];
   if (resolved.type === "circle") {
     return [
-      `radius ${formatNumber(resolved.radius)}`,
-      `circumference ${formatNumber(2 * Math.PI * resolved.radius)}`,
-      `area ${formatNumber(Math.PI * resolved.radius * resolved.radius)}`,
+      t("geometry_0064", { value: formatNumber(resolved.radius) }),
+      t("geometry_0065", { value: formatNumber(2 * Math.PI * resolved.radius) }),
+      t("geometry_0066", { value: formatNumber(Math.PI * resolved.radius * resolved.radius) }),
     ];
   }
   if (resolved.type === "polygon") {
     return [
-      `vertices ${resolved.points.length}`,
-      `perimeter ${formatNumber(polygonPerimeter(resolved.points))}`,
-      `area ${formatNumber(polygonArea(resolved.points))}`,
+      t("geometry_0067", { count: resolved.points.length }),
+      t("geometry_0068", { value: formatNumber(polygonPerimeter(resolved.points)) }),
+      t("geometry_0066", { value: formatNumber(polygonArea(resolved.points)) }),
     ];
   }
   return [];
@@ -427,8 +459,9 @@ function measure(model, object) {
 
 function describe(model, object) {
   const resolved = resolveObject(model, object);
-  if (!resolved) return "Nothing to draw.";
-  const name = object.label ? `${object.type} ${object.label}` : object.type;
+  if (!resolved) return t("geometry_0069");
+  const type = typeLabel(object.type);
+  const name = object.label ? `${type} ${object.label}` : type;
   const measures = measure(model, object);
   return `${name}${measures.length ? `: ${measures.join(", ")}` : ""}.`;
 }
@@ -458,11 +491,11 @@ function removeObject(model, id) {
 
 function summary(model) {
   const objects = model && Array.isArray(model.objects) ? model.objects : [];
-  if (!objects.length) return "The geometry drawing is empty.";
+  if (!objects.length) return t("geometry_0070");
   const counts = {};
   for (const object of objects) counts[object.type] = (counts[object.type] || 0) + 1;
-  const parts = Object.keys(counts).sort().map((type) => `${counts[type]} ${type}${counts[type] === 1 ? "" : "s"}`);
-  return `Geometry drawing with ${objects.length} object${objects.length === 1 ? "" : "s"}: ${parts.join(", ")}.`;
+  const parts = Object.keys(counts).sort().map((type) => typeCount(type, counts[type]));
+  return t(objects.length === 1 ? "geometry_0071.one" : "geometry_0071.other", { count: objects.length, parts: parts.join(", ") }); // i18n-allow-dynamic: plural key chosen by count
 }
 
 function clone(model) {
@@ -477,7 +510,7 @@ function normalizeModel(value) {
     if (!raw || typeof raw !== "object") continue;
     try {
       if (raw.type === "point") {
-        addObject(model, { id: String(raw.id || ""), type: "point", x: finite(raw.x, "Point x"), y: finite(raw.y, "Point y"), label: String(raw.label || "") });
+        addObject(model, { id: String(raw.id || ""), type: "point", x: finite(raw.x, t("geometry_0002")), y: finite(raw.y, t("geometry_0003")), label: String(raw.label || "") });
       } else if (raw.type === "segment" || raw.type === "line" || raw.type === "ray") {
         addObject(model, { id: String(raw.id || ""), type: raw.type, points: (raw.points || []).map(String), label: String(raw.label || "") });
       } else if (raw.type === "circle") {
@@ -612,4 +645,5 @@ module.exports = {
   slope,
   summary,
   transformPoint,
+  typeLabel,
 };

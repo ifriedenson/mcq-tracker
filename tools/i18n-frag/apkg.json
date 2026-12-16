@@ -232,5 +232,53 @@
       "mb"
     ],
     "es": "La entrada {name} del .apkg es demasiado grande (más de {mb} MB)."
+  },
+  "apkg_0034.one": {
+    "en": "1 media file were not imported; images and audio stay in Anki.",
+    "es": "1 archivo multimedia no se importó; las imágenes y el audio se quedan en Anki.",
+    "ctx": "warnings media @parseApkg",
+    "vars": [
+      "count"
+    ]
+  },
+  "apkg_0034.other": {
+    "en": "{count} media files were not imported; images and audio stay in Anki.",
+    "es": "{count} archivos multimedia no se importaron; las imágenes y el audio se quedan en Anki.",
+    "ctx": "warnings media @parseApkg",
+    "vars": [
+      "count"
+    ]
+  },
+  "apkg_0035": {
+    "en": "No front field",
+    "es": "Sin campo de anverso",
+    "ctx": "skippedDetails reason @parseApkg",
+    "vars": []
+  },
+  "apkg_0036": {
+    "en": "No cloze answer",
+    "es": "Sin respuesta cloze",
+    "ctx": "skippedDetails reason @parseApkg",
+    "vars": []
+  },
+  "apkg_0037": {
+    "en": "Missing front or back",
+    "es": "Falta anverso o reverso",
+    "ctx": "skippedDetails reason @parseApkg",
+    "vars": []
+  },
+  "apkg_0038": {
+    "en": "note {n}",
+    "es": "nota {n}",
+    "ctx": "skipped row fallback @parseApkg",
+    "vars": [
+      "n"
+    ]
+  },
+  "apkg_0039": {
+    "en": "No notes were found in that .apkg.",
+    "es": "No se encontraron notas en ese .apkg.",
+    "ctx": "errors @parseApkg",
+    "vars": []
   }
 }

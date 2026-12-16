@@ -18,10 +18,10 @@ const { t, tp } = require("./strings");
 
 const MIXED_LIMIT = 20;
 const MIXED_GRADES = {
-  again: { label: t("mixed-review_0002"), key: "1", correct: false, conf: 0, rating: 1 },
-  hard: { label: t("mixed-review_0003"), key: "2", correct: true, conf: 1, rating: 2 },
-  good: { label: t("mixed-review_0004"), key: "3", correct: true, conf: 2, rating: 3 },
-  easy: { label: t("mixed-review_0005"), key: "4", correct: true, conf: 3, rating: 4 },
+  again: { get label() { return t("mixed-review_0002"); }, key: "1", correct: false, conf: 0, rating: 1 },
+  hard: { get label() { return t("mixed-review_0003"); }, key: "2", correct: true, conf: 1, rating: 2 },
+  good: { get label() { return t("mixed-review_0004"); }, key: "3", correct: true, conf: 2, rating: 3 },
+  easy: { get label() { return t("mixed-review_0005"); }, key: "4", correct: true, conf: 3, rating: 4 },
 };
 
 function gradeKey(value) {
@@ -83,7 +83,7 @@ function buildMixedQueue(questions, cards, options) {
 }
 
 function typeLabel(type) {
-  return type === "question" ? "Question" : type === "vocab" ? "Vocabulary" : "Flashcard";
+  return type === "question" ? t("mixed-review_0032") : type === "vocab" ? t("mixed-review_0033") : t("mixed-review_0034");
 }
 
 class MixedReviewModal extends QtModal {
@@ -256,14 +256,14 @@ class MixedReviewModal extends QtModal {
       box.createDiv({ cls: "qt-cards-lang", text: [body.language, body.partOfSpeech].filter(Boolean).join(" · ") });
     }
     const front = box.createDiv({ cls: "qt-cards-front" });
-    this.md(body.front || "*This card has no front.*", front.createDiv({ cls: "qt-cards-term" }), this.current.row.path);
+    this.md(body.front || t("mixed-review_0036"), front.createDiv({ cls: "qt-cards-term" }), this.current.row.path);
     if (body.cardType === "image-occlusion") {
       box.createDiv({ cls: "qt-hint", text: t("mixed-review_0020") });
     }
     if (!this.revealed) return;
     const answer = box.createDiv({ cls: "qt-cards-box qt-cards-answer qt-mixed-answer" });
-    answer.createDiv({ cls: "qt-cards-answer-label", text: body.kind === "vocab" ? "Definition" : "Answer" });
-    this.md(body.back || "*This card has no answer.*", answer.createDiv({ cls: "qt-cards-back" }), this.current.row.path);
+    answer.createDiv({ cls: "qt-cards-answer-label", text: body.kind === "vocab" ? t("mixed-review_0035") : t("mixed-review_0018") });
+    this.md(body.back || t("mixed-review_0037"), answer.createDiv({ cls: "qt-cards-back" }), this.current.row.path);
     if (body.example) {
       answer.createDiv({ cls: "qt-cards-answer-label", text: t("mixed-review_0021") });
       this.md(body.example, answer.createDiv({ cls: "qt-cards-example" }), this.current.row.path);

@@ -9,6 +9,7 @@
  * second question bank.
  */
 const { str } = require("./util");
+const { t } = require("./strings");
 
 const SIMPLE_NOTE_QUIZ_MODES = ["all", "unmarked", "unknown"];
 const SIMPLE_NOTE_QUIZ_SEPARATORS = ["blank", "bullet"];
@@ -108,7 +109,7 @@ function parseSimpleNoteQuiz(text, options) {
     const found = questionAt(index);
     if (!found) continue;
     if (questions.length >= SIMPLE_NOTE_QUIZ_MAX_QUESTIONS) {
-      issues.push(`Only the first ${SIMPLE_NOTE_QUIZ_MAX_QUESTIONS} questions were loaded.`);
+      issues.push(t("simple-note-quiz_0001", { max: SIMPLE_NOTE_QUIZ_MAX_QUESTIONS }));
       break;
     }
 
@@ -121,7 +122,7 @@ function parseSimpleNoteQuiz(text, options) {
     }
     const answer = dedentAnswer(lines.slice(index + 1, answerEnd));
     if (!answer) {
-      issues.push(`Line ${index + 1}: “${found.question}” has no answer; skipped.`);
+      issues.push(t("simple-note-quiz_0002", { line: index + 1, question: found.question }));
       index = Math.max(index, answerEnd - 1);
       continue;
     }

@@ -46,6 +46,25 @@ function savedPanelSize(ai) {
 const { hasSecretStorage, readSecretValue, selectApiSecret, selectPasswordSecret, storeSecretValue, OPENCODE_PASSWORD_SECRET } = require("./secret-keys");
 const { t, tp } = require("./strings");
 
+// Filter field labels reuse the shipped practice-view keys; the join word is
+// a key too, so a saved-preset summary reads in the active language.
+const FILTER_FIELD_KEY = {
+  folder: "practice-view_0387",
+  course: "practice-view_0388",
+  test: "practice-view_0389",
+  section: "practice-view_0390",
+  domain: "practice-view_0391",
+  skill: "practice-view_0392",
+  unit: "practice-view_0393",
+  difficulty: "practice-view_0394",
+  last_error_type: "practice-view_0395",
+};
+
+function filterFieldLabel(field) {
+  const key = FILTER_FIELD_KEY[field];
+  return key ? t(key) : String(field); // i18n-allow-dynamic: field id selects a shipped filter label key
+}
+
 const SETTINGS_MODULES = [
   { id: "global", labelKey: "settings-tab_0221", get label() { return t("settings-tab_0221"); }, icon: "settings" },
   { id: "mcq", labelKey: "settings-tab_0222", get label() { return t("settings-tab_0222"); }, icon: "list-checks" },
@@ -1008,7 +1027,7 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
         .setName(t("settings-tab_0263", { n: index + 1 }))
         .setDesc(
           index === 0
-            ? "Optional. Pick from the models this device already knows so a name cannot be mistyped. The extra checks use these in order and repeat the list when there are more checks than models, so a disagreement is not settled by copies of one AI. Same as the first check keeps the model chosen for Check AI-written answers, which the first check always uses."
+            ? t("settings-tab_0355")
             : ""
         );
       if (typed) {
@@ -1341,7 +1360,7 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
           )
         )
         .addButton((b) =>
-          b.setButtonText(mgr.isRunning() ? "Stop" : "Start").onClick(
+          b.setButtonText(mgr.isRunning() ? t("settings-tab_0356") : t("settings-tab_0357")).onClick(
             guarded(async (say) => {
               if (mgr.isRunning()) mgr.stop();
               else await this.plugin.manager.ensure(say);
@@ -1655,7 +1674,7 @@ class QuestionTrackerSettingTab extends PluginSettingTab {
         [pr.filters, ...(pr.moreSets || [])]
           .filter(hasFilters)
           .map((f) =>
-            FILTER_FIELDS.map(([k]) => (fvals(f, k).length ? `${k}: ${fvals(f, k).join(" or ")}` : ""))
+            FILTER_FIELDS.map(([k]) => (fvals(f, k).length ? `${filterFieldLabel(k)}: ${fvals(f, k).join(t("settings-tab_0358"))}` : ""))
               .filter(Boolean)
               .join(", ")
           )

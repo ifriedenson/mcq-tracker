@@ -691,7 +691,7 @@ class CalendarView extends ItemView {
       this.renderExamPanel(el, this.plugin.calendarEvents());
     } else {
       const card = el.createDiv({ cls: "uni-month-card" });
-      this.renderMonthHeader(card, "Upcoming", "upcoming");
+      this.renderMonthHeader(card, t("calendar-view_0101"), "upcoming");
       this.renderUpcoming(el, events, merged);
       this.renderExamPanel(el, this.plugin.calendarEvents());
     }
@@ -759,7 +759,7 @@ class CalendarView extends ItemView {
       day.setAttr("aria-selected", cell.key === this.selectedKey ? "true" : "false");
       day.createSpan({ text: String(cell.day) });
       if (term && term.inTerm && index % 7 === 0) {
-        const week = day.createSpan({ cls: "uni-day-week", text: `W${term.week}` });
+        const week = day.createSpan({ cls: "uni-day-week", text: t("calendar-view_0171", { n: term.week }) });
         week.setAttr("aria-hidden", "true");
       }
       if (term) day.setAttr("title", termWeekLabel(term));
@@ -864,7 +864,7 @@ class CalendarView extends ItemView {
     for (const exam of exams) {
       const item = panel.createDiv({ cls: "uni-exam-item" });
       const row = item.createEl("button", { cls: "uni-exam-row" });
-      const name = str(exam.summary) || "Exam";
+      const name = str(exam.summary) || t("calendar-model_0007");
       row.setAttr("aria-label", t("calendar-view_0060", { name }));
       row.createDiv({ cls: "uni-exam-name", text: name });
       row.createDiv({

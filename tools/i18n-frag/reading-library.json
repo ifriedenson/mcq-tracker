@@ -1,1 +1,20 @@
-{}
+{
+  "reading-library_0001": {
+    "en": "Want to read",
+    "es": "Quiero leer",
+    "ctx": "STATUS_LABELS.want @15",
+    "vars": []
+  },
+  "reading-library_0002": {
+    "en": "Reading",
+    "es": "Leyendo",
+    "ctx": "STATUS_LABELS.reading @15",
+    "vars": []
+  },
+  "reading-library_0003": {
+    "en": "Finished",
+    "es": "Terminado",
+    "ctx": "STATUS_LABELS.finished @15",
+    "vars": []
+  }
+}

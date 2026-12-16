@@ -184,5 +184,65 @@
     "es": "Rúbrica",
     "ctx": "pass-2 conversion (human)",
     "vars": []
+  },
+  "frq-import-modal_0025": {
+    "en": "Question",
+    "es": "Pregunta",
+    "ctx": "frq-import-modal",
+    "vars": []
+  },
+  "frq-import-modal_0026": {
+    "en": "page {page}",
+    "es": "página {page}",
+    "ctx": "frq-import-modal",
+    "vars": [
+      "page"
+    ]
+  },
+  "frq-import-modal_0027": {
+    "en": "Creating…",
+    "es": "Creando…",
+    "ctx": "frq-import-modal",
+    "vars": []
+  },
+  "frq-import-modal_0028.one": {
+    "en": "Create {count} note",
+    "es": "Crear {count} nota",
+    "ctx": "frq-import-modal",
+    "vars": [
+      "count"
+    ]
+  },
+  "frq-import-modal_0028.other": {
+    "en": "Create {count} notes",
+    "es": "Crear {count} notas",
+    "ctx": "frq-import-modal",
+    "vars": [
+      "count"
+    ]
+  },
+  "frq-import-modal_0029": {
+    "en": "{label} needs a title and a prompt.",
+    "es": "{label} necesita un título y un enunciado.",
+    "ctx": "frq-import-modal",
+    "vars": [
+      "label"
+    ]
+  },
+  "frq-import-modal_0030": {
+    "en": "{label} needs at least one recognizable rubric criterion.",
+    "es": "{label} necesita al menos un criterio de rúbrica reconocible.",
+    "ctx": "frq-import-modal",
+    "vars": [
+      "label"
+    ]
+  },
+  "frq-import-modal_0031": {
+    "en": "{label} could not be turned into an FRQ note.",
+    "es": "No se pudo convertir {label} en una nota FRQ.",
+    "ctx": "frq-import-modal",
+    "vars": [
+      "label"
+    ]
   }
 }

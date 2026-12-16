@@ -29,12 +29,12 @@ function estimateRemainingText(startedAt, done, total, now) {
   const seconds = Math.ceil(remaining / 1000);
   if (seconds < 60) return t("import-modal_0095", { seconds });
   const minutes = Math.ceil(seconds / 60);
-  return `about ${minutes} minute${minutes === 1 ? "" : "s"} left`;
+  return tp("import-modal_0261", minutes, { count: minutes });
 }
 
 /** Vault-safe folder segment for a picked file; legal characters and spaces stay as they are. */
 function folderBase(name, fallback) {
-  return str(name).replace(/[\\/:*?"<>|]/g, "-").trim() || fallback || "File";
+  return str(name).replace(/[\\/:*?"<>|]/g, "-").trim() || fallback || t("import-modal_0270");
 }
 
 function importNoticeDocument(app) {
@@ -237,7 +237,7 @@ function assistantErrorText(info) {
 
 /** A plain reason for a file the provider refused to write. */
 function agentFailureText(message, lastLines) {
-  const seen = Array.isArray(lastLines) && lastLines.length ? ` It was last doing: ${str(lastLines[lastLines.length - 1]).slice(0, 160)}.` : "";
+  const seen = Array.isArray(lastLines) && lastLines.length ? ` ${t("import-modal_0262", { line: str(lastLines[lastLines.length - 1]).slice(0, 160) })}` : "";
   const rate = /rate|quota|429|too many|limit|capacity|overloaded|usage|subscribe|free tier|free model/i.test(message);
   const advice = rate ? t("import-modal_0212") : t("import-modal_0213");
   return t("import-modal_0097", { message, seen, advice });
@@ -544,7 +544,7 @@ class PdfImportModal extends QtModal {
   /** A plain reason for a file whose agent wrote nothing for the whole allowance. */
   agentStalledError(state, since, now, lastLines) {
     const quiet = Math.max(1, Math.round((now - since) / 60000));
-    const seen = Array.isArray(lastLines) && lastLines.length ? ` It was last seen: ${str(lastLines[lastLines.length - 1]).slice(0, 160)}.` : "";
+    const seen = Array.isArray(lastLines) && lastLines.length ? ` ${t("import-modal_0263", { line: str(lastLines[lastLines.length - 1]).slice(0, 160) })}` : "";
     const written = Number(state && state.noteCount) || 0;
     if (!written) {
       const error = new Error(
@@ -1593,7 +1593,7 @@ class PdfImportModal extends QtModal {
         this.confirming = false;
       }
       if (!useExisting) {
-        if (this.batchMode) this.showError("Skipped " + this.currentFileName() + ": the existing folder was not confirmed.");
+        if (this.batchMode) this.showError(t("import-modal_0264", { name: this.currentFileName() }));
         return;
       }
     }
@@ -2071,7 +2071,7 @@ class PdfImportModal extends QtModal {
       if (props.sessionID && props.sessionID !== sid) return;
       if (event.type === "session.status") this.agentStatus = props.status || null;
       if (event.type === "session.error") {
-        this.agentStatusError = assistantErrorText({ error: props.error }) || "OpenCode reported an error with no details.";
+        this.agentStatusError = assistantErrorText({ error: props.error }) || t("import-modal_0096");
       }
     });
   }
@@ -2225,7 +2225,7 @@ class PdfImportModal extends QtModal {
       const parsed = parseNote(text);
       const base = path.replace(/^.*\//, "").replace(/\.md$/i, "");
       if (!str(parsed.sec.question).trim()) {
-        result.skipped.push(`${base}: no "## Question" section`);
+        result.skipped.push(t("import-modal_0265", { base }));
         continue;
       }
       const f = this.app.vault.getAbstractFileByPath(path);
@@ -2262,7 +2262,7 @@ class PdfImportModal extends QtModal {
         if (verification && verification.drop) {
           if (f instanceof TFile) await this.app.vault.delete(f);
           else await this.app.vault.adapter.remove(path);
-          result.skipped.push(`${base}: answer check failed`);
+          result.skipped.push(t("import-modal_0266", { base }));
           continue;
         }
       }
@@ -2490,7 +2490,7 @@ class PdfImportModal extends QtModal {
       const ch = chunks[i];
       const eta = estimateRemainingText(readStartedAt, i, chunks.length);
       this.status(
-        `Asking the AI to read pages ${ch[0].n}-${ch[ch.length - 1].n} (batch ${i + 1} of ${chunks.length}). ${mergeNotes(blocks).length} questions found so far.${eta ? " " + eta : ""}`,
+        `${t("import-modal_0267", { range: `${ch[0].n}-${ch[ch.length - 1].n}`, i: i + 1, total: chunks.length, found: mergeNotes(blocks).length })}${eta ? " " + eta : ""}`,
         0.15 + 0.7 * (i / Math.max(1, chunks.length))
       );
       try {
@@ -2506,7 +2506,7 @@ class PdfImportModal extends QtModal {
         failures = 0;
       } catch (e) {
         if (this.isStopError(e)) throw e;
-        this.warnings.push(`Pages ${ch[0].n}-${ch[ch.length - 1].n}: ${friendlyApiError(e)}`);
+        this.warnings.push(t("import-modal_0268", { range: `${ch[0].n}-${ch[ch.length - 1].n}`, message: friendlyApiError(e) }));
         if (++failures >= 2) break;
       }
     }
@@ -2651,7 +2651,7 @@ class PdfImportModal extends QtModal {
       const el = this.contentEl;
       el.empty();
       const failedJob = this.batchJobs[this.batchIndex] || {};
-      const failedName = (this.file && this.file.name) || (failedJob.file && failedJob.file.name) || this.vaultDoc || "this file";
+      const failedName = (this.file && this.file.name) || (failedJob.file && failedJob.file.name) || this.vaultDoc || t("import-modal_0269");
       el.createEl("h3", { text: t("import-modal_0115", { name: failedName }) });
       el.createDiv({ cls: "qt-error", attr: { role: "alert" }, text: text });
       el.createEl("p", { cls: "qt-hint", text: t("import-modal_0073") });
@@ -2773,7 +2773,7 @@ class PdfImportModal extends QtModal {
         this.throwIfCancelled();
         const q = chosen[i];
         if (q.verification && q.verification.drop) {
-          result.skipped.push(`${q.fm.number || i + 1}: answer check failed`);
+          result.skipped.push(t("import-modal_0266", { base: String(q.fm.number || i + 1) }));
           continue;
         }
         const oid = officialIdOf(q.fm);

@@ -37,10 +37,40 @@ const QUIZ_LANGUAGES = [
   "Thai",
 ];
 
+const QUIZ_LANGUAGE_LABELS = {
+  get English() { return t("quiz-generator_0004"); },
+  get Spanish() { return t("quiz-generator_0005"); },
+  get French() { return t("quiz-generator_0006"); },
+  get German() { return t("quiz-generator_0007"); },
+  get Italian() { return t("quiz-generator_0008"); },
+  get Portuguese() { return t("quiz-generator_0009"); },
+  get Dutch() { return t("quiz-generator_0010"); },
+  get Polish() { return t("quiz-generator_0011"); },
+  get Turkish() { return t("quiz-generator_0012"); },
+  get Russian() { return t("quiz-generator_0013"); },
+  get Ukrainian() { return t("quiz-generator_0014"); },
+  get Arabic() { return t("quiz-generator_0015"); },
+  get Hebrew() { return t("quiz-generator_0016"); },
+  get Hindi() { return t("quiz-generator_0017"); },
+  get Bengali() { return t("quiz-generator_0018"); },
+  get "Chinese (Simplified)"() { return t("quiz-generator_0019"); },
+  get "Chinese (Traditional)"() { return t("quiz-generator_0020"); },
+  get Japanese() { return t("quiz-generator_0021"); },
+  get Korean() { return t("quiz-generator_0022"); },
+  get Vietnamese() { return t("quiz-generator_0023"); },
+  get Indonesian() { return t("quiz-generator_0024"); },
+  get Thai() { return t("quiz-generator_0025"); },
+};
+
+/** Display label for a canonical output-language name; the stored value stays English. */
+function quizLanguageLabel(name) {
+  return QUIZ_LANGUAGE_LABELS[name] || str(name || "");
+}
+
 const QUIZ_TYPES = [
-  { id: "mcq", label: t("quiz-generator_0001"), instruction: "one correct answer, four choices" },
-  { id: "multi", label: t("quiz-generator_0002"), instruction: "two or three correct choices, answer as a comma-separated letter set" },
-  { id: "true_false", label: t("quiz-generator_0003"), instruction: 'choices exactly ["True","False"], answer "True" or "False"' },
+  { id: "mcq", get label() { return t("quiz-generator_0001"); }, instruction: "one correct answer, four choices" },
+  { id: "multi", get label() { return t("quiz-generator_0002"); }, instruction: "two or three correct choices, answer as a comma-separated letter set" },
+  { id: "true_false", get label() { return t("quiz-generator_0003"); }, instruction: 'choices exactly ["True","False"], answer "True" or "False"' },
 ];
 
 const QUIZ_TYPE_IDS = QUIZ_TYPES.map((type) => type.id);
@@ -56,7 +86,7 @@ const QUIZ_SOURCE_MODES = ["notes", "prompt", "pdfs", "paste"];
 
 function normalizeSourceMode(value) {
   const text = str(value).trim().toLowerCase();
-  return QUIZ_SOURCE_MODES.includes(text) ? text : t("quiz-generator_0004");
+  return QUIZ_SOURCE_MODES.includes(text) ? text : "notes";
 }
 
 /** Up to three unique vault PDF paths. The plugin checks the files themselves. */
@@ -79,7 +109,7 @@ function normalizeTypes(value) {
 
 function normalizeLanguage(value) {
   const text = str(value).trim();
-  return QUIZ_LANGUAGES.includes(text) ? text : t("quiz-generator_0005");
+  return QUIZ_LANGUAGES.includes(text) ? text : "English";
 }
 
 function normalizeQuizGenerator(value) {
@@ -271,13 +301,13 @@ function parseGeneratorQuestions(reply, options) {
     if (type === "true_false" && choices.length !== 2) choices = ["True", "False"];
     const answer = resolveAnswer(raw.answer || raw.correct || raw.key, choices, type);
     if (!question || choices.length < 2 || !answer) {
-      issues.push(`Skipped a malformed ${type || "question"} item.`);
+      issues.push(t("quiz-generator_0027", { type: type || t("quiz-generator_0026") }));
       continue;
     }
     if (!allowed.includes(type)) type = "mcq";
     const canonical = type === "true_false" ? answer : type === "multi" ? formatChoiceSet(parseChoiceSet(answer)) : answer;
     if (!canonical) {
-      issues.push(`Skipped a ${type} item with an unusable answer.`);
+      issues.push(t("quiz-generator_0028", { type }));
       continue;
     }
     if (type === "multi" && parseChoiceSet(canonical).length < 2) type = "mcq";
@@ -315,6 +345,7 @@ module.exports = {
   folderMatches,
   normalizeLanguage,
   normalizeQuizGenerator,
+  quizLanguageLabel,
   normalizeTypes,
   parseGeneratorQuestions,
   resolveAnswer,

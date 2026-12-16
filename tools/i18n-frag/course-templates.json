@@ -239,5 +239,59 @@
       "course"
     ],
     "es": "**Asignatura:** {course}"
+  },
+  "course-templates_0006": {
+    "en": "Course",
+    "es": "Asignatura",
+    "ctx": "course-templates",
+    "vars": []
+  },
+  "course-templates_0007": {
+    "en": "Biology",
+    "es": "Biología",
+    "ctx": "course-templates",
+    "vars": []
+  },
+  "course-templates_0008": {
+    "en": "Title",
+    "es": "Título",
+    "ctx": "course-templates",
+    "vars": []
+  },
+  "course-templates_0009": {
+    "en": "Unit 3 — Cell respiration",
+    "es": "Unidad 3 — Respiración celular",
+    "ctx": "course-templates",
+    "vars": []
+  },
+  "course-templates_0010": {
+    "en": "Date",
+    "es": "Fecha",
+    "ctx": "course-templates",
+    "vars": []
+  },
+  "course-templates_0011": {
+    "en": "Creating…",
+    "es": "Creando…",
+    "ctx": "course-templates",
+    "vars": []
+  },
+  "course-templates_0012": {
+    "en": "Create note",
+    "es": "Crear nota",
+    "ctx": "course-templates",
+    "vars": []
+  },
+  "course-templates_0013": {
+    "en": "Could not create the course note.",
+    "es": "No se pudo crear la nota de asignatura.",
+    "ctx": "course-templates",
+    "vars": []
+  },
+  "course-templates_0014": {
+    "en": "Course note",
+    "es": "Nota de asignatura",
+    "ctx": "course-templates",
+    "vars": []
   }
 }

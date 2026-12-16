@@ -1118,5 +1118,11 @@
     "es": "Terminar",
     "ctx": "exam view",
     "vars": []
+  },
+  "exam-view_0153": {
+    "en": "*No `## Question` section found in this note.*",
+    "ctx": "missing question section fallback @771",
+    "vars": [],
+    "es": "*No se encontró ninguna sección de pregunta `## Question` en esta nota.*"
   }
 }

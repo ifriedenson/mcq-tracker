@@ -76,5 +76,53 @@
     "es": "Un temporizador de concentración local con fases de trabajo, descansos cortos y descansos largos. Es independiente del temporizador de práctica y solo guarda el estado del temporizador en los datos del plugin.",
     "ctx": "prop text: @24",
     "vars": []
+  },
+  "pomodoro-settings_0014": {
+    "en": "Focus minutes",
+    "es": "Minutos de concentración",
+    "ctx": "number setting name @38",
+    "vars": []
+  },
+  "pomodoro-settings_0015": {
+    "en": "Length of one work phase.",
+    "es": "Duración de una fase de trabajo.",
+    "ctx": "number setting description @38",
+    "vars": []
+  },
+  "pomodoro-settings_0016": {
+    "en": "Short break minutes",
+    "es": "Minutos del descanso corto",
+    "ctx": "number setting name @45",
+    "vars": []
+  },
+  "pomodoro-settings_0017": {
+    "en": "Break after a normal focus session.",
+    "es": "Descanso después de una sesión de concentración normal.",
+    "ctx": "number setting description @45",
+    "vars": []
+  },
+  "pomodoro-settings_0018": {
+    "en": "Long break minutes",
+    "es": "Minutos del descanso largo",
+    "ctx": "number setting name @51",
+    "vars": []
+  },
+  "pomodoro-settings_0019": {
+    "en": "Break after the configured number of focus sessions.",
+    "es": "Descanso después del número configurado de sesiones de concentración.",
+    "ctx": "number setting description @51",
+    "vars": []
+  },
+  "pomodoro-settings_0020": {
+    "en": "Long break every",
+    "es": "Descanso largo cada",
+    "ctx": "number setting name @57",
+    "vars": []
+  },
+  "pomodoro-settings_0021": {
+    "en": "Focus sessions before a long break.",
+    "es": "Sesiones de concentración antes de un descanso largo.",
+    "ctx": "number setting description @57",
+    "vars": []
   }
 }

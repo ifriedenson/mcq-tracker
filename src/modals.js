@@ -119,7 +119,7 @@ class QuestionFolderModal extends QtFuzzySuggestModal {
 /** Jump to a question note by its official id (or the plugin's own id). */
 class FindQuestionModal extends QtFuzzySuggestModal {
   qtDialogLabel() {
-    return "Find a question";
+    return t("modals_0005");
   }
 
   constructor(app, plugin) {

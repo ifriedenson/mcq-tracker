@@ -41,34 +41,47 @@ tags:
 - [ ]
 `;
 
+// Labels are getters: t() at module load would freeze the first language.
 const CLASS_CATEGORIES = [
-  { id: "wyklad", label: t("calendar-model_0001"), color: "#3b82f6" },
-  { id: "cwiczenia", label: t("calendar-model_0002"), color: "#10b981" },
-  { id: "laboratorium", label: t("calendar-model_0003"), color: "#8b5cf6" },
-  { id: "lektorat", label: t("calendar-model_0004"), color: "#06b6d4" },
-  { id: "projekt", label: t("calendar-model_0005"), color: "#f59e0b" },
-  { id: "seminarium", label: t("calendar-model_0006"), color: "#ec4899" },
-  { id: "egzamin", label: t("calendar-model_0007"), color: "#ef4444" },
-  { id: "inne", label: t("calendar-model_0008"), color: "#6b7280" },
+  { id: "wyklad", get label() { return t("calendar-model_0001"); }, color: "#3b82f6" },
+  { id: "cwiczenia", get label() { return t("calendar-model_0002"); }, color: "#10b981" },
+  { id: "laboratorium", get label() { return t("calendar-model_0003"); }, color: "#8b5cf6" },
+  { id: "lektorat", get label() { return t("calendar-model_0004"); }, color: "#06b6d4" },
+  { id: "projekt", get label() { return t("calendar-model_0005"); }, color: "#f59e0b" },
+  { id: "seminarium", get label() { return t("calendar-model_0006"); }, color: "#ec4899" },
+  { id: "egzamin", get label() { return t("calendar-model_0007"); }, color: "#ef4444" },
+  { id: "inne", get label() { return t("calendar-model_0008"); }, color: "#6b7280" },
 ];
 
 const CATEGORY_BY_ID = Object.fromEntries(CLASS_CATEGORIES.map((c) => [c.id, c]));
 
+// [id, label] pairs with a live label getter, so the dropdown follows the
+// active language while the array shape stays a pair for existing callers.
+function breakIconOption(id, key) {
+  const entry = [id, ""];
+  Object.defineProperty(entry, 1, {
+    get() {
+      return t(key); // i18n-allow-dynamic: key is a shipped break-icon label key
+    },
+    enumerable: true,
+  });
+  return entry;
+}
 const BREAK_ICON_OPTIONS = [
-  ["coffee", "☕ Coffee cup"],
-  ["food", "🍔 Food / lunch"],
-  ["pause", "⏸️ Pause"],
-  ["hourglass", "⏳ Hourglass"],
-  ["walk", "🚶 Walking"],
-  ["book", "📖 Reading / book"],
-  ["music", "🎵 Music"],
-  ["sun", "☀️ Sun"],
-  ["moon", "🌙 Moon"],
-  ["spark", "✨ Sparkles"],
-  ["battery", "🔋 Recharging"],
-  ["clock", "⏰ Clock"],
-  ["leaf", "🍃 Leaf"],
-  ["smile", "😊 Relax"],
+  breakIconOption("coffee", "calendar-settings_0141"),
+  breakIconOption("food", "calendar-settings_0142"),
+  breakIconOption("pause", "calendar-settings_0143"),
+  breakIconOption("hourglass", "calendar-settings_0144"),
+  breakIconOption("walk", "calendar-settings_0145"),
+  breakIconOption("book", "calendar-settings_0146"),
+  breakIconOption("music", "calendar-settings_0147"),
+  breakIconOption("sun", "calendar-settings_0148"),
+  breakIconOption("moon", "calendar-settings_0149"),
+  breakIconOption("spark", "calendar-settings_0150"),
+  breakIconOption("battery", "calendar-settings_0151"),
+  breakIconOption("clock", "calendar-settings_0152"),
+  breakIconOption("leaf", "calendar-settings_0153"),
+  breakIconOption("smile", "calendar-settings_0154"),
 ];
 const BREAK_ICON_IDS = BREAK_ICON_OPTIONS.map(([id]) => id);
 const BREAK_STYLES = ["pill", "line", "card", "text"];
@@ -857,7 +870,7 @@ function examReviewCap(event, now) {
     return {
       date: dateKey(checkpoint),
       examDate: dateKey(examDay),
-      name: str(event.summary).trim() || "Exam",
+      name: str(event.summary).trim() || t("calendar-model_0007"),
       stage: `T-${offsetDays}`,
       offsetDays,
     };

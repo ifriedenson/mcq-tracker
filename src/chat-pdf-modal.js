@@ -75,12 +75,12 @@ class PdfAttachModal extends QtModal {
     if (!rows.length) {
       this.select.createEl("option", {
         value: "",
-        text: this.pdfs.length ? "No matching PDFs" : "No PDFs found in this vault",
+        text: this.pdfs.length ? t("chat-pdf-modal_0015") : t("chat-pdf-modal_0016"),
       });
       if (this.attachBtn) this.attachBtn.disabled = true;
       if (this.statusEl) {
         this.statusEl.setText(
-          this.pdfs.length ? "No PDF matches that search." : "Add a PDF to the vault first."
+          this.pdfs.length ? t("chat-pdf-modal_0017") : t("chat-pdf-modal_0018")
         );
       }
       return;
@@ -112,12 +112,12 @@ class PdfAttachModal extends QtModal {
     try {
       result = await this.onSubmit({ path, pages });
     } catch (e) {
-      result = { ok: false, error: str(e && e.message ? e.message : e) || "Could not read that PDF." };
+      result = { ok: false, error: str(e && e.message ? e.message : e) || t("chat-pdf-modal_0019") };
     }
     this.busy = false;
     if (!result || result.ok !== true) {
       if (this.attachBtn) this.attachBtn.disabled = false;
-      if (this.statusEl) this.statusEl.setText((result && result.error) || "Could not attach that PDF.");
+      if (this.statusEl) this.statusEl.setText((result && result.error) || t("chat-pdf-modal_0020"));
       return false;
     }
     this.close();

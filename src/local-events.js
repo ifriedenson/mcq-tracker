@@ -12,14 +12,16 @@
 const { hashString, str } = require("./util");
 const { t, tp } = require("./strings");
 
+// Display labels are getters: the stored ids stay canonical, and a live
+// language switch shows the new names without a restart.
 const LOCAL_EVENT_CATEGORIES = [
-  { id: "work", label: t("local-events_0001"), color: "#5b8def" },
-  { id: "personal", label: t("local-events_0002"), color: "#d97757" },
-  { id: "study", label: t("local-events_0003"), color: "#4f9d69" },
-  { id: "meeting", label: t("local-events_0004"), color: "#8b6fd6" },
-  { id: "health", label: t("local-events_0005"), color: "#d65b8f" },
-  { id: "social", label: t("local-events_0006"), color: "#d9a441" },
-  { id: "other", label: t("local-events_0007"), color: "#7a8494" },
+  { id: "work", get label() { return t("local-events_0001"); }, color: "#5b8def" },
+  { id: "personal", get label() { return t("local-events_0002"); }, color: "#d97757" },
+  { id: "study", get label() { return t("local-events_0003"); }, color: "#4f9d69" },
+  { id: "meeting", get label() { return t("local-events_0004"); }, color: "#8b6fd6" },
+  { id: "health", get label() { return t("local-events_0005"); }, color: "#d65b8f" },
+  { id: "social", get label() { return t("local-events_0006"); }, color: "#d9a441" },
+  { id: "other", get label() { return t("local-events_0007"); }, color: "#7a8494" },
 ];
 
 const REPEAT_KINDS = ["none", "daily", "weekly", "monthly", "yearly"];
@@ -99,7 +101,7 @@ function normalizeColor(value, category) {
 
 function normalizeRepeat(value) {
   const text = str(value).trim().toLowerCase();
-  return REPEAT_KINDS.includes(text) ? text : t("local-events_0008");
+  return REPEAT_KINDS.includes(text) ? text : "none";
 }
 
 function normalizeTime(value) {
@@ -111,7 +113,7 @@ function normalizeEvent(input, now, defaults) {
   const src = input && typeof input === "object" && !Array.isArray(input) ? input : {};
   const fallbackDate = todayKey(now);
   const date = parseDateKey(src.date) ? str(src.date).trim() : fallbackDate;
-  const title = str(src.title).trim().slice(0, 200) || "Untitled event";
+  const title = str(src.title).trim().slice(0, 200) || t("local-events_0008");
   const category = normalizeCategory(src.category || (defaults && defaults.defaultCategory));
   const repeat = normalizeRepeat(src.repeat || src.recurrence);
   const repeatEveryRaw = Number(src.repeatEvery ?? src.recurrenceEvery);

@@ -2,14 +2,30 @@
 const { Setting } = require("obsidian");
 const { renderSettingsTabs, openExternal } = require("./settings-ui");
 const { str } = require("./util");
-const { ASSIGNMENT_CATEGORIES, courseConfig } = require("./assignments");
+const { courseConfig } = require("./assignments");
 const { t, tp } = require("./strings");
 
 const ASSIGNMENTS_TABS = [
-  { id: "grading", label: t("assignments-settings_0029"), icon: "percent" },
-  { id: "courses", label: t("assignments-settings_0030"), icon: "school" },
-  { id: "about", label: t("assignments-settings_0031"), icon: "info" },
+  { id: "grading", labelKey: "assignments-settings_0029", get label() { return t("assignments-settings_0029"); }, icon: "percent" },
+  { id: "courses", labelKey: "assignments-settings_0030", get label() { return t("assignments-settings_0030"); }, icon: "school" },
+  { id: "about", labelKey: "assignments-settings_0031", get label() { return t("assignments-settings_0031"); }, icon: "info" },
 ];
+
+// Default category names are stored in settings as English labels, so the
+// display resolves the id to the shipped category key in the live language.
+const CATEGORY_LABEL_KEY = {
+  homework: "assignments_0007",
+  quiz: "assignments_0008",
+  test: "assignments_0009",
+  exam: "assignments_0010",
+  project: "assignments_0011",
+  other: "assignments_0012",
+};
+
+function categoryLabel(category) {
+  const key = CATEGORY_LABEL_KEY[category.id];
+  return key ? t(key) : category.label; // i18n-allow-dynamic: id selects a shipped category label key
+}
 
 function renderAssignmentsSettings(containerEl, plugin, redisplay, activeTab, setTab) {
   const current = ASSIGNMENTS_TABS.some((field) => field.id === activeTab) ? activeTab : "grading";
@@ -82,8 +98,8 @@ function renderGrading(containerEl, plugin, redisplay) {
 
   numberSetting(
     containerEl,
-    "Default target grade",
-    "The course grade you are aiming for. A course can override it on the Courses tab.",
+    t("assignments-settings_0039"),
+    t("assignments-settings_0040"),
     st.targetGrade,
     { min: 0, max: 100 },
     async (n) => {
@@ -95,8 +111,8 @@ function renderGrading(containerEl, plugin, redisplay) {
 
   numberSetting(
     containerEl,
-    "Default final weight",
-    "How much the final is worth, as a percentage of the course. Used for the “what do I need on the final” calculation.",
+    t("assignments-settings_0041"),
+    t("assignments-settings_0042"),
     st.finalWeight,
     { min: 0, max: 100 },
     async (n) => {
@@ -112,10 +128,11 @@ function renderGrading(containerEl, plugin, redisplay) {
     text: t("assignments-settings_0034"),
   });
   for (const category of st.categories) {
+    const label = categoryLabel(category);
     numberSetting(
       containerEl,
-      category.label,
-      `Percentage of the course grade. The ${ASSIGNMENT_CATEGORIES.find((c) => c.id === category.id)?.label || category.label} category is currently set by this value.`,
+      label,
+      t("assignments-settings_0043", { category: label }),
       category.weight,
       { min: 0, max: 100 },
       async (n) => {

@@ -26,11 +26,16 @@ const API_PRESETS = {
 function friendlyApiError(e) {
   const m = str(e && e.message ? e.message : e);
   // Callers can pass a message that was already made friendly; do not prefix it twice.
-  if (/^(?:The provider rejected the API key|The provider says you're rate limited|Couldn't reach the provider)/.test(m)) return m;
-  if (/HTTP 401|HTTP 403/.test(m)) return `The provider rejected the API key, or the key can't use this model. ${m}`;
-  if (/HTTP 429/.test(m)) return `The provider says you're rate limited or out of credit. ${m}`;
+  const starts = [
+    t("api-client_0012", { detail: "" }).trim(),
+    t("api-client_0013", { detail: "" }).trim(),
+    t("api-client_0014"),
+  ];
+  if (starts.some((start) => m.startsWith(start))) return m;
+  if (/HTTP 401|HTTP 403/.test(m)) return t("api-client_0012", { detail: m });
+  if (/HTTP 429/.test(m)) return t("api-client_0013", { detail: m });
   if (/ENOTFOUND|ECONNREFUSED|Failed to fetch|net::|ETIMEDOUT/i.test(m)) {
-    return "Couldn't reach the provider. Check your internet connection and the base URL in settings.";
+    return t("api-client_0014");
   }
   return m;
 }
@@ -46,7 +51,7 @@ function configError(message, code) {
 /** A request that never reached the provider: only the base URL/connection message is actionable in settings. */
 function requestFailure(error) {
   const message = friendlyApiError(error);
-  return /Couldn't reach the provider/.test(message) ? configError(message) : new Error(message);
+  return message === t("api-client_0014") ? configError(message) : new Error(message);
 }
 
 /** An HTTP response from the provider: key/model/endpoint failures belong on the AI settings page. */
@@ -55,12 +60,12 @@ function providerHttpError(status, reason) {
   if (status === 401 || status === 403) return configError(friendlyApiError(new Error(detail)), "provider-auth");
   if (status === 404) {
     return configError(
-      `The provider did not find that model or endpoint. Check the model name and base URL in settings. ${detail}`,
+      t("api-client_0015", { detail }),
       "provider-model"
     );
   }
   if ((status === 400 || status === 422) && /model|context|max_tokens|token limit/i.test(detail)) {
-    return configError(`The provider rejected the request. Check the model name and request limits in settings. ${detail}`, "provider-model");
+    return configError(t("api-client_0016", { detail }), "provider-model");
   }
   return new Error(friendlyApiError(new Error(detail)));
 }
@@ -90,7 +95,7 @@ function timeoutLabel(ms) {
 function withinTimeout(promise, ms, label) {
   let timer = null;
   const limit = new Promise((_, reject) => {
-    timer = setTimeout(() => reject(new Error(label + " took longer than " + timeoutLabel(ms) + ". Check your connection, then try again.")), ms);
+    timer = setTimeout(() => reject(new Error(t("api-client_0017", { label, duration: timeoutLabel(ms) }))), ms);
   });
   return Promise.race([promise, limit]).finally(() => {
     if (timer) clearTimeout(timer);
@@ -131,11 +136,11 @@ class ApiClient {
   }
   async vision(system, prompt, images, opts) {
     const { preset, base, key, model, timeoutMs } = this.cfg();
-    if (!base) throw configError("Add a base URL in the plugin settings.", "missing-base");
-    if (!model) throw configError("Add a model name in the plugin settings.", "missing-model");
-    if (!key && !preset.noKey) throw configError("Add your API key in the plugin settings.", "missing-key");
+    if (!base) throw configError(t("api-client_0021"), "missing-base");
+    if (!model) throw configError(t("api-client_0022"), "missing-model");
+    if (!key && !preset.noKey) throw configError(t("api-client_0023"), "missing-key");
     const list = (Array.isArray(images) ? images : []).filter((image) => image && image.data);
-    if (!list.length) throw new Error("There are no page images to send.");
+    if (!list.length) throw new Error(t("api-client_0024"));
 
     let url, headers, body;
     if (preset.kind === "anthropic") {
@@ -178,12 +183,12 @@ class ApiClient {
       r = await withinTimeout(
         requestUrl({ url, method: "POST", headers, contentType: "application/json", body: JSON.stringify(body), throw: false }),
         timeoutMs,
-        "The image request"
+        t("api-client_0019")
       );
     } catch (e) {
       throw requestFailure(e);
     }
-    if (!r) throw new Error("The provider returned no response.");
+    if (!r) throw new Error(t("api-client_0025"));
     let data = null;
     try {
       data = r.json;
@@ -202,15 +207,15 @@ class ApiClient {
       const c = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
       text = Array.isArray(c) ? c.map((x) => x.text || "").join("") : str(c);
     }
-    if (!text.trim()) throw new Error("The provider returned an empty reply.");
+    if (!text.trim()) throw new Error(t("api-client_0026"));
     return text;
   }
 
   /** Read the provider's current model list. This never sends a prompt or spends a generation request. */
   async listModels() {
     const { preset, base, key, timeoutMs } = this.cfg();
-    if (!base) throw configError("Add a base URL in the plugin settings.", "missing-base");
-    if (!key && !preset.noKey) throw configError("Add your API key in the plugin settings.", "missing-key");
+    if (!base) throw configError(t("api-client_0021"), "missing-base");
+    if (!key && !preset.noKey) throw configError(t("api-client_0023"), "missing-key");
     const anthropic = preset.kind === "anthropic";
     const url = `${base}${anthropic ? "/v1/models?limit=1000" : "/models"}`;
     const headers = anthropic
@@ -220,11 +225,11 @@ class ApiClient {
         : {};
     let response;
     try {
-      response = await withinTimeout(requestUrl({ url, method: "GET", headers, throw: false }), timeoutMs, "The model list request");
+      response = await withinTimeout(requestUrl({ url, method: "GET", headers, throw: false }), timeoutMs, t("api-client_0020"));
     } catch (e) {
       throw requestFailure(e);
     }
-    if (!response || typeof response !== "object") throw new Error("The provider returned no response.");
+    if (!response || typeof response !== "object") throw new Error(t("api-client_0025"));
     let data = null;
     try {
       data = response.json;
@@ -235,12 +240,12 @@ class ApiClient {
       const detail = data && data.error ? data.error.message || data.error : response.text;
       const reason = str(typeof detail === "string" ? detail : JSON.stringify(detail)).slice(0, 300);
       if (response.status === 404) {
-        throw configError(`The provider did not expose a model list at that address. Check the base URL. HTTP 404: ${reason}`, "provider-model");
+        throw configError(t("api-client_0028", { reason }), "provider-model");
       }
       throw providerHttpError(response.status, reason);
     }
     const parsed = parseModelList(data);
-    if (!parsed.models.length) throw new Error(parsed.issue || "The provider returned an empty model list.");
+    if (!parsed.models.length) throw new Error(parsed.issue || t("api-client_0027"));
     return parsed;
   }
 
@@ -256,9 +261,9 @@ class ApiClient {
       return this.chat(system, messages, o);
     }
     const { preset, base, key, model, timeoutMs } = this.cfg();
-    if (!base) throw configError("Add a base URL in the plugin settings.", "missing-base");
-    if (!model) throw configError("Add a model name in the plugin settings.", "missing-model");
-    if (!key && !preset.noKey) throw configError("Add your API key in the plugin settings.", "missing-key");
+    if (!base) throw configError(t("api-client_0021"), "missing-base");
+    if (!model) throw configError(t("api-client_0022"), "missing-model");
+    if (!key && !preset.noKey) throw configError(t("api-client_0023"), "missing-key");
     const msgs = messages.slice(-20);
     while (msgs.length && msgs[0].role !== "user") msgs.shift();
     const kind = preset.kind === "anthropic" ? "anthropic" : "openai";
@@ -279,7 +284,7 @@ class ApiClient {
           signal: o.signal,
         }),
         timeoutMs,
-        "The provider"
+        t("api-client_0018")
       );
     } catch (e) {
       // A cancel is the user's own action; callers detect it by error name, so keep it unwrapped.
@@ -295,8 +300,8 @@ class ApiClient {
       } catch (error) {
         /* the error body may not be JSON */
       }
-      if (!response) throw new Error("The provider returned no response.");
-      throw providerHttpError(response.status, reason || "no response");
+      if (!response) throw new Error(t("api-client_0025"));
+      throw providerHttpError(response.status, reason || t("api-client_0029"));
     }
     const type = response.headers && typeof response.headers.get === "function" ? str(response.headers.get("content-type")) : "";
     if (type.includes("text/event-stream") && response.body && typeof response.body.getReader === "function") {
@@ -307,7 +312,7 @@ class ApiClient {
     if (typeof response.json === "function") {
       const data = await response.json();
       const text = fullText(data, kind);
-      if (!text.trim()) throw new Error("The provider returned an empty reply.");
+      if (!text.trim()) throw new Error(t("api-client_0026"));
       o.onDelta(text);
       return text;
     }
@@ -316,9 +321,9 @@ class ApiClient {
 
   async chat(system, messages, opts) {
     const { preset, base, key, model, timeoutMs } = this.cfg();
-    if (!base) throw configError("Add a base URL in the plugin settings.", "missing-base");
-    if (!model) throw configError("Add a model name in the plugin settings.", "missing-model");
-    if (!key && !preset.noKey) throw configError("Add your API key in the plugin settings.", "missing-key");
+    if (!base) throw configError(t("api-client_0021"), "missing-base");
+    if (!model) throw configError(t("api-client_0022"), "missing-model");
+    if (!key && !preset.noKey) throw configError(t("api-client_0023"), "missing-key");
     const msgs = messages.slice(-20);
     while (msgs.length && msgs[0].role !== "user") msgs.shift(); // providers require a user turn first
 
@@ -337,7 +342,7 @@ class ApiClient {
       r = await withinTimeout(
         requestUrl({ url, method: "POST", headers, contentType: "application/json", body: JSON.stringify(body), throw: false }),
         timeoutMs,
-        "The provider"
+        t("api-client_0018")
       );
     } catch (e) {
       throw requestFailure(e);
@@ -348,7 +353,7 @@ class ApiClient {
     } catch (e) {
       /* not JSON */
     }
-    if (!r) throw new Error("The provider returned no response.");
+    if (!r) throw new Error(t("api-client_0025"));
     if (r.status >= 400) {
       const em = data && data.error ? data.error.message || data.error : r.text;
       const reason = str(typeof em === "string" ? em : JSON.stringify(em)).slice(0, 300);
@@ -361,7 +366,7 @@ class ApiClient {
       const c = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
       text = Array.isArray(c) ? c.map((x) => x.text || "").join("") : str(c);
     }
-    if (!text.trim()) throw new Error("The provider returned an empty reply.");
+    if (!text.trim()) throw new Error(t("api-client_0026"));
     return text;
   }
 }

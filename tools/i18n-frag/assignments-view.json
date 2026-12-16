@@ -233,5 +233,254 @@
     "es": "No se pudo actualizar la tarea.",
     "ctx": "pass-2 conversion (human)",
     "vars": []
+  },
+  "assignments-view_0036": {
+    "en": "open",
+    "es": "abierta",
+    "ctx": "summary count label (singular/plural word)",
+    "vars": []
+  },
+  "assignments-view_0037": {
+    "en": "overdue",
+    "es": "atrasada",
+    "ctx": "summary count label",
+    "vars": []
+  },
+  "assignments-view_0038": {
+    "en": "graded",
+    "es": "calificada",
+    "ctx": "summary count label",
+    "vars": []
+  },
+  "assignments-view_0039.one": {
+    "en": "course",
+    "es": "asignatura",
+    "ctx": "summary count label",
+    "vars": [
+      "count"
+    ]
+  },
+  "assignments-view_0039.other": {
+    "en": "courses",
+    "es": "asignaturas",
+    "ctx": "summary count label",
+    "vars": [
+      "count"
+    ]
+  },
+  "assignments-view_0040": {
+    "en": "Today",
+    "es": "Hoy",
+    "ctx": "workload estimate label",
+    "vars": []
+  },
+  "assignments-view_0041": {
+    "en": "Next 7 days",
+    "es": "Próximos 7 días",
+    "ctx": "workload estimate label",
+    "vars": []
+  },
+  "assignments-view_0042": {
+    "en": "Overdue",
+    "es": "Atrasadas",
+    "ctx": "workload estimate label",
+    "vars": []
+  },
+  "assignments-view_0043": {
+    "en": "None",
+    "es": "Ninguna",
+    "ctx": "workload estimate value when nothing is overdue",
+    "vars": []
+  },
+  "assignments-view_0044": {
+    "en": "No graded work yet. Add a score to an assignment to calculate GPA.",
+    "es": "Aún no hay trabajos calificados. Añade una puntuación a una tarea para calcular la nota media.",
+    "ctx": "GPA card empty state",
+    "vars": []
+  },
+  "assignments-view_0045.one": {
+    "en": "{count} graded course",
+    "es": "{count} asignatura calificada",
+    "ctx": "GPA card summary",
+    "vars": [
+      "count"
+    ]
+  },
+  "assignments-view_0045.other": {
+    "en": "{count} graded courses",
+    "es": "{count} asignaturas calificadas",
+    "ctx": "GPA card summary",
+    "vars": [
+      "count"
+    ]
+  },
+  "assignments-view_0046": {
+    "en": "{credits} credits · unweighted {gpa}",
+    "es": "{credits} créditos · sin ponderar {gpa}",
+    "ctx": "GPA card summary",
+    "vars": [
+      "credits",
+      "gpa"
+    ]
+  },
+  "assignments-view_0047": {
+    "en": "Capture the work",
+    "es": "Registra el trabajo",
+    "ctx": "onboarding step title",
+    "vars": []
+  },
+  "assignments-view_0048": {
+    "en": "Add a course, due date and estimate for each assignment.",
+    "es": "Añade una asignatura, una fecha de entrega y una estimación a cada tarea.",
+    "ctx": "onboarding step copy",
+    "vars": []
+  },
+  "assignments-view_0049": {
+    "en": "Record the score",
+    "es": "Anota la nota",
+    "ctx": "onboarding step title",
+    "vars": []
+  },
+  "assignments-view_0050": {
+    "en": "A scored assignment feeds the course grade and GPA immediately.",
+    "es": "Una tarea con nota alimenta al instante la nota de la asignatura y la nota media.",
+    "ctx": "onboarding step copy",
+    "vars": []
+  },
+  "assignments-view_0051": {
+    "en": "Set the target",
+    "es": "Fija el objetivo",
+    "ctx": "onboarding step title",
+    "vars": []
+  },
+  "assignments-view_0052": {
+    "en": "Add credits and a final weight under Assignment settings to plan the final.",
+    "es": "Añade créditos y el peso del examen final en Ajustes de tareas para planificar el final.",
+    "ctx": "onboarding step copy",
+    "vars": []
+  },
+  "assignments-view_0053": {
+    "en": "Open",
+    "es": "Abiertas",
+    "ctx": "filter button",
+    "vars": []
+  },
+  "assignments-view_0054": {
+    "en": "All",
+    "es": "Todas",
+    "ctx": "filter button",
+    "vars": []
+  },
+  "assignments-view_0055": {
+    "en": "Graded",
+    "es": "Calificadas",
+    "ctx": "filter button",
+    "vars": []
+  },
+  "assignments-view_0056": {
+    "en": "Target {target}% · set a final weight below 100% to calculate the final score.",
+    "es": "Objetivo {target} % · pon un peso del final menor que 100 % para calcular la nota del final.",
+    "ctx": "course target line",
+    "vars": [
+      "target"
+    ]
+  },
+  "assignments-view_0057": {
+    "en": "Target {target}% already secured. Current {current} with a final worth {finalWeight}%.",
+    "es": "Objetivo {target} % ya asegurado. Actual {current} con un final que vale {finalWeight} %.",
+    "ctx": "course target line",
+    "vars": [
+      "target",
+      "current",
+      "finalWeight"
+    ]
+  },
+  "assignments-view_0058": {
+    "en": "Target {target}% · final worth {finalWeight}% · you need {needed} on the final.",
+    "es": "Objetivo {target} % · el final vale {finalWeight} % · necesitas {needed} en el final.",
+    "ctx": "course target line",
+    "vars": [
+      "target",
+      "finalWeight",
+      "needed"
+    ]
+  },
+  "assignments-view_0059.one": {
+    "en": "Showing {count} open assignment.",
+    "es": "Se muestra {count} tarea abierta.",
+    "ctx": "filter result announcement",
+    "vars": [
+      "count"
+    ]
+  },
+  "assignments-view_0059.other": {
+    "en": "Showing {count} open assignments.",
+    "es": "Se muestran {count} tareas abiertas.",
+    "ctx": "filter result announcement",
+    "vars": [
+      "count"
+    ]
+  },
+  "assignments-view_0060.one": {
+    "en": "Showing {count} graded assignment.",
+    "es": "Se muestra {count} tarea calificada.",
+    "ctx": "filter result announcement",
+    "vars": [
+      "count"
+    ]
+  },
+  "assignments-view_0060.other": {
+    "en": "Showing {count} graded assignments.",
+    "es": "Se muestran {count} tareas calificadas.",
+    "ctx": "filter result announcement",
+    "vars": [
+      "count"
+    ]
+  },
+  "assignments-view_0061.one": {
+    "en": "Showing {count} assignment.",
+    "es": "Se muestra {count} tarea.",
+    "ctx": "filter result announcement",
+    "vars": [
+      "count"
+    ]
+  },
+  "assignments-view_0061.other": {
+    "en": "Showing {count} assignments.",
+    "es": "Se muestran {count} tareas.",
+    "ctx": "filter result announcement",
+    "vars": [
+      "count"
+    ]
+  },
+  "assignments-view_0062": {
+    "en": "No open assignments.",
+    "es": "No hay tareas abiertas.",
+    "ctx": "filter result announcement (empty)",
+    "vars": []
+  },
+  "assignments-view_0063": {
+    "en": "No graded assignments.",
+    "es": "No hay tareas calificadas.",
+    "ctx": "filter result announcement (empty)",
+    "vars": []
+  },
+  "assignments-view_0064": {
+    "en": "No all assignments.",
+    "es": "No hay tareas.",
+    "ctx": "filter result announcement (empty, All filter)",
+    "vars": []
+  },
+  "assignments-view_0065": {
+    "en": "No graded assignments yet.",
+    "es": "Aún no hay tareas calificadas.",
+    "ctx": "empty task list (graded filter)",
+    "vars": []
+  },
+  "assignments-view_0066": {
+    "en": "No open tasks. Add an assignment or switch to All.",
+    "es": "No hay tareas abiertas. Añade una tarea o cambia a Todas.",
+    "ctx": "empty task list (open filter)",
+    "vars": []
   }
 }

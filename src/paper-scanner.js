@@ -38,7 +38,7 @@ function concat(chunks) {
 /** Width and height from the first JPEG start-of-frame marker. */
 function jpegSize(bytes) {
   const b = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
-  if (b.length < 4 || b[0] !== 0xff || b[1] !== 0xd8) throw new Error("That file is not a JPEG image.");
+  if (b.length < 4 || b[0] !== 0xff || b[1] !== 0xd8) throw new Error(t("paper-scanner_0032"));
   let i = 2;
   while (i + 3 < b.length) {
     while (i < b.length && b[i] === 0xff) i++;
@@ -58,7 +58,7 @@ function jpegSize(bytes) {
     }
     i += length;
   }
-  throw new Error("I couldn't read the JPEG dimensions.");
+  throw new Error(t("paper-scanner_0033"));
 }
 
 /** Keep a crop rectangle inside the image and give it a usable minimum size. */
@@ -113,9 +113,9 @@ function scanGeometry(width, height, crop, rotation, maxSize) {
  */
 function buildPdfFromJpegs(images) {
   const list = (Array.isArray(images) ? images : []).filter((image) => image && image.bytes && image.bytes.length);
-  if (!list.length) throw new Error("Add at least one photo first.");
+  if (!list.length) throw new Error(t("paper-scanner_0034"));
   for (const image of list) {
-    if (!image.width || !image.height) throw new Error("An image is missing its width or height.");
+    if (!image.width || !image.height) throw new Error(t("paper-scanner_0035"));
   }
   const chunks = [];
   let offset = 0;
@@ -180,7 +180,7 @@ async function loadSource(file) {
   const image = document.createElement("img");
   await new Promise((resolve, reject) => {
     image.onload = resolve;
-    image.onerror = () => reject(new Error("That photo could not be opened."));
+    image.onerror = () => reject(new Error(t("paper-scanner_0036")));
     image.src = url;
   });
   const loaded = { source: image, width: image.naturalWidth || image.width, height: image.naturalHeight || image.height };
@@ -214,8 +214,8 @@ async function fileToJpeg(file, maxSize, transform) {
   context.restore();
   if (source && typeof source.close === "function") source.close();
   const blob = await new Promise((resolve, reject) => {
-    if (!canvas.toBlob) return reject(new Error("This device cannot convert photos to JPEG."));
-    canvas.toBlob((value) => (value ? resolve(value) : reject(new Error("The photo could not be converted."))), "image/jpeg", 0.9);
+    if (!canvas.toBlob) return reject(new Error(t("paper-scanner_0037")));
+    canvas.toBlob((value) => (value ? resolve(value) : reject(new Error(t("paper-scanner_0038")))), "image/jpeg", 0.9);
   });
   return { bytes: new Uint8Array(await blob.arrayBuffer()), width: canvas.width, height: canvas.height };
 }
@@ -276,7 +276,7 @@ class PaperScannerModal extends QtModal {
         image.alt = item.file.name || `Photo ${index + 1}`;
         if (item.rotation) image.style.transform = `rotate(${item.rotation}deg)`;
         const meta = card.createDiv({ cls: "qt-scan-item-body" });
-        const details = [`${index + 1}. ${item.file.name || "Photo"}`];
+        const details = [`${index + 1}. ${item.file.name || t("paper-scanner_0039")}`];
         if (item.rotation) details.push(`${item.rotation}°`);
         if (item.crop) details.push("cropped");
         meta.createSpan({ cls: "qt-scan-name", text: details.join(" · ") });
@@ -441,7 +441,7 @@ class PaperScannerModal extends QtModal {
     } catch (e) {
       el.empty();
       el.createEl("h3", { text: t("paper-scanner_0023") });
-      el.createEl("p", { cls: "qt-error", text: str(e && e.message) || "The photos could not be converted." });
+      el.createEl("p", { cls: "qt-error", text: str(e && e.message) || t("paper-scanner_0040") });
       const row = el.createDiv({ cls: "qt-row" });
       row.createEl("button", { text: t("paper-scanner_0024"), cls: "qt-grow" }).addEventListener("click", () => this.render());
     }

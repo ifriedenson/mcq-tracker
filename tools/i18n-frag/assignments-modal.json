@@ -66,5 +66,89 @@
     "es": "Estado",
     "ctx": "aria (sibling callsite, human)",
     "vars": []
+  },
+  "assignments-modal_0012": {
+    "en": "Edit assignment",
+    "es": "Editar tarea",
+    "ctx": "modal title",
+    "vars": []
+  },
+  "assignments-modal_0013": {
+    "en": "New assignment",
+    "es": "Nueva tarea",
+    "ctx": "modal title",
+    "vars": []
+  },
+  "assignments-modal_0014": {
+    "en": "Title",
+    "es": "Título",
+    "ctx": "field label",
+    "vars": []
+  },
+  "assignments-modal_0015": {
+    "en": "e.g. Unit 4 problem set",
+    "es": "p. ej., problemas del tema 4",
+    "ctx": "title placeholder",
+    "vars": []
+  },
+  "assignments-modal_0016": {
+    "en": "Course",
+    "es": "Asignatura",
+    "ctx": "field label",
+    "vars": []
+  },
+  "assignments-modal_0017": {
+    "en": "e.g. BIOL 201",
+    "es": "p. ej., BIO 201",
+    "ctx": "course placeholder",
+    "vars": []
+  },
+  "assignments-modal_0018": {
+    "en": "Points possible",
+    "es": "Puntos posibles",
+    "ctx": "field label",
+    "vars": []
+  },
+  "assignments-modal_0019": {
+    "en": "Points earned (when graded)",
+    "es": "Puntos obtenidos (al calificar)",
+    "ctx": "field label",
+    "vars": []
+  },
+  "assignments-modal_0020": {
+    "en": "e.g. 87",
+    "es": "p. ej., 87",
+    "ctx": "score placeholder",
+    "vars": []
+  },
+  "assignments-modal_0021": {
+    "en": "Weight inside its category",
+    "es": "Peso dentro de su categoría",
+    "ctx": "field label",
+    "vars": []
+  },
+  "assignments-modal_0022": {
+    "en": "Time estimate (minutes)",
+    "es": "Tiempo estimado (minutos)",
+    "ctx": "field label",
+    "vars": []
+  },
+  "assignments-modal_0023": {
+    "en": "e.g. 45",
+    "es": "p. ej., 45",
+    "ctx": "estimate placeholder",
+    "vars": []
+  },
+  "assignments-modal_0024": {
+    "en": "Save changes",
+    "es": "Guardar cambios",
+    "ctx": "save button",
+    "vars": []
+  },
+  "assignments-modal_0025": {
+    "en": "Create assignment",
+    "es": "Crear tarea",
+    "ctx": "save button",
+    "vars": []
   }
 }

@@ -19,14 +19,39 @@ const { t, tp, currentLanguage } = require("./strings");
 const { localeFor } = require("./date-format");
 
 const CALENDAR_TABS = [
-  { id: "about", label: t("calendar-settings_0100"), icon: "sparkles" },
-  { id: "schedules", label: t("calendar-settings_0101"), icon: "calendar-days" },
-  { id: "notes", label: t("calendar-settings_0102"), icon: "file-text" },
-  { id: "courses", label: t("calendar-settings_0103"), icon: "book-marked" },
-  { id: "exclusions", label: t("calendar-settings_0104"), icon: "eye-off" },
-  { id: "appearance", label: t("calendar-settings_0105"), icon: "palette" },
-  { id: "language", label: t("calendar-settings_0106"), icon: "globe" },
+  { id: "about", get label() { return t("calendar-settings_0100"); }, icon: "sparkles" },
+  { id: "schedules", get label() { return t("calendar-settings_0101"); }, icon: "calendar-days" },
+  { id: "notes", get label() { return t("calendar-settings_0102"); }, icon: "file-text" },
+  { id: "courses", get label() { return t("calendar-settings_0103"); }, icon: "book-marked" },
+  { id: "exclusions", get label() { return t("calendar-settings_0104"); }, icon: "eye-off" },
+  { id: "appearance", get label() { return t("calendar-settings_0105"); }, icon: "palette" },
+  { id: "language", get label() { return t("calendar-settings_0106"); }, icon: "globe" },
 ];
+
+// Break icon names come from calendar-model as English labels; the settings
+// dropdown shows the translated name for each shipped icon id.
+const BREAK_ICON_LABEL_KEYS = {
+  coffee: "calendar-settings_0141",
+  food: "calendar-settings_0142",
+  pause: "calendar-settings_0143",
+  hourglass: "calendar-settings_0144",
+  walk: "calendar-settings_0145",
+  book: "calendar-settings_0146",
+  music: "calendar-settings_0147",
+  sun: "calendar-settings_0148",
+  moon: "calendar-settings_0149",
+  spark: "calendar-settings_0150",
+  battery: "calendar-settings_0151",
+  clock: "calendar-settings_0152",
+  leaf: "calendar-settings_0153",
+  smile: "calendar-settings_0154",
+};
+
+function breakIconLabel(id, fallback) {
+  const key = BREAK_ICON_LABEL_KEYS[id];
+  if (!key) return fallback;
+  return t(key); // i18n-allow-dynamic: id selects a shipped break-icon label key
+}
 
 const REPO_URL = "https://github.com/ifriedenson/mcq-tracker";
 const ISSUES_URL = `${REPO_URL}/issues`;
@@ -88,7 +113,7 @@ function renderAbout(containerEl, plugin) {
   const version = (plugin.manifest && plugin.manifest.version) || "";
   new Setting(containerEl)
     .setName(t("calendar-settings_0001"))
-    .setDesc(t("calendar-settings_0128", { versionBit: version ? `Version ${version}. ` : "" }))
+    .setDesc(t("calendar-settings_0128", { versionBit: version ? t("calendar-settings_0133", { version }) : "" }))
     .addButton((b) =>
       b.setButtonText(t("calendar-settings_0002")).onClick(() => openExternal(REPO_URL))
     )
@@ -517,7 +542,12 @@ function renderAppearance(containerEl, plugin) {
     .setName(t("calendar-settings_0086"))
     .addDropdown((d) =>
       d
-        .addOptions({ pill: "Pill badge", line: "Dashed line", card: "Timeline card", text: t("calendar-settings_0127") })
+        .addOptions({
+          pill: t("calendar-settings_0134"),
+          line: t("calendar-settings_0135"),
+          card: t("calendar-settings_0136"),
+          text: t("calendar-settings_0127"),
+        })
         .setValue(gaps.style || "pill")
         .onChange(async (v) => {
           gaps.style = v;
@@ -529,7 +559,7 @@ function renderAppearance(containerEl, plugin) {
     .setName(t("calendar-settings_0087"))
     .addDropdown((d) =>
       d
-        .addOptions(Object.fromEntries(BREAK_ICON_OPTIONS))
+        .addOptions(Object.fromEntries(BREAK_ICON_OPTIONS.map(([id, label]) => [id, breakIconLabel(id, label)])))
         .setValue(gaps.icon || "coffee")
         .onChange(async (v) => {
           gaps.icon = v;
@@ -601,7 +631,7 @@ function renderLanguage(containerEl, plugin) {
     .setName(t("calendar-settings_0097"))
     .addDropdown((d) =>
       d
-        .addOptions({ monday: "Monday", sunday: "Sunday" })
+        .addOptions({ monday: t("calendar-settings_0137"), sunday: t("calendar-settings_0138") })
         .setValue(cal.firstDayOfWeek)
         .onChange(async (v) => {
           cal.firstDayOfWeek = v;
@@ -613,7 +643,7 @@ function renderLanguage(containerEl, plugin) {
     .setName(t("calendar-settings_0098"))
     .addDropdown((d) =>
       d
-        .addOptions({ "24h": "24-hour", "12h": "12-hour" })
+        .addOptions({ "24h": t("calendar-settings_0139"), "12h": t("calendar-settings_0140") })
         .setValue(cal.timeFormat)
         .onChange(async (v) => {
           cal.timeFormat = v;

@@ -4,5 +4,117 @@
     "ctx": "thrown error @551",
     "vars": [],
     "es": "OpenCode aún no tiene ningún proveedor de IA conectado. Abre Ajustes > Agente de estudio > IA y el asistente, elige un proveedor y pega una clave de API."
+  },
+  "importer_0002": {
+    "en": "No answer",
+    "es": "Sin respuesta",
+    "ctx": "note issue @noteIssues/cacheIssues",
+    "vars": []
+  },
+  "importer_0003": {
+    "en": "No answer choices",
+    "es": "Sin opciones de respuesta",
+    "ctx": "note issue @noteIssues/cacheIssues",
+    "vars": []
+  },
+  "importer_0004": {
+    "en": "Missing figure",
+    "es": "Falta una figura",
+    "ctx": "note issue @noteIssues",
+    "vars": []
+  },
+  "importer_0005": {
+    "en": "No question ID",
+    "es": "Sin ID de pregunta",
+    "ctx": "note issue @cacheIssues",
+    "vars": []
+  },
+  "importer_0006": {
+    "en": "Import report",
+    "es": "Informe de importación",
+    "ctx": "report heading @buildReportMarkdown",
+    "vars": []
+  },
+  "importer_0007": {
+    "en": "Folder: {folder}",
+    "es": "Carpeta: {folder}",
+    "ctx": "report line @buildReportMarkdown",
+    "vars": [
+      "folder"
+    ]
+  },
+  "importer_0008": {
+    "en": "Date: {date}",
+    "es": "Fecha: {date}",
+    "ctx": "report line @buildReportMarkdown",
+    "vars": [
+      "date"
+    ]
+  },
+  "importer_0009": {
+    "en": "Same question ID as another note ({count})",
+    "es": "Mismo ID de pregunta que otra nota ({count})",
+    "ctx": "report section @buildReportMarkdown",
+    "vars": [
+      "count"
+    ]
+  },
+  "importer_0010": {
+    "en": "{link} (ID {id}, also in [[{other}]])",
+    "es": "{link} (ID {id}, también en [[{other}]])",
+    "ctx": "report duplicate line @buildReportMarkdown",
+    "vars": [
+      "link",
+      "id",
+      "other"
+    ]
+  },
+  "importer_0011": {
+    "en": "Nothing needs a look.",
+    "es": "Nada necesita revisión.",
+    "ctx": "report empty line @buildReportMarkdown",
+    "vars": []
+  },
+  "importer_0012": {
+    "en": "AI-generated {what}",
+    "es": "Generado por IA: {what}",
+    "ctx": "note callout title @importedBody",
+    "vars": [
+      "what"
+    ]
+  },
+  "importer_0013": {
+    "en": "Written by {model} on {date}{why}. Check it before you rely on it.",
+    "es": "Escrito por {model} el {date}{why}. Compruébalo antes de fiarte.",
+    "ctx": "note callout body @importedBody",
+    "vars": [
+      "model",
+      "date",
+      "why"
+    ]
+  },
+  "importer_0014": {
+    "en": "answer and explanation",
+    "es": "la respuesta y la explicación",
+    "ctx": "callout subject @importedBody",
+    "vars": []
+  },
+  "importer_0015": {
+    "en": "answer",
+    "es": "la respuesta",
+    "ctx": "callout subject @importedBody",
+    "vars": []
+  },
+  "importer_0016": {
+    "en": "explanation",
+    "es": "la explicación",
+    "ctx": "callout subject @importedBody",
+    "vars": []
+  },
+  "importer_0017": {
+    "en": ", because the document did not show the answer",
+    "es": ", porque el documento no mostraba la respuesta",
+    "ctx": "callout reason @importedBody",
+    "vars": []
   }
 }

@@ -36,7 +36,9 @@ const ENTRY = "main";
 // language and must render on first paint; es loads lazily in setLanguage).
 // en table ~500 KB at 7,700 keys, strings dispatcher +1 module. Headroom
 // covers the pass-2 key completion (~150 KB more English). PDF stack lazy.
-const BUDGET = { modules: 363, bytes: 6_300_000 };
+// 2026-12-16: the 1.310.6 Spanish pass added 1,352 keys (en table
+// 783,224 -> 863,277 source bytes, eager); measured load 6,341,003 bytes.
+const BUDGET = { modules: 363, bytes: 6_450_000 };
 
 /*
  * The modules that must not be evaluated with the entry point. The PDF editor

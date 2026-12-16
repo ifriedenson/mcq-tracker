@@ -18,6 +18,7 @@
  */
 
 const { str } = require("./util");
+const { t } = require("./strings");
 
 const FUNCTIONS = {
   abs: { min: 1, max: 1, fn: (x) => Math.abs(x) },
@@ -73,7 +74,7 @@ function tokenize(text) {
     }
     if (/[0-9.]/.test(ch)) {
       const match = NUMBER_RE.exec(src.slice(i));
-      if (!match) throw new Error(`Bad number near "${src.slice(i, i + 12)}".`);
+      if (!match) throw new Error(t("parameterized_0001", { near: src.slice(i, i + 12) }));
       out.push({ type: "number", value: Number(match[0]) });
       i += match[0].length;
       continue;
@@ -90,7 +91,7 @@ function tokenize(text) {
       i++;
       continue;
     }
-    throw new Error(`Unsupported character "${ch}" in the formula.`);
+    throw new Error(t("parameterized_0002", { char: ch }));
   }
   return insertImplicitMultiplication(out);
 }
@@ -98,7 +99,7 @@ function tokenize(text) {
 function insertImplicitMultiplication(tokens) {
   const out = [];
   const endsValue = (t) => !!t && (t.type === "number" || t.type === "ident" || t.type === ")");
-  const startsValue = (t) => !!t && (t.type === "number" || t.type === "ident" || t.type === "(");
+  const startsValue = (tok) => !!tok && (tok.type === "number" || tok.type === "ident" || tok.type === "(");
   for (const token of tokens) {
     const prev = out[out.length - 1];
     if (endsValue(prev) && startsValue(token)) {
@@ -118,7 +119,7 @@ function evaluateExpression(text, variables) {
   const peek = () => tokens[at];
   const take = (type) => {
     const token = tokens[at];
-    if (!token || token.type !== type) throw new Error(`Expected ${type === ")" ? "a closing parenthesis" : type}.`);
+    if (!token || token.type !== type) throw new Error(t("parameterized_0003", { what: type === ")" ? t("parameterized_0004") : type }));
     at++;
     return token;
   };
@@ -164,7 +165,7 @@ function evaluateExpression(text, variables) {
 
   function primary() {
     const token = peek();
-    if (!token) throw new Error("The answer formula is incomplete.");
+    if (!token) throw new Error(t("parameterized_0005"));
     if (token.type === "number") {
       at++;
       return token.value;
@@ -185,13 +186,13 @@ function evaluateExpression(text, variables) {
         take(")");
         const spec = FUNCTIONS[name];
         if (args.length < spec.min || args.length > spec.max) {
-          throw new Error(`The function ${name} takes ${spec.min === spec.max ? spec.min : `${spec.min} to ${spec.max}`} value(s).`);
+          throw new Error(t("parameterized_0006", { name, arity: spec.min === spec.max ? spec.min : t("parameterized_0017", { min: spec.min, max: spec.max }) }));
         }
         return spec.fn(...args);
       }
       if (Object.prototype.hasOwnProperty.call(CONSTANTS, name)) return CONSTANTS[name];
       if (Object.prototype.hasOwnProperty.call(vars, name)) return vars[name];
-      throw new Error(`Unknown variable "${name}". Add it under variables.`);
+      throw new Error(t("parameterized_0007", { name }));
     }
     if (token.type === "(") {
       at++;
@@ -199,12 +200,12 @@ function evaluateExpression(text, variables) {
       take(")");
       return inner;
     }
-    throw new Error(`Unexpected "${token.type}" in the formula.`);
+    throw new Error(t("parameterized_0008", { token: token.type }));
   }
 
   const value = expression();
-  if (at !== tokens.length) throw new Error("Unexpected extra text after the formula.");
-  if (!Number.isFinite(value)) throw new Error("The formula did not produce a real number.");
+  if (at !== tokens.length) throw new Error(t("parameterized_0009"));
+  if (!Number.isFinite(value)) throw new Error(t("parameterized_0010"));
   return value;
 }
 
@@ -288,16 +289,16 @@ function parseVariables(raw) {
   const add = (name, spec) => {
     const key = str(name).trim();
     if (!IDENT_START.test(key) || !/^[A-Za-z_][A-Za-z0-9_]*$/.test(key)) {
-      errors.push(`"${key}" is not a valid variable name.`);
+      errors.push(t("parameterized_0011", { name: key }));
       return;
     }
     if (RESERVED.has(key)) {
-      errors.push(`"${key}" is reserved for a function or constant.`);
+      errors.push(t("parameterized_0012", { name: key }));
       return;
     }
     const parsed = parseVariableSpec(spec);
     if (!parsed) {
-      errors.push(`Could not read the range for "${key}".`);
+      errors.push(t("parameterized_0013", { name: key }));
       return;
     }
     out[key] = parsed;
@@ -310,7 +311,7 @@ function parseVariables(raw) {
       const text = str(entry).trim();
       const match = /^([^=]+)=(.+)$/.exec(text);
       if (match) add(match[1].trim(), match[2].trim());
-      else errors.push(`Could not read variable "${text}". Use name=range.`);
+      else errors.push(t("parameterized_0014", { text }));
     });
   } else if (typeof raw === "string") {
     raw
@@ -320,10 +321,10 @@ function parseVariables(raw) {
       .forEach((entry) => {
         const match = /^([^=]+)=(.+)$/.exec(entry);
         if (match) add(match[1].trim(), match[2].trim());
-        else errors.push(`Could not read variable "${entry}". Use name=range.`);
+        else errors.push(t("parameterized_0014", { text: entry }));
       });
   } else if (raw !== undefined && raw !== null && str(raw).trim()) {
-    errors.push("Variables must be an object, a list, or name=range pairs.");
+    errors.push(t("parameterized_0015"));
   }
 
   return { variables: out, errors };
@@ -399,7 +400,7 @@ function buildVariant(fm, seed, label) {
       answerText: formatVariantNumber(answer),
     };
   } catch (e) {
-    return { active: true, ok: false, error: str(e && e.message) || "The answer formula could not be evaluated.", seed: actualSeed, values, formula };
+    return { active: true, ok: false, error: str(e && e.message) || t("parameterized_0016"), seed: actualSeed, values, formula };
   }
 }
 

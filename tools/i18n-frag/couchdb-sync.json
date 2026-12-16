@@ -1,1 +1,53 @@
-{}
+{
+  "couchdb-sync_0001": {
+    "en": "Enter the CouchDB server URL first.",
+    "es": "Introduce primero la URL del servidor CouchDB.",
+    "ctx": "couchDbAddress @84",
+    "vars": []
+  },
+  "couchdb-sync_0002": {
+    "en": "Enter a CouchDB database name.",
+    "es": "Introduce un nombre de base de datos de CouchDB.",
+    "ctx": "couchDbAddress @85",
+    "vars": []
+  },
+  "couchdb-sync_0003": {
+    "en": "CouchDB request failed.",
+    "es": "La solicitud a CouchDB falló.",
+    "ctx": "errorMessage @182",
+    "vars": []
+  },
+  "couchdb-sync_0004": {
+    "en": "{label} did not answer within {allowance}.",
+    "es": "{label} no respondió en {allowance}.",
+    "ctx": "boundedRequest @193",
+    "vars": [
+      "label",
+      "allowance"
+    ]
+  },
+  "couchdb-sync_0005": {
+    "en": "Could not reach the CouchDB server at {address}. Check the server URL, that CouchDB is running, and your connection.{detail}",
+    "es": "No se pudo conectar con el servidor CouchDB en {address}. Comprueba la URL del servidor, que CouchDB esté en marcha y tu conexión.{detail}",
+    "ctx": "couchDbUnreachable @206",
+    "vars": [
+      "address",
+      "detail"
+    ]
+  },
+  "couchdb-sync_0006": {
+    "en": "Could not reach the CouchDB server at {address}: it did not answer within {allowance}. Check the server URL, that CouchDB is running, and your connection.",
+    "es": "No se pudo conectar con el servidor CouchDB en {address}: no respondió en {allowance}. Comprueba la URL del servidor, que CouchDB esté en marcha y tu conexión.",
+    "ctx": "couchDbTimeout @212",
+    "vars": [
+      "address",
+      "allowance"
+    ]
+  },
+  "couchdb-sync_0007": {
+    "en": "No HTTP transport was supplied for CouchDB.",
+    "es": "No se proporcionó transporte HTTP para CouchDB.",
+    "ctx": "CouchDbClient @227",
+    "vars": []
+  }
+}

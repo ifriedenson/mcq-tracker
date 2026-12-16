@@ -54,13 +54,13 @@ function pendingGradeName(entry) {
 function speechErrorMessage(code) {
   const reason = String(code || "").trim().toLowerCase();
   if (reason === "not-allowed" || reason === "service-not-allowed") {
-    return "Microphone access was denied. Allow microphone access for Obsidian, or type the answer instead.";
+    return t("cards-view_0214");
   }
-  if (reason === "audio-capture") return "No microphone was found. Type the answer instead.";
-  if (reason === "network") return "Speech recognition could not reach its speech service. Check your connection, or type the answer instead.";
-  if (reason === "no-speech") return "No speech was heard. Try the microphone again, or type the answer instead.";
-  if (reason === "language-not-supported") return "This device does not support speech recognition for its current language. Type the answer instead.";
-  return "The microphone could not transcribe that. Try again, or type the answer instead.";
+  if (reason === "audio-capture") return t("cards-view_0215");
+  if (reason === "network") return t("cards-view_0216");
+  if (reason === "no-speech") return t("cards-view_0217");
+  if (reason === "language-not-supported") return t("cards-view_0218");
+  return t("cards-view_0219");
 }
 
 class CardView extends ItemView {
@@ -217,7 +217,7 @@ class CardView extends ItemView {
     return {
       available: false,
       create: null,
-      reason: "Speech recognition is not available in this Obsidian environment. Type the answer instead; the local check still works.",
+      reason: t("cards-view_0220"),
     };
   }
 
@@ -336,8 +336,8 @@ class CardView extends ItemView {
       if (!failed) {
         hint.setText(
           heard
-            ? "Transcript ready. Edit it if needed, then check your answer. Audio is not recorded or uploaded by this plugin."
-            : "No speech was heard. Try the microphone again, or type the answer."
+            ? t("cards-view_0221")
+            : t("cards-view_0222")
         );
       }
     };
@@ -674,7 +674,7 @@ class CardView extends ItemView {
   renderBulkBar(root, shown) {
     const bar = root.createDiv({ cls: "qt-row qt-small-row qt-cards-bulk" });
     const count = this.selected.size;
-    bar.createSpan({ cls: "qt-hint", text: count ? `${count} selected` : "Tick flashcards for a bulk action." });
+    bar.createSpan({ cls: "qt-hint", text: count ? tp("cards-view_0223", count) : t("cards-view_0224") });
     const all = bar.createEl("button", { text: t("cards-view_0043"), cls: "qt-link" });
     all.addEventListener("click", () => {
       this.selected = new Set(shown.map((card) => card.file.path));
@@ -856,7 +856,7 @@ class CardView extends ItemView {
         this.render();
       });
     };
-    addChip("All decks", "", undefined);
+    addChip(t("cards-view_0225"), "", undefined);
     for (const deck of decks) addChip(deck.name, deck.name, deck.total);
     if (!decks.length) chips.createSpan({ cls: "qt-hint", text: t("cards-view_0058") });
   }
@@ -877,7 +877,7 @@ class CardView extends ItemView {
         this.render();
       });
     };
-    add("All courses", "");
+    add(t("cards-view_0226"), "");
     for (const course of courses) add(course, course);
   }
 
@@ -885,7 +885,7 @@ class CardView extends ItemView {
   renderPendingGrades(root, pending) {
     if (!pending.length) return;
     const panel = root.createDiv({ cls: "qt-cards-pending-panel" });
-    panel.createDiv({ cls: "qt-cards-pending-title", text: pending.length === 1 ? "1 pending AI grade" : `${pending.length} pending AI grades` });
+    panel.createDiv({ cls: "qt-cards-pending-title", text: tp("cards-view_0227", pending.length) });
     panel.createDiv({
       cls: "qt-cards-pending-text",
       text: t("cards-view_0060"),
@@ -969,7 +969,7 @@ class CardView extends ItemView {
       const id = this.pendingGradeId;
       if (!id || !this.plugin || typeof this.plugin.deleteWithUndo !== "function") return this.discardPendingFromReview();
       const reviewEntry = (this.plugin.readPendingCardGrades ? this.plugin.readPendingCardGrades() : []).find((e) => e && e.id === id);
-      const reviewName = pendingGradeName(reviewEntry) || (this.current && pendingGradeName({ path: this.current.file && this.current.file.path })) || "this card";
+      const reviewName = pendingGradeName(reviewEntry) || (this.current && pendingGradeName({ path: this.current.file && this.current.file.path })) || t("cards-view_0228");
       this.plugin.deleteWithUndo({
         label: t("cards-view_0072", { reviewName }),
         capture: () => this.plugin.readPendingCardGrades(),
@@ -1155,12 +1155,12 @@ class CardView extends ItemView {
     const st = this.plugin.settings;
     if (!st.cards.aiGrading) return;
     if (!st.ai.enabled) {
-      this.aiError = "AI fallback is on for cards, but AI features are off. The local check above is still usable; turn on AI features under Settings, Global, Modules if you want a second opinion.";
+      this.aiError = t("cards-view_0229");
       this.render();
       return;
     }
     if (!this.aiCredentialsConfigured()) {
-      this.aiError = "No AI provider credentials are configured. The local check above is still usable; compare it with the stored answer and rate the card yourself.";
+      this.aiError = t("cards-view_0230");
       this.render();
       return;
     }
@@ -1174,7 +1174,7 @@ class CardView extends ItemView {
       this.override = false;
     } catch (e) {
       if (this.current !== card) return;
-      this.aiError = str(e && e.message ? e.message : e) || "The AI grader is unavailable.";
+      this.aiError = str(e && e.message ? e.message : e) || t("cards-view_0231");
       this.pendingGrade = false;
       try {
         this.pendingGradeId = this.plugin.queueCardGrade(card, typed, card.gradingStrictness, {
@@ -1272,9 +1272,9 @@ class CardView extends ItemView {
     if (!card || this.busy) return;
     if (status === "excluded") {
       const ok = await p.askConfirm(
-        "Exclude this card?",
-        "It will be skipped by card reviews and the due queue. The note stays in your vault, and you can restore it from Settings, MCQ Tracker, Review, Manage known and excluded items.",
-        "Exclude"
+        t("cards-view_0232"),
+        t("cards-view_0233"),
+        t("cards-view_0096")
       );
       if (!ok) return;
     }
@@ -1343,7 +1343,7 @@ class CardView extends ItemView {
     if (card.body.frontExpectation) {
       front.createDiv({ cls: "qt-cards-expectation", text: t("cards-view_0160", { expectation: card.body.frontExpectation }) });
     }
-    this.md(card.body.front || "*This card has no front.*", front.createDiv({ cls: "qt-cards-term" }), card.file.path);
+    this.md(card.body.front || t("cards-view_0234"), front.createDiv({ cls: "qt-cards-term" }), card.file.path);
     this.renderPendingReview(root);
 
     const mode = this.mother ? "flip" : this.answerModeFor(card);
@@ -1438,7 +1438,7 @@ class CardView extends ItemView {
     if (card.body.backExpectation) {
       answer.createDiv({ cls: "qt-cards-expectation", text: t("cards-view_0160", { expectation: card.body.backExpectation }) });
     }
-    this.md(card.body.back || "*This card has no answer.*", answer.createDiv({ cls: "qt-cards-back" }), card.file.path);
+    this.md(card.body.back || t("cards-view_0235"), answer.createDiv({ cls: "qt-cards-back" }), card.file.path);
     if (card.body.example) {
       answer.createDiv({ cls: "qt-cards-answer-label", text: t("cards-view_0088") });
       this.md(card.body.example, answer.createDiv({ cls: "qt-cards-example" }), card.file.path);
@@ -1449,7 +1449,7 @@ class CardView extends ItemView {
       const sourceRow = root.createDiv({ cls: "qt-source" });
       sourceRow.createSpan({ cls: "qt-source-label", text: t("cards-view_0089") });
       sourceRow.createSpan({ cls: "qt-source-name", text: source.detail });
-      const openSource = sourceRow.createEl("button", { text: source.quote ? "Review in context" : "Reread source", cls: "qt-link" });
+      const openSource = sourceRow.createEl("button", { text: source.quote ? t("cards-view_0236") : t("cards-view_0237"), cls: "qt-link" });
       openSource.addEventListener("click", () => this.plugin.openSource(card.fm, card.file.path, source.quote));
     }
     if (source && source.quote) {
@@ -1484,10 +1484,10 @@ class CardView extends ItemView {
     const ratings = root.createDiv({ cls: "qt-cards-ratings" });
     const previews = this.previewsForCurrent();
     const buttons = [
-      ["again", "Again", "1"],
-      ["hard", "Hard", "2"],
-      ["good", "Good", "3"],
-      ["easy", "Easy", "4"],
+      ["again", t("cards-view_g_again"), "1"],
+      ["hard", t("cards-view_g_hard"), "2"],
+      ["good", t("cards-view_g_good"), "3"],
+      ["easy", t("cards-view_g_easy"), "4"],
     ];
     for (const [grade, label, key] of buttons) {
       const b = ratings.createEl("button", { text: label, cls: `qt-cards-rate qt-cards-rate-${grade}` });

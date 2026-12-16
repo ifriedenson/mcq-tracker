@@ -14,15 +14,15 @@ const { t, tp } = require("./strings");
 const MAX_READ_TEXT = 20000;
 const MAX_SENTENCES = 400;
 const CODE_BLOCK_MODES = [
-  { id: "skip", label: t("read-aloud_0001") },
-  { id: "read", label: t("read-aloud_0002") },
+  { id: "skip", get label() { return t("read-aloud_0001"); } },
+  { id: "read", get label() { return t("read-aloud_0002"); } },
 ];
 const BARE_URL = /\b(?:https?:\/\/|www\.)[^\s)]+/gi;
 const ACRONYM = /\b[A-Z]{2,}\b/g;
 const READ_ALOUD_STYLES = [
-  { id: "full", label: t("read-aloud_0003"), sentences: 0, rate: 1 },
-  { id: "briefing", label: t("read-aloud_0004"), sentences: 14, rate: 1.1 },
-  { id: "keypoints", label: t("read-aloud_0005"), sentences: 6, rate: 1.15 },
+  { id: "full", get label() { return t("read-aloud_0003"); }, sentences: 0, rate: 1 },
+  { id: "briefing", get label() { return t("read-aloud_0004"); }, sentences: 14, rate: 1.1 },
+  { id: "keypoints", get label() { return t("read-aloud_0005"); }, sentences: 6, rate: 1.15 },
 ];
 
 function asObject(value) {

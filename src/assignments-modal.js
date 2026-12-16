@@ -20,7 +20,7 @@ class AssignmentModal extends QtModal {
     const p = this.plugin;
     const a = this.assignment;
     contentEl.empty();
-    contentEl.createEl("h3", { text: a ? "Edit assignment" : "New assignment" });
+    contentEl.createEl("h3", { text: a ? t("assignments-modal_0012") : t("assignments-modal_0013") });
 
     const field = (label, placeholder) => {
       const wrap = contentEl.createDiv({ cls: "qt-field" });
@@ -30,10 +30,10 @@ class AssignmentModal extends QtModal {
       return input;
     };
 
-    const title = field("Title", "e.g. Unit 4 problem set");
+    const title = field(t("assignments-modal_0014"), t("assignments-modal_0015"));
     title.value = a ? a.title : "";
 
-    const course = field("Course", "e.g. BIOL 201");
+    const course = field(t("assignments-modal_0016"), t("assignments-modal_0017"));
     course.value = a ? a.course : str(this.options.course || "");
 
     const typeWrap = contentEl.createDiv({ cls: "qt-field" });
@@ -56,19 +56,19 @@ class AssignmentModal extends QtModal {
     for (const s of ASSIGNMENT_STATUSES) status.createEl("option", { text: s.label, value: s.id });
     status.value = a ? a.status : "todo";
 
-    const points = field("Points possible", "100");
+    const points = field(t("assignments-modal_0018"), "100");
     points.type = "number";
     points.value = a && a.points !== null && a.points !== undefined ? String(a.points) : "100";
 
-    const score = field("Points earned (when graded)", "e.g. 87");
+    const score = field(t("assignments-modal_0019"), t("assignments-modal_0020"));
     score.type = "number";
     score.value = a && a.earned !== null && a.earned !== undefined ? String(a.earned) : "";
 
-    const weight = field("Weight inside its category", "1");
+    const weight = field(t("assignments-modal_0021"), "1");
     weight.type = "number";
     weight.value = a ? String(a.weight) : "1";
 
-    const estimate = field("Time estimate (minutes)", "e.g. 45");
+    const estimate = field(t("assignments-modal_0022"), t("assignments-modal_0023"));
     estimate.type = "number";
     estimate.value = a && a.estimate ? String(a.estimate) : "";
     const hint = contentEl.createDiv({ cls: "qt-hint" });
@@ -76,7 +76,7 @@ class AssignmentModal extends QtModal {
 
     const row = contentEl.createDiv({ cls: "qt-row" });
     const cancel = row.createEl("button", { text: t("assignments-modal_0007"), cls: "qt-grow" });
-    const save = row.createEl("button", { text: a ? "Save changes" : "Create assignment", cls: "mod-cta qt-grow" });
+    const save = row.createEl("button", { text: a ? t("assignments-modal_0024") : t("assignments-modal_0025"), cls: "mod-cta qt-grow" });
     cancel.addEventListener("click", () => this.close());
     save.addEventListener("click", async () => {
       const data = {

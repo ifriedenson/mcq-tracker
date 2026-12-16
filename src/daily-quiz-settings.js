@@ -54,8 +54,8 @@ function renderDailySettings(containerEl, plugin, redisplay) {
     .setName(t("daily-quiz-settings_0008"))
     .setDesc(
       adaptive.enabled
-        ? `Today's set would use ${plan.value} question${plan.value === 1 ? "" : "s"} (${plan.band}). ${plan.reason || "The configured maximum still applies."}`
-        : "Use the same recent-recall signal as Quick Practice to warm up or stretch the daily set. Off by default."
+        ? `${tp("daily-quiz-settings_0038", plan.value, { band: plan.band })} ${plan.reason || t("daily-quiz-settings_0040")}`
+        : t("daily-quiz-settings_0041")
     )
     .addToggle((toggle) =>
       toggle.setValue(adaptive.enabled).onChange(async (value) => {

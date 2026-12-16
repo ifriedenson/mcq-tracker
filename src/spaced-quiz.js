@@ -20,7 +20,7 @@ function spacedQuizSourceKey(sourcePath, text) {
 
 function spacedQuizTitle(sourcePath) {
   const basename = str(sourcePath).replace(/^.*\//, "").replace(/\.md$/i, "").trim();
-  return `${basename || "Note"} Spaced Quiz`;
+  return t("spaced-quiz_0004", { name: basename || t("spaced-quiz_0006") });
 }
 
 function spacedQuizFileName(title) {
@@ -30,7 +30,7 @@ function spacedQuizFileName(title) {
     .trim()
     .slice(0, 90)
     .replace(/[. ]+$/g, "");
-  return `${safe || "Spaced Quiz"}.md`;
+  return `${safe || t("spaced-quiz_0005")}.md`;
 }
 
 /** Build one validated Spaced Repetition note from generated front/back pairs. */
@@ -40,7 +40,7 @@ function buildSpacedQuizNote(items, options) {
     .map((item) => ({ front: cleanLine(item && item.front), back: cleanLine(item && item.back) }))
     .filter((item) => item.front && item.back)
     .slice(0, 200);
-  if (!cards.length) throw new Error("There are no usable cards to save as a Spaced Repetition quiz.");
+  if (!cards.length) throw new Error(t("spaced-quiz_0007"));
   const sourcePath = str(opts.sourcePath).trim();
   const batch = str(opts.batch).trim() || spacedQuizSourceKey(sourcePath, cards.map((card) => `${card.front}\u0000${card.back}`).join("\n"));
   const deck = str(opts.deck).trim();

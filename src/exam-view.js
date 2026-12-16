@@ -26,6 +26,19 @@ function timeWarningText(mark) {
   return mark > 60 ? t("exam-view_0102") : t("exam-view_0103");
 }
 
+/* Default English confidence labels stored in settings show their translated
+   default; any custom label the learner typed stays as typed. */
+const CONFIDENCE_DEFAULT_KEYS = {
+  "Guessing": "analytics_conf_1",
+  "Probably Right": "analytics_conf_2",
+  "Confident": "analytics_conf_3",
+};
+
+function confidenceLabelText(label) {
+  const key = CONFIDENCE_DEFAULT_KEYS[label];
+  return key ? t(key) : label; // i18n-allow-dynamic: key comes from CONFIDENCE_DEFAULT_KEYS above
+}
+
 /** A matching item is answered only when every row has a pick. */
 function itemAnswered(it) {
   if (!it) return false;
@@ -768,7 +781,7 @@ class TestView extends ItemView {
       this.persist();
     });
 
-    renderMarkdownInto(this.app, it.sections.question || "*No `## Question` section found in this note.*", right.createDiv({ cls: "qt-stem" }), path, this);
+    renderMarkdownInto(this.app, it.sections.question || t("exam-view_0153"), right.createDiv({ cls: "qt-stem" }), path, this);
 
     const ans = right.createDiv({ cls: "qt-answers" });
     if (it.mode === "mcq" || it.mode === "multi") {
@@ -874,7 +887,7 @@ class TestView extends ItemView {
     confRow.createDiv({ cls: "qt-label", text: t("exam-view_0050") });
     const confChips = confRow.createDiv({ cls: "qt-chips" });
     const confBtns = [];
-    const confLabels = (p.settings.confidenceLabels || [t("analytics_conf_1"), t("analytics_conf_2"), t("analytics_conf_3")]).slice(0, 3);
+    const confLabels = (p.settings.confidenceLabels || [t("analytics_conf_1"), t("analytics_conf_2"), t("analytics_conf_3")]).slice(0, 3).map(confidenceLabelText);
     const paintConf = () => {
       for (const { btn, value } of confBtns) {
         const on = Number(it.conf) === value;
@@ -1097,7 +1110,7 @@ class TestView extends ItemView {
         if (!level.total) continue;
         confChips.createSpan({
           cls: "qt-chip",
-          text: t("exam-view_0088", { label: level.label, correct: level.correct, total: level.total }),
+          text: t("exam-view_0088", { label: confidenceLabelText(level.label), correct: level.correct, total: level.total }),
         });
       }
       root.createDiv({
@@ -1214,7 +1227,7 @@ class TestView extends ItemView {
             it.key ? t("exam-view_0111", { key: it.key }) : "",
             fmtClock(Math.round(it.seconds)),
             it.answered && it.conf
-              ? t("exam-view_0112", { label: p.settings.confidenceLabels[it.conf - 1] || it.conf })
+              ? t("exam-view_0112", { label: confidenceLabelText(p.settings.confidenceLabels[it.conf - 1]) || it.conf })
               : "",
             it.flagged ? t("exam-view_0107") : "",
           ].filter(Boolean);

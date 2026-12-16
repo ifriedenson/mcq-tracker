@@ -25,96 +25,96 @@ const FRQ_PILOT_COURSES = [
 ];
 
 const FRQ_COURSES = [
-  { id: "ap-world-history", name: "AP World History: Modern" },
-  { id: "ap-us-history", name: "AP United States History" },
-  { id: "ap-chemistry", name: "AP Chemistry" },
-  { id: "ap-calculus-ab", name: "AP Calculus AB" },
-  { id: "ap-calculus-bc", name: "AP Calculus BC" },
-  { id: "ap-statistics", name: "AP Statistics" },
+  { id: "ap-world-history", name: "AP World History: Modern", get label() { return t("frq_0105"); } },
+  { id: "ap-us-history", name: "AP United States History", get label() { return t("frq_0106"); } },
+  { id: "ap-chemistry", name: "AP Chemistry", get label() { return t("frq_0107"); } },
+  { id: "ap-calculus-ab", name: "AP Calculus AB", get label() { return t("frq_0108"); } },
+  { id: "ap-calculus-bc", name: "AP Calculus BC", get label() { return t("frq_0109"); } },
+  { id: "ap-statistics", name: "AP Statistics", get label() { return t("frq_0110"); } },
 ];
 
 const HISTORY_DBQ = {
   id: "dbq",
-  label: t("frq_0001"),
+  get label() { return t("frq_0001"); },
   max: 7,
   criteria: [
-    { label: t("frq_0002"), points: 1, description: t("frq_0047") },
-    { label: t("frq_0003"), points: 1, description: t("frq_0048") },
-    { label: t("frq_0004"), points: 2, description: t("frq_0049") },
-    { label: t("frq_0005"), points: 1, description: t("frq_0050") },
-    { label: t("frq_0006"), points: 1, description: t("frq_0051") },
-    { label: t("frq_0007"), points: 1, description: t("frq_0052") },
+    { get label() { return t("frq_0002"); }, points: 1, get description() { return t("frq_0047"); } },
+    { get label() { return t("frq_0003"); }, points: 1, get description() { return t("frq_0048"); } },
+    { get label() { return t("frq_0004"); }, points: 2, get description() { return t("frq_0049"); } },
+    { get label() { return t("frq_0005"); }, points: 1, get description() { return t("frq_0050"); } },
+    { get label() { return t("frq_0006"); }, points: 1, get description() { return t("frq_0051"); } },
+    { get label() { return t("frq_0007"); }, points: 1, get description() { return t("frq_0052"); } },
   ],
 };
 
 const HISTORY_LEQ = {
   id: "leq",
-  label: t("frq_0008"),
+  get label() { return t("frq_0008"); },
   max: 6,
   criteria: [
-    { label: t("frq_0009"), points: 1, description: t("frq_0047") },
-    { label: t("frq_0010"), points: 1, description: t("frq_0048") },
-    { label: t("frq_0011"), points: 2, description: t("frq_0053") },
-    { label: t("frq_0012"), points: 1, description: t("frq_0054") },
-    { label: t("frq_0013"), points: 1, description: t("frq_0052") },
+    { get label() { return t("frq_0009"); }, points: 1, get description() { return t("frq_0047"); } },
+    { get label() { return t("frq_0010"); }, points: 1, get description() { return t("frq_0048"); } },
+    { get label() { return t("frq_0011"); }, points: 2, get description() { return t("frq_0053"); } },
+    { get label() { return t("frq_0012"); }, points: 1, get description() { return t("frq_0054"); } },
+    { get label() { return t("frq_0013"); }, points: 1, get description() { return t("frq_0052"); } },
   ],
 };
 
 const HISTORY_SAQ = {
   id: "saq",
-  label: t("frq_0014"),
+  get label() { return t("frq_0014"); },
   max: 3,
   criteria: [
-    { label: t("frq_0015"), points: 1, description: t("frq_0055", { part: "A" }) },
-    { label: t("frq_0016"), points: 1, description: t("frq_0055", { part: "B" }) },
-    { label: t("frq_0017"), points: 1, description: t("frq_0055", { part: "C" }) },
+    { get label() { return t("frq_0015"); }, points: 1, get description() { return t("frq_0055", { part: "A" }); } },
+    { get label() { return t("frq_0016"); }, points: 1, get description() { return t("frq_0055", { part: "B" }); } },
+    { get label() { return t("frq_0017"); }, points: 1, get description() { return t("frq_0055", { part: "C" }); } },
   ],
 };
 
 const CHEMISTRY_LONG = {
   id: "long",
-  label: t("frq_0018"),
+  get label() { return t("frq_0018"); },
   max: 10,
   criteria: [
-    { label: t("frq_0019"), points: 3, description: t("frq_0056") },
-    { label: t("frq_0020"), points: 4, description: t("frq_0057") },
-    { label: t("frq_0021"), points: 2, description: t("frq_0058") },
-    { label: t("frq_0022"), points: 1, description: t("frq_0059") },
+    { get label() { return t("frq_0019"); }, points: 3, get description() { return t("frq_0056"); } },
+    { get label() { return t("frq_0020"); }, points: 4, get description() { return t("frq_0057"); } },
+    { get label() { return t("frq_0021"); }, points: 2, get description() { return t("frq_0058"); } },
+    { get label() { return t("frq_0022"); }, points: 1, get description() { return t("frq_0059"); } },
   ],
 };
 
 const CHEMISTRY_SHORT = {
   id: "short",
-  label: t("frq_0023"),
+  get label() { return t("frq_0023"); },
   max: 4,
   criteria: [
-    { label: t("frq_0024"), points: 1, description: t("frq_0060") },
-    { label: t("frq_0025"), points: 2, description: t("frq_0061") },
-    { label: t("frq_0026"), points: 1, description: t("frq_0059") },
+    { get label() { return t("frq_0024"); }, points: 1, get description() { return t("frq_0060"); } },
+    { get label() { return t("frq_0025"); }, points: 2, get description() { return t("frq_0061"); } },
+    { get label() { return t("frq_0026"); }, points: 1, get description() { return t("frq_0059"); } },
   ],
 };
 
 const CALCULUS_FRQ = {
   id: "frq",
-  label: t("frq_0027"),
+  get label() { return t("frq_0027"); },
   max: 9,
   criteria: [
-    { label: t("frq_0028"), points: 2, description: t("frq_0062") },
-    { label: t("frq_0029"), points: 4, description: t("frq_0063") },
-    { label: t("frq_0030"), points: 2, description: t("frq_0064") },
-    { label: t("frq_0031"), points: 1, description: t("frq_0065") },
+    { get label() { return t("frq_0028"); }, points: 2, get description() { return t("frq_0062"); } },
+    { get label() { return t("frq_0029"); }, points: 4, get description() { return t("frq_0063"); } },
+    { get label() { return t("frq_0030"); }, points: 2, get description() { return t("frq_0064"); } },
+    { get label() { return t("frq_0031"); }, points: 1, get description() { return t("frq_0065"); } },
   ],
 };
 
 const STATISTICS_FRQ = {
   id: "frq",
-  label: t("frq_0032"),
+  get label() { return t("frq_0032"); },
   max: 10,
   criteria: [
-    { label: t("frq_0033"), points: 3, description: t("frq_0066") },
-    { label: t("frq_0034"), points: 2, description: t("frq_0067") },
-    { label: t("frq_0035"), points: 3, description: t("frq_0068") },
-    { label: t("frq_0036"), points: 2, description: t("frq_0069") },
+    { get label() { return t("frq_0033"); }, points: 3, get description() { return t("frq_0066"); } },
+    { get label() { return t("frq_0034"); }, points: 2, get description() { return t("frq_0067"); } },
+    { get label() { return t("frq_0035"); }, points: 3, get description() { return t("frq_0068"); } },
+    { get label() { return t("frq_0036"); }, points: 2, get description() { return t("frq_0069"); } },
   ],
 };
 
@@ -130,14 +130,14 @@ const FRQ_PRESETS = {
 const GRADED_BY = ["self", "ai", "ai-edited"];
 
 const RUBRIC_CATEGORIES = [
-  { id: "thesis", label: t("frq_0037") },
-  { id: "evidence", label: t("frq_0038") },
-  { id: "reasoning", label: t("frq_0039") },
-  { id: "calculation", label: t("frq_0040") },
-  { id: "units", label: t("frq_0041") },
-  { id: "notation", label: t("frq_0042") },
-  { id: "communication", label: t("frq_0043") },
-  { id: "other", label: t("frq_0044") },
+  { id: "thesis", get label() { return t("frq_0037"); } },
+  { id: "evidence", get label() { return t("frq_0038"); } },
+  { id: "reasoning", get label() { return t("frq_0039"); } },
+  { id: "calculation", get label() { return t("frq_0040"); } },
+  { id: "units", get label() { return t("frq_0041"); } },
+  { id: "notation", get label() { return t("frq_0042"); } },
+  { id: "communication", get label() { return t("frq_0043"); } },
+  { id: "other", get label() { return t("frq_0044"); } },
 ];
 const RUBRIC_CATEGORY_IDS = RUBRIC_CATEGORIES.map((category) => category.id);
 
@@ -175,13 +175,13 @@ function normalizeRubricCategory(value, label, description) {
   const explicit = rubricCategoryId(value);
   if (explicit) return explicit;
   const text = `${str(label)} ${str(description)}`.toLowerCase();
-  if (/\bunits?\b|significant figures|sig\.? ?figs?/.test(text)) return "units";
-  if (/\bnotation\b|symbol|graph label|axis/.test(text)) return "notation";
-  if (/\bcalculation\b|compute|numerical|arithmetic|\banswer\b/.test(text)) return "calculation";
-  if (/\bthesis\b|\bclaim\b/.test(text)) return "thesis";
-  if (/\bcontext\b|\bevidence\b|\bdocuments?\b|\bsourcing\b|\bsource\b/.test(text)) return "evidence";
-  if (/\breasoning\b|\bexplanation\b|justif|\bcomplexity\b|\bprinciples?\b|\bmethod\b|\bconditions?\b|\bsetup\b|supporting work/.test(text)) return "reasoning";
-  if (/\bcommunication\b|clarity|\bconclusion\b|interpretation/.test(text)) return "communication";
+  if (/\bunits?\b|significant figures|sig\.? ?figs?|\bunidades?\b|cifras significativas/.test(text)) return "units";
+  if (/\bnotation\b|symbol|graph label|axis|\bnotaci[oó]n\b|\bs[ií]mbolo|\beje\b/.test(text)) return "notation";
+  if (/\bcalculation\b|compute|numerical|arithmetic|\banswer\b|\bc[aá]lculo\b|\bcalcular\b|num[eé]ric|aritm[eé]tic/.test(text)) return "calculation";
+  if (/\bthesis\b|\bclaim\b|\btesis\b|\bafirmaci[oó]n\b|\bpostura\b/.test(text)) return "thesis";
+  if (/\bcontext\b|\bevidence\b|\bdocuments?\b|\bsourcing\b|\bsource\b|\bcontexto\b|\bevidencia\b|\bdocumentos?\b|\bfuentes?\b|\bprocedencia\b|\bpruebas?\b/.test(text)) return "evidence";
+  if (/\breasoning\b|\bexplanation\b|justif|\bcomplexity\b|\bprinciples?\b|\bmethod\b|\bconditions?\b|\bsetup\b|supporting work|\brazonamiento\b|\bexplicaci[oó]n\b|\bcomplejidad\b|\bprincipios?\b|\bm[eé]todo\b|\bcondiciones?\b|\bplanteamiento\b|\bplantea\b|\bdesarrollo\b|\bprocedimiento\b/.test(text)) return "reasoning";
+  if (/\bcommunication\b|clarity|\bconclusion\b|interpretation|\bcomunicaci[oó]n\b|claridad|\bconclusi[oó]n\b|interpretaci[oó]n/.test(text)) return "communication";
   return "other";
 }
 

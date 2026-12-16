@@ -799,5 +799,139 @@
     "es": "Detalles del curso",
     "ctx": "course card description fallback",
     "vars": []
+  },
+  "calendar-settings_0133": {
+    "en": "Version {version}. ",
+    "es": "Versión {version}. ",
+    "ctx": "about card version prefix",
+    "vars": [
+      "version"
+    ]
+  },
+  "calendar-settings_0134": {
+    "en": "Pill badge",
+    "es": "Etiqueta en píldora",
+    "ctx": "gap style dropdown option",
+    "vars": []
+  },
+  "calendar-settings_0135": {
+    "en": "Dashed line",
+    "es": "Línea discontinua",
+    "ctx": "gap style dropdown option",
+    "vars": []
+  },
+  "calendar-settings_0136": {
+    "en": "Timeline card",
+    "es": "Tarjeta en la línea de tiempo",
+    "ctx": "gap style dropdown option",
+    "vars": []
+  },
+  "calendar-settings_0137": {
+    "en": "Monday",
+    "es": "Lunes",
+    "ctx": "first day of week dropdown option",
+    "vars": []
+  },
+  "calendar-settings_0138": {
+    "en": "Sunday",
+    "es": "Domingo",
+    "ctx": "first day of week dropdown option",
+    "vars": []
+  },
+  "calendar-settings_0139": {
+    "en": "24-hour",
+    "es": "24 horas",
+    "ctx": "time format dropdown option",
+    "vars": []
+  },
+  "calendar-settings_0140": {
+    "en": "12-hour",
+    "es": "12 horas",
+    "ctx": "time format dropdown option",
+    "vars": []
+  },
+  "calendar-settings_0141": {
+    "en": "☕ Coffee cup",
+    "es": "☕ Taza de café",
+    "ctx": "break icon dropdown label",
+    "vars": []
+  },
+  "calendar-settings_0142": {
+    "en": "🍔 Food / lunch",
+    "es": "🍔 Comida / almuerzo",
+    "ctx": "break icon dropdown label",
+    "vars": []
+  },
+  "calendar-settings_0143": {
+    "en": "⏸️ Pause",
+    "es": "⏸️ Pausa",
+    "ctx": "break icon dropdown label",
+    "vars": []
+  },
+  "calendar-settings_0144": {
+    "en": "⏳ Hourglass",
+    "es": "⏳ Reloj de arena",
+    "ctx": "break icon dropdown label",
+    "vars": []
+  },
+  "calendar-settings_0145": {
+    "en": "🚶 Walking",
+    "es": "🚶 Caminando",
+    "ctx": "break icon dropdown label",
+    "vars": []
+  },
+  "calendar-settings_0146": {
+    "en": "📖 Reading / book",
+    "es": "📖 Lectura / libro",
+    "ctx": "break icon dropdown label",
+    "vars": []
+  },
+  "calendar-settings_0147": {
+    "en": "🎵 Music",
+    "es": "🎵 Música",
+    "ctx": "break icon dropdown label",
+    "vars": []
+  },
+  "calendar-settings_0148": {
+    "en": "☀️ Sun",
+    "es": "☀️ Sol",
+    "ctx": "break icon dropdown label",
+    "vars": []
+  },
+  "calendar-settings_0149": {
+    "en": "🌙 Moon",
+    "es": "🌙 Luna",
+    "ctx": "break icon dropdown label",
+    "vars": []
+  },
+  "calendar-settings_0150": {
+    "en": "✨ Sparkles",
+    "es": "✨ Destellos",
+    "ctx": "break icon dropdown label",
+    "vars": []
+  },
+  "calendar-settings_0151": {
+    "en": "🔋 Recharging",
+    "es": "🔋 Recargando",
+    "ctx": "break icon dropdown label",
+    "vars": []
+  },
+  "calendar-settings_0152": {
+    "en": "⏰ Clock",
+    "es": "⏰ Reloj",
+    "ctx": "break icon dropdown label",
+    "vars": []
+  },
+  "calendar-settings_0153": {
+    "en": "🍃 Leaf",
+    "es": "🍃 Hoja",
+    "ctx": "break icon dropdown label",
+    "vars": []
+  },
+  "calendar-settings_0154": {
+    "en": "😊 Relax",
+    "es": "😊 Relajarse",
+    "ctx": "break icon dropdown label",
+    "vars": []
   }
 }

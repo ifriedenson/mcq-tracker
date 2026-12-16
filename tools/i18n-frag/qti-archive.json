@@ -1,1 +1,14 @@
-{}
+{
+  "qti-archive_0001": {
+    "en": "That QTI archive has no quiz .xml file inside it.",
+    "es": "Ese archivo QTI no contiene ningún archivo .xml de cuestionario.",
+    "ctx": "thrown error @20",
+    "vars": []
+  },
+  "qti-archive_0002": {
+    "en": "No QTI questions with a correct answer were found in that archive.",
+    "es": "No se encontraron preguntas QTI con una respuesta correcta en ese archivo.",
+    "ctx": "errors.push @33",
+    "vars": []
+  }
+}

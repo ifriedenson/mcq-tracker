@@ -9,6 +9,7 @@
  */
 const { parseHistory } = require("./stats");
 const { addDays, fmtDate, str } = require("./util");
+const { t, tp } = require("./strings");
 
 const DEFAULT_QUICK_ADAPTIVE = {
   enabled: false,
@@ -114,7 +115,7 @@ function adaptiveSessionValue(questions, opts) {
   const unchanged = { enabled: settings.enabled, value: base, base, kind, band: "steady", reason: "", metrics };
   if (!settings.enabled) return unchanged;
   if (metrics.attempts < 8) {
-    return { ...unchanged, reason: "Not enough recent attempts to adapt yet; using your chosen length." };
+    return { ...unchanged, reason: t("adaptive-session_0001") };
   }
 
   const accuracy = metrics.accuracy === null ? 0 : metrics.accuracy;
@@ -134,9 +135,9 @@ function adaptiveSessionValue(questions, opts) {
     kind === "count"
       ? clampInt(raw, settings.minCount, settings.maxCount, base)
       : clampInt(raw, settings.minMinutes, settings.maxMinutes, base);
-  const skipText = metrics.skipped ? ` and ${metrics.skipped} logged skip${metrics.skipped === 1 ? "" : "s"}` : "";
-  const paceText = metrics.pace === null ? "" : `, ${Math.round(metrics.pace * 100)}% of target time`;
-  const reason = `${Math.round(accuracy * 100)}% recent accuracy${skipText}${paceText}.`;
+  const skipText = metrics.skipped ? tp("adaptive-session_0002", metrics.skipped, { count: metrics.skipped }) : "";
+  const paceText = metrics.pace === null ? "" : t("adaptive-session_0003", { pace: Math.round(metrics.pace * 100) });
+  const reason = `${t("adaptive-session_0004", { accuracy: Math.round(accuracy * 100) })}${skipText}${paceText}.`;
   return { enabled: true, value, base, kind, band, reason, metrics };
 }
 

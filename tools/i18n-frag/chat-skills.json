@@ -1,1 +1,28 @@
-{}
+{
+  "chat-skills_0001": {
+    "en": "{path} could not be read",
+    "es": "No se pudo leer {path}",
+    "ctx": "skill read warning",
+    "vars": [
+      "path"
+    ]
+  },
+  "chat-skills_0002": {
+    "en": "Untitled skill",
+    "es": "Habilidad sin título",
+    "ctx": "fallback skill name",
+    "vars": []
+  },
+  "chat-skills_0003": {
+    "en": "New skill",
+    "es": "Nueva habilidad",
+    "ctx": "fallback skill file name",
+    "vars": []
+  },
+  "chat-skills_0004": {
+    "en": "Write the Study agent instruction here. This body is added to the chat only while Include skills is on.",
+    "es": "Escribe aquí la instrucción del Agente de estudio. Este cuerpo se añade al chat solo mientras «Incluir habilidades» esté activado.",
+    "ctx": "new skill note template",
+    "vars": []
+  }
+}

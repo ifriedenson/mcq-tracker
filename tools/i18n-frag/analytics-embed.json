@@ -768,5 +768,138 @@
     "vars": [
       "count"
     ]
+  },
+  "analytics-embed_0026": {
+    "en": "Attempts",
+    "ctx": "stats tile @92",
+    "vars": [],
+    "es": "Intentos"
+  },
+  "analytics-embed_0027": {
+    "en": "{seen} of {notes} questions tried",
+    "ctx": "stats hint @93",
+    "vars": [
+      "seen",
+      "notes"
+    ],
+    "es": "{seen} de {notes} preguntas intentadas"
+  },
+  "analytics-embed_0028": {
+    "en": "Accuracy",
+    "ctx": "stats tile @94",
+    "vars": [],
+    "es": "Precisión"
+  },
+  "analytics-embed_0029": {
+    "en": "{time} per question",
+    "ctx": "stats hint @94",
+    "vars": [
+      "time"
+    ],
+    "es": "{time} por pregunta"
+  },
+  "analytics-embed_0030": {
+    "en": "No attempts yet",
+    "ctx": "stats hint @94",
+    "vars": [],
+    "es": "Aún no hay intentos"
+  },
+  "analytics-embed_0031": {
+    "en": "Study today",
+    "ctx": "stats tile @95",
+    "vars": [],
+    "es": "Estudio hoy"
+  },
+  "analytics-embed_0032.one": {
+    "en": "{count} day streak",
+    "ctx": "stats hint @95",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} día de racha"
+  },
+  "analytics-embed_0032.other": {
+    "en": "{count} day streak",
+    "ctx": "stats hint @95",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} días de racha"
+  },
+  "analytics-embed_0033": {
+    "en": "Cards due",
+    "ctx": "stats tile @96",
+    "vars": [],
+    "es": "Tarjetas pendientes"
+  },
+  "analytics-embed_0034.one": {
+    "en": "{count} cards in decks",
+    "ctx": "stats hint @96",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} tarjeta en los mazos"
+  },
+  "analytics-embed_0034.other": {
+    "en": "{count} cards in decks",
+    "ctx": "stats hint @96",
+    "vars": [
+      "count"
+    ],
+    "es": "{count} tarjetas en los mazos"
+  },
+  "analytics-embed_0035": {
+    "en": "Logged skips",
+    "ctx": "stats tile @97",
+    "vars": [],
+    "es": "Repasos omitidos"
+  },
+  "analytics-embed_0036": {
+    "en": "Not counted as wrong",
+    "ctx": "stats hint @97",
+    "vars": [],
+    "es": "No cuenta como error"
+  },
+  "analytics-embed_0037": {
+    "en": "None logged",
+    "ctx": "stats hint @97",
+    "vars": [],
+    "es": "Ninguna registrada"
+  },
+  "analytics-embed_0038": {
+    "en": "Exam today",
+    "ctx": "exam kicker @362",
+    "vars": [],
+    "es": "Examen hoy"
+  },
+  "analytics-embed_0039.one": {
+    "en": "{count} day away",
+    "ctx": "exam kicker @362",
+    "vars": [
+      "count"
+    ],
+    "es": "Falta {count} día"
+  },
+  "analytics-embed_0039.other": {
+    "en": "{count} days away",
+    "ctx": "exam kicker @362",
+    "vars": [
+      "count"
+    ],
+    "es": "Faltan {count} días"
+  },
+  "analytics-embed_0040": {
+    "en": "No study activity for {course} yet.",
+    "ctx": "empty embed @477",
+    "vars": [
+      "course"
+    ],
+    "es": "Aún no hay actividad de estudio en {course}."
+  },
+  "analytics-embed_0041": {
+    "en": "No study activity yet.",
+    "ctx": "empty embed @477",
+    "vars": [],
+    "es": "Aún no hay actividad de estudio."
   }
 }

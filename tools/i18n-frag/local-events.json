@@ -42,9 +42,9 @@
     "es": "Otro"
   },
   "local-events_0008": {
-    "en": "none",
-    "ctx": "prop text : @101",
+    "en": "Untitled event",
+    "ctx": "default event title @119",
     "vars": [],
-    "es": "ninguno"
+    "es": "Evento sin título"
   }
 }

@@ -33,17 +33,17 @@ const { t, tp } = require("./strings");
 
 const TYPES = ["assertion", "correction", "evidence", "branch"];
 const ASSERTION_ANSWERS = [
-  { value: "explains", label: t("quiz-maker_0001") },
-  { value: "true-no-explain", label: t("quiz-maker_0002") },
-  { value: "assertion-only", label: t("quiz-maker_0003") },
-  { value: "reason-only", label: t("quiz-maker_0004") },
-  { value: "both-false", label: t("quiz-maker_0005") },
+  { value: "explains", get label() { return t("quiz-maker_0001"); } },
+  { value: "true-no-explain", get label() { return t("quiz-maker_0002"); } },
+  { value: "assertion-only", get label() { return t("quiz-maker_0003"); } },
+  { value: "reason-only", get label() { return t("quiz-maker_0004"); } },
+  { value: "both-false", get label() { return t("quiz-maker_0005"); } },
 ];
 const TYPE_LABELS = {
-  assertion: "Assertion and reason",
-  correction: "Error correction",
-  evidence: "Evidence selection",
-  branch: "Branching scenario",
+  get assertion() { return t("quiz-maker_0011"); },
+  get correction() { return t("quiz-maker_0012"); },
+  get evidence() { return t("quiz-maker_0013"); },
+  get branch() { return t("quiz-maker_0014"); },
 };
 const TYPE_LABEL_KEYS = {
   assertion: "quiz-maker_0011",
@@ -184,24 +184,24 @@ function parseQuizMakerBlock(source) {
     const issues = [];
     const normalizedPrompt = clean(prompt);
     const normalizedChoices = choices.filter((choice) => clean(choice.text));
-    if (!type) issues.push("Add a Type: assertion, correction, evidence or branch line.");
-    if (!normalizedPrompt) issues.push("Add a question, assertion, statement or scenario.");
+    if (!type) issues.push(t("quiz-maker_0021"));
+    if (!normalizedPrompt) issues.push(t("quiz-maker_0022"));
     let normalizedAnswer = answer;
     if (type === "assertion") {
       const assertionAnswer = normalizeAssertionAnswer(answer);
-      if (!assertionAnswer) issues.push("Add an Answer line: explains, true-no-explain, assertion-only, reason-only or both-false.");
+      if (!assertionAnswer) issues.push(t("quiz-maker_0023"));
       normalizedAnswer = assertionAnswer;
-      if (!reason) issues.push("Assertion questions need a Reason line.");
+      if (!reason) issues.push(t("quiz-maker_0024"));
     } else if (type === "correction") {
-      if (!normalizedAnswer) issues.push("Correction questions need an Answer line with the correction.");
+      if (!normalizedAnswer) issues.push(t("quiz-maker_0025"));
     } else if (type === "evidence") {
-      if (normalizedChoices.length < 2) issues.push("Evidence questions need at least two lettered choices.");
+      if (normalizedChoices.length < 2) issues.push(t("quiz-maker_0026"));
       const byText = normalizedChoices.find((choice) => clean(choice.text).toLowerCase() === clean(answer).toLowerCase());
       const letter = clean(answer).toUpperCase().match(/^[A-H]/);
       normalizedAnswer = byText ? byText.letter : letter && normalizedChoices.some((choice) => choice.letter === letter[0]) ? letter[0] : "";
-      if (!normalizedAnswer) issues.push("Evidence answers need the letter of a listed choice.");
+      if (!normalizedAnswer) issues.push(t("quiz-maker_0027"));
     } else if (type === "branch") {
-      if (normalizedChoices.length < 1) issues.push("Branching scenarios need at least one lettered choice.");
+      if (normalizedChoices.length < 1) issues.push(t("quiz-maker_0028"));
       normalizedAnswer = "";
       for (const choice of normalizedChoices) {
         if (!outcomes[choice.letter]) outcomes[choice.letter] = choice.outcome || choice.text;
@@ -219,11 +219,11 @@ function parseQuizMakerBlock(source) {
       issues,
     });
   }
-  const blockIssues = questions.length ? [] : ["Add at least one question separated by ---."];
+  const blockIssues = questions.length ? [] : [t("quiz-maker_0029")];
   return {
-    pack: pack || "Quiz Maker pack",
+    pack: pack || t("quiz-maker_0030"),
     questions,
-    issues: blockIssues.concat(questions.flatMap((question, index) => question.issues.map((issue) => `Question ${index + 1}: ${issue}`))),
+    issues: blockIssues.concat(questions.flatMap((question, index) => question.issues.map((issue) => t("quiz-maker_0031", { number: index + 1, issue })))),
   };
 }
 

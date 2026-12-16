@@ -32,13 +32,13 @@ class LinkReportModal extends QtModal {
     contentEl.createEl("h3", { text: t("canvas-auto-link-view_0002") });
     contentEl.createEl("p", { cls: "setting-item-description", text: this.report.summary });
 
-    this.section(contentEl, "Proposed", this.report.proposals, (row) => row.fromLabel + " → " + row.toLabel + " (" + row.reason + ")");
-    this.section(contentEl, "Ambiguous, not linked", skipped.ambiguous, (row) =>
-      row.fromLabel + " mentions \"" + row.title + "\" but " + row.candidates.join(" and ") + " share that title"
+    this.section(contentEl, t("canvas-auto-link-view_0005"), this.report.proposals, (row) => row.fromLabel + " → " + row.toLabel + " (" + row.reason + ")");
+    this.section(contentEl, t("canvas-auto-link-view_0006"), skipped.ambiguous, (row) =>
+      t("canvas-auto-link-view_0007", { from: row.fromLabel, title: row.title, candidates: row.candidates.join(t("canvas-auto-link-view_0008")) })
     );
-    this.section(contentEl, "Unresolved links", skipped.unresolved, (row) => row.fromLabel + " links [[" + row.title + "]] but nothing on the board matches it");
-    this.section(contentEl, "Already linked", skipped.existing, (row) => row.fromLabel + " → " + row.toLabel);
-    this.section(contentEl, "Linked to itself", skipped.self, (row) => row.fromLabel + " ([" + row.title + "])");
+    this.section(contentEl, t("canvas-auto-link-view_0009"), skipped.unresolved, (row) => t("canvas-auto-link-view_0010", { from: row.fromLabel, title: row.title }));
+    this.section(contentEl, t("canvas-auto-link-view_0011"), skipped.existing, (row) => row.fromLabel + " → " + row.toLabel);
+    this.section(contentEl, t("canvas-auto-link-view_0012"), skipped.self, (row) => t("canvas-auto-link-view_0013", { from: row.fromLabel, title: row.title }));
 
     if (!this.report.proposals.length) {
       contentEl.createDiv({ cls: "qt-hint", text: t("canvas-auto-link-view_0003") });

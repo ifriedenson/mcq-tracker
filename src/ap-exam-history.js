@@ -8,6 +8,7 @@
  */
 const { localDate, str } = require("./util");
 const { normalizeCutoffs, profileById } = require("./ap-score");
+const { t } = require("./strings");
 
 const AP_EXAM_TYPE = "ap_practice_exam";
 const AP_EXAM_FOLDER = "AP practice exams";
@@ -48,10 +49,10 @@ function isApExamNote(fm) {
 }
 
 const WRITTEN_LABELS = {
-  frq: "Free response",
-  saq: "Short answer",
-  dbq: "Document-based question",
-  leq: "Long essay",
+  get frq() { return t("ap-exam-history_0001"); },
+  get saq() { return t("ap-exam-history_0002"); },
+  get dbq() { return t("ap-exam-history_0003"); },
+  get leq() { return t("ap-exam-history_0004"); },
 };
 
 function writtenSectionLabel(id) {
@@ -126,17 +127,17 @@ function buildApExamNote(profile, result, cutoffs, takenOn) {
   lines.push("---");
   for (const [key, value] of Object.entries(fm)) lines.push(`${key}: ${typeof value === "number" ? value : yamlScalar(value)}`);
   lines.push("---", "");
-  lines.push(`# AP practice exam: ${fm.course}`, "");
-  lines.push("> Unofficial practice estimate. This is not a College Board score, and the cut scores are editable practice defaults.");
+  lines.push(t("ap-exam-history_0005", { course: fm.course }), "");
+  lines.push(t("ap-exam-history_0006"));
   lines.push("");
-  lines.push(`- **Date:** ${fm.taken_on}`);
-  lines.push(`- **Course:** ${fm.course} (${fm.exam_year})`);
-  lines.push(`- **Composite:** ${numberText(fm.composite)}%`);
-  lines.push(`- **Estimated score:** ${fm.estimated_ap_score} (likely band ${range})`);
+  lines.push(t("ap-exam-history_0007", { date: fm.taken_on }));
+  lines.push(t("ap-exam-history_0008", { course: fm.course, year: fm.exam_year }));
+  lines.push(t("ap-exam-history_0009", { composite: numberText(fm.composite) }));
+  lines.push(t("ap-exam-history_0010", { score: fm.estimated_ap_score, range }));
   lines.push("");
-  lines.push("## Sections");
+  lines.push(t("ap-exam-history_0011"));
   lines.push("");
-  lines.push("| Section | Weight | Points | Percent |");
+  lines.push(t("ap-exam-history_0012"));
   lines.push("| --- | ---: | ---: | ---: |");
   for (const section of result.sections) {
     lines.push(`| ${section.label} | ${Math.round(Number(section.weight) * 100)}% | ${numberText(section.earned)} / ${numberText(section.max)} | ${numberText(section.percent)}% |`);
@@ -144,24 +145,24 @@ function buildApExamNote(profile, result, cutoffs, takenOn) {
   lines.push("");
   const written = result.sections.filter((section) => section.id !== "mcq" && Array.isArray(section.parts) && section.parts.some((part) => part.earned !== null));
   if (written.length) {
-    lines.push("## Written scores");
+    lines.push(t("ap-exam-history_0013"));
     lines.push("");
-    lines.push("| Section | Question | Earned / max |");
+    lines.push(t("ap-exam-history_0014"));
     lines.push("| --- | --- | ---: |");
     for (const section of written) {
       for (const part of section.parts) lines.push(`| ${section.label} | ${part.label} | ${part.earned === null ? "—" : numberText(part.earned)} / ${numberText(part.max)} |`);
     }
     lines.push("");
   }
-  lines.push("## Practice cut scores");
+  lines.push(t("ap-exam-history_0015"));
   lines.push("");
-  lines.push("| AP score | Minimum composite |");
+  lines.push(t("ap-exam-history_0016"));
   lines.push("| ---: | ---: |");
   for (const score of [5, 4, 3, 2]) lines.push(`| ${score} | ${numberText(fm[`cut_score_${score}`])}% |`);
   lines.push("");
-  lines.push("## Notes");
+  lines.push(t("ap-exam-history_0017"));
   lines.push("");
-  lines.push("Add what to review before the next attempt.");
+  lines.push(t("ap-exam-history_0018"));
   lines.push("");
 
   const title = `${fm.taken_on} ${fm.course} ${numberText(fm.composite)}`;
@@ -250,7 +251,7 @@ function apExamTrend(entries) {
       });
     }
   }
-  const writtenLabel = latest && (latest.writtenSections || []).length > 1 ? "Written" : "FRQ";
+  const writtenLabel = latest && (latest.writtenSections || []).length > 1 ? t("ap-exam-history_0019") : "FRQ";
   return {
     count: newest.length,
     latest,

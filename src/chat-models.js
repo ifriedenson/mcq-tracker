@@ -9,6 +9,7 @@
  * request. No provider, key or model is invented here.
  */
 const { str } = require("./util");
+const { t } = require("./strings");
 
 const MAX_MODEL_ID = 200;
 const MAX_COMMAND_MODELS = 80;
@@ -94,13 +95,13 @@ function modelChoices(options) {
 function modelAvailability(requested, options) {
   const opts = options || {};
   const model = normalizeModel(requested);
-  if (!model) return { ok: false, reason: "no model name" };
+  if (!model) return { ok: false, reason: t("chat-models_0001") };
   if (str(opts.backend).trim() === "opencode" && !/^[^/\s]+\/[^/\s]+$/.test(model)) {
-    return { ok: false, reason: "OpenCode models must be written provider/model" };
+    return { ok: false, reason: t("chat-models_0002") };
   }
   const available = availableList(opts.availableModels);
   if (available.length && !available.includes(model)) {
-    return { ok: false, reason: "not in the provider's fetched model list" };
+    return { ok: false, reason: t("chat-models_0003") };
   }
   return { ok: true, reason: "" };
 }
@@ -142,15 +143,15 @@ function resolveChatModel(options) {
 }
 
 function modelSourceLabel(source) {
-  if (source === "chat") return "chat override";
-  if (source === "command") return "command override";
-  if (source === "global") return "global chat model";
-  return "provider default";
+  if (source === "chat") return t("chat-models_0004");
+  if (source === "command") return t("chat-models_0005");
+  if (source === "global") return t("chat-models_0006");
+  return t("chat-models_0007");
 }
 
 function effectiveModelLabel(plan) {
   const model = plan && plan.model ? plan.model : "";
-  return model || "provider default";
+  return model || t("chat-models_0007");
 }
 
 module.exports = {

@@ -234,5 +234,29 @@
     "vars": [
       "count"
     ]
+  },
+  "simple-note-quiz-modal_0031": {
+    "en": "Saving…",
+    "es": "Guardando…",
+    "ctx": "simple-note-quiz-modal",
+    "vars": []
+  },
+  "simple-note-quiz-modal_0032": {
+    "en": "Save marks",
+    "es": "Guardar marcas",
+    "ctx": "simple-note-quiz-modal",
+    "vars": []
+  },
+  "simple-note-quiz-modal_0033": {
+    "en": "Could not save the marks.",
+    "es": "No se pudieron guardar las marcas.",
+    "ctx": "simple-note-quiz-modal",
+    "vars": []
+  },
+  "simple-note-quiz-modal_0034": {
+    "en": "Could not clear the marks.",
+    "es": "No se pudieron borrar las marcas.",
+    "ctx": "simple-note-quiz-modal",
+    "vars": []
   }
 }

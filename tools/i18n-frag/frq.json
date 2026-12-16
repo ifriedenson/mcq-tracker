@@ -678,5 +678,41 @@
     "ctx": "fallback course name in knowledge rows",
     "vars": [],
     "es": "Respuesta libre"
+  },
+  "frq_0105": {
+    "en": "AP World History: Modern",
+    "es": "Historia universal moderna (AP)",
+    "ctx": "frq",
+    "vars": []
+  },
+  "frq_0106": {
+    "en": "AP United States History",
+    "es": "Historia de Estados Unidos (AP)",
+    "ctx": "frq",
+    "vars": []
+  },
+  "frq_0107": {
+    "en": "AP Chemistry",
+    "es": "Química AP",
+    "ctx": "frq",
+    "vars": []
+  },
+  "frq_0108": {
+    "en": "AP Calculus AB",
+    "es": "Cálculo AB",
+    "ctx": "frq",
+    "vars": []
+  },
+  "frq_0109": {
+    "en": "AP Calculus BC",
+    "es": "Cálculo BC",
+    "ctx": "frq",
+    "vars": []
+  },
+  "frq_0110": {
+    "en": "AP Statistics",
+    "es": "Estadística AP",
+    "ctx": "frq",
+    "vars": []
   }
 }

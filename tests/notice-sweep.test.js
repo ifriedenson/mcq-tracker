@@ -57,6 +57,8 @@ const NETWORK = [
   // errors are already human-readable (calendar download, AI answer check).
   't("calendar-view_0140")',
   't("plugin_0554")',
+  't("plugin_1051")',
+  't("quick-chat-modal_0009")',
 ];
 
 const en = require("../src/i18n-en.js");
@@ -94,4 +96,6 @@ test("notices: no plugin notice interpolates a raw exception again", () => {
   // The keyed exemptions above must stay the shared request-path messages.
   assert.equal(en["calendar-view_0140"], "Could not download that calendar.");
   assert.equal(en["plugin_0554"], "Could not verify that answer.");
+  assert.equal(en["plugin_1051"], "Text2Anki could not send the selection.");
+  assert.equal(en["quick-chat-modal_0009"], "Quick Chat could not send.");
 });

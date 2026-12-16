@@ -12,10 +12,10 @@ const { hasSecretStorage, selectPasswordSecret, storeSecretValue } = require("./
 const { t, tp } = require("./strings");
 
 const CARDS_TABS = [
-  { id: "decks", label: t("cards-settings_0186"), icon: "layers" },
-  { id: "review", label: t("cards-settings_0187"), icon: "repeat" },
-  { id: "sync", label: t("cards-settings_0188"), icon: "refresh-cw" },
-  { id: "about", label: t("cards-settings_0189"), icon: "info" },
+  { id: "decks", get label() { return t("cards-settings_0186"); }, icon: "layers" },
+  { id: "review", get label() { return t("cards-settings_0187"); }, icon: "repeat" },
+  { id: "sync", get label() { return t("cards-settings_0188"); }, icon: "refresh-cw" },
+  { id: "about", get label() { return t("cards-settings_0189"); }, icon: "info" },
 ];
 
 function renderCardsSettings(containerEl, plugin, redisplay, activeTab, setTab) {
@@ -120,7 +120,7 @@ function renderDecks(containerEl, plugin, redisplay) {
     .addButton((b) =>
       b.setButtonText(t("cards-settings_0051")).onClick(async () => {
         const n = await plugin.refreshPlainCards({ refresh: true });
-        new Notice(n ? `Found ${n} plain Markdown card${n === 1 ? "" : "s"}.` : "No plain Markdown cards found in that folder.");
+        new Notice(n ? tp("cards-settings_0211", n) : t("cards-settings_0212"));
       })
     );
 
@@ -133,7 +133,7 @@ function renderDecks(containerEl, plugin, redisplay) {
 
   for (const deck of decks) {
     const configured = (st.decks || []).find((d) => d.name.toLowerCase() === deck.name.toLowerCase());
-    const bits = [`${deck.total} card${deck.total === 1 ? "" : "s"}`, `${deck.due} due`, `${deck.fresh} new`];
+    const bits = [tp("cards-settings_0213", deck.total), tp("cards-settings_0214", deck.due), tp("cards-settings_0215", deck.fresh)];
     if (deck.course) bits.push(deck.course);
     const s = new Setting(containerEl).setName(deck.name).setDesc(bits.join(" · "));
     s.addText((field) =>

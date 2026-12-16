@@ -239,5 +239,79 @@
     "vars": [
       "path"
     ]
+  },
+  "ocr-modal_0038": {
+    "en": "This device cannot encode page images for the vision model.",
+    "es": "Este dispositivo no puede codificar imágenes de página para el modelo de visión.",
+    "ctx": "thrown error @bytesToBase64",
+    "vars": []
+  },
+  "ocr-modal_0039": {
+    "en": "No file chosen",
+    "es": "Ningún archivo elegido",
+    "ctx": "file picker desc @renderSetup",
+    "vars": []
+  },
+  "ocr-modal_0040": {
+    "en": "Provider: {provider}.",
+    "es": "Proveedor: {provider}.",
+    "ctx": "provider desc @renderSetup",
+    "vars": [
+      "provider"
+    ]
+  },
+  "ocr-modal_0041": {
+    "en": "Turn on AI features and use Direct AI to enable this.",
+    "es": "Activa las funciones de IA y usa IA directa para habilitar esto.",
+    "ctx": "provider off @renderSetup",
+    "vars": []
+  },
+  "ocr-modal_0042": {
+    "en": "I couldn't find that PDF in your vault.",
+    "es": "No encontré ese PDF en tu vault.",
+    "ctx": "missingMessage @readSource",
+    "vars": []
+  },
+  "ocr-modal_0043": {
+    "en": "Choose a PDF first.",
+    "es": "Elige primero un PDF.",
+    "ctx": "empty/notPdf message @readSource",
+    "vars": []
+  },
+  "ocr-modal_0044": {
+    "en": "Tick the disclosure first.",
+    "es": "Marca primero la casilla de consentimiento.",
+    "ctx": "renderError @start",
+    "vars": []
+  },
+  "ocr-modal_0045": {
+    "en": "Turn on AI features and choose Direct AI before using vision OCR.",
+    "es": "Activa las funciones de IA y elige IA directa antes de usar el OCR con visión.",
+    "ctx": "renderError @start",
+    "vars": []
+  },
+  "ocr-modal_0046": {
+    "en": "No pages were selected.",
+    "es": "No se seleccionó ninguna página.",
+    "ctx": "thrown error @start",
+    "vars": []
+  },
+  "ocr-modal_0047": {
+    "en": "The pages could not be read.",
+    "es": "No se pudieron leer las páginas.",
+    "ctx": "renderError @start",
+    "vars": []
+  },
+  "ocr-modal_0048": {
+    "en": "There is no OCR text to save.",
+    "es": "No hay texto OCR que guardar.",
+    "ctx": "renderError @save",
+    "vars": []
+  },
+  "ocr-modal_0049": {
+    "en": "The OCR note could not be saved.",
+    "es": "No se pudo guardar la nota OCR.",
+    "ctx": "renderError @save",
+    "vars": []
   }
 }

@@ -17,8 +17,8 @@ function renderNoteReviewSettings(containerEl, plugin, redisplay) {
   st.noteReviewDock = normalizeNoteReviewDockSettings(st.noteReviewDock);
   heading(
     containerEl,
-    "Note review",
-    "A grading bar docked under the open note. It reuses the whole-note queue and the same ladder, FSRS or SM-2 scheduler as the review modal; no second schedule is kept."
+    t("review-settings_0067"),
+    t("review-settings_0068")
   );
   new Setting(containerEl)
     .setName(t("review-settings_0006"))
@@ -127,8 +127,8 @@ function renderReviewCalendarSettings(containerEl, plugin, redisplay) {
   st.reviewCalendar = normalizeReviewCalendarSettings(st.reviewCalendar);
   heading(
     containerEl,
-    "Review calendar",
-    "A due-date calendar and next-7-day workload estimate for whole notes and cards. It reads next_review; imported .ics classes and exam-aware question scheduling are not involved."
+    t("review-settings_0069"),
+    t("review-settings_0070")
   );
   new Setting(containerEl)
     .setName(t("review-settings_0028"))
@@ -202,8 +202,8 @@ function renderStudyStatsSettings(containerEl, plugin, redisplay) {
   st.studyStats = normalizeStudyStatsSettings(st.studyStats);
   heading(
     containerEl,
-    "Study statistics",
-    "An Anki-style, read-only dashboard: true retention by card maturity, memory-now, interval/ease/stability/difficulty distributions, weekday rhythm, day detail and leeches."
+    t("review-settings_0071"),
+    t("review-settings_0072")
   );
   new Setting(containerEl)
     .setName(t("review-settings_0042"))
@@ -278,8 +278,8 @@ function renderLocalEventsSettings(containerEl, plugin, redisplay) {
   const st = plugin.settings;
   heading(
     containerEl,
-    "Local events",
-    "Your own calendar events, stored in plugin data. They are separate from imported .ics feeds and read-only Full Calendar notes; recurrence is expanded locally and no network request is made."
+    t("review-settings_0073"),
+    t("review-settings_0074")
   );
   new Setting(containerEl)
     .setName(t("review-settings_0055"))

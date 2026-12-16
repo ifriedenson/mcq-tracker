@@ -21,7 +21,9 @@
     "en": "Same as Obsidian ({lang})",
     "es": "Igual que Obsidian ({lang})",
     "ctx": "dropdown option",
-    "vars": ["lang"]
+    "vars": [
+      "lang"
+    ]
   },
   "language_english": {
     "en": "English",
@@ -31,7 +33,7 @@
   },
   "language_spanish": {
     "en": "Spanish (Español)",
-    "es": "Español (Spanish)",
+    "es": "Español",
     "ctx": "dropdown option",
     "vars": []
   },
@@ -39,6 +41,8 @@
     "en": "Language switched to {lang}.",
     "es": "Idioma cambiado a {lang}.",
     "ctx": "Notice",
-    "vars": ["lang"]
+    "vars": [
+      "lang"
+    ]
   }
 }

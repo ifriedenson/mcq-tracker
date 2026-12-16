@@ -1090,7 +1090,9 @@ class ChatPanel {
       this.budgetEl.createDiv({
         cls: "qt-chat-budget-error",
         text: t("chat-panel_0062", {
-          items: this.previewMissing.map((item) => `${item.kind} ${item.path} (${item.reason})`).join(", "),
+          items: this.previewMissing
+            .map((item) => `${item.kind === "folder" ? t("chat-panel_0294") : t("chat-panel_0295")} ${item.path} (${item.reason})`)
+            .join(", "),
         }),
       });
     }
@@ -1135,7 +1137,7 @@ class ChatPanel {
     }
     if (mention.missing.length) {
       const names = mention.missing
-        .map((item) => `${item.kind === "folder" ? "folder" : "note"} ${item.path} (${item.reason})`)
+        .map((item) => `${item.kind === "folder" ? t("chat-panel_0294") : t("chat-panel_0295")} ${item.path} (${item.reason})`)
         .join(", ");
       return {
         ok: false,
@@ -3026,7 +3028,7 @@ class ChatPanel {
       const link = item.createEl("a", {
         cls: "qt-agent-source",
         text: path,
-        attr: { href: "#", title: `Open ${path}` },
+        attr: { href: "#", title: t("chat-panel_0293", { path }) },
       });
       link.addEventListener("click", (event) => {
         if (event && typeof event.preventDefault === "function") event.preventDefault();

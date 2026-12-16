@@ -1,1 +1,388 @@
-{}
+{
+ "stem-diagrams_0001": {
+  "en": "The diagram could not be read.",
+  "es": "No se pudo leer el diagrama.",
+  "ctx": "stem diagrams",
+  "vars": []
+ },
+ "stem-diagrams_0003": {
+  "en": "The structure renderer produced an unsafe SVG.",
+  "es": "El renderizador de estructuras produjo un SVG no seguro.",
+  "ctx": "stem diagrams",
+  "vars": []
+ },
+ "stem-diagrams_0004": {
+  "en": "Add a SMILES structure or a chemical equation.",
+  "es": "Añade una estructura SMILES o una ecuación química.",
+  "ctx": "stem diagrams",
+  "vars": []
+ },
+ "stem-diagrams_0005": {
+  "en": "A chemistry diagram is limited to {max} characters.",
+  "es": "Un diagrama de química está limitado a {max} caracteres.",
+  "ctx": "stem diagrams",
+  "vars": [
+   "max"
+  ]
+ },
+ "stem-diagrams_0006": {
+  "en": "Put a SMILES structure on the first line.",
+  "es": "Pon la estructura SMILES en la primera línea.",
+  "ctx": "stem diagrams",
+  "vars": []
+ },
+ "stem-diagrams_0007": {
+  "en": "A chemistry block is limited to {max} equations.",
+  "es": "Un bloque de química está limitado a {max} ecuaciones.",
+  "ctx": "stem diagrams",
+  "vars": [
+   "max"
+  ]
+ },
+ "stem-diagrams_0008": {
+  "en": "Use one reaction arrow per equation.",
+  "es": "Usa una flecha de reacción por ecuación.",
+  "ctx": "stem diagrams",
+  "vars": []
+ },
+ "stem-diagrams_0009": {
+  "en": "Unsupported chemical formula in \"{line}\".",
+  "es": "Fórmula química no admitida en «{line}».",
+  "ctx": "stem diagrams",
+  "vars": [
+   "line"
+  ]
+ },
+ "stem-diagrams_0010": {
+  "en": "Unsupported reaction arrow \"{arrow}\".",
+  "es": "Flecha de reacción no admitida «{arrow}».",
+  "ctx": "stem diagrams",
+  "vars": [
+   "arrow"
+  ]
+ },
+ "stem-diagrams_0011": {
+  "en": "Add a chemical equation.",
+  "es": "Añade una ecuación química.",
+  "ctx": "stem diagrams",
+  "vars": []
+ },
+ "stem-diagrams_0012": {
+  "en": "Incomplete codon",
+  "es": "Codón incompleto",
+  "ctx": "stem diagrams",
+  "vars": []
+ },
+ "stem-diagrams_0013": {
+  "en": "Gap",
+  "es": "Hueco",
+  "ctx": "stem diagrams",
+  "vars": []
+ },
+ "stem-diagrams_0014": {
+  "en": "Ambiguous base",
+  "es": "Base ambigua",
+  "ctx": "stem diagrams",
+  "vars": []
+ },
+ "stem-diagrams_0015": {
+  "en": "After stop",
+  "es": "Después de la parada",
+  "ctx": "stem diagrams",
+  "vars": []
+ },
+ "stem-diagrams_0016": {
+  "en": "Add a DNA, RNA or protein sequence.",
+  "es": "Añade una secuencia de ADN, ARN o proteína.",
+  "ctx": "stem diagrams",
+  "vars": []
+ },
+ "stem-diagrams_0017": {
+  "en": "A biology diagram is limited to {max} characters.",
+  "es": "Un diagrama de biología está limitado a {max} caracteres.",
+  "ctx": "stem diagrams",
+  "vars": [
+   "max"
+  ]
+ },
+ "stem-diagrams_0018": {
+  "en": "A sequence is limited to {max} characters.",
+  "es": "Una secuencia está limitada a {max} caracteres.",
+  "ctx": "stem diagrams",
+  "vars": [
+   "max"
+  ]
+ },
+ "stem-diagrams_0019": {
+  "en": "Unknown sequence type \"{type}\".",
+  "es": "Tipo de secuencia desconocido «{type}».",
+  "ctx": "stem diagrams",
+  "vars": [
+   "type"
+  ]
+ },
+ "stem-diagrams_0020": {
+  "en": "A protein sequence can only use the standard amino-acid letters, *, X or -.",
+  "es": "Una secuencia de proteína solo puede usar las letras estándar de aminoácidos, *, X o -.",
+  "ctx": "stem diagrams",
+  "vars": []
+ },
+ "stem-diagrams_0021": {
+  "en": "{type} sequences can only use IUPAC nucleotide letters, U/T or -.",
+  "es": "Las secuencias de {type} solo pueden usar letras de nucleótidos IUPAC, U/T o -.",
+  "ctx": "stem diagrams",
+  "vars": [
+   "type"
+  ]
+ },
+ "stem-diagrams_0022": {
+  "en": "A DNA sequence cannot contain U; use RNA or replace U with T.",
+  "es": "Una secuencia de ADN no puede contener U; usa ARN o cambia U por T.",
+  "ctx": "stem diagrams",
+  "vars": []
+ },
+ "stem-diagrams_0023": {
+  "en": "translate must be true or false.",
+  "es": "translate debe ser true o false.",
+  "ctx": "stem diagrams",
+  "vars": []
+ },
+ "stem-diagrams_0024": {
+  "en": "complement must be true or false.",
+  "es": "complement debe ser true o false.",
+  "ctx": "stem diagrams",
+  "vars": []
+ },
+ "stem-diagrams_0025": {
+  "en": "Protein sequence, {count} residues",
+  "es": "Secuencia de proteína, {count} residuos",
+  "ctx": "stem diagrams",
+  "vars": [
+   "count"
+  ]
+ },
+ "stem-diagrams_0026": {
+  "en": "Protein · {count} residues",
+  "es": "Proteína · {count} residuos",
+  "ctx": "stem diagrams",
+  "vars": [
+   "count"
+  ]
+ },
+ "stem-diagrams_0027": {
+  "en": "Protein",
+  "es": "Proteína",
+  "ctx": "stem diagrams",
+  "vars": []
+ },
+ "stem-diagrams_0028.one": {
+  "en": "{type} · {length} nt · {count} codon",
+  "es": "{type} · {length} nt · {count} codón",
+  "ctx": "stem diagrams",
+  "vars": [
+   "count",
+   "length",
+   "type"
+  ]
+ },
+ "stem-diagrams_0028.other": {
+  "en": "{type} · {length} nt · {count} codons",
+  "es": "{type} · {length} nt · {count} codones",
+  "ctx": "stem diagrams",
+  "vars": [
+   "count",
+   "length",
+   "type"
+  ]
+ },
+ "stem-diagrams_0029": {
+  "en": "Add a circuit netlist.",
+  "es": "Añade una lista de conexiones del circuito.",
+  "ctx": "stem diagrams",
+  "vars": []
+ },
+ "stem-diagrams_0030": {
+  "en": "A circuit is limited to {max} characters.",
+  "es": "Un circuito está limitado a {max} caracteres.",
+  "ctx": "stem diagrams",
+  "vars": [
+   "max"
+  ]
+ },
+ "stem-diagrams_0031": {
+  "en": "A circuit is limited to {max} components.",
+  "es": "Un circuito está limitado a {max} componentes.",
+  "ctx": "stem diagrams",
+  "vars": [
+   "max"
+  ]
+ },
+ "stem-diagrams_0032": {
+  "en": "Every component needs a short ID.",
+  "es": "Cada componente necesita un ID corto.",
+  "ctx": "stem diagrams",
+  "vars": []
+ },
+ "stem-diagrams_0033": {
+  "en": "Duplicate component ID \"{id}\".",
+  "es": "ID de componente duplicado «{id}».",
+  "ctx": "stem diagrams",
+  "vars": [
+   "id"
+  ]
+ },
+ "stem-diagrams_0034": {
+  "en": "Component \"{id}\" needs two valid nodes.",
+  "es": "El componente «{id}» necesita dos nodos válidos.",
+  "ctx": "stem diagrams",
+  "vars": [
+   "id"
+  ]
+ },
+ "stem-diagrams_0035": {
+  "en": "Ground \"{id}\" needs a valid node.",
+  "es": "La tierra «{id}» necesita un nodo válido.",
+  "ctx": "stem diagrams",
+  "vars": [
+   "id"
+  ]
+ },
+ "stem-diagrams_0036": {
+  "en": "Unknown component type or ID prefix in \"{line}\".",
+  "es": "Tipo de componente o prefijo de ID desconocido en «{line}».",
+  "ctx": "stem diagrams",
+  "vars": [
+   "line"
+  ]
+ },
+ "stem-diagrams_0037": {
+  "en": "Component \"{id}\" is missing its nodes.",
+  "es": "Al componente «{id}» le faltan sus nodos.",
+  "ctx": "stem diagrams",
+  "vars": [
+   "id"
+  ]
+ },
+ "stem-diagrams_0038": {
+  "en": "Add at least one component.",
+  "es": "Añade al menos un componente.",
+  "ctx": "stem diagrams",
+  "vars": []
+ },
+ "stem-diagrams_0039": {
+  "en": "Add at least one node.",
+  "es": "Añade al menos un nodo.",
+  "ctx": "stem diagrams",
+  "vars": []
+ },
+ "stem-diagrams_0040": {
+  "en": "A circuit is limited to {max} nodes.",
+  "es": "Un circuito está limitado a {max} nodos.",
+  "ctx": "stem diagrams",
+  "vars": [
+   "max"
+  ]
+ },
+ "stem-diagrams_0041": {
+  "en": "Add a component between two nodes, not only ground.",
+  "es": "Añade un componente entre dos nodos, no solo tierra.",
+  "ctx": "stem diagrams",
+  "vars": []
+ },
+ "stem-diagrams_0042": {
+  "en": "A circuit needs at least two nodes.",
+  "es": "Un circuito necesita al menos dos nodos.",
+  "ctx": "stem diagrams",
+  "vars": []
+ },
+ "stem-diagrams_0043": {
+  "en": "The circuit renderer produced an unsafe SVG.",
+  "es": "El renderizador de circuitos produjo un SVG no seguro.",
+  "ctx": "stem diagrams",
+  "vars": []
+ },
+ "stem-diagrams_0044": {
+  "en": "Circuit diagram",
+  "es": "Diagrama de circuito",
+  "ctx": "stem diagrams",
+  "vars": []
+ },
+ "stem-diagrams_0045": {
+  "en": "Battery",
+  "es": "Batería",
+  "ctx": "stem diagrams",
+  "vars": []
+ },
+ "stem-diagrams_0046": {
+  "en": "Resistor",
+  "es": "Resistencia",
+  "ctx": "stem diagrams",
+  "vars": []
+ },
+ "stem-diagrams_0047": {
+  "en": "Lamp",
+  "es": "Bombilla",
+  "ctx": "stem diagrams",
+  "vars": []
+ },
+ "stem-diagrams_0048": {
+  "en": "LED",
+  "es": "LED",
+  "ctx": "stem diagrams",
+  "vars": []
+ },
+ "stem-diagrams_0049": {
+  "en": "Switch",
+  "es": "Interruptor",
+  "ctx": "stem diagrams",
+  "vars": []
+ },
+ "stem-diagrams_0050": {
+  "en": "Capacitor",
+  "es": "Condensador",
+  "ctx": "stem diagrams",
+  "vars": []
+ },
+ "stem-diagrams_0051": {
+  "en": "Inductor",
+  "es": "Bobina",
+  "ctx": "stem diagrams",
+  "vars": []
+ },
+ "stem-diagrams_0052": {
+  "en": "Motor",
+  "es": "Motor",
+  "ctx": "stem diagrams",
+  "vars": []
+ },
+ "stem-diagrams_0053": {
+  "en": "Diode",
+  "es": "Diodo",
+  "ctx": "stem diagrams",
+  "vars": []
+ },
+ "stem-diagrams_0054": {
+  "en": "Wire",
+  "es": "Cable",
+  "ctx": "stem diagrams",
+  "vars": []
+ },
+ "stem-diagrams_0055": {
+  "en": "Ground",
+  "es": "Tierra",
+  "ctx": "stem diagrams",
+  "vars": []
+ },
+ "stem-diagrams_0056": {
+  "en": "DNA",
+  "es": "ADN",
+  "ctx": "bio type label",
+  "vars": []
+ },
+ "stem-diagrams_0057": {
+  "en": "RNA",
+  "es": "ARN",
+  "ctx": "bio type label",
+  "vars": []
+ }
+}

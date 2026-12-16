@@ -22,5 +22,69 @@
     "ctx": "prop text: @45",
     "vars": [],
     "es": "Hecho"
+  },
+  "canvas-auto-link-view_0005": {
+    "en": "Proposed",
+    "es": "Propuestos",
+    "ctx": "section title @36",
+    "vars": []
+  },
+  "canvas-auto-link-view_0006": {
+    "en": "Ambiguous, not linked",
+    "es": "Ambiguos, sin enlazar",
+    "ctx": "section title @37",
+    "vars": []
+  },
+  "canvas-auto-link-view_0007": {
+    "en": "{from} mentions \"{title}\" but {candidates} share that title",
+    "es": "{from} menciona «{title}», pero {candidates} comparten ese título",
+    "ctx": "ambiguous row @38",
+    "vars": [
+      "from",
+      "title",
+      "candidates"
+    ]
+  },
+  "canvas-auto-link-view_0008": {
+    "en": " and ",
+    "es": " y ",
+    "ctx": "candidate list join @38",
+    "vars": []
+  },
+  "canvas-auto-link-view_0009": {
+    "en": "Unresolved links",
+    "es": "Enlaces sin resolver",
+    "ctx": "section title @39",
+    "vars": []
+  },
+  "canvas-auto-link-view_0010": {
+    "en": "{from} links [[{title}]] but nothing on the board matches it",
+    "es": "{from} enlaza [[{title}]] pero nada en el tablero coincide",
+    "ctx": "unresolved row @39",
+    "vars": [
+      "from",
+      "title"
+    ]
+  },
+  "canvas-auto-link-view_0011": {
+    "en": "Already linked",
+    "es": "Ya enlazados",
+    "ctx": "section title @40",
+    "vars": []
+  },
+  "canvas-auto-link-view_0012": {
+    "en": "Linked to itself",
+    "es": "Enlazado a sí mismo",
+    "ctx": "section title @41",
+    "vars": []
+  },
+  "canvas-auto-link-view_0013": {
+    "en": "{from} ([{title}])",
+    "es": "{from} ([{title}])",
+    "ctx": "self row @41",
+    "vars": [
+      "from",
+      "title"
+    ]
   }
 }

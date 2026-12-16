@@ -611,7 +611,7 @@ class NewFrqNoteModal extends QtModal {
     courseRow.createEl("label", { text: t("frq-modal_0032") });
     const course = courseRow.createEl("select", { cls: "dropdown" });
     course.setAttribute("aria-label", t("frq-modal_0067"));
-    for (const item of FRQ_COURSES) course.createEl("option", { text: item.name, value: item.id });
+    for (const item of FRQ_COURSES) course.createEl("option", { text: item.label, value: item.id });
     course.value = this.courseId;
 
     const kindRow = root.createDiv({ cls: "qt-row" });

@@ -21,7 +21,7 @@ function safeName(value, fallback) {
       .replace(/[\\/:*?"<>|]/g, "-")
       .replace(/\s+/g, " ")
       .trim()
-      .slice(0, 90) || fallback || "Course notes"
+      .slice(0, 90) || fallback || t("course-notes_0039")
   );
 }
 
@@ -42,7 +42,7 @@ function formatFigureMarkers(text) {
   return str(text).replace(
     /\[FIGURE page (\d+): !\[\[([^\]]+)\]\](?: \(the whole page: !\[\[([^\]]+)\]\]\))?\]/g,
     (_match, page, figure, whole) =>
-      `![[${figure}]]\n\n*Figure from page ${page}${whole ? `; page image: ![[${whole}]]` : ""}*`
+      `![[${figure}]]\n\n*${t("course-notes_0040", { page })}${whole ? t("course-notes_0041", { image: whole }) : ""}*`
   );
 }
 
@@ -100,9 +100,9 @@ function parseCourseSummary(reply) {
 function buildCourseNote(pages, meta) {
   const m = meta || {};
   const list = (Array.isArray(pages) ? pages : []).filter((page) => page && str(page.text).trim());
-  const label = str(m.pageLabel).trim() || "Page";
+  const label = str(m.pageLabel).trim() || t("course-notes_0042");
   const first = list.length ? pageHeading(list[0], label) : { title: "", usable: false };
-  const title = str(m.title).trim() || (first.usable ? first.title : "") || str(m.sourceName).trim() || first.title || "Course notes";
+  const title = str(m.title).trim() || (first.usable ? first.title : "") || str(m.sourceName).trim() || first.title || t("course-notes_0039");
   const summary = str(m.summary).trim();
   const lines = ["---", "course_notes: true", `title: ${JSON.stringify(title)}`];
   if (str(m.course).trim()) lines.push(`course: ${JSON.stringify(str(m.course).trim())}`);
@@ -123,11 +123,11 @@ function buildCourseNote(pages, meta) {
     ""
   );
   if (str(m.sourceLink).trim()) {
-    lines.push("> [!info] Source", `> ${str(m.sourceLink).trim()}${str(m.sourceName).trim() ? ` · ${str(m.sourceName).trim()}` : ""}`, "");
+    lines.push(`> [!info] ${t("course-notes_0043")}`, `> ${str(m.sourceLink).trim()}${str(m.sourceName).trim() ? ` · ${str(m.sourceName).trim()}` : ""}`, "");
   }
   if (summary) {
     lines.push(
-      "_The page text below is copied from the source. The AI summary may be wrong; check it against the source._",
+      t("course-notes_0044"),
       "",
       "<!-- ai-summary:start -->",
       summary,
@@ -135,18 +135,18 @@ function buildCourseNote(pages, meta) {
       ""
     );
   } else {
-    lines.push("_Text-only study notes. Figures can be copied from PDFs; handwritten marks are not interpreted._", "");
+    lines.push(t("course-notes_0045"), "");
   }
-  if (!list.length) lines.push("_No readable text was found in the selected pages._", "");
+  if (!list.length) lines.push(t("course-notes_0046"), "");
   for (const page of list) {
     const heading = pageHeading(page, label);
     lines.push(`## ${heading.title}`, "");
-    if (str(m.sourceLink).trim()) lines.push(`*Source: ${str(m.sourceLink).trim()} · ${label.toLowerCase()} ${Number(page.n) || ""}*`, "");
+    if (str(m.sourceLink).trim()) lines.push(`*${t("course-notes_0047", { link: str(m.sourceLink).trim(), label: label.toLowerCase(), page: Number(page.n) || "" })}*`, "");
     const body = cleanPageLines(formatFigureMarkers(heading.body.join("\n")));
     if (body.length) {
       lines.push(...body);
     } else {
-      lines.push("_No readable text on this page._");
+      lines.push(t("course-notes_0048"));
     }
     lines.push("");
   }
@@ -204,7 +204,7 @@ class CourseNotesModal extends QtModal {
     });
 
     const docs = this.app.vault.getFiles().filter((f) => documentKind(f.path || f.name));
-    const picked = new Setting(el).setName(t("course-notes_0002")).setDesc(this.file ? this.file.name : this.vaultDoc || "No file chosen");
+    const picked = new Setting(el).setName(t("course-notes_0002")).setDesc(this.file ? this.file.name : this.vaultDoc || t("course-notes_0005"));
     const setName = (name) => {
       if (!this.title && name) this.title = documentBaseName(name);
     };
@@ -311,7 +311,7 @@ class CourseNotesModal extends QtModal {
       this.summaryError = "";
       if (this.summary) {
         if (!this.plugin.settings.ai.enabled) {
-          this.summaryError = "AI features are off, so the note was written without a summary.";
+          this.summaryError = t("course-notes_0049");
         } else {
           status.setText(t("course-notes_0022"));
           try {
@@ -321,7 +321,7 @@ class CourseNotesModal extends QtModal {
             if (!summary) throw new Error(t("course-notes_0037"));
             summaryModel = this.plugin.aiModelLabel("generation");
           } catch (e) {
-            this.summaryError = str(e && e.message) || "The AI summary failed; the note was written without it.";
+            this.summaryError = str(e && e.message) || t("course-notes_0050");
           }
         }
       }
@@ -343,7 +343,7 @@ class CourseNotesModal extends QtModal {
         summary,
         summaryModel,
         importedOn: localDate(),
-        pageLabel: src.kind === "pptx" || src.kind === "pptm" || src.kind === "ppsx" || src.kind === "odp" ? "Slide" : "Page",
+        pageLabel: src.kind === "pptx" || src.kind === "pptm" || src.kind === "ppsx" || src.kind === "odp" ? t("course-notes_0052") : t("course-notes_0042"),
       });
       const path = uniquePath(this.app.vault, folder, note.title, "md");
       await this.app.vault.create(path, note.text);
@@ -354,7 +354,7 @@ class CourseNotesModal extends QtModal {
     } catch (e) {
       el.empty();
       el.createEl("h3", { text: t("course-notes_0030") });
-      el.createEl("p", { cls: "qt-error", text: str(e && e.message) || "The document could not be read." });
+      el.createEl("p", { cls: "qt-error", text: str(e && e.message) || t("course-notes_0051") });
       const row = el.createDiv({ cls: "qt-row" });
       row.createEl("button", { text: t("course-notes_0031"), cls: "qt-grow" }).addEventListener("click", () => this.close());
     }

@@ -131,7 +131,7 @@ const FORMULAS = [
     id: "conditional-probability",
     subject: "math",
     name: "Conditional probability", label: () => t("reference-data_formula_015"),
-    formula: "P(A | B) = P(A and B) / P(B)",
+    formula: "P(A | B) = P(A and B) / P(B)", formulaLabel: () => t("reference-data_ftext_001"),
     note: "Requires P(B) > 0.", noteLabel: () => t("reference-data_fnote_015"),
   },
   {
@@ -145,14 +145,14 @@ const FORMULAS = [
     id: "standard-deviation",
     subject: "math",
     name: "Standard deviation of a sample", label: () => t("reference-data_formula_017"),
-    formula: "s = sqrt(sum((x - mean)^2) / (n - 1))",
+    formula: "s = sqrt(sum((x - mean)^2) / (n - 1))", formulaLabel: () => t("reference-data_ftext_002"),
     note: "Use n in the denominator for a population standard deviation.", noteLabel: () => t("reference-data_fnote_017"),
   },
   {
     id: "z-score",
     subject: "math",
     name: "z-score", label: () => t("reference-data_formula_018"),
-    formula: "z = (x - mean) / standard deviation",
+    formula: "z = (x - mean) / standard deviation", formulaLabel: () => t("reference-data_ftext_003"),
     note: "How many standard deviations a value lies from the mean.", noteLabel: () => t("reference-data_fnote_018"),
   },
 
@@ -304,14 +304,14 @@ const FORMULAS = [
     id: "ap-unit-volt",
     subject: "chemistry",
     name: "Volt", label: () => t("reference-data_formula_039"),
-    formula: "1 volt = 1 joule/coulomb",
+    formula: "1 volt = 1 joule/coulomb", formulaLabel: () => t("reference-data_ftext_004"),
     note: "AP Chemistry unit conversion for electric potential.", noteLabel: () => t("reference-data_fnote_039"),
   },
   {
     id: "ap-unit-ampere",
     subject: "chemistry",
     name: "Ampere", label: () => t("reference-data_formula_040"),
-    formula: "1 ampere = 1 coulomb/second",
+    formula: "1 ampere = 1 coulomb/second", formulaLabel: () => t("reference-data_ftext_005"),
     note: "AP Chemistry unit conversion for current.", noteLabel: () => t("reference-data_fnote_040"),
   },
   {
@@ -388,7 +388,7 @@ const FORMULAS = [
     id: "molarity",
     subject: "chemistry",
     name: "Molarity", label: () => t("reference-data_formula_051"),
-    formula: "M = n_solute / L_solution",
+    formula: "M = n_solute / L_solution", formulaLabel: () => t("reference-data_ftext_006"),
     note: "Moles of solute per litre of solution.", noteLabel: () => t("reference-data_fnote_051"),
   },
   {
@@ -444,14 +444,14 @@ const FORMULAS = [
     id: "water-ion-product",
     subject: "chemistry",
     name: "Ion-product constant for water", label: () => t("reference-data_formula_059"),
-    formula: "K_w = [H3O+][OH-] = 1.0 x 10^-14 at 25 °C",
+    formula: "K_w = [H3O+][OH-] = 1.0 x 10^-14 at 25 °C", formulaLabel: () => t("reference-data_ftext_007"),
     note: "At 25 °C, K_w is 1.0 x 10^-14.", noteLabel: () => t("reference-data_fnote_059"),
   },
   {
     id: "pkw",
     subject: "chemistry",
     name: "pKw and pH plus pOH", label: () => t("reference-data_formula_060"),
-    formula: "pK_w = 14 = pH + pOH at 25 °C",
+    formula: "pK_w = 14 = pH + pOH at 25 °C", formulaLabel: () => t("reference-data_ftext_008"),
     note: "At 25 °C, pH + pOH = 14.", noteLabel: () => t("reference-data_fnote_060"),
   },
   {
@@ -514,21 +514,21 @@ const FORMULAS = [
     id: "enthalpy-of-reaction",
     subject: "chemistry",
     name: "Standard enthalpy of reaction", label: () => t("reference-data_formula_069"),
-    formula: "ΔH°_reaction = Σ ΔH°_f products - Σ ΔH°_f reactants",
+    formula: "ΔH°_reaction = Σ ΔH°_f products - Σ ΔH°_f reactants", formulaLabel: () => t("reference-data_ftext_009"),
     note: "Use standard enthalpies of formation.", noteLabel: () => t("reference-data_fnote_069"),
   },
   {
     id: "entropy-of-reaction",
     subject: "chemistry",
     name: "Standard entropy of reaction", label: () => t("reference-data_formula_070"),
-    formula: "ΔS°_reaction = Σ S° products - Σ S° reactants",
+    formula: "ΔS°_reaction = Σ S° products - Σ S° reactants", formulaLabel: () => t("reference-data_ftext_010"),
     note: "Use standard entropies.", noteLabel: () => t("reference-data_fnote_070"),
   },
   {
     id: "gibbs-of-reaction",
     subject: "chemistry",
     name: "Standard Gibbs free energy of reaction", label: () => t("reference-data_formula_071"),
-    formula: "ΔG°_reaction = Σ ΔG°_f products - Σ ΔG°_f reactants",
+    formula: "ΔG°_reaction = Σ ΔG°_f products - Σ ΔG°_f reactants", formulaLabel: () => t("reference-data_ftext_011"),
     note: "Use standard Gibbs free energies of formation.", noteLabel: () => t("reference-data_fnote_071"),
   },
   {
@@ -570,14 +570,14 @@ const FORMULAS = [
     id: "percent-yield",
     subject: "chemistry",
     name: "Percent yield", label: () => t("reference-data_formula_077"),
-    formula: "% yield = (actual / theoretical) x 100",
+    formula: "% yield = (actual / theoretical) x 100", formulaLabel: () => t("reference-data_ftext_012"),
     note: "Both masses must be in the same unit.", noteLabel: () => t("reference-data_fnote_077"),
   },
   {
     id: "percent-composition",
     subject: "chemistry",
     name: "Percent composition", label: () => t("reference-data_formula_078"),
-    formula: "% element = (mass of element / molar mass) x 100",
+    formula: "% element = (mass of element / molar mass) x 100", formulaLabel: () => t("reference-data_ftext_013"),
     note: "The mass of the element is taken from one mole of the compound.", noteLabel: () => t("reference-data_fnote_078"),
   },
   {
@@ -600,21 +600,21 @@ const FORMULAS = [
     id: "magnification",
     subject: "biology",
     name: "Magnification", label: () => t("reference-data_formula_081"),
-    formula: "magnification = image size / actual size",
+    formula: "magnification = image size / actual size", formulaLabel: () => t("reference-data_ftext_014"),
     note: "Keep image and actual size in the same unit.", noteLabel: () => t("reference-data_fnote_081"),
   },
   {
     id: "surface-area-volume",
     subject: "biology",
     name: "Surface area to volume ratio", label: () => t("reference-data_formula_082"),
-    formula: "ratio = surface area / volume",
+    formula: "ratio = surface area / volume", formulaLabel: () => t("reference-data_ftext_015"),
     note: "Smaller cells generally have a larger ratio.", noteLabel: () => t("reference-data_fnote_082"),
   },
   {
     id: "maple-aneurysm",
     subject: "biology",
     name: "Cardiac output", label: () => t("reference-data_formula_083"),
-    formula: "CO = heart rate x stroke volume",
+    formula: "CO = heart rate x stroke volume", formulaLabel: () => t("reference-data_ftext_016"),
     note: "Heart rate in beats per minute and stroke volume in litres per beat.", noteLabel: () => t("reference-data_fnote_083"),
   },
   {
@@ -783,7 +783,8 @@ function unitIn(category, id) {
 function unitLabel(categoryId, unitId) {
   const category = unitCategory(categoryId);
   const unit = unitIn(category, unitId);
-  return unit ? unit.label : "";
+  if (!unit) return "";
+  return typeof unit.label === "function" ? unit.label() : String(unit.label);
 }
 
 function defaultUnits(categoryId) {
@@ -862,7 +863,7 @@ function searchFormulas(query, subject) {
   return FORMULAS.filter((item) => {
     if (wanted && wanted !== "all" && normalizeText(item.subject) !== wanted) return false;
     if (!q) return true;
-    return [item.name, item.label(), item.formula, item.note, typeof item.noteLabel === "function" ? item.noteLabel() : "", item.subject, subjectLabel(item.subject), item.id].some((part) => normalizeText(part).includes(q));
+    return [item.name, item.label(), item.formula, typeof item.formulaLabel === "function" ? item.formulaLabel() : "", item.note, typeof item.noteLabel === "function" ? item.noteLabel() : "", item.subject, subjectLabel(item.subject), item.id].some((part) => normalizeText(part).includes(q));
   });
 }
 

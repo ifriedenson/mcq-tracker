@@ -1,1 +1,26 @@
-{}
+{
+  "chat-export_0001": {
+    "en": "Conversation",
+    "es": "Conversación",
+    "ctx": "fallback export file name",
+    "vars": []
+  },
+  "chat-export_0002": {
+    "en": "Study agent conversation",
+    "es": "Conversación del Agente de estudio",
+    "ctx": "fallback export title",
+    "vars": []
+  },
+  "chat-export_0003": {
+    "en": "You",
+    "es": "Tú",
+    "ctx": "exported user turn heading",
+    "vars": []
+  },
+  "chat-export_0004": {
+    "en": "Study agent",
+    "es": "Agente de estudio",
+    "ctx": "exported assistant turn heading",
+    "vars": []
+  }
+}

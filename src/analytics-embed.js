@@ -6,6 +6,19 @@ const { masteryPoolNote, masteryTrendText } = require("./progress");
 const { paintMeter } = require("./meter");
 const { t, tp } = require("./strings");
 
+/* Default English confidence labels stored in settings; the display shows the
+   translated default while any custom label the learner typed stays as typed. */
+const CONFIDENCE_DEFAULT_KEYS = {
+  "Guessing": "analytics_conf_1",
+  "Probably Right": "analytics_conf_2",
+  "Confident": "analytics_conf_3",
+};
+
+function confidenceLabel(label) {
+  const key = CONFIDENCE_DEFAULT_KEYS[label];
+  return key ? t(key) : label; // i18n-allow-dynamic: key comes from CONFIDENCE_DEFAULT_KEYS above
+}
+
 const DASHBOARD_METRICS = ["overview", "stats", "mastery", "heatmap", "calibration", "retention", "weak", "skips", "grades", "courses", "exam"];
 const ALIASES = {
   overview: "overview",
@@ -90,11 +103,11 @@ function tile(container, label, value, hint) {
 function renderStats(container, data) {
   const o = data.overall;
   const tiles = container.createDiv({ cls: "qt-dash-stats" });
-  tile(tiles, "Attempts", String(o.attempts), `${o.seen} of ${o.notes} questions tried`);
-  tile(tiles, "Accuracy", fmtPct(o.accuracy), o.attempts ? `${fmtClock(Math.round(o.avgSeconds))} per question` : "No attempts yet");
-  tile(tiles, "Study today", `${data.study.todayMinutes} min`, `${data.study.streak} day streak`);
-  tile(tiles, "Cards due", String(data.cardStats.due), `${data.cardStats.total} cards in decks`);
-  tile(tiles, "Logged skips", String(o.skipped), o.skipped ? "Not counted as wrong" : "None logged");
+  tile(tiles, t("analytics-embed_0026"), String(o.attempts), t("analytics-embed_0027", { seen: o.seen, notes: o.notes }));
+  tile(tiles, t("analytics-embed_0028"), fmtPct(o.accuracy), o.attempts ? t("analytics-embed_0029", { time: fmtClock(Math.round(o.avgSeconds)) }) : t("analytics-embed_0030"));
+  tile(tiles, t("analytics-embed_0031"), `${data.study.todayMinutes} min`, tp("analytics-embed_0032", data.study.streak, { count: data.study.streak }));
+  tile(tiles, t("analytics-embed_0033"), String(data.cardStats.due), tp("analytics-embed_0034", data.cardStats.total, { count: data.cardStats.total }));
+  tile(tiles, t("analytics-embed_0035"), String(o.skipped), o.skipped ? t("analytics-embed_0036") : t("analytics-embed_0037"));
 }
 
 function renderHeatmap(container, data) {
@@ -155,15 +168,16 @@ function renderCalibration(container, data) {
   if (calibration.total) {
     const list = container.createDiv({ cls: "qt-ins-list" });
     for (const bucket of calibration.buckets) {
+      const label = confidenceLabel(bucket.label);
       const line = list.createDiv({ cls: "qt-ins-row qt-cal-row" });
       const main = line.createDiv({ cls: "qt-ins-main" });
-      main.createDiv({ cls: "qt-ins-name", text: bucket.label });
+      main.createDiv({ cls: "qt-ins-name", text: label });
       main.createDiv({ cls: "qt-hint", text: t("analytics-embed_cal_bucket", { attempts: tp("analytics-embed_attempt", bucket.attempts) }) });
       const band = bucket.accuracy === null ? "" : bucket.accuracy < 0.6 ? "is-low" : bucket.accuracy < 0.8 ? "is-mid" : "is-high";
       paintMeter(line, {
         pct: Math.round((bucket.accuracy || 0) * 100),
         band,
-        label: t("analytics-embed_meter_accuracy", { label: bucket.label }),
+        label: t("analytics-embed_meter_accuracy", { label }),
         text: fmtPct(bucket.accuracy),
         valueText: bucket.accuracy === null ? t("analytics-embed_cal_none") : fmtPct(bucket.accuracy),
       });
@@ -346,7 +360,7 @@ function renderCourses(container, data) {
       pct: Math.round((minutes / max) * 100),
       band: "is-high",
       label: t("analytics-embed_0015", { course }),
-      valueText: `${minutes} minute${minutes === 1 ? "" : "s"}`,
+      valueText: tp("analytics-embed_0025", minutes),
     });
   }
 }
@@ -359,7 +373,7 @@ function renderExam(container, data) {
   }
   const plan = data.plan;
   const box = container.createDiv({ cls: "qt-dash-exam" });
-  box.createDiv({ cls: "qt-today-kicker", text: plan.daysLeft === 0 ? "Exam today" : `${plan.daysLeft} day${plan.daysLeft === 1 ? "" : "s"} away` });
+  box.createDiv({ cls: "qt-today-kicker", text: plan.daysLeft === 0 ? t("analytics-embed_0038") : tp("analytics-embed_0039", plan.daysLeft, { count: plan.daysLeft }) });
   box.createDiv({ cls: "qt-today-title", text: plan.course });
   box.createDiv({
     cls: "qt-today-meta",
@@ -474,7 +488,7 @@ function renderDashboardEmbed(container, data, options, hooks) {
   if (!hasActivity && !(metric === "exam" && data.plan)) {
     container.createDiv({
       cls: "qt-empty",
-      text: course ? `No study activity for ${course} yet.` : "No study activity yet.",
+      text: course ? t("analytics-embed_0040", { course }) : t("analytics-embed_0041"),
     });
     return;
   }

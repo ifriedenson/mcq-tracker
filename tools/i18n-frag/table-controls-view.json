@@ -42,5 +42,182 @@
     "vars": [
       "detail"
     ]
+  },
+  "table-controls-view_0008": {
+    "en": "Left",
+    "es": "Izquierda",
+    "ctx": "button label",
+    "vars": []
+  },
+  "table-controls-view_0009": {
+    "en": "Center",
+    "es": "Centro",
+    "ctx": "button label",
+    "vars": []
+  },
+  "table-controls-view_0010": {
+    "en": "Right",
+    "es": "Derecha",
+    "ctx": "button label",
+    "vars": []
+  },
+  "table-controls-view_0011": {
+    "en": "Row ↓",
+    "es": "Fila ↓",
+    "ctx": "button label",
+    "vars": []
+  },
+  "table-controls-view_0012": {
+    "en": "Row ↑",
+    "es": "Fila ↑",
+    "ctx": "button label",
+    "vars": []
+  },
+  "table-controls-view_0013": {
+    "en": "Column →",
+    "es": "Columna →",
+    "ctx": "button label",
+    "vars": []
+  },
+  "table-controls-view_0014": {
+    "en": "Column ←",
+    "es": "Columna ←",
+    "ctx": "button label",
+    "vars": []
+  },
+  "table-controls-view_0015": {
+    "en": "Transpose",
+    "es": "Transponer",
+    "ctx": "button label",
+    "vars": []
+  },
+  "table-controls-view_0016": {
+    "en": "Row above",
+    "es": "Fila encima",
+    "ctx": "button label",
+    "vars": []
+  },
+  "table-controls-view_0017": {
+    "en": "Row below",
+    "es": "Fila debajo",
+    "ctx": "button label",
+    "vars": []
+  },
+  "table-controls-view_0018": {
+    "en": "Column left",
+    "es": "Columna a la izquierda",
+    "ctx": "button label",
+    "vars": []
+  },
+  "table-controls-view_0019": {
+    "en": "Column right",
+    "es": "Columna a la derecha",
+    "ctx": "button label",
+    "vars": []
+  },
+  "table-controls-view_0020": {
+    "en": "Delete row",
+    "es": "Eliminar fila",
+    "ctx": "button label",
+    "vars": []
+  },
+  "table-controls-view_0021": {
+    "en": "Delete column",
+    "es": "Eliminar columna",
+    "ctx": "button label",
+    "vars": []
+  },
+  "table-controls-view_0022": {
+    "en": "Sort ↑",
+    "es": "Ordenar ↑",
+    "ctx": "button label",
+    "vars": []
+  },
+  "table-controls-view_0023": {
+    "en": "Sort ↓",
+    "es": "Ordenar ↓",
+    "ctx": "button label",
+    "vars": []
+  },
+  "table-controls-view_0024": {
+    "en": "Σ formulas",
+    "es": "Σ fórmulas",
+    "ctx": "button label",
+    "vars": []
+  },
+  "table-controls-view_0025": {
+    "en": "Format table",
+    "es": "Dar formato a la tabla",
+    "ctx": "button label",
+    "vars": []
+  },
+  "table-controls-view_0026": {
+    "en": "CSV",
+    "es": "CSV",
+    "ctx": "button label (format acronym)",
+    "vars": []
+  },
+  "table-controls-view_0027": {
+    "en": "Leave table",
+    "es": "Salir de la tabla",
+    "ctx": "button label",
+    "vars": []
+  },
+  "table-controls-view_0028": {
+    "en": "Move row down",
+    "es": "Bajar la fila",
+    "ctx": "spoken aria-label for Row ↓",
+    "vars": []
+  },
+  "table-controls-view_0029": {
+    "en": "Move row up",
+    "es": "Subir la fila",
+    "ctx": "spoken aria-label for Row ↑",
+    "vars": []
+  },
+  "table-controls-view_0030": {
+    "en": "Move column right",
+    "es": "Mover la columna a la derecha",
+    "ctx": "spoken aria-label for Column →",
+    "vars": []
+  },
+  "table-controls-view_0031": {
+    "en": "Move column left",
+    "es": "Mover la columna a la izquierda",
+    "ctx": "spoken aria-label for Column ←",
+    "vars": []
+  },
+  "table-controls-view_0032": {
+    "en": "Sort ascending",
+    "es": "Ordenar de forma ascendente",
+    "ctx": "spoken aria-label for Sort ↑",
+    "vars": []
+  },
+  "table-controls-view_0033": {
+    "en": "Sort descending",
+    "es": "Ordenar de forma descendente",
+    "ctx": "spoken aria-label for Sort ↓",
+    "vars": []
+  },
+  "table-controls-view_0034": {
+    "en": "Sum formulas",
+    "es": "Fórmulas de suma",
+    "ctx": "spoken aria-label for Σ formulas",
+    "vars": []
+  },
+  "table-controls-view_0035": {
+    "en": "In a table: {rows} rows × {columns} columns.",
+    "es": "En una tabla: {rows} filas × {columns} columnas.",
+    "ctx": "panel status line",
+    "vars": [
+      "rows",
+      "columns"
+    ]
+  },
+  "table-controls-view_0036": {
+    "en": "Put the cursor in a table, then use these buttons.",
+    "es": "Coloca el cursor en una tabla y usa estos botones.",
+    "ctx": "panel status line (no table)",
+    "vars": []
   }
 }

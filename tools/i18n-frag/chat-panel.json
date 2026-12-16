@@ -2055,5 +2055,25 @@
       "path"
     ],
     "es": "No se envió nada: {path} no tiene una capa de texto extraíble. Quítalo o pásalo por OCR primero."
+  },
+  "chat-panel_0293": {
+    "en": "Open {path}",
+    "es": "Abrir {path}",
+    "ctx": "source link tooltip",
+    "vars": [
+      "path"
+    ]
+  },
+  "chat-panel_0294": {
+    "en": "folder",
+    "es": "carpeta",
+    "ctx": "missing mention kind (lowercase inline)",
+    "vars": []
+  },
+  "chat-panel_0295": {
+    "en": "note",
+    "es": "nota",
+    "ctx": "missing mention kind (lowercase inline)",
+    "vars": []
   }
 }

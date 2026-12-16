@@ -1,1 +1,785 @@
-{}
+{
+  "geometry_0001": {
+    "en": "{label} must be a finite number.",
+    "es": "{label} debe ser un número finito.",
+    "ctx": "geometry display",
+    "vars": [
+      "label"
+    ]
+  },
+  "geometry_0002": {
+    "en": "Point x",
+    "es": "Coordenada x del punto",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0003": {
+    "en": "Point y",
+    "es": "Coordenada y del punto",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0004": {
+    "en": "The geometry model is not available.",
+    "es": "El modelo geométrico no está disponible.",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0005": {
+    "en": "A geometry drawing can have at most {max} objects.",
+    "es": "Un dibujo geométrico puede tener como máximo {max} objetos.",
+    "ctx": "geometry display",
+    "vars": [
+      "max"
+    ]
+  },
+  "geometry_0006": {
+    "en": "Add a geometry object first.",
+    "es": "Añade primero un objeto geométrico.",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0007": {
+    "en": "The geometry object id {id} is already used.",
+    "es": "El id de objeto geométrico {id} ya está en uso.",
+    "ctx": "geometry display",
+    "vars": [
+      "id"
+    ]
+  },
+  "geometry_0008": {
+    "en": "{label} must be an existing point.",
+    "es": "{label} debe ser un punto existente.",
+    "ctx": "geometry display",
+    "vars": [
+      "label"
+    ]
+  },
+  "geometry_0009": {
+    "en": "The object",
+    "es": "El objeto",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0010": {
+    "en": "The first endpoint",
+    "es": "El primer extremo",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0011": {
+    "en": "The second endpoint",
+    "es": "El segundo extremo",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0012": {
+    "en": "A segment needs two different points.",
+    "es": "Un segmento necesita dos puntos diferentes.",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0013": {
+    "en": "The first line point",
+    "es": "El primer punto de la recta",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0014": {
+    "en": "The second line point",
+    "es": "El segundo punto de la recta",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0015": {
+    "en": "A line needs two different points.",
+    "es": "Una recta necesita dos puntos diferentes.",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0016": {
+    "en": "The ray origin",
+    "es": "El origen de la semirrecta",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0017": {
+    "en": "The ray direction point",
+    "es": "El punto de dirección de la semirrecta",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0018": {
+    "en": "A ray needs a different direction point.",
+    "es": "Una semirrecta necesita un punto de dirección diferente.",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0019": {
+    "en": "The circle centre",
+    "es": "El centro de la circunferencia",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0020": {
+    "en": "The circle radius point",
+    "es": "El punto de radio de la circunferencia",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0021": {
+    "en": "A circle needs a radius point away from its centre.",
+    "es": "Una circunferencia necesita un punto de radio distinto de su centro.",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0022": {
+    "en": "A polygon needs at least three points.",
+    "es": "Un polígono necesita al menos tres puntos.",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0023": {
+    "en": "A polygon cannot repeat a point.",
+    "es": "Un polígono no puede repetir un punto.",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0024": {
+    "en": "Every polygon vertex",
+    "es": "Cada vértice del polígono",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0025": {
+    "en": "The first midpoint point",
+    "es": "El primer punto del punto medio",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0026": {
+    "en": "The second midpoint point",
+    "es": "El segundo punto del punto medio",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0027": {
+    "en": "A midpoint needs two different points.",
+    "es": "Un punto medio necesita dos puntos diferentes.",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0028": {
+    "en": "These objects do not intersect.",
+    "es": "Estos objetos no se intersectan.",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0029": {
+    "en": "A constructed line needs two different points.",
+    "es": "Una recta construida necesita dos puntos diferentes.",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0030": {
+    "en": "The parallel point",
+    "es": "El punto de la paralela",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0031": {
+    "en": "The perpendicular point",
+    "es": "El punto de la perpendicular",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0032": {
+    "en": "The first bisector point",
+    "es": "El primer punto de la mediatriz",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0033": {
+    "en": "The second bisector point",
+    "es": "El segundo punto de la mediatriz",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0034": {
+    "en": "A perpendicular bisector needs two different points.",
+    "es": "Una mediatriz necesita dos puntos diferentes.",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0035": {
+    "en": "The angle vertex",
+    "es": "El vértice del ángulo",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0036": {
+    "en": "The first angle point",
+    "es": "El primer punto del ángulo",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0037": {
+    "en": "The second angle point",
+    "es": "El segundo punto del ángulo",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0038": {
+    "en": "An angle bisector needs two points away from the vertex.",
+    "es": "Una bisectriz necesita dos puntos distintos del vértice.",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0039": {
+    "en": "The angle is straight; its bisector is not unique.",
+    "es": "El ángulo es llano; su bisectriz no es única.",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0040": {
+    "en": "A dilation needs a non-zero finite factor.",
+    "es": "Una dilatación necesita un factor finito distinto de cero.",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0041": {
+    "en": "Unknown transformation {kind}.",
+    "es": "Transformación desconocida {kind}.",
+    "ctx": "geometry display",
+    "vars": [
+      "kind"
+    ]
+  },
+  "geometry_0042": {
+    "en": "Choose an existing object to transform.",
+    "es": "Elige un objeto existente para transformar.",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0043": {
+    "en": "Choose a translation, rotation, reflection or dilation.",
+    "es": "Elige una traslación, rotación, reflexión o dilatación.",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0044": {
+    "en": "Translation x",
+    "es": "Traslación x",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0045": {
+    "en": "Translation y",
+    "es": "Traslación y",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0046": {
+    "en": "Rotation angle",
+    "es": "Ángulo de rotación",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0047": {
+    "en": "Dilation factor",
+    "es": "Factor de dilatación",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0048": {
+    "en": "A dilation cannot use a factor of 0.",
+    "es": "Una dilatación no puede usar un factor de 0.",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0049": {
+    "en": "That source object cannot be transformed.",
+    "es": "Ese objeto de origen no se puede transformar.",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0050": {
+    "en": "The first circle point",
+    "es": "El primer punto de la circunferencia",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0051": {
+    "en": "The second circle point",
+    "es": "El segundo punto de la circunferencia",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0052": {
+    "en": "The third circle point",
+    "es": "El tercer punto de la circunferencia",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0053": {
+    "en": "Those three points are collinear; there is no circle through them.",
+    "es": "Esos tres puntos son colineales; no hay circunferencia que pase por ellos.",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0054": {
+    "en": "{id} must be a line, ray or segment.",
+    "es": "{id} debe ser una recta, semirrecta o segmento.",
+    "ctx": "geometry display",
+    "vars": [
+      "id"
+    ]
+  },
+  "geometry_0055": {
+    "en": "The point {id} does not exist.",
+    "es": "El punto {id} no existe.",
+    "ctx": "geometry display",
+    "vars": [
+      "id"
+    ]
+  },
+  "geometry_0056": {
+    "en": "A geometry construction cannot depend on itself.",
+    "es": "Una construcción geométrica no puede depender de sí misma.",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0057": {
+    "en": "{type} is not a point.",
+    "es": "{type} no es un punto.",
+    "ctx": "geometry display",
+    "vars": [
+      "type"
+    ]
+  },
+  "geometry_0058": {
+    "en": "undefined",
+    "es": "indefinido",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0059": {
+    "en": "x {value}",
+    "es": "x {value}",
+    "ctx": "geometry display",
+    "vars": [
+      "value"
+    ]
+  },
+  "geometry_0060": {
+    "en": "y {value}",
+    "es": "y {value}",
+    "ctx": "geometry display",
+    "vars": [
+      "value"
+    ]
+  },
+  "geometry_0061": {
+    "en": "length {value}",
+    "es": "longitud {value}",
+    "ctx": "geometry display",
+    "vars": [
+      "value"
+    ]
+  },
+  "geometry_0062": {
+    "en": "slope {value}",
+    "es": "pendiente {value}",
+    "ctx": "geometry display",
+    "vars": [
+      "value"
+    ]
+  },
+  "geometry_0063": {
+    "en": "midpoint ({x}, {y})",
+    "es": "punto medio ({x}, {y})",
+    "ctx": "geometry display",
+    "vars": [
+      "x",
+      "y"
+    ]
+  },
+  "geometry_0064": {
+    "en": "radius {value}",
+    "es": "radio {value}",
+    "ctx": "geometry display",
+    "vars": [
+      "value"
+    ]
+  },
+  "geometry_0065": {
+    "en": "circumference {value}",
+    "es": "circunferencia {value}",
+    "ctx": "geometry display",
+    "vars": [
+      "value"
+    ]
+  },
+  "geometry_0066": {
+    "en": "area {value}",
+    "es": "área {value}",
+    "ctx": "geometry display",
+    "vars": [
+      "value"
+    ]
+  },
+  "geometry_0067": {
+    "en": "vertices {count}",
+    "es": "vértices {count}",
+    "ctx": "geometry display",
+    "vars": [
+      "count"
+    ]
+  },
+  "geometry_0068": {
+    "en": "perimeter {value}",
+    "es": "perímetro {value}",
+    "ctx": "geometry display",
+    "vars": [
+      "value"
+    ]
+  },
+  "geometry_0069": {
+    "en": "Nothing to draw.",
+    "es": "No hay nada que dibujar.",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0070": {
+    "en": "The geometry drawing is empty.",
+    "es": "El dibujo geométrico está vacío.",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_0071.one": {
+    "en": "Geometry drawing with {count} object: {parts}.",
+    "es": "Dibujo geométrico con {count} objeto: {parts}.",
+    "ctx": "geometry display",
+    "vars": [
+      "count",
+      "parts"
+    ]
+  },
+  "geometry_0071.other": {
+    "en": "Geometry drawing with {count} objects: {parts}.",
+    "es": "Dibujo geométrico con {count} objetos: {parts}.",
+    "ctx": "geometry display",
+    "vars": [
+      "count",
+      "parts"
+    ]
+  },
+  "geometry_name_point": {
+    "en": "point",
+    "es": "punto",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_count_point.one": {
+    "en": "{count} point",
+    "es": "{count} punto",
+    "ctx": "geometry display",
+    "vars": [
+      "count"
+    ]
+  },
+  "geometry_count_point.other": {
+    "en": "{count} points",
+    "es": "{count} puntos",
+    "ctx": "geometry display",
+    "vars": [
+      "count"
+    ]
+  },
+  "geometry_name_segment": {
+    "en": "segment",
+    "es": "segmento",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_count_segment.one": {
+    "en": "{count} segment",
+    "es": "{count} segmento",
+    "ctx": "geometry display",
+    "vars": [
+      "count"
+    ]
+  },
+  "geometry_count_segment.other": {
+    "en": "{count} segments",
+    "es": "{count} segmentos",
+    "ctx": "geometry display",
+    "vars": [
+      "count"
+    ]
+  },
+  "geometry_name_line": {
+    "en": "line",
+    "es": "recta",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_count_line.one": {
+    "en": "{count} line",
+    "es": "{count} recta",
+    "ctx": "geometry display",
+    "vars": [
+      "count"
+    ]
+  },
+  "geometry_count_line.other": {
+    "en": "{count} lines",
+    "es": "{count} rectas",
+    "ctx": "geometry display",
+    "vars": [
+      "count"
+    ]
+  },
+  "geometry_name_ray": {
+    "en": "ray",
+    "es": "semirrecta",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_count_ray.one": {
+    "en": "{count} ray",
+    "es": "{count} semirrecta",
+    "ctx": "geometry display",
+    "vars": [
+      "count"
+    ]
+  },
+  "geometry_count_ray.other": {
+    "en": "{count} rays",
+    "es": "{count} semirrectas",
+    "ctx": "geometry display",
+    "vars": [
+      "count"
+    ]
+  },
+  "geometry_name_circle": {
+    "en": "circle",
+    "es": "circunferencia",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_count_circle.one": {
+    "en": "{count} circle",
+    "es": "{count} circunferencia",
+    "ctx": "geometry display",
+    "vars": [
+      "count"
+    ]
+  },
+  "geometry_count_circle.other": {
+    "en": "{count} circles",
+    "es": "{count} circunferencias",
+    "ctx": "geometry display",
+    "vars": [
+      "count"
+    ]
+  },
+  "geometry_name_polygon": {
+    "en": "polygon",
+    "es": "polígono",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_count_polygon.one": {
+    "en": "{count} polygon",
+    "es": "{count} polígono",
+    "ctx": "geometry display",
+    "vars": [
+      "count"
+    ]
+  },
+  "geometry_count_polygon.other": {
+    "en": "{count} polygons",
+    "es": "{count} polígonos",
+    "ctx": "geometry display",
+    "vars": [
+      "count"
+    ]
+  },
+  "geometry_name_midpoint": {
+    "en": "midpoint",
+    "es": "punto medio",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_count_midpoint.one": {
+    "en": "{count} midpoint",
+    "es": "{count} punto medio",
+    "ctx": "geometry display",
+    "vars": [
+      "count"
+    ]
+  },
+  "geometry_count_midpoint.other": {
+    "en": "{count} midpoints",
+    "es": "{count} puntos medios",
+    "ctx": "geometry display",
+    "vars": [
+      "count"
+    ]
+  },
+  "geometry_name_intersection": {
+    "en": "intersection",
+    "es": "intersección",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_count_intersection.one": {
+    "en": "{count} intersection",
+    "es": "{count} intersección",
+    "ctx": "geometry display",
+    "vars": [
+      "count"
+    ]
+  },
+  "geometry_count_intersection.other": {
+    "en": "{count} intersections",
+    "es": "{count} intersecciónes",
+    "ctx": "geometry display",
+    "vars": [
+      "count"
+    ]
+  },
+  "geometry_name_circumcircle": {
+    "en": "circumcircle",
+    "es": "circunferencia circunscrita",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_count_circumcircle.one": {
+    "en": "{count} circumcircle",
+    "es": "{count} circunferencia circunscrita",
+    "ctx": "geometry display",
+    "vars": [
+      "count"
+    ]
+  },
+  "geometry_count_circumcircle.other": {
+    "en": "{count} circumcircles",
+    "es": "{count} circunferencias circunscritas",
+    "ctx": "geometry display",
+    "vars": [
+      "count"
+    ]
+  },
+  "geometry_name_parallel": {
+    "en": "parallel",
+    "es": "paralela",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_count_parallel.one": {
+    "en": "{count} parallel",
+    "es": "{count} paralela",
+    "ctx": "geometry display",
+    "vars": [
+      "count"
+    ]
+  },
+  "geometry_count_parallel.other": {
+    "en": "{count} parallels",
+    "es": "{count} paralelas",
+    "ctx": "geometry display",
+    "vars": [
+      "count"
+    ]
+  },
+  "geometry_name_perpendicular": {
+    "en": "perpendicular",
+    "es": "perpendicular",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_count_perpendicular.one": {
+    "en": "{count} perpendicular",
+    "es": "{count} perpendicular",
+    "ctx": "geometry display",
+    "vars": [
+      "count"
+    ]
+  },
+  "geometry_count_perpendicular.other": {
+    "en": "{count} perpendiculars",
+    "es": "{count} perpendiculares",
+    "ctx": "geometry display",
+    "vars": [
+      "count"
+    ]
+  },
+  "geometry_name_transform": {
+    "en": "transform",
+    "es": "transformación",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_count_transform.one": {
+    "en": "{count} transform",
+    "es": "{count} transformación",
+    "ctx": "geometry display",
+    "vars": [
+      "count"
+    ]
+  },
+  "geometry_count_transform.other": {
+    "en": "{count} transforms",
+    "es": "{count} transformaciónes",
+    "ctx": "geometry display",
+    "vars": [
+      "count"
+    ]
+  },
+  "geometry_name_perpendicular_bisector": {
+    "en": "perpendicularBisector",
+    "es": "mediatriz",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_count_perpendicular_bisector.one": {
+    "en": "{count} perpendicularBisector",
+    "es": "{count} mediatriz",
+    "ctx": "geometry display",
+    "vars": [
+      "count"
+    ]
+  },
+  "geometry_count_perpendicular_bisector.other": {
+    "en": "{count} perpendicularBisectors",
+    "es": "{count} mediatrices",
+    "ctx": "geometry display",
+    "vars": [
+      "count"
+    ]
+  },
+  "geometry_name_angle_bisector": {
+    "en": "angleBisector",
+    "es": "bisectriz",
+    "ctx": "geometry display",
+    "vars": []
+  },
+  "geometry_count_angle_bisector.one": {
+    "en": "{count} angleBisector",
+    "es": "{count} bisectriz",
+    "ctx": "geometry display",
+    "vars": [
+      "count"
+    ]
+  },
+  "geometry_count_angle_bisector.other": {
+    "en": "{count} angleBisectors",
+    "es": "{count} bisectrices",
+    "ctx": "geometry display",
+    "vars": [
+      "count"
+    ]
+  }
+}

@@ -272,5 +272,97 @@
     "es": "Guardadas {count} páginas en {path}.",
     "ctx": "pass-2 conversion (human)",
     "vars": []
+  },
+  "course-notes_0039": {
+    "en": "Course notes",
+    "es": "Notas de clase",
+    "ctx": "note title fallback @buildCourseNote",
+    "vars": []
+  },
+  "course-notes_0040": {
+    "en": "Figure from page {page}",
+    "es": "Figura de la página {page}",
+    "ctx": "figure caption @formatFigureMarkers",
+    "vars": [
+      "page"
+    ]
+  },
+  "course-notes_0041": {
+    "en": "; page image: ![[{image}]]",
+    "es": "; imagen de la página: ![[{image}]]",
+    "ctx": "figure caption whole page @formatFigureMarkers",
+    "vars": [
+      "image"
+    ]
+  },
+  "course-notes_0042": {
+    "en": "Page",
+    "es": "Página",
+    "ctx": "page label default @buildCourseNote",
+    "vars": []
+  },
+  "course-notes_0043": {
+    "en": "Source",
+    "es": "Fuente",
+    "ctx": "callout title @buildCourseNote",
+    "vars": []
+  },
+  "course-notes_0044": {
+    "en": "The page text below is copied from the source. The AI summary may be wrong; check it against the source.",
+    "es": "El texto de las páginas de abajo se copia de la fuente. El resumen de la IA puede equivocarse; compruébalo con la fuente.",
+    "ctx": "note paragraph @buildCourseNote",
+    "vars": []
+  },
+  "course-notes_0045": {
+    "en": "Text-only study notes. Figures can be copied from PDFs; handwritten marks are not interpreted.",
+    "es": "Notas de estudio solo de texto. Las figuras se pueden copiar de los PDF; las marcas a mano no se interpretan.",
+    "ctx": "note paragraph @buildCourseNote",
+    "vars": []
+  },
+  "course-notes_0046": {
+    "en": "No readable text was found in the selected pages.",
+    "es": "No se encontró texto legible en las páginas seleccionadas.",
+    "ctx": "note paragraph @buildCourseNote",
+    "vars": []
+  },
+  "course-notes_0047": {
+    "en": "Source: {link} · {label} {page}",
+    "es": "Fuente: {link} · {label} {page}",
+    "ctx": "page source line @buildCourseNote",
+    "vars": [
+      "link",
+      "label",
+      "page"
+    ]
+  },
+  "course-notes_0048": {
+    "en": "No readable text on this page.",
+    "es": "No hay texto legible en esta página.",
+    "ctx": "note paragraph @buildCourseNote",
+    "vars": []
+  },
+  "course-notes_0049": {
+    "en": "AI features are off, so the note was written without a summary.",
+    "es": "Las funciones de IA están desactivadas, así que la nota se escribió sin resumen.",
+    "ctx": "course notes summary error @314",
+    "vars": []
+  },
+  "course-notes_0050": {
+    "en": "The AI summary failed; the note was written without it.",
+    "es": "El resumen de IA falló; la nota se escribió sin él.",
+    "ctx": "course notes summary error @324",
+    "vars": []
+  },
+  "course-notes_0051": {
+    "en": "The document could not be read.",
+    "es": "No se pudo leer el documento.",
+    "ctx": "course notes read error @357",
+    "vars": []
+  },
+  "course-notes_0052": {
+    "en": "Slide",
+    "es": "Diapositiva",
+    "ctx": "slide page label @352",
+    "vars": []
   }
 }

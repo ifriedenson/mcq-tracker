@@ -691,17 +691,17 @@ class ReferenceView extends ItemView {
     operation("A + B", t("reference-view_0376"), () => this.runMatrix("add"));
     operation("A − B", t("reference-view_0377"), () => this.runMatrix("subtract"));
     operation("A × B", t("reference-view_0378"), () => this.runMatrix("multiply"));
-    operation("scalar × A", t("reference-view_0379"), () => this.runMatrix("scaleA"));
-    operation("scalar × B", t("reference-view_0380"), () => this.runMatrix("scaleB"));
-    operation("transpose A", t("reference-view_0381"), () => this.runMatrix("transposeA"));
-    operation("transpose B", t("reference-view_0382"), () => this.runMatrix("transposeB"));
-    operation("determinant A", t("reference-view_0383"), () => this.runMatrix("detA"));
-    operation("determinant B", t("reference-view_0384"), () => this.runMatrix("detB"));
-    operation("inverse A", t("reference-view_0385"), () => this.runMatrix("inverseA"));
-    operation("inverse B", t("reference-view_0386"), () => this.runMatrix("inverseB"));
-    operation("RREF A", t("reference-view_0387"), () => this.runMatrix("rrefA"));
-    operation("RREF B", t("reference-view_0388"), () => this.runMatrix("rrefB"));
-    operation("solve A x = b", t("reference-view_0389"), () => this.runMatrix("solve"));
+    operation(t("reference-view_0470"), t("reference-view_0379"), () => this.runMatrix("scaleA"));
+    operation(t("reference-view_0471"), t("reference-view_0380"), () => this.runMatrix("scaleB"));
+    operation(t("reference-view_0472"), t("reference-view_0381"), () => this.runMatrix("transposeA"));
+    operation(t("reference-view_0473"), t("reference-view_0382"), () => this.runMatrix("transposeB"));
+    operation(t("reference-view_0474"), t("reference-view_0383"), () => this.runMatrix("detA"));
+    operation(t("reference-view_0475"), t("reference-view_0384"), () => this.runMatrix("detB"));
+    operation(t("reference-view_0476"), t("reference-view_0385"), () => this.runMatrix("inverseA"));
+    operation(t("reference-view_0477"), t("reference-view_0386"), () => this.runMatrix("inverseB"));
+    operation(t("reference-view_0478"), t("reference-view_0387"), () => this.runMatrix("rrefA"));
+    operation(t("reference-view_0479"), t("reference-view_0388"), () => this.runMatrix("rrefB"));
+    operation(t("reference-view_0480"), t("reference-view_0389"), () => this.runMatrix("solve"));
 
     const resultSection = root.createDiv({ cls: "qt-ref-matrix-result" });
     resultSection.createDiv({ cls: "qt-ref-graph-data-head", text: t("reference-view_0056") });
@@ -885,7 +885,7 @@ class ReferenceView extends ItemView {
       text: t("reference-view_0074"),
     });
     const controls = root.createDiv({ cls: "qt-ref-graph-controls" });
-    for (const [key, label] of [["xMin", "min x"], ["xMax", "max x"], ["yMin", "min y"], ["yMax", "max y"]]) {
+    for (const [key, label] of [["xMin", t("reference-view_0481")], ["xMax", t("reference-view_0482")], ["yMin", t("reference-view_0483")], ["yMax", t("reference-view_0484")]]) {
       const field = controls.createDiv({ cls: "qt-ref-graph-bound" });
       field.createEl("span", { text: label });
       const input = field.createEl("input", {
@@ -1050,7 +1050,7 @@ class ReferenceView extends ItemView {
       const swatch = rowEl.createEl("button", {
         cls: "qt-ref-graph-swatch",
         text: row.hidden ? "○" : "●",
-        attr: { "aria-label": row.hidden ? `Show expression ${index + 1}` : `Hide expression ${index + 1}` },
+        attr: { "aria-label": row.hidden ? t("reference-view_0489", { index: index + 1 }) : t("reference-view_0490", { index: index + 1 }) },
       });
       swatch.style.color = color;
       if (row.hidden) swatch.addClass("is-hidden");
@@ -1210,8 +1210,8 @@ class ReferenceView extends ItemView {
         this.drawGraph();
       });
     };
-    pairField("x", "regression x");
-    pairField("y", "regression y");
+    pairField("x", t("reference-view_0485"));
+    pairField("y", t("reference-view_0486"));
     dataSection.createDiv({ cls: "qt-ref-graph-table-note", text: t("reference-view_0122") });
     const dataRows = dataSection.createDiv({ cls: "qt-ref-graph-data-rows" });
     this.graphData.forEach((point, index) => {
@@ -1300,8 +1300,8 @@ class ReferenceView extends ItemView {
       return input;
     };
     calculusField("expression", "f(x)", t("reference-view_0404"), "x^2");
-    calculusField("a", "from / at", t("reference-view_0405"), "0");
-    calculusField("b", "to", t("reference-view_0406"), "1");
+    calculusField("a", t("reference-view_0487"), t("reference-view_0405"), "0");
+    calculusField("b", t("reference-view_0488"), t("reference-view_0406"), "1");
     const calculusActions = calculusSection.createDiv({ cls: "qt-row qt-ref-graph-calculus-actions" });
     for (const [operation, label, aria] of [
       ["derivative", t("reference-view_0407"), t("reference-view_0411")],
@@ -1728,15 +1728,15 @@ class ReferenceView extends ItemView {
     const format = (value) => (value === null || value === undefined || !Number.isFinite(value) ? "—" : formatReferenceNumber(value));
     const stats = report.stats;
     const parts = [
-      `n ${stats.count}`,
-      `mean ${format(stats.mean)}`,
-      `median ${format(stats.median)}`,
-      `stdev ${format(stats.stdev)}`,
-      `Q1 ${format(stats.q1)}`,
-      `Q3 ${format(stats.q3)}`,
-      `min ${format(stats.min)}`,
-      `max ${format(stats.max)}`,
-      `r ${format(report.correlation)}`,
+      t("reference-view_0499", { value: stats.count }),
+      t("reference-view_0500", { value: format(stats.mean) }),
+      t("reference-view_0501", { value: format(stats.median) }),
+      t("reference-view_0502", { value: format(stats.stdev) }),
+      t("reference-view_0503", { value: format(stats.q1) }),
+      t("reference-view_0504", { value: format(stats.q3) }),
+      t("reference-view_0505", { value: format(stats.min) }),
+      t("reference-view_0506", { value: format(stats.max) }),
+      t("reference-view_0507", { value: format(report.correlation) }),
     ];
     show(parts.join(" · ") + (report.correlationError ? ` (${report.correlationError})` : ""));
     return report;
@@ -2012,7 +2012,7 @@ class ReferenceView extends ItemView {
     const built = this.graphBuilt && this.graphBuilt.rows[index];
     const notationFailure = built && built.error && isNotationText(row.text) && !/no real values|no region/i.test(built.error);
     if (notationFailure) {
-      this.announceGraphRowError(`Graph expression ${index + 1}: ${built.error}`);
+      this.announceGraphRowError(t("reference-view_0491", { index: index + 1, error: built.error }));
       return { ok: false, reason: "notation", message: built.error, persisted: false };
     }
     this.persistGraphState();
@@ -2170,7 +2170,7 @@ class ReferenceView extends ItemView {
     this.graphImageState = normalizeImageState(Object.assign({}, this.graphImageState, { opacity: value }));
     this.persistGraphState();
     this.drawGraph();
-    this.announceGraphImage(`Background image opacity ${this.graphImageState.opacity}.`);
+    this.announceGraphImage(t("reference-view_0492", { opacity: this.graphImageState.opacity }));
     return { ok: true, opacity: this.graphImageState.opacity };
   }
 
@@ -3116,7 +3116,7 @@ class ReferenceView extends ItemView {
       const head = card.createDiv({ cls: "qt-ref-formula-head" });
       head.createEl("strong", { text: formula.label() });
       head.createSpan({ cls: "qt-ref-badge", text: subjectLabel(formula.subject) });
-      card.createEl("code", { cls: "qt-ref-equation", text: formula.formula });
+      card.createEl("code", { cls: "qt-ref-equation", text: typeof formula.formulaLabel === "function" ? formula.formulaLabel() : formula.formula });
       if (formula.note) card.createDiv({ cls: "qt-ref-note", text: formula.noteLabel() });
     }
   }
@@ -3460,7 +3460,7 @@ class ReferenceView extends ItemView {
       for (const item of group.items) {
         const row = list.createDiv({ cls: "qt-ref-identity" });
         row.createEl("strong", { text: item.name });
-        row.createEl("code", { cls: "qt-ref-equation", text: item.formula });
+        row.createEl("code", { cls: "qt-ref-equation", text: typeof item.formulaLabel === "function" ? item.formulaLabel() : item.formula });
       }
     }
   }
@@ -3515,11 +3515,11 @@ class ReferenceView extends ItemView {
       select.value = value;
       select.addEventListener("change", () => onChange(select.value));
     };
-    makeSelect("Parent 1", this.punnettA, (value) => {
+    makeSelect(t("reference-view_0493"), this.punnettA, (value) => {
       this.punnettA = normalizeGenotype(value);
       this.render();
     });
-    makeSelect("Parent 2", this.punnettB, (value) => {
+    makeSelect(t("reference-view_0494"), this.punnettB, (value) => {
       this.punnettB = normalizeGenotype(value);
       this.render();
     });
@@ -3713,7 +3713,7 @@ class ReferenceView extends ItemView {
       row.createSpan({ text: section.label });
       row.createSpan({
         cls: "qt-ap-breakdown-value",
-        text: section.complete ? `${formatReferenceNumber(section.earned)} / ${section.max} · ${Math.round(section.percent)}%` : `Not entered · max ${section.max}`,
+        text: section.complete ? `${formatReferenceNumber(section.earned)} / ${section.max} · ${Math.round(section.percent)}%` : t("reference-view_0495", { max: section.max }),
       });
     }
 
@@ -3724,9 +3724,9 @@ class ReferenceView extends ItemView {
     for (const item of reverse.requirements) {
       let text;
       if (item.possible === null) text = `${item.label}: ${item.reason}`;
-      else if (item.alreadyEnough) text = `${item.label}: already enough at the scores entered.`;
-      else if (!item.possible) text = `${item.label}: not possible with the other scores entered.`;
-      else text = `${item.label}: ${item.neededPercent}% · ${item.neededPoints} / ${item.max} points.`;
+      else if (item.alreadyEnough) text = t("reference-view_0496", { label: item.label });
+      else if (!item.possible) text = t("reference-view_0497", { label: item.label });
+      else text = t("reference-view_0498", { label: item.label, percent: item.neededPercent, points: item.neededPoints, max: item.max });
       plan.createDiv({ cls: "qt-ap-requirement", text });
     }
   }

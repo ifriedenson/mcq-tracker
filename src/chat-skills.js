@@ -6,6 +6,7 @@
  * network or a provider.
  */
 const { str } = require("./util");
+const { t } = require("./strings");
 
 const DEFAULT_SKILLS_FOLDER = "Study agent skills";
 const MAX_SKILLS = 20;
@@ -66,7 +67,7 @@ function parseSkillFile(text, path) {
   if (/^(false|no|0|off)$/i.test(parsed.data.enabled || "")) return null;
   const body = trimInstructions(parsed.body);
   if (!body) return null;
-  const name = (parsed.data.name || firstHeading(parsed.body) || pathName(path) || "Untitled skill").slice(0, MAX_NAME);
+  const name = (parsed.data.name || firstHeading(parsed.body) || pathName(path) || t("chat-skills_0002")).slice(0, MAX_NAME);
   const description = str(parsed.data.description).slice(0, MAX_DESCRIPTION);
   return { name, description, instructions: body, path: str(path) };
 }
@@ -107,7 +108,7 @@ async function loadSkills(app, folder) {
       const parsed = parseSkillFile(await app.vault.cachedRead(file), file.path);
       if (parsed) skills.push(parsed);
     } catch (e) {
-      warnings.push(`${file.path} could not be read`);
+      warnings.push(t("chat-skills_0001", { path: file.path }));
     }
   }
   return { folder: root, skills, block: skillBlock(skills), warnings };
@@ -121,11 +122,11 @@ function skillFileName(name) {
     .replace(/^\.+|\.+$/g, "")
     .slice(0, MAX_NAME)
     .trim();
-  return `${clean || "New skill"}.md`;
+  return `${clean || t("chat-skills_0003")}.md`;
 }
 
 function skillTemplate(name) {
-  const title = str(name).trim().slice(0, MAX_NAME) || "New skill";
+  const title = str(name).trim().slice(0, MAX_NAME) || t("chat-skills_0003");
   return [
     "---",
     `name: ${JSON.stringify(title)}`,
@@ -135,7 +136,7 @@ function skillTemplate(name) {
     "",
     `# ${title}`,
     "",
-    "Write the Study agent instruction here. This body is added to the chat only while Include skills is on.",
+    t("chat-skills_0004"),
     "",
   ].join("\n");
 }

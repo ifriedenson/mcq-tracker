@@ -10,7 +10,9 @@ const { t, tp } = require("./strings");
 const TUTOR_ROLES = [
   {
     id: "private",
-    label: t("tutor-presets_0001"),
+    get label() {
+      return t("tutor-presets_0001");
+    },
     get description() {
       return t("tutor-presets_0012");
     },
@@ -20,7 +22,9 @@ const TUTOR_ROLES = [
   },
   {
     id: "socratic",
-    label: t("tutor-presets_0002"),
+    get label() {
+      return t("tutor-presets_0002");
+    },
     get description() {
       return t("tutor-presets_0013");
     },
@@ -30,7 +34,9 @@ const TUTOR_ROLES = [
   },
   {
     id: "objective",
-    label: t("tutor-presets_0003"),
+    get label() {
+      return t("tutor-presets_0003");
+    },
     get description() {
       return t("tutor-presets_0014");
     },
@@ -44,7 +50,9 @@ const TUTOR_ROLES = [
   },
   {
     id: "language",
-    label: t("tutor-presets_0004"),
+    get label() {
+      return t("tutor-presets_0004");
+    },
     get description() {
       return t("tutor-presets_0015");
     },
@@ -57,7 +65,9 @@ const TUTOR_ROLES = [
 const TUTOR_COMMANDS = [
   {
     id: "guide",
-    label: t("tutor-presets_0005"),
+    get label() {
+      return t("tutor-presets_0005");
+    },
     get description() {
       return t("tutor-presets_0016");
     },
@@ -65,7 +75,9 @@ const TUTOR_COMMANDS = [
   },
   {
     id: "quiz",
-    label: t("tutor-presets_0006"),
+    get label() {
+      return t("tutor-presets_0006");
+    },
     get description() {
       return t("tutor-presets_0017");
     },
@@ -73,7 +85,9 @@ const TUTOR_COMMANDS = [
   },
   {
     id: "confuse",
-    label: t("tutor-presets_0007"),
+    get label() {
+      return t("tutor-presets_0007");
+    },
     get description() {
       return t("tutor-presets_0018");
     },
@@ -81,7 +95,9 @@ const TUTOR_COMMANDS = [
   },
   {
     id: "gap",
-    label: t("tutor-presets_0008"),
+    get label() {
+      return t("tutor-presets_0008");
+    },
     get description() {
       return t("tutor-presets_0019");
     },
@@ -89,7 +105,9 @@ const TUTOR_COMMANDS = [
   },
   {
     id: "predict",
-    label: t("tutor-presets_0009"),
+    get label() {
+      return t("tutor-presets_0009");
+    },
     get description() {
       return t("tutor-presets_0020");
     },
@@ -97,7 +115,9 @@ const TUTOR_COMMANDS = [
   },
   {
     id: "feynman",
-    label: t("tutor-presets_0010"),
+    get label() {
+      return t("tutor-presets_0010");
+    },
     get description() {
       return t("tutor-presets_0021");
     },
@@ -105,7 +125,9 @@ const TUTOR_COMMANDS = [
   },
   {
     id: "mock",
-    label: t("tutor-presets_0011"),
+    get label() {
+      return t("tutor-presets_0011");
+    },
     get description() {
       return t("tutor-presets_0022");
     },

@@ -444,14 +444,19 @@ class QuestionTrackerPlugin extends Plugin {
     // first addCommand below.
     this._commandDefs = [];
     this._commandIds = new Set();
-    this._reregisteringCommands = false;
     const baseAddCommand = this.addCommand.bind(this);
+    // Obsidian's addCommand prefixes def.id with the plugin id in place. Keep a
+    // private copy with the bare id, so removeCommand() in refreshCommands()
+    // finds the command and a second registration never doubles the prefix.
     this.addCommand = (def) => {
-      if (def && def.id) {
-        if (!this._reregisteringCommands) this._commandDefs.push(def);
-        this._commandIds.add(def.id);
-      }
-      return baseAddCommand(def);
+      if (!def || !def.id) return baseAddCommand(def);
+      const prefix = (this.manifest && this.manifest.id ? this.manifest.id : "mcq-tracker") + ":";
+      const rawId = String(def.id);
+      const bareId = rawId.startsWith(prefix) ? rawId.slice(prefix.length) : rawId;
+      const clean = Object.assign({}, def, { id: bareId });
+      if (!this._commandDefs.some((d) => d.id === bareId)) this._commandDefs.push(clean);
+      this._commandIds.add(bareId);
+      return baseAddCommand(Object.assign({}, clean));
     };
     this._viewTypes = [];
     const baseRegisterView = this.registerView.bind(this);
@@ -1273,7 +1278,7 @@ class QuestionTrackerPlugin extends Plugin {
         if (file instanceof TFile && /\.pdf$/i.test(file.path)) {
           menu.addItem((item) => item.setTitle(t("plugin_0780")).setIcon("highlighter").onClick(() => this.openPdfAnnotation(file.path)));
           menu.addItem((item) => item.setTitle(t("plugin_0890")).setIcon("pencil").onClick(() => this.openPdfInk(file.path)));
-          menu.addItem((item) => item.setTitle("Open PDF annotations").setIcon("notebook-pen").onClick(() => this.openPdfAnnotations(file.path)));
+          menu.addItem((item) => item.setTitle(t("plugin_0892")).setIcon("notebook-pen").onClick(() => this.openPdfAnnotations(file.path)));
           return;
         }
         if (!(file instanceof TFile) || !/\.md$/i.test(file.path)) return;
@@ -1291,7 +1296,7 @@ class QuestionTrackerPlugin extends Plugin {
         if (fm && fm.question_id !== undefined && fm.question_id !== null && fm.question_id !== "") {
           menu.addItem((item) =>
             item
-              .setTitle("Practice this note only")
+              .setTitle(t("cmd_practice_note"))
               .setIcon("graduation-cap")
               .onClick(() => this.practiceNote(file.path))
           );
@@ -1299,7 +1304,7 @@ class QuestionTrackerPlugin extends Plugin {
         if (!isCardNote(fm) && !this.moduleOff("cards")) {
           menu.addItem((item) =>
             item
-              .setTitle("Extract flashcards from this note")
+              .setTitle(t("plugin_0893"))
               .setIcon("layers")
               .onClick(() => this.openCardExtract(file.path))
           );
@@ -1313,7 +1318,7 @@ class QuestionTrackerPlugin extends Plugin {
         ) {
           menu.addItem((item) =>
             item
-              .setTitle("Generate practice from this lecture")
+              .setTitle(t("cmd_lecture_practice"))
               .setIcon("graduation-cap")
               .onClick(() => this.openTranscriptPractice(file.path))
           );
@@ -1374,7 +1379,7 @@ class QuestionTrackerPlugin extends Plugin {
         const f = this.app.workspace.getActiveFile();
         const fm = f && this.app.metadataCache.getFileCache(f)?.frontmatter;
         if (!fm || !fm.question_id) return false;
-        if (!checking) this.toggleFlag(f).then((v) => new Notice(v ? "Flagged" : "Unflagged"));
+        if (!checking) this.toggleFlag(f).then((v) => new Notice(v ? t("plugin_1127") : t("plugin_1128")));
         return true;
       },
     });
@@ -1769,7 +1774,7 @@ class QuestionTrackerPlugin extends Plugin {
       }
       if (probe && Array.isArray(probe.providers)) return;
       throw new Error(
-        `OpenCode at ${str(this.conn().url).trim() || "the address in Settings"} isn't answering. Start it and import this file again, or switch the AI backend to Direct API in Settings.`
+        t("plugin_0895", { where: str(this.conn().url).trim() || t("plugin_0894") })
       );
     }
     let note = this.manager.isRunning() ? null : new Notice(t("plugin_0008"), 0);
@@ -2303,7 +2308,7 @@ class QuestionTrackerPlugin extends Plugin {
       return false;
     }
     try {
-      if (typeof navigator === "undefined" || !navigator.clipboard || !navigator.clipboard.writeText) throw new Error("Clipboard unavailable.");
+      if (typeof navigator === "undefined" || !navigator.clipboard || !navigator.clipboard.writeText) throw new Error(t("plugin_1132"));
       await navigator.clipboard.writeText(text);
       new Notice(t("plugin_0016"));
       return true;
@@ -2439,7 +2444,7 @@ class QuestionTrackerPlugin extends Plugin {
     const created = !file;
     if (!file) file = await this.app.vault.create(WELCOME_NOTE_PATH, welcomeNoteMarkdown());
     const leaf = this.app.workspace.getLeaf("tab");
-    if (!leaf || typeof leaf.openFile !== "function") throw new Error("This workspace cannot open notes.");
+    if (!leaf || typeof leaf.openFile !== "function") throw new Error(t("plugin_0896"));
     await leaf.openFile(file);
     markWelcomeSeen(this.app, this.manifest && this.manifest.version);
     return { path: WELCOME_NOTE_PATH, file, created };
@@ -2469,7 +2474,7 @@ class QuestionTrackerPlugin extends Plugin {
     const exists = (candidate) => !!this.app.vault.getAbstractFileByPath(candidate);
     let path = `${base}.md`;
     for (let n = 2; exists(path) && n < 100; n++) path = `${base} ${n}.md`;
-    if (exists(path)) throw new Error("Could not find a free filename for the example question.");
+    if (exists(path)) throw new Error(t("plugin_0897"));
     const qid = path.replace(/^.*\//, "").replace(/\.md$/i, "");
     await this.app.vault.create(path, quickAddNote(WELCOME_EXAMPLE, qid));
     return path;
@@ -2482,10 +2487,10 @@ class QuestionTrackerPlugin extends Plugin {
    */
   async installOpenCodeFromWelcome(progress, options) {
     if (!Platform.isDesktopApp) {
-      throw new Error("OpenCode auto-install is available on desktop only. On mobile, add a Direct API provider key in Settings.");
+      throw new Error(t("plugin_0898"));
     }
     const manager = this.manager;
-    if (!manager) throw new Error("The OpenCode installer is not available.");
+    if (!manager) throw new Error(t("plugin_0899"));
     const ai = this.settings.ai;
     const enable = !(options && options.enable === false);
     const found = await manager.findBinary();
@@ -2782,7 +2787,7 @@ class QuestionTrackerPlugin extends Plugin {
           onProgress: (n, total) => {
             const line = t("plugin_0783", { n, total });
             modal.status(line);
-            if (modal.progress) modal.progress.update("Checking answers", line, n / Math.max(1, total));
+            if (modal.progress) modal.progress.update(t("plugin_0611"), line, n / Math.max(1, total));
           },
           onNotice: (m) => modal.status(m),
           onWakeGap: async () => {
@@ -2863,21 +2868,21 @@ class QuestionTrackerPlugin extends Plugin {
       const rows = modal && Array.isArray(modal.batchResults) ? modal.batchResults : [];
       const notes = Number(modal && modal.batchNotes) || 0;
       const failed = rows.filter((row) => row && row.error);
-      return (
-        `Overnight import finished: ${rows.length} file${rows.length === 1 ? "" : "s"}, ${notes} note${notes === 1 ? "" : "s"}` +
-        (failed.length ? `, ${failed.length} failed — ${String(failed[0].error).slice(0, 160)}` : "") +
-        "."
-      );
+      const filesPart = tp("plugin_0900", rows.length, { count: rows.length });
+      const notesPart = tp("plugin_0901", notes, { count: notes });
+      return failed.length
+        ? t("plugin_0902", { files: filesPart, notes: notesPart, failed: failed.length, error: String(failed[0].error).slice(0, 160) })
+        : t("plugin_0903", { files: filesPart, notes: notesPart });
     }
     const totals = runTotals(run);
-    const state = run.status === "paused" ? "paused — resume it to continue the checks" : run.status === "stopped" ? "stopped" : "finished";
     const failed = (run.files || []).filter((entry) => entry.status === "error" && entry.error);
-    return (
-      `Overnight import ${state}: ${totals.notes} note${totals.notes === 1 ? "" : "s"} from ${totals.done} of ${totals.files} file${totals.files === 1 ? "" : "s"}, ` +
-      `${totals.matched} matched, ${totals.mismatched} flagged for review${totals.errored ? `, ${totals.errored} check errors` : ""}` +
-      (failed.length ? `, ${failed.length} failed — ${String(failed[0].error).slice(0, 160)}` : "") +
-      "."
-    );
+    const notesPart = tp("plugin_0901", totals.notes, { count: totals.notes });
+    const filesPart = tp("plugin_0900", totals.files, { count: totals.files });
+    const errorsPart = totals.errored ? t("plugin_0904", { count: totals.errored }) : "";
+    const failedPart = failed.length ? t("plugin_0905", { count: failed.length, error: String(failed[0].error).slice(0, 160) }) : "";
+    const totalsVars = { notes: notesPart, done: totals.done, files: filesPart, matched: totals.matched, flagged: totals.mismatched, errors: errorsPart, failed: failedPart };
+    const totalsText = run.status === "paused" ? t("plugin_0906", totalsVars) : run.status === "stopped" ? t("plugin_0907", totalsVars) : t("plugin_0908", totalsVars);
+    return totalsText;
   }
 
   /** The morning evidence: a per-file table plus every flagged answer. */
@@ -2901,7 +2906,7 @@ class QuestionTrackerPlugin extends Plugin {
     else {
       for (const item of flagged) {
         const v = item.verification;
-        lines.push(`- ${item.path}: the note says ${v.key || "?"}, the check chose ${v.answer || "?"}${v.votes ? ` (${v.votes})` : ""} · ${v.model || "AI"} · ${v.date || ""}`);
+        lines.push(t("plugin_0909", { path: item.path, key: v.key || "?", answer: v.answer || "?", votes: v.votes ? ` (${v.votes})` : "", model: v.model || "AI", date: v.date || "" }));
       }
       lines.push("");
     }
@@ -3070,7 +3075,7 @@ class QuestionTrackerPlugin extends Plugin {
       try { await this.app.vault.trash(file, true); } catch (e) { /* report below */ }
       if (gone()) return true;
     }
-    throw new Error("That note could not be moved to trash. Check the vault's trash setting.");
+    throw new Error(t("plugin_0910"));
   }
 
   async deleteCardNote(file) {
@@ -3097,7 +3102,7 @@ class QuestionTrackerPlugin extends Plugin {
         removed++;
       } catch (e) { /* keep the rest going */ }
     }
-    const label = removed === 1 ? `Deleted 1 flashcard` : `Deleted ${removed} flashcards`;
+    const label = tp("plugin_0911", removed, { count: removed });
     const notice = new Notice(t("plugin_0032", { label }), 30000);
     const doc = typeof document !== "undefined" && document ? document : null;
     if (!doc || !notice || !notice.messageEl) return removed;
@@ -3180,7 +3185,7 @@ class QuestionTrackerPlugin extends Plugin {
       if (!front) continue;
       const created = await this.createCard({
         front,
-        back: back || "Review this question and write the answer in your own words.",
+        back: back || t("plugin_0913"),
         deck: str(opts.deck || fm.course || fm.deck || "Test misses").trim() || "Test misses",
         course: str(fm.course || opts.course || "").trim(),
         title: str(fm.skill || front.split("\n")[0]).slice(0, 60),
@@ -3529,8 +3534,8 @@ class QuestionTrackerPlugin extends Plugin {
   /** Reads an EPUB from the vault: container, package, spine and chapter text. */
   async epubBook(path) {
     const file = this.app.vault.getAbstractFileByPath(str(path));
-    if (!file) throw new Error(`There is no ${str(path)} in this vault.`);
-    if (!/\.epub$/i.test(file.path || str(path))) throw new Error(`${str(path)} is not an EPUB; open an .epub file.`);
+    if (!file) throw new Error(t("plugin_0480", { path: str(path) }));
+    if (!/\.epub$/i.test(file.path || str(path))) throw new Error(t("plugin_0914", { path: str(path) }));
     return epub.readEpub(await this.app.vault.readBinary(file));
   }
 
@@ -3545,13 +3550,13 @@ class QuestionTrackerPlugin extends Plugin {
   /** Adds or updates one highlight, anchored to the real chapter text, and writes the sidecar. */
   async addEpubHighlight(path, input) {
     const file = this.app.vault.getAbstractFileByPath(str(path));
-    if (!file) throw new Error(`There is no ${str(path)} in this vault.`);
+    if (!file) throw new Error(t("plugin_0480", { path: str(path) }));
     const bytes = await this.app.vault.readBinary(file);
     const book = await epub.readEpub(bytes);
     const source = input && typeof input === "object" ? input : {};
     const number = Math.round(Number(source.chapter));
     const chapter = book.chapters.find((entry) => entry.n === number);
-    if (!chapter) throw new Error(`Chapter ${str(source.chapter)} is not in ${epub.epubBaseName(path)} (1 to ${book.total}).`);
+    if (!chapter) throw new Error(t("plugin_0915", { chapter: str(source.chapter), book: epub.epubBaseName(path), total: book.total }));
     const sidecar = epubAnnotations.sidecarPathFor(path);
     const existing = this.app.vault.getAbstractFileByPath(sidecar);
     const text = existing ? await this.app.vault.cachedRead(existing) : "";
@@ -3786,7 +3791,7 @@ class QuestionTrackerPlugin extends Plugin {
   }
 
   async writePdfAnnotationDigest(rows, label) {
-    const text = annotationsMarkdown(rows, { title: `Annotations — ${String(label || "PDF")}` });
+    const text = annotationsMarkdown(rows, { title: t("plugin_0916", { label: String(label || "PDF") }) });
     if (!text) return null;
     const folder = (rows[0] && rows[0].sidecarPath ? rows[0].sidecarPath.replace(/[^/]*$/, "") : "");
     const base = `${folder}${String(label || "PDF").replace(/[\\/:*?"<>|]/g, "")} annotations`;
@@ -4244,7 +4249,7 @@ class QuestionTrackerPlugin extends Plugin {
     const file = typeof this.app.workspace.getActiveFile === "function" ? this.app.workspace.getActiveFile() : null;
     if (!file || !/\.md$/i.test(file.path)) {
       new Notice(t("plugin_0048"));
-      return { ok: false, reason: "file", message: "Open a Markdown note first." };
+      return { ok: false, reason: "file", message: t("plugin_0048") };
     }
     const converted = canvasMarkdown.outlineToCanvas(await this.app.vault.read(file));
     if (!converted.ok) {
@@ -4681,21 +4686,14 @@ class QuestionTrackerPlugin extends Plugin {
   refreshCommands() {
     if (typeof this.removeCommand !== "function") return false;
     const defs = this._commandDefs.slice();
-    this._reregisteringCommands = true;
-    try {
-      for (const def of defs) {
-        if (def && def.id && this._commandIds.has(def.id)) this.removeCommand(def.id);
-      }
-      this._commandDefs = [];
-      this._commandIds = new Set();
-      for (const def of defs) {
-        if (!def || !def.id) continue;
-        const next = def.key ? Object.assign({}, def, { name: t(def.key) }) : def; // i18n-allow-dynamic: key recorded from the literal addCommand call site
-        this.addCommand(next);
-        this._commandIds.add(def.id);
-      }
-    } finally {
-      this._reregisteringCommands = false;
+    for (const def of defs) {
+      if (def && def.id && this._commandIds.has(def.id)) this.removeCommand(def.id);
+    }
+    this._commandIds = new Set();
+    for (const def of defs) {
+      if (!def || !def.id) continue;
+      const next = def.key ? Object.assign({}, def, { name: t(def.key) }) : Object.assign({}, def); // i18n-allow-dynamic: key recorded from the literal addCommand call site
+      this.addCommand(next);
     }
     return true;
   }
@@ -5111,9 +5109,9 @@ class QuestionTrackerPlugin extends Plugin {
 
   async addCalendarFileSource(path) {
     const file = this.app.vault.getAbstractFileByPath(path);
-    if (!file) throw new Error("That file is not in the vault.");
+    if (!file) throw new Error(t("plugin_0926"));
     const text = await this.app.vault.cachedRead(file);
-    if (!icsLooksValid(text)) throw new Error("That file is not an iCalendar (.ics) file.");
+    if (!icsLooksValid(text)) throw new Error(t("plugin_0925"));
     const cal = this.settings.calendar;
     const name = file.name || file.basename || path;
     const existing = cal.sources.find((s) => s.type === "file" && s.path === path);
@@ -5134,7 +5132,7 @@ class QuestionTrackerPlugin extends Plugin {
    * unless asked not to, and a raw throw used to stop a whole multi-feed sync.
    */
   async fetchCalendarFeedText(rawUrl, label, timeoutMs) {
-    const what = str(label).trim() || "that calendar feed";
+    const what = str(label).trim() || t("plugin_0917");
     const url = safeCalendarFeedUrl(rawUrl);
     const limit = Number(this.calendarFetchTimeoutMs) > 0 ? Number(this.calendarFetchTimeoutMs) : Number(timeoutMs) > 0 ? Number(timeoutMs) : CALENDAR_FETCH_TIMEOUT_MS;
     const allowance = limit >= 1000 ? Math.round(limit / 1000) + "s" : limit + "ms";
@@ -5144,20 +5142,20 @@ class QuestionTrackerPlugin extends Plugin {
     } catch (e) {
       const detail = str(e && e.message ? e.message : e).slice(0, 160);
       if (/timed out/i.test(detail)) {
-        throw new Error(`Couldn't reach ${what} within ${allowance}. Check the address and your internet connection, then try again.`);
+        throw new Error(t("plugin_0919", { what, allowance }));
       }
-      throw new Error(`Couldn't reach ${what}. Check the address and your internet connection, then try again.${detail ? ` (${detail})` : ""}`);
+      throw new Error(t("plugin_0920", { what, detail: detail ? ` (${detail})` : "" }));
     }
-    if (!response) throw new Error(`${what} returned no response. Check the address, then try again.`);
+    if (!response) throw new Error(t("plugin_0921", { what }));
     if (response.status >= 400) {
-      throw new Error(`${what} answered HTTP ${response.status}. Check the calendar URL is still shared publicly, then try again.`);
+      throw new Error(t("plugin_0922", { what, status: response.status }));
     }
     return { url, text: calendarText(response) };
   }
 
   async addCalendarUrlSource(rawUrl) {
-    const { url, text } = await this.fetchCalendarFeedText(normalizeCalendarUrl(rawUrl), "that calendar address");
-    if (!icsLooksValid(text)) throw new Error("That address did not return an iCalendar feed. Use the public .ics link from the calendar's share menu.");
+    const { url, text } = await this.fetchCalendarFeedText(normalizeCalendarUrl(rawUrl), t("plugin_0918"));
+    if (!icsLooksValid(text)) throw new Error(t("plugin_0923"));
     const cal = this.settings.calendar;
     const name = deriveSourceLabel(url, text);
     const existing = cal.sources.find((s) => s.type === "url" && s.url === url);
@@ -5182,8 +5180,8 @@ class QuestionTrackerPlugin extends Plugin {
       this.refreshCalendarViews();
       return;
     }
-    const { text } = await this.fetchCalendarFeedText(source.url, "that calendar feed");
-    if (!icsLooksValid(text)) throw new Error("That calendar did not return an iCalendar feed. Check the share link is still public, then add it again.");
+    const { text } = await this.fetchCalendarFeedText(source.url, t("plugin_0917"));
+    if (!icsLooksValid(text)) throw new Error(t("plugin_0924"));
     source.content = text;
     source.lastSync = Date.now();
     this.invalidateCalendar();
@@ -5381,7 +5379,7 @@ class QuestionTrackerPlugin extends Plugin {
   async updateAssignment(assignment, data) {
     if (this.moduleOff("assignments")) return null;
     const file = assignment && assignment.file ? assignment.file : this.app.vault.getAbstractFileByPath(assignment && assignment.path);
-    if (!file) throw new Error("That assignment note is no longer in the vault.");
+    if (!file) throw new Error(t("plugin_0069"));
     const status = normalizeStatus(data.status || assignment.status);
     await this.app.fileManager.processFrontMatter(file, (fm) => {
       fm.title = safeName(data.title) || fm.title || file.basename;
@@ -5414,7 +5412,7 @@ class QuestionTrackerPlugin extends Plugin {
   async setAssignmentStatus(assignment, status) {
     if (this.moduleOff("assignments")) return null;
     const file = assignment && assignment.file ? assignment.file : this.app.vault.getAbstractFileByPath(assignment && assignment.path);
-    if (!file) throw new Error("That assignment note is no longer in the vault.");
+    if (!file) throw new Error(t("plugin_0069"));
     const nextStatus = normalizeStatus(status);
     await this.app.fileManager.processFrontMatter(file, (fm) => {
       fm.status = nextStatus;
@@ -5543,7 +5541,7 @@ class QuestionTrackerPlugin extends Plugin {
   /** Saves a complete calculator result as an ordinary note with history properties. */
   async saveApExamResult(profile, result, cutoffs, takenOn) {
     const note = buildApExamNote(profile, result, cutoffs, takenOn);
-    if (!note) throw new Error("Enter every section before saving a practice exam.");
+    if (!note) throw new Error(t("plugin_0927"));
     await ensureFolder(this.app, AP_EXAM_FOLDER);
     const path = uniqueApExamPath(note, (candidate) => !!this.app.vault.getAbstractFileByPath(candidate));
     const file = await this.app.vault.create(path, note.text);
@@ -5566,7 +5564,7 @@ class QuestionTrackerPlugin extends Plugin {
     const existing = findApResourceNote(this.getApResourceNotes(), resource && resource.url);
     if (existing) return { ...existing, created: false };
     const note = buildApResourceNote(course, resource, unit, checkedOn);
-    if (!note) throw new Error("That resource is missing an official link.");
+    if (!note) throw new Error(t("plugin_0928"));
     const folder = note.path.replace(/\/[^/]+$/, "");
     await ensureFolder(this.app, folder);
     const path = uniqueApResourcePath(note, (candidate) => !!this.app.vault.getAbstractFileByPath(candidate));
@@ -5662,11 +5660,11 @@ class QuestionTrackerPlugin extends Plugin {
   }
 
   async openApScore() {
-    return this.openReferenceTab("ap", "Turn on the Reference module under Settings, Global, Modules to use the AP score calculator.");
+    return this.openReferenceTab("ap", t("plugin_0929"));
   }
 
   async openApResources() {
-    return this.openReferenceTab("resources", "Turn on the Reference module under Settings, Global, Modules to use AP resources.");
+    return this.openReferenceTab("resources", t("plugin_0930"));
   }
 
   /** Opens the FRQ practice modal. Reference must be on; the grader is part of the AP tools. */
@@ -5739,7 +5737,7 @@ class QuestionTrackerPlugin extends Plugin {
       const read = await reader(bytes, str(opts.pages), () => {});
       const split = splitFrqItems(read && read.pages);
       if (!split.items.length) {
-        new Notice(split.warnings[0] || "No free-response prompts and rubrics were found in that PDF.");
+        new Notice(split.warnings[0] || t("plugin_0931"));
         return null;
       }
       const modal = new FrqImportPreviewModal(this.app, this, {
@@ -5775,7 +5773,7 @@ class QuestionTrackerPlugin extends Plugin {
   /** Writes a new FRQ note under AP FRQs/<course>/ and returns the parsed result. */
   async createFrqNote(input) {
     const built = buildFrqNote(input);
-    if (!built) throw new Error("Add a title, prompt and at least one rubric criterion.");
+    if (!built) throw new Error(t("plugin_0932"));
     const folder = built.path.replace(/\/[^/]+$/, "");
     await ensureFolder(this.app, FRQ_FOLDER);
     await ensureFolder(this.app, folder);
@@ -5841,7 +5839,7 @@ class QuestionTrackerPlugin extends Plugin {
   /** Saves one graded attempt and records its summary on the prompt note. */
   async saveFrqAttempt(note, attempt) {
     const built = buildFrqAttemptNote(note, attempt, attempt && attempt.gradedOn);
-    if (!built) throw new Error("Score at least one rubric criterion before saving.");
+    if (!built) throw new Error(t("plugin_0933"));
     await ensureFolder(this.app, FRQ_ATTEMPT_FOLDER);
     const path = uniqueNotePath(built, (candidate) => !!this.app.vault.getAbstractFileByPath(candidate));
     const file = await this.app.vault.create(path, built.text);
@@ -5865,7 +5863,7 @@ class QuestionTrackerPlugin extends Plugin {
 
   /** Whether a photo of handwritten work can be read right now. */
   handwritingPhotoSupport() {
-    if (!this.settings.ai.enabled) return { ok: false, reason: "Turn on AI features to read a photo of handwritten work." };
+    if (!this.settings.ai.enabled) return { ok: false, reason: t("plugin_0934") };
     return this.aiCanSpend("handwriting");
   }
 
@@ -5876,10 +5874,10 @@ class QuestionTrackerPlugin extends Plugin {
   async transcribeHandwritingPhoto(image, meta) {
     const support = this.handwritingPhotoSupport();
     if (!support.ok) throw new Error(support.reason);
-    if (!image || !str(image.data)) throw new Error("Choose a photo of your handwritten answer first.");
+    if (!image || !str(image.data)) throw new Error(t("plugin_0935"));
     const reply = await this.aiVision(HANDWRITING_SYSTEM, handwritingPrompt(meta), [image], { feature: "handwriting", maxTokens: 2000 });
     const text = cleanHandwritingText(reply);
-    if (!text) throw new Error("The model returned no readable answer. Try a sharper, well-lit photo.");
+    if (!text) throw new Error(t("plugin_0936"));
     return { text, model: this.aiModelLabel("handwriting"), name: str(image.name) };
   }
 
@@ -6419,7 +6417,7 @@ class QuestionTrackerPlugin extends Plugin {
       front = back;
       back = swap;
     }
-    if (!front || !back) throw new Error("Anki returned a card without both sides; it was left unchanged.");
+    if (!front || !back) throw new Error(t("plugin_0937"));
     const generated = cardNote({
       id: fm.card_id,
       front,
@@ -6431,7 +6429,7 @@ class QuestionTrackerPlugin extends Plugin {
     });
     const oldText = await this.app.vault.cachedRead(record.file);
     const close = oldText.indexOf("\n---\n", 3);
-    if (close < 0) throw new Error("The existing card has no closing frontmatter fence.");
+    if (close < 0) throw new Error(t("plugin_0938"));
     const body = noteBodyText(generated.text);
     const notes = noteNotesSection(noteBodyText(oldText));
     const merged = notes ? `${body.trimEnd()}\n\n${notes}\n` : body;
@@ -6511,7 +6509,7 @@ class QuestionTrackerPlugin extends Plugin {
         file = null;
       }
       if (!file) {
-        warnings.push(`${ref.sourcePath || "card"}: could not find ${name} in the vault; the text was sent without it.`);
+        warnings.push(t("plugin_0939", { path: ref.sourcePath || t("plugin_0770.one"), name }));
         continue;
       }
       const resolvedPath = str(file.path || ref.target || name);
@@ -6519,7 +6517,7 @@ class QuestionTrackerPlugin extends Plugin {
         const previous = seen.get(name);
         if (previous !== resolvedPath) {
           warnings.push(
-            `${ref.sourcePath || "card"}: media filename conflict for "${name}": ${previous} was selected for upload, so ${resolvedPath} will not be. Rename one of the files to sync both.`
+            t("plugin_0940", { path: ref.sourcePath || t("plugin_0770.one"), name, previous, resolved: resolvedPath })
           );
         }
         continue;
@@ -6529,14 +6527,14 @@ class QuestionTrackerPlugin extends Plugin {
         files.push({ filename: name, data: Buffer.from(bytes).toString("base64") });
         seen.set(name, resolvedPath);
       } catch (e) {
-        warnings.push(`${ref.sourcePath || "card"}: could not read ${name}; the text was sent without it.`);
+        warnings.push(t("plugin_0941", { path: ref.sourcePath || t("plugin_0770.one"), name }));
       }
     }
     if (files.length) {
       try {
         await client.storeMedia(files);
       } catch (e) {
-        warnings.push(`Media upload failed: ${str(e && e.message ? e.message : e)}. The text was sent without it.`);
+        warnings.push(t("plugin_0942", { detail: str(e && e.message ? e.message : e) }));
       }
     }
     return warnings;
@@ -6544,14 +6542,14 @@ class QuestionTrackerPlugin extends Plugin {
 
   /** Read-only AnkiConnect plan: creates, updates, pulls, conflicts and Anki-side deletions. */
   async previewAnkiSync(options) {
-    if (this.moduleOff("cards")) throw new Error("Turn on the Cards module first.");
+    if (this.moduleOff("cards")) throw new Error(t("plugin_0943"));
     const opts = options || {};
     const settings = normalizeAnkiConnect(this.settings.cards.ankiConnect);
-    if (!settings.enabled) throw new Error("Turn on AnkiConnect sync under Settings, Cards, Decks first.");
+    if (!settings.enabled) throw new Error(t("plugin_0101"));
     const cards = opts.vaultWide === true
       ? this.getCards()
       : this.filteredCards({ deck: opts.deck, course: opts.course, includeHidden: true });
-    if (!cards.length) throw new Error(opts.vaultWide === true ? "No card notes were found in the vault." : "No cards match the current deck and course filter.");
+    if (!cards.length) throw new Error(opts.vaultWide === true ? t("plugin_0945") : t("plugin_0946"));
     const buildOptions = this.ankiBuildOptions(opts, settings);
     const records = [];
     const errors = [];
@@ -6562,7 +6560,7 @@ class QuestionTrackerPlugin extends Plugin {
         const record = { ...card, body: parseCardBody(text, card.fm) };
         const exclusion = ankiExclusionReason(record, buildOptions);
         if (exclusion) {
-          warnings.push(`${record.file.path}: skipped because ${exclusion}.`);
+          warnings.push(t("plugin_0948", { path: record.file.path, reason: exclusion }));
           continue;
         }
         records.push(record);
@@ -6587,7 +6585,7 @@ class QuestionTrackerPlugin extends Plugin {
     if (!opts.pushOnly && settings.deleteMissing) {
       for (const item of this.pendingAnkiDeletions(settings)) {
         counts.delete++;
-        entries.push({ action: "delete", path: item.path, noteId: item.noteId, detail: "The local note is gone; this Anki note will be deleted only after you apply." });
+        entries.push({ action: "delete", path: item.path, noteId: item.noteId, detail: t("plugin_0949") });
       }
     }
     if (opts.pushOnly) {
@@ -6600,7 +6598,7 @@ class QuestionTrackerPlugin extends Plugin {
           const noteId = str(record.fm.anki_note_id).trim();
           if (!noteById.has(noteId)) {
             counts.missing++;
-            entries.push({ action: "missing", path: record.file.path, noteId, detail: "Anki no longer has this note; the local card is kept." });
+            entries.push({ action: "missing", path: record.file.path, noteId, detail: t("plugin_0950") });
             continue;
           }
           const one = build([record]);
@@ -6610,7 +6608,7 @@ class QuestionTrackerPlugin extends Plugin {
           }
           counts.update++;
           counts.media += one.media.length;
-          entries.push({ action: "update", path: record.file.path, noteId, detail: "Local content goes to Anki." });
+          entries.push({ action: "update", path: record.file.path, noteId, detail: t("plugin_0952") });
         }
       }
       return { entries, counts, warnings, errors, total: records.length, format: "ankiconnect-preview", pushOnly: true, vaultWide: opts.vaultWide === true };
@@ -6634,8 +6632,8 @@ class QuestionTrackerPlugin extends Plugin {
             path: record.file.path,
             noteId,
             detail: settings.clearMissing
-              ? "Anki no longer has this note; the local Anki link will be cleared after you apply."
-              : "Anki no longer has this note; the local card is kept.",
+              ? t("plugin_0951")
+              : t("plugin_0950"),
           });
           continue;
         }
@@ -6645,7 +6643,7 @@ class QuestionTrackerPlugin extends Plugin {
         const remote = remoteSyncRecord(note, card);
         if (!remote.front || !remote.back) {
           counts.missing++;
-          entries.push({ action: "missing", path: record.file.path, noteId, detail: "Anki returned an empty card; the local card is kept." });
+          entries.push({ action: "missing", path: record.file.path, noteId, detail: t("plugin_0953") });
           continue;
         }
         let local = localSyncRecord(record, buildOptions);
@@ -6665,7 +6663,7 @@ class QuestionTrackerPlugin extends Plugin {
         }
         if (action === "conflict") {
           counts.conflict++;
-          entries.push({ action: "conflict", path: record.file.path, noteId, detail: "Changed in both places; your conflict setting decides." });
+          entries.push({ action: "conflict", path: record.file.path, noteId, detail: t("plugin_0954") });
         } else if (action === "push") {
           counts.update++;
           entries.push({
@@ -6674,12 +6672,12 @@ class QuestionTrackerPlugin extends Plugin {
             noteId,
             detail:
               settings.contentAuthority === "obsidian"
-                ? "Obsidian owns card content; Anki keeps its schedule."
-                : "Local edit goes to Anki.",
+                ? t("plugin_0955")
+                : t("plugin_0956"),
           });
         } else if (action === "pull") {
           counts.pull++;
-          entries.push({ action: "pull", path: record.file.path, noteId, detail: "Anki edit comes into the note." });
+          entries.push({ action: "pull", path: record.file.path, noteId, detail: t("plugin_0957") });
         }
       }
       if (client) {
@@ -6700,17 +6698,17 @@ class QuestionTrackerPlugin extends Plugin {
 
   /** Optional push. It also records note IDs so the next sync can pull changes. */
   async pushCardsToAnki(options) {
-    if (this.moduleOff("cards")) throw new Error("Turn on the Cards module first.");
+    if (this.moduleOff("cards")) throw new Error(t("plugin_0943"));
     const opts = options || {};
     const settings = normalizeAnkiConnect(this.settings.cards.ankiConnect);
-    if (!settings.enabled) throw new Error("Turn on AnkiConnect sync under Settings, Cards, Decks first.");
+    if (!settings.enabled) throw new Error(t("plugin_0101"));
     const selectedPaths = Array.isArray(opts.paths) ? new Set(opts.paths.map((path) => str(path).trim()).filter(Boolean)) : null;
     const cards = selectedPaths
       ? this.getCards().filter((card) => selectedPaths.has(card.file.path))
       : opts.vaultWide === true
         ? this.getCards()
         : this.filteredCards({ deck: opts.deck, course: opts.course, includeHidden: true });
-    if (!cards.length) throw new Error(selectedPaths ? "The selected card notes were not found." : opts.vaultWide === true ? "No card notes were found in the vault." : "No cards match the current deck and course filter.");
+    if (!cards.length) throw new Error(selectedPaths ? t("plugin_0947") : opts.vaultWide === true ? t("plugin_0945") : t("plugin_0946"));
     const buildOptions = this.ankiBuildOptions(opts, settings);
     const records = [];
     const warnings = [];
@@ -6720,7 +6718,7 @@ class QuestionTrackerPlugin extends Plugin {
         const record = { ...card, body: parseCardBody(text, card.fm) };
         const exclusion = ankiExclusionReason(record, buildOptions);
         if (exclusion) {
-          warnings.push(`${record.file.path}: skipped because ${exclusion}.`);
+          warnings.push(t("plugin_0948", { path: record.file.path, reason: exclusion }));
           continue;
         }
         records.push(record);
@@ -6731,7 +6729,7 @@ class QuestionTrackerPlugin extends Plugin {
     const unlinked = records.filter((record) => !str(record.fm && record.fm.anki_note_id).trim());
     const linked = records.filter((record) => str(record.fm && record.fm.anki_note_id).trim());
     const built = buildAnkiNotes(unlinked, buildOptions);
-    if (!built.notes.length && !linked.length) throw new Error("Nothing in this filter can be sent to Anki yet.");
+    if (!built.notes.length && !linked.length) throw new Error(t("plugin_0958"));
     const linkedBuilt = linked.map((record) => ({ record, built: buildAnkiNotes([record], buildOptions) }));
     const client = new AnkiConnectClient({ url: settings.url });
     warnings.push(...(await this.uploadAnkiMedia(client, { media: [...built.media, ...linkedBuilt.flatMap((entry) => entry.built.media)] })));
@@ -6802,14 +6800,14 @@ class QuestionTrackerPlugin extends Plugin {
 
   /** Push new cards and merge edits for cards already linked to Anki. */
   async syncCardsWithAnki(options) {
-    if (this.moduleOff("cards")) throw new Error("Turn on the Cards module first.");
+    if (this.moduleOff("cards")) throw new Error(t("plugin_0943"));
     const opts = options || {};
     const settings = normalizeAnkiConnect(this.settings.cards.ankiConnect);
-    if (!settings.enabled) throw new Error("Turn on AnkiConnect sync under Settings, Cards, Decks first.");
+    if (!settings.enabled) throw new Error(t("plugin_0101"));
     const cards = opts.vaultWide === true
       ? this.getCards()
       : this.filteredCards({ deck: opts.deck, course: opts.course, includeHidden: true });
-    if (!cards.length) throw new Error(opts.vaultWide === true ? "No card notes were found in the vault." : "No cards match the current deck and course filter.");
+    if (!cards.length) throw new Error(opts.vaultWide === true ? t("plugin_0945") : t("plugin_0946"));
     const buildOptions = this.ankiBuildOptions(opts, settings);
     const records = [];
     const errors = [];
@@ -6820,7 +6818,7 @@ class QuestionTrackerPlugin extends Plugin {
         const record = { ...card, body: parseCardBody(text, card.fm) };
         const exclusion = ankiExclusionReason(record, buildOptions);
         if (exclusion) {
-          warnings.push(`${record.file.path}: skipped because ${exclusion}.`);
+          warnings.push(t("plugin_0948", { path: record.file.path, reason: exclusion }));
           continue;
         }
         records.push(record);
@@ -6880,12 +6878,12 @@ class QuestionTrackerPlugin extends Plugin {
             try {
               await this.clearAnkiLink(record.file);
               cleared++;
-              warnings.push(`${record.file.path}: the Anki note ${noteId} was not found; the local Anki link was cleared.`);
+              warnings.push(t("plugin_0959", { path: record.file.path, note: noteId }));
             } catch (e) {
-              errors.push(`${record.file.path}: could not clear the local Anki link: ${String((e && e.message) || e)}`);
+              errors.push(t("plugin_0960", { path: record.file.path, detail: String((e && e.message) || e) }));
             }
           } else {
-            warnings.push(`${record.file.path}: the Anki note ${noteId} was not found.`);
+            warnings.push(t("plugin_0961", { path: record.file.path, note: noteId }));
           }
           continue;
         }
@@ -6895,7 +6893,7 @@ class QuestionTrackerPlugin extends Plugin {
         const remote = remoteSyncRecord(note, card);
         if (!remote.front || !remote.back) {
           skipped++;
-          warnings.push(`${record.file.path}: Anki returned an empty card and it was left unchanged.`);
+          warnings.push(t("plugin_0962", { path: record.file.path }));
           continue;
         }
         let local = localSyncRecord(record, buildOptions);
@@ -6913,7 +6911,7 @@ class QuestionTrackerPlugin extends Plugin {
         const action = resolveSyncAction(decision, settings);
         if (action === "conflict") {
           conflicts++;
-          warnings.push(`${record.file.path}: changed in both Obsidian and Anki; kept the local card.`);
+          warnings.push(t("plugin_0963", { path: record.file.path }));
           continue;
         }
         try {
@@ -6970,7 +6968,7 @@ class QuestionTrackerPlugin extends Plugin {
           const result = await client.deleteNotes(pending.map((item) => item.noteId));
           deleted = result.deleted;
         } catch (e) {
-          errors.push(`Anki deletion failed: ${str(e && e.message ? e.message : e)}`);
+          errors.push(t("plugin_0964", { detail: str(e && e.message ? e.message : e) }));
         }
       }
     }
@@ -7063,13 +7061,13 @@ class QuestionTrackerPlugin extends Plugin {
   /** Draft original questions or cards for one weak skill. This method writes nothing. */
   async generateWeakSpotPractice(options) {
     const opts = options || {};
-    if (!this.settings.ai.enabled) throw new Error("Turn on AI features under Settings, Global, Modules first.");
+    if (!this.settings.ai.enabled) throw new Error(t("plugin_0965"));
     const rows = weakSpotRows(this.getQuestions());
     const row = (opts.skill && rows.find((item) => item.value === opts.skill)) || pickWeakSpot(this.getQuestions());
-    if (!row) throw new Error("Answer at least one question first so the plugin can find a weak spot.");
+    if (!row) throw new Error(t("plugin_0966"));
     const kind = opts.kind === "cards" ? "cards" : "questions";
-    if (kind === "questions" && this.moduleOff("mcq")) throw new Error("Turn on MCQ Tracker to create practice questions.");
-    if (kind === "cards" && this.moduleOff("cards")) throw new Error("Turn on Flashcards to create flashcards.");
+    if (kind === "questions" && this.moduleOff("mcq")) throw new Error(t("plugin_0967"));
+    if (kind === "cards" && this.moduleOff("cards")) throw new Error(t("plugin_0968"));
     const count = Math.max(1, Math.min(20, Math.round(Number(opts.count) || (kind === "cards" ? 8 : 5))));
     const prompt = buildWeakSpotPrompt({ skill: row.value, course: opts.course, kind, count });
     const reply = await this.aiComplete(prompt.system, prompt.user, { feature: "generation", maxTokens: kind === "questions" ? 3500 : 2500 });
@@ -7348,14 +7346,14 @@ class QuestionTrackerPlugin extends Plugin {
     const o = options || {};
     const said = typeof o.onNotice === "function" ? o.onNotice : () => {};
     if (this.backend() !== "opencode") {
-      said("The provider stopped answering, so this answer is being asked one more time...");
+      said(t("plugin_0970"));
       return true;
     }
     const managed = !!(this.settings.ai && this.settings.ai.managed);
     said(
       managed
-        ? "OpenCode stopped answering, so it is being restarted, and then this same answer is asked again..."
-        : "OpenCode stopped answering, so this same answer is asked again..."
+        ? t("plugin_0971")
+        : t("plugin_0972")
     );
     try {
       // Only the copy this plugin started can be restarted. A server the user
@@ -7371,7 +7369,7 @@ class QuestionTrackerPlugin extends Plugin {
     } catch (e) {
       // The restart itself failed; keep the original failure, which names the
       // answer check, and let the note be kept unverified rather than lost.
-      said(`OpenCode could not be restarted: ${str(e && e.message ? e.message : e)}`);
+      said(t("plugin_0997", { detail: str(e && e.message ? e.message : e) }));
       return false;
     }
   }
@@ -7393,7 +7391,7 @@ class QuestionTrackerPlugin extends Plugin {
     if (this.backend() === "opencode" && !unreachable) {
       try {
         await this.openCode().providers(4000);
-        said("The check is taking a while, so it gets more time; OpenCode is still answering.");
+        said(t("plugin_0973"));
         return true;
       } catch (probeError) {
         /* the probe failed too: the server really is down */
@@ -7421,7 +7419,7 @@ class QuestionTrackerPlugin extends Plugin {
       }
     };
     const rawKey = str(data.answer).trim();
-    if (!rawKey) throw new Error("This item has no answer to check.");
+    if (!rawKey) throw new Error(t("plugin_0974"));
     const choices = Array.isArray(data.choices) ? data.choices : [];
     if (choices.length) {
       let keyLetters = parseChoiceSet(rawKey);
@@ -7429,27 +7427,27 @@ class QuestionTrackerPlugin extends Plugin {
         const index = choices.findIndex((choice) => str(choice && choice.text !== undefined ? choice.text : choice).trim().toLowerCase() === rawKey.toLowerCase());
         if (index >= 0) keyLetters = [str(choices[index] && choices[index].letter ? choices[index].letter : "ABCDEFGH"[index]).trim().toUpperCase()];
       }
-      if (!keyLetters.length) throw new Error("The stored answer does not match the choices.");
+      if (!keyLetters.length) throw new Error(t("plugin_0975"));
       const multiple = keyLetters.length > 1 || data.multiple === true;
       const prompt = buildBlindVerificationPrompt({ question: data.question, choices, multiple });
       const reply = await ask(prompt);
       if (multiple) {
         const answer = parseBlindVerificationSet(reply);
-        if (!answer.length) throw new Error("The AI did not return a usable answer set.");
+        if (!answer.length) throw new Error(t("plugin_0976"));
         const key = keyLetters.join(", ");
         return { match: answer.join(", ") === key, answer: answer.join(", "), key, confidence: "" };
       }
       const verdict = parseBlindVerification(reply);
-      if (!verdict.answer) throw new Error("The AI did not return a usable answer letter.");
+      if (!verdict.answer) throw new Error(t("plugin_0977"));
       const key = keyLetters[0];
       return { match: verdict.answer === key, answer: verdict.answer, key, confidence: verdict.confidence };
     }
     const keyNumber = Number(rawKey.replace(/[^0-9+-.eE]/g, ""));
-    if (!Number.isFinite(keyNumber)) throw new Error("Only multiple-choice, true/false, multi-select or numeric answers can be checked.");
+    if (!Number.isFinite(keyNumber)) throw new Error(t("plugin_0978"));
     const prompt = buildBlindVerificationPrompt({ question: data.question });
     const reply = await ask(prompt);
     const answer = parseBlindVerificationNumber(reply);
-    if (answer === null) throw new Error("The AI did not return a usable numeric answer.");
+    if (answer === null) throw new Error(t("plugin_0979"));
     const tolerance = Math.max(1e-9, Math.abs(keyNumber) * 1e-9);
     return {
       match: Math.abs(answer - keyNumber) <= tolerance,
@@ -7636,14 +7634,14 @@ class QuestionTrackerPlugin extends Plugin {
 
   /** Compare a blind AI answer with the note's stored key and record the result. */
   async verifyAnswerWithAi(path) {
-    if (!this.settings.ai.enabled) throw new Error("Turn on AI features under Settings, Global, Modules first.");
+    if (!this.settings.ai.enabled) throw new Error(t("plugin_0965"));
     const file = this.app.vault.getAbstractFileByPath(str(path).trim());
     if (!(file instanceof TFile)) throw new Error(t("plugin_0887"));
     const fm = this.app.metadataCache.getFileCache(file)?.frontmatter || {};
-    if (fm.question_id === undefined || fm.question_id === null || fm.question_id === "") throw new Error("Only question notes can be verified.");
+    if (fm.question_id === undefined || fm.question_id === null || fm.question_id === "") throw new Error(t("plugin_0980"));
     const sections = parseSections(await this.app.vault.cachedRead(file));
     const key = str(findAnswerKey(fm, sections)).trim().toUpperCase();
-    if (!key) throw new Error("This note has no stored answer to compare.");
+    if (!key) throw new Error(t("plugin_0981"));
     const result = await this.verifyQuestionDraft({ question: sections.question, choices: sections.choices, answer: key });
     const verification = {
       status: result.match ? "match" : "mismatch",
@@ -7673,12 +7671,12 @@ class QuestionTrackerPlugin extends Plugin {
     if (!(file instanceof TFile)) throw new Error(t("plugin_0887"));
     const fm = this.app.metadataCache.getFileCache(file)?.frontmatter || {};
     if (fm.question_id === undefined || fm.question_id === null || fm.question_id === "") {
-      throw new Error("Only question notes can be verified.");
+      throw new Error(t("plugin_0980"));
     }
     const sections = parseSections(await this.app.vault.cachedRead(file));
     const key = findAnswerKey(fm, sections);
     const result = computedVerification({ ...fm, answer: key }, { key, date: localDate() });
-    if (!result) throw new Error("This note has no numeric calculation or answer formula to check.");
+    if (!result) throw new Error(t("plugin_0982"));
     await this.applyComputedVerification(file, result);
     this.refreshViews();
     return { ...result, path: file.path };
@@ -7789,7 +7787,7 @@ class QuestionTrackerPlugin extends Plugin {
     const target = path && path.path ? path.path : str(path).trim();
     const file = this.app.vault.getAbstractFileByPath(target);
     if (!(file instanceof TFile)) throw new Error(t("plugin_0887"));
-    if (!/\.md$/i.test(file.path)) throw new Error("Choose a Markdown note.");
+    if (!/\.md$/i.test(file.path)) throw new Error(t("plugin_0983"));
     const text = await this.app.vault.cachedRead(file);
     const fm = this.app.metadataCache.getFileCache(file)?.frontmatter || {};
     return { ...transcriptInfo(file, fm, text), file, fm };
@@ -7836,7 +7834,7 @@ class QuestionTrackerPlugin extends Plugin {
     }
     new Notice(status.text, 12000);
     if (!status.running) {
-      const open = await this.askConfirm("OpenCode is not running", status.text, "Open AI settings");
+      const open = await this.askConfirm(t("plugin_0984"), status.text, t("plugin_0985"));
       if (open) this.openSettings("mcq-ai");
     }
     return status;
@@ -7845,7 +7843,7 @@ class QuestionTrackerPlugin extends Plugin {
   /** Save one model chosen from the fetched list, or typed by hand. */
   async selectAiModel(model) {
     const id = str(model).trim().slice(0, 200);
-    if (!id) throw new Error("Choose a model from the fetched list, or type a model name.");
+    if (!id) throw new Error(t("plugin_0986"));
     this.settings.ai.api.model = id;
     await this.save();
     return id;
@@ -7916,11 +7914,11 @@ class QuestionTrackerPlugin extends Plugin {
     const opts = options || {};
     const info = await this.inspectTranscript(path);
     if (!info.isTranscript && !opts.force) {
-      throw new Error("This note does not look like a lecture transcript. Add `transcript: true` or use Generate practice from this note.");
+      throw new Error(t("plugin_0987"));
     }
     const kind = opts.kind === "questions" ? "questions" : "cards";
-    if (kind === "questions" && this.moduleOff("mcq")) throw new Error("Turn on MCQ Tracker to create practice questions.");
-    if (kind === "cards" && this.moduleOff("cards")) throw new Error("Turn on Flashcards to create flashcards.");
+    if (kind === "questions" && this.moduleOff("mcq")) throw new Error(t("plugin_0967"));
+    if (kind === "cards" && this.moduleOff("cards")) throw new Error(t("plugin_0968"));
     const count = Math.min(30, Math.max(1, Math.round(Number(opts.count) || (kind === "questions" ? 5 : 8))));
     const course = str(opts.course).trim() || info.course || courseForFolder(this.settings, info.path) || "";
     const difficulty = ["easy", "medium", "hard"].includes(str(opts.difficulty).toLowerCase()) ? str(opts.difficulty).toLowerCase() : "mixed";
@@ -7943,7 +7941,7 @@ class QuestionTrackerPlugin extends Plugin {
     }
 
     if (!this.settings.ai.enabled) {
-      throw new Error("Turn on AI features under Settings, Global, Modules. Without AI, use the heading-based card option.");
+      throw new Error(t("plugin_1115"));
     }
     const prompt =
       kind === "questions"
@@ -7998,7 +7996,7 @@ class QuestionTrackerPlugin extends Plugin {
         result.created += Number(written && written.created) || 0;
         result.errors.push(...((written && written.errors) || []));
       } catch (e) {
-        result.errors.push(str(e && e.message ? e.message : e) || "Could not create the questions.");
+        result.errors.push(str(e && e.message ? e.message : e) || t("plugin_0988"));
       }
     }
 
@@ -8011,20 +8009,20 @@ class QuestionTrackerPlugin extends Plugin {
         });
         if (written) result.created++;
       } catch (e) {
-        result.errors.push(str(e && e.message ? e.message : e) || `Could not create the card "${card.front}".`);
+        result.errors.push(str(e && e.message ? e.message : e) || t("plugin_0998", { front: card.front }));
       }
     }
 
     for (const edit of edits) {
       try {
         const file = this.app.vault.getAbstractFileByPath(edit.path);
-        if (!(file instanceof TFile)) throw new Error(`"${edit.path}" is not in the vault.`);
+        if (!(file instanceof TFile)) throw new Error(t("plugin_0999", { path: edit.path }));
         assertAllowedWritePath(file.path, this.settings);
         const text = await this.app.vault.cachedRead(file);
         await this.app.vault.modify(file, aiTools.replaceSection(text, edit.heading, edit.content));
         result.updated++;
       } catch (e) {
-        result.errors.push(str(e && e.message ? e.message : e) || `Could not edit ${edit.path}.`);
+        result.errors.push(str(e && e.message ? e.message : e) || t("plugin_1000", { path: edit.path }));
       }
     }
     if (result.created || result.updated) this.refreshViews();
@@ -8040,21 +8038,21 @@ class QuestionTrackerPlugin extends Plugin {
   /** Read Note Quiz Engine-style Markdown from the clipboard without writing anything. */
   async readQuizFromClipboard() {
     const empty = { text: "", found: 0, valid: 0, issues: [], errors: [] };
-    if (this.moduleOff("mcq")) return { ...empty, errors: ["Turn on MCQ Tracker to import questions."] };
+    if (this.moduleOff("mcq")) return { ...empty, errors: [t("plugin_0989")] };
     const clipboard = typeof navigator !== "undefined" && navigator ? navigator.clipboard : null;
     if (!clipboard || typeof clipboard.readText !== "function") {
       return {
         ...empty,
-        errors: ["This build cannot read the clipboard. Copy the generated Markdown and use Quick add questions instead."],
+        errors: [t("plugin_0990")],
       };
     }
     let raw = "";
     try {
       raw = await clipboard.readText();
     } catch (e) {
-      return { ...empty, errors: [`The clipboard could not be read (${str(e && e.message ? e.message : e)}). Copy the generated Markdown and try again.`] };
+      return { ...empty, errors: [t("plugin_1001", { detail: str(e && e.message ? e.message : e) })] };
     }
-    if (!str(raw).trim()) return { ...empty, errors: ["The clipboard is empty. Copy the generated Markdown first."] };
+    if (!str(raw).trim()) return { ...empty, errors: [t("plugin_0991")] };
     return noteQuizToQuickAdd(raw);
   }
 
@@ -8064,7 +8062,7 @@ class QuestionTrackerPlugin extends Plugin {
     const parsed = await this.readQuizFromClipboard();
     if (!parsed.valid) {
       const issue = parsed.issues && parsed.issues[0];
-      const message = (parsed.errors && parsed.errors[0]) || (issue && issue.message) || "No note-quiz blocks were found on the clipboard.";
+      const message = (parsed.errors && parsed.errors[0]) || (issue && issue.message) || t("plugin_0992");
       new Notice(message, 10000);
       return parsed;
     }
@@ -8077,7 +8075,7 @@ class QuestionTrackerPlugin extends Plugin {
 
   /** Write already-previewed quick-add items as ordinary question notes. */
   async createQuickAddQuestions(items, options) {
-    if (this.moduleOff("mcq")) throw new Error("Turn on MCQ Tracker to create practice questions.");
+    if (this.moduleOff("mcq")) throw new Error(t("plugin_0967"));
     const opts = options || {};
     const list = Array.isArray(items) ? items : [];
     const folder = str(opts.folder).trim() || str(this.settings.questionFolder).trim() || "Questions";
@@ -8205,7 +8203,7 @@ class QuestionTrackerPlugin extends Plugin {
     const folderShare = require("./folder-share");
     const raw = str(folder).trim();
     const scope = folderShare.cleanFolder(raw);
-    if (raw && !scope) throw new Error(`"${raw}" is not a folder inside the vault.`);
+    if (raw && !scope) throw new Error(t("plugin_1116", { path: raw }));
     const questions = [];
     for (const item of this.getQuestions()) {
       if (!folderShare.insideFolder(item.file.path, scope)) continue;
@@ -8222,7 +8220,7 @@ class QuestionTrackerPlugin extends Plugin {
     const version = this.manifest && this.manifest.version ? this.manifest.version : "";
     const built = buildStudyBundle({ questions, cards: [], folder: scope, date: localDate(), version });
     const path = await this.writeStudyBundle(folderBundleFileName(scope, localDate()), built);
-    const where = scope || "the whole vault";
+    const where = scope || t("plugin_1117");
     new Notice(tp("plugin_0496", questions.length, { length: questions.length, where: where, path: path }), 8000);
     this.refreshViews();
     return { path, folder: scope, counts: built.manifest.counts, manifest: built.manifest };
@@ -8262,7 +8260,7 @@ class QuestionTrackerPlugin extends Plugin {
   async backupSettingsNow() {
     const backup = require("./settings-backup");
     const adapter = this.app && this.app.vault && this.app.vault.adapter;
-    if (!adapter || typeof adapter.write !== "function") throw new Error("Settings backup needs the vault adapter, which is not available here.");
+    if (!adapter || typeof adapter.write !== "function") throw new Error(t("plugin_1118"));
     const dir = this.settingsBackupDir();
     const name = backup.backupFileName(new Date());
     await backup.writeBackup(adapter, dir, name, JSON.stringify(this.settings));
@@ -8289,16 +8287,16 @@ class QuestionTrackerPlugin extends Plugin {
   async restoreSettingsBackup(name) {
     const backup = require("./settings-backup");
     const target = str(name).trim();
-    if (!target) throw new Error("Choose a backup to restore.");
+    if (!target) throw new Error(t("plugin_1119"));
     const adapter = this.app && this.app.vault && this.app.vault.adapter;
-    if (!adapter || typeof adapter.read !== "function") throw new Error("Settings restore needs the vault adapter, which is not available here.");
+    if (!adapter || typeof adapter.read !== "function") throw new Error(t("plugin_1120"));
     const dir = this.settingsBackupDir();
     const parsed = backup.parseBackupText(await backup.readBackup(adapter, dir, target));
     if (!parsed.ok) throw new Error(parsed.error);
     const confirmed = await this.askConfirm(
-      "Restore settings backup",
-      `Replace the current settings with ${target}? A backup of the current settings is taken first.`,
-      "Restore"
+      t("plugin_1121"),
+      t("plugin_1122", { target }),
+      t("plugin_1123")
     );
     if (!confirmed) return null;
     await this.backupSettingsNow();
@@ -8378,9 +8376,9 @@ class QuestionTrackerPlugin extends Plugin {
     if (this.moduleOff("mcq")) return null;
     const chosen = str(path).trim();
     const file = chosen ? this.app.vault.getAbstractFileByPath(chosen) : this.newestStudyBundle();
-    if (!file) throw new Error(chosen ? `"${chosen}" is not in the vault.` : "No study bundle was found at the vault root.");
+    if (!file) throw new Error(chosen ? t("plugin_0999", { path: chosen }) : t("plugin_0993"));
     const bytes = typeof this.app.vault.readBinary === "function" ? await this.app.vault.readBinary(file) : file.buffer;
-    if (!bytes) throw new Error("That study bundle could not be read.");
+    if (!bytes) throw new Error(t("plugin_1002"));
     const bundle = parseStudyBundle(bytes);
     const plan = await planStudyBundleRestore(bundle, {
       cardsEnabled: this.cardsEnabled(),
@@ -8448,7 +8446,7 @@ class QuestionTrackerPlugin extends Plugin {
 
   /** Grade one free-text inline quiz answer with the configured AI backend. */
   async evaluateQuizTextQuestion(question, answer) {
-    if (!this.settings.ai.enabled) throw new Error("Turn on AI features under Settings, Global, Modules first.");
+    if (!this.settings.ai.enabled) throw new Error(t("plugin_0965"));
     const q = question || {};
     const system =
       "You grade one short free-text quiz answer. Return only JSON with a score from 0 to 100 and a short explanation: " +
@@ -8755,7 +8753,7 @@ class QuestionTrackerPlugin extends Plugin {
           if (done) return;
           await finish(gradeNumericQuestion(question, input.value));
         });
-        const bounds = [question.minSet ? `min ${question.min}` : "", question.maxSet ? `max ${question.max}` : ""].filter(Boolean).join(" · ");
+        const bounds = [question.minSet ? t("plugin_1130", { n: question.min }) : "", question.maxSet ? t("plugin_1131", { n: question.max }) : ""].filter(Boolean).join(" · ");
         card.createDiv({
           cls: "qt-hint",
           text: t("plugin_0669", { tolerance: question.tolerance }) + (bounds ? t("plugin_0670", { bounds }) : ""),
@@ -8896,7 +8894,7 @@ class QuestionTrackerPlugin extends Plugin {
       }
       feedback.toggleClass("is-correct", exact);
       feedback.toggleClass("is-wrong", !exact);
-      feedback.createDiv({ cls: "qt-exam-verdict", text: exact ? "Correct" : `Not quite. Correct answer: ${parsed.answers.join(", ")}` });
+      feedback.createDiv({ cls: "qt-exam-verdict", text: exact ? t("plugin_0663") : t("plugin_1020", { answers: parsed.answers.join(", ") }) });
       if (analysis) analysis.removeClass("qt-hidden");
     };
     const multi = parsed.answers.length > 1;
@@ -9076,7 +9074,7 @@ class QuestionTrackerPlugin extends Plugin {
         .getMarkdownFiles()
         .filter((file) => file.path === clean || file.path === `${clean}.md` || file.path.startsWith(`${clean}/`));
       if (!matches.length) {
-        issues.push(`Quiz source "${raw}" was not found in the vault.`);
+        issues.push(t("plugin_1025", { source: raw }));
         continue;
       }
       matches.forEach(addFile);
@@ -9084,7 +9082,7 @@ class QuestionTrackerPlugin extends Plugin {
     if (!list.length && sourcePath) {
       const current = this.app.vault.getAbstractFileByPath(sourcePath);
       if (current instanceof TFile) addFile(current);
-      else issues.push(`Quiz source note "${sourcePath}" was not found.`);
+      else issues.push(t("plugin_1026", { path: sourcePath }));
     }
     const cards = [];
     const ids = new Set();
@@ -9093,7 +9091,7 @@ class QuestionTrackerPlugin extends Plugin {
       try {
         text = await this.app.vault.cachedRead(file);
       } catch (e) {
-        issues.push(`${file.path}: the note could not be read.`);
+        issues.push(t("plugin_1027", { path: file.path }));
         continue;
       }
       const blocks = extractSimpleQuizBlocks(text);
@@ -9101,7 +9099,7 @@ class QuestionTrackerPlugin extends Plugin {
         const parsed = parseSimpleQuizCards(block);
         issues.push(...parsed.issues.map((issue) => `${file.path}: ${issue}`));
         for (const card of parsed.cards) {
-          if (ids.has(card.id)) issues.push(`${file.path}: duplicate card id "${card.id}" was skipped.`);
+          if (ids.has(card.id)) issues.push(t("plugin_1028", { path: file.path, id: card.id }));
           else {
             ids.add(card.id);
             cards.push(card);
@@ -9277,20 +9275,20 @@ class QuestionTrackerPlugin extends Plugin {
       list.push(path);
       if (list.length >= 3) break;
     }
-    if (!list.length) throw new Error("Choose at least one PDF, or switch to another source.");
+    if (!list.length) throw new Error(t("plugin_1034"));
     const chunks = [];
     const titles = [];
     const skipped = [];
     let pages = 0;
     for (const path of list) {
       const file = this.app.vault.getAbstractFileByPath(path);
-      if (!(file instanceof TFile)) throw new Error(`There is no ${path} in this vault.`);
-      if (!/\.pdf$/i.test(file.path || path)) throw new Error(`${path} is not a PDF.`);
+      if (!(file instanceof TFile)) throw new Error(t("plugin_0480", { path }));
+      if (!/\.pdf$/i.test(file.path || path)) throw new Error(t("plugin_1064", { path }));
       let read;
       try {
         read = await readPdfPages(await this.readVaultBytes(file), "1-40", () => {});
       } catch (e) {
-        skipped.push({ path, reason: str(e && e.message ? e.message : e) || "could not be read" });
+        skipped.push({ path, reason: str(e && e.message ? e.message : e) || t("plugin_1035") });
         continue;
       }
       const check = checkDocumentText(read.pages, { kind: "pdf", label: file.name || path });
@@ -9308,7 +9306,7 @@ class QuestionTrackerPlugin extends Plugin {
     }
     if (!chunks.length) {
       const reasons = skipped.map((item) => `${item.path}: ${item.reason}`).join(" ");
-      throw new Error(`No selected PDF has enough readable text. ${reasons}`.trim());
+      throw new Error(t("plugin_1065", { reasons }).trim());
     }
     let text = chunks.join("\n\n");
     const truncated = text.length > MAX_SOURCE_CHARS;
@@ -9327,11 +9325,11 @@ class QuestionTrackerPlugin extends Plugin {
   /** Use one pasted passage as quiz source material. This sends and writes nothing. */
   quizSourceFromText(value, title) {
     const full = str(value).trim();
-    if (!full) throw new Error("Paste some source text first.");
+    if (!full) throw new Error(t("plugin_1036"));
     const text = full.slice(0, MAX_SOURCE_CHARS);
     return {
       text,
-      titles: [str(title).trim() || "Pasted text"],
+      titles: [str(title).trim() || t("plugin_1037")],
       count: 1,
       chars: text.length,
       truncated: full.length > MAX_SOURCE_CHARS,
@@ -9341,8 +9339,8 @@ class QuestionTrackerPlugin extends Plugin {
 
   /** Build the exact generation payload and price it locally. This method sends nothing. */
   async prepareQuizGeneration(options) {
-    if (!this.settings.ai.enabled) throw new Error("Turn on AI features under Settings, Global, Modules first.");
-    if (this.moduleOff("mcq")) throw new Error("Turn on MCQ Tracker to create practice questions.");
+    if (!this.settings.ai.enabled) throw new Error(t("plugin_0965"));
+    if (this.moduleOff("mcq")) throw new Error(t("plugin_0967"));
     const requested = options && typeof options === "object" ? options : {};
     const config = normalizeQuizGenerator({ ...normalizeQuizGenerator(this.settings.quizGenerator), ...requested });
     let source;
@@ -9357,13 +9355,13 @@ class QuestionTrackerPlugin extends Plugin {
         }
       }
       source = collectGeneratorSources(sources, { folders: config.folders, maxNotes: 12, focus: config.brief.slice(0, 200) });
-      if (!source.text.trim()) throw new Error("No readable notes matched those folders. Choose a prompt, a PDF or pasted text instead.");
+      if (!source.text.trim()) throw new Error(t("plugin_1038"));
     } else if (config.sourceMode === "pdfs") {
       source = await this.quizSourceFromPdfs(config.pdfPaths);
     } else if (config.sourceMode === "paste") {
-      source = this.quizSourceFromText(requested.paste, "Pasted text");
+      source = this.quizSourceFromText(requested.paste, t("plugin_1037"));
     } else {
-      if (!config.brief) throw new Error("Write a question brief first, for example “10 SAT-style reading questions on social science”.");
+      if (!config.brief) throw new Error(t("plugin_1039"));
       source = { text: "", titles: [], count: 0, chars: 0, truncated: false, retrieval: { mode: "model-knowledge" } };
     }
     const prompt = buildQuizGeneratorPrompt({
@@ -9396,7 +9394,7 @@ class QuestionTrackerPlugin extends Plugin {
     const { config, source, prompt } = plan;
     const reply = await this.aiComplete(prompt.system, prompt.user, { feature: "generation", maxTokens: plan.maxTokens || 4000 });
     const parsed = parseGeneratorQuestions(reply, { count: config.count, types: config.types });
-    if (!parsed.items.length) throw new Error("The AI returned no usable questions. Try a different brief, source or fewer types.");
+    if (!parsed.items.length) throw new Error(t("plugin_1040"));
     const verification = await this.verifyDraftQuestions(parsed.items);
     for (const item of parsed.items) item.aiGenerated = this.aiModelLabel("generation");
     return {
@@ -9429,17 +9427,17 @@ class QuestionTrackerPlugin extends Plugin {
 
   /** Draft cards from the open note or its selection. This method writes nothing. */
   async generateCardsFromNote(options) {
-    if (!this.settings.ai.enabled) throw new Error("Turn on AI features under Settings, Global, Modules first.");
-    if (this.moduleOff("cards")) throw new Error("Turn on Flashcards to create flashcards.");
+    if (!this.settings.ai.enabled) throw new Error(t("plugin_0965"));
+    if (this.moduleOff("cards")) throw new Error(t("plugin_0968"));
     const requested = options || {};
     const config = normalizeCardGenerator({ ...normalizeCardGenerator(this.settings.cardGenerator), ...requested });
     const context = requested.context && requested.context.path ? requested.context : await readActiveNoteContext(this.app);
-    if (!context || !context.path) throw new Error("Open a Markdown note first.");
-    if (config.source === "selection" && !context.selection) throw new Error("Select some text in the note first, or choose the whole note.");
+    if (!context || !context.path) throw new Error(t("plugin_0048"));
+    if (config.source === "selection" && !context.selection) throw new Error(t("plugin_1041"));
     const sourceKind = config.source === "note" ? "note" : config.source === "selection" ? "selection" : context.selection ? "selection" : "note";
     const supplied = requested.sourceText === undefined ? "" : str(requested.sourceText);
     const text = supplied || (sourceKind === "selection" ? context.selection : context.text);
-    if (!str(text).trim()) throw new Error("That note has no readable text to turn into cards.");
+    if (!str(text).trim()) throw new Error(t("plugin_1042"));
     const file = this.app.vault.getAbstractFileByPath(context.path);
     const fm = (file && this.app.metadataCache.getFileCache(file)?.frontmatter) || {};
     const course = str(fm.course).trim() || courseForFolder(this.settings, context.path) || "";
@@ -9453,7 +9451,7 @@ class QuestionTrackerPlugin extends Plugin {
     });
     const reply = await this.aiComplete(prompt.system, prompt.user, { feature: "generation", maxTokens: 3000 });
     const parsed = parseAiCards(reply, config.count);
-    if (!parsed.cards.length) throw new Error("The AI returned no usable cards. Try a different prompt or source.");
+    if (!parsed.cards.length) throw new Error(t("plugin_1043"));
     const verification = await this.verifyDraftCards(parsed.cards);
     return {
       kind: "cards",
@@ -9472,19 +9470,19 @@ class QuestionTrackerPlugin extends Plugin {
 
   /** Append already-previewed cards to the open note. This is intentionally untracked. */
   async insertGeneratedCards(generated, options) {
-    if (this.moduleOff("cards")) throw new Error("Turn on Flashcards to work with flashcards.");
+    if (this.moduleOff("cards")) throw new Error(t("plugin_0969"));
     const g = generated || {};
     const items = Array.isArray(g.items) ? g.items : [];
-    if (!items.length) throw new Error("There are no cards to insert.");
+    if (!items.length) throw new Error(t("plugin_1044"));
     const config = normalizeCardGenerator({ ...normalizeCardGenerator(this.settings.cardGenerator), ...(options || {}) });
     const block = buildCardBlock(items, config);
-    if (!block) throw new Error("There are no cards to insert.");
+    if (!block) throw new Error(t("plugin_1044"));
     const active = this.app.workspace.activeEditor;
     const editor = active && active.editor;
     if (!active || !active.file || active.file.path !== g.sourcePath || !editor) {
-      throw new Error("Keep that note open in the editor to insert cards into it.");
+      throw new Error(t("plugin_1045"));
     }
-    if (typeof editor.getValue !== "function") throw new Error("The open editor cannot be read.");
+    if (typeof editor.getValue !== "function") throw new Error(t("plugin_1046"));
     const current = editor.getValue();
     if (typeof editor.replaceRange === "function" && typeof editor.lineCount === "function" && typeof editor.getLine === "function") {
       const line = Math.max(0, editor.lineCount() - 1);
@@ -9493,7 +9491,7 @@ class QuestionTrackerPlugin extends Plugin {
     } else if (typeof editor.setValue === "function") {
       editor.setValue(appendCardBlock(current, block));
     } else {
-      throw new Error("The open editor cannot be changed.");
+      throw new Error(t("plugin_1047"));
     }
     return { inserted: items.length, path: g.sourcePath, style: config.style, separator: config.separator, hidden: config.hideInPreview };
   }
@@ -9504,10 +9502,10 @@ class QuestionTrackerPlugin extends Plugin {
    * importer. The source batch and card import keys make a rerun idempotent.
    */
   async writeSpacedQuiz(generated, options) {
-    if (this.moduleOff("cards")) throw new Error("Turn on Flashcards to save a Spaced Repetition quiz.");
+    if (this.moduleOff("cards")) throw new Error(t("plugin_1048"));
     const g = generated || {};
     const items = Array.isArray(g.items) ? g.items : [];
-    if (!items.length) throw new Error("There are no usable cards to save as a Spaced Repetition quiz.");
+    if (!items.length) throw new Error(t("plugin_1049"));
     const opts = options || {};
     const deck = str(opts.deck).trim() || str(g.deck).trim() || this.settings.cards.defaultDeck || "General";
     const folder = str(opts.folder).trim() || str(this.settings.cards.newCardFolder).trim() || "Cards";
@@ -9537,7 +9535,7 @@ class QuestionTrackerPlugin extends Plugin {
 
     const parsed = parseSpacedRepetition(built.text, { sourcePath: path, deck });
     if (parsed.cards.length !== built.cards.length) {
-      throw new Error("The Spaced Repetition quiz did not round-trip cleanly; nothing was written.");
+      throw new Error(t("plugin_1050"));
     }
     const beforePaths = new Set(this.app.vault.getMarkdownFiles().map((entry) => entry.path));
     if (file) await this.app.vault.modify(file, built.text);
@@ -9615,13 +9613,13 @@ class QuestionTrackerPlugin extends Plugin {
    * called again and existing cards are never duplicated.
    */
   async runAutoAnki(options) {
-    if (!this.settings.ai.enabled) throw new Error("Turn on AI features under Settings, Global, Modules first.");
-    if (this.moduleOff("cards")) throw new Error("Turn on Flashcards to create flashcards.");
+    if (!this.settings.ai.enabled) throw new Error(t("plugin_0965"));
+    if (this.moduleOff("cards")) throw new Error(t("plugin_0968"));
     const anki = normalizeAnkiConnect(this.settings.cards.ankiConnect);
-    if (!anki.enabled) throw new Error("Turn on AnkiConnect sync under Settings, Cards, Sync first.");
+    if (!anki.enabled) throw new Error(t("plugin_0944"));
     const opts = options || {};
     const context = opts.context && opts.context.path ? opts.context : await readActiveNoteContext(this.app);
-    if (!context || !context.path) throw new Error("Open a Markdown note first.");
+    if (!context || !context.path) throw new Error(t("plugin_0048"));
     const source = chooseAutoAnkiSource(context, opts.source || "auto");
     const config = normalizeAutoAnki(
       { ...normalizeAutoAnki(this.settings.autoAnki, this.settings.cards.defaultDeck), count: opts.count === undefined ? this.settings.autoAnki.count : opts.count },
@@ -9637,10 +9635,10 @@ class QuestionTrackerPlugin extends Plugin {
    * duplicate cards for the same selected passage.
    */
   async runText2Anki(options) {
-    if (!this.settings.ai.enabled) throw new Error("Turn on AI features under Settings, Global, Modules first.");
-    if (this.moduleOff("cards")) throw new Error("Turn on Flashcards to create flashcards.");
+    if (!this.settings.ai.enabled) throw new Error(t("plugin_0965"));
+    if (this.moduleOff("cards")) throw new Error(t("plugin_0968"));
     const anki = normalizeAnkiConnect(this.settings.cards.ankiConnect);
-    if (!anki.enabled) throw new Error("Turn on AnkiConnect sync under Settings, Cards, Sync first.");
+    if (!anki.enabled) throw new Error(t("plugin_0944"));
     const opts = options || {};
     const base = normalizeText2Anki(this.settings.text2anki, this.settings.cards.defaultDeck);
     const config = normalizeText2Anki(
@@ -9653,7 +9651,7 @@ class QuestionTrackerPlugin extends Plugin {
       this.settings.cards.defaultDeck
     );
     const context = opts.context && opts.context.path ? opts.context : await readActiveNoteContext(this.app);
-    if (!context || !context.path) throw new Error("Open a Markdown note first.");
+    if (!context || !context.path) throw new Error(t("plugin_0048"));
     const source = chooseText2AnkiSource(context);
     const deck = source.deck || config.deck || this.settings.cards.defaultDeck || "General";
     return this.runAnkiBatch({ context, source, count: config.count, deck, customPrompt: config.customPrompt, format: "text2anki-openai" });
@@ -9666,7 +9664,7 @@ class QuestionTrackerPlugin extends Plugin {
       new Notice(text2AnkiNotice(result), 6000);
       return result;
     } catch (e) {
-      new Notice(str(e && e.message ? e.message : e) || "Text2Anki could not send the selection.", 7000);
+      new Notice(str(e && e.message ? e.message : e) || t("plugin_1051"), 7000);
       return null;
     }
   }
@@ -9676,8 +9674,8 @@ class QuestionTrackerPlugin extends Plugin {
     const opts = options || {};
     const context = opts.context;
     const source = opts.source;
-    if (!context || !context.path) throw new Error("Open a Markdown note first.");
-    if (!source || !str(source.text).trim()) throw new Error("That source has no readable text to turn into cards.");
+    if (!context || !context.path) throw new Error(t("plugin_0048"));
+    if (!source || !str(source.text).trim()) throw new Error(t("plugin_1052"));
     const count = Math.max(1, Math.min(20, Math.round(Number(opts.count) || 8)));
     const deck = str(opts.deck).trim() || this.settings.cards.defaultDeck || "General";
     const customPrompt = str(opts.customPrompt).trim().slice(0, 2000);
@@ -9707,9 +9705,9 @@ class QuestionTrackerPlugin extends Plugin {
       deck,
       customPrompt,
     });
-    if (!generated.items.length) throw new Error("The AI returned no usable cards. Try a different note or selection.");
+    if (!generated.items.length) throw new Error(t("plugin_1053"));
     const inputs = autoAnkiCardInputs(generated, { deck, batch, format });
-    if (!inputs.length) throw new Error("The AI returned no usable cards. Try a different note or selection.");
+    if (!inputs.length) throw new Error(t("plugin_1053"));
     const beforePaths = new Set(this.app.vault.getMarkdownFiles().map((file) => file.path));
     const write = await this.importParsedCards(inputs, {
       deck,
@@ -9722,7 +9720,7 @@ class QuestionTrackerPlugin extends Plugin {
     // Use the rows the writer just reported. Reading the card index here would
     // race the metadata cache before the new frontmatter is hydrated.
     const paths = [...new Set(rowPaths)];
-    if (!paths.length) throw new Error("The generated cards could not be written to the vault.");
+    if (!paths.length) throw new Error(t("plugin_1054"));
     this.recordAiTranscriptWrite(generated, beforePaths);
     const pushed = await this.pushCardsToAnki({ paths, deck });
     this.invalidateSnapshots();
@@ -9856,7 +9854,7 @@ class QuestionTrackerPlugin extends Plugin {
     await this.app.fileManager.processFrontMatter(file, (fm) => {
       summary = applySpacedReview(fm, rating, now instanceof Date ? now : new Date(), this.settings.spacedEverything);
     });
-    if (!summary) throw new Error("Choose Fruitful, Unfruitful or Ignore.");
+    if (!summary) throw new Error(t("plugin_1055"));
     this.refreshNoteReviewStatus();
     return { ...summary, seconds: Math.max(0, Math.round(Number(seconds) || 0)) };
   }
@@ -9875,7 +9873,7 @@ class QuestionTrackerPlugin extends Plugin {
   /** Create an onboarded thought note from the configured title and body templates. */
   async captureSpacedThought(thought, options) {
     const text = str(thought).trim();
-    if (!text) throw new Error("Write a thought first.");
+    if (!text) throw new Error(t("plugin_1056"));
     const config = normalizeSpacedEverything(this.settings.spacedEverything);
     const now = options && options.now instanceof Date && !isNaN(options.now.getTime()) ? options.now : new Date();
     const processedThought = renderSpacedTemplate(text, text, now);
@@ -9999,7 +9997,7 @@ ${body}
     this.settings.noteReviewDock = config;
     await this.save();
     this.refreshNoteReviewDock();
-    new Notice(config.enabled ? "The whole-note review bar is shown." : "The whole-note review bar is hidden.");
+    new Notice(config.enabled ? t("plugin_1057") : t("plugin_1058"));
   }
 
   sessionReportEnabled() {
@@ -10154,7 +10152,7 @@ ${body}
       return null;
     }
     const config = normalizeNoteReview(this.settings.noteReview);
-    const result = reviewCalendar.addFolderSet(config.sets, root, `Folder: ${root}`);
+    const result = reviewCalendar.addFolderSet(config.sets, root, t("plugin_1066", { name: root }));
     config.sets = result.sets;
     config.enabled = true;
     this.settings.noteReview = config;
@@ -10177,7 +10175,7 @@ ${body}
     await this.save();
     this.refreshViews();
     if (!opts.silent) {
-      const suffix = linked ? ` ${linked} linked note${linked === 1 ? "" : "s"} added in traversal order.` : "";
+      const suffix = linked ? tp("plugin_1068", linked, { count: linked }) : "";
       new Notice(
         result.added
           ? t("plugin_0627", { root, suffix })
@@ -10613,9 +10611,9 @@ ${body}
     const opts = options || {};
     const items = Array.isArray(g.items) ? g.items : [];
     const beforePaths = new Set(this.app.vault.getMarkdownFiles().map((file) => file.path));
-    if (!items.length) return { created: 0, paths: [], errors: ["There are no items to write."] };
-    if (g.kind === "questions" && this.moduleOff("mcq")) throw new Error("Turn on MCQ Tracker to create practice questions.");
-    if (g.kind !== "questions" && this.moduleOff("cards")) throw new Error("Turn on Flashcards to create flashcards.");
+    if (!items.length) return { created: 0, paths: [], errors: [t("plugin_1059")] };
+    if (g.kind === "questions" && this.moduleOff("mcq")) throw new Error(t("plugin_0967"));
+    if (g.kind !== "questions" && this.moduleOff("cards")) throw new Error(t("plugin_0968"));
 
     if (g.kind !== "questions") {
       const deck = str(opts.deck).trim() || this.settings.cards.defaultDeck || "Lecture";
@@ -10661,7 +10659,7 @@ ${body}
       try {
         const quality = checkDistractorQuality(item);
         if (!quality.ok) {
-          errors.push(`${title}: ${quality.reasons[0] || "invalid choices"}`);
+          errors.push(`${title}: ${quality.reasons[0] || t("plugin_1060")}`);
           continue;
         }
         const note = questionNote(
@@ -10702,16 +10700,16 @@ ${body}
     const target = path && path.path ? path.path : str(path).trim();
     const file = this.app.vault.getAbstractFileByPath(target);
     if (!(file instanceof TFile)) throw new Error(t("plugin_0887"));
-    if (!/\.md$/i.test(file.path)) throw new Error("Choose a Markdown note.");
+    if (!/\.md$/i.test(file.path)) throw new Error(t("plugin_0983"));
     const fm = this.app.metadataCache.getFileCache(file)?.frontmatter || {};
     if (isCardNote(fm)) {
-      return { blocked: true, reason: "This note is already a card; extract from a lecture or source note instead.", cards: [], skipped: 0, warnings: [], file, fm };
+      return { blocked: true, reason: t("plugin_1061"), cards: [], skipped: 0, warnings: [], file, fm };
     }
     const flag = flashcardsFlag(fm);
     if (flag === false) {
       return {
         blocked: true,
-        reason: "This note has `flashcards: false`, so nothing will be extracted. Change that property to true or remove it first.",
+        reason: t("plugin_1062"),
         cards: [],
         skipped: 0,
         warnings: [],
@@ -10731,7 +10729,7 @@ ${body}
 
   /** Write previewed extraction cards. The note is stamped after the first successful write. */
   async extractCardsFromNote(path, options) {
-    if (this.moduleOff("cards")) return { created: 0, skipped: 0, errors: ["Cards are off."] };
+    if (this.moduleOff("cards")) return { created: 0, skipped: 0, errors: [t("plugin_1063")] };
     const opts = options || {};
     const preview = await this.previewNoteCards(path, opts);
     if (preview.blocked) return { created: 0, skipped: 0, errors: [preview.reason], blocked: true };
@@ -11154,10 +11152,10 @@ ${body}
         notePath: note ? note.path : "",
         createdAt: Date.now(),
       });
-      if (lecture) lectures = this.appendCapped(lectures, lecture, studyTools.MAX_LECTURES, "Lecture log");
+      if (lecture) lectures = this.appendCapped(lectures, lecture, studyTools.MAX_LECTURES, t("plugin_1102"));
     } else {
-      const absence = studyWorkspace.normalizeAbsence({ id: absenceId, subject: course, date, reason: "Calendar class" });
-      if (absence) absences = this.appendCapped(absences, absence, studyWorkspace.MAX_ABSENCES, "Absence log");
+      const absence = studyWorkspace.normalizeAbsence({ id: absenceId, subject: course, date, reason: t("plugin_1129") });
+      if (absence) absences = this.appendCapped(absences, absence, studyWorkspace.MAX_ABSENCES, t("plugin_1100"));
     }
     this.settings.lectureLog = { ...current.lectureLog, lectures };
     this.settings.subjectManager = studyWorkspace.normalizeSubjectManager({ ...workspace.subjectManager, absences });
@@ -11299,7 +11297,7 @@ ${body}
       minutes: kind === "time" ? value : undefined,
       count: kind === "count" ? value : undefined,
       pool,
-      label: parsed.course ? `course "${parsed.course}"` : "",
+      label: parsed.course ? t("plugin_1067", { course: parsed.course }) : "",
     });
   }
 
@@ -11869,7 +11867,7 @@ ${body}
 
   /** Check the server and database before the user relies on sync. */
   async testCouchDbConnection() {
-    if (this.moduleOff("cards")) return { ok: false, error: "Turn on Flashcards first." };
+    if (this.moduleOff("cards")) return { ok: false, error: t("plugin_1076") };
     try {
       await this.couchDbClient().ensureDatabase();
       new Notice(t("plugin_0175"));
@@ -11888,7 +11886,7 @@ ${body}
    * unioned, and note text is never uploaded or overwritten.
    */
   async syncCardsCouchDb() {
-    if (this.moduleOff("cards")) return { pulled: 0, pushed: 0, error: "Turn on Flashcards first." };
+    if (this.moduleOff("cards")) return { pulled: 0, pushed: 0, error: t("plugin_1076") };
     let config = normalizeCouchDb(this.settings.cards.couchdb);
     if (!config.enabled) {
       new Notice(t("plugin_0177"));
@@ -12053,7 +12051,7 @@ ${body}
     const o = opts || {};
     const feature = aiService.normalizeFeatureId(o.feature);
     const ai = this.settings.ai;
-    if (!ai.enabled) throw new Error("Turn on AI features in the plugin settings first.");
+    if (!ai.enabled) throw new Error(t("plugin_1077"));
     const support = aiService.featureSupport(feature, this.backend());
     if (!support.ok) throw new Error(support.reason);
     const can = this.aiCanSpend(feature);
@@ -12077,7 +12075,7 @@ ${body}
         const turns = partsToTurns(await oc.messages(session.id));
         const last = [...turns].reverse().find((turn) => turn.role === "assistant");
         const text = last ? last.texts.join("\n").trim() : "";
-        if (!text) throw new Error("OpenCode returned an empty reply.");
+        if (!text) throw new Error(t("plugin_1079"));
         if (o.deleteSession === true && typeof oc.deleteSession === "function") {
           try {
             await oc.deleteSession(session.id);
@@ -12121,8 +12119,8 @@ ${body}
     if (this.moduleOff("mcq")) return null;
     const path = String(pdfPath || "").trim();
     const file = path ? this.app.vault.getAbstractFileByPath(path) : null;
-    if (!file || !/\.pdf$/i.test(path)) throw new Error("Open a PDF first.");
-    if (!(this.settings.ai && this.settings.ai.enabled)) throw new Error("Turn on AI features before converting handwriting.");
+    if (!file || !/\.pdf$/i.test(path)) throw new Error(t("plugin_0044"));
+    if (!(this.settings.ai && this.settings.ai.enabled)) throw new Error(t("plugin_1078"));
     const rendered = await this.renderLatexPages(await this.app.vault.readBinary(file), String(spec || "1").trim() || "1");
     const pages = [];
     for (const page of rendered.pages || []) {
@@ -12165,7 +12163,7 @@ ${body}
   /** A note as a map: Markmind frontmatter when present, headings otherwise. */
   async mindMapTree(path) {
     const file = this.app.vault.getAbstractFileByPath(String(path || ""));
-    if (!file) throw new Error("Open a Markdown note first.");
+    if (!file) throw new Error(t("plugin_0048"));
     const text = await this.app.vault.cachedRead(file);
     const root = mindmap.isMarkmind(text) ? mindmap.parseMarkmind(text).root : mindmap.mindmapFromMarkdown(text);
     return { path: file.path, root };
@@ -12175,14 +12173,14 @@ ${body}
   async mindMapEdit(path, action, args) {
     const a = args && typeof args === "object" ? args : {};
     const file = this.app.vault.getAbstractFileByPath(String(path || ""));
-    if (!file) throw new Error("Open a Markdown note first.");
+    if (!file) throw new Error(t("plugin_0048"));
     const { root } = await this.mindMapTree(path);
     let op = null;
     if (action === "add") op = mindmap.addChild(root, a.parent, a.text);
     else if (action === "rename") op = mindmap.renameNode(root, a.from, a.to);
     else if (action === "remove") op = mindmap.removeNode(root, a.text);
     else if (action === "move") op = mindmap.moveNode(root, a.text, a.parent);
-    else throw new Error("Unknown mind-map action.");
+    else throw new Error(t("plugin_1080"));
     if (!op || !op.ok) throw new Error(op && op.message ? op.message : t("plugin_0777"));
     await this.app.vault.modify(file, mindmap.markmindMarkdown(op.tree));
     return { path: file.path, root: op.tree };
@@ -12199,10 +12197,10 @@ ${body}
     const done = (args) => this.mindMapEdit(active.path, action, args)
       .then(() => new Notice(t("plugin_0183")))
       .catch((e) => new Notice(e && e.message ? e.message : String(e)));
-    if (action === "add") ask("Parent node", "", (parent) => ask("New child", "", (text) => done({ parent, text })));
-    else if (action === "rename") ask("Node to rename", "", (from) => ask("New text", from, (to) => done({ from, to })));
-    else if (action === "remove") ask("Node to remove", "", (text) => done({ text }));
-    else if (action === "move") ask("Node to move", "", (text) => ask("New parent", "", (parent) => done({ text, parent })));
+    if (action === "add") ask(t("plugin_1069"), "", (parent) => ask(t("plugin_1070"), "", (text) => done({ parent, text })));
+    else if (action === "rename") ask(t("plugin_1071"), "", (from) => ask(t("plugin_1072"), from, (to) => done({ from, to })));
+    else if (action === "remove") ask(t("plugin_1073"), "", (text) => done({ text }));
+    else if (action === "move") ask(t("plugin_1074"), "", (text) => ask(t("plugin_1075"), "", (parent) => done({ text, parent })));
   }
 
   /** Writes a Markmind note beside this one from its headings and lists. */
@@ -12229,7 +12227,7 @@ ${body}
     const feature = aiService.normalizeFeatureId(o.feature || "ocr");
     const { feature: _ignored, ...rest } = o;
     const ai = this.settings.ai;
-    if (!ai.enabled) throw new Error("Turn on AI features in the plugin settings first.");
+    if (!ai.enabled) throw new Error(t("plugin_1077"));
     const support = aiService.featureSupport(feature, this.backend());
     if (!support.ok) throw new Error(support.reason);
     const can = this.aiCanSpend(feature);
@@ -12310,7 +12308,7 @@ ${body}
         }
         const changed = !body || body.front !== entry.front || body.back !== entry.expected;
         const feedback = changed
-          ? `${ai.reason} The card changed after this answer was queued; this grade uses the stored answer from that time.`.slice(0, 500)
+          ? t("plugin_1114", { reason: ai.reason }).slice(0, 500)
           : ai.reason;
         try {
           await this.recordCardReview(card, ai.suggestedGrade, 0, {
@@ -12442,8 +12440,8 @@ ${body}
     const data = input || {};
     const image = str(data.image || data.image_path).trim();
     const masks = Array.isArray(data.masks) ? data.masks.filter(Boolean) : parseMaskRows(data.masksText);
-    if (!image) throw new Error("Choose an image in your vault first.");
-    if (!masks.length) throw new Error("Add at least one mask: x, y, width, height, label.");
+    if (!image) throw new Error(t("plugin_1081"));
+    if (!masks.length) throw new Error(t("plugin_1082"));
     const results = [];
     for (const mask of masks) {
       const label = str(mask.label).trim();
@@ -12453,13 +12451,13 @@ ${body}
           ...data,
           cardType: "image-occlusion",
           title: label,
-          front: str(data.prompt || data.front).trim() || "What is hidden in the highlighted area?",
+          front: str(data.prompt || data.front).trim() || t("plugin_1083"),
           back: label,
           mask,
         })
       );
     }
-    if (!results.length) throw new Error("Add at least one mask with a label.");
+    if (!results.length) throw new Error(t("plugin_1084"));
     return { created: results.length, paths: results.map((r) => r.path), results };
   }
 
@@ -12494,7 +12492,7 @@ ${body}
   /** Reads one export file from the vault as text. */
   async serviceExportText(path) {
     const file = this.app.vault.getAbstractFileByPath(str(path));
-    if (!file) throw new Error(`There is no ${str(path)} in this vault.`);
+    if (!file) throw new Error(t("plugin_0480", { path: str(path) }));
     return str(await this.app.vault.cachedRead(file));
   }
 
@@ -12577,10 +12575,10 @@ ${body}
     if (this.moduleOff("cards")) return { created: 0, skipped: 0, errors: [] };
     const opts = options || {};
     if (/\.(apkg|colpkg)$/i.test(String(path || ""))) {
-      throw new Error("Open the deck in Anki and use File → Export → Notes in Plain Text; .apkg files are not opened by this plugin.");
+      throw new Error(t("plugin_1003"));
     }
     const file = this.app.vault.getAbstractFileByPath(String(path || ""));
-    if (!file) throw new Error("That file is not in the vault.");
+    if (!file) throw new Error(t("plugin_0926"));
     const text = await this.app.vault.cachedRead(file);
     const parsed = parseAnkiText(text, { sourcePath: file.path, deck: opts.deck });
     return this.importParsedCards(parsed.cards, opts);
@@ -12597,16 +12595,16 @@ ${body}
       const data = await vault.adapter.readBinary(file.path);
       return Buffer.isBuffer(data) ? data : Buffer.from(data || []);
     }
-    throw new Error("This Obsidian build cannot read binary files from the vault.");
+    throw new Error(t("plugin_1004"));
   }
 
   /** Import an Anki package (.apkg) through the same card writer and duplicate handling as text imports. */
   async importCardsFromApkg(path, options) {
     if (this.moduleOff("cards")) return { created: 0, skipped: 0, errors: [] };
     const opts = options || {};
-    if (!/\.apkg$/i.test(String(path || ""))) throw new Error("Choose the .apkg file exported by Anki.");
+    if (!/\.apkg$/i.test(String(path || ""))) throw new Error(t("plugin_1005"));
     const file = this.app.vault.getAbstractFileByPath(String(path || ""));
-    if (!file) throw new Error("That .apkg file is not in the vault.");
+    if (!file) throw new Error(t("plugin_0994"));
     const bytes = await this.readVaultBytes(file);
     const parsed = parseApkg(bytes, { sourcePath: file.path, deck: opts.deck });
     const result = await this.importParsedCards(parsed.cards, { ...opts, errors: parsed.errors, skippedDetails: parsed.skippedDetails, media: parsed.media, source: parsed.source });
@@ -12618,10 +12616,10 @@ ${body}
     if (this.moduleOff("cards")) return { created: 0, skipped: 0, errors: [] };
     const opts = options || {};
     if (/\.(pdf|docx|xlsx?)$/i.test(String(path || ""))) {
-      throw new Error("Save the Moodle export as GIFT text (.txt or .gift); this plugin does not read that file type.");
+      throw new Error(t("plugin_1006"));
     }
     const file = this.app.vault.getAbstractFileByPath(String(path || ""));
-    if (!file) throw new Error("That file is not in the vault.");
+    if (!file) throw new Error(t("plugin_0926"));
     const text = await this.app.vault.cachedRead(file);
     const parsed = parseGiftText(text, { sourcePath: file.path, deck: opts.deck });
     return this.importParsedCards(parsed.cards, { ...opts, deck: String(opts.deck || "").trim() || file.basename, errors: parsed.errors });
@@ -12643,7 +12641,7 @@ ${body}
         const deck = String(opts.deck || "").trim() || (folder ? folder.split("/").pop() : "Imported");
         const parsed = parseMochiMarkdown(text, { sourcePath: file.path, deck });
         cards.push(...parsed.cards);
-        if (!parsed.cards.length) errors.push(`${file.path}: no front/back separator found`);
+        if (!parsed.cards.length) errors.push(t("plugin_1029", { path: file.path }));
       } catch (e) {
         errors.push(`${file.path}: ${String((e && e.message) || e)}`);
       }
@@ -12685,9 +12683,9 @@ ${body}
   async importCardsFromCrowdAnki(path, options) {
     if (this.moduleOff("cards")) return { created: 0, skipped: 0, errors: [] };
     const opts = options || {};
-    if (!/\.json$/i.test(String(path || ""))) throw new Error("Choose the .json file exported by CrowdAnki.");
+    if (!/\.json$/i.test(String(path || ""))) throw new Error(t("plugin_1007"));
     const file = this.app.vault.getAbstractFileByPath(String(path || ""));
-    if (!file) throw new Error("That file is not in the vault.");
+    if (!file) throw new Error(t("plugin_0926"));
     const text = await this.app.vault.cachedRead(file);
     const parsed = parseCrowdAnkiJson(text, { sourcePath: file.path, deck: opts.deck });
     return this.importParsedCards(parsed.cards, { ...opts, deck: String(opts.deck || "").trim() || file.basename, errors: parsed.errors });
@@ -12698,13 +12696,13 @@ ${body}
     if (this.moduleOff("cards")) return { created: 0, skipped: 0, errors: [] };
     const opts = options || {};
     const kind = String(format || "").toLowerCase();
-    if (!["moodlexml", "qti"].includes(kind)) throw new Error(`Unsupported LMS format: ${kind || "none"}.`);
+    if (!["moodlexml", "qti"].includes(kind)) throw new Error(t("plugin_1023", { kind: kind || t("plugin_1019") }));
     const allowed = kind === "qti" ? /\.(xml|txt|zip)$/i : /\.(xml|txt)$/i;
     if (!allowed.test(String(path || ""))) {
-      throw new Error(kind === "qti" ? "Choose the .xml or .zip file exported by your QTI quiz bank." : "Choose the .xml file exported by Moodle.");
+      throw new Error(kind === "qti" ? t("plugin_1008") : t("plugin_1009"));
     }
     const file = this.app.vault.getAbstractFileByPath(String(path || ""));
-    if (!file) throw new Error("That file is not in the vault.");
+    if (!file) throw new Error(t("plugin_0926"));
     if (kind === "qti" && /\.zip$/i.test(String(path || ""))) {
       const bytes = await this.readVaultBytes(file);
       const parsed = parseQtiArchive(bytes, { sourcePath: file.path, deck: opts.deck });
@@ -12712,7 +12710,7 @@ ${body}
         ...opts,
         deck: String(opts.deck || "").trim() || file.basename,
         errors: parsed.errors,
-        skippedDetails: parsed.skipped ? [{ reason: `${parsed.skipped} QTI item${parsed.skipped === 1 ? "" : "s"} had no usable answer` }] : [],
+        skippedDetails: parsed.skipped ? [{ reason: tp("plugin_1031", parsed.skipped, { count: parsed.skipped }) }] : [],
       });
     }
     const text = await this.app.vault.cachedRead(file);
@@ -12724,9 +12722,9 @@ ${body}
   async importCardsFromFlashQuiz(path, options) {
     if (this.moduleOff("cards")) return { created: 0, skipped: 0, errors: [] };
     const opts = options || {};
-    if (!/\.(txt|md)$/i.test(String(path || ""))) throw new Error("Choose the .txt or .md FlashQuiz export.");
+    if (!/\.(txt|md)$/i.test(String(path || ""))) throw new Error(t("plugin_1010"));
     const file = this.app.vault.getAbstractFileByPath(String(path || ""));
-    if (!file) throw new Error("That file is not in the vault.");
+    if (!file) throw new Error(t("plugin_0926"));
     const text = await this.app.vault.cachedRead(file);
     const parsed = parseFlashQuizText(text, { sourcePath: file.path, deck: opts.deck });
     return this.importParsedCards(parsed.cards, { ...opts, deck: String(opts.deck || "").trim() || file.basename, errors: parsed.errors });
@@ -12736,9 +12734,9 @@ ${body}
   async importCardsFromQuizPort(path, options) {
     if (this.moduleOff("cards")) return { created: 0, skipped: 0, errors: [] };
     const opts = options || {};
-    if (!/\.json$/i.test(String(path || ""))) throw new Error("Choose the .json QuizPort export.");
+    if (!/\.json$/i.test(String(path || ""))) throw new Error(t("plugin_1011"));
     const file = this.app.vault.getAbstractFileByPath(String(path || ""));
-    if (!file) throw new Error("That file is not in the vault.");
+    if (!file) throw new Error(t("plugin_0926"));
     const text = await this.app.vault.cachedRead(file);
     const parsed = parseQuizPortJson(text, { sourcePath: file.path, deck: opts.deck });
     return this.importParsedCards(parsed.cards, { ...opts, deck: String(opts.deck || "").trim() || file.basename, errors: parsed.errors });
@@ -12748,9 +12746,9 @@ ${body}
   async importCardsFromMarkdownQuiz(path, options) {
     if (this.moduleOff("cards")) return { created: 0, skipped: 0, errors: [] };
     const opts = options || {};
-    if (!/\.md$/i.test(String(path || ""))) throw new Error("Choose the .md Markdown quiz note.");
+    if (!/\.md$/i.test(String(path || ""))) throw new Error(t("plugin_1012"));
     const file = this.app.vault.getAbstractFileByPath(String(path || ""));
-    if (!file) throw new Error("That file is not in the vault.");
+    if (!file) throw new Error(t("plugin_0926"));
     const text = await this.app.vault.cachedRead(file);
     const parsed = parseMarkdownQuiz(text, { sourcePath: file.path, deck: opts.deck });
     return this.importParsedCards(parsed.cards, { ...opts, deck: String(opts.deck || "").trim() || file.basename, errors: parsed.errors });
@@ -12762,7 +12760,7 @@ ${body}
     const opts = options || {};
     if (opts.pdfData || /\.pdf$/i.test(String(path || ""))) return this.importCardsFromQuizletPdf(path, opts);
     const file = this.app.vault.getAbstractFileByPath(String(path || ""));
-    if (!file) throw new Error("That file is not in the vault.");
+    if (!file) throw new Error(t("plugin_0926"));
     const text = await this.app.vault.cachedRead(file);
     const parsed = parseQuizletText(text, { sourcePath: file.path, deck: opts.deck });
     return this.importParsedCards(parsed.cards, opts);
@@ -12772,7 +12770,7 @@ ${body}
   async parseQuizletPdfCards(path, options) {
     const opts = options || {};
     const name = String(opts.pdfName || path || "").trim();
-    if (!/\.pdf$/i.test(name)) throw new Error("Choose the .pdf file printed from Quizlet.");
+    if (!/\.pdf$/i.test(name)) throw new Error(t("plugin_1013"));
     const { pdfData, pdfName, ...rest } = opts;
     let bytes;
     let sourcePath;
@@ -12783,7 +12781,7 @@ ${body}
       baseName = name.replace(/^.*\//, "").replace(/\.pdf$/i, "");
     } else {
       const file = this.app.vault.getAbstractFileByPath(String(path || ""));
-      if (!file) throw new Error("That PDF is not in the vault. Choose it from this device instead, or add it to the vault.");
+      if (!file) throw new Error(t("plugin_0995"));
       bytes = await this.readVaultBytes(file);
       sourcePath = file.path;
       baseName = file.basename;
@@ -12804,7 +12802,7 @@ ${body}
     const result = await this.importParsedCards(parsed.cards, {
       ...opts,
       errors: parsed.errors,
-      skippedDetails: parsed.skipped ? [{ reason: `${parsed.skipped} printed question${parsed.skipped === 1 ? "" : "s"} had no answer key` }] : [],
+      skippedDetails: parsed.skipped ? [{ reason: tp("plugin_1032", parsed.skipped, { count: parsed.skipped }) }] : [],
     });
     return { ...result, warnings: parsed.warnings, questions: parsed.questions, totalPages: parsed.totalPages };
   }
@@ -12831,9 +12829,9 @@ ${body}
   async previewCardsMarkdownTable(path, options) {
     const opts = options || {};
     const file = this.app.vault.getAbstractFileByPath(String(path || ""));
-    if (!file) throw new Error("That file is not in the vault.");
+    if (!file) throw new Error(t("plugin_0926"));
     if (!/\.(md|markdown)$/i.test(String(file.path || ""))) {
-      throw new Error("Choose a .md or .markdown file with a Markdown table.");
+      throw new Error(t("plugin_1014"));
     }
     const text = await this.app.vault.cachedRead(file);
     const base = {
@@ -12857,9 +12855,9 @@ ${body}
   async previewCardsCsv(path, options) {
     const opts = options || {};
     const file = this.app.vault.getAbstractFileByPath(String(path || ""));
-    if (!file) throw new Error("That file is not in the vault.");
+    if (!file) throw new Error(t("plugin_0926"));
     if (!/\.(csv|tsv|txt)$/i.test(String(file.path || ""))) {
-      throw new Error("Choose a .csv, .tsv or .txt file. Spreadsheet and PDF files are not read directly.");
+      throw new Error(t("plugin_1015"));
     }
     const text = await this.app.vault.cachedRead(file);
     const base = {
@@ -12892,12 +12890,12 @@ ${body}
     if (this.moduleOff("cards")) return { created: 0, skipped: 0, errors: [] };
     const opts = options || {};
     const kind = String(format || "").toLowerCase();
-    if (!["kahoot", "blooket", "gimkit"].includes(kind)) throw new Error(`Unsupported question-set format: ${kind || "none"}.`);
+    if (!["kahoot", "blooket", "gimkit"].includes(kind)) throw new Error(t("plugin_1024", { kind: kind || t("plugin_1019") }));
     if (/\.(xlsx|xls|pdf|docx)$/i.test(String(path || ""))) {
-      throw new Error("Save the spreadsheet as CSV first; .xlsx, .xls, PDF and Word files are not read by this plugin.");
+      throw new Error(t("plugin_1016"));
     }
     const file = this.app.vault.getAbstractFileByPath(String(path || ""));
-    if (!file) throw new Error("That file is not in the vault.");
+    if (!file) throw new Error(t("plugin_0926"));
     const deck = String(opts.deck || "").trim() || file.basename;
     const text = await this.app.vault.cachedRead(file);
     const parsed = parseQuestionSetText(text, { sourcePath: file.path, deck, format: kind });
@@ -12906,14 +12904,14 @@ ${body}
 
   /** Write the current card filter as Quizlet or Anki text, or a platform CSV. */
   async exportCards(format, options) {
-    if (this.moduleOff("cards")) throw new Error("Turn on the Cards module first.");
+    if (this.moduleOff("cards")) throw new Error(t("plugin_0943"));
     const opts = options || {};
     const kind = String(format || "quizlet").toLowerCase();
     if (!["quizlet", "anki", "apkg", "mochi", "learnkit", "kahoot", "blooket", "gimkit"].includes(kind)) {
-      throw new Error(`Unsupported export format: ${kind}.`);
+      throw new Error(t("plugin_1021", { kind }));
     }
     const cards = this.filteredCards({ deck: opts.deck, course: opts.course, includeHidden: true });
-    if (!cards.length) throw new Error("No cards match the current deck and course filter.");
+    if (!cards.length) throw new Error(t("plugin_0946"));
     const records = [];
     const warnings = [];
     for (const card of cards) {
@@ -12921,17 +12919,17 @@ ${body}
         const text = await this.app.vault.cachedRead(card.file);
         const record = { ...card, body: parseCardBody(text, card.fm) };
         records.push(record);
-        if (!["quizlet", "anki", "mochi"].includes(kind) && !record.body.back) warnings.push(`${card.file.path} has no answer and was skipped.`);
+        if (!["quizlet", "anki", "mochi"].includes(kind) && !record.body.back) warnings.push(t("plugin_1030", { path: card.file.path }));
       } catch (e) {
         warnings.push(`${card.file.path}: ${String((e && e.message) || e)}`);
       }
     }
     const mochiDecks = kind === "mochi" ? cardsToMochiDecks(records) : null;
     const mochiCount = mochiDecks ? mochiDecks.reduce((sum, deck) => sum + deck.cards.length, 0) : 0;
-    if (kind === "mochi" && !mochiCount) throw new Error("Nothing in this filter has front text to export to Mochi.");
+    if (kind === "mochi" && !mochiCount) throw new Error(t("plugin_1017"));
     if (kind === "mochi") {
       const skipped = records.length - mochiCount;
-      if (skipped > 0) warnings.push(`${skipped} card${skipped === 1 ? "" : "s"} had no front text and was skipped.`);
+      if (skipped > 0) warnings.push(tp("plugin_1033", skipped, { count: skipped }));
       const media = mochiMediaWarning(records);
       if (media) warnings.push(media);
     }
@@ -12940,7 +12938,7 @@ ${body}
       if (media) warnings.push(media);
     }
     const output = kind === "quizlet" ? cardsToQuizlet(records) : kind === "anki" ? cardsToAnki(records) : kind === "apkg" ? buildApkg(records) : kind === "mochi" ? buildMochiArchive(records) : kind === "learnkit" ? cardsToLearnKit(records) : cardsToQuestionSet(kind, records);
-    if (!output || (typeof output === "string" && !output.trim())) throw new Error("Nothing in this filter can be exported in that format yet.");
+    if (!output || (typeof output === "string" && !output.trim())) throw new Error(t("plugin_1018"));
     const root = String(this.settings.cards.newCardFolder || "Cards").replace(/^\/+|\/+$/g, "") || "Cards";
     const folder = `${root}/exports`;
     await ensureFolder(this.app, folder);
@@ -12968,7 +12966,7 @@ ${body}
 
   /** Parsed-card preview with duplicate counts, used before writing anything. */
   async previewCardsImport(type, path, options) {
-    if (this.moduleOff("cards")) return { cards: [], total: 0, duplicates: 0, duplicatePaths: [], errors: ["Turn on the Cards module first."], format: type };
+    if (this.moduleOff("cards")) return { cards: [], total: 0, duplicates: 0, duplicatePaths: [], errors: [t("plugin_0943")], format: type };
     const kind = String(type || "").toLowerCase();
     const opts = options || {};
     const cards = [];
@@ -13005,18 +13003,18 @@ ${body}
         add(parsed);
       } else if (kind === "apkg") {
         const file = this.app.vault.getAbstractFileByPath(String(path || ""));
-        if (!file) throw new Error("That .apkg file is not in the vault.");
+        if (!file) throw new Error(t("plugin_0994"));
         const bytes = await this.readVaultBytes(file);
         add(parseApkg(bytes, { sourcePath: file.path, deck: String(opts.deck || "").trim() || file.basename }));
       } else if (kind === "quizlet" && (opts.pdfData || /\.pdf$/i.test(String(path || "")))) {
         add(await this.parseQuizletPdfCards(path, { ...opts, progress: () => {} }));
       } else if (kind === "qti" && /\.zip$/i.test(String(path || ""))) {
         const file = this.app.vault.getAbstractFileByPath(String(path || ""));
-        if (!file) throw new Error("That QTI archive is not in the vault.");
+        if (!file) throw new Error(t("plugin_0996"));
         add(parseQtiArchive(await this.readVaultBytes(file), { sourcePath: file.path, deck: String(opts.deck || "").trim() || file.basename }));
       } else {
         const file = this.app.vault.getAbstractFileByPath(String(path || ""));
-        if (!file) throw new Error("That file is not in the vault.");
+        if (!file) throw new Error(t("plugin_0926"));
         const text = await this.app.vault.cachedRead(file);
         const deck = String(opts.deck || "").trim() || file.basename;
         const base = { sourcePath: file.path, deck };
@@ -13030,7 +13028,7 @@ ${body}
         else if (kind === "quizport") add(parseQuizPortJson(text, base));
         else if (kind === "mdquiz") add(parseMarkdownQuiz(text, base));
         else if (["kahoot", "blooket", "gimkit"].includes(kind)) add(parseQuestionSetText(text, { ...base, format: kind }));
-        else throw new Error(`Unsupported import format: ${kind || "none"}.`);
+        else throw new Error(t("plugin_1022", { kind: kind || t("plugin_1019") }));
       }
     } catch (e) {
       errors.push(String((e && e.message) || e));
@@ -13073,7 +13071,7 @@ ${body}
     else delete nextFm.card_type;
     assertProtectedUnchanged(beforeFm, nextFm);
     const close = oldText.indexOf("\n---\n", 3);
-    if (close < 0) throw new Error("The existing card has no closing frontmatter fence.");
+    if (close < 0) throw new Error(t("plugin_0938"));
     const body = noteBodyText(generated.text);
     const oldBody = noteBodyText(oldText);
     const notes = noteNotesSection(oldBody);
@@ -13115,7 +13113,7 @@ ${body}
       const duplicate = card.importKey ? existing.get(card.importKey) : null;
       if (duplicate && mode === "skip") {
         skipped++;
-        rows.push({ status: "skipped", reason: "Duplicate import key", source: card.importSource || "", path: duplicate.file && duplicate.file.path });
+        rows.push({ status: "skipped", reason: t("plugin_1124"), source: card.importSource || "", path: duplicate.file && duplicate.file.path });
         continue;
       }
       if (duplicate && mode === "update") {
@@ -13125,7 +13123,7 @@ ${body}
           rows.push({ status: "updated", source: card.importSource || "", path: duplicate.file && duplicate.file.path });
         } catch (e) {
           const reason = String((e && e.message) || e);
-          errors.push(`${card.importSource || "import"}: ${reason}`);
+          errors.push(t("plugin_1125", { source: card.importSource || t("plugin_1126"), reason }));
           rows.push({ status: "failed", reason, source: card.importSource || "", path: duplicate.file && duplicate.file.path });
         }
         continue;
@@ -13146,7 +13144,7 @@ ${body}
         rows.push({ status: copy ? "copied" : "created", source: target.importSource || "", path: written && written.path });
       } catch (e) {
         const reason = String((e && e.message) || e);
-        errors.push(`${target.importSource || "import"}: ${reason}`);
+        errors.push(t("plugin_1125", { source: target.importSource || t("plugin_1126"), reason }));
         rows.push({ status: "failed", reason, source: target.importSource || "" });
       }
     }
@@ -13410,9 +13408,9 @@ ${body}
       return { changed: 0, scanned: 0 };
     }
     const ok = await this.askConfirm(
-      "Repair review counters?",
-      "This recalculates attempts, correct count, total time, streak and the latest-attempt fields from each note's append-only history. The next review date is not changed. Use it after a sync conflict or if the counters look wrong.",
-      "Repair counters"
+      t("plugin_1092"),
+      t("plugin_1093"),
+      t("plugin_1094")
     );
     if (!ok) return { changed: 0, scanned: 0 };
     let changed = 0;
@@ -13442,7 +13440,7 @@ ${body}
         summary = applySkip(fm, new Date(), attemptId, { historyLimit: this.settings.historyLimit });
       });
     } catch (e) {
-      throw new Error(str(e && e.message) || "Could not log this skip.");
+      throw new Error(str(e && e.message) || t("plugin_1085"));
     }
     this.refreshViews();
     return { ...summary, queued: false };
@@ -13813,11 +13811,11 @@ ${body}
     }
     const days = Number(cached.needs_fixing_miss_days) || 0;
     const since = str(cached.needs_fixing_since).trim();
-    const detail = days ? ` after misses on ${days} different day${days === 1 ? "" : "s"}` : "";
+    const detail = days ? tp("plugin_1095", days, { count: days }) : "";
     const ok = await this.askConfirm(
-      "Mark this question fixed?",
-      `This clears the needs-fixing flag${detail}${since ? ` since ${since}` : ""}. Attempts, history and scheduling are unchanged.`,
-      "Mark fixed"
+      t("plugin_1096"),
+      t("plugin_1098", { detail, since: since ? t("plugin_1097", { when: since }) : "" }),
+      t("plugin_1099")
     );
     if (!ok) return false;
     let cleared = false;
@@ -13850,7 +13848,7 @@ ${body}
     const goal = studyTools.createStudyGoal(input, Date.now());
     if (!goal) return null;
     const current = this.studyToolsSettings().studyGoals;
-    this.settings.studyGoals = { ...current, goals: this.appendCapped(current.goals, goal, studyTools.MAX_GOALS, "Study goals") };
+    this.settings.studyGoals = { ...current, goals: this.appendCapped(current.goals, goal, studyTools.MAX_GOALS, t("plugin_1104")) };
     await this.save();
     this.refreshViews();
     return goal;
@@ -13884,7 +13882,7 @@ ${body}
     const lecture = studyTools.createLecture(input, Date.now());
     if (!lecture) return null;
     const current = this.studyToolsSettings().lectureLog;
-    this.settings.lectureLog = { ...current, lectures: this.appendCapped(current.lectures, lecture, studyTools.MAX_LECTURES, "Lecture log") };
+    this.settings.lectureLog = { ...current, lectures: this.appendCapped(current.lectures, lecture, studyTools.MAX_LECTURES, t("plugin_1102")) };
     await this.save();
     this.refreshViews();
     return lecture;
@@ -13895,7 +13893,7 @@ ${body}
     const incoming = (Array.isArray(inputs) ? inputs : []).map((entry) => studyTools.createLecture(entry, Date.now())).filter(Boolean);
     if (!incoming.length) return 0;
     const before = current.lectures.length;
-    this.settings.lectureLog = studyTools.normalizeLectureLog({ ...current, lectures: this.appendCapped(current.lectures, incoming, studyTools.MAX_LECTURES, "Lecture log") });
+    this.settings.lectureLog = studyTools.normalizeLectureLog({ ...current, lectures: this.appendCapped(current.lectures, incoming, studyTools.MAX_LECTURES, t("plugin_1102")) });
     await this.save();
     this.refreshViews();
     return this.settings.lectureLog.lectures.length - before;
@@ -13970,7 +13968,7 @@ ${body}
     if (!book) return null;
     const current = this.readingLibrarySettings();
     if (current.books.some((entry) => entry.id === book.id)) return null;
-    this.settings.readingLibrary = readingLibrary.normalizeLibrary({ ...current, books: this.appendCapped(current.books, book, readingLibrary.MAX_BOOKS, "Reading library") });
+    this.settings.readingLibrary = readingLibrary.normalizeLibrary({ ...current, books: this.appendCapped(current.books, book, readingLibrary.MAX_BOOKS, t("plugin_1103")) });
     await this.save();
     this.refreshViews();
     return book;
@@ -14181,7 +14179,7 @@ ${body}
     const message = !binary
       ? t("plugin_0800")
       : !model
-        ? `The ${entry.name} model isn't downloaded yet. Run Audio: set up local transcription…`
+        ? t("plugin_1107", { model: entry.name })
         : "";
     return { ready: !!binary && !!model, binary, model, entry, message };
   }
@@ -14342,7 +14340,7 @@ ${body}
       timeoutMs: run.deadlineMs(decoded.seconds),
       onProgress: (seconds) => {
         try {
-          notice.setMessage(`Transcribing ${title}... ${run.clock(seconds)} of ${run.clock(decoded.seconds)}`);
+          notice.setMessage(t("plugin_1108", { title, elapsed: run.clock(seconds), total: run.clock(decoded.seconds) }));
         } catch (e) {
           /* a Notice that cannot be updated */
         }
@@ -14954,7 +14952,7 @@ ${body}
     const line = String(text === null || text === undefined ? "" : text).split("\n")[Math.round(Number(lineNo) || 0) - 1] || "";
     const high = taskChips().parseTaskLine(line).priority !== "high";
     const changed = await this.applyTaskChipEdit(sourcePath, lineNo, { field: "priority", value: high ? "high" : "" });
-    if (changed) new Notice(high ? "Marked high priority." : "Back to normal priority.");
+    if (changed) new Notice(high ? t("plugin_1086") : t("plugin_1087"));
   }
 
   decorateTableEditor(el, ctx) {
@@ -15032,8 +15030,8 @@ ${body}
     );
     if (result && result.ok) {
       const label = table && Array.isArray(table.header) && table.header[column] !== undefined
-        ? String(table.header[column]).trim() || `column ${column + 1}`
-        : `column ${column + 1}`;
+        ? String(table.header[column]).trim() || t("plugin_1109", { n: column + 1 })
+        : t("plugin_1109", { n: column + 1 });
       new Notice(
         result.changed
           ? t("plugin_0590", {
@@ -15052,7 +15050,7 @@ ${body}
       tableEditor.updateTableFormulas(current, startLine, expected)
     );
     if (result && result.ok) {
-      new Notice(result.changed ? "Table formulas evaluated." : "Table formulas are already up to date.");
+      new Notice(result.changed ? t("plugin_1088") : t("plugin_1089"));
     }
     return result;
   }
@@ -15500,8 +15498,8 @@ ${body}
 
   /** Write every card note into one versioned JSON file in the vault. */
   async exportCardArchive() {
-    if (!this.cardArchiveEnabled()) throw new Error("Card archive is off. Turn it on in Settings, Global, Modules.");
-    if (!this.cardsEnabled()) throw new Error("Turn on Flashcards before exporting a card archive.");
+    if (!this.cardArchiveEnabled()) throw new Error(t("plugin_0210"));
+    if (!this.cardsEnabled()) throw new Error(t("plugin_1090"));
     const entries = [];
     for (const card of this.getCards()) {
       const path = str(card.file && card.file.path);
@@ -15533,7 +15531,7 @@ ${body}
 
   /** Restore a card archive. `skip` leaves existing notes untouched. */
   async importCardArchiveText(text, mode) {
-    if (!this.cardArchiveEnabled()) throw new Error("Card archive is off. Turn it on in Settings, Global, Modules.");
+    if (!this.cardArchiveEnabled()) throw new Error(t("plugin_0210"));
     const parsed = parseCardArchive(text);
     if (!parsed.ok) throw new Error(parsed.error);
     const paths = this.app.vault.getMarkdownFiles().map((file) => str(file.path));
@@ -15609,7 +15607,7 @@ ${body}
     const button = this.ribbonButtons && (this.ribbonButtons.today || this.ribbonButtons.mcq);
     if (!button || typeof button.setAttr !== "function") return;
     const info = this.studyNudgeInfo();
-    button.setAttr("aria-label", info.badge ? `${info.badge}. Open Today.` : "Open today");
+    button.setAttr("aria-label", info.badge ? t("plugin_1110", { badge: info.badge }) : t("plugin_1091"));
   }
 
   maybeShowStudyNudge(now) {
@@ -15626,7 +15624,7 @@ ${body}
 
   /** Create one course note from a local note-type template. */
   async createCourseNote(input) {
-    if (!this.courseTemplatesEnabled()) throw new Error("Course templates are off. Turn them on in Settings, Global, Modules.");
+    if (!this.courseTemplatesEnabled()) throw new Error(t("plugin_0211"));
     const note = renderCourseNote(input, this.settings.courseTemplates);
     const folder = note.folder;
     if (!this.app.vault.getAbstractFileByPath(folder)) {
@@ -15664,7 +15662,7 @@ ${body}
     if (current.subjects.some((entry) => entry.name.toLowerCase() === subject.name.toLowerCase())) return subject;
     this.settings.subjectManager = studyWorkspace.normalizeSubjectManager({
       ...current,
-      subjects: this.appendCapped(current.subjects, subject, studyWorkspace.MAX_SUBJECTS, "Subject manager"),
+      subjects: this.appendCapped(current.subjects, subject, studyWorkspace.MAX_SUBJECTS, t("plugin_1105")),
     });
     await this.save();
     this.refreshViews();
@@ -15689,7 +15687,7 @@ ${body}
     const current = this.studyWorkspaceSettings().subjectManager;
     this.settings.subjectManager = studyWorkspace.normalizeSubjectManager({
       ...current,
-      absences: this.appendCapped(current.absences, absence, studyWorkspace.MAX_ABSENCES, "Absence log"),
+      absences: this.appendCapped(current.absences, absence, studyWorkspace.MAX_ABSENCES, t("plugin_1100")),
     });
     await this.save();
     this.refreshViews();
@@ -15760,7 +15758,7 @@ ${body}
     const current = this.studyWorkspaceSettings().courseHub;
     this.settings.courseHub = studyWorkspace.normalizeCourseHub({
       ...current,
-      grades: this.appendCapped(current.grades, grade, studyWorkspace.MAX_GRADES, "Course grades"),
+      grades: this.appendCapped(current.grades, grade, studyWorkspace.MAX_GRADES, t("plugin_1101")),
     });
     await this.save();
     this.refreshViews();
@@ -15914,7 +15912,7 @@ ${body}
     const after = taken ? await settle(capture()) : JSON.parse(JSON.stringify(this.settings || {}));
     const changed = taken ? [0] : Object.keys(before).filter((key) => JSON.stringify(before[key]) !== JSON.stringify(after[key]));
     const name = str(label).trim();
-    const wording = str(text).trim() || `Deleted ${name ? `\u201c${name}\u201d` : "it"}.`;
+    const wording = str(text).trim() || (name ? t("plugin_1111", { name }) : t("plugin_1112"));
     const notice = new Notice(wording, 8000);
     const undo = notice.noticeEl.createEl("button", { text: t("plugin_0264"), cls: "qt-notice-undo" });
     undo.addEventListener("click", async () => {
@@ -15977,7 +15975,7 @@ ${body}
     const name = str(task.title).trim();
     await this.deleteWithUndo({
       label: name,
-      text: str(text).trim() || `Updated \u201c${name}\u201d.`,
+      text: str(text).trim() || t("plugin_1113", { name }),
       remove: () => this.updateStudyTask(id, patch),
       onChange,
     });
@@ -16883,7 +16881,7 @@ ${body}
     const key = timeBlocks.dayValue(date) || timeBlocks.todayValue();
     const path = timeBlocks.dailyNotePath(key, current.dailyNoteFolder);
     if (!path) {
-      return { ok: false, reason: "folder", date: key, message: "Set a Daily-note folder in Settings, Time blocks first." };
+      return { ok: false, reason: "folder", date: key, message: t("plugin_0868") };
     }
     const file = this.app.vault.getAbstractFileByPath(path);
     if (!file) return { ok: false, reason: "missing", date: key, path, message: t("plugin_0869", { path }) };
@@ -17088,7 +17086,7 @@ ${body}
     const current = this.studyWorkspaceSettings().lerntracker;
     this.settings.lerntracker = studyWorkspace.normalizePlanner({
       ...current,
-      plans: this.appendCapped(current.plans, plan, studyWorkspace.MAX_PLANS, "Topic plans"),
+      plans: this.appendCapped(current.plans, plan, studyWorkspace.MAX_PLANS, t("plugin_1106")),
     });
     await this.save();
     this.refreshViews();

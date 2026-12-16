@@ -1,1 +1,128 @@
-{}
+{
+  "ap-exam-history_0001": {
+    "en": "Free response",
+    "es": "Respuesta libre",
+    "ctx": "WRITTEN_LABELS.frq @50",
+    "vars": []
+  },
+  "ap-exam-history_0002": {
+    "en": "Short answer",
+    "es": "Respuesta corta",
+    "ctx": "WRITTEN_LABELS.saq @51",
+    "vars": []
+  },
+  "ap-exam-history_0003": {
+    "en": "Document-based question",
+    "es": "Pregunta basada en documentos",
+    "ctx": "WRITTEN_LABELS.dbq @52",
+    "vars": []
+  },
+  "ap-exam-history_0004": {
+    "en": "Long essay",
+    "es": "Redacción larga",
+    "ctx": "WRITTEN_LABELS.leq @53",
+    "vars": []
+  },
+  "ap-exam-history_0005": {
+    "en": "# AP practice exam: {course}",
+    "es": "# Examen de práctica AP: {course}",
+    "ctx": "buildApExamNote @129",
+    "vars": [
+      "course"
+    ]
+  },
+  "ap-exam-history_0006": {
+    "en": "> Unofficial practice estimate. This is not a College Board score, and the cut scores are editable practice defaults.",
+    "es": "> Estimación de práctica no oficial. No es una puntuación del College Board y los cortes de puntuación son valores de práctica editables.",
+    "ctx": "buildApExamNote @130",
+    "vars": []
+  },
+  "ap-exam-history_0007": {
+    "en": "- **Date:** {date}",
+    "es": "- **Fecha:** {date}",
+    "ctx": "buildApExamNote @132",
+    "vars": [
+      "date"
+    ]
+  },
+  "ap-exam-history_0008": {
+    "en": "- **Course:** {course} ({year})",
+    "es": "- **Asignatura:** {course} ({year})",
+    "ctx": "buildApExamNote @133",
+    "vars": [
+      "course",
+      "year"
+    ]
+  },
+  "ap-exam-history_0009": {
+    "en": "- **Composite:** {composite}%",
+    "es": "- **Compuesto:** {composite}%",
+    "ctx": "buildApExamNote @134",
+    "vars": [
+      "composite"
+    ]
+  },
+  "ap-exam-history_0010": {
+    "en": "- **Estimated score:** {score} (likely band {range})",
+    "es": "- **Puntuación estimada:** {score} (banda probable {range})",
+    "ctx": "buildApExamNote @135",
+    "vars": [
+      "score",
+      "range"
+    ]
+  },
+  "ap-exam-history_0011": {
+    "en": "## Sections",
+    "es": "## Secciones",
+    "ctx": "buildApExamNote @137",
+    "vars": []
+  },
+  "ap-exam-history_0012": {
+    "en": "| Section | Weight | Points | Percent |",
+    "es": "| Sección | Peso | Puntos | Porcentaje |",
+    "ctx": "buildApExamNote @139",
+    "vars": []
+  },
+  "ap-exam-history_0013": {
+    "en": "## Written scores",
+    "es": "## Puntuaciones escritas",
+    "ctx": "buildApExamNote @148",
+    "vars": []
+  },
+  "ap-exam-history_0014": {
+    "en": "| Section | Question | Earned / max |",
+    "es": "| Sección | Pregunta | Obtenido / máx. |",
+    "ctx": "buildApExamNote @150",
+    "vars": []
+  },
+  "ap-exam-history_0015": {
+    "en": "## Practice cut scores",
+    "es": "## Cortes de puntuación de práctica",
+    "ctx": "buildApExamNote @157",
+    "vars": []
+  },
+  "ap-exam-history_0016": {
+    "en": "| AP score | Minimum composite |",
+    "es": "| Puntuación AP | Compuesto mínimo |",
+    "ctx": "buildApExamNote @159",
+    "vars": []
+  },
+  "ap-exam-history_0017": {
+    "en": "## Notes",
+    "es": "## Notas",
+    "ctx": "buildApExamNote @165",
+    "vars": []
+  },
+  "ap-exam-history_0018": {
+    "en": "Add what to review before the next attempt.",
+    "es": "Añade qué repasar antes del próximo intento.",
+    "ctx": "buildApExamNote @167",
+    "vars": []
+  },
+  "ap-exam-history_0019": {
+    "en": "Written",
+    "es": "Escrito",
+    "ctx": "apExamTrend @257",
+    "vars": []
+  }
+}

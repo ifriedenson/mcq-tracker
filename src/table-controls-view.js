@@ -10,62 +10,67 @@ const { errorDetail, str } = require("./util");
 const { focusFingerprint, focusMatches } = require("./view-helpers");
 const { t, tp } = require("./strings");
 
-/** Spoken names for the labels that carry an arrow or a symbol. */
-const SPOKEN_LABELS = {
-  "Row ↓": "Move row down",
-  "Row ↑": "Move row up",
-  "Column →": "Move column right",
-  "Column ←": "Move column left",
-  "Sort ↑": "Sort ascending",
-  "Sort ↓": "Sort descending",
-  "Σ formulas": "Sum formulas",
+/** Spoken names for the controls that carry an arrow or a symbol. */
+const SPOKEN_KEY = {
+  "tables-move-row-down": "table-controls-view_0028",
+  "tables-move-row-up": "table-controls-view_0029",
+  "tables-move-column-right": "table-controls-view_0030",
+  "tables-move-column-left": "table-controls-view_0031",
+  "tables-sort-asc": "table-controls-view_0032",
+  "tables-sort-desc": "table-controls-view_0033",
+  "tables-formulas": "table-controls-view_0034",
 };
 
 /** Button groups, in the upstream order (Align, Move, Edit, Sort, More). */
 const TABLE_CONTROL_GROUPS = [
   {
-    label: t("table-controls-view_0001"),
+    labelKey: "table-controls-view_0001",
+    get label() { return t("table-controls-view_0001"); },
     actions: [
-      ["tables-align-left", "Left"],
-      ["tables-align-center", "Center"],
-      ["tables-align-right", "Right"],
+      ["tables-align-left", "table-controls-view_0008"],
+      ["tables-align-center", "table-controls-view_0009"],
+      ["tables-align-right", "table-controls-view_0010"],
     ],
   },
   {
-    label: t("table-controls-view_0002"),
+    labelKey: "table-controls-view_0002",
+    get label() { return t("table-controls-view_0002"); },
     actions: [
-      ["tables-move-row-down", "Row ↓"],
-      ["tables-move-row-up", "Row ↑"],
-      ["tables-move-column-right", "Column →"],
-      ["tables-move-column-left", "Column ←"],
-      ["tables-transpose", "Transpose"],
+      ["tables-move-row-down", "table-controls-view_0011"],
+      ["tables-move-row-up", "table-controls-view_0012"],
+      ["tables-move-column-right", "table-controls-view_0013"],
+      ["tables-move-column-left", "table-controls-view_0014"],
+      ["tables-transpose", "table-controls-view_0015"],
     ],
   },
   {
-    label: t("table-controls-view_0003"),
+    labelKey: "table-controls-view_0003",
+    get label() { return t("table-controls-view_0003"); },
     actions: [
-      ["tables-insert-row-above", "Row above"],
-      ["tables-insert-row-below", "Row below"],
-      ["tables-insert-column-left", "Column left"],
-      ["tables-insert-column-right", "Column right"],
-      ["tables-delete-row", "Delete row"],
-      ["tables-delete-column", "Delete column"],
+      ["tables-insert-row-above", "table-controls-view_0016"],
+      ["tables-insert-row-below", "table-controls-view_0017"],
+      ["tables-insert-column-left", "table-controls-view_0018"],
+      ["tables-insert-column-right", "table-controls-view_0019"],
+      ["tables-delete-row", "table-controls-view_0020"],
+      ["tables-delete-column", "table-controls-view_0021"],
     ],
   },
   {
-    label: t("table-controls-view_0004"),
+    labelKey: "table-controls-view_0004",
+    get label() { return t("table-controls-view_0004"); },
     actions: [
-      ["tables-sort-asc", "Sort ↑"],
-      ["tables-sort-desc", "Sort ↓"],
-      ["tables-formulas", "Σ formulas"],
+      ["tables-sort-asc", "table-controls-view_0022"],
+      ["tables-sort-desc", "table-controls-view_0023"],
+      ["tables-formulas", "table-controls-view_0024"],
     ],
   },
   {
-    label: t("table-controls-view_0005"),
+    labelKey: "table-controls-view_0005",
+    get label() { return t("table-controls-view_0005"); },
     actions: [
-      ["tables-format", "Format table"],
-      ["tables-export-csv", "CSV"],
-      ["tables-escape", "Leave table"],
+      ["tables-format", "table-controls-view_0025"],
+      ["tables-export-csv", "table-controls-view_0026"],
+      ["tables-escape", "table-controls-view_0027"],
     ],
   },
 ];
@@ -155,8 +160,8 @@ class TableControlsView extends ItemView {
     const status = root.createEl("p", { cls: "qt-table-controls-status", attr: { role: "status", "aria-live": "polite" } });
     status.setText(
       context
-        ? `In a table: ${context.table.rows.length} rows × ${context.table.columns} columns.`
-        : "Put the cursor in a table, then use these buttons."
+        ? t("table-controls-view_0035", { rows: context.table.rows.length, columns: context.table.columns })
+        : t("table-controls-view_0036")
     );
     for (const group of TABLE_CONTROL_GROUPS) {
       const row = root.createDiv({ cls: "qt-table-controls-row", attr: { role: "group", "aria-label": group.label } });
@@ -166,11 +171,11 @@ class TableControlsView extends ItemView {
       const buttons = row.createDiv({ cls: "qt-table-controls-buttons" });
       for (const entry of group.actions) {
         const id = entry[0];
-        const label = entry[1];
+        const label = t(entry[1]); // i18n-allow-dynamic: label key comes from the table above
         const button = buttons.createEl("button", { cls: "qt-table-controls-button", text: label });
         button.setAttribute("type", "button");
         // Plain labels are their own name; the glyph buttons spell the arrow out.
-        if (SPOKEN_LABELS[label]) button.setAttribute("aria-label", SPOKEN_LABELS[label]);
+        if (SPOKEN_KEY[id]) button.setAttribute("aria-label", t(SPOKEN_KEY[id])); // i18n-allow-dynamic: spoken key comes from SPOKEN_KEY above
         button.setAttribute("data-qt-table-command", id);
         if (typeof button.addEventListener === "function") {
           button.addEventListener("click", () => {

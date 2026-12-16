@@ -10,6 +10,7 @@
 const { str } = require("./util");
 const { safeApiBase } = require("./url-safety");
 const { mergeHistoryLimited, repairHistoryCounters } = require("./history");
+const { t } = require("./strings");
 
 const COUCHDB_PASSWORD_SECRET = "mcq-tracker-couchdb-password";
 const COUCHDB_SYNC_VERSION = 1;
@@ -81,8 +82,8 @@ function normalizeCouchDb(value) {
 
 function couchDbAddress(config) {
   const c = normalizeCouchDb(config);
-  if (!c.url) throw new Error("Enter the CouchDB server URL first.");
-  if (!c.database) throw new Error("Enter a CouchDB database name.");
+  if (!c.url) throw new Error(t("couchdb-sync_0001"));
+  if (!c.database) throw new Error(t("couchdb-sync_0002"));
   return `${safeApiBase(c.url)}/${encodeURIComponent(c.database)}`;
 }
 
@@ -179,7 +180,7 @@ function applyCardSyncState(fm, state) {
 
 function errorMessage(error) {
   const text = str(error && error.message ? error.message : error).trim();
-  return text || "CouchDB request failed.";
+  return text || t("couchdb-sync_0003");
 }
 
 /** A sync request must answer; 30s of silence is a stuck server, not a slow one. */
@@ -190,7 +191,7 @@ function boundedRequest(promise, ms, label) {
   let timer = null;
   const limit = new Promise((_, reject) => {
     timer = setTimeout(() => {
-      const error = new Error(`${label} did not answer within ${ms >= 1000 ? Math.round(ms / 1000) + "s" : ms + "ms"}.`);
+      const error = new Error(t("couchdb-sync_0004", { label, allowance: ms >= 1000 ? Math.round(ms / 1000) + "s" : ms + "ms" }));
       error.timedOut = true;
       reject(error);
     }, ms);
@@ -203,13 +204,13 @@ function boundedRequest(promise, ms, label) {
 /** A thrown transport error becomes a message that names the server and what to check. */
 function couchDbUnreachable(address, e) {
   const detail = str(e && e.message ? e.message : e).slice(0, 160);
-  return `Could not reach the CouchDB server at ${address}. Check the server URL, that CouchDB is running, and your connection.${detail ? ` (${detail})` : ""}`;
+  return t("couchdb-sync_0005", { address, detail: detail ? ` (${detail})` : "" });
 }
 
 /** A server that accepted the connection but never answered. */
 function couchDbTimeout(address, ms) {
   const allowance = ms >= 1000 ? Math.round(ms / 1000) + "s" : ms + "ms";
-  return `Could not reach the CouchDB server at ${address}: it did not answer within ${allowance}. Check the server URL, that CouchDB is running, and your connection.`;
+  return t("couchdb-sync_0006", { address, allowance });
 }
 
 function couchDbFailure(address, ms, e) {
@@ -224,7 +225,7 @@ class CouchDbClient {
     this.timeoutMs = Number(opts.timeoutMs) > 0 ? Number(opts.timeoutMs) : REQUEST_TIMEOUT_MS;
     this.address = couchDbAddress(this.config);
     this.request = typeof opts.request === "function" ? opts.request : null;
-    if (!this.request) throw new Error("No HTTP transport was supplied for CouchDB.");
+    if (!this.request) throw new Error(t("couchdb-sync_0007"));
   }
 
   async call(method, path, body) {

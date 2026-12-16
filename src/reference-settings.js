@@ -12,8 +12,8 @@ const { ELEMENTS } = require("./reference-elements");
 const { t, tp } = require("./strings");
 
 const REFERENCE_TABS = [
-  { id: "tools", label: t("reference-settings_0025"), icon: "book-open" },
-  { id: "about", label: t("reference-settings_0026"), icon: "info" },
+  { id: "tools", labelKey: "reference-settings_0025", get label() { return t("reference-settings_0025"); }, icon: "book-open" },
+  { id: "about", labelKey: "reference-settings_0026", get label() { return t("reference-settings_0026"); }, icon: "info" },
 ];
 
 function renderReferenceSettings(containerEl, plugin, redisplay, activeTab, setTab) {
@@ -85,7 +85,7 @@ function renderTools(containerEl, plugin, redisplay) {
     .setName(t("reference-settings_0009"))
     .setDesc(t("reference-settings_0010"))
     .addDropdown((d) => {
-      for (const subject of REFERENCE_SUBJECTS) d.addOption(subject.id, subject.label);
+      for (const subject of REFERENCE_SUBJECTS) d.addOption(subject.id, subject.label());
       d.setValue(st.reference.defaultSubject || "all").onChange(async (v) => {
         st.reference.defaultSubject = REFERENCE_SUBJECTS.some((s) => s.id === v) ? v : "all";
         await plugin.save();

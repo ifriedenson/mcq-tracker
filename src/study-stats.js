@@ -14,10 +14,17 @@ const { buttonMix, counterHeatmap, normalizeStudyCounters } = require("./study-c
 const { durabilitySummary, normalizeDurabilitySettings } = require("./durability");
 const { t, tp } = require("./strings");
 
+// Display labels are getters so a language switch is read at call time.
 const MATURITY_LABELS = {
-  learning: "Learning (<1d)",
-  young: "Young (<21d)",
-  mature: "Mature (21d+)",
+  get learning() {
+    return t("study-stats_0002");
+  },
+  get young() {
+    return t("study-stats_0003");
+  },
+  get mature() {
+    return t("study-stats_0004");
+  },
 };
 const MATURITY_ORDER = ["learning", "young", "mature"];
 const WEEK_DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];

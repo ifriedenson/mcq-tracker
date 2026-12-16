@@ -5,6 +5,7 @@
  * dependency-free code. Nothing here calls a provider or writes a note.
  */
 const { boundedText, clampInt, hashString, localDate, str } = require("./util");
+const { t } = require("./strings");
 
 const MAX_BOOKS = 300;
 const MAX_QUOTES = 100;
@@ -12,7 +13,11 @@ const MAX_TITLE = 200;
 const MAX_AUTHOR = 160;
 const MAX_QUOTE = 2000;
 const BOOK_STATUSES = ["want", "reading", "finished"];
-const STATUS_LABELS = { want: "Want to read", reading: "Reading", finished: "Finished" };
+const STATUS_LABELS = {
+  get want() { return t("reading-library_0001"); },
+  get reading() { return t("reading-library_0002"); },
+  get finished() { return t("reading-library_0003"); },
+};
 
 function asObject(value) {
   return value && typeof value === "object" && !Array.isArray(value) ? value : {};

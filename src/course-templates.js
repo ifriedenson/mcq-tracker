@@ -73,8 +73,12 @@ function slug(value, fallback) {
 function normalizeTemplate(value, index) {
   const source = value && typeof value === "object" && !Array.isArray(value) ? value : {};
   const type = NOTE_TYPES.includes(str(source.type).toLowerCase()) ? str(source.type).toLowerCase() : "lecture";
-  const name = str(source.name).replace(/\s+/g, " ").trim().slice(0, 120) || defaultTemplateName(type);
-  const body = str(source.body).slice(0, MAX_BODY) || defaultTemplateBody(type);
+  // A shipped default template (id === type) always resolves its name and body
+  // in the current language, even when an earlier save stored them in English.
+  const requestedId = slug(source.id || "", "");
+  const stock = DEFAULT_TEMPLATES.some((entry) => entry.id === requestedId && entry.type === type);
+  const name = stock ? defaultTemplateName(type) : str(source.name).replace(/\s+/g, " ").trim().slice(0, 120) || defaultTemplateName(type);
+  const body = stock ? defaultTemplateBody(type) : str(source.body).slice(0, MAX_BODY) || defaultTemplateBody(type);
   return { id: slug(source.id || name, `template-${index + 1}`), name, type, body };
 }
 
@@ -128,7 +132,7 @@ function safeFileName(value) {
       .replace(/[\\/:*?"<>|#^[\]]+/g, "-")
       .replace(/\s+/g, " ")
       .trim()
-      .slice(0, 90) || "Course note"
+      .slice(0, 90) || t("course-templates_0014")
   );
 }
 
@@ -198,9 +202,9 @@ class CourseTemplateModal {
     el.empty();
     el.createEl("h3", { text: t("course-templates_0001") });
     el.createDiv({ cls: "qt-hint", text: t("course-templates_0002") });
-    this.field(el, "Course", "text", "Biology", "course");
-    this.field(el, "Title", "text", "Unit 3 — Cell respiration", "title");
-    this.field(el, "Date", "date", "", "date");
+    this.field(el, t("course-templates_0006"), "text", t("course-templates_0007"), "course");
+    this.field(el, t("course-templates_0008"), "text", t("course-templates_0009"), "title");
+    this.field(el, t("course-templates_0010"), "date", "", "date");
     const wrap = el.createDiv({ cls: "qt-field" });
     wrap.createEl("label", { text: t("course-templates_0003") });
     const select = wrap.createEl("select", { cls: "dropdown", attr: { "aria-label": t("course-templates_0004") } });
@@ -211,7 +215,7 @@ class CourseTemplateModal {
     select.addEventListener("change", () => (this.values.template = select.value));
     if (this.error) el.createDiv({ cls: "qt-error", text: this.error });
     const row = el.createDiv({ cls: "qt-row" });
-    const create = row.createEl("button", { text: this.busy ? "Creating…" : "Create note", cls: "mod-cta" });
+    const create = row.createEl("button", { text: this.busy ? t("course-templates_0011") : t("course-templates_0012"), cls: "mod-cta" });
     create.disabled = this.busy;
     create.addEventListener("click", () => this.create());
     row.createEl("button", { text: t("course-templates_0005") }).addEventListener("click", () => this.modal.close());
@@ -229,7 +233,7 @@ class CourseTemplateModal {
       this.modal.close();
     } catch (e) {
       this.busy = false;
-      this.error = str(e && e.message ? e.message : e) || "Could not create the course note.";
+      this.error = str(e && e.message ? e.message : e) || t("course-templates_0013");
       this.draw();
     }
   }
